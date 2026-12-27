@@ -6,6 +6,7 @@ import { gameVolume } from '../../audio/volume'
 import { arcadeFloor, hallLocal, hallPoint } from '../arcadePlan'
 import { cabinAt } from './decks'
 import { jlBounds, jlHeights } from './jlPlan'
+import { inLibrary, libraryCeiling, libraryDoor, libraryFloor, libraryHeights } from './libraryPlan'
 import { shopAt } from './retailPlan'
 import type { Visitor } from './visitor'
 
@@ -15,11 +16,19 @@ const hall = { air: 440, level: 0.019, street: 0.06, wet: 0.16, bounce: 0.65, cu
 const store = { air: 370, level: 0.017, street: 0.03, wet: 0.1, bounce: 0.44, cutoff: 2500, sole: 0.017 }
 const shop = { air: 310, level: 0.015, street: 0.02, wet: 0.055, bounce: 0.28, cutoff: 1650, sole: 0.013 }
 const car = { air: 440, level: 0.019, street: 0.01, wet: 0.035, bounce: 0.14, cutoff: 2100, sole: 0 }
+const foyer = { air: 280, level: 0.012, street: 0.012, wet: 0.04, bounce: 0.2, cutoff: 1350, sole: 0.009 }
+const reading = { air: 240, level: 0.008, street: 0.004, wet: 0.018, bounce: 0.1, cutoff: 950, sole: 0.006 }
 
 // Called only where arcadeCover has found an occupied deck or lift.
 function room(p: Pose, x: number, s: number) {
   if (cabinAt(p.x, p.z, p.y)) return car
   const y = p.y - arcadeFloor
+  // The library steps back on each level and overhangs the shops below.
+  if (y >= libraryFloor - 0.2 && y < libraryCeiling) {
+    const level = y >= libraryHeights[2] - 0.2 ? 3 : y >= libraryHeights[1] - 0.2 ? 2 : 1
+    if (inLibrary(x, s, level))
+      return level === 1 && (x - libraryDoor.x) ** 2 + (s - libraryDoor.s) ** 2 < 5 ** 2 ? foyer : reading
+  }
   if (
     x >= jlBounds.left &&
     x <= jlBounds.right &&
@@ -101,9 +110,29 @@ function details(ctx: AudioContext) {
 
 type Play = (clip: Excerpt, level: number, pan: number, pitch: number) => void
 
+// The carpet takes the sharp edge off the heel and toe. Filter once
+// when first needed, without adding a node to the live mixer.
+function carpet(ctx: AudioContext, step: Excerpt) {
+  const source = step.buffer.getChannelData(0)
+  const buffer = ctx.createBuffer(1, Math.round(step.duration * sampleRate), sampleRate)
+  const data = buffer.getChannelData(0)
+  let low = 0
+  for (let i = 0; i < data.length; i++) {
+    low += 0.13 * (source[i] - low)
+    data[i] = low
+  }
+  return { ...step, buffer }
+}
+
 export function arcadeAcoustics(ctx: AudioContext, master: GainNode) {
   let echo: ReturnType<typeof reflections> | undefined
   let sounds: ReturnType<typeof details> | undefined
+  let muffled: Excerpt | undefined
+  function footstep(here: typeof hall) {
+    sounds ??= details(ctx)
+    if (here === reading || here === foyer) return (muffled ??= carpet(ctx, sounds.step))
+    return sounds.step
+  }
   let place: typeof hall | undefined
   let covered = 0,
     last = 0,
@@ -177,8 +206,7 @@ export function arcadeAcoustics(ctx: AudioContext, master: GainNode) {
       if (stride >= 1) {
         stride -= 1
         side *= -1
-        sounds ??= details(ctx)
-        play(sounds.step, here.sole * cover, side * 0.09, 0.89 + Math.random() * 0.22)
+        play(footstep(here), here.sole * cover, side * 0.09, 0.89 + Math.random() * 0.22)
       }
     } else stride = 0
     if (!place || night !== wasNight) {
@@ -191,11 +219,11 @@ export function arcadeAcoustics(ctx: AudioContext, master: GainNode) {
       // stopping at a display or missing frames must not invent a step.
       if (here.sole && near.seed === previous && near.right !== right && now - seen < 0.25 && now >= nextStep) {
         const at = direction(p, ...hallPoint(near.x, near.s), 5)
-        const bag = near.bag && !night && now >= nextBag
+        const bag = near.bag && !night && here !== reading && now >= nextBag
         const level = here.sole * cover * at.level * (bag ? 0.3 : 0.6)
         if (level > 0.0003) {
           sounds ??= details(ctx)
-          play(bag ? sounds.rustle : sounds.step, level, at.pan, 0.9 + (near.seed % 9) * 0.02)
+          play(bag ? sounds.rustle : footstep(here), level, at.pan, 0.9 + (near.seed % 9) * 0.02)
           nextStep = now + (bag ? 0.61 : 0.36)
           if (bag) nextBag = now + 8 + Math.random() * 7
         }

@@ -1,9 +1,11 @@
+import { Mesh, MeshStandardMaterial, PlaneGeometry } from 'three'
 import { mannequin } from '../blocks/shopDisplays'
-import type { Kit } from '../kit'
+import { paintedSheet, type Kit } from '../kit'
 import { first as deck } from './levels'
+import { libraryDoor, libraryFloor } from './libraryPlan'
 import { umbrella } from './lionFixtures'
 import { perforated, rail, yardPaving } from './lionRoof'
-import { libraryFloor, yardDeck } from './upperYard'
+import { yardDeck } from './upperYard'
 import { upperYardShops } from './upperYardShops'
 import { rise } from './plan'
 
@@ -254,108 +256,125 @@ function display(k: Kit, width: number, corner: boolean) {
   }
 }
 
-// A view along the aisle, with the book bays set well beyond the gates.
-// Keep the display inside the footprint of w1539794544.
-function libraryAisle(k: Kit, trim: string) {
-  k.box(0.58, -0.05, -3.38, 4.45, 0.1, 6.76, '#345f96')
-  k.box(0, 0.003, -0.85, 3.29, 0.006, 1.7, '#293e4d')
-  k.box(0.58, 1.38, -6.76, 4.49, 2.78, 0.1, '#aab9bf')
-  k.box(0.58, 2.75, -3.38, 4.48, 0.08, 6.76, white)
-  k.box(-1.682, 1.36, -3.38, 0.08, 2.72, 6.76, '#768590')
-  k.box(2.84, 1.36, -3.38, 0.08, 2.72, 6.76, '#c6b38d')
-  k.box(2.22, 1.36, -0.06, 1.16, 2.72, 0.12, white)
-  for (const z of [-1.26, -3.67, -5.95]) k.box(0, 2.69, z, 2.1, 0.05, 0.21, lamp)
-  for (let i = -2; i <= 4; i++) k.box(i * 0.61, 1.67, -6.69, 0.56, 1.24, 0.06, '!#d8e8ec')
-  k.box(1.33, 0.224, -5.93, 2.2, 0.448, 0.72, '#923541')
-  k.box(1.33, 0.669, -6.229, 2.2, 0.459, 0.18, '#b04152')
-  // Turquoise notice board stands in front of the left book bay.
-  k.at(-1.35, 0, -2.32, 0.47, () => {
-    k.box(0, 0.901, 0, 0.581, 1.8, 0.119, '#317c85')
-    for (let j = 0; j < 3; j++)
-      k.box(0.08 * (j % 2 ? -1 : 1), 0.734 + j * 0.317, 0.061, 0.212, 0.28, 0.014, white)
-  })
-  const books = ['#be7248', '#326275', '#d6b55c', '#8f4f56', '#c4c2b1']
-  for (const side of [-1, 1]) {
-    // Brushed aluminium security hoops and a pair of clipped standards.
-    k.at(side * 0.51, 0, -1.03, 0, () => {
-      k.box(0, 0.21, 0, 0.076, 0.42, 0.5, 'metal:#77818a')
-      k.box(0, 1.695, 0, 0.079, 0.07, 0.5, trim)
-      for (const z of [-0.215, 0.215]) k.box(0, 1.04, z, 0.063, 1.32, 0.07, trim)
-      k.box(0, 1.33, 0.255, 0.14, 0.109, 0.012, white)
-    })
-    k.at(side * 1.23, 0, -0.45, 0, () => {
-      k.box(0, 0.211, 0, 0.281, 0.42, 0.281, '#997e48')
-      k.box(0, 0.439, 0, 0.304, 0.061, 0.304, '#c2a565')
-      k.box(0, 0.47, 0, 0.275, 0.006, 0.275, '#4d4236')
-      k.box(0, 0.78, 0, 0.041, 0.64, 0.041, '#79643f')
-      k.ball(0, 1.149, 0, 0.247, 0.219, 0.244, '#28452e')
-      k.ball(-0.103, 1.18, 0.064, 0.161, 0.145, 0.156, '#375d39')
-      k.ball(0.069, 1.27, -0.04, 0.164, 0.151, 0.163, '#4b683f')
-    })
-    k.at(side * 1.19, 0, side > 0 ? -3.54 : -4.74, side > 0 ? -0.18 : 0, () => {
-      k.box(0, 0.825, -0.35, 0.906, 1.65, 0.508, '#746853')
-      for (let j = 0; j < 5; j++) {
-        const y = 0.155 + j * 0.322
-        k.box(0, y, -0.073, 0.908, 0.034, 0.302, '#c7ac7b')
-        for (let i = -3; i <= 3; i++) {
-          const h = 0.194 + ((i * i + j) % 5) * 0.019
-          k.box(i * 0.126, y + h / 2 + 0.017, 0, 0.117, h, 0.192, books[(i + 2 * j + 5) % 5])
-        }
+export const librarySurround = 3.29
+
+// One print design at two scales. Rounded book spines flank the stacked
+// lettering on the white vinyl and on the pink wayfinding panel.
+export function libraryLettering(ink: string) {
+  const { map, onBeforeRender } = paintedSheet(480, 208, (c) => {
+    c.fillStyle = ink
+    c.textAlign = 'center'
+    c.font = '900 92px Arial,sans-serif'
+    c.fillText('central', 240, 72, 302)
+    c.font = '900 107px Arial,sans-serif'
+    c.fillText('library', 240, 152, 310)
+    c.textAlign = 'left'
+    c.font = 'bold 40px Arial,sans-serif'
+    c.fillText('Cambridge', 6, 199)
+    for (const edge of [6, 403]) {
+      for (let i = 0; i < 3; i++) {
+        const y = [11, 36, 4][i]
+        c.beginPath()
+        c.roundRect(edge + 25 * i, y, 20, 155 - y, 10)
+        c.fill()
       }
+    }
+  })
+  const print = new MeshStandardMaterial({
+    map,
+    roughness: 0.6,
+    emissiveMap: map,
+    emissive: 0x827d72,
+    alphaTest: 0.42,
+  })
+  print.onBeforeRender = onBeforeRender
+  return print
+}
+
+const trim = 'metal:#c3c4bc'
+
+// A pair of security fins just inside. Omit the middle one so the path
+// straight through the doors is clear, including for a trailing camera.
+function detector(k: Kit) {
+  const dark = 'metal:#505860'
+  k.box(0, 0.033, 0, 0.098, 0.059, 0.54, dark)
+  k.box(0, 0.238, 0, 0.066, 0.409, 0.48, dark)
+  for (const z of [-0.224, 0.224]) {
+    k.box(0, 0.85, z, 0.064, 1.66, 0.052, trim)
+    k.box(0, 1.694, z, 0.066, 0.082, 0.056, dark)
+  }
+  for (const y of [0.46, 0.868, 1.257, 1.625]) k.box(0, y, 0, 0.054, 0.063, 0.414, trim)
+  k.box(0, 1.04, 0, 0.012, 1.12, 0.404, pane)
+  k.box(0, 1.697, 0, 0.065, 0.077, 0.406, dark)
+  k.box(0, 1.69, 0.255, 0.039, 0.016, 0.007, '!#8ad6a0')
+}
+
+function libraryThreshold(k: Kit) {
+  const { width: opening, head } = libraryDoor
+  const width = librarySurround
+  // The two sidelight panes stand forward of the sliding track. Only
+  // the moving leaves and their printed vinyl span the clear opening.
+  const top = eave - libraryFloor
+  k.box(0, (top + head) / 2, 0, width, top - head, 0.12, white)
+  k.box(0, head + 0.088, 0, width, 0.176, 0.206, 'metal:#ebe8db')
+  for (const side of [-1, 1]) {
+    k.box(0, head + 0.083, side * 0.125, 0.262, 0.061, 0.053, '#20242b')
+    k.box(0.084, head + 0.083, side * 0.153, 0.015, 0.017, 0.006, '!#d7d9c6')
+    for (let i = 0; i < 5; i++) k.box(side * 0.558, 2.482 + i * 0.025, 0.066, 0.96, 0.017, 0.015, graphite)
+    const u = (side * (width + opening)) / 4
+    k.box(u, head / 2, 0.067, (width - opening) / 2 - 0.07, head - 0.063, 0.012, pane)
+    k.box(u, 0.035, 0.067, (width - opening) / 2, 0.07, 0.057, trim)
+    k.box(side * (opening / 2 + 0.022), head / 2, 0.067, 0.044, head, 0.059, trim)
+    k.box(side * (width / 2 - 0.024), head / 2, 0.021, 0.048, head, 0.154, trim)
+    k.at(side * 1.211, 0, -1.12, 0, () => detector(k))
+    // The clipped standards sit in the two corners behind the fixed panes.
+    k.at(side * 1.398, 0, -0.398, 0, () => {
+      k.cyl(0, 0.212, 0, 0.212, 0.164, 0.424, 'metal:#b39153', 4, 0, Math.PI / 4)
+      k.box(0, 0.426, 0, 0.302, 0.038, 0.302, 'metal:#d1b270')
+      k.box(0, 0.446, 0, 0.274, 0.008, 0.274, '#473d2d')
+      k.rod(0, 0.45, 0, 0, 1.08, 0, 0.018, '#72513f')
+      k.ball(0, 1.119, 0, 0.214, 0.222, 0.217, '#254932')
+      k.ball(-0.073, 1.143, 0.058, 0.146, 0.15, 0.155, '#345d38')
+      k.ball(0.065, 1.203, -0.057, 0.144, 0.147, 0.145, '#42683f')
     })
   }
+  const logo = new Mesh(new PlaneGeometry(1.64, 0.71), libraryLettering('#ab1a50'))
+  logo.position.set(0, 3.195, 0.067)
+  k.mountSign(logo)
+  k.box(0, 0.002, -1.059, 3.14, 0.004, 2.026, '#242e36')
+  k.box(0, 0.004, -1.059, 3.083, 0.004, 1.966, '#334554')
 }
 
 // Five pale steps and a parallel ramp descend to the blue carpet outside
 // the library. The landing ends at the glazed library doors.
 // https://www.access2learn.co.uk/wp-content/uploads/2016/01/Cambridge-Library.jpg
-function library(k: Kit) {
-  const trim = 'metal:#c3c4bc',
-    blueCarpet = '#375777'
+// https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/central-library-cambridge
+export function libraryLanding(k: Kit) {
+  const { x, s } = libraryDoor
   k.box(72.8, 6.92, -105.58, 1.6, 3.6, 0.16, white)
-  for (const x of [73.54, 76.95]) k.box(x, 6.57, -107.5, 0.12, 4.3, 4.05, white)
-  k.box(75.245, eave + 0.06, -107.5, 3.3, 0.12, 4.05, white)
-  for (const s of [106.13, 108.62]) k.box(75.245, eave - 0.012, -s, 1.33, 0.034, 0.132, lamp)
+  for (const u of [73.54, 76.95]) k.box(u, 6.57, -107.5, 0.12, 4.3, 4.05, white)
+  k.box(x, eave + 0.06, -107.5, 3.3, 0.12, 4.05, white)
+  for (const v of [106.13, 108.62]) k.box(x, eave - 0.012, -v, 1.33, 0.034, 0.132, lamp)
   for (let i = 0; i < 5; i++) {
     const step = deck - i * 0.14,
-      s = 105.5 + i * 0.56
-    k.box(75.945, step - 0.085, -s - 0.28, 1.89, 0.17, 0.56, 'enamel:#ded2bb')
-    k.box(75.945, step, -s - 0.515, 1.88, 0.008, 0.032, '#814936')
+      front = 105.5 + i * 0.56
+    k.box(75.945, step - 0.085, -front - 0.28, 1.89, 0.17, 0.56, 'enamel:#ded2bb')
+    k.box(75.945, step, -front - 0.515, 1.88, 0.008, 0.032, '#814936')
   }
-  k.tri([73.6, deck, -105.5], [75, deck, -105.5], [75, libraryFloor, -108.3], blueCarpet)
-  k.tri([73.6, deck, -105.5], [75, libraryFloor, -108.3], [73.6, libraryFloor, -108.3], blueCarpet)
-  for (const x of [73.675, 75, 76.816]) {
-    k.rod(x, deck + 0.96, -105.5, x, libraryFloor + 0.96, -108.3, 0.034, trim)
+  k.tri([73.6, deck, -105.5], [75, deck, -105.5], [75, libraryFloor, -108.3], '#884352')
+  k.tri([73.6, deck, -105.5], [75, libraryFloor, -108.3], [73.6, libraryFloor, -108.3], '#884352')
+  for (const u of [73.675, 75, 76.816]) {
+    k.rod(u, deck + 0.96, -105.5, u, libraryFloor + 0.96, -108.3, 0.034, trim)
     for (let j = 0; j < 3; j++) {
-      const s = 105.5 + j * 1.4,
+      const v = 105.5 + j * 1.4,
         y = deck - j * 0.35
-      k.rod(x, y, -s, x, y + 0.96, -s, 0.031, trim)
+      k.rod(u, y, -v, u, y + 0.96, -v, 0.026, trim)
+      for (const h of [0.255, 0.688]) k.cyl(u, y + h, -v, 0.037, 0.037, 0.04, trim)
+      if (j < 2) k.box(u, y + 0.31, -v - 0.7, 0.011, 0.584, 1.412, pane, -Math.atan(0.25))
     }
   }
-  k.box(75.245, libraryFloor - 0.05, -108.9, 3.29, 0.1, 1.2, blueCarpet)
-  k.at(75.245, libraryFloor, -109.5, 0, () => {
-    libraryAisle(k, trim)
-    k.box(0, 3.25, 0, 3.29, 2.1, 0.12, white)
-    k.box(0, 2.266, 0.069, 0.236, 0.056, 0.042, '#20242b')
-    k.box(0, 2.616, 0.077, 3.19, 0.52, 0.052, '#28415f')
-    k.sign(0, 2.616, 0.114, 2.99, 0.41, 'Central Library', 'transparent', '#fffbed', 0, {
-      font: 'Arial',
-      weight: 500,
-      tracking: 0.04,
-    })
-    k.box(0, 1.1, -0.05, 3.29, 2.2, 0.029, pane)
-    for (const x of [-1.62, -1.14, 0, 1.14, 1.62]) k.box(x, 1.1, 0, 0.05, 2.2, 0.096, trim)
-    for (const y of [0.042, 2.184]) k.box(0, y, 0, 3.29, 0.075, 0.105, trim)
-    const vinyl = { font: 'Arial', weight: 800, height: 0.95, border: false, pixelsPerMetre: 375 }
-    for (const x of [-0.57, 0.57]) {
-      k.sign(x, 1.118, -0.029, 0.475, 0.134, 'central', 'transparent', white, 0, vinyl)
-      k.sign(x, 1.001, -0.029, 0.475, 0.153, 'library', 'transparent', white, 0, vinyl)
-      for (const side of [-1, 1]) {
-        k.box(x + side * 0.26, 1.052, -0.029, 0.027, 0.215, 0.006, white)
-        k.box(x + side * 0.302, 1.068, -0.029, 0.029, 0.246, 0.006, white)
-      }
-    }
-  })
+  k.box(x, libraryFloor - 0.05, -108.9, librarySurround, 0.1, 1.2, '#375777')
+  k.at(x, libraryFloor, -s, 0, () => libraryThreshold(k))
 }
 
 function gallery(k: Kit) {
@@ -412,7 +431,7 @@ export function lionGallery(k: Kit, night = false, rain = false) {
   link(k)
   wayfinding(k)
   gallery(k)
-  library(k)
+  libraryLanding(k)
   upperYardShops(k, night, rain)
   lantern(k, night ? '!#263753' : rain ? '!#b9cbd5' : '!#bedff9')
   standard(k)

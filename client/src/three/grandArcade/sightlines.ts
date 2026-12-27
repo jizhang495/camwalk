@@ -3,6 +3,8 @@ import type { Vec2 } from '../../geo'
 import { arcadeFloor, hallEnd, hallHalf, hallPoint } from '../arcadePlan'
 import { jlBounds, jlHeights, jlLift, jlVoid } from './jlPlan'
 import { first, type Slab } from './levels'
+import type { libraryRoom } from './libraryLayout'
+import { inLibrary, libraryBase, libraryCeiling, libraryDoor, libraryFloor, libraryLevels } from './libraryPlan'
 import { church, court, link, north, petty } from './plan'
 import { localShop, shops } from './retailPlan'
 import { churchDeck } from './upperChurch'
@@ -159,7 +161,16 @@ export function sightlines() {
 
 const sales = ['lower', 'ground', 'first', 'second', 'third'] as const
 export type Stock = `shop:${string}`
-export type Section = Wing | 'floor' | 'approaches' | 'store' | 'street' | (typeof sales)[number] | Stock
+export type LibrarySection = 'library' | ReturnType<typeof libraryRoom>
+export type Section =
+  | LibrarySection
+  | Wing
+  | 'floor'
+  | 'approaches'
+  | 'store'
+  | 'street'
+  | (typeof sales)[number]
+  | Stock
 
 // A display window can still show the sales floor when the entrance is
 // out of view. The whole frontage is the aperture, whatever the weather.
@@ -191,6 +202,12 @@ function nearWell(x: number, s: number, margin = 0) {
   )
 }
 
+const [doorX, doorZ] = hallPoint(libraryDoor.x, libraryDoor.s)
+const libraryOpening = new Sphere(
+  new Vector3(doorX, arcadeFloor + libraryFloor + libraryDoor.head / 2, doorZ),
+  Math.hypot(1.65, libraryDoor.head / 2)
+)
+
 // The store connects at the dogleg behind Costa and the two open
 // bridges. Walkers see straight down the street approaches. In each
 // case build the next space before the turn, independently of the doors.
@@ -203,9 +220,59 @@ export function arcadeView() {
   return (x: number, s: number, eye: number, camera?: Camera) => {
     visible.clear()
     prepare.clear()
+    if (camera)
+      frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
     function want(section: Section, draw: boolean) {
       if (draw) visible.add(section)
       prepare.add(section)
+    }
+    // The library is above ground-level shops and opens on the bridge.
+    // Let the lens see the foyer through both panes. A camera at the
+    // return stair can also see the rooms above and below the landing.
+    const inBooks = eye > libraryFloor - 0.05 && eye < libraryCeiling + 0.2 && inLibrary(x, s, 1, 0.04)
+    const dx = Math.abs(x - libraryDoor.x)
+    const back = s - libraryDoor.s
+    const entrance = dx < 7 && back > -24 && back < 1 && eye > 3.2 && eye < 8.85
+    if (inBooks || entrance) {
+      // Build the bridge beneath a map arrival before the floors beyond
+      // the glazing. From the other side the glass looks back down the
+      // bridge even beyond the bounds of the Lion Yard balcony.
+      if (!inBooks) want('yard', true)
+      const near = inBooks || (dx < 4.3 && back > -19)
+      want('library', near)
+      if (!inBooks) {
+        want('library1', near)
+        if (near && back > -12) want('libraryStacks1', false)
+      } else {
+        const throughGlass = eye < libraryBase(2) && (!camera || frustum.intersectsSphere(libraryOpening))
+        const at = eye - 1.62
+        const well = x >= 77 && x < 108 && s > 110 && s < 125
+        const here = libraryLevels.reduce((a, b) =>
+          Math.abs(at - libraryBase(a)) < Math.abs(at - libraryBase(b)) ? a : b
+        )
+        want(`library${here}`, true)
+        if (throughGlass && dx < 24) want('yard', true)
+        if (here !== 3) want(`libraryStacks${here}`, true)
+        for (const level of libraryLevels) {
+          if (level === here) continue
+          const dy = Math.abs(at - libraryBase(level))
+          if (dy < 2.1 || well || (x < 122 && dy < 5.9)) want(`library${level}`, dy < 2.1 || (well && dy < 4.6))
+          // Across the open stair the next floor's long aisle comes into
+          // view. From reception the slabs conceal its shelves entirely.
+          if (level !== 3 && (dy < 2.1 || (x > 81 && x < 122 && dy < 5.9)))
+            want(`libraryStacks${level}`, dy < 2.1 || (well && x > 89 && dy < 4.6))
+        }
+        // Retain the view of Lion Yard from the desk, including a
+        // third-person orbit behind a visitor leaving the library.
+        if (dx > 7 || !throughGlass) {
+          if (x < 98 && eye < 10.8) {
+            want('yard', false)
+            want('mall', false)
+            want('floor', false)
+          }
+          return { visible, prepare, occupied: undefined }
+        }
+      }
     }
     const occupied = localShop(x, s, eye)
     const inside = !occupied && x >= jlBounds.left && x < -15 && s >= jlBounds.near && s < 58
@@ -260,8 +327,6 @@ export function arcadeView() {
         }
       }
     }
-    if (camera)
-      frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
     for (const { shop, key, half, cos, sin, bounds } of shopViews) {
       if (shop === occupied || !prepare.has(shop.wing)) continue
       const dx = x - shop.x,

@@ -1,5 +1,8 @@
 import type { Vec2 } from '../../geo'
 import { first, rectangle, type Deck, type Slab, type Wall } from './levels'
+import { libraryDoor, libraryFloor } from './libraryPlan'
+
+export { libraryFloor }
 
 // OpenStreetMap w1539977595 and w1540999937. The two joins with Grand
 // Arcade are separate. The narrow bridge returns past the library doors.
@@ -14,7 +17,8 @@ function edge(a: Vec2, b: Vec2, guard = false): Wall {
 // Five steps down to the library doors, with a parallel ramp on the
 // left. The landing and slope lengths are fitted within w1539794544.
 // https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/central-library-cambridge
-export const libraryFloor = first - 0.7
+const leftJamb: Vec2 = [libraryDoor.x - libraryDoor.width / 2, libraryDoor.s]
+const rightJamb: Vec2 = [libraryDoor.x + libraryDoor.width / 2, libraryDoor.s]
 const steps: Slab[] = Array.from({ length: 5 }, (_, i) => ({
   id: 'yard-step-' + i,
   points: rectangle(75, 76.89, 105.5 + i * 0.56, 105.5 + (i + 1) * 0.56),
@@ -90,7 +94,9 @@ export const yardDeck: Deck = {
     edge([74.86, 103.45], [73.5, 103.45], true),
     edge([72, 105.5], [73.6, 105.5]),
     { a: [73.6, 105.5], b: [73.6, 109.5], base: libraryFloor, top: 8.72 },
-    { a: [73.6, 109.5], b: [76.89, 109.5], base: libraryFloor, top: 8.72 },
+    { a: [73.6, libraryDoor.s], b: leftJamb, base: libraryFloor, top: 8.72 },
+    { a: leftJamb, b: rightJamb, base: libraryFloor + libraryDoor.head, top: 8.72 },
+    { a: rightJamb, b: [76.89, libraryDoor.s], base: libraryFloor, top: 8.72 },
     { a: [76.89, 109.5], b: [76.89, 105.5], base: libraryFloor, top: 8.72 },
     {
       a: [75, 105.5],

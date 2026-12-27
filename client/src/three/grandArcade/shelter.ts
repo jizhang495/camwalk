@@ -4,6 +4,7 @@ import { jlApproach } from './jlApproach'
 import { jlBounds, jlHeights } from './jlPlan'
 import { jlStreetEntrances, jlStreetHead, jlStreetRing } from './jlStreetPlan'
 import { rectangle, type Deck } from './levels'
+import { libraryAreas, libraryCeiling, libraryFloor, libraryHead, type LibraryRect } from './libraryPlan'
 import {
   church,
   court,
@@ -81,6 +82,10 @@ const mall: Vec2[] = [
   [72, mallNear(72) - 2.9],
 ]
 
+function plate({ left, right, near, far }: LibraryRect) {
+  return rectangle(left, right, near, far)
+}
+
 // Split the two doglegs either side of Fisher Square to keep the square wet.
 export const arcadeRoofs = {
   arcade: {
@@ -107,6 +112,10 @@ export const arcadeRoofs = {
       span(fisher.slice(2, 6), 0.05, inward(fisher, 3)),
     ],
   },
+  // The first plate encloses all three floors in plan. The third floor
+  // steps back from the low roofs over Petty Cury and Fisher Square.
+  library: { top: libraryHead(2), spans: [span(libraryAreas(1).flatMap(plate))] },
+  libraryUpper: { top: libraryCeiling, spans: libraryAreas(3).map((area) => span(plate(area))) },
 }
 
 // Rain follows the camera. Reject individual drops under the roof, so it
@@ -127,5 +136,13 @@ export const arcadeShelter = `
         ${arcadeRoofs.arcade.spans.map(mask).join(' || ')})) alpha = 0.;
     else if (drop.y < ${arcadeFloor + arcadeRoofs.yard.top} && (
         ${arcadeRoofs.yard.spans.map(mask).join(' || ')})) alpha = 0.;
+    else if (drop.y >= ${arcadeFloor + libraryFloor - 0.22} && ${mask(arcadeRoofs.library.spans[0])}) {
+      // Use the lower endpoint of the 22 cm streak for both vertices.
+      // There is less than a streak's length between ceiling and eaves.
+      float tip = drop.y - tail * 0.22;
+      if (tip < ${arcadeFloor + arcadeRoofs.library.top} ||
+          (tip < ${arcadeFloor + arcadeRoofs.libraryUpper.top} && (
+            ${arcadeRoofs.libraryUpper.spans.map(mask).join(' || ')}))) alpha = 0.;
+    }
   }
 `

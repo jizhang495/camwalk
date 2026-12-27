@@ -6,6 +6,7 @@ import { arcadeSurfaces } from '../../client/src/three/grandArcade/collision'
 import { escalator } from '../../client/src/three/grandArcade/courtFixtures'
 import {
   advanceEscalators,
+  escalatorBelt,
   escalatorHeight,
   escalatorLocal,
   escalatorPoint,
@@ -15,14 +16,15 @@ import {
   treadHeight,
 } from '../../client/src/three/grandArcade/escalators'
 import { jlEscalators } from '../../client/src/three/grandArcade/jlPlan'
+import { libraryEscalators } from '../../client/src/three/grandArcade/libraryPlan'
 import { movingStep, restingFeet, rideStep, visitingFeet } from '../../client/src/three/grandArcade/riding'
 import { castleEscalator } from '../../client/src/three/grandArcade/upperCourt'
 import { axisHeight, gravity, halfHeight, pedestrian, radius } from '../../client/src/three/motor'
 
 test('Both soles settle on one moving step, even with the ankles just behind a riser', () => {
-  for (const e of [escalator, castleEscalator, jlEscalators[2]]) {
-    for (const dir of [-1, 1]) {
-      const u = (dir * e.track * e.up) / 2
+  for (const e of [escalator, castleEscalator, jlEscalators[2], ...libraryEscalators]) {
+    for (const u of e.lanes) {
+      const dir = Math.sign(escalatorBelt(e, u, 0))
       const yaw = hallYaw + e.yaw + (dir > 0 ? Math.PI : 0)
       // Cover a complete pitch, including either side of the nosing.
       for (let i = -100; i <= 100; i++) {
@@ -127,12 +129,13 @@ test('An idle rider keeps pace with the escalator through both flat sections and
   })
 
   // Include the steepest flight and one directly below other moving belts.
-  for (const e of [escalator, castleEscalator, jlEscalators[0]]) {
-    for (const dir of [-1, 1]) {
+  for (const e of [escalator, castleEscalator, jlEscalators[0], ...libraryEscalators]) {
+    for (const centre of e.lanes) {
+      const dir = Math.sign(escalatorBelt(e, centre, 0))
       const label = e.id + (dir > 0 ? ' up' : ' down')
       const yaw = hallYaw + e.yaw + (dir < 0 ? Math.PI : 0)
       const entry = -dir * (e.comb + 0.25)
-      const [x, z] = hallPoint(...escalatorPoint(e, (dir * e.up * e.track) / 2, entry))
+      const [x, z] = hallPoint(...escalatorPoint(e, centre, entry))
       const p = { x, y: arcadeFloor + escalatorHeight(e, entry), z, yaw, pitch: 0 }
       const local = () => escalatorLocal(e, ...hallLocal(p.x, p.z))
       function walk() {

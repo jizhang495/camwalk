@@ -1,7 +1,7 @@
 import type { Kit } from '../kit'
 import { escalator, terrace } from './courtFixtures'
 import { movingSteps } from './EscalatorSteps'
-import { escalatorHeight, type Escalator } from './escalators'
+import { escalatorBelt, escalatorHeight, type Escalator } from './escalators'
 
 // w1038848958 / w1038848959. Work uphill, towards the landing next
 // to The White Company. The level returns and counter depth are estimates.
@@ -19,14 +19,15 @@ function balustrade(k: Kit, e: Escalator, lane: number, middle: boolean) {
   const { run, rise } = e
   const turn = e.depth / 2 - 0.82
   const x = lane * (middle ? 0.066 : e.track)
-  // The outside rubber belt turns back round a pair of glass half-discs.
+  // The Central Library has pale solid cheeks under the black handrails.
+  const panel = e.single ? '#e3e3de' : glass
   function belt(z: number, y: number, end: number, top: number) {
     const length = Math.hypot(end - z, top - y)
     k.box(x, (top + y) / 2, (z + end) / 2, 0.108, 0.074, length + 0.017, rubber, -Math.atan2(top - y, end - z))
   }
   function screen(z: number, y: number, end: number, top: number) {
-    k.tri([x, y + 0.18, z], [x, y + 1, z], [x, top + 1, end], glass)
-    k.tri([x, top + 1, end], [x, top + 0.18, end], [x, y + 0.18, z], glass)
+    k.tri([x, y + 0.18, z], [x, y + 1, z], [x, top + 1, end], panel)
+    k.tri([x, top + 1, end], [x, top + 0.18, end], [x, y + 0.18, z], panel)
     belt(z, y + 1, end, top + 1)
     const length = Math.hypot(end - z, top - y)
     const pitch = -Math.atan2(top - y, end - z)
@@ -50,7 +51,7 @@ function balustrade(k: Kit, e: Escalator, lane: number, middle: boolean) {
     for (let i = 1; i <= 10; i++) {
       const end = z + side * 0.41 * Math.sin((i * Math.PI) / 10),
         top = y + 0.41 * Math.cos((i * Math.PI) / 10)
-      k.tri([x, y, z], [x, high, prev], [x, top, end], glass)
+      k.tri([x, y, z], [x, high, prev], [x, top, end], panel)
       belt(prev, high, end, top)
       prev = end
       high = top
@@ -58,7 +59,7 @@ function balustrade(k: Kit, e: Escalator, lane: number, middle: boolean) {
   }
 }
 
-// Brass combs and grooved plates hide the returns of both moving belts.
+// Brass combs and grooved plates hide the returns of the moving belts.
 // The green chevrons always point in the direction of travel.
 function landing(k: Kit, e: Escalator, side: number) {
   const y = side < 0 ? 0 : e.rise
@@ -66,17 +67,18 @@ function landing(k: Kit, e: Escalator, side: number) {
     plate = end - e.comb
   k.box(0, y - 0.23, (end - e.landing / 2) * side, e.width - 0.01, 0.4, e.landing, e.enclosed ? steel : soffit)
   k.box(0, y - 0.018, (end - plate / 2) * side, e.width - 0.01, 0.08, plate, steel)
-  for (const lane of [-1, 1]) {
-    const x = (e.track * lane) / 2,
-      direction = lane * e.up
-    k.box(x, y + 0.02, side * (e.comb + 0.024), e.track - 0.387, 0.023, 0.058, '#e6c166')
-    k.box(x, y + 0.018, side * (e.comb + 0.104), e.track - 0.39, 0.016, 0.105, 'grate:#8a969e')
+  for (const x of e.lanes) {
+    const direction = Math.sign(escalatorBelt(e, x, 0))
+    k.box(x, y + 0.02, side * (e.comb + 0.024), e.laneWidth - 0.387, 0.023, 0.058, '#e6c166')
+    k.box(x, y + 0.018, side * (e.comb + 0.104), e.laneWidth - 0.39, 0.016, 0.105, 'grate:#8a969e')
     const middle = (end - 0.245) * side
     k.box(x, y + 0.02, middle, 0.31, 0.015, 0.31, '#263638')
     for (const edge of [-1, 1])
       k.box(x + edge * 0.054, y + 0.029, middle, 0.052, 0.006, 0.184, '!#93ffcd', 0, -edge * direction * 0.72)
-    const entry = direction === -side
-    const shoe = x + lane * (e.track / 2 - 0.104)
+  }
+  for (const edge of [-1, 1]) {
+    const entry = Math.sign(escalatorBelt(e, (edge * e.track) / 2, 0)) === -side
+    const shoe = edge * (e.track - 0.104)
     k.box(shoe, y + 0.123, side * (end - 0.816), 0.091, 0.151, 0.292, rubber)
     k.cyl(
       shoe,
@@ -112,7 +114,7 @@ export function escalatorBank(k: Kit, e: Escalator) {
       landing(k, e, side)
       // The two central handrails return independently, one per lane.
       balustrade(k, e, side, false)
-      balustrade(k, e, side, true)
+      if (!e.single) balustrade(k, e, side, true)
     }
   })
   // Kit.attach takes an object in world coordinates. Keep this draw with

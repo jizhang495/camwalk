@@ -20,12 +20,13 @@ import {
   lobbyWidth,
 } from '../arcadePlan'
 import { signedArea, surfaceBuilder, surfaceHeight } from '../surfaceIndex'
-import { arcadeDeck, shafts } from './decks'
+import { arcadeDeck, cabinAt } from './decks'
 import { inside, jlEntrance, jlPassage, outside } from './jlApproach'
 import { jlBounds } from './jlPlan'
 import { jlStreetEntrances, jlStreetSections } from './jlStreetPlan'
 import { first, emptyDeck, type Deck, type Slab, type Wall } from './levels'
-import { liftDepth, liftLocal, liftPoint, liftWidth } from './liftPlan'
+import { inLibrary, libraryFloor } from './libraryPlan'
+import { liftDepth, liftPoint, liftWidth } from './liftPlan'
 import { belowShop, shopRecesses } from './retailCollision'
 import { andrewsFascia, andrewsHead } from './upperGalleries'
 import { southLift, southStairCut } from './upperSouth'
@@ -386,6 +387,13 @@ for (const slab of arcadeDeck.slabs)
 for (const wall of arcadeDeck.walls) insert([wall.a, wall.b], 1, (entry) => entry.walls.push(wall))
 for (const fixture of arcadeDeck.fixtures) insert(fixture.points, 1, (entry) => entry.fixtures.push(fixture))
 
+// The library is a step down from the galleries. Its first slab also
+// spans the backs of several shops and the entrance to Fisher Square.
+const librarySoffit = libraryFloor - 0.07
+function belowLibrary(a: Vec2, b: Vec2) {
+  return inLibrary(...a) || inLibrary(...b) || inLibrary((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+}
+
 // A lift recess or a stair landing can be on a new slab but still abut
 // one of the original ground-floor shop walls. Index those sides too.
 const partitions: Wall[] = []
@@ -407,12 +415,12 @@ for (const [building, rings] of arcadeSolids)
         // A long Church Walk window crosses under the street bridge.
         // Both ends must be clear of the gallery to rise above it.
         (x > 82 && Math.max(a[1], b[1]) < 60)
-      const top = full ? 12 : first
+      const top = building === yardBuilding && belowLibrary(a, b) ? librarySoffit : full ? 12 : first
       const side = { a, b, base: -0.25, top }
       partitions.push(side)
       // Leave the upper stair nosing clear when checking a walker whose
       // feet are still a fraction of a step below the first floor.
-      const stop = full ? side : { ...side, top: first - 0.25 }
+      const stop = top === first ? { ...side, top: first - 0.25 } : side
       insert([a, b], 1, (entry) => entry.walls.push(stop))
     }
   }
@@ -434,20 +442,29 @@ function slabHeight({ points, y }: Slab, x: number, s: number) {
       return typeof y === 'number' ? y : y[0] + a * (y[i] - y[0]) + b * (y[i + 1] - y[0])
   }
 }
+const standingHeight = 1.73
 function storey(entry: Deck, x: number, s: number, feet?: number) {
-  const limit = (feet ?? arcadeFloor) - arcadeFloor + 1.73
+  const limit = (feet ?? arcadeFloor) - arcadeFloor + standingHeight
   let height: number | undefined
   for (const slab of entry.slabs) {
     const y = slabHeight(slab, x, s)
     if (
       y !== undefined &&
       y <= limit &&
-      (feet !== undefined || y >= -1.73) &&
+      (feet !== undefined || y >= -standingHeight) &&
       (height === undefined || y > height)
     )
       height = y
   }
   return height
+}
+
+// Looking for a library landing must not select the shop or Fisher
+// Square beneath an open shaft, the stairs or the shorter top floor.
+// Ground-floor and unqualified searches still see the original streets.
+function libraryGap(u: number, s: number, feet?: number, y?: number) {
+  if (feet === undefined || feet < arcadeFloor + libraryFloor - standingHeight) return false
+  return (y === undefined || y < feet - arcadeFloor - standingHeight) && inLibrary(u, s)
 }
 
 const extension = arcadeDeck.slabs.flatMap((s) => s.points.map(world))
@@ -462,10 +479,9 @@ export function arcadeHeight(x: number, z: number, feet?: number) {
   if (x < west || x > east || z < northBound || z > southBound) return
   const [u, s] = hallLocal(x, z)
   const entry = cells.get(key(cell(u), cell(s)))
-  if (entry) {
-    const y = storey(entry, u, s, feet)
-    if (y !== undefined) return arcadeFloor + y
-  }
+  const y = entry && storey(entry, u, s, feet)
+  if (libraryGap(u, s, feet, y)) return
+  if (y !== undefined) return arcadeFloor + y
   const h = surfaceHeight(deck, x, z, 0)
   if (h) return Math.max(h, terrainHeight(x, z))
 }
@@ -486,20 +502,19 @@ export function arcadeLevelClear(x: number, z: number, r: number, feet?: number)
   const entry = cells.get(key(cell(u), cell(s)))
   if (!entry) return
   const y = storey(entry, u, s, feet)
-  if (y === undefined) {
-    for (const lift of shafts) {
-      const [l, d] = liftLocal(lift, u, s)
-      if (Math.abs(l) < liftWidth / 2 && d < 0 && d > -liftDepth) return false
-    }
-    return
-  }
+  if (libraryGap(u, s, feet, y)) return false
+  if (y === undefined) return cabinAt(x, z, feet ?? arcadeFloor) ? false : undefined
   for (const { a, b, base, top, endBase = base, endTop = top } of entry.walls) {
     const t = parameter(u, s, a, b, r)
-    if (t !== undefined && y + 1.73 > base + t * (endBase - base) && y + 0.02 < top + t * (endTop - top))
+    if (
+      t !== undefined &&
+      y + standingHeight > base + t * (endBase - base) &&
+      y + 0.02 < top + t * (endTop - top)
+    )
       return false
   }
   for (const { points, base, height } of entry.fixtures) {
-    if (y >= base + height - 0.02 || y + 1.73 <= base) continue
+    if (y >= base + height - 0.02 || y + standingHeight <= base) continue
     let inside = false
     for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
       const a = points[i],
@@ -568,7 +583,8 @@ export function arcadeSurfaces(
     face(roof[0], roof[2], roof[3])
     for (let i = 0; i < 4; i++) {
       const j = (i + 1) % 4
-      wall(pts[i], pts[j], arcadeFloor + top, roof[i][1], arcadeFloor + top, roof[j][1])
+      const high = arcadeFloor + (belowLibrary(corners[i], corners[j]) ? librarySoffit : top)
+      wall(pts[i], pts[j], high, roof[i][1], high, roof[j][1])
     }
   }
   // The low lobbies have independent suspended ceilings. Leave the two
