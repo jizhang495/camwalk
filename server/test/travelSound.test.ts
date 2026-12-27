@@ -195,7 +195,7 @@ test('Grand Arcade shelters the listener gradually and releases the street mix o
   vehicle()
   move(1.08)
   assert.ok(rain.gain.value > 0.9 * wet && road.gain.value === traffic)
-  move(2, { ...pose(...hallPoint(8, 16)), y: arcadeFloor })
+  move(2, { ...pose(...arcadePoint(0, 5)), y: arcadeFloor })
   assert.ok(rain.gain.value > 0.9 * wet, 'Outside the arcade walls')
   stop()
 })

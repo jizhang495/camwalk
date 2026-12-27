@@ -5,9 +5,11 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { clamp, saxCase, type Item, type Player, type Pose, type PuntPose } from '@camwalk/shared'
 import { useTravelTransition } from '../travelTransition'
 import { fitStairFeet, followSurface, walkBob } from './avatarSteps'
+import { arcadeTint } from './grandArcade/cover'
 import { escalatorTime } from './grandArcade/escalators'
 import { passengerFloor } from './grandArcade/lifts'
 import { movingStep, restingFeet, visitingFeet } from './grandArcade/riding'
+import { nightGlow, wetness } from './materials'
 import { rizzGesture } from './rizzGesture'
 import { walkHeight } from './walkHeight'
 import { poleLength, poleStroke } from './life/poleStroke'
@@ -761,8 +763,11 @@ function avatarModel(coat: string, slot: number, name: string, local: boolean) {
       fadeCoverage(shader, renderer)
     }
   }
+  const tint = new T.Color()
   person.traverse((child) => {
     if (child instanceof T.Mesh && child !== shadow) {
+      // Only this rig's vertex-coloured clothing and face share the tint.
+      if (child.material instanceof T.MeshLambertMaterial) child.material.color = tint
       child.castShadow = child.receiveShadow = true
       child.customDepthMaterial = depth
     }
@@ -805,7 +810,7 @@ function avatarModel(coat: string, slot: number, name: string, local: boolean) {
     shadow.material.opacity = shadowAlpha * value
     fx.steam.material.opacity = steamAlpha * value
   }
-  return { root, person, tag, badge, pip, head, body, hand, fx, aboard, fade }
+  return { root, person, tag, badge, pip, head, body, hand, fx, aboard, fade, tint }
 }
 
 // Punter and passengers both need independent shins and planted boots.
@@ -1044,6 +1049,7 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
     rig.aboard(punt, look)
     if (!local) rig.fade(transition.avatarOpacity(player.id, pose.current, now))
     if (person.visible) {
+      arcadeTint(rig.tint, pose.current, nightGlow.value, wetness.value)
       head.blink.scale.y = (t + slot * 1.7) % 4.55 < 0.108 ? 0.1 : 1
       if (tag) {
         tag.position.y = height + 0.49
