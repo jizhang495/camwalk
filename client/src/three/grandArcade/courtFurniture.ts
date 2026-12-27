@@ -345,22 +345,20 @@ function table(k: Kit, row: number, side: number) {
     k.cyl(0.143, 0.785, 0.029, 0.092, 0.062, 0.018, cream, 8)
     k.cyl(0.143, 0.824, 0.029, 0.044, 0.061, 0.061, '#d28b4a', 8)
   }
-  for (const end of [-1, 1]) {
-    const angle = end > 0 ? Math.PI : 0
-    const colour = end === side ? wine : row ? '#4e515b' : '#815642'
-    k.at(row * end * 0.077, 0, end * 0.61, angle + side * 0.183, () => chair(k, colour))
-  }
 }
 
 // Thin openwork as double-sided ribbon between the solid posts.
-function fence(k: Kit, length: number, count: number, logo: boolean) {
+function fence(k: Kit, run: (typeof terrace.rails)[number]) {
+  const { length, count, logo, first, last } = run
   const pitch = length / count
-  // Each return picks up the last post of the adjoining run.
-  for (let i = 0; i < count; i++) {
+  for (let i = first ? 0 : 1; i < (last ? count + 1 : count); i++) {
     const x = i * pitch - length / 2
     k.box(x, 0.503, 0, 0.046, 1.04, 0.046, bronze)
     k.box(x, 0.019, 0, 0.089, 0.066, 0.089, '#3d3029')
     k.box(x, 1.036, 0, 0.068, 0.048, 0.068, steel)
+  }
+  for (let i = 0; i < count; i++) {
+    const x = i * pitch - length / 2
     if (logo && i === 1) {
       k.box(x + pitch / 2, 0.574, 0, pitch - 0.052, 0.741, 0.055, wine)
       k.sign(x + pitch / 2, 0.574, 0.036, pitch * 0.798, 0.319, 'COSTA', 'transparent', cream, 0, {
@@ -396,14 +394,14 @@ function fence(k: Kit, length: number, count: number, logo: boolean) {
 }
 
 function seating(k: Kit) {
-  const w = terrace.width - 0.09,
-    d = terrace.depth - 0.09
-  for (const side of [-1, 1]) {
-    for (const row of [-1, 0, 1])
-      k.at(side * 1.04, 0, row * 2.037, (side + row) * 0.135, () => table(k, row, side))
-    k.at((side * w) / 2, 0, 0, (side * Math.PI) / 2, () => fence(k, d, 4, false))
-    k.at(0, 0, (side * d) / 2, side < 0 ? Math.PI : 0, () => fence(k, w, 3, true))
+  for (const { x, z, yaw, side, row, chairs } of terrace.tables) {
+    k.at(x, 0, z, yaw, () => table(k, row, side))
+    for (const seat of chairs) {
+      const colour = seat.armchair ? wine : row === side ? '#815642' : '#4e515b'
+      k.at(seat.x, 0, seat.z, seat.yaw, () => chair(k, colour))
+    }
   }
+  for (const run of terrace.rails) k.at(run.x, 0, run.z, run.yaw, () => fence(k, run))
 }
 
 export function courtFurniture(k: Kit, night = false) {
