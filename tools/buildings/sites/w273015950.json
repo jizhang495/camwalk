@@ -4,14 +4,104 @@
       "name": "Grand Arcade",
       "address": "St Andrew’s Street entrance",
       "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Grand_Arcade_entrance.jpg",
-      "windows": "The sign curves above the recessed main entrance. The floor follows the terrain down about 28 cm to the glazed doors. The estimated 3.69 m soffit is relative to the adjoining shopfront."
+      "windows": "Cmglee’s 2011 photograph shows the curved sign and inset lighting. In CamWalk the 6.65 m lobby follows the pavement down about 28 cm. The estimated 3.69 m soffit is relative to the adjoining shopfront. Mr Ignavy’s 21 August 2021 view shows the bronze-framed doors, dark mat, high windows, paired inlays and asymmetric upper walls. https://www.geograph.org.uk/photo/6947479"
     },
     {
       "name": "UNIQLO",
       "address": "Grand Arcade · SU31–33",
       "source": "https://www.uniqlo.com/us/en/news/sp/topics/2026110901/",
-      "windows": "Four display bays sit beneath the carved stone frontage, balcony rails and dormers. The sill and adjoining frontage use the terrain at the centre of this shop on St Andrew’s Street."
+      "windows": "Four street bays sit beneath the carved stone frontage, balcony rails and dormers. Inside, two groups of clothed mannequins flank a white folding grille on the right. The first-floor window above the exit carries a red square. Opened 24 September 2026. See Chapman Taylor’s photographs of 7 October 2026. https://www.chapmantaylor.com/news/uniqlo-opens-first-cambridge-store-at-grand-arcade"
+    },
+    {
+      "name": "St Andrew’s Arcade",
+      "address": "Grand Arcade · ground floor",
+      "source": "https://www.grandarcade.co.uk/wp-content/uploads/2023/08/Grand-Arcade-Cambridge-Map-August-2023.pdf",
+      "windows": "The August 2023 plan gives the layout. The 29 April 2026 letting plan and mapped corridor w375384960 give the bay sequence and the estimated 5.7° turn from the lobby. Unit numbers run away from St Andrew’s Street on the left and back on the right. https://www.novaloca.com/propertydocuments/34_191A3U00_e9fc649e-1a96-42a2-8766-664a7a75cea5.pdf"
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "St Andrew’s Arcade · junction with the central atrium",
+      "source": "https://www.greatercambridgeplanning.org/media/1v1i0wsz/lion-yard-and-the-grand-arcade.pdf",
+      "windows": "The 2016 Historic Core Appraisal shows the central galleries and the turn towards Lion Yard. The entrance arm has perforated timber screens on the left and tall recessed lights on the right. Above the crossing, w1539977595 and w1541037816 line up with the stacked bridges in Mr Ignavy’s 20 August 2017 photograph. https://www.geograph.org.uk/photo/6499387"
+    },
+    {
+      "name": "Bubbleology",
+      "address": "Grand Arcade · SU02",
+      "source": "https://www.grandarcade.co.uk/stores/bubbleology/",
+      "windows": "First small bay on the left. Counter, fascia and colours estimated."
+    },
+    {
+      "name": "Nobody’s Child",
+      "address": "Grand Arcade · SU03",
+      "source": "https://www.grandarcade.co.uk/stores/nobodys-child/",
+      "windows": "This unit was under offer in April. Cream fascia, clothing rail and fittings informed by the July 2026 opening. https://greenretail.world/2026/07/17/number-ten-nobodys-child-opens-in-cambridge-with-reclaimed-furniture-fitout/"
+    },
+    {
+      "name": "Pandora",
+      "address": "Grand Arcade · SU04",
+      "source": "https://www.grandarcade.co.uk/stores/pandora/"
+    },
+    {
+      "name": "KIKO",
+      "address": "Grand Arcade · SU05",
+      "source": "https://www.grandarcade.co.uk/stores/kiko/"
+    },
+    {
+      "name": "Rituals",
+      "address": "Grand Arcade · SU06",
+      "source": "https://www.grandarcade.co.uk/stores/rituals/",
+      "windows": "Dark framing and warm oak. The April 2026 leasing brochure also shows Hollister and Miele opposite. https://www.novaloca.com/propertydocuments/34_191A3U00_5c8e7b6f-c8bb-4243-bff6-ddfa1d23fbe7.pdf#page=4"
+    },
+    {
+      "name": "Kuoni",
+      "address": "Grand Arcade · SU07",
+      "source": "https://www.kuoni.co.uk/stores/cambridge/",
+      "windows": "Pink feature wall and travel desk. The depth of the display is estimated."
+    },
+    {
+      "name": "Krispy Kreme",
+      "address": "Grand Arcade · K1–2",
+      "source": "https://shops.krispykreme.co.uk/cambridge"
+    },
+    {
+      "name": "Hollister",
+      "address": "Grand Arcade · SU30",
+      "source": "https://www.grandarcade.co.uk/stores/hollister-cambridge/",
+      "windows": "On the right beyond the merged UNIQLO units. Glazing in a dark surround."
+    },
+    {
+      "name": "schuh",
+      "address": "Grand Arcade · SU29",
+      "source": "https://www.grandarcade.co.uk/stores/schuh/"
+    },
+    {
+      "name": "The North Face",
+      "address": "Grand Arcade · SU28",
+      "source": "https://www.grandarcade.co.uk/stores/the-north-face/",
+      "windows": "Replaces the Vans label on the 2023 plan. https://locations.thenorthface.co.uk/cambridge/cambridge/p9597/"
+    },
+    {
+      "name": "Miele",
+      "address": "Grand Arcade · SU27",
+      "source": "https://www.grandarcade.co.uk/stores/miele-cambridge/"
+    },
+    {
+      "name": "GANT",
+      "address": "Grand Arcade · SU26",
+      "source": "https://www.grandarcade.co.uk/stores/gant/"
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "Central atrium · views through the bridges",
+      "source": "https://www.grandarcade.co.uk/stores/",
+      "windows": "The operator lists John Lewis & Partners, Fraser Hart, Costa Coffee, Starbucks and The White Company. Their relative positions come from the April 2026 plan. The gallery depths, café tables and stationary escalators are estimates seen from the entrance arm."
     }
   ],
-  "issues": ["Check the depth of the lobby and the roof junction behind the restored frontage."]
+  "issues": [
+    "The real entrance has automatic swing doors. The model leaves a 4.36 m opening through the centre group. The lobby slope follows local terrain and is not a surveyed accessibility gradient.",
+    "The playable deck stays level at about 4.82 m in CamWalk coordinates, above interpolated terrain. Clear width between piers is about 8.2 m. The 4.55 m first bridge soffit and 16.2 m glazed crown are estimated from photographs and the shell clearance.",
+    "A glazed screen under the bridges ends this walk 62.8 m along the hall axis. The screen marks the model boundary. Only the sightline continues to the central atrium. Shops, upper floors, lifts and the Lion Yard turn are inaccessible.",
+    "The April letting plan shows K3–4 available and the current directory does not confirm its old tenant. Leave it unnamed. Window stock, posters, guide position and bench joinery are illustrative."
+  ],
+  "lastVerified": "2026-12-27"
 }
