@@ -2,15 +2,16 @@ import type { MeshStandardMaterial } from 'three'
 import { rng } from '../../art/pixel'
 import { bench, bridgeStart, directory, hallEnd, hallHalf, hallStart } from '../arcadePlan'
 import type { Kit } from '../kit'
-import { leftBays, rightBays } from './bays'
 import { nightGlow } from '../materials'
+import { leftBays, rightBays } from './bays'
+import { lionPolish } from './lionFloor'
 
 // The centre courses run across the walk. Beyond the three dark fillets on
 // each side the slabs turn through 90° to follow the display windows.
 // https://www.geograph.org.uk/photo/6947479
 // https://www.chapmantaylor.com/news/uniqlo-opens-first-cambridge-store-at-grand-arcade
-const cream = ['#e3c99f', '#d4b991', '#eccea5', '#e4c79c', '#caae8f', '#ddc09b', '#f1daba']
-const marble = ['#665541', '#574b3d', '#5a503f', '#6b5a47', '#675746', '#5c4c40']
+export const cream = ['#e3c99f', '#d4b991', '#eccea5', '#e4c79c', '#caae8f', '#ddc09b', '#f1daba']
+export const marble = ['#665541', '#574b3d', '#5a503f', '#6b5a47', '#675746', '#5c4c40']
 const edge = hallHalf + 0.18
 const field = 2.25
 const band = 0.45
@@ -34,7 +35,7 @@ export function polish(mat: MeshStandardMaterial) {
         `#include <project_vertex>
        slab = vec2(position.x, -position.z);
        vec3 eye = (cameraPosition - modelMatrix[3].xyz) * mat3(modelMatrix);
-       toFloor = vec3(slab.x - eye.x, eye.y, slab.y + eye.z);`
+       toFloor = vec3(slab.x - eye.x, eye.y - position.y, slab.y + eye.z);`
       )
     shader.fragmentShader =
       vary +
@@ -43,22 +44,51 @@ export function polish(mat: MeshStandardMaterial) {
         '#include <opaque_fragment>',
         `vec3 ray = normalize(toFloor);
        ray.xz += inverseTransformDirection(normal, viewMatrix).xz * .36;
+       vec2 walk = slab;
+       float width = ${hallHalf};
+       float first = ${hallStart}, last = ${bridgeStart};
+       float reflection = 1.;
+       vec3 stripLight = vec3(1.54, 1.45, 1.31);
+       // The court opens out, then the long wing turns towards Lion Yard.
+       // Approximate its two slightly converging walls in the same pass.
+       bool beyond = slab.y > ${hallEnd};
+       ${lionPolish} else if (beyond) {
+         float entrance = min(slab.x - 12., slab.y - 79.6);
+         reflection = smoothstep(0., 1.4, min(abs(entrance), slab.y - ${hallEnd}));
+         // The lower crossing leads into a warmer ribbon of shop light.
+         outgoingLight *= mix(vec3(1.), vec3(.91, .8, .68), smoothstep(-2., 1., entrance));
+         stripLight = vec3(1.93, 1.43, .94);
+         if (entrance < 0.) {
+           width = 11.5;
+           first = 66.;
+           last = 92.;
+         } else {
+           mat2 turn = mat2(.208, .978, -.978, .208);
+           walk = turn * (slab - vec2(12., 86.95));
+           ray.xz = turn * ray.xz;
+           width = 7.19 - .025 * walk.y;
+           first = 3.5;
+           last = 57.;
+         }
+       } else {
+         reflection = smoothstep(0., 1.4, ${hallEnd} - slab.y);
+       }
        float side = sign(ray.x);
-       float travel = max(0., ${hallHalf} - side * slab.x) / max(.001, abs(ray.x));
+       float travel = max(0., width - side * walk.x) / max(.001, abs(ray.x));
        float height = travel * ray.y;
-       float along = slab.y + travel * ray.z;
-       float shop = side < 0. ? (along - ${leftBays[1]}) / 5.2 :
+       float along = walk.y + travel * ray.z;
+       float shop = beyond ? (along - first) / 7.5 : side < 0. ? (along - ${leftBays[1]}) / 5.2 :
          (along < ${rightBays[3]} ? (along - ${hallStart}) / 4.43 : (along - ${rightBays[3]}) / 7.2);
        float lit = 1. - smoothstep(.13, .53, abs(fract(shop) - .5));
-       float apron = smoothstep(${hallStart}, 13., along) * (1. - smoothstep(59., ${bridgeStart}, along));
+       float apron = smoothstep(first, first + 1.5, along) * (1. - smoothstep(last - 1.9, last, along));
        float signBand = 1. - smoothstep(.15, .95, abs(height - 3.6));
        float glow = lit * apron * (.65 + .42 * signBand) * (1. - smoothstep(3.7, 5.1, height));
-       float vault = slab.y + 15. * ray.z / max(ray.y, .01);
+       float vault = walk.y + 15. * ray.z / max(ray.y, .01);
        float sky = smoothstep(10., 17., height) * (1. - nightGlow)
-                   * smoothstep(9., 15., vault) * (1. - smoothstep(58., 65., vault));
+                   * smoothstep(first - 2.5, first + 3.5, vault) * (1. - smoothstep(last - 2.9, last + 4.1, vault));
        float strength = .037 + .115 * pow(1. - abs(ray.y), 2.);
-       vec3 room = glow * vec3(1.54, 1.45, 1.31) + sky * vec3(.87, .97, 1.16);
-       outgoingLight = mix(outgoingLight, room, strength);
+       vec3 room = glow * stripLight + sky * vec3(.87, .97, 1.16);
+       outgoingLight = mix(outgoingLight, reflection * room, strength);
        #include <opaque_fragment>`
       )
   }
@@ -66,17 +96,20 @@ export function polish(mat: MeshStandardMaterial) {
 
 // Soft light from the vault falls away at the piers and under the bridge.
 // Paint the variation into the corners of the stones in linear light.
+export function stoneLight(night: boolean, distance: number, pier: number, sky: number, phase: number) {
+  const shop = Math.min(1, pier * 0.72) * Math.max(0, 1 - Math.abs(distance - 0.74) * 0.43)
+  if (night) return 0.65 + 1.47 * shop
+  return 0.59 + 0.54 * shop + Math.max(0, Math.min(1, sky)) * (0.46 + 0.27 * Math.cos(phase * 0.74))
+}
+
 function light([x, , z]: Point, night: boolean) {
   const s = -z
-  const sky = Math.max(0, Math.min(1, (s - hallStart) / 3, (bridgeStart - s) / 2.5))
+  const sky = Math.min((s - hallStart) / 3, (bridgeStart - s) / 2.5)
   const distance = edge - Math.abs(x)
   const shade = Math.min(1, 0.54 + distance)
   let pier = 2
   for (const at of x < 0 ? leftBays : rightBays) pier = Math.min(pier, Math.abs(s - at))
-  const shop = Math.min(1, pier * 0.72) * Math.max(0, 1 - Math.abs(distance - 0.74) * 0.43)
-  let light = night
-    ? 0.65 + 1.47 * shop
-    : 0.59 + 0.54 * shop + sky * (0.46 + 0.27 * Math.cos((s + 0.48 * x) * 0.74))
+  let light = stoneLight(night, distance, pier, sky, s + 0.48 * x)
   for (const obj of [directory, bench]) {
     const a = Math.max(0, Math.abs(x - obj.x) - obj.width / 2)
     const b = Math.max(0, Math.abs(s - obj.s) - obj.depth / 2)
