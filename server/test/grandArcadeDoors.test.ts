@@ -8,10 +8,14 @@ import {
   doorGuard,
   doorHalf,
   doorSide,
+  hallPoint,
+  hallYaw,
   lobbyDepth,
 } from '../../client/src/three/arcadePlan'
 import { arcadeCrossing } from '../../client/src/three/grandArcade/crossing'
 import { doorMotion, glassDoors } from '../../client/src/three/grandArcade/doors'
+import { jlGlassDoors } from '../../client/src/three/grandArcade/JlDoors'
+import { jlStreetEntrances, jlStreetPoint } from '../../client/src/three/grandArcade/jlStreetPlan'
 import { disposeGroup } from '../../client/src/three/kit'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
@@ -100,6 +104,57 @@ test('Grand Arcade doors close with one cue after an exact hold interval', () =>
   assert.equal(advance(0.6, at(8), scene), 0)
   assert.deepEqual(strokes, [0.6])
 })
+
+for (const door of jlStreetEntrances) {
+  test(`John Lewis ${door.id} street doors open into the guards and ignore other floors`, (t) => {
+    const floor = arcadeFloor + door.base
+    const yaw = hallYaw + door.yaw
+    function position(v: number, u = 0, height = 0) {
+      const [x, z] = hallPoint(...jlStreetPoint(door, u, door.doorZ + v))
+      return { x, z, y: floor + height, yaw, pitch: 0 }
+    }
+    const changes: [boolean, string][] = []
+    const { root, advance, swing } = jlGlassDoors(door, (opening, _, id) => changes.push([opening, id]))
+    t.after(() => disposeGroup(root))
+    const visitor = { current: position(0, 0, 5) }
+    const scene = { night: false, rain: false, walkers: new Map([['visitor', visitor]]) }
+    const frame = (dt: number, camera = position(-7)) => advance(dt, camera, scene)
+    assert.equal(frame(0.016, position(0, 0, 5)), 0)
+    visitor.current = position(3)
+    assert.ok(frame(0.016) > 0)
+    visitor.current = position(1)
+    const open = Math.PI / 2
+    assert.equal(frame(0.016), open)
+    visitor.current = position(-8)
+    assert.equal(frame(2, position(-0.6, 0, 1.62)), open)
+    assert.equal(frame(1.1), open)
+    assert.ok(frame(0.016) < open)
+    assert.deepEqual(changes, [
+      [true, door.id],
+      [false, door.id],
+    ])
+
+    for (const angle of [0, open]) {
+      swing(angle)
+      root.updateMatrixWorld()
+      for (const side of [-1, 1]) {
+        const look = new Vector3(-side * Math.sin(yaw), 0, -side * Math.cos(yaw))
+        for (const u of [-0.79, -0.34, 0.34, 0.79]) {
+          const { x, z } = position(2 * side, u)
+          const eye = new Vector3(x, floor + (angle ? 1.12 : 1.62), z)
+          const hits = new Raycaster(eye, look).intersectObject(root)
+          if (angle) assert.equal(hits.length, 0, 'Grips and glass clear the walking lane')
+          else
+            assert.ok(
+              hits.length && hits.every(({ object }) => object instanceof Mesh && object.material.transparent)
+            )
+        }
+      }
+    }
+    const latch = root.children[0].localToWorld(new Vector3(door.half / 2, 0, 0))
+    assert.ok(latch.sub(root.position).dot(new Vector3(Math.sin(yaw), 0, Math.cos(yaw))) > 0)
+  })
+}
 
 test('Grand Arcade guidance requires a clear approach and yields to a change of intent', () => {
   const { step, cancel } = arcadeCrossing()

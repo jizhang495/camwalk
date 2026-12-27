@@ -18,32 +18,38 @@ import { StreetConditions, type StreetScene } from '../life/conditions'
 import { reportArcadeDoor } from './sound'
 
 const travel = 0.6
-// At normal walking speed, open fully after 2.4 m. This still leaves
-// 2.1 m outside for the projecting leaves and the walking capsule.
-function approach(u: number, v: number) {
-  if (Math.abs(u) > lobbyWidth) return 0
-  return (v > 0 ? doorApproach.street - v : doorApproach.hall + v) / 2.4
+type Position = { x: number; z: number; y?: number }
+const arcadeSensor = {
+  ...doorApproach,
+  half: lobbyWidth,
+  local: ({ x, z }: Position) => doorLocal(x, z),
 }
 
 // Each client sees the same interpolated positions as its avatars. Never
 // gate the physics path on the animation, the network or asset readiness.
-export function doorMotion(start: typeof reportArcadeDoor) {
+export function doorMotion(start: typeof reportArcadeDoor, { street, hall, half, local } = arcadeSensor) {
+  // At normal walking speed, open fully after 2.4 m. Leave room for
+  // the swing on the street or hall side of each respective entrance.
+  function approach(u: number, v: number) {
+    if (Math.abs(u) > half) return 0
+    return (v > 0 ? street - v : hall + v) / 2.4
+  }
   let position = 0,
     hold = 0,
     opening = false,
     first = true
-  return (dt: number, camera: { x: number; z: number }, { listener, walkers }: StreetScene) => {
-    const [u, v] = doorLocal(camera.x, camera.z)
+  return (dt: number, camera: Position, { listener, walkers }: StreetScene) => {
+    const [u, v] = local(camera)
     let minimum = approach(u, v)
     if (listener?.current) {
-      const [x, d] = doorLocal(listener.current.x, listener.current.z)
+      const [x, d] = local(listener.current)
       minimum = Math.max(minimum, approach(x, d))
       // A fast orbit can put the camera across the doors in one frame.
-      if (v * d < 0 && Math.abs(v - d) < 5 && Math.abs(x) < lobbyWidth) minimum = 1
+      if (v * d < 0 && Math.abs(v - d) < 5 && Math.abs(x) < half) minimum = 1
     }
     if (walkers && minimum < 1) {
       for (const { current } of walkers.values()) {
-        if (current) minimum = Math.max(minimum, approach(...doorLocal(current.x, current.z)))
+        if (current) minimum = Math.max(minimum, approach(...local(current)))
       }
     }
     // A single frame can straddle the hold timer, or follow a suspended

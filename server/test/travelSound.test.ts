@@ -6,8 +6,11 @@ import { streetSound, type Listening } from '../../client/src/audio/streetSound'
 import { durations, sampleRate, synthesise } from '../../client/src/audio/synthesis'
 import { gameVolume, voiceVolume } from '../../client/src/audio/volume'
 import { arcadeFloor, arcadePoint, doorPoint, hallPoint } from '../../client/src/three/arcadePlan'
+import { arcadeDeck, shafts } from '../../client/src/three/grandArcade/decks'
+import { jlStreetDeck, jlStreetEntrances, jlStreetPoint } from '../../client/src/three/grandArcade/jlStreetPlan'
+import { liftPoint } from '../../client/src/three/grandArcade/liftPlan'
 import { church, fisher, north, petty, rise } from '../../client/src/three/grandArcade/plan'
-import { arcadeCover, reportArcadeDoor } from '../../client/src/three/grandArcade/sound'
+import { arcadeCover, reportArcadeDoor, reportJohnLewisDoor } from '../../client/src/three/grandArcade/sound'
 import { saxCorner } from '../../client/src/three/life/saxCorner'
 import { reportStreetSound } from '../../client/src/three/life/sources'
 
@@ -227,6 +230,55 @@ test('Grand Arcade and Lion Yard share continuous cover up to the four open stre
     assert.ok(Math.abs(at(2) - 0.5) < 0.001)
     assert.equal(at(4.5), 1)
   }
+})
+
+test('Indoor sound follows each gallery, sales floor, stair, escalator and lift between floors', () => {
+  const cover = (x: number, s: number, y: number) =>
+    arcadeCover({ ...pose(...hallPoint(x, s)), y: arcadeFloor + y })
+  for (const slab of arcadeDeck.slabs) {
+    if (slab.ceiling || jlStreetDeck.slabs.includes(slab)) continue
+    const [a, b, c, d] = slab.points
+    const x = (a[0] + b[0] + c[0] + d[0]) / 4
+    const s = (a[1] + b[1] + c[1] + d[1]) / 4
+    const y = typeof slab.y === 'number' ? slab.y : slab.y.reduce((sum, h) => sum + h, 0) / 4
+    assert.equal(cover(x, s, y), 1, slab.id)
+  }
+  for (const lift of shafts) {
+    const [x, s] = liftPoint(lift, 0, -0.86)
+    for (let y = lift.stops[0]; y <= lift.stops.at(-1)!; y += 0.25)
+      assert.equal(cover(x, s, y), 1, lift.id + ' at ' + y)
+    assert.equal(cover(x, s, lift.stops.at(-1)! + 5), 0)
+  }
+})
+
+test('John Lewis street doors share a sample, with independent strokes at the two thresholds', async (t) => {
+  const { clips, move, stop } = await setup(t, lobby)
+  let sample: Source['buffer']
+  for (const [i, entry] of jlStreetEntrances.entries()) {
+    const at = (depth: number) => ({
+      ...pose(...hallPoint(...jlStreetPoint(entry, 0, -depth))),
+      y: arcadeFloor + entry.base,
+    })
+    assert.equal(arcadeCover(at(-1)), 0)
+    assert.equal(arcadeCover(at(-0.2)), 0, 'Street apron')
+    assert.ok(Math.abs(arcadeCover(at(2)) - 0.5) < 0.001)
+    assert.equal(arcadeCover(at(5)), 1)
+    move(1 + i, at(-2))
+    const before = clips.length
+    reportJohnLewisDoor(true, 0.6, entry.id)
+    const open = clips.at(-1)!
+    assert.equal(open.duration, 0.6)
+    if (sample) assert.equal(open.buffer, sample)
+    sample = open.buffer
+    reportArcadeDoor(true, 0.6)
+    reportJohnLewisDoor(false, 0.6, entry.id === 'downing' ? 'andrews' : 'downing')
+    assert.equal(clips.length, before + 1)
+    assert.equal(open.end, undefined, 'A remote player used a different door')
+    reportJohnLewisDoor(false, 0.6, entry.id)
+    assert.equal(open.gain.value, 0)
+    assert.ok(clips.at(-1)!.duration! > 0.6)
+  }
+  stop()
 })
 
 test('Grand Arcade doors follow the threshold, cancel on reversal and respect mute', async (t) => {
