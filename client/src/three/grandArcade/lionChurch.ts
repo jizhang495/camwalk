@@ -1,6 +1,8 @@
 import type { Kit } from '../kit'
+import { liftDepth, liftDoor, liftHead, liftWidth } from './liftPlan'
 import { ernest, lionBay, print, specsavers, type LionBay } from './lionShops'
 import { church, rise } from './plan'
+import { churchLift } from './upperChurch'
 
 const steel = 'metal:#bfbcb4'
 const dark = 'metal:#303136'
@@ -176,15 +178,43 @@ function bureau(k: Kit, w: number) {
   }
 }
 
-// OSM n14028797775, a small lift between Mobilise and the bureau.
-function lift(k: Kit) {
-  k.box(0, 1.846, -0.238, 1.23, 3.816, 0.419, '#ede8dd')
-  k.box(0, 1.137, -0.014, 1.057, 2.304, 0.065, dark)
-  for (const x of [-0.225, 0.225]) k.box(x, 1.084, 0.022, 0.439, 2.168, 0.043, steel)
-  k.box(0, 2.411, 0.005, 0.32, 0.118, 0.093, dark)
-  for (const s of [-1, 1]) k.box(0.02 * s, 2.411, 0.056, 0.012, 0.058, 0.016, light, 0, 0, s * 0.76)
-  k.box(0.531, 1.097, 0.038, 0.076, 0.213, 0.066, steel)
-  k.box(0.531, 1.103, 0.074, 0.042, 0.042, 0.01, light)
+// OSM n14028797775 sits between Mobilise and the bureau. Set the ground
+// lobby back to put both doors on the same line as the upper promenade.
+export function churchLanding(k: Kit, level: 0 | 1) {
+  const { x, s, stops, yaw } = churchLift
+  const height = level ? 3.63 : stops[1] - stops[0]
+  const span = 2.08
+  const jamb = (span - liftDoor) / 2
+  const stone = '#e1d8ca'
+  k.at(x, stops[level], -s, yaw, () => {
+    for (const side of [-1, 1]) {
+      k.box((side * (span - jamb)) / 2, height / 2, 0.007, jamb, height, 0.014, stone)
+      k.box(side * (liftDoor / 2 + 0.062), liftHead / 2, 0.023, 0.124, liftHead, 0.022, steel)
+    }
+    k.box(0, (height + liftHead) / 2, 0.007, liftDoor, height - liftHead, 0.014, stone)
+    k.box(0, liftHead + 0.028, 0.023, liftDoor + 0.248, 0.056, 0.022, steel)
+    k.sign(0, 2.699, 0.035, 1.43, 0.268, 'LIFT', 'transparent', '#413c37', 0, {
+      font: 'Arial,sans-serif',
+      tracking: 0.21,
+      border: false,
+    })
+    if (level) return
+    const length = church[0][0] - x
+    const shaft = height + 3.63
+    const lining = '#2f2b2a'
+    k.box(0, shaft / 2, -liftDepth - 0.047, span, shaft, 0.09, lining)
+    for (const y of [-0.123, shaft]) k.box(0, y, -liftDepth / 2, span, 0.1, liftDepth, lining)
+    for (const side of [-1, 1]) {
+      k.box(side * (liftWidth / 2 + 0.046), shaft / 2, -liftDepth / 2, 0.09, shaft, liftDepth, lining)
+      k.box(side * (span / 2 + 0.046), 1.89, length / 2, 0.092, 3.78, length, stone)
+      k.box(side * (span / 2 - 0.011), 0.088, length / 2, 0.027, 0.183, length, dark)
+      k.box(side * (span / 2 - 0.031), 0.934, length / 2, 0.066, 0.057, length - 0.264, steel)
+    }
+    k.box(0, -0.052, length / 2, span, 0.104, length, 'enamel:#cdb397')
+    k.box(0, 0.003, 0.059, liftDoor, 0.01, 0.118, steel)
+    k.box(0, 3.317, length / 2, span, 0.924, length, stone)
+    k.box(0, 2.844, length / 2, 1.419, 0.029, 0.477, light)
+  })
 }
 
 // Bay widths from w375384960, fitted to the two chamfers at the court.
@@ -203,7 +233,7 @@ export function churchShops(k: Kit, _night: boolean, _rain: boolean) {
     dress: entranceDisplay,
     head: 2.47,
   })
-  left(58.34, 61.25, {
+  left(58.34, 61.2, {
     name: 'Millie’s Cookies',
     fascia: '#bb3559',
     back: '#fae4cc',
@@ -212,10 +242,10 @@ export function churchShops(k: Kit, _night: boolean, _rain: boolean) {
     door: false,
     dress: cookies,
   })
-  left(61.25, 63, { name: '', fascia: '#efece7', back: '#524c49', goods: 'none', head: 2.47 })
-  left(63, 65.92, { name: 'Mobilise', fascia: '#141c28', back: '#eeebe6', goods: 'phones' })
-  k.at(west, rise(west, 66.535), -66.535, Math.PI / 2, () => lift(k))
-  left(67.15, 71.69, { name: 'eurochange', fascia: '#143b74', back: '#ccd3df', door: false, dress: bureau })
+  // The public stair branches here, opposite Sports Direct.
+  left(63.4, 65.48, { name: 'Mobilise', fascia: '#141c28', back: '#eeebe6', door: false, goods: 'phones' })
+  churchLanding(k, 0)
+  left(67.56, 71.69, { name: 'eurochange', fascia: '#143b74', back: '#ccd3df', door: false, dress: bureau })
   for (let i = 0; i < 3; i++) {
     const w = (court - 71.69) / 3
     left(71.69 + i * w, 71.69 + (i + 1) * w, { ...ernest, door: false })

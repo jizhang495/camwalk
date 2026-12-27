@@ -2,7 +2,7 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { arcadeFloor, hallPoint } from '../arcadePlan'
 import type { Kit } from '../kit'
-import { lionFixtures } from './lionFixtures'
+import { lionShadows } from './lionFixtures'
 import { church, fisher, link, lion, lionWalls, petty, rise } from './plan'
 
 // Square panels at the umbrella, wider movement joints, inset entrance
@@ -132,7 +132,7 @@ function light(x: number, s: number, night: boolean, rain: boolean) {
   let factor = night ? 0.7 + (1.38 + 0.24 * wash) * pool : 0.72 + 0.54 * pool + sky * day
   for (const {
     points: [a, , b],
-  } of lionFixtures) {
+  } of lionShadows) {
     const dx = Math.max(0, a[0] - x, x - b[0])
     const ds = Math.max(0, a[1] - s, s - b[1])
     factor *= 1 - 0.82 / (1 + 12 * (dx * dx + ds * ds))
@@ -144,7 +144,7 @@ type Point = [number, number, number]
 const limestone = 'enamel:#cdb397'
 export function lionFloor(k: Kit, night = false, rain = false) {
   const contact = (axis: 0 | 1) =>
-    lionFixtures.flatMap(({ points: [a, , b] }) => [a[axis] - 0.38, a[axis], b[axis], b[axis] + 0.38])
+    lionShadows.flatMap(({ points: [a, , b] }) => [a[axis] - 0.38, a[axis], b[axis], b[axis] + 0.38])
   const vertex = (x: number, s: number) => {
     // Within the three aprons the ground catches up with the deck.
     // Keep the mat just above the draped paving and its inlaid bands.

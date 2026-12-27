@@ -1,7 +1,6 @@
 import type { Kit } from '../kit'
-import { escalators } from './courtFurniture'
-import { lionStairs } from './lionFixtures'
-import { rise } from './plan'
+import { escalatorBank } from './courtFurniture'
+import { lionEscalator } from './lionFixtures'
 
 const steel = 'metal:#cbd2d6'
 const graphite = '#424c58'
@@ -89,16 +88,31 @@ function kiosk(k: Kit, night: boolean, rain: boolean) {
 }
 
 export function lionCourt(k: Kit, night = false, rain = false) {
-  const { foot, wall, width, s, lift } = lionStairs
-  k.at(0, rise(foot, s), 0, 0, () => {
-    k.at((foot + wall) / 2, 0, -s, Math.PI / 2, () => escalators(k, width, wall - foot, lift))
-    k.box(wall + 1.5, lift - 0.25, -s, 3, 0.5, width + 0.1, '#e5dfd4')
+  const { x, s, base, depth, width, run, rise: lift } = lionEscalator
+  escalatorBank(k, lionEscalator)
+  k.at(0, base, 0, 0, () => {
     // Clad the solid foot of the machinery and screen the prep area
     // on the Church Walk side. The higher end opens onto the counter.
-    k.tri([103.78, 0, -100.34], [107.55, 2.35, -100.34], [107.55, 0, -100.34], graphite)
-    k.tri([103.78, 0, -97.26], [110.18, 0, -97.26], [110.18, 3.99, -97.26], graphite)
-    k.box(110.84, 1.96, -97.3, 1.32, 3.92, 0.08, graphite)
-    k.box(107.57, 1.16, -98.8, 0.11, 2.32, 3.04, graphite)
+    const wall = x + depth / 2
+    const end = x + run / 2
+    const top = lift - 0.26
+    const start = end - (top * run) / lift
+    const near = -s + width / 2 - 0.06,
+      far = -s - width / 2 + 0.06
+    const jamb = wall - 4 + 0.06,
+      height = ((jamb - start) * lift) / run
+    k.tri([start, 0, far], [jamb, height, far], [jamb, 0, far], graphite)
+    k.box(jamb, height / 2, -s, 0.11, height, width - 0.16, graphite)
+    // Continue the far cheek above the timber fascia.
+    for (const [z, bottom, offset] of [
+      [near, 0, -0.04],
+      [far, 2.98, 0.04],
+    ]) {
+      k.tri([start + (bottom * run) / lift, bottom, z], [end, top, z], [end, bottom, z], graphite)
+      k.box((end + wall) / 2, (top + bottom) / 2, z + offset, wall - end, top - bottom, 0.08, graphite)
+    }
+    // Close the exposed end of the thicker gallery slab above the kiosk.
+    k.box(wall, lift - 0.62, -s, 0.2, 0.54, width, graphite)
     k.at(wall - 2, 0, -101.5, Math.PI, () => kiosk(k, night, rain))
   })
 }

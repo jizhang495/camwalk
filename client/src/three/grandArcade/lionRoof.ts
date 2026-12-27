@@ -1,6 +1,10 @@
+import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { kitRail, sportsSign } from './lionChurch'
+import { first as upper, type Slab } from './levels'
 import { church, fisher, petty, rise } from './plan'
+import { stairFlight } from './stairFlight'
+import { stairBank } from './stairs'
+import { churchDeck } from './upperChurch'
 
 // The square feeds two glazed ridges, ending in shorter, backlit street
 // passages. Repeated bow ties and the lion above the gable are particularly
@@ -12,8 +16,7 @@ const shadow = '#b4babe'
 const dark = '#354251'
 const eave = 8.72,
   ridge = 10.18
-const soffit = 4.275,
-  upper = 4.775
+const soffit = 4.275
 const sides = [-1, 1]
 
 // Local +z runs from the square towards the street in both arms.
@@ -186,73 +189,186 @@ export function pettyRoof(k: Kit, night = false, rain = false) {
   })
 }
 
-function rail(k: Kit, width: number) {
+export function rail(k: Kit, width: number) {
   k.box(0, upper + 0.53, 0, width, 1.06, 0.024, 'plateGlass:#b9d4df')
   k.box(0, upper + 1.083, 0, width, 0.046, 0.064, 'metal:#b4babe')
   const n = Math.ceil(width / 1.45)
   for (let i = 0; i <= n; i++) k.box(width * (i / n - 0.5), upper + 0.34, 0, 0.082, 1.45, 0.075, dark)
 }
 
-// OSM w1539977595: the side gallery links two bridges. The first has a
-// projecting kiosk; the second fronts the upper Sports Direct entrance.
+// Keep the square grid continuous around both chamfered corners of
+// Lion Yard. The slab shows through between the 600 mm stone tiles.
+function cut(ring: Vec2[], axis: number, limit: number, sign: number) {
+  const result: Vec2[] = []
+  let a = ring[ring.length - 1]
+  for (const b of ring) {
+    const p = sign * (a[axis] - limit),
+      q = sign * (b[axis] - limit)
+    if (p * q < 0) {
+      const t = p / (p - q)
+      result.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])])
+    }
+    if (q >= 0) result.push(b)
+    a = b
+  }
+  return result
+}
+
+export function yardPaving(k: Kit, points: Slab['points']) {
+  const colours = ['enamel:#e8e2da', 'enamel:#e3dcd4', 'enamel:#efe9df', 'enamel:#ede7de']
+  const x = points.map((p) => p[0]),
+    s = points.map((p) => p[1])
+  const side = 0.6
+  const courses = (ring: Vec2[], axis: number, values: number[], lay: (q: Vec2[], i: number) => void) => {
+    const end = Math.ceil(Math.max(...values) / side)
+    for (let i = Math.floor(Math.min(...values) / side); i < end; i++) {
+      const a = cut(ring, axis, i * side + 0.003, 1)
+      const b = cut(a, axis, (i + 1) * side - 0.003, -1)
+      if (b.length >= 3) lay(b, i)
+    }
+  }
+  k.convexGround(
+    points.map(([x, s]) => [x, -s]),
+    upper - 0.005,
+    'enamel:#b8ad9c'
+  )
+  courses(points, 1, s, (row, j) =>
+    courses(row, 0, x, (tile, i) => {
+      const tint = colours[(i * j + j + i * 3) % colours.length]
+      k.convexGround(
+        tile.map(([x, s]) => [x, -s]),
+        upper,
+        tint
+      )
+    })
+  )
+}
+
+// The grade from the street levels off under the first tread. Keep the
+// diagonal of the landing on the same edge used by the collision slab.
+function stairHall(k: Kit) {
+  const { x, s, depth, width, levels } = stairBank.church
+  const [ground] = levels
+  const centre = x - depth / 2
+  const wall = '#eae5db'
+  const top = 8.68
+  k.box(centre, top + 0.07, -s, depth, 0.14, width, white)
+  k.box(x - depth - 0.09, 4.49, -s, 0.18, 8.4, width, wall)
+  for (const side of sides) {
+    const face = -s + side * (width / 2 + 0.06)
+    k.box(centre, 4.49, face, depth, 8.4, 0.12, wall)
+    k.box(centre, 5.07, face - side * 0.069, depth, 0.091, 0.023, shadow)
+    k.box(centre, top - 0.011, -s + side * 0.89, 3.95, 0.024, 0.165, '!#fff2d6')
+    k.box(94.9, 2.26, -62.3 + side * 1.156, 2.21, 4.08, 0.112, wall)
+    k.box(94.9, 0.572, -62.3 + side * 1.097, 2.22, 0.184, 0.017, dark)
+  }
+  const stone = 'enamel:#e7dfd4'
+  const street = rise(96, 61.2)
+  k.tri([93.8, ground, -61.2], [96, street, -61.2], [96, ground, -63], stone)
+  k.tri([93.8, ground, -61.2], [96, ground, -63], [93.8, ground, -63], stone)
+  k.box(94.9, ground - 0.05, -63.2, 2.2, 0.1, 0.4, stone)
+  k.box(94.88, soffit - 0.012, -62.3, 0.22, 0.027, 1.6, '!#ffefd6')
+  k.at(95.97, soffit - 0.32, -62.3, Math.PI / 2, () => {
+    k.box(0, 0, 0, 2.2, 0.66, 0.122, dark)
+    k.sign(0, 0, 0.065, 1.68, 0.277, 'First floor', 'transparent', '#f7f4ea', 0, { height: 0.82 })
+  })
+  // Estimated wayfinding on the half landing, clear of the handrail.
+  k.at(x - depth + 0.024, (ground + upper) / 2 + 1.62, -s, Math.PI / 2, () => {
+    k.box(0, 0, 0, 1.78, 0.77, 0.05, dark)
+    k.box(0, 0, 0.028, 1.52, 0.007, 0.008, shadow)
+    for (const side of sides) {
+      const text = side < 0 ? '← Ground floor' : 'First floor →'
+      k.sign(0, side * 0.19, 0.034, 1.46, 0.235, text, 'transparent', '#fffbed', 0, { font: 'Arial' })
+    }
+  })
+  stairFlight(k, stairBank.church)
+}
+
+// Kiosk 1 on the upper bridge, as mapped in July 2026. The mirrors,
+// chairs and worktop are estimates within the recorded footprint.
+// https://find-and-update.company-information.service.gov.uk/company/15418995
+function browBar(k: Kit) {
+  const walnut = '#4a3436',
+    brass = 'metal:#ceb485',
+    linen = '#dcc8b6'
+  k.at(99.43, upper, -86.75, Math.PI, () => {
+    k.box(0, 0.067, 0, 3.58, 0.134, 2.24, walnut)
+    k.box(0, 0.55, -1.075, 3.6, 1.08, 0.146, walnut)
+    k.box(0, 0.931, -0.837, 3.59, 0.078, 0.598, linen)
+    for (const side of sides) {
+      const x = side * 0.862
+      k.box(side * 1.747, 0.517, 0, 0.134, 1.034, 2.22, walnut)
+      k.box(side * 1.747, 1.047, 0, 0.142, 0.036, 2.22, brass)
+      k.cyl(x, 1.226, -1.001, 0.296, 0.296, 0.063, brass, 12, Math.PI / 2)
+      k.cyl(x, 1.226, -0.961, 0.249, 0.249, 0.027, 'glass:#c6cdd5', 12, Math.PI / 2)
+      k.cyl(x, 0.341, -0.041, 0.061, 0.105, 0.46, brass, 8)
+      k.box(x, 0.586, 0, 0.628, 0.146, 0.588, '#33282a')
+      k.box(x, 0.815, 0.292, 0.625, 0.587, 0.122, walnut, 0.17)
+      for (const hand of sides) k.box(x + hand * 0.296, 0.708, 0, 0.078, 0.304, 0.526, walnut)
+      for (let i = 0; i < 4; i++) {
+        const u = x + side * (0.393 + i * 0.088)
+        k.box(u, 1.026, -0.776, 0.069, 0.114, 0.069, ['#d2a08a', '#b7655b', '#d9b9b6', '#a15152'][i])
+        k.box(u, 1.105, -0.776, 0.051, 0.056, 0.052, brass)
+      }
+    }
+    k.box(0, 0.561, 1.008, 3.58, 1.122, 0.245, walnut)
+    k.box(0, 1.141, 0.963, 3.626, 0.071, 0.36, linen)
+    k.box(0, 0.209, 1.137, 3.56, 0.029, 0.018, brass)
+    k.sign(0, 0.683, 1.14, 2.72, 0.36, 'Perfect Eyebrows', 'transparent', '#fff0dd', 0, {
+      font: 'Georgia',
+      weight: 500,
+      height: 0.78,
+    })
+  })
+}
+
+// OSM w1539977595. Drive both bridge edges from their collision lines,
+// leaving the whole route to the stair, lift and main gallery unobstructed.
+function promenade(k: Kit) {
+  for (const { points, y, ceiling } of churchDeck.slabs) {
+    if (ceiling || y !== upper) continue
+    const [[a, b], , [c, d]] = points
+    const height = upper - soffit - 0.01
+    k.box((a + c) / 2, soffit + height / 2, -(b + d) / 2, c - a, height, d - b, white)
+    yardPaving(k, points)
+  }
+  for (const { a, b, guard } of churchDeck.walls) {
+    if (!guard) continue
+    const dx = b[0] - a[0],
+      ds = b[1] - a[1]
+    k.at((a[0] + b[0]) / 2, 0, -(a[1] + b[1]) / 2, Math.atan2(ds, dx), () => rail(k, Math.hypot(dx, ds)))
+  }
+  // Conceal structural depth above the shop heads on the closed side.
+  k.box(101.34, (soffit + eave) / 2, -78.45, 0.18, eave - soffit, 18.9, white)
+  k.box(94.9, eave - 0.045, -74.55, 2.24, 0.14, 26.7, white)
+  k.box(102.25, eave - 0.045, -65.1, 2.04, 0.14, 7.8, white)
+  for (let i = 0; i < 8; i++) {
+    const s = 62.34 + 3.4 * i
+    k.box(94.89, eave - 0.136, -s, 0.158, 0.046, 0.158, '!#fff4d5')
+    if (i === 0) continue
+    k.box(96, (eave + upper) / 2, -s, 0.123, eave - upper, 0.159, white)
+  }
+  for (const s of [62.34, 65.74, 68.16]) k.box(102.34, eave - 0.136, -s, 0.158, 0.046, 0.158, '!#fff4d5')
+  for (const x of [97, 100.3]) k.box(x, soffit - 0.002, -89.225, 0.16, 0.02, 0.16, '!#fff5e6')
+  browBar(k)
+}
+
 export function churchRoof(k: Kit, night = false, rain = false) {
   const [[a, start], [b], [, end]] = church
   const half = (b - a) / 2,
     mid = a + half,
-    length = start - 61.22
+    length = start - 61.2
   k.at(mid, 0, -start, 0, () => {
     skylight(k, half, length, night, rain)
-    // Recess the shop windows behind the two-metre open balcony on the west.
-    for (const side of sides) {
-      const x = side * half,
-        width = side < 0 ? 2.05 : 0.21,
-        wall = x + side * width
-      k.box(x + side * (width / 2 - 0.044), (upper + soffit) / 2, length / 2, width + 0.08, 0.5, length, white)
-      k.box((x + wall) / 2, eave - 0.043, length / 2, width + 0.22, 0.14, length, white)
-      k.box(wall, (upper + eave) / 2, length / 2, 0.16, eave - upper, length, white)
-      if (side < 0) {
-        k.at(wall + 0.13, 0, length, Math.PI / 2, () => windows(k, length, night))
-        for (let z = 0; z < length; z += 3.4) {
-          k.box(x - 0.32, (eave + upper) / 2, z, 0.225, eave - upper, 0.19, white)
-          k.box(x - 0.91, eave - 0.125, z, 0.14, 0.04, 0.14, '!#fff4d5')
-        }
-      } else {
-        k.at(wall - 0.13, 0, 7.15, -Math.PI / 2, () => windows(k, 16.6, night))
-      }
-    }
-    const near = start - 90.55,
-      far = start - 87.87,
-      last = start - 63.45
-    k.box(0, (upper + soffit) / 2, (near + far) / 2, 2 * half, 0.5, far - near, white)
-    for (const z of [near, far, last]) k.at(0, 0, z, 0, () => rail(k, 2 * half))
-    for (const [u, v] of [
-      [0, near],
-      [far, last],
-    ])
-      k.at(-half, 0, (u + v) / 2, Math.PI / 2, () => rail(k, v - u))
-    for (const x of sides) {
-      k.box(x * 1.65, soffit - 0.002, (near + far) / 2, 0.16, 0.02, 0.16, '!#fff5e6')
-      k.box(x * 1.65, upper + 0.57, (near + far) / 2, 0.34, 1.14, 0.34, '#4b4950')
-    }
-    k.box(0.82, (upper + soffit) / 2, far + 1.135, 3.61, 0.5, 2.27, white)
-    k.box(0.82, upper + 0.53, far + 1.53, 3.2, 1.06, 1.36, '#4b4346')
-    k.box(0.82, upper + 1.07, far + 1.53, 3.33, 0.083, 1.5, '#dcd6cf')
-    k.box(-1.03, (upper + ridge) / 2, length, 2 * half + 2.5, ridge - upper, 0.18, white)
-    k.box(0, upper + 1.13, length - 0.13, 4.89, 2.21, 0.092, dark)
-    // The same kit rail glimpsed on the approach from Church Walk.
-    for (let i = -2; i <= 2; i++) {
-      k.box(i * 0.941, upper + 1.13, length - 0.2, 0.862, 2.14, 0.059, '#c4b397')
-      k.box(i * 0.941, upper + 2.11, length - 0.714, 0.684, 0.073, 0.05, '!#fff6db')
-    }
-    k.at(0, upper, length - 0.96, Math.PI, () => kitRail(k, 4.9))
-    k.box(0, upper + 1.13, length - 0.923, 4.89, 2.28, 0.028, 'plateGlass:#cddfe5')
-    k.box(0, upper + 2.252, length - 0.521, 4.96, 0.132, 0.913, dark)
-    k.box(0, upper + 2.66, length - 0.521, 5, 0.697, 0.913, dark)
-    k.at(0, upper + 2.66, length - 0.98, Math.PI, () => sportsSign(k))
-    lion(k, 8.98, length - 0.13)
-    k.box(0, upper - 0.28, (last + length) / 2, half * 2, 0.56, length - last, white)
-    k.at(0, 0, last, 0, () => lightbox(k, half * 2, 63.45 - end, rise(mid, 63.45), rise(mid, end), night))
+    k.tri([-half, eave, length], [half, eave, length], [0, ridge, length], white)
+    lion(k, 9.18, length - 0.078)
+    k.at(0, 0, start - 63.45, 0, () =>
+      lightbox(k, half * 2, 63.45 - end, rise(mid, 63.45), rise(mid, end), night)
+    )
   })
+  k.at(101.216, 0, -85.6, -Math.PI / 2, () => windows(k, 16.6, night))
+  stairHall(k)
+  promenade(k)
 }
 
 // Nineteen perforations per metre on both axes of the acoustic panels.

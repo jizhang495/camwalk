@@ -1,7 +1,10 @@
 import { mannequin } from '../blocks/shopDisplays'
 import type { Kit } from '../kit'
-import { lionStairs, umbrella } from './lionFixtures'
-import { perforated } from './lionRoof'
+import { first as deck } from './levels'
+import { umbrella } from './lionFixtures'
+import { perforated, rail, yardPaving } from './lionRoof'
+import { libraryFloor, yardDeck } from './upperYard'
+import { upperYardShops } from './upperYardShops'
 import { rise } from './plan'
 
 // Estimate the first-floor profile from the escalator, the branched post
@@ -15,7 +18,6 @@ const white = '#f5f4ef',
   lamp = '!#ffefd6',
   blue = '#bedde1'
 const floor = rise(umbrella.x, umbrella.s)
-const deck = floor + lionStairs.lift
 const eave = 8.72,
   ridge = 10.18
 type Point = [number, number, number]
@@ -106,16 +108,6 @@ function standard(k: Kit) {
   })
 }
 
-function balustrade(k: Kit, x: number, s: number, yaw: number, length: number) {
-  k.at(x, deck, -s, yaw, () => {
-    k.box(0, 0.08, 0, length, 0.2, 0.105, white)
-    k.box(0, 0.67, 0, length, 1.01, 0.019, pane)
-    k.box(0, 1.18, 0, length, 0.046, 0.055, 'metal:#b4babe')
-    const count = Math.ceil(length / 1.52)
-    for (let i = 0; i <= count; i++) k.box(length * (i / count - 0.5), 0.353, 0, 0.064, 1.456, 0.116, graphite)
-  })
-}
-
 // Estimated hanging board at the end of the low ceiling. Keep all three
 // choices in view before the escalator splits the Petty Cury approach.
 function wayfinding(k: Kit) {
@@ -165,7 +157,13 @@ function wayfinding(k: Kit) {
 function link(k: Kit) {
   k.box(72.75, 3.78, -99.725, 1.53, 0.16, 6.03, white)
   for (const s of [97.7, 99.725, 101.75]) k.box(72.75, 3.696, -s, 0.18, 0.012, 0.18, lamp)
-  k.box(73.44, (eave + 3.7) / 2, -99.75, 0.196, eave - 3.7, 11.5, white)
+  k.box(73.44, (deck + 3.7) / 2, -99.75, 0.196, deck - 3.7, 11.5, white)
+  // At first floor both ends of the screen are open, one to the long
+  // promenade and the other back past the library entrance.
+  k.box(73.44, (deck + eave) / 2, -98.725, 0.196, eave - deck, 9.45, white)
+  k.box(72.74, (deck + eave) / 2, -94.05, 1.52, eave - deck, 0.1, white)
+  k.box(72.74, (deck + eave) / 2, -103.4, 1.52, eave - deck, 0.1, white)
+  k.box(71.96, (deck + eave) / 2, -89.525, 0.1, eave - deck, 3.25, white)
   k.sign(73.55, 4.18, -99.725, 4.72, 0.597, 'GRAND ARCADE', '#262d35', '#fcf1db', Math.PI / 2, {
     font: 'Arial',
     tracking: 0.34,
@@ -174,19 +172,17 @@ function link(k: Kit) {
     pixelsPerMetre: 136,
   })
   // Bridge and its return, with white downlights on the soffit.
-  k.box(75.875, deck - 0.25, -99.75, 2.03, 0.5, 11.5, white)
-  for (const x of [74.86, 76.89]) balustrade(k, x, 99.75, Math.PI / 2, 11.5)
-  for (let i = 0; i < 6; i++) k.box(75.875, deck - 0.503, -94.9 - i * 1.93, 0.16, 0.012, 0.16, lamp)
+  for (let i = 0; i < 6; i++) k.box(75.875, 4.272, -94.9 - i * 1.93, 0.16, 0.012, 0.16, lamp)
   for (const s of [94, 105.5]) {
     const z = -s + (s === 94 ? -0.012 : 0.012)
-    k.tri([73.5, rise(73.5, s) + 3.74, z], [73.5, deck - 0.49, z], [91.4, deck - 0.49, z], white)
+    k.tri([73.5, rise(73.5, s) + 3.74, z], [73.5, 4.285, z], [91.4, 4.285, z], white)
   }
   // The library-side units have high black-framed returns. A dim
   // clerestory continues around the corner above the Fisher Square arm.
-  k.box(83.75, 6.5, -105.61, 20.5, 4.48, 0.22, 'glass:#38434a')
-  k.box(83.75, 4.52, -105.492, 20.5, 0.506, 0.086, '#282b33')
-  k.box(83.75, 8.44, -105.492, 20.5, 0.6, 0.086, white)
-  for (let i = 0; i <= 15; i++) {
+  k.box(85.445, 6.5, -105.61, 17.11, 4.48, 0.22, 'glass:#38434a')
+  k.box(83.75, 4.68, -105.492, 20.5, 0.82, 0.086, '#282b33')
+  k.box(85.445, 8.44, -105.492, 17.11, 0.6, 0.086, white)
+  for (let i = 3; i <= 15; i++) {
     const x = 73.5 + (20.5 * i) / 15
     k.box(x, 6.511, -105.441, i % 5 ? 0.058 : 0.35, 4.402, 0.121, i % 5 ? '#292e37' : white)
     if (i < 15 && i % 3 !== 1) k.box(x + 0.69, 7.92, -105.46, 0.87, 0.035, 0.057, lamp)
@@ -196,7 +192,7 @@ function link(k: Kit) {
     k.box(94.012, y, -107.95, 0.023, 1.35, 3.92, 'glass:#4f677a')
     for (let i = -1; i <= 1; i++) k.box(94.027, y, -107.95 + i, 0.044, 1.35, 0.069, graphite)
   }
-  k.box(82.25, eave + 0.068, -99.75, 17.52, 0.14, 11.5, white)
+  k.box(81.5, eave + 0.068, -99.75, 19.02, 0.14, 11.5, white)
   for (const x of [76.5, 82.25, 88]) {
     k.box(x, eave - 0.071, -99.75, 5.13, 0.151, 8.74, '#d5ccc0')
     k.box(x, eave - 0.081, -99.75, 5.04, 0.151, 8.64, '!#ffeed3')
@@ -208,38 +204,26 @@ function link(k: Kit) {
 
 // View through the upper plate glass. Reserve the projecting pale blue
 // surround for the corner directly above the jeweller.
-function display(k: Kit, width: number, position: 'corner' | 'landing' | 'rail') {
-  const corner = position === 'corner'
+function display(k: Kit, width: number, corner: boolean) {
   const tone = corner ? blue : white
   const opening = width - (corner ? 0.74 : 0.28)
   k.box(0, 1.95, -0.89, width, 4.01, 0.1, '#dbc4a3')
+  k.box(0, 0.012, -0.457, width, 0.067, 0.95, '#c9aa88')
   k.box(0, 1.77, -0.17, opening, 3.54, 0.019, pane)
   for (const side of [-1, 1]) {
     k.box((side * (width + opening)) / 4, 1.939, -0.38, (width - opening) / 2, 3.94, 0.83, tone)
     k.box(side * (width / 2 - 0.01), 1.94, -0.821, 0.03, 3.96, 0.19, tone)
   }
-  if (position === 'landing') {
-    // Warm transom behind a second line of lights at the head of the
-    // escalator. Grade the far wall below them in the same light batch.
-    const l = -opening / 2,
-      r = opening / 2
-    k.tri([l, 0, -0.83], [r, 0, -0.83], [r, 3.55, -0.83], '!#ffdca0', undefined, [0.42, 0.42, 1.2])
-    k.tri([l, 0, -0.83], [r, 3.55, -0.83], [l, 3.55, -0.83], '!#ffdca0', undefined, [0.42, 1.2, 1.2])
-    for (let i = -3; i <= 3; i++) {
-      k.box(i * 1.46, 3.045, -0.473, 1.22, 0.974, 0.08, i % 2 ? '!#eab77a' : '!#cf975a')
-      k.box(i * 1.46, 3.476, -0.399, 0.768, 0.068, 0.048, lamp)
-    }
-  } else k.box(0, 3.042, -0.35, opening, 1.02, 0.196, 'glass:#394452')
+  k.box(0, 3.042, -0.35, opening, 1.02, 0.196, 'glass:#394452')
   k.box(0, 3.766, -0.38, width, 0.414, 0.83, tone)
   k.box(0, 2.208, -0.295, opening, 0.65, 0.196, '#f1eeea')
-  if (position !== 'rail')
-    k.sign(corner ? 0 : -2.22, 2.208, -0.187, 2.19, 0.479, 'NEW LOOK', '#f1eeea', '#202229', 0, {
-      font: 'Arial',
-      tracking: 0.31,
-      weight: 400,
-      height: 0.62,
-      pixelsPerMetre: 134,
-    })
+  k.sign(0, 2.208, -0.187, 2.19, 0.479, 'NEW LOOK', '#f1eeea', '#202229', 0, {
+    font: 'Arial',
+    tracking: 0.31,
+    weight: 400,
+    height: 0.62,
+    pixelsPerMetre: 134,
+  })
   k.box(0, 1.862, -0.53, opening, 0.053, 0.117, lamp)
   const colours = ['#e48770', '#e8dcca', '#748998', '#9a4a3c', '#494c59']
   if (corner) {
@@ -248,66 +232,130 @@ function display(k: Kit, width: number, position: 'corner' | 'landing' | 'rail')
     })
     return
   }
-  k.box(0, 1.529, -0.59, opening, 0.038, 0.038, graphite)
+  k.box(0, 1.687, -0.59, opening, 0.038, 0.038, graphite)
   k.box(0, 0.198, -0.59, opening, 0.396, 0.408, '#d9b998')
   const count = Math.floor(opening / 0.61)
   for (let i = 0; i < count; i++) {
     const x = opening * ((i + 0.5) / count - 0.5)
     if (i % 4 === 0) k.box(x, 1.892, -0.13, 0.044, 3.78, 0.073, '#a7a195')
     else {
-      const h = i % 3 ? 0.89 : 1.08
-      k.box(x, 1.538 - h / 2, -0.62, 0.493, h, 0.174, colours[i % colours.length], 0, i % 2 ? 0.3 : -0.24)
+      const colour = colours[i % colours.length]
+      k.box(x, 1.621, -0.59, 0.014, 0.144, 0.014, graphite)
+      k.at(x, 1.556, -0.59, i % 2 ? 0.32 : -0.2, () => {
+        const hem = i % 3 ? -0.85 : -1.086
+        for (const side of [-1, 1]) {
+          k.box(side * 0.183, -0.116, 0, 0.108, 0.214, 0.091, colour, 0, 0, side * 0.53)
+          k.tri([0, 0, 0], [side * 0.178, -0.046, 0], [side * 0.203, hem, 0.028], colour)
+          k.tri([0, 0, 0], [side * 0.203, hem, 0.028], [0, hem, 0.074], colour)
+        }
+        k.box(0, -0.039, 0.012, 0.107, 0.038, 0.025, '#ead7c1')
+      })
     }
   }
 }
 
-function gallery(k: Kit) {
-  k.box(84.125, deck - 0.25, -92, 21.25, 0.5, 4.01, white)
-  k.box(84.125, eave + 0.071, -92, 21.25, 0.14, 4.01, white)
-  balustrade(k, 85.82, 94, 0, 17.86)
-  k.box(84.125, 6.735, -90.146, 21.25, 4, 0.289, 'glass:#545957')
-  k.box(73.46, 6.735, -92, 0.13, 4, 4.01, white)
-  k.box(84.125, 7.336, -90.312, 21.25, 0.725, 0.094, graphite)
-  k.box(84.125, 6.952, -90.312, 21.25, 0.042, 0.065, lamp)
-  for (const x of [74.86, 81.48, 89.56, 94.75]) k.box(x, 6.729, -93.77, 0.404, 4.026, 0.42, white)
-  for (let i = 0; i < 14; i++) k.box(74.3 + i * 1.51, 6.74, -90.297, 0.077, 3.96, 0.064, white)
-  k.sign(85.52, 7.336, -90.37, 4.33, 0.59, 'ELLIS BRIGHAM', '#323942', '#fff5e3', Math.PI, {
-    font: 'Arial',
-    weight: 600,
-    height: 0.61,
-    tracking: 0.088,
-    pixelsPerMetre: 122,
+// Five pale steps and a parallel ramp descend to the blue carpet outside
+// the library. The entrance is a closed shopfront like its neighbours.
+// https://www.access2learn.co.uk/wp-content/uploads/2016/01/Cambridge-Library.jpg
+function library(k: Kit) {
+  const trim = 'metal:#c3c4bc',
+    blueCarpet = '#375777'
+  k.box(72.8, 6.92, -105.58, 1.6, 3.6, 0.16, white)
+  for (const x of [73.54, 76.95]) k.box(x, 6.57, -107.5, 0.12, 4.3, 4.05, white)
+  k.box(75.245, eave + 0.06, -107.5, 3.3, 0.12, 4.05, white)
+  for (const s of [106.13, 108.62]) k.box(75.245, eave - 0.012, -s, 1.33, 0.034, 0.132, lamp)
+  for (let i = 0; i < 5; i++) {
+    const step = deck - i * 0.14,
+      s = 105.5 + i * 0.56
+    k.box(75.945, step - 0.085, -s - 0.28, 1.89, 0.17, 0.56, 'enamel:#ded2bb')
+    k.box(75.945, step, -s - 0.515, 1.88, 0.008, 0.032, '#814936')
+  }
+  k.tri([73.6, deck, -105.5], [75, deck, -105.5], [75, libraryFloor, -108.3], blueCarpet)
+  k.tri([73.6, deck, -105.5], [75, libraryFloor, -108.3], [73.6, libraryFloor, -108.3], blueCarpet)
+  for (const x of [73.675, 75, 76.816]) {
+    k.rod(x, deck + 0.96, -105.5, x, libraryFloor + 0.96, -108.3, 0.034, trim)
+    for (let j = 0; j < 3; j++) {
+      const s = 105.5 + j * 1.4,
+        y = deck - j * 0.35
+      k.rod(x, y, -s, x, y + 0.96, -s, 0.031, trim)
+    }
+  }
+  k.box(75.245, libraryFloor - 0.05, -109.6, 3.29, 0.1, 2.6, blueCarpet)
+  k.at(75.245, libraryFloor, -109.5, 0, () => {
+    k.box(0, 3.25, 0, 3.29, 2.1, 0.12, white)
+    k.box(0, 2.616, 0.077, 3.19, 0.52, 0.052, '#28415f')
+    k.sign(0, 2.616, 0.114, 2.99, 0.41, 'Central Library', 'transparent', '#fffbed', 0, {
+      font: 'Arial',
+      weight: 500,
+      tracking: 0.04,
+    })
+    k.box(0, 1.123, -1.25, 3.54, 2.26, 0.11, '#9aafbb')
+    k.box(0, 2.213, -0.682, 3.31, 0.052, 1.35, white)
+    for (const side of [-1, 1]) k.box(side * 1.674, 1.1, -0.66, 0.08, 2.2, 1.31, white)
+    const books = ['#ce7749', '#326275', '#d6b55c', '#8f4f56', '#c4c2b1']
+    for (const side of [-1, 1]) {
+      k.box(side * 0.871, 0.154, -0.935, 0.986, 0.308, 0.436, '#786453')
+      for (let j = 0; j < 5; j++) {
+        const y = 0.33 + j * 0.34
+        k.box(side * 0.871, y, -0.928, 0.986, 0.04, 0.429, '#b18e5d')
+        for (let i = 0; i < 7; i++) {
+          const h = 0.204 + ((i * i + j) % 5) * 0.019
+          k.box(side * (0.47 + i * 0.136), y + h / 2 + 0.02, -0.892, 0.126, h, 0.152, books[(i + 2 * j) % 5])
+        }
+      }
+    }
+    k.box(0, 2.13, -0.79, 2.4, 0.052, 0.114, lamp)
+    k.box(0, 1.1, -0.05, 3.29, 2.2, 0.029, pane)
+    for (const x of [-1.62, -1.14, 0, 1.14, 1.62]) k.box(x, 1.1, 0, 0.05, 2.2, 0.096, trim)
+    for (const y of [0.042, 2.184]) k.box(0, y, 0, 3.29, 0.075, 0.105, trim)
+    for (let i = -9; i <= 9; i++) k.box(i * 0.167, 1.166, 0.012, 0.069, 0.068, 0.015, '#d6e3eb')
   })
+}
 
-  // Chamfered returns frame Church Walk, and leave the upper landing open
-  // between them and New Look. The escalator supplies that strip of floor.
-  for (const side of [-1, 1]) {
-    const x = side === -1 ? 95.375 : 101.875
-    const yaw = (-side * Math.PI * 3) / 4
-    balustrade(k, x, 93.375, yaw, Math.SQRT2 * 1.25)
-    k.at(x, 0, -93.375, yaw, () => {
-      k.box(0, deck - 0.252, -0.98, 1.768, 0.496, 1.96, white)
-      k.box(0, 6.688, -1.834, 1.852, 4.132, 0.29, white)
-      k.box(0, eave + 0.061, -0.992, 1.82, 0.145, 2, white)
+function gallery(k: Kit) {
+  for (const slab of yardDeck.slabs) {
+    if (slab.y !== deck || slab.ceiling || slab.id.startsWith('yard-step-')) continue
+    const ring = slab.points.map(([x, s]): [number, number] => [x, -s])
+    yardPaving(k, slab.points)
+    k.convexGround(ring.reverse(), 4.275, white)
+  }
+  for (const {
+    a: [x, s],
+    b: [u, v],
+    guard,
+    base,
+    endBase,
+  } of yardDeck.walls) {
+    if (!guard || base !== deck || endBase !== undefined) continue
+    const length = Math.hypot(u - x, v - s)
+    k.at((x + u) / 2, 0, -(v + s) / 2, Math.atan2(v - s, u - x), () => {
+      k.box(0, (deck + 4.265) / 2, 0, length, deck - 4.285, 0.084, white)
+      rail(k, length)
     })
   }
-  k.box(107, deck - 0.25, -92, 9, 0.5, 4.01, white)
-  k.box(101.991, 6.724, -92.69, 1.452, 4.03, 0.134, white)
-  k.box(102.54, 6.724, -91.595, 0.117, 4.03, 2.25, white)
-  k.box(108.5, eave + 0.071, -92, 12.04, 0.14, 4.01, white)
-  balustrade(k, 107, 94, 0, 9)
-  for (const x of [102.5, 107, 111.5]) k.box(x, 6.5, -93.84, 0.41, 4.452, 0.38, white)
-  k.at(108.5, deck, -90.91, Math.PI, () => display(k, 12, 'rail'))
-  k.box(113, deck - 0.25, -93.575, 3, 0.5, 7.15, white)
-  k.box(113, eave + 0.072, -97.25, 3, 0.14, 6.54, white)
-  k.at(114.5, deck, -95.23, -Math.PI / 2, () => display(k, 10.55, 'landing'))
-  balustrade(k, 111.5, 95.575, Math.PI / 2, 3.15)
-  for (let i = 0; i < 7; i++) k.box(103.1 + i * 1.72, eave - 0.012, -92.5, 0.148, 0.032, 0.148, lamp)
-  for (const s of [95.2, 96.92, 98.64]) k.box(113, eave - 0.012, -s, 0.148, 0.032, 0.148, lamp)
-
-  k.box(113, deck - 0.25, -101.975, 3, 0.5, 3.05, blue)
-  k.box(113.019, 6.724, -100.489, 3.125, 4.03, 0.117, white)
-  k.at(111.5, deck, -101.975, -Math.PI / 2, () => display(k, 3.05, 'corner'))
+  for (const { points, base, height } of yardDeck.fixtures) {
+    const [[x, s], , [u, v]] = points
+    k.box((x + u) / 2, base + height / 2, -(s + v) / 2, u - x, height, v - s, white)
+  }
+  // Hold the ceiling against the two sides of the vaulted square, with
+  // the glazed Church Walk bridge spanning the intervening gap.
+  for (const [a, b] of [
+    [72, 96],
+    [101.25, 115.75],
+  ]) {
+    k.box((a + b) / 2, eave + 0.067, -90.95, b - a, 0.136, 6.1, white)
+    const lights = Math.floor((b - a) / 2.3)
+    for (let i = 0; i < lights; i++)
+      for (const s of [89.56, 92.52])
+        k.box(a + ((i + 0.5) * (b - a)) / lights, eave - 0.015, -s, 0.14, 0.034, 0.14, lamp)
+  }
+  k.box(113.625, eave + 0.067, -97.2, 4.25, 0.136, 6.4, white)
+  for (const s of [95.2, 96.92, 98.64]) k.box(113.32, eave - 0.015, -s, 0.14, 0.034, 0.14, lamp)
+  k.at(108.5, deck, -87.9, Math.PI, () => display(k, 14.5, false))
+  // The blue surround projects over H.Samuel beside the top of the stairs.
+  k.box(113.625, (deck + 4.275) / 2, -101.95, 4.25, deck - 4.275, 3.1, blue)
+  k.box(113.625, (deck + eave) / 2, -100.46, 4.25, eave - deck, 0.12, white)
+  k.at(111.5, deck, -101.95, -Math.PI / 2, () => display(k, 3.1, true))
   k.at(112.125, 0, -104.125, (-3 * Math.PI) / 4, () => {
     k.box(0, 6.5, -0.21, Math.SQRT2 * 1.25, 4.456, 0.51, blue)
     k.box(0, 6.514, 0.056, 1.19, 3.188, 0.048, 'glass:#405364')
@@ -318,6 +366,8 @@ export function lionGallery(k: Kit, night = false, rain = false) {
   link(k)
   wayfinding(k)
   gallery(k)
+  library(k)
+  upperYardShops(k, night, rain)
   lantern(k, night ? '!#263753' : rain ? '!#b9cbd5' : '!#bedff9')
   standard(k)
 }
