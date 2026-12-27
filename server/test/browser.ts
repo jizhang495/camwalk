@@ -365,6 +365,19 @@ async function cityMap(page: Page) {
   await page.keyboard.press('m')
   await dialog.waitFor()
   await dialog.getByLabel('Map of central Cambridge').waitFor()
+  // Skipping layout of offscreen groups must not hide native controls
+  // from a keyboard user. Cross a group boundary and focus the far end.
+  const directory = dialog.getByRole('navigation', { name: 'Places' }).locator('button')
+  await directory.nth(15).focus()
+  await page.keyboard.press('Tab')
+  assert(await directory.nth(16).evaluate((button) => button === document.activeElement))
+  await directory.last().focus()
+  await directory.last().evaluate((button) => {
+    const nav = button.closest('nav')!.getBoundingClientRect()
+    const row = button.getBoundingClientRect()
+    if (row.bottom <= nav.top || row.top >= nav.bottom) throw new Error('Focused place is outside the list')
+  })
+  await directory.first().focus()
   const search = dialog.getByRole('searchbox')
   await search.fill('Sydney Street')
   await search.press('Enter')

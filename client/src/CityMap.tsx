@@ -872,6 +872,9 @@ function Atlas({
     for (const { Icon } of results) {
       if (!icons.has(Icon)) icons.set(Icon, `${iconPrefix}-${icons.size}`)
     }
+    // Let the browser skip styling and laying out whole offscreen groups.
+    // Keep every button mounted for focus, find and controller traversal.
+    const groupSize = 16
     return (
       <nav aria-label="Places">
         <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>
@@ -886,37 +889,39 @@ function Atlas({
             No match. Try another name or tap the map to drop a pin.
           </span>
         )}
-        {results.map((place) => {
-          const { name, Icon, color } = place
-          const indoor = arcadeDirectory.get(name)
-          return (
-            <button
-              key={name}
-              aria-label={'Route to ' + name}
-              aria-pressed={waypoint?.name === name}
-              onMouseMove={() => setHover(places.includes(place) ? place : undefined)}
-              onMouseLeave={() => setHover(undefined)}
-              onClick={() => choose(place, focus)}
-            >
-              <i style={{ color, background: color + '15' }}>
-                <svg aria-hidden="true" width="18" height="18">
-                  <use href={`#${icons.get(Icon)}`} />
-                </svg>
-              </i>
-              <span>
-                {indoor ? (
-                  <>
-                    {indoor.label}
-                    <span className="city-floor-address">{indoor.address}</span>
-                  </>
-                ) : (
-                  name
-                )}
-              </span>
-              <small title="Direct distance">{directMetres(me, place.pos, place.y)}</small>
-            </button>
-          )
-        })}
+        {Array.from({ length: Math.ceil(results.length / groupSize) }, (_, group) => (
+          <div className="city-places" key={group}>
+            {results.slice(group * groupSize, (group + 1) * groupSize).map((place) => {
+              const { name, Icon, color } = place
+              const indoor = arcadeDirectory.get(name)
+              return (
+                <button
+                  key={name}
+                  aria-label={'Route to ' + name}
+                  aria-pressed={waypoint?.name === name}
+                  onMouseMove={() => setHover(places.includes(place) ? place : undefined)}
+                  onMouseLeave={() => setHover(undefined)}
+                  onClick={() => choose(place, focus)}
+                >
+                  <svg aria-hidden="true" style={{ color, background: color + '15' }}>
+                    <use href={`#${icons.get(Icon)}`} />
+                  </svg>
+                  <span>
+                    {indoor ? (
+                      <>
+                        {indoor.label}
+                        <span className="city-floor-address">{indoor.address}</span>
+                      </>
+                    ) : (
+                      name
+                    )}
+                  </span>
+                  <small title="Direct distance">{directMetres(me, place.pos, place.y)}</small>
+                </button>
+              )
+            })}
+          </div>
+        ))}
       </nav>
     )
   }, [results, roster, me, category, query, waypoint?.name, choose, iconPrefix, level])
