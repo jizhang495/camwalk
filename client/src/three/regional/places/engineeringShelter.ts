@@ -1,5 +1,5 @@
 import type { Place } from '../placePainters'
-import { pave } from '../placeParts'
+import { pave, type P3 } from '../placeParts'
 import { panel } from '../westCambridgeLabs'
 import { yawOf } from '../../streetPlan'
 
@@ -68,21 +68,31 @@ export default {
       'aggregate:#c2b6a0'
     )
   },
-  // Small scalloped outline immediately west of the clean rooms. OSM 16 Dec
-  // 2026 has twenty edges but no level, name or use. The 11 Dec 2019 flight
-  // gives no accepted fit. A low screened shelter with a folded metal cap is
-  // an estimate. Keep the existing collision outline and no public entrance.
+  // Scalloped outline west of the clean rooms. EA 2022 composite TL4055,
+  // flight P_10771 on 11 Dec 2019. Last returns minus terrain, 1 m inside
+  // the OSM ring, give two peaks and a saddle midway between vertices 3
+  // and 13. The folds, screened sides, eaves and metal finish are estimates.
+  // https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_last_return_dsm/2022/1/TL4055
+  // https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TL4055
   homes: {
     w161871538(k, { points }) {
-      const x = -1676.3,
-        z = -741.6
+      const west: P3 = [-1679.91, 5.41, -742.37]
+      const east: P3 = [-1672.94, 5.25, -741.17]
+      const saddle: P3 = [-1676.2, 4.45, -741.6]
       const steel = 'metal:#929897'
+      const light = 'metal:#adb5b4'
       points.forEach((a, i) => {
         const b = points[(i + 1) % points.length]
         const w = Math.hypot(b[0] - a[0], b[1] - a[1])
         const y = i % 2 ? 2.72 : 2.97
         const end = i % 2 ? 2.97 : 2.72
-        k.tri([a[0], y, a[1]], [b[0], end, b[1]], [x, 3.46, z], i % 2 ? 'metal:#adb5b4' : steel)
+        const peak = i >= 3 && i < 13 ? east : west
+        const rim: P3 = [a[0], y, a[1]]
+        k.tri(rim, [b[0], end, b[1]], peak, i % 2 ? light : steel)
+        if (i === 3 || i === 13) {
+          k.tri(saddle, rim, peak, steel)
+          k.tri(rim, saddle, peak === east ? west : east, light)
+        }
         k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yawOf(a, b), () => {
           k.box(0, 1.16, -0.058, w, 2.6, 0.11, 'metal:#596669')
           k.box(-w / 2, y / 2 - 0.09, 0, 0.115, y + 0.18, 0.13, steel)
