@@ -100,6 +100,38 @@ test('The Ridgeway mound and the Hauser pond have their surveyed relief', () => 
     assert.ok(terrainHeight(x, z) > 8.9, `ground under the boards and ramp at ${x},${z}`)
 })
 
+test('The Castle Mound steps climb to a walkable plateau above Castle Court', () => {
+  const steps = region.roads.find((way) => way.id === 'w32243383')!.points
+  const summit = region.pois.find((p) => p.id === 'n314662327')!.point
+  assert.deepEqual(steps.at(-1), summit)
+  near(walkHeight(...summit), 27.07, 0.1)
+  near(walkHeight(-192, -896), 26.92, 0.1)
+  near(walkHeight(-196, -886), 25.9, 0.15)
+
+  // The old coarse grid dropped over a metre on the last uphill section.
+  for (let i = 1; i < steps.length; i++) {
+    const [x, z] = steps[i - 1]
+    const [u, v] = steps[i]
+    const count = Math.ceil(4 * Math.hypot(u - x, v - z))
+    let last = walkHeight(x, z)
+    for (let j = 1; j <= count; j++) {
+      const a = x + ((u - x) * j) / count
+      const b = z + ((v - z) * j) / count
+      const height = walkHeight(a, b)
+      assert.ok(streetClear(a, b, 0.35), `blocked at ${a},${b}`)
+      assert.ok(height >= last - 0.001, `downhill at ${a},${b}`)
+      last = height
+    }
+  }
+  // The shelter and Braeside on opposite sides of the mound retain their levels.
+  for (const [id, level] of [
+    ['w139269917', 12.71],
+    ['w137995642', 13.23],
+  ] as const) {
+    near(foundationLevel(region.buildings.find((f) => f.id === id)!), level, 0.02)
+  }
+})
+
 test('Draping preserves winding, area, texture coordinates and slope across survey joins', () => {
   type V = [number, number, number] & { uv?: [number, number] }
   const point = (x: number, z: number): V =>
@@ -113,6 +145,7 @@ test('Draping preserves winding, area, texture coordinates and slope across surv
     [-512, -512],
     [-1888, -1472],
     [-1840, -480],
+    [-224, -864],
   ]) {
     const a = point(x - 6.2, z - 16.3),
       b = point(x + 13.4, z + 11.2),

@@ -15,7 +15,8 @@ export default {
     [-238.3, -468.7, 11, 13.5, 'Quercus ilex'],
     [-295.5, -484, 20, 10],
     [-294.6, -466, 12.6, 6.6],
-    // The tall plane of the Master's Garden
-    [-99.8, -548.1, 28, 23, 'Platanus'],
+    // The Master's Garden plane. The first-return canopy reaches roughly
+    // Y 33.4 on the Castle Mound skyline, over a Y 1.3 lawn in the game.
+    [-99.8, -548.1, 32, 23, 'Platanus'],
   ],
 } satisfies PlacePlan

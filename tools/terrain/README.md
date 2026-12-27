@@ -92,6 +92,7 @@ We make two local compromises for the single water surface.
 | Mill Lane station | −112, 264 | −96, 284 | 1 m | 17 × 21 |
 | Ridgeway mound | −1888, −1520 | −1840, −1472 | 2 m | 25 × 25 |
 | Hauser Forum pond | −1920, −528 | −1840, −480 | 1 m | 81 × 49 |
+| Castle Mound | −224, −928 | −160, −864 | 2 m | 33 × 33 |
 
 1. Extend land levels into the channel using the nearest dry survey cells
    outside a 1.25 m buffer. This avoids pulling the banks down towards
@@ -103,24 +104,34 @@ We make two local compromises for the single water surface.
    removes the deck and parts of the banks. Diffuse steep height changes,
    with tighter limits along mapped carriageways. The limits apply to
    individual grid edges during smoothing. Fixed bridge controls, diagonal
-   slopes and quantisation can exceed them. Restore the measured crest
-   at Castle Mound, where mapped steps climb a genuine steep slope, with
-   a 24 m radius taper back to the surrounding terrain.
+   slopes and quantisation can exceed them. On the outer grid, restore
+   Castle Mound’s crest with a 24 m radius taper. The local inset below
+   resolves the plateau and steps.
 4. Align finer grids to the exact height and north-west to south-east
    triangle diagonal of the containing grid. Blend over one coarse cell.
    The outer grid uses 5 cm increments and finer grids use 2.5 cm increments.
    Parent vertices along an inner seam use whole multiples of that seam's
    subdivision count so every new edge sample is exactly representable.
 
-The mound and the pond are small insets in the 16 m grid. They take the
+The two mounds and the pond are small insets in the 16 m grid. They take the
 survey without street smoothing and leave every height outside unchanged.
 `parent` in the output is the index of the grid that each one refines. The
 decoder takes the perimeter from the parent, so the seams stay closed. The
-two add about 1.6 kB to the compressed file.
+three add about 2.6 kB to the compressed file.
 
 - The mound beside Storey’s Field stands about 2.2 m above the 16 m ground.
   The laser survey flown on 11 December 2019 shows it, as do photographs
   from 2017.
+- At Castle Mound, the 1 m bare-earth survey on `TL4055` puts the top of
+  steps `w32243383` at 32.45 m ODN. The final section now climbs to 27.07 m
+  above the Cam at `n314662327`. The 16 m grid alone dropped to 24.40 m
+  there, hiding the roof of King’s College Chapel behind St Giles’ Church.
+  Within 28 m of (−190, −892), blend the outer 4 m back to the parent
+  surface. This keeps the Castle Court shelter `w139269917` and Braeside
+  `w137995642` at their original levels to within 1.3 cm. On steep flanks,
+  spread excess grade across neighbouring triangles before quantisation.
+  Check both diagonally opposed triangles of every cell against the 0.70
+  grade limit and walk the approach from footway `w32243391`.
 - At the pond the inset lowers only the cells wholly inside the mapped pond
   `w164021979` and wetland `w437731468`. It keeps the 16 m ground below the
   ramp, the boards and the ground outside to 1.3 cm, so floors and paths stay

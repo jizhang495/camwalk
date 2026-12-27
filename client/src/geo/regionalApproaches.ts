@@ -40,12 +40,13 @@ const regionAliases: Record<string, string[]> = {
   'University of Cambridge Sports Centre': ['University Sports Centre', 'Cambridge University Sports Centre'],
 }
 const regionalStops = new Map<string, Viewpoint>(
-  region.pois.map(({ tags, point, view, pitch }) => [
+  region.pois.map(({ id, tags, point, view, pitch }) => [
     tags.name,
     {
       name: tags.name,
       pos: point,
-      view,
+      // Look out from Castle Mound over St Giles towards both chapels.
+      view: id === 'n314662327' ? [-188.52, -887.19] : view,
       pitch: pitch ?? (tags.amenity || tags.railway || tags.tourism ? 0.075 : 0),
       aliases: regionAliases[tags.name] ?? [],
     },

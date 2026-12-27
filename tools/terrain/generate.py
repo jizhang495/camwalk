@@ -37,6 +37,7 @@ GRIDS = (
 # Small grids set straight into the outer one, where 16 m cells lose a landform.
 MOUND = (-1888, -1520, -1840, -1472, 2)  # Ridgeway, beside Storey's Field
 POND = (-1920, -528, -1840, -480, 1)  # Hauser Forum
+CASTLE = (-224, -928, -160, -864, 2)  # Castle Mound, n314662327
 WEST, SOUTH, EAST, NORTH = 541250, 255350, 548350, 262200
 NORTH_TILES = {
     'dtm-TL4060.zip': 'f9d45670e93eef604c09cbb25cd2a0abbb44ecd6bec65094e773b34a12ba25f9',
@@ -359,6 +360,31 @@ def hollow(x, z, y, ground):
     return np.where(free, np.minimum(level, ground), ground)
 
 
+def castle_mound(x, z, y, ground):
+    # The summit has room to walk around. Keep its surveyed plateau and
+    # steps w32243383. Blend back over 4 m before the shelter w139269917
+    # and Braeside w137995642, leaving their supporting triangles fixed.
+    radius = np.hypot(x + 190, z + 892)
+    free = radius < 28
+    level = ground + ramp((28 - radius) / 4) * (y - ground)
+
+    # Steep sides and the join to the coarse slopes can exceed walking
+    # grade. Diffuse only the excess on the two actual mesh triangles.
+    # Leave headroom below 0.70 for rounding the heights to 2.5 cm.
+    limit = .68 * CASTLE[-1]
+    nw, ne, sw, se = np.s_[:-1, :-1], np.s_[:-1, 1:], np.s_[1:, :-1], np.s_[1:, 1:]
+    for _ in range(1024):
+        correction = np.zeros_like(level)
+        for corner in (ne, sw):
+            a, b = level[nw] - level[corner], level[se] - level[corner]
+            weight = .1 * (1 - limit / np.maximum(limit, np.hypot(a, b)))
+            correction[nw] -= weight * a
+            correction[se] -= weight * b
+            correction[corner] += weight * (a + b)
+        level[free] += correction[free]
+    return level
+
+
 def inset(dtm, project, coarse, parent, rect):
     # Leave the outer grid exactly as it is. The decoder takes the perimeter
     # from its triangles, so nothing changes outside and the seam stays shut.
@@ -367,6 +393,8 @@ def inset(dtm, project, coarse, parent, rect):
     ground = parent_plane(region, y.shape, ratio) / SCALE
     if rect == POND:
         y = hollow(x, z, y, ground)
+    elif rect == CASTLE:
+        y = castle_mound(x, z, y, ground)
     y[[0, -1]], y[:, [0, -1]] = ground[[0, -1]], ground[:, [0, -1]]
     return y
 
@@ -398,7 +426,7 @@ def generate():
             fit_edge(heights[-1], GRIDS[i-1], rect, data)
         heights.append(data)
     layout = [(rect, i-1) for i, rect in enumerate(GRIDS)]
-    for rect in (MOUND, POND):
+    for rect in (MOUND, POND, CASTLE):
         heights.append(np.rint(inset(dtm, project, heights[0], GRIDS[0], rect) * SCALE).astype('<i2'))
         layout.append((rect, 0))
     grids = []
