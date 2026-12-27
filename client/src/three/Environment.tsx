@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as T from 'three'
+import { arcadeShelter } from './grandArcade/shelter'
 
 export function Fire() {
   const light = useRef<T.PointLight>(null)
@@ -63,6 +64,7 @@ export function Rain() {
             vec4 p=modelViewMatrix*vec4(position,1.);
             float tail=mod(float(gl_VertexID),2.);
             alpha=mix(.29,.014,tail)*smoothstep(.88,3.2,-p.z)*(1.-smoothstep(9.,16.,-p.z));
+            ${arcadeShelter}
             gl_Position=projectionMatrix*p;
           }`}
         fragmentShader={`
