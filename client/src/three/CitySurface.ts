@@ -7,7 +7,7 @@ import { rails, railTop, channels, hostelSlip } from './causeway'
 import { terrainBreaks } from './terrainDrape'
 import { sidneyFurniture } from './SidneyPaving'
 import { universityBays } from './SouthPaving'
-import { arcadeSurfaces } from './grandArcade/collision'
+import { arcadeSolids, arcadeSurfaces } from './grandArcade/collision'
 import { hiltonDoors, hiltonPoint, hiltonPorch } from './hiltonPlan'
 import { streetObstacles } from './fixtures'
 import { gibbsId, gateRadius, spring, passageEdge, wallSegments } from './blocks/gibbsPassage'
@@ -390,6 +390,13 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   )
   for (const f of buildings) {
     if (f.tags.building === 'roof' && !f.id.startsWith('w400')) continue
+    const islands = arcadeSolids.get(f)
+    if (islands) {
+      // The survey falls 3.6 m below the mall floor. Keep the chase
+      // camera inside the arcade even at the top of a jump.
+      for (const ring of islands) loop(ring, 12)
+      continue
+    }
     const h =
       f.id === 'w400160677' || f.id === 'w400160686'
         ? 2.58
@@ -420,9 +427,7 @@ export function collisionTrimesh(fields?: TerrainField[]) {
         continue
       }
       if (f.id !== 'w164708972') {
-        // The survey falls 3.6 m below the level mall floor. Keep the
-        // chase camera inside the shop walls even at the top of a jump.
-        loop(ring, f.id === 'w273015950' ? 12 : h)
+        loop(ring, h)
         continue
       }
       // The porters' lodge forms a tunnel across Wilkins' Screen.
@@ -444,7 +449,7 @@ export function collisionTrimesh(fields?: TerrainField[]) {
       for (const dz of [-1.68, 1.68]) wall([-22.3, -37.88 + dz], [-13.1, -38.87 + dz], 4)
     }
   }
-  arcadeSurfaces(level, absoluteWall)
+  arcadeSurfaces(level, absoluteWall, (a, b, c) => faces.push(p.vertex(a), p.vertex(b), p.vertex(c)))
   // At the University Centre the upper storeys project over the pavement.
   // Leave the full ground-floor recess open below the soffit.
   for (const { a, b, left, right, low, high } of universityBays) {

@@ -38,13 +38,14 @@ import {
   doorHalf,
   doorLocal,
   doorSide,
+  hallLocal,
   hallPoint,
   hallStart,
-  hallStop,
   hallYaw,
   lobbyDepth,
 } from '../../client/src/three/arcadePlan'
 import { arcadeCrossing } from '../../client/src/three/grandArcade/crossing'
+import { rise } from '../../client/src/three/grandArcade/plan'
 import { hiltonPoint } from '../../client/src/three/hiltonPlan'
 import { xuBench, xuFence, xuZhimo } from '../../client/src/geo/xuZhimo'
 import { addressLabels, physicalPosition, sites } from '../../client/src/geo/mapLabels'
@@ -1482,7 +1483,7 @@ test('The three Downing Street doors have a public approach under the canopy', (
   assert.ok(land(hiltonPoint(2.525, 2.877)).snapped)
 })
 
-test('Rapier reaches the St Andrew’s Street shops and walks through Grand Arcade and back', () => {
+test('Rapier reaches the St Andrew’s Street shops and every Grand Arcade and Lion Yard exit', () => {
   const start = resolveWaypoint('St Andrews Street')!.pos
   let here = start
   for (const site of [...andrewFronts].sort((a, b) => a.pos[1] - b.pos[1])) {
@@ -1493,37 +1494,80 @@ test('Rapier reaches the St Andrew’s Street shops and walks through Grand Arca
   const lobby = arcadePoint(0, 1.25 - lobbyDepth)
   const p = assertGuidedWalk(here, lobby, 4, 'Grand Arcade lobby')
 
-  // Keep the same capsule across the doors, the bend and the return.
-  // Give it straight legs by hand so this walk needs no indoor routing.
+  // Keep one capsule on foot through both centres. Explicit turns keep
+  // this check of the physical passages independent of indoor routing.
   function walk(path: Vec2[], speed: number) {
     const guide = followRoute(p, path.at(-1)!, undefined, path)
     for (let tick = 0; ; tick++) {
-      assert.ok(tick < 1000, 'Stalled inside Grand Arcade')
+      assert.ok(tick < 2000, 'Stalled at ' + hallLocal(p.x, p.z))
       const v = guide.step(p, speed, world.timestep)
       if (typeof v === 'string') {
-        assert.equal(v, 'arrived')
+        assert.equal(v, 'arrived', 'Blocked at ' + hallLocal(p.x, p.z))
         break
       }
       const y = p.y
       motor.move(player, capsule, p, v.x, v.z, false)
       world.step()
-      assert.ok(Math.abs(p.y - y) < 0.03, 'Step at ' + [p.x, p.z])
-      assert.ok(Math.abs(p.y - walkHeight(p.x, p.z)) < 0.035, 'Lost floor at ' + [p.x, p.z])
+      const at = hallLocal(p.x, p.z)
+      assert.ok(streetClear(p.x, p.z, radius), 'Clipped an obstacle at ' + at)
+      assert.ok(Math.abs(p.y - y) < 0.03, 'Step at ' + at)
+      assert.ok(Math.abs(p.y - walkHeight(p.x, p.z)) < 0.035, 'Lost floor at ' + at)
     }
   }
+  function outAndBack(...path: Vec2[]) {
+    walk(path, 4)
+    walk(path.reverse(), 12.8)
+  }
+
   const bend = hallPoint(0, hallStart + 1)
-  const bridge = hallPoint(0, hallStop - 0.75)
-  walk([lobby, bend, bridge], 4)
-  // Continue until the glass screen stops the capsule under the bridge.
+  const court = hallPoint(0, 82)
+  const south = hallPoint(-8.5, 85)
+  const lifts = hallPoint(-9.3, 98)
+  walk([lobby, bend, court, south, lifts], 4)
+  // The glazed end of the South Lifts lobby stays closed.
   for (let i = 0; i < 18; i++) {
     motor.move(player, capsule, p, -4 * Math.sin(hallYaw), -4 * Math.cos(hallYaw), false)
     world.step()
   }
-  const gap = distance([p.x, p.z], hallPoint(0, hallStop))
+  const gap = 99 - hallLocal(p.x, p.z)[1]
   assert.ok(gap > radius - 0.02 && gap < radius + 0.08)
   assert.ok(Math.abs(p.y - arcadeFloor) < 0.02)
-  walk([bridge, bend, lobby], 12.8)
+
+  // Follow w375384960 under both bridges. Go beyond each street
+  // threshold before turning back, including both Fisher Square doors.
+  const mall = hallPoint(12, 87)
+  const link = hallPoint(70, 99.7)
+  const yard = hallPoint(98.6, 99.7)
+  walk([lifts, south, court, mall, link], 4)
+  outAndBack(link, hallPoint(71, 118), hallPoint(71.7, 131.7), hallPoint(88, 131.7))
+  walk([link, yard], 4)
+  outAndBack(yard, hallPoint(98.6, 49)) // Church Walk
+  outAndBack(yard, hallPoint(98.6, 125), hallPoint(91.5, 125), hallPoint(91.5, 130.5))
+  outAndBack(yard, hallPoint(98.6, 107.5), hallPoint(161, 107.5)) // Petty Cury
+  walk([yard, link, mall, court, bend, lobby], 12.8)
   assertGuidedWalk(lobby, start, 5.5, 'Return past the bus stops')
+})
+
+test('Grand Arcade and Lion Yard floors meet the planned grades and the street flags', () => {
+  // Check the actual collision surface against the plan, even where the
+  // two height queries could agree on bare terrain beneath a missing deck.
+  for (const [x, s] of [
+    [0, 63.5], // St Andrew’s hall into the court
+    [12, 87],
+    [72.7, 99.7], // under the link
+    [82, 99.7],
+    [98.6, 99.7], // Lion Yard
+    [82, 131.7], // Fisher Square from Grand Arcade
+    [91.5, 126], // Fisher Square from Lion Yard
+    [98.6, 59], // Church Walk
+    [145, 107.5], // Petty Cury
+    [158.5, 107.5],
+  ]) {
+    const pos = hallPoint(x, s)
+    const floor = probeFloor(world, R, ...pos)
+    const y = Math.max(terrainHeight(...pos), arcadeFloor + rise(x, s))
+    assert.ok(floor && Math.abs(floor.y - y) < 0.003, 'Off grade at ' + [x, s])
+  }
 })
 
 test('Grand Arcade guidance finishes all three door crossings on foot after key release', () => {

@@ -12,11 +12,9 @@ import {
   doorHead,
   doorSide,
   hallEnd,
-  hallHalf,
   hallOpening,
   hallPoint,
   hallStart,
-  hallStop,
   hallYaw,
   lobbyDepth,
   lobbyWidth,
@@ -170,13 +168,6 @@ function lining(k: Kit) {
     k.box((a + b) / 2, (ceiling + 0.84) / 2, -hallStart + 0.075, b - a, ceiling - 0.84, 0.15, limestone)
     k.box((a + b) / 2, 0.42, -hallStart + 0.075, b - a, 0.84, 0.15, plinth)
   }
-  // The limit of this walk is visible even without the detail pack.
-  // The tinted screen leaves a sightline through to the central atrium.
-  k.box(0, 2.285, -hallStop - 0.036, hallHalf * 2, 4.57, 0.028, 'plateGlass:#b9d5d6')
-  for (const y of [0.102, 1.015, 3.68])
-    k.box(0, y, -hallStop - 0.04, hallHalf * 2, y < 1 ? 0.204 : 0.067, 0.08, bronze)
-  for (let j = -5; j <= 5; j += 2)
-    k.box((j * hallHalf) / 5, 2.28, -hallStop - 0.047, 0.056, 4.56, 0.094, bronze)
 }
 
 export function arcadeShell(k: Kit, foundation: number) {

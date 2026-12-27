@@ -88,10 +88,8 @@ export const hallOpening: Vec2 = [-4, 2.5]
 export const hallHalf = 4.1
 export const hallSpring = 14.5
 // Upper levels w1539977595 and w1541037816 cross the end of this arm.
-// The screen below them is the playable limit, short of the main atrium.
 export const bridgeStart = 60.9
 export const bridgeSoffit = 4.55
-export const hallStop = 62.8
 export const hallEnd = 63.5
 
 // From the threshold to the skewed opening under the six inner windows.
@@ -133,7 +131,8 @@ for (const side of [-1, 1]) {
   })
 }
 
-function jamb(side: number) {
+// From one jamb on St Andrew's Street to the opening into the court.
+export function arcadeEntrance(side: number) {
   return [
     arcadePoint(side * lobbyWidth, 0),
     arcadePoint(side * lobbyWidth, -lobbyDepth + doorHalfDepth),
@@ -143,12 +142,6 @@ function jamb(side: number) {
     arcadeLobbyDeck[side > 0 ? 1 : 4],
     arcadeLobbyDeck[side > 0 ? 2 : 3],
     hallPoint(side * hallHalf, hallStart),
-    hallPoint(side * hallHalf, hallStop),
+    hallPoint(side * hallHalf, hallEnd),
   ]
-}
-
-export function arcadeEntrance(points: Vec2[]) {
-  const i = points.findIndex(([x, z]) => x === arcadeDoor[0] && z === arcadeDoor[1])
-  if (i < 0) return points
-  return [...points.slice(0, i), ...jamb(1), ...jamb(-1).reverse(), ...points.slice(i + 1)]
 }

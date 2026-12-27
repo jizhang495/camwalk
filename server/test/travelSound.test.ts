@@ -6,7 +6,8 @@ import { streetSound, type Listening } from '../../client/src/audio/streetSound'
 import { durations, sampleRate, synthesise } from '../../client/src/audio/synthesis'
 import { gameVolume, voiceVolume } from '../../client/src/audio/volume'
 import { arcadeFloor, arcadePoint, doorPoint, hallPoint } from '../../client/src/three/arcadePlan'
-import { reportArcadeDoor } from '../../client/src/three/grandArcade/sound'
+import { church, fisher, north, petty, rise } from '../../client/src/three/grandArcade/plan'
+import { arcadeCover, reportArcadeDoor } from '../../client/src/three/grandArcade/sound'
 import { saxCorner } from '../../client/src/three/life/saxCorner'
 import { reportStreetSound } from '../../client/src/three/life/sources'
 
@@ -187,6 +188,45 @@ test('Grand Arcade shelters the listener gradually and releases the street mix o
   move(2, { ...pose(...hallPoint(8, 16)), y: arcadeFloor })
   assert.ok(rain.gain.value > 0.9 * wet, 'Outside the arcade walls')
   stop()
+})
+
+test('Grand Arcade and Lion Yard share continuous cover up to the four open street passages', () => {
+  const cover = (x: number, s: number, height = 0) =>
+    arcadeCover({ ...pose(...hallPoint(x, s)), y: arcadeFloor + rise(x, s) + height })
+  // Under the bridges, both lift lobbies, the rising link and all three Lion Yard arms.
+  for (const [x, s] of [
+    [0, 63.5],
+    [0, 78],
+    [-9.2, 97],
+    [12, 87],
+    [41, 92],
+    [70.7, 115],
+    [72, 131.6],
+    [72.75, 99.7],
+    [83, 99.7],
+    [104, 102],
+    [98, 72],
+    [145, 107.5],
+    [97.3, 124],
+  ])
+    assert.equal(cover(x, s), 1, 'Gap at ' + [x, s])
+  assert.equal(cover(88.7, 131.1), 0, 'Fisher Square between the two passages')
+  assert.equal(cover(83, 99.7, 6), 0, 'Above the deck')
+
+  for (const [[x, s], [u, v]] of [
+    [north[3], north[4]],
+    [fisher[3], fisher[4]],
+    [church[2], church[3]],
+    [petty[2], petty[3]],
+  ]) {
+    const width = Math.hypot(u - x, v - s)
+    const at = (depth: number) =>
+      cover((x + u) / 2 + (depth * (v - s)) / width, (s + v) / 2 + (depth * (x - u)) / width)
+    assert.equal(at(-1), 0)
+    assert.ok(at(0) < 0.001)
+    assert.ok(Math.abs(at(2) - 0.5) < 0.001)
+    assert.equal(at(4.5), 1)
+  }
 })
 
 test('Grand Arcade doors follow the threshold, cancel on reversal and respect mute', async (t) => {

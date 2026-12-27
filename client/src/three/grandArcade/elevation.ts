@@ -1,4 +1,4 @@
-import { hallHalf, hallStart, hallStop } from '../arcadePlan'
+import { hallHalf, hallStart } from '../arcadePlan'
 import type { Kit } from '../kit'
 import { uniqloBadge } from './uniqlo'
 
@@ -45,9 +45,4 @@ export function elevation(k: Kit, night = false) {
     k.box(0, 14.22, 0.087, hallHalf * 2, 0.21, 0.177, sandstone)
     k.box(0.75, 3.918, 0.035, 6.56, 0.166, 0.089, 'portland:#d8b590')
   })
-  // Two bands of manifestations make the closed screen at the limit of
-  // the walk legible without losing the views under the bridges.
-  for (let j = -27; j <= 27; j++)
-    for (const y of [0.89, 1.47])
-      k.box(j * 0.147, y, -hallStop - 0.009, 0.044, 0.044, 0.008, '#fffaed', 0, 0, Math.PI / 4)
 }

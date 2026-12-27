@@ -2,32 +2,36 @@ import type { Pose } from '@camwalk/shared'
 import type { Excerpt } from '../../audio/marketSound'
 import { sampleRate } from '../../audio/synthesis'
 import { gameVolume } from '../../audio/volume'
-import {
-  arcadeFloor,
-  doorLocal,
-  doorPoint,
-  hallHalf,
-  hallLocal,
-  hallStart,
-  hallStop,
-  lobbyWidth,
-} from '../arcadePlan'
+import { arcadeFloor, doorLocal, doorPoint, hallLocal, lobbyWidth } from '../arcadePlan'
+import { nearest } from '../roadPlan'
+import { arcadeHeight } from './collision'
+import { church, fisher, north, petty } from './plan'
 
 const [x, z] = doorPoint
 const door = { x, z, y: arcadeFloor, radius: 12 }
 
-// Fade across three metres each side of the doors. The lobby turns
-// slightly into the hall, which ends at the screen under the bridges.
+const fade = (t: number) => t * t * (3 - 2 * t)
+
+// The glazed lobby extends onto the street flags. Keep its original
+// transition from three metres outside the doors to three metres inside.
 export function arcadeCover(p: Pose) {
-  if (Math.abs(p.x - x) > hallStop || Math.abs(p.z - z) > hallStop) return 0
-  if (p.y < arcadeFloor - 1 || p.y > arcadeFloor + 3) return 0
+  if (Math.abs(p.x - x) < 5 && Math.abs(p.z - z) < 5) {
+    const [across, depth] = doorLocal(p.x, p.z)
+    if (Math.abs(across) <= lobbyWidth && Math.abs(depth) < 3)
+      return p.y < arcadeFloor - 1 || p.y > arcadeFloor + 3 ? 0 : fade(0.5 - depth / 6)
+  }
+  // The indexed deck follows both centres, including the ramps. Fade over
+  // the first four metres inside each open passage, around turns as well.
+  const floor = arcadeHeight(p.x, p.z)
+  if (floor === undefined || p.y < floor - 1 || p.y > floor + 3) return 0
   const [u, s] = hallLocal(p.x, p.z)
-  // Overlap the angled return so hugging the right jamb never admits rain.
-  if (s >= hallStart - 0.5) return s <= hallStop && Math.abs(u) <= hallHalf ? 1 : 0
-  const [across, depth] = doorLocal(p.x, p.z)
-  if (Math.abs(across) > lobbyWidth) return 0
-  const t = Math.max(0, Math.min(1, 0.5 - depth / 6))
-  return t * t * (3 - 2 * t)
+  const distance2 = Math.min(
+    nearest(u, s, north[3], north[4]),
+    nearest(u, s, fisher[3], fisher[4]),
+    nearest(u, s, church[2], church[3]),
+    nearest(u, s, petty[2], petty[3])
+  )
+  return distance2 >= 16 ? 1 : fade(Math.sqrt(distance2) / 4)
 }
 
 // A geared drive under the rush of air, then the rubber stop seating.

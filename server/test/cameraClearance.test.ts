@@ -18,16 +18,17 @@ import {
   doorHead,
   doorLocal,
   doorSide,
+  hallEnd,
   hallHalf,
   hallLocal,
   hallPoint,
-  hallStop,
   hallYaw,
   lobbyDepth,
 } from '../../client/src/three/arcadePlan'
 import { bridgeSection, camHeadroom, raised } from '../../client/src/three/bridgeProfile'
 import { cameraArm, cameraRadius, cameraReach, sweepCamera } from '../../client/src/three/cameraArm'
 import { cityCollision } from '../../client/src/three/CitySurface'
+import { rise } from '../../client/src/three/grandArcade/plan'
 import { till } from '../../client/src/three/life/puntDeck'
 import { axisHeight, standingEyeHeight } from '../../client/src/three/motor'
 import { probeFloor } from '../../client/src/three/navigation'
@@ -95,7 +96,7 @@ test('The punt camera stops at the soffit while walking and map arrivals use the
 function checkArcade(world: R.World, ball: R.Ball) {
   function look([x, z]: Vec2, yaw: number, pitch = 0, jump = 0) {
     const ground = probeFloor(world, R, x, z)
-    assert.ok(ground)
+    assert.ok(ground, 'Missing camera footing at ' + hallLocal(x, z))
     const eye = new Vector3(x, ground.y + standingEyeHeight + jump, z)
     const forward = new Vector3(0, 0, -1).applyEuler(new Euler(pitch, yaw, 0, 'YXZ'))
     const arm = cameraArm(new Vector3(), forward)
@@ -147,11 +148,50 @@ function checkArcade(world: R.World, ball: R.Ball) {
   const takeoff = hallPoint(0.82 - hallHalf, bridgeStart - 0.5)
   const jump = look(takeoff, hallYaw - Math.PI / 2, -1.39, 1.29).camera
   clearance(hallHalf + hallLocal(jump.x, jump.z)[0], 'Upper shopfront')
-  const end = hallPoint(0, hallStop - 0.75)
-  const back = look(end, hallYaw + Math.PI).camera
-  clearance(hallStop - hallLocal(back.x, back.z)[1], 'End screen')
-  const bridge = look(end, hallYaw + Math.PI / 2, -1.2).camera
-  clearance(arcadeFloor + bridgeSoffit - bridge.y, 'Lower bridge')
+
+  // Put the walker on either side of each join and the chase camera
+  // on the other. A screen or a leftover exterior wall shortens the arm.
+  function through(name: string, from: Vec2, to: Vec2) {
+    const a = hallPoint(...from)
+    const b = hallPoint(...to)
+    const yaw = Math.atan2(a[0] - b[0], a[1] - b[1])
+    assert.equal(look(b, yaw).reach, 1, name + ' forward')
+    assert.equal(look(a, yaw + Math.PI).reach, 1, name + ' back')
+  }
+  const linkX = 72.75,
+    linkS = 99.725
+  through('St Andrew’s Arcade to court', [0, 61], [0, 64.5])
+  through('South lifts', [-8.5, 86], [-8.5, 89.5])
+  through('Court to Grand Arcade', [10.5, 87], [14, 87])
+  through('North lifts', [70, 103.5], [70.5, 107])
+  through('Lion Yard link', [71, linkS], [74.5, linkS])
+  through('North lift passage alongside Lion Yard', [72.3, 131.73], [75.8, 131.73])
+  through('Grand Arcade to Fisher Square', [84.6, 131.73], [88.1, 131.73])
+  through('Church Walk', [98, 52.6], [98, 49.1])
+  through('Petty Cury', [157, 107.4], [160.5, 107.4])
+  through('Lion Yard to Fisher Square', [91.5, 126.9], [91.5, 130.4])
+
+  // The bridges and the six-metre link must still catch a rising camera.
+  // The low ceilings at the street exits follow different grades.
+  for (const [x, s, height] of [
+    [0, (bridgeStart + hallEnd) / 2, bridgeSoffit],
+    [13.75, 87, bridgeSoffit],
+    [70, linkS, bridgeSoffit],
+    [linkX, linkS, 3.7],
+    [75.875, linkS, 4.275],
+    [-9, 93, 4.3],
+    [78, 131.73, 3.7],
+    [98, 56, 3.6 + rise(98, 56)],
+    [155, 107.4, 3.6 + rise(155, 107.4)],
+    [91.5, 126, 3.6 + rise(91.5, 126)],
+  ]) {
+    const up = look(hallPoint(x, s), hallYaw, -1.39, 1.29).camera
+    clearance(arcadeFloor + height - up.y, 'Soffit at ' + [x, s])
+  }
+  for (const side of [-1, 1]) {
+    const across = look(hallPoint(linkX, linkS), hallYaw + (side > 0 ? Math.PI : 0)).camera
+    clearance(3 - side * (hallLocal(across.x, across.z)[1] - linkS), 'Lion Yard return')
+  }
 }
 
 test('The camera stays clear of sloping ground, cantilevers, Grand Arcade and long walls', async (t) => {

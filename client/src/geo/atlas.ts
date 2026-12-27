@@ -2,6 +2,7 @@ import { cityBoundary, withinCity, type Pose } from '@camwalk/shared'
 import { city, type Vec2, type Feature } from './index'
 import { decode, region } from './region'
 import { siteOutlines } from './glasshouseAndCintra'
+import { arcadeSolids } from '../three/grandArcade/collision'
 import { roadWidth, bridges, streetAxes } from '../three/streetPlan'
 import { collegePoint, collegeWalls, pembrokeIds, pembrokeRoute } from '../three/pembrokePlan'
 import { allTrees } from './trees'
@@ -104,14 +105,18 @@ function makeVectors() {
   const buildings = new Layer(),
     shops = new Layer()
   for (const source of [city.buildings, region.buildings]) {
-    for (const { id, tags: t, points, holes } of source) {
+    for (const site of source) {
+      const { id, tags: t, points, holes } = site
       if (pembrokeIds.has(id) || ['bridge', 'pedestrian'].includes(t.building)) continue
       const shop =
         t.shop ||
         ['retail', 'commercial', 'supermarket'].includes(t.building) ||
         ['restaurant', 'pub', 'cafe', 'fast_food'].includes(t.amenity)
       const layer = shop ? shops : buildings
-      layer.add(points, true, holes)
+      // Leave a gap for the public walk between the two shopping centres.
+      const islands = arcadeSolids.get(site)
+      if (islands) for (const ring of islands) layer.add(ring, true)
+      else layer.add(points, true, holes)
     }
   }
   for (const outline of siteOutlines) buildings.add(outline, true)
