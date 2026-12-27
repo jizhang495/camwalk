@@ -14,7 +14,10 @@ import {
   hallStart,
 } from '../arcadePlan'
 import { StreetConditions } from '../life/conditions'
+import { arcadeArrival } from './arrival'
 import { arcadeHeight } from './collision'
+import { shafts } from './decks'
+import { jlStreetEntrances } from './jlStreetPlan'
 import { gates, streetHead } from './portals'
 
 const [x, z] = hallPoint((hallOpening[0] + hallOpening[1]) / 2, hallStart)
@@ -28,18 +31,27 @@ const passages = Object.values(gates).map(
   ({ x, z, y, w }) =>
     new Sphere(new Vector3(x, y + streetHead / 2, z), Math.hypot(w / 2, streetHead / 2) + 0.35)
 )
+for (const gate of jlStreetEntrances) {
+  const [x, z] = hallPoint(gate.x, gate.s)
+  passages.push(
+    new Sphere(
+      new Vector3(x, arcadeFloor + gate.base + gate.head / 2, z),
+      Math.hypot(gate.width, gate.head) / 2 + 0.35
+    )
+  )
+}
 function nearMouth(x: number, z: number, gate: Sphere, margin: number) {
   return (gate.center.x - x) ** 2 + (gate.center.z - z) ** 2 < (30 + margin) ** 2
 }
-function nearby(x: number, z: number, margin = 0) {
+function nearby(x: number, z: number, margin = 0, y?: number) {
   return (
-    arcadeHeight(x, z) !== undefined ||
+    arcadeHeight(x, z, y) !== undefined ||
     nearMouth(x, z, threshold, margin) ||
     passages.some((gate) => nearMouth(x, z, gate, margin))
   )
 }
 
-// Prepare during the approach to any of the five entrances or a map
+// Prepare during the approach to any of the seven entrances or a map
 // arrival. The camera can still see inside while its walker is outside.
 export function GrandArcade() {
   const { effect } = useTravelTransition()
@@ -53,19 +65,22 @@ export function GrandArcade() {
     const { x, y, z } = camera.position
     const [u, s] = hallLocal(x, z)
     const margin = near ? 9 : 0
-    const approaching = y < arcadeFloor + 17 && nearby(x, z, margin)
+    const shaft = shafts.some((lift) => (lift.x - u) ** 2 + (lift.s - s) ** 2 < 6.5)
+    const indoor = shaft || arcadeHeight(x, z, y - 1.62) !== undefined
+    const approaching = y < arcadeFloor + (u < -15 && s < 58 ? 20.3 : 17) && (indoor || nearby(x, z, margin))
     // Build during the existing travel fade too. Only draw on arrival.
+    const arrival = arcadeArrival(camera)
     const target = effect?.destination
     const player = listener?.current
     const needed =
       approaching ||
-      !!(player && nearby(player.x, player.z, margin)) ||
-      !!(target && nearby(target.x, target.z))
+      !!(player && nearby(player.x, player.z, margin, player.y)) ||
+      !!(target && nearby(target.x, target.z, 0, arrival?.y))
     if (needed !== near) setNear(needed)
     if (!group.current) return
     group.current.visible = false
     if (!approaching) return
-    if (s >= hallStart && arcadeHeight(x, z) !== undefined) {
+    if (indoor && (s >= hallStart || u < -23)) {
       group.current.visible = true
       return
     }
@@ -102,6 +117,8 @@ export function GrandArcade() {
     <group ref={group} name="Grand Arcade interior">
       <pack.Interior />
       <pack.AutomaticDoors />
+      <pack.JlDoors />
+      <pack.LiftCar />
     </group>
   ) : null
 }

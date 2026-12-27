@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useContext, useEffect, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import {
   Color,
@@ -14,8 +14,11 @@ import { useTravelTransition } from '../../travelTransition'
 import { arcadeFloor, hallLocal, hallPoint, hallYaw } from '../arcadePlan'
 import { beginBuild, disposeGroup, Kit } from '../kit'
 import { nightGlow, wetness } from '../materials'
+import { prepareShader } from '../renderStreet'
 import { SignBudget, signVisibility } from '../signFaces'
 import { progressiveTextures } from '../textureDetail'
+import { StreetConditions } from '../life/conditions'
+import { arcadeArrival, arcadeDrawn } from './arrival'
 import { atrium } from './atrium'
 import { courtFurniture } from './courtFurniture'
 import { mallGallery } from './mallGallery'
@@ -37,20 +40,33 @@ import { furniture } from './furniture'
 import { gallery } from './gallery'
 import { roof, vaultLight } from './roof'
 import { shopfronts } from './shopfronts'
-import { sightlines, wings, type Wing } from './sightlines'
+import { arcadeView, type Section } from './sightlines'
+import { arcadeApproaches, salesFloor, storeStructure } from './johnLewis'
+import { jlStreet } from './jlStreet'
+import { upperShops } from './upperShops'
 
 export { AutomaticDoors } from './doors'
+export { JlDoors } from './JlDoors'
+export { LiftCar } from './LiftCar'
 
-type Section = Wing | 'floor'
 const rooms = {
   hall: [roof, gallery, elevation, shopfronts, furniture],
   court: [atrium, courtFurniture, southLobby],
-  mall: [mallRoof, mallGallery, mallShops],
+  mall: [mallRoof, mallGallery, mallShops, upperShops],
   north: [northLobby],
   yard: [lionGallery, lionCourt, lionShops, fisherRoof, fisherShops],
   church: [churchRoof, churchShops],
   petty: [pettyRoof, pettyShops],
+  approaches: [arcadeApproaches],
+  store: [storeStructure],
+  street: [jlStreet],
+  lower: [salesFloor(-1)],
+  ground: [salesFloor(0)],
+  first: [salesFloor(1)],
+  second: [salesFloor(2)],
+  third: [salesFloor(3)],
 }
+const sections = Object.keys(rooms) as (keyof typeof rooms)[]
 
 // All three runs of stone use one local frame for reflections, sunlight
 // and grout. Yield between runs, then batch the whole floor together.
@@ -76,7 +92,7 @@ export function* arcadeSections(k: Kit, night = false, rain = false, section?: S
     k.attach(local)
     if (section) return
   }
-  for (const room of section ? [section] : wings) {
+  for (const room of section ? [section] : sections) {
     for (const paint of rooms[room]) {
       k.at(x, arcadeFloor, z, hallYaw, () => paint(k, night, rain))
       yield
@@ -130,7 +146,7 @@ export function arcadeSigns(model: Group, sharedBudget?: SignBudget) {
       if (depth < 10) continue
       const projected = (area * Math.abs(offset.dot(normal)) * focal ** 2) / depth ** 3
       if (projected < 12) mesh.visible = false
-      else if (progressiveTextures && depth > 50 && !mesh.material.map.image) mesh.visible = budget.allow(mesh)
+      else if (progressiveTextures && !mesh.material.map.image) mesh.visible = budget.allow(mesh)
     }
   }
 }
@@ -138,6 +154,7 @@ export function arcadeSigns(model: Group, sharedBudget?: SignBudget) {
 type Room = {
   model?: Group
   job?: ReturnType<typeof beginBuild>
+  cancelPreparation?: () => void
   signs?: ReturnType<typeof arcadeSigns>
   weather: number
   lastSeen: number
@@ -147,23 +164,38 @@ type Room = {
 // out of view. Keep one time and sign budget across the whole centre.
 export function Interior() {
   const { effect } = useTravelTransition()
+  const { listener } = useContext(StreetConditions)
   const scene = useMemo(
     () => ({
       root: new Group(),
       rooms: new Map<Section, Room>(),
       budget: new SignBudget(),
-      through: sightlines(),
+      through: arcadeView(),
+      ahead: arcadeView(),
     }),
     []
   )
-  useFrame(({ camera, gl, clock }) => {
+  useFrame(({ camera, gl, clock, scene: world }) => {
     const { root, rooms, budget } = scene
     const draw = root.parent?.visible
-    const at = (!draw && effect?.destination) || camera.position
+    const arrival = arcadeArrival(camera)
+    const destination = effect?.destination
+    const at = (!draw && destination) || camera.position
     const xr = gl.xr.isPresenting
-    const { visible, prepare } = scene.through(...hallLocal(at.x, at.z), xr ? undefined : camera)
+    const { visible, prepare } = scene.through(
+      ...hallLocal(at.x, at.z),
+      at === camera.position || !arrival ? camera.position.y - arcadeFloor : arrival.y + 1.65 - arcadeFloor,
+      xr || at !== camera.position ? undefined : camera
+    )
+    // The camera can trail a walker through a turn. Prepare the space
+    // under their feet too, including a map jump within the building.
+    const next = destination ? arrival : listener?.current
+    if (draw && next && (destination || (next.x - at.x) ** 2 + (next.z - at.z) ** 2 > 1)) {
+      const ahead = scene.ahead(...hallLocal(next.x, next.z), next.y + 1.65 - arcadeFloor)
+      for (const section of ahead.visible) prepare.add(section)
+    }
     const weather = nightGlow.value + wetness.value * 2
-    const until = progressiveTextures ? performance.now() + 4 : Infinity
+    const until = progressiveTextures ? performance.now() + (arrival ? 22 : 4) : Infinity
     if (draw && progressiveTextures) budget.reset(camera)
 
     function update(section: Section, inView: boolean) {
@@ -181,6 +213,7 @@ export function Interior() {
       if (room.job && performance.now() < until) {
         const model = room.job(until)
         if (model) {
+          room.cancelPreparation?.()
           if (room.model) disposeGroup(room.model.removeFromParent())
           lightHall(model, !!nightGlow.value)
           model.name = section
@@ -188,26 +221,44 @@ export function Interior() {
           room.model = model
           room.job = undefined
           room.signs = arcadeSigns(model, budget)
+          // Start program linking on approach, including through glass.
+          // Once in view, let Three display the entire room immediately.
+          room.cancelPreparation =
+            progressiveTextures && !(draw && inView) ? prepareShader(world, model) : undefined
         }
       }
       if (room.model) room.model.visible = inView
-      if (draw && inView) room.signs?.(camera, xr, gl.domElement.height)
+      if (draw && inView) {
+        room.cancelPreparation?.()
+        room.cancelPreparation = undefined
+        room.signs?.(camera, xr, gl.domElement.height)
+      }
     }
 
-    update('floor', true)
-    for (const section of visible) update(section, true)
+    let ready = true
+    for (const section of visible) {
+      update(section, true)
+      if (!rooms.get(section)?.model) ready = false
+    }
+    if (arrival && !destination && draw && ready) arcadeDrawn(camera)
     for (const section of prepare) if (!visible.has(section)) update(section, false)
+    // Several rooms may expire together after a turn. Hide immediately,
+    // then release one set of GPU buffers at a time on quieter frames.
+    let released = false
     for (const [section, room] of rooms) {
-      if (section === 'floor' || prepare.has(section)) continue
+      if (prepare.has(section)) continue
       if (room.model) room.model.visible = false
-      if (clock.elapsedTime - room.lastSeen > 8) {
+      if (!released && clock.elapsedTime - room.lastSeen > 8 && performance.now() < until) {
+        room.cancelPreparation?.()
         if (room.model) disposeGroup(room.model.removeFromParent())
         rooms.delete(section)
+        released = true
       }
     }
   })
   useEffect(
     () => () => {
+      for (const room of scene.rooms.values()) room.cancelPreparation?.()
       disposeGroup(scene.root)
       scene.root.clear()
       scene.rooms.clear()

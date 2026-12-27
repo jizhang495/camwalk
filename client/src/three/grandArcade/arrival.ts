@@ -8,7 +8,10 @@ const arrivals = new WeakMap<Camera, Arrival>()
 // Keep the altitude of an incoming map pin locally. The district preview
 // only needs x and z, which can name five different rooms here.
 export function prepareArcade(camera: Camera, { x, y, z }: Point) {
-  if (arcadeHeight(x, z, y) === undefined) return arrivals.delete(camera)
+  if (arcadeHeight(x, z, y) === undefined) {
+    arrivals.delete(camera)
+    return
+  }
   arrivals.set(camera, { x, y, z, until: performance.now() + 2200 })
 }
 

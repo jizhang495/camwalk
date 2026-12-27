@@ -4,6 +4,7 @@ import { jlHead } from './jlApproach'
 import { jlDeck } from './jlDeck'
 import { jlBounds, jlColumns, jlCookware, jlEscalators, jlHeights, jlLift, jlVoid } from './jlPlan'
 import { jlStreetEntrances, jlStreetHead, jlStreetRing } from './jlStreetPlan'
+import type { Fixture } from './levels'
 import { liftDoor, liftHead } from './liftPlan'
 
 // Cream tile aisles, oak sales areas, panelled piers and paired recessed
@@ -40,6 +41,21 @@ function lightGrid(w: number, d: number) {
   return [Math.round(w / 2.35), Math.round(d / 2.2)]
 }
 
+function slab(k: Kit, [l, r, a, b]: Area, y: number, tint: string, underside = false) {
+  const near = underside ? -b : -a,
+    far = underside ? -a : -b
+  k.convexGround(
+    [
+      [l, near],
+      [r, near],
+      [r, far],
+      [l, far],
+    ],
+    y,
+    tint
+  )
+}
+
 // Keep the stone cross aisles and the whole cosmetics hall clear. The
 // photo of Furniture shows rugs on a larger warm grey carpeted area.
 function floorFinish(x: number, s: number, level: number) {
@@ -51,21 +67,24 @@ function floorFinish(x: number, s: number, level: number) {
   return level === 3 && (west || s < 43) ? carpet : oak
 }
 
-function paving(k: Kit, [l, r, a, b]: Area, level: number) {
+function* paving(k: Kit, [l, r, a, b]: Area, level: number, fixtures: Fixture[]) {
   const next = rng(80121 + level * 940 + l * 10 + a)
   const n = Math.round(r - l),
     w = (r - l) / n
   const [cols, rows] = lightGrid(r - l, b - a)
   const fx = (Math.PI * 2 * cols) / (r - l)
   const fs = (Math.PI * 2 * rows) / (b - a)
-  const fixtures = jlDeck.fixtures.filter(
-    ({ base, points: [p, , q] }) =>
-      base === jlHeights[level + 1] && p[0] < r + 0.5 && q[0] > l - 0.5 && p[1] < b + 0.5 && q[1] > a - 0.5
-  )
+  const reach = 0.42
+  const nearby: Fixture[] = []
+  const xs: number[] = [],
+    ss: number[] = [],
+    light: number[] = []
+
   // Split only at nearby plinths and columns. The extra vertices carry
   // contact shade on the stone or wood itself, without shadow decals.
-  function cuts(lo: number, hi: number, index: 0 | 1, nearby: typeof fixtures) {
-    const ends = [lo, hi]
+  function cuts(ends: number[], lo: number, hi: number, index: 0 | 1) {
+    ends.length = 0
+    ends.push(lo, hi)
     function add(t: number) {
       if (lo + 0.075 < t && t < hi - 0.075) ends.push(t)
     }
@@ -77,32 +96,37 @@ function paving(k: Kit, [l, r, a, b]: Area, level: number) {
       if (p[index] - lo > 0.54) add(p[index] - 0.27)
       if (hi - q[index] > 0.54) add(q[index] + 0.27)
     }
-    return ends.sort((x, y) => x - y)
+    if (ends.length > 2) ends.sort((x, y) => x - y)
   }
-  function piece(left: number, right: number, near: number, far: number, palette: string[]) {
+  function shade(x: number, s: number) {
+    let shadow = 1
+    for (const {
+      height,
+      points: [p, , q],
+    } of nearby) {
+      const dx = Math.max(p[0] - x, 0, x - q[0])
+      const ds = Math.max(p[1] - s, 0, s - q[1])
+      const depth = height < 1 ? 0.44 : 0.85
+      shadow = Math.min(shadow, 1 - depth / (1 + 46 * (dx * dx + ds * ds)))
+    }
+    if (s >= jlLift.s && Math.abs(x - jlLift.x) < 4.5) shadow = Math.min(shadow, 0.44 + 0.62 * (s - jlLift.s))
+    const pool = 0.97 - 0.07 * (Math.cos((x - l) * fx) + Math.cos((s - a) * fs))
+    return pool * shadow
+  }
+  function piece(left: number, right: number, near: number, far: number, palette: string[], row: Fixture[]) {
     const inset = 0.0015
     const tint = palette[Math.floor(next(palette.length))]
-    const nearby = fixtures.filter(
-      ({ points: [p, , q] }) =>
-        left < q[0] + 0.42 && right > p[0] - 0.42 && near < q[1] + 0.42 && far > p[1] - 0.42
-    )
-    function shade(x: number, s: number) {
-      let shadow = 1
-      for (const {
-        height,
-        points: [p, , q],
-      } of nearby) {
-        const dx = Math.max(p[0] - x, 0, x - q[0])
-        const ds = Math.max(p[1] - s, 0, s - q[1])
-        const depth = height < 1 ? 0.44 : 0.85
-        shadow = Math.min(shadow, 1 - depth / (1 + 46 * (dx * dx + ds * ds)))
-      }
-      if (s >= jlLift.s && Math.abs(x - jlLift.x) < 4.5) shadow = Math.min(shadow, 0.44 + 0.62 * (s - jlLift.s))
-      const pool = 0.97 - 0.07 * (Math.cos((x - l) * fx) + Math.cos((s - a) * fs))
-      return pool * shadow
+    nearby.length = 0
+    for (const fixture of row) {
+      const [p, , q] = fixture.points
+      if (left < q[0] + reach && right > p[0] - reach && near < q[1] + reach && far > p[1] - reach)
+        nearby.push(fixture)
     }
-    const xs = cuts(left + inset, right - inset, 0, nearby)
-    const ss = cuts(near + inset, far - inset, 1, nearby)
+    cuts(xs, left + inset, right - inset, 0)
+    cuts(ss, near + inset, far - inset, 1)
+    // Adjacent fragments of a cut tile share the same shaded corners.
+    for (let i = 0; i < xs.length; i++)
+      for (let j = 0; j < ss.length; j++) light[i * ss.length + j] = shade(xs[i], ss[j])
     for (let i = 1; i < xs.length; i++)
       for (let j = 1; j < ss.length; j++) {
         const x = xs[i - 1],
@@ -112,29 +136,24 @@ function paving(k: Kit, [l, r, a, b]: Area, level: number) {
         if (u - x < 0.001 || v - s < 0.001) continue
         const p: Point = [x, 0, -s],
           q: Point = [u, 0, -v]
-        const low = shade(x, s),
-          high = shade(u, v)
-        k.tri(p, [u, 0, -s], q, tint, undefined, [low, shade(u, s), high])
-        k.tri(p, q, [x, 0, -v], tint, undefined, [low, high, shade(x, v)])
+        const low = (i - 1) * ss.length + j - 1,
+          high = i * ss.length + j
+        k.tri(p, [u, 0, -s], q, tint, undefined, [light[low], light[high - 1], light[high]])
+        k.tri(p, q, [x, 0, -v], tint, undefined, [light[low], light[high], light[low + 1]])
       }
   }
-  k.convexGround(
-    [
-      [l, -a],
-      [r, -a],
-      [r, -b],
-      [l, -b],
-    ],
-    -0.006,
-    '#675745'
-  )
+  slab(k, [l, r, a, b], -0.006, '#675745')
   for (let s = a; s < b; s++) {
+    if (s > a && (s - a) % 2 === 0) yield
+    const row = fixtures.filter(
+      ({ points: [p, , q] }) => l < q[0] + reach && r > p[0] - reach && s < q[1] + reach && s + 1 > p[1] - reach
+    )
     const surface = (i: number) => floorFinish(l + (i + 0.5) * w, s + 0.5, level)
     for (let i = 0; i < n; ) {
       const x = l + i * w
       const palette = surface(i)
       if (palette !== oak) {
-        piece(x, x + w, s, s + 1, palette)
+        piece(x, x + w, s, s + 1, palette, row)
         i++
         continue
       }
@@ -145,7 +164,7 @@ function paving(k: Kit, [l, r, a, b]: Area, level: number) {
         while (at < end) {
           const step = at === x ? 0.67 + next(1.6) : 2.4
           const stop = at + step + 0.4 > end ? end : at + step
-          piece(at, stop, s + j / 3, s + (j + 1) / 3, oak)
+          piece(at, stop, s + j / 3, s + (j + 1) / 3, oak, row)
           at = stop
         }
       }
@@ -203,7 +222,7 @@ export function jlSpot(k: Kit, x: number, s: number, head: number, vent: boolean
 
 // Broad, irregular gradients of bounced light on the suspended ceiling.
 // Use the same unlit batch as the lenses so the underside remains pale.
-function ceiling(k: Kit, [l, r, a, b]: Area, head: number) {
+function* ceiling(k: Kit, [l, r, a, b]: Area, head: number) {
   const [cols, rows] = lightGrid(r - l, b - a)
   const w = (r - l) / cols,
     d = (b - a) / rows
@@ -230,6 +249,7 @@ function ceiling(k: Kit, [l, r, a, b]: Area, head: number) {
   for (let x = l + w / 4; x < r; x += w / 2) joint(x, x + 0.008, a, b, 0.004)
   for (let s = a + d / 4; s < b; s += d / 2) joint(l, r, s, s + 0.008, 0.006)
   for (let i = 0; i < cols; i++) {
+    if (i && i % 4 === 0 && rows > 1) yield
     for (let j = 0; j < rows; j++) {
       const x = l + i * w,
         s = a + j * d
@@ -395,17 +415,37 @@ function lining(k: Kit, level: number, height: number) {
   if (opening) wall((end + right) / 2, far, 0, right - end, jlHead[level])
 }
 
-export function jlShell(k: Kit, level: number) {
+function storey(level: number) {
   const base = jlHeights[level + 1]
   const height = (jlHeights[level + 2] ?? 20.13) - base
-  const head = height - 0.52
+  return { base, height, head: height - 0.52 }
+}
+
+// The well is visible between floors before a department has streamed in.
+// Back both finishes, retaining the exact lift and escalator openings.
+export function jlStructure(k: Kit, level: number) {
+  const { base, height, head } = storey(level)
   k.at(0, base, 0, 0, () => {
     lining(k, level, height)
     lifts(k, height, level)
     well(k, level, height)
     for (const [x, s] of jlColumns) k.at(x, 0, -s, 0, () => column(k, head))
-    for (const area of areas(level > -1)) k.later(() => paving(k, area, level))
-    for (const area of areas(true)) k.later(() => ceiling(k, area, head))
+    for (const area of areas(level > -1)) slab(k, area, -0.035, '#a08c71')
+    for (const area of areas(true)) slab(k, area, head + 0.035, '!#c5bfb7', true)
     if (level === 3) lantern(k, head)
   })
+}
+
+export function jlFinish(k: Kit, level: number) {
+  const { base, head } = storey(level)
+  k.at(0, base, 0, 0, () => {
+    const fixtures = jlDeck.fixtures.filter((fixture) => fixture.base === base)
+    for (const area of areas(level > -1)) k.later(() => paving(k, area, level, fixtures))
+    for (const area of areas(true)) k.later(() => ceiling(k, area, head))
+  })
+}
+
+export function jlShell(k: Kit, level: number) {
+  jlStructure(k, level)
+  jlFinish(k, level)
 }

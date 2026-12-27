@@ -10,7 +10,7 @@ import { fashion, fashionWall } from './jlFashion'
 import { home, homeWall } from './jlHome'
 import { menswear, menswearWall } from './jlMenswear'
 import { jlCookware, jlEscalators, jlHeights } from './jlPlan'
-import { jlShell } from './jlShell'
+import { jlFinish, jlStructure } from './jlShell'
 import { jlSigns } from './jlSigns'
 
 // The bridges and the ground-floor turn are open, including when viewed
@@ -19,14 +19,11 @@ export function arcadeApproaches(k: Kit) {
   for (const level of [0, 1, 2]) k.later(() => jlEntrance(k, level))
 }
 
-// The stairwell gives a long view through all five storeys. Keep this
-// structure together while streaming each floor's merchandise separately.
+// The stairwell gives a long view through all five storeys. Keep the
+// structure, plain slabs and moving steps together. Lettering, paving,
+// ceiling detail and stock belong to the floor that can see them.
 export function storeStructure(k: Kit) {
-  for (const [i] of jlHeights.entries())
-    k.later(() => {
-      jlShell(k, i - 1)
-      jlSigns(k, i - 1)
-    })
+  for (const [i] of jlHeights.entries()) k.later(() => jlStructure(k, i - 1))
   for (const bank of jlEscalators) k.later(() => escalatorBank(k, bank))
 }
 
@@ -40,6 +37,8 @@ const departments = [
 export function salesFloor(level: number) {
   const index = level + 1
   return (k: Kit, night: boolean, rain: boolean) => {
+    k.later(() => jlFinish(k, level))
+    k.later(() => jlSigns(k, level))
     if (level === 1 || level === 3)
       k.later(() => k.at(-27.5, jlHeights[index], -57, 0, () => cafeBackdrop(k, level, night, rain)))
     for (const { x, s, yaw, kind, display } of jlUnits[index]) {

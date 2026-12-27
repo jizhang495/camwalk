@@ -1,5 +1,6 @@
 import { Frustum, Matrix4, Sphere, Vector3, type Camera } from 'three'
 import { arcadeFloor, hallEnd, hallHalf, hallPoint } from '../arcadePlan'
+import { jlBounds, jlHeights, jlLift, jlVoid } from './jlPlan'
 import { church, court, link, north, petty } from './plan'
 import type { Vec2 } from '../../geo'
 
@@ -20,8 +21,8 @@ function opening(a: Wing, b: Wing, from: Vec2, to: Vec2, h: number) {
 const connections = [
   opening('hall', 'court', [-hallHalf, hallEnd], [hallHalf, hallEnd], 15),
   opening('court', 'mall', court[7], court[6], 15),
-  opening('mall', 'north', north[0], north[6], 4),
-  opening('mall', 'yard', link[0], link[1], 4),
+  opening('mall', 'north', north[0], north[6], 10),
+  opening('mall', 'yard', link[0], link[1], 9),
   opening('yard', 'church', church[0], church[1], 10),
   opening('yard', 'petty', petty[0], petty[1], 10),
 ]
@@ -81,11 +82,95 @@ export function sightlines() {
         } else if (left - right < 2 / distance) prepare.add(next)
       }
     }
-    visit(room(x, s), true)
+    const start = room(x, s)
+    visit(start, true)
+    // The two upper links flank the ground-floor link. From either
+    // landing the room across the divide spans the whole field of view.
+    if ((!camera || camera.position.y > arcadeFloor + 4) && x >= 54 && x <= 92 && s >= 87 && s <= 112) {
+      visit('mall', true)
+      visit('yard', true)
+    }
     // Both Fisher Square entrances face the same small landing.
     if (s > 127 && x > 84) {
       visit('north', true)
       visit('yard', true)
+    }
+    return { visible, prepare }
+  }
+}
+
+const sales = ['lower', 'ground', 'first', 'second', 'third'] as const
+export type Section = Wing | 'floor' | 'approaches' | 'store' | 'street' | (typeof sales)[number]
+function nearWell(x: number, s: number, margin = 0) {
+  return (
+    x > jlVoid.left - 9 - margin &&
+    x < jlVoid.right + 9 + margin &&
+    s > jlVoid.near - 10 - margin &&
+    s < jlVoid.far + 10 + margin
+  )
+}
+
+// The store connects at the dogleg behind Costa and the two open
+// bridges. Walkers see straight down the street approaches. In each
+// case build the next space before the turn, independently of the doors.
+export function arcadeView() {
+  const through = sightlines()
+  const visible = new Set<Section>()
+  const prepare = new Set<Section>()
+  return (x: number, s: number, eye: number, camera?: Camera) => {
+    visible.clear()
+    prepare.clear()
+    function want(section: Section, draw: boolean) {
+      if (draw) visible.add(section)
+      prepare.add(section)
+    }
+    const inside = x >= jlBounds.left && x < -15 && s >= jlBounds.near && s < 58
+    const street = !inside && ((s < 23 && x < -21) || (x < -62 && s < 41))
+    const approach = x < -4 && s >= 55 && s < 83
+    const inStore = inside || street || approach
+    const upper = eye > 4
+    const connection = upper ? x < -3.8 && s > 59 && s < 66 : x < -9 && s > 55 && s < 82
+    const onSale = inStore && (!approach || x < -11.5 || s < 58)
+    if (inStore) {
+      if (street) want('street', true)
+      if (approach) want('approaches', true)
+      want('store', onSale)
+      // Finish the current floor first. Build the levels on either side
+      // before reaching the well or boarding a lift. Only draw across the
+      // open well, keeping the shaft and distant plates cheap.
+      const well = nearWell(x, s)
+      const adjacent = nearWell(x, s, 9) || (Math.abs(x - jlLift.x) < 6 && Math.abs(s - jlLift.s) < 6)
+      const base = street ? 0 : eye - 1.65
+      let nearest = 0
+      for (let i = 1; i < jlHeights.length; i++)
+        if (Math.abs(base - jlHeights[i]) < Math.abs(base - jlHeights[nearest])) nearest = i
+      want(sales[nearest], onSale)
+      for (const [i, y] of jlHeights.entries()) {
+        const dy = Math.abs(base - y)
+        const draw = dy < 3.4 || (well && dy < 6.2)
+        if (draw || (well && dy < 10.5) || (adjacent && dy < 7.8)) want(sales[i], onSale && draw)
+      }
+      // The side aisles look straight into the approaches from the
+      // opposite end of each sales floor, up to 48 metres away.
+      if (inside && eye > -2 && eye < 6) want('street', true)
+      if (inside && eye > -2 && eye < 15) want('approaches', true)
+      if (approach && !upper && s < 71) want('street', false)
+      if (street && x > jlBounds.left - 12 && s > jlBounds.near - 12) want('approaches', false)
+    }
+
+    if (!inStore || connection || approach || (inside && x > -34 && s > 41)) {
+      const draw = !inStore || (approach && (upper ? x > -21 : s > 62))
+      const { visible: seen, prepare: nearby } = through(x, s, camera)
+      want('floor', draw)
+      for (const wing of nearby) want(wing, draw && seen.has(wing))
+      if (connection) want(upper ? 'hall' : 'court', true)
+      if (nearby.has('court') || (nearby.has('hall') && s > 28)) {
+        want('approaches', draw && (seen.has('court') || (seen.has('hall') && s > 35)))
+        if (!inStore && (Math.hypot(x + 10, s - 79) < 24 || (upper && Math.hypot(x + 4, s - 62) < 24))) {
+          want('store', false)
+          want(upper ? (eye > 10 ? 'second' : 'first') : 'ground', false)
+        }
+      }
     }
     return { visible, prepare }
   }
