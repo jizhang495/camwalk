@@ -31,7 +31,7 @@ import arcade from '../../client/src/three/blocks/w273015950'
 import { streetObstacles } from '../../client/src/three/fixtures'
 import { foundationLevel } from '../../client/src/three/foundations'
 import { build, disposeGroup, Kit, rigid } from '../../client/src/three/kit'
-import { length, streetClear, yawOf } from '../../client/src/three/streetPlan'
+import { length, nearbyStreet, streetClear, yawOf } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
 test('St Andrew’s Street labels, address searches, routes and business nodes share one entrance per shop', () => {
@@ -64,6 +64,10 @@ test('Grand Arcade keeps the main entrance, service road, and UNIQLO separate', 
   assert.ok(streetClear(...lobby, 0.45))
   assert.ok(streetClear(...arcadePoint(0, -lobbyDepth), 0.45))
   assert.ok(streetClear(...arcadePoint(0, -1 - lobbyDepth), 0.45))
+  const label = ([x, z]: Vec2) => nearbyStreet({ x, z })
+  assert.equal(label(arcadePoint(0, -1 - lobbyDepth)), 'Grand Arcade')
+  assert.equal(label(hallPoint(0, hallStop - 0.5)), 'Grand Arcade')
+  assert.notEqual(label(resolveWaypoint('St Tibbs Row')!.pos), 'Grand Arcade')
   for (const side of [-1, 1]) {
     assert.ok(!streetClear(...arcadePoint(side * 4, -3)))
     const guard = side * (doorHalf + doorGuard.width / 2)

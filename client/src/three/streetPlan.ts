@@ -1,5 +1,6 @@
 import { landingHeight, terrainHeight, withinCity } from '@camwalk/shared'
 import { arcadeEntrance, arcadeFurniture } from './arcadePlan'
+import { arcadeHeight } from './grandArcade/collision'
 import { hiltonDoors, hiltonPorch } from './hiltonPlan'
 import { apronRun, bankOpening } from './bridgeProfile'
 import { channels, hostelSlip, rails } from './causeway'
@@ -666,6 +667,7 @@ const streetSegments = namedWays.flatMap((f) =>
 // The HUD shows the actual street. The wider multiplayer zones
 // are deliberately left unchanged so nearby visitors can keep chatting.
 export function nearbyStreet({ x, z }: { x: number; z: number }) {
+  if (arcadeHeight(x, z) !== undefined) return 'Grand Arcade'
   if (Math.hypot(x - xuZhimo.view[0], z - xuZhimo.view[1]) <= 4.5) return xuZhimo.name
   if (x > 80 && x < 134 && z < -123 && z > -188) return 'Market Square'
   if (x > -111 && x < -100 && z > 270 && z < 283) return 'Mill Lane'

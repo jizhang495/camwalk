@@ -7,6 +7,12 @@
       "windows": "Cmglee’s 2011 photograph shows the curved sign and inset lighting. In CamWalk the 6.65 m lobby follows the pavement down about 28 cm. The estimated 3.69 m soffit is relative to the adjoining shopfront. Mr Ignavy’s 21 August 2021 view shows the bronze-framed doors, dark mat, high windows, paired inlays and asymmetric upper walls. https://www.geograph.org.uk/photo/6947479"
     },
     {
+      "name": "Grand Arcade",
+      "address": "St Andrew’s Street · automatic doors",
+      "source": "https://www.chapmantaylor.com/news/uniqlo-opens-first-cambridge-store-at-grand-arcade",
+      "windows": "Chapman Taylor’s October 2026 view towards the street shows the dark central sign, a wide pair of doors and a narrower side opening. The opposite flank is partly obscured and the matching leaf is inferred. DORMA describes toughened glass and bronze anodised covers on the original swing operators. Current hardware is estimated. https://www.constructionnational.co.uk/news/dorma-makes-a-grand-entrance-at-cambridge-shopping-centre/"
+    },
+    {
       "name": "UNIQLO",
       "address": "Grand Arcade · SU31–33",
       "source": "https://www.uniqlo.com/us/en/news/sp/topics/2026110901/",
@@ -98,7 +104,7 @@
     }
   ],
   "issues": [
-    "AccessAble describes a slight rise to a level landing and a 1.60 m automatic double-door opening. CamWalk retains the existing fall towards the entrance and combines the open centre leaves into a 4.36 m passage for the player and chase camera. https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/grand-arcade",
+    "AccessAble describes a slight rise to a level landing and a 1.60 m automatic double-door opening towards the street. CamWalk retains the existing fall and fits a single bank of doors at the inner end of the recess. The 3.16 m centre passage and two 1.33 m side openings follow the proportions in the 2026 photograph. The 3.46 m head allows a jumping player and camera to pass. Clearances, glass guards and swing timing are estimates. https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/grand-arcade",
     "The playable deck stays level at about 4.82 m in CamWalk coordinates, above interpolated terrain. Clear width between piers is about 8.2 m. The 4.55 m first bridge soffit and 16.2 m glazed crown are estimated from photographs and the shell clearance.",
     "A glazed screen under the bridges ends this walk 62.8 m along the hall axis. The screen marks the model boundary. Only the sightline continues to the central atrium. Shops, upper floors, lifts and the Lion Yard turn are inaccessible.",
     "The April letting plan shows K3–4 available and the current directory does not confirm its old tenant. Leave it unnamed. Window stock, posters, guide position and bench joinery are illustrative."

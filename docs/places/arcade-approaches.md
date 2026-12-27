@@ -4,7 +4,9 @@ Checked 18 December 2026 on `cb1cdd4`. The [approach list](../../client/src/geo/
 
 ## Grand Arcade
 
-From the street arrival you can walk through the lobby and follow the paired floor bands as far as the glass screen beneath the first two bridges. The upper levels and the turn into Lion Yard are visible beyond it. The [building record](../../tools/buildings/sites/w273015950.json) gives the evidence and estimated dimensions.
+Walk into the open 6.65 m recess and aim for a gap between the glass guards. The doors swing towards the street. Keep moving forward until they start opening, then you can release the controls. Your character finishes crossing in about a second and a half at the usual pace. Slower walking settings take longer. Steer away or back up to cancel. The same step works on the way out.
+
+Follow the paired floor bands as far as the glass screen beneath the first two bridges. The upper levels and the turn into Lion Yard are visible beyond it. The [building record](../../tools/buildings/sites/w273015950.json) gives the evidence and estimated dimensions.
 
 The [August 2023 centre plan](https://www.grandarcade.co.uk/wp-content/uploads/2023/08/Grand-Arcade-Cambridge-Map-August-2023.pdf) shows the public entrance on St Andrew’s Street, the internal lifts, lower-ground cycle park and neighbouring street units. Use the [existing entrance](../../client/src/geo/stAndrews.ts) on `w273015950` for both Photo-Me booths. The St Tibb’s Row service road and the car ramp on Corn Exchange Street have separate destinations.
 
