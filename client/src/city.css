@@ -761,19 +761,24 @@
   text-align: left;
   min-height: 51px;
 }
-/* Preserve search, tab order and direct links across the full place list.
-   Off-screen rows can use their minimum height until they approach view. */
-.city-key nav:not(.team-roster) button {
+/* Sixteen buttons per group, except the last which can be shorter.
+   Remember the actual height of groups with wrapping labels. */
+.city-places:not(:last-child) {
   content-visibility: auto;
-  contain-intrinsic-block-size: auto 0px;
+  contain-intrinsic-block-size: auto calc(16 * 51px);
 }
-.city-key nav i {
+.city-key nav i,
+.city-places svg {
   display: grid;
   place-items: center;
   width: 33px;
   height: 33px;
   flex: none;
   border-radius: 50%;
+}
+.city-places svg {
+  box-sizing: border-box;
+  padding: 7.5px;
 }
 .city-key nav button span {
   flex: 1;
@@ -952,6 +957,9 @@
     padding: 6px 12px;
     gap: 7px;
   }
+  .city-places:not(:last-child) {
+    contain-intrinsic-block-size: auto calc(16 * 45px);
+  }
 }
 @media (max-width: 740px) and (orientation: portrait) {
   .city-atlas[open] {
@@ -976,10 +984,13 @@
   .city-find input {
     font-size: 16px;
   }
-  .city-key nav {
+  .city-places {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: start;
+  }
+  .city-places:not(:last-child) {
+    contain-intrinsic-block-size: auto calc(8 * 42px);
   }
   .city-key nav:not(.team-roster) button small,
   .city-title:not(:has(button)) {
@@ -994,9 +1005,13 @@
     font-size: 12px;
     padding: 5px 9px;
   }
-  .city-key nav i {
+  .city-key nav i,
+  .city-places svg {
     width: 26px;
     height: 26px;
+  }
+  .city-places svg {
+    padding: 4px;
   }
   .city-filters button svg {
     display: none;
