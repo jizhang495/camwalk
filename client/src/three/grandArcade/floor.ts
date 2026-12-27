@@ -1,7 +1,7 @@
 import type { MeshStandardMaterial } from 'three'
 import { rng } from '../../art/pixel'
 import { bench, bridgeStart, directory, hallEnd, hallHalf, hallStart } from '../arcadePlan'
-import type { Kit } from '../kit'
+import { later, type Kit } from '../kit'
 import { nightGlow } from '../materials'
 import { leftBays, rightBays } from './bays'
 import { lionPolish } from './lionFloor'
@@ -119,6 +119,12 @@ function light([x, , z]: Point, night: boolean) {
 }
 
 export function floor(k: Kit, night = false) {
+  later(k, () => hallCourses(k, night))
+}
+
+// Keep the seeded order when pausing. Count the cut faces because the
+// contact shade needs denser rows at the bench and the directory.
+function* hallCourses(k: Kit, night: boolean) {
   const next = rng(375384960)
   const pick = (stones: string[]) => stones[Math.floor(next(stones.length))]
   // Enamel uses the shared stone normal map and light roughness. Kit
@@ -146,9 +152,11 @@ export function floor(k: Kit, night = false) {
         face(a, [c[0], 0, a[2]], c, tint)
         face(a, c, [a[0], 0, c[2]], tint)
       }
+    return cols * rows
   }
 
-  function pave(start: number, end: number) {
+  function* pave(start: number, end: number) {
+    let quads = 0
     const rows = Math.round((end - start) / 0.45)
     const pitch = (end - start) / rows
     for (let row = 0; row < rows; row++) {
@@ -156,11 +164,15 @@ export function floor(k: Kit, night = false) {
       let x = -field
       for (let i = 1; i <= 6; i++) {
         const stop = i === 6 ? field : -field + (i * field) / 3 + next(0.52) - 0.26
-        tile(x, stop, s, s + pitch, pick(cream))
+        quads += tile(x, stop, s, s + pitch, pick(cream))
         x = stop
+        if (quads >= 48) {
+          quads = 0
+          yield
+        }
       }
     }
-    function strips(inner: number, outer: number, length: number, palette: string[]) {
+    function* strips(inner: number, outer: number, length: number, palette: string[]) {
       const width = (outer - inner) / 3
       for (const side of [-1, 1]) {
         for (let i = 0; i < 3; i++) {
@@ -169,21 +181,26 @@ export function floor(k: Kit, night = false) {
           while (s < end) {
             const size = length * (0.68 + next(0.64))
             const stop = s + size + length * 0.5 > end ? end : s + size
-            tile(x - width / 2, x + width / 2, s, stop, pick(palette))
+            quads += tile(x - width / 2, x + width / 2, s, stop, pick(palette))
             s = stop
+            if (quads >= 48) {
+              quads = 0
+              yield
+            }
           }
         }
       }
     }
-    strips(field, field + band, 0.34, marble)
-    strips(field + band, edge, 0.92, cream)
+    yield* strips(field, field + band, 0.34, marble)
+    yield* strips(field + band, edge, 0.92, cream)
   }
 
   // A single silver expansion joint crosses both bands at the schuh pier.
   const joint = 38.72
-  pave(hallStart, joint - 0.05)
+  yield* pave(hallStart, joint - 0.05)
+  yield
   tile(-edge, edge, joint - 0.05, joint - 0.03, '#d7d7d1')
   tile(-edge, edge, joint - 0.03, joint + 0.03, '#8c8a85')
   tile(-edge, edge, joint + 0.03, joint + 0.05, '#d7d7d1')
-  pave(joint + 0.05, hallEnd)
+  yield* pave(joint + 0.05, hallEnd)
 }

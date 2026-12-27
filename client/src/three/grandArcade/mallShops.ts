@@ -2,7 +2,7 @@ import { ShapeUtils, Vector2 } from 'three'
 import type { Kit } from '../kit'
 import { apple } from './apple'
 import { first } from './levels'
-import { mallDisplay, type MallStock } from './mallDisplays'
+import { mallDisplay, splitDisplay, type MallStock } from './mallDisplays'
 import { link, mallFar, mallNear } from './plan'
 import { libraryOpening, mallPiers } from './upperGalleries'
 
@@ -246,26 +246,30 @@ export function shopWindow(k: Kit, shop: MallStock, w: number) {
   k.box(0, 4.19, -0.7, w, 0.1, 1.4, frame)
   lighting(k, w, shop)
   k.at(0, 0.02, 0, 0, () => mallDisplay(k, shop, w, door))
-  k.box(0, head / 2, -0.064, door * 2, head, 0.009, pane)
-  k.box(0, (4.15 + head) / 2, 0, 2 * door, 4.15 - head, 0.009, pane)
-  k.box(0, head / 2, -0.047, 0.014, head, 0.027, silver)
-  k.box(0, 0.026, -0.034, 2 * door, 0.052, 0.131, silver)
-  k.box(0, head, -0.034, 2 * door, 0.052, 0.131, head === 3.15 ? silver : black)
-  for (const s of [-1, 1]) {
-    const mid = s * (door + side / 2)
-    k.box(mid, 2.08, 0, side, 4.16, 0.009, pane)
-    k.box(mid, 0.059, 0.01, side, 0.118, 0.054, shop === 'skechers' ? silver : frame)
-    k.box(s * (r - 0.028), top / 2, -0.7, 0.056, top, 1.4, back)
-    if (shop === 'skechers') {
-      k.box(s * (r - 0.116), top / 2, -0.138, 0.232, top, 0.339, black)
-      k.box(s * (door + 0.125), 2.08, -0.107, 0.199, 4.13, 0.187, black)
-    } else k.box(s * (r - 0.055), top / 2, -0.011, 0.11, top, 0.078, frame)
-    k.box(s * door, head / 2, -0.036, slim ? 0.018 : 0.045, head, 0.111, slim ? silver : frame)
-    k.box(s * 0.101, 1.18, 0.019, 0.037, slim ? 0.48 : 1.08, 0.038, silver)
-    for (const d of [-1, 1])
-      k.box(s * 0.101, 1.18 + d * (slim ? 0.18 : 0.45), -0.023, 0.03, 0.04, 0.085, silver)
+  if (splitDisplay(shop)) k.later(glazing)
+  else glazing()
+  function glazing() {
+    k.box(0, head / 2, -0.064, door * 2, head, 0.009, pane)
+    k.box(0, (4.15 + head) / 2, 0, 2 * door, 4.15 - head, 0.009, pane)
+    k.box(0, head / 2, -0.047, 0.014, head, 0.027, silver)
+    k.box(0, 0.026, -0.034, 2 * door, 0.052, 0.131, silver)
+    k.box(0, head, -0.034, 2 * door, 0.052, 0.131, head === 3.15 ? silver : black)
+    for (const s of [-1, 1]) {
+      const mid = s * (door + side / 2)
+      k.box(mid, 2.08, 0, side, 4.16, 0.009, pane)
+      k.box(mid, 0.059, 0.01, side, 0.118, 0.054, shop === 'skechers' ? silver : frame)
+      k.box(s * (r - 0.028), top / 2, -0.7, 0.056, top, 1.4, back)
+      if (shop === 'skechers') {
+        k.box(s * (r - 0.116), top / 2, -0.138, 0.232, top, 0.339, black)
+        k.box(s * (door + 0.125), 2.08, -0.107, 0.199, 4.13, 0.187, black)
+      } else k.box(s * (r - 0.055), top / 2, -0.011, 0.11, top, 0.078, frame)
+      k.box(s * door, head / 2, -0.036, slim ? 0.018 : 0.045, head, 0.111, slim ? silver : frame)
+      k.box(s * 0.101, 1.18, 0.019, 0.037, slim ? 0.48 : 1.08, 0.038, silver)
+      for (const d of [-1, 1])
+        k.box(s * 0.101, 1.18 + d * (slim ? 0.18 : 0.45), -0.023, 0.03, 0.04, 0.085, silver)
+    }
+    fascia(k, shop, w)
   }
-  fascia(k, shop, w)
 }
 
 function hoarding(k: Kit, w: number) {
@@ -340,19 +344,21 @@ export function mallShops(k: Kit, night = false) {
   function row(wall: (x: number) => number, facing: number, piers: number[], shops: Shop[]) {
     const angle = Math.atan(wall(13) - wall(12))
     const along = (x: number) => (x - 12) / Math.cos(angle)
-    k.at(12, 0, -wall(12), facing > 0 ? angle : angle + Math.PI, () => {
+    // Pause between complete bays so the piers and end glazing keep the
+    // same draw order whether the row is streamed or painted at once.
+    k.at(12, 0, -wall(12), facing > 0 ? angle : angle + Math.PI, () => k.later(bays))
+    function* bays() {
       let start = along(piers[0])
       pier(k, facing * start)
       for (const [i, kind] of shops.entries()) {
         const end = along(piers[i + 1])
         const w = end - start - 0.5
         k.at((facing * (start + end)) / 2, 0, 0, 0, () => {
-          k.later(() => {
-            if (kind === 'apple') apple(k, w, night)
-            else if (kind === 'empty') hoarding(k, w)
-            else shopWindow(k, kind, w)
-          })
+          if (kind === 'apple') apple(k, w, night)
+          else if (kind === 'empty') hoarding(k, w)
+          else shopWindow(k, kind, w)
         })
+        yield
         pier(k, facing * end)
         start = end
       }
@@ -361,9 +367,9 @@ export function mallShops(k: Kit, night = false) {
         k.box(along(70), 3.97, -0.083, along(72) - along(68) + 0.04, 0.54, 0.202, buff)
         k.at(along(70), 3.97, 0.044, 0, () => wayfinding(k, 'FISHER SQUARE', 3.11))
       }
-    })
+    }
   }
   row(mallFar, 1, mallPiers.far, left)
   row(mallNear, -1, mallPiers.near, right)
-  lionEnd(k)
+  k.later(() => lionEnd(k))
 }

@@ -79,7 +79,7 @@ function doors(k: Kit, half: number, head: number, z: number, frame: string) {
 // Everyman. Charcoal window wall, gauze curtains and a striped mat
 // under a brass-edged changeable letter board with rows of warm bulbs.
 // https://www.grandarcade.co.uk/wp-content/uploads/2024/06/5050-Image-with-Text-638x638px-1-1.png
-function cinema(k: Kit, w: number) {
+function* cinema(k: Kit, w: number) {
   const opening = 3.61
   const inset = 0.461
   const wing = w / 2 - opening
@@ -133,6 +133,7 @@ function cinema(k: Kit, w: number) {
         i % 2 ? '#487443' : '#7c973c'
       )
     }
+    yield
   }
   // Warm counter behind the doors. The stripes run across the recess
   // and into the foyer, clear of the gallery's own limestone courses.
@@ -303,7 +304,7 @@ function panels(k: Kit, w: number, teal: boolean) {
 }
 
 export function upperShops(k: Kit) {
-  function row(start: number, run: Run, edge: (x: number) => number, side: number) {
+  function* row(start: number, run: Run, edge: (x: number) => number, side: number) {
     let a = start
     for (const [b, kind] of run) {
       const x = (a + b) / 2
@@ -322,13 +323,14 @@ export function upperShops(k: Kit) {
           else k.box(mid, height / 2, -0.621, pier, height, 1.404, buff)
         }
         const width = w - 2 * pier
-        if (kind === 'cinema') cinema(k, width)
+        if (kind === 'cinema') k.later(() => cinema(k, width))
         else if (kind === 'paper' || kind === 'teal') panels(k, width, kind === 'teal')
         else storefront(k, kind, width)
       })
       a = b
+      yield
     }
   }
-  row(12, far, mallFar, 1)
-  row(24, near, mallNear, -1)
+  k.later(() => row(12, far, mallFar, 1))
+  k.later(() => row(24, near, mallNear, -1))
 }

@@ -256,10 +256,16 @@ function cabinet(k: Kit, w: number, side: number, bay: LionBay) {
   }
 }
 
+// Let each display take a separate step on the square and its three
+// approaches. Kit keeps the caller's frame when it resumes a bay.
+export function lionBay(k: Kit, a: Vec2, b: Vec2, bay: LionBay) {
+  k.later(() => shopfront(k, a, b, bay))
+}
+
 // Endpoints in hall coordinates, from left to right facing the display.
 // Fascias and shelving are level. Fit the sill, returns and top panel
 // to the walk's gradient, including the fall towards Petty Cury.
-export function lionBay(k: Kit, a: Vec2, b: Vec2, bay: LionBay) {
+function shopfront(k: Kit, a: Vec2, b: Vec2, bay: LionBay) {
   const dx = b[0] - a[0],
     ds = b[1] - a[1],
     w = Math.hypot(dx, ds),
@@ -369,9 +375,11 @@ export function lionShops(k: Kit) {
   lionBay(k, lion[6], lion[7], { ...samuel, door: false, name: '' })
   lionBay(k, lion[7], [111.5, 101.5], { ...samuel, door: false, name: '' })
   // The backlit projecting box faces the approach beside the escalators.
-  k.at(111.5, rise(...lion[7]), -102.83, -Math.PI / 2, () => {
-    k.box(0, 3.265, -0.309, 2.5, 0.75, 0.766, '!#be1421')
-    lettering(k, 2.65, 3.265, 0.75, samuel)
+  k.later(() => {
+    k.at(111.5, rise(...lion[7]), -102.83, -Math.PI / 2, () => {
+      k.box(0, 3.265, -0.309, 2.5, 0.75, 0.766, '!#be1421')
+      lettering(k, 2.65, 3.265, 0.75, samuel)
+    })
   })
   lionBay(k, lion[8], lion[9], { ...specsavers, door: false })
   lionBay(k, lion[9], lion[10], { ...specsavers, name: '' })
@@ -379,6 +387,10 @@ export function lionShops(k: Kit) {
   lionBay(k, lion[12], [89.56, 94], { ...ernest, door: false })
   lionBay(k, [89.56, 94], [81.48, 94], hotel)
   lionBay(k, [81.48, 94], lion[0], tiger)
+  k.later(() => linkReturns(k))
+}
+
+function linkReturns(k: Kit) {
   // Under the paired escalators the kiosk backs onto a plain return.
   const deck = rise(...lion[7])
   k.box(111.59, deck + 1.87, -97.75, 0.18, 3.78, 7.5, porcelain)

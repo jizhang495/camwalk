@@ -1,7 +1,7 @@
 import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
 import { hallEnd } from '../arcadePlan'
-import type { Kit } from '../kit'
+import { later, type Kit } from '../kit'
 import { courtShadows, escalator } from './courtFixtures'
 import { cream, marble, stoneLight } from './floor'
 import { floorSpan } from './lionFloor'
@@ -93,6 +93,10 @@ function light([x, s]: Vec2, night: boolean) {
 }
 
 export function mallFloor(k: Kit, night = false) {
+  later(k, () => mallCourses(k, night))
+}
+
+function* mallCourses(k: Kit, night: boolean) {
   // A continuous bed catches the three-millimetre joints above the
   // falling street terrain. Sit just below the lap from the old hall.
   const bed = -0.007,
@@ -122,13 +126,20 @@ export function mallFloor(k: Kit, night = false) {
     for (let i = 2; i < points.length; i++)
       k.tri(points[0], points[i - 1], points[i], finish, undefined, [tint[0], tint[i - 1], tint[i]])
   }
-  function course(start: number, end: number, pitch: number, lay: (a: number, b: number) => void) {
+  // The narrow border courses run the full length of the mall. Break
+  // those up too, while keeping the random lengths and tints in order.
+  let stones = 0
+  function* course(start: number, end: number, pitch: number, lay: (a: number, b: number) => void) {
     let at = start
     while (at < end) {
       const stop = at + pitch * (0.7 + next(0.6))
       const to = stop + pitch * 0.55 > end ? end : stop
       lay(at, to)
       at = to
+      if (++stones === 40) {
+        stones = 0
+        yield
+      }
     }
   }
 
@@ -150,7 +161,7 @@ export function mallFloor(k: Kit, night = false) {
         [c, end],
         [d, end],
       ]
-      course(Math.min(a, d), Math.max(b, c), 0.98, (l, r) =>
+      yield* course(Math.min(a, d), Math.max(b, c), 0.98, (l, r) =>
         stone(cut(cut(row, l + gap, 1), r - gap, -1), cream)
       )
     }
@@ -173,16 +184,16 @@ export function mallFloor(k: Kit, night = false) {
   for (let i = 0; i < 110; i++) {
     const l = 12 + (60 * i) / 110,
       r = 12 + (60 * (i + 1)) / 110
-    course(0.22, 0.78, 0.96 / nominalWidth, (a, b) => tile(l, r, a, b, cream))
+    yield* course(0.22, 0.78, 0.96 / nominalWidth, (a, b) => tile(l, r, a, b, cream))
   }
-  function strips(start: number, width: number, count: number, pitch: number, palette: string[]) {
+  function* strips(start: number, width: number, count: number, pitch: number, palette: string[]) {
     for (let i = 0; i < count; i++) {
       const a = start + (i * width) / count,
         b = start + ((i + 1) * width) / count
-      course(12, 72, pitch, (l, r) => tile(l, r, a, b, palette))
-      course(12, 72, pitch, (l, r) => tile(l, r, 1 - b, 1 - a, palette))
+      yield* course(12, 72, pitch, (l, r) => tile(l, r, a, b, palette))
+      yield* course(12, 72, pitch, (l, r) => tile(l, r, 1 - b, 1 - a, palette))
     }
   }
-  strips(0, 0.18, 4, 1.02, cream)
-  strips(0.18, 0.04, 3, 0.42, marble)
+  yield* strips(0, 0.18, 4, 1.02, cream)
+  yield* strips(0.18, 0.04, 3, 0.42, marble)
 }

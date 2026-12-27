@@ -1,7 +1,7 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { arcadeFloor, hallPoint } from '../arcadePlan'
-import type { Kit } from '../kit'
+import { later, type Kit } from '../kit'
 import { lionShadows } from './lionFixtures'
 import { church, fisher, link, lion, lionWalls, petty, rise } from './plan'
 
@@ -143,6 +143,10 @@ function light(x: number, s: number, night: boolean, rain: boolean) {
 type Point = [number, number, number]
 const limestone = 'enamel:#cdb397'
 export function lionFloor(k: Kit, night = false, rain = false) {
+  later(k, () => lionCourses(k, night, rain))
+}
+
+function* lionCourses(k: Kit, night: boolean, rain: boolean) {
   const contact = (axis: 0 | 1) =>
     lionShadows.flatMap(({ points: [a, , b] }) => [a[axis] - 0.38, a[axis], b[axis], b[axis] + 0.38])
   const vertex = (x: number, s: number) => {
@@ -188,6 +192,7 @@ export function lionFloor(k: Kit, night = false, rain = false) {
         if (c.p[0] > d.p[0]) k.tri(a.p, c.p, d.p, limestone, undefined, [a.l, c.l, d.l])
       }
       previous = far
+      if (i % 2 === 0) yield
     }
   }
 }

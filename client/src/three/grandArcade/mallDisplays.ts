@@ -367,6 +367,10 @@ function rear(k: Kit, kind: Stock, w: number) {
   }
 }
 
+// The shoe walls and the dressed denim mannequins can each take a step
+// per window. Queue the glazing after them in the same shop frame.
+export const splitDisplay = (kind: Stock) => kind === 'jd' || kind === 'skechers' || kind === 'levis'
+
 // Width excludes the stone piers. Keep an aisle behind the centre doors.
 export function mallDisplay(k: Kit, kind: Stock, w: number, door: number) {
   if (kind === 'office' || kind === 'swarovski')
@@ -376,12 +380,13 @@ export function mallDisplay(k: Kit, kind: Stock, w: number, door: number) {
     // The second JD window starts beyond a full-height stone pier.
     const start = kind === 'jd' && side > 0 ? 2.1 : door
     const span = w / 2 - start - 0.148
-    k.at(side * (start + span / 2), 0, 0, 0, () => {
+    const paint = () => {
       if (kind === 'tag' || kind === 'fraser' || kind === 'beaverbrooks') jewellery(k, kind, span, side)
       else if (kind === 'three' || kind === 'vodafone') phones(k, span, side, kind === 'vodafone')
       else if (kind === 'sunglass') sunglasses(k, span, side)
       else if (kind === 'martens' || kind === 'skechers' || kind === 'jd') trainers(k, kind, span, side)
       else clothing(k, kind, span, side)
-    })
+    }
+    k.at(side * (start + span / 2), 0, 0, 0, () => (splitDisplay(kind) ? k.later(paint) : paint()))
   }
 }
