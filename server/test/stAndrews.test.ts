@@ -76,7 +76,8 @@ test('Grand Arcade keeps the main entrance, service road, and UNIQLO separate', 
     assert.ok(streetClear(...arcadePoint(flank, -lobbyDepth), 0.45), 'Outer door')
     for (const d of [-0.55, 0.55, 1.6])
       assert.ok(streetClear(...arcadePoint(screen, d - lobbyDepth), 0.45), 'Clear of sidelights at ' + d)
-    assert.ok(!streetClear(...hallPoint(side * (hallHalf + 0.5), 28)))
+    assert.ok(streetClear(...hallPoint(side * (hallHalf + 0.5), 28)), 'Open shop door')
+    assert.ok(!streetClear(...hallPoint(side * (hallHalf + 0.06), 26.5)), 'Fixed display')
   }
   for (const { x, s } of [directory, bench]) {
     assert.ok(streetClear(...hallPoint(0, s), 0.45))

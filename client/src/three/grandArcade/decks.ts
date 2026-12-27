@@ -10,6 +10,7 @@ import { jlEscalators, jlLift } from './jlPlan'
 import { jlStreetDeck } from './jlStreetPlan'
 import { emptyDeck } from './levels'
 import { lionEscalator } from './lionFixtures'
+import { addShopRooms } from './retailCollision'
 import { stairDeck } from './stairs'
 import { churchDeck, churchLift } from './upperChurch'
 import { castleEscalator, courtDeck } from './upperCourt'
@@ -51,3 +52,4 @@ for (const deck of [
   arcadeDeck.walls.push(...deck.walls)
   arcadeDeck.fixtures.push(...deck.fixtures)
 }
+addShopRooms(arcadeDeck)

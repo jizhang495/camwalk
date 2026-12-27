@@ -26,6 +26,7 @@ import { jlBounds } from './jlPlan'
 import { jlStreetEntrances, jlStreetSections } from './jlStreetPlan'
 import { first, emptyDeck, type Deck, type Slab, type Wall } from './levels'
 import { liftDepth, liftLocal, liftPoint, liftWidth } from './liftPlan'
+import { belowShop, shopRecesses } from './retailCollision'
 import { andrewsFascia, andrewsHead } from './upperGalleries'
 import { southLift, southStairCut } from './upperSouth'
 import {
@@ -174,7 +175,9 @@ export const arcadeSolids = new Map<Feature, Vec2[][]>([
         ...lionWalls[0].map(world),
       ],
       // Fisher Square to Petty Cury, then Petty Cury to Church Walk.
-      [...yard.slice(8, 26), ...lionWalls[1].map(world)],
+      // One entrance straddles the start of Petty Cury. Keep that
+      // straight shopfront continuous across the intermediate vertex.
+      [...yard.slice(8, 26), world(petty[2]), ...lionWalls[1].slice(2).map(world)],
       [...yard.slice(27, 37), ...lionWalls[2].map(world)],
       // Church Walk back to the link under the gallery.
       [
@@ -251,6 +254,14 @@ const deckPoint = (p: Vec2) => at(world(p), rise(...p))
 function quad(a: Vertex, b: Vertex, c: Vertex, d: Vertex) {
   triangle(a, b, c)
   triangle(a, c, d)
+}
+
+for (const building of [grandBuilding, yardBuilding]) {
+  const rings = arcadeSolids.get(building)!
+  for (const [i, ring] of rings.entries())
+    rings[i] = shopRecesses(ring, ([a, b, c, d], base) => {
+      quad(at(world(a), base), at(world(b), base), at(world(c), base), at(world(d), base))
+    })
 }
 
 function panel(a: Vec2, b: Vec2, c: Vec2, d: Vec2) {
@@ -391,9 +402,11 @@ for (const [building, rings] of arcadeSolids)
       const full =
         building === parking ||
         (s < bridgeStart && Math.abs(x) < 5) ||
-        x > 116 ||
+        (x > 116 && !belowShop(a, b)) ||
         (x > 77 && s > 110) ||
-        (x > 82 && s < 60)
+        // A long Church Walk window crosses under the street bridge.
+        // Both ends must be clear of the gallery to rise above it.
+        (x > 82 && Math.max(a[1], b[1]) < 60)
       const top = full ? 12 : first
       const side = { a, b, base: -0.25, top }
       partitions.push(side)

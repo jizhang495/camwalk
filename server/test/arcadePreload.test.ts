@@ -7,6 +7,8 @@ import { jlHeights, jlLift } from '../../client/src/three/grandArcade/jlPlan'
 import { jlStreetEntrances, jlStreetPoint } from '../../client/src/three/grandArcade/jlStreetPlan'
 import { first, second } from '../../client/src/three/grandArcade/levels'
 import { rise } from '../../client/src/three/grandArcade/plan'
+import { shops } from '../../client/src/three/grandArcade/retailPlan'
+import { shopPoint } from '../../client/src/three/grandArcade/retailTypes'
 import { arcadeView, type Section } from '../../client/src/three/grandArcade/sightlines'
 import { standingEyeHeight } from '../../client/src/three/motor'
 
@@ -138,4 +140,27 @@ test('The John Lewis lift prepares the next landing in both directions', () => {
 test('The aisle towards the escalator well prepares the departments above and below', () => {
   approach([-32, 31, 0], [-42, 31, 0], 'lower', 'first')
   approach([-32, 31, second], [-42, 31, second], 'first', 'third')
+})
+
+test('Each display is ready at the entrance and remains visible while turning inside the shop', () => {
+  const view = arcadeView()
+  const camera = new PerspectiveCamera(75, 16 / 9, 0.08, 310)
+  for (const shop of shops) {
+    const at = (d: number): Stop => [...shopPoint(shop, shop.door, d), shop.base]
+    const rooms: Section[] = ['floor', shop.wing, `shop:${shop.id}`]
+    approach(at(-1.25), at(-0.15), ...rooms)
+    approach(at(shop.depth - 0.7), at(0.1), ...rooms)
+    const eye = shop.base + standingEyeHeight
+    for (const d of [0.02, shop.depth - 0.7]) {
+      const [u, s] = at(d)
+      const [x, z] = hallPoint(u, s)
+      camera.position.set(x, arcadeFloor + eye, z)
+      for (let i = 0; i < 8; i++) {
+        camera.rotation.set(-0.14, (i * Math.PI) / 4, 0, 'YXZ')
+        camera.updateMatrixWorld()
+        const { visible } = view(u, s, eye, camera)
+        for (const room of rooms) assert.ok(visible.has(room), shop.id + ' lost ' + room)
+      }
+    }
+  }
 })

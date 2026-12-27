@@ -20,6 +20,7 @@ import { SignBudget, signVisibility } from '../signFaces'
 import { progressiveTextures } from '../textureDetail'
 import { StreetConditions } from '../life/conditions'
 import { arcadeArrival, arcadeDrawn } from './arrival'
+import { lightArcade } from './arcadeLighting'
 import { atrium } from './atrium'
 import { courtFurniture } from './courtFurniture'
 import { mallGallery } from './mallGallery'
@@ -41,10 +42,13 @@ import { furniture } from './furniture'
 import { gallery } from './gallery'
 import { roof, vaultLight } from './roof'
 import { shopfronts } from './shopfronts'
-import { arcadeView, type Section } from './sightlines'
+import { shopRooms, stock } from './retail'
+import { ShopDoors } from './ShopDoors'
+import { arcadeView, isStock, shopViews, type Section } from './sightlines'
 import { arcadeApproaches, salesFloor, storeStructure } from './johnLewis'
 import { jlStreet } from './jlStreet'
 import { upperShops } from './upperShops'
+import { upperChurchShops } from './upperYardShops'
 
 export { AutomaticDoors } from './doors'
 export { JlDoors } from './JlDoors'
@@ -56,7 +60,7 @@ const rooms = {
   mall: [mallRoof, mallGallery, mallShops, upperShops],
   north: [northLobby],
   yard: [lionGallery, lionCourt, lionShops, fisherRoof, fisherShops],
-  church: [churchRoof, churchShops],
+  church: [churchRoof, churchShops, upperChurchShops],
   petty: [pettyRoof, pettyShops],
   approaches: [arcadeApproaches],
   store: [storeStructure],
@@ -68,6 +72,7 @@ const rooms = {
   third: [salesFloor(3)],
 }
 const sections = Object.keys(rooms) as (keyof typeof rooms)[]
+const stockRooms = new Map(shopViews.map(({ key, shop }) => [key, shop]))
 
 // All three runs of stone use one local frame for reflections, sunlight
 // and grout. Yield between runs, then batch the whole floor together.
@@ -80,6 +85,11 @@ function* stone(tiles: Kit, night: boolean, rain: boolean) {
 
 export function* arcadeSections(k: Kit, night = false, rain = false, section?: Section) {
   const [x, z] = hallPoint(0, 0)
+  if (section && isStock(section)) {
+    const shop = stockRooms.get(section)!
+    k.at(x, arcadeFloor, z, hallYaw, () => stock(k, shop))
+    return
+  }
   if (!section || section === 'floor') {
     const tiles = new Kit()
     yield* tiles.steps(stone(tiles, night, rain))
@@ -98,14 +108,18 @@ export function* arcadeSections(k: Kit, night = false, rain = false, section?: S
       k.at(x, arcadeFloor, z, hallYaw, () => paint(k, night, rain))
       yield
     }
+    k.at(x, arcadeFloor, z, hallYaw, () => shopRooms(k, room, night, !section))
+    yield
   }
 }
 
 // Account for the diffuse light from the vault and display strips on
 // Kit's own material instances. Borrow the city maps unmodified.
+const dayBounce = new Color(1.48, 1.51, 1.51)
+const nightBounce = new Color(3.5, 2.95, 2.34)
+
 function lightHall(model: Group, night: boolean, section: Section) {
-  const bounce = night ? new Color(3.5, 2.95, 2.34) : new Color(1.48, 1.51, 1.51)
-  const lit = new Set<MeshStandardMaterial>()
+  const lit = new Map<MeshStandardMaterial, Color | undefined>()
   model.traverse((part) => {
     if (!(part instanceof Mesh)) return
     const mat = part.material
@@ -120,12 +134,20 @@ function lightHall(model: Group, night: boolean, section: Section) {
       !mat.transparent &&
       mat.metalness < 0.12
     if (!(mat instanceof MeshStandardMaterial) || lit.has(mat)) return
-    lit.add(mat)
-    if (part.userData.sign) mat.emissive.setHex(night ? 0xcdc3b3 : 0x998b7c)
+    if (part.userData.sign) lit.set(mat, undefined)
     // Boost diffuse finishes only. Metallic specular reflectance must
     // stay below one, including on the backlit perforated panels.
-    else if (!mat.transparent && mat.metalness < 0.12) mat.color.multiply(bounce)
+    else if (!mat.transparent && mat.metalness < 0.12) lit.set(mat, mat.color.clone())
   })
+  function relight(dark: boolean) {
+    for (const [mat, original] of lit) {
+      if (original) mat.color.copy(original).multiply(dark ? nightBounce : dayBounce)
+      else mat.emissive.setHex(dark ? 0xcdc3b3 : 0x998b7c)
+    }
+  }
+  relight(night)
+  // The stock has the same geometry and textures at all times of day.
+  return isStock(section) ? relight : undefined
 }
 
 // From the street most fascia lettering is seen almost edge-on. Estimate
@@ -165,6 +187,7 @@ type Room = {
   job?: ReturnType<typeof beginBuild>
   cancelPreparation?: () => void
   signs?: ReturnType<typeof arcadeSigns>
+  relight?: (night: boolean) => void
   weather: number
   lastSeen: number
 }
@@ -202,6 +225,13 @@ export function Interior() {
     if (draw && next && (destination || (next.x - at.x) ** 2 + (next.z - at.z) ** 2 > 1)) {
       const ahead = scene.ahead(...hallLocal(next.x, next.z), next.y + 1.65 - arcadeFloor)
       for (const section of ahead.visible) prepare.add(section)
+      // A tight turn at a jamb can leave the camera just outside the
+      // display aperture. Keep the avatar's actual room in that frame.
+      if (ahead.occupied && !destination) {
+        visible.add('floor')
+        visible.add(ahead.occupied.wing)
+        visible.add(`shop:${ahead.occupied.id}`)
+      }
     }
     const weather = nightGlow.value + wetness.value * 2
     const until = progressiveTextures ? performance.now() + (arrival ? 22 : 4) : Infinity
@@ -214,9 +244,13 @@ export function Interior() {
         rooms.set(section, room)
       }
       room.lastSeen = clock.elapsedTime
-      if (room.weather !== weather) {
-        room.weather = weather
-        room.job = beginBuild((k) => arcadeSections(k, !!nightGlow.value, !!wetness.value, section))
+      const stock = isStock(section)
+      const variant = stock ? nightGlow.value : weather
+      if (room.weather !== variant) {
+        room.weather = variant
+        if (room.relight) room.relight(!!nightGlow.value)
+        else if (!stock || !room.job)
+          room.job = beginBuild((k) => arcadeSections(k, !!nightGlow.value, !!wetness.value, section))
       }
       // Keep the previous weather variant visible until this one is ready.
       if (room.job && performance.now() < until) {
@@ -224,7 +258,8 @@ export function Interior() {
         if (model) {
           room.cancelPreparation?.()
           if (room.model) disposeGroup(room.model.removeFromParent())
-          lightHall(model, !!nightGlow.value, section)
+          room.relight = lightHall(model, !!nightGlow.value, section)
+          lightArcade(model, section, !!nightGlow.value, !!wetness.value)
           model.name = section
           root.add(model)
           room.model = model
@@ -274,5 +309,10 @@ export function Interior() {
     },
     [scene]
   )
-  return <primitive object={scene.root} />
+  return (
+    <>
+      <primitive object={scene.root} />
+      <ShopDoors rooms={scene.rooms} />
+    </>
+  )
 }

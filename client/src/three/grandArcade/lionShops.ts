@@ -2,6 +2,8 @@ import type { Vec2 } from '../../geo'
 import { mannequin } from '../blocks/shopDisplays'
 import type { Kit } from '../kit'
 import { lion, link, rise } from './plan'
+import { shopLocal, type Shop } from './retailTypes'
+import { yardFronts } from './yardRetail'
 
 const ivory = '#fffaf1'
 const warm = '!#fff0ce'
@@ -20,7 +22,9 @@ export type LionBay = {
   frame?: string
   serif?: boolean
   goods?: Stock
-  door?: boolean
+  // The entrance bay and the adjoining display-only bays can share a room.
+  plan?: Shop
+  side?: Shop
   transom?: boolean
   head?: number
   dress?: (k: Kit, w: number, doorHalf: number) => void
@@ -87,7 +91,7 @@ function lettering(k: Kit, w: number, y: number, height: number, bay: LionBay) {
   // wall. Across Fisher Square the large green initials float on glass.
   // https://www.geograph.org.uk/photo/6320516
   if (bay.name === holland.name) {
-    k.sign(0, y, 0.045, 2.28, 0.81, bay.name, 'transparent', ink, 0, {
+    k.sign(0, y, 0.045, 2.28, 0.724, bay.name, 'transparent', ink, 0, {
       weight: 700,
       height: 0.98,
       raised: true,
@@ -158,8 +162,8 @@ function cabinet(k: Kit, w: number, side: number, bay: LionBay) {
     return
   }
   const caseColor = kind === 'jewels' ? '#8c694d' : kind === 'optical' || kind === 'phones' ? oak : porcelain
-  k.box(0, 0.218, -0.45, w * 0.96, 1.15, 0.54, caseColor)
-  k.box(0, 0.819, -0.45, w, 0.052, 0.6, kind === 'jewels' ? gold : ivory)
+  k.box(0, 0.218, -0.515, w * 0.96, 1.15, 0.67, caseColor)
+  k.box(0, 0.819, -0.517, w, 0.052, 0.734, kind === 'jewels' ? gold : ivory)
   print(k, 0, 0.758, -0.178, w * 0.94, 0.019, warm)
   if (kind === 'jewels') {
     const velvet = bay.fascia === samuel.fascia ? '#702332' : side > 0 ? '#293436' : '#32283b'
@@ -184,7 +188,7 @@ function cabinet(k: Kit, w: number, side: number, bay: LionBay) {
     }
   } else if (kind === 'optical') {
     const lens = bay.fascia === vision.fascia ? '#dc2565' : '#68b392'
-    print(k, 0, 1.749, -0.855, w * 0.85, 1.68, side < 0 ? lens : '#e8ebea')
+    k.box(0, 1.715, -0.868, w * 0.85, 1.748, 0.026, side < 0 ? lens : '#e8ebea')
     const span = Math.min(0.321, w * 0.153)
     print(k, 0, 2.372, -0.84, span * 4.6, 0.042, '#343539')
     for (const hand of [-1, 1]) {
@@ -198,6 +202,7 @@ function cabinet(k: Kit, w: number, side: number, bay: LionBay) {
         '#94b6c7'
       )
     }
+    for (const hand of [-1, 1]) k.box(hand * w * 0.44, 1.247, -0.631, 0.028, 0.812, 0.028, silver)
     for (const j of [0, 1]) {
       const y = 1.17 + j * 0.49
       k.box(0, y, -0.467, w * 0.96, 0.035, 0.37, ivory)
@@ -214,7 +219,7 @@ function cabinet(k: Kit, w: number, side: number, bay: LionBay) {
       }
     }
   } else if (kind === 'phones') {
-    print(k, 0, 1.727, -0.862, w * 0.84, 1.78, bay.fascia)
+    k.box(0, 1.727, -0.816, w * 0.84, 1.78, 0.084, bay.fascia)
     const colors = ['!#ec9691', '!#9edee4', '!#ecc45a']
     for (const i of [-1, 0, 1]) {
       const x = i * w * 0.28
@@ -225,6 +230,7 @@ function cabinet(k: Kit, w: number, side: number, bay: LionBay) {
     k.box(0, 1.862, -0.737, Math.min(w * 0.54, 0.56), 1.065, 0.075, black, 0, 0, side * 0.19)
     k.box(0, 1.862, -0.69, Math.min(w * 0.47, 0.49), 0.969, 0.035, colors[side + 1], 0, 0, side * 0.19)
   } else if (kind === 'shoes') {
+    k.box(0, 1.34, -0.831, w * 0.62, 1, 0.044, oak)
     for (let j = 0; j < 3; j++) {
       const x = side * ((j % 2) - 0.5) * w * 0.42,
         y = 0.874 + j * 0.475
@@ -240,6 +246,7 @@ function cabinet(k: Kit, w: number, side: number, bay: LionBay) {
         : bay.transom
           ? ['#9ec934', '#efe591', '#faf9cc', '#9aab60']
           : ['#488984', '#dfad62', '#d46562', '#81a059']
+    for (const hand of [-1, 1]) k.box(hand * w * 0.44, 1.284, -0.797, 0.031, 0.888, 0.031, silver)
     for (let row = 0; row < 3; row++) {
       const y = 0.851 + row * 0.438
       if (row) k.box(0, y, -0.586, w, 0.033, 0.523, bay.transom ? ivory : oak)
@@ -272,34 +279,51 @@ function shopfront(k: Kit, a: Vec2, b: Vec2, bay: LionBay) {
     half = w / 2
   const x = (a[0] + b[0]) / 2,
     s = (a[1] + b[1]) / 2,
-    level = rise(x, s)
+    level = bay.plan?.base ?? rise(x, s)
   const y = (u: number) => rise(x + (dx * u) / w, s + (ds * u) / w) - level
   const left = y(-half),
     right = y(half),
-    head = bay.head ?? 2.89
+    head = bay.plan?.head ?? bay.head ?? 2.89
   const bottom = Math.min(left, right) - 0.075
   const height = bay.head !== undefined ? 0.48 : Math.min(0.752, 3.73 + Math.min(left, right) - head)
   const frame = bay.frame ?? silver,
     back = bay.back ?? '#ebcea7'
-  const door = bay.door === false || w < 1.4 ? 0 : Math.min(w * 0.371, w > 5.1 ? 0.92 : 0.668)
+  // Longer units continue behind adjacent windows. At the corners the
+  // sales floor starts inside the return, slightly offset from the fascia.
+  const room = bay.plan ?? bay.side
+  const u = room ? shopLocal(room, x, s)[0] : 0
+  const entrance = bay.plan ? bay.plan.door - u : 0
+  const door = (bay.plan?.opening ?? 0) / 2
   const pane = 'plateGlass:#bbd5dd'
   k.at(x, level, -s, Math.atan2(ds, dx), () => {
-    k.tri(
-      [-half, bottom, -0.89],
-      [half, bottom, -0.89],
-      [half, head, -0.89],
-      back,
-      undefined,
-      [0.52, 0.52, 1.6]
-    )
-    k.tri([-half, bottom, -0.89], [half, head, -0.89], [-half, head, -0.89], back, undefined, [0.52, 1.6, 1.6])
-    k.box(0, head + 0.027, -0.45, w, 0.056, 0.898, back)
-    k.box(0, head - 0.027, -0.55, w * 0.9, 0.037, 0.108, warm)
+    // Only the blind corner cases need a back. Stop at the sales floor
+    // behind the glass, leaving the view through from inside intact.
+    const backing = (a: number, b: number) => {
+      if (b <= a) return
+      k.tri([a, bottom, -0.89], [b, bottom, -0.89], [b, head, -0.89], back, undefined, [0.52, 0.52, 1.6])
+      k.tri([a, bottom, -0.89], [b, head, -0.89], [a, head, -0.89], back, undefined, [0.52, 1.6, 1.6])
+    }
+    if (room) {
+      backing(-half, -room.width / 2 - u)
+      backing(room.width / 2 - u, half)
+      // The long side windows fall with the pavement. Line the steps
+      // between the level sales floor and the sloping plinth and soffit.
+      if (bay.side) {
+        const floor = room.base - level
+        const top = floor + room.height
+        const low = Math.min(floor, bottom)
+        const high = Math.max(floor, left, right)
+        k.box(0, (top + head) / 2, -0.862, w, top - head, 0.049, porcelain)
+        k.box(0, (low + high) / 2, -0.862, w, high - low, 0.049, frame)
+      }
+    } else backing(-half, half)
+    k.box(0, head + 0.066, -0.45, w, 0.056, 0.898, back)
+    k.box(0, head + 0.021, -0.55, w * 0.9, 0.037, 0.108, warm)
     if (bay.transom) {
       k.box(0, head + height / 2, 0, w - 0.055, height, 0.009, pane)
       k.box(0, head + height / 2, -0.46, w - 0.055, height, 0.02, bay.fascia)
     } else k.box(0, head + height / 2, -0.095, w - 0.055, height, 0.29, bay.fascia)
-    k.box(0, head, -0.005, w - 0.03, 0.037, 0.105, frame)
+    k.box(0, head + 0.019, -0.005, w - 0.03, 0.037, 0.105, frame)
     const top = bay.transom ? head + height - 0.01 : head
     k.tri([-half, top, -0.132], [half, top, -0.132], [half, right + 3.78, -0.132], porcelain)
     k.tri([-half, top, -0.132], [half, right + 3.78, -0.132], [-half, left + 3.78, -0.132], porcelain)
@@ -308,30 +332,17 @@ function shopfront(k: Kit, a: Vec2, b: Vec2, bay: LionBay) {
         base = y(end)
       k.box(end - side * 0.03, (base + head) / 2, -0.44, 0.06, head - base + 0.04, 0.9, back)
       k.box(end - side * 0.037, base + 1.862, -0.029, 0.075, 3.77, 0.17, frame)
-      const mid = (side * (half + door)) / 2,
-        span = half - door
-      const low = side < 0 ? end : door,
-        high = side < 0 ? -door : end
-      const pitch = Math.atan((y(high) - y(low)) / span)
+      const jamb = entrance + side * door
+      const mid = (end + jamb) / 2,
+        span = Math.abs(end - jamb)
+      const pitch = Math.atan((y(end) - y(jamb)) / (end - jamb))
       const run = span / Math.cos(pitch)
-      k.box(mid, y(mid) - 0.018, -0.445, run, 0.078, 0.89, porcelain, 0, 0, pitch)
+      k.box(mid, y(mid) - 0.018, -0.51, run, 0.078, 0.76, porcelain, 0, 0, pitch)
       k.box(mid, y(mid) + 0.062, 0, run, 0.154, 0.082, frame, 0, 0, pitch)
       k.box(mid, (bottom + head) / 2, 0, span, head - bottom, 0.009, pane)
       if (!bay.dress) k.at(mid, y(mid), 0, 0, () => cabinet(k, span - 0.19, side, bay))
-      if (door) {
-        k.box(door * side, head / 2, -0.044, 0.027, head + 0.161, 0.159, frame)
-        k.box(side * 0.114, 1.16, -0.012, 0.027, 0.73, 0.029, silver)
-        for (const h of [0.857, 1.46]) k.box(side * 0.114, h, -0.061, 0.031, 0.031, 0.1, frame)
-      }
-    }
-    if (door) {
-      const pitch = Math.atan((y(door) - y(-door)) / (2 * door))
-      k.box(0, -0.025, -0.446, door * 2, 0.097, 0.886, oak, 0, 0, pitch)
-      k.box(0, 0.024, -0.045, door * 2, 0.06, 0.127, silver, 0, 0, pitch)
-      k.box(0, head / 2, -0.115, door * 2, head + 0.13, 0.009, pane)
-      k.box(0, head / 2, -0.105, 0.014, head, 0.027, silver)
-      k.box(0, 0.518, -0.756, door * 1.44, 0.953, 0.24, back)
-      k.box(0, 1.025, -0.756, door * 1.47, 0.06, 0.248, warm)
+      // Leave a pocket behind the jamb for the sliding glass.
+      if (door) k.box(jamb + side * 0.021, head / 2, -0.018, 0.042, head + 0.161, 0.108, frame)
     }
     bay.dress?.(k, w, door)
     lettering(k, w, head + height / 2, height, bay)
@@ -367,13 +378,17 @@ export function lionShops(k: Kit) {
     serif: true,
     goods: 'food',
   }
-  lionBay(k, lion[1], [80.32, 105.5], ee)
-  lionBay(k, [80.32, 105.5], [87.05, 105.5], sabo)
-  lionBay(k, [87.05, 105.5], lion[2], vision)
-  lionBay(k, lion[2], lion[3], { ...vision, door: false, name: '' })
-  lionBay(k, lion[4], [110.45, 110.4], holland)
-  lionBay(k, lion[6], lion[7], { ...samuel, door: false, name: '' })
-  lionBay(k, lion[7], [111.5, 101.5], { ...samuel, door: false, name: '' })
+  const unit = (key: keyof typeof yardFronts, bay: LionBay) => {
+    const { a, b, plan } = yardFronts[key]
+    lionBay(k, a, b, { ...bay, plan })
+  }
+  unit('ee', ee)
+  unit('sabo', sabo)
+  unit('vision', vision)
+  lionBay(k, lion[2], lion[3], { ...vision, name: '' })
+  unit('holland', holland)
+  lionBay(k, lion[6], lion[7], { ...samuel, name: '' })
+  lionBay(k, lion[7], [111.5, 101.5], { ...samuel, name: '' })
   // The backlit projecting box faces the approach beside the escalators.
   k.later(() => {
     k.at(111.5, rise(...lion[7]), -102.83, -Math.PI / 2, () => {
@@ -381,12 +396,12 @@ export function lionShops(k: Kit) {
       lettering(k, 2.65, 3.265, 0.75, samuel)
     })
   })
-  lionBay(k, lion[8], lion[9], { ...specsavers, door: false })
+  lionBay(k, lion[8], lion[9], specsavers)
   lionBay(k, lion[9], lion[10], { ...specsavers, name: '' })
   lionBay(k, lion[11], lion[12], { ...ernest, name: '' })
-  lionBay(k, lion[12], [89.56, 94], { ...ernest, door: false })
-  lionBay(k, [89.56, 94], [81.48, 94], hotel)
-  lionBay(k, [81.48, 94], lion[0], tiger)
+  unit('ernest', ernest)
+  unit('hotel', hotel)
+  unit('tiger', tiger)
   k.later(() => linkReturns(k))
 }
 

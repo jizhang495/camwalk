@@ -206,7 +206,7 @@ function arcadeModel(t: TestContext) {
   return model
 }
 
-test('Grand Arcade, Lion Yard and John Lewis keep their painted passages open and shop walls closed', async (t) => {
+test('Grand Arcade, Lion Yard and John Lewis keep clear passages and glazed shopfronts', async (t) => {
   const model = arcadeModel(t)
   const at = ([x, z]: Vec2, y: number) => new Vector3(x, arcadeFloor + y, z)
   const ray = new Raycaster()
@@ -262,7 +262,8 @@ test('Grand Arcade, Lion Yard and John Lewis keep their painted passages open an
       }
     }
 
-    for (const s of [13.3, 26.1, 43.7, 56.2, bridgeStart + 0.6]) {
+    // Measure the fixed panes beside the Bubbleology and Krispy Kreme doors.
+    for (const s of [14.1, 26.1, 44.8, 56.2, bridgeStart + 0.6]) {
       if (s > bridgeStart) storey(0.13, s, 0, bridgeSoffit - 0.1, bridgeSoffit + 0.1)
       else storey(0.13, s, 0, hallSpring - 0.3, hallSpring + 1.9)
       for (const side of [-1, 1])
@@ -326,8 +327,8 @@ test('Grand Arcade, Lion Yard and John Lewis keep their painted passages open an
       [70.35, 124, 1.4, 0], // Beyond the open escalator well
       [72.75, 99.725, 0, 3],
       [82, 99.75, 0, 5.75],
-      [98.625, 70, 2.625, 0],
-      [137, 107.575, 0, 2.825],
+      [98.625, 71, 2.625, 0], // Beside the eurochange entrance
+      [137.8, 107.575, 0, 2.825], // Facing fixed glass at MINISO and O2
       [97.5, 119, 3.5, 0],
     ]) {
       const from = eyeAt(x, s)

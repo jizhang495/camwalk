@@ -1,34 +1,16 @@
-import { hallHalf } from '../arcadePlan'
 import type { Kit } from '../kit'
-import { leftBays, rightBays } from './bays'
-import { display, type Stock } from './displays'
+import { firstPanel, hallGlass, leftBays, rightBays } from './bays'
+import { display } from './displays'
+import { hallFronts, type Stock } from './hallRetail'
+import type { Shop } from './retailTypes'
 import { uniqlo } from './uniqlo'
-
-// Inward from St Andrew’s Street. The three openings in the merged unit
-// are display, entrance, display. K3/K4 has no confirmed long-term tenant.
-// https://www.novaloca.com/propertydocuments/34_191A3U00_e9fc649e-1a96-42a2-8766-664a7a75cea5.pdf
-// https://www.grandarcade.co.uk/stores/
-type Bay = Stock | 'uniqlo' | 'panel'
-const left: Bay[] = [
-  'bubble',
-  'nobody',
-  'pandora',
-  'kiko',
-  'rituals',
-  'kuoni',
-  'doughnuts',
-  'anonymous',
-  'panel',
-  'panel',
-]
-const right: Bay[] = ['uniqlo', 'uniqlo', 'uniqlo', 'hollister', 'schuh', 'north', 'miele', 'gant']
 
 const black = 'metal:#28272b',
   silver = 'metal:#c4c7c6',
   brass = 'metal:#d4ac76',
   white = '#fffaf0',
   warm = '!#fff0cf'
-const colours: Record<Stock, [frame: string, back: string, floor: string]> = {
+const colours: Record<Stock, [frame: string, reveal: string, plinth: string]> = {
   bubble: [black, '#a9dacb', '#efd4ae'],
   nobody: ['#f5ede1', '#ffefd9', '#d5af80'],
   pandora: [brass, '#f6dce1', '#f6ede5'],
@@ -171,53 +153,32 @@ function fascia(k: Kit, kind: Stock, w: number) {
   }
 }
 
-function windowBay(k: Kit, kind: Stock, w: number) {
-  const [frame, back, floor] = colours[kind]
+function windowBay(k: Kit, kind: Stock, { width: w, door: offset, opening, head }: Shop) {
+  const [frame, reveal, plinth] = colours[kind]
   const half = w / 2,
-    door = kind === 'bubble' ? 0.51 : w > 6 ? 1.02 : 0.81,
-    head = kind === 'rituals' ? 2.77 : w > 6 ? 2.94 : 2.64
-  // Brighter upper corners suggest the pool of light under the recessed track.
-  const low = 0.62,
-    high = 1.82
-  k.tri([-half, 0, -1.36], [half, 0, -1.36], [half, 4.24, -1.36], back, undefined, [low, low, high])
-  k.tri([-half, 0, -1.36], [half, 4.24, -1.36], [-half, 4.24, -1.36], back, undefined, [low, high, high])
-  k.box(0, 0.003, -0.68, w, 0.034, 1.36, floor)
-  k.box(0, 4.19, -0.68, w, 0.1, 1.36, frame)
-  k.box(0, 4.095, -0.51, w - 0.13, 0.065, 0.072, black)
-  const linear = kind === 'north' || kind === 'miele'
-  const lamps = linear ? 4 : Math.round(w / 0.81)
-  for (let i = 0; i < lamps; i++) {
-    const x = w * ((i + 0.5) / lamps - 0.5)
-    if (linear) k.box(x, 4.033, -0.697, 0.052, 0.061, 1.19, '!#fffaf1')
-    else k.box(x, 4.025, -0.5, 0.091, 0.116, 0.091, warm, 0.18)
-  }
-  k.at(0, 0.02, 0, 0, () => display(k, kind, w, door))
-
-  // Set the doors slightly back from the sidelights. No overlapping panes.
+    door = opening / 2
   const pane = kind === 'rituals' || kind === 'hollister' ? 'plateGlass:#6f838c' : 'plateGlass:#b0ccd5'
   const slim = kind === 'schuh' || kind === 'miele' || kind === 'rituals'
-  const inset = w > 6 ? 0.103 : 0.041
   const sill = kind === 'bubble' || kind === 'doughnuts' ? 0.285 : frame === black ? 0.172 : 0.109
   k.box(0, 4.15, -0.01, w, 0.18, 0.08, frame)
-  k.box(0, (4.1 + head) / 2, 0, 2 * door, 4.1 - head, 0.009, pane)
-  k.box(0, head, -0.046, slim ? w : 2 * door, slim ? 0.021 : 0.046, 0.156, frame)
-  k.box(0, 0.029, -0.046, 2 * door, 0.058, 0.156, silver)
-  k.box(0, head / 2, -inset, 2 * door, head, 0.009, 'plateGlass:#cadde2')
-  if (kind !== 'bubble') k.box(0, head / 2, 0.015 - inset, 0.013, head, 0.031, silver)
+  k.box(offset, (4.1 + head) / 2, 0, opening, 4.1 - head, 0.009, pane)
+  const rail = slim ? 0.021 : 0.046
+  k.box(slim ? 0 : offset, head + rail / 2, -0.046, slim ? w : opening, rail, 0.156, frame)
+  // The moving glass doors park in the slot between the fixed sidelights
+  // and the display plinths. Leave the whole opening clear to the floor.
   for (const side of [-1, 1]) {
-    const mid = (side * (half + door)) / 2
-    k.box(mid, 2.06, 0, half - door, 4.08, 0.009, pane)
-    k.box(mid, sill / 2, 0.018, half - door, sill, 0.068, frame)
-    k.box(side * (half - 0.029), 2.12, -0.68, 0.058, 4.24, 1.36, back)
+    const mid = (side * (half + door) + offset) / 2
+    const span = half - door - side * offset
+    k.box(mid, 2.06, 0, span, 4.08, 0.009, pane)
+    k.box(mid, sill / 2, 0.018, span, sill, 0.068, frame)
+    k.box(mid, 0.0375, -0.745, span - 0.06, 0.075, 1.19, plinth)
+    k.box(side * (half - 0.029), 2.075, -0.183, 0.058, 4.15, 0.366, reveal)
     k.box(side * (half - 0.04), 2.12, 0, 0.08, 4.24, 0.084, frame)
-    k.box(side * door, head / 2, -0.04, slim ? 0.014 : 0.036, head, 0.158, slim ? silver : frame)
-    if (kind === 'bubble' && side < 0) continue
-    const x = side * (kind === 'bubble' ? 0.395 : 0.102)
-    const pull = kind === 'hollister' ? 1.55 : slim ? 0.43 : 0.91
-    const centre = kind === 'hollister' ? 1 : 1.2
-    k.box(x, centre, 0.082 - inset, 0.034, pull, 0.037, frame)
-    for (const d of [-0.4, 0.4]) k.box(x, centre + d * pull, 0.036 - inset, 0.031, 0.046, 0.08, silver)
+    const jamb = slim ? 0.016 : 0.036
+    k.box(offset + side * (door + jamb / 2), head / 2, -0.014, jamb, head, 0.096, slim ? silver : frame)
+    k.box(offset + side * (door + 0.019), head / 2, -0.163, 0.038, head, 0.042, frame)
   }
+  k.at(offset, 0.075, 0, 0, () => display(k, kind, w - 2 * Math.abs(offset), door))
   fascia(k, kind, w)
 }
 
@@ -239,19 +200,21 @@ function panel(k: Kit, w: number, alternate: boolean) {
 }
 
 export function shopfronts(k: Kit) {
-  function row(side: number, bays: readonly number[], shops: Bay[]) {
-    shops.forEach((kind, i) => {
-      const s = (bays[i] + bays[i + 1]) / 2
-      const w = bays[i + 1] - bays[i] - 0.5
-      k.at(side * (hallHalf + 0.12), 0, -s, (-side * Math.PI) / 2, () => {
-        k.later(() => {
-          if (kind === 'uniqlo') uniqlo(k, i, w)
-          else if (kind === 'panel') panel(k, w, i % 2 === 1)
-          else windowBay(k, kind, w)
-        })
-      })
+  for (const { plan, stock, trim } of hallFronts) {
+    k.at(plan.x, 0, -plan.s, plan.yaw, () => {
+      if (trim)
+        k.box((plan.width + trim) / 2, 2.12, -0.057, trim, 4.24, 0.134, stock === 'uniqlo' ? white : brass)
+      if (stock !== 'uniqlo') return k.later(() => windowBay(k, stock, plan))
+      for (let i = 0; i < 3; i++) {
+        const a = rightBays[i] + (i === 0 ? trim : 0),
+          b = rightBays[i + 1]
+        k.at(plan.s - (a + b) / 2, 0, 0, 0, () => k.later(() => uniqlo(k, i, b - a - 0.5, plan.opening)))
+      }
     })
   }
-  row(-1, leftBays, left)
-  row(1, rightBays, right)
+  for (let i = firstPanel; i < leftBays.length - 2; i++) {
+    const a = leftBays[i],
+      b = leftBays[i + 1]
+    k.at(-hallGlass, 0, -(a + b) / 2, Math.PI / 2, () => k.later(() => panel(k, b - a - 0.5, i % 2 === 1)))
+  }
 }
