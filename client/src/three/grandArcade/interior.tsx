@@ -20,20 +20,21 @@ import { elevation } from './elevation'
 import { floor, polish } from './floor'
 import { furniture } from './furniture'
 import { gallery } from './gallery'
-import { roof } from './roof'
+import { roof, vaultLight } from './roof'
 import { shopfronts } from './shopfronts'
 
 // Finish once, so repeated fittings across different bays share a draw.
 export function* arcadeSections(k: Kit, night = false, rain = false) {
   const [x, z] = hallPoint(0, 0)
-  // Keep the floor in hall coordinates for the reflection of the shops.
-  const tiles = build((k) => floor(k, night))
-  tiles.rotation.y = hallYaw
-  tiles.position.set(x, arcadeFloor, z)
-  tiles.traverse((mesh) => {
+  // Both the shop reflections and the projected sunlight use hall coordinates.
+  const local = build((k) => floor(k, night))
+  local.rotation.y = hallYaw
+  local.position.set(x, arcadeFloor, z)
+  local.traverse((mesh) => {
     if (mesh instanceof Mesh) polish(mesh.material)
   })
-  k.attach(tiles)
+  if (!night && !rain) local.add(vaultLight())
+  k.attach(local)
   yield
   for (const paint of [roof, gallery, elevation, shopfronts, furniture, atrium]) {
     k.at(x, arcadeFloor, z, hallYaw, () => paint(k, night, rain))

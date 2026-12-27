@@ -1,4 +1,5 @@
-import { bridgeStart, hallEnd, hallHalf, hallSpring, hallStart } from '../arcadePlan'
+import { AdditiveBlending, BufferGeometry, Float32BufferAttribute, Mesh, ShaderMaterial } from 'three'
+import { bridgeStart, hallEnd, hallHalf, hallSpring, hallStart, hallYaw } from '../arcadePlan'
 import type { Kit } from '../kit'
 
 // Estimate the circular section, four diamonds across the St Andrew's arm
@@ -17,6 +18,56 @@ const pitch = run / rows
 const frame = '#e2eaec'
 const cable = 'metal:#8d979f'
 const height = (x: number) => crown - radius + Math.sqrt(radius * radius - x * x)
+
+// Sun through the lattice, as in Keith Edkins's view above. Express the
+// Cambridge daylight direction (6, 33, 48) in metres per metre of rise.
+// Only the upper right gallery and the wall over the exit catch the sun.
+export function vaultLight() {
+  const dx = (6 * Math.cos(hallYaw) - 48 * Math.sin(hallYaw)) / 33
+  const ds = -(6 * Math.sin(hallYaw) + 48 * Math.cos(hallYaw)) / 33
+  const wall = hallHalf - 0.022,
+    end = hallStart + 0.07
+  const positions = []
+  for (const [x, s] of [
+    [-wall, end],
+    [wall, end],
+    [wall, bridgeStart],
+  ])
+    positions.push(x, 9, -s, x, hallSpring - 0.19, -s)
+  const geometry = new BufferGeometry()
+  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
+  geometry.setIndex([0, 1, 3, 3, 2, 0, 2, 3, 5, 5, 4, 2])
+
+  // Intersect a ray to the sun with the barrel, then soften both diagonals
+  // on the same grid as the glazing bars. No shadow map or second camera.
+  const light = new ShaderMaterial({
+    transparent: true,
+    blending: AdditiveBlending,
+    depthWrite: false,
+    vertexShader: `
+      varying vec3 p;
+      void main() {
+        p = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+      }`,
+    fragmentShader: `
+      varying vec3 p;
+      void main() {
+        vec2 d = vec2(${dx}, 1.);
+        vec2 q = p.xy - vec2(0., ${crown - radius - 0.07});
+        float b = dot(d, q);
+        float t = (sqrt(max(0., b*b + dot(d,d) * (${radius ** 2} - dot(q,q)))) - b) / dot(d,d);
+        vec2 hit = vec2(p.x, -p.z) + t * vec2(d.x, ${ds});
+        vec2 uv = (hit - vec2(0., ${hallStart})) / vec2(${width}, ${pitch});
+        vec2 bars = abs(fract(.5 * vec2(uv.x + uv.y, uv.x - uv.y) + .5) - .5);
+        float sun = smoothstep(.008, .118, min(bars.x, bars.y));
+        sun *= 1. - smoothstep(${half - 0.4}, ${half - 0.07}, abs(hit.x));
+        sun *= 1. - smoothstep(${bridgeStart - 0.24}, ${bridgeStart}, hit.y);
+        gl_FragColor = vec4(1., .9, .7, .17 * sun);
+      }`,
+  })
+  return new Mesh(geometry, light)
+}
 
 // Paired arched screens. The horizontal louvre blades end at the arch.
 function clerestory(k: Kit, far: boolean, glass: string) {
