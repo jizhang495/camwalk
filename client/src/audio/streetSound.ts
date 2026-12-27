@@ -1,4 +1,6 @@
 import { poseDistance, rizzImpactMs, teleportDistance, type Pose } from '@camwalk/shared'
+import { arcadeAcoustics } from '../three/grandArcade/acoustics'
+import { listenToShoppers } from '../three/grandArcade/shopSound'
 import { arcadeCover, listenToArcadeDoor } from '../three/grandArcade/sound'
 import type { Conditions } from '../three/life/conditions'
 import { listenToStreet, type StreetSource } from '../three/life/sources'
@@ -95,6 +97,8 @@ function mixStreet(
   const master = ctx.createGain()
   master.gain.value = 0
   master.connect(gameVolume.output(ctx))
+  const rooms = arcadeAcoustics(ctx, master)
+  const stopShoppers = listenToShoppers(rooms.shopper)
   const musician = saxMusic(ctx, master)
   const active = new Map<AudioBufferSourceNode, AudioParam>()
   type Anchor = Recording | 'mary' | 'trinity'
@@ -102,16 +106,19 @@ function mixStreet(
   type Shot = { when: number; gain: AudioParam; follow?: (now: number) => void }
   const shots = new Map<AudioBufferSourceNode, Shot>()
   let arrived = -Infinity
+  let outside = 1
   let last: Pose | undefined
   let field: ReturnType<typeof surroundings>
-  function source(kind: Clip, pan: number, level: number) {
+  function source(kind: Clip, pan: number, level: number, send?: AudioNode) {
     const play = ctx.createBufferSource(),
       position = ctx.createStereoPanner(),
       gain = ctx.createGain()
     play.buffer = typeof kind === 'string' ? samples.get(kind)! : kind.buffer
     position.pan.value = pan
     gain.gain.value = level
-    gain.connect(position).connect(master)
+    gain.connect(position)
+    if (send) position.connect(send)
+    position.connect(master)
     active.set(play, gain.gain)
     play.onended = () => {
       active.delete(play)
@@ -125,7 +132,7 @@ function mixStreet(
   }
   function strength(where: Anchor) {
     const { night, rain } = conditions.current
-    const level = field[where].level
+    const level = field[where].level * outside
     if (where === 'mary' || where === 'trinity') return level
     if (where === 'ducks') return level * (night ? 0.55 : rain ? 0.8 : 1)
     return level * (night ? 0.16 : rain ? 0.56 : 1)
@@ -140,7 +147,8 @@ function mixStreet(
     volume: number,
     where: number | Anchor | MarketSource | Site,
     pitch = 1,
-    delay = 0
+    delay = 0,
+    send?: AudioNode
   ) {
     const start = typeof where === 'number' ? { pan: where, level: 1 } : focus(where)
     const level = volume * start.level
@@ -149,7 +157,7 @@ function mixStreet(
     if (level < 0.0003 || (!immediate && active.size >= 24)) return
     const now = ctx.currentTime
     const amount = !immediate && now - arrived < crossfade ? 1 - Math.exp((arrived - now) / fadeTime) : 1
-    const { play, gain, position } = source(kind, start.pan, level * amount)
+    const { play, gain, position } = source(kind, start.pan, level * amount, send)
     if (amount < 1) gain.gain.setTargetAtTime(level, now, fadeTime)
     const sound: Shot = { when: now + delay, gain: gain.gain }
     // Long bell tails and voices stay at their source as the listener turns.
@@ -202,7 +210,11 @@ function mixStreet(
     }
   }
   const market = marketSound(shot, servedAt)
-  const door = listenToArcadeDoor(ctx, listener, shot, cancelShot)
+  // Reflect only the local effects, after their positional gain and pan.
+  function indoor(clip: Excerpt, level: number, site: Site | number, pitch = 1) {
+    return shot(clip, level, site, pitch, 0, rooms.send)
+  }
+  const door = listenToArcadeDoor(ctx, listener, indoor, cancelShot)
   const wind = bed(245),
     trees = bed(1500, 'bandpass'),
     shower = bed(3600, 'bandpass')
@@ -262,6 +274,7 @@ function mixStreet(
   function silence() {
     const now = ctx.currentTime
     gain = 0
+    rooms.stop()
     master.gain.setValueAtTime(0, now)
     for (const [play, level] of active) {
       if (play.loop) level.setValueAtTime(0, now)
@@ -283,6 +296,7 @@ function mixStreet(
     }
     if (!gain) {
       door.stop()
+      rooms.stop()
       return musician()
     }
     const jumped = landing || pending
@@ -308,7 +322,17 @@ function mixStreet(
     last = p
     musician(p, moved, jumped ? crossfade : 0)
     if (moved) field = surroundings(p)
-    if (moved || night !== wasNight || rain !== wasRaining || talking !== wasTalking) {
+    const inside = arcadeCover(p)
+    const room = rooms.update(p, inside, night, jumped, indoor)
+    const previousOutside = outside
+    outside = 1 - (1 - room.street) * inside
+    if (
+      moved ||
+      outside !== previousOutside ||
+      night !== wasNight ||
+      rain !== wasRaining ||
+      talking !== wasTalking
+    ) {
       for (const sound of shots.values()) sound.follow?.(now)
       wasNight = night
       wasRaining = rain
@@ -322,26 +346,26 @@ function mixStreet(
     const motor = car.level > bus.level ? car : bus
     const pass = motor.level * Math.min(1, motor.speed / 7)
     const gust = 0.55 + 0.17 * Math.sin(now * 0.56) + 0.23 * Math.sin(now * 0.177 + 0.55 * Math.sin(now * 0.44))
-    // Ease the same wind bed into steady, diffuse air under the arcade roof.
-    const inside = arcadeCover(p)
-    const outside = 1 - 0.94 * inside
+    // Reuse the street beds, shifting their brighter bands down behind
+    // glass. All levels and cutoffs ease on the audio clock in bed().
+    const muffle = 1 - 0.73 * inside
     wind(
-      (0.021 + (rain ? 0.047 : 0.021) * gust) * (1 - inside) + 0.019 * inside,
+      (0.021 + (rain ? 0.047 : 0.021) * gust) * (1 - inside) + room.level * inside,
       0.2 * Math.sin(now * 0.21) * (1 - inside),
-      (180 + gust * 170) * (1 - inside) + 440 * inside
+      (180 + gust * 170) * (1 - inside) + room.air * inside
     )
-    trees(leaves.level * (0.007 + 0.019 * gust) * outside, leaves.pan * 0.55, 840 + gust * 1150)
-    shower(rain ? (0.038 + 0.023 * gust) * outside : 0, 0.09 * Math.sin(now * 0.63))
-    river(water.level * (0.04 + 0.014 * Math.sin(now * 1.45)) * outside, water.pan * 0.75)
+    trees(leaves.level * (0.007 + 0.019 * gust) * outside, leaves.pan * 0.55, (840 + gust * 1150) * muffle)
+    shower(rain ? (0.038 + 0.023 * gust) * outside : 0, 0.09 * Math.sin(now * 0.63), 3600 * muffle)
+    river(water.level * (0.04 + 0.014 * Math.sin(now * 1.45)) * outside, water.pan * 0.75, 795 * muffle)
     roads(
       ((night ? 0.041 : 0.08) * traffic.level + 0.047 * motor.level) * outside,
       motor.level ? motor.pan : traffic.pan * 0.6,
-      150 + 130 * pass
+      (150 + 130 * pass) * (1 - 0.31 * inside)
     )
     tyres(
       (0.036 * pass + 0.013 * cycle.level * Math.min(1, cycle.speed / 4)) * outside,
       pass > 0.1 ? motor.pan : cycle.pan,
-      pass > 0.1 ? 730 : 1700
+      (pass > 0.1 ? 730 : 1700) * muffle
     )
     if (water.level && now >= nextSplash) {
       shot('lap', water.level * random(0.045, 0.073), water.pan, random(0.7, 1.45))
@@ -456,6 +480,8 @@ function mixStreet(
     if (conditions.current.onTeleport === teleport) delete conditions.current.onTeleport
     musician()
     door.dispose()
+    stopShoppers()
+    rooms.stop()
     stopListening()
     window.clearInterval(timer)
     document.removeEventListener('visibilitychange', tick)

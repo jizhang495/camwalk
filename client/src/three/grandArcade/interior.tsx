@@ -44,6 +44,7 @@ import { roof, vaultLight } from './roof'
 import { shopfronts } from './shopfronts'
 import { shopRooms, stock } from './retail'
 import { ShopDoors } from './ShopDoors'
+import { ShopPeople } from './ShopPeople'
 import { arcadeView, isStock, shopViews, type Section } from './sightlines'
 import { arcadeApproaches, salesFloor, storeStructure } from './johnLewis'
 import { jlStreet } from './jlStreet'
@@ -313,6 +314,7 @@ export function Interior() {
     <>
       <primitive object={scene.root} />
       <ShopDoors rooms={scene.rooms} />
+      <ShopPeople rooms={scene.rooms} />
     </>
   )
 }
