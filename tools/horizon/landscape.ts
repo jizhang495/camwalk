@@ -1,5 +1,6 @@
 import { terrainGrids, terrainHeight } from '@camwalk/shared'
 import { isCentre } from '../../client/src/geo/region'
+import { clipStoreFace } from '../../client/src/three/grandArcade/terrain'
 import { camCutCells, inCam } from '../../client/src/three/terrainMesh'
 import type { Point, RGB, TriangleSink } from './types'
 
@@ -71,8 +72,9 @@ export function reduceLandscape(left: number, top: number, width: number, emit: 
       const mx = (x + u) / 2,
         mz = (z + v) / 2
       const rgb = inCam(mx, mz) ? river : isCentre(mx, mz) ? town : grass
-      emit(a, b, c, rgb)
-      emit(a, c, d, rgb)
+      const ground = (p: Point, q: Point, r: Point) => emit(p, q, r, rgb)
+      clipStoreFace(a, b, c, ground)
+      clipStoreFace(a, c, d, ground)
     }
   }
 }
