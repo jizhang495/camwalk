@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Darwin College Dining Hall, Newnham Road",
+      "address": "Darwin College, Silver Street, Cambridge CB3 9EU",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1466370",
+      "windows": "Historic England’s June 2023 listing identifies the octagonal dining hall of 1967–69 between the Hermitage and Newnham Terrace. Four concrete piers support the hall. Paired vertical lights in the chamfers flank the blank street wall. Above are clerestory windows, exposed joist ends, a projecting fascia, a lead roof and a glazed lantern."
+    },
+    {
+      "name": "Garden stair and doors",
+      "source": "https://democracy.cambridge.gov.uk/documents/b18685/2%2BApr%2BCommittee%2BPlans%2BPack%2B02nd-Apr-2025%2B10.00%2BPlanning.pdf?T=9#page=19",
+      "windows": "Cambridge City Council’s 2 April 2025 plans pack shows the retained hall in plan and elevation on pages 18–22 and in section on page 24. A wide overlight sits above the lintel to the garden doors. Pages 33 and 36 are visualisations showing the spiral stair from the garden and the gates from the road in the proposed scheme."
+    },
+    {
+      "name": "Undercroft and works programme",
+      "source": "https://www.darwin.cam.ac.uk/construction-and-degasification-plans/faqs/",
+      "windows": "The college’s 2025–27 works plan describes continued use of the undercroft during Phase 1. Enclosure to form the Garden Room is a Phase 2 proposal intended for 2028. The council’s April 2025 report, paragraph 8.8, describes the existing service gates and the clear space underneath the hall at https://democracy.cambridge.gov.uk/documents/s68691/24-03580-FUL%20Darwin%20College.pdf#page=11."
+    }
+  ],
+  "issues": [
+    "The eaves and lantern follow the regional 9.6 m and 12.3 m levels. The intermediate roof break, slit widths, beam size, glazing and tread count are estimates from the drawings. There was no clear dated photograph of the existing undercroft to compare with the proposal views.",
+    "The mapped hall has a solid footprint. The Newnham Road gates, short screen walls and estimated garden railings follow its perimeter. The stair turns inward below the landing to keep the garden walk clear. The undercroft remains visible but has no through route. A different collision plan would be needed to move the stair out into the garden or open the passage.",
+    "The footprint touches both neighbours. The two glazed bridge spans are shortened to the shared walls. No proposed Garden Room glazing or temporary construction equipment is included."
+  ],
+  "lastVerified": "2026-12-26"
+}

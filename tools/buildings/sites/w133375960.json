@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Coldhams Road engineering works",
+      "address": "1 Coldhams Road, Cambridge CB1 3EW",
+      "source": "https://www.qpe-ltd.co.uk/contact-us/",
+      "windows": "Quality Precision Engineering confirms the address. The 17 March 2025 workshop marker lies in the northern half. https://www.openstreetmap.org/node/12673949086 The aerial view in the May 2021 JLL and Bidwells brochure shows the grey roofs, stepped south end and the court alongside the curving railway. https://www.clifton-road-cambridge.co.uk/wp-content/uploads/2021/05/Coldhams-Road-Brochure.pdf#page=4"
+    },
+    {
+      "name": "Tile showroom by the bend",
+      "address": "1A Coldhams Road, Cambridge CB1 3EW",
+      "source": "https://www.cambridgeonline.co.uk/listings/61316/",
+      "windows": "The 17 March 2025 tile shop marker lies at the south end by the inset corner. https://www.openstreetmap.org/node/12673949092 The brochure shows a dark blue frontage with an orange panel near the pale gable. The showroom tenant and original lettering are unconfirmed."
+    }
+  ],
+  "issues": [
+    "The two gables and low roadside strip follow building parts 1368472886 to 1368472889 mapped on 17 March 2025. The 2022 survey gives 4.2 m eaves and a 5.1 m ridge. The crest levels of the two ranges are treated as equal.",
+    "The aerial view cannot resolve door and window positions, letter forms, tile displays or the workshop rear. The production openings, display glazing and the signs are estimates. The street view is from the public bend, facing north."
+  ]
+}

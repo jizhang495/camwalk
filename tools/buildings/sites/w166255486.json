@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Girton Road and the west terrace",
+      "source": "https://assets.ctfassets.net/2u48p9m6vmwh/3d25d9ee-ecf1-42d9-bb03-8b862cb526fb/e6d30c1d33efd2af73670a5238951b5d/BROCHURE_20018307.pdf#page=8",
+      "address": "Wellbrook Court, Wellbrook Way, Girton, Cambridge CB3 0NA",
+      "windows": "The August 2026 Carter Jonas and BTG Eddisons brochure shows the two-storey office beside the low north wing on page 8. Pages 3 and 5 show Unit 3, its courtyard entrance and the projection towards Girton Road. Buff brick, dark window ribbons, a glazed stair above a blue entrance panel, hipped roofs and the low wing’s roof well follow those views."
+    },
+    {
+      "name": "Low western projection",
+      "address": "Unit 3, Wellbrook Court, Girton",
+      "source": "https://scambs.moderngov.co.uk/documents/g2806/Public%20reports%20pack%20Wednesday%2007-Dec-2005%2010.10%20Development%20and%20Conservation%20Control%20Committee%20s.pdf?T=10#page=43",
+      "windows": "The South Cambridgeshire committee report of 7 December 2005 records two floors, a single-storey projection towards the road and air-conditioning equipment between this projection and its neighbour to the south. Equipment positions today are unknown."
+    }
+  ],
+  "issues": [
+    "Environment Agency 1 m DSM and DTM composites, 2022 edition. Survey P_10771 was flown on 11 December 2019. Roof profiles were compared with OpenStreetMap outlines in the crop at E542485–542655, N261330–261410. Registration of the two grids is approximate to a few metres. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "The main eaves and ridge are estimated at 6.08 and 7.46 m. I estimate the two lower roofs at about 3–4 m. The Girton Road glazing is largely hidden in the photographs. Its arrangement follows the east terrace. The public view is from the Girton Road footway, looking at the rear.",
+    "The entrance projects beyond the mapped solid. The model draws its ground-floor glass and posts against the wall to keep the walk clear. The stair glazing, canopy depth, thresholds, pane counts, roof vents and tints are estimates. Tenant plates are omitted.",
+    "The existing southern offices in the street study w4678945 have a redder finish and separate windows. The join retains that change of colour and glazing."
+  ]
+}

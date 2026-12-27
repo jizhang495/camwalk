@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Unit 7, Brickyard Industrial Estate",
+      "address": "Coldhams Road, Cambridge CB1 3EW",
+      "source": "https://democracy.cambridge.gov.uk/documents/s12096/4AppendixCTechnicalAppendixPart5Sites877908Additional2Maps.pdf#page=17",
+      "windows": "The council’s Site 617 plan of 1 September 2011 places Unit 7 at the railway end of the row, adjoining Units 5–6 on its east side."
+    },
+    {
+      "name": "West gable and yard entrance",
+      "source": "https://cambridgeretailpark-future.com/wp-content/uploads/2025/05/Cambridge-Retail-Park-Banners-May-2025.pdf#page=1",
+      "windows": "The two views on the May 2025 Railpen welcome board show one broad loading opening under a short light fascia, a smaller group of windows to its left and a mostly plain west gable. The shallow grey roof runs on into Units 5–6."
+    },
+    {
+      "name": "Catering premises",
+      "source": "https://bedouincaterers.com/contact-us.html",
+      "windows": "The catering company gives Unit 7 as its estate address. Its Mill Road addresses are separate."
+    },
+    {
+      "name": "Change of wholesale address",
+      "source": "https://hilaryswholesale.com/contact/",
+      "windows": "The wholesaler named on the imported outline now gives Units 8 and 9, across the yard."
+    }
+  ],
+  "issues": [
+    "The original photo dates, signage, shutter colour, rear vents and exact positions of the lights are unknown. The model uses the unit number without tenant lettering.",
+    "The regional 5.5 m eaves and 7.1 m ridge are adjusted by a few centimetres to meet w133390998 at a single roof level over the different foundations."
+  ]
+}

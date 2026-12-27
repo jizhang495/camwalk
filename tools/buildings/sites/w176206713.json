@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "White cottages west of Lansdowne Road",
+      "address": "North side of Madingley Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/sdse15zx/suburbs-and-approaches-madingley-road.pdf#page=20",
+      "windows": "The March 2009 Cambridge Suburbs and Approaches appraisal, section 4.5, describes one white-painted pair by the meadow. The 2019 Madingley Road landscape appraisal places them between Eddington Avenue and Lansdowne Road. Its view 02 shows the hedge screening the frontage. https://www.greatercambridge.org.uk/asset-library/Sustainable-Transport/Active-Travel-Projects/Madingley-Road/Madingley-Road-landscape-appraisal.pdf#page=8"
+    }
+  ],
+  "issues": [
+    "The EA 2022 composite gives 5 m eaves and a 6.9 m ridge for the central block. The 1 m cells suggest lower ends and a low strip across the back, modelled at about 2.3–3 m. No clear view through the hedge. The chimney, slate finish, doors, windows and returns are estimated. The shared view is on the road’s north path. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178"
+  ]
+}

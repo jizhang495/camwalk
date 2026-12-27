@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "Opposed roof slopes south of The Brambles",
+      "source": "https://ukmoho.co.uk/html/period/1970.html",
+      "windows": "UK Modern House entries 25017 and 25018 date a pair off Huntingdon Road to about 1971. The footprint and roof profile fit a second version of the split-roof house by the drive. The undated Savills description at https://www.onthemarket.com/details/15818310/ mentions three windows each side of a teak entrance in this pair. The model uses this as a comparison for the long, low elevation facing the garage."
+    },
+    {
+      "name": "Garden side seen from the bend",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m surface less terrain, 2022 composite, near TL 4298 6050. The narrow northern range climbs from about 5.3 m to 7 m. The wider roof south of the break falls from about 4.8 m to 3 m. The overlapping heights suggest a clerestory between the two pitches. The view stays on The Brambles."
+    }
+  ],
+  "issues": [
+    "The two addresses cannot be assigned to the outlines with certainty. The EA returns appear displaced relative to the map. Both slopes fit the mapped steps instead of shifting the footprint. The exact roof junction, glazing, pale stock brick and brown joinery are estimates. No dated view of this elevation was found."
+  ]
+}

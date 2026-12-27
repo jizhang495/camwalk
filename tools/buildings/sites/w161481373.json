@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Elmside",
+      "address": "Clare Hall, Herschel Road, Cambridge CB3 9AL",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1268365",
+      "windows": "Historic England describes the 1885 house, its panelled door, stair casement, Venetian light, attic dormer, northern mansard and five chimneys. The south reading room added around 1900 has an oculus and lantern."
+    },
+    {
+      "name": "Elmside garden front",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9042344.html",
+      "windows": "The 4 September 2000 garden photograph shows the kitchen entrance, white casements, red tile hanging, timbered gable and the three groups of arched lights."
+    },
+    {
+      "name": "Elmside accommodation",
+      "source": "https://www.clarehall.cam.ac.uk/wp-content/uploads/2022/09/Elmside-student-gallery-and-floor-plans.pdf",
+      "windows": "The college’s September 2022 gallery and plans show the western window spacing, the stepped bays towards Grange Road and the attic accommodation."
+    },
+    {
+      "name": "Original library reading room",
+      "source": "https://gat04-live-1517c8a4486c41609369c68f30c8-aa81074.divio-media.org/filer_public/f1/0d/f10dbf48-7168-4b37-ad8d-6c80852292d5/charles_alan_short_rebuttal_evidence_incl_appendices.pdf#page=41",
+      "windows": "Figure 4.6 of the 2025 inquiry material shows the west gable and its oculus, four lower openings and the separate lower range to the south."
+    }
+  ],
+  "issues": [
+    "The entrance and north windows follow the listing and plans. The 6.36 m eaves and high gable use the regional height range and photographic proportions. The attic roof intersections, pot count, porch depth and glazing subdivisions are approximate.",
+    "The path-side posts and window bays are shallow to stay near the collision line. The painted glass and carved ornament are simplified."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Lower end block on Swann’s Terrace",
+      "address": "Swann’s Terrace, Romsey Town",
+      "source": "https://consultations.greatercambridgeplanning.org/sites/gcp/files/2025-10/Appendix%20A%20-%20Greater%20Cambridge%20Local%20Plan%20-%20Part%202%20-%20Site%20allocations-compressed.pdf#page=47",
+      "windows": "Figure 34 of the 2025 draft Greater Cambridge Local Plan shows the separate projecting block at the south end. The east face meets the end of the footpath, with a short north return beside the terrace."
+    },
+    {
+      "name": "End gable and railway return",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 2022 Environment Agency 1 m composite shows an approximately north–south ridge lower than the adjoining long run. The 7.1 m ridge follows the regional height estimate."
+    }
+  ],
+  "issues": [
+    "The local LiDAR flight date is unknown. Eave height, gable ends and the junction with the higher block are estimated within the game outlines. OpenStreetMap way 133171373 version 2, dated 1 July 2026, also marks terraced housing.",
+    "The distant views in section 4.02 of the July 2021 Devonshire Gardens Design and Access Statement do not resolve the end elevation. No close photograph located. The casements, entry position, materials and opening sizes are estimates."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Gillespie Centre, University Library side",
+      "address": "Clare College, Memorial Court, Queen’s Road, Cambridge CB3 9AJ",
+      "source": "https://commons.wikimedia.org/wiki/File:Clare_College,_Cambridge_-_Lerner_Court.jpg",
+      "windows": "The photograph of 24 October 2012 from the car park shows the western elevation with three narrow, full-height openings, broad brick ends and a setback metal roof above the parapet. The taller building to the north is the accommodation block."
+    },
+    {
+      "name": "Lerner Court colonnade",
+      "source": "https://www.arct.cam.ac.uk/sites/default/files/100-symposium-joanna-van-heyningen.pdf",
+      "windows": "Beyond the Skin (2012), pp. 70, 73–74, shows the entrance, court front and site strategy. Four large square openings with offset mullions sit over the brick piers. The court side has dark-framed sliding glass, louvres and timber panelling, and three lights high in the metal roof. The architects describe the two storeys, basement and materials at https://vhh.co.uk/project/clare-college/."
+    },
+    {
+      "name": "Conference entrance",
+      "source": "https://www.accessable.co.uk/clare-college/access-guides/elton-bowring-room-gillespie-centre",
+      "windows": "The college guide locates the Gillespie Centre beside Lerner Court behind Ashby Court. The college conference brochure records the January 2009 opening and the lettering on timber. https://clareconferencing.com/files/menus/clare-college-brochure-compressed.pdf#page=4"
+    }
+  ],
+  "issues": [
+    "The 7.4 m parapet and 9.2 m roof follow the regional height survey. The roof footprint, jamb depths, screen finishes and south passage doorway are estimates. Cars conceal the west sills.",
+    "The colonnade and end doors are compressed into the depth of the existing solid. The east court remains visible in the walk. The viewing position is on the library drive."
+  ]
+}

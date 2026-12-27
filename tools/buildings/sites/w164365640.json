@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "West Cambridge Park and Cycle, east shelter by the steps",
+      "address": "South of Madingley Road, West Cambridge",
+      "source": "https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=33",
+      "windows": "The 20 May 2012 record https://www.openstreetmap.org/node/1760048656 identifies covered private lockers inside W052.5 east of the path from Madingley Road. The 2022 Environment Agency composite has low returns near 1.2 m and scattered points around 3.0–3.2 m. Figure 38 in the University’s September 2017 statement shows the site’s open steelwork under curved covers."
+    }
+  ],
+  "issues": [
+    "The identification of the precise roof in the site photograph is uncertain. The 4.95 m depth follows the game solid. The two plinth levels, ten west-facing doors, frame and sheet finishes and 3.28 m crown are estimates. No worker access through the cabinets is assumed."
+  ]
+}

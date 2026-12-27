@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Ashby Library and McLean Studies",
+      "address": "Clare Hall, Herschel Road, Cambridge CB3 9AL",
+      "source": "https://www.clarehall.cam.ac.uk/wp-content/uploads/2022/08/Annotated-map-of-Clare-Hall.pdf",
+      "windows": "The August 2022 college plan shows the low L-shaped wing immediately south of Elmside, with a hipped roof turning along the boundary by Rifle Range Road."
+    },
+    {
+      "name": "Garden return of the studies",
+      "source": "https://gat04-live-1517c8a4486c41609369c68f30c8-aa81074.divio-media.org/filer_public/f1/0d/f10dbf48-7168-4b37-ad8d-6c80852292d5/charles_alan_short_rebuttal_evidence_incl_appendices.pdf#page=41",
+      "windows": "The 2025 Clare Hall inquiry evidence, figure 4.6, shows two small lights under a pitched roof beyond the higher gable and round window of the earlier reading room. Only the existing buildings inform the model."
+    }
+  ],
+  "issues": [
+    "The college places the older reading room within the library. Its lantern and round window fall in the adjacent Elmside footprint w161481373.",
+    "The garden section and college map suggest a single storey. The 9 m survey return lacks a ridge and may include the trees. The 3.15 m eaves and 5.52 m ridge are estimates.",
+    "No clear photograph of the Grange Road or Rifle Range Road windows was found. Their number and proportions, joinery, colours and the path-side door positions are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Spectrograph Huts, south outbuilding",
+      "address": "Institute of Astronomy, Madingley Road, Cambridge CB3 0HA",
+      "source": "https://www.openstreetmap.org/way/137226455",
+      "windows": "OpenStreetMap way dated 22 February 2020 identifies T022.3 as a separate, nearly square footprint south of T022.2. The field view of 29 September 2026 at https://commons.wikimedia.org/wiki/File:Institute_of_Astronomy,_Cambridge_2026_06.jpg documents the long hut to its north. The south building is hidden by that hut from this angle."
+    }
+  ],
+  "issues": [
+    "No clear dated exterior of T022.3 or independent height was found. The dark lapped boards and pale joinery are estimates from T022.2. The low roof, 2.38 m eaves, 2.91 m peak, west service door and south vent are conjectural. Present use and survival unconfirmed. Keep the gap north to the long hut clear. The shared arrival is Cambridge Observatory."
+  ]
+}

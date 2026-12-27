@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Woolf Institute",
+      "address": "Madingley Road, Cambridge CB3 0UB",
+      "source": "https://commons.wikimedia.org/wiki/File:Woolf_Institute_Building.jpg",
+      "windows": "The 30 October 2017 photograph shows the entrance from the lawn, oak-coloured doors under a glazed stair, slatted window heads, a curved reading room below a glass balustrade, paired oriels on the north return and three dark dormers either side of the roof glazing. Address checked against https://www.opencambridge.cam.ac.uk/events/tour-woolf-institute-and-open-day"
+    },
+    {
+      "name": "Woolf Institute roof and return elevations",
+      "source": "https://democracy.cambridge.gov.uk/documents/s25349/14-0922-FUL%20planning%20report%20-%20Westminster.pdf",
+      "windows": "The Cambridge City Council report for 6 August 2014, paragraphs 2.3–2.4 and 6.4–6.6, describes twin gables to Madingley Road, dark clay tiles and Clipsham stone. The recessed pavilion sits between the roof slopes."
+    },
+    {
+      "name": "Woolf Institute roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 2022 composite DSM, 1 m crop E544310–544390, N259015–259115. The highest returns run along the centre of the roof. Lower returns beside the north-east corner extend roughly 4 m beyond the mapped wall."
+    }
+  ],
+  "issues": [
+    "The map gives a rectangle. The bow at its north-east corner has a reduced projection to keep the ground floor close to the mapped solid. The entrance recess is compressed too.",
+    "The design heights of 7.2 and 12.7 m and the regional survey range of 9.3–13.4 m suggest an eave at about 7.5 m, a 12.9 m pavilion and flues above. West and south openings, the deeper parts of the roof and some of the north elevation are estimates."
+  ]
+}

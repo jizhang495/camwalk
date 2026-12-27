@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Slate roof by the Wilderness wall, Queen’s Road",
+      "address": "East side of Queen’s Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Wall_to_St_John's_on_Queen's_Road.jpg",
+      "windows": "The photograph of 16 October 2021 looking south-east shows a long low slate roof with a pale hip, a pair of rooflights high on the road slope and no windows through the weathered red wall. The second, shorter roof further south is beyond this footprint. Historic England’s 1972 listing describes the red brick and stone cap of the boundary between the field gate and Bin Brook. https://historicengland.org.uk/listing/the-list/list-entry/1332181"
+    },
+    {
+      "name": "Garden side of the Wilderness wall",
+      "source": "https://www.greatercambridgeplanning.org/media/lcuasgyd/queen-s-road.pdf",
+      "windows": "The council’s 2016 Queen’s Road appraisal places the L-shaped outline in the Fellows’ Garden south of the gate on the street plan on page 3. The 2022 Environment Agency one-metre surface composite shows the ridge parallel to the road and a second ridge running into the garden. The mapped survey range is 3.1 to 4.3 m."
+    }
+  ],
+  "issues": [
+    "No name or present use was established. The garden elevations are screened in the street photograph. Their brickwork, doors, windows, ventilation and the eastern roof end are estimates.",
+    "The hip positions, exact sizes of the rooflights and depth of the wall are estimated. The road face stands in for the section of boundary wall against the building. The continuing listed boundary lies outside this footprint."
+  ]
+}

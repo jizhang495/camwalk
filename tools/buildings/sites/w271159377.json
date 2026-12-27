@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Pym Court mews and courtyard",
+      "address": "West side of Pym Court, off Cromwell Road, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s8872/171%20-%20211%20Cromwell%20Rd_lores.pdf#page=4",
+      "windows": "The 8 February 2012 planning report for 11/0902/REM, sections 2.6–2.8, describes D1 and D2 turning along the southern boundary and railway. The 16 m court face and 32 m return agree with the plan. It proposes three access halls among 25 parking bays, storage below and mainly bathroom and landing windows to the west."
+    },
+    {
+      "name": "Pym Court railway elevation",
+      "source": "https://www.greatercambridgeplanning.org/media/1lql15qj/cd231-daylight-and-sunlight-report.pdf#page=91",
+      "windows": "The eb7 Beehive report of 16 August 2024 includes the 10 October 2023 window maps WM03 55–58. W1–W23 mark narrow openings in three upper tiers, paired lights in two recesses and a stepped return above the low southwest corner."
+    },
+    {
+      "name": "Pym Court roofs and finishes",
+      "source": "https://www.clifton-road-cambridge.co.uk/wp-content/uploads/2021/05/Coldhams-Road-Brochure.pdf#page=4",
+      "windows": "Page 4 of the May 2021 Coldham’s Road brochure shows a long run of dark solar modules and a short group on the southern wing. The December 2018 Ridgeons brief, figures 93 and 102, shows the estate’s buff brick, pale render, dark frames, glass guards and the layout. https://www.greatercambridgeplanning.org/media/go1juenk/ridgeons-site-spd.pdf#page=47"
+    }
+  ],
+  "issues": [
+    "The regional Environment Agency composite places the flat roof at 11.2 m. The local flight date, panel count and heights of the smaller roof levels are unknown.",
+    "The mews bay divisions, stair positions, courtyard glazing, balcony depths and finishes are estimates from the proposal and views of the estate. The model shows shallow closed bays against the solid footprint. The original proposal included some open parking."
+  ]
+}

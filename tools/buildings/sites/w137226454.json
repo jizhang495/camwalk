@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Three-Mirror Telescope",
+      "address": "Institute of Astronomy, Madingley Road, Cambridge CB3 0HA",
+      "source": "https://commons.wikimedia.org/wiki/File:Institute_of_Astronomy,_Cambridge_2026_08.jpg",
+      "windows": "The 29 September 2026 south-west view shows the white boarded enclosure, narrow access panels below the split upper shutter and iron strap hinges. The dark north slope, grille, gutters and run-off supports appear in https://commons.wikimedia.org/wiki/File:Institute_of_Astronomy,_Cambridge_2026_07.jpg. Compare https://www.geograph.org.uk/photo/372599 of 21 March 2007. The 2025–26 Institute handbook, p. 35, places the telescope south of the SPO at https://www.ast.cam.ac.uk/sites/default/files/phd_handbook_2025-26.pdf#page=35."
+    }
+  ],
+  "issues": [
+    "Reference T022.1 on the west side of Observatory Drive. No regional height fit. Estimated 1.75 m panel joint, 3.51 m eaves, 4.7 m ridge and eastern details from the mapped rectangle and photographs. The two northward rails over the lawn need separate solids beyond the footprint. Only their on-building bearings are represented. The shared arrival is Cambridge Observatory."
+  ]
+}

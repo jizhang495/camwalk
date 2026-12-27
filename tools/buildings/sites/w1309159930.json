@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Long building beside the railway car park",
+      "source": "https://www.openstreetmap.org/way/1309159930",
+      "windows": "OpenStreetMap version 1 dated 21 August 2024 records a single level and no roof storey. The roughly 14.4 by 3.1 m strip lies between the service lane and the railway."
+    },
+    {
+      "name": "Approach from Cambridge station",
+      "source": "https://www.sopra.org.uk/download/DEVONSHIRE_GARDENS_DESIGN_AND_ACCESS_STATEMENT.pdf#page=17",
+      "windows": "Buckley Gray Yeoman’s July 2021 Devonshire Gardens Design and Access Statement, section 4.12, includes the car park photograph and a plan of the railway edge. They establish the approach only."
+    }
+  ],
+  "issues": [
+    "No clear photograph of the structure or usable regional height fit. The use, 2.91 m flat cap, cladding, door locations and ventilation grilles are estimates. The olive colour takes a cue from Alstom’s 2023 Cambridge re-signalling proposal at Meldreth Road, a different site.",
+    "The view looks along the lane from the end of the public approach. No access to the private extension or track is implied."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Lerner Court, University Library end",
+      "address": "Clare College, Memorial Court, Queen’s Road, Cambridge CB3 9AJ",
+      "source": "https://commons.wikimedia.org/wiki/File:Clare_College,_Cambridge_-_Lerner_Court.jpg",
+      "windows": "The architects’ car park photograph of 24 October 2012 shows the taller north range behind the Gillespie Centre. A plain brick base supports two floors of vertical boards. Above it each row has a broad corner light, a narrow opening and a divided window. The standing seams of the smaller roof volume show above the timber."
+    },
+    {
+      "name": "Burrell’s Walk elevation",
+      "source": "https://vhh.co.uk/project/clare-college/",
+      "windows": "The architects date completion to 2009. They describe the angled windows of the ground-floor offices, the two storeys of western red cedar above and the patinated metal roofing. The Cambridge 2000 caption dated 5 January 2009 describes the projecting windows and return glazing. https://www.cambridge2000.com/cambridge2000/html/2009/P10529903e.html"
+    },
+    {
+      "name": "Court side and staircase",
+      "source": "https://www.arct.cam.ac.uk/sites/default/files/100-symposium-joanna-van-heyningen.pdf",
+      "windows": "Beyond the Skin (2012), pp. 73–74, shows a divided window in the brick base, pairs of casements above, and the right-angle junction with the conference wing. The survey of the X staircase describes the two leaves with one opening 73 cm wide. https://www.accessable.co.uk/clare-college/access-guides/accessible-rooms-lerner-court"
+    }
+  ],
+  "issues": [
+    "The regional survey gives 9.1 m eaves and a 12 m high point. The 9.55 m timber edge and 11.38 m raised roof are estimates from the 2012 view. The 2024–25 Clare Estates Report records heat pumps on the roof from Easter 2024. Their position and any change to the silhouette remain unconfirmed. https://stories.clare.cam.ac.uk/clarereview-202425-estatesreport/",
+    "The north window count, handing and projection follow the written accounts and estimated room spacing. Office bays are shallow to stay within the mapped wall clearance. The east elevations and the rest of the court frontage, including door positions at the ends of paths, are estimates."
+  ]
+}

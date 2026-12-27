@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Eddington Cricket Pavilion",
+      "address": "Storey’s Field, off Garrod Street, Cambridge",
+      "source": "https://www.riba.org/explore/awards/uk-awards/regional-awards/2019/east/north-west-cambridge-utility-buildings/",
+      "windows": "Robin Lee Architecture’s cricket pavilion plan, elevations and section in the 2019 RIBA award show a four-part opening to the pitch, solid changing-room walls, store doors at each end and a narrower double door at the rear. The brief allows rooflights only for the windows. The March 2026 North West Cambridge Landscape Strategy locates the cricket ground at Garrod Street, separate from the sports pavilion to the north."
+    },
+    {
+      "name": "Garrod Street end",
+      "source": "https://www.geograph.org.uk/photo/6771848",
+      "windows": "The 7 March 2021 photograph shows a row of four square vents on the left, a sheltered recess and a single pale pier on the field side. Two narrow joints divide the white concrete canopy across the end."
+    }
+  ],
+  "issues": [
+    "The 3.43 m top allows for rising ground towards the pitch and is about 0.23 m above the regional survey. Canopy depth, rooflights, door finish, glazing and the opposite end details are estimates.",
+    "The mapped solid covers the roof plan. The sheltered openings are shallow to keep wall faces within walking clearance. Full-depth porches would require new collision geometry around the end stores and piers."
+  ]
+}

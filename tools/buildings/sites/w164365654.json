@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "West recess beside the Schofield Centre",
+      "source": "https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=131",
+      "windows": "The September 2017 West Cambridge illustration shows a notch between the north cross-wing and the central west range of building H, identified on page 40. The University photograph of 15 November 2007 shows the south end of the same centre. It does not show this recess. https://www-geo.eng.cam.ac.uk/sites/default/files/media/Schofield.jpg"
+    }
+  ],
+  "issues": [
+    "At the mapped 3.5 by 2.8 m projection flight P_10771 of 11 December 2019 shows low returns concentrated on the side by the taller lab, about 1.1 to 2.3 m above grade, with no continuous roof. The 1 m cells cannot separate narrow fittings from the attached walls. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "No close photograph, separate address or specific use was established. A shallow plinth, metal screen and low equipment are estimates marking the existing solid footprint at the edge of the open recess. Check this small outline with collision during any future map update."
+  ]
+}

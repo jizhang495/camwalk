@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Gilbert Road stepped roofs towards Milton Road",
+      "address": "Gilbert Road, southwest side between the college drive and Gurney Way",
+      "source": "https://www.openstreetmap.org/way/165739831",
+      "windows": "OSM, 16 December 2026. The 13.91 m street front stands well behind its neighbours. The southeast flank steps out by about 2.1 m, narrowing to a 1.56 m tail. An additional 4.75 m return faces it across the garden recess."
+    },
+    {
+      "name": "Gilbert Road stepped roofs towards Milton Road roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 2022 composite shows secondary peaks near the outer front windows, a 9 m transverse crest and a broad high patch to its rear. A large drop after about 10 m suggests single-storey garden additions. Main eaves estimated at 5.91 m allow for the steep tiled pitch."
+    },
+    {
+      "name": "South side of Gilbert Road, local comparison",
+      "source": "https://commons.wikimedia.org/wiki/File:Gilbert_Road,_Cambridge_-_geograph.org.uk_-_4273499.jpg",
+      "windows": "Geograph 4273499, 14 September 2014, shows red brick below pale render, white divided windows and a dark tiled roof on this side of the street further northwest. I compare its bay proportions with the two secondary peaks on this wider footprint."
+    }
+  ],
+  "issues": [
+    "The division into a pair, asymmetric main roof, side windows, stack and broad dormer are inferred. The narrow tail has no clear independent height reading and is represented as a low blank outbuilding attached to the house.",
+    "The source outline has no house number. The comparison photograph shows other houses along the same street. Finishes, opening sizes and positions, glazing and current alterations remain uncertain."
+  ]
+}

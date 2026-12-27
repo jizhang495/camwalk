@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Hilary’s Wholesale warehouse",
+      "address": "Units 8–9, Brickyard Industrial Estate, Coldhams Road, Cambridge CB1 3EW",
+      "source": "https://hilaryswholesale.com/contact/",
+      "windows": "The wholesaler gives Units 8 and 9 for its distribution premises. The greengrocer’s shop is on Mill Road."
+    },
+    {
+      "name": "Northern yard",
+      "source": "https://democracy.cambridge.gov.uk/documents/s12096/4AppendixCTechnicalAppendixPart5Sites877908Additional2Maps.pdf#page=17",
+      "windows": "The 1 September 2011 Cambridge City Council plan of Site 617 marks Units 8 and 9 beyond the 5–7 row, with 8 nearer that row."
+    },
+    {
+      "name": "West loading court and south gable",
+      "source": "https://cambridgeretailpark-future.com/wp-content/uploads/2025/05/Cambridge-Retail-Park-Banners-May-2025.pdf#page=1",
+      "windows": "The aerial on Railpen’s May 2025 welcome board shows the short projecting return, a darker roof at the north end, red masonry under dark brown cladding, two pale strips over blue-grey loading bays and two runs of bright rooflights on the long slope."
+    }
+  ],
+  "issues": [
+    "There is no fitted regional height for this outline. Approximate 5.58 m eaves and 7.22 m ridge follow the scale of the next range and the visible gable. The roof junction, lights on the far end, service doors and loading widths are estimates.",
+    "The aerial’s exposure date and lettering are unknown. Sign text uses the published wholesale address. The imported roofing merchant name is omitted."
+  ]
+}

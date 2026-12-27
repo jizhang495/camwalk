@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Milton Road bays opposite Ascham Road",
+      "address": "Southeast side of Milton Road, immediately southwest of the pair by the cycle link, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/b10871/Drawing%20Pack%2001st-Mar-2017%2010.00%20Planning.pdf?T=9#page=25",
+      "windows": "The March 2017 library location plan on p. 25 shows the two projecting fronts and a division between them. Page 28 gives a precedent across the road for paired houses with broad lights. The council’s December 2018 Mitcham’s Corner framework, fig. 14, shows divided windows and pale joinery on local bays. These are comparisons only. https://greatercambridgeplanning.org/media/uu0ndnnr/mitchams-corner-development-framework-supplementary-planning-document.pdf#page=18"
+    },
+    {
+      "name": "Parallel rear roof on Milton Road",
+      "source": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-surface-model-last-return-dsm-1m/wcs?service=WCS&version=2.0.1&coverageId=9ba4d5ac-d596-445a-9056-dae3ddec0178__Lidar_Composite_Elevation_LZ_DSM_1m&request=GetCoverage&format=image%2Ftiff&subset=E(545218,545570)&subset=N(259370,259880)",
+      "windows": "The Environment Agency 2022 composite shows a strong street-parallel crest about 4.5 m back, a lower parallel ridge towards the gardens and high returns on the outer parts of the front. The regional survey gives 6.4 m eaves and an 8.7 m principal ridge."
+    }
+  ],
+  "issues": [
+    "The individual façade has no verified photographic match. The high returns suggest two-storey bays, whose projection is compressed at the rectangular collision outline. The canted sides, red band, pale panels, paired doors, pots and openings towards the gardens are estimated.",
+    "The 2022 Milton parking map locates the row on the southeast side of the road. Contemporary subdivision and individual occupancies are unknown. Only one public viewpoint represents the group. https://www.greatercambridge.org.uk/asset-library/Sustainable-Transport/Active-Travel-Projects/Resident-Parking-Schemes/Milton/Milton-Road-area-RPS-Scheme-Boundary.pdf"
+  ]
+}

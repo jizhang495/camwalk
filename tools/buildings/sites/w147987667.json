@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "Westminster College Bounds, enclosure by the drive",
+      "source": "https://www.openstreetmap.org/way/147987667",
+      "windows": "This unnamed 5.3 by 6.4 metre outline is on the south side of the drive entering from Lady Margaret Road, separate from the listed range. It has no mapped address, use or height."
+    },
+    {
+      "name": "Surface across the mapped outline",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 2022 composite DSM, 1 m crop E544310–544390, N259015–259115, shows returns around 12.2 m above sea level, continuous with nearby ground. There is no distinct roof in this sample. The 14 August 2022 image of No 3 looks north from the drive, away from this footprint. https://commons.wikimedia.org/wiki/File:3_Westminster_College_Bounds,_Cambridge.jpg"
+    }
+  ],
+  "issues": [
+    "No photograph of this structure found. The presence of a roofed building is unconfirmed and the map needs review. A low enclosure shows the extent of the existing collision solid while preserving the view over it. Brickwork, gate and height are estimates. No occupier or access is inferred."
+  ]
+}

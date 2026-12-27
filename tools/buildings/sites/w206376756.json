@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Queen’s Road side of the garden",
+      "address": "Trinity College Fellows’ Garden, west side of Queen’s Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Gates_to_Trinity_Fellows%27_Garden.jpg",
+      "windows": "The entrance photograph of 16 October 2021 shows the iron gates, private access and dense planting along the road. It establishes the approach only. The long narrow footprint lies north of the gate. The Historic England description places the small summerhouse on a mound to the south-east. https://historicengland.org.uk/listing/the-list/list-entry/1000633?section=official-list-entry"
+    },
+    {
+      "name": "Garden side",
+      "source": "https://www.openstreetmap.org/way/206376756",
+      "windows": "The 13.8 by 4.3 m outline parallels Queen’s Road. The regional height survey gives 3.1 m eaves and a 4.4 m ridge. The May 2026 garden tree application 26/0472/TTCA mentions a gardeners’ yard and bin store, without establishing what occupies this particular footprint. https://planindex.co.uk/planning-applications/cambridge/ward/newnham?page=3"
+    }
+  ],
+  "issues": [
+    "No dated photograph could be tied to an elevation of the outbuilding. Its use is unknown. The single storey, gabled slate roof, brick walls, high road lights, vents and timber double doors on the garden side are estimates. The public view stays on the Queen’s Road shared path."
+  ]
+}

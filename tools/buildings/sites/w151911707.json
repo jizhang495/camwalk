@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Cycle shelter opposite Oldham Hall, Lucy Cavendish College",
+      "address": "Lady Margaret Road, Cambridge CB3 0BU",
+      "source": "https://www.lucy.cam.ac.uk/sites/default/files/inline-files/Lucy-map-2024.pdf",
+      "windows": "The 2024 illustrated college plan marks bicycle parking in a long, narrow grey shelter north of the entrance drive, opposite the Porters’ Lodge. The OpenStreetMap outline includes a short chamfer at the road end."
+    },
+    {
+      "name": "Entrance drive",
+      "source": "https://www.geograph.org.uk/photo/8138637",
+      "windows": "The 25 August 2025 photograph establishes the lodge on the other side of the entrance. The trees obscure this side. The Environment Agency 2022 composite surface at E544240–544340, N259020–259120 gives a long run of returns near 14.2 m above sea level beside ground around 11.7 m. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178"
+    }
+  ],
+  "issues": [
+    "No clear photograph of the shelter itself. Height and shallow roof are estimates from the surface above the drive. Foliage and a change in level obscure its depth. The model follows the full mapped solid.",
+    "The rear boarding, metal grilles, rack spacing and number of parked cycles are indicative. The entrance faces the eastern pavement."
+  ]
+}

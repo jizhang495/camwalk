@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Rouse Ball Pavilion",
+      "address": "Jesus Green, south of Jesus Lock, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/4800415",
+      "windows": "The 19 April 2015 photograph shows the river side. Three high white casements flank each side of the paired white doors. The red brick sits on a dark plinth beneath a flared tiled roof with a small cap."
+    },
+    {
+      "name": "Rouse Ball Pavilion facing the green",
+      "source": "https://www.greatercambridgeplanning.org/media/1508/historic-core-appraisal-2016-jesus-green.pdf",
+      "windows": "The 2016 Historic Core Appraisal shows the pale rendered bays with round lights, dark doors and braced posts on page 1. Brickwork and a high rectangular window return towards the lock. Page 4 lists render, red brick and a tiled roof."
+    }
+  ],
+  "issues": [
+    "The city plan dated 8 June 2016 marks the toilet end towards the river and distinguishes the kiosk to the west. https://www.cambridge.gov.uk/media/1750/jesus-green-site-map.pdf The council still lists Jesus Green at https://cambridge.gov.uk/public-toilets. Later alterations to the exterior are unverified.",
+    "The survey gives 3.3 m and 6.2 m. The lower skirt, cap height above the surveyed roof, colours, opening widths and divisions are estimates. The southwest return mirrors the more visible northeast side. The posts sit close to the walls to keep the mapped walking surface clear.",
+    "Only thresholds are modelled. The ramp and its low flanking walls on the northwest side would need a ground and collision study."
+  ]
+}

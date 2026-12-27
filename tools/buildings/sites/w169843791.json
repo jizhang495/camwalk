@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Blenheim Court",
+      "address": "Madingley Road, south side between Hedgerley Close and Churchill Court, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/Data/Planning/20050420/Agenda/Item%204.2%20-%2041%20Madingley%20Road%2C%20Cambridge.pdf",
+      "windows": "Sections 1.2, 8.4, 8.8 and 8.14 of Cambridge City Council’s 20 April 2005 report on the adjacent development identify three storeys, a flat roof, garaging on the ground floor and a windowless wall facing the site to the east. The May 2024 Wilberforce parking scheme plan, sheet 1, shows three paired divisions, with gardens to the south. https://www.greatercambridge.org.uk/asset-library/Sustainable-Transport/Active-Travel-Projects/Resident-Parking-Schemes/Wilberforce/Wilberforce-RPS-Technical-drawing-section-details.pdf#page=1"
+    }
+  ],
+  "issues": [
+    "The Environment Agency 2022 composite gives 8.2 m. No dated facade photograph was verified. The paired entrances, garage widths and colour, window strips, blank west end, garden doors and wall finish are interpretations of the plot divisions and planning description."
+  ]
+}

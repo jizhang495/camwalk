@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge Canoe Club and Sheep’s Green Learner Pool",
+      "address": "Sheep’s Green, Cambridge",
+      "source": "https://camvalleyforum.uk/wp-content/uploads/2023/11/21486-CAMBRIDGE-redacted-final-bathing_water_application.pdf#page=20",
+      "windows": "The Cam Valley Forum application of 2023, PDF pages 20–21, shows a grey shutter, dark cladding, terracotta hips of different heights, pale poolside canopy, timber screens and green changing doors. Page 26 shows the earlier Town Sheds in the 1970s. The city’s October 2009 appraisal describes replacing the north end for changing facilities. https://democracy.cambridge.gov.uk/Data/Community%20Services%20Scrutiny%20Committee/20091008/Agenda/Item%20B4%20-%20Sheep%E2%80%99s%20Green%20Canoe%20Clubhouse%20Extension.pdf#page=1"
+    }
+  ],
+  "issues": [
+    "The stepped plan follows OSM way 210068668. In the Environment Agency 2022 last-return composite, the long ridge drops slightly at the north end and a short ridge crosses it at the rear. The model fits these to the footprint, with 3.28 m eaves and a 5.4 m peak. The hip slopes, changing wing depth, shutter count, rear openings, door hardware and sign wording are estimates. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "The view is from the concrete walk on the Cam side. The pool basin, railings and projecting timber deck are outside this building model."
+  ]
+}

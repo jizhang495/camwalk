@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge Electrical Wholesale",
+      "address": "Units 5–6, Brickyard Estate, Coldhams Road, Cambridge CB1 3EW",
+      "source": "https://www.camelecws.co.uk/contact/",
+      "windows": "The company gives both units as its address."
+    },
+    {
+      "name": "Eastern section of the trade row",
+      "source": "https://democracy.cambridge.gov.uk/documents/s12096/4AppendixCTechnicalAppendixPart5Sites877908Additional2Maps.pdf#page=17",
+      "windows": "The Cambridge City Council Site 617 plan of 1 September 2011 labels this stretch 5 to 6. Its west party wall meets Unit 7."
+    },
+    {
+      "name": "Southwest trade frontage",
+      "source": "https://cambridgeretailpark-future.com/wp-content/uploads/2025/05/Cambridge-Retail-Park-Banners-May-2025.pdf#page=1",
+      "windows": "Railpen’s two oblique views on board 1, published May 2025, show the shared shallow roof, brick lower walls, dark upper panels, a light strip across the paired loading openings and pale-framed upper windows towards the ends."
+    }
+  ],
+  "issues": [
+    "The rear service doors, glazing divisions, fascia lettering, colours and boxes at the counter are interpretations. The aerial views have no separate exposure date and the yard vehicles obscure much of the ground floor.",
+    "The 2022 regional composite gives 5.5 m and 7.2 m. Raising the eaves estimate slightly and using the same 1.65 m rise as w133375962 brings the two roofs to a common absolute level."
+  ]
+}

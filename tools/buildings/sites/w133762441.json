@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Low square building north of the west car park",
+      "source": "https://oc2.greatercambridgeplanning.org/download/attachmentform/3423#page=76",
+      "windows": "The Historic England map of 17 September 2019 shows the middle of three detached buildings behind the Grange Road courts. Its sides line up with the car park to the south. The narrow gap to the rotated building on the north is open."
+    },
+    {
+      "name": "Shallow roof beside the University Library",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Near TL 44062 58407 the Environment Agency’s 2022 one-metre surface minus terrain rises from about 2.5 m to 3.0 m in two rows of samples. The crest runs east–west across most of the plan. The model estimates a shallow pitch and eaves at 2.31 m."
+    }
+  ],
+  "issues": [
+    "The library and car park appear in the 27 January 2011 photograph https://commons.wikimedia.org/wiki/File:CamUniLBack.JPG. The small building’s elevations cannot be distinguished. The paired west doors, high south window, east vent, brickwork and sheet roofing are estimates.",
+    "The building has no confirmed address or user. The review shares the library’s public approach because the service roads through the west car park are private."
+  ]
+}

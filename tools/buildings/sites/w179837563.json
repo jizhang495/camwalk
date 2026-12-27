@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Fort St George",
+      "address": "Midsummer Common, Cambridge CB4 1HA",
+      "source": "https://www.geograph.org.uk/photo/7092779",
+      "windows": "Geograph 7092779 (19 January 2022) shows the common front, with five dark-trimmed upper casements, white glazing bars, flower boxes, the timber door and the two-line sign over the central window. The 2012 Riverside and Stourbridge Common appraisal, p. 25, shows the small panes and brackets under the projecting storey. https://www.greatercambridgeplanning.org/media/eryhzohw/riverside-and-stourbridge-common-conservation-area-appraisal.pdf#page=29 Historic England’s 1972 listing describes the timber frame, brick gables and later additions. https://historicengland.org.uk/listing/the-list/list-entry/1126138 Greene King confirms the name, site and trading use. https://www.greeneking.co.uk/pubs/cambridgeshire/fort-st-george/find-us"
+    },
+    {
+      "name": "Fort St George from the Cam",
+      "source": "https://www.geograph.org.uk/photo/7396124",
+      "windows": "Geograph 7396124 (3 February 2023) shows two deep four-light windows beside Ferry House, the projecting gable with unequal grids of small panes, a narrow boarded door, a slate hip and a timber end. Geograph 6566948 (17 February 2019) shows the clapboards, entrance canopy and projecting sign from the bridge approach. https://www.geograph.org.uk/photo/6566948 The Friends of Midsummer Common access paper published in 2021 shows the low hipped roof towards the common. https://midsummercommon.org.uk/wp-content/uploads/2021/09/Vehicles-on-the-Common.pdf#page=4"
+    }
+  ],
+  "issues": [
+    "The 2022 EA survey gives 3.4 m eaves and a 6.3 m ridge over the mixed footprint. The main roof was estimated separately at 4.71 and 7.4 m from door and window proportions. Roof intersections, stack heights, jetty projection and signage are approximate.",
+    "The narrow western service wing, its openings, the glazed doors and the extent of the lower hips are inferred where obscured. The river window spacing follows the 2023 view. The terrace enclosure and furniture lie outside the model."
+  ]
+}

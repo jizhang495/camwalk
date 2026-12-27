@@ -1,0 +1,12 @@
+{
+  "frontages": [
+    {
+      "name": "Luard Road red brick bay",
+      "source": "https://www.j-architecture.com/_files/ugd/c3d746_354687f41cf44bfa97c18ea29f664774.pdf#page=9",
+      "windows": "Justine Rattray Architecture’s November 2014 street study shows the second house west of Hills Road with red brick walls, a pointed front gable, two tiers of bay glazing, pale lintels at the narrow right-hand lights and a recessed entrance. The existing roof plan on page 12 shows the long offset rear wing."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 2022 composite gives 5.1–8.6 m. I used 5.76 m for the main eaves to clear the photographed upper lights, retained the 8.6 m crest and estimated the rear ridge and return openings. The canted bay and its small roof are compressed against the mapped wall."
+  ]
+}

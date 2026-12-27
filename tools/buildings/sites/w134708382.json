@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Tenison Road stepped south range",
+      "source": "https://democracy.cambridge.gov.uk/documents/s37617/161617FUL%20-%20Report.pdf",
+      "windows": "The council report of 1 February 2017, paragraphs 1.2 and 8.11 and the comments on the vicarage garden, describes two-storey brick conversions with windows facing the vicarage. The southern of the paired ranges behind the warehouse fits this description, although the map tags it as a house. The Environment Agency metre grid suggests two parallel-to-lane ridge sections around 6.3 m and 6.7 m. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178"
+    }
+  ],
+  "issues": [
+    "The regional table has no fit here. The estimate uses the local surface and adjacent open ground. The difference from the 6.5 m maximum recorded in the 2017 report is within the uncertainty of this reading. The exact roof step and eaves are estimated.",
+    "The street and warehouse photographs do not show the courtyard. The identification, entrance arrangement, sash and casement positions, wall colour and slate are inferred. The west gable with a single vent faces the warehouse approach. No link or new access across the gap between mapped buildings is assumed."
+  ]
+}

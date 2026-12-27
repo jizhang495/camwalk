@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "West Cambridge Park and Cycle, west shelter by the steps",
+      "address": "South of Madingley Road, West Cambridge",
+      "source": "https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=33",
+      "windows": "The University’s September 2017 statement shows the car park in figure 250 and its pale, ribbed covers in figure 38. The May 2012 covered locker node https://www.openstreetmap.org/node/1760048672 lies inside W052.3, the narrower 10.2 m bank west of the steps. The Environment Agency 2022 composite gives variable low returns and scattered peaks around 2.8 m."
+    }
+  ],
+  "issues": [
+    "The photograph does not resolve this pair individually. Two stepped banks follow the roughly 0.7 m fall in the game terrain. Door count, opening towards the footway, metalwork, colour, full cabinet depth under the mapped roof and the 3.21 m crown are estimates."
+  ]
+}

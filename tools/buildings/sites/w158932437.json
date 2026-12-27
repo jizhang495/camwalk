@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Merton Cottage",
+      "address": "Queen’s Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Merton_Cottage,_Queen's_Road,_Cambridge.jpg",
+      "windows": "The 16 October 2021 photograph from the north-west shows two tall canted bays with white frames and green panels, a divided sash above the panelled door, thin ironwork under a shallow canopy, stone steps and a nameplate beside the north extension. A downpipe, door and several sashes also show on the north wall."
+    },
+    {
+      "name": "Merton Cottage, garden elevations",
+      "source": "https://www.british-history.ac.uk/rchme/cambs/pp358-391",
+      "windows": "The Royal Commission’s 1959 inventory, no. 294, distinguishes the square heads of the tall eastern recesses from the segmental arches on the west. It also records the brick plinth and stone coping. Historic England’s listing confirms grey gault, slate and the northern addition. https://historicengland.org.uk/listing/the-list/list-entry/1126104"
+    }
+  ],
+  "issues": [
+    "The Environment Agency’s 2022 composite suggests a nearly level top around 7.1 m. The parapet height and the stacks, including the interpretation of a raised patch towards the north-east as a second chimney, are estimates.",
+    "The return windows are partly obscured. The south and garden openings, paint colours and exact sash divisions are estimates. The 2021 photograph predates the garden and access proposals in 24/03819/LBC. https://thegardenstrust.org/wp-content/uploads/2024/10/GT-Weekly-list-151024-281024.pdf#page=4",
+    "The straight mapped frontage has no separate solids for the bays or porch stairs. Their projection and the depth of the railings are reduced to keep the public walk clear."
+  ]
+}

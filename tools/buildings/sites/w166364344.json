@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Milton Road low bays towards George Street",
+      "address": "Milton Road, southeast side towards George Street, Cambridge",
+      "source": "https://www.greatercambridge.org.uk/asset-library/Sustainable-Transport/Active-Travel-Projects/Resident-Parking-Schemes/Milton/Milton-Road-area-RPS-Scheme-Boundary.pdf",
+      "windows": "The 31 August 2022 parking scheme map shows the short row between George Street and Chesterton Hall Crescent. This footprint sits beside the next pair towards George Street. The pale brick, stone window dressings and low canted bays take their cues from the local photographs in figures 13–14 of the December 2018 Mitcham’s Corner development framework, pp. 17–18. https://greatercambridgeplanning.org/media/uu0ndnnr/mitchams-corner-development-framework-supplementary-planning-document.pdf#page=18"
+    },
+    {
+      "name": "Cross wing facing the gardens",
+      "source": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-surface-model-last-return-dsm-1m/wcs?service=WCS&version=2.0.1&coverageId=9ba4d5ac-d596-445a-9056-dae3ddec0178__Lidar_Composite_Elevation_LZ_DSM_1m&request=GetCoverage&format=image%2Ftiff&subset=E(545218,545570)&subset=N(259370,259880)",
+      "windows": "The Environment Agency 1 m surface (2022 composite) shows a long ridge above the street range, lower returns in front and a narrower high strip down the middle of the garden wing. The roof follows those changes of direction, with 6.3 m eaves and an 8.7 m main ridge."
+    }
+  ],
+  "issues": [
+    "No direct dated photograph or unambiguous door numbering was available for this building. Two fronts are inferred from the width, the lower returns and the adjoining paired houses. The low bays are compressed against the mapped wall. Bay widths, upper sashes, colours, fanlights and door positions are estimates.",
+    "The rear ridge is estimated at 7.8 m. The garden gable is widened to the full mapped footprint. Side windows, garden doors, chimneys and current subdivision are uncertain. The view is grouped with the neighbouring pair on the public Milton Road walk."
+  ]
+}

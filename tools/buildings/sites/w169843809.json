@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Eastern entrance court and garden glazing",
+      "address": "Hedgerley Close, east side at Madingley Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/sdse15zx/suburbs-and-approaches-madingley-road.pdf#page=16",
+      "windows": "The February 2009 Madingley Road survey, p. 12, identifies a 1938 pair with a horizontal emphasis and shallow roofs. The council report of 4 January 2006 places this member by Blenheim Court and describes the hip in section 8.6. https://democracy.cambridge.gov.uk/Data/Planning/20060104/Agenda/Item%204.1%20-%20051079FUL%201%20Hedgerley%20Close.pdf#page=1 The Savills description from June 2023 records broad rear glazing, French doors and sliding windows. https://assets.savills.com/properties/GBCARSCAS230180/CAS230180_RPT23860239.PDF#page=3 The May 2024 Wilberforce parking plan, sheet 1, locates the footprint. https://www.greatercambridge.org.uk/asset-library/Sustainable-Transport/Active-Travel-Projects/Resident-Parking-Schemes/Wilberforce/Wilberforce-RPS-Technical-drawing-section-details.pdf#page=1"
+    }
+  ],
+  "issues": [
+    "The surface profile supports a lower eastern arm against a main range of about 5.9–7.7 m. The model follows the retained house, excluding the apartment proposal described in 2006. Environment Agency 2022 composite surface model, 1 m grid. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "No dated exterior photograph was verified. The court entrance, canopy, lower hip, chimney, finishes and divisions of the casements and garden doors are estimates."
+  ]
+}

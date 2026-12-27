@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Tenison Road gables beside the warehouse",
+      "source": "https://commons.wikimedia.org/wiki/File:Bolton%27s_Warehouse,_Tenison_Road_-_geograph.org.uk_-_829631.jpg",
+      "windows": "Geograph 829631, 3 June 2008, shows the pale brick gable and paired loft sashes to the right of the warehouse gates. The wider view of 16 February 2015 shows four sash lights across each level of the square bay, vertical cream boarding between them, metal cappings and a narrow glazed return. https://commons.wikimedia.org/wiki/File:Warehouse_on_Tenison_Rd_-_geograph.org.uk_-_4370255.jpg"
+    }
+  ],
+  "issues": [
+    "The Environment Agency 2022 composite gives 6.3 m to the eaves and 8.8 m to the ridge. A local metre grid suggests a drop about 10 m back, with a rear ridge around 7.2 m. The roof break, chimney and pitch are estimates. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "The obliques crop the sides. The bay is shallow to keep it within the walk boundary. Its return is simplified to a frame. The entrance on the south side and all rear openings are inferred. The street view covers this group only, with no claim of public access behind it."
+  ]
+}

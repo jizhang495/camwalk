@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "Luard Road gables and bays",
+      "source": "https://www.j-architecture.com/_files/ugd/c3d746_354687f41cf44bfa97c18ea29f664774.pdf#page=9",
+      "windows": "The November 2014 study by Justine Rattray Architecture shows a long north-side range between two smaller gabled houses. Its oblique view shows cream render, red tile bands above the lower lights and diamond-shaped glazing in the front and lower end gables. Pages 10 and 12 show tile hanging and the paired cross ridges on each long slope."
+    },
+    {
+      "name": "Historical building use",
+      "source": "https://trumpingtonlocalhistorygroup.org/streets_resource/Luard_Road.htm",
+      "windows": "Trumpington Local History Group records a change to hostel use from 1948. Current occupancy is unverified."
+    }
+  ],
+  "issues": [
+    "The 6.2 m eaves and 9.6 m ridge follow the Environment Agency 2022 composite. The doors, lower wing uses, rear glazing, stacks and precise bay spacing are estimates. Trees and the boundary obscure some of the street elevation. The model identifies an architectural view from Luard Road only."
+  ]
+}

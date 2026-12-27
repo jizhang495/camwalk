@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge Crown Court",
+      "address": "83 East Road, Cambridge",
+      "source": "https://www.find-court-tribunal.service.gov.uk/courts/cambridge-crown-court",
+      "windows": "The HMCTS directory confirms the address. Geograph 732666, 21 March 2008, shows the glazed cut and projecting canopy facing New Street, three horizontal slots wrapping around the jamb, louvres to the left and pale brick in deep horizontal courses. The close view of 25 December 2009 shows silver arms with raised Crown Court letters below. https://www.geograph.org.uk/photo/732666 https://www.geograph.org.uk/photo/1633204"
+    },
+    {
+      "name": "Crown Court drum facing East Road",
+      "source": "https://www.geograph.org.uk/photo/7711002",
+      "windows": "The 6 January 2024 view shows the low slit and three pairs above it, a dark exit door, a higher metal roof and three levels of band windows stepping round the curve. The 21 May 2014 view shows the other end with projecting sunshades, another pair of doors and a higher ribbon on the return. https://www.geograph.org.uk/photo/3988239"
+    }
+  ],
+  "issues": [
+    "The wall follows the facets of https://www.openstreetmap.org/way/48204301. The Environment Agency survey gives 15.3 m and 18.8 m above the foundation. The diameter and full extent of the raised metal roof are estimates.",
+    "The positions of ribbon ends and exit doors, profiles of the sunshades, mullions and door panels, and details hidden on the service side are approximate. The royal arms are a simplified metal outline. The entrance occupies the mapped wall line. Off-footprint yard walls and paving are outside the model."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Battcock Centre for Experimental Astrophysics",
+      "address": "Institute of Astronomy site, Madingley Road, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2013/P81261339e.html",
+      "windows": "The Cambridge 2000 courtyard photograph of 12 August 2013 shows a double-height glazed stair, a separate pair of doors, projecting red brick piers and pale transom panels across groups of two and four lights. The east and south view of 13 March 2015 shows the rounded eaves, two upper window pairs on the end, a shallow canopy, sunshades on both floors and high strips of roof glazing. https://commons.wikimedia.org/wiki/File:The_Battcock_Centre_-_geograph.org.uk_-_4423607.jpg"
+    },
+    {
+      "name": "Battcock Centre link to Kavli",
+      "source": "https://commons.wikimedia.org/wiki/File:Institute_of_Astronomy,_Cambridge_2026_15.jpg",
+      "windows": "The 29 September 2026 view at Kavli shows the glazed link with dark mullions and a pale roof edge. The Institute's 2026–27 handbook places the Cavendish group south of Kavli and describes a first-floor bridge. https://www.ast.cam.ac.uk/files/ioa_mphil_handbook_2026-27.pdf#page=8"
+    }
+  ],
+  "issues": [
+    "The architects confirm a separate two-storey building sharing reception with Hoyle. https://www.amarch.co.uk/architecture/battcock-centre-experimental-astrophysics-cambridge The 2025 site plan shows the group north of Madingley Road. https://ftp.ast.cam.ac.uk/pub/ajs/Pictures/Information_Resources/sitemap_floorplans_2025.pdf#page=1",
+    "The 8.0 and 10.2 m heights follow the regional EA 2022 composite. Roof monitor lengths and heights, the stair geometry and the pitch of the louvres are estimates. The windows and entrances on the west end near footway w23439420, the east ground floor behind the planting, and the obscured parts of the south elevation are inferred.",
+    "The enclosure over w271459208 is fitted to the existing Kavli shading. Its width, height and door are estimates. The shared path renderer can still draw a separate ground-level bridge at this crossing."
+  ]
+}

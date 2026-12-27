@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Madingley Road primary substation",
+      "address": "South side of Madingley Road, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/bhqnamhg/tree-work-schedule-2489-cambridge-city-council.pdf#page=11",
+      "windows": "Cambridge City Council tree schedule 2489, 18 December 2025, sheet 8, places the long range west of the distribution yard, with its narrow end towards the road. The West Cambridge Utilities Statement of June 2016 identifies the Madingley Road primary substation in §3.1.10. https://www.em.admin.cam.ac.uk/files/west_camb_opa_utilities_statement.pdf#page=9"
+    }
+  ],
+  "issues": [
+    "The EA 2022 composite gives about 3.9 m. The metre cells show a slight crest along the long axis, modelled with 3.51 m eaves and a 0.39 m rise. No clear photograph of the walls found. Brick piers, metal finish, end doors, service openings and louvres are estimated. The viewpoint stays on the public pavement. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178"
+  ]
+}

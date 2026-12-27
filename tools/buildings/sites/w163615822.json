@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Grange Road rugby ground north stand",
+      "address": "Grange Road Sports Ground, Cambridge CB3 9BN",
+      "source": "https://www.geograph.org.uk/photo/2624887",
+      "windows": "The photograph looking north-northwest on 29 September 2011 shows the open pitch side, long green canopy, slim supports, horizontal rows of seating and inclined rails."
+    },
+    {
+      "name": "Rifle Range Road side of the stand",
+      "source": "https://gat04-live-1517c8a4486c41609369c68f30c8-aa81074.divio-media.org/filer_public/21/02/21020dd7-b8c6-4eb2-b184-c02989777763/proof_of_evidence_fiona_lamb.pdf#page=23",
+      "windows": "The August 2025 inquiry evidence shows the back in figure 22, the gable beside the pitch in figure 6 and a short northern roof slope in the indicative section in figure 33."
+    }
+  ],
+  "issues": [
+    "The eaves and ridge use the regional survey at 6.2 and 7.5 m. The rear sheet joints, plinth, terrace count and rail spacings are estimates.",
+    "The camera looks along Rifle Range Road. The stepped seats remain within the mapped stand solid."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Coldham Lane depot trackside tank",
+      "address": "Southwest of the depot shed, east of the Fen Line, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Coldham_Lane_depot.jpg",
+      "windows": "The photograph dated 20 April 2016 looks north into the three track entrances. Left of the shed is a horizontal cylinder with a pale circular end, dark rim, two red strips and fittings above. Its position corresponds to the long footprint west of the sidings."
+    },
+    {
+      "name": "Depot yard context",
+      "source": "https://www.clifton-road-cambridge.co.uk/wp-content/uploads/2021/05/Coldhams-Road-Brochure.pdf#page=4",
+      "windows": "The May 2021 Coldham’s Road brochure aerial shows a narrow, dark structure beside the southwest end of the main shed. The 25 August 2021 view looks south from the bridge along the tracks. The distant end is largely obscured. https://www.geograph.org.uk/photo/7101362"
+    }
+  ],
+  "issues": [
+    "Identification of the mapped outline with the cylinder is inferred from its position. Its current form and use are unconfirmed. The estimated 3.87 m crown allows for curvature above the regional 3.4 m surface fit. The local flight date, supports, perimeter detail, pipework and north end are unknown.",
+    "The railway yard is private. The study shares the depot’s public bridge approach with w45270666."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Low gabled building beside the rugby ground",
+      "address": "West side of Grange Road, Cambridge",
+      "source": "https://docs.planning.org.uk/20251224/179/T7FC2VDXHT500/ymb9uhn1ymic5in3.pdf#page=8",
+      "windows": "The University of Cambridge Estates Division planning statement of December 2025 places domestic buildings on the eastern edge of the sports ground (section 2.2). The photograph beside section 6.9 shows a pale south gable with a dark verge above the timber fence, beyond the much smaller brick hut. The fence and trees hide most of the walls."
+    },
+    {
+      "name": "Position north of the vehicle entrance",
+      "source": "https://commons.wikimedia.org/wiki/File:CURUFC_new_entrance,_Grange_Road_-_geograph.org.uk_-_8138668.jpg",
+      "windows": "The Geograph view of 25 August 2025 shows the red brick gable immediately alongside the drive. That is the separate hut w1298162136."
+    }
+  ],
+  "issues": [
+    "The gable identification uses the sightline from the drive and the mapped footprint. The specific use, occupant and individual address are unconfirmed.",
+    "The EA composite suggests eaves at 3.3 m and ridge at 5.4 m. The projecting east gable, hip, valley, tile colour and finish of the rendered walls are estimates.",
+    "The available photographs do not resolve the openings. The positions, proportions and joinery of all casements and doors, the hood and the brick plinth are inferred. The street fence is outside the building footprint."
+  ]
+}

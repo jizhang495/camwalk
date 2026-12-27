@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Forster Court, Canal Path frontage",
+      "address": "Forster Court, 7 Charles Babbage Road, Cambridge",
+      "source": "https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=41",
+      "windows": "AECOM’s West Cambridge Design and Access Statement of September 2017 shows the southern residences in figure 76. Four levels of grey horizontal cladding sit above a pale base. The two pairs of guarded doors change position on successive floors, with square windows under the same heads. The central stair has dark glazing and diagonal flights. A tall light and two slots mark the east end."
+    },
+    {
+      "name": "Ground floor beside the canal",
+      "source": "https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=38",
+      "windows": "Figure 58 shows the pale piers and glazed frontage on the west half. Figure 76 shows blue infill and a blue door to the east. The Isaac Newton Institute identifies Forster Court as university apartments at 7 Charles Babbage Road. https://www.newton.ac.uk/information/housing/7-charles-babbage-road/"
+    }
+  ],
+  "issues": [
+    "The photographs predate the September 2017 publication. The 2025 campus map also lists a multi-faith centre here, but the present doors, colours, and uses of individual bays are uncertain. No tenant signage is shown. https://docs.planning.org.uk/20250911/179/T29OQ3DXK1I00/2pryx5dt98mm2eyo.pdf#page=5",
+    "The rear and west return follow the photographed sides. Stair widths, glazing, rail depths and individual opening sizes are estimates.",
+    "The Environment Agency 1 m composite gives a main roof near 29.65 m OD, about 14.37 m over the game foundation and 14.9 m over Canal Path. Positions and depths of short roof upstands are approximate. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178"
+  ]
+}

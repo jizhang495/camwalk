@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Schlumberger north yard service building",
+      "address": "High Cross, Madingley Road, Cambridge CB3 0EL",
+      "source": "https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=34",
+      "windows": "Figure 41 in the September 2017 West Cambridge Design and Access Statement shows a detached rectangle east of the yard drive, inside the north-east corner of the research site. The east-side photographs on pages 41 and 43 show the laboratory's dark panels and pale steel edges. They do not resolve the detached building's doors."
+    }
+  ],
+  "issues": [
+    "The 20 May 2012 map outline measures approximately 12.1 by 8.3 m. The Environment Agency 2022 composite uses flight P_10771 of 11 December 2019 here. The interior returns rise from approximately 24.6 m OD to 24.8 m near mid-span and fall again. With yard levels around 19.35 m, the estimated eaves are 5.20 m and the east-west ridge rises another 0.27 m.",
+    "The cladding, west loading shutter and personnel door, vents and drainage are estimates based on the yard layout and neighbouring laboratory. No clear close photograph, separate address, service function or glazing pattern was identified. The address and public approach belong to the main research centre."
+  ]
+}

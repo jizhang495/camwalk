@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Castle House cycle shelter",
+      "address": "Castle Court, Clare College, Cambridge",
+      "source": "https://www.openstreetmap.org/node/1526754893",
+      "windows": "The node dated 5 April 2012 lies inside the narrow bent footprint, identifies the college as operator and records private covered stands for 30 cycles. The 1 December 2011 outlines of the shelter and the wall at the foot of Castle Mound share their rear vertices. https://www.openstreetmap.org/way/139269917 https://www.openstreetmap.org/way/137995641"
+    },
+    {
+      "name": "Court side",
+      "source": "https://stories.clare.cam.ac.uk/ClareNews2025-hidden-gem-clare/",
+      "windows": "Clare News 2025 describes the bicycle racks and outdoor chessboard in the Castle House courtyard as part of landscaping work in the 2000s. Fifteen double stands here face the chessboard."
+    },
+    {
+      "name": "Mound side",
+      "source": "https://commons.wikimedia.org/wiki/File:View_south_from_Castle_Hill,_Cambridge_-_geograph.org.uk_-_7796878.jpg",
+      "windows": "The view south on 27 April 2024 and the view on 9 May 2015 show trees and scrub obscuring the foot of the mound. Neither establishes the profile of the shelter. https://commons.wikimedia.org/wiki/File:View_from_Castle_Mound_-_geograph.org.uk_-_4469787.jpg"
+    }
+  ],
+  "issues": [
+    "The college account corroborates the use. No clear dated photograph of these elevations was located. The low metal roof, framing, gates, bicycle occupancy, arrangement of the stands and the heights are estimates. The regional 9 m reading without a ridge may reflect the tree canopy.",
+    "The wall finish continues the existing Castle Court wall. The screened front follows the solid outline and the shelter shares the college approach."
+  ]
+}

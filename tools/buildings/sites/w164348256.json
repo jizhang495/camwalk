@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "Veterinary Hospital south-west range",
+      "source": "https://docs.planning.org.uk/20250911/179/T29OQ3DXK1I00/2pryx5dt98mm2eyo.pdf#page=5",
+      "windows": "Page 5 of the September 2025 West Cambridge wayfinding plan shows the diagonal hospital wings beside the service loop, west of the narrow outbuilding and south of the main crescent. The footprint runs from w129857426 towards w129857451."
+    },
+    {
+      "name": "Hipped return over the service yard",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 2022 Environment Agency 1 m composite, compared with bare earth, shows the long crest a little over 6 m above grade, turning at the inner corner of the L into a shorter north-west ridge. Both free ends fall away. The red brick and light window frames are extrapolated from the neighbouring hospital in the 21 February 2009 view at https://www.geograph.org.uk/photo/1290016."
+    }
+  ],
+  "issues": [
+    "No dated close view of this range was found. The internal use, door positions, vent sizes, bay spacing and roof finish remain uncertain. The service openings on the two accessible sides are estimates. The nearly shared wall against w129857426 has no glazing."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Forster Court, west range overlooking Canal Path",
+      "address": "Forster Court, 7 Charles Babbage Road, Cambridge",
+      "source": "https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=38",
+      "windows": "In figure 58 of AECOM’s September 2017 Design and Access Statement the short south end has a central stack of tall lights flanked by small slots. The east wall shows guarded openings beside square panes, shifting on alternate floors. Pale blue-grey panels extend below, separated by cream piers."
+    },
+    {
+      "name": "West range, court approach",
+      "source": "https://docs.planning.org.uk/20250911/179/T29OQ3DXK1I00/2pryx5dt98mm2eyo.pdf#page=5",
+      "windows": "The September 2025 detailed wayfinding map marks an entrance into the northern half from the courtyard. The opposite facade and the second stair repeat the observed window types and the paired roof features."
+    }
+  ],
+  "issues": [
+    "The full west wall, northern return and exact number of bays are inferred. The position of the southern lobby, arrangement below the slope, guard details and tints are estimates.",
+    "The Environment Agency 1 m composite shows a level roof near 29.65 m OD across all three ranges. A 13.59 m roof over the game foundation allows for the drop of about 2.8 m to the south, explaining the 12.2–14.9 m range in the regional survey. The raised rectangles on the roof are simplified. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178"
+  ]
+}

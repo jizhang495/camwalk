@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Coach House Court",
+      "address": "Hawthorn Way, Cambridge CB4 1BT",
+      "source": "https://www.geograph.org.uk/photo/4373044",
+      "windows": "The view west across the roundabout on 5 March 2015 shows pale mottled brick on a red base, short horizontal windows alternating with slits below taller upper lights, two red aprons and a dark one towards the north. The brown hipped roof drops over the red service door. HousingCare identifies the retirement flats on Hawthorn Way. https://housingcare.org/housing-care/facility-info-19765-coach-house-court-cambridge-england"
+    }
+  ],
+  "issues": [
+    "The outline bends around a court west of Elizabeth Way. The folded ridges at about 7.3 m and the lower northern strip follow the Environment Agency 1 m composite, flight P_10771 of 11 December 2019. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "Trees screen part of the eastern frontage. Window stations, colour, the roof transition at the north corner, the entrance facing the Hawthorn Way spur and the court elevations are estimates."
+  ]
+}

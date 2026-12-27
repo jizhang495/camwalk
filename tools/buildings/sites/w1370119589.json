@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Narrow link between pitched roofs",
+      "source": "https://www.girton-cambs.org.uk/wp-content/uploads/2024/11/Girton-Village-site-analysis-5-12.11.2024.pdf#page=12",
+      "address": "Girton Road, west side, Girton, Cambridge",
+      "windows": "The November 2024 Girton Village Site Analysis plan locates a separate outbuilding south of the large L-shaped house. OpenStreetMap shows the narrower middle, the garage tag and the private drive on the east. https://www.openstreetmap.org/way/1370119589"
+    }
+  ],
+  "issues": [
+    "Environment Agency 1 m DSM and DTM composites, 2022 edition. Survey P_10771 was flown on 11 December 2019. Roof profiles were compared with OpenStreetMap outlines in the crop at E542485–542655, N261330–261410. Registration of the two grids is approximate to a few metres. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "The August 2026 Wellbrook Court aerial on page 8 is tree-screened here. I found no clear photograph of the outbuilding. https://assets.ctfassets.net/2u48p9m6vmwh/3d25d9ee-ecf1-42d9-bb03-8b862cb526fb/e6d30c1d33efd2af73670a5238951b5d/BROCHURE_20018307.pdf#page=8",
+    "The raw height grid suggests two short raised roofs above a lower middle section, despite the lack of a reliable fit in the regional summary. The 2.45 m eaves, 3.68 and 3.80 m ridges, gables, door arrangement, brick colour, tiling and side windows are estimates. The camera is on Girton Road."
+  ]
+}

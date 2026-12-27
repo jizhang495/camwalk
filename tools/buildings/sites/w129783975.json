@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Hampden Gardens railway wing",
+      "address": "West side of Hampden Gardens, at the north end of the railway range, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/1lql15qj/cd231-daylight-and-sunlight-report.pdf#page=24",
+      "windows": "Image 9 in the eb7 Beehive report of 16 August 2024 shows the rear elevation, white strips, dark hips, stepped roof and parking openings. The 10 October 2023 drawings WM03 59–61 show the lower northern end, the five-storey projection, small rear lights and covered drive. https://www.greatercambridgeplanning.org/media/1lql15qj/cd231-daylight-and-sunlight-report.pdf#page=95"
+    },
+    {
+      "name": "Hampden Gardens courtyard frontage",
+      "source": "https://www.greatercambridgeplanning.org/media/go1juenk/ridgeons-site-spd.pdf#page=46",
+      "windows": "The December 2018 Ridgeons planning brief, figures 33, 92 and 101, shows the estate’s buff brick, pale render, divided white casements, metal Juliet guards and tile roofs. The plan locates this wing north of the other two railway projections."
+    }
+  ],
+  "issues": [
+    "The regional Environment Agency range is 13.9–17.8 m, with unknown local flight date. The model estimates eaves of 11.71 and 14.66 m for the different heights. The eastern window groups, entrance, guard spacing, service doors and roof junctions are estimates. The southern party wall adjoins w129783972.",
+    "Service way w1391849874 runs through the mapped block between (2008.7, −137.4) and (1998.3, −141.3). The shared collision shape is solid, so the model represents each end with a closed shutter. A through route would require a shared change."
+  ]
+}

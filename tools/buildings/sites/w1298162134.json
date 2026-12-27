@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Former CUFC turnstile",
+      "address": "West side of Grange Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:CUFC_original_entrance,_Grange_Road_-_geograph.org.uk_-_8138666.jpg",
+      "windows": "The Geograph photograph dated 25 August 2025 identifies this as the disused entrance and shows twin boarded gates in brick reveals, two rings of brickwork above each opening, an inset C.U.F.C. tablet and a finial. Ivy spreads up the right side of the parapet. The pitched tiled roof is visible behind it."
+    },
+    {
+      "name": "Profile of the shaped brick gable",
+      "source": "https://commons.wikimedia.org/wiki/File:Ornate_Turnstile_-_geograph.org.uk_-_1188301.jpg",
+      "windows": "The view of 21 February 2009 shows the outline without ivy. Sloping shoulders step up to a round head under a ball finial. The boards on and above the centre pier in that view are absent in the 2025 photograph."
+    }
+  ],
+  "issues": [
+    "Proportions scaled from the two photographs against the mapped 3.81 m frontage give eaves near 2.15 m, ridge 3.87 m and finial top 4.93 m. The regional 9 m sample with no ridge is inconsistent with the visible roof.",
+    "The pitch-facing gable, gates on that side, plain return walls, rainwater fittings and exact arch and coping profiles are estimates. The public viewpoint faces the old closed gates. The active vehicle entrance is farther south.",
+    "The timber boundary fence is separate. In the existing street model the west pavement stops at this building instead of passing in front."
+  ]
+}

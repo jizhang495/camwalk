@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Coldham Lane depot chimney house",
+      "address": "South of Coldham’s Lane Cycle Bridge, Cambridge",
+      "source": "https://www.clifton-road-cambridge.co.uk/wp-content/uploads/2021/05/Coldhams-Road-Brochure.pdf#page=4",
+      "windows": "The May 2021 JLL and Bidwells aerial shows a tall reddish stack by the bridge in front of the train shed. The 29 July 2024 existing-condition model shows a low detached block and openings on the west wall. https://greatercambridgeplanning.org/media/1lql15qj/cd231-daylight-and-sunlight-report.pdf#page=32 The stack position follows the chimney node last edited on 30 September 2026. https://www.openstreetmap.org/node/9431770661"
+    }
+  ],
+  "issues": [
+    "The 3.9 m eaves follow the 2022 survey. The 6.5 m upper sample is treated as part of the rooftop works. The flat roof, shaft height of roughly 13 m, cap, walls, vents and yard doors are estimates. No clear close-up established the detailing or current use. The view is from the cycle bridge."
+  ]
+}

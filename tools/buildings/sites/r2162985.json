@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Clare Hall",
+      "address": "Clare Hall, Herschel Road, Cambridge CB3 9AL",
+      "source": "https://commons.wikimedia.org/wiki/File:Main_entrance,_Clare_Hall,_Cambridge.jpg",
+      "windows": "The 16 October 2021 entrance photograph shows red-framed glass beside dark horizontal timber rails and the raised landing at the west end of the Herschel Road frontage."
+    },
+    {
+      "name": "Clare Hall studies",
+      "source": "https://gat04-live-1517c8a4486c41609369c68f30c8-aa81074.divio-media.org/filer_public/21/02/21020dd7-b8c6-4eb2-b184-c02989777763/proof_of_evidence_fiona_lamb.pdf#page=17",
+      "windows": "The August 2025 Avanti Architects evidence, figures 3, 4 and 20–28, shows the roof falling from the kitchen over the common room, the study court, the long meeting room window and five smaller two-part windows along Rifle Range Road."
+    },
+    {
+      "name": "Dining Hall and Common Room",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1454213",
+      "windows": "The 2018 listing records red brick, sloping aluminium roofs, glass around the inner court and the large rainwater chutes. The mostly blind kitchen wall faces north."
+    }
+  ],
+  "issues": [
+    "The survey and section guide the 3.13–6.72 m roof. The clerestory, vents, east glazing and doors are estimates.",
+    "Herschel Road has a raised landing and steps beside the neighbouring houses. The model keeps the lodge against the footprint and the garage bays closed. The steps and landscaped channel are outside the building.",
+    "The inner court has four glazed sides but no mapped through passage."
+  ],
+  "lastVerified": "2026-12-26"
+}

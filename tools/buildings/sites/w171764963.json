@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "The Brambles, long eaves on the east side",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Brambles,_Girton_-_geograph.org.uk_-_685528.jpg",
+      "windows": "Geograph 685528, 11 February 2008, looks along The Brambles towards the head of the road. The right side shows shallow brown roofs, white frames and dark horizontal bands. The street's EPC age ranges are summarised at https://www.streetlist.co.uk/cb/cb3/cb3-0/the-brambles."
+    },
+    {
+      "name": "Set-back wing towards the bend",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 2022 composite near TL 4300 6053 shows a long ridge parallel to the street at about 6.6 m. A second low crest of about 4 m runs across the rear extension and the recessed right-hand frontage."
+    }
+  ],
+  "issues": [
+    "The 2008 photograph shows the street type farther along. The exact brick colour, boarding, window divisions, hood, garage use and returns on this footprint are estimates. The street name follows the mapped frontage, without an individual address."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Veterinary Cancer Therapy Unit (The Bunker)",
+      "address": "West Cambridge Site, Madingley Road, Cambridge CB3 0ES",
+      "source": "https://docs.planning.org.uk/20250911/179/T29OQ3DXK1I00/2pryx5dt98mm2eyo.pdf#page=5",
+      "windows": "The September 2025 West Cambridge plan labels the Cancer Therapy Unit and The Bunker between the hospital loop and Charles Babbage Road. Page 6 groups the two names. CamVet dates the initial unit to 1991 and records a care wing added in 1996 at https://camvet.vet.cam.ac.uk/Achievements/CTU."
+    },
+    {
+      "name": "South range and east extension",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 2022 surface and terrain composites show a high flat section at the east end at about 4.8–4.9 m, then a lower pitched range with the ridge stepping from about 5.3 to 6 m further west. Two short projecting wings have their own lower roofs. The south view looks across the grounds from the Charles Babbage Road side."
+    }
+  ],
+  "issues": [
+    "No dated close photograph of these elevations was available. The materials, door and vent placement, solid east walls, ridge junctions and glazing on the low ranges are estimates. The construction phases cannot be assigned to individual roof sections. No separate operator is shown."
+  ]
+}

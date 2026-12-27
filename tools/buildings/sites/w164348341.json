@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Franklin Court north outbuilding",
+      "address": "Off Charles Babbage Road, Cambridge",
+      "source": "https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=134",
+      "windows": "The September 2017 West Cambridge Design and Access Statement, figure 254, shows a long narrow rectangle north of the west wing. A similar shape lies behind Fawcett Court to the east. The site plan and mapped 19.55 by 4.84 m outline inform the position and proportions."
+    },
+    {
+      "name": "Comparison with the Fawcett Court enclosure",
+      "source": "https://www.geograph.org.uk/photo/7929059",
+      "windows": "The 21 August 2024 view from the junction shows the pale enclosure wall and dark metal trim on the opposite court. The low roof is estimated by analogy with the neighbouring model of the structure behind that wall."
+    }
+  ],
+  "issues": [
+    "No direct dated close photograph or regional roof sample was found for this footprint. Its use is unknown. A 2.78 m flat roof, timber screens, gate positions, metal supports and solid backing are inferred. The gates remain closed to match the mapped solid."
+  ]
+}

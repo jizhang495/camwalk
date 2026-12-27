@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Madingley Road substation north enclosure",
+      "address": "South side of Madingley Road, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/bhqnamhg/tree-work-schedule-2489-cambridge-city-council.pdf#page=11",
+      "windows": "The plan on sheet 8 of Cambridge City Council tree schedule 2489, 18 December 2025, shows this small enclosure just south of Transport House, east of the drive. It belongs to the pair opposite the long range. The 2016 West Cambridge Utilities Statement identifies the substation. https://www.em.admin.cam.ac.uk/files/west_camb_opa_utilities_statement.pdf#page=9"
+    }
+  ],
+  "issues": [
+    "No fitted regional height. A level patch on the EA composite around E542732 N259250 supports roughly 4.2 m above the surrounding ground. The outer outline alone is modelled. No clear elevation photograph found. The material, paired north vents and closed west doors are estimates. Shared approach from the Madingley Road pavement. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178"
+  ]
+}

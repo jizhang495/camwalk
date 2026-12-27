@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Gilbert Road recessed entrance and low wing",
+      "address": "Gilbert Road, southwest side between the college drive and Gurney Way",
+      "source": "https://www.openstreetmap.org/way/165739838",
+      "windows": "In the 16 December 2026 OSM house outline a 3.84 m front projects nearly 4 m towards Gilbert Road. The adjacent 4.26 m recess faces the same way, leaving the entrance visible from the footway."
+    },
+    {
+      "name": "Gilbert Road recessed entrance and low wing roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 2022 composite puts the projecting wing around 3.3 m high, far below a longitudinal crest near 7.9 m. There is a short high strip over the recessed half of the front and lower returns at the garden end. I estimate main eaves at 5.62 m."
+    },
+    {
+      "name": "South side of Gilbert Road, local comparison",
+      "source": "https://commons.wikimedia.org/wiki/File:Gilbert_Road,_Cambridge_-_geograph.org.uk_-_4273499.jpg",
+      "windows": "Geograph 4273499, 14 September 2014, shows red brick, pale render and short upper lights over tall white casements on another house on the southwest side. The much narrower front here has a three-light window beside the entrance."
+    }
+  ],
+  "issues": [
+    "I interpret the low forward projection as an integral garage. Its use, door, hip ends, cross-gable and depth of the rear addition remain uncertain. The model keeps both projections inside the original plan.",
+    "The source outline has no house number. The comparison photograph shows other houses along the same street. Finishes, opening sizes and positions, glazing and current alterations remain uncertain."
+  ]
+}

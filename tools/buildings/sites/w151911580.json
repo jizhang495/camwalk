@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "College House, Lucy Cavendish College",
+      "address": "Lady Margaret Road, Cambridge CB3 0BU",
+      "source": "https://www.lucy.cam.ac.uk/sites/default/files/inline-files/Lucy-map-2024.pdf",
+      "windows": "The college’s 2024 plan puts the house west of the Porters’ Lodge between Oldham Hall and the New Building. It shows a lower east wing and a hipped roof to the west."
+    },
+    {
+      "name": "College House garden front",
+      "source": "https://commons.wikimedia.org/wiki/File:College_House_and_Oldham_Hall.jpg",
+      "windows": "The photograph dated 26 September 2026 in the image metadata, published 9 October, shows a red brick villa. A low canted bay with four front lights stands left of a three-bay white veranda. The windows have leaded upper lights. Two rows of segmental brick heads and a triplet of attic windows mark the right gable. A hipped dormer and tall capped stacks rise above the central roof."
+    },
+    {
+      "name": "Torrisdale",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7211817.html",
+      "windows": "The Cambridge 2000 entry for 21 July 2000 dates the villa to 1883 and identifies Torrisdale as an earlier name."
+    },
+    {
+      "name": "Environment Agency 1 m composite surface",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 2022 composite within British National Grid E544240–544340, N259020–259120 shows the broken roofline, rising towards the garden gable, with lower returns to east and west."
+    }
+  ],
+  "issues": [
+    "The regional estimate is 7.7 m to eaves and 11 m to ridge. The model uses 7.65 m and 11.76 m from the local roof profile. The lower wing, chimney tops and roof junctions are approximate.",
+    "The window and door spacing on the north and east elevations is estimated. The two side doors are aligned approximately with the path and steps. The garden veranda is shallower than the photograph suggests to keep the walk clear.",
+    "The garden is a review view. The shared public approach is on Lady Margaret Road."
+  ],
+  "lastVerified": "2026-12-26"
+}

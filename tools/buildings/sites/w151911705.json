@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Garden court enclosure, Lucy Cavendish College",
+      "source": "https://www.openstreetmap.org/way/151911705",
+      "windows": "The narrow four-sided footprint sits within the paved court between College House and Oldham Hall. The adjoining pedestrian area follows its edges."
+    },
+    {
+      "name": "Court between the two buildings",
+      "source": "https://www.lucy.cam.ac.uk/sites/default/files/inline-files/Lucy-map-2024.pdf",
+      "windows": "The 2024 college map does not label a separate building here."
+    },
+    {
+      "name": "View across the garden",
+      "source": "https://commons.wikimedia.org/wiki/File:College_House_and_Oldham_Hall.jpg",
+      "windows": "The garden photograph dated 26 September 2026 in the image metadata, published 9 October, shows a gap between the buildings. Vegetation and shade obscure the feature at ground level."
+    },
+    {
+      "name": "Environment Agency 1 m composite surface",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "In the 2022 composite around British National Grid E544283, N259078, the surface is roughly 11.7 to 12.3 m above datum and the adjacent court around 11.1 to 11.6 m. The crop does not support a separate tall building."
+    }
+  ],
+  "issues": [
+    "The function, finish and precise height are unknown. The regional 9 m estimate is unreliable on this 1.4 m wide footprint beside two much taller buildings. The model retains the mapped solid as a low brick enclosure with a stone cap at an estimated 0.94 m.",
+    "The court view serves review only. The public approach is shared with Oldham Hall on Lady Margaret Road."
+  ]
+}

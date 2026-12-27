@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Forster Court, north range",
+      "address": "Forster Court, 7 Charles Babbage Road, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2004/PA1016620.html",
+      "windows": "Cambridge 2000 identifies the 2003–04 development by MacCormac Jamieson Prichard on the south side of Charles Babbage Road. The September 2017 aerial in AECOM figure 250 shows the long roof and east projection. https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=132"
+    },
+    {
+      "name": "Courtyard lobby and angled east end",
+      "source": "https://docs.planning.org.uk/20250911/179/T29OQ3DXK1I00/2pryx5dt98mm2eyo.pdf#page=5",
+      "windows": "The September 2025 Cambridge West detailed wayfinding plan marks an entrance facing the path across the court. Mapped private footways meet the projecting bay at the east end. The window types, grey cladding and blue panels are adapted from the adjoining ranges in AECOM figure 76. https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=41"
+    }
+  ],
+  "issues": [
+    "Four levels follow the mapped floor count. The number and handing of window pairs, end glazing, threshold widths and roof details are estimates. No close view of the courtyard side was located.",
+    "The private path through the east bay lies inside the existing solid footprint. Closed glazed entrances mark it at both ends.",
+    "The Environment Agency 1 m composite gives a nearly level roof around 29.64 m OD, approximately 12.2 m above the game foundation. The two raised areas are simplified. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178"
+  ]
+}

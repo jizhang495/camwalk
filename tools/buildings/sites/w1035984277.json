@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Madingley Road utility hut by the woodland",
+      "address": "North of Madingley Road, east of the Loverose Way entrance, Cambridge",
+      "source": "https://www.openstreetmap.org/way/1035984277",
+      "windows": "The 28 February 2022 OSM description places this small building beside a mast. AECOM’s site plan in the September 2025 Environmental Statement shows a mast in this strip between the access roads. https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=233"
+    }
+  ],
+  "issues": [
+    "The Geograph photo of 13 February 2023 shows the separate gate booth and trees at the entrance. It gives no clear view of this footprint. https://commons.wikimedia.org/wiki/File:Construction_entrance_to_Eddington_-_geograph.org.uk_-_8214171.jpg",
+    "Use and operator are unknown. In the absence of a close image the 2.39 m cap, plinth, paired doors, panel seams and louvres are estimates. The green steel enclosure in AECOM photo 3 of 16 September 2024 is a local material reference only, farther north at the car park. https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_5.pdf#page=26",
+    "The camera stays on the public cycleway. The intervening trees seen in the 2023 photograph are sparse in the game."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Cricket Pavilion, Jesus College",
+      "address": "Jesus College, Jesus Lane, Cambridge CB5 8BL",
+      "source": "https://www.jesus.cam.ac.uk/conferences-and-events/events/cricket-pavilion-and-veranda",
+      "windows": "The college field view (31 August 2010 from image metadata) shows dark thatch with alternating points and scallops below the ridge, a brick platform, balustrade, and splayed steps. The college access guide shows the oak posts, boarded wall, small panes and a pair of 78 cm door leaves above six steps. The archive dates the original to 1924. Jesuan News, Spring 2006, p. 8 describes the 2005 rear changing block and its steel and glass-block link. https://www.jesus.cam.ac.uk/sites/default/files/pavilion_dining_4.jpg https://www.jesus.cam.ac.uk/pavilion-accessibility https://www.jesus.cam.ac.uk/articles/archive-month-cricket-pavilion https://collegecollections.jesus.cam.ac.uk/uploads/r/null/1/d/4/1d4e6b1245ab875e22acc06e5549eb80ab6de7cab8606ca866d16f8703663632/JCHR_7_2_2006.pdf#page=8"
+    }
+  ],
+  "issues": [
+    "The main thatch reaches the survey high of 8.5 m. Hip lengths, side windows, the smaller roof and the rear openings are estimated from the outline, field views and college plan. https://www.jesus.cam.ac.uk/sites/default/files/inline/files/Sculpture%20map.pdf",
+    "The steps are compressed into the footprint and the raised veranda is scenery. The rear access ramp beside the link is outside the mapped solid. It would require matching collision geometry."
+  ]
+}

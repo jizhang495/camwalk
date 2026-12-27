@@ -5,7 +5,7 @@ import { brick, concrete, floor, steel, westPier, wolfsonEdge } from './wolfsonC
 export default {
   id: 'w681094142',
   name: 'Wolfson south seminar room pier',
-  view: [99.461, -332.119, 93.786, -338.207, 4.55],
+  view: [97.806, -335.361, 93.786, -338.207, 4.55],
   wall: brick,
   mass(k, site) {
     wolfsonEdge(k, site, 0, 3, (w) => {

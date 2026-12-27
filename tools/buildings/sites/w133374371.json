@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Coldhams Road Industrial Estate, Units 1–5",
+      "address": "Units 1–5, Coldhams Road Industrial Estate, Cambridge CB1 3EW",
+      "source": "https://democracy.cambridge.gov.uk/documents/g702/Public%20reports%20pack%2021st-Jun-2012%2019.00%20East%20Area%20Committee.pdf?T=10#page=106",
+      "windows": "January 2012, McDonald Architects 1130-008 A, printed page 90 in the 21 June 2012 committee papers. Five units under one east–west ridge, wider at both ends. The front faces south across the loading court, with Rene Court behind. JLL and Bidwells describe brick under profiled metal, with a trade counter and one loading door per unit, https://www.clifton-road-cambridge.co.uk/wp-content/uploads/2024/03/coldhams-road-brochure.pdf#page=5."
+    },
+    {
+      "name": "Units 2 and 3",
+      "source": "https://www.clifton-road-cambridge.co.uk/wp-content/uploads/2024/05/3-coldhams-road-brochure.pdf#page=1",
+      "windows": "JLL’s Unit 3 particulars in the May 2024 upload describe replacement doors and windows. Eddisons also lists the new shutters, integral offices and approximately 5.5 m eaves, https://www.eddisons.com/property-search/unit-3-coldhams-road-industrial-estate-coldhams-road-cambridge-cambridgeshire-cb1-3ew."
+    },
+    {
+      "name": "QVS Electrical",
+      "address": "Unit 4, Coldhams Road Industrial Estate, Cambridge CB1 3EW",
+      "source": "https://www.securiflex.co.uk/find-a-wholesaler/",
+      "windows": "The wholesaler list and estate brochure agree on Unit 4. The counter glazing, entrance and panel lettering are estimated."
+    }
+  ],
+  "issues": [
+    "The Food Standards Agency records for Unit 1 on 7 October 2025 and Unit 5 on 1 May 2024 differ from the estate brochure, https://ratings.food.gov.uk/business/1864158 and https://ratings.food.gov.uk/business/1720693. Only the unit numbers are shown here and at Units 2 and 3.",
+    "The regional survey returns 6.4 m for both levels. The gabled outline and marketing details suggest a 5.55 m eave below that ridge. The measured plan guides bay widths. Shutter pairing, blue finish and large numbers are based on indexed descriptions, with no checked current exterior photograph.",
+    "Clerestories, service doors to Rene Court, end windows, rooflight spacing and the exact window and shutter sizes are estimates."
+  ]
+}

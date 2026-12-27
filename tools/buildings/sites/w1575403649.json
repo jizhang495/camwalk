@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "West Cambridge Park and Cycle, south row east of the path",
+      "address": "Off Clerk Maxwell Road, West Cambridge",
+      "source": "https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=33",
+      "windows": "The local cycle parking outline https://www.openstreetmap.org/way/1575403649 dated 4 November 2026 ends at path w1575403650. Low returns around 1.2 m and isolated 2.6–2.7 m samples in the Environment Agency 2022 surface and terrain composites suggest a similar profile to the western bank. The University’s September 2017 design statement, figure 38, shows the site’s ribbed covers."
+    }
+  ],
+  "issues": [
+    "The 2017 photograph cannot resolve this specific bank. Its use as covered lockers is inferred from the neighbouring ranges and the University’s description at https://www.cam.ac.uk/news/safer-parking-safer-cycling. The four equal bays, south-facing doors, hardware, colours and 3.11 m crown are estimates. The two roofs stop short of the crossing path."
+  ]
+}

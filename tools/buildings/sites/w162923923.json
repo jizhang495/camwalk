@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, west of the Fontwell Avenue junction",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 2022 composite in TL4060 resolves a narrow crest leading away from the street with low shoulders on both long sides. The 5.5–6.4 m fitted range and nearby w162923951 inform the shallow front gable."
+    },
+    {
+      "name": "South-west side of Tavistock Road",
+      "source": "https://democracy.cambridge.gov.uk/documents/s12093/4AppendixCTechnicalAppendixPart3Sites481812.pdf#page=14",
+      "windows": "Cambridge City Council, Site 383 plan, 1 September 2011, p. 481. The narrow plots west of the corner have a common building line and small separate rectangular outbuildings. The short north-east elevation faces Tavistock Road."
+    },
+    {
+      "name": "Estate glazing precedent",
+      "source": "https://www.onthemarket.com/details/17955636/",
+      "windows": "An undated description of a different house on Tavistock Road mentions a wide front window and rear kitchen. The opening sizes here are estimates for the narrower frontage."
+    }
+  ],
+  "issues": [
+    "No dated photograph identified this particular elevation. The brick colour, pale boards, stair light, door side and rear opening pattern are inferred. The model stops at the house outline and leaves both side drives clear."
+  ]
+}

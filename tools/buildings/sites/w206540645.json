@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Coe Fen riverside building by Crusoe Bridge",
+      "address": "Coe Fen, east bank of the River Cam, Cambridge",
+      "source": "https://www.openstreetmap.org/way/206540645",
+      "windows": "OSM way 206540645 (21 February 2013) lies between the Cam and drain 222229049. Track 104424114 ends at its north-west side. The open meadow and bridge approaches appear in Geograph 1833738 (23 April 2010) and 7432543 (15 March 2023). Neither photograph resolves the building. https://www.geograph.org.uk/photo/1833738 https://www.geograph.org.uk/photo/7432543"
+    }
+  ],
+  "issues": [
+    "The Environment Agency 2022 last-return surface around TL 4483 5768 shows a shallow ridge running north-east. The clearer south-west end rises to about 11.3 m OD over ground near 7.4 m. The higher returns by the drain appear to include trees. The roof is offset by several metres from the game footprint, which is retained. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "No clear view of these elevations was found. The double doors at the end of the track, vent positions, finishes and roof construction are estimates. Identity and current use are unconfirmed. The boathouse recorded on Robinson Crusoe Island lies across the river."
+  ]
+}

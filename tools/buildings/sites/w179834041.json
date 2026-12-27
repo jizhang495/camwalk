@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Eights Marina, west block",
+      "address": "Mariners Way, Cambridge",
+      "source": "https://media.onthemarket.com/properties/2066210/doc_0_0.pdf",
+      "windows": "Strutt & Parker brochure dated March 2015 in the PDF metadata. The cover shows the two brick blocks across the water and page 3 looks across to the west wing. There are three occupied storeys, pale double and triple windows, tiled hips, small gables and high pale stacks."
+    },
+    {
+      "name": "West block facing the basin",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/Mh7E9fd3zkiHjOh6uRAt8A.pdf",
+      "windows": "Cheffins, undated brochure, cover and page 5. The three stepped wings have wide covered balconies with dark rails and brick piers. Two glazed roof triangles sit between the red infilled gables. The floor plan gives a covered balcony depth of 1.61 m."
+    }
+  ],
+  "issues": [
+    "Cambridge City Council’s Midsummer Common map of 23 August 2016 locates the west block next to Downing College Boathouse and shows two small projections on the drive side. The entrances follow those positions within the mapped solid. The public view is from across the Cam. https://cambridge.gov.uk/media/1752/midsummer-common-site-map.pdf",
+    "The EA range of 10.7 to 14.2 m includes the roof. Estimated the lower gutter at 9.32 m to fit the three floors in the photographs, retaining the surveyed ridge. Roof intersections, colours, side and rear openings and entrance details are estimates. Corners of balconies are simplified and the railings follow the building outline with the glazing recessed 1.29 m."
+  ]
+}

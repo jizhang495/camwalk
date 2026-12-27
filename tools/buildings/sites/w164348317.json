@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "West Cambridge Nursery",
+      "address": "8 Charles Babbage Road, Cambridge CB3 0FZ",
+      "source": "https://reports.ofsted.gov.uk/provider/16/EY396219",
+      "windows": "The Ofsted register, including the inspection on 29 May 2025, confirms the nursery and street number. The entrance is placed on the south elevation where the mapped path w164365712 meets the wall."
+    },
+    {
+      "name": "Nursery between Franklin and Fawcett courts",
+      "source": "https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=134",
+      "windows": "Figure 254 in the September 2017 West Cambridge Design and Access Statement shows the narrow central connection between the two inner residential wings. Page 41 places nursery accommodation on the ground floor of the north group. Its photograph shows the pale masonry and dark joinery of the surrounding blocks."
+    },
+    {
+      "name": "West Cambridge Day Nursery",
+      "source": "https://childbasepartnership.com/nursery/west-cambridge-day-nursery/",
+      "windows": "The operator places the nursery on Charles Babbage Road and describes rooms and gardens. The model follows the 5.8 m flat roof estimate from the 2022 Environment Agency composite for this footprint."
+    }
+  ],
+  "issues": [
+    "No clear dated close view of the entrance or garden elevations was available. The glass lobby, transom, canopy, timber facing, upper glazing and garden doors are estimates. The high side windows allow for the very narrow spaces between the mapped buildings.",
+    "This outline represents only the central link. The nursery may occupy parts of the adjoining buildings. No room use, garden access or extent of the premises is implied."
+  ]
+}

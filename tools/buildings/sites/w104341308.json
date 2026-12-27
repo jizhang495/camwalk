@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "East Road Social Club",
+      "address": "125 East Road, Cambridge",
+      "source": "https://camra.org.uk/pubs/east-road-social-club-cambridge-131394",
+      "windows": "CAMRA records the former Cambridge Working Men's Club and its change of name at the start of 2025. The club confirms the new name at https://www.eastroadsocialclub.co.uk/. The old entrance in Geograph 3982406, 14 May 2014, has a two-storey glazed grid, a band of white squares, a pair of doors and a deep canopy with a pale soffit and radial ribs. Geograph 5708916, 12 November 2017, shows the second high bay and intersecting roofs. https://www.geograph.org.uk/photo/3982406 https://www.geograph.org.uk/photo/5708916"
+    },
+    {
+      "name": "Angled wing beside the Grafton Centre",
+      "source": "https://www.geograph.org.uk/photo/7036216",
+      "windows": "The 29 October 2021 view shows buff brick with dark bands, red-framed top lights, a wide four-light lower window, two pairs of small high windows and overhanging hipped roofs. Geograph 4372852, 16 February 2015, and 5505712, 20 February 2017, show the corner and grid glazing on the side facing the yard. https://www.geograph.org.uk/photo/4372852 https://www.geograph.org.uk/photo/5505712"
+    }
+  ],
+  "issues": [
+    "The Environment Agency gives 6.1 m and 8.2 m over the foundation. The roof valleys, overhangs and glazed bays are fitted to https://www.openstreetmap.org/way/104341308. The yard and car park walls, rear doors, windows and number of lights on the hidden returns are estimates.",
+    "The name is current. The blue door surround follows the description of CAMRA’s January 2025 photograph. The lettering, colour and placement after the renaming are approximate. The model uses the earlier photographs for the building. Porch depth is compressed to the footprint. Freestanding lights are outside the model."
+  ]
+}

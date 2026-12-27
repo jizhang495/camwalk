@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Enterprise",
+      "address": "15 Swann’s Road, Cambridge CB5 8JZ",
+      "source": "https://www.enterprise.co.uk/en/car-hire-locations/uk/cambridge-city-centre-u16e.html",
+      "windows": "Enterprise lists its Cambridge City Centre branch on Swanns Road. The City Council’s report for 11/0288/FUL, 15 December 2011, places the office in Area A by Newmarket Road. The plans on pp. 21–23 separate it from the scrap yards. Sections 2.3 and 8.9 describe white facing brick, blue engineering brick, a shallow metal roof over an L plan and a 0.9 m clear door. https://democracy.cambridge.gov.uk/documents/s8391/11-0288-FUL%2015%20Swanns%20Rd.pdf#page=4"
+    }
+  ],
+  "issues": [
+    "The report describes a proposal. The car hire permission is recorded in the 3 August 2016 council report for 16/0483/FUL, section 3. https://democracy.cambridge.gov.uk/documents/s35141/160483FUL%20-%20Report.pdf",
+    "The mapped angled footprint and 2022 surface height of 3.7 m inform the model. The 3.6 m eaves and 4.4 m high side follow the 2011 report. The roof fold, counter layout, sill heights, window groups, blue plinth, entrance facing the parking court, hood and sign positions are estimates. No dated close view of the completed office was available. The separate wash canopy and boundary fence are outside this footprint."
+  ]
+}

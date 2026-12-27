@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Hipped wings at Chesterton Hall Crescent",
+      "address": "Milton Road, southeast side by the cycle link to Chesterton Hall Crescent, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/b10871/Drawing%20Pack%2001st-Mar-2017%2010.00%20Planning.pdf?T=9#page=25",
+      "windows": "Page 25 of the planning committee drawings for 1 March 2017 locates two wide projecting fronts and the recess between, opposite the south corner of Ascham Road. The line dividing the pair returns through the recess. Page 28 shows the facing pair across Milton Road with broad divided windows and light surrounds. The large sashes and painted panels on the two stepped wings use that local precedent."
+    },
+    {
+      "name": "Hip above the garden frontage",
+      "source": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-surface-model-last-return-dsm-1m/wcs?service=WCS&version=2.0.1&coverageId=9ba4d5ac-d596-445a-9056-dae3ddec0178__Lidar_Composite_Elevation_LZ_DSM_1m&request=GetCoverage&format=image%2Ftiff&subset=E(545218,545570)&subset=N(259370,259880)",
+      "windows": "The Environment Agency 1 m surface model (2022 composite) shows the long ridge towards the rear and two lower ridges running forward over the wings. The mapped hipped roof and two levels agree. Eaves 6.3 m, main ridge 8.2 m."
+    }
+  ],
+  "issues": [
+    "The 2017 plan supports the position and paired arrangement. No dated photograph of these particular front elevations was available. The red brick, pale panels and casement divisions are estimates, as are the door positions within the recess and the windows on the side and garden elevations.",
+    "Both street wings follow the existing outline. Short hips, gutters and valley positions are approximate at the metre scale of the survey. The location is shown from the public walk on Milton Road. Current use of the individual units is unconfirmed."
+  ]
+}

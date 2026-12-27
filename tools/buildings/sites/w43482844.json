@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Gothic lodge across Hobson’s Brook",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331938",
+      "windows": "The listing of 2 November 1972 places this lodge on the east side of Trumpington Road. It describes the semi-basement, pointed openings, shutters and hipped slate roof. The Botanic Garden record locates the former gatehouse in the south-west corner of the grounds. https://historicengland.org.uk/listing/the-list/list-entry/1000612"
+    },
+    {
+      "name": "West elevation and north return",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklands_Lodge_-_geograph.org.uk_-_4986208.jpg",
+      "windows": "The 12 March 2016 photograph shows a raised pale door with a divided fanlight, two paired Gothic casements with dark shutters, low basement lights, stone steps and two pairs of chimney pots. The 16 July 2023 view confirms the door and fanlight through foliage. The undated oblique view in the November 2016 Cambridgeshire Gardens Trust newsletter (fig. 10) shows the two openings on the north end. https://commons.wikimedia.org/wiki/File:Brooklands_Lodge_-_geograph.org.uk_-_7780695.jpg https://cambridgeshiregardenstrust.org.uk/wp-content/uploads/2019/11/cambridgeshire_gardens_trust_newsletter_2016_11-1.pdf#page=8"
+    }
+  ],
+  "issues": [
+    "The 9 m regional eaves sample has no ridge estimate and is inconsistent with the low roof above the door. The model uses the 10.47 m frontage and door proportions to estimate 4.46 m eaves, 1.22 m roof rise and a threshold about 1.2 m above the brook-side ground.",
+    "The steps are shallower than in the photographs to keep the upper flight against the mapped wall. The semi-basement depth, chimney positions and garden-side openings are estimates. The south return follows the north. No occupancy is assumed. The viewpoint remains across the water on the public footway."
+  ]
+}

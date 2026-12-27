@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "South half beside the north office wing",
+      "source": "https://assets.ctfassets.net/2u48p9m6vmwh/3d25d9ee-ecf1-42d9-bb03-8b862cb526fb/e6d30c1d33efd2af73670a5238951b5d/BROCHURE_20018307.pdf#page=8",
+      "address": "Girton Road, east side, Girton, Cambridge",
+      "windows": "In the August 2026 Wellbrook Court brochure the plan on page 5 and aerial on page 8 put the pair east of Girton Road at the south end of the bridge. A slate ridge continues south to a stack, with a lower slate roof facing the offices."
+    }
+  ],
+  "issues": [
+    "Environment Agency 1 m DSM and DTM composites, 2022 edition. Survey P_10771 was flown on 11 December 2019. Roof profiles were compared with OpenStreetMap outlines in the crop at E542485–542655, N261330–261410. Registration of the two grids is approximate to a few metres. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "The 3.8–6.1 m survey range includes the sloping rear. Estimated street eaves of 4.73 m and a 6.24 m ridge meet the other half at the same absolute height. The stepped back is simplified to a single slope.",
+    "The street face is hidden in the aerial. Window widths, joinery colours, side lights and doors are estimates. No separate private arrival."
+  ]
+}

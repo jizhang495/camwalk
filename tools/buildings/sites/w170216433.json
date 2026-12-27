@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Cutter Ferry Lane, west gable",
+      "address": "Cutter Ferry Lane, Cambridge",
+      "source": "https://cambridge.gov.uk/media/1752/midsummer-common-site-map.pdf",
+      "windows": "The Cambridge City Council map of 23 August 2016 shows a detached house on the north side of the lane, immediately west of Pentlands Court. The small feature offset to the west of centre on the south face is interpreted as a porch."
+    },
+    {
+      "name": "Gables and west roof slope",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 1 m composite surface shows a roughly north–south crest. Near grid northing 259124 the highest reading is about 13.3 m above datum at easting 545823, falling towards both sides and continuing lower to the west. Ground nearby is about 5.1 m above datum. The regional fit gives 5.9 m and 8.1 m above ground."
+    }
+  ],
+  "issues": [
+    "No identifiable dated elevation photograph was found. The windows, entrance, colours and brick and tile finishes are estimates. The survey grid, the 2016 plan and the game outline do not line up exactly. The roof spreads over the mapped west projection with a lower eave estimated at 4.29 m.",
+    "The detached building shares the public Cutter Ferry Lane view with the end block of Pentlands Court. This grouping indicates a street view only."
+  ]
+}

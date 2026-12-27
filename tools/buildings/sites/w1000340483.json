@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "William Smith Close, north court",
+      "address": "William Smith Close, Cambridge CB1 3QE",
+      "source": "https://media.onthemarket.com/properties/10683867/1361446908/document-0.pdf#page=1",
+      "windows": "Pocock & Shaw’s brochure of 12 July 2021 shows three storeys around a lawn on the close. Red brick runs across the ground floor and up the buff wall around pairs of tall lights. Narrow lights have the same low horizontal rail. The dark frames sit behind brick soldier courses."
+    }
+  ],
+  "issues": [
+    "The cover establishes the estate design. Its precise wing is uncertain. The six stacks on the north wall, their spacing, the smaller kitchen and bathroom openings on the south side and the fittings of the stair are estimates.",
+    "OpenStreetMap footways w1000340473 and w1000340474 end on either side of the short link to w1000340482. The model places shared doors there and leaves the two party walls blank. The view is from the street.",
+    "The EA 2022 composite gives eaves of 8.3 m and a ridge of 10.3 m. The ridge follows the survey. Eaves at 7.95 m align with the adjoining court and the lower roof over the link is inferred."
+  ]
+}
