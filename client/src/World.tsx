@@ -17,6 +17,8 @@ import type { GroundWalk } from './three/groundWalk'
 import { WalkMarker } from './three/WalkMarker'
 import { BlinkEffects, type BlinkEffect } from './three/BlinkEffects'
 import { RizzStars, type RizzEffect } from './three/RizzStars'
+import { ArcadeLift, type LiftOffer } from './ArcadeLift'
+import { liftAction } from './three/grandArcade/lifts'
 import { Pilot, samplePose, type Pad } from './three/Pilot'
 import { ControllerButton, controllerButtonLabel } from './ControllerButton'
 import type { GamepadItemAction, GamepadLayout, GamepadPanel } from './three/gamepad'
@@ -218,6 +220,7 @@ export function World({
   const { capture, lock, learn, hint, fade } = useMouseHints()
   const [touchAim, setTouchAim] = useState(() => window.matchMedia('(pointer: coarse)').matches)
   const [target, show] = useState<Place>()
+  const [offer, showLift] = useState<LiftOffer>()
   const [deck, onDeck] = useState<PuntMode>()
   const [shoreJump, onShoreJump] = useState(false)
   const fleet = useMemo(() => hireFleet(me.id), [me.id])
@@ -288,7 +291,7 @@ export function World({
           onShoreJump={onShoreJump}
           notify={notify}
           pipGaze={pipGaze}
-          {...{ socket, pose, pad, lock, learn, show, localMove, blinks }}
+          {...{ socket, pose, pad, lock, learn, show, showLift, localMove, blinks }}
           interact={activate}
           onGamepadPanel={onGamepadPanel}
           onGamepadItem={onGamepadItem}
@@ -315,6 +318,15 @@ export function World({
       </PlayScene>
       {!paused && !hudHidden && (
         <>
+          {offer && (
+            <ArcadeLift
+              gamepadLayout={gamepadLayout}
+              offer={offer}
+              choose={(level) => {
+                if (liftAction(offer, level) && travel) finishTravel(travel.id)
+              }}
+            />
+          )}
           {!deck && (capture === 'locked' || touchAim) && (
             <div className={'reticle' + (target ? ' aimed' : '')} aria-hidden="true">
               <Plus className="reticle-outline" strokeWidth={6} size={20} />

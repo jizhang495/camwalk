@@ -8,9 +8,15 @@ import { gameVolume, voiceVolume } from '../../client/src/audio/volume'
 import { arcadeFloor, arcadePoint, doorPoint, hallPoint } from '../../client/src/three/arcadePlan'
 import { arcadeDeck, shafts } from '../../client/src/three/grandArcade/decks'
 import { jlStreetDeck, jlStreetEntrances, jlStreetPoint } from '../../client/src/three/grandArcade/jlStreetPlan'
+import { liftStroke } from '../../client/src/three/grandArcade/liftMotion'
 import { liftPoint } from '../../client/src/three/grandArcade/liftPlan'
 import { church, fisher, north, petty, rise } from '../../client/src/three/grandArcade/plan'
-import { arcadeCover, reportArcadeDoor, reportJohnLewisDoor } from '../../client/src/three/grandArcade/sound'
+import {
+  arcadeCover,
+  reportArcadeDoor,
+  reportJohnLewisDoor,
+  reportLiftDoor,
+} from '../../client/src/three/grandArcade/sound'
 import { saxCorner } from '../../client/src/three/life/saxCorner'
 import { reportStreetSound } from '../../client/src/three/life/sources'
 
@@ -54,12 +60,14 @@ class Gain extends Output {
 class Source extends Output {
   playbackRate = new Param()
   loop = false
-  buffer?: { file: string; frames?: number }
+  buffer?: { file: string; frames?: number; getChannelData?: () => Float32Array }
   when = 0
+  offset?: number
   duration?: number
   end?: number
-  start(when: number, _offset?: number, duration?: number) {
+  start(when: number, offset?: number, duration?: number) {
     this.when = when
+    this.offset = offset
     this.duration = duration
   }
   stop(end: number) {
@@ -122,11 +130,10 @@ async function setup(t: TestContext, start: Pose) {
     async decodeAudioData(file: string) {
       return { duration: 0.36, file }
     },
-    createBuffer: (_channels: number, frames: number) => ({
-      file: '',
-      frames,
-      getChannelData: () => new Float32Array(frames),
-    }),
+    createBuffer(_channels: number, frames: number) {
+      const data = new Float32Array(frames)
+      return { file: '', frames, getChannelData: () => data }
+    },
     createBufferSource() {
       const source = new Source()
       clips.push(source)
@@ -329,6 +336,86 @@ test('Grand Arcade doors follow the threshold, cancel on reversal and respect mu
   gameVolume.set(100)
   stop()
   reportArcadeDoor(true, stroke)
+  assert.equal(clips.length, count)
+})
+
+test('Lift arrivals share one spatial bell and slide across shafts and floors', async (t) => {
+  const { clips, ear, move, stop } = await setup(t, hall)
+  let sample: Source['buffer']
+  for (const lift of shafts) {
+    const [x, z] = hallPoint(lift.x, lift.s)
+    for (const [floor, height] of lift.stops.entries()) {
+      ear.current = { ...pose(x - 1, z), y: arcadeFloor + height }
+      const before = clips.length
+      reportLiftDoor(lift, (floor + 1) % lift.stops.length, true)
+      assert.equal(clips.length, before, 'Muted on another floor')
+      reportLiftDoor(lift, floor, true)
+      const arrival = clips.at(-1)!
+      assert.equal(clips.length, before + 1, lift.id + ' ' + lift.labels[floor])
+      assert.equal(arrival.offset, 0)
+      assert.equal(arrival.duration, liftStroke)
+      assert.ok(arrival.next instanceof Gain && arrival.next.gain.value > 0 && arrival.next.gain.value <= 0.026)
+      assert.ok(arrival.pan.value > 0)
+      if (sample) assert.equal(arrival.buffer, sample)
+      sample = arrival.buffer
+    }
+  }
+  const last = clips.at(-1)!
+  ear.current = { ...ear.current, yaw: Math.PI }
+  move(0.1)
+  assert.ok(last.pan.target.value < 0)
+  const data = sample!.getChannelData!()
+  const frames = Math.round(sampleRate * last.duration!)
+  assert.equal(data.length, 2 * frames)
+  // Subtract the shared runner noise. Only the opening should have a
+  // short, audible attack, with no second strike before the doors stop.
+  const bell = data.slice(0, frames).map((v, i) => Math.abs(v - data[frames + i]))
+  assert.ok(bell.slice(0, frames / 4).some((v) => v > 0.25))
+  assert.ok(bell.slice(frames / 2).every((v) => v < 0.04))
+  assert.ok(data.slice(frames).some((v) => Math.abs(v) > 0.05))
+  for (const i of [0, frames - 1, frames, 2 * frames - 1]) assert.ok(Math.abs(data[i]) < 0.0001)
+  stop()
+})
+
+test('Lift safety reversals slide without a second bell and respect distance and game audio', async (t) => {
+  const lift = shafts[0]
+  const landing = { ...pose(...hallPoint(...liftPoint(lift, 0, -0.8))), y: arcadeFloor + lift.stops[0] }
+  const { clips, ctx, ear, move, page, stop } = await setup(t, landing)
+  t.after(() => gameVolume.set(100))
+  reportLiftDoor(lift, 0, false)
+  const close = clips.at(-1)!
+  assert.equal(close.offset, liftStroke)
+  assert.equal(close.duration, liftStroke)
+  move(0.3)
+  reportLiftDoor(lift, 0, true)
+  const reverse = clips.at(-1)!
+  assert.equal(close.gain.value, 0)
+  assert.ok(close.end! < 0.35)
+  assert.equal(reverse.buffer, close.buffer)
+  assert.equal(reverse.offset, close.offset)
+  move(2)
+  reportLiftDoor(lift, 0, true)
+  const arrival = clips.at(-1)!
+  assert.equal(arrival.offset, 0)
+  const count = clips.length
+  reportLiftDoor(lift, -1, true)
+  assert.equal(arrival.end, undefined)
+  page.hidden = true
+  move(2.1)
+  assert.ok(arrival.end! < 2.16)
+  reportLiftDoor(lift, 0, true)
+  page.hidden = false
+  ctx.state = 'suspended'
+  reportLiftDoor(lift, 0, true)
+  ctx.state = 'running'
+  gameVolume.set(0)
+  reportLiftDoor(lift, 0, false)
+  gameVolume.set(100)
+  ear.current = { ...landing, x: landing.x + 14 }
+  reportLiftDoor(lift, 0, true)
+  ear.current = landing
+  stop()
+  reportLiftDoor(lift, 0, true)
   assert.equal(clips.length, count)
 })
 

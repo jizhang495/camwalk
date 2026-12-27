@@ -5,9 +5,10 @@ import { gameVolume } from '../../audio/volume'
 import { arcadeFloor, doorLocal, doorPoint, hallLocal, hallPoint, lobbyWidth } from '../arcadePlan'
 import { nearest } from '../roadPlan'
 import { arcadeHeight } from './collision'
-import { shafts } from './decks'
+import { cabinAt } from './decks'
 import { jlStreetEntrances, jlStreetPoint, jlStreetRing, type JlStreetEntrance } from './jlStreetPlan'
-import { liftDepth, liftLocal, liftWidth } from './liftPlan'
+import { liftStroke } from './liftMotion'
+import type { Lift } from './liftPlan'
 import { church, fisher, north, petty } from './plan'
 
 const [x, z] = doorPoint
@@ -19,20 +20,6 @@ const storeDoors = jlStreetEntrances.map((entry) => {
 })
 
 const fade = (t: number) => t * t * (3 - 2 * t)
-
-// The car moves independently of the static slabs. Keep the room tone
-// through the sill and between stops, including below ground.
-const cabins = shafts.map((lift) => ({ lift, at: hallPoint(lift.x, lift.s) }))
-function inCabin(p: Pose) {
-  for (const { lift, at } of cabins) {
-    if (Math.abs(p.x - at[0]) > 2.1 || Math.abs(p.z - at[1]) > 2.1) continue
-    const y = p.y - arcadeFloor
-    if (y < lift.stops[0] - 1 || y > lift.stops.at(-1)! + 3) continue
-    const [u, v] = liftLocal(lift, ...hallLocal(p.x, p.z))
-    if (Math.abs(u) <= liftWidth / 2 && v >= -liftDepth && v <= 0.1) return true
-  }
-  return false
-}
 
 // The glazed lobby extends onto the street flags. Keep its original
 // transition from three metres outside the doors to three metres inside.
@@ -47,7 +34,7 @@ export function arcadeCover(p: Pose) {
   const floor = arcadeHeight(p.x, p.z, p.y)
   // The floor query can pick the underside of an overlapping escalator
   // within standing height of the ground. Both surfaces are sheltered.
-  if (floor === undefined || p.y < floor - 1.8 || p.y > floor + 3) return inCabin(p) ? 1 : 0
+  if (floor === undefined || p.y < floor - 1.8 || p.y > floor + 3) return cabinAt(p.x, p.z, p.y) ? 1 : 0
   if (Math.abs(floor - arcadeFloor) > 3) return 1
   const [u, s] = hallLocal(p.x, p.z)
   for (const { a, b } of storeDoors) {
@@ -91,11 +78,37 @@ function mechanism(ctx: AudioContext, seconds: number) {
   return { open: { buffer, offset: 0, duration: seconds }, close: { buffer, offset: 0, duration } }
 }
 
-type Play = (clip: Excerpt, level: number, site: typeof door) => AudioBufferSourceNode | undefined
-let swing: ((site: typeof door, opening: boolean, seconds: number) => void) | undefined
+// One bell strike over the rolling doors. The second half of the buffer
+// contains just the runners, for closing and safety reversals.
+function liftMechanism(ctx: AudioContext) {
+  const frames = Math.round(sampleRate * liftStroke)
+  const buffer = ctx.createBuffer(1, 2 * frames, sampleRate)
+  const data = buffer.getChannelData(0)
+  let roll = 0
+  for (let i = 0; i < frames; i++) {
+    const t = i / sampleRate
+    const u = i / (frames - 1)
+    const speed = 4 * u * (1 - u)
+    roll += 0.1 * (2 * Math.random() - 1 - roll)
+    const slide = speed * (0.72 * roll + 0.044 * Math.sin(2 * Math.PI * 131 * t))
+    const phase = 2 * Math.PI * 685 * t
+    const strike = Math.min(1, t * 160, (frames - i - 1) / 220)
+    const bell = 0.36 * Math.sin(phase) * Math.exp(-6 * t) + 0.093 * Math.sin(2.68 * phase) * Math.exp(-14 * t)
+    data[i] = slide + strike * bell
+    data[i + frames] = slide
+  }
+  return {
+    arrival: { buffer, offset: 0, duration: liftStroke },
+    slide: { buffer, offset: liftStroke, duration: liftStroke },
+  }
+}
+
+type Site = typeof door & { lift?: Lift }
+type Play = (clip: Excerpt, level: number, site: Site) => AudioBufferSourceNode | undefined
+let swing: ((site: Site, opening: boolean, seconds: number) => void) | undefined
 
 // Only the active walk listens. Never queue a sound while muted or loading.
-function report(site: typeof door, opening: boolean, seconds: number) {
+function report(site: Site, opening: boolean, seconds: number) {
   try {
     swing?.(site, opening, seconds)
   } catch (error) {
@@ -113,6 +126,13 @@ export function reportJohnLewisDoor(opening: boolean, seconds: number, id: JlStr
   if (site) report(site, opening, seconds)
 }
 
+export function reportLiftDoor(lift: Lift, floor: number, opening: boolean) {
+  const height = lift.stops[floor]
+  if (!swing || height === undefined) return
+  const [x, z] = hallPoint(lift.x, lift.s)
+  report({ x, z, y: arcadeFloor + height, radius: 12, lift }, opening, liftStroke)
+}
+
 export function listenToArcadeDoor(
   ctx: AudioContext,
   listener: { current: Pose },
@@ -120,27 +140,40 @@ export function listenToArcadeDoor(
   cancel: (source: AudioBufferSourceNode) => void
 ) {
   let sample: ReturnType<typeof mechanism> | undefined
-  const motors = new Map<typeof door, AudioBufferSourceNode>()
+  let car: ReturnType<typeof liftMechanism> | undefined
+  const closing = new Map<Lift, number>()
+  const motors = new Map<Site | Lift, AudioBufferSourceNode>()
   function stop() {
     motors.forEach(cancel)
     motors.clear()
+    closing.clear()
   }
-  function move(site: typeof door, opening: boolean, seconds: number) {
+  function move(site: Site, opening: boolean, seconds: number) {
     // A second player can operate another entrance during this stroke.
-    const previous = motors.get(site)
+    const key = site.lift ?? site
+    const previous = motors.get(key)
     if (previous) {
       cancel(previous)
-      motors.delete(site)
+      motors.delete(key)
     }
     const p = listener.current
     if (document.hidden || ctx.state !== 'running' || !gameVolume.audible()) return
     if (Math.abs(p.y - site.y) > 3 || Math.hypot(p.x - site.x, p.z - site.z) >= site.radius || seconds < 0.04)
       return
-    // A short reversal should not evict the normal full-length stroke.
-    const clip = sample?.open.duration === seconds ? sample : mechanism(ctx, seconds)
-    if (!sample || seconds > sample.open.duration) sample = clip
-    const motor = play(opening ? clip.open : clip.close, 0.026, site)
-    if (motor) motors.set(site, motor)
+    let cue: Excerpt
+    if (site.lift) {
+      car ??= liftMechanism(ctx)
+      const arrival = opening && ctx.currentTime >= (closing.get(site.lift) ?? 0)
+      if (!opening) closing.set(site.lift, ctx.currentTime + seconds)
+      cue = arrival ? car.arrival : car.slide
+    } else {
+      // A short reversal should not evict the normal full-length stroke.
+      const clip = sample?.open.duration === seconds ? sample : mechanism(ctx, seconds)
+      if (!sample || seconds > sample.open.duration) sample = clip
+      cue = opening ? clip.open : clip.close
+    }
+    const motor = play(cue, 0.026, site)
+    if (motor) motors.set(key, motor)
   }
   swing = move
   return {
