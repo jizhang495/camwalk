@@ -483,7 +483,6 @@ const newerWalls = [
 ]
 // The gardens of the homes are not in this list. See withHomes above.
 export const regionalFurniture = [
-  ...arcadeFurniture,
   ...trunks,
   ...stationFurniture,
   ...gardenEdges,
@@ -496,6 +495,9 @@ export const regionalFurniture = [
   ...johnsRails,
   ...fitzBoundary,
   ...newerWalls,
+  // Rapier uses this order when building the collision mesh. Append the
+  // arcade fixtures so the station and other existing boxes keep their indices.
+  ...arcadeFurniture,
 ]
 const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.railReserves]),
   furniture = withHomes([...regionalFurniture, ...closedSteps]),
