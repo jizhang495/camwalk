@@ -10,37 +10,77 @@ import {
   Vector3,
   type Camera,
 } from 'three'
-import { arcadeFloor, hallPoint, hallYaw } from '../arcadePlan'
-import { beginBuild, build, disposeGroup, type Kit } from '../kit'
+import { useTravelTransition } from '../../travelTransition'
+import { arcadeFloor, hallLocal, hallPoint, hallYaw } from '../arcadePlan'
+import { beginBuild, disposeGroup, Kit } from '../kit'
 import { nightGlow, wetness } from '../materials'
 import { SignBudget, signVisibility } from '../signFaces'
 import { progressiveTextures } from '../textureDetail'
 import { atrium } from './atrium'
+import { courtFurniture } from './courtFurniture'
+import { mallGallery } from './mallGallery'
+import { mallLight, mallRoof } from './mallRoof'
+import { mallFloor } from './mallFloor'
+import { mallShops } from './mallShops'
+import { southLobby } from './southLobby'
+import { lionFloor } from './lionFloor'
+import { lionGallery } from './lionGallery'
+import { northLobby } from './northLobby'
+import { pettyRoof, churchRoof, fisherRoof } from './lionRoof'
+import { lionCourt } from './lionCourt'
+import { lionShops } from './lionShops'
+import { churchShops } from './lionChurch'
+import { pettyShops, fisherShops } from './lionBranches'
 import { elevation } from './elevation'
 import { floor, polish } from './floor'
 import { furniture } from './furniture'
 import { gallery } from './gallery'
 import { roof, vaultLight } from './roof'
 import { shopfronts } from './shopfronts'
+import { sightlines, wings, type Wing } from './sightlines'
 
 export { AutomaticDoors } from './doors'
 
-// Finish once, so repeated fittings across different bays share a draw.
-export function* arcadeSections(k: Kit, night = false, rain = false) {
-  const [x, z] = hallPoint(0, 0)
-  // Both the shop reflections and the projected sunlight use hall coordinates.
-  const local = build((k) => floor(k, night))
-  local.rotation.y = hallYaw
-  local.position.set(x, arcadeFloor, z)
-  local.traverse((mesh) => {
-    if (mesh instanceof Mesh) polish(mesh.material)
-  })
-  if (!night && !rain) local.add(vaultLight())
-  k.attach(local)
-  yield
-  for (const paint of [roof, gallery, elevation, shopfronts, furniture, atrium]) {
-    k.at(x, arcadeFloor, z, hallYaw, () => paint(k, night, rain))
+type Section = Wing | 'floor'
+const rooms = {
+  hall: [roof, gallery, elevation, shopfronts, furniture],
+  court: [atrium, courtFurniture, southLobby],
+  mall: [mallRoof, mallGallery, mallShops],
+  north: [northLobby],
+  yard: [lionGallery, lionCourt, lionShops, fisherRoof, fisherShops],
+  church: [churchRoof, churchShops],
+  petty: [pettyRoof, pettyShops],
+}
+
+// All three runs of stone use one local frame for reflections, sunlight
+// and grout. Yield between runs, then batch the whole floor together.
+function* stone(tiles: Kit, night: boolean, rain: boolean) {
+  for (const paint of [floor, mallFloor, lionFloor]) {
+    paint(tiles, night, rain)
     yield
+  }
+}
+
+export function* arcadeSections(k: Kit, night = false, rain = false, section?: Section) {
+  const [x, z] = hallPoint(0, 0)
+  if (!section || section === 'floor') {
+    const tiles = new Kit()
+    yield* tiles.steps(stone(tiles, night, rain))
+    const local = yield* tiles.finishing()
+    local.rotation.y = hallYaw
+    local.position.set(x, arcadeFloor, z)
+    local.traverse((mesh) => {
+      if (mesh instanceof Mesh) polish(mesh.material)
+    })
+    if (!night && !rain) local.add(vaultLight(), mallLight())
+    k.attach(local)
+    if (section) return
+  }
+  for (const room of section ? [section] : wings) {
+    for (const paint of rooms[room]) {
+      k.at(x, arcadeFloor, z, hallYaw, () => paint(k, night, rain))
+      yield
+    }
   }
 }
 
@@ -66,9 +106,9 @@ function lightHall(model: Group, night: boolean) {
 // From the street most fascia lettering is seen almost edge-on. Estimate
 // each plane's projected area at its centre before spending a canvas on it.
 // The Kit mounts the planes directly in world coordinates.
-export function arcadeSigns(model: Group) {
+export function arcadeSigns(model: Group, sharedBudget?: SignBudget) {
   const facing = signVisibility(model)
-  const budget = new SignBudget()
+  const budget = sharedBudget ?? new SignBudget()
   const faces = model.children.flatMap((mesh) => {
     if (!(mesh instanceof Mesh) || !mesh.userData.sign || !(mesh.geometry instanceof PlaneGeometry)) return []
     const { width, height } = mesh.geometry.parameters
@@ -80,7 +120,7 @@ export function arcadeSigns(model: Group) {
   return (camera: Camera, xr: boolean, pixels: number) => {
     facing(camera, xr)
     if (xr || !(camera instanceof PerspectiveCamera) || camera.zoom > 1) return
-    if (progressiveTextures) budget.reset(camera)
+    if (progressiveTextures && !sharedBudget) budget.reset(camera)
     camera.getWorldDirection(forward)
     const focal = (pixels * camera.projectionMatrix.elements[5]) / 2
     for (const { mesh, normal, area } of faces) {
@@ -95,33 +135,84 @@ export function arcadeSigns(model: Group) {
   }
 }
 
+type Room = {
+  model?: Group
+  job?: ReturnType<typeof beginBuild>
+  signs?: ReturnType<typeof arcadeSigns>
+  weather: number
+  lastSeen: number
+}
+
+// Build the camera's room first. Work towards bends while they are still
+// out of view. Keep one time and sign budget across the whole centre.
 export function Interior() {
-  const build = useMemo(
+  const { effect } = useTravelTransition()
+  const scene = useMemo(
     () => ({
       root: new Group(),
-      weather: -1,
-      job: undefined as ReturnType<typeof beginBuild> | undefined,
-      signs: undefined as ReturnType<typeof arcadeSigns> | undefined,
+      rooms: new Map<Section, Room>(),
+      budget: new SignBudget(),
+      through: sightlines(),
     }),
     []
   )
-  useFrame(({ camera, gl }) => {
-    const { root } = build
+  useFrame(({ camera, gl, clock }) => {
+    const { root, rooms, budget } = scene
+    const draw = root.parent?.visible
+    const at = (!draw && effect?.destination) || camera.position
+    const xr = gl.xr.isPresenting
+    const { visible, prepare } = scene.through(...hallLocal(at.x, at.z), xr ? undefined : camera)
     const weather = nightGlow.value + wetness.value * 2
-    if (build.weather !== weather) {
-      build.weather = weather
-      build.job = beginBuild((k) => arcadeSections(k, !!nightGlow.value, !!wetness.value))
+    const until = progressiveTextures ? performance.now() + 4 : Infinity
+    if (draw && progressiveTextures) budget.reset(camera)
+
+    function update(section: Section, inView: boolean) {
+      let room = rooms.get(section)
+      if (!room) {
+        room = { weather: -1, lastSeen: clock.elapsedTime }
+        rooms.set(section, room)
+      }
+      room.lastSeen = clock.elapsedTime
+      if (room.weather !== weather) {
+        room.weather = weather
+        room.job = beginBuild((k) => arcadeSections(k, !!nightGlow.value, !!wetness.value, section))
+      }
+      // Keep the previous weather variant visible until this one is ready.
+      if (room.job && performance.now() < until) {
+        const model = room.job(until)
+        if (model) {
+          if (room.model) disposeGroup(room.model.removeFromParent())
+          lightHall(model, !!nightGlow.value)
+          model.name = section
+          root.add(model)
+          room.model = model
+          room.job = undefined
+          room.signs = arcadeSigns(model, budget)
+        }
+      }
+      if (room.model) room.model.visible = inView
+      if (draw && inView) room.signs?.(camera, xr, gl.domElement.height)
     }
-    const model = build.job?.(progressiveTextures ? performance.now() + 4 : Infinity)
-    if (model) {
-      build.job = undefined
-      lightHall(model, !!nightGlow.value)
-      disposeGroup(root)
-      root.clear().add(model)
-      build.signs = arcadeSigns(model)
+
+    update('floor', true)
+    for (const section of visible) update(section, true)
+    for (const section of prepare) if (!visible.has(section)) update(section, false)
+    for (const [section, room] of rooms) {
+      if (section === 'floor' || prepare.has(section)) continue
+      if (room.model) room.model.visible = false
+      if (clock.elapsedTime - room.lastSeen > 8) {
+        if (room.model) disposeGroup(room.model.removeFromParent())
+        rooms.delete(section)
+      }
     }
-    if (root.parent?.visible) build.signs?.(camera, gl.xr.isPresenting, gl.domElement.height)
   })
-  useEffect(() => () => disposeGroup(build.root), [build])
-  return <primitive object={build.root} />
+  useEffect(
+    () => () => {
+      disposeGroup(scene.root)
+      scene.root.clear()
+      scene.rooms.clear()
+    },
+    [scene]
+  )
+  return <primitive object={scene.root} />
 }

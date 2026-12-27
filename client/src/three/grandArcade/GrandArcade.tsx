@@ -9,13 +9,13 @@ import {
   doorPoint,
   doorSide,
   hallPoint,
-  hallEnd,
-  hallHalf,
   hallLocal,
   hallOpening,
   hallStart,
 } from '../arcadePlan'
 import { StreetConditions } from '../life/conditions'
+import { arcadeHeight } from './collision'
+import { gates, streetHead } from './portals'
 
 const [x, z] = hallPoint((hallOpening[0] + hallOpening[1]) / 2, hallStart)
 const opening = new Sphere(new Vector3(x, arcadeFloor + 1.9, z), 3.9)
@@ -24,13 +24,23 @@ const threshold = new Sphere(
   Math.hypot(doorSide, doorHead / 2, doorGuard.depth)
 )
 
-function nearby(u: number, s: number, margin = 0) {
-  return s > -30 - margin && s < hallEnd + margin && Math.abs(u) < (s < hallStart ? 24 : hallHalf + 1) + margin
+const passages = Object.values(gates).map(
+  ({ x, z, y, w }) =>
+    new Sphere(new Vector3(x, y + streetHead / 2, z), Math.hypot(w / 2, streetHead / 2) + 0.35)
+)
+function nearMouth(x: number, z: number, gate: Sphere, margin: number) {
+  return (gate.center.x - x) ** 2 + (gate.center.z - z) ** 2 < (30 + margin) ** 2
+}
+function nearby(x: number, z: number, margin = 0) {
+  return (
+    arcadeHeight(x, z) !== undefined ||
+    nearMouth(x, z, threshold, margin) ||
+    passages.some((gate) => nearMouth(x, z, gate, margin))
+  )
 }
 
-// A short approach along St Andrew's Street gives the Kit a few seconds
-// to finish. Do not reveal the interior from the service road or over
-// the roofs. Keep the mesh in memory a little longer on the way out.
+// Prepare during the approach to any of the five entrances or a map
+// arrival. The camera can still see inside while its walker is outside.
 export function GrandArcade() {
   const { effect } = useTravelTransition()
   const { listener } = useContext(StreetConditions)
@@ -43,26 +53,30 @@ export function GrandArcade() {
     const { x, y, z } = camera.position
     const [u, s] = hallLocal(x, z)
     const margin = near ? 9 : 0
-    const approaching = y < arcadeFloor + 16 && nearby(u, s, margin)
+    const approaching = y < arcadeFloor + 17 && nearby(x, z, margin)
     // Build during the existing travel fade too. Only draw on arrival.
     const target = effect?.destination
     const player = listener?.current
     const needed =
       approaching ||
-      !!(player && nearby(...hallLocal(player.x, player.z), margin)) ||
-      !!(target && nearby(...hallLocal(target.x, target.z)))
+      !!(player && nearby(player.x, player.z, margin)) ||
+      !!(target && nearby(target.x, target.z))
     if (needed !== near) setNear(needed)
     if (!group.current) return
-    const inside = s >= hallStart && s <= hallEnd && Math.abs(u) < hallHalf + 0.6
-    const throughDoors = s < hallStart && Math.abs(u + 0.7) < 5.1 + Math.max(0, -s) * 0.88
-    group.current.visible = approaching && inside
-    if (approaching && throughDoors) {
-      // Looking back out from under the lintel can put the entire hall
-      // behind the camera while the glazed doors are still on screen.
-      frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
-      group.current.visible =
-        gl.xr.isPresenting || frustum.intersectsSphere(opening) || frustum.intersectsSphere(threshold)
+    group.current.visible = false
+    if (!approaching) return
+    if (s >= hallStart && arcadeHeight(x, z) !== undefined) {
+      group.current.visible = true
+      return
     }
+    frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
+    const seen = (gate: Sphere) => gl.xr.isPresenting || frustum.intersectsSphere(gate)
+    // An outward-looking camera can see the glass even with the whole
+    // concourse behind it. Keep the leaves visible independently here.
+    const throughDoors = s < hallStart && Math.abs(u + 0.7) < 5.1 + Math.max(0, -s) * 0.88
+    group.current.visible =
+      (throughDoors && (seen(opening) || seen(threshold))) ||
+      passages.some((gate) => nearMouth(x, z, gate, margin) && seen(gate))
   })
   useEffect(() => {
     if (!near || pack) return
