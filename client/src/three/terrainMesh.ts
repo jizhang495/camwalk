@@ -10,6 +10,7 @@ import {
 } from '@camwalk/shared'
 import { city, type Feature, type Vec2 } from '../geo'
 import shore from '../geo/terrainShore.json'
+import { storeCut, storeSurround } from './grandArcade/terrain'
 
 // The infill sits below every painted street and garden. Visitors use
 // the same offsets when no other surface covers a patch of bare ground.
@@ -160,6 +161,7 @@ function splitFields(fields: TerrainField[]) {
     // Leave out the central grid with its river strips first, then the small
     // insets, so that an inset only divides the fields on its own side.
     const holes = [{ x: left, z: top, east: right, south: bottom }, ...finer.filter((f) => f !== child)]
+    if (g === terrainGridAt(storeCut.x, storeCut.z)) holes.push(storeCut)
     function field(x: number, z: number, u: number, v: number) {
       if (x >= u || z >= v) return
       const hole = holes.find((h) => h.x < h.east && x < h.east && u > h.x && z < h.south && v > h.z)
@@ -194,12 +196,20 @@ function navigable(x: number, z: number) {
   return z >= city.bounds[0][1] && (z < city.bounds[1][1] || (x >= -128 && z < 475))
 }
 
-export function terrainFaces(collision: boolean, face: Face, edge?: Edge, fields?: TerrainField[]) {
+export function terrainFaces(
+  collision: boolean,
+  face: Face,
+  edge?: Edge,
+  fields?: TerrainField[],
+  deferStore = false
+) {
   const strips = fields ? splitFields(fields) : undefined
   const border = collision && !strips ? perimeter() : undefined
   forEachTerrainCell((x, z, step) => {
     const box = strips?.get(step)
     if (box && (x < box.left || x >= box.right || z < box.top || z >= box.bottom)) return
+    if (step === storeCut.step && x >= storeCut.x && x < storeCut.east && z >= storeCut.z && z < storeCut.south)
+      return
     if (
       border &&
       step === terrainGrids[0].step &&
@@ -217,6 +227,7 @@ export function terrainFaces(collision: boolean, face: Face, edge?: Edge, fields
     face(x, z, x, z + step, x + step, z + step)
     face(x, z, x + step, z + step, x + step, z)
   })
+  if (!deferStore) storeSurround((a, b, c) => face(a[0], a[2], b[0], b[2], c[0], c[2]))
 }
 
 // Use the same indexed faces for visual tiles and the walkable ground.
@@ -251,8 +262,8 @@ export class TerrainBuffer {
   }
 }
 
-export function terrainMesh(collision: boolean, fields?: TerrainField[]) {
+export function terrainMesh(collision: boolean, fields?: TerrainField[], deferStore = false) {
   const buffer = new TerrainBuffer()
-  terrainFaces(collision, buffer.face, undefined, fields)
+  terrainFaces(collision, buffer.face, undefined, fields, deferStore)
   return buffer.finish(Uint32Array)
 }

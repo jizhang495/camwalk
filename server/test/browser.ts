@@ -3,6 +3,7 @@ import { once } from 'node:events'
 import { chromium, type Page } from 'playwright-core'
 import { spawn, type Pose, type Item, type RizzKey } from '@camwalk/shared'
 import { createWorld } from '../src/world'
+import { arcadeDoor, arcadeYaw, lobbyDepth } from '../../client/src/three/arcadePlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 import { makeFriends, mapTravel, testAccount } from './teamFixtures'
 import { outdoor, photoCrops, photoSizes, roomExposures } from '../../client/src/three/textureURL'
@@ -631,6 +632,97 @@ async function travel(page: Page, observer: Page) {
   console.log(
     'Walking speed, arbitrary pin teleport, auto-walk, manual takeover and map travel passed in two tabs.'
   )
+}
+
+async function grandArcade(inside: Page, lobby: Page) {
+  const depth = (p: Pose) =>
+    (arcadeDoor[0] - p.x) * Math.sin(arcadeYaw) + (arcadeDoor[1] - p.z) * Math.cos(arcadeYaw)
+  function checkFloor(walk: Pose[]) {
+    assert(
+      walk.every((p) => Math.abs(aboveGround(p)) < 0.15),
+      'Lost the Grand Arcade floor'
+    )
+  }
+  // Gate each leg on movement received in the other tab. The two walkers
+  // have different speed settings, and the return starts inside the doors.
+  const reported = (page: Page) => frames.get(page === inside ? lobby : inside)!
+  async function forward(page: Page, reached: (d: number) => boolean, failure: string) {
+    const poses = reported(page)
+    const first = poses.length
+    await page.keyboard.down('w')
+    try {
+      await waitUntil(() => poses.length > first && reached(depth(poses.at(-1)!)), failure)
+    } finally {
+      await page.keyboard.up('w')
+    }
+    checkFloor(poses.slice(first))
+  }
+
+  // Release W after committing but before reaching the glass. Observe
+  // the rest of the crossing from the other tab with no further input.
+  async function cross(entering: boolean) {
+    const poses = reported(inside)
+    const progress = (d: number) => (entering ? d - lobbyDepth : lobbyDepth - d)
+    const release = entering ? -2.3 : -1.75
+    const clear = entering ? 1.32 : 2.22
+    await forward(inside, (d) => progress(d) >= release, 'Did not approach the Grand Arcade doors')
+    const first = poses.length
+    const latest = () => progress(depth(poses.at(-1)!))
+    assert(latest() < 0, 'Crossed the doors before releasing W')
+    await waitUntil(() => latest() >= clear - 0.12, 'Partner did not see the automatic crossing')
+    // Leave several movement intervals for any unwanted onward motion.
+    await inside.waitForTimeout(200)
+    assert(Math.abs(latest() - clear) < 0.22, 'The crossing did not stop just clear of the doors')
+    const walk = poses.slice(first)
+    checkFloor(walk)
+    assert(
+      walk.length >= 3 && walk.some((p) => Math.abs(depth(p) - lobbyDepth) < 1),
+      'Partner missed the movement through the Grand Arcade threshold'
+    )
+  }
+
+  // Station the observer in the lobby before the first crossing.
+  for (const page of [lobby, inside]) {
+    const poses = reported(page)
+    poses.length = 0
+    await mapTravel(page, 'Grand Arcade')
+    await waitUntil(
+      () => poses.some((p) => Math.hypot(p.x - 366.45, p.z + 28.58) < 0.14),
+      'Partner did not see the arrival at the main Grand Arcade entrance'
+    )
+    await page.locator('.travel-fade:not([data-active])').waitFor({ state: 'attached' })
+    if (page === inside) await cross(true)
+    const stop = lobbyDepth + (page === inside ? 4.5 : -5.4)
+    await forward(page, (d) => d >= stop, 'Partner did not see the Grand Arcade approach')
+  }
+  assert(depth(reported(lobby).at(-1)!) < lobbyDepth - 1, 'Both players crossed the doors')
+
+  // Look slightly down over the local avatar to see the other walker
+  // through the opening. Both cameras use the default 0.002 radians/pixel.
+  for (const page of [lobby, inside]) {
+    await page.bringToFront()
+    await page.getByRole('button', { name: '1 online, 1 nearby' }).waitFor()
+    const poses = reported(page)
+    const me = poses.at(-1)!,
+      other = frames.get(page)!.at(-1)!
+    const yaw = Math.atan2(me.x - other.x, me.z - other.z)
+    await page.getByLabel('Cambridge 3D world').click()
+    await page.locator('.reticle').waitFor()
+    await page.evaluate((delta) => document.dispatchEvent(new MouseEvent('mousemove', delta)), {
+      movementX: Math.round((me.yaw - yaw) / 0.002),
+      movementY: Math.round((me.pitch + 0.3) / 0.002),
+    })
+    await waitUntil(
+      () => Math.cos(poses.at(-1)!.yaw - yaw) > 0.99 && poses.at(-1)!.pitch < -0.25,
+      'The Grand Arcade turn did not reach the other player'
+    )
+    await page.keyboard.press('Escape')
+    await page.locator('.reticle').waitFor({ state: 'hidden' })
+    await page.screenshot({ path: 'test-results/grand-arcade-' + (page === inside ? 'out' : 'in') + '.png' })
+  }
+  await cross(false)
+  await forward(inside, (d) => d < 0, 'Partner did not see the return to St Andrew’s Street')
+  console.log('Grand Arcade lobby, concourse and return through the same doors passed in two tabs.')
 }
 
 async function dropItems(a: Page, b: Page) {
@@ -1675,16 +1767,7 @@ try {
   )
   await a.getByRole('button', { name: 'Stop walking' }).waitFor({ state: 'hidden' })
   console.log('Sidney Street address search, teleport and shop-to-shop walk passed in both tabs.')
-  poses.length = 0
-  await a.keyboard.press('m')
-  await field.fill('Grand Arcade')
-  await field.press('Enter')
-  await teleport.click()
-  await waitUntil(
-    () => poses.some((p) => Math.hypot(p.x - 366.45, p.z + 28.58) < 0.14),
-    'Partner did not see the arrival at the main Grand Arcade entrance'
-  )
-  console.log('Both tabs reached the new street extension without clipping the position.')
+  await grandArcade(a, b)
   for (const [name, x, z] of [
     ['Eddington', -2086.2, -1586.9],
     ['Cambridge Central Mosque', 2369, 801],

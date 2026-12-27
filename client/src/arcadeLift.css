@@ -1,0 +1,78 @@
+.arcade-lift {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  translate: -50%;
+  display: grid;
+  gap: 7px;
+  padding: 9px;
+  border-radius: 14px;
+  background: #142d28ed;
+  box-shadow: 0 3px 12px #211c1840;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.arcade-lift div,
+.arcade-lift button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.arcade-lift b {
+  min-width: 24px;
+  text-align: center;
+  border-radius: 4px;
+  color: #bdeeff;
+  background: #0c181a;
+}
+.arcade-lift [role='status'] > span {
+  margin-left: auto;
+  color: #ffde9d;
+}
+.arcade-lift button {
+  flex: 1;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 17px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 0 -3px #e5c48e;
+}
+.arcade-lift kbd {
+  border: 1px solid;
+  color: inherit;
+  padding: 0 4px;
+  font-size: 13px;
+}
+.arcade-lift button:disabled {
+  cursor: default;
+  transform: none;
+}
+.arcade-lift button[data-selected],
+.arcade-lift > button:disabled {
+  opacity: 1;
+  background: #ffd37d;
+  box-shadow: inset 0 -3px #de8e3f;
+}
+@media (pointer: coarse) {
+  .arcade-lift kbd {
+    display: none;
+  }
+}
+@media (pointer: coarse) and (max-width: 540px) and (orientation: portrait) {
+  .arcade-lift {
+    bottom: 190px;
+  }
+}
+@media (max-height: 440px) and (orientation: landscape) {
+  .arcade-lift {
+    bottom: 74px;
+    gap: 4px;
+    padding: 6px;
+  }
+}

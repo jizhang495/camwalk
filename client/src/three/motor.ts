@@ -9,6 +9,7 @@ import {
 } from '@camwalk/shared'
 import { regionalDeckHeight } from './regional/bridgeDecks'
 import { anchorSteps } from './bridgeProfile'
+import { arcadeHeight } from './grandArcade/collision'
 import { nearGround } from './nearGround'
 import { pavementLift } from './pavementHeight'
 
@@ -40,7 +41,7 @@ const kerbThreshold = 2 * clearance
 // that small vertical offset when continuing an existing descent.
 // At 12.8 m/s one tick on the Mill stair drops 11.4 cm, plus clearance.
 const contactTolerance = 0.13
-const slopeHeight = (x: number, z: number) =>
+const streetHeight = (x: number, z: number) =>
   regionalDeckHeight(x, z) ??
   anchorSteps.heightAt(x, z) ??
   millStairHeight(x, z, millStair.approach) ??
@@ -103,6 +104,9 @@ export function pedestrian(world: World) {
     reset,
     place,
     mark,
+    get supported() {
+      return (grounded || descending) && velocity <= 0
+    },
     dispose() {
       world.removeCharacterController(k)
     },
@@ -146,9 +150,12 @@ export function pedestrian(world: World) {
       const following = grounded || descending
       descending = false
       if (following && velocity < 0 && (dx || dz)) {
-        const floor = slopeHeight(p.x, p.z)
-        if (Math.abs(p.y - floor) < contactTolerance) {
-          const next = slopeHeight(p.x + dx, p.z + dz)
+        const deck = arcadeHeight(p.x, p.z, p.y)
+        const floor = deck ?? streetHeight(p.x, p.z)
+        // On the steeper arcade flights the capsule rests up to 17 cm
+        // above the ramp centre. Follow a single tread, never a floor drop.
+        if (Math.abs(p.y - floor) < (deck === undefined ? contactTolerance : 0.18)) {
+          const next = arcadeHeight(p.x + dx, p.z + dz, p.y) ?? streetHeight(p.x + dx, p.z + dz)
           // One sprint step can cross a narrow kerb. Check the next
           // slab only when starting above the road.
           const fall = p.y - next
@@ -159,7 +166,7 @@ export function pedestrian(world: World) {
             fall - pavementLift(p.x + dx, p.z + dz) > kerbThreshold
           // Carry contact across the level apron too. Stepping onto the
           // last row of setts can leave the capsule airborne for a tick.
-          if (next <= floor && fall < maxStep) {
+          if (next <= floor && (fall < maxStep || (deck !== undefined && floor - next < 0.2))) {
             descending = true
             dy += next - (grounded ? floor : p.y)
           }

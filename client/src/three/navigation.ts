@@ -1,6 +1,7 @@
 import type Rapier from '@dimforge/rapier3d-compat'
 import { anchorLandingHeight, camDeckHeight, insetCityPoint, spawn, teamSize, type Pose } from '@camwalk/shared'
 import type { Vec2 } from '../geo'
+import { arcadeStops } from '../geo/arcadeStops'
 import { missesEntrance } from '../geo/closedApproaches'
 import {
   arrivalViews,
@@ -10,11 +11,13 @@ import {
   enclosedGround,
   inCity,
   snapDestination,
-  walkingRoute,
+  walkingPlan,
   publicApproach,
+  type WalkPlan,
 } from '../geo/walkingRoute'
 import { landingStop } from '../geo/landingRoute'
 import { anchorSteps } from './bridgeProfile'
+import { arcadeHeight } from './grandArcade/collision'
 import { cafe, marketFurniture, fountain } from './CitySurface'
 import { regionalFloor, walkHeight } from './walkHeight'
 import { axisHeight, halfHeight, radius, sameLevel, standingEyeHeight } from './motor'
@@ -32,6 +35,7 @@ export type Travel = {
   id: number
   kind: 'walk' | 'teleport'
   point: Vec2
+  targetY?: number
   label: string
   ground?: GroundWalk
   leader?: Leader
@@ -118,9 +122,9 @@ export function clearLanding(pos: Vec2, obstacles = streetObstacles, feet = regi
   return !obstacles.some((f) => distance(pos, f.pos) < f.r + radius + 0.04)
 }
 
-// A map coordinate has no altitude. Check the mapped solids first (a
-// hollow trimesh building may look clear from inside), then find the
-// true surface height and test the whole player against live physics.
+// Check the mapped solids first (a hollow trimesh building may look clear
+// from inside), then find the requested floor and test the whole player
+// against live physics. Ordinary street pins have no altitude.
 export function safeLanding(
   world: Rapier.World,
   rapier: typeof Rapier,
@@ -129,20 +133,25 @@ export function safeLanding(
   referenceY?: number
 ) {
   // A building just beyond the edge of the walk can have its approach inside.
-  const subject = publicApproach(point)
+  const subject = publicApproach(point, referenceY)
   if (!inCity(subject)) return
-  const approach = inCity(point) ? publicApproach(insetCityPoint(...point, 0.4)) : subject
+  const approach = inCity(point) ? publicApproach(insetCityPoint(...point, 0.4), referenceY) : subject
   // A guard rail can block the exact pin. Keep the rings of replacement
   // positions on the requested floor, including a towpath below a span.
   const anchorLevel = anchorSteps.heightAt(...approach) ?? anchorLandingHeight(...approach)
+  const arcade = arcadeHeight(...approach, referenceY)
   const pinnedLevel =
     anchorLevel ??
+    (arcade !== undefined ? (referenceY ?? arcade) : undefined) ??
     camDeckHeight(...approach) ??
     (regionalDeckHeight(...approach) === undefined ? undefined : walkHeight(...approach, referenceY))
   // A full capsule of vertical tolerance could send a porch pin halfway
   // down the adjoining staircase. Allow the grade of one search ring.
   const tolerance = anchorLevel === undefined ? 2 * axisHeight : 0.5
   const site =
+    (arcade !== undefined
+      ? arcadeStops.find((v) => sameApproach(v.pos, approach) && sameLevel(v.y, referenceY ?? arcade))
+      : undefined) ??
     arrivalViews.find((v) => sameApproach(v.pos, approach)) ??
     (facing(approach) === undefined ? streetViews.find((v) => sameApproach(v.pos, approach)) : undefined)
   const shape = new rapier.Capsule(halfHeight, radius + 0.012)
@@ -243,6 +252,8 @@ export function safeLanding(
     return fallback
   }
   const exact = nearby(approach)
+  // The nearest street-grid cell can be several storeys away.
+  if (arcade !== undefined && referenceY !== undefined) return exact
   // The closest ground to a pin on a building or a wall can be a yard with no
   // way out. Land on the street side instead. An open pin stays where it is,
   // and a friend inside the yard is still joined there.
@@ -262,8 +273,12 @@ export function followRoute(
   start: Pose,
   point: Vec2,
   targetY?: number,
-  path = walkingRoute([start.x, start.z], point, start.y, targetY)
+  suppliedPath?: Vec2[],
+  suppliedHeights?: WalkPlan['heights']
 ) {
+  const { path, heights } = suppliedPath
+    ? { path: suppliedPath, heights: suppliedHeights }
+    : walkingPlan([start.x, start.z], point, start.y, targetY)
   let index = 1,
     best = Infinity,
     descending = false,
@@ -273,14 +288,17 @@ export function followRoute(
     *waypoints() {
       for (let i = index; i < path.length; i++) yield path[i] as readonly [number, number]
     },
-    step(p: Pick<Pose, 'x' | 'z'>, speed: number, dt: number) {
+    step(p: Pick<Pose, 'x' | 'y' | 'z'>, speed: number, dt: number) {
       if (!path.length) return 'unreachable' as const
       while (index < path.length) {
         const [x, z] = path[index]
         const dx = x - p.x,
           dz = z - p.z,
           d = Math.hypot(dx, dz)
+        const level = heights?.[index]
         if (d < 0.15) {
+          // A gallery can pass directly above the same turn on the lower deck.
+          if (level !== undefined && !sameLevel(p.y, level)) return 'blocked' as const
           index++
           best = Infinity
           stalled = 0
@@ -288,7 +306,11 @@ export function followRoute(
         }
         // A sprint over the crest of a steep flight can launch the
         // capsule clear of the steps. Check the grade once per leg.
-        if (best === Infinity) descending = d < 8 && walkHeight(p.x, p.z) - walkHeight(x, z) > d * 0.3
+        if (best === Infinity)
+          descending =
+            level !== undefined
+              ? p.y - level > d * 0.3
+              : d < 8 && walkHeight(p.x, p.z) - walkHeight(x, z) > d * 0.3
         if (d < best - 0.035) {
           best = d
           stalled = 0
@@ -296,6 +318,7 @@ export function followRoute(
         const scale = Math.min((descending ? Math.min(speed, 4) : speed) / d, 1 / dt)
         return { x: dx * scale, z: dz * scale }
       }
+      if (targetY !== undefined && !sameLevel(p.y, targetY)) return 'blocked' as const
       return 'arrived' as const
     },
   }

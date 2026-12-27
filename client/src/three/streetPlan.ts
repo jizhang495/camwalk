@@ -1,5 +1,9 @@
 import { landingHeight, terrainHeight, withinCity } from '@camwalk/shared'
-import { arcadeEntrance } from './arcadePlan'
+import { arcadeFurniture, hallLocal, hallPoint } from './arcadePlan'
+import { cabinAt } from './grandArcade/decks'
+import { arcadeHeight, arcadeLevelClear, arcadeSolids } from './grandArcade/collision'
+import { courtFixtures } from './grandArcade/courtFixtures'
+import { lionFixtures } from './grandArcade/lionFixtures'
 import { hiltonDoors, hiltonPorch } from './hiltonPlan'
 import { apronRun, bankOpening } from './bridgeProfile'
 import { channels, hostelSlip, rails } from './causeway'
@@ -153,7 +157,6 @@ for (const b of buildings) {
       ...p.slice(2),
     ])
   if (b.id === hiltonPorch.roofId) entranceRings.set(b, hiltonDoors)
-  if (b.id === 'w273015950') entranceRings.set(b, arcadeEntrance(p))
   if (b.id === 'w1288648592')
     entranceRings.set(b, [...p.slice(0, 4), [100.783, -285.269], [100.255, -283.577], ...p.slice(5)])
   if (b.id === 'w1288644221') entranceRings.set(b, [...p.slice(0, -1), ...marvins])
@@ -286,6 +289,8 @@ function inside(x: number, z: number, loop: Vec2[], r: number, edgeInside = true
 export function occupies(x: number, z: number, f: Feature, r = 0) {
   const walk = walks[f.id]
   if (walk) return inside(x, z, walk.lower, r)
+  const arcade = arcadeSolids.get(f)
+  if (arcade) return arcade.some((ring) => inside(x, z, ring, r))
   const open = openGround.get(f)
   if (open) return open.solid.some((ring) => inside(x, z, ring, r))
   if (f.id === gibbsId && Math.abs(offset(x, z)) < gateRadius - 0.174 - r) return false
@@ -494,6 +499,15 @@ export const regionalFurniture = [
   ...johnsRails,
   ...fitzBoundary,
   ...newerWalls,
+  // Rapier uses this order when building the collision mesh. Append the
+  // arcade fixtures so the station and other existing boxes keep their indices.
+  ...arcadeFurniture,
+  ...[...courtFixtures, ...lionFixtures].map(({ id, points, height }) => ({
+    id,
+    height,
+    tags: {},
+    points: points.map(([x, s]) => hallPoint(x, s)),
+  })),
 ]
 const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.railReserves]),
   furniture = withHomes([...regionalFurniture, ...closedSteps]),
@@ -613,6 +627,8 @@ export function onWater(x: number, z: number, r: number) {
 }
 export function streetClear(x: number, z: number, r = 0.33, camera = false, feet?: number) {
   if (!withinCity(x, z, r)) return false
+  const room = arcadeLevelClear(x, z, r, feet)
+  if (room !== undefined) return room
   if (!pembrokeClear(x, z, r)) return false
   if (solid(x, z)?.some((b) => covers(b, x, z, r))) return false
   if (camera) return true
@@ -664,7 +680,12 @@ const streetSegments = namedWays.flatMap((f) =>
 )
 // The HUD shows the actual street. The wider multiplayer zones
 // are deliberately left unchanged so nearby visitors can keep chatting.
-export function nearbyStreet({ x, z }: { x: number; z: number }) {
+export function nearbyStreet({ x, z, y }: { x: number; z: number; y?: number }) {
+  if (arcadeHeight(x, z, y) !== undefined || cabinAt(x, z, y)) {
+    const [u, s] = hallLocal(x, z)
+    if (u < -12 && s < 80) return 'John Lewis'
+    return u >= 73.5 && (u > 89 || s < 120) ? 'Lion Yard' : 'Grand Arcade'
+  }
   if (Math.hypot(x - xuZhimo.view[0], z - xuZhimo.view[1]) <= 4.5) return xuZhimo.name
   if (x > 80 && x < 134 && z < -123 && z > -188) return 'Market Square'
   if (x > -111 && x < -100 && z > 270 && z < 283) return 'Mill Lane'

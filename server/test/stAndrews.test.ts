@@ -4,6 +4,7 @@ import { DataTexture, Raycaster, Texture, TextureLoader, Vector3 } from 'three'
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import { insetCityPoint, terrainHeight, withinCity } from '@camwalk/shared'
 import { city, type Vec2 } from '../../client/src/geo'
+import { surveyHeight } from '../../client/src/geo/heights'
 import { sites, physicalPosition, addressLabels } from '../../client/src/geo/mapLabels'
 import { andrewFronts, andrewNodes } from '../../client/src/geo/stAndrews'
 import {
@@ -13,14 +14,25 @@ import {
   resolveWaypoint,
   walkingRoute,
 } from '../../client/src/geo/walkingRoute'
-import { arcadePoint, lobbyDepth } from '../../client/src/three/arcadePlan'
+import {
+  arcadePoint,
+  bench,
+  directory,
+  doorGuard,
+  doorHalf,
+  doorSide,
+  hallEnd,
+  hallHalf,
+  hallPoint,
+  lobbyDepth,
+} from '../../client/src/three/arcadePlan'
 import court from '../../client/src/three/blocks/w1039074773'
 import lionYard from '../../client/src/three/blocks/w40937938'
 import arcade from '../../client/src/three/blocks/w273015950'
 import { streetObstacles } from '../../client/src/three/fixtures'
 import { foundationLevel } from '../../client/src/three/foundations'
 import { build, disposeGroup, Kit, rigid } from '../../client/src/three/kit'
-import { length, streetClear, yawOf } from '../../client/src/three/streetPlan'
+import { length, nearbyStreet, streetClear, yawOf } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
 test('St Andrew’s Street labels, address searches, routes and business nodes share one entrance per shop', () => {
@@ -45,14 +57,78 @@ test('St Andrew’s Street labels, address searches, routes and business nodes s
 })
 
 test('Grand Arcade keeps the main entrance, service road, and UNIQLO separate', () => {
-  assert.equal(resolveWaypoint('Grand Arcade')?.name, 'Grand Arcade')
+  assert.deepEqual(resolveWaypoint('Grand Arcade'), { name: 'Grand Arcade', pos: [366.45, -28.58] })
   assert.equal(resolveWaypoint('St Tibbs Row')?.name, 'Grand Arcade · St Tibb’s Row')
   assert.equal(resolveWaypoint('Uniqlo Grand Arcade')?.name, 'UNIQLO')
   const lobby = arcadePoint(0, 1 - lobbyDepth)
   assert.deepEqual(publicApproach(lobby), lobby)
   assert.ok(streetClear(...lobby, 0.45))
-  assert.ok(!streetClear(...arcadePoint(0, -1 - lobbyDepth)))
-  assert.ok(!streetClear(...arcadePoint(4, -3)))
+  assert.ok(streetClear(...arcadePoint(0, -lobbyDepth), 0.45))
+  assert.ok(streetClear(...arcadePoint(0, -1 - lobbyDepth), 0.45))
+  const label = ([x, z]: Vec2) => nearbyStreet({ x, z })
+  assert.equal(label(arcadePoint(0, -1 - lobbyDepth)), 'Grand Arcade')
+  assert.notEqual(label(resolveWaypoint('St Tibbs Row')!.pos), 'Grand Arcade')
+  for (const side of [-1, 1]) {
+    assert.ok(!streetClear(...arcadePoint(side * 4, -3)))
+    const guard = side * (doorHalf + doorGuard.width / 2)
+    const flank = side * ((doorHalf + doorGuard.width + doorSide) / 2)
+    for (const d of [0, doorGuard.depth - 0.12]) {
+      assert.ok(!streetClear(...arcadePoint(guard, d - lobbyDepth)))
+      assert.ok(streetClear(...arcadePoint(flank, d - lobbyDepth), 0.45))
+    }
+    assert.ok(!streetClear(...hallPoint(side * (hallHalf + 0.5), 28)))
+  }
+  for (const { x, s } of [directory, bench]) {
+    assert.ok(streetClear(...hallPoint(0, s), 0.45))
+    assert.ok(!streetClear(...hallPoint(x, s)))
+  }
+  assert.ok(!streetClear(...arcadePoint(11.612, -0.46)), 'UNIQLO street threshold')
+})
+
+test('Grand Arcade and Lion Yard keep indoor pins on the public floor and name each side of the link', () => {
+  const yard = resolveWaypoint('Lion Yard')
+  assert.ok(yard)
+  assert.deepEqual(yard, { name: 'Lion Yard · Petty Cury', pos: [191, -130.33] })
+  const site = sites.find((s) => s.name === yard.name)
+  assert.ok(site)
+  assert.equal(site.category, 'Shops')
+  assert.deepEqual(publicApproach(physicalPosition(site)), yard.pos)
+
+  function check(name: string, points: Vec2[]) {
+    for (const [u, s] of points) {
+      const pin = hallPoint(u, s)
+      const at = name + ' at ' + [u, s]
+      assert.ok(streetClear(...pin, 0.45), at)
+      assert.deepEqual(publicApproach(pin), pin, at)
+      assert.equal(nearbyStreet({ x: pin[0], z: pin[1] }), name, at)
+    }
+  }
+  check('Grand Arcade', [
+    [0, hallEnd - 1],
+    [0, hallEnd],
+    [0, hallEnd + 1],
+    [0, 82],
+    [-9, 95], // South lifts
+    [12, 87],
+    [40, 93],
+    [71.5, 99.725],
+    [71, 118],
+    [81, 131.7], // The north lift passage continues under the Lion Yard building.
+  ])
+  check('Lion Yard', [
+    [74, 99.725],
+    [87, 99.725],
+    [98.6, 99.725],
+    [98.6, 56], // Church Walk
+    [97.5, 117],
+    [91.5, 126], // Fisher Square
+    [112.75, 107.5],
+    [149, 107.5], // Petty Cury
+  ])
+
+  // The six-metre link is open between two solid returns under the bridge.
+  for (const s of [97.4, 99.725, 102]) assert.ok(streetClear(...hallPoint(72.75, s), 0.45))
+  for (const s of [96, 103.5]) assert.ok(!streetClear(...hallPoint(72.75, s)))
 })
 
 test('Grand Arcade follows both street levels and keeps the portal roof with the mall', (t) => {
@@ -177,7 +253,9 @@ test('The Post Office Terrace sill and channel stay on the street below the Lion
   t.mock.method(TextureLoader.prototype, 'load', () => new Texture())
   t.mock.method(RGBELoader.prototype, 'load', () => new DataTexture())
   const site = city.buildings.find((b) => b.id === lionYard.id)!
-  const model = build((k) => rigid(k, foundationLevel(site), () => lionYard.extra(k, site)))
+  const model = build((k) =>
+    rigid(k, foundationLevel(site), () => lionYard.extra(k, site, surveyHeight(site.id)!.eaves))
+  )
   t.after(() => disposeGroup(model))
   const ray = new Raycaster(new Vector3(), new Vector3(0, -1, 0))
   function rise(i: number, depth: number) {

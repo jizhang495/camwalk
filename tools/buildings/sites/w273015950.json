@@ -4,14 +4,324 @@
       "name": "Grand Arcade",
       "address": "St Andrew’s Street entrance",
       "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Grand_Arcade_entrance.jpg",
-      "windows": "The sign curves above the recessed main entrance. The floor follows the terrain down about 28 cm to the glazed doors. The estimated 3.69 m soffit is relative to the adjoining shopfront."
+      "windows": "Cmglee’s 2011 photograph shows the curved sign and inset lighting. In CamWalk the 6.65 m lobby follows the pavement down about 28 cm. The estimated 3.69 m soffit is relative to the adjoining shopfront. Mr Ignavy’s 21 August 2021 view shows the bronze-framed doors, dark mat, high windows, paired inlays and asymmetric upper walls. https://www.geograph.org.uk/photo/6947479"
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "St Andrew’s Street · automatic doors",
+      "source": "https://www.chapmantaylor.com/news/uniqlo-opens-first-cambridge-store-at-grand-arcade",
+      "windows": "Chapman Taylor’s October 2026 view towards the street shows the dark central sign, a wide pair of doors and a narrower side opening. The opposite flank is partly obscured and the matching leaf is inferred. DORMA describes toughened glass and bronze anodised covers on the original swing operators. Current hardware is estimated. https://www.constructionnational.co.uk/news/dorma-makes-a-grand-entrance-at-cambridge-shopping-centre/"
     },
     {
       "name": "UNIQLO",
       "address": "Grand Arcade · SU31–33",
       "source": "https://www.uniqlo.com/us/en/news/sp/topics/2026110901/",
-      "windows": "Four display bays sit beneath the carved stone frontage, balcony rails and dormers. The sill and adjoining frontage use the terrain at the centre of this shop on St Andrew’s Street."
+      "windows": "Four street bays sit beneath the carved stone frontage, balcony rails and dormers. Inside, two groups of clothed mannequins flank a white folding grille on the right. The first-floor window above the exit carries a red square. Opened 24 September 2026. See Chapman Taylor’s photographs of 7 October 2026. https://www.chapmantaylor.com/news/uniqlo-opens-first-cambridge-store-at-grand-arcade"
+    },
+    {
+      "name": "St Andrew’s Arcade",
+      "address": "Grand Arcade · ground floor",
+      "source": "https://www.grandarcade.co.uk/wp-content/uploads/2023/08/Grand-Arcade-Cambridge-Map-August-2023.pdf",
+      "windows": "The August 2023 visitor map and corridor w375384960 give the layout. The turn from the lobby is about 5.7°. Unit numbers run away from St Andrew’s Street on the left and back on the right. SU01, Caffè Nero, fronts the street at 19–20, recorded separately as w1212210961 and w1212210960. https://www.grandarcade.co.uk/stores/caffe-nero-cambridge/"
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "St Andrew’s Arcade · junction with the central atrium",
+      "source": "https://www.greatercambridgeplanning.org/media/1v1i0wsz/lion-yard-and-the-grand-arcade.pdf",
+      "windows": "The 2016 Historic Core Appraisal shows the central galleries and the turn towards Lion Yard. The entrance arm has perforated timber screens on the left and tall recessed lights on the right. Above the crossing, w1539977595 and w1541037816 line up with the stacked bridges in Mr Ignavy’s 20 August 2017 photograph. https://www.geograph.org.uk/photo/6499387"
+    },
+    {
+      "name": "Bubbleology",
+      "address": "Grand Arcade · SU02",
+      "source": "https://www.grandarcade.co.uk/stores/bubbleology/",
+      "windows": "First small bay on the left. Counter, fascia and colours estimated."
+    },
+    {
+      "name": "Nobody’s Child",
+      "address": "Grand Arcade · SU03",
+      "source": "https://www.grandarcade.co.uk/stores/nobodys-child/",
+      "windows": "This unit was under offer in April. Cream fascia, clothing rail and fittings informed by the July 2026 opening. https://greenretail.world/2026/07/17/number-ten-nobodys-child-opens-in-cambridge-with-reclaimed-furniture-fitout/"
+    },
+    {
+      "name": "Pandora",
+      "address": "Grand Arcade · SU04",
+      "source": "https://www.grandarcade.co.uk/stores/pandora/"
+    },
+    {
+      "name": "KIKO",
+      "address": "Grand Arcade · SU05",
+      "source": "https://www.grandarcade.co.uk/stores/kiko/"
+    },
+    {
+      "name": "Rituals",
+      "address": "Grand Arcade · SU06",
+      "source": "https://www.grandarcade.co.uk/stores/rituals/",
+      "windows": "Dark framing and warm oak. The April 2026 leasing brochure also shows Hollister and Miele opposite. https://www.novaloca.com/propertydocuments/34_191A3U00_5c8e7b6f-c8bb-4243-bff6-ddfa1d23fbe7.pdf#page=4"
+    },
+    {
+      "name": "Kuoni",
+      "address": "Grand Arcade · SU07",
+      "source": "https://www.kuoni.co.uk/stores/cambridge/",
+      "windows": "Pink feature wall and travel desk. The depth of the display is estimated."
+    },
+    {
+      "name": "Krispy Kreme",
+      "address": "Grand Arcade · K1–2",
+      "source": "https://shops.krispykreme.co.uk/cambridge"
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "Grand Arcade · K3–4",
+      "source": "https://www.grandarcade.co.uk/stores/give-your-best/",
+      "windows": "The Give Your Best pop-up announced closure at the end of December 2026. The bay stays unlabelled pending a confirmed successor. https://giveyourbest.uk/thrift-gift-store"
+    },
+    {
+      "name": "Hollister",
+      "address": "Grand Arcade · SU30",
+      "source": "https://www.grandarcade.co.uk/stores/hollister-cambridge/",
+      "windows": "On the right beyond the merged UNIQLO units. Glazing in a dark surround."
+    },
+    {
+      "name": "schuh",
+      "address": "Grand Arcade · SU29",
+      "source": "https://www.grandarcade.co.uk/stores/schuh/"
+    },
+    {
+      "name": "The North Face",
+      "address": "Grand Arcade · SU28",
+      "source": "https://www.grandarcade.co.uk/stores/the-north-face/",
+      "windows": "Replaces the Vans label on the 2023 plan. https://locations.thenorthface.co.uk/cambridge/cambridge/p9597/"
+    },
+    {
+      "name": "Miele",
+      "address": "Grand Arcade · SU27",
+      "source": "https://www.grandarcade.co.uk/stores/miele-cambridge/"
+    },
+    {
+      "name": "GANT",
+      "address": "Grand Arcade · SU26",
+      "source": "https://www.grandarcade.co.uk/stores/gant/"
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "Central atrium · John Lewis & Partners",
+      "source": "https://www.love-cambridge.com/down-your-street-grand-arcade/",
+      "windows": "The 2025 Cambridge BID view shows the tall glazed wall, white entrance surround and stacked lettering. The open 5.6 m passage opposite Costa leads into w40937939. Mr Ignavy’s October 2020 view shows the diamond glazing over the court. https://www.geograph.org.uk/photo/6660579"
+    },
+    {
+      "name": "John Lewis & Partners",
+      "address": "St Andrew’s Arcade · first and second floor bridges",
+      "source": "https://www.grandarcade.co.uk/stores/john-lewis-partners/",
+      "windows": "The bridges lead straight into the store without doors, as on the ground floor. Both follow the same alignment, about 1–2 m from n3787436567 and n14019626895. The bends, signs and recessed displays are estimates. Departments follow the Cambridge store guide. https://www.johnlewis.com/our-shops/cambridge"
+    },
+    {
+      "name": "Costa Coffee",
+      "address": "Grand Arcade · K5",
+      "source": "https://www.grandarcade.co.uk/stores/costa-coffee/",
+      "windows": "Kiosk w1539708438 sits beneath the escalators w1038848958 and w1038848959. The café screens follow the 2017 bridge view. Seating and counter depths are estimated."
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "Central atrium · South Lifts",
+      "source": "https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/grand-arcade",
+      "windows": "The November 2017 survey shows steel surrounds and wrapped doors. The paired lifts have 1.30 m openings and the car park lift has a 1.10 m opening. One car and a return stair serve all three shopping levels in CamWalk. The first-floor approach follows w1038848948 past n12051015330."
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "Main mall · ground floor towards Lion Yard",
+      "source": "https://www.novaloca.com/propertydocuments/34_191A3U00_e9fc649e-1a96-42a2-8766-664a7a75cea5.pdf#page=1",
+      "windows": "The 29 April 2026 plan gives the bay sequence. From the court, SU08 to SU15 run along the left and SU25 to SU16 along the right. The mall narrows from about 15 m to 11.6 m. Shop lines follow w375384960 and adjoining unit outlines. Tenant names checked against the centre directory in December 2026. https://www.grandarcade.co.uk/stores/"
+    },
+    {
+      "name": "Fraser Hart",
+      "address": "Grand Arcade · SU08",
+      "source": "https://www.grandarcade.co.uk/stores/fraser-hart/",
+      "windows": "The April 2026 brochure shows the turquoise fascia, curved jewellery windows and yellow Dr. Martens sign next door. https://www.novaloca.com/propertydocuments/34_191A3U00_5c8e7b6f-c8bb-4243-bff6-ddfa1d23fbe7.pdf#page=4"
+    },
+    {
+      "name": "Dr. Martens",
+      "address": "Grand Arcade · SU09",
+      "source": "https://www.grandarcade.co.uk/stores/dr-martens/"
+    },
+    {
+      "name": "OFFICE",
+      "address": "Grand Arcade · SU10",
+      "source": "https://www.grandarcade.co.uk/stores/office/",
+      "windows": "The centre and retailer both list SU10. The earlier SU13 location is obsolete. https://www.office.co.uk/view/content/storelocator/"
+    },
+    {
+      "name": "Oliver Bonas",
+      "address": "Grand Arcade · SU11",
+      "source": "https://www.grandarcade.co.uk/stores/oliver-bonas/"
+    },
+    {
+      "name": "Apple",
+      "address": "Grand Arcade · SU12",
+      "source": "https://www.apple.com/uk/retail/grandarcade/",
+      "windows": "Silver three-panel fascia, full-height glazing and pale timber tables. The display is compressed into a 1.4 m recess."
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "Grand Arcade · SU13",
+      "source": "https://www.openstreetmap.org/way/1539098582",
+      "windows": "Mapped vacant on 20 July 2026. No later letting confirmed. The hoarding is unlettered."
+    },
+    {
+      "name": "Mango",
+      "address": "Grand Arcade · SU14",
+      "source": "https://www.grandarcade.co.uk/stores/mango-cambridge/"
+    },
+    {
+      "name": "JD Sports",
+      "address": "Grand Arcade · SU15",
+      "source": "https://www.grandarcade.co.uk/stores/jd-sports/",
+      "windows": "Yellow surround on the last bay before the passage to the North Lifts."
+    },
+    {
+      "name": "Three",
+      "address": "Grand Arcade · SU16",
+      "source": "https://locator.three.co.uk/midlands/cambridge/16-grand-arcade"
+    },
+    {
+      "name": "Levi’s",
+      "address": "Grand Arcade · SU17",
+      "source": "https://www.grandarcade.co.uk/stores/levis/"
+    },
+    {
+      "name": "Skechers",
+      "address": "Grand Arcade · SU18–19",
+      "source": "https://www.grandarcade.co.uk/stores/skechers-cambridge/"
+    },
+    {
+      "name": "Charles Tyrwhitt",
+      "address": "Grand Arcade · SU20",
+      "source": "https://www.grandarcade.co.uk/stores/charles-tyrwhitt-cambridge/"
+    },
+    {
+      "name": "Beaverbrooks",
+      "address": "Grand Arcade · SU21",
+      "source": "https://www.grandarcade.co.uk/stores/beaverbrooks/",
+      "windows": "The retailer lists SU21–22 together. The adjoining TAG Heuer boutique has its own frontage. https://www.beaverbrooks.co.uk/stores/cambridge"
+    },
+    {
+      "name": "TAG Heuer",
+      "address": "Grand Arcade · SU22",
+      "source": "https://www.grandarcade.co.uk/stores/tag-heuer-boutique/"
+    },
+    {
+      "name": "Vodafone",
+      "address": "Grand Arcade · SU23",
+      "source": "https://www.grandarcade.co.uk/stores/vodafone-cambridge/"
+    },
+    {
+      "name": "Swarovski",
+      "address": "Grand Arcade · SU24",
+      "source": "https://www.grandarcade.co.uk/stores/swarovski-cambridge/",
+      "windows": "Pale pink surround, faceted cases and suspended rods."
+    },
+    {
+      "name": "Sunglass Hut",
+      "address": "Grand Arcade · SU25",
+      "source": "https://www.grandarcade.co.uk/stores/sunglass-hut-cambridge/"
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "Main mall · galleries and Lion Yard link",
+      "source": "https://www.geograph.org.uk/photo/6922894",
+      "windows": "N Chadwick’s October 2020 view shows lit rail posts and pale soffits. First-floor galleries w1539977595 and w1539977596 meet at the bridge over the open 6 m link to Lion Yard. Both lead into Lion Yard, one by Ellis Brigham and one by the library. The 29 April 2026 plan fixes the upper shop order. https://www.novaloca.com/propertydocuments/34_191A3U00_e9fc649e-1a96-42a2-8766-664a7a75cea5.pdf#page=2"
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "North Lifts · Fisher Square exit",
+      "source": "https://www.openstreetmap.org/way/41529508",
+      "windows": "The passage beside JD Sports reaches Fisher Square at n9603627300, separate from Lion Yard. AccessAble’s 2017 photographs show steel doors and large floor lettering. A lift, return stair and escalators w1539098588 and w1539098589 connect ground and first floors. The upper aisle follows the open well to the gallery by Everyman. https://democracy.cambridge.gov.uk/documents/s11869/PTWP%20-%20report.pdf#page=10"
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "Central atrium · first and second floors",
+      "source": "https://www.geograph.org.uk/photo/6499387",
+      "windows": "The escalators above Costa meet the first floor by The White Company. The next pair, w1038848953 and w1038848954, rises to Castle Fine Art. The shorter second-floor route w1541037816 crosses the court to the South Lifts and John Lewis. The 2016 letting photographs show the pale piers and bronze rails. https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/912eb9002c357e108ed2bac70214850a-letting33570.pdf#page=7"
+    },
+    {
+      "name": "Starbucks",
+      "address": "First floor · SU35",
+      "source": "https://www.grandarcade.co.uk/stores/starbucks-cambridge/"
+    },
+    {
+      "name": "Hobbs",
+      "address": "First floor · SU36",
+      "source": "https://www.grandarcade.co.uk/stores/hobbs-cambridge/"
+    },
+    {
+      "name": "Phase Eight",
+      "address": "First floor · SU37",
+      "source": "https://www.grandarcade.co.uk/stores/phase-eight/"
+    },
+    {
+      "name": "Rigby & Peller",
+      "address": "First floor · SU38",
+      "source": "https://www.grandarcade.co.uk/stores/rigby-peller/"
+    },
+    {
+      "name": "Everyman",
+      "address": "First floor · SU40–42",
+      "source": "https://www.grandarcade.co.uk/stores/everyman/",
+      "windows": "Dark glazing and a slatted, bulb-lit marquee follow the centre’s photograph. The lettering and curtains are illustrative. https://www.grandarcade.co.uk/wp-content/uploads/2024/06/5050-Image-with-Text-638x638px-1-1.png"
+    },
+    {
+      "name": "Polarn O. Pyret",
+      "address": "First floor · SU45",
+      "source": "https://www.grandarcade.co.uk/stores/polarn-o-pyret/"
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "First floor · SU46",
+      "source": "https://www.raspberrypi.com/raspberry-pi-store/",
+      "windows": "Raspberry Pi announced closure on 31 December 2026. The electronics display stays unlettered pending a confirmed successor."
+    },
+    {
+      "name": "FACEGYM",
+      "address": "First floor · SU47",
+      "source": "https://www.grandarcade.co.uk/stores/facegym/"
+    },
+    {
+      "name": "Elem Hair",
+      "address": "First floor · SU48",
+      "source": "https://www.grandarcade.co.uk/stores/elem-grandarcade/"
+    },
+    {
+      "name": "Thérapie Clinic",
+      "address": "First floor · SU49",
+      "source": "https://www.grandarcade.co.uk/stores/therapie-clinic/",
+      "windows": "The centre lists SU49, still marked vacant on w1539497726 in July 2026."
+    },
+    {
+      "name": "Townhouse",
+      "address": "First floor · SU50",
+      "source": "https://www.grandarcade.co.uk/stores/townhouse/"
+    },
+    {
+      "name": "Søstrene Grene",
+      "address": "First floor · SU51",
+      "source": "https://www.grandarcade.co.uk/stores/sostrene-grene/"
+    },
+    {
+      "name": "The White Company",
+      "address": "First floor · SU53",
+      "source": "https://www.grandarcade.co.uk/stores/the-white-company-cambridge/"
+    },
+    {
+      "name": "Castle Fine Art",
+      "address": "Second floor · SU52",
+      "source": "https://www.grandarcade.co.uk/stores/castle-fine-art-cambridge/"
     }
   ],
-  "issues": ["Check the depth of the lobby and the roof junction behind the restored frontage."]
+  "issues": [
+    "AccessAble describes a slight rise to a level landing and a 1.60 m automatic double-door opening towards the street. CamWalk retains the existing fall and fits a single bank of doors at the inner end of the recess. The 3.16 m centre passage and two 1.33 m side openings follow the proportions in the 2026 photograph. The 3.46 m head allows a jumping player and camera to pass. Clearances, glass guards and swing timing are estimates. https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/grand-arcade",
+    "The entrance arm, central court and main mall share a level deck at about 4.82 m in CamWalk coordinates. Grades towards Fisher Square and Lion Yard fit the model terrain. The entrance arm is about 8.2 m clear between piers. The 4.55 m first bridge soffit, 16.2 m glazed crown and court vault height are estimates.",
+    "The South Lifts spur ends at a fixed glass guard in CamWalk. The short rising gallery beyond it is approximate. The mapped continuation w375388146 meets the elevated walkway w375395070 above Corn Exchange Street. Street access runs via Fisher Square. https://www.greatercambridgeplanning.org/media/1492/historic-core-appraisal-2016-corn-exchange-street.pdf",
+    "First and second floors sit 5.12 m and 10.08 m above the court. The 2.8 m galleries, stair flights, guard heights and lobby turns are estimates. Each bank has one working 1.90 × 1.75 m car with a 1.30 m opening. Other lift doors and car park levels are scenery.",
+    "The public galleries and John Lewis are walkable. Other shops have shallow displays. Upper divisions follow w1539497715–28. SU39, SU43 and SU44 stay unnamed without confirmed current tenants. Display depths, stock, furniture, door graphics and signs are illustrative."
+  ],
+  "lastVerified": "2026-12-27"
 }

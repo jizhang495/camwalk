@@ -335,7 +335,7 @@ export function Walk({
     setWaypoint(destination)
     const { x, y, z } = currentPosition.current
     // Recheck the route from the current position before closing the map.
-    if (kind === 'walk' && !walkingRoute([x, z], destination.pos, y).length) {
+    if (kind === 'walk' && !walkingRoute([x, z], destination.pos, y, destination.y).length) {
       setToast('')
       setOpen('guide')
       return
@@ -344,7 +344,7 @@ export function Walk({
     const entrance = exteriorEntrances.get(destination.name)
     const label = entrance ? entrance + ' · Exterior only' : destination.name
     if (kind === 'teleport') transition.begin()
-    setTravel({ id: tripId.current, point: destination.pos, label, kind })
+    setTravel({ id: tripId.current, point: destination.pos, targetY: destination.y, label, kind })
     if (kind === 'walk')
       notify('Walking to ' + label + (gamepadLayout ? ' · Move the left stick to stop' : ' · WASD to stop'))
   }
@@ -478,7 +478,7 @@ export function Walk({
                 !p.punt &&
                 open !== 'guide' &&
                 !pinGap([p.x, p.z], waypoint.pos) &&
-                onPinLevel(p.y, waypoint.pos)
+                onPinLevel(p.y, waypoint.pos, waypoint.y)
               )
                 setWaypoint(undefined)
             }}

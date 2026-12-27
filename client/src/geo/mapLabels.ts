@@ -8,6 +8,9 @@ import { crippsApproach, landmarkSites } from './landmarkSites'
 import { greenAddresses } from './greenStreet'
 import { frontageAddresses, frontageNodes } from './frontageNodes'
 import { entranceViews } from './indoorStops'
+import { arcadeDirectory, arcadeStops } from './arcadeStops'
+import { floorSymbols } from './arcadeMap'
+import { arcadeSolids } from '../three/grandArcade/collision'
 import { southernAddresses } from './southernApproaches'
 import { shopApproaches, shopNodes } from './shopApproaches'
 import { andrewAddresses } from './stAndrews'
@@ -32,6 +35,7 @@ export { physicalPosition }
 
 // The label describes the building. Travel uses its separate walkable approach.
 export const addressLabels: Record<string, string> = {
+  ...Object.fromEntries(arcadeStops.map(({ name, address }) => [name, address])),
   ...greenAddresses,
   ...frontageAddresses,
   ...andrewAddresses,
@@ -235,6 +239,8 @@ const overrides: Record<string, Category> = {
   'Sidney Sussex College': 'Colleges',
 }
 export function kind(name: string): Category {
+  const indoor = arcadeDirectory.get(name)
+  if (indoor) return indoor.category
   const t = tags.get(name)
   if (overrides[name]) return overrides[name]
   if (regionalCourtNames.has(name)) return 'Colleges'
@@ -264,23 +270,32 @@ export function kind(name: string): Category {
 export const sites = mapDirectory
   .filter(
     ({ name }) =>
-      (!streetNames.has(name) || campusRooms.has(name) || regionalNames.has(name) || name === 'Grand Arcade') &&
-      ![
-        'St Andrew’s Street',
-        'Sidney Street',
-        'North Sidney Street',
-        'Trinity Street shops',
-        'King’s Parade shops',
-      ].includes(name) &&
-      (tags.has(name) ||
+      arcadeDirectory.has(name) ||
+      ((!streetNames.has(name) ||
         campusRooms.has(name) ||
-        photographed.has(name) ||
         regionalNames.has(name) ||
-        name === crippsApproach.name)
+        name === 'Grand Arcade') &&
+        ![
+          'St Andrew’s Street',
+          'Sidney Street',
+          'North Sidney Street',
+          'Trinity Street shops',
+          'King’s Parade shops',
+        ].includes(name) &&
+        (tags.has(name) ||
+          campusRooms.has(name) ||
+          photographed.has(name) ||
+          regionalNames.has(name) ||
+          name === crippsApproach.name))
   )
   .map((place) => ({ ...place, category: kind(place.name) }))
   .sort((a, b) => Number(photographed.has(b.name)) - Number(photographed.has(a.name)))
 export const regionalSites = sites.filter((s) => regionalNames.has(s.name))
+// On a floor plan reserve space for indoor labels before the long
+// street-level photograph captions around the edge of the building.
+const floorSites = [...sites].sort(
+  (a, b) => Number(arcadeDirectory.has(b.name)) - Number(arcadeDirectory.has(a.name))
+)
 // Reserve room for the rail station and entrances near the edges
 // before fitting the broader district labels around them.
 const overviewPins: Record<string, string> = {
@@ -417,7 +432,8 @@ export function annotations(
   aerial: boolean,
   icons: IconPos[],
   pointers: Vec2[],
-  filter?: Category
+  filter?: Category,
+  floor?: number
 ) {
   const compact = v.width < 640
   const space: Box[] = [
@@ -445,6 +461,10 @@ export function annotations(
   }
   for (const { left, top } of icons) space.push(reserve(left, top, 34, 34))
   for (const [x, y] of pointers) space.push(reserve(x, y, 36, 36))
+  if (floor !== undefined) {
+    space.push([0, 53, 265, 113])
+    for (const pos of floorSymbols[floor + 1]) space.push(reserve(...mapPoint(v, pos), 22, 22))
+  }
   const names = new Set(icons.map((i) => i.name))
   // clear() keeps each candidate inside the viewport. If the entire view
   // fits, including the largest icon margin, no label can cross the border.
@@ -584,6 +604,7 @@ export function annotations(
     }
   }
   for (const { name, x, z, scale, place } of districts) {
+    if (floor !== undefined && name === 'Grand Arcade') continue
     if (v.scale < scale || v.scale > 4) continue
     const box = text(
       name,
@@ -645,9 +666,14 @@ export function annotations(
   }
   const gap = filter ? 25 : v.scale < 2 ? 54 : 32
   const used: Vec2[] = []
-  for (const place of sites) {
+  for (const place of floor === undefined ? sites : floorSites) {
     const { name, category } = place
     if (names.has(name) || (filter && category !== filter)) continue
+    const indoor = arcadeDirectory.get(name)
+    if (indoor && indoor.level !== floor) continue
+    // The two legacy Photo-Me pins retain their exterior approaches.
+    if (floor !== undefined && (name === 'Photo-Me' || name === 'Photo-Me · Grand Arcade ground floor'))
+      continue
     if (!filter) {
       const minScale = regionalNames.has(name)
         ? 0.24
@@ -668,12 +694,13 @@ export function annotations(
     )
       continue
     const { color, symbol } = categories[category]
-    const d = width(name, font) / 2 + 17
+    const title = indoor?.label ?? name
+    const d = width(title, font) / 2 + 17
     const label =
-      text(name, x + d, y, font, color) ||
-      text(name, x - d, y, font, color) ||
-      text(name, x, y + 22, font, color) ||
-      text(name, x, y - 22, font, color)
+      text(title, x + d, y, font, color) ||
+      text(title, x - d, y, font, color) ||
+      text(title, x, y + 22, font, color) ||
+      text(title, x, y - 22, font, color)
     if (!label && !filter && v.scale < 2.1) continue
     space.push(icon)
     used.push(pt)
@@ -696,7 +723,9 @@ export function annotations(
     p.restore()
   }
   if (v.scale >= 6 && !filter) {
-    for (const { tags: t, points } of city.buildings) {
+    for (const building of city.buildings) {
+      if (floor !== undefined && arcadeSolids.has(building)) continue
+      const { tags: t, points } = building
       const number = t['addr:housenumber']
       if (!number || number.length > 8) continue
       const centre = points.reduce<Vec2>(

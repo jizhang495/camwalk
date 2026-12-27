@@ -2,14 +2,15 @@ import type Rapier from '@dimforge/rapier3d-compat'
 import type { Ray } from 'three'
 import { blinkRange, type Pose } from '@camwalk/shared'
 import type { Vec2 } from '../geo'
-import { distance, walkingRoute } from '../geo/walkingRoute'
+import { distance, walkingPlan, type WalkPlan } from '../geo/walkingRoute'
+import { arcadeHeight } from './grandArcade/collision'
 import { clearLanding, probeFloor } from './navigation'
 import { walkHeight } from './walkHeight'
 import { axisHeight, halfHeight, radius, sameLevel } from './motor'
 import { streetClear } from './streetPlan'
 import type { WalkPoint } from './WalkMarker'
 
-export type GroundWalk = { target: WalkPoint; path: Vec2[] }
+export type GroundWalk = WalkPlan & { target: WalkPoint }
 type Position = Pick<Pose, 'x' | 'y' | 'z'>
 const upright = { x: 0, y: 0, z: 0, w: 1 }
 
@@ -149,6 +150,14 @@ export function groundWalk(
   const { reach, blocked } = groundTrace(world, rapier)
   if (blocked(to, y)) return
 
+  // Inside the centre a clear straight sweep can still lead against an
+  // escalator. The indoor planner knows the direction of each flight and
+  // already keeps both exact points on open stretches of the same floor.
+  if (arcadeHeight(x, z, y) !== undefined && arcadeHeight(...from, start.y) !== undefined) {
+    const plan = walkingPlan(from, to, start.y, y)
+    return plan.path.length ? { target, ...plan } : undefined
+  }
+
   // Keep small steps on open pavement exact, even within one map cell.
   const direct = reach(from, to, start.y)
   if (direct !== undefined && sameLevel(direct, y)) return { target, path: [from, to] }
@@ -166,13 +175,19 @@ export function groundWalk(
       if (last !== undefined && sameLevel(first, last)) return { target, path: [from, via, to] }
     }
   }
-  const path = walkingRoute(from, to, start.y, y)
+  const plan = walkingPlan(from, to, start.y, y)
+  const { path, heights } = plan
   if (!path.length) return
   // Keep the turns at stairs and landings. Join the snapped endpoint
   // to the exact click from the known level on the target side.
   const last = path.at(-1)!
-  if (distance(last, to) > 2 || reach(to, last, y) === undefined) return
-  if (distance(last, to) > 0.001) path.push(to)
-  else path[path.length - 1] = to
-  return { target, path }
+  if (distance(last, to) > 2) return
+  const join = reach(to, last, y)
+  const level = heights?.at(-1)
+  if (join === undefined || (level !== undefined && !sameLevel(join, level))) return
+  if (distance(last, to) > 0.001) {
+    path.push(to)
+    heights?.push(y)
+  } else path[path.length - 1] = to
+  return { target, ...plan }
 }

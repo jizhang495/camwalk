@@ -13,6 +13,7 @@ import { districts } from './Architecture'
 import { inSections } from './kit'
 import { useTravelTransition } from '../travelTransition'
 import { DistrictStream } from './districtStream'
+import { GrandArcade } from './grandArcade/GrandArcade'
 import { cameraRoutes, DistrictPlan, showPhoto, stagePhoto, type ArrivalPhotos } from './districtPlan'
 import { progressiveTextures } from './textureDetail'
 import { usePrepareShader } from './Optics'
@@ -269,6 +270,7 @@ export function Neighbourhood({ sample, preparedGround }: NeighbourhoodProps = {
   return (
     <>
       <primitive object={stream.root} />
+      <GrandArcade />
       <Model terrain paint={ground} prepared={preparedGround} />
       {packs.map((pack) => (
         <FetchDetail key={pack.key} pack={pack} />

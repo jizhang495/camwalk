@@ -7,7 +7,8 @@ import { rails, railTop, channels, hostelSlip } from './causeway'
 import { terrainBreaks } from './terrainDrape'
 import { sidneyFurniture } from './SidneyPaving'
 import { universityBays } from './SouthPaving'
-import { arcadeFrontLevel, arcadeLip, arcadePoint, arcadeSoffit, lobbyDepth, lobbyWidth } from './arcadePlan'
+import { arcadeSolids, arcadeSurfaces } from './grandArcade/collision'
+import { storeSurround } from './grandArcade/terrain'
 import { hiltonDoors, hiltonPoint, hiltonPorch } from './hiltonPlan'
 import { streetObstacles } from './fixtures'
 import { gibbsId, gateRadius, spring, passageEdge, wallSegments } from './blocks/gibbsPassage'
@@ -160,7 +161,7 @@ function meshBuffer<T extends Float32Array | Uint32Array>(Type: new (length: num
 export function collisionTrimesh(fields?: TerrainField[]) {
   // Use the terrain indices directly. The cut along the Cam leaves the
   // navigable channel clear below each bridge, including the low banks.
-  const ground = terrainMesh(true, fields)
+  const ground = terrainMesh(true, fields, true)
   const p = meshBuffer(Float32Array, ground.vertices),
     faces = meshBuffer(Uint32Array, ground.indices)
   const bankVertices = meshBuffer(Float32Array, new Float32Array(0))
@@ -390,6 +391,9 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   )
   for (const f of buildings) {
     if (f.tags.building === 'roof' && !f.id.startsWith('w400')) continue
+    // Ground shops stop below the galleries. Their walls are emitted
+    // with the decks so the bridges can cross former party walls.
+    if (arcadeSolids.has(f)) continue
     const h =
       f.id === 'w400160677' || f.id === 'w400160686'
         ? 2.58
@@ -442,20 +446,11 @@ export function collisionTrimesh(fields?: TerrainField[]) {
       for (const dz of [-1.68, 1.68]) wall([-22.3, -37.88 + dz], [-13.1, -38.87 + dz], 4)
     }
   }
-  // The glazed doors and returns belong to the footprint. Close the
-  // ceiling and its outer edge to the camera above the walkable recess.
-  const lobbyLeft = arcadePoint(-lobbyWidth, arcadeLip)
-  const lobbyRight = arcadePoint(lobbyWidth, arcadeLip)
-  const ceiling = arcadeFrontLevel() + arcadeSoffit
-  quad(
-    lobbyRight,
-    lobbyLeft,
-    arcadePoint(-lobbyWidth, -lobbyDepth),
-    arcadePoint(lobbyWidth, -lobbyDepth),
-    ceiling,
-    ceiling
-  )
-  absoluteWall(lobbyLeft, lobbyRight, ceiling + 6, ceiling)
+  // Add the basement cut with the arcade, after the regional scenery.
+  // Keep station furniture at its original triangle indices.
+  const surveyPoint = ([x, , z]: [number, number, number]) => p.vertex([x, terrainHeight(x, z), z])
+  storeSurround((a, b, c) => faces.push(surveyPoint(a), surveyPoint(b), surveyPoint(c)))
+  arcadeSurfaces(level, absoluteWall, (a, b, c) => faces.push(p.vertex(a), p.vertex(b), p.vertex(c)), guardWall)
   // At the University Centre the upper storeys project over the pavement.
   // Leave the full ground-floor recess open below the soffit.
   for (const { a, b, left, right, low, high } of universityBays) {

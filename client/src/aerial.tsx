@@ -15,6 +15,7 @@ import { christsGate } from './geo/walkingRoute'
 import sample from '../../tools/streets/sample.json'
 import { buildingDetails } from './three/blocks'
 import { Neighbourhood, Sunlight } from './three/Cambridge'
+import { arcadeViews } from './three/grandArcade/review'
 import { CrowdMode } from './three/People'
 import { Pembroke } from './three/Pembroke'
 
@@ -71,6 +72,7 @@ const views = survey
         { name: 'chop-corner', pos: [3.89, 20.04], view: [9, 16.4], pitch: 0.256 },
         { name: 'senate-post', pos: [16.52, -179.68], view: [21.11, -181.51], pitch: 0.214, zoom: 2.25 },
         { name: 'senate-plate', pos: [4.4, -179.97], view: [4.47, -183.36], pitch: 0.35, zoom: 2 },
+        ...arcadeViews,
         // Review shop arrivals without publishing them as atlas photographs.
         ...shopApproaches.map((site) => ({ ...site, name: 'approach-' + (site.node ?? site.id) })),
         { ...christsGate, name: 'christs-gate' },
@@ -85,14 +87,14 @@ window.framesToRender = street
 function Street({ tile }: { tile: number }) {
   const camera = useThree((s) => s.camera)
   useLayoutEffect(() => {
+    const shot = views[tile]
     const {
       pos: [x, z],
       view,
       pitch,
-    } = views[tile]
-    const base = walkHeight(x, z)
+    } = shot
+    const base = walkHeight(x, z, 'feet' in shot && typeof shot.feet === 'number' ? shot.feet : undefined)
     camera.position.set(x, base + 1.68, z)
-    const shot = views[tile]
     camera.zoom = 'zoom' in shot && typeof shot.zoom === 'number' ? shot.zoom : 1
     camera.updateProjectionMatrix()
     camera.rotation.set(pitch, Math.atan2(x - view[0], z - view[1]), 0, 'YXZ')

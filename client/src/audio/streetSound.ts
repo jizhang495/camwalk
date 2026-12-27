@@ -1,4 +1,5 @@
 import { poseDistance, rizzImpactMs, teleportDistance, type Pose } from '@camwalk/shared'
+import { arcadeCover, listenToArcadeDoor } from '../three/grandArcade/sound'
 import type { Conditions } from '../three/life/conditions'
 import { listenToStreet, type StreetSource } from '../three/life/sources'
 import { direction, surroundings, type Focus } from './places'
@@ -129,10 +130,10 @@ function mixStreet(
     if (where === 'ducks') return level * (night ? 0.55 : rain ? 0.8 : 1)
     return level * (night ? 0.16 : rain ? 0.56 : 1)
   }
-  function focus(where: Anchor | MarketSource | Site) {
+  function focus(where: Anchor | MarketSource | (Site & { radius?: number })) {
     if (typeof where === 'string') return { level: strength(where), pan: field[where].pan }
     if ('cue' in where) return marketFocus(last ?? listener.current, where, conditions.current)
-    return direction(listener.current, where.x, where.z, 24)
+    return direction(listener.current, where.x, where.z, where.radius ?? 24)
   }
   function shot(
     kind: Clip,
@@ -165,6 +166,14 @@ function mixStreet(
     else play.start(sound.when, kind.offset, kind.duration)
     return play
   }
+  function cancelShot(play: AudioBufferSourceNode) {
+    const sound = shots.get(play)
+    if (!sound) return
+    const time = ctx.currentTime
+    shots.delete(play)
+    sound.gain.setTargetAtTime(0, time, 0.007)
+    play.stop(sound.when > time ? time : time + 0.04)
+  }
   // One shared noise buffer. Filter and crossfade beds at control rate,
   // including their stereo image as the listener turns.
   function bed(hz: number, type: BiquadFilterType = 'lowpass') {
@@ -193,6 +202,7 @@ function mixStreet(
     }
   }
   const market = marketSound(shot, servedAt)
+  const door = listenToArcadeDoor(ctx, listener, shot, cancelShot)
   const wind = bed(245),
     trees = bed(1500, 'bandpass'),
     shower = bed(3600, 'bandpass')
@@ -271,7 +281,10 @@ function mixStreet(
       gain = target
       master.gain.setTargetAtTime(target, now, target ? 0.15 : 0.035)
     }
-    if (!gain) return musician()
+    if (!gain) {
+      door.stop()
+      return musician()
+    }
     const jumped = landing || pending
     if (jumped) {
       arrived = now
@@ -309,17 +322,24 @@ function mixStreet(
     const motor = car.level > bus.level ? car : bus
     const pass = motor.level * Math.min(1, motor.speed / 7)
     const gust = 0.55 + 0.17 * Math.sin(now * 0.56) + 0.23 * Math.sin(now * 0.177 + 0.55 * Math.sin(now * 0.44))
-    wind(0.021 + (rain ? 0.047 : 0.021) * gust, 0.2 * Math.sin(now * 0.21), 180 + gust * 170)
-    trees(leaves.level * (0.007 + 0.019 * gust), leaves.pan * 0.55, 840 + gust * 1150)
-    shower(rain ? 0.038 + 0.023 * gust : 0, 0.09 * Math.sin(now * 0.63))
-    river(water.level * (0.04 + 0.014 * Math.sin(now * 1.45)), water.pan * 0.75)
+    // Ease the same wind bed into steady, diffuse air under the arcade roof.
+    const inside = arcadeCover(p)
+    const outside = 1 - 0.94 * inside
+    wind(
+      (0.021 + (rain ? 0.047 : 0.021) * gust) * (1 - inside) + 0.019 * inside,
+      0.2 * Math.sin(now * 0.21) * (1 - inside),
+      (180 + gust * 170) * (1 - inside) + 440 * inside
+    )
+    trees(leaves.level * (0.007 + 0.019 * gust) * outside, leaves.pan * 0.55, 840 + gust * 1150)
+    shower(rain ? (0.038 + 0.023 * gust) * outside : 0, 0.09 * Math.sin(now * 0.63))
+    river(water.level * (0.04 + 0.014 * Math.sin(now * 1.45)) * outside, water.pan * 0.75)
     roads(
-      (night ? 0.041 : 0.08) * traffic.level + 0.047 * motor.level,
+      ((night ? 0.041 : 0.08) * traffic.level + 0.047 * motor.level) * outside,
       motor.level ? motor.pan : traffic.pan * 0.6,
       150 + 130 * pass
     )
     tyres(
-      0.036 * pass + 0.013 * cycle.level * Math.min(1, cycle.speed / 4),
+      (0.036 * pass + 0.013 * cycle.level * Math.min(1, cycle.speed / 4)) * outside,
       pass > 0.1 ? motor.pan : cycle.pan,
       pass > 0.1 ? 730 : 1700
     )
@@ -338,14 +358,14 @@ function mixStreet(
     ambience('square', 0.072, now)
     if (!night && leaves.level && now >= nextSong) {
       const pitch = random(0.67, 1.22)
-      const level = leaves.level * (rain ? 0.008 : 0.017)
+      const level = leaves.level * (rain ? 0.008 : 0.017) * outside
       shot('bird', level, leaves.pan, pitch)
       shot('bird', level * 0.74, leaves.pan, pitch * random(0.84, 1.27), random(0.14, 0.34))
       if (Math.random() < 0.47) shot('bird', level * 0.66, leaves.pan, pitch * 0.88, 0.49)
       nextSong = now + random(3.3, 10) * (rain ? 2 : 1)
     }
     if (cycle.level > 0.38 && cycle.speed > 1 && now >= nextBike) {
-      shot('ring', 0.05 * cycle.level, cycle.pan, random(0.9, 1.1))
+      shot('ring', 0.05 * cycle.level * outside, cycle.pan, random(0.9, 1.1))
       nextBike = now + random(17, 42)
     }
     // Condensed, illustrative clock calls. Trinity replies on a higher bell.
@@ -388,14 +408,7 @@ function mixStreet(
       if (play) notes.push(play)
     }
     function cancel() {
-      const time = ctx.currentTime
-      for (const play of notes) {
-        const sound = shots.get(play)
-        if (!sound) continue
-        shots.delete(play)
-        sound.gain.setTargetAtTime(0, time, 0.007)
-        play.stop(sound.when > time ? time : time + 0.04)
-      }
+      notes.forEach(cancelShot)
     }
     try {
       if (!site) note(part === 'rise' ? 'lift' : 'settle', 0.073)
@@ -442,6 +455,7 @@ function mixStreet(
     if (conditions.current.onJump === jump) delete conditions.current.onJump
     if (conditions.current.onTeleport === teleport) delete conditions.current.onTeleport
     musician()
+    door.dispose()
     stopListening()
     window.clearInterval(timer)
     document.removeEventListener('visibilitychange', tick)

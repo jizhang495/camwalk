@@ -1,5 +1,6 @@
 import { allTrees } from './trees'
 import { buildingPin, entranceViews, indoorStops } from './indoorStops'
+import { arcadeStops } from './arcadeStops'
 import { xuFence, xuGardenSite, xuZhimo, xuZhimoObstacles } from './xuZhimo'
 import { crippsApproach, landmarkObstacles, landmarkSites } from './landmarkSites'
 import { rails, channels, hostelSlip } from '../three/causeway'
@@ -63,6 +64,8 @@ import { passageWalk } from '../three/regional/shortStreetPlan'
 import { stationThresholds } from '../three/stationAccess'
 import { visibleWall, fountain, cafe, chairs, marketFurniture } from '../three/CitySurface'
 import { pembrokeRoute } from '../three/pembrokePlan'
+import { arcadeHeight } from '../three/grandArcade/collision'
+import { arcadeRoute } from '../three/grandArcade/routes'
 
 const pointOf = ({ x, z }: { x: number; z: number }): Vec2 => [x, z]
 // Aim at the pedestrian approach, leaving room for the avatar to stop and
@@ -76,7 +79,10 @@ export const destinations = {
   bridge: pointOf(cityStops.backs),
 } satisfies Record<string, Vec2>
 
-export type Waypoint = { name: string; pos: Vec2 }
+// Only multi-storey destinations need an absolute floor height. Leave
+// ordinary street pins two-dimensional so their usual approach still wins.
+export type Waypoint = { name: string; pos: Vec2; y?: number }
+export type WalkPlan = { path: Vec2[]; heights?: (number | undefined)[] }
 export function inCity([x, z]: Vec2) {
   return withinCity(x, z)
 }
@@ -778,15 +784,18 @@ export function isDirectoryStreet({ id, tags }: Feature) {
 function makeDirectory() {
   const entries: { place: Waypoint; keys: string[] }[] = []
   const indexed = new Map<string, Waypoint>()
-  function add(name: string, pos: Vec2, ...aliases: string[]) {
+  function index(place: Waypoint, aliases: string[]) {
+    const { name, pos } = place
     if (!name || !inCity(pos) || indexed.has(normal(name))) return
     const keys = [name, ...aliases].map(normal)
     const address = frontageAddresses[name]
     if (address) keys.push(normal(address))
     // Keep the first exact alias, just like the ranked map results.
-    const place = { name, pos }
     for (const k of keys) if (!indexed.has(k)) indexed.set(k, place)
     entries.push({ place, keys })
+  }
+  function add(name: string, pos: Vec2, ...aliases: string[]) {
+    index({ name, pos }, aliases)
   }
   add('King’s Parade', destinations.parade, 'kings', 'parade', 'king parade', 'start', 'spawn')
   add(
@@ -844,6 +853,7 @@ function makeDirectory() {
     [
       ...arrivalViews.map(({ name }) => name),
       ...exteriorStops.map(({ name }) => name),
+      ...arcadeStops.map(({ name }) => name),
       ...districts.map(([name]) => name),
     ].map(normal)
   )
@@ -851,6 +861,13 @@ function makeDirectory() {
     add(site.name, site.pos, ...site.aliases.filter((alias) => !names.has(normal(alias))))
   for (const site of exteriorStops) add(site.name, site.pos, ...site.aliases)
   for (const [name, pos] of districts) add(name, pos)
+  // Only these positions carry absolute heights. The Y values of street
+  // landmarks describe their subjects, such as plaques above the pavement.
+  for (const { name, pos, y, aliases } of arcadeStops)
+    index(
+      { name, pos, y },
+      aliases.filter((alias) => !names.has(normal(alias)))
+    )
   // Streets span multiple OSM ways. Take the midpoint of their longest
   // in-bounds segment, never the centroid of a curve across a city block.
   const roads = new Map<string, { length: number; pos: Vec2 }>()
@@ -1544,7 +1561,10 @@ subjectPins.push({ point: [148.29, -10.47], pos: coreJunctions["Dead Man's Alley
 const johnsWall = city.walls.find((wall) => wall.id === 'w158932507')!
 const gallery = new Set([privateGallery])
 const galleryView = resolveWaypoint('Bridge of Sighs')!.pos
-export function publicApproach(pos: Vec2): Vec2 {
+export function publicApproach(pos: Vec2, feet?: number): Vec2 {
+  // A selected floor, a ground click or a teammate gives us an exact
+  // indoor position. A street pin above or below it may have another door.
+  if (feet !== undefined && arcadeHeight(...pos, feet) !== undefined) return pos
   // A pin on the private gallery or either covered approach should
   // lead to the same public view as selecting the named landmark.
   if (regionalDeckHeight(...pos, undefined, gallery) !== undefined) return galleryView
@@ -1605,11 +1625,19 @@ export function snapDestination(pos: Vec2): Vec2 | undefined {
 /** Whether a spot lies in a yard without a way out to the streets. */
 export const enclosedGround = (pos: Vec2) => (cache ??= grid()).enclosed(pos)
 
-export function walkingRoute(start: Vec2, end: Vec2, fromY?: number, toY?: number): Vec2[] {
-  const target = publicApproach(end)
+function streetRoute(start: Vec2, target: Vec2, fromY?: number, toY?: number): Vec2[] {
   fromY ??= servicePinLevel(start, target, toY)
   toY ??= servicePinLevel(target, start, fromY)
   return landingRoute((cache ??= grid()).route, start, target, fromY, toY)
+}
+
+export function walkingPlan(start: Vec2, end: Vec2, fromY?: number, toY?: number): WalkPlan {
+  const target = publicApproach(end, toY)
+  return arcadeRoute(streetRoute, start, target, fromY, toY) ?? { path: streetRoute(start, target, fromY, toY) }
+}
+
+export function walkingRoute(start: Vec2, end: Vec2, fromY?: number, toY?: number): Vec2[] {
+  return walkingPlan(start, end, fromY, toY).path
 }
 
 // These courts have their own landing spots. Offer a separate walk to a
@@ -1625,14 +1653,10 @@ const courtEntrances = new Map([
   ['Christopher Marlowe & John Fletcher', 'Corpus Christi College'],
 ])
 
-export function walkingOptions(
-  start: Vec2,
-  place: Waypoint,
-  fromY?: number
-): { path: Vec2[]; gate?: Waypoint } {
-  const path = walkingRoute(start, place.pos, fromY)
-  if (path.length) return { path }
+export function walkingOptions(start: Vec2, place: Waypoint, fromY?: number): WalkPlan & { gate?: Waypoint } {
+  const plan = walkingPlan(start, place.pos, fromY, place.y)
+  if (plan.path.length) return plan
   const entrance = courtEntrances.get(place.name)
   const gate = entrance && resolveWaypoint(entrance)
-  return gate && walkingRoute(start, gate.pos, fromY).length ? { path, gate } : { path }
+  return gate && walkingRoute(start, gate.pos, fromY, gate.y).length ? { ...plan, gate } : plan
 }

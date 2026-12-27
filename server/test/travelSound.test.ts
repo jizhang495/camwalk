@@ -5,6 +5,18 @@ import { marketStalls, rizzImpactMs, type Pose } from '@camwalk/shared'
 import { streetSound, type Listening } from '../../client/src/audio/streetSound'
 import { durations, sampleRate, synthesise } from '../../client/src/audio/synthesis'
 import { gameVolume, voiceVolume } from '../../client/src/audio/volume'
+import { arcadeFloor, arcadePoint, doorPoint, hallPoint } from '../../client/src/three/arcadePlan'
+import { arcadeDeck, shafts } from '../../client/src/three/grandArcade/decks'
+import { jlStreetDeck, jlStreetEntrances, jlStreetPoint } from '../../client/src/three/grandArcade/jlStreetPlan'
+import { liftStroke } from '../../client/src/three/grandArcade/liftMotion'
+import { liftPoint } from '../../client/src/three/grandArcade/liftPlan'
+import { church, fisher, north, petty, rise } from '../../client/src/three/grandArcade/plan'
+import {
+  arcadeCover,
+  reportArcadeDoor,
+  reportJohnLewisDoor,
+  reportLiftDoor,
+} from '../../client/src/three/grandArcade/sound'
 import { saxCorner } from '../../client/src/three/life/saxCorner'
 import { reportStreetSound } from '../../client/src/three/life/sources'
 
@@ -48,11 +60,15 @@ class Gain extends Output {
 class Source extends Output {
   playbackRate = new Param()
   loop = false
-  buffer?: { file: string; frames?: number }
+  buffer?: { file: string; frames?: number; getChannelData?: () => Float32Array }
   when = 0
+  offset?: number
+  duration?: number
   end?: number
-  start(when: number) {
+  start(when: number, offset?: number, duration?: number) {
     this.when = when
+    this.offset = offset
+    this.duration = duration
   }
   stop(end: number) {
     this.end = end
@@ -114,11 +130,10 @@ async function setup(t: TestContext, start: Pose) {
     async decodeAudioData(file: string) {
       return { duration: 0.36, file }
     },
-    createBuffer: (_channels: number, frames: number) => ({
-      file: '',
-      frames,
-      getChannelData: () => new Float32Array(frames),
-    }),
+    createBuffer(_channels: number, frames: number) {
+      const data = new Float32Array(frames)
+      return { file: '', frames, getChannelData: () => data }
+    },
     createBufferSource() {
       const source = new Source()
       clips.push(source)
@@ -148,8 +163,261 @@ async function setup(t: TestContext, start: Pose) {
   await settle()
   const bed = (hz: number) =>
     clips.find((s) => s.loop && s.next && 'frequency' in s.next && (s.next.frequency as Param).value === hz)!
-  return { clips, move, ctx, page, jump, stop, weather, orders, bed }
+  return { clips, move, ctx, page, jump, stop, weather, orders, bed, ear }
 }
+
+const lobby = { ...pose(...arcadePoint(0, -2)), y: arcadeFloor }
+const hall = { ...pose(...hallPoint(0, 16)), y: arcadeFloor }
+
+test('Grand Arcade shelters the listener gradually and releases the street mix on exit', async (t) => {
+  const { bed, ear, move, weather, stop } = await setup(t, lobby)
+  weather.rain = true
+  const rain = bed(3600)
+  const road = bed(159)
+  const air = bed(245)
+  const vehicle = () => reportStreetSound('car', lobby.x, lobby.z, 8)
+  vehicle()
+  move(0.08)
+  const wet = rain.gain.value
+  const traffic = road.gain.value
+  ear.current = { ...pose(...doorPoint), y: arcadeFloor }
+  move(0.16)
+  assert.ok(rain.gain.value > 0.4 * wet && rain.gain.value < 0.65 * wet)
+  assert.equal(rain.gain.time, 0.26)
+  move(0.24, hall)
+  vehicle()
+  move(0.32)
+  assert.ok(rain.gain.value < 0.1 * wet)
+  assert.ok(road.gain.value > 0 && road.gain.value < 0.1 * traffic)
+  assert.equal(rain.gain.time, 0.09)
+  assert.ok(air.gain.value > 0)
+  move(1, lobby)
+  vehicle()
+  move(1.08)
+  assert.ok(rain.gain.value > 0.9 * wet && road.gain.value === traffic)
+  move(2, { ...pose(...hallPoint(8, 16)), y: arcadeFloor })
+  assert.ok(rain.gain.value > 0.9 * wet, 'Outside the arcade walls')
+  stop()
+})
+
+test('Grand Arcade and Lion Yard share continuous cover up to the four open street passages', () => {
+  const cover = (x: number, s: number, height = 0) =>
+    arcadeCover({ ...pose(...hallPoint(x, s)), y: arcadeFloor + rise(x, s) + height })
+  // Under the bridges, both lift lobbies, the rising link and all three Lion Yard arms.
+  for (const [x, s] of [
+    [0, 63.5],
+    [0, 78],
+    [-9.2, 97],
+    [12, 87],
+    [41, 92],
+    [70.7, 115],
+    [72, 131.6],
+    [72.75, 99.7],
+    [83, 99.7],
+    [104, 102],
+    [98, 72],
+    [145, 107.5],
+    [97.3, 124],
+  ])
+    assert.equal(cover(x, s), 1, 'Gap at ' + [x, s])
+  assert.equal(cover(88.7, 131.1), 0, 'Fisher Square between the two passages')
+  assert.equal(cover(83, 99.7, 6), 0, 'Above the deck')
+
+  for (const [[x, s], [u, v]] of [
+    [north[3], north[4]],
+    [fisher[3], fisher[4]],
+    [church[2], church[3]],
+    [petty[2], petty[3]],
+  ]) {
+    const width = Math.hypot(u - x, v - s)
+    const at = (depth: number) =>
+      cover((x + u) / 2 + (depth * (v - s)) / width, (s + v) / 2 + (depth * (x - u)) / width)
+    assert.equal(at(-1), 0)
+    assert.ok(at(0) < 0.001)
+    assert.ok(Math.abs(at(2) - 0.5) < 0.001)
+    assert.equal(at(4.5), 1)
+  }
+})
+
+test('Indoor sound follows each gallery, sales floor, stair, escalator and lift between floors', () => {
+  const cover = (x: number, s: number, y: number) =>
+    arcadeCover({ ...pose(...hallPoint(x, s)), y: arcadeFloor + y })
+  for (const slab of arcadeDeck.slabs) {
+    if (slab.ceiling || jlStreetDeck.slabs.includes(slab)) continue
+    const [a, b, c, d] = slab.points
+    const x = (a[0] + b[0] + c[0] + d[0]) / 4
+    const s = (a[1] + b[1] + c[1] + d[1]) / 4
+    const y = typeof slab.y === 'number' ? slab.y : slab.y.reduce((sum, h) => sum + h, 0) / 4
+    assert.equal(cover(x, s, y), 1, slab.id)
+  }
+  for (const lift of shafts) {
+    const [x, s] = liftPoint(lift, 0, -0.86)
+    for (let y = lift.stops[0]; y <= lift.stops.at(-1)!; y += 0.25)
+      assert.equal(cover(x, s, y), 1, lift.id + ' at ' + y)
+    assert.equal(cover(x, s, lift.stops.at(-1)! + 5), 0)
+  }
+})
+
+test('John Lewis street doors share a sample, with independent strokes at the two thresholds', async (t) => {
+  const { clips, move, stop } = await setup(t, lobby)
+  let sample: Source['buffer']
+  for (const [i, entry] of jlStreetEntrances.entries()) {
+    const at = (depth: number) => ({
+      ...pose(...hallPoint(...jlStreetPoint(entry, 0, -depth))),
+      y: arcadeFloor + entry.base,
+    })
+    assert.equal(arcadeCover(at(-1)), 0)
+    assert.equal(arcadeCover(at(-0.2)), 0, 'Street apron')
+    assert.ok(Math.abs(arcadeCover(at(2)) - 0.5) < 0.001)
+    assert.equal(arcadeCover(at(5)), 1)
+    move(1 + i, at(-2))
+    const before = clips.length
+    reportJohnLewisDoor(true, 0.6, entry.id)
+    const open = clips.at(-1)!
+    assert.equal(open.duration, 0.6)
+    if (sample) assert.equal(open.buffer, sample)
+    sample = open.buffer
+    reportArcadeDoor(true, 0.6)
+    reportJohnLewisDoor(false, 0.6, entry.id === 'downing' ? 'andrews' : 'downing')
+    assert.equal(clips.length, before + 1)
+    assert.equal(open.end, undefined, 'A remote player used a different door')
+    reportJohnLewisDoor(false, 0.6, entry.id)
+    assert.equal(open.gain.value, 0)
+    assert.ok(clips.at(-1)!.duration! > 0.6)
+  }
+  stop()
+})
+
+test('Grand Arcade doors follow the threshold, cancel on reversal and respect mute', async (t) => {
+  const { clips, ctx, ear, move, page, stop } = await setup(t, lobby)
+  t.after(() => gameVolume.set(100))
+  const before = clips.length
+  const stroke = 0.6
+  reportArcadeDoor(true, stroke)
+  const open = clips.at(-1)!
+  assert.equal(clips.length, before + 1)
+  assert.equal(open.duration, stroke)
+  assert.ok(open.pan.value < 0)
+  ear.current = { ...lobby, yaw: Math.PI }
+  move(0.08)
+  assert.ok(open.pan.target.value > 0)
+  move(1)
+  reportArcadeDoor(false, stroke)
+  const close = clips.at(-1)!
+  assert.equal(close.buffer, open.buffer)
+  assert.ok(close.duration! > open.duration, 'Only the closing stroke plays the catch')
+  move(1.2)
+  reportArcadeDoor(true, 0.2)
+  const reversal = clips.at(-1)!
+  assert.equal(close.gain.value, 0)
+  assert.ok(close.end! < 1.25)
+  assert.equal(reversal.duration, 0.2)
+  page.hidden = true
+  move(1.21)
+  assert.equal(reversal.gain.value, 0)
+  assert.ok(reversal.end! < 1.26, 'A suspended door must not resume in mid-stroke')
+  page.hidden = false
+  move(1.22)
+  reportArcadeDoor(false, stroke)
+  const departure = clips.at(-1)!
+  move(1.25, dock)
+  assert.equal(departure.gain.value, 0)
+  const count = clips.length
+  reportArcadeDoor(false, stroke)
+  ear.current = hall
+  page.hidden = true
+  reportArcadeDoor(true, stroke)
+  page.hidden = false
+  ctx.state = 'suspended'
+  reportArcadeDoor(true, stroke)
+  ctx.state = 'running'
+  gameVolume.set(0)
+  reportArcadeDoor(true, stroke)
+  gameVolume.set(100)
+  stop()
+  reportArcadeDoor(true, stroke)
+  assert.equal(clips.length, count)
+})
+
+test('Lift arrivals share one spatial bell and slide across shafts and floors', async (t) => {
+  const { clips, ear, move, stop } = await setup(t, hall)
+  let sample: Source['buffer']
+  for (const lift of shafts) {
+    const [x, z] = hallPoint(lift.x, lift.s)
+    for (const [floor, height] of lift.stops.entries()) {
+      ear.current = { ...pose(x - 1, z), y: arcadeFloor + height }
+      const before = clips.length
+      reportLiftDoor(lift, (floor + 1) % lift.stops.length, true)
+      assert.equal(clips.length, before, 'Muted on another floor')
+      reportLiftDoor(lift, floor, true)
+      const arrival = clips.at(-1)!
+      assert.equal(clips.length, before + 1, lift.id + ' ' + lift.labels[floor])
+      assert.equal(arrival.offset, 0)
+      assert.equal(arrival.duration, liftStroke)
+      assert.ok(arrival.next instanceof Gain && arrival.next.gain.value > 0 && arrival.next.gain.value <= 0.026)
+      assert.ok(arrival.pan.value > 0)
+      if (sample) assert.equal(arrival.buffer, sample)
+      sample = arrival.buffer
+    }
+  }
+  const last = clips.at(-1)!
+  ear.current = { ...ear.current, yaw: Math.PI }
+  move(0.1)
+  assert.ok(last.pan.target.value < 0)
+  const data = sample!.getChannelData!()
+  const frames = Math.round(sampleRate * last.duration!)
+  assert.equal(data.length, 2 * frames)
+  // Subtract the shared runner noise. Only the opening should have a
+  // short, audible attack, with no second strike before the doors stop.
+  const bell = data.slice(0, frames).map((v, i) => Math.abs(v - data[frames + i]))
+  assert.ok(bell.slice(0, frames / 4).some((v) => v > 0.25))
+  assert.ok(bell.slice(frames / 2).every((v) => v < 0.04))
+  assert.ok(data.slice(frames).some((v) => Math.abs(v) > 0.05))
+  for (const i of [0, frames - 1, frames, 2 * frames - 1]) assert.ok(Math.abs(data[i]) < 0.0001)
+  stop()
+})
+
+test('Lift safety reversals slide without a second bell and respect distance and game audio', async (t) => {
+  const lift = shafts[0]
+  const landing = { ...pose(...hallPoint(...liftPoint(lift, 0, -0.8))), y: arcadeFloor + lift.stops[0] }
+  const { clips, ctx, ear, move, page, stop } = await setup(t, landing)
+  t.after(() => gameVolume.set(100))
+  reportLiftDoor(lift, 0, false)
+  const close = clips.at(-1)!
+  assert.equal(close.offset, liftStroke)
+  assert.equal(close.duration, liftStroke)
+  move(0.3)
+  reportLiftDoor(lift, 0, true)
+  const reverse = clips.at(-1)!
+  assert.equal(close.gain.value, 0)
+  assert.ok(close.end! < 0.35)
+  assert.equal(reverse.buffer, close.buffer)
+  assert.equal(reverse.offset, close.offset)
+  move(2)
+  reportLiftDoor(lift, 0, true)
+  const arrival = clips.at(-1)!
+  assert.equal(arrival.offset, 0)
+  const count = clips.length
+  reportLiftDoor(lift, -1, true)
+  assert.equal(arrival.end, undefined)
+  page.hidden = true
+  move(2.1)
+  assert.ok(arrival.end! < 2.16)
+  reportLiftDoor(lift, 0, true)
+  page.hidden = false
+  ctx.state = 'suspended'
+  reportLiftDoor(lift, 0, true)
+  ctx.state = 'running'
+  gameVolume.set(0)
+  reportLiftDoor(lift, 0, false)
+  gameVolume.set(100)
+  ear.current = { ...landing, x: landing.x + 14 }
+  reportLiftDoor(lift, 0, true)
+  ear.current = landing
+  stop()
+  reportLiftDoor(lift, 0, true)
+  assert.equal(clips.length, count)
+})
 
 test('Game and voice levels stay independent of each other and the street mix', async (t) => {
   const { ctx, move, weather, stop } = await setup(t, dock)

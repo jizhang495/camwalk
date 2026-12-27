@@ -5,6 +5,9 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { clamp, saxCase, type Item, type Player, type Pose, type PuntPose } from '@camwalk/shared'
 import { useTravelTransition } from '../travelTransition'
 import { fitStairFeet, followSurface, walkBob } from './avatarSteps'
+import { escalatorTime } from './grandArcade/escalators'
+import { passengerFloor } from './grandArcade/lifts'
+import { movingStep, restingFeet, visitingFeet } from './grandArcade/riding'
 import { rizzGesture } from './rizzGesture'
 import { walkHeight } from './walkHeight'
 import { poleLength, poleStroke } from './life/poleStroke'
@@ -906,11 +909,13 @@ export function dispose(root: T.Object3D) {
   resources.forEach((r) => r.dispose())
 }
 
-function rigMotion() {
+function rigMotion(local: boolean) {
   return {
     x: 0,
     z: 0,
     boat: -1,
+    beltTime: 0,
+    visitor: local ? undefined : visitingFeet(),
     move: 0,
     step: 0,
     drop: 0,
@@ -923,7 +928,7 @@ function rigMotion() {
 
 // Count steps on the boards. A boat translating or turning under a still
 // character must not produce a walk cycle, even at the ends of the hull.
-function stride(m: ReturnType<typeof rigMotion>, { x, z, punt }: Pose) {
+function stride(m: ReturnType<typeof rigMotion>, { x, z, punt }: Pose, belt?: ReturnType<typeof movingStep>) {
   const boat = punt?.id ?? -1
   if (punt) {
     const dx = x - punt.x,
@@ -933,7 +938,13 @@ function stride(m: ReturnType<typeof rigMotion>, { x, z, punt }: Pose) {
     x = dx * c - dz * s
     z = dx * s + dz * c
   }
-  const distance = m.init && m.boat === boat ? Math.hypot(x - m.x, z - m.z) : 0
+  // Only walk relative to the tread. One frame may contain several
+  // physics steps or none at all.
+  const now = escalatorTime()
+  const dt = now - m.beltTime
+  m.beltTime = now
+  const distance =
+    m.init && m.boat === boat ? Math.hypot(x - m.x - (belt?.x ?? 0) * dt, z - m.z - (belt?.z ?? 0) * dt) : 0
   m.x = x
   m.z = z
   m.boat = boat
@@ -949,7 +960,7 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
     [item?.itemName, item?.emoji, item?.servings !== undefined]
   )
   const motion = useRef<ReturnType<typeof rigMotion>>()
-  if (!motion.current) motion.current = rigMotion()
+  if (!motion.current) motion.current = rigMotion(local)
 
   useEffect(() => () => dispose(rig.root), [rig])
   useEffect(() => {
@@ -986,7 +997,8 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
     const eating = bite ? amount : 0
     // Two small nods during the pause at the mouth.
     const chew = eating ? eating * Math.sin((sipAge - 0.33) * 11.3) ** 2 : 0
-    const distance = stride(m, pose.current)
+    const belt = seated || punt ? undefined : movingStep(pose.current)
+    const observed = stride(m, pose.current, belt)
     // Turn the whole model, including its hand, by the shortest arc. This
     // visual turn is independent of camera input and the physics velocity.
     const tipAge = t - ages.current.tip
@@ -995,9 +1007,11 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
     const turn = facing - person.rotation.y
     const maxTurn = 4 * Math.PI * delta
     person.rotation.y =
-      !m.init || seated || controlling || distance > 5
+      !m.init || seated || controlling || observed > 5
         ? bodyYaw
         : person.rotation.y + clamp(Math.atan2(Math.sin(turn), Math.cos(turn)), -maxTurn, maxTurn)
+    const held = m.visitor?.(belt, y, person.rotation.y)
+    const distance = held ? 0 : observed
     const floor = seated || punt ? y : walkHeight(x, z, y)
     m.drop = followSurface(scene, pose.current, floor, !m.init || distance > 5 ? undefined : m.drop, delta)
     m.init = true
@@ -1013,7 +1027,19 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
     const height = 1.62 + bob - (controlling ? 0.54 * punt.low : 0)
     const worldHand = m.aim
     person.visible = !clipped
-    person.position.set(x, y + m.drop, z)
+    const cabin = local ? undefined : passengerFloor(pose.current)
+    person.position.set(x, cabin ?? y + m.drop, z)
+    // Keep the camera and network pose smooth on the incline. Settle
+    // the standing model onto a tread, releasing on either landing.
+    if (belt && m.move < 0.55 && (local || held)) {
+      const step = held ?? restingFeet(belt, person.rotation.y)
+      const weight =
+        (1 - T.MathUtils.smoothstep(m.move, 0, 0.55)) *
+        T.MathUtils.smoothstep(belt.pair.comb - Math.abs(belt.along), 0, 0.34)
+      person.position.x += step.x * weight
+      person.position.z += step.z * weight
+      person.position.y = T.MathUtils.lerp(person.position.y, step.y, weight)
+    }
     const look = clamp(pitch, -0.74, 0.86) * Math.max(0, Math.cos(yaw - bodyYaw))
     rig.aboard(punt, look)
     if (!local) rig.fade(transition.avatarOpacity(player.id, pose.current, now))

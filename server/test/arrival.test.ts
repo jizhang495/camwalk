@@ -2,6 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { pinGap, arrivalMessage, onPinLevel, sameMapPose } from '../../client/src/geo/arrival'
 import { terrainHeight } from '@camwalk/shared'
+import { arcadeFloor, hallPoint } from '../../client/src/three/arcadePlan'
+import { first, second } from '../../client/src/three/grandArcade/levels'
 import { sameLevel } from '../../client/src/three/motor'
 import { regionalFloor, walkHeight } from '../../client/src/three/walkHeight'
 
@@ -46,6 +48,17 @@ test('A blocked pin by Jesus Lock can stop on the bridge instead of the bank', (
   const end = { x: 221.3, y: walkHeight(221.3, -979), z: -979 }
   assert.equal(pinGap([end.x, end.z], pin), 0)
   assert.equal(arrivalMessage(end, pin, 'Dropped pin'), 'Stopped 4 m from the pin on safe ground.')
+})
+
+test('A Grand Arcade bridge pin uses the selected floor even at identical map coordinates', () => {
+  const pin = hallPoint(13.75, 87)
+  const [x, z] = pin
+  const lower = { x, y: arcadeFloor + first, z }
+  const upper = { x, y: arcadeFloor + second, z }
+  assert.equal(onPinLevel(lower.y, pin, upper.y), false)
+  assert.equal(arrivalMessage(lower, pin, 'Upper bridge', upper.y), 'Stopped 5 m from the pin on safe ground.')
+  assert.equal(arrivalMessage(upper, pin, 'Upper bridge', upper.y), 'Arrived at Upper bridge')
+  assert.equal(arrivalMessage(lower, pin, 'Dropped pin', lower.y), 'Arrived at your pin')
 })
 
 test('the bank beside Jesus Lock is near the pin but below its footbridge', () => {

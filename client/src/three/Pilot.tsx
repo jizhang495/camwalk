@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MutableRefObject } from 'react'
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type MutableRefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js'
 import { Ray, Raycaster, Vector2, Vector3, Euler } from 'three'
@@ -37,6 +37,13 @@ import {
 } from '@react-three/rapier'
 import { axisHeight, halfHeight, radius, pedestrian, standingEyeHeight } from './motor'
 import { followRoute, safeLanding, type Travel } from './navigation'
+import type { LiftOffer } from '../ArcadeLift'
+import { liftAction, passengerLifts } from './grandArcade/lifts'
+import { advanceEscalators } from './grandArcade/escalators'
+import { movingStep, rideStep } from './grandArcade/riding'
+import { StreetConditions } from './life/conditions'
+import { afterArcade, prepareArcade } from './grandArcade/arrival'
+import { arcadeCrossing } from './grandArcade/crossing'
 import { blinkAim, castTarget, groundWalk, type GroundWalk } from './groundWalk'
 import type { BlinkEffect } from './BlinkEffects'
 import { besideLeader, companionLanding } from './companions'
@@ -94,6 +101,7 @@ export type PilotProps = {
   pad: MutableRefObject<Pad>
   interact: (p: Place) => void
   show: (p?: Place) => void
+  showLift: (offer?: LiftOffer) => void
   fleet: HireFleetState
   onDeck: (mode: PuntMode) => void
   onShoreJump: (available: boolean) => void
@@ -143,6 +151,9 @@ export function Pilot(props: PilotProps) {
   current.current = props
   const keys = useRef(new Set<string>())
   const [gamepad] = useState(gamepadControls)
+  const [arcade] = useState(arcadeCrossing)
+  const { walkers } = useContext(StreetConditions)
+  const cars = useRef<ReturnType<typeof passengerLifts>>()
   const gamepadUnavailable = useRef(false)
   // A tap can start and end between physics steps. Consume its press once,
   // independently of whether the control is still held on the next step.
@@ -226,9 +237,13 @@ export function Pilot(props: PilotProps) {
   const cameraBall = useRef<InstanceType<typeof rapier.Ball>>()
   useLayoutEffect(() => {
     const k = pedestrian(world)
+    const banks = passengerLifts(world, rapier, (offer) => current.current.showLift(offer))
+    cars.current = banks
     motor.current = k
     cameraBall.current = new rapier.Ball(cameraRadius)
     return () => {
+      banks.dispose()
+      cars.current = undefined
       k.dispose()
       motor.current = undefined
     }
@@ -391,6 +406,7 @@ export function Pilot(props: PilotProps) {
       if (jumpPointer.current === e.pointerId) jumpPointer.current = undefined
     }
     function reset() {
+      arcade.cancel()
       keys.current.clear()
       clearCursor()
       input.blink = undefined
@@ -665,11 +681,22 @@ export function Pilot(props: PilotProps) {
       current.current.onGamepadTakeover()
     }
     if (jumpPressed) pendingJump.current ??= 'controller'
-    if (interactPressed) trigger.current = true
+    if (interactPressed) {
+      const offer = cars.current?.offer
+      if (offer) {
+        // The controller action calls at a landing. A second press
+        // inside moves on by one floor, cycling at the top.
+        liftAction(
+          offer,
+          offer.inside ? (offer.lift.motion.floor + 1) % offer.lift.stops.length : offer.landing
+        )
+      } else trigger.current = true
+    }
     if (blinkPressed) pad.current.blink = 'facing'
     if (canCharge && castRizz) pendingRizz.current.add(castRizz)
   }, -3)
   useBeforePhysicsStep(() => {
+    advanceEscalators(world.timestep)
     const player = body.current,
       capsule = collider.current,
       kcc = motor.current
@@ -692,6 +719,10 @@ export function Pilot(props: PilotProps) {
     const jump = !paused && !!pendingJump.current
     // Seated walkers consume the press to stand up in the interaction frame.
     if (!p.seated) pendingJump.current = undefined
+    if (cars.current?.step(p, world.timestep, walkers)) {
+      kcc.place(player, p)
+      return
+    }
     const crossing = shoreJump.current
     if (crossing) {
       crossing.elapsed += world.timestep
@@ -710,6 +741,7 @@ export function Pilot(props: PilotProps) {
     // Keep gravity and camera controls live. A new walk command can
     // start at impact, without waiting for the recovery animation.
     if (casting.current.length && !p.punt && !p.seated) {
+      arcade.cancel()
       kcc.move(player, capsule, p, 0, 0, false, jumpHeld)
       return
     }
@@ -721,6 +753,25 @@ export function Pilot(props: PilotProps) {
     let dx = (s * Math.cos(p.yaw) - f * Math.sin(p.yaw)) * scale
     let dz = (-s * Math.sin(p.yaw) - f * Math.cos(p.yaw)) * scale
 
+    if (
+      paused ||
+      travel ||
+      p.seated ||
+      p.punt ||
+      jump ||
+      k.has('KeyS') ||
+      pad.current.blink ||
+      pad.current.use ||
+      trigger.current
+    )
+      arcade.cancel()
+    else {
+      const step = arcade.step(p, dx, dz, f, speed, world.timestep)
+      if (step) {
+        dx = step.x
+        dz = step.z
+      }
+    }
     if (pad.current.blink) tryBlink(player, p)
     if (!travel) {
       guide.current = undefined
@@ -744,7 +795,10 @@ export function Pilot(props: PilotProps) {
           // and the friend's current position once, at the handoff.
           if (transition.effect?.waiting(performance.now())) return
           const landing = companionLanding(travel, (at, feet) => safeLanding(world, rapier, player, at, feet))
-          if (landing && transition.effect && !gl.xr.isPresenting && transition.depart(p, landing)) return
+          if (landing && transition.effect && !gl.xr.isPresenting && transition.depart(p, landing)) {
+            prepareArcade(camera, landing)
+            return
+          }
           trip.current = id
           if (leader) leader.warp = false
           if (!landing)
@@ -772,7 +826,11 @@ export function Pilot(props: PilotProps) {
               current.current.fleet.aboard(p, punt)
             } else kcc.place(player, p)
             const hop = transition.commit(p)
-            if (hop) onArrivalFrame(camera, () => transition.ready(hop))
+            if (hop)
+              onArrivalFrame(
+                camera,
+                afterArcade(camera, p, () => transition.ready(hop))
+              )
             beforeSeat.current = undefined
             if (punt) {
               // Send the passenger arrival before a second physics step
@@ -783,7 +841,7 @@ export function Pilot(props: PilotProps) {
               teleported.current = true
             }
             if (travel.meet) finish('Joined ' + label + (punt ? ' on the punt.' : ' on their walk.'))
-            else if (!leader) finish(arrivalMessage(landing, point, label))
+            else if (!leader) finish(arrivalMessage(landing, point, label, travel.targetY))
           }
           return
         }
@@ -797,7 +855,14 @@ export function Pilot(props: PilotProps) {
           beforeSeat.current = undefined
           kcc.place(player, p)
         }
-        if (!leader) guide.current = followRoute(p, point, ground?.target.y, ground?.path)
+        if (!leader)
+          guide.current = followRoute(
+            p,
+            point,
+            ground?.target.y ?? travel.targetY,
+            ground?.path,
+            ground?.heights
+          )
         return
       } else if (leader && p.punt) {
         // Ride the hull, even when the leader is several metres away at
@@ -828,7 +893,7 @@ export function Pilot(props: PilotProps) {
             p.yaw = p.bodyYaw = Math.atan2(p.x - site.view[0], p.z - site.view[1])
             p.pitch = site.pitch
           }
-          finish(arrivalMessage(p, point, label))
+          finish(arrivalMessage(p, point, label, travel.targetY))
         } else if (motion === 'unreachable') finish('No walking route found. Try another pin.')
         else if (motion === 'blocked')
           finish(ground ? 'The way is blocked.' : 'The way is blocked. Walk around it or pick another pin.')
@@ -861,7 +926,13 @@ export function Pilot(props: PilotProps) {
         return
       }
     }
-    kcc.move(player, capsule, p, dx, dz, jump && 'variable', jumpHeld)
+    const belt = kcc.supported && movingStep(p)
+    if (belt) {
+      if (!dx && !dz && !jump) return rideStep(player, p, belt, world.timestep)
+      dx += belt.x
+      dz += belt.z
+    }
+    kcc.move(player, capsule, p, dx, dz, jump && !cars.current?.offer?.inside && 'variable', jumpHeld)
     const lawn = onPembrokeLawn(p.x, p.z)
     if (lawn && !inGrass.current) current.current.notify('Pip · Keep off the grass! The daisies are studying.')
     inGrass.current = lawn
