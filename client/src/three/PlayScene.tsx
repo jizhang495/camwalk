@@ -8,13 +8,14 @@ import { preloadLighting } from './Sky'
 import { WorldModel } from './WorldModel'
 import { Rain } from './Environment'
 import { startupMark } from './startup'
+import { streetDepth } from './viewDepth'
 
 const renderer = {
   antialias: true,
   alpha: false,
   powerPreference: 'high-performance',
 } as const
-const camera = { near: 0.08, far: 310, fov: 75 }
+const camera = { near: 0.08, far: streetDepth, fov: 75 }
 
 // Keep street verification on the same renderer, lighting and physics as live play.
 export function PlayScene({

@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "resolveJsonModule": true
   },
-  "include": ["client/src", "client/vite.config.ts", "server/src", "server/test", "shared"]
+  "include": ["client/src", "client/vite.config.ts", "server/src", "server/test", "shared", "tools/horizon"]
 }

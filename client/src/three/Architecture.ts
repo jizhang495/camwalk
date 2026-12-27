@@ -749,3 +749,9 @@ export function paintCoreBuilding(k: Kit, id: string, sample?: RoofSampler) {
     for (const b of group) if (b.id === id) building(k, b, sample)
   }
 }
+
+// Offline exports need the precise district owner to hand a whole building
+// to the neighbourhood, including the split Blue Boar shells above.
+export function* coreModels() {
+  for (const [key, buildings] of grid) yield { key, buildings, paint: building }
+}

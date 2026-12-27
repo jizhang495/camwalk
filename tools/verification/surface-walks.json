@@ -1,0 +1,7 @@
+[
+  { "id": "w134519873", "name": "King’s Parade", "from": [15.6, -60], "to": [15.6, -110.4] },
+  { "id": "w98523435", "name": "Clare Memorial Court", "from": [-538.8, -132], "to": [-508.8, -129.6] },
+  { "id": "w1159704447", "name": "Station Square", "from": [1332, 1060.8], "to": [1346.4, 1000.8] },
+  { "id": "market", "name": "Market Square", "from": [117.6, -153.6], "to": [121.2, -129.6] },
+  { "id": "w1113762764", "name": "Gwydir Street", "from": [1464, 352.8], "to": [1467.6, 336] }
+]

@@ -16,6 +16,7 @@ build/
 *.sqlite-shm
 *.tsbuildinfo
 test-results/
+/client/public/assets/horizon/
 /camwalk.tgz
 __pycache__/
 .venv/

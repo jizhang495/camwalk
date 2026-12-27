@@ -3,16 +3,21 @@ import { useFrame } from '@react-three/fiber'
 import type { Group } from 'three'
 import { type Kit, build, disposeGroup, terrain as drape } from './kit'
 import { signVisibility } from './signFaces'
+import { streetDetails } from './viewDepth'
 
-type Props = { paint: (k: Kit) => void; terrain?: boolean; prepared?: Group }
+type Props = { paint: (k: Kit) => void; terrain?: boolean; prepared?: Group; landmark?: boolean }
 
-export const Model = memo(function Model({ paint, terrain, prepared }: Props) {
+export const Model = memo(function Model({ paint, terrain, prepared, landmark }: Props) {
   const model = useMemo(
     () => prepared ?? build(terrain ? (k) => drape(k, () => paint(k)) : paint),
     [paint, terrain, prepared]
   )
   const update = useMemo(() => signVisibility(model), [model])
-  useFrame(({ camera, gl }) => update(camera, gl.xr.isPresenting))
+  const cull = useMemo(() => (landmark ? undefined : streetDetails(model)), [model, landmark])
+  useFrame(({ camera, gl }) => {
+    cull?.(camera)
+    update(camera, gl.xr.isPresenting)
+  })
   useEffect(() => {
     // A prebuilt model belongs to its producer, even if this mount suspends.
     if (!prepared) return () => disposeGroup(model)

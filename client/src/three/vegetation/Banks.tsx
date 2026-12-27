@@ -1,10 +1,12 @@
 import { useEffect, useMemo } from 'react'
+import { useFrame } from '@react-three/fiber'
 import * as T from 'three'
 import { terrainHeight } from '@camwalk/shared'
 import { city } from '../../geo'
 import { rng } from '../../art/pixel'
 import { bridges, nearest, roadWidth } from '../streetPlan'
 import { inCam } from '../terrainMesh'
+import { streetDetails } from '../viewDepth'
 
 // A clump of bent blades. A darker root and straw-coloured upper edge keep
 // the bank legible under reflected light without a second shadow pass.
@@ -113,6 +115,8 @@ function grow() {
 
 export function Banks() {
   const { group, dispose } = useMemo(grow, [])
+  const cull = useMemo(() => streetDetails(group), [group])
+  useFrame(({ camera }) => cull(camera))
   useEffect(() => dispose, [dispose])
   return <primitive object={group} />
 }

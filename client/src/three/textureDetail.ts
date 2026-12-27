@@ -10,6 +10,7 @@ import type {
   WebGLRenderer,
 } from 'three'
 import { detailScale } from './zoom'
+import { streetFrustumDepth } from './viewDepth'
 import { detailUpload, openingUploads, prepareThumbnail, savedPreview } from './firstUpload'
 import {
   foreground,
@@ -413,6 +414,7 @@ function coverage(gl: WebGLRenderer, scene: Scene, camera: Camera, now: number) 
   refreshAt = scale === 1 ? now + 600 : now
   height = gl.domElement.height
   frustum.setFromProjectionMatrix(projection.copy(view))
+  streetFrustumDepth(frustum, camera)
   if (!pending.size) return
   for (const item of pending.values()) item.score = 0
   // Projection includes wheel zoom and the drawing buffer includes device

@@ -17,7 +17,6 @@ import { useOpeningPhase } from '../WalkOpening'
 import { Neighbourhood, Sunlight } from './Cambridge'
 import { cityCollision } from './CitySurface'
 import { supportsCitySpawns } from './navigation'
-import { Pembroke } from './Pembroke'
 import { MarketLife } from './MarketLife'
 import { preloadTrees, useTreeTextures } from './Trees'
 import { chapelSurvey } from './ChapelPhoto'
@@ -137,20 +136,12 @@ function ExportedCity({ children, onIncompatible }: { children: ReactNode; onInc
 }
 const market = <MarketLife />
 
-function LocalCity({ floor, children }: { floor?: Group; children: ReactNode }) {
+function LocalCity({ floor, daylight, children }: { floor?: Group; daylight: boolean; children: ReactNode }) {
   // Trees reads this same loader cache near the end of Neighbourhood. Suspend
   // here first so the initial texture wait doesn't discard a whole city build.
   useTreeTextures()
   // Keep scenery stable when room and voice updates reach the players.
-  const scenery = useMemo(
-    () => (
-      <>
-        <Neighbourhood preparedGround={floor} />
-        <Pembroke />
-      </>
-    ),
-    [floor]
-  )
+  const scenery = useMemo(() => <Neighbourhood preparedGround={floor} daylight={daylight} />, [floor, daylight])
   return (
     <>
       {scenery}
@@ -221,7 +212,11 @@ export function WorldModel({ night, rain, children }: { night: boolean; rain: bo
   if (custom === undefined || (!custom && !floor)) return null
   // Mount the player only once its ground exists. Entering a room never
   // changes the selected model, camera, or physics world.
-  const local = <LocalCity floor={floor}>{children}</LocalCity>
+  const local = (
+    <LocalCity floor={floor} daylight={!night && !rain}>
+      {children}
+    </LocalCity>
+  )
   return (
     <Suspense fallback={null}>
       <Sunlight night={night} rain={rain}>

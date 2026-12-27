@@ -39,6 +39,7 @@ import { createWorld } from './server/src/world.ts'
 import { once } from 'node:events'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 const app = createWorld(':memory:')
 app.http.listen(0, '127.0.0.1')
 await once(app.http, 'listening')
@@ -50,6 +51,11 @@ try {
   assert.ok(entry && (await fetch(origin + entry, { method: 'HEAD' })).ok)
   const panorama = await fetch(origin + '/panoramas/cambridge.jpg', { method: 'HEAD' })
   assert.ok(panorama.ok && panorama.headers.get('content-type') === 'image/jpeg')
+  const horizon = await (await fetch(origin + '/assets/horizon/index.json')).json()
+  assert.ok(horizon.source && horizon.tiles.length)
+  const hash = horizon.tiles[0][1][0]
+  const tile = await fetch(origin + '/assets/horizon/' + hash + '.bin')
+  assert.equal(gunzipSync(await tile.arrayBuffer()).toString('ascii', 0, 4), 'CWH2')
   assert.equal(await (await fetch(origin + '/revision.txt')).text(), readFileSync('REVISION', 'utf8'))
   assert.ok((await fetch(origin + '/api/session')).ok)
 } finally {

@@ -50,6 +50,12 @@ for (let p = 0; p < bytes.length; ) {
   p += 7 + bytes[p + 4] * 4 + bytes[p + 5] * 3 + bytes[p + 6] * 2
 }
 
+// Survey cells intersecting the level Cam, including wholly wet cells
+// and cuts too narrow to contain the centre of a cell.
+export function* camCutCells() {
+  for (const p of cells.values()) yield [data.getInt16(p, true), data.getInt16(p + 2, true)] as const
+}
+
 type Face = (x: number, z: number, u: number, v: number, r: number, s: number) => void
 type Edge = (x: number, z: number, u: number, v: number) => void
 

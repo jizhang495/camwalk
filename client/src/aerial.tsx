@@ -17,7 +17,6 @@ import { buildingDetails } from './three/blocks'
 import { Neighbourhood, Sunlight } from './three/Cambridge'
 import { arcadeViews } from './three/grandArcade/review'
 import { CrowdMode } from './three/People'
-import { Pembroke } from './three/Pembroke'
 
 declare global {
   interface Window {
@@ -153,7 +152,6 @@ function Blocks() {
       <CrowdMode.Provider value={survey || review ? 'still' : 'hidden'}>
         <Neighbourhood sample={street ? undefined : surveyMesh} />
       </CrowdMode.Provider>
-      <Pembroke />
     </Physics>
   )
 }

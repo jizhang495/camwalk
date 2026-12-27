@@ -1,5 +1,6 @@
 import { Frustum, Matrix4, PerspectiveCamera, Sphere, type Camera } from 'three'
 import { city } from '../geo'
+import { streetFrustumDepth } from './viewDepth'
 
 export const river = city.water.filter((f) => f.tags.name === 'River Cam' || f.tags.name === 'Mill Pond')
 export const mirrorDistance = 75
@@ -51,6 +52,7 @@ export class StreetFrustum extends Frustum {
     this.setFromProjectionMatrix(
       this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
     )
+    streetFrustumDepth(this, camera)
     this.mirror = nearRiver(camera)
     if (this.mirror) {
       this.planes[4].constant = this.planes[5].constant = Infinity

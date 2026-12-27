@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { horizonDepth, streetDepth } from './viewDepth'
 
 // For static, shadow-receiving tiles. WebGLRenderer updates an LOD before
 // visiting its children, once for the street camera and again for the Cam.
@@ -18,7 +19,8 @@ export class StaticTiles extends T.LOD {
       this.clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
     )
     const e = camera.matrixWorldInverse.elements
-    this.view.planes[4].setComponents(e[2], e[6], e[10], e[14] + camera.far)
+    const far = camera.far === horizonDepth ? streetDepth : camera.far
+    this.view.planes[4].setComponents(e[2], e[6], e[10], e[14] + far)
     for (const child of this.children) {
       let box = this.boxes.get(child)
       if (!box) {
