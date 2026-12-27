@@ -4,7 +4,7 @@ Checked 18 December 2026 on `cb1cdd4`. The [approach list](../../client/src/geo/
 
 ## Grand Arcade
 
-Walk into the open 6.65 m recess and aim for a gap between the glass guards. The doors swing towards the street. Keep moving forward until they start opening, then you can release the controls. Your character finishes crossing in about a second and a half at the usual pace. Slower walking settings take longer. Steer away or back up to cancel. The same step works on the way out.
+Walk through the open 6.65 m recess towards the central pair of glass doors or either side door. In CamWalk the doors stay open on clear days. In rain or at night they swing towards the street as you approach, opening earlier if you sprint. Keep moving forward to cross at your chosen speed. Once your character starts lining up with a doorway, you can let go to finish the step automatically. Steer away or back up to cancel. The same step works on the way out.
 
 Follow the paired floor bands under the first two bridges. Pass Costa and turn right into the long gallery. Just before Lion Yard, the passage on the left by the North lifts leads to Fisher Square. The South lobby beside John Lewis has return stairs and a lift up to both bridges. Go up one floor to cross into Lion Yard or two floors to reach Castle Fine Art. The [Grand Arcade record](../../tools/buildings/sites/w273015950.json) gives the evidence and estimated dimensions.
 

@@ -4,10 +4,10 @@ import { Frustum, Matrix4, Sphere, Vector3, type Group } from 'three'
 import { useTravelTransition } from '../../travelTransition'
 import {
   arcadeFloor,
-  doorGuard,
   doorHead,
   doorPoint,
   doorSide,
+  doorSwingDepth,
   hallPoint,
   hallLocal,
   hallOpening,
@@ -24,7 +24,7 @@ const [x, z] = hallPoint((hallOpening[0] + hallOpening[1]) / 2, hallStart)
 const opening = new Sphere(new Vector3(x, arcadeFloor + 1.9, z), 3.9)
 const threshold = new Sphere(
   new Vector3(doorPoint[0], arcadeFloor + doorHead / 2, doorPoint[1]),
-  Math.hypot(doorSide, doorHead / 2, doorGuard.depth)
+  Math.hypot(doorSide, doorHead / 2, doorSwingDepth)
 )
 
 const passages = Object.values(gates).map(

@@ -7,10 +7,11 @@ import {
   arcadeSoffit,
   arcadeYaw,
   bridgeStart,
-  doorGuard,
   doorHalf,
   doorHalfDepth,
   doorHead,
+  doorScreenHalfDepth,
+  doorScreenWidth,
   doorSide,
   hallEnd,
   hallOpening,
@@ -30,13 +31,13 @@ const limestone = 'portland:#f6d8ac',
   dark = '#25242a'
 const ceiling = arcadeFrontLevel() + arcadeSoffit - arcadeFloor
 
-// The central pair and two singles share one bronze transom. The slim
-// glass screens between openings protect the leaves when fully open.
+// The central pair and two singles share one bronze transom. Keep the
+// fixed sidelights flush with the jambs at the inner end of the recess.
 // https://www.chapmantaylor.com/news/uniqlo-opens-first-cambridge-store-at-grand-arcade
 function doors(k: Kit) {
   const depth = 2 * doorHalfDepth
   const head = ceiling - doorHead
-  const edge = doorHalf + doorGuard.width
+  const edge = doorHalf + doorScreenWidth
   k.box(0, doorHead + head / 2, 0, 2 * lobbyWidth, head, depth, bronze)
   k.box(0, doorHead + head / 2 + 0.032, 0, 2 * edge - 0.072, head - 0.098, depth + 0.022, '#131823')
   for (const side of [-1, 1]) {
@@ -50,29 +51,17 @@ function doors(k: Kit) {
       depth + 0.01,
       'glass:#67717a'
     )
-    const x = side * (doorHalf + doorGuard.width / 2)
-    k.box(x, doorHead / 2, 0, doorGuard.width, doorHead, 0.012, 'plateGlass:#c5dbe1')
+    const x = side * (doorHalf + doorScreenWidth / 2)
+    k.box(x, doorHead / 2, 0, doorScreenWidth, doorHead, 0.012, 'plateGlass:#c5dbe1')
     for (const u of [doorHalf + 0.046, edge - 0.046, doorSide + 0.046]) {
       const jamb = side * u
-      const span = u < edge ? 0.118 : depth
+      const span = u < edge ? 2 * doorScreenHalfDepth : depth
       k.box(jamb, doorHead / 2, 0, 0.092, doorHead, span, bronze)
       k.box(jamb, doorHead / 2, 0, 0.017, doorHead, span + 0.009, satin)
     }
-    k.box(x, 0.089, 0, doorGuard.width, 0.174, 0.094, bronze)
-    const end = doorGuard.depth
-    for (const u of [doorHalf + 0.12, edge - 0.12]) {
-      const guard = side * u
-      k.box(guard, doorHead / 2, end / 2, 0.012, doorHead - 0.26, end - 0.1, 'plateGlass:#c5dbe1')
-      k.box(guard, doorHead / 2, end - 0.038, 0.069, doorHead, 0.076, bronze)
-      k.box(guard, doorHead / 2, end, 0.025, doorHead, 0.007, satin)
-      for (const y of [0.157, 1.046, doorHead - 0.052])
-        k.box(guard, y, end / 2, 0.061, y > 1 && y < 2 ? 0.042 : 0.103, end - 0.02, bronze)
-    }
-    k.box(x, doorHead / 2, end - 0.032, doorGuard.width - 0.24, doorHead - 0.24, 0.012, 'plateGlass:#c5dbe1')
-    k.box(x, 1.046, end - 0.032, doorGuard.width - 0.24, 0.042, 0.048, bronze)
-    for (const v of [-0.011, end - 0.021])
-      for (const j of [-1, 0, 1])
-        k.box(x + j * 0.082, 1.472, v, 0.045, 0.045, 0.009, '#fff8e3', 0, 0, Math.PI / 4)
+    k.box(x, 0.089, 0, doorScreenWidth, 0.174, 0.094, bronze)
+    for (const j of [-1, 0, 1])
+      k.box(x + j * 0.082, 1.472, 0, 0.045, 0.045, 0.017, '#fff8e3', 0, 0, Math.PI / 4)
     for (const u of [doorHalf - 0.424, edge + 0.424])
       k.box(side * u, doorHead + 0.039, 0, 0.852, 0.056, depth + 0.034, satin)
     k.box(0, doorHead + 0.037, side * 0.151, 0.184, 0.061, 0.069, dark)

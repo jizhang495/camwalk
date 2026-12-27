@@ -62,14 +62,20 @@ export function hallLocal(x: number, z: number): Vec2 {
 // Start the level deck just under the falling flags for a flush crossing.
 export const floorStart = 6.3
 export const arcadeFloor = terrainHeight(...arcadePoint(0, -lobbyDepth)) + 0.012
-// A central pair and two singles. The leaves swing towards the street
-// and park against the glass guards. Allow for a downhill sprint jump
-// with the camera at its highest under the operator covers.
+// A central pair and two singles in one plane, with a narrow fixed
+// sidelight between the openings. Only the moving leaves project into
+// the recess. Keep the full swing in view even as the camera turns.
 export const doorHalf = 1.58
 export const doorSide = lobbyWidth - 0.14
 export const doorHalfDepth = 0.12
 export const doorHead = 3.46
-export const doorGuard = { width: 0.56, depth: 1.72 }
+export const doorScreenWidth = 0.56
+export const doorScreenHalfDepth = 0.06
+export const doorPivot = 0.095
+export const centreLeaf = { pivot: doorHalf + 0.04, width: doorHalf + 0.03 }
+const outerPivot = doorHalf + doorScreenWidth - 0.04
+export const outerLeaf = { pivot: outerPivot, width: doorSide - outerPivot - 0.012 }
+export const doorSwingDepth = 1.72
 // The leaves swing into the recess. Pick up the street approach earlier
 // to allow the same time to open on the two sides of the threshold.
 export const doorApproach = { street: 4.5, hall: 3.6 }
@@ -116,17 +122,17 @@ export const arcadeFurniture = [directory, bench].map(({ x, s, width, depth, hei
   ],
 }))
 for (const side of [-1, 1]) {
-  const left = side > 0 ? doorHalf : -doorHalf - doorGuard.width
-  const right = left + doorGuard.width
+  const left = side > 0 ? doorHalf : -doorHalf - doorScreenWidth
+  const right = left + doorScreenWidth
   arcadeFurniture.push({
-    id: 'w273015950-guard' + side,
+    id: 'w273015950-sidelight' + side,
     tags: {},
-    height: arcadeFrontLevel() + arcadeSoffit - arcadeFloor,
+    height: doorHead,
     points: [
-      arcadePoint(left, -lobbyDepth + doorGuard.depth),
-      arcadePoint(left, -lobbyDepth - doorHalfDepth),
-      arcadePoint(right, -lobbyDepth - doorHalfDepth),
-      arcadePoint(right, -lobbyDepth + doorGuard.depth),
+      arcadePoint(left, -lobbyDepth + doorScreenHalfDepth),
+      arcadePoint(left, -lobbyDepth - doorScreenHalfDepth),
+      arcadePoint(right, -lobbyDepth - doorScreenHalfDepth),
+      arcadePoint(right, -lobbyDepth + doorScreenHalfDepth),
     ],
   })
 }
