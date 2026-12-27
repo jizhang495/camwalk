@@ -1,5 +1,6 @@
 import { landingHeight, terrainHeight, withinCity } from '@camwalk/shared'
 import { arcadeFurniture, hallLocal, hallPoint } from './arcadePlan'
+import { cabinAt } from './grandArcade/decks'
 import { arcadeHeight, arcadeLevelClear, arcadeSolids } from './grandArcade/collision'
 import { courtFixtures } from './grandArcade/courtFixtures'
 import { lionFixtures } from './grandArcade/lionFixtures'
@@ -680,7 +681,7 @@ const streetSegments = namedWays.flatMap((f) =>
 // The HUD shows the actual street. The wider multiplayer zones
 // are deliberately left unchanged so nearby visitors can keep chatting.
 export function nearbyStreet({ x, z, y }: { x: number; z: number; y?: number }) {
-  if (arcadeHeight(x, z, y) !== undefined) {
+  if (arcadeHeight(x, z, y) !== undefined || cabinAt(x, z, y)) {
     const [u, s] = hallLocal(x, z)
     if (u < -12 && s < 80) return 'John Lewis'
     return u >= 73.5 && (u > 89 || s < 120) ? 'Lion Yard' : 'Grand Arcade'

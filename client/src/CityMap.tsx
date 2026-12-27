@@ -52,10 +52,12 @@ import type { Connection } from './App'
 import { LeaveWalkLink } from './ProjectLinks'
 import type { Vec2 } from './geo'
 import { onPinLevel, pinGap, sameMapPose } from './geo/arrival'
+import { arcadeLevel, drawArcade, drawRoute, droppedPin, showsArcade, viewFloor } from './geo/arcadeMap'
+import { arcadeDirectory, arcadeFloors, arcadeStops, floorForHeight } from './geo/arcadeStops'
+import { sameLevel } from './three/motor'
 import { regionalFloor } from './three/walkHeight'
 import {
   coords,
-  ink,
   loadMapContext,
   locator,
   mapContextReady,
@@ -75,6 +77,7 @@ import {
   resolveWaypoint,
   searchWaypoints,
   walkingOptions,
+  type WalkPlan,
   type Waypoint,
 } from './geo/walkingRoute'
 import { streetViews, streetPreview } from './geo/previews'
@@ -141,7 +144,9 @@ function pin(place: Waypoint): Place {
 const featured = [
   ...places,
   ...regionalSites.filter((site) => !streetViews.some((s) => s.name === site.name)).map(pin),
-  ...streetViews.filter((site) => !places.some((p) => p.name === site.name)).map(pin),
+  ...streetViews
+    .filter((site) => !places.some((p) => p.name === site.name))
+    .map(({ name, pos }) => pin({ name, pos })),
 ]
 type Travel = {
   following?: string
@@ -164,24 +169,26 @@ export type CityMapProps = Travel & {
   onOpen: () => void
   onClose: () => void
 }
-type MapState = {
+type MapState = WalkPlan & {
   me: Pose
   friends: Player[]
   pings: { by: string; at: number; name: string; color: string; pos: Vec2; mine: boolean }[]
   waypoint?: Waypoint
   gate?: Waypoint
-  path: Vec2[]
   metres: number
 }
 
 const metres = (n: number) => (n >= 1000 ? (n / 1000).toFixed(1) + ' km' : Math.round(n) + ' m')
+// Two departments can be directly above one another. Only indoor pins
+// supply an elevation, so street distances keep their usual map scale.
+const directMetres = (me: Pose, [x, z]: Vec2, y = me.y) => metres(Math.hypot(x - me.x, z - me.z, y - me.y))
 const status = ({ metres: m, path, waypoint, me }: MapState) => {
-  if (me.punt && waypoint) return metres(distance(coords(me), waypoint.pos)) + ' from pin'
+  if (me.punt && waypoint) return directMetres(me, waypoint.pos, waypoint.y) + ' from pin'
   if (!path.length && (!waypoint || pinGap(coords(me), waypoint.pos))) return 'No walking route'
   if (m >= 4) return metres(m)
   const gap = waypoint && pinGap(coords(me), waypoint.pos)
   if (gap) return metres(gap) + ' from pin'
-  if (waypoint && !onPinLevel(me.y, waypoint.pos)) return m > 0 ? metres(m) : 'No walking route'
+  if (waypoint && !onPinLevel(me.y, waypoint.pos, waypoint.y)) return m > 0 ? metres(m) : 'No walking route'
   if (waypoint && regionalCourtNames.has(waypoint.name)) return 'At exterior stop'
   return waypoint && exteriorEntrances.has(waypoint.name) ? 'At entrance' : 'Arrived'
 }
@@ -227,7 +234,7 @@ export function CityMap({
     let timer: number | undefined
     function track(id: string, p: Pose) {
       const old = live.get(id)
-      if (!old || (p.x === old.x && p.z === old.z)) return
+      if (!old || (p.x === old.x && p.z === old.z && sameLevel(p.y, old.y))) return
       live.set(id, { ...old, ...p })
       if (timer === undefined)
         timer = window.setTimeout(() => {
@@ -261,9 +268,14 @@ export function CityMap({
   // the path beneath it. Use the same floor test as the route grid
   // so climbing a hill doesn't trigger extra route searches.
   const onDeck = !!waypoint && !me.punt && regionalFloor(me.x, me.z, me.y) !== undefined
-  const { path: route, gate } = useMemo(
+  const hereLevel = waypoint && !me.punt ? arcadeLevel(me) : undefined
+  const {
+    path: route,
+    heights,
+    gate,
+  } = useMemo(
     () => (waypoint && !me.punt ? walkingOptions(coords(me), waypoint, me.y) : { path: [] }),
-    [waypoint, !!me.punt, Math.floor(me.x / 4), Math.floor(me.z / 4), onDeck]
+    [waypoint, !!me.punt, Math.floor(me.x / 4), Math.floor(me.z / 4), onDeck, hereLevel]
   )
   // Trim the part behind the avatar between replans. Turning in place or
   // receiving a teammate update doesn't change the remaining distance.
@@ -272,6 +284,8 @@ export function CityMap({
     const here: Vec2 = [me.x, me.z]
     let first = 1
     for (let i = 1; i < route.length - 1; i++) {
+      const y = heights?.[i]
+      if (y !== undefined && !sameLevel(me.y, y)) break
       const [x, z] = route[i],
         [u, w] = route[i + 1]
       if (distance(here, route[i]) > 6) break
@@ -279,10 +293,17 @@ export function CityMap({
     }
     const path = route.slice(first - 1)
     path[0] = here
+    const levels = heights?.slice(first - 1)
+    if (levels && levels[0] !== undefined) levels[0] = me.y
     let metres = 0
-    for (let i = 1; i < path.length; i++) metres += distance(path[i], path[i - 1])
-    return { path, metres }
-  }, [route, me.x, me.z])
+    for (let i = 1; i < path.length; i++) {
+      const a = levels?.[i - 1],
+        b = levels?.[i]
+      const d = distance(path[i], path[i - 1])
+      metres += a !== undefined && b !== undefined ? Math.hypot(d, b - a) : d
+    }
+    return { path, metres, heights: levels }
+  }, [route, heights, me.x, me.z, me.y])
   const state: MapState = { me, friends, pings, waypoint, gate, ...remaining }
   if (hidden) return null
   return open ? (
@@ -327,7 +348,9 @@ function Minimap({ state, open }: { state: MapState; open: () => void }) {
     const view = { x: me.x, z: me.z, scale: 1.38, width: 168, height: 168 }
     p.save()
     radar(p, view, me.yaw)
-    ink(p, view, path, true)
+    const level = arcadeLevel(me)
+    if (level !== undefined) drawArcade(p, view, level)
+    drawRoute(p, view, state, level, true)
     function dot(pos: Vec2, color: string, r: number, edge = false) {
       let [x, y] = mapPoint(view, pos)
       const d = Math.hypot(x - 84, y - 84)
@@ -346,8 +369,13 @@ function Minimap({ state, open }: { state: MapState; open: () => void }) {
     }
     for (const place of places) dot(place.pos, place.color, 4)
     if (berth) dot([berth.x, berth.z], '#106b61', 6.4, true)
-    else if (waypoint) dot(waypoint.pos, '#e3382a', 6.4, true)
+    else if (
+      waypoint &&
+      (level === undefined || waypoint.y === undefined || floorForHeight(waypoint.y).level === level)
+    )
+      dot(waypoint.pos, '#e3382a', 6.4, true)
     for (const player of friends) {
+      if (level !== undefined && (arcadeLevel(player) ?? level) !== level) continue
       const friend = coords(player)
       const d = distance(coords(me), friend)
       const angle = Math.atan2(friend[1] - me.z, friend[0] - me.x)
@@ -436,8 +464,8 @@ function fitSelection(v: View, me: Pose, place: Waypoint) {
   return scale <= full.scale ? full : bounds({ ...v, x: (u + me.x) / 2, z: (w + me.z) / 2, scale })
 }
 
-function focusPlace(v: View, { pos: [x, z] }: Waypoint) {
-  return bounds({ ...v, x, z, scale: Math.max(v.scale, 4.4) })
+function focusPlace(v: View, { pos: [x, z], y }: Waypoint) {
+  return bounds({ ...v, x, z, scale: Math.max(v.scale, y === undefined ? 4.4 : 6) })
 }
 
 function Atlas({
@@ -473,13 +501,32 @@ function Atlas({
   const [category, setCategory] = useState<Category>()
   const [tool, setTool] = useState<'pin' | 'ping'>()
   const placing = tool === 'ping' && !onPing ? undefined : tool
-  const [outsideTap, setOutsideTap] = useState(false)
+  const [pinHint, setPinHint] = useState<string>()
   useEffect(() => {
-    if (!outsideTap) return
-    const timeout = window.setTimeout(() => setOutsideTap(false), 2200)
+    if (!pinHint) return
+    const timeout = window.setTimeout(() => setPinHint(undefined), 2200)
     return () => window.clearTimeout(timeout)
-  }, [outsideTap])
+  }, [pinHint])
   const [aerial, setAerial] = useState(false)
+  const myLevel = arcadeLevel(me)
+  const pinLevel = waypoint?.y === undefined ? undefined : floorForHeight(waypoint.y).level
+  const [selectedLevel, selectLevel] = useState(myLevel ?? pinLevel ?? 0)
+  const revealFloor = useCallback((floor?: number) => {
+    if (floor === undefined) return
+    selectLevel(floor)
+    setAerial(false)
+  }, [])
+  const level = !aerial && showsArcade(v) ? selectedLevel : undefined
+  const pinVisible = pinLevel === undefined || level === undefined || pinLevel === level
+  const meVisible = level === undefined || myLevel === undefined || myLevel === level
+  const visibleFriends = useMemo(
+    () => (level === undefined ? friends : friends.filter((p) => (arcadeLevel(p) ?? level) === level)),
+    [friends, level]
+  )
+  function changeFloor(next: number) {
+    selectLevel(next)
+    setView((old) => viewFloor(old, next))
+  }
   const [expanded, expand] = useState(false)
   const shot = waypoint && streetPreview(waypoint.name)
   const [tiles, setTiles] = useState<(HTMLImageElement | undefined)[]>([])
@@ -519,9 +566,17 @@ function Atlas({
   }, [aerial])
   const results: Place[] = useMemo(() => {
     if (query.trim()) return searchWaypoints(query).map(pin)
-    if (category) return sites.filter((site) => site.category === category).map(pin)
+    if (category)
+      return sites
+        .filter(
+          (site) =>
+            site.category === category &&
+            (level === undefined || site.y === undefined || floorForHeight(site.y).level === level)
+        )
+        .map(pin)
+    if (level !== undefined) return arcadeStops.filter((place) => place.level === level).map(pin)
     return featured
-  }, [query, category])
+  }, [query, category, level])
   const cursors = useRef(new Map<number, Vec2>())
   const origin = useRef<Vec2>()
   const [dragging, setDragging] = useState(false)
@@ -538,7 +593,15 @@ function Atlas({
         scale,
       })
     })
-  const recenter = () => setView((old) => ({ ...old, x: me.x, z: me.z, scale: Math.max(old.scale, 2.8) }))
+  const recenter = () => {
+    selectLevel(myLevel ?? 0)
+    setView((old) => ({
+      ...old,
+      x: me.x,
+      z: me.z,
+      scale: Math.max(old.scale, myLevel === undefined ? 2.8 : 6),
+    }))
+  }
   useLayoutEffect(() => {
     const el = dialog.current!,
       surface = canvas.current!
@@ -555,6 +618,7 @@ function Atlas({
           return bounds({ ...old, width, height })
         }
         const initial = centreView(width, height)
+        if (myLevel !== undefined) return bounds({ ...initial, x: me.x, z: me.z, scale: 6 })
         if (waypoint && !path.length) return focusPlace(initial, waypoint)
         const [x, y] = mapPoint(initial, coords(me))
         return x < 40 || x > width - 40 || y < 42 || y > height - 42
@@ -587,10 +651,13 @@ function Atlas({
     setRoster(true)
     setQuery('')
     select(p.id)
+    const floor = arcadeLevel(p)
+    if (floor === undefined) selectLevel(0)
+    else revealFloor(floor)
     setView((old) => bounds({ ...old, x: p.x, z: p.z, scale: Math.max(old.scale, 3) }))
   }
-  const occupied = [mapPoint(v, coords(me))]
-  const team = friends.map((p) => {
+  const occupied = meVisible ? [mapPoint(v, coords(me))] : []
+  const team = visibleFriends.map((p) => {
     const [x, y] = mapPoint(v, coords(p))
     let pt: Vec2 = [x, y]
     for (let i = 0; i < 48 && occupied.some((q) => distance(pt, q) < 34); i++) {
@@ -602,22 +669,25 @@ function Atlas({
     return pt
   })
   const markers = symbolPositions(v, me, team, waypoint?.name)
-  // The road and footprint layer changes only when the camera changes.
+  // The road and footprint layer changes only with the view or floor.
   // Repositioning a teammate should not redraw an entire city.
   useLayoutEffect(() => {
-    if (v.width) paper(setup(background.current!, v.width, v.height), v, aerial ? tiles : undefined)
-  }, [v, aerial, tiles, contextReady])
+    if (!v.width) return
+    const p = setup(background.current!, v.width, v.height)
+    paper(p, v, aerial ? tiles : undefined)
+    if (level !== undefined) drawArcade(p, v, level)
+  }, [v, aerial, tiles, contextReady, level])
   useLayoutEffect(() => {
     if (!v.width) return
     const p = setup(canvas.current!, v.width, v.height)
     p.clearRect(0, 0, v.width, v.height)
-    ink(p, v, path)
-    const pointers = [mapPoint(v, coords(me))]
+    drawRoute(p, v, state, level)
+    const pointers = meVisible ? [mapPoint(v, coords(me))] : []
     pointers.push(...team)
-    if (waypoint) pointers.push(mapPoint(v, waypoint.pos))
+    if (waypoint && pinVisible) pointers.push(mapPoint(v, waypoint.pos))
     // Leave the pin where it was selected. A distinct blue endpoint
     // identifies the last walkable point without drawing a path through walls.
-    if (shortfall > 0) {
+    if (shortfall > 0 && pinVisible) {
       const end = mapPoint(v, path[path.length - 1])
       pointers.push(end)
       p.beginPath()
@@ -634,7 +704,8 @@ function Atlas({
       aerial,
       markers.flatMap((marker, i) => (marker.visible ? [{ ...marker, ...places[i] }] : [])),
       pointers,
-      category
+      category,
+      level
     )
     for (const { x, y, left, top } of markers) {
       if (x === left && y === top) continue
@@ -645,14 +716,14 @@ function Atlas({
       p.lineTo(left, top)
       p.stroke()
     }
-    friends.forEach((player, i) => {
+    visibleFriends.forEach((player, i) => {
       p.beginPath()
       p.moveTo(...mapPoint(v, coords(player)))
       p.lineTo(...team[i])
       p.strokeStyle = playerColor(player)
       p.stroke()
     })
-    locator(p, ...mapPoint(v, coords(me)), me.yaw, v.scale < 0.38)
+    if (meVisible) locator(p, ...mapPoint(v, coords(me)), me.yaw, v.scale < 0.38)
     const target =
       controllerActive && aiming && !expanded
         ? nearestMapHit(hits.current, [v.width / 2, v.height / 2])
@@ -668,16 +739,17 @@ function Atlas({
       p.strokeStyle = '#a44d0a'
       p.strokeRect(left - 3, top - 3, right - left + 6, bottom - top + 6)
     }
-  }, [v, me, waypoint, friends, category, aerial, controllerActive, aiming, expanded])
+  }, [v, me, waypoint, visibleFriends, category, aerial, controllerActive, aiming, expanded, level])
   const choose = useCallback(
     (place: Waypoint, focus = false) => {
       // A selected search result can disappear. Keep map shortcuts available.
       dialog.current?.focus({ preventScroll: true })
-      setOutsideTap(false)
+      setPinHint(undefined)
       setTool(undefined)
       setRoster(false)
       select(undefined)
       expand(false)
+      if (place.y !== undefined) revealFloor(floorForHeight(place.y).level)
       onSelect(place)
       setHover(undefined)
       setAiming(false)
@@ -687,11 +759,17 @@ function Atlas({
         return focus ? focusPlace(view, place) : view
       })
     },
-    [onSelect, me]
+    [onSelect, me, revealFloor]
   )
   useLayoutEffect(() => {
     if (travelFocus) dialog.current?.querySelector<HTMLButtonElement>('.city-travel button:enabled')?.focus()
   }, [travelFocus])
+  function drop(pos: Vec2) {
+    const target = droppedPin(pos, level)
+    if (target) choose(target)
+    else setPinHint('Choose a clear spot on this floor')
+    return !!target
+  }
   useLayoutEffect(() => {
     const el = dialog.current!
     const controls = pad.current
@@ -702,10 +780,8 @@ function Atlas({
       }
       if (dropPin) {
         const pos: Vec2 = [v.x, v.z]
-        if (inCity(pos)) {
-          choose({ name: 'Dropped pin', pos })
-          requestTravelFocus((n) => n + 1)
-        } else setOutsideTap(true)
+        if (!inCity(pos)) setPinHint('Outside the walking area')
+        else if (drop(pos)) requestTravelFocus((n) => n + 1)
         return
       }
       if (topFacePressed && teleportButton.current) {
@@ -745,12 +821,19 @@ function Atlas({
       if (aiming || movingMap) setAiming(false)
       const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('.city-key nav button:enabled'))
       const actions = Array.from(el.querySelectorAll<HTMLButtonElement>('.city-travel button:enabled'))
+      const floors = Array.from(el.querySelectorAll<HTMLButtonElement>('.city-floors button'))
       const teamToggle = el.querySelector<HTMLButtonElement>('.team-toggle')
       const active = document.activeElement
+      const floorIndex = floors.findIndex((button) => button === active)
       const placeIndex = buttons.findIndex((button) => button === active)
       const actionIndex = actions.findIndex((button) => button === active)
       const lastPlace = buttons.find((button) => button === lastPlaceButton.current) ?? buttons[0]
-      if (navigation === 'select') {
+      if (floorIndex >= 0) {
+        if (navigation === 'select') floors[floorIndex].click()
+        else if (navigation === 'down') lastPlace?.focus()
+        else if (navigation === 'up') (actions[0] ?? teamToggle)?.focus()
+        else floors[clamp(floorIndex + (navigation === 'right' ? 1 : -1), 0, floors.length - 1)].focus()
+      } else if (navigation === 'select') {
         if (placeIndex >= 0) {
           lastPlaceButton.current = buttons[placeIndex]
           lastPlaceButton.current.click()
@@ -764,7 +847,8 @@ function Atlas({
           actions[clamp(actionIndex + (navigation === 'right' ? 1 : -1), 0, actions.length - 1)]?.focus()
       } else if (placeIndex >= 0) {
         const change = navigation === 'up' || navigation === 'left' ? -1 : 1
-        if (placeIndex === 0 && navigation === 'up') (actions[0] ?? teamToggle ?? buttons[0])?.focus()
+        if (placeIndex === 0 && navigation === 'up')
+          (floors[selectedLevel + 1] ?? actions[0] ?? teamToggle ?? buttons[0])?.focus()
         else if (placeIndex === 0 && navigation === 'left' && teamToggle) teamToggle.focus()
         else buttons[clamp(placeIndex + change, 0, buttons.length - 1)]?.focus()
       } else {
@@ -781,8 +865,7 @@ function Atlas({
   const iconPrefix = useId()
   const placeList = useMemo(() => {
     if (roster) return null
-    const origin = coords(me)
-    const focus = !!category || !!query.trim()
+    const focus = !!category || !!query.trim() || level !== undefined
     // Share the paths of repeated icons while retaining a native button
     // for every keyboard, controller and screen reader destination.
     const icons = new Map<LucideIcon, string>()
@@ -805,6 +888,7 @@ function Atlas({
         )}
         {results.map((place) => {
           const { name, Icon, color } = place
+          const indoor = arcadeDirectory.get(name)
           return (
             <button
               key={name}
@@ -819,21 +903,30 @@ function Atlas({
                   <use href={`#${icons.get(Icon)}`} />
                 </svg>
               </i>
-              <span>{name}</span>
-              <small title="Direct distance">{metres(distance(origin, place.pos))}</small>
+              <span>
+                {indoor ? (
+                  <>
+                    {indoor.label}
+                    <span className="city-floor-address">{indoor.address}</span>
+                  </>
+                ) : (
+                  name
+                )}
+              </span>
+              <small title="Direct distance">{directMetres(me, place.pos, place.y)}</small>
             </button>
           )
         })}
       </nav>
     )
-  }, [results, roster, me, category, query, waypoint?.name, choose, iconPrefix])
+  }, [results, roster, me, category, query, waypoint?.name, choose, iconPrefix, level])
   const at = (e: PointerEvent<HTMLCanvasElement>): Vec2 => {
     const { left, top } = e.currentTarget.getBoundingClientRect()
     return [e.clientX - left, e.clientY - top]
   }
   function down(e: PointerEvent<HTMLCanvasElement>) {
     if (e.button !== 0) return
-    setOutsideTap(false)
+    setPinHint(undefined)
     e.currentTarget.setPointerCapture(e.pointerId)
     cursors.current.set(e.pointerId, at(e))
     origin.current = cursors.current.size === 1 ? at(e) : undefined
@@ -865,20 +958,23 @@ function Atlas({
       const pos = worldPoint(v, at(e))
       // At low zoom a label can cover a street several blocks away.
       // Pin mode uses the actual pointer position, even over a label.
-      if (!inCity(pos)) setOutsideTap(true)
+      if (!inCity(pos)) setPinHint('Outside the walking area')
       else if (onPing && (e.altKey || placing === 'ping')) {
         onPing(pos)
         setTool(undefined)
       } else {
         const site = placing ? undefined : hitPlace(hits.current, at(e))
-        choose(site ?? { name: 'Dropped pin', pos })
+        if (site) choose(site)
+        else drop(pos)
       }
     }
     origin.current = undefined
   }
   const ruler = [3000, 2000, 1000, 500, 250, 100, 50, 25, 10, 5].find((n) => n * v.scale < 106) ?? 5
   const freePin =
-    waypoint && !places.some((place) => place.name === waypoint.name) ? mapPoint(v, waypoint.pos) : undefined
+    waypoint && pinVisible && !places.some((place) => place.name === waypoint.name)
+      ? mapPoint(v, waypoint.pos)
+      : undefined
   return (
     <dialog
       aria-label="City map"
@@ -915,6 +1011,10 @@ function Atlas({
         if (e.key === '+' || e.key === '=') zoom(1.35)
         if (e.key === '-') zoom(1 / 1.35)
         if (e.key === 'Home') recenter()
+        if (level !== undefined && (e.key === 'PageUp' || e.key === 'PageDown')) {
+          e.preventDefault()
+          changeFloor(clamp(level + (e.key === 'PageUp' ? 1 : -1), -1, 3))
+        }
         const dx = Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft')
         const dz = Number(e.key === 'ArrowDown') - Number(e.key === 'ArrowUp')
         if (dx || dz) {
@@ -961,7 +1061,7 @@ function Atlas({
             </button>
           )
         })}
-        {friends.map((player, i) => (
+        {visibleFriends.map((player, i) => (
           <button
             key={player.id}
             title={player.name}
@@ -1055,6 +1155,24 @@ function Atlas({
             )
           })}
         </div>
+        {level !== undefined && (
+          <div className="city-floors" role="group" aria-label="Shopping centre floor">
+            <span>Floor</span>
+            {arcadeFloors.map(({ level: n, name, label }) => (
+              <button
+                key={n}
+                type="button"
+                title={name + (n === -1 || n === 3 ? ' · John Lewis' : '')}
+                aria-label={'Show ' + name.toLowerCase()}
+                aria-pressed={n === level}
+                aria-current={n === myLevel ? 'location' : undefined}
+                onClick={() => changeFloor(n)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         <button
           className="city-layer"
           aria-label={aerial ? 'Show street map' : 'Show aerial map'}
@@ -1089,13 +1207,9 @@ function Atlas({
             <Maximize />
           </button>
         </div>
-        {(outsideTap || placing) && (
+        {(pinHint || placing) && (
           <strong className="city-hint" role="status">
-            {outsideTap
-              ? 'Outside the walking area'
-              : placing === 'ping'
-                ? 'Tap the map to ping your team'
-                : 'Tap the map to drop a pin'}
+            {pinHint ?? (placing === 'ping' ? 'Tap the map to ping your team' : 'Tap the map to drop a pin')}
           </strong>
         )}
         {expanded && shot && (
@@ -1221,7 +1335,13 @@ function Atlas({
                     {player.name.charAt(0).toUpperCase()}
                   </i>
                   <span>{player.name}</span>
-                  <small>{metres(distance(coords(me), coords(player)))}</small>
+                  <small>
+                    {directMetres(
+                      me,
+                      coords(player),
+                      myLevel !== undefined || arcadeLevel(player) !== undefined ? player.y : undefined
+                    )}
+                  </small>
                 </button>
               ))}
               {!friends.length && (
@@ -1256,6 +1376,9 @@ function Atlas({
                       <div>
                         <b>{waypoint.name}</b>
                         {addressLabels[waypoint.name] && <small>{addressLabels[waypoint.name]}</small>}
+                        {pinLevel !== undefined && !addressLabels[waypoint.name] && (
+                          <small>{arcadeFloors[pinLevel + 1].name}</small>
+                        )}
                         <small>
                           {walking
                             ? 'Walking · '
@@ -1321,7 +1444,12 @@ function Atlas({
                 )}
                 {waypoint && (
                   <div className="city-links">
-                    <button onClick={() => setView((old) => focusPlace(old, waypoint))}>
+                    <button
+                      onClick={() => {
+                        revealFloor(pinLevel)
+                        setView((old) => focusPlace(old, waypoint))
+                      }}
+                    >
                       <ScanSearch size={15} />
                       Zoom to place
                     </button>
@@ -1334,7 +1462,9 @@ function Atlas({
               </>
             )}
             <div className="city-title">
-              {query.trim() ? 'Search results' : (category ?? 'Explore Cambridge')}
+              {query.trim()
+                ? 'Search results'
+                : (category ?? (level === undefined ? 'Explore Cambridge' : arcadeFloors[level + 1].name))}
               {category && <button onClick={() => setCategory(undefined)}>Clear</button>}
             </div>
             {placeList}
