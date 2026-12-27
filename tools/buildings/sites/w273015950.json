@@ -16,7 +16,7 @@
       "name": "UNIQLO",
       "address": "Grand Arcade · SU31–33",
       "source": "https://www.uniqlo.com/us/en/news/sp/topics/2026110901/",
-      "windows": "Four street bays sit beneath the carved stone frontage, balcony rails and dormers. Inside, two groups of clothed mannequins flank a white folding grille on the right. The first-floor window above the exit carries a red square. Opened 24 September 2026. See Chapman Taylor’s photographs of 7 October 2026. https://www.chapmantaylor.com/news/uniqlo-opens-first-cambridge-store-at-grand-arcade"
+      "windows": "Four street bays sit beneath the carved stone frontage, balcony rails and dormers. Chapman Taylor’s photographs of 7 October 2026 show two groups of mannequins flanking the central entrance inside the arcade. The first-floor window above the exit carries a red square. The store opened on 24 September 2026. In CamWalk the three arcade bays share a sales floor about 13.4 m deep. https://www.chapmantaylor.com/news/uniqlo-opens-first-cambridge-store-at-grand-arcade"
     },
     {
       "name": "St Andrew’s Arcade",
@@ -106,19 +106,19 @@
       "name": "Grand Arcade",
       "address": "Central atrium · John Lewis & Partners",
       "source": "https://www.love-cambridge.com/down-your-street-grand-arcade/",
-      "windows": "The 2025 Cambridge BID view shows the tall glazed wall, white entrance surround and stacked lettering. The open 5.6 m passage opposite Costa leads into w40937939. Mr Ignavy’s October 2020 view shows the diamond glazing over the court. https://www.geograph.org.uk/photo/6660579"
+      "windows": "The 2025 Cambridge BID view shows the tall glazed wall, white entrance surround and stacked lettering. The 5.6 m entrance opposite Costa leads into w40937939. Mr Ignavy’s October 2020 view shows the diamond glazing over the court. https://www.geograph.org.uk/photo/6660579"
     },
     {
       "name": "John Lewis & Partners",
       "address": "St Andrew’s Arcade · first and second floor bridges",
       "source": "https://www.grandarcade.co.uk/stores/john-lewis-partners/",
-      "windows": "The bridges lead straight into the store without doors, as on the ground floor. Both follow the same alignment, about 1–2 m from n3787436567 and n14019626895. The bends, signs and recessed displays are estimates. Departments follow the Cambridge store guide. https://www.johnlewis.com/our-shops/cambridge"
+      "windows": "The bridges lead straight into the store. Both follow the same alignment, about 1–2 m from n3787436567 and n14019626895. The bends, signs and recessed displays are estimates. Departments follow the Cambridge store guide. https://www.johnlewis.com/our-shops/cambridge"
     },
     {
       "name": "Costa Coffee",
       "address": "Grand Arcade · K5",
       "source": "https://www.grandarcade.co.uk/stores/costa-coffee/",
-      "windows": "Kiosk w1539708438 sits beneath the escalators w1038848958 and w1038848959. The café screens follow the 2017 bridge view. Seating and counter depths are estimated."
+      "windows": "Kiosk w1539708438 sits beneath the escalators w1038848958 and w1038848959. The terrace screens follow Mr Ignavy’s August 2017 bridge view. In CamWalk two side openings and one facing the hatch lead between four tables. The seating layout and counter depths are estimates. https://www.geograph.org.uk/photo/6499387"
     },
     {
       "name": "Grand Arcade",
@@ -158,7 +158,7 @@
       "name": "Apple",
       "address": "Grand Arcade · SU12",
       "source": "https://www.apple.com/uk/retail/grandarcade/",
-      "windows": "Silver three-panel fascia, full-height glazing and pale timber tables. The display is compressed into a 1.4 m recess."
+      "windows": "Apple’s store photograph shows a silver three-panel fascia, full-height glazing and pale timber tables. The 12.8 m sales floor depth and spacing of the device tables are estimates."
     },
     {
       "name": "Grand Arcade",
@@ -266,7 +266,7 @@
       "name": "Everyman",
       "address": "First floor · SU40–42",
       "source": "https://www.grandarcade.co.uk/stores/everyman/",
-      "windows": "Dark glazing and a slatted, bulb-lit marquee follow the centre’s photograph. The lettering and curtains are illustrative. https://www.grandarcade.co.uk/wp-content/uploads/2024/06/5050-Image-with-Text-638x638px-1-1.png"
+      "windows": "Dark glazing and a slatted, bulb-lit marquee follow the centre’s photograph. The lettering and curtains are illustrative. The walk ends in the foyer, where velvet banquettes and a marble counter follow Everyman’s Cambridge photographs. https://www.grandarcade.co.uk/wp-content/uploads/2024/06/5050-Image-with-Text-638x638px-1-1.png https://www.everymancinema.com/venue-private-hire/g02am-everyman-cambridge/"
     },
     {
       "name": "Polarn O. Pyret",
@@ -321,7 +321,8 @@
     "The entrance arm, central court and main mall share a level deck at about 4.82 m in CamWalk coordinates. Grades towards Fisher Square and Lion Yard fit the model terrain. The entrance arm is about 8.2 m clear between piers. The 4.55 m first bridge soffit, 16.2 m glazed crown and court vault height are estimates.",
     "The South Lifts spur ends at a fixed glass guard in CamWalk. The short rising gallery beyond it is approximate. The mapped continuation w375388146 meets the elevated walkway w375395070 above Corn Exchange Street. Street access runs via Fisher Square. https://www.greatercambridgeplanning.org/media/1492/historic-core-appraisal-2016-corn-exchange-street.pdf",
     "First and second floors sit 5.12 m and 10.08 m above the court. The 2.8 m galleries, stair flights, guard heights and lobby turns are estimates. Each bank has one working 1.90 × 1.75 m car with a 1.30 m opening. Other lift doors and car park levels are scenery.",
-    "The public galleries and John Lewis are walkable. Other shops have shallow displays. Upper divisions follow w1539497715–28. SU39, SU43 and SU44 stay unnamed without confirmed current tenants. Display depths, stock, furniture, door graphics and signs are illustrative."
+    "CamWalk includes walkable shops on the ground, first and second floors. The shopfronts follow the April 2026 plan and the upper divisions follow w1539497715–28. Room depths and aisle widths are estimates. Furniture, stock, door graphics and signs are illustrative. SU39, SU43 and SU44 stay unnamed without confirmed current tenants.",
+    "In CamWalk the shop doors stay open by day, including the John Lewis entrances at the court and both bridges. At night they close between visits and slide open automatically when approached from either side."
   ],
   "lastVerified": "2026-12-27"
 }

@@ -371,7 +371,9 @@ function Minimap({ state, open }: { state: MapState; open: () => void }) {
     if (berth) dot([berth.x, berth.z], '#106b61', 6.4, true)
     else if (
       waypoint &&
-      (level === undefined || waypoint.y === undefined || floorForHeight(waypoint.y).level === level)
+      (level === undefined ||
+        waypoint.y === undefined ||
+        floorForHeight(waypoint.y, waypoint.pos).level === level)
     )
       dot(waypoint.pos, '#e3382a', 6.4, true)
     for (const player of friends) {
@@ -509,7 +511,12 @@ function Atlas({
   }, [pinHint])
   const [aerial, setAerial] = useState(false)
   const myLevel = arcadeLevel(me)
-  const pinLevel = waypoint?.y === undefined ? undefined : floorForHeight(waypoint.y).level
+  const pinLevel = waypoint?.y === undefined ? undefined : floorForHeight(waypoint.y, waypoint.pos).level
+  useEffect(() => {
+    // Fetch the indoor module while choosing a route. The renderer
+    // still owns construction on approach and retries failed requests.
+    if (pinLevel !== undefined) void import('./three/grandArcade/interior').catch(() => {})
+  }, [pinLevel])
   const [selectedLevel, selectLevel] = useState(myLevel ?? pinLevel ?? 0)
   const revealFloor = useCallback((floor?: number) => {
     if (floor === undefined) return
@@ -571,10 +578,11 @@ function Atlas({
         .filter(
           (site) =>
             site.category === category &&
-            (level === undefined || site.y === undefined || floorForHeight(site.y).level === level)
+            (level === undefined || site.y === undefined || floorForHeight(site.y, site.pos).level === level)
         )
         .map(pin)
-    if (level !== undefined) return arcadeStops.filter((place) => place.level === level).map(pin)
+    if (level !== undefined)
+      return arcadeStops.filter((place) => place.level === level && !place.searchOnly).map(pin)
     return featured
   }, [query, category, level])
   const cursors = useRef(new Map<number, Vec2>())
@@ -749,7 +757,7 @@ function Atlas({
       setRoster(false)
       select(undefined)
       expand(false)
-      if (place.y !== undefined) revealFloor(floorForHeight(place.y).level)
+      if (place.y !== undefined) revealFloor(floorForHeight(place.y, place.pos).level)
       onSelect(place)
       setHover(undefined)
       setAiming(false)
@@ -1167,7 +1175,7 @@ function Atlas({
               <button
                 key={n}
                 type="button"
-                title={name + (n === -1 || n === 3 ? ' · John Lewis' : '')}
+                title={name + (n === -1 ? ' · John Lewis' : n === 3 ? ' · John Lewis and Central Library' : '')}
                 aria-label={'Show ' + name.toLowerCase()}
                 aria-pressed={n === level}
                 aria-current={n === myLevel ? 'location' : undefined}

@@ -8,10 +8,20 @@ Walk through the open 6.65 m recess towards the central pair of glass doors or e
 
 Follow the paired floor bands under the first two bridges. Pass Costa and turn right into the long gallery. Just before Lion Yard, the passage on the left by the North lifts leads to Fisher Square. The South lobby beside John Lewis has return stairs and a lift up to both bridges. Go up one floor to cross into Lion Yard or two floors to reach Castle Fine Art. The [Grand Arcade record](../../tools/buildings/sites/w273015950.json) gives the evidence and estimated dimensions.
 
+Search **Costa Grand Arcade** to arrive at the counter beneath the escalator. Walk between the tables through the gaps in the railings on either side or at the counter end. The four-table arrangement leaves room to turn between the chairs. Searching **Costa** alone still leads to Market Hill.
+
 The [August 2023 centre plan](https://www.grandarcade.co.uk/wp-content/uploads/2023/08/Grand-Arcade-Cambridge-Map-August-2023.pdf) shows the public entrance on St Andrew’s Street, the internal lifts, lower-ground cycle park and neighbouring street units. Use the [existing entrance](../../client/src/geo/stAndrews.ts) on `w273015950` for both Photo-Me booths. The St Tibb’s Row service road and the car ramp on Corn Exchange Street have separate destinations.
 
 - The original **Photo-Me** result is `n14028804623` on level 2. The ground-floor machine `n14028804624` appears as **Photo-Me · Grand Arcade ground floor**. The [25 September 2026 machine register](https://photobooth.joelin.cc/en/uk/idphoto/cb/) lists multiple machines at this centre. Floors come from the local nodes. The register does not verify individual locations or operation.
 - [Primo Cycles](https://www.primocycles.co.uk/primo-cycles-grand-arcade-store/) gives 10 Corn Exchange Street. [Camcycle’s directions](https://www.camcycle.org.uk/resources/cycleparking/grandarcade/) place the shop in the cycle park beyond the car ramp when approaching from Downing Street. From `n10314003652`, aim at cycle entrance `n12656779316` on `w5236376`, where `w516601011` ends. The matching building name on `w1095394771` at 1–2 Wheeler Street conflicts with this address. Keep that building independent. See the [October 2024 street checks](../../tools/streets/market.json) at m02 and m03.
+
+## Walking into shops
+
+Search the map for **Apple**, **KIKO Milano**, **Lush** or **Everyman**. Pick the result with the shopping centre in its name to arrive facing the shop. Use **UNIQLO mall entrance** for the indoor approach or **Sports Direct ground floor** for the entrance on Church Walk.
+
+You can walk through the opening, browse the displays and leave by the same route. The [shop plans](../../client/src/three/grandArcade/retailPlan.ts) cover 54 ground-floor units, 18 on the first floor and one on the second. These include the Everyman foyer. Kiosks have open counters and hoardings stay in place.
+
+During the day, look for staff behind the tills, shoppers at the shelves and visitors on the benches. At night the shops quieten down and their glass doors close. Approach from either side to open them, even if you changed the time while inside. These are game settings. The layouts and fittings behind the windows are estimates.
 
 ## Walking between floors
 
@@ -27,10 +37,11 @@ For a lift, find the working car by its illuminated position indicator. Press **
 | Grand Arcade South, beside the main court | G, 1, 2 |
 | Grand Arcade North, towards Fisher Square | G, 1 |
 | Church Walk in Lion Yard | G, 1 |
+| Cambridge Central Library, to the right of reception | 1, 2, 3 |
 
 ## John Lewis
 
-Walk straight through the open frontage opposite Costa. The two St Andrew’s bridges on floors 1 and 2 lead into the store as well. All three connections stay open. The hinged glass doors lead outside to [25 St Andrew’s Street](../../tools/buildings/sites/w1212210958.json) and [Downing Street](../../tools/buildings/sites/w40937939.json). The latter entrance is the tall glazed bay beside the stone corner in [this photograph](https://www.geograph.org.uk/photo/4935572).
+Walk straight through the frontage opposite Costa. The two St Andrew’s bridges on floors 1 and 2 lead into the store as well. All three connections are open in daylight and have automatic sliding doors at night. The hinged glass doors lead outside to [25 St Andrew’s Street](../../tools/buildings/sites/w1212210958.json) and [Downing Street](../../tools/buildings/sites/w40937939.json). The latter entrance is the tall glazed bay beside the stone corner in [this photograph](https://www.geograph.org.uk/photo/4935572).
 
 | Floor | Departments in the walk |
 | --- | --- |
@@ -40,7 +51,7 @@ Walk straight through the open frontage opposite Costa. The two St Andrew’s br
 | 2 | TV and audio, computers, appliances and lighting |
 | 3 | Furniture, beds, fitted kitchens and the Espresso Bar |
 
-The [branch guide](https://www.johnlewis.com/our-shops/cambridge) locates departments by floor. The [architectural plan](https://www.johnpardeyarchitects.com/assets/Downloads/Files/John-Lewis-Cambridge-Architecture-Today.pdf#page=3) and [Cambridge store photographs](https://uk.tortoisepath.com/place/john-lewis-partners-cambridge/) informed the entrances and displays. The public walk uses a compact sales floor fitted to the surveyed footprint. Aisles, lift positions, stock and finishes are estimates. The library, car parks, service passages and individual shops outside John Lewis stop at their public fronts.
+The [branch guide](https://www.johnlewis.com/our-shops/cambridge) locates departments by floor. The [architectural plan](https://www.johnpardeyarchitects.com/assets/Downloads/Files/John-Lewis-Cambridge-Architecture-Today.pdf#page=3) and [Cambridge store photographs](https://uk.tortoisepath.com/place/john-lewis-partners-cambridge/) informed the entrances and displays. The public walk uses a compact sales floor fitted to the surveyed footprint. Aisles, lift positions, stock and finishes are estimates. Car parks and service passages remain outside the public walk.
 
 ## Street doors
 
@@ -65,6 +76,18 @@ The [5 December 2018 planning report, §1.1 and §2.2](https://democracy.cambrid
 Image descriptions for the [Hotels.com listing](https://tw.hotels.com/en/ho3399543488/) and [Tripadvisor gallery](https://www.tripadvisor.co.uk/Hotel_Review-g186225-d28668188-Reviews-Premier_Inn_Cambridge_City_Centre_corn_Exchange_lion_Yard-Cambridge_Cambridgeshire_En.html) indicate purple signage over paired glass doors and tan brick. The former also records a separate brown door on the left. The model uses plain text. The door centre, dimensions, colours and glazing divisions are estimates pending a dated photograph.
 
 [**BPP**](https://www.bpp.com/about-bpp/locations/cambridge) occupies floor 3 of Lion House (`n13149447005`). Its [visitor directions](https://s3-eu-west-1.amazonaws.com/bppassets/public/assets/pdf/brochures/bpp-cambridge-directions.pdf) and [2019–20 student handbook, p. 32](https://www.bppstudents.com/pageassets/university_services/download-centre/Student-Handbook-2019-2020-incorporating-Student-Induction-Guide-Final-Interactive.pdf#page=32) put the entrance beside St Andrew the Great. Door `n13149410972` at the end of `w1430545687` is inside the solid outline of `w40937938`. Stop on footway `w137152218`, west of the church fence, looking towards the door. The first wall at [266.85, −123.64] hides the door itself.
+
+## Cambridge Central Library
+
+Search **Cambridge Central Library** for the first-floor bridge in Lion Yard. Take the five steps down or use the ramp to the left. The glass doors slide apart as you approach from either side and close between visitors, even in daylight. Continue between the book detectors to reception. Turn right into the long aisle to find the lift, upward escalators and stairs. Use the stairs or lift to come down.
+
+| Floor | Places to find on the map |
+| --- | --- |
+| 1 | Reception, Fiction, Teenage and Children’s Library |
+| 2 | Enquiries, Periodicals, Public computers, Reference, Maps and Quiet study |
+| 3 | Third floor enquiries, Cambridgeshire Collection and EverySpace |
+
+The [access survey](https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/central-library-cambridge) records automatic double doors and a 2.28 m opening. The sliding motion follows the [entrance photograph](https://www.access2learn.co.uk/wp-content/uploads/2016/01/Cambridge-Library.jpg). CamWalk keeps the two outer detectors and widens the lift doorway to 1.30 m for camera clearance. The [Lion Yard record](../../tools/buildings/sites/w40937938.json) covers the estimated layout of `w1539794544`, including the shorter third floor under the eaves.
 
 ## Post Office Terrace
 
