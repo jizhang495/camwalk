@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { bonds, type Bond } from '../../three/masonry'
 import { backdrop } from './interior'
 
 // Keep a positive list. Kit also uses photos with their own attribution
@@ -6,18 +7,15 @@ import { backdrop } from './interior'
 // Source credits and original scans live in client/public/materials/.
 const scans = new Map<string, [string, string]>([
   ['stone', ['sandstone_blocks_08', 'Rob Tuytel']],
-  ['brick', ['brick_wall_006', 'Jan Burghardt']],
   ['pavement', ['large_grey_tiles', 'Rob Tuytel']],
   ['asphalt', ['asphalt_04', 'Sergej Majboroda and Jenelle van Heerden']],
   ['slate', ['roof_slates_03', 'Rob Tuytel']],
   ['cobble', ['cobblestone_pavement', 'Charlotte Baglioni']],
   ['grass', ['grass_path_2', 'Poly Haven']],
-  ['stock', ['yellow_brick', 'Rob Tuytel']],
   ['plaster', ['white_plaster_02', 'Rob Tuytel']],
   ['flint', ['rock_wall_09', 'Dimitrios Savva']],
   ['rubble', ['stone_brick_wall_001', 'Dimitrios Savva and Rico Cilliers']],
   ['flags', ['granite_tile_03', 'Charlotte Baglioni']],
-  ['setts', ['pavement_05', 'Jan Burghardt']],
   ['herringbone', ['herringbone_pavement', 'Charlotte Baglioni']],
   ['pavers', ['herringbone_brick', 'Rob Tuytel']],
   ['pantile', ['roof_09', 'Rob Tuytel']],
@@ -73,12 +71,12 @@ export function finish(source: Paint, sign: boolean, textures: Map<string, T.Tex
     opacity: source.opacity,
     alphaTest: source.alphaTest,
   })
-  const key = source.customProgramCacheKey()
-  const metres = key === 'cambridge-metre-uv' || key === 'flint-true'
+  const metres = source.userData.metreUV === true
   const uvTransform = new T.Matrix3()
   const tint = source.color.clone()
   const map = source.map
   const room = map && backdrop(source.name, map, textures)
+  let pointing: { face: T.Color; coverage: number } | undefined
   let label = 'paint'
   if (map) {
     if (map.matrixAutoUpdate) map.updateMatrix()
@@ -100,11 +98,40 @@ export function finish(source: Paint, sign: boolean, textures: Map<string, T.Tex
     material.emissive.setScalar(0.26)
     material.userData.credit = room.credit
     warnings.add('Shop windows use a fixed view of a generic interior.')
+  } else if (source.name === 'plainClay' || source.name === 'concreteTile') {
+    // The shader samples asphalt for grain only. Its linear mean is already
+    // in source.color. Embedding that scan would darken the entire roof.
+    warnings.add('Procedural roof tiles use their average colour without the coursing shader.')
   } else if (map && pbr?.roughnessMap?.format === T.RedFormat) {
     const src: string = map.image?.src ?? ''
-    const name = src.match(/\/(?:scene-)?([a-z]+)-diff(?:-[a-f0-9]+)?\.(?:jpg|webp)$/)?.[1]
+    const name = src.match(/\/(?:scene-)?([a-zA-Z]+)-diff(?:-[a-f0-9]+)?\.(?:jpg|webp)$/)?.[1]
     const credit = name && scans.get(name)
-    if (name && credit) {
+    // The generated maps replaced scans with the same filenames. Keep the
+    // CC0 image allowlist separate and preserve their linear colours even
+    // when an image has failed to load. Only a real URL can admit a scan.
+    const kind = name ?? source.name
+    const bond = Object.hasOwn(bonds, kind) ? bonds[kind as Bond] : undefined
+    if (bond || kind === 'setts' || kind === 'greenSetts' || kind === 'graniteFan') {
+      if (bond) {
+        tint.fromArray(bond.mean)
+        pointing = { face: tint.clone(), coverage: bond.coverage }
+        // Ordinary instances use the street shader's muted base. Pointed
+        // neighbours in the same batch retain the original face colour.
+        if (metres) {
+          const grey = tint.r * 0.23 + tint.g * 0.67 + tint.b * 0.1
+          tint.lerp(new T.Color().setScalar(grey), 0.23)
+        }
+      } else {
+        tint.multiply(new T.Color(0.19812, 0.15234, 0.10809))
+        if (source.name === 'greenSetts') tint.multiply(new T.Color(0.93, 1.01, 1.13))
+      }
+      material.userData.credit = {
+        creator: 'CamWalk contributors',
+        source: 'client/public/materials/README.md#brick-and-granite',
+        license: 'Apache-2.0',
+      }
+      warnings.add('CamWalk procedural brick and granite use averaged colours without embedded maps.')
+    } else if (name && credit) {
       label = name
       const id = [name, ...tint.toArray()].join('/')
       let texture = textures.get(id)
@@ -140,5 +167,5 @@ export function finish(source: Paint, sign: boolean, textures: Map<string, T.Tex
   const name = source.name || label
   const suffix = name === 'leaded' || name === 'plateGlass' ? ':glass' : ''
   material.name = 'camwalk:' + name + suffix
-  return { material, metres, tint, uvTransform, room: !!room }
+  return { material, metres, tint, uvTransform, room: !!room, pointing }
 }

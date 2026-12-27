@@ -37,6 +37,7 @@ function bake(meshes: T.Mesh[], source: Paint, surface: ReturnType<typeof finish
     !material.map || (material.map.wrapS === T.RepeatWrapping && material.map.wrapT === T.RepeatWrapping)
   const instanceColor = new T.Color()
   const color = new T.Color()
+  const joint = new T.Color()
   const glow = source instanceof T.MeshBasicMaterial ? new T.Color(0) : null
   const back = source.side === T.BackSide
   let offset = 0
@@ -109,12 +110,20 @@ function bake(meshes: T.Mesh[], source: Paint, surface: ReturnType<typeof finish
         if (!normal.lengthSq()) normal.set(0, 1, 0)
         if (back) normal.negate()
         normal.toArray(normals, j * 3)
-        color.copy(instanceColor).multiply(tint)
+        color.copy(instanceColor)
         if (source.vertexColors && attributes.color) {
           color.r *= attributes.color.getX(v)
           color.g *= attributes.color.getY(v)
           color.b *= attributes.color.getZ(v)
         }
+        // Mortar already carries the shade at each corner. Keep its
+        // contribution independent of the face tint and home-plan gain.
+        const mask = attributes.pointing
+        const slot = mesh instanceof T.InstancedMesh ? i : v
+        if (surface.pointing && mask?.getW(slot)) {
+          joint.fromBufferAttribute(mask, slot)
+          color.multiply(surface.pointing.face).lerp(joint.multiply(joint), surface.pointing.coverage)
+        } else color.multiply(tint)
         colors[j * 3] = unit(color.r)
         colors[j * 3 + 1] = unit(color.g)
         colors[j * 3 + 2] = unit(color.b)

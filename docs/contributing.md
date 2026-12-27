@@ -44,6 +44,7 @@ Keep a building, courtyard and elevations together. Keep each mapped way intact 
 | A street, pavement or local activity | [Choose a regional batch](../tools/region/CONTRIBUTING.md#start-now) · [Model one street](../tools/region/STREETS.md) |
 | Central Cambridge or shared game systems | [Core brief](tasks/core.md) · [Working together](../AGENTS.md) |
 | Checking the city against real views | [Independent street review](../tools/verification/README.md#review-by-hand) |
+| Rooflines, distant landmarks and long views | [Build and check distant Cambridge](../tools/horizon/README.md) |
 
 Check the [Cambridge place notes](places/README.md) and dated evidence for the correct side of the street. Record estimates and leave uncertain tenants unnamed. Model windows, doors, displays and signs so they stay crisp on foot and at 4× zoom. Reuse shared finishes with individual tints. Keep reference images local unless you have [redistribution rights and credits](../THIRD_PARTY_NOTICES.md).
 

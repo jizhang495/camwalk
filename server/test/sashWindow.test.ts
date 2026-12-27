@@ -4,7 +4,7 @@ import { Kit } from '../../client/src/three/kit'
 import { plainSash, sashWindow } from '../../client/src/three/blocks/sashWindow'
 
 test('Upper and lower sashes slide on separate planes and meet inside the reveal', () => {
-  for (const lights of [1, 2, 3] as const)
+  for (const lights of [1, 2, 3, 4] as const)
     for (const [w, h] of [
       [0.73, 1.516],
       [1.13, 1.51],
@@ -14,6 +14,7 @@ test('Upper and lower sashes slide on separate planes and meet inside the reveal
       const k = new Kit()
       const panes: number[] = []
       let vertical = 0,
+        horizontal = 0,
         rail = 0,
         count = 0
       k.box = (x, y, z, width, height, depth, finish) => {
@@ -26,14 +27,16 @@ test('Upper and lower sashes slide on separate planes and meet inside the reveal
         else {
           assert.equal(finish, '#efe9d6')
           if (width < 0.03 && height < h / 2) vertical++
+          if (height < 0.03 && width > w * 0.5) horizontal++
           if (y === 5 && width > w * 0.5) rail = z + depth / 2
         }
       }
       sashWindow(k, 3, 5, 0.05, w, h, lights, '#efe9d6')
       assert.equal(vertical, (lights - 1) * 2)
+      assert.equal(horizontal, lights >= 3 ? 2 : 0)
       assert.equal(panes.length, 2)
       assert.ok(panes[1] > panes[0] + 0.02 && rail > panes[1])
-      assert.ok(count <= 13)
+      assert.ok(count <= (lights === 4 ? 15 : 13))
     }
 })
 

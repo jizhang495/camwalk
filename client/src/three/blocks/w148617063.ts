@@ -13,7 +13,7 @@ import type { BuildingDetail } from './types'
 // Description: https://historicengland.org.uk/listing/the-list/list-entry/1126003
 // Roofs at 13.9 m and 11.2 m, link at about 10.5 m: Environment Agency lidar, 2019.
 // Estimated: the sides which the photograph does not show, and the glass of the link.
-const white = 'concrete:#cdcac0',
+const white = 'castConcrete:#cdcac0',
   frame = 'metal:#3b4046',
   glass = 'glass:#45525a',
   red = seen('brick:#94634f'),
@@ -74,7 +74,7 @@ function tower(k: Kit, box: [number, number, number, number], bays: Vec2, floors
       X - x - 0.5,
       0.26,
       Z - z - 0.5,
-      'concrete:#c9c5bb'
+      'castConcrete:#c9c5bb'
     )
   deck(k, rect(x + 0.3, X - 0.3, z + 0.3, Z - 0.3), top, 'matte:#7b7b78')
   k.box((x + X) / 2, top - 0.14, (z + Z) / 2, X - x - 0.62, 0.26, Z - z - 0.62, white)

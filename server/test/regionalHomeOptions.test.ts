@@ -30,6 +30,22 @@ import { studies } from '../../client/src/three/regional/streetStudies'
 import { bayHeads, paintHome, threshold } from '../../client/src/three/regional/suburbanHome'
 import { Faces, bare, look, paint } from './homeChecks'
 
+test('home finishes allow separate brick pointing only with a valid body, mortar and variation', () => {
+  const faces = new Faces()
+  faces.tint('#8a7755')
+  faces.tint('stock:#f4feff')
+  faces.tint('brick:#c78873:#cfbfaa')
+  faces.tint('stock:#f4feff:#8c8172:0.77')
+  for (const bad of [
+    'render:#f4feff:#8c8172',
+    'stock:#f4f:#8c8172',
+    'stock:#f4feff:#8c8',
+    'stock:#f4feff:#8c8172:1.3',
+    'stock:#f4feff:#8c8172:0.77:extra',
+  ])
+    assert.throws(() => faces.tint(bad))
+})
+
 // Options which several streets asked for. A pair has its two homes side by side: `doors` names their doors.
 
 const road = (id: string) => region.roads.find((r) => r.id === id)!
@@ -609,7 +625,15 @@ test('No brick lies in the plane of a sill or a door step', () => {
         return up && Math.abs(a[1] - b[1]) + Math.abs(a[1] - c[1]) < 1e-4 ? [a[1]] : []
       })
     const [beds, tops] = [levels(coat(brick).tint), levels(stone)]
-    assert.ok(beds.length > 4 && tops.length > 4, type)
+    // Each house has one door. The council house also has a low garden
+    // window. The full-depth sills cover all the other horizontal beds.
+    assert.equal(beds.length, type === 'lintelRow' ? 2 : 4, type)
+    assert.ok(tops.length > 4, type)
+    for (const bed of beds)
+      assert.ok(
+        tops.some((y) => Math.abs(y - bed - 0.01) < 0.001),
+        `${type} uncovered bed at ${bed}`
+      )
     for (const y of tops) assert.ok(!beds.some((bed) => Math.abs(bed - y) < 0.004), `${type} ${y}`)
   }
 })

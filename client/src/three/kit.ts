@@ -5,14 +5,16 @@ import { DrySurface } from './drySurface'
 import { StaticTiles } from './staticTiles'
 import type { GroundPoint } from './terrainDrape'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { surface, instanceDepth } from './materials'
+import { surface, instanceDepth, gradeMasonry } from './materials'
+import { readPointing, writePointing, type Pointing } from './masonry'
 import { profiling } from './startup'
 import { progressiveTextures } from './textureDetail'
 import { instancesPerGroup, prepareFittingDetail } from './fittingDetail'
 
 type Vec = [number, number, number]
-type Instance = { matrix: T.Matrix4; color: T.Color }
-type Batch = { geometry: T.BufferGeometry; finish: string; instances: Instance[] }
+type Paint = [string, T.Color, Pointing?]
+type Instance = { matrix: T.Matrix4; color: T.Color; pointing?: Pointing }
+type Batch = { geometry: T.BufferGeometry; finish: string; instances: Instance[]; graded?: boolean }
 const up = new T.Vector3(0, 1, 0)
 const signBounds = new T.Sphere()
 const signEye = new T.Vector3()
@@ -104,6 +106,7 @@ class Faces {
   positions = new Float64Array(9 * 32)
   colors = new Float32Array(9 * 32)
   uv = new Float32Array(6 * 32)
+  joints?: Uint8Array
 
   grow() {
     const { positions, colors, uv } = this
@@ -113,6 +116,11 @@ class Faces {
     this.positions.set(positions)
     this.colors.set(colors)
     this.uv.set(uv)
+    if (this.joints) {
+      const more = new Uint8Array(this.joints.length * 2)
+      more.set(this.joints)
+      this.joints = more
+    }
   }
 }
 
@@ -159,9 +167,13 @@ const receiverOnly = new Set([
   'light',
 ])
 
-function paint(tint: string): [string, T.Color] {
+function paint(tint: string): Paint {
   if (tint.startsWith('!')) return ['light', new T.Color(tint.slice(1))]
   const i = tint.indexOf(':')
+  if (i >= 0 && tint.indexOf(':', i + 1) >= 0) {
+    const [name, body, joint, grain] = tint.split(':')
+    return [name, new T.Color(body), readPointing(name, joint, grain)]
+  }
   return [i < 0 ? 'matte' : tint.slice(0, i), new T.Color(tint.slice(i + 1))]
 }
 
@@ -300,7 +312,7 @@ function faceNormal(p: ArrayLike<number>, i: number) {
   return facing.set(fround(cy * az - cz * ay), fround(cz * ax - cx * az), fround(cx * ay - cy * ax)).normalize()
 }
 
-function fullFaces({ count, positions, colors, uv }: Faces) {
+function fullFaces({ count, positions, colors, uv, joints }: Faces) {
   const normals = new Float32Array(count * 9)
   for (let i = 0; i < count * 9; i += 9) {
     const { x, y, z } = faceNormal(positions, i)
@@ -313,6 +325,7 @@ function fullFaces({ count, positions, colors, uv }: Faces) {
   geometry.setAttribute('color', new T.Float32BufferAttribute(colors.subarray(0, count * 9), 3))
   geometry.setAttribute('normal', new T.BufferAttribute(normals, 3))
   geometry.setAttribute('uv', new T.Float32BufferAttribute(uv.subarray(0, count * 6), 2))
+  if (joints) geometry.setAttribute('pointing', new T.BufferAttribute(joints.slice(0, count * 12), 4, true))
   return geometry
 }
 
@@ -322,12 +335,14 @@ function fullFaces({ count, positions, colors, uv }: Faces) {
 // normal and texture agree. The triangles keep their order. A street can
 // hold 60,000 of them in one finish, so pause between every few thousand.
 const slice = 4096
-function* walkFaces({ count, positions, colors, uv }: Faces, textured: boolean) {
+function* walkFaces({ count, positions, colors, uv, joints }: Faces, textured: boolean) {
+  const packed = joints && new Uint32Array(joints.buffer)
   const total = count * 3
   const normals = new Int16Array(total)
   const kept = new Uint32Array(total)
   const index = total > 65535 ? new Uint32Array(total) : new Uint16Array(total)
   const same = (a: number, b: number) => {
+    if (packed && packed[a] !== packed[b]) return false
     const p = a * 3,
       q = b * 3
     for (let n = 0; n < 3; n++)
@@ -364,10 +379,12 @@ function* walkFaces({ count, positions, colors, uv }: Faces, textured: boolean) 
   const tint = bright ? new Float32Array(corners * 3) : new Uint16Array(corners * 3)
   const normal = new Int16Array(corners * 3)
   const texture = textured ? new Float32Array(corners * 2) : undefined
+  const pointing = packed && new Uint32Array(corners)
   for (let c = 0; c < corners; c++) {
     if (c && c % (4 * slice) === 0) yield
     const v = kept[c],
       side = v - (v % 3)
+    if (pointing) pointing[c] = packed![v]
     for (let n = 0; n < 3; n++) {
       const light = colors[v * 3 + n]
       place[c * 3 + n] = positions[v * 3 + n]
@@ -384,6 +401,8 @@ function* walkFaces({ count, positions, colors, uv }: Faces, textured: boolean) 
   geometry.setAttribute('color', new T.BufferAttribute(tint, 3, !bright))
   geometry.setAttribute('normal', new T.BufferAttribute(normal, 3, true))
   if (texture) geometry.setAttribute('uv', new T.BufferAttribute(texture, 2))
+  if (pointing)
+    geometry.setAttribute('pointing', new T.BufferAttribute(new Uint8Array(pointing.buffer), 4, true))
   geometry.setIndex(new T.BufferAttribute(index, 1))
   // Before the first draw, which would do it for the whole street at once.
   yield
@@ -499,7 +518,7 @@ export class Kit {
   private groundKerbs: (readonly [number, number, number, number])[] = []
   // Geometry takes copies of these values. Keep parsing and scratch storage
   // local to one build, even when walking through many different districts.
-  private palette = new Map<string, [string, T.Color]>()
+  private palette = new Map<string, Paint>()
   private point = new T.Vector3()
   private scale = new T.Vector3()
   private angles = new T.Euler()
@@ -510,7 +529,7 @@ export class Kit {
   }
   // A wall or roof asks for one tint many times in a row.
   private lastTint = ''
-  private lastPaint: [string, T.Color] = ['', new T.Color()]
+  private lastPaint: Paint = ['', new T.Color()]
   private tint(value: string) {
     if (value === this.lastTint) return this.lastPaint
     let entry = this.palette.get(value)
@@ -544,7 +563,7 @@ export class Kit {
     tint: string,
     rotation?: T.Quaternion
   ) {
-    const [finish, color] = this.tint(tint)
+    const [finish, color, pointing] = this.tint(tint)
     const id = finish + key
     let batch = this.batches.get(id)
     if (!batch) {
@@ -574,13 +593,14 @@ export class Kit {
         m[13] += (a + b) * 0.5
       } else m[13] += terrainHeight(x, z)
     } else m[13] += this.level
-    batch.instances.push({ matrix, color })
+    if (pointing) batch.graded = true
+    batch.instances.push({ matrix, color, pointing })
   }
   // A copy of a shape with tints of its own, such as the panels of a parked
   // car. All streets share its buffers, so a copy costs one transform. The
   // matrix can stretch or lean it, and the tint colours it once more.
   stamp(shape: T.BufferGeometry, place: T.Matrix4, tint = '#ffffff') {
-    const [finish, color] = this.tint(tint)
+    const [finish, color, pointing] = this.tint(tint)
     const id = finish + shape.uuid
     let batch = this.batches.get(id)
     if (!batch) {
@@ -591,7 +611,8 @@ export class Kit {
     const matrix = this.base.clone().multiply(place)
     const m = matrix.elements
     m[13] += this.level === true ? terrainHeight(m[12], m[14]) : this.level
-    batch.instances.push({ matrix, color })
+    if (pointing) batch.graded = true
+    batch.instances.push({ matrix, color, pointing })
   }
   box(x: number, y: number, z: number, w: number, h: number, d: number, color: string, rx = 0, ry = 0, rz = 0) {
     // Project painted dashes and stencils onto the same facets as the
@@ -688,23 +709,32 @@ export class Kit {
     const left = a[1] !== b[1],
       right = c[1] !== d[1]
     if (!left && !right) return
+    // Project along the kerb. Using X alone stretches a northbound
+    // segment and collapses both UV triangles on a due north wall.
+    const dx = c[0] - a[0],
+      dz = c[2] - a[2]
+    const length = Math.sqrt(dx * dx + dz * dz)
+    if (!length) return
+    const start = (a[0] * dx + a[2] * dz) / length
+    const uv = (p: Vec): [number, number] => [p === a || p === b ? start : start + length, p[1]]
     const ends = !left ? [a, c, d] : !right ? [a, b, c] : [a, b, c, d]
     if (this.level !== true) {
-      for (let i = 2; i < ends.length; i++) this.tri(a, ends[i - 1], ends[i], color)
+      for (let i = 2; i < ends.length; i++)
+        this.tri(a, ends[i - 1], ends[i], color, [uv(a), uv(ends[i - 1]), uv(ends[i])])
       return
     }
     const [finish, rgb] = this.tint(color)
     const ring = ends.map((p): GroundPoint => {
       const v = this.point.fromArray(p).applyMatrix4(this.base)
       const q: GroundPoint = [v.x, v.y, v.z]
-      q.uv = [p[0], p[1]]
+      q.uv = uv(p)
       return q
     })
     this.groundSurface(finish).addConvex(ring, rgb)
   }
   // Optional factors shade individual corners of a rigid face in linear light.
   tri(a: Vec, b: Vec, c: Vec, color: string, coords?: [number, number][], shade?: Vec) {
-    const [finish, rgb] = this.tint(color)
+    const [finish, rgb, pointing] = this.tint(color)
     const flat = !coords && projectsOnGround(a, b, c)
     if (this.level === true) {
       if (shade) throw new Error('Terrain clipping requires a uniform triangle tint')
@@ -735,6 +765,7 @@ export class Kit {
     if (i === face.positions.length) face.grow()
     face.count++
     const { positions, colors, uv } = face
+    if (pointing) face.joints ??= new Uint8Array((positions.length / 3) * 4)
     // The base only turns and moves. Written out, this is what a vector
     // does with it, without a detour for each of the many thousand corners.
     const m = this.base.elements
@@ -749,6 +780,7 @@ export class Kit {
       positions[i + 1] = m[1] * px + m[5] * py + m[9] * pz + m[13] + this.level
       positions[i + 2] = z
       const light = shade ? shade[n] : 1
+      if (pointing) writePointing(face.joints!, (i / 3) * 4, pointing, light)
       colors[i] = rgb.r * light
       colors[i + 1] = rgb.g * light
       colors[i + 2] = rgb.b * light
@@ -873,6 +905,41 @@ export class Kit {
       }
     }
   }
+  // Offline silhouettes consume rigid, transformed shapes before finish()
+  // creates materials or splits the district. Draped ground is a separate layer.
+  visitGeometry(visitor: {
+    instance(
+      geometry: T.BufferGeometry,
+      matrix: T.Matrix4,
+      finish: string,
+      color: T.Color,
+      pointing?: Pointing
+    ): void
+    triangle(a: Vec, b: Vec, c: Vec, finish: string, color: T.Color, pointing?: Pointing): void
+  }) {
+    for (const { geometry, finish, instances } of this.batches.values())
+      for (const { matrix, color, pointing } of instances)
+        visitor.instance(geometry, matrix, finish, color, pointing)
+    for (const [finish, { positions, colors, count, joints }] of this.faces) {
+      const vertex = (i: number): Vec => [positions[i], positions[i + 1], positions[i + 2]]
+      const mean = (i: number) => (colors[i] + colors[i + 3] + colors[i + 6]) / 3
+      for (let i = 0; i < count; i++) {
+        const n = i * 9,
+          j = i * 12
+        const color = new T.Color(mean(n), mean(n + 1), mean(n + 2))
+        let pointing: Pointing | undefined
+        if (joints && joints[j + 3]) {
+          const channel = (k: number) =>
+            (joints[k] ** 2 + joints[k + 4] ** 2 + joints[k + 8] ** 2) / (3 * 255 ** 2)
+          pointing = {
+            joint: new T.Color(channel(j), channel(j + 1), channel(j + 2)),
+            variation: (joints[j + 3] - 1) / 254,
+          }
+        }
+        visitor.triangle(vertex(n), vertex(n + 3), vertex(n + 6), finish, color, pointing)
+      }
+    }
+  }
   finish() {
     const work = this.finishing()
     for (;;) {
@@ -887,13 +954,14 @@ export class Kit {
     const baked = bakeFittings(batches, this.root)
     for (const item of batches) {
       if (baked.has(item)) continue
-      const { geometry, finish, instances } = item
+      const { geometry, finish, instances, graded } = item
       const stamped = geometry.userData.shared === true
       const tinted = 'color' in geometry.attributes
-      const kind = finish + (stamped ? ' stamped' : '') + (tinted ? ' tinted' : '')
+      const kind = finish + (stamped ? ' stamped' : '') + (tinted ? ' tinted' : '') + (graded ? ' pointed' : '')
       let material = materials.get(kind)
       if (!material) {
         material = surface(finish, true)
+        if (graded) gradeMasonry(material, finish, true)
         if (this.scope === 'building') material.name = finish
         material.vertexColors = tinted
         if (stamped) material.side = T.DoubleSide
@@ -904,10 +972,20 @@ export class Kit {
       const triangles = (geometry.index ?? geometry.attributes.position).count / 3
       const groups = material.transparent ? [instances] : spatialBatches(instances, triangles)
       for (const group of groups) {
-        const batch = new T.InstancedMesh(geometry, material, group.length)
-        group.forEach(({ matrix, color }, i) => {
+        // A split group needs its own instance attribute. Never attach it
+        // to a shared shape that is still in use by another district.
+        const shape = graded && (stamped || group !== instances) ? geometry.clone() : geometry
+        const data = graded && new Uint8Array(group.length * 4)
+        if (data) {
+          // BufferGeometry.clone() aliases userData with its source.
+          if (stamped) shape.userData = { ...shape.userData, shared: false }
+          shape.setAttribute('pointing', new T.InstancedBufferAttribute(data, 4, true))
+        }
+        const batch = new T.InstancedMesh(shape, material, group.length)
+        group.forEach(({ matrix, color, pointing }, i) => {
           batch.setMatrixAt(i, matrix)
           batch.setColorAt(i, color)
+          if (data && pointing) writePointing(data, i * 4, pointing)
         })
         batch.castShadow = !['light', 'glass', 'leaded', 'plateGlass'].includes(finish)
         batch.receiveShadow = finish !== 'light'
@@ -931,6 +1009,7 @@ export class Kit {
       parent: T.Object3D = this.root
     ) => {
       if (this.scope === 'building') mat.name = finish
+      if (geometry.hasAttribute('pointing')) gradeMasonry(mat, finish, false)
       mat.vertexColors = true
       mat.side = T.DoubleSide
       const mesh = new T.Mesh(geometry, mat)

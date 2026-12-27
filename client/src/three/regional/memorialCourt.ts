@@ -3,6 +3,7 @@ import { foundationLevel, wallProfile } from '../foundations'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { walkHeight } from '../walkHeight'
+import { panel, windowGlass } from '../wallPanel'
 import { ashbyRing, columnBase, doorBay as bay, eastRing, southRing } from './memorialPlan'
 import { pantileUV, type P3 } from './placeParts'
 
@@ -14,13 +15,14 @@ import { pantileUV, type P3 } from './placeParts'
 //
 // Sizes were scaled from the straight view of the east front of 12 May 2022, with the
 // camera solved from the rhythm of the windows, and fitted to the 1 m survey. They
-// should be good to about 0.15 m. The north ranges of the same court (w98523435 and
-// w98523436) mirror these and can use every part.
+// should be good to about 0.15 m.
 // https://commons.wikimedia.org/wiki/File:Memorial_Court.jpg
 // https://commons.wikimedia.org/wiki/File:Clare_College_Memorial_Court_04.JPG
 // https://www.britishlistedbuildings.co.uk/101115639-clare-college-memorial-court-cambridge
-export const brick = 'stock:#eaf3f9',
-  soldier = 'stock:#c5cdd7',
+// Scott's court alternates courses of headers and stretchers. Pick out
+// the fine lime joints separately, including on the darker soldier course.
+export const brick = 'courtBrick:#f2f7ff:#b4aca5:0.76',
+  soldier = 'courtBrick:#bbc7d9:#998f94:0.76',
   stone = 'portland:#e0deda',
   weathered = 'portland:#b5b3ad',
   cap = 'portland:#d3d1cb',
@@ -79,9 +81,18 @@ export function onWall(k: Kit, site: Feature, a: Vec2, b: Vec2, paint: (o: Side)
 /** A way through a wall at x, from its sill or floor up to its head. */
 export type Hole = { x: number; w: number; foot: number; head: number }
 /** Brickwork between two heights, left open at the doors. */
-export function wall(k: Kit, x0: number, x1: number, y0: number, y1: number, holes: Hole[] = [], out = 0) {
+export function wall(
+  k: Kit,
+  x0: number,
+  x1: number,
+  y0: number,
+  y1: number,
+  holes: Hole[] = [],
+  out = 0,
+  finish = brick
+) {
   const part = (a: number, b: number, c: number, d: number) => {
-    if (b - a > 0.005 && d - c > 0.005) k.box((a + b) / 2, (c + d) / 2, out - 0.15, b - a, d - c, 0.3, brick)
+    if (b - a > 0.005 && d - c > 0.005) k.box((a + b) / 2, (c + d) / 2, out - 0.15, b - a, d - c, 0.3, finish)
   }
   let x = x0
   for (const o of [...holes].sort((a, b) => a.x - b.x)) {
@@ -108,11 +119,19 @@ const run = (k: Kit, [a, b]: Vec2, y: number, h: number, front: number, finish: 
   k.box((a + b) / 2, y + h / 2, front - 0.15, b - a, h, 0.3, finish)
 
 /** Stone plinth with a weathered offset half way up. */
-export function plinth(k: Kit, base: number, line: Vec2, out = 0) {
+export function plinth(k: Kit, base: number, line: Vec2, out = 0, sloped = false) {
   run(k, line, base, 0.12 - base, out + 0.17, weathered)
   run(k, line, 0.12, 0.5, out + 0.14, stone)
-  run(k, line, 0.62, 0.09, out + 0.17, weathered)
-  run(k, line, 0.71, 0.31, out + 0.07, stone)
+  if (sloped) {
+    // Incline the weathering so its sunlit top reads as a continuous bevel
+    // from across the lawn instead of a subpixel horizontal ledge.
+    const [a, b] = line
+    k.box((a + b) / 2, 0.661, out + 0.099, b - a, 0.081, 0.122, weathered, 0.54)
+    run(k, line, 0.6, 0.42, out + 0.07, stone)
+  } else {
+    run(k, line, 0.62, 0.09, out + 0.17, weathered)
+    run(k, line, 0.71, 0.31, out + 0.07, stone)
+  }
 }
 /** A course of bricks on end. The box is turned, so that the bond stands up as well. */
 export const upright = (k: Kit, x: number, y: number, w: number, h: number, z: number, tint = soldier) =>
@@ -182,6 +201,16 @@ export function quoin(
   }
 }
 
+/** On the garden returns only the longer courses stand proud. */
+export function gardenQuoin(k: Kit, x: number, side: 1 | -1, w = 0.95) {
+  const step = 4.4 / 13
+  for (let i = 0; i < 13; i++) {
+    const y = 1.09 + (i + 0.5) * step
+    if (i % 2) panel(k, x + (side * (w - 0.13)) / 2, y, 0.012, w - 0.13, step - 0.075, 'stock:#d5dce2')
+    else k.box(x + (side * (w - 0.035)) / 2, y, -0.06, w + 0.035, step - 0.075, 0.19, brick)
+  }
+}
+
 // ---- Windows
 
 type Look = {
@@ -191,7 +220,32 @@ type Look = {
   rows?: number
   lintel?: boolean
   out?: number
+  /** Face the fine bars outwards on long runs of repeated openings. */
+  flush?: boolean
 }
+// The newer lights face the open lawn. A little more sky in the glass and
+// the softer shade of the narrow putty bars keep the grid legible on turns.
+const paint = '#dce0e3'
+const putty = '#c3c6c7'
+const flushHead = 'courtBrick:#9eafc6:#7b818c:0.76'
+const courtGlass = ['glass:#5a666c', 'glass:#60717a', 'glass:#4d5b64', 'glass:#616e73', 'glass:#534f4c']
+
+/** The inset glass is behind the stiles. The inside faces of the jambs
+ * turn back into the opening and pick up the light on opposite sides. */
+function rebate(k: Kit, x: number, y: number, z: number, w: number, h: number) {
+  panel(k, x, y, z + 0.009, w + 0.036, h + 0.028, '#70675d')
+  for (const s of both) {
+    panel(k, x, y + s * (h / 2 - 0.041), z + 0.057, w, 0.082, paint)
+    panel(k, x + s * (w / 2 - 0.041), y, z + 0.057, 0.082, h - 0.164, paint)
+    const edge = x + s * (w / 2 - 0.082),
+      inner = edge - s * 0.025,
+      a = y + s * (h / 2 - 0.082),
+      b = y - s * (h / 2 - 0.082)
+    k.tri([edge, a, z + 0.057], [inner, a, z + 0.017], [inner, b, z + 0.017], '#aea99e')
+    k.tri([edge, a, z + 0.057], [inner, b, z + 0.017], [edge, b, z + 0.057], '#aea99e')
+  }
+}
+
 /** White frame flush with the bricks, divided into lights with their own columns of panes. */
 export function lights(
   k: Kit,
@@ -206,29 +260,71 @@ export function lights(
   const z = o.out ?? 0,
     y = sill + h / 2,
     edge = 0.1
-  k.box(x, y, z - 0.01, w, h, 0.1, white)
-  for (const s of both) k.box(x + (s * (w - edge)) / 2, y, z + 0.03, edge, h, 0.12, white)
-  k.box(x, sill + h - edge / 2, z + 0.032, w, edge, 0.13, white)
-  k.box(x, sill + 0.035, z + 0.03, w, 0.07, 0.12, white)
+  if (o.flush) rebate(k, x, y, z, w, h)
+  else {
+    k.box(x, y, z - 0.01, w, h, 0.1, white)
+    for (const s of both) k.box(x + (s * (w - edge)) / 2, y, z + 0.03, edge, h, 0.12, white)
+    k.box(x, sill + h - edge / 2, z + 0.032, w, edge, 0.13, white)
+    k.box(x, sill + 0.035, z + 0.03, w, 0.07, 0.12, white)
+  }
   k.box(x, sill - 0.04, z + 0.03, w + 0.12, 0.09, 0.2, stone)
-  if (o.lintel !== false) upright(k, x, sill + h + 0.13, w + 0.2, 0.25, z + 0.008)
+  if (o.lintel !== false) {
+    if (o.flush) {
+      // Rotate the UVs of this inlaid soldier course, as on the proud lintel.
+      const a = x - w / 2 - 0.1,
+        b = x + w / 2 + 0.1,
+        y = sill + h,
+        t = y + 0.25,
+        d = z + 0.008
+      k.tri([a, y, d], [b, y, d], [b, t, d], flushHead, [
+        [y, -a],
+        [y, -b],
+        [t, -b],
+      ])
+      k.tri([a, y, d], [b, t, d], [a, t, d], flushHead, [
+        [y, -a],
+        [t, -b],
+        [t, -a],
+      ])
+    } else upright(k, x, sill + h + 0.13, w + 0.2, 0.25, z + 0.008)
+  }
   const total = parts.reduce((s, [share]) => s + share, 0),
     inner = w - 2 * edge
   let left = x - inner / 2
   parts.forEach(([share, columns], i) => {
     const span = (inner * share) / total,
       cx = left + span / 2
-    if (i) k.box(left, y, z + 0.03, 0.13, h - 0.1, 0.1, white)
+    if (i) k.box(left, y, z + 0.03, 0.13, h - 0.1, 0.1, o.flush ? paint : white)
     // The sash stiles stand between the frame and the glass.
-    const gw = span - (parts.length > 1 ? 0.2 : 0.12),
-      gh = h - 0.31,
-      gy = sill + 0.13 + gh / 2
-    k.box(cx, gy, z + 0.02, gw, gh, 0.05, panes[Math.abs(Math.round(x * 7 + sill * 5 + i)) % panes.length])
-    k.box(cx, gy, z + 0.045, gw + 0.04, 0.05, 0.05, white)
-    for (let j = 1; j < columns; j++)
-      k.box(cx + (j / columns - 0.5) * gw, gy, z + 0.043, 0.022, gh, 0.03, white)
-    for (let j = 1; j < rows; j++)
-      if (j * 2 !== rows) k.box(cx, gy + (j / rows - 0.5) * gh, z + 0.042, gw, 0.022, 0.03, white)
+    const seed = Math.abs(Math.round(x * 7 + sill * 5 + i))
+    if (o.flush) {
+      const gw = span - (parts.length > 1 ? 0.102 : 0.014),
+        gh = h - 0.193
+      windowGlass(k, cx, y, z + 0.02, gw, gh, seed, false, courtGlass[seed % courtGlass.length])
+      for (let j = 1; j < columns; j++) panel(k, cx + (j / columns - 0.5) * gw, y, z + 0.038, 0.024, gh, putty)
+      for (let j = 1; j < rows; j++) {
+        const meeting = j * 2 === rows
+        panel(
+          k,
+          cx,
+          y + (j / rows - 0.5) * gh,
+          z + 0.041,
+          gw,
+          meeting ? 0.054 : 0.024,
+          meeting ? '#d0d4d6' : putty
+        )
+      }
+    } else {
+      const gw = span - (parts.length > 1 ? 0.2 : 0.12),
+        gh = h - 0.31,
+        gy = sill + 0.13 + gh / 2
+      k.box(cx, gy, z + 0.02, gw, gh, 0.05, panes[seed % panes.length])
+      k.box(cx, gy, z + 0.045, gw + 0.04, 0.05, 0.05, white)
+      for (let j = 1; j < columns; j++)
+        k.box(cx + (j / columns - 0.5) * gw, gy, z + 0.043, 0.022, gh, 0.03, white)
+      for (let j = 1; j < rows; j++)
+        if (j * 2 !== rows) k.box(cx, gy + (j / rows - 0.5) * gh, z + 0.042, gw, 0.022, 0.03, white)
+    }
     left += span
   })
 }
@@ -276,8 +372,8 @@ export function triple(k: Kit, x: number, floor: 'first' | 'second', w = 2.05, o
   lights(k, x, o.sill ?? sill, w, o.h ?? h, parts, 4, o)
 }
 /** Tall window of a staircase on the outer sides. */
-export const stairWindow = (k: Kit, x: number, sill: number, head: number, w = 1.2) =>
-  lights(k, x, sill, w, head - sill, [[1, 4]], Math.round((head - sill) / 0.34 / 2) * 2)
+export const stairWindow = (k: Kit, x: number, sill: number, head: number, w = 1.2, flush = false) =>
+  lights(k, x, sill, w, head - sill, [[1, 4]], Math.round((head - sill) / 0.34 / 2) * 2, { flush })
 /** Slot beside a door. */
 export function slit(k: Kit, x: number, y0 = 1.7, y1 = 2.95) {
   k.box(x, (y0 + y1) / 2, 0, 0.13, y1 - y0, 0.02, '#24282b')
@@ -297,12 +393,15 @@ export function roundWindow(k: Kit, x: number, y: number, r = 0.46) {
 
 // ---- Stone doors
 
-const swag = (k: Kit, x: number, y: number, w: number, z: number) => {
+const swag = (k: Kit, x: number, y: number, w: number, z: number, flush: boolean) => {
   let p = [x - w / 2, y]
   for (let i = 1; i <= 4; i++) {
     const t = i / 4,
       q = [x + (t - 0.5) * w, y - 0.34 * w * 4 * t * (1 - t)]
-    k.rod(p[0], p[1], z, q[0], q[1], z, 0.035, cap, 5)
+    if (flush) {
+      k.tri([p[0], p[1] - 0.04, z], [q[0], q[1] - 0.04, z], [q[0], q[1] + 0.04, z], weathered)
+      k.tri([p[0], p[1] - 0.04, z], [q[0], q[1] + 0.04, z], [p[0], p[1] + 0.04, z], weathered)
+    } else k.rod(p[0], p[1], z, q[0], q[1], z, 0.035, cap, 5)
     p = q
   }
 }
@@ -351,9 +450,9 @@ export function treads(k: Kit, { x, floor, w = 1.7 }: Door, ground: number) {
   }
 }
 /** Door case of the court, with garlands under a small cornice. */
-export function swagDoor(k: Kit, door: Door, ground: number) {
+export function swagDoor(k: Kit, door: Door, ground: number, flush = false) {
   const { x, floor, w = 1.7 } = door
-  lobby(k, door)
+  lobby(k, door, flush ? 0.42 : 1.15)
   treads(k, door, ground)
   const side = 0.4,
     half = w / 2 + side,
@@ -368,11 +467,12 @@ export function swagDoor(k: Kit, door: Door, ground: number) {
   k.box(x, doorHead + 0.1, 0.05, w + 0.1, 0.16, 0.3, 'portland:#c6bfae')
   for (const v of [0.05, 0.1, 0.15]) k.box(x, doorHead + v, 0.2, w + 0.08, 0.02, 0.02, 'portland:#8c8573')
   const y = doorHead + 0.5
-  for (let i = 0; i < 3; i++) swag(k, x + (i - 1) * (w / 3 + 0.03), y, w / 3 - 0.05, 0.18)
+  for (let i = 0; i < 3; i++) swag(k, x + (i - 1) * (w / 3 + 0.03), y, w / 3 - 0.05, 0.18, flush)
   for (let i = 0; i < 4; i++) {
     const u = x + (i - 1.5) * (w / 3 + 0.03)
     k.box(u, y - 0.09, 0.185, 0.09, 0.27, 0.06, cap)
-    k.ball(u, y + 0.045, 0.2, 0.07, 0.055, 0.05, cap)
+    if (flush) k.box(u, y + 0.045, 0.2, 0.12, 0.1, 0.08, cap)
+    else k.ball(u, y + 0.045, 0.2, 0.07, 0.055, 0.05, cap)
   }
   k.box(x, doorHead + 0.7, 0.07, 2 * half + 0.1, 0.09, 0.38, stone)
   k.box(x, doorHead + 0.8, 0.12, 2 * half + 0.26, 0.11, 0.5, weathered)
@@ -481,10 +581,10 @@ const profile: Vec2[] = [
   [0.74, 0.06],
 ]
 /**
- * One flat facet of pantiles with real rolls. The first two corners are the eaves,
+ * One flat facet of pantiles. The first two corners are the eaves,
  * level, from left to right as seen from outdoors. The outline must be convex.
  */
-export function pantiles(k: Kit, ring: P3[], tint = tile) {
+export function pantiles(k: Kit, ring: P3[], tint = tile, detail: TileDetail = 'rolls') {
   const [o, e] = ring,
     d = Math.hypot(e[0] - o[0], e[2] - o[2])
   if (d < 1e-6 || ring.length < 3) return
@@ -499,6 +599,13 @@ export function pantiles(k: Kit, ring: P3[], tint = tile) {
   const flat = ring.map(
     (p): Vec2 => [along(p), (p[0] - o[0]) * up[0] + (p[1] - o[1]) * up[1] + (p[2] - o[2]) * up[2]]
   )
+  // Above the tall cornices only the hip and ridge break the silhouette.
+  // Keep the coursing and full outline without extruding each tile.
+  if (detail === 'plain') {
+    const uv = flat.map(([s, t]) => pantileUV(s / unit, t))
+    for (let i = 2; i < ring.length; i++) k.tri(ring[0], ring[i - 1], ring[i], tint, [uv[0], uv[i - 1], uv[i]])
+    return
+  }
   const from = Math.min(...flat.map(([s]) => s)),
     to = Math.max(...flat.map(([s]) => s)),
     count = Math.max(1, Math.round((to - from) / unit)),
@@ -558,6 +665,7 @@ export function pantiles(k: Kit, ring: P3[], tint = tile) {
 export const ridgeTiles = (k: Kit, a: P3, b: P3) =>
   k.rod(a[0], a[1] + 0.03, a[2], b[0], b[1] + 0.03, b[2], 0.11, crest, 6)
 
+type TileDetail = 'rolls' | 'plain'
 export type Range = {
   /** Corners from above, clockwise on the map: the first two are one long side, left to right from outdoors. */
   ring: [Vec2, Vec2, Vec2, Vec2]
@@ -568,6 +676,7 @@ export type Range = {
   /** Share of the depth from the first side to the ridge. */
   at?: number
   over?: number
+  detail?: TileDetail
 }
 export const mix = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 export function meet([a, b]: [Vec2, Vec2], [c, d]: [Vec2, Vec2]): Vec2 {
@@ -576,7 +685,10 @@ export function meet([a, b]: [Vec2, Vec2], [c, d]: [Vec2, Vec2]): Vec2 {
   return [a[0] + t * ux, a[1] + t * uz]
 }
 /** Pantiled roof over a range with four corners. Returns both ends of its ridge. */
-export function rangeRoof(k: Kit, { ring, eaves, ridge, hips, at = 0.5, over = 0.17 }: Range): [Vec2, Vec2] {
+export function rangeRoof(
+  k: Kit,
+  { ring, eaves, ridge, hips, at = 0.5, over = 0.17, detail }: Range
+): [Vec2, Vec2] {
   const [a, b, c, d] = ring
   const [l, r] = [mix(a, d, at), mix(b, c, at)],
     long = length(l, r)
@@ -607,10 +719,10 @@ export function rangeRoof(k: Kit, { ring, eaves, ridge, hips, at = 0.5, over = 0
   ]
   const low = ([x, z]: Vec2): P3 => [x, drop, z],
     high = ([x, z]: Vec2): P3 => [x, ridge, z]
-  pantiles(k, [low(A), low(B), high(R2), high(R1)])
-  pantiles(k, [low(C), low(D), high(R1), high(R2)])
-  if (hips[0]) pantiles(k, [low(B), low(C), high(R2)])
-  if (hips[1]) pantiles(k, [low(D), low(A), high(R1)])
+  pantiles(k, [low(A), low(B), high(R2), high(R1)], tile, detail)
+  pantiles(k, [low(C), low(D), high(R1), high(R2)], tile, detail)
+  if (hips[0]) pantiles(k, [low(B), low(C), high(R2)], tile, detail)
+  if (hips[1]) pantiles(k, [low(D), low(A), high(R1)], tile, detail)
   ridgeTiles(k, high(R1), high(R2))
   if (hips[0]) for (const p of [B, C]) ridgeTiles(k, low(p), high(R2))
   if (hips[1]) for (const p of [D, A]) ridgeTiles(k, low(p), high(R1))
@@ -665,9 +777,22 @@ export function eavesLine(line: Vec2[], over = 0.17): Vec2[] {
   })
 }
 /** One slope between the edge of the tiles, left to right, and points of the ridge, right to left. */
-export function slope(k: Kit, low: [Vec2, Vec2], high: Vec2[], eaves: number, ridge: number, depth: number) {
+export function slope(
+  k: Kit,
+  low: [Vec2, Vec2],
+  high: Vec2[],
+  eaves: number,
+  ridge: number,
+  depth: number,
+  detail: TileDetail = 'rolls'
+) {
   const drop = eaves - ((ridge - eaves) / depth) * 0.17
-  pantiles(k, [...low.map(([x, z]): P3 => [x, drop, z]), ...high.map(([x, z]): P3 => [x, ridge, z])])
+  pantiles(
+    k,
+    [...low.map(([x, z]): P3 => [x, drop, z]), ...high.map(([x, z]): P3 => [x, ridge, z])],
+    tile,
+    detail
+  )
   soffit(k, low[0], low[1], drop)
 }
 /**
@@ -675,14 +800,22 @@ export function slope(k: Kit, low: [Vec2, Vec2], high: Vec2[], eaves: number, ri
  * the outline from left to right as seen from outdoors, and `tops` the ridge above each of
  * its walls, from right to left.
  */
-export function turnedRoof(k: Kit, line: Vec2[], tops: Vec2[][], eaves: number, ridge: number, depth: number) {
+export function turnedRoof(
+  k: Kit,
+  line: Vec2[],
+  tops: Vec2[][],
+  eaves: number,
+  ridge: number,
+  depth: number,
+  detail: TileDetail = 'rolls'
+) {
   const n = line.length
   const low = eavesLine([line[n - 1], ...line, line[0]]).slice(1),
     high = ([x, z]: Vec2, y = ridge): P3 => [x, y, z]
   line.forEach((_, i) => {
     const top = tops[i],
       next = tops[(i + 1) % n]
-    slope(k, [low[i], low[(i + 1) % n]], top, eaves, ridge, depth)
+    slope(k, [low[i], low[(i + 1) % n]], top, eaves, ridge, depth, detail)
     // Outer corners meet in a hip. The inner one is an open valley.
     const [a, b, c] = [line[i], line[(i + 1) % n], line[(i + 2) % n]]
     const turn = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
@@ -771,20 +904,26 @@ export function cornerRoofs() {
 // ---- Whole bays
 
 /** Front of a pavilion towards the gardens: one bay of windows between engaged columns. */
-export function columnBay(k: Kit, { w, base }: Side) {
+export function columnBay(k: Kit, { w, base }: Side, flush = false) {
   const x = w / 2
   wall(k, 0, w, base, lowEaves)
   plinth(k, base, [-0.1, w + 0.1])
   band(k, [-0.03, w + 0.03])
   band(k, [x - 1.6, x + 1.6], 'stone', 0.14)
   for (const s of both) {
-    k.box(x + s * columnBase.x, 0.55, 0.12, columnBase.w, 0.94 - base, 0.5, stone)
-    column(k, x + s * columnBase.x, 0.1, 1.02, bandFoot, 0.24)
+    const u = x + s * columnBase.x
+    k.box(u, 0.55, flush ? -0.01 : 0.12, columnBase.w, 0.94 - base, 0.5, stone)
+    column(k, u, flush ? -0.08 : 0.1, 1.02, bandFoot, 0.24)
   }
-  sash(k, x, 'ground')
-  sash(k, x, 'first')
-  quoin(k, 0, 0.95, 'left')
-  quoin(k, w - 0.95, w, 'right')
+  sash(k, x, 'ground', undefined, undefined, { flush })
+  sash(k, x, 'first', undefined, undefined, { flush })
+  if (flush) {
+    gardenQuoin(k, 0, 1)
+    gardenQuoin(k, w, -1)
+  } else {
+    quoin(k, 0, 0.95, 'left')
+    quoin(k, w - 0.95, w, 'right')
+  }
 }
 /** Plain sashes of a two-storey wall. Narrow ones are three panes wide. */
 export function lowWindows(k: Kit, ground: number[], first: number[], size = 1.22, frieze: Frieze = 'low') {
@@ -813,7 +952,7 @@ export function lowWall(
  * Projecting bay with a door in the western courts: joggled quoins up to the
  * band, garlands over the door and wide windows on both floors above it.
  */
-export function doorBay(k: Kit, x: number, base: number, ground: number, floor = 0.3) {
+export function doorBay(k: Kit, x: number, base: number, ground: number, floor = 0.3, flush = false) {
   const { half, out } = bay
   k.at(x, 0, out, 0, () => {
     const door = { x: 0, floor }
@@ -821,20 +960,30 @@ export function doorBay(k: Kit, x: number, base: number, ground: number, floor =
     for (const [a, b] of gaps(-half - 0.1, half + 0.1, [{ x: 0, w: 2.5 }])) plinth(k, base, [a, b])
     band(k, [-half - 0.04, half + 0.04], 'tall')
     cornice(k, [-half - 0.06, half + 0.06])
-    quoin(k, -half, 0.85 - half, 'left')
-    quoin(k, half - 0.85, half, 'right')
-    swagDoor(k, door, ground)
+    if (flush) {
+      gardenQuoin(k, -half, 1, 0.85)
+      gardenQuoin(k, half, -1, 0.85)
+    } else {
+      quoin(k, -half, 0.85 - half, 'left')
+      quoin(k, half - 0.85, half, 'right')
+    }
+    swagDoor(k, door, ground, flush)
     for (const s of both) slit(k, s * 1.55)
-    triple(k, 0, 'first', undefined, upper.tall)
-    triple(k, 0, 'second')
+    triple(k, 0, 'first', undefined, { ...upper.tall, flush })
+    triple(k, 0, 'second', undefined, { flush })
     // The tiles run down over the bay.
     const w = half + 0.12
-    pantiles(k, [
-      [-w, tallEaves - 0.04, 0.17],
-      [w, tallEaves - 0.04, 0.17],
-      [w, tallEaves + 0.42, -0.8],
-      [-w, tallEaves + 0.42, -0.8],
-    ])
+    pantiles(
+      k,
+      [
+        [-w, tallEaves - 0.04, 0.17],
+        [w, tallEaves - 0.04, 0.17],
+        [w, tallEaves + 0.42, -0.8],
+        [-w, tallEaves + 0.42, -0.8],
+      ],
+      tile,
+      flush ? 'plain' : 'rolls'
+    )
     k.box(0, tallEaves - 0.02, -0.1, 2 * w, 0.07, 0.5, 'stock:#b1b6c0')
   })
 }

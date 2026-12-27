@@ -44,15 +44,29 @@ test('Crossing roofs close every valley and never lie over each other', () => {
 
 // Ridge heights over the floor from the LiDAR survey flown on 11 December 2019.
 const buildings = [
-  { detail: almshouses, tiles: 'plain:#634a3f', ridge: 4.93, signs: [] },
+  { detail: almshouses, tiles: 'plain:#634a3f', district: 'plainClay:#634a3f', ridge: 4.93, signs: [] },
   { detail: corner, tiles: 'slate:#696c71', ridge: 8.7, signs: ['ST PHILIP’S ROAD'] },
   // These two also draw the street around them.
-  { detail: davison, tiles: 'concrete:#5a4538', ridge: 10.05, signs: [], street: ['SEYMOUR STREET'] },
-  { detail: slide, tiles: 'plain:#55483f', ridge: 5.5, signs: [], street: ['MILL ROAD', 'SUEZ ROAD'] },
+  {
+    detail: davison,
+    tiles: 'concrete:#5a4538',
+    district: 'concreteTile:#5a4538',
+    ridge: 10.05,
+    signs: [],
+    street: ['SEYMOUR STREET'],
+  },
+  {
+    detail: slide,
+    tiles: 'plain:#55483f',
+    district: 'plainClay:#55483f',
+    ridge: 5.5,
+    signs: [],
+    street: ['MILL ROAD', 'SUEZ ROAD'],
+  },
 ]
 
 test('The four buildings by Vinery Road keep their surveyed ridges and sound geometry', () => {
-  for (const { detail, tiles, ridge, signs, street = [] } of buildings) {
+  for (const { detail, tiles, district, ridge, signs, street = [] } of buildings) {
     const site = region.buildings.find(({ id }) => id === detail.id)!
     const [x, z] = detail.view
     assert.ok(streetClear(x, z, 0.45), detail.name)
@@ -61,12 +75,13 @@ test('The four buildings by Vinery Road keep their surveyed ridges and sound geo
       const k = new Kit(scope),
         lettering: string[] = []
       let top = -Infinity
+      const roof = scope === 'district' && district ? district : coat(tiles).tint
       ground[scope] = 0
       const { tri, box, convexGround } = k
       k.tri = (...args) => {
         const [a, b, c, finish] = args
         assert.ok([...a, ...b, ...c].every(Number.isFinite), detail.name)
-        if (finish === coat(tiles).tint) top = Math.max(top, a[1], b[1], c[1])
+        if (finish === roof) top = Math.max(top, a[1], b[1], c[1])
         tri.apply(k, args)
       }
       k.box = (...args) => {

@@ -1,15 +1,62 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as T from 'three'
+import { finish as exported } from '../../client/src/export/materials/finish'
 import { portableBuilding } from '../../client/src/export/portable'
 import { Kit } from '../../client/src/three/kit'
 import { surface } from '../../client/src/three/materials'
+import { coat } from '../../client/src/three/regional/homeFinish'
 
 function compile(material: T.Material) {
   const shader = { ...T.ShaderLib.standard, uniforms: {} } as T.WebGLProgramParametersWithUniforms
   material.onBeforeCompile(shader, {} as T.WebGLRenderer)
   return shader
 }
+
+test('smooth render and cast concrete keep the chosen colour and share metre-scale relief', (t) => {
+  t.mock.method(T.TextureLoader.prototype, 'load', () => new T.Texture())
+  for (const [finish, source, period] of [
+    ['render', 'plaster', 1],
+    ['castConcrete', 'asphalt', 4.04],
+  ] as const) {
+    for (const instanced of [true, false]) {
+      const painted = surface(finish, instanced)
+      const original = surface(source)
+      assert.ok(painted instanceof T.MeshStandardMaterial && original instanceof T.MeshStandardMaterial)
+      assert.equal(painted.map, null)
+      assert.equal(painted.color.getHex(), 0xffffff)
+      assert.equal(painted.normalMap, original.normalMap)
+      assert.equal(painted.roughnessMap, original.roughnessMap)
+      assert.equal(painted.normalMap?.repeat.x, 1 / period)
+      const shader = compile(painted)
+      assert.equal(shader.vertexShader.includes('uvMetres'), instanced)
+      assert.doesNotMatch(shader.fragmentShader, /wetness|stoneUV/)
+      painted.dispose()
+      original.dispose()
+    }
+  }
+  assert.equal(coat('render:#c3bab1').tint, 'render:#c3bab1')
+  assert.equal(coat('render').scale, 1)
+  assert.equal(coat('painted:#c3bab1').tint, 'paintedStock:#c3bab1')
+})
+
+test('dressed limestone reuses the metre-scale ashlar and broadens highlights on the same courses', (t) => {
+  t.mock.method(T.TextureLoader.prototype, 'load', () => new T.Texture())
+  for (const instanced of [true, false]) {
+    const dressed = surface('portland', instanced),
+      plain = surface('stone', instanced)
+    assert.ok(dressed instanceof T.MeshStandardMaterial && plain instanceof T.MeshStandardMaterial)
+    assert.equal(dressed.map, plain.map)
+    assert.equal(dressed.normalMap, plain.normalMap)
+    assert.equal(dressed.roughnessMap, plain.roughnessMap)
+    assert.equal(exported(dressed, false, new Map(), new Set()).metres, instanced)
+    assert.equal(exported(plain, false, new Map(), new Set()).metres, instanced)
+    assert.match(compile(dressed).fragmentShader, /\.56 \+ \.44 \* texelRoughness\.r/)
+    assert.doesNotMatch(compile(plain).fragmentShader, /\.56 \+ \.44 \* texelRoughness\.r/)
+    dressed.dispose()
+    plain.dispose()
+  }
+})
 
 test('Painted stock keeps the two-metre brick scan on rotated walls, returns and caps', async (t) => {
   t.mock.method(T.TextureLoader.prototype, 'load', () => new T.Texture())

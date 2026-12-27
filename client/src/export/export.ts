@@ -25,6 +25,7 @@ function sources(id: string) {
       ...(Object.hasOwn(heights, id) ? { method: 'tools/heights/README.md' } : {}),
     },
     materials: {
+      scope: 'Embedded scans and window panoramas',
       attribution: 'Poly Haven',
       license: 'https://creativecommons.org/publicdomain/zero/1.0/',
       credits: 'client/public/materials/README.md',

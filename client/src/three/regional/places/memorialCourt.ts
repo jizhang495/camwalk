@@ -3,6 +3,7 @@ import type { Vec2 } from '../../../geo'
 import { absolute, rigid, terrain, type Kit } from '../../kit'
 import { clump, foliage, leafyShrub } from '../../plants'
 import { cap, iron, stone, weathered } from '../memorialCourt'
+import { libraryRange, northRange } from '../memorialNorth'
 import {
   archAt,
   archYaw,
@@ -432,6 +433,7 @@ function bend(k: Kit, points: Vec2[], y: number, finish: string) {
 }
 
 const place: Place = {
+  homes: { w98523435: northRange, w98523436: libraryRange },
   ribbon(k, f, index, { point, half }) {
     const band = (y: number, r: number, R: number, finish: string) => {
       const [a, b, c, d] = [point(0, r, y), point(0, R, y), point(1, R, y), point(1, r, y)]

@@ -29,6 +29,7 @@ test('The houses at the end of Coniston Road and in the yard are sound, light an
     for (const scope of ['building', 'district'] as const) {
       const site = region.buildings.find((f) => f.id === model.id)!
       const k = new Kit(scope)
+      const cover = scope === 'building' ? 'slate:' : model === nine ? 'plainClay:' : 'concreteTile:'
       let size = 0,
         top = 0
       const { tri, box } = k
@@ -36,7 +37,7 @@ test('The houses at the end of Coniston Road and in the yard are sound, light an
         const [a, b, c, tint] = args
         for (const p of [a, b, c]) assert.ok(p.every(Number.isFinite), model.id)
         assert.doesNotMatch(tint, /NaN|undefined/)
-        if (/^slate/.test(tint) || model === garage) top = Math.max(top, a[1], b[1], c[1])
+        if (tint.startsWith(cover) || model === garage) top = Math.max(top, a[1], b[1], c[1])
         size++
         tri.apply(k, args)
       }

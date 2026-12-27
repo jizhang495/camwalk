@@ -527,7 +527,8 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block, distant: boolean) {
       const street = block === plan.main && edge.face === 'front'
       const reveals = street && !far && !edge.splay ? options.reveals : undefined
       const reveal = reveals ? flat(reveals) : undefined
-      paintWall(k, { w, base, tops, holes: far ? [] : holes, paint, phase, reveal })
+      const sills = distant || far ? undefined : street ? 'street' : 'plain'
+      paintWall(k, { w, base, tops, holes: far ? [] : holes, paint, phase, reveal, sills })
       if (options.ribs && !far && !block.place && !joinedEdge(edge))
         paintRibs(k, w, options.ribs, holes, paint, phase)
       if (reveals) for (const o of holes) if (!/shop|passage/.test(o.kind)) paintReveals(k, o, w, reveals)

@@ -169,11 +169,11 @@ export function paradeVerge(k: Kit, a: Edge, b: Edge, shops: boolean) {
 }
 
 const lids = [
-  [6, -18, -0.008],
-  [8.45, -29, -0.008],
-  [4.5, -42, 0.035],
-  [10.76, -74, -0.008],
-  [16, -118, 0.04],
+  [6, -18],
+  [8.45, -29],
+  [4.5, -42],
+  [10.76, -74],
+  [16, -118],
 ] as const
 const infills = [
   [15.26, -35.56, 1],
@@ -191,25 +191,67 @@ export function paradeWear(line: (a: Vec2, b: Vec2, radius: number, weight: numb
   }
 }
 
-// The inspection lids in the traffic lane sit lower than the two by the
-// college lawn. Set them flush with the pavement under the bevelled rim.
-export function paradeCovers(k: Kit) {
-  for (const [x, z, y] of lids) {
-    k.cyl(x, y - 0.003, z, 0.339, 0.339, 0.014, 'metal:#403c38', 24)
-    k.cyl(x, y, z, 0.302, 0.302, 0.014, 'grate:#6e665b', 24)
-    for (const s of [-1, 1]) k.box(x + s * 0.226, y + 0.007, z, 0.038, 0.004, 0.083, '#292726')
+// The flags fall towards the thresholds and the resin is 8 mm below grade.
+// Follow their crossfall at each vertex. Kit then cuts the ironwork at the
+// same survey edges as its bed, including the long frame below no. 10.
+export function paradeCovers(k: Kit, pavementLift: (x: number, z: number) => number) {
+  const seat = (x: number, z: number, rise: number): Point => [x, (pavementLift(x, z) || -0.008) + rise, z]
+  const foot = ([x, y, z]: Point): Point => [x, y - 0.008, z]
+  function edge(a: Point, b: Point, tint: string) {
+    k.groundWall(a, foot(a), foot(b), b, tint)
+  }
+  function plate(x: number, z: number, width: number, depth: number, rise: number, tint: string, yaw = 0) {
+    const c = Math.cos(yaw),
+      s = Math.sin(yaw)
+    const corner = (u: number, v: number) => seat(x + c * u + s * v, z - s * u + c * v, rise)
+    const a = corner(-width / 2, -depth / 2),
+      b = corner(-width / 2, depth / 2),
+      p = corner(width / 2, depth / 2),
+      q = corner(width / 2, -depth / 2)
+    k.tri(a, b, p, tint)
+    k.tri(a, p, q, tint)
+    edge(a, b, tint)
+    edge(b, p, tint)
+    edge(p, q, tint)
+    edge(q, a, tint)
+  }
+  for (const [x, z] of lids) {
+    const centre = seat(x, z, 0.004)
+    const rim = 'metal:#403c38'
+    const ring = Array.from({ length: 24 }, (_, i) => {
+      const u = Math.sin((i * Math.PI) / 12),
+        v = Math.cos((i * Math.PI) / 12)
+      return {
+        outer: seat(x + u * 0.339, z + v * 0.339, 0.0025),
+        inner: seat(x + u * 0.302, z + v * 0.302, 0.004),
+        // Preserve the round lid's original slot spacing and direction.
+        uv: [(v + 1) / 2, (u + 1) / 2] as Vec2,
+      }
+    })
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i],
+        b = ring[(i + 1) % ring.length]
+      edge(a.outer, b.outer, rim)
+      k.tri(a.inner, a.outer, b.outer, rim)
+      k.tri(a.inner, b.outer, b.inner, rim)
+      k.tri(b.inner, centre, a.inner, 'grate:#6e665b', [b.uv, [0.5, 0.5], a.uv])
+    }
+    for (const s of [-1, 1]) plate(x + s * 0.226, z, 0.038, 0.083, 0.006, '#292726')
   }
 
   // Ittou, Fudge Kitchen and Campkins. Set a small iron rim around the
   // stone infills. Three consecutive plates share one frame below no. 10.
+  const yaw = 1.465,
+    c = Math.cos(yaw),
+    s = Math.sin(yaw)
   for (const [x, z, count] of infills) {
-    k.at(x, 0.029, z, 1.465, () => {
-      k.box(0, -0.008, 0, 0.354 * count + 0.023, 0.022, 0.339, 'metal:#514c44')
-      for (let i = 0; i < count; i++) {
-        const u = (i - (count - 1) / 2) * 0.354
-        k.box(u, -0.004, 0, 0.333, 0.02, 0.297, 'stone:#b7aa96')
-        k.box(u, 0.006, 0.096, 0.068, 0.004, 0.021, '#403b35')
-      }
-    })
+    plate(x, z, 0.354 * count + 0.023, 0.339, 0.0025, 'metal:#514c44', yaw)
+    for (let i = 0; i < count; i++) {
+      const u = (i - (count - 1) / 2) * 0.354
+      const a = x + u * c,
+        b = z - u * s
+      plate(a, b, 0.333, 0.297, 0.004, 'stone:#b7aa96', yaw)
+      plate(a + 0.096 * s, b + 0.096 * c, 0.068, 0.021, 0.006, '#403b35', yaw)
+    }
   }
 }

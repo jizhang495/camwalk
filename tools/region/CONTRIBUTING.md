@@ -65,6 +65,12 @@ Use `npm run blocks -- --write --region` for the regional cameras after adding a
 
 ## Acceptance for one street
 
+Show **Before · After · Site photograph** together for a representative outdoor view. Use the real place to judge likeness and the previous build to show what changed. Credit the photographer, date and source. Link to the original when reuse is unsuitable. Keep review images out of game downloads and player previews.
+
+Check [colour and contrast in the same light](../verification/README.md#checking-a-material-against-a-photograph) on near and distant surfaces. Compare the brick or paving pattern separately from the tint. Record any exposure differences or uncertain matches.
+
+Match position, bearing and visible landmarks as closely as possible. Capture the same view in daylight at 1× and 4× on both builds. Use comparable crops or linked zoom. Note differences in angle, date or lighting and distinguish measured dimensions from estimates. Fix the most conspicuous mismatch first, then walk the same approach to check for shimmer, gaps, material seams and sudden changes in detail. Include the relevant changes in transfer, GPU memory and frame times with the comparison.
+
 1. Record the base and candidate revisions, batch, IDs, nearby owners and evidence dates. Compare before and after at the same daytime poses at both ends, opposite side, one oblique angle and the nearest join. Add a roof view for altered massing. Use `node tools/atlas/render.mjs --blocks <id>` for registered blocks. Record uncertain estimates and missing views. Include any dated changes since the survey.
 2. Walk both directions in `npm run dev`. Turn round and zoom to 4×. Check both sides past the end of the way, including the next batch. Inspect the rear if visible, upper floors, connecting passage, thresholds, kerbs, paving and visible figures. Travel away and back to exercise unloading. Compare a busy view, a quiet view and a narrow screen.
 3. Run `npm run buildings`, `npm test`, `npm run build`. Add `npm run verify:destinations` for arrivals and routes and `npm run test:browser` for gameplay. Run the scale checks below. Keep captures, downloads, inventories and timing logs in ignored `test-results/`.

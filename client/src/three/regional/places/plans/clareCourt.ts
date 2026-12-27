@@ -192,7 +192,9 @@ export default {
     [-125.2, -857.6, 8.3, 5],
     [-154, -831, 8.2, 8],
     [-152.6, -819.6, 7.5, 4],
-    [-156.4, -827.4, 7, 5],
+    // The crown at the west end of St Giles' reaches about Y 29 above the
+    // Cam in the EA first-return composite. Spread and stem are estimates.
+    [-156.4, -827.4, 20.7, 14],
     [-155.2, -836.2, 5.9, 6],
     [-137.9, -846.4, 6.8, 3],
     [-161, -822, 4.6, 3],

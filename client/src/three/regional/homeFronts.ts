@@ -1,7 +1,8 @@
 import { BufferGeometry, Float32BufferAttribute, Matrix4 } from 'three'
 import type { Vec2 } from '../../geo'
 import { stamp, type Kit } from '../kit'
-import { coat, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
+import { windowGlass } from '../wallPanel'
+import { coat, dim, face, flat, panel, shaded, sheet, soldiers, type Coat, type Point } from './homeFinish'
 import {
   bayRing,
   porchFeet,
@@ -82,6 +83,7 @@ export function paintWall(
     paint,
     phase = 0,
     reveal,
+    sills,
   }: {
     w: number
     base: number
@@ -91,6 +93,8 @@ export function paintWall(
     phase?: number
     /** Paint in the depth of the openings. */
     reveal?: Coat
+    /** Full-depth sills. Shade the brickwork under street-facing ones. */
+    sills?: 'street' | 'plain'
   }
 ) {
   const flatTop = Math.min(...tops.map((t) => t[1]))
@@ -106,7 +110,60 @@ export function paintWall(
     if (high - low < 1e-4) continue
     const c = paint((low + high) / 2)
     let from = 0
+    const shadeSills =
+      sills === 'street' && high - low > 0.09 && k.scope === 'district' && /^(stock|brick):/.test(c.tint)
     const pier = (to: number) => {
+      if (to - from < 1e-4) return
+      if (shadeSills)
+        for (const h of sorted) {
+          if (h.kind !== 'window' || h.plain || !h.lights || h.low <= 0.4 || h.low !== high || h.w <= 0.2)
+            continue
+          // A short sheltered band on the wall itself. Taper the shade to
+          // both ends of the sill without adding a coplanar decal or UV seam.
+          const l = h.x - h.w / 2,
+            r = h.x + h.w / 2
+          // Skip sills bridging two piers or a wider opening below.
+          if (l < from || r > to) continue
+          if (l - from > 1e-4) panel(k, from, l, low, high, 0, c, phase, light(low), light(high))
+          const y = Math.max(low, high - 0.19)
+          if (y - low > 1e-4) panel(k, l, r, low, y, 0, c, phase, light(low), light(y))
+          const lit = light(high),
+            shade = lit * 0.66
+          const band = (outline: Vec2[], levels: number[]) =>
+            face(
+              k,
+              outline.map(([x, v]): Point => [x, v, 0]),
+              c,
+              outline.map(([x, v]): Vec2 => [x + phase, v]),
+              levels
+            )
+          band(
+            [
+              [l, y],
+              [r, y],
+              [r - 0.05, high],
+              [l + 0.05, high],
+            ],
+            [light(y), light(y), shade, shade]
+          )
+          band(
+            [
+              [l, y],
+              [l + 0.05, high],
+              [l, high],
+            ],
+            [light(y), shade, lit]
+          )
+          band(
+            [
+              [r, y],
+              [r, high],
+              [r - 0.05, high],
+            ],
+            [light(y), lit, shade]
+          )
+          from = r
+        }
       if (to - from > 1e-4) panel(k, from, to, low, high, 0, c, phase, light(low), light(high))
     }
     for (const h of sorted) {
@@ -162,7 +219,7 @@ export function paintWall(
         ring.map(([x, y]) => [x + phase, y])
       )
   }
-  for (const { kind, x, w: wide, low, top: b, deep } of holes) {
+  for (const { kind, x, w: wide, low, top: b, deep, lights } of holes) {
     if (kind === 'passage') continue
     // The brick under a sill or a door step ends below its top, or the two flicker. In a recess it is the floor.
     const a = kind === 'recess' ? low : low - 0.01
@@ -217,6 +274,9 @@ export function paintWall(
         [r, deep],
       ]
     )
+    // The bottom of the reveal is buried in the sill. Keep it under
+    // doors, blocked openings and the simplified panes used in the distance.
+    if (sills && kind === 'window' && lights && low > 0.4) continue
     face(
       k,
       [
@@ -278,8 +338,8 @@ function barShape() {
   shape.setAttribute('uv', new Float32BufferAttribute(new Float32Array(36), 2))
   return shape
 }
-/** Glazing bar about its centre. */
-function bar(k: Kit, x: number, y: number, z: number, w: number, h: number, deep: number, tint: string) {
+/** Glazing bar or pier between sashes. The frame, head and sill close the back and ends. */
+export function bar(k: Kit, x: number, y: number, z: number, w: number, h: number, deep: number, tint: string) {
   const place = new Matrix4()
   // A level one lies on its side.
   if (h > w) place.makeScale(w, h, deep)
@@ -335,7 +395,17 @@ export function casement(
 }
 
 /** Pair of sliding sashes with their panes behind the frame. One or two lights across each. */
-function sashes(k: Kit, x: number, y: number, z: number, w: number, h: number, lights: 1 | 2, frame: string) {
+function sashes(
+  k: Kit,
+  x: number,
+  y: number,
+  z: number,
+  w: number,
+  h: number,
+  lights: 1 | 2,
+  frame: string,
+  seed: number
+) {
   const f = 0.053,
     inner = w - 2 * f
   for (const s of [-1, 1]) {
@@ -344,7 +414,7 @@ function sashes(k: Kit, x: number, y: number, z: number, w: number, h: number, l
     // The upper sash slides in front of the lower one.
     const [low, high] = s < 0 ? [y - h / 2 + f, y] : [y, y + h / 2 - f]
     const face = z + (s < 0 ? 0.004 : 0.026)
-    sheet(k, x - inner / 2, x + inner / 2, low, high, face, s < 0 ? 'glass:#2e3643' : 'glass:#354153')
+    windowGlass(k, x, (low + high) / 2, face, inner, high - low, seed + x * 7 + y * 3, s < 0)
     if (lights > 1) sheet(k, x - 0.012, x + 0.012, low, high, face + 0.012, frame)
   }
   bar(k, x, y, z + 0.034, inner, 0.062, 0.062, frame)
@@ -383,7 +453,7 @@ export function paintWindow(k: Kit, plan: HomePlan, o: Hole, wall: number) {
   }
   if (o.plain && options.flatBacks) {
     backWindow(k, o, frame, glazing === 'sash', seed)
-    k.box(x, low - 0.028, 0.02, w + 0.09, 0.055, 0.08, sill ?? frame)
+    k.box(x, low - 0.028, 0.03 - deep / 2, w + 0.09, 0.055, deep + 0.06, sill ?? frame)
     if (stone) paintHead(k, x - w / 2 - 0.1, x + w / 2 + 0.1, top, coat(stone), false, x, o.room)
     return
   }
@@ -393,8 +463,8 @@ export function paintWindow(k: Kit, plan: HomePlan, o: Hole, wall: number) {
     for (let i = 0; i < pairs; i++) {
       const at = x + (i - (pairs - 1) / 2) * (each + 0.1)
       if (o.plain) casement(k, at, low, each, h, -deep, 1, 'top', frame, seed)
-      else sashes(k, at, low + h / 2, -deep, each, h, seed % 3 ? 1 : 2, frame)
-      if (i) k.box(at - each / 2 - 0.05, low + h / 2, -deep / 2, 0.12, h, deep + 0.02, options.sill ?? frame)
+      else sashes(k, at, low + h / 2, -deep, each, h, seed % 3 ? 1 : 2, frame, seed)
+      if (i) bar(k, at - each / 2 - 0.05, low + h / 2, -deep / 2 - 0.005, 0.12, h, deep + 0.01, sill ?? frame)
       if (options.panes && !o.plain)
         smallPanes(
           k,
@@ -659,22 +729,20 @@ export function voussoirs(k: Kit, x: number, spring: number, r: number, deep: nu
     const [a, b] = [arc(x, spring, r, i), arc(x, spring, r, i + 1)],
       [c, d] = [arc(x, spring, r + ring, i + 1), arc(x, spring, r + ring, i)]
     const at = (p: Vec2, z: number): Point => [p[0], p[1], z]
-    // Turn the scan so that the joints point to the centre.
-    const t = (i * Math.PI * r) / arcSteps,
-      u = ((i + 1) * Math.PI * r) / arcSteps
+    // Measure the arc at the middle of the brick.
+    const step = (Math.PI * (r + ring / 2)) / arcSteps
+    const t = i * step,
+      u = (i + 1) * step
     if (!hidden)
-      face(k, [at(a, proud), at(b, proud), at(c, proud), at(d, proud)], shaded(brick, i % 2 ? 0.94 : 1.02), [
-        [0, t],
-        [0, u],
-        [ring, u],
-        [ring, t],
-      ])
-    face(k, [at(b, proud), at(a, proud), at(a, -deep), at(b, -deep)], shaded(brick, 0.55), [
-      [0, u],
-      [0, t],
-      [deep, t],
-      [deep, u],
-    ])
+      soldiers(
+        k,
+        [at(a, proud), at(b, proud), at(c, proud), at(d, proud)],
+        shaded(brick, i % 2 ? 0.94 : 1.02),
+        ring,
+        t,
+        u
+      )
+    soldiers(k, [at(b, proud), at(a, proud), at(a, -deep), at(b, -deep)], shaded(brick, 0.55), deep, u, t)
   }
 }
 // Brick sides, a pale soffit and a paved floor. A passage without a way out
@@ -1224,7 +1292,7 @@ export function paintBay(
               const [a, b] = [Math.max(0, x - pier / 2), Math.min(l, x + pier / 2)]
               if (bay.moulded) bayPier(k, a, b, sill, topOf, l, stone)
               else k.box((a + b) / 2, mid, -0.04, b - a, topOf - sill, 0.09, stone)
-              if (b < l) sashes(k, x + each / 2, mid, -0.07, each - pier, topOf - sill, 1, frame)
+              if (b < l) sashes(k, x + each / 2, mid, -0.07, each - pier, topOf - sill, 1, frame, seed)
               if (b < l && bay.camber) curvedHead(k, x + each / 2, each - pier, topOf, 0.07, flat(stone))
               if (b < l && options.panes)
                 smallPanes(
@@ -1236,7 +1304,7 @@ export function paintBay(
             }
           } else if (sash && n > 1)
             // Broad sash in front, narrow ones in the splays.
-            sashes(k, l / 2, mid, -0.07, l - 0.08, topOf - sill, n > 2 ? 2 : 1, frame)
+            sashes(k, l / 2, mid, -0.07, l - 0.08, topOf - sill, n > 2 ? 2 : 1, frame, seed)
           else {
             const square = bay.shape === 'square' ? 0.077 : 0.055
             casement(k, l / 2, sill, l, topOf - sill, -0.075, n, sash ? 'top' : glazing, frame, seed, square)

@@ -5,7 +5,7 @@ import type { Kit } from '../kit'
 // The outer (upper) sash slides past the inner sash. Split the glazing
 // bars at the meeting rail so the two halves read separately from the side.
 const ivory = '#ede7d8'
-export type SashLights = 1 | 2 | 3
+export type SashLights = 1 | 2 | 3 | 4
 
 export function sashWindow(
   k: Kit,
@@ -29,7 +29,7 @@ export function sashWindow(
     k.box(x, level, face - 0.012, inner, height, 0.024, upper ? 'glass:#354153' : 'glass:#2e3643')
     for (let i = 1; i < lights; i++)
       k.box(x + (i / lights - 0.5) * inner, level, face + 0.008, 0.023, height, 0.021, paint)
-    if (lights === 3) k.box(x, level, face + 0.012, inner, 0.024, 0.021, paint)
+    if (lights >= 3) k.box(x, level, face + 0.012, inner, 0.024, 0.021, paint)
   }
   k.box(x, y, z + 0.035, inner, 0.065, 0.064, paint)
 }

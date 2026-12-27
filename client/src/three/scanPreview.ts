@@ -1,6 +1,7 @@
 import { ImageLoader, Texture, TextureLoader } from 'three'
 import { firstUpload } from './firstUpload'
 import { startPreview } from './textureDetail'
+import { bonds, type Bond } from './masonry'
 
 declare const __CAMWALK_SCAN_PREVIEWS__: Record<string, string>
 const previews = typeof __CAMWALK_SCAN_PREVIEWS__ === 'undefined' ? {} : __CAMWALK_SCAN_PREVIEWS__
@@ -18,6 +19,10 @@ function preview(file: string) {
   // makes paving look like a mirror. Start with a flat, matte surface.
   if (file.endsWith('-normal.jpg')) return new ImageData(new Uint8ClampedArray([128, 128, 255, 255]), 1, 1)
   if (file.endsWith('-rough.jpg')) return new ImageData(new Uint8ClampedArray([204, 204, 204, 255]), 1, 1)
+  if (file.endsWith('-pointing.webp')) {
+    const bond = bonds[file.slice(file.lastIndexOf('/') + 1, -'-pointing.webp'.length) as Bond]
+    if (bond) return new ImageData(new Uint8ClampedArray([bond.coverage * 255, 0, 0, 255]), 1, 1)
+  }
 }
 
 export function loadScan(file: string, url: string) {

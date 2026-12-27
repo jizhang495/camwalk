@@ -1,6 +1,7 @@
 import { ShapeUtils, Vector2 } from 'three'
 import type { Feature, Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { rigid, terrain, type Kit } from '../kit'
+import { gault } from './stationJoinery'
 
 // The four adjoining pedestrian areas are surveyed as closed highways.
 // Elsewhere a closed highway can just be a route around a block.
@@ -150,14 +151,29 @@ export function stationArcade(k: Kit, pitch: number) {
 // https://www.orr.gov.uk/sites/default/files/om/land-disposal-notice-cambridge-station.pdf#page=23
 // https://www.geograph.org.uk/photo/7915163
 export function stationThreshold(k: Kit, width: number) {
-  // The taxi rank, bus turn and footway belong to the public square.
   if (k.scope === 'building') return
+  // The paving falls 35 cm below the hall at the south end. Continue
+  // the brick foot of the last five bays and the return down to grade.
+  k.box(width / 3, -0.235, -0.075, width / 3, 0.43, 0.4, gault)
+  k.box(width / 2 - 0.097, -0.235, -3.12, 0.21, 0.43, 6.4, gault)
+  // Use the hall's alignment, but follow the public square's grade. The
+  // ground rises over 30 cm above the hall datum across the taxi rank.
+  terrain(k, () => forecourt(k, width))
+}
+
+function forecourt(k: Kit, width: number) {
   const strip = pavingBands(k)
   const edge = width / 2
   const band = 'flags:#f0dcc6'
   // The taxi queue sits inside the U-shaped cutout of w1159704447.
   // Carry the block paving beneath the three service ways and footpaths.
-  strip(-70.95, -12.08, 10.72, 41.23, -0.042, 'herringbone:#bbada0')
+  // https://www.geograph.org.uk/photo/7447122 (John Sutton, 4 April 2023)
+  const blocks = 'herringbone:#bbada0'
+  strip(-70.95, -12.08, 10.72, 41.23, -0.042, blocks)
+  // At the open end, follow w951702728 to the car-park lane and close
+  // the gaps either side of w1212222956 up to One The Square.
+  strip(-81.89, -70.95, 33.1, 41.23, -0.042, blocks)
+  strip(-81.89, -69.33, 41.23, 52.74, -0.042, 'flags:#e3dacc')
   busTurn(k)
   strip(-edge, edge, 0, 4.65, 0.005, 'flags:#d3ccbf')
   strip(-16.8, 18.6, 4.65, 7.65, 0.005, 'flags:#e0c799')
@@ -204,12 +220,14 @@ export function stationThreshold(k: Kit, width: number) {
     [9.35, 8.1, 1],
     [29.8, 3.08, 1],
   ]) {
-    const finish = 'metal:#3a4145'
-    k.cyl(x, 3.06, z, 0.054, 0.091, 6.2, finish, 10)
-    k.cyl(x, 0.39, z, 0.114, 0.117, 0.86, finish, 10)
-    k.rod(x - side * 0.22, 5.71, z, x + side * 0.52, 6.012, z, 0.032, finish)
-    k.rod(x + side * 0.52, 6.012, z, x + side * 1.15, 6.08, z, 0.032, finish)
-    k.ball(x + side * 1.2, 6.057, z, 0.34, 0.087, 0.174, finish)
-    k.ball(x + side * 1.2, 6.006, z, 0.273, 0.056, 0.142, '!#f7f0d4')
+    rigid(k, k.ground(x, z), () => {
+      const finish = 'metal:#3a4145'
+      k.cyl(x, 3.06, z, 0.054, 0.091, 6.2, finish, 10)
+      k.cyl(x, 0.39, z, 0.114, 0.117, 0.86, finish, 10)
+      k.rod(x - side * 0.22, 5.71, z, x + side * 0.52, 6.012, z, 0.032, finish)
+      k.rod(x + side * 0.52, 6.012, z, x + side * 1.15, 6.08, z, 0.032, finish)
+      k.ball(x + side * 1.2, 6.057, z, 0.34, 0.087, 0.174, finish)
+      k.ball(x + side * 1.2, 6.006, z, 0.273, 0.056, 0.142, '!#f7f0d4')
+    })
   }
 }

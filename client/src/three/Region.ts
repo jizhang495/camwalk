@@ -23,6 +23,7 @@ import {
   streets,
 } from './regional/footways'
 import { boardwalkApron, bridgeRibbon, lammasDeck } from './regional/bridges'
+import { roadFinish } from './regional/roadFinish'
 import { expandDeckBounds, regionalDeck } from './regional/bridgeDecks'
 import { railFenceJoins } from './regional/railBoundary'
 import { perimeter, paintPerimeter } from './Perimeter'
@@ -43,10 +44,6 @@ type Span = { f: Feature; index: number; start: number; rail: boolean }
 // Quayside follows the Cam bank for 51 m. A road-width outline would
 // project half the paving over the water.
 const quayside = 'w128363757'
-// Staff walkway along the railway from Mill Road to Coldham's Lane, on the stones beside the tracks.
-const lineside = 'w1183464763'
-const hard = new Set(['asphalt', 'concrete', 'paved', 'tarmac'])
-const soft = new Set(['fine_gravel', 'gravel', 'dirt', 'earth', 'unpaved', 'compacted', 'grass'])
 function ribbon(k: Kit, { f, index, rail, start }: Span) {
   // Ground already paves Anchor Terrace and the Trinity Hall court all
   // the way to the bank. A second 5 m path around either boundary would
@@ -89,8 +86,9 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
     let t = Math.floor((start - startAt) / step) * step + startAt - start
     for (; t < d; t += step) if (t + size > 0) paint(Math.max(0, t / d), Math.min(1, (t + size) / d))
   }
+  const finish = roadFinish(f, rail)
   if (rail) {
-    band(-half, half, y, 'asphalt:#a79584')
+    band(-half, half, y, finish)
     repeat(0.71, 0.222, 0, (s, t) => band(-1.204, 1.204, y + 0.006, 'marking:#64564c', s, t))
     for (const r of [-0.7175, 0.7175]) {
       band(r - 0.078, r + 0.078, y + 0.009, 'marking:#674738')
@@ -98,19 +96,6 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
     }
     return
   }
-  const surface = tags.surface
-  const finish =
-    f.id === lineside
-      ? 'aggregate:#a89f92'
-      : soft.has(surface) || tags.highway === 'track'
-        ? 'aggregate:#baa382'
-        : surface === 'paving_stones' || tags.highway === 'pedestrian'
-          ? 'flags:#e3dacc'
-          : surface === 'cobblestone' || surface === 'sett'
-            ? 'setts:#beb5a8'
-            : road || cycle || hard.has(surface) || tags.highway === 'service'
-              ? 'asphalt:#c6c1b7'
-              : 'pavement:#dbd6cb'
   if (isEddingtonSquare(f)) return
   if (f.id === 'w1590428804') sidgwickBoundary(k, index)
   if (f.id === burleighWay) {
@@ -148,24 +133,18 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
   // separately mapped across the paved area. The walking paths are flush.
   const jesus = f.id === 'w53580498'
   const andrew = f.id === 'w43407810'
-  const asphalt =
-    andrew || f.id === 'w947874751'
-      ? 'asphalt:#94928e'
-      : jesus || f.id === 'w3992990'
-        ? 'asphalt:#9c9e9f'
-        : finish
   // The outside corner has a separate mitre. Split at the axis like coreRoads.
   if (turn) {
-    band(-half, 0, y, asphalt)
-    band(0, half, y, asphalt)
+    band(-half, 0, y, finish)
+    band(0, half, y, finish)
   } else if (section.bends) {
     let from = 0
     for (const to of section.bends) {
-      band(-half, half, y, asphalt, from, to)
+      band(-half, half, y, finish, from, to)
       from = to
     }
-    band(-half, half, y, asphalt, from)
-  } else band(-half, half, f.id === 'w636422252' ? 0.003 : y, asphalt)
+    band(-half, half, y, finish, from)
+  } else band(-half, half, f.id === 'w636422252' ? 0.003 : y, finish)
   if (jesus) {
     // Estimate the continuation to Malcolm Street from the western
     // approach. Keep its dash pitch and both pairs of yellow strokes.
@@ -530,6 +509,15 @@ function chunks() {
 }
 
 export const regionalDistricts = chunks()
+
+// Keep the offline modeller on the same ownership map and frontage as the
+// streaming districts. This iterator is tree-shaken out of the player.
+export function* regionalModels() {
+  for (const [key, { buildings, spans, squares }] of cells) {
+    const nearby = nearbyRoads(key)
+    yield { key, buildings, spans, squares, paint: (k: Kit, b: Feature) => paintBuilding(k, b, nearby) }
+  }
+}
 
 // The OSM extract contains both individual trees and larger wooded areas.
 // Fill in the latter only behind the playable edge. Reuse the road tiles

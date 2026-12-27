@@ -2,17 +2,50 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import RAPIER from '@dimforge/rapier3d-compat'
 import { spawn, terrainHeight } from '@camwalk/shared'
+import { DataTexture, Mesh, Raycaster, Texture, TextureLoader, Vector3 } from 'three'
+import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { cityCollision } from '../../client/src/three/CitySurface'
 import { foundationLevel } from '../../client/src/three/foundations'
-import { Kit, rigid } from '../../client/src/three/kit'
+import { disposeGroup, Kit, rigid } from '../../client/src/three/kit'
 import { halfHeight, pedestrian, radius } from '../../client/src/three/motor'
-import { archAt, memorialFloors, memorialPassages } from '../../client/src/three/regional/memorialPlan'
+import { archAt, memorialFloors, memorialPassages, pines } from '../../client/src/three/regional/memorialPlan'
+import { scotsPine } from '../../client/src/three/regional/scotsPine'
+import court from '../../client/src/three/regional/places/memorialCourt'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
 const ids = ['w139285980', 'w139285981', 'w98523434', 'w139285983']
+
+test('The surveyed pines have a continuous trunk from ground to crown', () => {
+  for (const pine of pines) {
+    const k = new Kit()
+    const edges = new Map<string, number>()
+    let count = 0
+    k.tri = (a, b, c, colour, uv, shade) => {
+      if (!colour.startsWith('bark:')) return
+      assert.ok(uv && uv.flat().every(Number.isFinite))
+      const u = uv.map(([x]) => x)
+      assert.ok(Math.max(...u) - Math.min(...u) < 0.1, 'bark UV crosses the seam backwards')
+      assert.ok(shade?.every((v) => v > 0 && v < 1.5))
+      count++
+      for (const [p, q] of [
+        [a, b],
+        [b, c],
+        [c, a],
+      ]) {
+        if (Math.max(p[1], q[1]) < 0 || Math.min(p[1], q[1]) > 0.87 * pine.height) continue
+        const edge = [p.join(), q.join()].sort().join('/')
+        edges.set(edge, (edges.get(edge) ?? 0) + 1)
+      }
+    }
+    scotsPine(k, pine.at, pine)
+    assert.ok(count > 0 && count < 2000)
+    assert.ok(edges.size > 0)
+    for (const [key, uses] of edges) assert.equal(uses, 2, 'split or overlapping bark at ' + key)
+  }
+})
 
 class Meter extends Kit {
   triangles = 0
@@ -39,7 +72,7 @@ class Meter extends Kit {
   }
 }
 
-test('The four Scott ranges are finite and stay within their budgets', async () => {
+test('The four named Scott ranges are finite and stay within their budgets', async () => {
   for (const id of ids) {
     const { default: model } = await import(`../../client/src/three/blocks/${id}.ts`),
       site = region.buildings.find((b) => b.id === id)!,
@@ -47,6 +80,43 @@ test('The four Scott ranges are finite and stay within their budgets', async () 
     rigid(k, foundationLevel(site), () => assert.ok(model.mass(k, site)))
     assert.ok(k.triangles < (id === ids[0] ? 60000 : 40000), id + ' has ' + k.triangles)
   }
+})
+
+test('The north roof meets the east wing and the library path sees the recessed door and sash', (t) => {
+  t.mock.method(TextureLoader.prototype, 'load', () => new Texture())
+  t.mock.method(RGBELoader.prototype, 'load', () => new DataTexture())
+  const inspect = (id: string) => {
+    const site = region.buildings.find((b) => b.id === id)!
+    const k = new Kit('building')
+    court.homes![id](k, site)
+    const model = k.finish()
+    t.after(() => disposeGroup(model))
+    return (from: Vector3, direction: Vector3, finish: string) => {
+      const hit = new Raycaster(from, direction.normalize()).intersectObject(model)[0]
+      assert.ok(
+        hit?.object instanceof Mesh && !Array.isArray(hit.object.material),
+        id + ' at ' + from.toArray()
+      )
+      assert.equal(hit.object.material.name, finish, id + ' at ' + from.toArray())
+      return hit.point
+    }
+  }
+  const north = inspect('w98523435')
+  // These points are inside the triangular valley between the two pitched roofs.
+  for (const [x, z] of [
+    [-496, -155.6],
+    [-497, -155.1],
+    [-494.8, -156.3],
+  ]) {
+    const p = north(new Vector3(x, 16, z), new Vector3(0, -1, 0), 'pantile')
+    assert.ok(p.y > 6.35 && p.y < 9.8)
+  }
+  const ashby = inspect('w98523436')
+  const eye = new Vector3(-569, 1.62, -121.4)
+  ashby(eye, new Vector3(-548.6, 1.52, -138.41).sub(eye), 'glass')
+  const centre = ashby(new Vector3(-554.67, 1.55, -136), new Vector3(0, 0, -1), 'matte')
+  const pane = ashby(new Vector3(-554.77, 1.55, -136), new Vector3(0, 0, -1), 'glass')
+  assert.ok(centre.z > pane.z + 0.01, 'The glazing bar stands in front of the glass')
 })
 
 test('The front steps stand on the ground and meet it at both ends', () => {

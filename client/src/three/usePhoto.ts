@@ -9,7 +9,7 @@ import {
   type BufferGeometry,
   type Material,
 } from 'three'
-import { configurePhoto, loaderTexture } from './materials'
+import { configurePhoto, loaderTexture, woodTexture } from './materials'
 import { textureURL } from './textureURL'
 import { progressiveTextures, startPreview, trackProjection } from './textureDetail'
 import { firstUpload } from './firstUpload'
@@ -113,7 +113,7 @@ export class WoodLoader extends Loader<Texture> {
       return new CanvasTexture(image)
     }).then((map) => {
       hint?.remove()
-      loaded(loaderTexture(map))
+      loaded(woodTexture(file, map))
     })
   }
 }

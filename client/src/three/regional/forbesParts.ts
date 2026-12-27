@@ -7,10 +7,11 @@ import { pantileUV, type P3 } from './placeParts'
 // shared with the gate and its two pavilions, whose brick is Scott's, greyer than
 // the buff brick of the library. The tints were set in the walk beside the views of
 // 2013, 2016 and 2018.
-export const brick = 'stock:#eef1f1',
-  shade = 'stock:#d0d3d3',
-  scott = 'stock:#eaf3f9',
-  scottShade = 'stock:#c5cdd7',
+// On the octagon the headers appear every fifth row, unlike Scott's court.
+export const brick = 'libraryBrick:#d4daef:#a5a0a0:0.81',
+  shade = 'libraryBrick:#b8bdd1:#8d8888:0.81',
+  scott = 'courtBrick:#f2f7ff:#b4aca5:0.76',
+  scottShade = 'courtBrick:#bbc7d9:#998f94:0.76',
   dressing = 'portland:#ebe6da',
   worn = 'portland:#bdb9af',
   cast = '#efece2',
