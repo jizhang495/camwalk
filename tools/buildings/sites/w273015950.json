@@ -98,7 +98,7 @@
     }
   ],
   "issues": [
-    "The real entrance has automatic swing doors. The model leaves a 4.36 m opening through the centre group. The lobby slope follows local terrain and is not a surveyed accessibility gradient.",
+    "AccessAble describes a slight rise to a level landing and a 1.60 m automatic double-door opening. CamWalk retains the existing fall towards the entrance and combines the open centre leaves into a 4.36 m passage for the player and chase camera. https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/grand-arcade",
     "The playable deck stays level at about 4.82 m in CamWalk coordinates, above interpolated terrain. Clear width between piers is about 8.2 m. The 4.55 m first bridge soffit and 16.2 m glazed crown are estimated from photographs and the shell clearance.",
     "A glazed screen under the bridges ends this walk 62.8 m along the hall axis. The screen marks the model boundary. Only the sightline continues to the central atrium. Shops, upper floors, lifts and the Lion Yard turn are inaccessible.",
     "The April letting plan shows K3–4 available and the current directory does not confirm its old tenant. Leave it unnamed. Window stock, posters, guide position and bench joinery are illustrative."
