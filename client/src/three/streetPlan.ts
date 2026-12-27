@@ -1,6 +1,6 @@
 import { landingHeight, terrainHeight, withinCity } from '@camwalk/shared'
 import { arcadeFurniture, hallLocal, hallPoint } from './arcadePlan'
-import { arcadeHeight, arcadeSolids } from './grandArcade/collision'
+import { arcadeHeight, arcadeLevelClear, arcadeSolids } from './grandArcade/collision'
 import { courtFixtures } from './grandArcade/courtFixtures'
 import { lionFixtures } from './grandArcade/lionFixtures'
 import { hiltonDoors, hiltonPorch } from './hiltonPlan'
@@ -626,6 +626,8 @@ export function onWater(x: number, z: number, r: number) {
 }
 export function streetClear(x: number, z: number, r = 0.33, camera = false, feet?: number) {
   if (!withinCity(x, z, r)) return false
+  const room = arcadeLevelClear(x, z, r, feet)
+  if (room !== undefined) return room
   if (!pembrokeClear(x, z, r)) return false
   if (solid(x, z)?.some((b) => covers(b, x, z, r))) return false
   if (camera) return true
@@ -677,9 +679,10 @@ const streetSegments = namedWays.flatMap((f) =>
 )
 // The HUD shows the actual street. The wider multiplayer zones
 // are deliberately left unchanged so nearby visitors can keep chatting.
-export function nearbyStreet({ x, z }: { x: number; z: number }) {
-  if (arcadeHeight(x, z) !== undefined) {
+export function nearbyStreet({ x, z, y }: { x: number; z: number; y?: number }) {
+  if (arcadeHeight(x, z, y) !== undefined) {
     const [u, s] = hallLocal(x, z)
+    if (u < -12 && s < 80) return 'John Lewis'
     return u >= 73.5 && (u > 89 || s < 120) ? 'Lion Yard' : 'Grand Arcade'
   }
   if (Math.hypot(x - xuZhimo.view[0], z - xuZhimo.view[1]) <= 4.5) return xuZhimo.name

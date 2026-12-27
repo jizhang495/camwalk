@@ -28,7 +28,7 @@ export function walkHeight(x: number, z: number, feet?: number) {
   return (
     anchorSteps.heightAt(x, z) ??
     landingHeight(x, z) ??
-    arcadeHeight(x, z) ??
+    arcadeHeight(x, z, feet) ??
     regionalFloor(x, z, feet) ??
     (camDeckHeight(x, z) ?? southApronHeight(x, z, terrainHeight(x, z))) +
       Math.max(pavementLift(x, z), pembrokeLift(x, z))

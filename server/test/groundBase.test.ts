@@ -5,6 +5,15 @@ import * as T from 'three'
 import { cityBounds, terrainHeight, withinCity } from '@camwalk/shared'
 import { city, type Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
+import { hallLocal, hallPoint } from '../../client/src/three/arcadePlan'
+import { jlBounds, jlLift } from '../../client/src/three/grandArcade/jlPlan'
+import {
+  jlStreetEntrances,
+  jlStreetPoint,
+  jlStreetSections,
+} from '../../client/src/three/grandArcade/jlStreetPlan'
+import { liftDepth, liftPoint, liftWidth } from '../../client/src/three/grandArcade/liftPlan'
+import { storeCut } from '../../client/src/three/grandArcade/terrain'
 import { bankWalls, groundTiles } from '../../client/src/three/groundBase'
 import type { Kit } from '../../client/src/three/kit'
 import { texture } from '../../client/src/three/materials'
@@ -73,7 +82,15 @@ test('Jesus Lock masonry keeps its courses and metre scale across unordered surv
   assert.equal(triangles, 12)
 })
 
-test('Indexed grass and stone follow the survey and stop at the mapped Cam', () => {
+const ramps = jlStreetEntrances.map((entry) => {
+  const rows = jlStreetSections(entry)
+  const points = [...rows.map((r) => r.left), ...rows.map((r) => r.right).reverse()]
+  return { id: entry.id, tags: {}, points }
+})
+const onRamp = (x: number, s: number) => ramps.some((ramp) => occupies(x, s, ramp))
+
+test('Indexed grass and stone follow the survey around the Cam and John Lewis basement', () => {
+  const { left, right, near, far } = jlBounds
   const [[x, z], [u, v]] = city.bounds
   const layers = {
     grass: { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity, area: 0 },
@@ -107,6 +124,11 @@ test('Indexed grass and stone follow the survey and stop at the mapped Cam', () 
         const y = (p[a + 1] + p[b + 1] + p[c + 1]) / 3
         assert.ok(Math.abs(y - terrainHeight(x, z)) < 0.0001, 'same diagonal as the walking surface')
         assert.ok(!inCam(x, z), 'dry face over water')
+        if (x >= storeCut.x && x <= storeCut.east && z >= storeCut.z && z <= storeCut.south) {
+          const [u, s] = hallLocal(x, z)
+          assert.ok(u < left || u > right || s < near || s > far, 'paving inside John Lewis basement')
+          assert.ok(!onRamp(u, s), 'paving inside a John Lewis ramp')
+        }
       }
     },
     (x, z, u, v) => {
@@ -123,7 +145,11 @@ test('Indexed grass and stone follow the survey and stop at the mapped Cam', () 
   assert.ok(Math.abs(pavement.top - z) < 0.0001 && Math.abs(pavement.bottom - v) < 0.0001)
   // Independent polygon areas and length from tools/terrain/hydro.py,
   // allowing for millimetre point quantisation and float32 positions.
-  assert.ok(Math.abs(pavement.area - 621526.79) < 0.5)
+  // The basement cut extends 5 cm past each wall. Add the measured
+  // Downing and St Andrew’s ramp polygons clipped to the pavement edge
+  // at x=376.01, less the overlap at the two sales floor joins.
+  const removed = 48.1 * 42.1 + 56.806 + 74.591 - 0.05 * (6 + 5.25)
+  assert.ok(Math.abs(pavement.area - (621526.79 - removed)) < 0.5)
   assert.ok(Math.abs(banks - 15401.6) < 1)
   // Each bank and island must form a closed loop at millimetre precision.
   for (const [point, degree] of joints) assert.equal(degree, 2, point)
@@ -136,7 +162,7 @@ test('Rapier fields follow both halves of each cell and join the cutouts without
     const fields: TerrainField[] = []
     const { vertices, indices } = terrainMesh(true, fields)
     assert.ok(fields.length && fields.length <= 20)
-    assert.ok(indices.length / 3 < 50000, 'only river strips require explicit collision triangles')
+    assert.ok(indices.length / 3 < 50000, 'only local cutouts require explicit collision triangles')
     const body = world.createRigidBody(R.RigidBodyDesc.fixed())
     world.createCollider(R.ColliderDesc.trimesh(vertices, indices).setDensity(0), body)
     for (const field of fields) world.createCollider(fieldDescriptor(R, field), body)
@@ -175,6 +201,29 @@ test('Rapier fields follow both halves of each cell and join the cutouts without
     // Cross the old field seam and the steepest part of the retaining wall.
     for (let x = -106; x <= -96; x += 0.25) {
       for (let z = 264; z <= 284; z += 0.25) check(x, z)
+    }
+    // Probe the bare survey, before adding the John Lewis floor slabs.
+    // No field or triangle may span the basement or either ramp. The
+    // survey must resume immediately outside each cut.
+    const { left, right, near, far } = jlBounds
+    for (let x = left - 20; x <= right + 1; x++) {
+      for (let s = near - 20; s <= far + 1; s++) {
+        const p = hallPoint(x, s)
+        if ((x >= left && x <= right && s >= near && s <= far) || onRamp(x, s))
+          assert.ok(!floor(...p), 'Terrain through John Lewis at ' + [x, s])
+        else check(...p)
+      }
+    }
+    for (const entry of jlStreetEntrances) {
+      const edge = entry.width / 2 - 0.1
+      for (const u of [-edge, 0, edge]) {
+        check(...hallPoint(...jlStreetPoint(entry, u, 0.05)))
+        assert.ok(!floor(...hallPoint(...jlStreetPoint(entry, u, -0.05))), entry.id)
+      }
+    }
+    for (const u of [-liftWidth / 2, liftWidth / 2]) {
+      const back = liftPoint(jlLift, u, -liftDepth)
+      assert.ok(!floor(...hallPoint(...back)), 'Terrain through the John Lewis lift shaft')
     }
     // Mathematical, Silver, King's, Clare, Garret Hostel, Trinity and
     // the separate upper reach. Wren and the Bridge of Sighs are outside
