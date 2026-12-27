@@ -4,10 +4,30 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import * as T from 'three'
-import { surface } from '../../client/src/three/materials'
+import { barkFiles, surface, woodTexture } from '../../client/src/three/materials'
 
 const folder = new URL('../../client/public/materials/', import.meta.url)
 const scans = readdirSync(folder).filter((file) => file.endsWith('-rough.jpg'))
+
+test('Custom trunks borrow the two grove maps and keep the painted colour if the scan fails', () => {
+  woodTexture(barkFiles[0], new T.DataTexture(new Uint8Array(4), 1, 1))
+  const fallback = surface('bark') as T.MeshStandardMaterial
+  assert.equal(fallback.map, null)
+  assert.equal(fallback.color.getHex(), 0xffffff)
+  fallback.dispose()
+  const [colour, normal] = barkFiles.map((file) => woodTexture(file, new T.Texture()))
+  const mat = surface('bark') as T.MeshStandardMaterial
+  assert.equal(mat.map, colour)
+  assert.equal(mat.normalMap, normal)
+  assert.equal(colour.colorSpace, T.SRGBColorSpace)
+  assert.equal(normal.colorSpace, T.NoColorSpace)
+  for (const tex of [colour, normal]) {
+    assert.equal(tex.userData.shared, true)
+    assert.equal(tex.wrapS, T.RepeatWrapping)
+    assert.equal(tex.wrapT, T.RepeatWrapping)
+  }
+  mat.dispose()
+})
 
 test('Single-channel roughness preserves every sample used by both wear and reflections', async () => {
   assert.ok(scans.length)
@@ -25,6 +45,9 @@ test('Scanned surfaces and clones sample red and share only matching programs', 
     ...scans.map((file) => file.replace(/-rough\.jpg$/, '')),
     'enamel',
     'portland',
+    'render',
+    'castConcrete',
+    'paintedStock',
     'brindle',
     'york',
     'wornFlags',
@@ -42,9 +65,10 @@ test('Scanned surfaces and clones sample red and share only matching programs', 
       for (const mat of [source, source.clone()]) {
         assert.ok(mat instanceof T.MeshStandardMaterial)
         assert.equal(mat.roughnessMap?.format, T.RedFormat, name)
-        assert.equal(mat.normalMap?.format, T.RGBAFormat, name)
+        assert.equal(mat.normalMap?.format, T.RGFormat, name)
         const shader = { ...T.ShaderLib.standard, uniforms: {} } as T.WebGLProgramParametersWithUniforms
         mat.onBeforeCompile(shader, {} as T.WebGLRenderer)
+        assert.match(shader.fragmentShader, /(?:mapN|relief)\.z\s*=\s*sqrt\(max\(/, name)
         assert.match(shader.fragmentShader, /texelRoughness\.r|textureGrad\(roughnessMap,[^)]*\)\.r/, name)
         assert.doesNotMatch(shader.fragmentShader, /texelRoughness\.g|\(roughnessMap,[^)]*\)\.g/, name)
         const key = mat.customProgramCacheKey()

@@ -6,7 +6,6 @@ import { foliage, leafCard } from '../plants'
 type V = [number, number, number]
 const { core, tints, light = 1 } = foliage('#586e48')
 const plated = '#63554b',
-  furrow = '#463b34',
   orange = ['#7d5c47', '#8f6547', '#99694a']
 
 /**
@@ -34,28 +33,7 @@ export function scotsPine(
   const thick = (t: number) => (girth / 2) * (1 - 0.82 * t ** 0.8)
   rigid(k, k.ground(x, z), () =>
     k.at(x, 0, z, 0, () => {
-      // The trunk spreads into its roots.
-      k.cyl(0, 0.12, 0, 0.52 * girth, 0.74 * girth, 0.64, plated, 15)
-      for (let j = 0; j < 15; j++) {
-        const a = (j * Math.PI * 2) / 15 + r(0.2),
-          [c, s] = [Math.cos(a) * girth, Math.sin(a) * girth]
-        k.rod(0.74 * c, -0.12, 0.74 * s, 0.5 * c, 0.5, 0.5 * s, 0.05 * girth, j % 3 ? plated : furrow, 5)
-      }
-      const steps = 9
-      for (let i = 0; i < steps; i++) {
-        const [t, T] = [i / steps, (i + 1) / steps]
-        k.rod(...axis(t), ...axis(T), (thick(t) + thick(T)) / 2, t < 0.42 ? plated : orange[i % 3], 12)
-        // Long plates of bark with dark furrows between them, on the part at eye level.
-        for (let j = 0; t < 0.4 && j < 15; j++) {
-          const a = (j * Math.PI * 2) / 15 + i * 0.7 + r(0.2),
-            on = (s: number): V => {
-              const p = axis(s),
-                out = (thick(t) + thick(T)) / 2
-              return [p[0] + Math.cos(a) * out, p[1], p[2] + Math.sin(a) * out]
-            }
-          k.rod(...on(t + r(0.02)), ...on(T - r(0.03)), 0.045 * girth, j % 3 ? plated : furrow, 5)
-        }
-      }
+      trunk(k, r, axis, thick, girth, top)
       const limbs = Math.round(6 + crown * 0.42)
       for (let i = 0; i < limbs; i++) {
         const f = i / (limbs - 1),
@@ -67,6 +45,69 @@ export function scotsPine(
       pad(k, r, axis(1), 1.15)
     })
   )
+}
+
+// Join the bark all the way from the roots to the crown. The near face
+// has narrow, shaded furrows, with a broader flare below each root. Vary
+// their depth, angle and height independently so they never form rings.
+function trunk(
+  k: Kit,
+  r: ReturnType<typeof rng>,
+  axis: (t: number) => V,
+  thick: (t: number) => number,
+  girth: number,
+  top: number
+) {
+  const n = 15,
+    stride = (2 * Math.PI) / n
+  // Wrap an integer number of repeats around the stem, as on the
+  // instanced trees. The last facet reaches the far side of the same tile.
+  const circumference = Math.PI * girth
+  const loops = Math.max(1, Math.round(0.71 * circumference))
+  const uv = (p: V, column: number): Vec2 => [(column * loops) / (3 * n), (p[1] * loops) / circumference]
+  const roots = Array.from({ length: n }, () => r(0.2))
+  // Keep the same four courses of fifteen bark plates, and hence the
+  // same seeded branches and crown on either side of this change.
+  const plates = Array.from({ length: 4 }, () =>
+    roots.map(() => ({ drift: r(0.17) - 0.085, depth: r(1), rise: r(1) - 0.5 }))
+  )
+  const foot = 0.6 / top
+  const levels = [-0.18 / top, 0, 0.23 / top, foot]
+  for (let i = 1; i <= 15; i++) levels.push(foot + ((1 - foot) * i) / 15)
+  const ring = (t: number, i: number) =>
+    Array.from({ length: 3 * n }, (_, j) => {
+      const root = Math.floor(j / 3),
+        groove = j % 3 === 0
+      const plate = plates[Math.min(3, Math.floor(Math.max(0, t) * 9))][root]
+      const bend = Math.sin(14 * t + j * 1.8)
+      const y = t + (i < 4 || i === levels.length - 1 ? 0 : 0.025 * plate.rise + 0.004 * bend)
+      const [x, h, z] = axis(Math.max(y, 0))
+      const flare = Math.max(0, 1 - 1.2 * h) ** 2
+      const a = (root + (j % 3) / 3) * stride + plate.drift * 0.52 + 0.031 * bend + 0.13 * t
+      const relief = groove ? -0.023 - 0.028 * plate.depth : 0.012 * bend
+      const radius = thick(Math.max(0, y)) * (1 + relief + flare * (groove ? 0.07 : 0.2 + 1.3 * roots[root]))
+      const tone = (groove ? 0.69 : 1.04) + 0.08 * bend + 0.12 * plate.depth
+      const p: V = [x + radius * Math.cos(a), y * top, z + radius * Math.sin(a)]
+      return { p, light: tone * (1 - 0.6 * flare) }
+    })
+  let bottom = ring(levels[0], 0)
+  for (let i = 1; i < levels.length; i++) {
+    const t = levels[i],
+      upper = ring(t, i)
+    for (let j = 0; j < upper.length; j++) {
+      const next = (j + 1) % upper.length
+      const a = bottom[j],
+        b = upper[j],
+        c = upper[next],
+        d = bottom[next]
+      const bark = 'bark:' + (t < 0.4 + Math.sin(j * 0.63) * 0.09 ? plated : orange[Math.floor(j / 3) % 3])
+      const left = uv(a.p, j),
+        right = uv(c.p, j + 1)
+      k.tri(a.p, b.p, c.p, bark, [left, uv(b.p, j), right], [a.light, b.light, c.light])
+      k.tri(a.p, c.p, d.p, bark, [left, right, uv(d.p, j + 1)], [a.light, c.light, d.light])
+    }
+    bottom = upper
+  }
 }
 
 /** One limb, which climbs from the trunk, winds and droops by `fall` of its length. */

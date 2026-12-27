@@ -133,11 +133,6 @@ export function leafSurface(map: T.Texture) {
 }
 
 export function barkSurface(map: T.Texture, normalMap: T.Texture) {
-  map.colorSpace = T.SRGBColorSpace
-  for (const tex of [map, normalMap]) {
-    tex.wrapS = tex.wrapT = T.RepeatWrapping
-    tex.anisotropy = 4
-  }
   const mat = new T.MeshStandardMaterial({
     map,
     normalMap,

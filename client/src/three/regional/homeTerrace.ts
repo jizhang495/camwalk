@@ -1,7 +1,9 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { coat, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
+import { windowGlass } from '../wallPanel'
+import { coat, dim, face, flat, panel, shaded, sheet, soldiers, type Coat, type Point } from './homeFinish'
 import {
+  bar,
   capOver,
   flaredHead,
   curvedHead,
@@ -48,7 +50,6 @@ function sash(
 ) {
   const f = Math.min(0.055, w * 0.09),
     [l, r, mid, top] = [x - w / 2, x + w / 2, low + h * 0.5, low + h]
-  const dark = room(seed)
   for (const [b, t, at] of [
     [mid - 0.02, top, z + 0.034],
     [low, mid, z + 0.004],
@@ -56,7 +57,8 @@ function sash(
     const upper = b > low
     // The room behind the lower sash runs on behind the upper one, and the leaf of a door behind its
     // frame. A slit between two sheets shows the sky from below or along the wall.
-    sheet(k, l, r, b, upper ? t : t + 0.08, at - 0.016, dark)
+    const height = t - b + (upper ? 0 : 0.08)
+    windowGlass(k, x, b + height / 2, at - 0.016, w, height, seed, !upper, room(seed))
     sheet(k, l, l + f, b, t, at, frame)
     sheet(k, r - f, r, b, t, at, frame)
     if (upper) sheet(k, l + f, r - f, t - f, t, at, frame)
@@ -130,18 +132,15 @@ function segmentHead(k: Kit, x: number, w: number, top: number, deep: number, br
       face(k, [at(corner, 0), at(a, 0), at(b, 0)], wall, [corner, a, b])
     // Bricks on end, with their joints towards the centre.
     const [s, t] = [(i * w) / 4, ((i + 1) * w) / 4]
-    face(k, [at(a, proud), at(b, proud), at(c, proud), at(d, proud)], shaded(brick, i % 2 ? 0.95 : 1.02), [
-      [0, s],
-      [0, t],
-      [ring, t],
-      [ring, s],
-    ])
-    face(k, [at(b, proud), at(a, proud), at(a, -deep), at(b, -deep)], shaded(brick, 0.55), [
-      [0, t],
-      [0, s],
-      [deep, s],
-      [deep, t],
-    ])
+    soldiers(
+      k,
+      [at(a, proud), at(b, proud), at(c, proud), at(d, proud)],
+      shaded(brick, i % 2 ? 0.95 : 1.02),
+      ring,
+      s,
+      t
+    )
+    soldiers(k, [at(b, proud), at(a, proud), at(a, -deep), at(b, -deep)], shaded(brick, 0.55), deep, t, s)
   }
 }
 /** Head over an opening from L to R with its foot at Y. */
@@ -159,7 +158,7 @@ function head(k: Kit, plan: HomePlan, o: Hole, wall: Coat, door = false) {
   else if (arch === 'gauged') {
     // Flat arch of bricks on end between two splayed sides.
     const [l, r] = [x - w / 2, x + w / 2]
-    face(
+    soldiers(
       k,
       [
         [l - 0.02, y, 0.006],
@@ -168,12 +167,9 @@ function head(k: Kit, plan: HomePlan, o: Hole, wall: Coat, door = false) {
         [l - 0.02 - high * 0.375, y + high, 0.006],
       ],
       paint,
-      [
-        [0, l - 0.02],
-        [0, r + 0.02],
-        [high, r + 0.02 + high * 0.375],
-        [high, l - 0.02 - high * 0.375],
-      ]
+      high,
+      l - 0.02,
+      r + 0.02
     )
   } else if (!door) {
     // A beam of stone. Its foot shows as a dark line.
@@ -292,7 +288,7 @@ export function terraceOpening(k: Kit, plan: HomePlan, o: Hole, paint: (y: numbe
         if (o.plain) plainSash(k, at, low, each, h, -deep, frame, n + i)
         else sash(k, at, low, each, h, -deep, each < 0.6 ? [1, 1] : panesOf(plan), frame, n + i)
         // As deep as the wall, or daylight shows past it from the side.
-        if (i) k.box(at - each / 2 - 0.06, low + h / 2, -deep / 2 - 0.01, 0.14, h, deep, sill)
+        if (i) bar(k, at - each / 2 - 0.06, low + h / 2, -deep / 2 - 0.01, 0.14, h, deep, sill)
       }
     }
     if (low > 0.4) k.box(x, low - 0.035, 0.02 - deep / 2, w + 0.12, 0.07, deep + 0.1, sill)

@@ -22,6 +22,7 @@ import {
   type Plane,
 } from './homePlan'
 import { terraceStack } from './homeTerrace'
+import { pantileUV } from './placeParts'
 
 // Roofs are the lowest of their slopes at every point, so hips, ridges and
 // gables always close, on a stepped outline too. A home cuts its own share
@@ -231,50 +232,94 @@ export function creases(parts: Slope[]) {
   return [...lines.values()].filter(({ p, q }) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) > 0.05)
 }
 
-// The top row of the scan is a ridge. Start again below it. Multiply only: see
-// the note at the arches in homeFronts.ts.
-const courses = 2.79
 export function tiles(k: Kit, plan: HomePlan, { ring, plane }: Slope, cover: string, lift = 0) {
   const [a, b] = plane
   const steep = Math.hypot(a, b)
   // The flat top over a deep plan is sheeted, whatever covers the slopes.
-  const paint = coat(steep < 0.02 && !cover.startsWith('felt') ? 'felt' : cover)
   const point = (p: Vec2): Point => [p[0], heightAt(plane, p) + lift, -p[1]]
   if (steep < 0.02 || cover.startsWith('felt')) {
-    face(k, ring.map(point), paint, ring)
+    face(k, ring.map(point), coat(cover.startsWith('felt') ? cover : 'felt'), ring)
     return
   }
-  const { dx, dz } = plan.frame
   if (cover.startsWith('zinc')) {
-    face(k, ring.map(point), paint, ring)
+    face(k, ring.map(point), coat(cover), ring)
     if (!plan.far) paintSeams(k, { ring, plane }, cover, lift)
     return
   }
   // Right and up as seen from outside, fixed to the map so that the courses
   // and joints run on over a party wall.
-  const r: Vec2 = [(b * dx - a * dz) / steep, (b * dz + a * dx) / steep]
+  const { x, z, dx, dz } = plan.frame
+  const ru = b / steep,
+    rv = -a / steep
+  const origin = x * (ru * dx + rv * dz) + z * (ru * dz - rv * dx)
+  const along = ([u, v]: Vec2) => origin + u * ru + v * rv
   const climb = steep / Math.hypot(1, steep)
-  const along = (p: Vec2) => {
-    const [x, z] = toWorld(plan.frame, p)
-    return x * r[0] + z * r[1]
-  }
   const start = plan.eaves - 1.3 * climb
   const up = (p: Vec2) => (heightAt(plane, p) - start) / climb
-  const band = (1 / paint.scale) * courses
-  const heights = ring.map(up)
-  const [low, top] = [Math.min(...heights), Math.max(...heights)]
-  for (let n = Math.floor(low / band); n * band < top - 1e-4; n++) {
-    let piece = ring
-    if (n * band > low) piece = clip(piece, [a, b, plane[2] - start - n * band * climb])
-    if (piece.length && (n + 1) * band < top)
-      piece = clip(piece, [-a, -b, start + (n + 1) * band * climb - plane[2]])
-    if (piece.length)
-      face(
-        k,
-        piece.map(point),
-        paint,
-        piece.map((p) => [along(p), up(p) - n * band])
-      )
+  if (cover.startsWith('pantile')) {
+    const detail = !plan.far && area(ring) < 12 && ring.some((p) => heightAt(plane, p) < 3.2)
+    pantiles(k, ring, point, [ru, rv, origin], up, colourOf(cover), detail)
+    return
+  }
+  // GLB cannot carry the custom shader. Retain the tinted scan and the
+  // original cover-dependent repeat for single-building exports.
+  const finish = cover.startsWith('plain') ? 'plainClay' : cover.startsWith('concrete') ? 'concreteTile' : ''
+  const paint = finish && k.scope !== 'building' ? flat(finish + ':' + colourOf(cover)) : coat(cover)
+  face(
+    k,
+    ring.map(point),
+    paint,
+    ring.map((p) => [along(p), up(p)])
+  )
+}
+
+// A pantile has a low pan and a raised roll running down to the gutter.
+// On low roofs and porches fold whole runs on the scan's creases. Above
+// the first floor only the scan and its normal map are needed.
+function pantiles(
+  k: Kit,
+  ring: Vec2[],
+  point: (p: Vec2) => Point,
+  across: Plane,
+  up: (p: Vec2) => number,
+  colour: string,
+  detail: boolean
+) {
+  const paint = coat('rolledClay:' + colour)
+  const width = 0.295
+  const at = (p: Vec2) => heightAt(across, p) / width
+  const uv = (p: Vec2) => pantileUV(at(p), up(p))
+  if (!detail) return face(k, ring.map(point), paint, ring.map(uv))
+  const edge = dim(colour, 0.79)
+  const [ru, rv, origin] = across
+  const runs = ring.map(at)
+  const min = Math.min(...runs),
+    max = Math.max(...runs)
+  const profile = [0, 0.46, 0.74, 1]
+  for (let tile = Math.floor(min); tile < max; tile++) {
+    for (let i = 1; i < profile.length; i++) {
+      const from = tile + profile[i - 1],
+        to = tile + profile[i]
+      if (to <= min || from >= max) continue
+      const strip = clip(clip(ring, [ru, rv, origin - from * width]), [-ru, -rv, to * width - origin])
+      if (!strip.length) continue
+      const base = strip.map(point)
+      const top = base.map(([x, y, z], j): Point => {
+        const t = (at(strip[j]) - from) / (to - from)
+        return [x, y + 0.045 * (i === 1 ? 0 : i === 2 ? t : 1 - t), z]
+      })
+      face(k, top, paint, strip.map(uv))
+      if (i === 1) continue
+      // Return open ends to the original slope. The cuts between strips
+      // already meet and need no hidden vertical faces.
+      for (let j = 0; j < strip.length; j++) {
+        const h = (j + 1) % strip.length
+        const s = at(strip[j])
+        if (Math.abs(s - at(strip[h])) < 1e-6 && s > min + 1e-6 && s < max - 1e-6) continue
+        if (top[h][1] - base[h][1] > 1e-6) k.tri(base[j], base[h], top[h], edge)
+        if (top[j][1] - base[j][1] > 1e-6) k.tri(base[j], top[h], top[j], edge)
+      }
+    }
   }
 }
 

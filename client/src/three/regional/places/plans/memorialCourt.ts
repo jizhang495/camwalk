@@ -5,6 +5,7 @@ import { memorialSolids } from '../../memorialPlan'
 // sculptures and the planters stand in memorialPlan.ts, which the models read too.
 export default {
   bounds: [-577, -173, -431, -61],
+  homes: ['w98523435', 'w98523436'],
   // The front steps with the terrace above and the drive below, the paving behind the
   // arch, the curved path across the great court and the gravel round the lawn of
   // Thirkill Court.

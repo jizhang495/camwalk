@@ -1,38 +1,40 @@
 import * as T from 'three'
 import type { Kit } from '../kit'
+import { bonds, readPointing } from '../masonry'
+import { roofMeans } from './roofFinish'
 
 // Colours in the street files are read from photographs. The scans carry
 // their own colour, so divide it out. A pale brick can end up brighter than
 // the scan and needs a factor above one, which only free faces accept.
 type Scan = {
   name: string
-  mean: [number, number, number]
+  mean: readonly [number, number, number]
   colour: string
   scale: number
   turn?: number
   drop?: number
 }
 const scans: Record<string, Scan> = {
-  brick: { name: 'brick', mean: [0.437, 0.195, 0.103], colour: '#8d6351', scale: 1 },
-  gault: { name: 'stock', mean: [0.37, 0.285, 0.206], colour: '#cdb98c', scale: 1 },
-  // The plaster scan is stained in patches. Clean render takes just the relief
-  // of the painted brick, turned and reduced to a fine grain. Pebbledash is the
-  // flint wall at the size of gravel. Any smaller, and its repeats line up in a grid.
-  render: { name: 'paintedStock', mean: [1, 1, 1], colour: '#e6e5d5', scale: 11, turn: 0.35 },
+  brick: { name: 'brick', mean: bonds.brick.mean, colour: '#8d6351', scale: 1 },
+  gault: { name: 'stock', mean: bonds.stock.mean, colour: '#cdb98c', scale: 1 },
+  // Clean render keeps the plaster grain without the stained colour map.
+  render: { name: 'render', mean: [1, 1, 1], colour: '#e6e5d5', scale: 1 },
   // Bricks and joints under a coat of paint.
   painted: { name: 'paintedStock', mean: [1, 1, 1], colour: '#e9e6dc', scale: 1 },
+  // Pebbledash uses the flint wall at the size of gravel.
   dash: { name: 'flint', mean: [0.262, 0.246, 0.232], colour: '#a69477', scale: 9, turn: 0.4 },
-  // The top row of the scan is a ridge, so start below the first floor.
-  tile: { name: 'slate', mean: [0.17, 0.164, 0.144], colour: '#8d4f3b', scale: 1, drop: 2.55 },
+  // Align tile hanging with the first floor.
+  tile: { name: 'slate', mean: roofMeans.slate, colour: '#8d4f3b', scale: 1, drop: 2.55 },
   board: { name: 'matte', mean: [1, 1, 1], colour: '#e8e6de', scale: 1 },
   // The joints are drawn on the wall.
   plank: { name: 'matte', mean: [1, 1, 1], colour: '#7d6a55', scale: 1 },
   zinc: { name: 'matte', mean: [1, 1, 1], colour: '#5f666b', scale: 1 },
   // Roofs. The scan has the size of plain tiles.
-  plain: { name: 'slate', mean: [0.17, 0.164, 0.144], colour: '#57483d', scale: 1 },
-  slate: { name: 'slate', mean: [0.17, 0.164, 0.144], colour: '#737579', scale: 0.56 },
-  concrete: { name: 'slate', mean: [0.17, 0.164, 0.144], colour: '#5d4a40', scale: 0.4 },
-  pantile: { name: 'slate', mean: [0.17, 0.164, 0.144], colour: '#6d4a3b', scale: 0.45 },
+  plain: { name: 'slate', mean: roofMeans.slate, colour: '#57483d', scale: 1 },
+  slate: { name: 'slate', mean: roofMeans.slate, colour: '#737579', scale: 0.56 },
+  concrete: { name: 'slate', mean: roofMeans.slate, colour: '#5d4a40', scale: 0.4 },
+  pantile: { name: 'slate', mean: roofMeans.slate, colour: '#6d4a3b', scale: 0.45 },
+  rolledClay: { name: 'pantile', mean: roofMeans.pantile, colour: '#6d4a3b', scale: 1 },
   felt: { name: 'matte', mean: [1, 1, 1], colour: '#4d4e4f', scale: 1 },
 }
 /** `drop` is the height where the scan starts. */
@@ -41,14 +43,20 @@ const coats = new Map<string, Coat>()
 export function coat(finish: string): Coat {
   let result = coats.get(finish)
   if (!result) {
-    const [kind, hex] = finish.split(':')
+    const [kind, hex, joint, grain] = finish.split(':')
     const scan = scans[kind]
     if (!scan) throw new Error('Unknown finish ' + finish)
     const { r, g, b } = new T.Color(hex ?? scan.colour)
     const [x, y, z] = [r / scan.mean[0], g / scan.mean[1], b / scan.mean[2]]
     const gain = Math.max(1, x, y, z)
+    // The same vertex gain shades the two parts of the wall. Undo it
+    // here so a bright face does not also brighten the mortar.
+    const pointing = readPointing(scan.name, joint, grain)
+    const suffix = pointing
+      ? ':#' + pointing.joint.multiplyScalar(1 / gain).getHexString() + ':' + pointing.variation
+      : ''
     result = {
-      tint: scan.name + ':#' + new T.Color(x / gain, y / gain, z / gain).getHexString(),
+      tint: scan.name + ':#' + new T.Color(x / gain, y / gain, z / gain).getHexString() + suffix,
       gain,
       scale: scan.scale,
       turn: scan.turn,
@@ -64,6 +72,73 @@ export const colourOf = (finish: string) => finish.split(':')[1] ?? scans[finish
 
 export type Point = [number, number, number]
 type UV = [number, number]
+
+// The affine UVs of one splayed quad kink along the diagonal. Divide
+// the head at mortar beds and take one full stretcher from each even
+// course of the shared map. Both maps have an even number of courses.
+// A reversed edge is the soffit of the same run, read back to front.
+export function soldiers(
+  k: Kit,
+  [a, b, c, d]: Point[],
+  brick: Coat,
+  height: number,
+  left: number,
+  right: number
+) {
+  const stock = brick.tint.startsWith('stock:') || (brick.tint.startsWith('paintedStock:') && brick.scale === 1)
+  if (!stock && !brick.tint.startsWith('brick:'))
+    return face(k, [a, b, c, d], brick, [
+      [0, left],
+      [0, right],
+      [height, right],
+      [height, left],
+    ])
+  const step = stock ? 2 / 26 : 3 / 40
+  const count = Math.max(1, Math.round(Math.abs(right - left) / step))
+  const first = Math.round(Math.min(left, right) / step)
+  if (left > right) {
+    // The underside is rectangular. A single strip through the overlap
+    // of headers and stretchers keeps every joint in line with the face.
+    const u = stock ? 0.069 : 0.015
+    const end = u + Math.min(height, 0.084)
+    const v = (first + count) * step
+    const w = first * step
+    return face(k, [a, b, c, d], brick, [
+      [u, v],
+      [u, w],
+      [end, w],
+      [end, v],
+    ])
+  }
+  const at = (p: Point, q: Point, t: number): Point => [
+    p[0] + (q[0] - p[0]) * t,
+    p[1] + (q[1] - p[1]) * t,
+    p[2] + (q[2] - p[2]) * t,
+  ]
+  let foot = a,
+    top = d
+  for (let j = 0; j < count; j++) {
+    const t = (j + 1) / count
+    const nextFoot = j + 1 === count ? b : at(a, b, t)
+    const nextTop = j + 1 === count ? c : at(d, c, t)
+    const index = first + j
+    // The texture loader flips Y. The odd UV interval selects an even source row.
+    const row = ((7 * index) % (stock ? 13 : 20)) * 2 + 1
+    const v = row * step
+    const w = (row + 1) * step
+    const u = ((index * 5) % (stock ? 6 : 13)) * (stock ? 2 / 6 : 3 / 13) + 0.013
+    const end = u + Math.min(height, 0.196)
+    face(k, [foot, nextFoot, nextTop, top], brick, [
+      [u, v],
+      [u, w],
+      [end, w],
+      [end, v],
+    ])
+    foot = nextFoot
+    top = nextTop
+  }
+}
+
 /** Flat face from its lower left corner round to the upper left, seen from outside. */
 export function face(
   k: Kit,
@@ -139,7 +214,7 @@ export function dim(hex: string, by: number) {
       Math.min(255, Math.round(Number.parseInt(hex.slice(at + i, at + i + 2), 16) * by))
         .toString(16)
         .padStart(2, '0')
-    dims.set(key, (result = hex.slice(0, at) + '#' + part(1) + part(3) + part(5)))
+    dims.set(key, (result = hex.slice(0, at) + '#' + part(1) + part(3) + part(5) + hex.slice(at + 7)))
   }
   return result
 }

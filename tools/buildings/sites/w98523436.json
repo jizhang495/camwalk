@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Clare College, Ashby Court north range",
+      "address": "Clare College Memorial Court, Queen’s Road, Cambridge CB3 9AJ",
+      "source": "https://www.geograph.org.uk/photo/5915686",
+      "windows": "David Hallam-Jones’ view northeast across Ashby Court on 27 August 2018, recorded for w98523434 and the Forbes Mellon Library w98523431, gives the projecting staircase bays, narrower end sashes and garden entrance. The door centres follow paths w99120421, w139286005 and w99120426."
+    },
+    {
+      "name": "West end towards Lerner Court",
+      "source": "https://commons.wikimedia.org/wiki/File:Clare_College,_Cambridge_-_Lerner_Court.jpg",
+      "windows": "The view of 24 October 2012, recorded for w98523434, gives three windows on each floor of the west end. Clare’s 2024 history dates the completion of Scott’s extension to 1934 and identifies the court beside the library. https://stories.clare.cam.ac.uk/ClareNews2024-100-years-of-memorial-court/index.html"
+    }
+  ],
+  "issues": [
+    "The 1 m survey gives an 8.7 m eave and a 12.4 m ridge. The three-storey section uses the 9.2 m eave and 12.7 m ridge of the matching south range. The low link continues the roof of w98523435.",
+    "The rear openings, stack locations and low garden returns are estimates. A closed leaf between the two stair doors matches the solid footprint. Paths w139286005 and w139286013 still end at the walls."
+  ]
+}

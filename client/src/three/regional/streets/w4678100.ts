@@ -1080,7 +1080,9 @@ export default {
           'w860363283',
           'R',
           {
-            wall: 'gault:#a08f6b',
+            // No. 105, upper sash in Geograph 854154. Estimated clay and
+            // weathered pointing relative to the white joinery.
+            wall: 'gault:#a79b86:#968a7a:0.77',
             paint: '#232f4d',
             doorStyle: 'half',
             outrigger: [

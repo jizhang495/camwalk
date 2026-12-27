@@ -8,6 +8,7 @@ import { nightGlow } from './materials'
 import { Model } from './Model'
 import { buildingLevel } from './foundations'
 import { paradeJoinery } from './ParadeShops'
+import { campkins } from './Campkins'
 import { type Kit, rigid } from './kit'
 
 // West-facing edges from the local OSM extract, north to south.
@@ -35,6 +36,12 @@ const news: Vec2 = [17.75, -50.81],
 const between = ([x, z]: Vec2, [u, v]: Vec2, t: number): Vec2 => [x + (u - x) * t, z + (v - z) * t]
 const elbow = between(innerspace, bend, 0.665)
 const split = between(lane, news, 0.59)
+// Photo 12 is the reference for the modelled 12A frontage. The adjacent
+// newsagent still uses plate 13, starting at the same party wall.
+export const campkinsFront: Pick<Photo, 'site' | 'wall'> = {
+  site: 'w134519873',
+  wall: [lane, split],
+}
 const wine: Vec2 = [9.17, -0.5],
   chopHouse: Vec2 = [8.82, 6.61],
   sweets: Vec2 = [16, -34.93],
@@ -75,15 +82,6 @@ export const paradePhotos: Photo[] = [
     top: 10.4,
     crop: [98, 109, 397, 104, 447, 713, 64, 711],
     exposure: 0.84,
-  },
-  {
-    no: 12,
-    site: 'w134519873',
-    wall: [lane, split],
-    base: 0,
-    top: 10.8,
-    crop: [71, 181, 449, 192, 472, 676, 50, 683],
-    exposure: 0.74,
   },
   {
     no: 13,
@@ -324,11 +322,12 @@ function masonry(k: Kit, no: number, w: number, top: number, base: number) {
   }
 }
 
-function onFacade(k: Kit, { wall: [a, b], site }: Photo, paint: () => void) {
+function onFacade(k: Kit, { wall: [a, b], site }: Pick<Photo, 'site' | 'wall'>, paint: () => void) {
   rigid(k, buildingLevel(site), () => k.at(a[0], 0, a[1], yawOf(a, b), paint))
 }
 
 function details(k: Kit) {
+  onFacade(k, campkinsFront, () => campkins(k, length(...campkinsFront.wall)))
   for (const photo of paradePhotos) {
     const { no, top, base, wall } = photo
     const w = length(...wall)
@@ -336,7 +335,7 @@ function details(k: Kit) {
       // Close the space below the projecting shop steps on the downhill side.
       k.box(w / 2, -0.069, 0.11, w, 0.188, 0.35, 'stone:#a2998b')
       paradeJoinery(k, no, w)
-      const small = no === 4 || no === 5 || no === 6 || no === 12 || no === 13
+      const small = no === 4 || no === 5 || no === 6 || no === 13
       if (!small) return masonry(k, no, w, top, base)
       {
         k.box(w / 2, top, 0.04, w + 0.02, 0.118, 0.29, 'stone:#a2998b')
@@ -377,10 +376,10 @@ function details(k: Kit) {
       if (no === 6) {
         for (const v of [0.295, 0.683]) balcony(k, v * w, 3.736, 1.49)
       }
-      if (no === 12 || no === 13) {
-        k.box(w / 2, 3.726, 0.107, w, 0.115, 0.262, no === 12 ? '#6e1021' : '#25262a')
-        k.box(w / 2, 0.115, 0.095, w, 0.21, 0.22, no === 12 ? '#821023' : '#32312e')
-        for (const u of no === 12 ? [0.195, 0.652] : [0.562]) k.box(u * w, 8.13, 0.08, 1.25, 0.071, 0.196, pale)
+      if (no === 13) {
+        k.box(w / 2, 3.726, 0.107, w, 0.115, 0.262, '#25262a')
+        k.box(w / 2, 0.115, 0.095, w, 0.21, 0.22, '#32312e')
+        k.box(0.562 * w, 8.13, 0.08, 1.25, 0.071, 0.196, pale)
       }
     })
   }

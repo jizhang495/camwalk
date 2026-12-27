@@ -58,7 +58,7 @@ test('Manor Court retains its subdivided windows and all three projecting balcon
   for (const y of [1.133, 1.667]) assert.ok(at(centre + 0.14, y, 'matte') < depth)
   assert.ok(at(centre + 0.14, 0.57, 'matte') < -0.04)
   for (const y of [3.05, 6.1, 9.15]) {
-    assert.ok(at(centre, y - 0.08, 'paintedStock') < -1.25)
+    assert.ok(at(centre, y - 0.08, 'render') < -1.25)
     assert.ok(at(centre, y + 0.5, 'brick') < -1.24)
   }
 })

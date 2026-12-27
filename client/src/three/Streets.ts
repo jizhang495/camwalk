@@ -2,7 +2,7 @@ import { visibleWall } from './CitySurface'
 import { city, type Vec2 } from '../geo'
 import { groundBase } from './groundBase'
 import { coreLawns } from './coreLawns'
-import { marketPaving } from './MarketPaving'
+import { marketPaving, marketWear } from './MarketPaving'
 import { plane } from './Architecture'
 import { along, coreRoads } from './coreRoads'
 import { bicycle, bikeRacks } from './furniture'
@@ -26,6 +26,7 @@ import { collegeGateSpan } from './collegeGates'
 import { johnsBoundary } from './regional/johnsIronwork'
 import { paradeForecourt, paradeWall } from './ParadeWall'
 import { paradeCovers, paradeWear } from './ParadePaving'
+import { pavementLift } from './pavementHeight'
 
 const metal = 'metal:#363a38'
 const stone = 'stone:#e7ddcf'
@@ -64,7 +65,7 @@ export function ground(k: Kit) {
     gardenEdges = xuPaths(k, points)
   })
   paradeForecourt(k)
-  paradeCovers(k)
+  paradeCovers(k, pavementLift)
   southPaving(k)
   eastPaving(k)
   northPaving(k)
@@ -73,6 +74,7 @@ export function ground(k: Kit) {
   senatePassage(k)
   sidneyPaving(k)
   makeShelter((line) => {
+    marketWear(line)
     paradeWear(line)
     sidneyWear(line)
     for (const edge of gardenEdges) for (let i = 1; i < edge.length; i++) line(edge[i - 1], edge[i], 0.67, 189)

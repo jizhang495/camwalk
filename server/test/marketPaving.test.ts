@@ -18,12 +18,26 @@ function area(ring: Vec2[]) {
 test('Market Square paving continues under the pitches with flush inlaid gullies and an open north lightwell', () => {
   const square = city.plazas.find(({ id }) => id === 'r8117433')!
   let paved = 0,
-    grates = 0
+    grates = 0,
+    cheeks = 0,
+    beds = 0
   const heights = new Map<string, number>()
   const { apron, lip } = marketPaving(
     {
       tri(a, b, c, material, uv) {
         assert.ok(uv && uv.length === 3 && uv.flat().every(Number.isFinite))
+        if (material.startsWith('setts:')) {
+          const rows = uv.map(([, v]) => (v * 30) / 3.45)
+          for (const r of rows) assert.ok(Math.abs(r - Math.round(r)) < 1e-6, 'turn on a bed joint')
+          const count = Math.round(Math.max(...rows) - Math.min(...rows))
+          if (material === 'setts:#a1938f') {
+            assert.equal(count, 1)
+            cheeks++
+          } else if (material === 'setts:#948783') {
+            assert.equal(count, 3)
+            beds++
+          }
+        }
         const cross = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])
         assert.ok(cross > 0, 'inverted or collapsed paving')
         paved += cross / 2
@@ -43,6 +57,8 @@ test('Market Square paving continues under the pitches with flush inlaid gullies
   )
   const [opening, field] = apron.holes
   assert.ok(grates > 0)
+  assert.equal(cheeks, 12)
+  assert.equal(beds, 12)
   assert.equal(apron.holes.length, 2)
   assert.equal(square.holes!.length, marketRoofs.length + 1)
   assert.ok(opening.every(([, z]) => z < -180))

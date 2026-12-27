@@ -434,6 +434,37 @@ test('Rectangles of the walk store common corners once and keep every triangle o
       }
 })
 
+test('Kerb faces retain metre-scale UVs along northbound and oblique roads across terrain cuts', (t) => {
+  for (const [dx, dz] of [
+    [0, -20],
+    [12, -16],
+    [-16, 12],
+  ]) {
+    const group = build((k) =>
+      terrain(k, () => {
+        const point = (u: number, y: number): [number, number, number] => [1487 + dx * u, y, 209 + dz * u]
+        for (const start of [0, 0.5])
+          k.groundWall(
+            point(start, 0),
+            point(start, 0.1),
+            point(start + 0.5, 0.1),
+            point(start + 0.5, 0),
+            '#888'
+          )
+      })
+    )
+    t.after(() => disposeGroup(group))
+    const mesh = group.children[0]
+    assert.ok(mesh instanceof T.Mesh)
+    const { uv, position } = mesh.geometry.attributes
+    const initial = (1487 * dx + 209 * dz) / 20
+    for (let i = 0; i < position.count; i++) {
+      const along = Math.hypot(position.getX(i) - 1487, position.getZ(i) - 209)
+      assert.ok(Math.abs(uv.getX(i) - initial - along) < 0.001)
+    }
+  }
+})
+
 test('Opposite kerb ramps retain their area without a collapsed triangle at either tip', (t) => {
   const group = build((k) => {
     terrain(k, () => {

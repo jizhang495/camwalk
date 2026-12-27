@@ -9,6 +9,7 @@ import { region } from '../../client/src/geo/region'
 import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { foundationLevel } from '../../client/src/three/foundations'
 import type { Kit } from '../../client/src/three/kit'
+import { readPointing } from '../../client/src/three/masonry'
 import { paintGarden } from '../../client/src/three/regional/homeGarden'
 import {
   area,
@@ -54,7 +55,11 @@ export class Faces {
   }
   tint(tint: string) {
     if (tints.has(tint)) return
-    assert.match(tint, /^([\w-]+:)?#[0-9a-f]{6}$/i)
+    const parts = tint.split(':')
+    assert.match(parts.slice(0, 2).join(':'), /^([\w-]+:)?#[0-9a-f]{6}$/i)
+    if (parts.length > 2) {
+      assert.ok(parts.length <= 4 && readPointing(parts[0], parts[2], parts[3]), tint)
+    }
     tints.add(tint)
   }
   tri(a: number[], b: number[], c: number[], tint: string, uv: number[][] = [], shade: number[] = []) {

@@ -13,6 +13,8 @@ import {
   textureURL,
 } from './textureURL'
 import { loadScan } from './scanPreview'
+import { applyPointing, type Bond } from './masonry'
+import { tileMaterial } from './regional/roofFinish'
 import { firstUpload } from './firstUpload'
 import { clearDormantPhotos, progressiveTextures, setPhotoActive, startPreview } from './textureDetail'
 
@@ -33,6 +35,19 @@ export function loaderTexture(map: T.Texture) {
   return map
 }
 
+// LocalCity waits for these two maps before it paints the first street.
+// A hand-shaped tree can borrow the same textures as the instanced grove.
+export const barkFiles = ['/vegetation/bark_willow_diff_1k.jpg', '/vegetation/bark_willow_nor_gl_1k.jpg']
+export function woodTexture(file: string, map: T.Texture) {
+  if (!barkFiles.includes(file)) return loaderTexture(map)
+  if (file === barkFiles[0]) map.colorSpace = T.SRGBColorSpace
+  map.wrapS = map.wrapT = T.RepeatWrapping
+  map.anisotropy = 4
+  map.userData.shared = true
+  maps.set(file, map)
+  return map
+}
+
 // The shadow pass otherwise switches a single depth material between
 // plain meshes and coloured instances many times on each street.
 export const instanceDepth = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking })
@@ -48,6 +63,8 @@ export function releaseSharedTextures() {
 }
 
 const spans: Record<string, number> = {
+  courtBrick: 2,
+  libraryBrick: 2,
   stock: 2,
   plaster: 1,
   flint: 1.22,
@@ -67,24 +84,29 @@ const spans: Record<string, number> = {
   pantile: 3.2,
 }
 // Only a few districts use these scans, so they load with the first of them.
-const late = new Set(['foliage', 'pantile'])
+const late = new Set(['foliage', 'pantile', 'courtBrick', 'libraryBrick'])
 
 export function texture(name: string, kind = 'diff') {
   const key = name + '-' + kind
   let tex = maps.get(key)
   if (!tex) {
-    const file = '/materials/' + key + '.jpg'
+    const file = '/materials/' + key + (kind === 'pointing' ? '.webp' : '.jpg')
     tex = loadScan(file, textureURL(file))
     tex.wrapS = tex.wrapT = T.RepeatWrapping
     tex.anisotropy = 8
     if (kind === 'diff') tex.colorSpace = T.SRGBColorSpace
     // All roughness scans are grayscale. Keep just one channel at every mip.
-    if (kind === 'rough') tex.format = T.RedFormat
+    if (kind === 'rough' || kind === 'pointing') tex.format = T.RedFormat
+    if (kind === 'normal') tex.format = T.RGFormat
     tex.userData.shared = true
     tex.repeat.setScalar(1 / spans[name])
     maps.set(key, tex)
   }
   return tex
+}
+
+export function gradeMasonry(mat: T.Material, finish: string, instanced: boolean) {
+  applyPointing(mat, finish as Bond, texture(finish, 'pointing'), instanced)
 }
 
 // Start the opening colours and the smaller distant scans while loading
@@ -602,12 +624,20 @@ function bladeFans() {
 // Three reads green for packed ORM textures. These individual scans use R8.
 // Leave Three's shared chunks and all other materials unchanged.
 const scanRoughness = T.ShaderChunk.roughnessmap_fragment.replace('texelRoughness.g', 'texelRoughness.r')
-function useScanRoughness(shader: { fragmentShader: string }) {
-  shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', scanRoughness)
+// Tangent normals point out of the surface. Keep XY in RG8 and recover
+// positive Z from the filtered pair before applying the finish's strength.
+const scanNormals = T.ShaderChunk.normal_fragment_maps.replace(
+  'mapN.xy *= normalScale;',
+  'mapN.z = sqrt(max(0., 1. - dot(mapN.xy, mapN.xy))); mapN.xy *= normalScale;'
+)
+function useScanChannels(shader: { fragmentShader: string }) {
+  shader.fragmentShader = shader.fragmentShader
+    .replace('#include <roughnessmap_fragment>', scanRoughness)
+    .replace('#include <normal_fragment_maps>', scanNormals)
 }
 
 class ScanMaterial extends T.MeshStandardMaterial {
-  override onBeforeCompile: T.Material['onBeforeCompile'] = useScanRoughness
+  override onBeforeCompile: T.Material['onBeforeCompile'] = useScanChannels
 
   // Three normally drops shader hooks on clone, which would read a zero
   // green channel. Keep the matching surface program along with these maps.
@@ -620,6 +650,31 @@ class ScanMaterial extends T.MeshStandardMaterial {
 }
 
 export function surface(name: string, instanced = false): T.Material {
+  if (name === 'plainClay' || name === 'concreteTile')
+    return tileMaterial(
+      name,
+      new ScanMaterial({
+        map: texture('asphalt'),
+        normalMap: texture('asphalt', 'normal'),
+        roughnessMap: texture('asphalt', 'rough'),
+      })
+    )
+  if (name === 'bark') {
+    const colour = maps.get(barkFiles[0])
+    // The loader's single brown fallback texel is for the instanced trees.
+    const map = colour?.image?.width === 1 ? null : colour
+    const normalMap = maps.get(barkFiles[1])
+    const material = new T.MeshStandardMaterial({
+      map: map ?? null,
+      normalMap: normalMap ?? null,
+      normalScale: new T.Vector2(0.7, 0.7),
+      roughness: 0.91,
+    })
+    // The tint describes the finished bark. Divide out the scan's linear
+    // mean. An offline export without the grove keeps the painted colour.
+    if (map) material.color.setRGB(17.83, 26.52, 40.4)
+    return material
+  }
   if (name === 'pitt')
     return new T.MeshStandardMaterial({ map: photo('/memorials/pitt.jpg'), roughness: 0.68, metalness: 0.16 })
   if (name === 'marlowe' || name === 'hitcham')
@@ -687,28 +742,7 @@ export function surface(name: string, instanced = false): T.Material {
       finish(shader, gl)
       shader.uniforms.fines = { value: texture('asphalt') }
       if (!traffic) shader.fragmentShader = '#define YORKSTONE\n' + shader.fragmentShader
-      if (name === 'wornFlags') {
-        shader.fragmentShader = shader.fragmentShader
-          .replace(
-            'vec2 pavement=vMapUv;',
-            `
-          float wearGrain=texture2D(fines,vMapUv*.53).g;
-          vec2 pavement=vMapUv+vec2(.052,-.036)*(wearGrain-.23);
-        `
-          )
-          .replace('vec2 aa=clamp(fwidth(pavement)', 'vec2 aa=clamp(fwidth(vMapUv)')
-          .replace('edgeDist-.0015', 'edgeDist-.0045')
-          .replace(
-            'normal=normalize(tbn*relief);',
-            `
-             float dish=1.-smoothstep(.09,.61,abs(vMapUv.x)+.21*(wash-.25));
-             diffuseColor.rgb*=1.-(.22+.25*wetness)*dish;
-             roughnessFactor=mix(roughnessFactor,.105,dish*wetness);
-             relief.xy*=1.-dish*wetness*.86;
-             normal=normalize(tbn*relief);
-          `
-          )
-      }
+      if (name === 'wornFlags') shader.fragmentShader = '#define WORN_FLAGS\n' + shader.fragmentShader
       shader.fragmentShader =
         'uniform sampler2D fines;\n' +
         shader.fragmentShader.replace(
@@ -848,6 +882,17 @@ export function surface(name: string, instanced = false): T.Material {
   if (name === 'portland') {
     const stone = surface('stone', instanced) as T.MeshStandardMaterial
     stone.color.setRGB(1.65, 1.92, 2.42)
+    // Preserve the coursing and grain of the 3 m ashlar. A dry dressed
+    // limestone face has a broader highlight than the sandstone scan.
+    const scan = stone.onBeforeCompile
+    stone.customProgramCacheKey = () => (instanced ? 'limestone-instances' : 'limestone-faces')
+    stone.onBeforeCompile = (shader, renderer) => {
+      scan.call(stone, shader, renderer)
+      shader.fragmentShader = shader.fragmentShader.replace(
+        'roughnessFactor *= texelRoughness.r;',
+        'roughnessFactor *= .56 + .44 * texelRoughness.r;'
+      )
+    }
     return stone
   }
   if (name === 'marking' || name === 'aggregate' || name === 'tactile') {
@@ -935,20 +980,27 @@ export function flintProgram(placeholder: T.Texture) {
   return scanSurface('flint', true, placeholder)
 }
 
+const reliefOnly: Record<string, { family: string; strength: number }> = {
+  paintedStock: { family: 'stock', strength: 0.64 },
+  render: { family: 'plaster', strength: 0.32 },
+  castConcrete: { family: 'asphalt', strength: 0.45 },
+}
+
 function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) {
   const greenSetts = name === 'greenSetts'
   if (greenSetts) name = 'setts'
-  // Paint supplies the entire colour. Keep the stock scan's scale and
-  // course alignment on the two maps that still show through the paint.
-  const painted = name === 'paintedStock'
-  if (painted) name = 'stock'
-  if (!spans[name]) return new T.MeshStandardMaterial({ roughness: 0.86, metalness: 0.025 })
+  // Painted finishes take their whole colour from the painter. Keep
+  // the physical scale of the borrowed relief and its roughness map.
+  // The source family must not select the road or stained plaster shader.
+  const relief = reliefOnly[name]
+  const family = relief?.family ?? name
+  if (!spans[family]) return new T.MeshStandardMaterial({ roughness: 0.86, metalness: 0.025 })
   const mat = new ScanMaterial({
-    map: painted ? null : (placeholder ?? texture(name)),
-    normalMap: placeholder ?? texture(name, 'normal'),
-    roughnessMap: placeholder ?? texture(name, 'rough'),
-    roughness: painted ? 0.94 : 0.96,
-    normalScale: new T.Vector2().setScalar(painted ? 0.64 : 0.72),
+    map: relief ? null : (placeholder ?? texture(family)),
+    normalMap: placeholder ?? texture(family, 'normal'),
+    roughnessMap: placeholder ?? texture(family, 'rough'),
+    roughness: name === 'paintedStock' ? 0.94 : 0.96,
+    normalScale: new T.Vector2().setScalar(relief?.strength ?? 0.72),
     envMapIntensity: 0.84,
   })
   if (name === 'pavers') mat.color.setRGB(2.04, 2.44, 2.89)
@@ -960,7 +1012,7 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
     mat.color.setRGB(2.24, 2.21, 2.26)
     mat.normalScale.setScalar(0.38)
   }
-  if (name === 'stock' && !painted) mat.color.setRGB(0.92, 1.03, 1.19)
+  if (name === 'stock') mat.color.setRGB(0.92, 1.03, 1.19)
   if (name === 'foliage') mat.normalScale.setScalar(0.6)
   // The painters shape the larger rolls of a pantiled roof.
   if (name === 'pantile') mat.normalScale.setScalar(0.45)
@@ -1021,37 +1073,28 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
       `
         )
       if (name === 'flags') dressFlags(shader)
-      else useScanRoughness(shader)
+      else useScanChannels(shader)
       if (greenSetts) {
-        // Preserve the scanned joints, normals and drainage. Change mineral
-        // colour by course and stone instead of repeating a blue-grey slab.
-        shader.fragmentShader = shader.fragmentShader.replace(
-          '#include <map_fragment>',
+        // Colour and rounded edges follow the same stone boundaries in
+        // the bake. Use the road's mineral grain only at close range.
+        shader.uniforms.grit = { value: texture('asphalt') }
+        shader.fragmentShader =
+          'uniform sampler2D grit;\n' +
+          shader.fragmentShader.replace(
+            '#include <metalnessmap_fragment>',
+            `
+            #include <metalnessmap_fragment>
+            float track=1.-smoothstep(.025,.124,abs(abs(vMapUv.x)-.228));
+            float visible=1.-smoothstep(.0015,.006,length(fwidth(spot)));
+            float flecks=clamp(1.65*(texture2D(grit,spot*.96).g-.23),-.25,.31);
+            diffuseColor.rgb*=vec3(.93,1.01,1.13)*(1.+.12*track+visible*flecks);
           `
-          #include <map_fragment>
-          vec2 course = vMapUv*29.;
-          float row = floor(course.y);
-          vec2 tile = vec2(floor(course.x+.5*mod(row,2.)),row);
-          float grain = fract(sin(dot(mod(tile,211.),vec2(37.223,12.719)))*4375.419);
-          float fade = 1.-smoothstep(.18,1.,length(fwidth(course)));
-          float joint = smoothstep(.025,.116,diffuseColor.g);
-          // Groups of replacement stones and wheel wear break up the
-          // uniform tint over the long view down to the bend.
-          vec2 patchUv = mat2(.27,-.13,.13,.27)*vMapUv;
-          float weather = texture2D(map,patchUv).g;
-          float patchTone = smoothstep(.13,.34,weather);
-          vec3 mixStone = mix(vec3(.74,.84,.94),vec3(1.21,1.01,.91),grain);
-          float track = 1.-smoothstep(.025,.124,abs(abs(vMapUv.x)-.228));
-          diffuseColor.rgb *= mix(vec3(1.),mixStone,fade*joint)
-            * mix(vec3(.76,.73,.68),vec3(1.15,1.18,1.26),patchTone)
-            * (1.+.14*track);
-        `
-        )
+          )
       }
     }
   } else if (name === 'grass' && !instanced) {
     mat.onBeforeCompile = (shader) => {
-      useScanRoughness(shader)
+      useScanChannels(shader)
       shader.fragmentShader = shader.fragmentShader.replace(
         '#include <map_fragment>',
         `
@@ -1070,7 +1113,7 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
     // lengths so the brickwork has one physical size across the entire street.
     mat.onBeforeCompile = (shader) => {
       useStreetLevel(shader)
-      useScanRoughness(shader)
+      useScanChannels(shader)
       shader.vertexShader = shader.vertexShader.replace(
         '#include <uv_vertex>',
         `
@@ -1094,12 +1137,18 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
         #include <map_fragment>
         #ifdef USE_MAP
           diffuseColor.rgb*=mix(.48,1.,smoothstep(-.05,.95,aboveStreet+diffuseColor.r*.18));
-          // The red brick scans are more saturated than aged Cambridge stock.
+          // The fired clay is more saturated than aged Cambridge stock.
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.23,.67,.1))),.23);
+        #else
+          // A shallower splash zone on painted walls and exposed concrete.
+          diffuseColor.rgb*=mix(.8,1.,smoothstep(0.,.35,aboveStreet));
         #endif
       `
       )
     }
+    // Additional finishes can wrap this shader and supply their own cache
+    // key. Keep the projection available to the offline building exporter.
+    mat.userData.metreUV = true
     mat.customProgramCacheKey = () => 'cambridge-metre-uv'
   }
   if (name === 'flint') {
@@ -1130,6 +1179,14 @@ function dressFlags(shader: { fragmentShader: string }) {
       '#include <map_fragment>',
       `
     vec2 pavement=vMapUv;
+    float halfJoint=.0015;
+    #ifdef WORN_FLAGS
+      // The aggregate bends a whole edge. Filter out individual grains
+      // before moving the joints, especially on approach at a grazing angle.
+      float wearGrain=texture2D(fines,vMapUv*.39,2.5).g;
+      pavement+=vec2(.038,-.025)*(wearGrain-.23);
+      halfJoint=.0025;
+    #endif
     float course=floor(pavement.y/.45);
     float shift=fract(sin(mod(course,241.)*17.23)*1481.26);
     float across=pavement.x+shift*1.8;
@@ -1142,22 +1199,34 @@ function dressFlags(shader: { fragmentShader: string }) {
     vec2 localStone=vec2(slab-start,mod(pavement.y,.45));
     vec2 tileSize=vec2(3.,2.);
     vec2 tile=floor(vec2(grain,fract(grain*7.61))*tileSize);
-    vec2 stoneUV=(tile+.043+.914*localStone/size)/tileSize;
-    vec2 dxStone=dFdx(pavement)*.914/(size*tileSize);
-    vec2 dyStone=dFdy(pavement)*.914/(size*tileSize);
+    vec2 extent=vec2(.914);
+    #ifdef YORKSTONE
+      // Riven bedding runs across the flag. Use an elongated part of
+      // the same stone for colour, relief and roughness.
+      extent.x*=.36+.28*grain;
+    #endif
+    vec2 stoneUV=(tile+.5+extent*(localStone/size-.5))/tileSize;
+    vec2 dxStone=dFdx(vMapUv)*extent/(size*tileSize);
+    vec2 dyStone=dFdy(vMapUv)*extent/(size*tileSize);
     vec3 chips=textureGrad(map,stoneUV,dxStone,dyStone).rgb;
     vec2 edgeDist=min(localStone,size-localStone);
-    vec2 aa=clamp(fwidth(pavement)*.52,.0003,.11);
-    vec2 edgeTone=smoothstep(-aa,aa+.004,edgeDist-.0015+(.11-chips.g)*.023);
+    vec2 aa=clamp(fwidth(vMapUv)*.52,.0003,.11);
+    vec2 edgeTone=smoothstep(-aa,aa+.004,edgeDist-halfJoint+(.11-chips.g)*.023);
     #ifdef YORKSTONE
       // Subdue the coarse granite grain of the shared scan on sandstone.
       // Keep the unfiltered joint profile and vary the tone of whole flags.
-      chips=mix(vec3(.132,.107,.089),chips,.44+.12*grain);
+      chips=mix(vec3(.132,.107,.089),chips,.31+.12*grain);
     #endif
     float detailFade=1.-smoothstep(.011,.073,max(aa.x,aa.y));
     float seam=mix(1.,edgeTone.x*edgeTone.y,detailFade);
     float variation=mix(1.,.8+.36*grain,1.-smoothstep(.08,.46,max(aa.x,aa.y)));
-    diffuseColor.rgb*=mix(chips,vec3(dot(chips,vec3(.25,.64,.11))),.58)*variation*mix(.22,1.,seam);
+    #ifdef YORKSTONE
+      // Keep the bed of grit in the joints visible without a black outline.
+      diffuseColor.rgb*=mix(.41,1.,seam)*mix(vec3(.93,.94,.97),vec3(1.09,1.03,.92),grain);
+    #else
+      diffuseColor.rgb*=mix(.22,1.,seam);
+    #endif
+    diffuseColor.rgb*=mix(chips,vec3(dot(chips,vec3(.25,.64,.11))),.58)*variation;
   `
     )
     .replace(
@@ -1170,8 +1239,19 @@ function dressFlags(shader: { fragmentShader: string }) {
       '#include <normal_fragment_maps>',
       `
     vec3 relief=textureGrad(normalMap,stoneUV,dxStone,dyStone).xyz*2.-1.;
+    relief.z=sqrt(max(0.,1.-dot(relief.xy,relief.xy)));
     relief.xy*=normalScale;
+    #ifdef YORKSTONE
+      relief.xy*=vec2(extent.x,.68);
+      roughnessFactor=mix(roughnessFactor,.76+.07*grain,.7*seam*(1.-wetness));
+    #endif
     relief.xy+=sign(localStone-.5*size)*(.32*detailFade)*(1.-edgeTone);
+    #ifdef WORN_FLAGS
+      float dish=1.-smoothstep(.09,.61,abs(vMapUv.x)+.21*(wash-.25));
+      diffuseColor.rgb*=1.-(.22+.25*wetness)*dish;
+      roughnessFactor=mix(roughnessFactor,.105,dish*wetness);
+      relief.xy*=1.-dish*wetness*.86;
+    #endif
     normal=normalize(tbn*relief);
   `
     )

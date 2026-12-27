@@ -190,8 +190,8 @@ function* ground(k: Kit) {
 
 /** Round concrete bollard with a shallow top. */
 function bollard(k: Kit, [x, z]: Vec2) {
-  k.cyl(x, 0.41, z, 0.115, 0.125, 0.92, 'concrete:#bdb8ac', 10)
-  k.cyl(x, 0.9, z, 0.06, 0.115, 0.06, 'concrete:#c7c2b6', 10)
+  k.cyl(x, 0.41, z, 0.115, 0.125, 0.92, 'castConcrete:#bdb8ac', 10)
+  k.cyl(x, 0.9, z, 0.06, 0.115, 0.06, 'castConcrete:#c7c2b6', 10)
 }
 
 /** Brown steel cabinet with louvred doors under a shallow lid. */
@@ -199,7 +199,7 @@ function cabinet(k: Kit) {
   const steel = 'metal:#4a3d35',
     dark = 'metal:#3a302a'
   k.at(substation[0], 0, substation[1], -0.231, () => {
-    k.box(0, 0.03, 0, 3.1, 0.16, 3.5, 'concrete:#aaa598')
+    k.box(0, 0.03, 0, 3.1, 0.16, 3.5, 'castConcrete:#aaa598')
     k.box(0, 1.12, 0, 2.8, 2.1, 3.2, steel)
     k.box(0, 2.22, 0, 2.96, 0.12, 3.36, dark)
     k.box(0, 2.3, 0, 2.3, 0.06, 2.7, dark)

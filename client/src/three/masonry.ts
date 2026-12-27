@@ -1,0 +1,107 @@
+import { Color, Vector3, type Material, type Texture } from 'three'
+
+// The colour on a Kit piece multiplies the material. In a home plan the
+// same field is a target and coat() divides it by this effective mean.
+// Keep the source statistics offline. Both the shader and skyline use
+// these linear values, never an average of sRGB bytes.
+export const bonds = {
+  courtBrick: {
+    mean: [0.37, 0.285, 0.206],
+    face: [0.34396, 0.26271, 0.18544],
+    joint: [0.49335, 0.39561, 0.30357],
+    coverage: 0.17432,
+  },
+  libraryBrick: {
+    mean: [0.37, 0.285, 0.206],
+    face: [0.32629, 0.24856, 0.17441],
+    joint: [0.58269, 0.46882, 0.36223],
+    coverage: 0.16959,
+  },
+  stock: {
+    mean: [0.37, 0.285, 0.206],
+    face: [0.33342, 0.21134, 0.1101],
+    joint: [0.58271, 0.45165, 0.34127],
+    coverage: 0.275,
+  },
+  brick: {
+    mean: [0.437, 0.195, 0.103],
+    face: [0.4602, 0.18913, 0.09093],
+    joint: [0.33104, 0.22495, 0.16137],
+    coverage: 0.18024,
+  },
+} as const
+
+export type Bond = keyof typeof bonds
+export type Pointing = { joint: Color; variation: number }
+
+// stock:#rrggbb:#rrggbb:0.6 — multiplier, mortar target, face variation.
+// Without the suffix, the whole texture keeps its original tint.
+export function readPointing(finish: string, joint?: string, grain?: string): Pointing | undefined {
+  if (!Object.hasOwn(bonds, finish) || (joint === undefined && grain === undefined)) return
+  const variation = grain === undefined ? 1 : Number(grain)
+  if (!joint || !/^#[a-f0-9]{6}$/i.test(joint) || grain?.trim() === '' || !(variation >= 0 && variation <= 1))
+    throw new Error('Expected a mortar colour #rrggbb and variation from 0 to 1')
+  return { joint: new Color(joint), variation }
+}
+
+// One optional normalised attribute. A zero fourth byte leaves the existing
+// shader path unchanged on ungraded neighbours in the very same batch.
+// Encode the square root to keep dark pointing and shaded reveals precise.
+export function writePointing(data: Uint8Array, i: number, p: Pointing, light = 1) {
+  const byte = (x: number) => Math.round(255 * Math.sqrt(Math.min(1, Math.max(0, x * light))))
+  data[i] = byte(p.joint.r)
+  data[i + 1] = byte(p.joint.g)
+  data[i + 2] = byte(p.joint.b)
+  data[i + 3] = 1 + Math.round(254 * p.variation)
+}
+
+// The extra attributes and sampler exist only on batches which use two
+// colours. One shader handles all their different brick and mortar tints.
+export function applyPointing(mat: Material, name: Bond, mask: Texture, instanced: boolean) {
+  const previous = mat.onBeforeCompile
+  const profile = bonds[name]
+  mat.customProgramCacheKey = () => (instanced ? 'masonry-instances' : 'masonry-faces')
+  mat.onBeforeCompile = (shader, renderer) => {
+    previous.call(mat, shader, renderer)
+    shader.uniforms.jointMap = { value: mask }
+    shader.uniforms.faceMean = { value: new Vector3(...profile.face) }
+    shader.uniforms.jointMean = { value: new Vector3(...profile.joint) }
+    shader.uniforms.wallMean = { value: new Vector3(...profile.mean) }
+    shader.uniforms.jointCoverage = { value: profile.coverage }
+    shader.vertexShader =
+      'attribute vec4 pointing; varying vec4 vPointing;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        `
+        #include <begin_vertex>
+        vPointing = vec4(pointing.rgb * pointing.rgb, pointing.a);
+      `
+      )
+    // Use the filtered joint coverage even at coarse mips. Normalise by
+    // the same mixture of source means, so the colour stays put on zoom.
+    shader.fragmentShader =
+      'varying vec4 vPointing; uniform sampler2D jointMap; uniform float jointCoverage; uniform vec3 faceMean, jointMean, wallMean;\n' +
+      shader.fragmentShader
+        .replace(
+          '#include <color_fragment>',
+          `
+        #include <color_fragment>
+        // The 16px colour preview and 1px pointing estimate can arrive
+        // independently. Resolve the bond only when both maps agree.
+        bool resolved = textureSize(map, 0).x > 16 && textureSize(jointMap, 0).x > 1;
+        float mortar = resolved ? texture2D(jointMap, vMapUv).r : jointCoverage;
+        float grain = resolved ? (vPointing.a * 255.0 - 1.0) / 254.0 : 0.;
+        if (vPointing.a > 0.0) {
+          vec3 target = mix(wallMean * vColor.rgb, vPointing.rgb, mortar);
+          vec3 base = mix(faceMean, jointMean, mortar);
+          diffuseColor.rgb = target * mix(vec3(1.0), sampledDiffuseColor.rgb / base, max(0.0, grain));
+          ${instanced ? 'diffuseColor.rgb *= mix(.48, 1., smoothstep(-.05, .95, aboveStreet + diffuseColor.r*.18));' : ''}
+        }
+      `
+        )
+        .replace(
+          'mapN.xy *= normalScale;',
+          'mapN.xy *= normalScale * (vPointing.a == 0. ? 1. : mix(.46, 1., max(0., grain)));'
+        )
+  }
+}

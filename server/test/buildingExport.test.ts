@@ -69,7 +69,7 @@ test('plain returns get usable UVs while authored UVs and glass tags survive exp
 
 test('distant metre projections keep their texture phase and small details when packed to half floats', async () => {
   const paint = new T.MeshStandardMaterial()
-  paint.customProgramCacheKey = () => 'cambridge-metre-uv'
+  paint.userData.metreUV = true
   const instance = new T.InstancedMesh(new T.BoxGeometry(), paint, 1)
   instance.setMatrixAt(0, new T.Matrix4().makeScale(0.125, 0.25, 0.125).setPosition(1200.125, 12.5, 200))
   const group = new T.Group().add(instance)

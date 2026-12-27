@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { useFrame, useLoader } from '@react-three/fiber'
 import { terrainHeight } from '@camwalk/shared'
 import { WoodLoader } from './usePhoto'
+import { barkFiles } from './materials'
 import * as T from 'three'
 import type { Marker } from '../geo'
 import { region } from '../geo/region'
@@ -18,9 +19,9 @@ import { Banks } from './vegetation/Banks'
 import { bladeShape, Grove, grow, leafyShape, woodShape } from './vegetation/growth'
 import { clearHeight } from './vegetation/headroom'
 import type { TreeInstances } from './vegetation/treeInstances'
+import { treeCell as cellWidth, treeRadius } from './viewDepth'
 
 const tau = Math.PI * 2
-const cellWidth = 72
 
 function treeWells(k: Kit) {
   for (const {
@@ -198,9 +199,9 @@ export function garden([twig, bark, normal]: T.Texture[]) {
   function update(collection: Iterable<ReturnType<typeof plant>>, x: number, z: number) {
     for (const tile of collection) {
       const d = (x - tile.x) ** 2 + (z - tile.z) ** 2
-      tile.leavesMesh.visible = d < 300 ** 2
+      tile.leavesMesh.visible = d < treeRadius ** 2
       // Young trees have no trunk of their own, and some evergreens no branches.
-      tile.base.visible = tile.base.count > 0 && d < 300 ** 2
+      tile.base.visible = tile.base.count > 0 && d < treeRadius ** 2
       tile.branches.visible = tile.branches.count > 0 && d < 178 ** 2
       // Half a tile nearer, a trunk is a few pixels wide and a branch one or two.
       tile.base.geometry = d < 150 ** 2 ? trunk : farTrunk
@@ -241,11 +242,7 @@ export function garden([twig, bark, normal]: T.Texture[]) {
   return { group, dispose, cull }
 }
 
-export const treeMaps = [
-  '/vegetation/vegetation_tree_branch_30.png',
-  '/vegetation/bark_willow_diff_1k.jpg',
-  '/vegetation/bark_willow_nor_gl_1k.jpg',
-]
+export const treeMaps = ['/vegetation/vegetation_tree_branch_30.png', ...barkFiles]
 
 export function preloadTrees() {
   useLoader.preload(WoodLoader, treeMaps)

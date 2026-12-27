@@ -4,7 +4,7 @@ import type * as T from 'three'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { foundationLevel } from '../../client/src/three/foundations'
-import type { Kit } from '../../client/src/three/kit'
+import { Kit } from '../../client/src/three/kit'
 import { coat, flat } from '../../client/src/three/regional/homeFinish'
 import { paintBay, paintPorch, paintWall } from '../../client/src/three/regional/homeFronts'
 import { frontBays, planHomes, toLocal, toWorld, type HomePlan } from '../../client/src/three/regional/homePlan'
@@ -45,6 +45,78 @@ function points(paint: (k: Kit) => void, tint: (name: string) => boolean = () =>
   paint(k as unknown as Kit)
   return list.flatMap((t) => [0, 3, 6].map((i) => t.slice(i, i + 3)))
 }
+
+test('Sill shadows keep brick courses aligned and leave the opening below clear', () => {
+  for (const surface of ['brick', 'gault', 'render']) {
+    const k = new Kit()
+    const finish = coat(surface)
+    const phase = 2.3
+    let area = 0,
+      shaded = 0
+    k.tri = (a, b, c, tint, uv, light) => {
+      if (a[2] || b[2] || c[2]) return // Reveals.
+      const twice = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+      assert(twice > 0)
+      area += twice / 2
+      assert.equal(tint, finish.tint)
+      if (surface === 'render') return
+      for (const [i, [x, y]] of [a, b, c].entries()) {
+        assert.deepEqual(uv![i], [x + phase, y])
+        if (y === 2.4 && light![i] < finish.gain * 0.9) {
+          assert(x > 3.5 && x < 4.5)
+          shaded++
+        }
+      }
+    }
+    const hole = { kind: 'window' as const, low: 2.4, top: 3.6, w: 1, lights: 2, deep: 0.12 }
+    paintWall(k, {
+      w: 6,
+      base: 0,
+      tops: [
+        [0, 4],
+        [6, 4],
+      ],
+      paint: () => finish,
+      phase,
+      sills: 'street',
+      holes: [
+        { ...hole, x: 4 },
+        { ...hole, x: 1.5 },
+        { ...hole, x: 1.5, kind: 'door', w: 1.4, low: 0, top: 2.4 },
+      ],
+    })
+    assert(Math.abs(area - (24 - 2 * 1.2 - 1.4 * 2.4)) < 1e-6)
+    assert.equal(shaded > 0, surface !== 'render')
+  }
+})
+
+test('A full-depth sill hides only the reveal under an ordinary raised window', () => {
+  for (const sills of ['street', 'plain', undefined] as const) {
+    const window = { kind: 'window' as const, low: 1, top: 2, w: 0.8, lights: 1, deep: 0.12 }
+    const k = new Kit()
+    const bottoms: number[] = []
+    k.tri = (a, b, c) => {
+      if (a[1] === b[1] && a[1] === c[1] && a[1] < 1) bottoms.push(Math.round((a[0] + b[0] + c[0]) / 3))
+    }
+    paintWall(k, {
+      w: 5,
+      base: 0,
+      tops: [
+        [0, 3],
+        [5, 3],
+      ],
+      paint: () => flat('#aabbcc'),
+      sills,
+      holes: [
+        { ...window, x: 1 },
+        { ...window, x: 2, lights: 0 },
+        { ...window, x: 3, low: 0.2 },
+        { ...window, x: 4, kind: 'door', low: 0 },
+      ],
+    })
+    assert.deepEqual(bottoms, sills ? [2, 2, 3, 3, 4, 4] : [1, 1, 2, 2, 3, 3, 4, 4])
+  }
+})
 
 test('A wall with several gables is open in the valley between them', () => {
   const tops: Vec2[] = [

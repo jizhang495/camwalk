@@ -12,12 +12,24 @@ type Point = [number, number, number]
 const c = Math.cos(0.12)
 const s = Math.sin(0.12)
 const place = (x: number, z: number): Vec2 => [fountain[0] + c * x + s * z, fountain[1] - s * x + c * z]
+const north = -20.7,
+  south = 26.1
+const gullies: Vec2[] = [
+  [-17.26, 12.3],
+  [-10.34, 0.7],
+  [8.94, -11.6],
+]
+
+// Fine dirt settles in the dished beds. Let the broad stamp fade across
+// the cheeks and stop at the apron. Kit already picks up the iron frames.
+export function marketWear(line: (a: Vec2, b: Vec2, radius: number, weight: number) => void) {
+  const radius = 0.76
+  for (const [x] of gullies) line(place(x, north + radius), place(x, south - radius), radius, 58)
+}
 
 export function marketPaving(k: Pick<Kit, 'tri'>, square: Feature) {
   const left = -19.8,
-    right = 18.81,
-    north = -20.7,
-    south = 26.1
+    right = 18.81
   // The eight open canopies are holes in the mapped plaza. The granite
   // continues beneath them. Preserve the separate opening on Market Hill.
   const openings =
@@ -47,7 +59,14 @@ export function marketPaving(k: Pick<Kit, 'tri'>, square: Feature) {
       b = point(x, v, low)
     const d = point(u, z, high),
       e = point(u, v, high)
-    const uv = (i: number, j: number): Vec2 => (turn ? [j * 0.83, i] : [i * 0.78, -j * 1.09])
+    // One row on each sloping cheek and three in the bed. Land the turn
+    // on a mortar joint, including where a channel meets the end apron.
+    const turnedGranite = turn && tint.startsWith('setts:')
+    const uv = (i: number, j: number): Vec2 => {
+      if (!turn) return [i * 0.78, -j * 1.09]
+      const row = Math.floor(i / 0.12 + 0.500001)
+      return [j * 0.83, turnedGranite ? row * (3.45 / 30) : i]
+    }
     k.tri(a, b, e, tint, [uv(x, z), uv(x, v), uv(u, v)])
     k.tri(a, e, d, tint, [uv(x, z), uv(u, v), uv(u, z)])
   }
@@ -80,11 +99,7 @@ export function marketPaving(k: Pick<Kit, 'tri'>, square: Feature) {
   const granite = 'greenSetts:#c8b0ac'
   course(left, left + 0.42, level, level, 'setts:#b1a199', true)
   let cursor = left + 0.42
-  for (const [x, z] of [
-    [-17.26, 12.3],
-    [-10.34, 0.7],
-    [8.94, -11.6],
-  ]) {
+  for (const [x, z] of gullies) {
     course(cursor, x - 0.3, level, level, granite)
     drain(x, z)
     cursor = x + 0.3
