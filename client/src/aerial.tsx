@@ -87,14 +87,14 @@ window.framesToRender = street
 function Street({ tile }: { tile: number }) {
   const camera = useThree((s) => s.camera)
   useLayoutEffect(() => {
+    const shot = views[tile]
     const {
       pos: [x, z],
       view,
       pitch,
-    } = views[tile]
-    const base = walkHeight(x, z)
+    } = shot
+    const base = walkHeight(x, z, 'feet' in shot && typeof shot.feet === 'number' ? shot.feet : undefined)
     camera.position.set(x, base + 1.68, z)
-    const shot = views[tile]
     camera.zoom = 'zoom' in shot && typeof shot.zoom === 'number' ? shot.zoom : 1
     camera.updateProjectionMatrix()
     camera.rotation.set(pitch, Math.atan2(x - view[0], z - view[1]), 0, 'YXZ')

@@ -1,4 +1,9 @@
-import { arcadePoint, hallPoint } from '../arcadePlan'
+import { arcadeFloor, arcadePoint, hallPoint } from '../arcadePlan'
+import { jlHeights } from './jlPlan'
+
+function level(name: string, floor: number, x: number, s: number, u: number, v: number, pitch: number) {
+  return { name, pos: hallPoint(x, s), view: hallPoint(u, v), pitch, feet: arcadeFloor + jlHeights[floor + 1] }
+}
 
 // Eye-height checks for tools/atlas/render.mjs --blocks. The first
 // shop and exit angles follow Chapman Taylor’s October 2026 photographs.
@@ -24,4 +29,18 @@ export const arcadeViews = [
   { name: 'arcade-turn', pos: hallPoint(0, 61.5), view: hallPoint(0.25, 24), pitch: 0.2 },
   { name: 'arcade-exit', pos: hallPoint(-2.34, 23.9), view: hallPoint(-0.67, 18.14), pitch: 0.194, zoom: 1.1 },
   { name: 'arcade-glass', pos: hallPoint(-0.71, 12.45), view: arcadePoint(0, -1), pitch: 0.04 },
+  // The same pin can have five different eye heights. Pass the desired
+  // level to the normal walking query, including on the sloping links.
+  level('arcade-gallery', 1, 13.75, 87, 3, 84, 0.12),
+  level('arcade-court-bridge', 2, 12.75, 88, 5, 72, -0.18),
+  level('arcade-library', 1, 75.9, 99, 76.1, 109, 0.07),
+  level('arcade-lion-gallery', 1, 112, 96.12, 86.75, 96.12, 0.055),
+  level('arcade-store', 0, 0.5, 82, -10.55, 79.125, 0.13),
+  level('arcade-menswear', -1, -30, 24.5, -36.1, 37, 0.02),
+  level('arcade-beauty', 0, -19, 57, -22.4, 37, 0.055),
+  level('arcade-lifts', 0, -41.5, 26, -41.5, 17, 0.06),
+  level('arcade-fashion', 1, -20.3, 54, -24.5, 43, 0.03),
+  level('arcade-lighting', 2, -29.2, 40.6, -24.5, 39.8, 0.015),
+  level('arcade-espresso', 3, -32.8, 47, -35.2, 52, 0.04),
+  level('arcade-store-well', 3, -44, 39, -53, 30, -0.22),
 ]
