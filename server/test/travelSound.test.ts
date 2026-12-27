@@ -213,8 +213,16 @@ test('Grand Arcade doors follow the threshold, cancel on reversal and respect mu
   assert.equal(close.gain.value, 0)
   assert.ok(close.end! < 1.25)
   assert.equal(reversal.duration, 0.2)
-  move(1.25, dock)
+  page.hidden = true
+  move(1.21)
   assert.equal(reversal.gain.value, 0)
+  assert.ok(reversal.end! < 1.26, 'A suspended door must not resume in mid-stroke')
+  page.hidden = false
+  move(1.22)
+  reportArcadeDoor(false, stroke)
+  const departure = clips.at(-1)!
+  move(1.25, dock)
+  assert.equal(departure.gain.value, 0)
   const count = clips.length
   reportArcadeDoor(false, stroke)
   ear.current = hall

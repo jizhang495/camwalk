@@ -16,6 +16,7 @@ import {
   doorGuard,
   doorHalf,
   doorHead,
+  doorLocal,
   doorSide,
   hallHalf,
   hallLocal,
@@ -116,6 +117,10 @@ function checkArcade(world: R.World, ball: R.Ball) {
   }
   const high = look(doors, arcadeYaw + Math.PI / 2, -1.2).camera
   clearance(arcadeFloor + doorHead - high.y, 'Door head')
+  for (const side of [-1, 1]) {
+    const { camera } = look(arcadePoint(0, 0.8 - lobbyDepth), arcadeYaw + (side * Math.PI) / 2)
+    clearance(doorHalf - side * doorLocal(camera.x, camera.z)[0], 'Glass guard')
+  }
 
   // The open leaves lie within the two guards. All three passages must
   // clear a straight chase shot. Include the extra rise of the pavement

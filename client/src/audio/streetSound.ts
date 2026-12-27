@@ -202,7 +202,7 @@ function mixStreet(
     }
   }
   const market = marketSound(shot, servedAt)
-  const stopDoor = listenToArcadeDoor(ctx, listener, shot, cancelShot)
+  const door = listenToArcadeDoor(ctx, listener, shot, cancelShot)
   const wind = bed(245),
     trees = bed(1500, 'bandpass'),
     shower = bed(3600, 'bandpass')
@@ -281,7 +281,10 @@ function mixStreet(
       gain = target
       master.gain.setTargetAtTime(target, now, target ? 0.15 : 0.035)
     }
-    if (!gain) return musician()
+    if (!gain) {
+      door.stop()
+      return musician()
+    }
     const jumped = landing || pending
     if (jumped) {
       arrived = now
@@ -452,7 +455,7 @@ function mixStreet(
     if (conditions.current.onJump === jump) delete conditions.current.onJump
     if (conditions.current.onTeleport === teleport) delete conditions.current.onTeleport
     musician()
-    stopDoor()
+    door.dispose()
     stopListening()
     window.clearInterval(timer)
     document.removeEventListener('visibilitychange', tick)

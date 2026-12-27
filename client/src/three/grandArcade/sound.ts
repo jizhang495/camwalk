@@ -76,9 +76,12 @@ export function listenToArcadeDoor(
 ) {
   let sample: ReturnType<typeof mechanism> | undefined
   let motor: AudioBufferSourceNode | undefined
-  function move(opening: boolean, seconds: number) {
+  function stop() {
     if (motor) cancel(motor)
     motor = undefined
+  }
+  function move(opening: boolean, seconds: number) {
+    stop()
     const p = listener.current
     if (document.hidden || ctx.state !== 'running' || !gameVolume.audible()) return
     if (Math.hypot(p.x - x, p.z - z) >= door.radius || seconds < 0.04) return
@@ -88,7 +91,11 @@ export function listenToArcadeDoor(
     motor = play(opening ? clip.open : clip.close, 0.026, door)
   }
   swing = move
-  return () => {
-    if (swing === move) swing = undefined
+  return {
+    stop,
+    dispose() {
+      stop()
+      if (swing === move) swing = undefined
+    },
   }
 }

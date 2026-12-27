@@ -23,6 +23,8 @@ import { gallery } from './gallery'
 import { roof, vaultLight } from './roof'
 import { shopfronts } from './shopfronts'
 
+export { AutomaticDoors } from './doors'
+
 // Finish once, so repeated fittings across different bays share a draw.
 export function* arcadeSections(k: Kit, night = false, rain = false) {
   const [x, z] = hallPoint(0, 0)

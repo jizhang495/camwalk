@@ -1,11 +1,28 @@
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Frustum, Matrix4, Sphere, Vector3, type Group } from 'three'
 import { useTravelTransition } from '../../travelTransition'
-import { arcadeFloor, hallPoint, hallEnd, hallHalf, hallLocal, hallOpening, hallStart } from '../arcadePlan'
+import {
+  arcadeFloor,
+  doorGuard,
+  doorHead,
+  doorPoint,
+  doorSide,
+  hallPoint,
+  hallEnd,
+  hallHalf,
+  hallLocal,
+  hallOpening,
+  hallStart,
+} from '../arcadePlan'
+import { StreetConditions } from '../life/conditions'
 
 const [x, z] = hallPoint((hallOpening[0] + hallOpening[1]) / 2, hallStart)
 const opening = new Sphere(new Vector3(x, arcadeFloor + 1.9, z), 3.9)
+const threshold = new Sphere(
+  new Vector3(doorPoint[0], arcadeFloor + doorHead / 2, doorPoint[1]),
+  Math.hypot(doorSide, doorHead / 2, doorGuard.depth)
+)
 
 function nearby(u: number, s: number, margin = 0) {
   return s > -30 - margin && s < hallEnd + margin && Math.abs(u) < (s < hallStart ? 24 : hallHalf + 1) + margin
@@ -16,6 +33,7 @@ function nearby(u: number, s: number, margin = 0) {
 // the roofs. Keep the mesh in memory a little longer on the way out.
 export function GrandArcade() {
   const { effect } = useTravelTransition()
+  const { listener } = useContext(StreetConditions)
   const group = useRef<Group>(null)
   const [near, setNear] = useState(false)
   const [pack, setPack] = useState<typeof import('./interior')>()
@@ -24,24 +42,27 @@ export function GrandArcade() {
   useFrame(({ camera, gl }) => {
     const { x, y, z } = camera.position
     const [u, s] = hallLocal(x, z)
-    const approaching = y < arcadeFloor + 16 && nearby(u, s, near ? 9 : 0)
+    const margin = near ? 9 : 0
+    const approaching = y < arcadeFloor + 16 && nearby(u, s, margin)
     // Build during the existing travel fade too. Only draw on arrival.
     const target = effect?.destination
-    const needed = approaching || !!(target && nearby(...hallLocal(target.x, target.z)))
+    const player = listener?.current
+    const needed =
+      approaching ||
+      !!(player && nearby(...hallLocal(player.x, player.z), margin)) ||
+      !!(target && nearby(...hallLocal(target.x, target.z)))
     if (needed !== near) setNear(needed)
     if (!group.current) return
     const inside = s >= hallStart && s <= hallEnd && Math.abs(u) < hallHalf + 0.6
     const throughDoors = s < hallStart && Math.abs(u + 0.7) < 5.1 + Math.max(0, -s) * 0.88
-    group.current.visible =
-      approaching &&
-      (inside ||
-        (throughDoors &&
-          (gl.xr.isPresenting ||
-            frustum
-              .setFromProjectionMatrix(
-                clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
-              )
-              .intersectsSphere(opening))))
+    group.current.visible = approaching && inside
+    if (approaching && throughDoors) {
+      // Looking back out from under the lintel can put the entire hall
+      // behind the camera while the glazed doors are still on screen.
+      frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
+      group.current.visible =
+        gl.xr.isPresenting || frustum.intersectsSphere(opening) || frustum.intersectsSphere(threshold)
+    }
   })
   useEffect(() => {
     if (!near || pack) return
@@ -66,6 +87,7 @@ export function GrandArcade() {
   return near && pack ? (
     <group ref={group} name="Grand Arcade interior">
       <pack.Interior />
+      <pack.AutomaticDoors />
     </group>
   ) : null
 }
