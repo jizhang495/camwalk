@@ -96,4 +96,11 @@ test('The painted Grand Arcade is open through the lobby and enclosed up to the 
         assert.ok(width > hallHalf - 0.3 && width < hallHalf + 1.1, 'Shop or gallery at ' + [side, s, y])
       }
   }
+
+  // Looking back at the thin joint between the mat and the first tile
+  // must reveal the grout bed, even with the terrain falling away below.
+  const eye = at(hallPoint(-0.21, hallStart + 0.51), 1.68)
+  const joint = at(hallPoint(-0.015, hallStart + 0.0006), 0)
+  const gap = distance(eye, joint) - eye.distanceTo(joint)
+  assert.ok(gap >= 0 && gap < 0.01, 'Unbacked mat joint at the turn into the hall')
 })

@@ -134,7 +134,9 @@ function lining(k: Kit) {
   const w = 11.64,
     depth = hallEnd - hallStart,
     middle = -(hallStart + hallEnd) / 2
-  k.box(0, -0.088, middle, w, 0.116, depth, '#917f6a')
+  // Keep the grout bed 6 mm below the stone and lap it under the mat
+  // and the atrium paving so there is no open seam at a grazing angle.
+  k.box(0, -0.064, middle, w, 0.116, depth + 0.6, '#917f6a')
   for (const side of [-1, 1]) k.box(side * (w / 2 + 0.061), 8.31, middle, 0.122, 16.71, depth, '#67584a')
   k.box(0, 16.63, middle, w, 0.139, depth, '#b6c9cf')
   k.box(0, (16.64 + ceiling) / 2, -hallStart + 0.072, w, 16.64 - ceiling, 0.14, limestone)
