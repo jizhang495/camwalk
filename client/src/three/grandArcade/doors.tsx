@@ -4,14 +4,14 @@ import { Group } from 'three'
 import {
   arcadeFloor,
   arcadeYaw,
+  centreLeaf,
   doorApproach,
-  doorGuard,
-  doorHalf,
   doorHead,
   doorLocal,
+  doorPivot,
   doorPoint,
-  doorSide,
   lobbyWidth,
+  outerLeaf,
 } from '../arcadePlan'
 import { build, disposeGroup } from '../kit'
 import { StreetConditions, type StreetScene } from '../life/conditions'
@@ -27,36 +27,65 @@ const arcadeSensor = {
 
 // Each client sees the same interpolated positions as its avatars. Never
 // gate the physics path on the animation, the network or asset readiness.
-export function doorMotion(start: typeof reportArcadeDoor, { street, hall, half, local } = arcadeSensor) {
-  // At normal walking speed, open fully after 2.4 m. Leave room for
-  // the swing on the street or hall side of each respective entrance.
-  function approach(u: number, v: number) {
+export function doorMotion(start: typeof reportArcadeDoor, sensor = arcadeSensor) {
+  const { street, hall, half, local } = sensor
+  const main = sensor === arcadeSensor
+  const history = main ? new WeakMap<object, { u: number; v: number; frame: number }>() : undefined
+  let frame = 0,
+    early = false
+
+  // The normal 2.4 m stroke leaves room for the swing. For a faster
+  // walker, project the last stride to that clearance line and start
+  // the motor a full stroke ahead. Ignore traffic passing across the recess.
+  function approach(ref: object, dt: number, [u, v]: number[]) {
     if (Math.abs(u) > half) return 0
-    return (v > 0 ? street - v : hall + v) / 2.4
+    const distance = v > 0 ? street - v : hall + v
+    if (history && Math.abs(v) < 11) {
+      const prev = history.get(ref)
+      if (prev && prev.frame === frame - 1 && distance < 0 && dt > 0 && dt < 0.25) {
+        const stride = Math.abs(prev.v) - Math.abs(v)
+        if (stride > 0) {
+          const steps = (2.4 - distance) / stride
+          if (steps * dt <= travel && Math.abs(u + (u - prev.u) * steps) < half) early = true
+        }
+      }
+      if (prev) {
+        prev.u = u
+        prev.v = v
+        prev.frame = frame
+      } else history.set(ref, { u, v, frame })
+    }
+    return distance / 2.4
   }
   let position = 0,
     hold = 0,
     opening = false,
     first = true
-  return (dt: number, camera: Position, { listener, walkers }: StreetScene) => {
-    const [u, v] = local(camera)
-    let minimum = approach(u, v)
+  return (dt: number, camera: Position, { listener, walkers, night, rain }: StreetScene) => {
+    frame++
+    early = false
+    const lens = local(camera)
+    let minimum = approach(sensor, dt, lens)
     if (listener?.current) {
-      const [x, d] = local(listener.current)
-      minimum = Math.max(minimum, approach(x, d))
+      const feet = local(listener.current)
+      minimum = Math.max(minimum, approach(listener, dt, feet))
       // A fast orbit can put the camera across the doors in one frame.
-      if (v * d < 0 && Math.abs(v - d) < 5 && Math.abs(x) < half) minimum = 1
+      if (lens[1] * feet[1] < 0 && Math.abs(lens[1] - feet[1]) < 5 && Math.abs(feet[0]) < half) minimum = 1
     }
     if (walkers && minimum < 1) {
-      for (const { current } of walkers.values()) {
-        if (current) minimum = Math.max(minimum, approach(...local(current)))
+      for (const walker of walkers.values()) {
+        if (walker.current) minimum = Math.max(minimum, approach(walker, dt, local(walker.current)))
       }
     }
+    // Only St Andrew’s Street rests open in clear daylight. Rain and
+    // night use the same automatic entry from either side at all hours.
+    const parked = main && !night && !rain
+    const nearby = early || minimum > 0
     // A single frame can straddle the hold timer, or follow a suspended
     // tab. Only the part after the hold belongs to the closing stroke.
-    const held = minimum > 0 ? dt : Math.min(dt, hold)
-    hold = minimum > 0 ? 1.1 : Math.max(0, hold - dt)
-    const active = hold > 0 || (held > 0 && held === dt)
+    const held = parked || nearby ? dt : Math.min(dt, hold)
+    hold = nearby ? 1.1 : Math.max(0, hold - dt)
+    const active = parked || hold > 0 || (held > 0 && held === dt)
     // Sprint, Blink, a late mount or a remote arrival may outrun the
     // motor. Enforce minimum clearance on this very frame, from either side.
     const before = position
@@ -78,7 +107,7 @@ export function doorMotion(start: typeof reportArcadeDoor, { street, hall, half,
 // Share both Kit batches between the four pivots. The floor rises by
 // about 9 cm under the outer edge of the swing on the street side.
 export function glassDoors() {
-  const width = doorHalf + 0.03
+  const { width } = centreLeaf
   const foot = 0.103
   const height = doorHead - foot - 0.016
   const centre = foot + height / 2
@@ -98,14 +127,13 @@ export function glassDoors() {
   })
   left.traverse((o) => (o.castShadow = false))
   const right = left.clone()
-  left.position.set(-doorHalf - 0.04, 0, 0.095)
-  right.position.set(doorHalf + 0.04, 0, 0.095)
-  const outside = doorHalf + doorGuard.width - 0.04
+  left.position.set(-centreLeaf.pivot, 0, doorPivot)
+  right.position.set(centreLeaf.pivot, 0, doorPivot)
   const outerLeft = left.clone()
   const outerRight = left.clone()
-  outerLeft.position.x = -outside
-  outerRight.position.x = outside
-  outerLeft.scale.x = outerRight.scale.x = (doorSide - outside - 0.012) / width
+  outerLeft.position.x = -outerLeaf.pivot
+  outerRight.position.x = outerLeaf.pivot
+  outerLeft.scale.x = outerRight.scale.x = outerLeaf.width / width
   const root = new Group()
   root.name = 'Grand Arcade doors'
   root.position.set(doorPoint[0], arcadeFloor, doorPoint[1])

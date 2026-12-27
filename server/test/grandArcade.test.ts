@@ -19,8 +19,8 @@ import {
   arcadePoint,
   bridgeSoffit,
   bridgeStart,
-  doorGuard,
   doorHalf,
+  doorScreenWidth,
   hallEnd,
   hallHalf,
   hallPoint,
@@ -240,11 +240,18 @@ test('Grand Arcade, Lion Yard and John Lewis keep their painted passages open an
   await t.test('St Andrew’s Street entrance and hall', () => {
     // A solid collision check alone would miss a backdrop across the opening.
     for (const side of [-1, 1]) {
-      const u = side * (doorHalf + doorGuard.width - 0.02)
+      const u = side * (doorHalf + doorScreenWidth / 2)
       const pane = distance(at(arcadePoint(u, 0), 1.68), at(arcadePoint(u, -lobbyDepth), 1.68))
       assert.ok(Math.abs(pane - lobbyDepth) < 0.15, 'Missing sidelight at ' + u)
     }
     for (const y of [0.55, 1.68, 2.72]) {
+      // Only the moving leaves may project into the covered recess.
+      for (const depth of [0.3, 1.6])
+        open(
+          at(arcadePoint(-3, depth - lobbyDepth), y),
+          at(arcadePoint(3, depth - lobbyDepth), y),
+          'across the recess at ' + [depth, y]
+        )
       for (const side of [-1, 0, 1]) {
         const street = at(arcadePoint(side * 1.45, 1), y)
         const inside = at(hallPoint(-1, hallStart + 1), y)

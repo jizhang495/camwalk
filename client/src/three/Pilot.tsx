@@ -45,6 +45,7 @@ import { movingStep, rideStep } from './grandArcade/riding'
 import { StreetConditions } from './life/conditions'
 import { afterArcade, prepareArcade } from './grandArcade/arrival'
 import { arcadeCrossing } from './grandArcade/crossing'
+import { doorCamera } from './grandArcade/doorCamera'
 import { blinkAim, castTarget, groundWalk, type GroundWalk } from './groundWalk'
 import type { BlinkEffect } from './BlinkEffects'
 import { besideLeader, companionLanding } from './companions'
@@ -773,7 +774,7 @@ export function Pilot(props: PilotProps) {
     )
       arcade.cancel()
     else {
-      const step = arcade.step(p, dx, dz, f, speed, world.timestep)
+      const step = arcade.step(p, dx, dz, f, s, world.timestep)
       if (step) {
         dx = step.x
         dz = step.z
@@ -1011,7 +1012,7 @@ export function Pilot(props: PilotProps) {
       arm.y += (p.seated ? 0.8 : 0.08) - 1.13 * low
     }
     const reach = sweepCamera(world, rapier, eye, arm, cameraBall.current, body.current ?? undefined)
-    camera.position.copy(eye).addScaledVector(arm, reach)
+    camera.position.copy(eye).addScaledVector(arm, doorCamera(eye, arm, reach))
     camera.updateMatrixWorld()
     aim.set(camera.position, forward)
     let best: Place | undefined

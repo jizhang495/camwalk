@@ -34,10 +34,11 @@ import {
   arcadeFloor,
   arcadePoint,
   arcadeYaw,
-  doorGuard,
   doorHalf,
   doorLocal,
+  doorScreenWidth,
   doorSide,
+  doorSwingDepth,
   hallLocal,
   hallPoint,
   hallStart,
@@ -1762,21 +1763,21 @@ test('Grand Arcade guidance finishes all three door crossings on foot after key 
       if (entering ? v <= release : v >= release) forward = 0
       const dx = -forward * speed * Math.sin(p.yaw)
       const dz = -forward * speed * Math.cos(p.yaw)
-      const step = crossing.step(p, dx, dz, forward, speed, world.timestep)
+      const step = crossing.step(p, dx, dz, forward, 0, world.timestep)
       if (!step) break
       elapsed += world.timestep
       const y = p.y
       motor.move(player, capsule, p, step.x, step.z, false)
       world.step()
-      assert.ok(streetClear(p.x, p.z, radius), 'Clipped a door guard ' + label)
+      assert.ok(streetClear(p.x, p.z, radius), 'Clipped a sidelight ' + label)
       assert.ok(Math.abs(p.y - y) < 0.03 && Math.abs(p.y - walkHeight(p.x, p.z)) < 0.035, label)
     }
     const [x, v] = doorLocal(p.x, p.z)
     assert.ok(Math.abs(x - u) < 0.05 && Math.abs(v - stop) < 0.04, label + ' stopped at ' + [x, v])
     assert.equal(forward, 0)
-    assert.ok(elapsed >= 1 && elapsed <= 1.55, label + ' took ' + elapsed + ' s')
+    assert.ok(elapsed >= 5.6 / speed && elapsed <= 5.8 / speed + 0.15, label + ' took ' + elapsed + ' s')
   }
-  const outer = (doorHalf + doorGuard.width + doorSide) / 2
+  const outer = (doorHalf + doorScreenWidth + doorSide) / 2
   for (const u of [-outer, 0, outer])
     for (const speed of [4, 12.8]) {
       cross(u, true, speed)
@@ -1784,7 +1785,7 @@ test('Grand Arcade guidance finishes all three door crossings on foot after key 
     }
 
   // A slow diagonal from the inner mat has to travel farther than the
-  // projected distance to the glass. It must finish beyond the guard.
+  // projected distance to the glass. It must finish beyond the swing.
   // Check both release and a thumbstick easing back towards neutral.
   for (const stick of [0, 0.16]) {
     const { p } = land(arcadePoint(-0.25, -lobbyDepth - 3.59))
@@ -1797,7 +1798,7 @@ test('Grand Arcade guidance finishes all three door crossings on foot after key 
         -forward * Math.sin(yaw),
         -forward * Math.cos(yaw),
         forward,
-        1,
+        0,
         world.timestep
       )
       if (!step) break
@@ -1806,7 +1807,7 @@ test('Grand Arcade guidance finishes all three door crossings on foot after key 
       world.step()
     }
     const [u, v] = doorLocal(p.x, p.z)
-    assert.ok(u < -doorHalf - doorGuard.width - radius && v > doorGuard.depth + radius, 'Delayed at a guard')
+    assert.ok(u < -doorHalf - doorScreenWidth - radius && v > doorSwingDepth + radius, 'Inside the swing')
     assert.ok(Math.abs(v - 2.22) < 0.02, 'Handed back too soon at ' + v)
   }
 })

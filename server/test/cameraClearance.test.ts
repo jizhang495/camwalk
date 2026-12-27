@@ -13,10 +13,11 @@ import {
   arcadeYaw,
   bridgeSoffit,
   bridgeStart,
-  doorGuard,
+  centreLeaf,
   doorHalf,
   doorHead,
   doorLocal,
+  doorScreenWidth,
   doorSide,
   hallEnd,
   hallHalf,
@@ -24,10 +25,13 @@ import {
   hallPoint,
   hallYaw,
   lobbyDepth,
+  lobbyWidth,
+  outerLeaf,
 } from '../../client/src/three/arcadePlan'
 import { bridgeSection, camHeadroom, raised } from '../../client/src/three/bridgeProfile'
 import { cameraArm, cameraRadius, cameraReach, sweepCamera } from '../../client/src/three/cameraArm'
 import { cityCollision } from '../../client/src/three/CitySurface'
+import { doorCamera } from '../../client/src/three/grandArcade/doorCamera'
 import { escalatorHeight, escalatorPoint } from '../../client/src/three/grandArcade/escalators'
 import { jlEscalators, jlHeights, jlLift } from '../../client/src/three/grandArcade/jlPlan'
 import { jlMatHead, jlStreetEntrances, jlStreetPoint } from '../../client/src/three/grandArcade/jlStreetPlan'
@@ -110,7 +114,7 @@ function checkArcade(world: R.World, ball: R.Ball) {
     const eye = new Vector3(x, ground.y + standingEyeHeight + jump, z)
     const forward = new Vector3(0, 0, -1).applyEuler(new Euler(pitch, yaw, 0, 'YXZ'))
     const arm = cameraArm(new Vector3(), forward)
-    const reach = sweepCamera(world, R, eye, arm, ball)
+    const reach = doorCamera(eye, arm, sweepCamera(world, R, eye, arm, ball))
     const camera = eye.addScaledVector(arm, reach)
     assert.ok(
       streetClear(camera.x, camera.z, cameraRadius, true, feet),
@@ -132,14 +136,23 @@ function checkArcade(world: R.World, ball: R.Ball) {
   const high = look(doors, arcadeYaw + Math.PI / 2, -1.2).camera
   clearance(arcadeFloor + doorHead - high.y, 'Door head')
   for (const side of [-1, 1]) {
-    const { camera } = look(arcadePoint(0, 0.8 - lobbyDepth), arcadeYaw + (side * Math.PI) / 2)
-    clearance(doorHalf - side * doorLocal(camera.x, camera.z)[0], 'Glass guard')
+    const yaw = arcadeYaw + (side * Math.PI) / 2
+    const pane = look(doors, yaw).camera
+    clearance(doorHalf - side * doorLocal(pane.x, pane.z)[0], 'Fixed sidelight')
+    const wall = look(arcadePoint(0, 2.3 - lobbyDepth), yaw).camera
+    clearance(lobbyWidth - side * doorLocal(wall.x, wall.z)[0], 'Open recess')
+    const inside = look(arcadePoint(0, 0.8 - lobbyDepth), yaw).camera
+    clearance(centreLeaf.pivot - side * doorLocal(inside.x, inside.z)[0], 'Open centre leaf')
+    const outside = look(arcadePoint(side * 2.8, 0.8 - lobbyDepth), yaw + Math.PI).camera
+    clearance(side * doorLocal(outside.x, outside.z)[0] - outerLeaf.pivot, 'Open side leaf')
+    // A shallow diagonal used to put the lens 3 mm from the glass.
+    const turn = look(arcadePoint(0, -2.3 - lobbyDepth), arcadeYaw + (side * 25 * Math.PI) / 180)
+    clearance(centreLeaf.pivot - side * doorLocal(turn.camera.x, turn.camera.z)[0], 'Diagonal turn')
   }
 
-  // The open leaves lie within the two guards. All three passages must
-  // clear a straight chase shot. Include the extra rise of the pavement
-  // at takeoff when sprinting downhill into a held jump under the sign.
-  const flank = (doorHalf + doorGuard.width + doorSide) / 2
+  // All three openings must clear a straight chase shot. Include the
+  // higher pavement at takeoff for a downhill sprint jump under the sign.
+  const flank = (doorHalf + doorScreenWidth + doorSide) / 2
   for (const u of [-flank, 0, flank]) {
     const at = arcadePoint(u, -lobbyDepth)
     for (const yaw of [arcadeYaw, arcadeYaw + Math.PI]) assert.equal(look(at, yaw).reach, 1)
