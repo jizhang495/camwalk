@@ -6,6 +6,7 @@ import bishop from '../../client/src/three/blocks/w166155937'
 import david from '../../client/src/three/blocks/r2196957'
 import franco from '../../client/src/three/blocks/w1288730360'
 import johnLewis from '../../client/src/three/blocks/w40937939'
+import johnLewisHouse from '../../client/src/three/blocks/w1212210958'
 import laundress from '../../client/src/three/blocks/w136330938'
 import library from '../../client/src/three/blocks/w107708973'
 import theatre from '../../client/src/three/blocks/w165500554'
@@ -21,6 +22,8 @@ import zoology from '../../client/src/three/blocks/w131662340'
 import { infill } from '../../client/src/three/terrainMesh'
 import { coreFrontage } from '../../client/src/three/coreFrontage'
 import { foundationLevel } from '../../client/src/three/foundations'
+import { arcadeFloor, hallPoint } from '../../client/src/three/arcadePlan'
+import { jlStreetEntrances, jlStreetPoint } from '../../client/src/three/grandArcade/jlStreetPlan'
 import { Kit } from '../../client/src/three/kit'
 import { arcade, courtBay } from '../../client/src/three/queensLevels'
 import { walkHeight } from '../../client/src/three/walkHeight'
@@ -538,32 +541,57 @@ test('The bookseller’s first shelves clear the paving and the valance clears t
 })
 
 test('John Lewis keeps both entrance thresholds and display cases above their respective pavements', () => {
-  for (const [i, j, windows] of [
-    [0, 32, 6],
-    [28, 27, 3],
-  ] as const) {
-    const { k, paint, above } = facade(johnLewis, i, j)
-    let doors = 0,
-      steps = 0,
-      displays = 0
+  // The Downing Street doors occupy the narrow corner bay. The other
+  // entrance is in the retained house at 25 St Andrew’s Street.
+  const house = city.buildings.find((b) => b.id === johnLewisHouse.id)!
+  const annex = survey(foundationLevel(house))
+  for (const entry of jlStreetEntrances) {
+    const { k, above, paint } =
+      entry.id === 'downing'
+        ? facade(johnLewis, 31, 30)
+        : { ...annex, paint: () => johnLewisHouse.mass!(annex.k, house) }
+    let panes = 0
     k.box = (x, y, z, w, h, d, finish) => {
-      const door = finish === 'shopWindow:#f2ede3'
-      const step = z === 0.408 && d === 0.818
-      const display = finish === 'metal:#565858'
-      if (!door && !step && !display) return
-      if (door) doors++
-      if (step) steps++
-      if (display) displays++
+      if (finish !== 'plateGlass:#c5dbe1') return
+      panes++
+      assert.ok(Math.abs(x) - w / 2 >= entry.half - 1e-6)
       for (const dx of [-w / 2, 0, w / 2]) {
+        assert.ok(Math.abs(above(x + dx, y - h / 2, z + d / 2)) < 0.005)
         const top = above(x + dx, y + h / 2, z + d / 2)
-        if (door) assert.ok(top > 2.3 && top < 3)
-        else {
-          assert.ok(top < h)
-          assert.ok(display ? top > 0.15 && top < 0.45 : top > 0.01 && top < 0.15)
-        }
+        assert.ok(top > 2.3 && top < 3 && Math.abs(top - entry.head) < 0.005)
       }
     }
     paint()
-    assert.deepEqual([doors, steps, displays], [1, 1, windows])
+    assert.equal(panes, 2, entry.id)
+    // The sloped apron meets a level mat. Sample the pavement just
+    // outside the metal lip so the threshold cannot mask a step.
+    const edge = entry.width / 2 - 0.025
+    for (const u of [-edge, 0, edge]) {
+      const ground = (z: number) => walkHeight(...hallPoint(...jlStreetPoint(entry, u, z)))
+      const mat = ground(entry.doorZ)
+      const street = ground(0.46)
+      assert.ok(Math.abs(mat - arcadeFloor - entry.base) < 0.005)
+      assert.ok(mat > street && mat - street < 0.08)
+      assert.ok(Math.abs(ground(0.449) - street) < 0.005)
+    }
+  }
+
+  for (const [i, j, windows] of [
+    [0, 32, 7],
+    [28, 27, 4],
+  ] as const) {
+    const { k, paint, above } = facade(johnLewis, i, j)
+    let displays = 0
+    k.box = (x, y, z, w, h, d, finish) => {
+      if (finish !== 'metal:#565858') return
+      displays++
+      for (const dx of [-w / 2, 0, w / 2]) {
+        const top = above(x + dx, y + h / 2, z + d / 2)
+        assert.ok(top < h)
+        assert.ok(top > 0.15 && top < 0.45)
+      }
+    }
+    paint()
+    assert.equal(displays, windows)
   }
 })

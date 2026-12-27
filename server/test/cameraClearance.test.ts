@@ -30,7 +30,7 @@ import { cameraArm, cameraRadius, cameraReach, sweepCamera } from '../../client/
 import { cityCollision } from '../../client/src/three/CitySurface'
 import { escalatorHeight, escalatorPoint } from '../../client/src/three/grandArcade/escalators'
 import { jlEscalators, jlHeights, jlLift } from '../../client/src/three/grandArcade/jlPlan'
-import { jlStreetEntrances, jlStreetPoint } from '../../client/src/three/grandArcade/jlStreetPlan'
+import { jlMatHead, jlStreetEntrances, jlStreetPoint } from '../../client/src/three/grandArcade/jlStreetPlan'
 import { first, second } from '../../client/src/three/grandArcade/levels'
 import { mallFar, mallNear, rise } from '../../client/src/three/grandArcade/plan'
 import { stairWaist } from '../../client/src/three/grandArcade/stairs'
@@ -225,8 +225,12 @@ function checkArcade(world: R.World, ball: R.Ball) {
     through('John Lewis ' + e.id, jlStreetPoint(e, 0, 1.5), jlStreetPoint(e, 0, -2))
     const [x, z] = hallPoint(...jlStreetPoint(e, 0, e.doorZ))
     const mat = hallPoint(...jlStreetPoint(e, 0, -1.6))
-    const { camera } = look(mat, hallYaw + e.yaw, -0.8)
+    // A steeper arm hits the low ceiling at No. 25 before the door head.
+    // Check the two surfaces independently on both street approaches.
+    const { camera } = look(mat, hallYaw + e.yaw, -0.71)
     clearance(Math.hypot(camera.x - x, camera.z - z), e.id + ' door head')
+    const up = look(mat, hallYaw + e.yaw, -1.39).camera
+    clearance(arcadeFloor + e.base + jlMatHead(e) - up.y, e.id + ' entrance ceiling')
   }
   through('Downing Street ramp to store', [-65.5, 18.44], [-62.5, 20.56])
   through('St Andrew’s Street ramp to store', [-49, 13.25], [-49, 16.75])
