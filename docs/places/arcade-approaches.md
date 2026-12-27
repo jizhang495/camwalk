@@ -6,7 +6,7 @@ Checked 18 December 2026 on `cb1cdd4`. The [approach list](../../client/src/geo/
 
 Walk into the open 6.65 m recess and aim for a gap between the glass guards. The doors swing towards the street. Keep moving forward until they start opening, then you can release the controls. Your character finishes crossing in about a second and a half at the usual pace. Slower walking settings take longer. Steer away or back up to cancel. The same step works on the way out.
 
-Follow the paired floor bands as far as the glass screen beneath the first two bridges. The upper levels and the turn into Lion Yard are visible beyond it. The [building record](../../tools/buildings/sites/w273015950.json) gives the evidence and estimated dimensions.
+Follow the paired floor bands under the first two bridges. Pass Costa and turn right into the long gallery. Just before Lion Yard, the passage on the left by the North lifts leads to Fisher Square. The South lift lobby beside John Lewis ends at the guard across the raised walkway. The upper levels, escalators and shop interiors are scenery. The [Grand Arcade record](../../tools/buildings/sites/w273015950.json) gives the evidence and estimated dimensions.
 
 The [August 2023 centre plan](https://www.grandarcade.co.uk/wp-content/uploads/2023/08/Grand-Arcade-Cambridge-Map-August-2023.pdf) shows the public entrance on St Andrew’s Street, the internal lifts, lower-ground cycle park and neighbouring street units. Use the [existing entrance](../../client/src/geo/stAndrews.ts) on `w273015950` for both Photo-Me booths. The St Tibb’s Row service road and the car ramp on Corn Exchange Street have separate destinations.
 
@@ -27,6 +27,8 @@ On the west side of St Andrew’s Street, numbers increase southwards from the a
 
 ## Lion Yard
 
+Walk through the [open six-metre link](https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/grand-arcade) at the end of Grand Arcade. At the branching roof column, bear left of the escalators and continue past H. Samuel for [Petty Cury](https://fmx.co.uk/wp-content/uploads/Cambridge-Petty-Cury.pdf#page=6). Turn right for [Church Walk](https://www.geograph.org.uk/photo/7009260) by St Andrew the Great. A left turn towards the library leads to the [other Fisher Square entrance](https://www.thelionyard.co.uk/centre-information/). All three passages are open to the street. See the [Lion Yard record](../../tools/buildings/sites/w40937938.json) for sources and estimates.
+
 **Premier Inn** (`n498627149`, upper floor) and **Premier Inn - Cambridge City Centre** (`n12542727631`) share one lobby. [Whitbread’s opening announcement](https://www.whitbread.co.uk/premier-inn-opens-at-cambridges-lion-yard/) identifies the dedicated entrance on Guildhall Street. The [council’s June 2026 design statement, p. 52](https://www.cambridge.gov.uk/media/2g3nfadb/appendix-9-market-square-and-public-realm-designs-and-access-statement-addendum.pdf#page=52) places the recessed entrance by the sculpture. The camera looks past the south side of Talos (`n3620410818`) at the [west face of `w137152223`](../../client/src/three/blocks/w137152223.ts).
 
 The [5 December 2018 planning report, §1.1 and §2.2](https://democracy.cambridge.gov.uk/documents/s44546/180829FUL%20-Report.pdf#page=2) distinguishes the hotel entrance beside Fisher House from BPP’s separate access to Lion House. [Section 6.12](https://democracy.cambridge.gov.uk/documents/s44546/180829FUL%20-Report.pdf#page=8) describes replacing brickwork with glazing above the hotel doors. The [July 2024 street check](../../tools/streets/market.json) at m05 predates opening.
@@ -41,4 +43,4 @@ Image descriptions for the [Hotels.com listing](https://tw.hotels.com/en/ho33995
 
 ## Navigation checks
 
-The [navigation tests](../../server/test/navigationShops.test.ts) exercise shop aliases, original pins and landing direction. In the [destination audit](../../tools/verification/README.md#destination-checks), check that both Photo-Me results show the Grand Arcade entrance and different pins. The original level 2 landing shifted 42.56 m towards the service road. The revised audit measures arrival at the public entrance. The indoor distance to the machine remains outside the playable walk.
+The [navigation tests](../../server/test/navigationShops.test.ts) exercise shop aliases, original pins and landing direction. In the [destination audit](../../tools/verification/README.md#destination-checks), check that both Photo-Me results show the Grand Arcade entrance and different pins. The original level 2 landing shifted 42.56 m towards the service road. The revised audit measures arrival at the public entrance. The level 2 machine remains above the playable floor.

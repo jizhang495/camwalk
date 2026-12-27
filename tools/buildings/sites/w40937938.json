@@ -6,10 +6,175 @@
     },
     {
       "name": "Lion Yard",
-      "address": "Petty Cury entrance",
+      "address": "Petty Cury shops",
       "source": "https://www.love-cambridge.com/wp-content/uploads/2025/12/Petty-Cury-scaled.jpg",
-      "windows": "The gabled entrance separates the eight western bays from the twelve eastern bays. The model keeps the glazing heads and fascia in line. Door levels follow the street surface and the transom heights are estimates."
+      "windows": "Eight bays west of the entrance and twelve east. The fascia and glazing heads line up above doors that follow the pavement. Transom heights are estimates."
+    },
+    {
+      "name": "Lion Yard",
+      "address": "Petty Cury entrance",
+      "source": "https://fmx.co.uk/wp-content/uploads/Cambridge-Petty-Cury.pdf#page=6",
+      "windows": "The June 2025 brochure shows the open passage between MINISO and F.Hinds, a copper-coloured Welcome to Lion Yard sign and two bands of windows. The sign replaces the white lattice in N Chadwick’s 29 August 2018 view. The low luminous ceiling and side displays follow that earlier photograph. https://www.geograph.org.uk/photo/6025077"
+    },
+    {
+      "name": "Lion Yard",
+      "address": "Church Walk entrance",
+      "source": "https://www.geograph.org.uk/photo/7009260",
+      "windows": "Hugh Venables’s 16 June 2017 photograph shows pale piers, a white grille above the open entrance, a dark mat and Sports Direct on the right. The passage follows w375384961 to Church Walk beside St Andrew the Great."
+    },
+    {
+      "name": "Lion Yard",
+      "address": "Fisher Square entrance",
+      "source": "https://www.thelionyard.co.uk/centre-information/",
+      "windows": "The centre identifies the entrance by the public toilets. From the central square, w196742362 turns behind Vision Express to n9603627298. The route from Grand Arcade’s north lifts reaches a separate opening at n9603627300. Both passages appear on the 2013 plan. https://www.thelionyard.co.uk/wp-content/uploads/2018/05/Lion_Yard_Interactive.pdf#page=7"
+    },
+    {
+      "name": "Lion Yard",
+      "address": "Grand Arcade link",
+      "source": "https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/grand-arcade",
+      "windows": "AccessAble records a level 6 m opening between the centres. The walk continues under the bridge without doors. The mapped passage w375384960 and the 29 April 2026 letting plan give the shop order and the turn towards Petty Cury. https://www.novaloca.com/propertydocuments/34_191A3U00_e9fc649e-1a96-42a2-8766-664a7a75cea5.pdf#page=1"
+    },
+    {
+      "name": "Lion Yard",
+      "address": "Central square",
+      "source": "https://torridon.london/wp-content/uploads/2025/08/1012777-Lion-Yard-Kiosk-Unit-Leasing-v6.pdf#page=1",
+      "windows": "The 2024 brochure shows a branching column under a glazed roof, paired escalators beside H.Samuel and a 4 × 4.3 m kiosk under the landing. Its current tenant is uncertain. The 2013 view shows the bridge over Church Walk and red lion emblems on both inner gables. https://www.thelionyard.co.uk/wp-content/uploads/2018/05/Lion_Yard_Interactive.pdf#page=5"
+    },
+    {
+      "name": "EE",
+      "address": "Grand Arcade link · west",
+      "source": "https://www.thelionyard.co.uk/stores/ee/"
+    },
+    {
+      "name": "Thomas Sabo",
+      "address": "Grand Arcade link · west",
+      "source": "https://www.thelionyard.co.uk/stores/thomas-sabo/"
+    },
+    {
+      "name": "Vision Express",
+      "address": "Grand Arcade link · Fisher Square corner",
+      "source": "https://www.visionexpress.com/opticians/cambridge/cambridge"
+    },
+    {
+      "name": "Flying Tiger Copenhagen",
+      "address": "Grand Arcade link · east",
+      "source": "https://www.thelionyard.co.uk/stores/flying-tiger-copenhagen/"
+    },
+    {
+      "name": "Hotel Chocolat",
+      "address": "Grand Arcade link · east",
+      "source": "https://www.thelionyard.co.uk/food-and-drink/hotel-chocolat/"
+    },
+    {
+      "name": "Ernest Jones",
+      "address": "Grand Arcade link · Church Walk corner",
+      "source": "https://www.thelionyard.co.uk/stores/ernest-jones/",
+      "windows": "The long return faces Sports Direct. The showcase divisions are estimates. https://www.thelionyard.co.uk/wp-content/uploads/2018/05/Lion_Yard_Interactive.pdf#page=6"
+    },
+    {
+      "name": "Holland & Barrett",
+      "address": "Petty Cury passage · Fisher Square corner",
+      "source": "https://www.thelionyard.co.uk/stores/holland-and-barrett/",
+      "windows": "The January 2023 brochure shows this corner, the bright Smiggle shelves, warm lighting at Lush and the red H.Samuel fascia opposite. https://neo.completelyretail.co.uk/media/property/22/22082/CG_Unit_26_Lion_Yard_Shopping_Centre_Cambridge_brochure_2023-01-23-12-40-47.pdf#page=1"
+    },
+    {
+      "name": "Smiggle",
+      "address": "Petty Cury passage · west",
+      "source": "https://www.thelionyard.co.uk/stores/smiggle/"
+    },
+    {
+      "name": "Lush",
+      "address": "Petty Cury passage · west",
+      "source": "https://www.thelionyard.co.uk/stores/lush/"
+    },
+    {
+      "name": "Ann Summers",
+      "address": "Petty Cury passage · west",
+      "source": "https://www.thelionyard.co.uk/stores/ann-summers/"
+    },
+    {
+      "name": "Typo",
+      "address": "Petty Cury passage · west",
+      "source": "https://www.thelionyard.co.uk/stores/typo/"
+    },
+    {
+      "name": "O2",
+      "address": "Petty Cury passage · west",
+      "source": "https://www.thelionyard.co.uk/stores/o2/"
+    },
+    {
+      "name": "F.Hinds",
+      "address": "Petty Cury entrance · west",
+      "source": "https://www.thelionyard.co.uk/stores/f-hinds/"
+    },
+    {
+      "name": "H.Samuel",
+      "address": "Petty Cury passage · east",
+      "source": "https://www.thelionyard.co.uk/stores/h-samuel/"
+    },
+    {
+      "name": "The Perfume Shop",
+      "address": "Petty Cury passage · east",
+      "source": "https://www.thelionyard.co.uk/stores/theperfumeshop/",
+      "windows": "The centre and the retailer now agree on the name. The April plan still labels this bay The Fragrance Shop. https://www.theperfumeshop.com/store/the-perfume-shop-cambridge-lion-yard"
+    },
+    {
+      "name": "MINISO",
+      "address": "Petty Cury entrance · east",
+      "source": "https://www.thelionyard.co.uk/stores/miniso/"
+    },
+    {
+      "name": "Specsavers",
+      "address": "Church Walk passage · north",
+      "source": "https://www.thelionyard.co.uk/stores/specsavers/"
+    },
+    {
+      "name": "Boots Opticians",
+      "address": "Church Walk passage · north",
+      "source": "https://www.thelionyard.co.uk/stores/boots-opticians/"
+    },
+    {
+      "name": "Hotter",
+      "address": "Church Walk passage · north",
+      "source": "https://www.thelionyard.co.uk/stores/hotter/"
+    },
+    {
+      "name": "Sports Direct",
+      "address": "Church Walk entrance · north",
+      "source": "https://www.thelionyard.co.uk/stores/sports-direct/"
+    },
+    {
+      "name": "eurochange",
+      "address": "Church Walk passage · south",
+      "source": "https://www.thelionyard.co.uk/stores/eurochange/"
+    },
+    {
+      "name": "Mobilise",
+      "address": "Church Walk passage · south",
+      "source": "https://www.thelionyard.co.uk/stores/mobilise/"
+    },
+    {
+      "name": "Millie’s Cookies",
+      "address": "Church Walk passage · south",
+      "source": "https://www.thelionyard.co.uk/food-and-drink/millies-cookies/"
+    },
+    {
+      "name": "New Look",
+      "address": "First floor · above H.Samuel",
+      "source": "https://www.thelionyard.co.uk/stores/new-look/"
+    },
+    {
+      "name": "Ellis Brigham",
+      "address": "First floor · above the Grand Arcade link",
+      "source": "https://www.thelionyard.co.uk/stores/ellis-brigham-mountain-sports/",
+      "windows": "The September 2022 tenant plan places Ellis Brigham above the eastern shops and the library opposite. https://www.thelionyard.co.uk/wp-content/uploads/2023/04/Lion-Yard-tenants-plan-16V.pdf#page=2"
     }
   ],
-  "issues": ["Check the roofline of the low shop beside the Post Office Terrace opening."]
+  "issues": [
+    "Only the public ground floor is walkable. The gallery, stationary escalators along w375390197, kiosk and window displays are scenery. Roof heights, corner chamfers, glazing and stock are estimates.",
+    "The floor rises about 0.53 m from Grand Arcade to the square and falls to meet the pavements. The four street openings allow 3.7 m of headroom for the camera. The brick surrounds, open thresholds and signs at Fisher Square are inferred.",
+    "The Church Walk lift at n14028797775 is slightly wider and the Sports Direct recess shallower in the model. The display at units 47–48 stays unnamed pending confirmation of a tenant. https://completelyretail.co.uk/property/47-48-lion-yard-shopping-centre-cambridge-22096",
+    "Check the roofline of the low shop beside the Post Office Terrace opening."
+  ],
+  "lastVerified": "2026-12-27"
 }
