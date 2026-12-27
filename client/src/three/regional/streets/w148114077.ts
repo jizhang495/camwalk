@@ -1,9 +1,13 @@
 import type { StreetStudy } from '../streetStudies'
 
-// The council records Trumpington House as a gault villa in March 2012.
-// OSM dated 16 December 2026, EA range 9.7–11.4 m. The hipped slate roof,
-// sash arrangement, stacks and the position of the east door are estimates.
-// https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf#page=25
+// Trumpington House, 178 Hills Road. Historic England TL 46130 56454
+// falls inside this outline. The listing and March 2012 survey describe
+// two storeys, sashes with glazing bars and a plain door on the right.
+// The three-bay front faces w148114077.
+// The 16 December 2026 outline has an EA roof range of 9.7–11.4 m.
+// Bay widths, stacks, colours and rear windows are estimates.
+// https://historicengland.org.uk/listing/the-list/list-entry/1331852
+// https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf#page=39
 export default {
   blocks: [
     [
@@ -11,6 +15,7 @@ export default {
       'gardenCourt',
       {
         front: 1,
+        floors: 2,
         eaves: 9.7,
         ridge: 11.4,
         wall: 'gault:#c6b089',
@@ -19,9 +24,9 @@ export default {
         sill: '#e1d4b7',
         glazing: 'bars',
         door: '#273e39',
-        canopy: 'hood',
+        canopy: 'none',
         usual: ['w'],
-        walls: { 0: ['wwwww'], 1: ['www', 'wdw'], 2: ['ww'], 4: ['ww'], 7: ['www'] },
+        walls: { 0: ['wwwww'], 1: ['www', 'wwd'], 2: ['ww'], 4: ['ww'], 7: ['www'] },
         sizes: { w: [1.28, 1.84, 2] },
         stacks: [
           [1.9, 2.8, 3],

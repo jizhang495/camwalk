@@ -169,12 +169,13 @@ export default {
     w155223718: cloister,
 
     // Early court. The short ends of Old Wing abut Orchard and Hospital.
-    // The steps on w155223782 meet the rear wall of the central cross range.
+    // Private steps w155223798 meet the middle of edge 7 and w155223782
+    // reaches the third bay of the rear wall (edge 22).
     w155223721: (k, b) =>
       ranges(k, b, {
         eaves: 10.1,
         ridge: 13.9,
-        bays: { 1: 3, 3: 2, 5: 1, 7: 3, 9: 1, 11: 2, 13: 1, 16: 3, 18: 3, 22: 'wdw' },
+        bays: { 1: 3, 3: 2, 5: 1, 7: 'wdw', 9: 1, 11: 2, 13: 1, 16: 3, 18: 3, 22: 'wwd' },
         roofs: [
           [1, 9.25, 0, 35.7, 3],
           [7, 6.2, 0, 0, 0, 2.81],
@@ -273,7 +274,8 @@ export default {
         eaves: 8.3,
         ridge: 8.3,
         floors: 2,
-        bays: { 0: 1, 1: 1, 12: 6, 14: 'wwwwd.' },
+        // Centre the door on the private steps w155223787. The bay spacing is estimated.
+        bays: { 0: 1, 1: 1, 12: 6, 14: 'wwwdww.' },
         roofs: [],
       }),
 
@@ -295,7 +297,8 @@ export default {
       ranges(k, b, {
         eaves: 10.3,
         ridge: 12.9,
-        bays: { 1: 2, 3: 7, 5: 2, 7: 'wwwwd', 9: 2, 13: 2, 15: 4, 17: 'wdww', 19: 6, 21: 3 },
+        // The private steps on w155223788 come up to the last bay of edge 17.
+        bays: { 1: 2, 3: 7, 5: 2, 7: 'wwwwd', 9: 2, 13: 2, 15: 4, 17: 'wwwd', 19: 6, 21: 3 },
         roofs: [
           [3, 7.5, 19.63, 26.64, 5],
           [1, 6.1, 0, 0, 0, 2.29],
