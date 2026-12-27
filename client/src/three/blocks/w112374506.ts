@@ -87,6 +87,24 @@ function lane(k: Kit, w: number, base: number) {
   })
 }
 
+/** Historic England describes a timber stair and two glazed corridors between
+ * S and T. The split and board widths are estimates. The ground floor is closed. */
+function southLink(k: Kit, w: number, base: number) {
+  const stair = { l: 0.24, r: 2.34, y: floors[0], Y: floors[2] + tall, deep: 0.08 }
+  const corridors = floors.slice(1).map((y) => ({ l: stair.r + 0.22, r: w - 0.24, y, Y: y + tall }))
+  pierced(k, [0, w], [base, eaves], [stair, ...corridors], brick, 0.14)
+  const { l, r, y, Y, deep } = stair
+  pane(k, l, r, y, Y, -deep, '#47372f')
+  const boards = 14,
+    pitch = (r - l) / boards
+  for (let i = 0; i < boards; i++)
+    k.box(l + (i + 0.5) * pitch, (y + Y) / 2, -0.05, pitch - 0.012, Y - y, 0.06, i % 3 ? '#895b42' : '#79503a')
+  corridors.forEach(({ l, r, y, Y }, j) => {
+    k.box((l + r) / 2, y + 0.07, -0.08, r - l, 0.14, 0.12, cream)
+    window(k, l, r, y + 0.14, Y, -0.14, 6, j + 1)
+  })
+}
+
 /** Recessed doors with a wide window above. */
 function stair(k: Kit, x: number, foot: number) {
   const [l, r] = [x - 1.25, x + 1.25]
@@ -244,13 +262,11 @@ const model: BuildingDetail = {
           courses(0, 8.3, [2.86])
           k.box(4.5, 8.42, 0.1, 7.9, 0.12, 0.4, cap)
           rake(0, w, from, to)
+        } else if (i === 1) {
+          southLink(k, w, base)
+          rake(0, w, from, to)
         } else {
-          const holes: Hole[] =
-            i === 1
-              ? floors.flatMap((y) => [1.3, 4.3].map((l) => ({ l, r: l + 1.3, y: y + 0.45, Y: y + 1.95 })))
-              : []
-          pierced(k, [0, w], [base, eaves], holes, brick, 0.14)
-          holes.forEach(({ l, r, y, Y }, j) => window(k, l, r, y, Y, -0.13, 2, j))
+          pierced(k, [0, w], [base, eaves], [], brick)
           if (i === 13) {
             // The end of the main ridge
             const m = 6.7

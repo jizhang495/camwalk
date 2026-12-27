@@ -4,7 +4,7 @@
       "name": "69–71 Lensfield Road",
       "address": "69–71 Lensfield Road, Cambridge CB2 1EN",
       "source": "https://propertylinkassets.estatesgazette.com/images/20240408/1-119566941.pdf#page=2",
-      "windows": "The sale particulars describe three storeys of brick on the south side at Brookside. The ground-floor shop and adjoining workshop have separate entrances on Lensfield Road. The upper offices have their own doors on Lensfield Road and Brookside."
+      "windows": "The sale particulars describe three storeys of brick on the south side at Brookside. The shop and workshop have separate entrances on Lensfield Road. The upper offices at 69A have access from Lensfield Road and those at 71A from Brookside."
     },
     {
       "name": "Lensfield Road and Brookside corner",
@@ -14,12 +14,22 @@
     {
       "name": "Lensfield Road and Brookside corner",
       "source": "https://docs.planning.org.uk/20251128/179/T6AFVHDXGJG00/p193cfab88l3egeo.pdf#page=6",
-      "windows": "Cass Allen’s survey of 13 November 2025, section 3, places Lensfield Road to the north and Brookside to the west. It records commercial space below two office floors and describes a proposed conversion above the shops."
+      "windows": "Section 3 of Cass Allen’s report revised on 13 November 2025 places Lensfield Road to the north and Brookside to the west. It records commercial space below two office floors and describes a proposed conversion above the shops."
+    },
+    {
+      "name": "Rear and ground floor",
+      "source": "https://planindex.co.uk/planning-applications/cambridge/26-02723-ful",
+      "windows": "PlanIndex records Cambridge’s approval of 26/02723/FUL on 22 September 2026 for rear extensions and alterations to the commercial ground floor."
+    },
+    {
+      "name": "Roof and upper floors",
+      "source": "https://planindex.co.uk/planning-applications/cambridge/26-02725-ful",
+      "windows": "The companion approval 26/02725/FUL of 22 September 2026 includes raising the rear lean-to roof and adding a vent on the roof slope facing Lensfield Road."
     }
   ],
   "issues": [
-    "No current shop sign is confirmed. The blue fascia and window layout follow the older street views, with the lettering left off and screened glass an estimate. The proposed conversion is not evidence of completed works.",
-    "The model simplifies the yard and rear elevations. The Brookside office entrance is omitted."
+    "The former cycle shop was sold with vacant possession. No new shop name is confirmed. The model keeps the old blue fascia blank and estimates the screened glass.",
+    "The approvals do not establish completed work. The model retains the earlier roof form, close to the surveyed 9.2 m eaves and 10.8 m ridge. The yard and rear elevations are simplified. The exact position of 71A’s entrance is unverified, so no door or route is added on Brookside."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-27"
 }

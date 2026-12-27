@@ -19,16 +19,21 @@
     {
       "name": "Gym and squash courts",
       "source": "https://www.fitz.cam.ac.uk/sites/default/files/Fitzwilliam%202015%20web%20part%20I.pdf#page=13",
-      "windows": "The 2015 College Journal describes a mezzanine inserted in one of the three courts. This accounts for the extra floor without raising the roof."
+      "windows": "The 2015 College Journal describes a mezzanine inserted in one of the three courts. The model keeps the surveyed roof profile with eaves at 6.3 m and ridge at 8.3 m."
     },
     {
       "name": "Entrance off the Storey’s Way car park",
       "source": "https://www.accessable.co.uk/fitzwilliam-college/access-guides/squash-courts",
-      "windows": "AccessAble describes a sheltered single door with an 85 cm opening and a fob reader 96 cm above the floor. The entrance serves both the gym and the courts."
+      "windows": "AccessAble places the shared entrance off the south car park. A ramp or steps lead to a sheltered single door with an 85 cm opening and a fob reader 96 cm above the floor."
+    },
+    {
+      "name": "Gym and squash courts",
+      "source": "https://mcr.fitz.cam.ac.uk/faq/i-use-gym/",
+      "windows": "Fitzwilliam’s graduate community locates the building by the Fellows’ car park outside the Porters’ Lodge. Members need their university card for entry and a separate induction to use the gym."
     }
   ],
   "issues": [
-    "The west window strip repeats the east side. No dated photograph confirms the lettering or the entrance’s exact position on the car park side."
+    "The west windows use the estimated spacing of the east row. The model shows the low lobby roof at the north end. The survey gives no precise position for the door along the wall or date for its sign. Both are omitted and no public route is assumed."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-27"
 }
