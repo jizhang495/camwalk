@@ -1,17 +1,46 @@
 # Grand Arcade, Lion Yard and St Andrew’s Street
 
-Checked 18 December 2026 on `cb1cdd4`. The [approach list](../../client/src/geo/arcadeApproaches.ts) uses the [local OpenStreetMap data](../../client/src/geo/README.md) committed 16 December in `bb7dbc6`. Positions are estimates in CamWalk metres. The map can accept a click on the original shop node or on its frontage. Indoor destinations keep their own geographic pins. Guided walks here end outside.
+Checked 18 December 2026 on `cb1cdd4`. The [approach list](../../client/src/geo/arcadeApproaches.ts) uses the [local OpenStreetMap data](../../client/src/geo/README.md) committed 16 December in `bb7dbc6`. Positions are estimates in CamWalk metres. The map can accept a click on the original shop node or on its frontage. The original shop nodes keep their geographic pins and street approaches. The [indoor directory](../../client/src/geo/arcadeStops.ts) adds a separate set of walkable stops and records the height of each floor. The interior notes below were updated on 27 December 2026.
 
 ## Grand Arcade
 
 Walk into the open 6.65 m recess and aim for a gap between the glass guards. The doors swing towards the street. Keep moving forward until they start opening, then you can release the controls. Your character finishes crossing in about a second and a half at the usual pace. Slower walking settings take longer. Steer away or back up to cancel. The same step works on the way out.
 
-Follow the paired floor bands under the first two bridges. Pass Costa and turn right into the long gallery. Just before Lion Yard, the passage on the left by the North lifts leads to Fisher Square. The South lift lobby beside John Lewis ends at the guard across the raised walkway. The upper levels, escalators and shop interiors are scenery. The [Grand Arcade record](../../tools/buildings/sites/w273015950.json) gives the evidence and estimated dimensions.
+Follow the paired floor bands under the first two bridges. Pass Costa and turn right into the long gallery. Just before Lion Yard, the passage on the left by the North lifts leads to Fisher Square. The South lobby beside John Lewis has return stairs and a lift up to both bridges. Go up one floor to cross into Lion Yard or two floors to reach Castle Fine Art. The [Grand Arcade record](../../tools/buildings/sites/w273015950.json) gives the evidence and estimated dimensions.
 
 The [August 2023 centre plan](https://www.grandarcade.co.uk/wp-content/uploads/2023/08/Grand-Arcade-Cambridge-Map-August-2023.pdf) shows the public entrance on St Andrew’s Street, the internal lifts, lower-ground cycle park and neighbouring street units. Use the [existing entrance](../../client/src/geo/stAndrews.ts) on `w273015950` for both Photo-Me booths. The St Tibb’s Row service road and the car ramp on Corn Exchange Street have separate destinations.
 
 - The original **Photo-Me** result is `n14028804623` on level 2. The ground-floor machine `n14028804624` appears as **Photo-Me · Grand Arcade ground floor**. The [25 September 2026 machine register](https://photobooth.joelin.cc/en/uk/idphoto/cb/) lists multiple machines at this centre. Floors come from the local nodes. The register does not verify individual locations or operation.
 - [Primo Cycles](https://www.primocycles.co.uk/primo-cycles-grand-arcade-store/) gives 10 Corn Exchange Street. [Camcycle’s directions](https://www.camcycle.org.uk/resources/cycleparking/grandarcade/) place the shop in the cycle park beyond the car ramp when approaching from Downing Street. From `n10314003652`, aim at cycle entrance `n12656779316` on `w5236376`, where `w516601011` ends. The matching building name on `w1095394771` at 1–2 Wheeler Street conflicts with this address. Keep that building independent. See the [October 2024 street checks](../../tools/streets/market.json) at m02 and m03.
+
+## Walking between floors
+
+Open the map with **M**. Search for **Beauty Hall** to start in John Lewis, or **Court bridge** to start on the first floor of Grand Arcade. Zoom in on the shopping centre to see the floor buttons. Use **Page Up** or **Page Down** to change floors. Pick an indoor destination or drop a pin on a clear aisle. The map shows the part of the route on the selected floor. Guided walks take the stairs and escalators, following the arrows at each landing.
+
+To ride an escalator, follow the arrow onto the moving steps and release the walking controls. The same tread carries you to the landing. Walk forward to step off. You can also keep walking while the steps move.
+
+For a lift, find the working car by its illuminated position indicator. Press **E** or tap **Call lift**. Let the doors open and step all the way in. Press **L** for lower ground, **0** for ground, or a number from **1** to **3** for an upper floor. You can also tap the floor buttons. On a controller, the top face button calls the car and then selects the next stop. Step out when the doors open.
+
+| Lift | Stops |
+| --- | --- |
+| John Lewis, between the street approaches | LG, G, 1, 2, 3 |
+| Grand Arcade South, beside the main court | G, 1, 2 |
+| Grand Arcade North, towards Fisher Square | G, 1 |
+| Church Walk in Lion Yard | G, 1 |
+
+## John Lewis
+
+Walk straight through the open frontage opposite Costa. The two St Andrew’s bridges on floors 1 and 2 lead into the store as well. All three connections stay open. The hinged glass doors lead outside to [25 St Andrew’s Street](../../tools/buildings/sites/w1212210958.json) and [Downing Street](../../tools/buildings/sites/w40937939.json). The latter entrance is the tall glazed bay beside the stone corner in [this photograph](https://www.geograph.org.uk/photo/4935572).
+
+| Floor | Departments in the walk |
+| --- | --- |
+| LG | Menswear, sport, luggage, nursery and childrenswear |
+| G | Beauty Hall, fragrance, Cookshop and gifts |
+| 1 | Womenswear, accessories and Ori Caffè |
+| 2 | TV and audio, computers, appliances and lighting |
+| 3 | Furniture, beds, fitted kitchens and the Espresso Bar |
+
+The [branch guide](https://www.johnlewis.com/our-shops/cambridge) locates departments by floor. The [architectural plan](https://www.johnpardeyarchitects.com/assets/Downloads/Files/John-Lewis-Cambridge-Architecture-Today.pdf#page=3) and [Cambridge store photographs](https://uk.tortoisepath.com/place/john-lewis-partners-cambridge/) informed the entrances and displays. The public walk uses a compact sales floor fitted to the surveyed footprint. Aisles, lift positions, stock and finishes are estimates. The library, car parks, service passages and individual shops outside John Lewis stop at their public fronts.
 
 ## Street doors
 
@@ -43,4 +72,4 @@ Image descriptions for the [Hotels.com listing](https://tw.hotels.com/en/ho33995
 
 ## Navigation checks
 
-The [navigation tests](../../server/test/navigationShops.test.ts) exercise shop aliases, original pins and landing direction. In the [destination audit](../../tools/verification/README.md#destination-checks), check that both Photo-Me results show the Grand Arcade entrance and different pins. The original level 2 landing shifted 42.56 m towards the service road. The revised audit measures arrival at the public entrance. The level 2 machine remains above the playable floor.
+The [navigation tests](../../server/test/navigationShops.test.ts) exercise shop aliases, original pins and landing direction. In the [destination audit](../../tools/verification/README.md#destination-checks), check that both Photo-Me results show the Grand Arcade entrance and different pins. The original level 2 landing shifted 42.56 m towards the service road. The revised audit measures arrival at the public entrance. The level 2 machine is outside the modelled public gallery. The [indoor walking tests](../../server/test/navigation.test.ts) check all seven street entrances and distinguish destinations that share the same map position on different floors.

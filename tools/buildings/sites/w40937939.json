@@ -4,8 +4,30 @@
       "name": "John Lewis & Partners",
       "address": "10 Downing Street",
       "source": "https://historicengland.org.uk/images-books/photos/item/DP530833",
-      "windows": "The tall glazed bays and metal panels face Downing Street and St Andrew’s Street. The entrances use a common transom with individual thresholds and adjustable ground-floor glazing."
+      "windows": "Tall glazed bays and metal panels face Downing Street and St Andrew’s Street. The corner carries the carved name. The St Andrew’s Street entrance is in the adjoining house at No. 25, w1212210958."
+    },
+    {
+      "name": "John Lewis & Partners",
+      "address": "Downing Street entrance",
+      "source": "https://www.geograph.org.uk/photo/4935572",
+      "windows": "N Chadwick’s 9 January 2016 photograph shows the glazed slot immediately west of the stone corner, matching the 5.49 m recess between n8025925375 and n9568767623. A glass canopy projects over the illuminated name. The centre pair of glass doors swings out automatically between short guards. The narrower side leaves stay closed. Historic England records the south entrance on 12 May 2025. https://historicengland.org.uk/images-books/photos/item/DP530836"
+    },
+    {
+      "name": "John Lewis & Partners",
+      "address": "Grand Arcade · main court and bridges",
+      "source": "https://www.johnpardeyarchitects.com/assets/Downloads/Files/John-Lewis-Cambridge-Architecture-Today.pdf#page=3",
+      "windows": "The September 2008 plan shows the route through the store and central escalators. The open ground-floor entrance faces Costa in w273015950, also the meeting point for the 13 November 2026 Beauty Hall event. The walk continues into the store without doors here and at the two upper bridge connections. https://www.eventbrite.co.uk/e/my-jl-beauty-takeover-tickets-2003515674315"
+    },
+    {
+      "name": "John Lewis & Partners",
+      "address": "Store interior · LG to 3",
+      "source": "https://www.johnlewis.com/our-shops/cambridge",
+      "windows": "The branch guide places menswear, children’s clothing and luggage on LG, beauty, gifts and cookware on G, women’s fashion and Ori Caffè on 1, technology, lighting and appliances on 2, and furniture and the Espresso Bar on 3. The upper café view also appears in the 2016 Historic Core Appraisal. https://www.greatercambridgeplanning.org/media/1v1i0wsz/lion-yard-and-the-grand-arcade.pdf#page=4"
     }
   ],
-  "issues": ["The pavement heights vary by bay. The sill depths and door clearances are estimates. The surveyed eaves and ridge remain level across the block."]
+  "issues": [
+    "The five floors follow the detailed store guide. The August 2023 mall map and w40937939 omit level 3. The public floor areas, lift and escalator positions, bridge approaches and individual displays are estimates.",
+    "A September 2026 account places the Downing Street route through kitchenware during the refit. The ramp gradient, vestibule depth and door timing are estimated. Only the outer door set operates. https://www.linkedin.com/pulse/designing-retail-around-how-customers-move-peter-nlt6e",
+    "The Downing Street inscription follows the 2016 photograph. Its current lettering is unconfirmed. The pavement rises across the bays while the surveyed eaves and ridge stay level."
+  ]
 }

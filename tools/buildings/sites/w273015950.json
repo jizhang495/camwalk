@@ -106,7 +106,13 @@
       "name": "Grand Arcade",
       "address": "Central atrium · John Lewis & Partners",
       "source": "https://www.love-cambridge.com/down-your-street-grand-arcade/",
-      "windows": "The 2025 Cambridge BID view shows the tall glazed wall, white entrance surround and stacked lettering above. The displays are estimates. The street frontage belongs to w40937939. Mr Ignavy’s October 2020 view shows the diamond glazing over the court. https://www.geograph.org.uk/photo/6660579"
+      "windows": "The 2025 Cambridge BID view shows the tall glazed wall, white entrance surround and stacked lettering. The open 5.6 m passage opposite Costa leads into w40937939. Mr Ignavy’s October 2020 view shows the diamond glazing over the court. https://www.geograph.org.uk/photo/6660579"
+    },
+    {
+      "name": "John Lewis & Partners",
+      "address": "St Andrew’s Arcade · first and second floor bridges",
+      "source": "https://www.grandarcade.co.uk/stores/john-lewis-partners/",
+      "windows": "The bridges lead straight into the store without doors, as on the ground floor. Both follow the same alignment, about 1–2 m from n3787436567 and n14019626895. The bends, signs and recessed displays are estimates. Departments follow the Cambridge store guide. https://www.johnlewis.com/our-shops/cambridge"
     },
     {
       "name": "Costa Coffee",
@@ -118,7 +124,7 @@
       "name": "Grand Arcade",
       "address": "Central atrium · South Lifts",
       "source": "https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/grand-arcade",
-      "windows": "The November 2017 survey shows recessed steel portals and two wrapped doors between John Lewis and Fraser Hart. The paired lifts have 1.30 m openings and the lower car park lift has a 1.10 m opening. Door graphics and spacing are illustrative."
+      "windows": "The November 2017 survey shows steel surrounds and wrapped doors. The paired lifts have 1.30 m openings and the car park lift has a 1.10 m opening. One car and a return stair serve all three shopping levels in CamWalk. The first-floor approach follows w1038848948 past n12051015330."
     },
     {
       "name": "Grand Arcade",
@@ -222,20 +228,100 @@
       "name": "Grand Arcade",
       "address": "Main mall · galleries and Lion Yard link",
       "source": "https://www.geograph.org.uk/photo/6922894",
-      "windows": "N Chadwick’s October 2020 view shows lit rail posts and pale soffits. Paired bridges cross the mall at the court and one crosses at Lion Yard. AccessAble records a level 6 m opening without doors. The upper signs, including Starbucks and The White Company at the court, follow the first-floor plan and centre directory. https://www.novaloca.com/propertydocuments/34_191A3U00_e9fc649e-1a96-42a2-8766-664a7a75cea5.pdf#page=2"
+      "windows": "N Chadwick’s October 2020 view shows lit rail posts and pale soffits. First-floor galleries w1539977595 and w1539977596 meet at the bridge over the open 6 m link to Lion Yard. Both lead into Lion Yard, one by Ellis Brigham and one by the library. The 29 April 2026 plan fixes the upper shop order. https://www.novaloca.com/propertydocuments/34_191A3U00_e9fc649e-1a96-42a2-8766-664a7a75cea5.pdf#page=2"
     },
     {
       "name": "Grand Arcade",
       "address": "North Lifts · Fisher Square exit",
       "source": "https://www.openstreetmap.org/way/41529508",
-      "windows": "The passage beside JD Sports turns right and reaches Fisher Square at n9603627300. Lion Yard opens separately onto the same square. AccessAble’s 2017 photographs show steel lift doors and large ground-floor lettering. The escalators w1539098588 and w1539098589 are recessed opposite the photo booth n14028804624. https://democracy.cambridge.gov.uk/documents/s11869/PTWP%20-%20report.pdf#page=10"
+      "windows": "The passage beside JD Sports reaches Fisher Square at n9603627300, separate from Lion Yard. AccessAble’s 2017 photographs show steel doors and large floor lettering. A lift, return stair and escalators w1539098588 and w1539098589 connect ground and first floors. The upper aisle follows the open well to the gallery by Everyman. https://democracy.cambridge.gov.uk/documents/s11869/PTWP%20-%20report.pdf#page=10"
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "Central atrium · first and second floors",
+      "source": "https://www.geograph.org.uk/photo/6499387",
+      "windows": "The escalators above Costa meet the first floor by The White Company. The next pair, w1038848953 and w1038848954, rises to Castle Fine Art. The shorter second-floor route w1541037816 crosses the court to the South Lifts and John Lewis. The 2016 letting photographs show the pale piers and bronze rails. https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/912eb9002c357e108ed2bac70214850a-letting33570.pdf#page=7"
+    },
+    {
+      "name": "Starbucks",
+      "address": "First floor · SU35",
+      "source": "https://www.grandarcade.co.uk/stores/starbucks-cambridge/"
+    },
+    {
+      "name": "Hobbs",
+      "address": "First floor · SU36",
+      "source": "https://www.grandarcade.co.uk/stores/hobbs-cambridge/"
+    },
+    {
+      "name": "Phase Eight",
+      "address": "First floor · SU37",
+      "source": "https://www.grandarcade.co.uk/stores/phase-eight/"
+    },
+    {
+      "name": "Rigby & Peller",
+      "address": "First floor · SU38",
+      "source": "https://www.grandarcade.co.uk/stores/rigby-peller/"
+    },
+    {
+      "name": "Everyman",
+      "address": "First floor · SU40–42",
+      "source": "https://www.grandarcade.co.uk/stores/everyman/",
+      "windows": "Dark glazing and a slatted, bulb-lit marquee follow the centre’s photograph. The lettering and curtains are illustrative. https://www.grandarcade.co.uk/wp-content/uploads/2024/06/5050-Image-with-Text-638x638px-1-1.png"
+    },
+    {
+      "name": "Polarn O. Pyret",
+      "address": "First floor · SU45",
+      "source": "https://www.grandarcade.co.uk/stores/polarn-o-pyret/"
+    },
+    {
+      "name": "Grand Arcade",
+      "address": "First floor · SU46",
+      "source": "https://www.raspberrypi.com/raspberry-pi-store/",
+      "windows": "Raspberry Pi announced closure on 31 December 2026. The electronics display stays unlettered pending a confirmed successor."
+    },
+    {
+      "name": "FACEGYM",
+      "address": "First floor · SU47",
+      "source": "https://www.grandarcade.co.uk/stores/facegym/"
+    },
+    {
+      "name": "Elem Hair",
+      "address": "First floor · SU48",
+      "source": "https://www.grandarcade.co.uk/stores/elem-grandarcade/"
+    },
+    {
+      "name": "Thérapie Clinic",
+      "address": "First floor · SU49",
+      "source": "https://www.grandarcade.co.uk/stores/therapie-clinic/",
+      "windows": "The centre lists SU49, still marked vacant on w1539497726 in July 2026."
+    },
+    {
+      "name": "Townhouse",
+      "address": "First floor · SU50",
+      "source": "https://www.grandarcade.co.uk/stores/townhouse/"
+    },
+    {
+      "name": "Søstrene Grene",
+      "address": "First floor · SU51",
+      "source": "https://www.grandarcade.co.uk/stores/sostrene-grene/"
+    },
+    {
+      "name": "The White Company",
+      "address": "First floor · SU53",
+      "source": "https://www.grandarcade.co.uk/stores/the-white-company-cambridge/"
+    },
+    {
+      "name": "Castle Fine Art",
+      "address": "Second floor · SU52",
+      "source": "https://www.grandarcade.co.uk/stores/castle-fine-art-cambridge/"
     }
   ],
   "issues": [
     "AccessAble describes a slight rise to a level landing and a 1.60 m automatic double-door opening towards the street. CamWalk retains the existing fall and fits a single bank of doors at the inner end of the recess. The 3.16 m centre passage and two 1.33 m side openings follow the proportions in the 2026 photograph. The 3.46 m head allows a jumping player and camera to pass. Clearances, glass guards and swing timing are estimates. https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/grand-arcade",
     "The entrance arm, central court and main mall share a level deck at about 4.82 m in CamWalk coordinates. Grades towards Fisher Square and Lion Yard fit the model terrain. The entrance arm is about 8.2 m clear between piers. The 4.55 m first bridge soffit, 16.2 m glazed crown and court vault height are estimates.",
     "The South Lifts spur ends at a fixed glass guard in CamWalk. The short rising gallery beyond it is approximate. The mapped continuation w375388146 meets the elevated walkway w375395070 above Corn Exchange Street. Street access runs via Fisher Square. https://www.greatercambridgeplanning.org/media/1492/historic-core-appraisal-2016-corn-exchange-street.pdf",
-    "The walk covers the public ground floor. Shops and upper galleries are scenery. Lifts and escalators are stationary. Gallery depth, lobby bends and setbacks, wayfinding signs, posters, stock and furniture positions are estimates."
+    "First and second floors sit 5.12 m and 10.08 m above the court. The 2.8 m galleries, stair flights, guard heights and lobby turns are estimates. Each bank has one working 1.90 × 1.75 m car with a 1.30 m opening. Other lift doors and car park levels are scenery.",
+    "The public galleries and John Lewis are walkable. Other shops have shallow displays. Upper divisions follow w1539497715–28. SU39, SU43 and SU44 stay unnamed without confirmed current tenants. Display depths, stock, furniture, door graphics and signs are illustrative."
   ],
   "lastVerified": "2026-12-27"
 }
