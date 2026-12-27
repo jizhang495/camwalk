@@ -35,9 +35,17 @@ function arcadeLobby(k: Kit, foot: number) {
     k.box(s * 4.459, 2.88, 0.152, 0.18, 0.176, 0.082, 'metal:#ada18b')
     k.box(s * 4.443, 2.88, 0.198, 0.1, 0.132, 0.026, iron)
     k.box(s * 3.941, 0.165, 0.017, 0.847, 0.27, 0.229, 'metal:#69655b')
+    // Rounded two-piece reveals under the existing bowed sign. The
+    // darker lower section and grille are visible in the 2026 corner view.
+    k.cyl(s * 3.88, 1.09, -0.108, 0.335, 0.335, 2.46, 'plaster:#c6aa92', 16)
+    k.cyl(s * 3.88, 2.325, -0.108, 0.331, 0.331, 0.014, iron, 16)
+    k.cyl(s * 3.88, 3.082, -0.108, 0.335, 0.335, 1.505, 'plaster:#f3dec2', 16)
+    k.box(s * 3.531, 1.852, -1.081, 0.057, 3.13, 1.664, iron)
+    for (let i = 0; i < 24; i++)
+      k.box(s * 3.487, 0.354 + i * 0.13, -1.081, 0.047, 0.014, 1.664, 'metal:#b9a187')
     for (const d of [-1, -3.18, -5.36]) {
       k.box(s * 3.59, 1.76, d, 0.09, 3.427, 2.05, 'portland:#dec397')
-      k.box(s * 3.51, 1.809, d - 1.034, 0.224, 3.599, 0.176, iron)
+      k.box(s * 3.551, 1.809, d - 1.034, 0.181, 3.599, 0.176, iron)
       k.box(s * 3.53, 3.37, d, 0.19, 0.146, 2.11, '#544941')
     }
     for (let i = 0; i < 7; i++) {

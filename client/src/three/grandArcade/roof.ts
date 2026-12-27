@@ -48,7 +48,7 @@ function brightness(x: number, z: number) {
 export function roof(k: Kit, night = false, rain = false) {
   // The district roof remains intact outside. Imply the transmitted sky
   // with a continuous gradient behind the fins, avoiding a second sky pass.
-  const sky = night ? '!#263753' : rain ? '!#b9cbd5' : '!#a0d0fb'
+  const sky = night ? '!#263753' : rain ? '!#b9cbd5' : '!#bedff9'
   const middle = -(hallStart + hallEnd) / 2
   for (const side of [-1, 1]) {
     k.box(side * (half + 0.02), hallSpring + 0.297, middle, 0.4, 0.794, run, 'metal:#75869b')
@@ -70,7 +70,7 @@ export function roof(k: Kit, night = false, rain = false) {
       // Alternate the diagonal in adjacent half-panels. The four ends at
       // a node meet exactly even where the vault is steepest.
       const swap = (i + j) % 2
-      k.rod(x, a - 0.07, swap ? z - pitch : z, x + width, b - 0.07, swap ? z : z - pitch, 0.052, frame, 6)
+      k.rod(x, a - 0.07, swap ? z - pitch : z, x + width, b - 0.07, swap ? z : z - pitch, 0.064, frame, 6)
     }
   }
   for (let j = 4; j < rows; j += 8) {

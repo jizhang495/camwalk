@@ -8,7 +8,7 @@ import { leftBays, rightBays } from './bays'
 // https://www.chapmantaylor.com/news/uniqlo-opens-first-cambridge-store-at-grand-arcade
 const buff = 'portland:#f6d8ac',
   sill = 'portland:#e9c18f',
-  plinth = 'stone:#8e7869',
+  plinth = 'stone:#b8aa9b',
   bronze = 'metal:#333943',
   silver = 'metal:#d0d4d3',
   lamp = '!#fff1ce'
@@ -30,8 +30,8 @@ function panel(
 ) {
   const l = x - w / 2,
     r = x + w / 2,
-    u = Math.round(w * 7) / 19,
-    v = Math.round((high - low) * 27) / 23
+    u = Math.round(w * 6) / 19,
+    v = Math.round((high - low) * 20) / 23
   k.tri(
     [l, low, z],
     [r, low, z],
@@ -58,7 +58,7 @@ function panel(
   )
 }
 
-function pier(k: Kit, width: number, right: boolean) {
+function pier(k: Kit, width: number, right: boolean, index: number) {
   // At the bridge end the backs of the left piers meet the John Lewis wall.
   const depth = right ? 0.33 : 0.13
   k.box(0, 0.42, -depth / 2, width, 0.84, depth, plinth)
@@ -72,6 +72,13 @@ function pier(k: Kit, width: number, right: boolean) {
   else {
     k.box(0, 3.83, 0.04, 0.17, 0.486, 0.109, bronze)
     k.box(0, 3.584, 0.053, 0.114, 0.012, 0.066, lamp)
+    if (index % 2) {
+      // The thin perforated blades are conspicuous seen from the bridge.
+      k.box(0, 5.04, 0.406, 0.45, 0.046, 0.827, bronze)
+      k.box(0, 5.04, 0.406, 0.412, 0.052, 0.782, 'perforated:#dfdee0')
+      k.box(0, 5.153, 0.209, 0.035, 0.034, 0.418, bronze)
+      k.box(0, 5.095, 0.399, 0.035, 0.148, 0.034, bronze)
+    }
   }
 }
 
@@ -120,11 +127,13 @@ function leftBay(k: Kit, w: number) {
   const screen = w * 0.738
   for (const x of [-screen / 2, screen / 2]) k.box(x, 8.035, -0.056, 0.109, lintel - head, 0.146, bronze)
   for (const [low, high] of [
-    [4.34, 5.47],
+    [4.34, 4.67],
+    [4.67, 5.47],
     [5.47, 9.39],
-    [9.39, 10.55],
+    [9.39, 9.72],
+    [9.72, 10.55],
   ])
-    panel(k, 0, -0.084, screen, low, high, 'perforated:#e5a46e', low === 5.47 ? 1.1 : 1.9, 0.87)
+    panel(k, 0, -0.084, screen, low, high, 'perforated:#edbd90', low === 4.34 || low === 9.39 ? 1.93 : 1, 0.9)
   for (const y of [4.34, 5.47, 9.39]) {
     k.rod(-w / 2, y, -0.008, w / 2, y, -0.008, 0.058, silver)
     for (const side of [-1, 1]) k.box(side * (w / 2 - 0.023), y, -0.035, 0.046, 0.18, 0.174, bronze)
@@ -186,7 +195,7 @@ export function gallery(k: Kit) {
     for (const [i, s] of bays.entries()) {
       const a = Math.max(hallStart, s - 0.25),
         b = Math.min(hallEnd, s + 0.25)
-      k.at(side * hallHalf, 0, -(a + b) / 2, yaw, () => pier(k, b - a, side > 0))
+      k.at(side * hallHalf, 0, -(a + b) / 2, yaw, () => pier(k, b - a, side > 0, i))
       if (s >= bridgeStart) continue
       const next = bays[i + 1],
         w = next - s - 0.5

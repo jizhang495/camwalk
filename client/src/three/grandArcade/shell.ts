@@ -64,7 +64,7 @@ function doors(k: Kit) {
       'transparent',
       '#faf0dc',
       side > 0 ? 0 : Math.PI,
-      { height: 0.86, weight: 500, tracking: 0.032 }
+      { font: 'Arial', height: 0.85, weight: 600, tracking: 0.045, pixelsPerMetre: 410 }
     )
     k.box(0, doorHead + 0.636, side * 0.152, 0.284, 0.071, 0.06, dark)
   }
@@ -72,7 +72,8 @@ function doors(k: Kit) {
     font: 'Arial',
     tracking: 0.24,
     height: 0.92,
-    weight: 400,
+    weight: 600,
+    pixelsPerMetre: 440,
   })
 }
 
@@ -85,8 +86,8 @@ function passage(k: Kit) {
     k.tri(at(a), at(b), at(c), tint)
     k.tri(at(a), at(c), at(d), tint)
   }
-  face(startL, startR, turnR, turnL, 0, '#514c49')
-  face(turnL, turnR, innerR, innerL, 0, '#514c49')
+  face(startL, startR, turnR, turnL, 0, 'aggregate:#655752')
+  face(turnL, turnR, innerR, innerL, 0, 'aggregate:#655752')
   face(innerR, turnR, turnL, innerL, ceiling, '#f2e3ca')
   const from = lobbyDepth + doorHalfDepth
   const bend = 9.9

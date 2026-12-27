@@ -26,8 +26,8 @@ function courtGrid(k: Kit, sky: string) {
     const left = a[0] + v * (d[0] - a[0])
     return [left + u * (b[0] - left), y, a[1] + v * (d[1] - a[1] + u * (c[1] - d[1]))]
   }
-  const stones = ['enamel:#f8ead6', 'enamel:#efdfc7', 'enamel:#f1e4d2', 'enamel:#fff4e1']
-  const shade = (t: number) => 1.13 + 0.34 * Math.sin(Math.PI * t)
+  const stones = ['enamel:#e3c99f', 'enamel:#d4b991', 'enamel:#eccea5', 'enamel:#f1daba']
+  const shade = (t: number) => 0.7 + 0.43 * Math.sin(Math.PI * t)
   const next = rng(375384960)
   k.convexGround(court, -0.015, '#917f6a')
   for (let i = 0; i < 25; i++)

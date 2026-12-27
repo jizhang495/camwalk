@@ -128,18 +128,19 @@ function entrance(k: Kit, w: number) {
   for (const s of [-1, 0, 1]) k.cyl(s * span * 0.305, 2.838, -0.101, 0.065, 0.065, 0.015, led, 6)
   const step = span / 28
   for (let i = 0; i < 28; i++) {
-    const x = step * (i - 13.5)
-    k.box(
-      x,
-      1.427,
-      -0.201,
-      step / Math.cos(0.32),
-      2.832,
-      0.012,
-      i % 2 ? '#ede3db' : '#fff9e9',
-      0,
-      i % 2 ? -0.32 : 0.32
-    )
+    // The white concertina catches three scallops of light from the spots.
+    const fold = (i % 2 ? 1 : -1) * 0.016
+    const x = step * (i - 14)
+    const offset = Math.abs(x / (span * 0.305))
+    const pool = 1 - Math.min(1, Math.abs(offset - Math.round(offset)) * 2)
+    const tint = i % 2 ? '!#e5d7ce' : '!#f1e6dd'
+    const a: [number, number, number] = [x, 0.011, -0.201 + fold]
+    const b: [number, number, number] = [x + step, 0.011, -0.201 - fold]
+    const c: [number, number, number] = [b[0], 2.842, b[2]]
+    const d: [number, number, number] = [a[0], 2.842, a[2]]
+    const top = 0.86 + 0.48 * pool
+    k.tri(a, b, c, tint, undefined, [0.68, 0.8, top])
+    k.tri(a, c, d, tint, undefined, [0.68, top, top - 0.14])
   }
   for (const y of [0.074, 1.301, 2.755]) k.box(0, y, -0.174, span, 0.022, 0.025, alloy)
   k.box(0, 1.423, -0.18, 0.043, 2.836, 0.041, alloy)
