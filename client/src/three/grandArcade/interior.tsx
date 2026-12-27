@@ -1,6 +1,15 @@
 import { useEffect, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Color, Group, Mesh, MeshStandardMaterial } from 'three'
+import {
+  Color,
+  Group,
+  Mesh,
+  MeshStandardMaterial,
+  PerspectiveCamera,
+  PlaneGeometry,
+  Vector3,
+  type Camera,
+} from 'three'
 import { arcadeFloor, hallPoint, hallYaw } from '../arcadePlan'
 import { beginBuild, build, disposeGroup, type Kit } from '../kit'
 import { nightGlow, wetness } from '../materials'
@@ -51,19 +60,50 @@ function lightHall(model: Group, night: boolean) {
   })
 }
 
+// From the street most fascia lettering is seen almost edge-on. Estimate
+// each plane's projected area at its centre before spending a canvas on it.
+// The Kit mounts the planes directly in world coordinates.
+export function arcadeSigns(model: Group) {
+  const facing = signVisibility(model)
+  const budget = new SignBudget()
+  const faces = model.children.flatMap((mesh) => {
+    if (!(mesh instanceof Mesh) || !mesh.userData.sign || !(mesh.geometry instanceof PlaneGeometry)) return []
+    const { width, height } = mesh.geometry.parameters
+    const normal = new Vector3(0, 0, 1).applyQuaternion(mesh.quaternion)
+    return [{ mesh, normal, area: width * height }]
+  })
+  const offset = new Vector3(),
+    forward = new Vector3()
+  return (camera: Camera, xr: boolean, pixels: number) => {
+    facing(camera, xr)
+    if (xr || !(camera instanceof PerspectiveCamera) || camera.zoom > 1) return
+    if (progressiveTextures) budget.reset(camera)
+    camera.getWorldDirection(forward)
+    const focal = (pixels * camera.projectionMatrix.elements[5]) / 2
+    for (const { mesh, normal, area } of faces) {
+      if (!mesh.visible) continue
+      offset.subVectors(mesh.position, camera.position)
+      const depth = offset.dot(forward)
+      if (depth < 10) continue
+      const projected = (area * Math.abs(offset.dot(normal)) * focal ** 2) / depth ** 3
+      if (projected < 12) mesh.visible = false
+      else if (progressiveTextures && depth > 50 && !mesh.material.map.image) mesh.visible = budget.allow(mesh)
+    }
+  }
+}
+
 export function Interior() {
   const build = useMemo(
     () => ({
       root: new Group(),
       weather: -1,
       job: undefined as ReturnType<typeof beginBuild> | undefined,
-      signs: undefined as ReturnType<typeof signVisibility> | undefined,
-      budget: new SignBudget(),
+      signs: undefined as ReturnType<typeof arcadeSigns> | undefined,
     }),
     []
   )
   useFrame(({ camera, gl }) => {
-    const { root, budget } = build
+    const { root } = build
     const weather = nightGlow.value + wetness.value * 2
     if (build.weather !== weather) {
       build.weather = weather
@@ -75,12 +115,9 @@ export function Interior() {
       lightHall(model, !!nightGlow.value)
       disposeGroup(root)
       root.clear().add(model)
-      build.signs = signVisibility(model)
+      build.signs = arcadeSigns(model)
     }
-    if (root.parent?.visible && build.signs) {
-      if (progressiveTextures) budget.reset(camera)
-      build.signs(camera, gl.xr.isPresenting, progressiveTextures ? budget : undefined)
-    }
+    if (root.parent?.visible) build.signs?.(camera, gl.xr.isPresenting, gl.domElement.height)
   })
   useEffect(() => () => disposeGroup(build.root), [build])
   return <primitive object={build.root} />

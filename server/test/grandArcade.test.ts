@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DataTexture, Raycaster, Texture, TextureLoader, Vector3 } from 'three'
+import { DataTexture, PerspectiveCamera, Raycaster, Texture, TextureLoader, Vector3 } from 'three'
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import { city, type Vec2 } from '../../client/src/geo'
 import {
@@ -19,8 +19,31 @@ import {
 } from '../../client/src/three/arcadePlan'
 import arcade from '../../client/src/three/blocks/w273015950'
 import { foundationLevel } from '../../client/src/three/foundations'
-import { arcadeSections } from '../../client/src/three/grandArcade/interior'
+import { arcadeSections, arcadeSigns } from '../../client/src/three/grandArcade/interior'
 import { beginBuild, build, disposeGroup, rigid } from '../../client/src/three/kit'
+
+test('Oblique Grand Arcade lettering returns on approach, zoom and stereo views', (t) => {
+  const model = build((k) => k.sign(4, 0, -50, 2, 0.5, 'Shop', 'transparent', '#fff', -Math.PI / 2))
+  t.after(() => disposeGroup(model))
+  const sign = model.children.find((mesh) => mesh.userData.sign)!
+  const paint = arcadeSigns(model)
+  const camera = new PerspectiveCamera(75, 1100 / 650, 0.08, 310)
+  function visible(z: number, zoom = 1, stereo = false) {
+    camera.position.z = z
+    camera.zoom = zoom
+    camera.updateProjectionMatrix()
+    camera.updateMatrixWorld()
+    paint(camera, stereo, 650)
+    return sign.visible
+  }
+  assert.equal(visible(0), false)
+  assert.equal(visible(0, 4), true)
+  assert.equal(visible(0), false)
+  assert.equal(visible(0, 1, true), true)
+  assert.equal(visible(-32), true)
+  camera.position.x = 5
+  assert.equal(visible(-32), false, 'Back of the sign')
+})
 
 test('The painted Grand Arcade is open through the lobby and enclosed up to the bridges', (t) => {
   t.mock.method(TextureLoader.prototype, 'load', () => new Texture())
