@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { darwinBridge } from './darwinBridge'
 import { between, edge, iron, lead, pitch, slate, stone, wall } from './darwinCollege'
 import type { BuildingDetail } from './types'
 
@@ -106,15 +107,12 @@ function bridgeEnd(k: Kit, river: Vec2, corner: Vec2, streetEnd: Vec2) {
     link = between(streetEnd, start, 0.281)
   // The square gable is seen obliquely behind the high clerestory.
   // Its ridge parallels the water and the upper oak strip faces the pond.
-  for (const [a, b] of [
-    [river, row],
-    [link, start],
-  ])
-    edge(k, a, b, (w) => {
-      wall(k, w, 8.664, brick)
-      k.tri([-w / 2, 8.664, 0], [w / 2, 8.664, 0], [0, 10.01, 0], brick)
-      for (const side of [-1, 1]) k.rod((side * w) / 2, 8.664, 0.037, 0, 10.01, 0.037, 0.09, roof, 4)
-    })
+  darwinBridge(k, river, row, corner, streetEnd, link)
+  edge(k, link, start, (w) => {
+    wall(k, w, 8.664, brick)
+    k.tri([-w / 2, 8.664, 0], [w / 2, 8.664, 0], [0, 10.01, 0], brick)
+    for (const side of [-1, 1]) k.rod((side * w) / 2, 8.664, 0.037, 0, 10.01, 0.037, 0.09, roof, 4)
+  })
   edge(k, start, river, (w) => {
     wall(k, w, 8.664, brick)
     k.box(-0.406, 7.776, 0.061, 5.876, 1.744, 0.169, oak)
@@ -127,34 +125,16 @@ function bridgeEnd(k: Kit, river: Vec2, corner: Vec2, streetEnd: Vec2) {
     }
     k.box(2.555, 0.569, 0.036, 0.384, 0.225, 0.114, iron)
   })
-  edge(k, row, link, (w) => wall(k, w, 8.664, brick))
   const near = between(link, start),
     far = between(row, river)
   pitch(k, start, river, 8.664, near, far, 10.01, slate)
   pitch(k, row, link, 8.664, far, near, 10.01, slate)
   const centre = between(streetEnd, corner),
     mid = between(link, row)
-  edge(k, corner, streetEnd, (w) => {
-    wall(k, w, 4.595, brick)
-    k.tri([-w / 2, 4.595, 0], [w / 2, 4.595, 0], [0, 5.485, 0], brick)
-    for (const sign of [-1, 1]) k.rod((sign * w) / 2, 4.595, 0.032, 0, 5.485, 0.032, 0.069, stone, 4)
-    k.box(-2.731, 3.562, 0.03, 0.956, 1.159, 0.127, '#93826e')
-    for (const i of [-1, 0, 1]) k.box(-2.731 + i * 0.297, 3.562, 0.102, 0.186, 1.053, 0.044, '#b6a690')
-  })
-  edge(k, row, corner, (w) => wall(k, w, 4.595, brick))
   edge(k, streetEnd, link, (w) => wall(k, w, 4.595, brick))
   pitch(k, streetEnd, link, 4.595, link, link, 5.36, brick)
   pitch(k, row, corner, 4.595, mid, centre, 5.485, lead)
   pitch(k, streetEnd, link, 4.595, centre, mid, 5.485, lead)
-  k.at(34.331, 0, -8.326, 0, () => {
-    k.box(0, 6.227, 0, 1.846, 5.543, 1.88, '#9e927d')
-    for (const yaw of [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2])
-      k.at(0, 0, 0, yaw, () => {
-        for (const x of [-0.794, -0.264, 0.264, 0.794]) k.box(x, 6.736, 0.942, 0.047, 4.415, 0.041, '#796e60')
-        k.box(0, 7.737, 0.946, 1.89, 0.079, 0.089, iron)
-      })
-    k.box(0, 9.087, 0, 1.99, 0.198, 2.012, lead)
-  })
 }
 
 const model: BuildingDetail = {

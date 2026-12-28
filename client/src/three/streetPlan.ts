@@ -11,6 +11,7 @@ import { grocerRing } from './sidneyGrocerPlan'
 import { heffersRing, heffersStart } from './heffersPlan'
 import { apronRun, bankOpening } from './bridgeProfile'
 import { channels, hostelSlip, rails } from './causeway'
+import { bankReturn, clareBank } from './clareBankPlan'
 import { pembrokeIds, pembrokeClear } from './pembrokePlan'
 import { gibbsId, gateRadius, offset } from './blocks/gibbsPassage'
 import { pathologyColumns } from './blocks/pathologyPorchPlan'
@@ -531,7 +532,11 @@ export const regionalFurniture = [
   })),
   ...pathologyColumns,
 ]
-const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.railReserves]),
+// The return encloses a room with no exit. Its four wall faces alone
+// would leave the centre clear for a Blink or a map arrival.
+const bankWall = city.walls.find((f) => f.id === clareBank.id)!
+const bankRoom = { ...bankWall, points: bankReturn(bankWall.points) }
+const solid = cells([...buildings, nevileGate, bankRoom, ...region.buildings, ...region.railReserves]),
   furniture = withHomes([...regionalFurniture, ...closedSteps]),
   thinWalls = withHomes([...newerWalls, ...placeFences]),
   water = cells(waterAreas),
@@ -605,7 +610,7 @@ export function regionalCrossing(x: number, z: number, margin: number, accept?: 
   )
 }
 const lowWalls = city.walls
-  .filter((w) => ['w95406723', 'w95406726', 'w147488083', 'w158932507'].includes(w.id))
+  .filter((w) => ['w95406723', 'w95406726', 'w147488083', 'w158932507', clareBank.id].includes(w.id))
   .map(({ points }) => ({ points, box: boxOf([points]) }))
 // The enclosed Bridge of Sighs joins two private college buildings.
 // Its centre must not become an isolated public route or landing.

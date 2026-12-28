@@ -17,6 +17,11 @@
       "windows": "The 4 September 2000 photograph shows a pale stock wall with a flush door beside the Granary and closely spaced oak mullions under the low roof. Two gables rise at the bridge, with a timber lantern beside the higher one."
     },
     {
+      "name": "Bridge end and Silver Street corner",
+      "source": "https://www.geograph.org.uk/photo/6433827",
+      "windows": "N Chadwick’s view of 26 October 2018 shows the polychrome college arms above two dark louvres and a recessed timber door on the bridge face. A deep timber box projects from the street gable. Pale stock brickwork, a raised coping and a boarded ventilation lantern with a folded cap turn the corner."
+    },
+    {
       "name": "Reading gallery",
       "source": "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-1996-issue-1.pdf#page=16",
       "windows": "The Arup Journal, issue 1 of 1996, describes the oak cantilever, stable doors, warped monopitch, acoustic street wall and eastern ventilation lantern."
@@ -24,6 +29,7 @@
   ],
   "issues": [
     "The roof follows the two surveyed street segments and straight water edge. Its pitch, gallery depth, stair position and bridge-end window sizes are estimated from the photographs and height survey.",
+    "The parapet profile, lantern position and depths of the recesses are estimates from the oblique bridge view. The shield details are simplified, and the motto is illegible. The foreground shelter is separate from this footprint.",
     "The river stair is exterior detail over the water. Access remains at the public college approach."
   ]
 }

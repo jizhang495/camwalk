@@ -1,11 +1,12 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { yawOf } from '../streetPlan'
+import { jerwoodLaneGable } from './jerwoodLaneGable'
 import type { BuildingDetail } from './types'
 
 // Trinity Hall, Jerwood Library. The 2016 appraisal shows the stepped river
 // bays on p. 4, their lower lights on p. 2 and names brick, limed oak and tile
-// on p. 5. Pitches, depths, upper lights and the court return are estimates.
+// on p. 5. Pitches, depths and the court return are estimates.
 // https://www.greatercambridgeplanning.org/media/k14fr2v5/garret-hostel-lane.pdf#page=4
 // https://www.cambridge2000.com/cambridge2000/html/0007/P7211825.html
 const brick = 'brick:#ecb995'
@@ -186,24 +187,23 @@ export default {
           u = end
         }
       }
-      // Capped flue visible between the two gables from the west.
-      k.box(2.85, 13.16, -5.54, 1.29, 3.95, 1.04, brick)
-      for (const y of [14.72, 15.11]) k.box(2.85, y, -5.54, 1.47, 0.17, 1.19, brick)
+      // The flue stands behind the river gables. Sutton's bridge view
+      // picks out its four raised corners and stepped head against the sky.
+      k.at(2.85, 0, -5.54, 0, () => {
+        k.box(0, 13.16, 0, 1.29, 3.95, 1.04, brick)
+        for (const sign of [-1, 1]) {
+          k.box(0.48 * sign, 13.56, 0, 0.176, 3.19, 1.166, brick)
+          k.box(0, 13.56, 0.363 * sign, 1.415, 3.19, 0.176, brick)
+        }
+        for (const y of [14.35, 14.61]) k.box(0, y, 0, 1.47, 0.092, 1.21, brick)
+        k.box(0, 14.858, 0, 1.39, 0.37, 1.134, brick)
+        k.box(0, 15.11, 0, 1.47, 0.17, 1.19, 'stone:#ac9474')
+      })
     })
     k.at(lane[0], 0, lane[1], yawOf(lane, north), () => {
-      // The low lights sit behind the bridge rail. The upper bay projects
-      // above the footway, leaving the brick pier and its return exposed.
+      // The low lights sit behind the bridge rail.
       lights(k, 1.96, 1.78, 0.03, 3.33, 1.26, 5)
-      k.box(1.96, 6.805, 0.164, 3.57, 7.01, 0.42, panel)
-      for (const [y, h] of [
-        [5.19, 2.19],
-        [8.52, 1.44],
-        [9.85, 0.84],
-      ])
-        lights(k, 1.96, y, 0.393, 3.44, h, 7)
-      k.box(1.96, 3.307, 0.21, 3.64, 0.09, 0.486, lead)
-      k.box(4.62, 4.74, 0.038, 1.74, 9.64, 0.16, brick)
-      k.box(4.62, 9.56, 0.06, 1.82, 0.117, 0.19, 'stone:#ad987e')
+      jerwoodLaneGable(k, Math.hypot(north[0] - lane[0], north[1] - lane[1]), brick, tiles)
     })
     k.at(south[0], 0, south[1], yawOf(south, court), () => {
       for (const x of [2.22, 7.85]) {

@@ -19,10 +19,16 @@ import {
 } from '@camwalk/shared'
 import { city } from '../../client/src/geo'
 import { allTrees } from '../../client/src/geo/trees'
-import { nearest } from '../../client/src/three/streetPlan'
+import { nearest, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 import { anchorSteps } from '../../client/src/three/bridgeProfile'
 import { millApproach } from '../../client/src/three/life/millBerth'
+
+test('The enclosed riverside return and Clare boundary wall leave the garden walk clear', () => {
+  assert.equal(streetClear(-227.213, -152.129, 0.36), false)
+  assert.equal(streetClear(-224.205, -151.253, 0.36), false)
+  assert.equal(streetClear(-225.85, -154.59, 0.36), true)
+})
 
 test('Each boarding edge stays above the bank and level with the moored bow', () => {
   for (const berth of hireBerths) {

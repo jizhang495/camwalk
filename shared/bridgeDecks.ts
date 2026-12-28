@@ -43,6 +43,62 @@ function interpolate(levels: number[], step: number) {
   return levels[i] + (levels[i + 1] - levels[i]) * (step - i)
 }
 
+// Trinity Bridge, estimated in hundredths of the mapped span from Ben Harris
+// (geograph 1024580, 2008) and John Sutton (5997944, 2018). The two piers
+// straddle the old navigation channel. Retain both 2.30 m crossings of
+// the original chords including their slight asymmetry.
+export const trinityOpenings = [
+  [0, 26],
+  [30, 71],
+  [75, 100],
+] as const
+
+function trinitySoffits(crown: number[]) {
+  const levels = new Array<number>(101).fill(-0.16)
+  const spring = 0.16
+  const ellipse = (u: number, peak: number) => spring + (peak - spring) * Math.sqrt(1 - u * u)
+  const original = (i: number) => interpolate(crown, (i * deckSteps) / 100)
+  const clearance = 2.3
+  const crossing = (i: number) => i + (clearance - original(i)) / (original(i + 1) - original(i))
+  const west = crossing(36),
+    east = crossing(66),
+    middle = (west + east) / 2,
+    radius = (east - west) / 2
+  // Leave at least 14 cm of cover below the surveyed road. Blend the
+  // shallow parabola with a steeper curve as it meets each shoulder,
+  // turning slightly faster towards the narrower eastern springing.
+  const rise = 0.33
+  for (const [a, b] of trinityOpenings) {
+    for (let i = a; i <= b; i++) {
+      if (a === 0 || b === 100) {
+        levels[i] = ellipse((2 * i - a - b) / (b - a), a === 0 ? 2.02 : 2.12)
+        continue
+      }
+      const power = i < middle ? 7 : 9
+      const t = Math.abs(i - middle) / radius
+      if (t <= 1) {
+        levels[i] = clearance + rise * (1 - (t * t + t ** power) / 2)
+      } else {
+        // Match the crown's slope at the channel edge and turn to a
+        // vertical tangent at the pier.
+        const run = i < middle ? west - a : b - east
+        const u = (i < middle ? west - i : i - east) / run
+        const bend = 1 - (rise * (power + 2) * run) / (radius * (clearance - spring))
+        levels[i] = spring + (clearance - spring) * Math.sqrt((1 - u) * (1 + bend * u))
+      }
+    }
+  }
+  // Boats and the camera meet straight chords. Lift the two chords
+  // crossing 2.30 m by the interpolation error at the original edges.
+  for (const edge of [west, east]) {
+    const i = Math.floor(edge)
+    const lift = clearance - interpolate(levels, edge)
+    levels[i] += lift
+    levels[i + 1] += lift
+  }
+  return levels
+}
+
 // Soffits are estimates from the side elevations. Keep the shape of
 // each opening independent of the road profile, especially at Silver
 // Street where the road itself is nearly level over the stone arch.
@@ -53,7 +109,8 @@ function section(
   height: Grade,
   underside: (deck: number, u: number, x: number) => number,
   approach = 0,
-  offset = 0
+  offset = 0,
+  vault?: (crown: number[]) => number[]
 ) {
   const dx = b[0] - a[0],
     dz = b[1] - a[1]
@@ -70,7 +127,9 @@ function section(
   const samples = (sample: Grade) =>
     Array.from({ length: deckSteps + 2 * approach + 1 }, (_, i) => sample((i - approach) / deckSteps))
   const top = samples(height),
-    bottom = samples(soffit)
+    crown = samples(soffit),
+    bottom = vault ? vault(crown) : crown,
+    subdivisions = (bottom.length - 1) / (top.length - 1)
   return {
     point,
     w,
@@ -83,8 +142,9 @@ function section(
     half,
     top,
     bottom,
+    subdivisions,
     height: (t: number) => interpolate(top, t * deckSteps + approach),
-    soffit: (t: number) => interpolate(bottom, t * deckSteps + approach),
+    soffit: (t: number) => interpolate(bottom, (t * deckSteps + approach) * subdivisions),
   }
 }
 
@@ -140,7 +200,10 @@ const sections: Record<string, ReturnType<typeof section>> = {
     [-239.39, -295.48],
     2.15,
     grade([0, 2.28], [0.25, 2.6], [0.5, 2.78], [0.75, 2.73], [1, 2.53]),
-    (deck, u) => deck - 0.3 - 1.42 * u * u
+    (deck, u) => deck - 0.3 - 1.42 * u * u,
+    0,
+    0,
+    trinitySoffits
   ),
 }
 
@@ -161,7 +224,7 @@ function elevation(x: number, z: number, below: boolean, margin: number) {
     if (below && Math.abs(u) >= 1) return 0
     const levels = below ? span.bottom : span.top
     const step = ((1 + u) * deckSteps) / 2 + span.approach
-    return Math.max(0, interpolate(levels, step))
+    return Math.max(0, interpolate(levels, below ? step * span.subdivisions : step))
   }
 }
 

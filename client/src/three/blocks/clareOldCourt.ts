@@ -1,5 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { windowGlass } from '../wallPanel'
+import { collegeGlazing } from './collegeGlazing'
 
 // Old Court, shared by both gatehouses, the Hall, the Lodge and the Chapel.
 // The string courses run level round the court as the ground falls to the Cam.
@@ -10,6 +12,15 @@ export const cornice = 11.42
 export const ketton = 'stone:#f2debb'
 export const trim = 'stone:#fff5e8'
 export const weathered = 'stone:#bba17e'
+// Keep the warm Ketton colour on the Cam, using the lighter variant of
+// the same coursed scan. The pale shafts and pilasters are distinct from
+// the weathered hoods on both bright and overcast days.
+export const courtStone = { ketton, trim, weathered }
+export const riverStone = {
+  ketton: 'portland:#fff0d8',
+  trim: 'portland:#fff8ea',
+  weathered: 'portland:#d7c3a5',
+}
 export const roof = 'slate:#bbad94'
 export const iron = 'metal:#343234'
 export const sides = [-1, 1] as const
@@ -62,7 +73,7 @@ export function valley(k: Kit, foot: Vec2, a: Vec2, b: Vec2) {
   ])
 }
 
-export function rail(k: Kit, x: number, w: number, spans: number) {
+export function rail(k: Kit, x: number, w: number, spans: number, { ketton, trim } = courtStone) {
   const y = cornice
   k.box(x, y - 0.24, 0.055, w, 0.28, 0.27, ketton)
   k.box(x, y - 0.075, 0.102, w, 0.15, 0.47, trim)
@@ -152,19 +163,44 @@ export function arch(
   }
 }
 
-export function dormer(k: Kit, x: number, round = false) {
-  const y = cornice + 1.145
-  k.box(x, y - 0.49, -1.354, 1.715, 1.104, 1.848, '#e4ded1')
-  strip(k, x, y - 0.425, -0.408, 1.36, 0.89, 'glass:#415061')
+export function dormer(k: Kit, x: number, round = false, river = false) {
+  // The Master's Garden lights rise above the balustrade. Keep their
+  // painted faces forward of the lead cheeks and below the existing ridge.
+  const lift = river ? 0.706 : 0
+  const y = cornice + 1.145 + lift
+  k.box(x, y - 0.49 - lift / 2, -1.354, 1.715, 1.104 + lift, 1.848, river ? 'metal:#d5c7b1' : '#e4ded1')
+  if (river) {
+    strip(k, x, y - 0.493, -0.42, 1.707, 1.034, '#eeeae2')
+    k.box(x, y - 0.01, -0.355, 1.881, 0.103, 0.232, '#e8e6df')
+  }
+  strip(k, x, y - 0.425, -0.408, 1.36, 0.89, river ? 'glass:#b4bfc1' : 'glass:#415061')
   strip(k, x, y - 0.425, -0.395, 0.068, 0.89, '#d8d7c9')
-  if (round) arch(k, x, y, -0.34, 0.813, 0.44, 0.126, '#f1ede5', '#a4a3a3', false, 2.014)
+  if (round)
+    arch(
+      k,
+      x,
+      y,
+      -0.34,
+      0.813,
+      river ? 0.61 : 0.44,
+      0.126,
+      '#f1ede5',
+      river ? 'metal:#adaca7' : '#a4a3a3',
+      false,
+      2.014
+    )
   else {
     // Fold a pair of lead slopes behind each triangular cheek.
-    const peak: P = [x, y + 0.593, -0.316]
+    const peak: P = [x, y + (river ? 0.687 : 0.593), -0.316]
     const back = -2.496
     const left: P = [x - 0.966, y, -0.316]
     const right: P = [x + 0.966, y, -0.316]
     k.tri(left, right, peak, '#f1ede5')
+    if (river) {
+      for (const s of sides)
+        k.box(x + s * 0.483, y + 0.3435, -0.309, 1.254, 0.089, 0.146, 'metal:#adaca7', 0, 0, -s * 0.618)
+      k.tri([x + 0.966, y, back], [x - 0.966, y, back], [x, peak[1], back], 'metal:#888989')
+    }
     for (const [a, b] of [
       [left, peak],
       [peak, right],
@@ -179,17 +215,20 @@ export function dormer(k: Kit, x: number, round = false) {
 
 // Carved chimney stacks are substantial features visible from the river.
 // The arched recesses start well above the restored Collyweston slates.
-export function stack(k: Kit, x: number, z: number, height = 17.7) {
+export function stack(k: Kit, x: number, z: number, height = 17.7, finish = courtStone) {
+  const { ketton, trim } = finish
+  const inset = finish === riverStone ? 'portland:#efe2ca' : finish.weathered
   k.box(x, (height + cornice) / 2, z, 1.32, height - cornice, 1.32, ketton)
   for (const y of [13.88, height - 0.38, height]) k.box(x, y, z, 1.61, 0.19, 1.61, trim)
+  if (finish === riverStone) k.box(x, height - 0.114, z, 1.693, 0.081, 1.693, 'metal:#888070')
   for (const s of sides)
     for (const t of sides)
       k.box(x + s * 0.62, (14.04 + height) / 2, z + t * 0.62, 0.23, height - 14.04, 0.23, trim)
   for (let i = 0; i < 4; i++)
     k.at(x, 0, z, (i * Math.PI) / 2, () => {
       const top = height - 0.875
-      strip(k, 0, (top + 14.174) / 2, 0.672, 0.78, top - 14.174, weathered)
-      arch(k, 0, top, 0.672, 0.39, 0.31, 0.064, weathered)
+      strip(k, 0, (top + 14.174) / 2, 0.672, 0.78, top - 14.174, inset)
+      arch(k, 0, top, 0.672, 0.39, 0.31, 0.064, inset, trim)
     })
 }
 
@@ -268,6 +307,7 @@ export function staircase(k: Kit, x: number, curved = false) {
 // Closed at the mapped gate line on both sides, as in the collision plan.
 // The two courses of the west arch straddle the Lodge boundary.
 export function gate(k: Kit, east: boolean, inside: boolean) {
+  const { ketton, trim, weathered } = east || inside ? courtStone : riverStone
   const r = east ? 1.76 : 1.48
   const y = east ? 2.66 : 2.41
   const head = y + r + 0.62
@@ -380,10 +420,23 @@ export function lantern(k: Kit, x: number, z: number, chapel: boolean) {
 // The Backs elevation has small-pane sashes between giant pilasters in
 // place of the alternating stone mullions around the court itself.
 // https://stories.clare.cam.ac.uk/the-campaign-for-old-court/index.html
-export function sash(k: Kit, x: number, y: number, w: number, h: number) {
+export function sash(k: Kit, x: number, y: number, w: number, h: number, riverBay?: number) {
+  const { trim, weathered } = riverBay === undefined ? courtStone : riverStone
   k.box(x, y, 0.045, w + 0.266, h + 0.194, 0.142, weathered)
   k.box(x, y, 0.104, w + 0.118, h + 0.096, 0.072, '#ddd4c3')
-  strip(k, x, y, 0.155, w, h, 'glass:#46505b')
+  if (riverBay === undefined) strip(k, x, y, 0.155, w, h, 'glass:#46505b')
+  else {
+    // The upper rooms look out over the open river. Use a warmer, lighter
+    // reflection than on the shaded garden storey. Keep the odd blind.
+    const seed = riverBay * 13 + Math.round(7 * y)
+    if (y < 3 || seed % 5 === 0)
+      collegeGlazing(k, x, y, 0.165, w, h, { style: 'sash', seed, curtain: y < 3 ? 'parted' : 'drawn' })
+    else {
+      const tint = ['glass:#bcb7a9', 'glass:#9ca5a7', 'glass:#a2a196', 'glass:#b6bdbf'][seed % 4]
+      windowGlass(k, x, y + h / 4, 0.156, w, h / 2, seed, false, tint)
+      windowGlass(k, x, y - h / 4, 0.156, w, h / 2, seed, true, tint)
+    }
+  }
   for (const s of sides) strip(k, x + (s * w) / 6, y, 0.176, 0.027, h, '#e0d7c2')
   const rows = h > 2.44 ? 8 : 6
   for (let j = 1; j < rows; j++)
@@ -392,17 +445,21 @@ export function sash(k: Kit, x: number, y: number, w: number, h: number) {
 }
 
 export function riverfront(k: Kit, x: number, w: number, bays: number, ordinal: number) {
-  rail(k, x, w, bays)
-  k.box(x, 1.382, 0.026, w, 4.417, 0.09, 'stone:#d6b588')
+  const { ketton, trim, weathered } = riverStone
+  rail(k, x, w, bays, riverStone)
+  k.box(x, cornice - 0.154, 0.151, w, 0.086, 0.298, 'metal:#928a7e')
+  k.box(x, 1.382, 0.026, w, 4.417, 0.09, weathered)
+  k.box(x, 7.37, -0.036, w, 7.468, 0.108, ketton)
   k.box(x, 3.473, 0.096, w, 0.195, 0.262, weathered)
   k.box(x, 3.648, 0.137, w, 0.161, 0.334, trim)
   k.box(x, 0.382, 0.061, w, 0.136, 0.197, trim)
   const step = w / bays
   for (let i = 0; i < bays; i++) {
     const u = x + (i + 0.5 - bays / 2) * step
-    sash(k, u, 1.911, 1.169, 2.091)
-    sash(k, u, 5.322, 1.201, 2.781)
-    sash(k, u, 9.309, 1.173, 1.785)
+    const bay = ordinal + i
+    sash(k, u, 1.911, 1.169, 2.091, bay)
+    sash(k, u, 5.322, 1.201, 2.781, bay)
+    sash(k, u, 9.309, 1.173, 1.785, bay)
     arch(k, u, 7.09, 0.179, 0.932, 0.419, 0.142, weathered, ketton, false, 0.216)
     k.box(u, 7.034, 0.138, 2.123, 0.135, 0.32, trim)
     k.box(u, 7.051, 0.229, 0.343, 0.657, 0.265, ketton)
@@ -411,7 +468,7 @@ export function riverfront(k: Kit, x: number, w: number, bays: number, ordinal: 
     k.box(pier, 7.304, 0.045, 0.57, 7.204, 0.208, trim)
     k.box(pier, 3.931, 0.111, 0.753, 0.291, 0.307, ketton)
     k.box(pier, 10.643, 0.113, 0.774, 0.287, 0.352, ketton)
-    k.box(pier + 0.337, 5.451, 0.167, 0.064, 11.336, 0.076, iron)
-    dormer(k, u, (ordinal + i) % 3 === 0)
+    if (bay !== 0) k.box(pier + 0.337, 5.451, 0.167, 0.064, 11.336, 0.076, iron)
+    k.at(u, 0, -0.5, 0, () => dormer(k, 0, bay % 3 === 0, true))
   }
 }

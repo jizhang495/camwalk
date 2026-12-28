@@ -51,6 +51,7 @@ import { railFenceJoins } from './regional/railBoundary'
 import { classicsLink } from './regional/classicsLink'
 import { johnsCoping } from './regional/johnsRails'
 import { foundressCoping } from './foundressWall'
+import { bankSpans, clareBank } from './clareBankPlan'
 import { perimeter } from './Perimeter'
 import { region } from '../geo/region'
 import {
@@ -95,12 +96,14 @@ export const chairs = cafe.flatMap(([x, z]) => [
 
 export function deck(
   f: Feature,
-  segment: (a: Vec2, b: Vec2, c: Vec2, d: Vec2, low: number, high: number, t: number, u: number) => void
+  segment: (a: Vec2, b: Vec2, c: Vec2, d: Vec2, low: number, high: number, t: number, u: number) => void,
+  subdivisions = 1
 ) {
   const { point, w, height, approach } = bridgeSection(f)
-  for (let i = -approach; i < deckSteps + approach; i++) {
-    const t = i / deckSteps,
-      u = (i + 1) / deckSteps
+  const steps = deckSteps * subdivisions
+  for (let i = -approach * subdivisions; i < steps + approach * subdivisions; i++) {
+    const t = i / steps,
+      u = (i + 1) / steps
     segment(point(t, -w), point(t, w), point(u, w), point(u, -w), height(t), height(u), t, u)
   }
 }
@@ -498,6 +501,15 @@ export function collisionTrimesh(fields?: TerrainField[]) {
       loop(collisionRing(f), 3.94)
       continue
     }
+    if (f.id === clareBank.id) {
+      // The retaining wall and the garden return use fixed levels above the Cam.
+      for (const { a, b, top } of bankSpans(f.points)) {
+        absoluteWall(a, b, top)
+        const guard = Math.max(terrainHeight(...a), terrainHeight(...b)) + jumpGuard
+        if (guard > top) guardWall(a, b, guard, top)
+      }
+      continue
+    }
     if (f.id === 'w158932507') {
       // Match the coping chord at St John's. A sensor above the stone
       // keeps the jump guard without pulling in the chase camera.
@@ -522,7 +534,7 @@ export function collisionTrimesh(fields?: TerrainField[]) {
     // The bike racks provide an elevated takeoff beside the high brick
     // enclosures on Hobson Street. Match the coping modelled in EastPaving.
     const hobson = ['w147488061', 'w147488079', 'w147488083'].includes(f.id)
-    const coping = f.id === foundressCoping.id ? foundressCoping.top : 1.48
+    const coping = f.id === foundressCoping.id ? foundressCoping.top : f.id === 'w148215658' ? 2.8 : 1.48
     const height = f.id === 'w166139327' ? 4.2 : hobson ? 3.05 : low ? 0.62 : coping
     // The two low King's Parade walls can still be hopped in both directions.
     const segment = low ? wall : fence
@@ -546,7 +558,7 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   const bridgeRail = 1.5
   for (const f of bridges) {
     if (!raised(f)) continue
-    const { soffit, top } = bridgeSection(f)
+    const { soffit, top, subdivisions } = bridgeSection(f)
     const guard = Math.max(...top) + jumpGuard
     const apron = bankApron(f)
     if (apron) {
@@ -557,30 +569,36 @@ export function collisionTrimesh(fields?: TerrainField[]) {
       guardWall(a, d, guard, y + bridgeRail, end + bridgeRail)
       guardWall(b, c, guard, y + bridgeRail, end + bridgeRail)
     }
-    deck(f, (a, b, c, d, l, h, t, u) => {
-      quad(a, b, c, d, l, h)
-      const approach = t < 0 || u > 1
-      // A camera swinging up from a punt meets the underside before
-      // the road. Keep the ceiling between the abutments only.
-      if (!approach) quad(b, a, d, c, soffit(t), soffit(u))
-      // The sides of the arch end at the soffit, clear of the river.
-      // The short road approaches have solid retaining walls to ground.
-      for (const [start, end] of [
-        [a, d],
-        [b, c],
-      ]) {
-        const rail = approach ? 0 : bridgeRail
-        absoluteWall(
-          start,
-          end,
-          l + rail,
-          approach ? terrainHeight(...start) - 0.25 : soffit(t),
-          h + rail,
-          approach ? terrainHeight(...end) - 0.25 : soffit(u)
-        )
-        if (!approach) guardWall(start, end, guard, l + rail, h + rail)
-      }
-    })
+    // Follow the narrower chords at Trinity's piers. Intermediate road
+    // levels interpolate the original straight deck segments exactly.
+    deck(
+      f,
+      (a, b, c, d, l, h, t, u) => {
+        quad(a, b, c, d, l, h)
+        const approach = t < 0 || u > 1
+        // A camera swinging up from a punt meets the underside before
+        // the road. Keep the ceiling between the abutments only.
+        if (!approach) quad(b, a, d, c, soffit(t), soffit(u))
+        // The sides of the arch end at the soffit, clear of the river.
+        // The short road approaches have solid retaining walls to ground.
+        for (const [start, end] of [
+          [a, d],
+          [b, c],
+        ]) {
+          const rail = approach ? 0 : bridgeRail
+          absoluteWall(
+            start,
+            end,
+            l + rail,
+            approach ? terrainHeight(...start) - 0.25 : soffit(t),
+            h + rail,
+            approach ? terrainHeight(...end) - 0.25 : soffit(u)
+          )
+          if (!approach) guardWall(start, end, guard, l + rail, h + rail)
+        }
+      },
+      subdivisions
+    )
   }
   // The regional decks include their approaches. Leave the ground
   // below them open for towpaths and make the soffit a real ceiling.

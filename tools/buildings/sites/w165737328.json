@@ -11,6 +11,11 @@
       "windows": "Cambridge 2000, 24 August 2000. Only the right-hand bay with a flat attic parapet and the polygonal corner belong to this outline. The red-brick oriel has stone bands, three main lights and splayed returns. The lower tiers have transoms."
     },
     {
+      "name": "Latham Lawn · East oriel detail",
+      "source": "https://www.geograph.org.uk/photo/5145224",
+      "windows": "N Chadwick, Trinity Hall, 9 April 2016. The oriel immediately east of the black downpipe has square leadwork below cusped stone heads, three framed reliefs across its front and a single relief on the visible splay. A narrow fretwork band separates the upper tiers. Yellow-green climbers follow the ground-floor sill and the wide pier."
+    },
+    {
       "name": "Side door beside the Old Library",
       "source": "https://darkhearttravel.com/trinity-hall/",
       "windows": "Jonathan Goddard, 27 August 2014, DSC_0567. The view across the end of Library Court shows an arched dark timber door below a lamp and inset shield, an upper brick flank and a narrow glazed return."
@@ -23,7 +28,8 @@
   ],
   "issues": [
     "The same college reference also occurs on w165737340. Keep the two outlines separate.",
-    "The attic edge is estimated at 13.35 m between the survey eave and ridge values. The shallow oriel projection, flue positions, simplified shield and windows away from the lawn on the courtyard flank are approximate."
+    "The attic edge is estimated at 13.35 m between the survey eave and ridge values. The shallow oriel projection, flue positions, simplified shield and windows away from the lawn on the courtyard flank are approximate.",
+    "The relief pattern is simplified. The concealed splay is inferred by symmetry and the climbers represent their appearance in April 2016."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-28"
 }

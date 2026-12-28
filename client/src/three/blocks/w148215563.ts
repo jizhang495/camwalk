@@ -110,7 +110,7 @@ export default {
       gate(k, face)
       return true
     }
-    // Silver Street is covered by its existing photograph and returns.
+    // QueensPhoto supplies the separate Silver Street elevation.
     const south = z > 181
     const n = south ? 4 : 3
     const inset = south ? 1.79 : 0
