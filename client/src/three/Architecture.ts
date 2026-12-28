@@ -6,6 +6,9 @@ import { arcadeWallSegments } from './grandArcade/portals'
 import { cavendishWallSegments } from './cavendishGate'
 import { paintSidneyGrocer } from './sidneyGrocer'
 import { grocerEnd } from './sidneyGrocerPlan'
+import { paintHeffers } from './heffers'
+import { heffersStart } from './heffersPlan'
+import { malcolmMass } from './MalcolmStreet'
 import { walks, underStorey, coveredWalk } from './coveredWalks'
 import { eastFacade } from './EastFrontages'
 import { surveyHeight, surveyLift } from '../geo/heights'
@@ -16,7 +19,7 @@ import { southSidneyFront, southSidneyHeight } from './SouthernSidney'
 import { senateHouse } from './Senate'
 import { hillDetail, replacesHillWall } from './SenateHill'
 import { guildReturn } from './Guildhall'
-import { hasParadePhoto } from './ParadePhoto'
+import { hasParadeFront } from './ParadePhoto'
 import { arcade, courtBay, courtEave, riverDrop } from './queensLevels'
 import { Box2, ShapeUtils, Vector2 } from 'three'
 import { city, type Feature, type Vec2 } from '../geo'
@@ -345,6 +348,7 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
   }
   if (!ordinary.has(b)) return addition()
   if (model?.mass?.(k, b)) return
+  if (malcolmMass(k, b)) return addition()
   // St Bene’t’s has separate roofs on its aisles, nave, porch and tower.
   // The Friar House wing is also tagged as a redundant university block.
   if (b.id === 'w134521042' || b.id === 'w500921624') return addition()
@@ -482,10 +486,16 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
   // Seat the exported roof 4 mm into the walls to avoid coincident faces
   // casting black seams in offline renders. Preserve the live mesh.
   const roofBase = k.scope === 'building' ? h - 0.004 : h
-  roof(k, top, roofBase, rise, model?.roof ?? (old ? clay : 'slate:' + slate), sample)
+  const roofFinish = b.id === 'w1288648577' ? 'agedClay:#885c49' : old ? clay : 'slate:' + slate
+  roof(k, top, roofBase, rise, model?.roof ?? roofFinish, sample)
   model?.extra?.(k, footprint, h)
   if (b.id === 'w149032866') paintEagle(k)
   if (b.id === 'w13864475') paintSidneyGrocer(k)
+  if (b.id === 'w1288648577') paintHeffers(k, h)
+  // The bookshop and Blue Boar share three mapped edges. The display
+  // returns and the lobby replace both copies of the original wall.
+  const bookshop = heffersStart(b.id)
+  const frontage = bookshop === undefined ? undefined : b.points.slice(bookshop, bookshop + 4)
   coveredWalk(k, b.id, wall)
   if (lodge) queens(k, k.scope === 'district' ? foundationLevel(footprint) : undefined)
   const entrances = b.points.filter((p) => doors.has(p.join(',')))
@@ -510,6 +520,9 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
       if (ref === 'SID010' && a[0] < 172.6 && v[0] < 172.6) continue
       // paintEagle spans all three mapped edges along the recessed south wall.
       if (b.id === 'w149032866' && Math.min(a[1], v[1]) > 3) continue
+      if (frontage?.includes(a) && frontage.includes(v)) continue
+      // The gallery recess replaces both skins of the shared Blue Boar wall.
+      if ((b.id === 'w1288648586' || b.id === 'w13864467') && a[0] === 44.88 && v[0] === 46.82) continue
       if (length(a, v) > 0.015)
         segments(b.id, a, v, (a, v, bottom, top = h) =>
           k.at((a[0] + v[0]) / 2, 0, (a[1] + v[1]) / 2, yawOf(a, v), () => {
@@ -589,7 +602,7 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
         // The Cripps photograph wraps round the short return towards
         // Silver Street. Generic floor bands there cut through the glass.
         if (ref === 'QUEENS011' && x > -212 && z > 165 && z < 218 && Math.sin(yaw) > 0.45) return
-        if (parade && Math.sin(yaw) < -0.69 && x - west < 4 && hasParadePhoto(b.id)) return
+        if (parade && Math.sin(yaw) < -0.69 && x - west < 4 && hasParadeFront(b.id)) return
         // Omit the glazing, trim and signs inside party walls.
         if ((shared.get(edgeId(a, v)) ?? 0) > 1) return
         const detail = (Math.abs(x) < 165 && z > -210 && z < 42) || queen || ref.startsWith('KINGS')
@@ -651,6 +664,9 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
         band(0.27 + base / 2, 0.035, 0.54 - base, 0.141, college ? 'stone:#afa699' : '#716861')
         for (let j = 0; j < bays; j++) {
           const u = (j + 0.5) * step - w / 2
+          // Whewell’s oriel and the two bays beside it turn the corner
+          // onto the long south elevation. Their own lights fill this span.
+          if (b.id === 'r2214089' && w > 40 && v[0] > 136 && w / 2 - u < 6.8) continue
           if (j === entry && doorX !== undefined)
             doorway(k, doorX, step - 0.154, college, college ? oak : paints[id % paints.length], fit)
           for (let l = j === entry ? 1 : 0; l < n; l++) {

@@ -3,7 +3,7 @@ import type { Kit } from './kit'
 import { gatePanels, gateRelief } from './ChristsGate'
 import { christsLane } from './ChristsLane'
 import { christsGable, christsRange } from './ChristsRange'
-import { malcolmTerrace } from './MalcolmStreet'
+import { passageReturn } from './marketPassageArches'
 import { yusufHamied } from './YusufHamied'
 
 // Front walls in the eastern street survey (tools/streets/east.json).
@@ -478,10 +478,9 @@ export function eastFacade(
     cover(k, w, h, buff)
     row(k, w, 4.654, 2, 1.415)
     shop(k, 0, w - 0.08, id === 'w1038002874' ? '#282829' : '#495355', 'restaurantWindow:#ccbfad')
-  } else if (malcolmTerrace(k, id, w, h, nx)) return true
-  else if (id === 'w1099846444' && nz > 0.81 && w > 20) theatre(k, w, h)
+  } else if (id === 'w1099846444' && nz > 0.81 && w > 20) theatre(k, w, h)
   else if (id === 'w1288730359' && nz < -0.8 && w > 18) {
-    georgian(k, w, h, 'stock:#f4e3c8', 7)
+    passageReturn(k, w, h)
     shop(k, 0, w - 0.11, '#222123', 'glass:#514845', 'MASH', white, sans)
   } else if (id === 'w1038002873' && nx < -0.91 && w > 18) {
     georgian(k, w, h, 'plaster:#f4ede3', 7)

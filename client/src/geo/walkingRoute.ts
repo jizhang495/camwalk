@@ -488,20 +488,6 @@ export const landmarks = [
     aliases: ['indelibly', 'the lawson gallery', '7 kings parade', '8 kings parade'],
   },
   {
-    name: '9 King’s Parade',
-    pos: [6.6, -36],
-    view: [16.3, -38.2],
-    pitch: 0.204,
-    aliases: ['wilfreds', 'wilfreds of cambridge'],
-  },
-  {
-    name: '10 King’s Parade',
-    pos: [7.38, -44.2],
-    view: [16.9, -43.9],
-    pitch: 0.243,
-    aliases: ['primavera', 'primavera gallery'],
-  },
-  {
     name: 'Fudge Kitchen',
     pos: [8.4, -48.9],
     view: [17.3, -48.8],

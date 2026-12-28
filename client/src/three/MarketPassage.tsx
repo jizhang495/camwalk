@@ -4,6 +4,7 @@ import type { Vec2 } from '../geo'
 import { build, disposeGroup, paintedSheet, type Kit } from './kit'
 import { buildingLevel } from './foundations'
 import { Panels } from './MarketPhoto'
+import { passageLane } from './marketPassageLane'
 import { nightGlow } from './materials'
 import { sidneyPhotos } from './sidneyPhotos'
 import { trackReflection } from './textureDetail'
@@ -114,14 +115,12 @@ function upperFloors(k: Kit, width: number) {
   })
 }
 
-function optician(k: Kit, w: number, side: boolean) {
-  if (!side) {
-    k.cyl(0, 3.066, 0.902, 0.356, 0.356, 0.13, paint, 40, 0, 0, Math.PI / 2)
-    k.rod(0, 3.068, 0.24, 0, 3.068, 0.607, 0.036, paint)
-    k.rod(0, 3.578, 0.19, 0, 3.405, 0.945, 0.029, paint)
-    k.rod(0, 3.404, 0.902, 0, 3.465, 0.902, 0.025, paint)
-  }
-  const cut = side ? [0, w * 0.39, w * 0.661, w] : [0, w * 0.342, w * 0.658, w]
+function optician(k: Kit, w: number) {
+  k.cyl(0, 3.066, 0.902, 0.356, 0.356, 0.13, paint, 40, 0, 0, Math.PI / 2)
+  k.rod(0, 3.068, 0.24, 0, 3.068, 0.607, 0.036, paint)
+  k.rod(0, 3.578, 0.19, 0, 3.405, 0.945, 0.029, paint)
+  k.rod(0, 3.404, 0.902, 0, 3.465, 0.902, 0.025, paint)
+  const cut = [0, w * 0.342, w * 0.658, w]
   k.box(w / 2, 3.405, 0.114, w, 0.747, 0.39, paint)
   for (const [y, h, d] of [
     [2.997, 0.115, 0.383],
@@ -137,9 +136,9 @@ function optician(k: Kit, w: number, side: boolean) {
       b = cut[i + 1],
       x = (a + b) / 2,
       s = b - a
-    const door = !side && i === 1
+    const door = i === 1
     if (!door) {
-      if (!side) eyewear(k, x, s)
+      eyewear(k, x, s)
       k.box(x, 0.247, 0.164, s, 0.475, 0.376, paint)
       for (const y of [0.085, 0.392, 0.465]) k.box(x, y, 0.293, s, 0.058, 0.174, '#343942')
       k.box(x, 0.245, 0.355, s - 0.25, 0.176, 0.028, '#30343b')
@@ -154,8 +153,7 @@ function optician(k: Kit, w: number, side: boolean) {
       for (const y of [0.82, 1.34]) k.rod(b - 0.28, y, 0.111, b - 0.28, y, 0.26, 0.014, bronze)
       k.rod(b - 0.28, 0.77, 0.26, b - 0.28, 1.39, 0.26, 0.023, bronze)
     }
-    if (!side) arch(k, x, 2.459, 0.273, s / 2 - 0.044, 0.49, 0.061, paint)
-    if (side) k.box(x, 1.718, 0.263, 0.041, 2.522, 0.068, '#242432')
+    arch(k, x, 2.459, 0.273, s / 2 - 0.044, 0.49, 0.061, paint)
   }
   for (const x of cut) {
     const heavy = x === 0 || x === w
@@ -176,8 +174,7 @@ function optician(k: Kit, w: number, side: boolean) {
 }
 
 function passage(k: Kit, w: number) {
-  const stop = 8.02
-  k.box(2.38, 6.971, -0.063, 4.76, 6.453, 0.374, 'stone:#fff5e2')
+  k.box(2.38, 6.971, -0.063, 4.76, 6.453, 0.374, 'render:#f7f5ed')
   for (const x of [1.24, 3.45])
     for (const y of [5.31, 8.341]) {
       k.box(x, y, 0.142, 1.664, 2.282, 0.064, '#e4d7c0')
@@ -185,22 +182,7 @@ function passage(k: Kit, w: number) {
       k.box(x, y - 1.118, 0.177, 1.75, 0.096, 0.157, alabaster)
     }
   k.box(2.387, 10.056, 0.085, 4.89, 0.229, 0.429, alabaster)
-  k.box((w + 4.76) / 2, 6.26, -0.102, w - 4.76, 5.412, 0.416, 'stone:#d1aa76')
-  for (let j = 0; j < 8; j++) {
-    const x = 5.714 + ((w - 4.76) / 8) * j
-    for (const y of [4.948, 7.567]) windowBay(k, x, y, 0.881, 1.717, true)
-  }
-  k.box(w / 2 + 2.323, 8.997, 0.097, w - 4.63, 0.134, 0.301, 'stone:#c1a177')
-  optician(k, stop, true)
-  k.box((w + stop) / 2, 1.766, -0.035, w - stop, 3.56, 0.225, 'brick:#caa284')
-  for (let j = 0; j < 5; j++) {
-    const x = stop + ((j + 0.5) * (w - stop)) / 5
-    k.box(x, 1.598, 0.096, 2.325, 3.187, 0.113, paint)
-    k.box(x, 1.743, 0.157, 2.066, 2.46, 0.071, 'shopWindow:#c1b7a4')
-    k.box(x, 1.75, 0.215, 0.074, 2.64, 0.12, paint)
-  }
-  k.box((w + stop) / 2, 3.462, 0.126, w - stop, 0.636, 0.23, '#433a34')
-  k.box((w + stop) / 2, 3.808, 0.175, w - stop, 0.12, 0.365, '#5a4c42')
+  passageLane(k, w, 4.76)
 }
 
 // The storefront reference shows the shelves but does not resolve individual
@@ -486,7 +468,8 @@ function labelSheet(c: CanvasRenderingContext2D, scale: number) {
 
 // Project the corresponding opposite frontage into the window along the
 // reflected eye ray. Display stock and the reflection have different parallax.
-// This uses the bookshop plate already loaded by NorthSidney, no second render.
+// Reuse the two opposite elevations from NorthSidney. The closer, more
+// oblique passage needs a weaker reflection to keep the stock visible.
 function glazing(geometry: T.BufferGeometry, lane: boolean) {
   const opposite = sidneyPhotos.get(lane ? '/sidney-north/market-passage.jpg' : '/sidney-north/books.jpg')
   const mat = new T.ShaderMaterial({
@@ -514,7 +497,8 @@ function glazing(geometry: T.BufferGeometry, lane: boolean) {
         float incidence=max(.075,dot(ray,n));
         vec3 q=at+ray*distanceToWall/incidence;
         q.y-=oppositeLevel;
-        float x=distanceToWall>6. ? dot(q.xz-vec2(212.12,-267.60),vec2(.335,.942)) : dot(q.xz-vec2(178.13,-272.75),vec2(.922,-.382));
+        bool passage=distanceToWall<6.;
+        float x=passage ? dot(q.xz-vec2(178.13,-272.75),vec2(.922,-.382)) : dot(q.xz-vec2(212.12,-267.60),vec2(.335,.942));
         // Beyond the bookshop reflect the adjacent wall, avoiding repeated shop signs.
         vec2 st=vec2(x/16.,.23+q.y*.086);
         float outside=1.-smoothstep(-.09,.035,st.x)+smoothstep(.968,1.11,st.x);
@@ -525,6 +509,7 @@ function glazing(geometry: T.BufferGeometry, lane: boolean) {
         vec3 color=mix(reflected,vec3(.71,.83,1.1),sky);
         color=mix(color,vec3(.24,.21,.18),1.-smoothstep(-2.,.1,q.y));
         float fresnel=.087+.58*pow(clamp(1.-incidence,0.,1.),3.);
+        if(passage) fresnel*=.56;
         gl_FragColor=vec4((color+.024)*(1.-night*.73),fresnel);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -545,7 +530,7 @@ function street(start: Vec2, corner: Vec2) {
     k.at(start[0], 0, start[1], yawOf(...front), () => {
       upperFloors(k, W)
       pharmacy(k, g)
-      k.at(g, 0, 0, 0, () => optician(k, widthOfOptician, false))
+      k.at(g, 0, 0, 0, () => optician(k, widthOfOptician))
     })
     k.at(corner[0], 0, corner[1], yawOf(...lane), () => passage(k, L))
   })
@@ -555,7 +540,12 @@ function street(start: Vec2, corner: Vec2) {
     8, 6, 2040, 6, 2040, 313, 8, 313,
   ]
   boards.patch(front, (g + 0.24) / W, 1 - 0.24 / W, 3.116, 3.698, gold, 0.312)
-  boards.patch(lane, 0.26 / L, 7.76 / L, 3.115, 3.7, gold, 0.313)
+  // Continue the same paint right along the fascia without stretching
+  // the small centred lettering to fill the whole board.
+  const blank: typeof gold = [8, 6, 143, 6, 143, 313, 8, 313]
+  boards.patch(lane, 0.102 / L, 2.23 / L, 3.103, 3.706, blank, 0.313)
+  boards.patch(lane, 2.23 / L, 6.29 / L, 3.103, 3.706, gold, 0.313)
+  boards.patch(lane, 6.29 / L, 8.694 / L, 3.103, 3.706, blank, 0.313)
   for (const u of [0.222, 0.731])
     boards.patch(
       front,
@@ -603,9 +593,6 @@ function street(start: Vec2, corner: Vec2) {
   p.patch(front, f(0.334), f(0.668), 0.229, 2.999, [435, 222, 706, 260, 712, 446, 437, 482], 0.041)
   p.patch(front, f(0.007), f(0.341), 0.417, 2.998, [438, 252, 620, 279, 617, 462, 441, 482], 0.151)
   p.patch(front, f(0.658), f(0.994), 0.418, 2.998, [682, 283, 896, 306, 900, 493, 685, 493], 0.152)
-  p.patch(lane, 0, 3.129 / L, 0.412, 2.999, [441, 251, 671, 274, 668, 452, 437, 460], 0.155)
-  p.patch(lane, 3.121 / L, 5.312 / L, 0.412, 2.999, [681, 281, 799, 291, 798, 503, 682, 488], 0.152)
-  p.patch(lane, 5.289 / L, 8.02 / L, 0.411, 2.999, [814, 299, 912, 310, 918, 490, 814, 505], 0.157)
   const stock = sidneyPhotos.get('/sidney-south/59.jpg')
   root.add(
     new T.Mesh(
@@ -638,7 +625,7 @@ function street(start: Vec2, corner: Vec2) {
   }
   glass.patch(front, f(0.011), f(0.989), 0.455, 2.965, [...rect], 0.301)
   const side = new Panels(1, 1)
-  side.patch(lane, 0.124 / L, 7.92 / L, 0.455, 2.96, [...rect], 0.23)
+  side.patch(lane, 0.106 / L, 8.69 / L, 0.44, 2.946, [...rect], 0.265)
   root.add(glazing(glass.geometry(), false), glazing(side.geometry(), true))
   return root
 }

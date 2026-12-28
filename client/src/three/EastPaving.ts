@@ -4,6 +4,7 @@ import { andrewStart, localFootway, roadSection } from './regional/footways'
 import { parkCorner, jesusCorner } from './regional/parkStreet'
 import { emmanuelStreet } from './regional/emmanuelStreet'
 import { pavementEdge } from './pavementEdge'
+import { surfaceCover } from './Stonework'
 import type { Kit } from './kit'
 import { bicycle } from './furniture'
 import { roadStencil } from './roadStencil'
@@ -396,6 +397,66 @@ function kerbRun(a: Station, b: Station, s: number, inset: number) {
   return { d, at, yaw: yawOf([x, z], [u, v]) }
 }
 
+// John Sutton, Geograph 7485252, May 2023. Long strokes with short
+// gaps pass the terraces. The dashes shorten towards King Street (e11).
+// Run the same estimated spacing across the profile joint at z = -452.
+function malcolmCycleLine(k: Kit, a: Station, b: Station) {
+  const paint = 'marking:#c6c2b4'
+  if (b.z <= -484.7) {
+    segment(k, a, b)(-a.half + 1.19, -a.half + 1.27, 0.003, paint, -b.half + 1.19, -b.half + 1.27)
+  } else if (b.z <= -414.26) {
+    const inner = kerbRun(a, b, -1, 1.19),
+      outer = kerbRun(a, b, -1, 1.27)
+    const point = (edge: typeof inner, z: number): P => {
+      const [x, v] = edge.at((edge.d * (z - a.z)) / (b.z - a.z))
+      return [x, 0.003, v]
+    }
+    for (let z = -484.9; z < b.z; z += 6.4) {
+      const start = Math.max(a.z, z),
+        end = Math.min(b.z, z + 5.3)
+      if (start >= end) continue
+      const p = point(inner, start),
+        q = point(outer, start),
+        r = point(outer, end),
+        t = point(inner, end)
+      k.tri(p, q, r, paint)
+      k.tri(p, r, t, paint)
+    }
+  } else {
+    const { d, at, yaw } = kerbRun(a, b, -1, 1.23)
+    for (let j = 0.85; j < d - 0.5; j += 2.22) {
+      const [x, z] = at(j)
+      k.box(x, 0.003, z, 1.12, 0.003, 0.079, paint, 0, yaw)
+    }
+  }
+}
+
+// Reinstated asphalt, transverse tar seams and the flush service cover
+// opposite Nos 23–24. Extents estimated from the same southward view.
+function malcolmRepairs(k: Kit, a: Station, b: Station) {
+  const yaw = yawOf([a.x, a.z], [b.x, b.z])
+  k.at(a.x, 0.0015, a.z, yaw, () => {
+    const patch = (from: number, to: number, left: number, right: number, finish: string) => {
+      const p: P = [from, 0, left],
+        q: P = [from, 0, right],
+        r: P = [to, 0, right],
+        t: P = [to, 0, left]
+      k.tri(p, q, r, finish)
+      k.tri(p, r, t, finish)
+    }
+    const seam = 'asphalt:#57544e'
+    patch(8.38, 8.41, -1.95, 2.27, seam)
+    patch(8.41, 11.25, -1.95, 1.13, 'asphalt:#908c84')
+    patch(11.25, 11.29, -1.95, 1.13, seam)
+    patch(15.86, 15.9, -1.63, 0.89, seam)
+    patch(15.9, 16.95, -1.63, 0.86, 'asphalt:#7b7976')
+    patch(15.9, 16.95, 0.86, 0.89, seam)
+  })
+  // The road drops 38 mm across this casting. Drape the frame and ribs
+  // separately, keeping the 470 × 610 mm footprint clear of the repairs.
+  surfaceCover(k, 310.61, -444.27, -0.0035, yaw + 0.17, 0.418, 0.558)
+}
+
 function hobsonMarks(k: Kit, a: Station, b: Station) {
   // September 2020. A separate parking edge outside 29–31, interrupted
   // opposite the driveways. The college flank has no centre marking.
@@ -593,7 +654,14 @@ function roads(k: Kit) {
         open = king && a.x === 307.47
       const y = spur ? 0 : -0.006
       const byStops = andrew && a.z >= -90
-      lay(-a.leftHalf, a.half, y, byStops ? 'asphalt:#94928e' : road, -b.leftHalf, b.half)
+      // Both Sutton photographs (6768959 and 7485252) have a darker
+      // carriageway here, even on the dry May approach. Keep the lighter
+      // surfacing of the two junctions at the ends of Malcolm Street.
+      const terrace = spur && a.z >= -484.7 && b.z <= -406.83
+      const asphalt = terrace ? 'asphalt:#878480' : byStops ? 'asphalt:#94928e' : road
+      lay(-a.leftHalf, a.half, y, asphalt, -b.leftHalf, b.half)
+      if (spur && a.z === -452) malcolmRepairs(k, a, b)
+      if (spur && i < nodes.length - 2) malcolmCycleLine(k, a, b)
       const d = b.chain - a.chain
       const yaw = yawOf([a.x, a.z], [b.x, b.z])
       // The King Street centre line ends at Malcolm Street. The contraflow
@@ -631,12 +699,13 @@ function roads(k: Kit) {
         // A continuous polygonal lip, with the low side on the road surface.
         const apron = andrew && s === 1 && (a.z === -100.87 || b.z === -100.87)
         const kerbHeight = 0.029
-        strip(-0.123, -0.006, y + 0.002, 'asphalt:#8f8d85')
+        strip(-0.123, -0.006, y + 0.002, terrace ? 'asphalt:#625f58' : 'asphalt:#8f8d85')
         if (apron) crossingApron(k, a, b, y)
         else {
-          strip(-0.006, 0, y, 'stone:#766f64', kerbHeight - 0.005)
-          strip(0, 0.018, kerbHeight - 0.005, 'stone:#ccc4b5', kerbHeight)
-          strip(0.018, kerbWidth, kerbHeight, byStops ? 'stone:#d3c8b6' : kerb, kerbHeight - 0.003)
+          strip(-0.006, 0, y, terrace ? 'stone:#59554f' : 'stone:#766f64', kerbHeight - 0.005)
+          strip(0, 0.018, kerbHeight - 0.005, terrace ? 'stone:#b6ad9d' : 'stone:#ccc4b5', kerbHeight)
+          const coping = terrace ? 'stone:#958d81' : byStops ? 'stone:#d3c8b6' : kerb
+          strip(0.018, kerbWidth, kerbHeight, coping, kerbHeight - 0.003)
           // 6–8 King Street after the hoardings came down. CAMRA's
           // March 2026 photo shows small blocks on the road side,
           // with pale rectangular flags continuing to the frontage.
@@ -657,7 +726,9 @@ function roads(k: Kit) {
                 ? 'flags:#bfb5a4'
                 : 'asphalt:#827e79'
             : spur
-              ? 'flags:#d8d1bf'
+              ? terrace
+                ? 'flags:#d0c5af'
+                : 'flags:#d8d1bf'
               : king && s === 1
                 ? prince
                   ? 'york:#cbc3b7'
@@ -665,16 +736,25 @@ function roads(k: Kit) {
                 : byStops
                   ? 'flags:#ccbeaa'
                   : stone
-          edge(
-            s * (halfA + margin),
-            s * a[side],
-            kerbHeight - 0.003,
-            paving,
-            s * (halfB + margin),
-            s * b[side],
-            kerbHeight - 0.003,
-            0.89
-          )
+          // The flags stay pale across the walk. Along the basement
+          // railings the darker margin follows the two rows of houses,
+          // which diverge from the back edges of the paving profile.
+          const top = kerbHeight - 0.003
+          if (terrace && a.z === -452) {
+            const [near, far] = s < 0 ? [3.94, 4.25] : [4.11, 3.66]
+            edge(s * (halfA + margin), s * near, top, paving, s * (halfB + margin), s * far, top, 0.76)
+            edge(s * near, s * a[side], top, 'flags:#ada18d', s * far, s * b[side], top, 0.76)
+          } else
+            edge(
+              s * (halfA + margin),
+              s * a[side],
+              top,
+              paving,
+              s * (halfB + margin),
+              s * b[side],
+              top,
+              terrace ? 0.76 : 0.89
+            )
           for (let n = 1, count = Math.ceil((end.chain - origin.chain) / 0.898); n < count; n++) {
             const f = n / count
             const [x, , z] = origin.point(s * (halfA + 0.08), 0),
@@ -720,7 +800,8 @@ function roads(k: Kit) {
           !parking &&
           (!king || a.x < 281 || (s === -1 && a.x < 318) || (s === 1 && a.x >= 318))
         ) {
-          for (const l of [0.185, 0.301]) strip(-l, -l - 0.046, y + 0.0045, yellow)
+          for (const l of [0.185, 0.301])
+            strip(-l, -l - 0.046, y + 0.0045, terrace ? 'marking:#be9f55' : yellow)
         }
         if (d > 11) {
           const [x, , z] = origin.point(s * (a.half - 0.08), 0),
@@ -764,21 +845,6 @@ function roads(k: Kit) {
       k.tri(a, b, c, 'asphalt:' + shade)
       k.tri(a, c, e, 'asphalt:' + shade)
     })
-  // Southbound cycle lane opposite the flow of motor traffic on Malcolm
-  // Street. The line breaks on approach to the T-junction (Geograph 7485252).
-  for (let i = 1; i < branch.length - 2; i++) {
-    const a = branch[i - 1],
-      b = branch[i],
-      d = b.chain - a.chain
-    const yaw = yawOf([a.x, a.z], [b.x, b.z])
-    const [x, , z] = a.point(-a.half + 1.23, 0),
-      [u, , v] = b.point(-b.half + 1.23, 0)
-    if (b.z <= -414.26)
-      segment(k, a, b)(-a.half + 1.19, -a.half + 1.27, 0.003, white, -b.half + 1.19, -b.half + 1.27)
-    else
-      for (let j = 0.85; j < d - 0.5; j += 2.22)
-        k.box(x + ((u - x) * j) / d, 0.003, z + ((v - z) * j) / d, 1.12, 0.003, 0.079, white, 0, yaw)
-  }
   for (const [x, z] of [
     [311.1, -404.2],
     [311.95, -394.88],

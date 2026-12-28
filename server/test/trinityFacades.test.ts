@@ -9,7 +9,7 @@ import { shopFacades, shopWall } from '../../client/src/three/trinityShops'
 import { Kit } from '../../client/src/three/kit'
 import { length, yawOf } from '../../client/src/three/streetPlan'
 import { shopReveal } from '../../client/src/three/trinityReveal'
-import { westShops, westShopTrim } from '../../client/src/three/trinityWest'
+import west from '../../client/src/three/blocks/w1288738592'
 
 test('Both halves of a Great Court head face the lane and shade each reveal inward', () => {
   const k = new Kit()
@@ -141,21 +141,32 @@ test('The display at 38 sweeps round Trinity Lane and its recessed door stays cl
 })
 
 test('The curved display at 35 Trinity Street sweeps continuously onto a flat main window', () => {
-  const geometry = westShops.find((shop) => shop.file === 'aesop')!.create()
-  const pos = geometry.getAttribute('position')
+  const k = new Kit('building')
+  const numbers: string[] = []
+  k.sign = (_x, _y, _z, _w, _h, text) => {
+    if (/^3[567]$/.test(text)) numbers.push(text)
+  }
+  west.extra(k)
+  assert.deepEqual(numbers.sort(), ['35', '36', '37'])
+  assert.ok(!shopFacades.some((shop) => shop.id === 'w1288738592'))
   const a: Vec2 = [42.92, -259.35],
     b: Vec2 = [46.88, -275.33]
   const dx = (b[0] - a[0]) / length(a, b),
     dz = (b[1] - a[1]) / length(a, b)
   const stations = new Map<number, number>()
-  for (let i = 0; i < pos.count; i++) {
-    if (Math.abs(pos.getY(i) - 0.4) > 0.001) continue
-    const x = pos.getX(i) - a[0],
-      z = pos.getZ(i) - a[1]
-    const along = x * dx + z * dz
-    if (along > 0.8 * length(a, b)) stations.set(along, z * dx - x * dz)
-  }
-  geometry.dispose()
+  k.visitGeometry({
+    instance() {},
+    triangle(p, q, r, finish) {
+      if (finish !== 'plateGlass') return
+      for (const point of [p, q, r]) {
+        if (Math.abs(point[1] - 0.4) > 0.001) continue
+        const x = point[0] - a[0],
+          z = point[2] - a[1]
+        const along = x * dx + z * dz
+        if (along > 0.8 * length(a, b)) stations.set(along, z * dx - x * dz)
+      }
+    },
+  })
   const samples = [...stations].sort(([a], [b]) => a - b)
   assert(samples.length >= 6)
   assert(samples.at(-1)![1] - samples[0][1] > 0.2)
@@ -175,11 +186,13 @@ test('The upper sills at 35–37 meet the wall and the coat rails sit behind the
   k.box = (...box) => {
     boxes.push(box)
   }
-  westShopTrim(k)
-  // The upper photographs sit 94 mm in front of the masonry.
-  const sills = boxes.filter(([, y, , w, , , finish]) => y > 4 && w < 2 && finish.startsWith('portland:'))
+  west.extra(k)
+  // The projecting sills cross the red brick face and carry the two rows of windows.
+  const sills = boxes.filter(
+    ([, y, , w, h, , finish]) => y > 4 && w > 0.8 && w < 2 && h < 0.15 && finish.startsWith('portland:')
+  )
   assert.equal(sills.length, 14)
-  for (const [, , z, , , d] of sills) assert.ok(z - d / 2 <= 0 && z + d / 2 > 0.094)
+  for (const [, , z, , , d] of sills) assert.ok(z - d / 2 <= 0 && z + d / 2 > 0.115)
 
   // The hanging Aēsop sign and empty projecting brackets are fixed to
   // piers. Do not plant a support on a window or inside the iron guards.

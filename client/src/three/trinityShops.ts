@@ -2,8 +2,7 @@ import type { Vec2 } from '../geo'
 import { surveyHeight } from '../geo/heights'
 import { buildingLevel } from './foundations'
 import type { Kit } from './kit'
-import { angelCourt } from './angelCourt'
-import { cornerPhoto, cornerTrim, westShops, westShopTrim } from './trinityWest'
+import { cornerPhoto, cornerTrim } from './trinityWest'
 import { Panels } from './MarketPhoto'
 import { length, yawOf } from './streetPlan'
 import { dressForm } from './blocks/displayForms'
@@ -62,41 +61,6 @@ const shops: Shop[] = [
     shopTop: 4.24,
     trim: '#25354a',
     strength: 1.25,
-  },
-  {
-    file: 'bar',
-    id: 'w1288648586',
-    edge: [
-      [44.88, -351.49],
-      [46.82, -344.85],
-    ],
-    aspect: 720,
-    upper: [44, 184, 412, 220, 432, 472, 32, 464],
-    glass: [30, 464, 435, 472, 442, 599, 22, 596],
-    shopTop: 3.99,
-    bottom: 0.53,
-    trim: '#302b29',
-    post: [0.024, 0.45, 0.87, 0.979],
-    bay: [0.16, 0.38, 0.61, 0.833],
-    strength: 0.83,
-  },
-  // The original Heffers photo has crowds in the foreground. Use the
-  // unobstructed top of each display and continue the shelves below.
-  {
-    file: '20',
-    id: 'w1288648577',
-    edge: [
-      [46.82, -344.85],
-      [51.05, -329.47],
-    ],
-    aspect: 360,
-    upper: [30, 28, 446, 10, 470, 218, 1, 197],
-    glass: [3, 196, 477, 218, 478, 261, 2, 232],
-    shopTop: 3.95,
-    trim: '#2d2929',
-    post: [0.011, 0.172, 0.433, 0.761, 0.986],
-    depth: 0.27,
-    strength: 1.44,
   },
   {
     file: '19',
@@ -294,7 +258,6 @@ export function shopWall(id: string, x: number, z: number, yaw: number) {
 
 const height = (s: Shop) => surveyHeight(s.id)!.eaves
 const past = shops.find((s) => s.file === 'past')!
-const bookshop = shops.find((s) => s.file === '20')!
 function elevation(s: Shop) {
   const p = new Panels(480, s.aspect ?? 641)
   const { edge, upper, glass, shopTop, depth = 0.096 } = s
@@ -330,12 +293,8 @@ function elevation(s: Shop) {
   } else p.patch(edge, 0, 1, shopTop - 0.02, top, upper, depth)
   // Leave the old ground-floor signage out where current joinery is modelled.
   if (s.file === '38') cornerPhoto(p, edge)
-  else if (!['20', '10', '13', '14', 'past', 'sage', '32'].includes(s.file))
+  else if (!['10', '13', '14', 'past', 'sage', '32'].includes(s.file))
     p.patch(edge, 0, 1, s.bottom ?? 0.016, shopTop, glass, depth + 0.034)
-  if (s.file === '20') {
-    // The second bookshop survey provides unoccluded display windows.
-    p.patch(edge, 0, 1, 0.36, shopTop, glass, depth + 0.036)
-  }
   if (s.file === '33') {
     p.patch(edge, 0.014, 0.28, 0.05, 2.55, [237, 483, 306, 487, 317, 588, 224, 571], depth + 0.05)
   }
@@ -343,39 +302,12 @@ function elevation(s: Shop) {
     p.patch(edge, 0.55, 0.654, 0.02, 2.57, [230, 510, 252, 510, 252, 602, 229, 602], depth + 0.04)
   return p.geometry()
 }
-function books() {
-  const p = new Panels(480, 355)
-  const { edge, shopTop } = bookshop
-  p.patch(edge, 0, 1, 2.835, shopTop, [48, 143, 402, 57, 403, 123, 49, 175], 0.342)
-  p.patch(edge, 0.015, 0.175, 0.296, 2.84, [63, 175, 108, 169, 111, 260, 61, 256], 0.34)
-  for (let i = 0; i < 3; i++)
-    p.patch(
-      edge,
-      0.432 + i * 0.18,
-      0.432 + (i + 1) * 0.18,
-      0.3,
-      2.84,
-      i === 0
-        ? [276, 143, 399, 127, 402, 274, 274, 268]
-        : i === 1
-          ? [280, 146, 349, 136, 353, 268, 278, 262]
-          : [336, 139, 400, 125, 402, 270, 335, 267],
-      0.34
-    )
-  p.patch(edge, 0.175, 0.432, 0.3, 2.84, [152, 165, 200, 159, 200, 197, 151, 201], 0.341)
-  return p.geometry()
-}
-export const shopFacades = [
-  ...westShops.map((s) => ({ ...s, id: 'w1288738592' })),
-  ...angelCourt.map((s) => ({ ...s, id: 'w166155959' })),
-  ...shops.map((s) => ({
-    id: s.file === 'sage' ? past.id : s.id,
-    file: s.file,
-    create: () => elevation(s),
-    strength: s.strength,
-  })),
-  { file: 'books', id: bookshop.id, create: books, strength: 1.33 },
-]
+export const shopFacades = shops.map((s) => ({
+  id: s.file === 'sage' ? past.id : s.id,
+  file: s.file,
+  create: () => elevation(s),
+  strength: s.strength,
+}))
 
 const iron = 'metal:#2b2928',
   sill = 'stone:#d9d0c1'
@@ -499,7 +431,6 @@ function balcony(k: Kit, x: number, y: number, z: number, w: number) {
 }
 
 export function shopTrim(k: Kit) {
-  westShopTrim(k)
   for (const shop of shops) {
     const {
       edge: [a, b],
@@ -514,7 +445,7 @@ export function shopTrim(k: Kit) {
       k.box(w / 2, top - 0.052, z - 0.027, w, 0.128, 0.352, sill)
       k.box(w / 2, h, z + 0.015, w, 0.107, 0.417, trim)
       k.box(w / 2, h - 0.116, z + 0.025, w, 0.067, 0.261, trim)
-      const bottom = shop.bottom ?? (file === '20' ? 0.372 : 0.136)
+      const bottom = shop.bottom ?? 0.136
       if (file === '38') cornerTrim(k, w, h, top, z)
       else k.box(w / 2, bottom / 2, z - 0.046, w, bottom, 0.239, trim)
       if (file === 'past') k.at((w * (1 + sageEnd)) / 2, 0, 0, 0, () => boutique(k, w * (1 - sageEnd), h, 30))
@@ -522,15 +453,7 @@ export function shopTrim(k: Kit) {
         k.at(w / 2, 0, 0, 0, () => boutique(k, w, h, file === '32' ? 32 : 29))
       if (file === '27') jigsaw(k, w, h)
       for (const t of file === '13' || file === '14' ? [] : (shop.post ?? []))
-        k.box(
-          w * t,
-          (h - (file === '20' ? 1.1 : 0.08)) / 2,
-          z + 0.048,
-          0.115,
-          h - (file === '20' ? 1.1 : 0.08),
-          0.163,
-          trim
-        )
+        k.box(w * t, (h - 0.08) / 2, z + 0.048, 0.115, h - 0.08, 0.163, trim)
       for (const t of [0.008, 0.992]) {
         k.box(w * t, top / 2, z * 0.5, 0.128, top, z + 0.045, trim)
         if (t === 0.008 && file !== '38') {
@@ -547,20 +470,6 @@ export function shopTrim(k: Kit) {
           if (i === 0 && balconyPresent) balcony(k, t * w, y, z, fw)
           else k.box(t * w, y, z + 0.047, fw + 0.075, 0.076, 0.174, sill)
         }
-      }
-      if (file === '20') {
-        for (const t of [0.178, 0.43, 0.605, 0.793, 0.97])
-          k.box(t * w, 1.58, z + 0.085, 0.115, 2.57, 0.111, iron)
-        for (const y of [0.3, 2.85]) k.box(w / 2, y, z + 0.077, w, 0.064, 0.116, iron)
-        k.box(w * 0.3, 1.425, z + 0.109, 3.87, 2.81, 0.067, '#191516')
-        for (const t of [-1, 1]) {
-          const x = w * 0.3 + t * 0.19
-          k.cyl(x, 1.195, z + 0.264, 0.024, 0.024, 0.875, 'metal:#e4c481', 8)
-          for (const y of [0.83, 1.56]) k.box(x, y, z + 0.214, 0.044, 0.044, 0.117, 'metal:#e4c481')
-          k.box(w * 0.3 + t * 0.813, 0.22, z + 0.173, 1.54, 0.22, 0.023, 'metal:#786850')
-        }
-        k.sign(w * 0.3 + 0.813, 1.655, z + 0.18, 0.51, 0.213, 'OPEN', '#ebe0ca', '#453738')
-        for (const t of [-1, 1]) k.box(w * 0.3 + t * 0.813, 1.41, z + 0.152, 1.51, 2.6, 0.033, 'glass:#64584a')
       }
       if (file === 'past' || file === 'sage')
         for (let j = 1; j <= 2; j++)

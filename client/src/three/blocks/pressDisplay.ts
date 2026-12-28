@@ -22,7 +22,16 @@ const jackets = [
 
 // Each cover leans against its stand. At a grazing angle leave a slim
 // edge of paper between the two boards. The prints are invented.
-function book(k: Kit, prints: BookPrints, x: number, y: number, z: number, w: number, h: number, i: number) {
+export function book(
+  k: Kit,
+  prints: BookPrints,
+  x: number,
+  y: number,
+  z: number,
+  w: number,
+  h: number,
+  i: number
+) {
   const id = i % bindings.length
   const lean = 0.206 * h
   const p = (u: number, v: number, d = 0): Point => [x + w * u, y + h * v, z - lean * v + d]
