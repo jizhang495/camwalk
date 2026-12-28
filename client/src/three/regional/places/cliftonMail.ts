@@ -1,4 +1,5 @@
 import { region } from '../../../geo/region'
+import type { Kit } from '../../kit'
 import { portalRoof, shutter } from '../cliftonWorkshops'
 import { panel, ribs } from '../leisureFacades'
 import type { Place } from '../placePainters'
@@ -16,6 +17,40 @@ import { glazed, pave, sheet, threshold, walls } from '../placeParts'
 const brick = 'brick:#985944',
   metal = 'metal:#c2c1ba'
 const counter = region.buildings.find((f) => f.id === 'w1267709121')!.points
+
+// N Chadwick, 3 June 2016, https://www.geograph.org.uk/photo/5224062
+// The railway side is light coated sheet almost to grade. Estimate the
+// junction with the office windows, joint heights, sign and fire exit
+// from the height of the hall. The loading yard is on the other side.
+function railSide(k: Kit, w: number, base: number) {
+  const l = -w / 2,
+    r = w / 2
+  sheet(
+    k,
+    [
+      [l, base, 0],
+      [r, base, 0],
+      [r, 9.4, 0],
+      [l, 9.4, 0],
+    ],
+    'ribbedMetal:#dcdbd5'
+  )
+  for (const y of [1.68, 4.96, 6.29]) panel(k, 0, y, 0.027, w, 0.046, '#90949a')
+  k.box(0, 9.31, 0.043, w + 0.04, 0.19, 0.24, 'enamel:#e4e4db')
+  const span = 3.35 - l
+  for (let i = 0; i < 10; i++) {
+    const x = l + ((i + 0.5) * span) / 10
+    panel(k, x, 7.77, 0.06, span / 10 - 0.08, 1.31, 'glass:#48505a')
+    panel(k, x, 4.74, 0.06, span / 10 - 0.66, 1.16, 'glass:#3f4246')
+  }
+  k.box(3.64, 4.62, 0.096, 0.21, 9.26, 0.24, 'metal:#41464a')
+  panel(k, 4.09, 2.59, 0.051, 1.76, 4.87, 'metal:#3e4245')
+  panel(k, 19.28, 1.15, 0.046, 1.57, 2.39, 'metal:#5b5955')
+  panel(k, 19.28, 1.15, 0.07, 1.47, 2.3, 'enamel:#b82c26')
+  panel(k, 19.81, 1.02, 0.098, 0.23, 0.047, 'metal:#cbccca')
+  panel(k, 19.28, 2.41, 0.097, 1.81, 0.095, 'enamel:#d9dad5')
+  k.sign(12.48, 5.48, 0.117, 3.81, 0.93, 'Royal Mail', '#c73426', '#ffe7a6')
+}
 
 export default {
   homes: {
@@ -40,6 +75,7 @@ export default {
           const { w } = face,
             l = -w / 2,
             r = w / 2
+          if (face.a === site.points[10]) return railSide(k, w, base)
           sheet(
             k,
             [

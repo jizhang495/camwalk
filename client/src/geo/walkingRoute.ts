@@ -983,6 +983,9 @@ const gardenWalks = new Set([
   'w3986813',
   // Brunswick Walk, 2.2 m wide between its garden walls and the rails of the common.
   'w3986922',
+  // Gonville Place between both rails of Donkey’s Common, including the turn to the pool.
+  'w1069011492',
+  'w484357364',
   // Mud Lane, where its south end slants between two corners 2 m apart.
   'w147495422',
   // The alley beside the old warehouse of Ship Lane and the lanes behind Richmond Terrace.

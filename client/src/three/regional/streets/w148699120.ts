@@ -152,52 +152,17 @@ export default {
         [
           'w159705520',
           'LRL',
-          { edge: 3, each: { 0: { paint: '#6b2a2c' }, 1: { paint: '#24467a' }, 2: { paint: '#26282a' } } },
-        ],
-      ],
-    },
-    // The former Cross Keys: a low painted front and a gable behind it
-    {
-      type: 'lintelRow',
-      road: 'w4040788',
-      outrigger: false,
-      coat: 'painted:#b9c08a',
-      cover: slate,
-      eaves: 6.7,
-      ridge: 8.4,
-      heads: [2.35, 5],
-      arch: 'segment',
-      trim: '#ece8dc',
-      stack: 'far',
-      pots: 4,
-      homes: [
-        [
-          'w159705519',
-          'L',
           {
-            edge: 0,
-            main: [6.3, 14.2],
-            doorStyle: 'none', // The way in is through the low part.
-            paint: '#4a3428',
-            side: {
-              eaves: 3.1,
-              roof: 'flat',
-              wall: 'painted:#7a5a45',
-              trim: '#ece8dc',
-              walls: {
-                left: {
-                  lower: [
-                    [0.2, 1.2, 2],
-                    [0.8, 1.2, 2],
-                  ],
-                  door: 0.5,
-                },
-              },
-            },
+            edge: 3,
+            // Buff stretchers and quiet joints on the return into Saxon Street.
+            // Estimated from Geograph 1512763 (29 Sep 2009) and 7200253 (24 Dec 2021).
+            wall: 'brick:#d0b293:#baac9b:0.48',
+            each: { 0: { paint: '#6b2a2c' }, 1: { paint: '#24467a' }, 2: { paint: '#26282a' } },
           },
         ],
       ],
     },
+    // Former Cross Keys (w159705519), now in places/crossKeys.ts.
     // Low office strip
     {
       type: 'infill',

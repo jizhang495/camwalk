@@ -24,6 +24,13 @@ const pine = '#305044'
 const wine = '#793b36'
 
 export default {
+  // Grey tarmac beside the lower Carter Bridge ramp. Estimate the tint in
+  // shared shade, from John Sutton, https://www.geograph.org.uk/photo/7328404
+  // (1 November 2022). The opposite walk remains flagged.
+  walks: [
+    [8, -1, 'asphalt:#b2aba4'],
+    [9, -1, 'asphalt:#b2aba4'],
+  ],
   parking: [
     [1, 31, 1.9, 1],
     [1, 38, 1.9, 6],

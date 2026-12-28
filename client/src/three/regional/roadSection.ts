@@ -117,8 +117,8 @@ export function roadSection(f: Feature, index: number, rail = false) {
       a[1] + n[1] * r + t * (b[1] - a[1] + (m[1] - n[1]) * r),
     ]
   }
-  // Keep the full flag width outside the kerbs. Interpolate the
-  // carriageway between them, including the low crossing at Hooper St.
+  // Fit the kerbs first and interpolate the carriageway between them,
+  // including the low crossing at Hooper St.
   const start = profile?.kerbs?.[index]
   const end = profile?.kerbs?.[index + 1]
   if (!start && !end) return { point, d, half, exit, gate, taper: 0, fade: 0, bends: undefined }
@@ -128,15 +128,19 @@ export function roadSection(f: Feature, index: number, rail = false) {
   // Interpolate their displacement vectors, so the kerb between bends is
   // straight even where the two end normals differ. A simple taper has
   // one intermediate point at the original kerb.
-  function edge(t: number, left = 0, right = 0) {
+  function edge(t: number, left = 0, right = 0, rightExtra = 0) {
     const x = n[0] + t * (m[0] - n[0])
     const z = n[1] + t * (m[1] - n[1])
-    return { t, left, right, x, z }
+    return { t, left, right, rightExtra, x, z }
   }
   const interior =
-    profile?.bends?.[index]?.map(([s, l, r]) => edge(s / d, l, r)) ??
+    profile?.bends?.[index]?.map(([s, l, r, extra]) => edge(s / d, l, r, extra)) ??
     (taper > 0 && taper < 1 ? [edge(taper)] : undefined)
-  const row = [edge(0, start?.[0], start?.[1]), ...(interior ?? []), edge(1, end?.[0], end?.[1])]
+  const row = [
+    edge(0, start?.[0], start?.[1], start?.[2]),
+    ...(interior ?? []),
+    edge(1, end?.[0], end?.[1], end?.[2]),
+  ]
   function shifted(t: number, r: number, h: number): Point {
     let i = 1
     while (i < row.length - 1 && t > row[i].t) i++
@@ -145,8 +149,12 @@ export function roadSection(f: Feature, index: number, rail = false) {
     const k = (t - a.t) / (b.t - a.t)
     const p = point(t, r, h)
     const q = Math.max(0, Math.min(1, (r / half + 1) / 2))
-    const u = (1 - k) * (a.left + q * (a.right - a.left))
-    const v = k * (b.left + q * (b.right - b.left))
+    // Widen behind the 170 mm stone lip. The road, the walking surface
+    // and the distant ribbon interpolate the same two back edges.
+    const walk = r - half - 0.17
+    const back = walk > 0 && (a.rightExtra || b.rightExtra) ? Math.min(1, walk / (footWidth(f) - 0.17)) : 0
+    const u = (1 - k) * (a.left + q * (a.right - a.left) + back * a.rightExtra)
+    const v = k * (b.left + q * (b.right - b.left) + back * b.rightExtra)
     p[0] += u * a.x + v * b.x
     p[2] += u * a.z + v * b.z
     return p

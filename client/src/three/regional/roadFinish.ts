@@ -1,26 +1,51 @@
 import type { Feature } from '../../geo'
 import { streets } from './roadSection'
+import { stationTracks } from './stationRails'
+import { studies } from './streetStudies'
+
+/** Retain the unsurveyed pavement on the other side and beyond the junction. */
+export function walkFinish(id: string, segment: number, side: number, corner = false) {
+  const study = studies.get(id)
+  const local = study?.walks?.find(([i, s]) => i === segment && s === side)
+  return local?.[2] ?? (study?.tarmac || corner ? 'asphalt:#aaa6a0' : 'pavement:#cbc5b9')
+}
 
 // Use the same finish on the street and its distant ribbon. A local painter
 // may still supply a surveyed cross section, forecourt or bridge surface.
-export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = false): string {
-  if (rail) return 'asphalt:#a79584'
+export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = false, index = 0): string {
+  if (rail) return stationTracks.has(id) ? 'aggregate:#816854' : 'asphalt:#a79584'
+  // Red cycle strip beside the lower Carter Bridge walk, up to the splitter.
+  if (id === 'w416387004' && index >= 2 && index <= 5) return 'asphalt:#a57d75'
+  // Mapped paths coincide with the widened walk beside Donkey’s Common before branching away.
+  if ((index === 0 && (id === 'w1548317014' || id === 'w484357364')) || (index === 5 && id === 'w1069011492'))
+    return walkFinish('w52614856', 4, 1)
   // Staff path on ballast between Mill Road and Coldham's Lane.
   if (id === 'w1183464763') return 'aggregate:#a89f92'
   if (id === 'w43407810' || id === 'w947874751') return 'asphalt:#94928e'
   if (id === 'w53580498' || id === 'w3992990' || id === 'w3992971') return 'asphalt:#9c9e9f'
   const { highway, surface } = tags
+  // Julian Paren, May 2019, geograph.org.uk/photo/6151534. Estimate
+  // the same earth trail beyond the bend to the Second Island glade.
+  if (!surface && id === 'w740998416') return 'aggregate:#987654'
   // The lane surface takes precedence over a generic road or path class.
   // Piggy Lane has a continuous concrete apron, unlike jointed slabs.
   if (surface === 'concrete:plates') return 'pavement:#ecebe7'
   if (surface === 'concrete' || surface === 'concrete:lanes') return 'aggregate:#e1e1df'
   if (surface === 'grass') return 'grass:#99aa6a'
   if (surface === 'ground') return 'aggregate:#ad9679'
+  // Saxon Street (w4040788). Estimate the grey-brown granite in the
+  // overcast views cited in streets/w4040788. The base setts are warm.
+  if (surface === 'unhewn_cobblestone') return 'setts:#b3b6bf'
   if (surface === 'cobblestone' || surface === 'sett') return 'setts:#beb5a8'
   if (surface === 'paving_stones') return 'flags:#e3dacc'
   if (/^(fine_gravel|gravel|dirt|earth|unpaved|compacted)$/.test(surface) || highway === 'track')
     return 'aggregate:#baa382'
   if (highway === 'pedestrian') return 'flags:#e3dacc'
+  // Exposed ochre aggregate on Elsworth Place, as distinct from its
+  // tarmac walks. The Angus Close chip seal reads warmer than the asphalt
+  // on Devonshire Road. Sources in the two street studies.
+  if (surface === 'asphalt' && id === 'w4196839') return 'asphalt:#cca986'
+  if (surface === 'asphalt' && id === 'w4235444') return 'asphalt:#e0c8b0'
   return streets.has(highway) ||
     highway === 'cycleway' ||
     highway === 'service' ||

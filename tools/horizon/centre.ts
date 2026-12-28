@@ -14,7 +14,7 @@ const lawn = representative('grass', new Color('#70a34e'))
 const paving = representative('pavement', new Color('#e6dcc9'))
 const market = representative('setts', new Color('#b7a39e'))
 const road = representative('asphalt', new Color('#c8c3b7'))
-const parade = representative('asphalt', new Color('#b8aea2').multiplyScalar(1.22))
+const parade = representative('aggregate', new Color('#b8aea2'))
 
 function area(points: Vec2[]) {
   return Math.abs(ShapeUtils.area(points.map(([x, z]) => new Vector2(x, z))))

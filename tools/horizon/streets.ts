@@ -3,10 +3,10 @@ import { Color, ShapeUtils, Vector2 } from 'three'
 import type { Feature } from '../../client/src/geo'
 import { regionalDeck } from '../../client/src/three/regional/bridgeDecks'
 import { isEddingtonSquare, paveEddingtonSquare } from '../../client/src/three/regional/eddington'
-import { onHillsApproach } from '../../client/src/three/regional/footways'
+import { onHillsApproach, raisedFootway } from '../../client/src/three/regional/footways'
 import { on } from '../../client/src/three/regional/places/plans/stationRoad'
 import { footWidth, roadSection, streets } from '../../client/src/three/regional/roadSection'
-import { roadFinish } from '../../client/src/three/regional/roadFinish'
+import { roadFinish, walkFinish } from '../../client/src/three/regional/roadFinish'
 import {
   footTar,
   north,
@@ -21,7 +21,6 @@ import {
   paveStationSquare,
   stationRoadApron,
 } from '../../client/src/three/regional/stationSquare'
-import { studies } from '../../client/src/three/regional/streetStudies'
 import { terrainBreaks, drapeTriangle } from '../../client/src/three/terrainDrape'
 import { representative } from '../materials/representative'
 import type { Point, RGB, TriangleSink } from './types'
@@ -51,10 +50,7 @@ function reflectance(finish: string) {
   let rgb = colours.get(finish)
   if (!rgb) {
     const [map, tint] = finish.split(':')
-    const colour = new Color(tint)
-    // The aggregate shader uses asphalt grain with a lighter multiplier.
-    rgb =
-      map === 'aggregate' ? representative('asphalt', colour.multiplyScalar(1.22)) : representative(map, colour)
+    rgb = representative(map, new Color(tint))
     colours.set(finish, rgb)
   }
   return rgb
@@ -156,7 +152,7 @@ export function reduceStreet({ f, index, start, rail }: Span, emit: TriangleSink
   if (tags.tunnel === 'yes' || id === quayside || isStationSquare(f) || isEddingtonSquare(f)) return
   // Already covered by the central courts, boardwalk or Hills Road deck.
   if (id === 'w136330917' || id === 'w165737343' || id === 'w1421108252' || onHillsApproach(f, index)) return
-  const finish = roadFinish(f, rail)
+  const finish = roadFinish(f, rail, index)
   const deck = regionalDeck(f, index)
   if (deck) {
     // The ground survey deliberately removes bridges. These points already
@@ -168,7 +164,8 @@ export function reduceStreet({ f, index, start, rail }: Span, emit: TriangleSink
     }
     return
   }
-  const { point, d, half, bends } = roadSection(f, index, rail)
+  const section = roadSection(f, index, rail)
+  const { point, d, half, bends } = section
   if (id === 'w134578407') return stationRoad(start, start + d, emit)
   const road = !rail && streets.has(tags.highway)
   const bridge = tags.bridge && tags.bridge !== 'no'
@@ -176,16 +173,30 @@ export function reduceStreet({ f, index, start, rail }: Span, emit: TriangleSink
     road && !bridge && !/^(trunk|motorway)/.test(tags.highway) && !/^(no|separate)$/.test(tags.sidewalk)
       ? footWidth(f)
       : 0
-  const walk = studies.get(id)?.tarmac ? 'asphalt:#aaa6a0' : 'pavement:#cbc5b9'
   const offsets = [-half, half],
     finishes = [finish]
   if (width && tags.sidewalk !== 'right') {
-    offsets.unshift(-half - width)
-    finishes.unshift(walk)
+    const walk = walkFinish(id, index, -1)
+    if (id === 'w3217814' && (index === 8 || index === 9)) {
+      // The lower Carter ramp diverges by over a metre. Replace the fixed
+      // strip with the walking surface, flattening the divider into the walk.
+      raisedFootway(f, index, -1, section, undefined, (a, b, c, d) => {
+        const along = (p: Point, q: Point, t: number): Point => [
+          p[0] + (q[0] - p[0]) * t,
+          0,
+          p[2] + (q[2] - p[2]) * t,
+        ]
+        const length = Math.hypot(d[0] - a[0], d[2] - a[2])
+        ribbon((t) => [along(b, c, t), along(a, d, t)], [walk], 0, 1, length, emit)
+      })
+    } else {
+      offsets.unshift(-half - width)
+      finishes.unshift(walk)
+    }
   }
   if (width && tags.sidewalk !== 'left') {
     offsets.push(half + width)
-    finishes.push(walk)
+    finishes.push(walkFinish(id, index, 1))
   }
   const row = (t: number) => offsets.map((r) => point(t, r, 0))
   let from = 0
