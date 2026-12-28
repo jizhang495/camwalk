@@ -188,8 +188,46 @@ export default {
       bay: { ...canted, wide: 2.65 },
       homes: [
         ['w175584097', 'L', { garden: 'wall', flank: 'hedge', paint: '#374642', paving: 'block', wall: pale }],
-        ['w169320773', 'R', { garden: 'open', paving: 'concrete', wall: lime, paint: '#773721' }],
       ],
+    },
+    // The 5.7/7.6 m survey fit belongs only to the house above. The red
+    // gable beside Avenue Cycles has no fit. Estimate its low gutter,
+    // cropped hip and bay from Hugh Venables, 14 March 2024. The door
+    // marked 100 sits just across the join on the flat-roofed frontage.
+    // The opposite bay and rear slope are estimates. House number uncertain.
+    // https://www.geograph.org.uk/photo/7728791
+    {
+      type: 'bungalow',
+      edge: 2,
+      eaves: 3.45,
+      ridge: 7.55,
+      ridges: 'each',
+      roof: 'half',
+      overhang: 0.16,
+      cover: 'plain:#654f48',
+      crest: '#71564a',
+      trim: '#805f4f',
+      gutter: '#e4e4df',
+      wall: 'brick:#a16342:#baa495:0.94',
+      band: 'brick:#925639:#b19885:0.86',
+      bandAt: [2.62],
+      bandHigh: 0.21,
+      bandOn: 'front',
+      soldierBand: true,
+      porch: 'none',
+      doorStyle: 'none',
+      lower: [],
+      heads: [2.38, 5.2],
+      tall: [1.48, 1.2],
+      frame: '#fffcf7',
+      glazing: 'mixed',
+      bay: { ...canted, at: 0.245, wide: 3.26, out: 0.49, lights: 2, top: 'flat', twin: true },
+      garden: 'open',
+      drive: 'full',
+      paving: 'concrete',
+      // Meet the workshop's 4.93 m apron where the two frontages join.
+      crossing: 4.51,
+      homes: [['w169320773', 'C']],
     },
     {
       type: 'councilRow',

@@ -23,7 +23,7 @@ import { plate } from '../regional/magdaleneRiver'
 import { outline, pierced } from '../regional/quaysideParts'
 import { strip } from '../regional/wallFrame'
 import { windowGlass } from '../wallPanel'
-import { elevation } from './botolphMasonry'
+import { elevation, sheet } from './botolphMasonry'
 import type { BuildingDetail } from './types'
 
 // Jakenett's Almshouses, 90 and 94 King Street, founded in 1469 and rebuilt here in 1790.
@@ -260,9 +260,21 @@ function front(k: Kit, f: Face) {
     foot = grade(end) - 0.02
   k.box(end, 4.58, 0.09, 0.24, 0.32, 0.18, 'enamel:#434341')
   k.cyl(end, (foot + 4.44) / 2, 0.06, 0.028, 0.028, 4.44 - foot, iron, 6)
-  // A narrow pale bed above the dark bottom courses runs under the air bricks.
-  const gaps = entries.map(({ x, w }): Vec2 => [x - w / 2, x + w / 2])
-  plinth(k, f, gaps, 0.18, 'stock:#948d78')
+  // The stock bond continues below the pale bed. The damp patches between
+  // the doors leave buff brick and lime joints visible at the foot.
+  const gaps = entries.map(({ x, w }): Vec2 => [x - w / 2, x + w / 2]),
+    wear = (x: number) => 0.74 + 0.16 * Math.sin(2.2 * x) + 0.1 * Math.sin(5.4 * x),
+    z = 0.012
+  let from = -w / 2
+  for (const [to, next] of [...gaps, [w / 2, w / 2]]) {
+    const n = Math.ceil((to - from) / 0.6)
+    for (let i = 0; i < n; i++) {
+      const l = from + ((to - from) * i) / n,
+        r = from + ((to - from) * (i + 1)) / n
+      sheet(k, [l, 0.18, z], [l, base, z], [r, base, z], [r, 0.18, z], streetBrick, wear(l), wear(r))
+    }
+    from = next
+  }
   plinth(k, { ...f, base: 0.18 }, gaps, 0.225, '#b29f7e')
   for (const x of [-6.4, 0.6, 7.3]) k.box(x, 0.3, 0.006, 0.23, 0.15, 0.02, '#232323')
   // Cast plate at the corner of Pike's Walk.

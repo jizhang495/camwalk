@@ -134,6 +134,9 @@ export default {
     ...playRails.map((line, i): Wall => ['play-' + i, line, 0.08, 1.2]),
   ],
   solids: [
+    // Beacon posts at the two dropped kerbs in millCrossing.
+    block('beacon-north', [1350.004, 435.353], 0.14, 0.14, 3),
+    block('beacon-south', [1349.54, 442.926], 0.14, 0.14, 3),
     ...planters.map((at, i) => block('planter-' + i, at, 4, 1.2, 0.55)),
     ...shrubs.map(([at, size], i) => block('shrub-' + i, at, size * 0.8, size * 0.8, size)),
     ...cars.map(([at], i) => block('car-' + i, at, 4.3, 1.8, 1.45, [0.963, 0.269])),

@@ -414,14 +414,18 @@ export function dressedBay(
   x: number,
   [low, high]: Vec2,
   holes: Opening[],
-  { red, brown, door = false, seed = 0 }: { red: string; brown: string; door?: boolean; seed?: number }
+  { red, brown, door = false, seed = 0 }: { red: string; brown: string; door?: boolean; seed?: number },
+  light?: (o: Opening) => void
 ) {
-  const rise = 0.13
   wall(k, [x - bayHalf, x + bayHalf], [low, high], red, holes, door ? white : '#a56a52')
   holes.forEach((o, i) => {
     if (door && !i) return
-    sash(k, o, { rise, sill: '#e4dfd2', blind: (seed + i) % 3 ? 0 : 0.5 })
-    head(k, o, 0.34, red, { rise, z: 0.022 })
+    if (light) light(o)
+    else {
+      const rise = 0.13
+      sash(k, o, { rise, sill: '#e4dfd2', blind: (seed + i) % 3 ? 0 : 0.5 })
+      head(k, o, 0.34, red, { rise, z: 0.022 })
+    }
     if (door && i === 1) return
     const under = i ? holes[i - 1].head + 0.3 : low,
       sill = o.sill - 0.09

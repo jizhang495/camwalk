@@ -271,8 +271,12 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
       for (const [at, wd, n = 1, head, named] of options.upperWindows ?? []) {
         const x = place(at)
         if (behind(x, wd, i + 1)) continue
+        const topSash =
+          plan.type === 'tallTownRow' && glazing === 'sash' && i > 1 && i === floors - 1
+            ? options.topSashHeight
+            : undefined
         // A small window over the stair is shorter.
-        const h = named ?? (wd < 0.7 && n === 1 && glazing !== 'sash' ? Math.min(high, 0.95) : high)
+        const h = named ?? topSash ?? (wd < 0.7 && n === 1 && glazing !== 'sash' ? Math.min(high, 0.95) : high)
         const top = head === undefined ? heads(i) : head + (i - 1) * storey
         between({ x, w: wd, low: top - h, top, lights: n })
       }
@@ -458,7 +462,15 @@ function distantWindow(k: Kit, plan: HomePlan, o: Hole) {
   }
 }
 
-function paintBlock(k: Kit, plan: HomePlan, block: Block, distant: boolean) {
+/** A place can replace one main wall while keeping the planned roof, wings and party walls. */
+export type HomeWallPainter = (
+  k: Kit,
+  plan: HomePlan,
+  edge: Edge,
+  wall: Parameters<typeof paintWall>[1] & { holes: Hole[] }
+) => boolean
+
+function paintBlock(k: Kit, plan: HomePlan, block: Block, distant: boolean, customWall?: HomeWallPainter) {
   const { options, far, datum } = plan
   const inStreet = k.scope === 'district'
   const { wing } = block
@@ -542,6 +554,11 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block, distant: boolean) {
       const reveals = street && !far && !edge.splay ? options.reveals : undefined
       const reveal = reveals ? flat(reveals) : undefined
       const sills = distant || far ? undefined : street ? 'street' : 'plain'
+      if (
+        block === plan.main &&
+        customWall?.(k, plan, edge, { w, base, tops, holes, paint, phase, reveal, sills })
+      )
+        return
       paintWall(k, { w, base, tops, holes: far ? [] : holes, paint, phase, reveal, sills })
       if (options.ribs && !far && !block.place && !joinedEdge(edge))
         paintRibs(k, w, options.ribs, holes, paint, phase)
@@ -1027,7 +1044,7 @@ function paintPipes(k: Kit, plan: HomePlan, roof: ReturnType<typeof paintRoof>) 
   if (back) run(back.x, back.v, back.nx, back.nv, back.out)
 }
 
-export function paintHome(k: Kit, plan: HomePlan, distant = false) {
+export function paintHome(k: Kit, plan: HomePlan, distant = false, customWall?: HomeWallPainter) {
   const { frame, options, far } = plan
   const inStreet = k.scope === 'district'
   const simple = inStreet && distant && !far && !options.passage && !options.shop && !options.splay
@@ -1037,7 +1054,7 @@ export function paintHome(k: Kit, plan: HomePlan, distant = false) {
     let eaves: ReturnType<typeof paintRoof> = undefined
     for (const block of [plan.main, ...plan.wings]) {
       if (block.ring.length < 3) continue
-      paintBlock(k, plan, block, simple)
+      paintBlock(k, plan, block, simple, customWall)
       const roof = paintRoof(k, plan, block)
       if (block === plan.main) eaves = roof
     }

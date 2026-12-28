@@ -3,6 +3,7 @@ import { region } from '../../../geo/region'
 import { foundationLevel } from '../../foundations'
 import { rigid, terrain, type Kit } from '../../kit'
 import { bamboo, cafeSet, coping, level, music, on, quad, side, study, within } from '../churchillGlass'
+import { clippedHedge } from '../clippedHedge'
 import type { Place } from '../placePainters'
 import { pave, shrub, type P3 } from '../placeParts'
 import { thicket } from '../ruralParts'
@@ -393,25 +394,8 @@ const place: Place = {
         })
       }
     })
-    for (const [, [a, b], depth, height] of plan.walls) {
-      // Each clipped hedge runs between the breaks in the plan. Sink the
-      // rounded foot of the core to meet the gently sloping grass.
-      const x = (a[0] + b[0]) / 2,
-        z = (a[1] + b[1]) / 2,
-        span = Math.hypot(b[0] - a[0], b[1] - a[1])
-      rigid(k, k.ground(x, z), () =>
-        k.at(x, -0.24, z, cafeYaw - Math.PI / 2, () => {
-          // Back the outer sprigs and fill the gap under the long crown.
-          k.box(0, 0.86, 0, span * 0.96, 1.62, depth * 0.72, 'grass:#6d8646')
-          hedge(k, span, [span * 1.04, height + 0.22, depth], {
-            square: 10,
-            loose: 0.008,
-            tints: ['#94a569', '#b8bc86', '#869a5d'],
-            density: 12,
-            sprig: 0.19,
-          })
-        })
-      )
+    for (const [, line, depth, height] of plan.walls) {
+      clippedHedge(k, line, height, depth, '#788a53')
       yield
     }
     for (const [i, [x, z]] of laurels.entries()) {

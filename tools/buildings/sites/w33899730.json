@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Cherry Hinton Telephone Exchange",
+      "address": "152 Coleridge Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Telephone_Exchange,_Coleridge_Rd_-_geograph.org.uk_-_7142733.jpg",
+      "windows": "N Chadwick, 25 June 2021 (CC BY-SA 2.0). Tall gridded white casements flank a larger light with an extractor in a round-headed brick recess. Separate vents above all three. The lower wing has paired casements and a louvre facing the road."
+    }
+  ],
+  "lastVerified": "2021-06-25",
+  "issues": [
+    "John Sutton’s view from the other direction on 17 July 2015 shows the red pantiles, stack, timber fence and pavement cabinet. Both dates informed the brick and joinery colours. https://commons.wikimedia.org/wiki/File:Coleridge_Road,_telephone_exchange_and_a_classic_car_-_geograph.org.uk_-_4573166.jpg",
+    "The EA 1 m height survey gives 18th and 94th percentile bounds of 4.7 and 7.3 m for this L-shaped footprint. With both pitches included, a main eave of 4.15 m and ridge of 7.51 m reproduce those bounds to the nearest decimetre. These are fitted estimates. The side roof and unseen return, stack setback, openings, fence line and cabinet dimensions are approximate.",
+    "The rear and long side elevations remain approximate. The small plaque beside the drive is unreadable."
+  ]
+}

@@ -2,8 +2,9 @@ import { rng } from '../../../art/pixel'
 import { terrain, type Kit } from '../../kit'
 import { gault } from '../brooksideParts'
 import { broadTree } from '../castleEndTrees'
+import { clippedHedge } from '../clippedHedge'
 import { bend, strip, stripe } from '../madingleyRoad'
-import { bush, deepYew, hedge as clipped } from '../newnhamPlanting'
+import { bush, deepYew } from '../newnhamPlanting'
 import type { Place } from '../placePainters'
 import { gardenWall, hedge, pave, type P3 } from '../placeParts'
 import { disc, granite, noEntry, tarmac } from '../regentRoad'
@@ -93,10 +94,8 @@ function* corner(k: Kit) {
   yield
   // The pale clipped border follows the turn. Darker rounded shrubs stand behind it.
   const front = [...hallEntrance, ...returnHedge.slice(1)]
-  for (const [i, b] of front.slice(1).entries()) {
-    clipped(k, front[i], b, 0.5, 0.58, ['#d2e3a0', '#ffefbd', '#bfd9a7'], 'foliage:#abc787')
-    yield
-  }
+  clippedHedge(k, front, 0.5, 0.58, '#abc78c')
+  yield
   hedge(k, eastHedge, 2.35, 0.78, '#456a39')
   const random = rng(5511493)
   for (const at of shrubs) bush(k, random, ...at, 2.1, 1.6, deepYew, 'foliage:#35502b')

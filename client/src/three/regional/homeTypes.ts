@@ -320,6 +320,8 @@ export type HomeOptions = Extra & {
   walls?: Partial<Record<'left' | 'right' | 'rear', WallPlan>>
   /** Heights of the ground and upper windows. */
   tall?: [lower: number, upper: number]
+  /** Top front sashes of a tallTownRow with three or more storeys. An individual window height wins. */
+  topSashHeight?: number
   /** Tops of the ground and first-floor windows. The upper ones follow the eaves up to 5.75 m. */
   heads?: [lower: number, upper: number]
   glazing?: 'mixed' | 'top' | 'plain' | 'bars' | 'sash'

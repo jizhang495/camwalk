@@ -44,10 +44,10 @@ function* paint(k: Kit) {
         [x - 0.74, z + 0.84],
       ],
       -0.012,
-      'soil:#392f27'
+      'matte:#392f27'
     )
     // A low collar buries the flared foot of the shared trunk in the mulch.
-    terrain(k, () => k.cyl(x, 0.014, z, 0.35, 0.63, 0.09, 'soil:#302921', 9))
+    terrain(k, () => k.cyl(x, 0.014, z, 0.35, 0.63, 0.09, 'matte:#302921', 9))
   }
   terrain(k, () => lamp(k, lantern))
 }

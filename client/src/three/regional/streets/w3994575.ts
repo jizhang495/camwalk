@@ -6,6 +6,16 @@ import type { StreetStudy } from '../streetStudies'
 // Wessex Place.
 //
 // Seen:
+// Junction with Alpha Road. Sebastian Ballard, 14 April 2008. The last pair
+// have neighbouring doors between canted bays. Next are the single green
+// door of No. 3, then a garage and separate entrance under one flat roof.
+//   https://www.geograph.org.uk/photo/783683
+//   https://www.geograph.org.uk/photo/783684
+// Mr Ignavy, 9 April 2026, confirms the paired upper lights and dormer.
+//   https://www.geograph.org.uk/photo/8298293
+// N Chadwick, 29 November 2019, for the narrow opening, brick bands and
+// boundary on the near side of Alpha Road. Lamplight precludes colour matching.
+//   https://www.geograph.org.uk/photo/6740125
 // Corner of Hertford Street and St Luke's Street, and the pairs of doors beside it:
 //   agent's view, looked up in December 2026. White canted bays on the west side of
 //   St Luke's Street stand behind it. https://www.rightmove.co.uk/properties/164134880
@@ -41,6 +51,32 @@ const box: HomeChange = { loft: ['box'] }
 const white: HomeChange = { coat: 'painted:#e4ded0' }
 /** A second floor built out to the front of the roof. */
 const raised: HomeChange = { dormers: [[0.5, 3.4, 4]], loft: ['box'] }
+const dressing = 'brick:#945543'
+const charcoal = 'slate:#3a3d41'
+// Keep the party chimney and rear wings on the same sides when pairing the
+// two front doors. The final bay has a round-topped dormer approximated by
+// the kit's low hip. Both homes have a slim upper sash above the door.
+const endPair: HomeChange = {
+  stack: 'door',
+  outrigger: { two: 2.6, one: 1.6, eaves: 4.7, ridge: 5.8, side: 'far' },
+  door: 0.79,
+  porchSize: [1.09, 0.16],
+  doorStyle: 'long',
+  band: dressing,
+  bandOn: 'front',
+  bandAt: [3.04],
+  bandHigh: 0.15,
+  heads: [2.46, 5.08],
+  tall: [1.64, 1.54],
+  upperWindows: [
+    [0.19, 0.78, 1],
+    [0.58, 0.8, 1],
+    [0.78, 0.8, 1],
+  ],
+  upperArch: 'segment',
+  panes: [1, 1],
+  keystone: '#ebe5d9',
+}
 
 export default {
   homes: [
@@ -50,6 +86,8 @@ export default {
       edge: 0,
       eaves: 5.5,
       ridge: 8.1,
+      cover: charcoal,
+      crest: '#434548',
       wall: grey,
       stackWall: grey,
       gardenWall: grey,
@@ -59,7 +97,7 @@ export default {
       homes: [
         [
           'w144217610',
-          'RLRLRLRLRLR',
+          'RLRLRLRLRRL',
           {
             each: {
               0: { ...box, paint: navy },
@@ -71,8 +109,29 @@ export default {
               6: { ...box, paint: navy },
               7: { paint: ink },
               8: { ...box, paint: green },
-              9: { paint: oxblood },
-              10: { ...box, paint: ink },
+              9: {
+                ...endPair,
+                paint: '#203b31',
+                bay: { top: 'battlement', paint: '#f2f0e9', at: 0.68, wide: 2.35, camber: true },
+              },
+              10: {
+                ...endPair,
+                ...box,
+                paint: '#406966',
+                ring: dressing,
+                upperLintel: dressing,
+                keys: true,
+                bay: { top: 'battlement', paint: '#ded3b9', at: 0.68, wide: 2.35, camber: true },
+                dormers: [{ at: 0.54, wide: 1.25, lights: 2, high: 0.83, roof: 'hip', up: 0.67 }],
+                // Planting above the low wall beside the far right bay,
+                // clear of the path from its gate to the arched doorway.
+                leaves: '#52673b',
+                fences: [
+                  ['hedge', [2.02, -2.55], [2.69, -2.68], 1.07],
+                  ['hedge', [2.68, -2.68], [3.71, -2.59], 1.4],
+                  ['hedge', [3.69, -2.59], [4.48, -2.65], 1.19],
+                ],
+              },
             },
           },
         ],
@@ -84,12 +143,43 @@ export default {
       eaves: 5.1,
       ridge: 7.3,
       depth: 6.9,
-      wall: grey,
-      stackWall: grey,
+      wall: 'gault:#8d7d63',
+      stackWall: 'gault:#8d7d63',
+      cover: charcoal,
+      crest: '#434548',
       gardenWall: grey,
-      garden: 'wall',
+      garden: 'paved',
       rear: [4.4, 5.2, 'shed'],
-      homes: [['w144217599', 'RL', { each: { 0: { paint: green }, 1: { paint: navy } } }]],
+      // The paired plan survives at the back. Only the left doorway opens
+      // onto St Luke's Street. The other position has a short sash.
+      heads: [2.33, 4.79],
+      upperWindows: [[0.52, 1.06, 1]],
+      homes: [
+        [
+          'w144217599',
+          'RL',
+          {
+            each: {
+              0: {
+                paint: '#284734',
+                panes: [1, 1],
+                lower: [[0.62, 1.13, 1]],
+                // The pale stone between the upper sashes is too small to read.
+                plaque: [0.1, 4.06, 0.55, 0.36],
+              },
+              1: {
+                doorStyle: 'none',
+                upperWindows: [[0.54, 1.06, 1]],
+                lower: [
+                  [0.24, 0.93, 1, 2.31, 1.28],
+                  [0.62, 1.03, 1],
+                ],
+                panes: [2, 1],
+              },
+            },
+          },
+        ],
+      ],
     },
     // Number 2, a flat-roofed house of the late twentieth century with a low part beside it.
     {
@@ -104,10 +194,23 @@ export default {
       parapet: 0.2,
       wall: grey,
       stack: 'none',
-      garden: 'wall',
-      gardenWall: grey,
-      side: 2.4,
-      paint: ink,
+      garden: 'paved',
+      side: {
+        eaves: 2.4,
+        wall: 'gault:#c7b58e',
+        trim: '#945442',
+        walls: {
+          front: {
+            lower: [
+              [0.26, 2.11, 0],
+              [0.76, 0.94, 0],
+            ],
+          },
+          left: {},
+        },
+      },
+      storePaint: '#f1eee5',
+      paint: '#ebeae5',
       lower: [[0.35, 2.2, 2]],
       upperWindows: [
         [0.1, 1.1, 1],
@@ -135,9 +238,24 @@ export default {
       wall: grey,
       stackWall: grey,
       gardenWall: grey,
-      garden: 'wall',
+      garden: 'paved',
+      // The band continues below the tall, narrow recess. Its function and
+      // the position of an entrance on the St Luke's side remain uncertain.
+      band: dressing,
+      bandOn: 'front',
+      bandAt: [0.83, 3.67],
+      bandHigh: 0.15,
+      lintel: dressing,
+      arch: 'segment',
+      doorStyle: 'none',
+      lower: [[0.48, 0.76, 1, 2.67, 1.59]],
+      upperWindows: [[0.83, 0.84, 1, 5.26, 1.38]],
+      fences: [
+        ['wall', [-2.94, -0.13], [-0.93, -0.13], 2.15, '#a79576'],
+        ['fence', [-0.93, -0.13], [-0.03, -0.13], 2, '#343c34'],
+      ],
       outrigger: false,
-      homes: [['w136107242', 'C', { paint: navy, lower: [[0.18, 1, 1], [0.82, 1, 1]], upperWindows: [[0.18, 0.95, 1], [0.5, 0.8, 1], [0.82, 0.95, 1]] }]], // prettier-ignore
+      homes: [['w136107242', 'C']],
     },
     {
       type: 'lintelRow',

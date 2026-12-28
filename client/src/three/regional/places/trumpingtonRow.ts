@@ -1,5 +1,5 @@
 import type { Feature, Vec2 } from '../../../geo'
-import { panel, type Opening } from '../../blocks/botolphMasonry'
+import { panel, sheet, type Opening } from '../../blocks/botolphMasonry'
 import { spray } from '../../blocks/planting'
 import { rigid, terrain, type Kit } from '../../kit'
 import { yawOf } from '../../streetPlan'
@@ -46,7 +46,7 @@ import {
 // whole pair on its own ground, 0.28 m below that of the houses to the south.
 // Estimated: window sizes, all rears, the railing in front of Nos 28 and 29, the
 // plants, the flags behind the core pavement and the yard shelter in Peterhouse.
-// Shop boards stay blank. The chemist's shield on the corner is historic.
+// Leave unconfirmed shop boards blank. The chemist's shield on the corner is historic.
 const buff = '#c9b184',
   clay = '#a5503b',
   stone = 'stone:#d9cdb4',
@@ -70,11 +70,157 @@ function windows(k: Kit, holes: Opening[], arch: string, look: Parameters<typeof
   }
 }
 
+// The shop boards, angled door and paired pilasters follow Christopher Hilton,
+// 30 April 2017, https://www.geograph.org.uk/photo/5824437. The name matches
+// the NHS listing at https://www.nhs.uk/services/pharmacy/fitzwilliam-pharmacy/FJQ86.
+function pharmacyBoard(k: Kit, x: number, w: number) {
+  k.box(x, 2.8, 0.03, w, 0.43, 0.07, paint)
+  k.sign(x, 2.8, 0.072, w - 0.12, 0.31, 'Fitzwilliam Pharmacy', 'transparent', '#211d1c', 0, {
+    font: '"Century Gothic", Arial, sans-serif',
+    weight: 600,
+    height: 0.85,
+    border: false,
+    raised: true,
+  })
+}
+
+// Pale and blue display cards behind a single pane. Sizes and product shapes
+// are estimates. The temporary advertising is left unlettered.
+function pharmacyWindow(k: Kit, { x, w, sill, head, depth }: Opening) {
+  const y = (sill + head) / 2
+  panel(k, x, y, -depth, w, head - sill, '#26322e', 0.63, 0.34)
+  // Warm tall cosmetics board on the left. The smaller promotion hangs
+  // in front, leaving the corner of the display free for a few loose bottles.
+  const cream = '#f0e5cc',
+    berry = '#a74659',
+    teal = '#307983'
+  k.box(x - 0.64, sill + 0.694, -0.265, 0.78, 1.388, 0.022, '#f5ede0')
+  panel(k, x - 0.65, sill + 1.265, -0.247, 0.56, 0.032, '#7a6b52')
+  panel(k, x - 0.65, sill + 1.204, -0.247, 0.44, 0.022, '#9a8567')
+  k.tri([x - 1.017, sill, -0.243], [x - 0.252, sill, -0.243], [x - 0.252, sill + 1.14, -0.243], '#c28678')
+  k.tri([x - 0.72, sill, -0.237], [x - 0.252, sill, -0.237], [x - 0.252, sill + 0.84, -0.237], berry)
+  k.cyl(x - 0.801, sill + 0.476, -0.172, 0.08, 0.096, 0.928, cream, 8)
+  k.cyl(x - 0.801, sill + 0.077, -0.172, 0.098, 0.102, 0.154, '#a97843', 8)
+  k.box(x - 1.13, sill + 1.22, -0.107, 0.354, 0.58, 0.014, '#dfebe9')
+  panel(k, x - 1.13, sill + 1.232, -0.094, 0.257, 0.043, berry)
+  for (let j = 0; j < 5; j++) {
+    const u = x - 1.24 + 0.054 * j,
+      tint = [teal, berry, '#875337', '#e8b634', '#9e6953'][j]
+    for (const v of [1.047, 1.395]) panel(k, u, sill + v, -0.094, 0.035, 0.117, tint)
+    k.cyl(u, sill + 0.073, -0.118, 0.027, 0.027, 0.146, tint, 8)
+    k.cyl(u, sill + 0.167, -0.118, 0.016, 0.016, 0.042, cream, 8)
+  }
+  // Smaller cards on the right pane, above dark counter stock.
+  panel(k, x + 0.87, sill + 0.642, -0.29, 1, 1.284, '#b3a282', 0.74, 0.53)
+  for (const [offset, ink, accent] of [
+    [0.72, '#184e78', '#96ccce'],
+    [1.126, '#762b53', '#e6ba7b'],
+  ] as const) {
+    const u = x + offset
+    k.box(u, sill + 1.12, -0.143, 0.372, 0.74, 0.012, ink)
+    panel(k, u, sill + 1.385, -0.131, 0.335, 0.158, cream)
+    panel(k, u, sill + 1.41, -0.126, 0.236, 0.032, ink)
+    panel(k, u, sill + 1.355, -0.126, 0.15, 0.021, ink)
+    k.tri(
+      [u - 0.17, sill + 0.781, -0.131],
+      [u + 0.17, sill + 0.781, -0.131],
+      [u + 0.17, sill + 1.27, -0.131],
+      accent
+    )
+    k.box(u, sill + 0.109, -0.16, 0.179, 0.218, 0.11, ink)
+    k.box(u, sill + 0.18, -0.16, 0.183, 0.036, 0.117, accent)
+  }
+  panel(k, x + 0.734, sill + 0.55, -0.136, 0.269, 0.333, cream)
+  panel(k, x + 0.734, sill + 0.59, -0.13, 0.185, 0.064, '#bc8443')
+  panel(k, x, y, -0.05, w, head - sill, 'plateGlass:#b1c1bf')
+  for (const [at, wide] of [
+    [x - 1.41, 0.09],
+    [x, 0.42],
+    [x + 1.41, 0.09],
+  ])
+    k.box(at, y, -0.04, wide, head - sill, 0.1, paint)
+  band(k, [x - 1.5, x + 1.5], [sill - 0.07, sill], 0.07, paint)
+  band(k, [x - 1.5, x + 1.5], [sill - 0.02, sill], 0.09, '#706552')
+}
+
+// A single large glazed panel above the letter plate and two short fields.
+function pharmacyDoor(k: Kit, x: number) {
+  panel(k, x, 1.49, -0.21, 0.98, 2.86, 'glass:#192421', 0.78, 0.56)
+  for (const s of [-1, 1]) k.box(x + s * 0.449, 1.19, -0.154, 0.084, 2.14, 0.1, paint)
+  k.box(x, 2.29, -0.14, 0.98, 0.12, 0.13, paint)
+  k.box(x, 2.34, -0.09, 0.98, 0.035, 0.075, white)
+  k.box(x, 0.56, -0.16, 0.82, 0.88, 0.1, paint)
+  for (const s of [-1, 1]) {
+    const u = x + s * 0.196
+    panel(k, u, 0.51, -0.105, 0.327, 0.433, '#918779')
+    k.box(u, 0.51, -0.097, 0.306, 0.411, 0.015, paint)
+  }
+  k.box(x, 0.16, -0.096, 0.97, 0.16, 0.032, 'metal:#60452f')
+  k.box(x, 0.872, -0.091, 0.27, 0.089, 0.036, 'metal:#725943')
+  panel(k, x, 0.872, -0.068, 0.227, 0.051, '#241d18')
+  // Small notices along the inside bottom edge of the glass.
+  panel(k, x + 0.21, 1.223, -0.2, 0.215, 0.36, '#d9d9c8')
+  panel(k, x - 0.24, 1.132, -0.2, 0.189, 0.182, '#437699')
+  panel(k, x + 0.21, 1.158, -0.195, 0.18, 0.085, '#628579')
+  panel(k, x - 0.018, 1.21, -0.2, 0.18, 0.181, '#c7beb1')
+  panel(k, x - 0.04, 1.263, -0.194, 0.106, 0.04, '#994c43')
+  panel(k, x + 0.204, 1.314, -0.194, 0.14, 0.042, '#536f79')
+  k.box(x, -0.02, 0.05, 1.05, 0.2, 0.44, 'stone:#bdb29c')
+}
+
+// The two lower windows have dark ledges, gathered curtains and upright
+// red rubbers. Each brick follows the radius of the shallow segmental head.
+function pharmacyLight(k: Kit, o: Opening) {
+  const { x, w, sill, depth, head: top } = o,
+    rise = 0.087
+  sash(k, o, { rise, glass: 'glass:#242523', sill: 'stone:#776b58' })
+  const bottom = arc(x, top - rise, w / 2, rise, 0, 17),
+    upper = arc(x, top - rise, w / 2, rise, 0.32, 17)
+  strip(k, arc(x, top - rise - 0.032, w / 2, rise, 0, 17), bottom, 0.008, '#46291c')
+  for (let i = 1; i < bottom.length; i++) {
+    const rub = ['#92451f', '#a24c24', '#8f411f', '#944727', '#ae562c'][i % 5]
+    sheet(
+      k,
+      [...bottom[i - 1], 0.022],
+      [...bottom[i], 0.022],
+      [...upper[i], 0.022],
+      [...upper[i - 1], 0.022],
+      rub,
+      0.86
+    )
+  }
+  // Only the two first-floor sashes show fabric. It fans out towards the
+  // bottom of the leftmost panes, behind both halves of the glazing bars.
+  if (sill > 7) return
+  const edge = x - w / 2 + 0.066,
+    hem = x < 3 ? 0.276 : 0.311,
+    fold = (t: number, high: boolean): P3 => [
+      edge + t * hem * (high ? 0.7 : 1),
+      high ? top - 0.135 : sill + 0.088,
+      0.028 - depth,
+    ]
+  const pleats = [0, 0.26, 0.37, 0.61, 0.76, 1]
+  for (let i = 1; i < pleats.length; i++) {
+    const a = pleats[i - 1],
+      b = pleats[i]
+    sheet(
+      k,
+      fold(a, false),
+      fold(b, false),
+      fold(b, true),
+      fold(a, true),
+      i % 2 ? '#bbb0a4' : '#96877d',
+      0.76,
+      0.21
+    )
+  }
+}
+
 /** The corner shop, No 30, and its flank to Fitzwilliam Street. */
 function pharmacy(k: Kit, site: Feature) {
-  const red = 'brick:#c39d86',
-    brown = 'stock:#8f7466',
-    side = 'stock:#a27a68',
+  const red = 'brick:#ba815b:#995935:0.77',
+    brown = 'stock:#895d44:#855337:0.85',
+    side = 'stock:#7e6042:#775537:0.91',
     fascia = '#1d1e20'
   fronted(k, site, 3, (ring) => {
     const corner = ring[0],
@@ -95,80 +241,92 @@ function pharmacy(k: Kit, site: Feature) {
         // Mouldings run on to meet each other at the two blunt corners.
         const run = (out: number): Vec2 => [i ? -0.41 * out : 0, i < 2 ? n + 0.41 * out : n]
         band(k, run(0.05), [3.05, 3.4], 0.05, fascia)
-        band(k, run(0.16), [3.38, 3.48], 0.16, paint)
-        band(k, run(0.3), [3.48, 3.6], 0.3, paint)
-        if (i === 0) {
-          const o = hole(2.35, 2.9, 0.78, 2.58, 0.24)
-          wall(k, [0, n], [-0.25, 3.1], paint, [o], white)
-          panel(k, o.x, 1.68, -0.235, o.w, 1.8, '#8c9390')
-          for (const [j, y] of [0.8, 1.35, 1.85].entries()) {
-            k.box(o.x, y, -0.15, o.w, 0.03, 0.16, '#cfccc2')
-            for (let m = 0; m < 11; m++) {
-              if ((m * 3 + j) % 5 === 0) continue
-              const tall = 0.16 + ((m * 7 + j * 5) % 4) * 0.055,
-                tint = ['#4f7f8c', '#d9d2c0', '#a8553f', '#6f8f5a', '#d8b25a', '#e9e7e0'][(m + 2 * j) % 6]
-              k.box(o.x - 1.3 + m * 0.26, y + 0.015 + tall / 2, -0.14, 0.15, tall, 0.09, tint)
-            }
+        band(k, run(0.11), [3.064, 3.111], 0.11, '#131619')
+        band(k, run(0.2), [3.34, 3.42], 0.2, fascia)
+        band(k, run(0.25), [3.42, 3.49], 0.25, paint)
+        band(k, run(0.29), [3.49, 3.555], 0.29, white)
+        band(k, run(0.3), [3.555, 3.6], 0.3, 'metal:#867c6e')
+        if (i !== 1) {
+          // The pier feet share one rough plinth all the way to the footway.
+          band(k, [0, n], [-0.2, 0.56], 0.118, 'render:#d6cbbb')
+          panel(k, n / 2, 0.18, 0.122, n, 0.76, 'render:#dcd6ca', 0.48, 1)
+          for (const x of i === 0 ? [0.865, 3.843] : [0.903, 2.345])
+            panel(k, x, 0.18, 0.127, 0.012, 0.76, '#b1a897')
+          band(k, [0, n], [0.56, 0.615], 0.13, paint)
+          for (const x of i === 0 ? [0.245, 0.685, 4.075, 4.75] : [0.32, 2.82, 3.5]) {
+            pilaster(k, x, 0.31, [0.155, 3.04], 0.078, paint)
+            band(k, [x - 0.195, x + 0.195], [0.54, 0.615], 0.14, white)
+            band(k, [x - 0.185, x + 0.185], [2.844, 2.897], 0.115, paint)
+            band(k, [x - 0.214, x + 0.214], [2.99, 3.051], 0.16, white)
           }
-          panel(k, o.x, 1.68, -0.05, o.w, 1.8, 'plateGlass:#a9bcc0')
-          for (const [x, wide] of [
-            [0.94, 0.09],
-            [2.35, 0.34],
-            [3.76, 0.09],
-          ])
-            k.box(x, 1.68, -0.04, wide, 1.8, 0.1, paint)
-          band(k, [0.85, 3.85], [0.68, 0.79], 0.07, paint)
-          k.box(o.x, 2.82, 0.03, 2.86, 0.42, 0.07, '#dedbd1')
-          for (const x of [0.3, 0.68, 4.2, 4.86]) pilaster(k, x, 0.27, [-0.2, 3.04], 0.07, paint)
+        }
+        if (i === 0) {
+          const o = hole(2.35, 2.9, 0.68, 2.58, 0.34)
+          wall(k, [0, n], [-0.25, 3.1], paint, [o], white)
+          pharmacyWindow(k, o)
+          pharmacyBoard(k, o.x, o.w)
+          // Small areas of exposed render below the display, above the flags.
+          for (const [x, w, h] of [
+            [1.42, 0.22, 0.15],
+            [2.16, 0.29, 0.075],
+            [2.68, 0.105, 0.1],
+          ]) {
+            k.tri([x, 0.02, 0.128], [x + w, 0.052, 0.128], [x + w * 0.34, h, 0.128], 'render:#b5a693')
+            k.tri(
+              [x - 0.049, h * 0.52, 0.128],
+              [x, h * 0.54, 0.128],
+              [x - 0.032, h * 0.87, 0.128],
+              'render:#988e7e'
+            )
+          }
         } else if (i === 1) {
-          const o = hole(n / 2, 0.98, 0.06, 2.92, 0.16)
+          const o = hole(n / 2, 0.98, 0.06, 2.92, 0.21)
           wall(k, [0, n], [-0.25, 3.1], paint, [o], white)
-          leaf(k, o.x, 0.12, -0.11, 0.9, 2.12, white, [0.35, 0.65], true)
-          k.box(o.x, 0.9, -0.07, 0.24, 0.06, 0.02, '#26282a')
-          k.box(o.x, 2.3, -0.08, 0.98, 0.1, 0.12, paint)
-          panel(k, o.x, 2.63, -0.12, 0.98, 0.58, 'glass:#424d54')
-          k.box(o.x, -0.02, 0.05, 1.05, 0.2, 0.44, 'stone:#bdb29c')
+          pharmacyDoor(k, o.x)
         } else {
-          const o = hole(1.62, 1.35, 0.8, 2.52, 0.08)
+          const o = hole(1.62, 1.35, 0.68, 2.58, 0.08)
           wall(k, [0, n], [-0.25, 3.1], paint, [o], white)
-          panel(k, o.x, 1.66, -0.06, o.w, 1.72, '#dfdcd2')
-          band(k, [0.9, 2.34], [0.7, 0.81], 0.07, paint)
-          k.box(o.x, 2.8, 0.03, 1.36, 0.42, 0.07, '#dedbd1')
-          for (const x of [0.32, 2.82, 3.5]) pilaster(k, x, 0.3, [-0.2, 3.04], 0.07, paint)
+          panel(k, o.x, 1.63, -0.06, o.w, 1.9, '#dfdcd2', 0.97, 0.74)
+          band(k, [0.9, 2.34], [0.61, 0.68], 0.07, paint)
+          pharmacyBoard(k, o.x, o.w)
         }
       })
     )
-    // Lead over the cut corner, then the painted block that carries the shield.
-    const [p, q]: Vec2[] = [[w - notch, 0], from(notch)]
-    deck(k, [[w - cut, 0], from(cut), q, p], 3.6, lead)
-    face(k, p, q, (n) => wall(k, [0, n], [3.6, 4.65], paint))
-    plane(
-      k,
-      [p, q, corner].map(([x, z]): P3 => [x, 4.65, z]),
-      paint,
-      true
-    )
-    for (const [a, b, u, v] of [
-      [w - 1, w - notch, 3.6, 4.95],
-      [w - notch, w, 4.65, 4.95],
-    ]) {
-      panel(k, (a + b) / 2, (u + v) / 2, 0.016, b - a, v - u, paint)
-      face(k, corner, back, () => panel(k, w - (a + b) / 2, (u + v) / 2, 0.016, b - a, v - u, paint))
+    // Above the shield the white chamfer curves out to meet the square
+    // corner. Keep the painted faces joined as it narrows.
+    deck(k, [[w - cut, 0], from(cut), from(notch), [w - notch, 0]], 3.6, lead)
+    const front = (d: number, y: number): P3 => [w - d + 0.012, y, 0.012]
+    const flank = (d: number, y: number): P3 => {
+      const [x, z] = from(d)
+      return [x + 0.012, y, z + 0.012]
     }
-    face(k, [w - cut, 0], from(cut), (n) => k.at(n / 2, 3.78, 0.42, 0, () => shield(k)))
+    const corbel: Vec2[] = [
+      [3.6, notch],
+      [4.02, notch],
+      [4.26, 0.406],
+      [4.46, 0.302],
+      [4.62, 0.189],
+      [4.82, 0.11],
+      [4.95, 0.02],
+    ]
+    for (let i = 1; i < corbel.length; i++) {
+      const [lo, a] = corbel[i - 1],
+        [hi, b] = corbel[i]
+      sheet(k, front(1, lo), front(a, lo), front(b, hi), front(1, hi), paint)
+      sheet(k, front(a, lo), flank(a, lo), flank(b, hi), front(b, hi), paint)
+      sheet(k, flank(a, lo), flank(1, lo), flank(1, hi), flank(b, hi), paint)
+    }
+    face(k, [w - cut, 0], from(cut), (n) => k.at(n / 2, 3.78, 0.51, 0, () => shield(k)))
 
     // Rubbed red dressings on the street front, plainer brick on the return.
     const bays = [1.75, 4.25],
       joints = [0, bays[0] - bayHalf, bays[0] + bayHalf, bays[1] - bayHalf, bays[1] + bayHalf, w - notch]
     for (const i of [0, 2, 4]) wall(k, [joints[i], joints[i + 1]], [3.6, 9.36], brown)
-    wall(k, [w - notch, w], [4.65, 9.36], brown)
-    bays.forEach((x, i) =>
-      dressedBay(k, x, [3.6, 9.36], [hole(x, 1.15, 4.35, 6.35, 0.1), hole(x, 1.15, 7.5, 9.1, 0.1)], {
-        red,
-        brown,
-        seed: i,
-      })
-    )
+    wall(k, [w - notch, w], [4.95, 9.36], brown)
+    for (const x of bays) {
+      const lights = [hole(x, 1.15, 4.35, 6.35), hole(x, 1.15, 7.5, 9.1)]
+      dressedBay(k, x, [3.6, 9.36], lights, { red, brown }, (o) => pharmacyLight(k, o))
+    }
     wall(k, [0, w], [9.36, 10.2], red)
     band(k, [0, w], [9.44, 9.52], 0.05, red)
     band(k, [0, w], [9.94, 10.04], 0.08, red)
@@ -180,7 +338,7 @@ function pharmacy(k: Kit, site: Feature) {
     face(k, corner, back, (n) => {
       const holes = [hole(2.3, 0.95, 4.35, 6.25), hole(2.3, 0.95, 7.55, 9.05)]
       wall(k, [notch, n], [3.6, 10.2], side, holes, '#a08a72')
-      wall(k, [0, notch], [4.65, 10.2], side)
+      wall(k, [0, notch], [4.95, 10.2], side)
       windows(k, holes, 'brick:#d2a98c', { sill: 'stone:#8d8371' })
       band(k, [0, n], [9.62, 9.7], 0.05, side)
       band(k, [0, n], [9.94, 10.06], 0.09, side)
@@ -209,48 +367,65 @@ function pharmacy(k: Kit, site: Feature) {
 
 /** The dispensing chemist's green shield, with its mortar and swags of bronze. */
 function shield(k: Kit) {
-  const green = '#24382f',
-    bronze = 'metal:#5b9483'
-  const edge: Vec2[] = [
-    [-0.42, 0.22],
-    [-0.38, -0.12],
-    [-0.23, -0.4],
-    [0, -0.54],
-    [0.23, -0.4],
-    [0.38, -0.12],
-    [0.42, 0.22],
+  const green = '#15221e',
+    rim = 'metal:#30433a',
+    bronze = 'metal:#538773'
+  const half: Vec2[] = [
+    [0, -0.61],
+    [0.085, -0.535],
+    [0.256, -0.458],
+    [0.35, -0.356],
+    [0.395, -0.21],
+    [0.39, 0.044],
+    [0.453, 0.318],
+    [0.362, 0.416],
+    [0.17, 0.471],
+    [0, 0.531],
   ]
-  const layer = (grow: number, z: number, tint: string) => {
-    const low = edge.map(([x, y]): Vec2 => [x * grow, y * grow])
-    strip(
-      k,
-      low,
-      low.map(([x]) => [x, 0.46 * grow + (Math.abs(x) > 0.3 ? 0.05 : 0)]),
-      z,
-      tint
-    )
+  const edge = [
+    ...half,
+    ...half
+      .slice(1, -1)
+      .reverse()
+      .map(([x, y]): Vec2 => [-x, y]),
+  ]
+  const inside = ([x, y]: Vec2): P3 => [x * 0.95, y * 0.95, 0.024]
+  for (let i = 0; i < edge.length; i++) {
+    const a = edge[i],
+      b = edge[(i + 1) % edge.length]
+    k.tri([0, 0, 0.024], inside(a), inside(b), green)
+    sheet(k, [...a, 0], [...b, 0], inside(b), inside(a), rim)
+    sheet(k, [...a, 0], [...a, -0.065], [...b, -0.065], [...b, 0], rim)
+    k.tri([0, 0, -0.065], [...b, -0.065], [...a, -0.065], green)
   }
-  layer(1.07, 0.01, bronze)
-  layer(1, 0.024, green)
-  k.box(0, 0.02, -0.05, 0.62, 0.72, 0.09, '#1c2b25')
-  for (const s of [-1, 1]) k.box(s * 0.25, 0, -0.26, 0.05, 0.08, 0.4, pipe)
   const line = (y: number, w: number, h: number, text: string) =>
-    k.sign(0, y, 0.034, w, h, text, 'transparent', '#cfa955', 0, { border: false, height: 0.86, weight: 600 })
-  line(0.36, 0.6, 0.15, 'G. PECK')
-  line(0.2, 0.44, 0.14, '& SON LTD')
-  line(0.04, 0.7, 0.12, 'DISPENSING')
-  line(-0.1, 0.54, 0.11, 'CHEMISTS')
-  line(-0.25, 0.34, 0.1, 'EST 1851')
-  k.cyl(0, 0.6, 0, 0.15, 0.08, 0.2, bronze, 10)
-  k.cyl(0, 0.72, 0, 0.17, 0.17, 0.04, bronze, 10)
-  k.rod(0, 0.66, 0, 0.16, 0.86, 0.02, 0.022, bronze, 5)
-  for (const [x, y, turn] of [
-    [0.2, 0.55, 0.5],
-    [0.34, 0.46, 0.9],
-    [0.42, 0.3, 1.3],
-    [-0.2, 0.53, -0.5],
-  ])
-    k.box(x, y, 0.03, 0.2, 0.1, 0.07, bronze, 0, 0, -turn)
+    k.sign(0, y, 0.034, w, h, text, 'transparent', '#b5904d', 0, { border: false, height: 0.88, weight: 400 })
+  line(0.303, 0.6, 0.166, 'G. PECK')
+  line(0.128, 0.52, 0.152, '& SON LTD')
+  line(-0.04, 0.68, 0.116, 'DISPENSING')
+  line(-0.18, 0.54, 0.115, 'CHEMISTS')
+  line(-0.33, 0.34, 0.095, 'EST 1851')
+  k.cyl(0, 0.51, 0, 0.11, 0.13, 0.06, rim, 10)
+  k.cyl(0, 0.61, 0, 0.15, 0.08, 0.16, bronze, 10)
+  k.cyl(0, 0.702, 0, 0.17, 0.17, 0.036, bronze, 10)
+  k.rod(0, 0.66, 0, 0.16, 0.815, 0.02, 0.022, bronze, 6)
+  for (const s of [-1, 1]) {
+    k.box(s * 0.25, 0, -0.26, 0.05, 0.08, 0.4, pipe)
+    const scroll: Vec2[] = [
+      [0.11, 0.59],
+      [0.25, 0.5],
+      [0.394, 0.46],
+      [0.485, 0.376],
+      [0.458, 0.283],
+      [0.398, 0.298],
+      [0.411, 0.35],
+    ]
+    for (let i = 1; i < scroll.length; i++) {
+      const [x, y] = scroll[i - 1],
+        [u, v] = scroll[i]
+      k.rod(s * x, y, 0.04, s * u, v, 0.04, 0.033, bronze, 6)
+    }
+  }
 }
 
 const plain = 'stock:#c5c0ae',
@@ -983,10 +1158,8 @@ function* frontArea(k: Kit) {
   laid(k, spots(turning, 0.022), york, course)
   laid(k, spots(wedge, 0.05), york, course)
   laid(k, spots(opposite, -0.03), york, course)
-  // Tarmac under the joint between the two carriageways, and a kerbstone across
-  // the open end of the runnel.
+  // Tarmac under the joint between the two carriageways.
   laid(k, spots(joint, -0.03), 'asphalt:#bab6ad', course)
-  terrain(k, () => k.box(185.18, -0.01, 419.2, 0.74, 0.108, 0.12, 'stone:#ada798'))
   yield
   // From No 28 to No 26, with a gap at each door.
   const runs: Vec2[] = [

@@ -260,9 +260,13 @@ function yewBoughs(k: Kit) {
         radius = spread * (0.25 + r(0.07)),
         dx = radius * Math.cos(a),
         dz = radius * Math.sin(a) - 0.35,
-        top = height - 1.1 - r(1.25),
+        shoot = height - 1.1 - r(1.25),
         bend: P3 = [x + dx * 0.72, 3.7 + r(0.65), z + dz * 0.72],
-        tip: P3 = [x + dx, top, z + dz]
+        // The 2016 view along Round Church Street shows the southern
+        // shoulder dropping below the louvres. Keep the broad low fork.
+        shoulder = Math.min(1, Math.max(0, (dz + 0.47) / 1.34)),
+        top = Math.max(bend[1] + 0.36, shoot - shoulder * (1.57 - 0.22 * dx)),
+        tip: P3 = [x + dx, top, z + dz - 0.225 * shoulder]
       k.rod(x, 1.55, z, ...bend, 0.048, 'bark:#44392d', 5)
       k.rod(...bend, ...tip, 0.024, 'bark:#44392d', 4)
       // Start inside the lower canopy. Each spray inclines away from its parent.
@@ -273,7 +277,8 @@ function yewBoughs(k: Kit) {
           turn = a + j * 2.4,
           c = Math.cos(turn),
           s = Math.sin(turn),
-          lean = 0.78 - 0.49 * t + r(0.24),
+          taper = shoulder * Math.max(0, (t - 0.4) / 0.6),
+          lean = (0.78 - 0.49 * t + r(0.24)) * (1 - 0.28 * taper),
           high = 0.55 + 0.28 * t + r(0.32),
           wide = 0.23 + r(0.17)
         leafCard(
@@ -281,7 +286,7 @@ function yewBoughs(k: Kit) {
           (u, v) => [
             x + dx * d + c * (0.19 + v * lean) - s * u * wide,
             y + high * v,
-            z + dz * d + s * (0.19 + v * lean) + c * u * wide,
+            z + dz * d - 0.225 * taper + s * (0.19 + v * lean) + c * u * wide,
           ],
           greens[j % greens.length],
           [0.45, 0.79 + t * 0.35]

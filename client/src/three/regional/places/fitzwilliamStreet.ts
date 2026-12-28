@@ -2,6 +2,7 @@ import type { Feature, Vec2 } from '../../../geo'
 import { foundationLevel } from '../../foundations'
 import { bicycle } from '../../furniture'
 import { rigid, terrain, type Kit } from '../../kit'
+import { streetCorner } from '../fitzStreetCorner'
 import {
   chimney,
   climber,
@@ -25,7 +26,8 @@ import {
   type Frame,
   type Light,
 } from '../fitzStreetParts'
-import { arrow, cycle } from '../madingleyFurniture'
+import { cycle } from '../madingleyFurniture'
+import { strip as stroke } from '../madingleyRoad'
 import type { Place } from '../placePainters'
 import { gardenWall, lampColumn, pave, sheet, type P3 } from '../placeParts'
 import { disc, noEntry } from '../regentRoad'
@@ -773,7 +775,6 @@ function fifteenth(k: Kit, site: Feature) {
 
 // ---- Street ----
 
-const yellow = 'marking:#d7b653'
 const strip = (k: Kit, [s, S]: Vec2, [o, O]: Vec2, y: number, finish: string) =>
   k.convexGround([st(s, o), st(s, O), st(S, O), st(S, o)], y, finish)
 const reach = 123.96 // Length of the mapped street
@@ -853,27 +854,96 @@ function bench(k: Kit, [u, U]: Vec2) {
   )
 }
 
+// Hilton's 2017 view shows a small disc, two lines on the exception plate
+// and a yellow hydrant marker above a grey sleeve. Sizes from the doorway.
+function pharmacyPost(k: Kit, east: number) {
+  const [x, z] = st(...signs[0])
+  const black = '#222223',
+    white = '#efece4'
+  terrain(k, () =>
+    k.at(x, 0, z, east + 0.15, () => {
+      k.cyl(0, 1.43, 0, 0.037, 0.037, 3.08, 'metal:#858586', 8)
+      k.cyl(0, 0.34, 0, 0.072, 0.074, 0.82, 'metal:#5c5751', 9)
+      k.cyl(0, 2.76, 0.045, 0.256, 0.256, 0.018, 'metal:#c1beb7', 24, Math.PI / 2)
+      k.cyl(0, 2.76, 0.056, 0.243, 0.243, 0.012, '#a52320', 24, Math.PI / 2)
+      k.box(0, 2.76, 0.064, 0.363, 0.085, 0.007, white)
+      k.box(0, 2.325, 0.05, 0.431, 0.322, 0.028, black)
+      for (const [i, word] of ['Except', 'cycles'].entries())
+        k.sign(0, 2.393 - i * 0.136, 0.066, 0.387, 0.136, word, white, black, 0, {
+          font: 'Arial,sans-serif',
+          height: 0.83,
+          border: false,
+        })
+      k.box(0, 2.03, 0.042, 0.185, 0.206, 0.024, '#e5cd65')
+      for (const x of [-0.049, 0.049]) k.box(x, 2.03, 0.056, 0.027, 0.146, 0.007, black)
+      k.box(0, 2.03, 0.056, 0.075, 0.026, 0.007, black)
+    })
+  )
+}
+
+// The bicycle is side-on across the entry. Stretch the wheels along the
+// road to allow for foreshortening, with a short arrow just beyond them.
+function cycleEntry(k: Kit, east: number) {
+  const yaw = east + 0.24,
+    paint = 'marking:#b3ad9d'
+  const [x, z] = st(-0.56, 0.23)
+  k.at(x, 0, z, yaw, () => {
+    const line = (points: Vec2[], loop = false) => stroke(k, points, -0.024, 0.024, 0.002, 0.002, paint, loop)
+    for (const u of [-0.29, 0.29])
+      line(
+        Array.from({ length: 14 }, (_, i): Vec2 => {
+          const a = (Math.PI * i) / 7
+          return [u + 0.226 * Math.cos(a), 0.25 + 0.44 * Math.sin(a)]
+        }),
+        true
+      )
+    line([
+      [-0.29, 0.25],
+      [-0.065, 0.25],
+      [-0.18, -0.36],
+    ])
+    line([
+      [-0.29, 0.25],
+      [-0.16, -0.25],
+      [0.21, -0.25],
+      [-0.065, 0.25],
+    ])
+    line([
+      [0.29, 0.25],
+      [0.165, -0.56],
+      [0.29, -0.56],
+    ])
+    line([
+      [-0.27, -0.36],
+      [-0.095, -0.36],
+    ])
+  })
+  const [X, Z] = st(1.47, -0.26)
+  k.at(X, 0, Z, yaw, () => {
+    k.box(0, 0.001, 0.205, 0.16, 0.004, 0.83, paint)
+    k.convexGround(
+      [
+        [0, -0.65],
+        [-0.29, -0.21],
+        [0.29, -0.21],
+      ],
+      0.003,
+      paint
+    )
+  })
+}
+
 const place: Place = {
   *paint(k) {
-    // Double yellow lines run the length of both kerbs.
-    for (let s = 3.5; s < 117; s += 19) {
-      const S = Math.min(117, s + 19)
-      terrain(k, () => {
-        for (const side of [-1, 1])
-          for (const inset of [0.31, 0.445]) {
-            const o = side * (2.95 - inset)
-            strip(k, [s, S], [o - 0.025, o + 0.025], -0.003, yellow)
-          }
-      })
-      yield
-    }
-    // Cycles may ride east against the traffic.
+    streetCorner(k, true)
+    yield
+    streetCorner(k, false)
+    yield
+    // The cycle and short arrow follow the narrower mouth of the street.
     const east = Math.atan2(-0.85593, 0.51711)
     terrain(k, () => {
-      const symbol = (s: number, o: number) => cycle(k, ...st(s, o), east)
-      symbol(4.4, -1.25)
-      arrow(k, ...st(7.6, -1.25), east, 0)
-      symbol(51, -1.3)
+      cycleEntry(k, east)
+      cycle(k, ...st(51, -1.3), east)
     })
     apron(k, [
       [6, 4.75],
@@ -897,7 +967,8 @@ const place: Place = {
         strip(k, [s - 0.65, s + 0.65], [wall - 0.6, wall - 0.05], 0.03, 'grate:#6b6a66')
     })
     for (const [s, o] of lamps) lampColumn(k, ...st(s, o), 0.5435, 6.6)
-    signs.forEach((p) => disc(k, st(...p), east + 0.25, '#b3221d', noEntry, 'Except cycles'))
+    pharmacyPost(k, east)
+    disc(k, st(...signs[1]), east + 0.25, '#b3221d', noEntry, 'Except cycles')
     yield
     for (const [i, [s, o]] of bicycles.entries()) {
       const [x, z] = st(s, o)

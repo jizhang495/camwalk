@@ -64,8 +64,11 @@ const flats = {
 
 export default {
   homes: [
-    // West return onto the park path, interrupted by a full-height link
-    // with an open ground floor (w893732795 below).
+    // The three houses facing the lawn have pairs of small, white gabled
+    // dormers, short red stacks and a run of shallow slate canopies.
+    // Ibn Musa, 17 December 2015, https://www.geograph.org.uk/photo/6136329
+    // Keep the EA crest. The eaves are estimated below the roof rooms.
+    // The short link over the path continues this roof (w893732795 below).
     // Carry the paving on both paths over the 28 cm grass strip left
     // behind the mapped footway. The gates and arch stay where they are.
     {
@@ -75,8 +78,34 @@ export default {
       crossing: 0.77,
       edge: 2,
       depth: 7.74,
+      floors: 2,
+      eaves: 6.32,
+      heads: [2.28, 5.22],
+      tall: [1.42, 1.52],
+      upperWindows: [
+        [0.24, 0.77, 1],
+        [0.7, 1.44, 3],
+      ],
+      glazing: 'top',
+      bandAt: [2.9],
+      band: 'brick:#9d5940',
+      trim: '#deded9',
+      cover: 'slate:#4c515c',
+      // White faces with dark tiled cheeks, closer together within each pair.
+      dormers: [
+        { at: 0.28, wide: 1.12, high: 1.05, up: 0.38, lights: 2, roof: 'gable' },
+        { at: 0.72, wide: 1.12, high: 1.05, up: 0.38, lights: 2, roof: 'gable' },
+      ],
+      stack: 'right',
+      stackWall: 'brick:#94523e',
+      stackHigh: 0.58,
+      stackLong: 0.75,
+      pots: 1,
+      potColour: '#874b36',
       garden: 'rail',
-      porch: 'hood',
+      porch: 'lean',
+      porchAt: 0.5,
+      porchSize: [5.12, 0.82],
       homes: [
         ['w884948924', 'L', { paint: '#233749' }],
         ['w884948925', 'R', { paint: '#71363a' }],
@@ -132,21 +161,25 @@ export default {
     },
   ],
   blocks: [
-    // Upper rooms span the passage from the green (w893732808).
+    // The last roof light sits above the passage from the green (w893732808).
+    // Follow the near eave on edge 2. The kit approximates its cap as flat.
     [
       'w893732795',
       'courtFlats',
       {
         ...flats,
         front: 0,
-        eaves: 7.95,
+        floors: 2,
+        eaves: 6.32,
         ridge: 9.95,
         ridges: 'along',
+        bars: [{ edge: 2, deep: 8.05 }],
+        cover: 'slate:#4c515c',
+        dormers: [2.5, 0.9, 1.28],
+        dormerWall: 'board:#eeeeea',
+        glazing: 'top',
         arch: true,
-        bands: [
-          [2.72, 0.11, stone],
-          [5.25, 0.11, stone],
-        ],
+        bands: [[2.9, 0.11, 'brick:#9d5940']],
         walls: { 0: ['w', 'T'], 1: ['.'], 2: ['w', '.'], 3: ['.'] },
         sizes: { ...flats.sizes, T: [2.14, 2.32, 0] },
       },

@@ -9,6 +9,12 @@ import type { StreetStudy } from '../streetStudies'
 // Keep gardens short of the separately mapped pedestrian and cycle strips.
 export default {
   homes: [
+    // West of Stanley Road, Mr Ignavy, 20 February 2017.
+    // https://www.geograph.org.uk/photo/5505859
+    // A single upper sash over the lower one, with paired doors between
+    // cottages. The odd 401–417 range supports nine houses in this run.
+    // https://www.theedkins.co.uk/cambridgeuk/streets.htm
+    // Equal plot widths, the obscured central pair and west end are estimates.
     {
       type: 'lintelRow',
       edge: 0,
@@ -16,16 +22,53 @@ export default {
       garden: 'none',
       eaves: 5.7,
       ridge: 7.4,
+      wall: 'gault:#817958:#665f49:0.94',
+      cover: 'slate:#403a34',
+      crest: '#423e37',
+      trim: '#4e4c42',
+      stackWall: 'gault:#827756:#675e4b:0.94',
+      stackHigh: 0.95,
+      pots: 4,
+      potColour: '#814b37',
+      door: 0.71,
+      lower: [[0.6, 1.07, 1]],
+      upperWindows: [[0.6, 1.04, 1]],
+      heads: [2.44, 5.13],
+      tall: [1.7, 1.39],
+      arch: 'segment',
+      upperArch: 'gauged',
+      lintel: 'brick:#754331:#695341:0.79',
+      upperLintel: 'gault:#766d50:#70674e:0.85',
+      frame: '#e6e5de',
+      sill: '#c0b6a0',
+      panes: [1, 1],
       homes: [
         [
           'w137331187',
-          'RLRLRLR',
+          'LRLRLRLRL',
           {
             each: {
-              1: { paint: '#7d382e' },
-              2: { coat: 'painted:#e7e0ce', paint: '#536e68' },
-              4: { paint: '#293a4b', panes: [2, 1] },
-              6: { wall: 'brick:#a36950', paint: '#4a4a41' },
+              1: { paint: '#535b64', loft: ['solar'] },
+              2: { paint: '#587181', lintel: 'painted:#d8d5cb', loft: ['solar'], doorStyle: 'fan' },
+              3: { paint: '#893121', sill: '#9e3027', doorStyle: 'long', panes: [2, 1] },
+              4: { paint: '#dfdcd1', lintel: 'painted:#405254', sill: '#364346', stack: 'none', panes: [2, 1] },
+              5: { paint: '#e3e1da', lintel: 'painted:#e2dfd4', doorStyle: 'fan', stack: 'none' },
+              6: { paint: '#647931', doorStyle: 'fan', stack: 'none' },
+              7: { paint: '#282927', frame: '#aeaa9b', stack: 'none', lintel: 'brick:#674335:#5f523c:0.82' },
+              // The exposed end is sootier. Both sashes have broad white
+              // surrounds and stand a little further from the corner.
+              8: {
+                wall: 'gault:#777250:#63583e:0.96',
+                paint: '#202b29',
+                doorStyle: 'tall',
+                lower: [[0.55, 1.01, 1]],
+                upperWindows: [[0.55, 0.98, 1]],
+                reveals: '#dadbd5',
+                sill: '#dedfd9',
+                frame: '#f2f3ef',
+                panes: [2, 1],
+                stackIn: 0.47,
+              },
             },
           },
         ],

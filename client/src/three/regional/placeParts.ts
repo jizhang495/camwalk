@@ -278,7 +278,7 @@ export function along(...run: Parameters<typeof alongParts>) {
 
 // Section of a clipped hedge from left to right: share of the depth, then of the
 // height, then the light. A cut edge catches the sun instead of a hard corner.
-const clip = [
+const bevel = [
   [-0.5, 0, 0.7],
   [-0.5, 0.9, 1],
   [-0.4, 1, 1],
@@ -287,9 +287,20 @@ const clip = [
   [0.5, 0, 0.7],
 ]
 
+/** A closer trim can use a finer leaf texture and attach shoots to the actual crown. */
+type HedgeCut = {
+  profile: P3[]
+  repeat: number
+  variation: number
+  tips: (a: P3[], b: P3[]) => void
+}
+
 /** Clipped hedge in one piece. Heights vary slightly so that a long run does not look extruded. */
-export function hedge(k: Kit, line: Vec2[], height = 1.3, depth = 0.6, tint = '#50763c') {
+export function hedge(k: Kit, line: Vec2[], height = 1.3, depth = 0.6, tint = '#50763c', cut?: HedgeCut) {
   const finish = 'foliage:' + tint
+  const clip = cut?.profile ?? bevel,
+    repeat = cut?.repeat ?? 1,
+    variation = cut?.variation ?? 1
   const stops = line.slice(1).flatMap((b, j) => {
     const a = line[j],
       n = Math.max(1, Math.round(length(a, b) / 1.6))
@@ -306,10 +317,11 @@ export function hedge(k: Kit, line: Vec2[], height = 1.3, depth = 0.6, tint = '#
       side(stops[i && i - 1], stops[i || 1]),
       side(stops[i < stops.length - 1 ? i : i - 1], stops[i + 1] ?? p),
     ]
-    // Meet in the middle of a bend.
-    const mitre = 1 / Math.max(0.4, 1 + m[0] * n[0] + m[1] * n[1]),
-      wide = depth * (1 - ((i * 3) % 4) * 0.02) * mitre,
-      high = height * (1 - ((i * 7) % 5) * 0.012)
+    // Meet in the middle of a bend. Round a close trim into the turn so
+    // that the outer corner stays inside half the planted width.
+    const mitre = cut ? Math.hypot(m[0] + n[0], m[1] + n[1]) : 1 + m[0] * n[0] + m[1] * n[1],
+      wide = depth * (1 - ((i * 3) % 4) * 0.02 * variation) * (1 / Math.max(0.4, mitre)),
+      high = height * (1 - ((i * 7) % 5) * 0.012 * variation)
     if (i) run += length(stops[i - 1], p)
     const points = clip.map(([u, v]): P3 => {
       const x = p[0] + (m[0] + n[0]) * u * wide,
@@ -319,7 +331,7 @@ export function hedge(k: Kit, line: Vec2[], height = 1.3, depth = 0.6, tint = '#
     let up = 0
     const uv = points.map((q, j): Vec2 => {
       if (j) up += Math.hypot(...q.map((c, axis) => c - points[j - 1][axis]))
-      return [run, up]
+      return [run * repeat, up * repeat]
     })
     return { points, uv }
   })
@@ -329,7 +341,8 @@ export function hedge(k: Kit, line: Vec2[], height = 1.3, depth = 0.6, tint = '#
     k.tri(p, q, r, finish, uv, corners.map(([, j]) => clip[j][2]) as P3)
   }
   absolute(k, () => {
-    for (let i = 1; i < rings.length; i++)
+    for (let i = 1; i < rings.length; i++) {
+      cut?.tips(rings[i - 1].points, rings[i].points)
       for (let j = 1; j < clip.length; j++) {
         face([
           [i - 1, j - 1],
@@ -342,10 +355,11 @@ export function hedge(k: Kit, line: Vec2[], height = 1.3, depth = 0.6, tint = '#
           [i, j],
         ])
       }
+    }
     const last = rings.length - 1
     // Across the end the leaves run on from the side.
     for (const ring of [rings[0], rings[last]])
-      ring.uv.forEach((_, j) => (ring.uv[j] = [clip[j][0] * depth, clip[j][1] * height]))
+      ring.uv.forEach((_, j) => (ring.uv[j] = [clip[j][0] * depth * repeat, clip[j][1] * height * repeat]))
     for (let j = 2; j < clip.length; j++) {
       face([
         [0, 0],

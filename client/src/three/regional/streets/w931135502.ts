@@ -1,9 +1,10 @@
+import type { HomeChange } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // The service way runs between two shop gables on Cherry Hinton Road.
 // Look north to Cowper Road and south to St Margaret's Square. The
 // commercial frontages stop and start. Retain the domestic upper floors
-// and leave the shop fascia boards blank where trades may have changed.
+// and leave unconfirmed trades unnamed.
 //
 // John Sutton, January 2020, https://www.geograph.org.uk/photo/6389640
 // Land rear of 239, September 2023, sections 2 and 3. A shop on the
@@ -21,6 +22,20 @@ import type { StreetStudy } from '../streetStudies'
 // are estimates. Keep the north edge of the gardens behind the separate
 // asphalt footway w176821643 and the service openings clear.
 const road = 'w436110096'
+// Cowper Road in John Sutton's 8 January 2022 photograph, looking east.
+// https://www.geograph.org.uk/photo/7063913
+// Both deep forecourts and the shop window cards are in places/cowperShops.
+// The lettering describes goods visible in the photograph. Trades may change.
+const cowperBrick = 'gault:#a89b76:#82785f:0.78'
+const westShop = {
+  garden: 'none',
+  lower: [],
+  doorStyle: 'none',
+  paint: '#e8eae5',
+  wall: cowperBrick,
+  panes: [1, 1],
+  upperLintel: 'gault:#806f56',
+} satisfies HomeChange
 const street = {
   type: 'lintelRow',
   road,
@@ -74,32 +89,31 @@ export default {
               5: { paint: '#e8e4d3', coat: 'painted:#dbd3c6' },
               6: { paint: '#6a403c', garden: 'open', panes: [2, 1] },
               7: { paint: '#435247', garden: 'open', glazing: 'top' },
-              8: { garden: 'paved', lower: [], shop: { paint: '#274143', door: 'right', stall: 0.36 } },
+              8: {
+                ...westShop,
+                shop: { paint: '#e8eae5', door: 'right', stall: 0.64 },
+              },
               9: {
-                garden: 'paved',
-                lower: [],
-                doorStyle: 'none',
-                shop: { paint: '#274143', door: 'none', stall: 0.36, round: 2.84 },
+                ...westShop,
+                shop: { paint: '#e8eae5', door: 'none', stall: 0.64, round: 2.84 },
               },
             },
           },
         ],
       ],
     },
-    // North, east of Cowper Road. One wide corner opening. The upper
-    // sashes continue over the doorway and turn onto the side street.
+    // No. 239 faces Cherry Hinton Road. The exposed Cowper Road gable
+    // has a street plate below the sash and no return display.
     {
       ...street,
       edge: 19,
       eaves: 6.4,
       ridge: 8.2,
       depth: 7.39,
-      wall: 'gault:#bba17a',
+      wall: cowperBrick,
       rear: [5.17, 6.55, 'gable'],
       heads: [2.65, 5.44],
-      band: 'brick:#995d46',
-      bandAt: [3.14],
-      bandHigh: 0.18,
+      upperLintel: 'gault:#897b5f',
       homes: [
         [
           'w171770879',
@@ -108,16 +122,34 @@ export default {
             at: [5.94, 10.56, 15.01, 19.44, 24.11, 28.66, 33.18, 37.66, 42.11],
             each: {
               0: {
-                garden: 'paved',
+                garden: 'none',
                 lower: [],
-                paint: '#303643',
-                coat: 'painted:#e9e0ca',
-                shop: { paint: '#343c49', door: 'left', round: 3.27, awning: '#75523f', stall: 0.45 },
+                doorStyle: 'none',
+                paint: '#e8e8df',
+                panes: [1, 1],
+                sides: 'gault:#baac87:#958562:0.88',
+                walls: {
+                  left: {
+                    upper: [
+                      [0.24, 1.08, 1],
+                      [0.92, 0.79, 1],
+                    ],
+                    board: ['COWPER ROAD', 0.89, 1.16, 1.28, '#232628'],
+                  },
+                },
+                shop: {
+                  paint: '#ebe8db',
+                  fascia: '#b51f19',
+                  text: 'GROCERIES',
+                  door: 'middle',
+                  stall: 0.2,
+                  high: 3.18,
+                },
               },
               1: { garden: 'open', paint: '#3a473e', loft: ['light'] },
               2: { paint: '#553732', garden: 'picket' },
               3: { paint: '#324351', panes: [2, 1] },
-              4: { paint: '#715044', coat: 'painted:#ece8dd', garden: 'privet' },
+              4: { paint: '#715044', garden: 'privet' },
               5: { paint: '#42483e', glazing: 'top' },
               6: { paint: '#24504e', loft: ['lights'], garden: 'rail' },
               7: { paint: '#26394a', porch: 'round', garden: 'picket' },

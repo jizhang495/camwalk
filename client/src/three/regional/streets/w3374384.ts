@@ -26,6 +26,7 @@ import type { StreetStudy } from '../streetStudies'
 // and rear windows, the depth of low rear rooms, and the gardens of 7 to 11, 15,
 // 18, 20, 39 and 47. Cars on the drives are left out.
 const brick = 'brick:#84604f'
+const pointedRed = 'brick:#83513f:#b39980:0.94'
 const white = 'render:#eceae1'
 const cream = 'render:#e2d8bf'
 const pebbles = 'dash:#b5a68a'
@@ -256,6 +257,10 @@ export default {
         ],
       ],
     },
+    // John Sutton, 22 March 2022, https://www.geograph.org.uk/photo/7125296.
+    // Separate tiled caps, fixed panes below paired vents and an ochre panel
+    // on the right. Leave the brickwork and downpipe visible between the bays.
+    // Bay dimensions are estimates. One ring stands for the two around each door.
     {
       ...pair,
       type: 'baySemi',
@@ -263,9 +268,30 @@ export default {
       eaves: 5.25,
       ridge: 8.1,
       depth: 8.2,
+      cover: 'plain:#4e3d35',
+      crest: '#604d41',
+      wall: pointedRed,
+      upper: pointedRed,
+      sides: pointedRed,
+      ring: 'brick:#865141:#b99e85:0.96',
+      heads: [2.36, 4.98],
+      tall: [1.48, 1.23],
+      upperWindows: [[0.17, 1.02, 2, 4.98, 1.31]],
+      panes: [2, 1],
+      bay: { top: 'hip', lights: 1, at: 0.65, wide: 2.64, out: 0.54, base: pointedRed },
       homes: [
-        ['w172660692', 'L', { fences: back(20, 6.7, -1.5), ...flat(white), garden: 'fence' }],
-        ['w173043303', 'R', { fences: back(20, 8.4), ...flat(pebbles), garden: 'beds' }],
+        ['w172660692', 'L', { fences: back(20, 6.7, -1.5), bay: { apron: white }, garden: 'fence' }],
+        [
+          'w173043303',
+          'R',
+          {
+            fences: back(20, 8.4),
+            bay: { apron: 'render:#c4ac7f', fascia: '#593e34' },
+            trim: '#d4c1a8',
+            gutter: '#533b32',
+            garden: 'beds',
+          },
+        ],
       ],
     },
     {

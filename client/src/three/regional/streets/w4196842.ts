@@ -14,8 +14,12 @@ const abbeyBays = [1.4, 1.84, 1.84, 1.84, 1.84, 1.84, 1.84, 1.84, 1.4]
 // doors and cladding are estimates. The 2022 nursery has no roof fit.
 export default {
   blocks: [
-    // Two clear spans, 6.5–10.8 m. High lights above a continuous brick
-    // plinth. Three exits line up with w1430305601, w1430305602 and w1430305603.
+    // Two clear spans. EA 6.5–10.8 m are P18/P94, with no ridge fit.
+    // On the visible south span extrapolate the two planar slopes to
+    // their ends (5.48–11.14 m). The Harrison Drive gable and eastern
+    // return have olive sheet cladding down to the plinth, with rooflights
+    // in the pale sheeting. Mr Ignavy, 17 April 2022, Geograph 7172056.
+    // See places/harrisonCourts. Keep the three exits to w1430305601–3.
     [
       'w143732859',
       'store',
@@ -26,22 +30,22 @@ export default {
         roof: 'gable',
         ridges: 'across',
         floors: 2,
-        wall: 'brick:#a97458',
-        upper: 'zinc:#909794',
-        cover: 'zinc:#858d8f',
+        wall: 'zinc:#747954',
+        cover: 'zinc:#c3b78a',
+        trim: '#c7c4ac',
+        gutter: '#43473b',
         frame: '#424e50',
         head: 2.55,
-        piers: 0.12,
         canopy: 'slab',
         bars: [
           { edge: 6, deep: 49.4, more: [0.3, 5.8], ridges: 'across' },
-          { edge: 2, deep: 65.9, more: [0.2, 0.2], ridges: 'across' },
+          { edge: 2, deep: 65.9, more: [0.2, 0.2], ridges: 'across', eaves: 5.48, ridge: 11.14 },
         ],
         walls: {
           6: ['.WWWggWWW.', '.XXXDDXXX.'],
           5: ['..s..s..s..s..', '........D.....'],
-          3: ['..s..s..s..s..s..s..', '......D..........D..'],
-          2: ['..s..s..s..', '...........'],
+          3: ['....................', '......D..........D..'],
+          2: ['.', '.'],
           9: ['s..s..s..s', 'L.........'],
         },
         sizes: { s: [1.93, 0.71, 2] },

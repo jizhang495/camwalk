@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "St Mark’s Church, Newnham",
+      "address": "Barton Road, Cambridge CB3 9JZ",
+      "source": "https://www.geograph.org.uk/photo/7092141",
+      "windows": "John Sutton’s 10 February 2022 photograph shows the faceted east end with high lancets, paired clerestory lights, a lower aisle, staged buttresses and a north entrance with a two-light traceried window over an offset door. The warm red brick, stone dressings and brown tiled roof are also described in the 2013 Newnham Croft Conservation Area Appraisal. https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=54"
+    },
+    {
+      "name": "West narthex and south wing",
+      "source": "https://d3hgrlq6yacptf.cloudfront.net/5f0f7281dadce/content/pages/documents/reach-ely-case-study---st-mark-newnham.pdf#page=5",
+      "windows": "The 2019 REACH Ely study shows the glazed entrance, curved foyer, brick parapet and pitched south wing. The parish dates the new west entrance to 2002. https://stmarksnewnham.org/history/"
+    }
+  ],
+  "issues": [
+    "The Environment Agency 1 m composite resolves the nave, lean-to, projecting gables and low west range. The roof outline and the map differ. Heights follow the cross-sections while the ground plan follows w174922647.",
+    "The height of the slender spire and the positions of the lights, buttresses and west glazing are estimates. The south wall has less photographic coverage than the Barton Road side."
+  ]
+}
