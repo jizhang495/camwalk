@@ -1,8 +1,9 @@
 import type { Kit } from '../kit'
+import { marketOne } from './marketHillCorner'
 import type { BuildingDetail } from './types'
 
-// 39–41 Petty Cury turns the corner into 1 Market Hill. Keep the west
-// elevation supplied by MarketPhoto, add its other two faces and the roof.
+// 39–41 Petty Cury turns the corner into 1 Market Hill. The west
+// oriels and shopfronts sit under the original pair of roof gables.
 // https://greatercambridgeplanning.org/media/cnffqdfc/market-hill.pdf#page=3
 // https://www.opticalexpress.co.uk/clinic-finder/south-of-england/cambridge-petty-cury
 const brick = 'brick:#eaab8e',
@@ -127,6 +128,7 @@ export default {
   roof: tile,
   facade(k, { w, z, yaw }) {
     if (Math.sin(yaw) < -0.9) {
+      marketOne(k, w)
       for (const s of sides) gable(k, s * 2.414, 2.125, 2.945)
       return true
     }

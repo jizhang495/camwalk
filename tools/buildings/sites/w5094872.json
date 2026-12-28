@@ -1,0 +1,52 @@
+{
+  "frontages": [
+    {
+      "name": "The Guildhall",
+      "address": "Market Square, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7193748",
+      "windows": "N Chadwick, 24 December 2021. The seven central bays step forward between narrower end bays. Deeply jointed stone blocks frame the ground-floor openings. The taller first-floor windows stand behind a shallow metal balcony which projects over the entrance."
+    },
+    {
+      "name": "The Guildhall",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Guildhall.jpg",
+      "windows": "Hogweard, 20 September 2020, perspective correction by Murgatroyd49. The oblique view shows the short west balcony near Market Square, the longer central balcony on Peas Hill, dark rainwater pipes, paired brackets, roof flag and the projecting clock housing."
+    },
+    {
+      "name": "The Guildhall",
+      "source": "https://www.geograph.org.uk/photo/5711938",
+      "windows": "N Chadwick, 12 November 2017. The opposite angle shows the clock above the cornice, short stretches of balustrade in the parapet, raised rectangular window surrounds and the stepped end of the roofline."
+    },
+    {
+      "name": "The Guildhall",
+      "source": "https://www.geograph.org.uk/photo/3901416",
+      "windows": "N Chadwick, 7 December 2013. The central doorway has a light stepped surround, dark double leaves and the name above the lintel. Bronze bars divide the tall lights below their projecting heads. Temporary winter lights are omitted."
+    },
+    {
+      "name": "The Guildhall",
+      "address": "Peas Hill, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5367980",
+      "windows": "John Sutton, 28 April 2017, looking south. A continuous metal balcony covers the centre of the Peas Hill range. Large stone piers, a projecting cornice, paired brackets and dark downpipes return from Market Square."
+    },
+    {
+      "name": "The Guildhall",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1268372",
+      "windows": "Historic England identifies the Flemish bond brick, bronze casements, nine north bays and the six-window balcony on the fourteen-window west elevation."
+    },
+    {
+      "name": "The Guildhall",
+      "address": "Wheeler Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1294850",
+      "windows": "Andrew Tatlow, 19 February 2009, looking along Corn Exchange Street. Brown keyed arches, pale sills and narrow white sashes turn the corner above a dark door. The parapet rolls upwards beside the end pair of windows. A taller curved hall with a blind arch stands behind the two-storey wing."
+    },
+    {
+      "name": "The Guildhall",
+      "source": "https://www.geograph.org.uk/photo/7789883",
+      "windows": "John Sutton, 5 June 2024. The longer view shows pale buff brick, dark strings through the window heads, a metal coping and the high arched clerestory beyond the curve."
+    }
+  ],
+  "issues": [
+    "Sill levels, colours, joints, scrolled brackets and the clock face are estimates. Window divisions on the partly hidden sides follow the better recorded elevations. Existing service-door positions and their street thresholds are retained. The flag and clock hands are static.",
+    "On Wheeler Street the low parapet falls below the recorded roof survey range. The height of the parapet, hidden bays, high hall curve and hip are estimates from the two street views and the measured roof setback."
+  ],
+  "lastVerified": "2026-12-28"
+}

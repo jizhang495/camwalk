@@ -3,6 +3,7 @@ import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
 import { sash } from './r14376982'
 import { marketSide, passageSide, westReturn } from './marketHostel'
+import { peasHillHostel } from './peasHillHostel'
 
 // The turret at 30 Market Hill and the St Mary’s Passage range.
 // https://www.greatercambridgeplanning.org/media/1550/historic-core-appraisal-2016-st-marys-passage.pdf#page=3
@@ -157,27 +158,7 @@ export default {
     } else if (!peas) {
       // Collinear outline segments are merged before facade dispatch.
       hostelReturn(k, w, h, x + 0.5 * w * Math.cos(yaw) > 81)
-    } else {
-      k.box(0, h / 2, 0.021, w + 0.033, h, 0.041, 'stock:#efd3aa')
-      k.box(0, 0.202, 0.053, w, 0.404, 0.106, 'slate:#898988')
-      const n = Math.round(w / 3.15)
-      k.box(0, 1.556, 0.111, w, 3.109, 0.217, '#413a35')
-      for (let i = 0; i < n; i++)
-        k.box(((i + 0.5) / n - 0.5) * w, 1.483, 0.212, w / n - 0.101, 2.534, 0.055, 'shopWindow:#c4af93')
-      k.box(0, 3.089, 0.127, w, 0.627, 0.266, 'plaster:#e7dac2')
-      for (let i = 1; i < 4; i++) {
-        const y = ((i + 0.517) * h) / 4
-        k.box(0, y - 0.975, 0.096, w + 0.039, 0.169, 0.157, 'slate:#928b81')
-        for (let j = 0; j < n; j++) {
-          const u = ((j + 0.5) / n - 0.5) * w
-          k.box(u, y, 0.105, 1.673, 1.801, 0.136, '#635342')
-          k.box(u, y, 0.175, 1.522, 1.647, 0.051, 'glass:#596471')
-          for (const s of [-1, 1]) k.box(u + s * 0.269, y, 0.212, 0.056, 1.682, 0.066, '#a28661')
-          k.box(u, y + 0.356, 0.231, 1.636, 0.059, 0.065, '#967955')
-          k.box(u, y - 0.88, 0.176, 1.778, 0.082, 0.228, 'stone:#d1b897')
-        }
-      }
-    }
+    } else peasHillHostel(k, face)
     return true
   },
 } satisfies BuildingDetail

@@ -1,6 +1,7 @@
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
+import { zoologyFront } from './zoologyFront'
 
 // The public approach, not the glass museum entrance beyond the yard.
 // https://www.museum.zoo.cam.ac.uk/visit-us
@@ -150,17 +151,7 @@ export default {
   facade(k, { x, z, w, h }) {
     if (x < 207 && x > 204 && z > 117 && z < 121) return true
     if (w < 44 || z < 111) return false
-    k.box(0, h / 2, 0.015, w, h, 0.09, ashlar)
-    for (let i = 0; i < 6; i++) k.box(0, 0.185 + i * 0.374, 0.103, w, 0.362, 0.24, i % 2 ? ashlar : worn)
-    for (const y of [2.312, 7.22, 11.43, h - 0.18]) k.box(0, y, 0.118, w, 0.19, 0.314, honey)
-    const count = Math.round(w / 2.31)
-    for (let i = 0; i < count; i++) {
-      const u = w * ((i + 0.5) / count - 0.5) + (i === 0 ? 0.795 : 0)
-      light(k, u, 4.59, 1.035, 2.83, 1)
-      light(k, u, 9.365, 1.127, 2.86, 1)
-      light(k, u, 13.224, 1.498, 1.925, 2)
-      if (i % 5 === 1) k.cyl(u - 1.077, h / 2, 0.317, 0.064, 0.064, h, iron)
-    }
+    zoologyFront(k, w, h)
     return true
   },
 } satisfies BuildingDetail

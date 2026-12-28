@@ -5,9 +5,17 @@
       "address": "New Museums Site · Pembroke Arch",
       "source": "https://www.museum.zoo.cam.ac.uk/visit-us/access-information",
       "windows": "The street arch frames the covered drive. The iron leaves close the model at the public approach. The entrance to the museum itself lies further inside the site."
+    },
+    {
+      "name": "Zoology Building",
+      "address": "Downing Street",
+      "source": "https://www.geograph.org.uk/photo/632924",
+      "windows": "RichTea’s 11 December 2007 view shows pairs of arched grilles between triplets of small basement lights, narrow raised sashes and deep hooded windows on brackets. N Chadwick’s view east on 21 June 2015 shows the lower rustication and grilles from the opposite direction (https://www.geograph.org.uk/photo/4838143)."
     }
   ],
   "issues": [
-    "The street tablet and stonework follow the reference views listed with the model. The bottom rails follow the high jamb. The split in height between the arch and the first window is estimated from the pavement and upper storeys."
-  ]
+    "The street tablet and stonework follow the reference views listed with the model. The bottom rails follow the high jamb. The split in height between the arch and the first window is estimated from the pavement and upper storeys.",
+    "The oblique view constrains the western 32 metres best. Bay spacing, fanlight divisions, relief and stone colours are estimates. The eastern end and attic rhythm are less certain."
+  ],
+  "lastVerified": "2026-12-28"
 }

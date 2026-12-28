@@ -3,15 +3,14 @@ import * as T from 'three'
 import type { Vec2 } from '../geo'
 import { counterLevel, display } from './Stalls'
 import { terrainHeight } from '@camwalk/shared'
-import { buildingLevel, wallFooting } from './foundations'
+import { buildingLevel } from './foundations'
 import { length, yawOf } from './streetPlan'
 import { Model } from './Model'
 import { useProjectionRange } from './usePhoto'
 import { paintedSheet, type Kit } from './kit'
 import { nightGlow, photo, texture } from './materials'
 
-// Coordinates run left to right when viewed from the square. The charts
-// follow the actual changes of plane at each return of the Guildhall.
+// Coordinates run left to right when viewed from the square.
 type Wall = [left: Vec2, right: Vec2]
 type Crop = [
   tlX: number,
@@ -22,34 +21,6 @@ type Crop = [
   brY: number,
   blX: number,
   blY: number,
-]
-const wings: Wall[] = [
-  [
-    [140.01, -112.34],
-    [134.99, -111.82],
-  ],
-  [
-    [134.85, -113.46],
-    [101.63, -110.16],
-  ],
-  [
-    [101.71, -108.97],
-    [96.27, -108.31],
-  ],
-]
-const shops: Wall[] = [
-  [
-    [139.07, -142.49],
-    [140.04, -135.09],
-  ],
-  [
-    [140.04, -135.09],
-    [140.35, -125.36],
-  ],
-  [
-    [129.56, -197.33],
-    [129.06, -189.07],
-  ],
 ]
 
 // Keep a building's projected panels and separately drawn trim on the
@@ -164,196 +135,6 @@ export class Panels {
   }
 }
 
-function guildhall() {
-  const p = new Panels(1320, 913)
-  p.level = marketLevel(wings[1])
-  // Bare portions of the right-hand bay replace the awning and people
-  // obscuring the limestone base and the east return in the original.
-  const outer: Crop = [759, 156, 913, 88, 958, 657, 774, 663]
-  p.patch(wings[0], 0, 1, 4.08, 18.53, outer)
-  p.patch(wings[2], 0, 1, 4.08, 18.53, outer)
-  const main = wings[1]
-  // The parapet is stepped on the left, so measure the top using
-  // separate cornice and clock strips rather than stretching the windows.
-  const cuts = [
-    [162, 446, 160, 646],
-    [224, 421, 225, 667],
-    [275, 402, 275, 664],
-    [338, 379, 337, 662],
-    [410, 351, 410, 662],
-    [487, 322, 487, 660],
-    [576, 287, 577, 658],
-    [740, 225, 740, 655],
-  ]
-  const cap = [
-    [175, 405],
-    [225, 385],
-    [275, 334],
-    [338, 307],
-    [410, 275],
-    [487, 241],
-    [576, 204],
-    [720, 137],
-  ]
-  for (let i = 0; i < 7; i++) {
-    const [x, y, a, b] = cuts[i],
-      [X, Y, A, B] = cuts[i + 1]
-    p.patch(main, i / 7, (i + 1) / 7, 4.1, 16.34, [x, y, X, Y, A, B, a, b])
-    const [s, t] = cap[i],
-      [S, T] = cap[i + 1]
-    p.patch(main, i / 7, (i + 1) / 7, 16.34, 19.1, [s, t, S, T, X, Y, x, y])
-  }
-  for (let side = 0; side < 3; side++) {
-    const line = wings[side],
-      bays = side === 1 ? 7 : 1
-    for (let i = 0; i < bays; i++) {
-      if (bays === 7 && i === 3) continue
-      const l = i / bays,
-        r = (i + 1) / bays
-      p.patch(line, l, r, 2.71, 4.11, [777, 664, 950, 662, 950, 709, 776, 710])
-      p.patch(line, l, r, 0.25, 2.71, [873, 672, 951, 671, 951, 709, 873, 710])
-      p.patch(
-        line,
-        (i + 0.205) / bays,
-        (i + 0.55) / bays,
-        1.19,
-        3.45,
-        [811, 692, 866, 692, 866, 770, 810, 770],
-        0.069
-      )
-    }
-  }
-  return p.geometry()
-}
-
-function marketHill() {
-  const p = new Panels(840, 1120)
-  const [left, right] = shops
-  p.level = marketLevel(left)
-  p.patch(left, 0, 1, 3.58, 12, [38, 20, 450, 176, 457, 622, 2, 581])
-  p.patch(left, 0, 1, 2.23, 3.58, [2, 581, 457, 622, 459, 710, 1, 706])
-  p.patch(left, 0, 0.39, 0.05, 2.23, [4, 706, 174, 706, 164, 944, 1, 961])
-  p.patch(left, 0.39, 0.69, 0.05, 2.23, [174, 706, 311, 707, 300, 916, 164, 944])
-  p.patch(left, 0.69, 1, 0.05, 2.23, [7, 706, 169, 706, 160, 944, 1, 961])
-  p.level = marketLevel(right)
-  // Follow the oriels and their recessed central panel separately.
-  p.patch(right, 0, 0.4, 3.58, 12, [450, 184, 606, 229, 636, 621, 457, 614], 0.22)
-  p.patch(right, 0.4, 0.67, 3.58, 12, [606, 229, 709, 266, 741, 633, 636, 621])
-  p.patch(right, 0.67, 1, 3.58, 12, [709, 266, 822, 305, 839, 644, 741, 633], 0.22)
-  p.patch(right, 0, 0.3, 2.55, 3.58, [457, 614, 589, 623, 592, 694, 459, 706], 0.24)
-  p.patch(right, 0.3, 1, 2.55, 3.58, [589, 623, 743, 635, 750, 692, 593, 694], 0.24)
-  p.patch(right, 0, 0.3, 0.08, 2.55, [463, 704, 531, 704, 531, 780, 466, 781])
-  p.patch(right, 0.3, 0.69, 0.08, 2.55, [591, 694, 731, 697, 744, 866, 631, 872])
-  p.patch(right, 0.69, 1, 0.08, 2.55, [183, 705, 312, 706, 302, 920, 165, 942])
-  return p.geometry()
-}
-
-function marketHouse() {
-  const p = new Panels(840, 1120),
-    line = shops[2]
-  p.level = marketLevel(line)
-  p.patch(line, 0, 1, 4.18, 13.28, [200, 97, 641, 41, 682, 630, 155, 640])
-  p.patch(line, 0, 1, 3.33, 4.18, [155, 640, 682, 630, 688, 700, 145, 701])
-  p.patch(line, 0, 1, 1.98, 3.33, [145, 701, 688, 700, 697, 795, 133, 795])
-  // Avoid painting pedestrians on the doors.
-  p.patch(line, 0, 0.275, 0.04, 1.98, [137, 795, 292, 795, 284, 880, 130, 880])
-  p.patch(line, 0.275, 0.49, 0.04, 1.98, [573, 795, 692, 795, 702, 951, 571, 948])
-  p.patch(line, 0.49, 0.745, 0.04, 1.98, [421, 795, 565, 795, 563, 885, 423, 885])
-  p.patch(line, 0.745, 1, 0.04, 1.98, [554, 795, 694, 795, 704, 951, 560, 950])
-  return p.geometry()
-}
-
-// Bring forward the main surfaces that materially affect parallax at
-// street level, particularly the projecting porch and iron balcony.
-function detail(k: Kit) {
-  const limestone = 'stone:#cfbfa9',
-    iron = 'metal:#283435'
-  for (const [i, line] of wings.entries()) {
-    const [a, b] = line,
-      w = length(a, b)
-    const level = marketLevel(line)
-    k.at(a[0], level, a[1], yawOf(a, b), () => {
-      const front = i === 1,
-        top = front ? 19.1 : 18.53,
-        n = front ? 7 : 1
-      k.box(w / 2, (17.58 + top) / 2, -0.35, w, top - 17.58, 0.7, 'brick:#988b80')
-      k.box(w / 2, top, 0.025, w + 0.08, 0.106, 0.28, 'metal:#685f56')
-      k.box(w / 2, front ? 16.31 : 16.19, 0.068, w, 0.105, 0.264, 'stone:#bcae9c')
-      k.box(w / 2, 4.12, 0.079, w, 0.18, 0.324, limestone)
-      const low = wallFooting(a, b, level, 0)
-      k.box(w / 2, (0.28 + low) / 2, 0.076, w, 0.28 - low, 0.18, 'stone:#8b7b69')
-      for (let j = 0; j < n; j++) {
-        const u = ((j + 0.38) * w) / n
-        if (front && j === 3) continue
-        k.box(u, 1.167, 0.117, (w / n) * 0.399, 0.102, 0.213, 'stone:#b4a283')
-        for (const s of [-1, 1]) {
-          k.box(u + ((s * w) / n) * 0.173, 2.32, 0.095, 0.074, 2.23, 0.123, 'stone:#a28b72')
-        }
-      }
-      if (!front) return
-      for (const u of [0, w]) {
-        k.box(u, 9.23, -0.77, 0.104, 18.46, 1.649, 'stone:#86766a')
-        k.box(u, 1.93, -0.77, 0.137, 3.86, 1.69, limestone)
-      }
-      const mid = w / 2
-      k.box(mid, 2.042, 0.8, 6.06, 4.084, 1.668, limestone)
-      k.box(mid, 1.611, 1.634, 2.817, 3.22, 0.05, '#221e1d')
-      for (const s of [-1, 1]) {
-        k.box(mid + s * 1.53, 1.68, 1.707, 0.344, 3.32, 0.27, limestone)
-        k.box(mid + s * 0.636, 1.596, 1.68, 1.204, 3.064, 0.083, '#46302a')
-        for (const y of [0.74, 2.27])
-          k.box(mid + s * 0.636, y, 1.728, 1.011, 1.195, 0.05, y === 0.74 ? '#342220' : 'glass:#454546')
-        k.box(mid + s * 0.132, 1.517, 1.806, 0.046, 0.42, 0.073, 'metal:#dbb981')
-      }
-      k.box(mid, 3.251, 1.711, 3.6, 0.202, 0.301, limestone)
-      k.sign(mid, 3.63, 1.675, 2.55, 0.337, 'THE GUILDHALL', '#cebf9e', '#342d25')
-      k.box(mid, 4.117, 1.05, 7.66, 0.194, 2.167, limestone)
-      for (const y of [4.238, 5.086]) k.box(mid, y, 2.1, 7.61, 0.079, 0.074, iron)
-      for (let j = -22; j <= 22; j++) k.box(mid + j * 0.17, 4.65, 2.093, 0.028, 0.855, 0.031, iron)
-      for (const s of [-1, 1]) {
-        k.box(mid + 9.17 * s, 4.105, 0.438, 10.88, 0.188, 0.924, 'stone:#b7a793')
-        k.box(mid + s * 9.17, 5.01, 0.89, 10.88, 0.079, 0.074, iron)
-        for (let j = -31; j <= 31; j++) k.box(mid + s * 9.17 + j * 0.17, 4.56, 0.887, 0.022, 0.854, 0.022, iron)
-      }
-      k.rod(mid, 18.6, -0.277, mid, 24.6, -0.277, 0.043, 'metal:#c7bfb6')
-      k.tri([mid, 24.49, -0.277], [mid, 23.37, -0.277], [mid + 2.03, 23.11, -0.42], '#507f9d')
-      k.tri([mid, 24.49, -0.277], [mid + 2.03, 23.11, -0.42], [mid + 1.87, 24.2, -0.368], '#507f9d')
-    })
-  }
-  for (const [i, [a, b]] of shops.entries()) {
-    const w = length(a, b),
-      house = i === 2
-    k.at(a[0], marketLevel(shops[i]), a[1], yawOf(a, b), () => {
-      k.box(w / 2, house ? 13.22 : 12, 0.076, w, 0.111, 0.37, house ? '#683d2d' : iron)
-      k.box(w / 2, house ? 4.169 : 3.569, 0.104, w, 0.11, 0.44, house ? '#39373b' : '#776759')
-      if (i === 1)
-        for (const u of [0.2, 0.835]) {
-          k.box(u * w, 7.79, 0.087, (u === 0.2 ? 0.4 : 0.33) * w, 8.36, 0.22, 'stone:#d0b595')
-        }
-      if (house)
-        for (const u of [0, 0.276, 0.49, 0.742, 1]) k.box(u * w, 1.017, 0.072, 0.127, 2.075, 0.187, '#424347')
-      if (i === 0)
-        for (const u of [0.01, 0.39, 0.69, 0.988]) k.box(u * w, 1.107, 0.09, 0.091, 2.253, 0.14, '#ddd4c1')
-    })
-  }
-}
-
-// Market Hill shops. Retain the OSM returns at every house boundary. The
-// southern half of no. 5 and both halves of Popeyes share the same source.
-const east: Wall[] = [
-  [
-    [136, -161.08],
-    [137.22, -155.25],
-  ],
-  [
-    [137.22, -155.25],
-    [138.28, -147.82],
-  ],
-  [
-    [138.28, -147.82],
-    [139.07, -142.49],
-  ],
-]
 const department: Wall[] = [
   [
     [131.56, -189.75],
@@ -373,44 +154,10 @@ const pizza: Wall = [
   [114.1, -199.25],
 ]
 const marketLevel = frontageLevels({
-  w5094872: wings,
-  w1211948488: [shops[0]],
-  w1211948487: [shops[1]],
-  w1211951054: [shops[2]],
-  w1211948491: [east[0]],
-  w1211948490: [east[1]],
-  w1211948489: [east[2]],
   w229680560: department,
   w1288730360: [pizza],
 })
 
-function wizard() {
-  const p = new Panels(640, 480)
-  p.level = marketLevel(east[0])
-  p.patch(east[0], 0, 1, 2.32, 3.05, [25, 174, 310, 191, 306, 246, 21, 237], 0.246)
-  p.patch(east[0], 0, 0.68, 0.24, 2.32, [36, 237, 215, 242, 213, 337, 30, 351], 0.15)
-  p.patch(east[0], 0.68, 1, 0.24, 2.32, [41, 237, 125, 238, 120, 344, 39, 350], 0.144)
-  p.level = marketLevel(east[1])
-  p.patch(east[1], 0, 1, 2.03, 7.86, [285, 27, 506, 83, 513, 254, 290, 254])
-  p.level = marketLevel(east[2])
-  p.patch(east[2], 0, 1, 2.03, 9.59, [455, 4, 589, 34, 609, 255, 516, 255])
-  p.patch(east[2], 0, 0.7, 2.31, 3.02, [520, 230, 572, 231, 572, 248, 520, 248], 0.153)
-  // Omit the pedestrians, delivery riders and vehicles from the lower glass.
-  for (const w of east.slice(1)) {
-    p.level = marketLevel(w)
-    p.patch(w, 0, 0.264, 0.17, 2.03, [310, 258, 344, 258, 344, 326, 310, 328], 0.076)
-    p.patch(w, 0.264, 0.685, 0.17, 2.03, [373, 257, 419, 258, 417, 299, 374, 300], 0.076)
-    p.patch(w, 0.685, 1, 0.17, 2.03, [457, 258, 492, 258, 496, 307, 459, 309], 0.076)
-  }
-  return p.geometry()
-}
-function shell() {
-  const p = new Panels(529, 640)
-  p.level = marketLevel(east[0])
-  // Earlier photo of the same house supplies missing upper sash windows.
-  p.patch(east[0], 0, 1, 3.046, 10.06, [102, 88, 342, 136, 369, 408, 77, 404])
-  return p.geometry()
-}
 function marks() {
   const p = new Panels(640, 426)
   const [a, b, c] = department
@@ -438,31 +185,6 @@ function upperStore() {
 function shopDetails(k: Kit) {
   const iron = 'metal:#282934',
     limestone = 'stone:#ebe0c8'
-  for (const [i, [a, b]] of east.entries()) {
-    const w = length(a, b)
-    k.at(a[0], marketLevel(east[i]), a[1], yawOf(a, b), () => {
-      const cap = i === 0 ? 10.06 : i === 1 ? 7.85 : 9.59
-      k.box(w * 0.5, cap, 0.068, w + 0.09, 0.137, 0.36, limestone)
-      k.box(w * 0.5, 3.09, 0.12, w + 0.1, 0.093, 0.37, iron)
-      k.box(w * 0.5, 0.111, 0.092, w, 0.222, 0.2, iron)
-      if (i === 0) {
-        k.box(w * 0.5, 3.141, 0.213, w + 0.04, 0.154, 0.581, 'metal:#967345')
-        k.box(w * 0.5, 4.04, 0.494, w, 0.057, 0.048, iron)
-        for (let j = 0; j < 41; j++) k.box((w * (j + 0.5)) / 41, 3.612, 0.494, 0.017, 0.85, 0.018, iron)
-        for (const j of [0.027, 0.974, 0.66]) k.box(j * w, 1.18, 0.189, 0.093, 2.276, 0.106, 'metal:#b69c55')
-        for (const [x, y] of [
-          [0.172, 5.21],
-          [0.504, 5.21],
-          [0.824, 5.21],
-          [0.182, 8.71],
-          [0.828, 8.71],
-        ])
-          k.box(x * w, y - 0.932, 0.114, w * 0.217, 0.076, 0.14, limestone)
-      } else {
-        for (const j of [0.03, 0.257, 0.687, 0.973]) k.box(w * j, 1.119, 0.091, 0.113, 2.23, 0.161, iron)
-      }
-    })
-  }
   // The north arcade is built into the St Michael’s Court model (w13864148).
   for (const [i, line] of [...department, pizza].entries()) {
     const [a, b] = line,
@@ -554,14 +276,9 @@ const sources = [
   { url: '/market-hill/119.jpg', surface: dimSum, exposure: 1.31 },
   { url: '/market-hill/124.jpg', surface: seafood, exposure: 0.97 },
   { url: '/market-hill/146.jpg', surface: sweets, exposure: 1.53 },
-  { url: '/market-hill/145.jpg', surface: wizard, exposure: 1.13 },
-  { url: '/market-hill/190.jpg', surface: shell, exposure: 1.03 },
   { url: '/market-hill/53.jpg', surface: marks, exposure: 0.88 },
   { url: '/market-hill/82.jpg', surface: crescent, exposure: 0.83 },
   { url: '/market-hill/42.jpg', surface: upperStore, exposure: 0.91 },
-  { url: '/market-photo/guildhall.webp', surface: guildhall, exposure: 1.38 },
-  { url: '/market-photo/1-3.webp', surface: marketHill, exposure: 0.78 },
-  { url: '/market-photo/12.webp', surface: marketHouse, exposure: 0.83 },
 ]
 function Elevation({ url, surface, exposure }: (typeof sources)[number]) {
   const map = photo(url, 'opening')
@@ -603,7 +320,6 @@ function Elevation({ url, surface, exposure }: (typeof sources)[number]) {
 export function MarketPhoto() {
   return (
     <>
-      <Model paint={detail} />
       <Model paint={shopDetails} />
       {sources.map((s) => (
         <Elevation key={s.url} {...s} />
