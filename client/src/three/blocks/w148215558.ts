@@ -6,14 +6,44 @@ import type { BuildingDetail } from './types'
 // and n2315743613. The right return is seen behind the Porters' Lodge.
 // https://history.queens.cam.ac.uk/college/buildings/fisher-building-history
 // https://www.cambridge2000.com/cambridge2000/html/0002/P2260199.html
-const brick = 'brick:#f3d9bd',
-  header = 'brick:#c2a288',
-  clay = 'slate:#a46242'
+// Weathered red brick, small clay tiles and rectangular lights on the
+// Silver Street front. David Howard, 2 May 2021.
+// https://www.geograph.org.uk/photo/6829496
+const brick = 'brick:#d5bba8:#af997e:0.91',
+  header = 'brick:#b38f79:#987c66:0.79',
+  clay = 'plainClay:#83503d'
 const iron = 'metal:#31302f',
   wood = '#774038',
   glass = 'leaded:#81796f',
   sill = 'stone:#d6be99'
 const sides = [-1, 1] as const
+
+function silverLights(k: Kit, x: number, y: number, w: number, h: number, n: number) {
+  const bay = w / n
+  const timber = '#8a5436'
+  const lead = 'metal:#45423c'
+  k.box(x, y, 0.009, w + 0.12, h + 0.1, 0.028, '#382820')
+  k.box(x, y, 0.027, w, h, 0.022, timber)
+  // The outer timber is set back behind dark brick returns, with a deep
+  // shadow just under the soldier head.
+  for (const s of sides) {
+    k.box(x + s * (w / 2 + 0.03), y, 0.055, 0.065, h + 0.065, 0.125, header)
+    k.box(x + s * (w / 2 - 0.023), y, 0.058, 0.044, h, 0.041, timber)
+  }
+  k.box(x, y + h / 2, 0.063, w, 0.051, 0.102, '#36241e')
+  for (let i = 0; i < n; i++) {
+    const u = x + bay * (i + 0.5 - n / 2)
+    const shade = (i + Math.round(x + y)) % 3 ? 'glass:#454e50' : 'glass:#665f54'
+    k.box(u, y, 0.043, bay - 0.058, h - 0.072, 0.016, shade)
+    k.box(u, y, 0.057, 0.012, h - 0.06, 0.014, lead)
+    if (i) k.box(u - bay / 2, y, 0.061, 0.054, h, 0.062, timber)
+  }
+  const rows = Math.round(h / 0.245)
+  for (let j = 1; j < rows; j++) k.box(x, y + h * (j / rows - 0.5), 0.057, w - 0.045, 0.012, 0.013, lead)
+  // Turn the stretcher courses upright for the soldier lintel.
+  k.box(x, y + h / 2 + 0.13, 0.055, 0.212, w + 0.16, 0.125, header, 0, 0, Math.PI / 2)
+  k.box(x, y - h / 2 - 0.044, 0.061, w + 0.12, 0.089, 0.145, 'stone:#a79479')
+}
 
 function lights(k: Kit, x: number, y: number, w: number, h: number, n: number) {
   const dx = w / n
@@ -49,8 +79,17 @@ function gable(k: Kit, w: number, h: number) {
       k.tri([0, h - 0.04, 0.057], [left, h + b, 0.057], [right, h + d, 0.057], brick)
       k.rod(left, h + b, 0.087, right, h + d, 0.087, 0.069, j === 1 ? sill : header, 7)
     }
-    k.tri([0, h + 2.442, -4.34], [0, h + 2.442, 0.029], [w * 0.41 * s, h - 0.011, 0.029], clay)
-    k.tri([0, h + 2.442, -4.34], [w * 0.41 * s, h - 0.011, 0.029], [w * 0.41 * s, h - 0.011, -4.34], clay)
+    const slope = Math.hypot(w * 0.41, 2.453)
+    k.tri([0, h + 2.442, -4.34], [0, h + 2.442, 0.029], [w * 0.41 * s, h - 0.011, 0.029], clay, [
+      [0, slope],
+      [4.369, slope],
+      [4.369, 0],
+    ])
+    k.tri([0, h + 2.442, -4.34], [w * 0.41 * s, h - 0.011, 0.029], [w * 0.41 * s, h - 0.011, -4.34], clay, [
+      [0, slope],
+      [4.369, 0],
+      [0, 0],
+    ])
   }
   k.box(0, h + 1.021, 0.089, 0.091, 0.47, 0.041, iron)
   k.cyl(0, h + 1.636, 0.082, 0.112, 0.112, 0.087, '#352f2b', 14, Math.PI / 2)
@@ -109,24 +148,29 @@ export default {
     if (z > 280 && x > -223 && x < -214) return true
     const facing = Math.cos(yaw) > 0.337 && Math.sin(yaw) > -0.75
     if (!facing) return false
+    const silver = x > -215 && z > 245 && Math.sin(yaw) > 0.31
+    const opening = silver ? silverLights : lights
+    const front =
+      w >= 3.18 &&
+      ((z > 280.448 && x < -223) ||
+        (x > -200 && x < -181 && Math.abs(Math.round(x) + 189) > 1) ||
+        (x > -181 && x < -175 && w > 4) ||
+        (x > -204 && x < -197 && w > 5) ||
+        (x < -247 && z > 272 && Math.round(x) % 2 === 0))
     k.box(0, 0.299, 0.045, w, 0.593, 0.109, header)
-    k.box(0, h - 0.106, 0.033, w, 0.202, 0.172, header)
+    if (!silver || !front) k.box(0, h - 0.106, 0.033, w, 0.202, 0.172, header)
     if (w < 3.18) {
-      if (w > 2.26) for (const y of [1.793, 4.978, 8.341]) lights(k, 0, y, 0.679, 1.53, 1)
+      if (w > 2.26) for (const y of [1.793, 4.978, 8.341]) opening(k, 0, y, 0.679, 1.53, 1)
       return true
     }
-    const front =
-      (z > 280.448 && x < -223) ||
-      (x > -200 && x < -181 && Math.abs(Math.round(x) + 189) > 1) ||
-      (x > -181 && x < -175 && w > 4) ||
-      (x > -204 && x < -197 && w > 5) ||
-      (x < -247 && z > 272 && Math.round(x) % 2 === 0)
     if (front) gable(k, w, h)
     const n = front ? 1 : Math.max(1, Math.round(w / 3.12))
     for (let j = 0; j < n; j++) {
       const u = w * ((j + 0.5) / n - 0.5)
-      for (const y of [1.821, 4.899, 8.012]) lights(k, u, y, front ? 2.291 : 1.286, 1.651, front ? 4 : 2)
-      if (front) lights(k, u, 10.761, 1.63, 1.204, 3)
+      for (const y of [1.821, 4.899, 8.012]) opening(k, u, y, front ? 2.291 : 1.286, 1.651, front ? 4 : 2)
+      // The upper lights straddle the 11.2 m eaves. Carry them out to
+      // the gable face so the brickwork never masks the tops of the panes.
+      if (front) k.at(0, 0, silver ? 0.057 : 0, 0, () => opening(k, u, 10.761, 1.63, 1.204, 3))
     }
     for (const s of sides) {
       k.box(s * (w / 2 - 0.19), h / 2, 0.053, 0.198, h, 0.128, header)

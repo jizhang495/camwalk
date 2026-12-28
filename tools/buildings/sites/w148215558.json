@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Fisher Building and gate",
+      "address": "Silver Street, Queens’ College, Cambridge",
+      "source": "https://history.queens.cam.ac.uk/college/buildings/fisher-building-history",
+      "windows": "Queens’ College Fisher Building. The gate and projecting entrance in the existing model retain the centres of n2315743613 and n1613188373."
+    },
+    {
+      "name": "Gables and railings, looking along Silver Street",
+      "source": "https://www.geograph.org.uk/photo/6829496",
+      "windows": "David Howard, 2 May 2021. The view shows small clay tiles, red brick, vertical brick heads, rectangular panes and timber mullions. The boundary has a weathered brick plinth, short piers, tall black ironwork and planting behind."
+    },
+    {
+      "name": "Silver Street towards the Porters’ Lodge",
+      "source": "https://www.geograph.org.uk/photo/712901",
+      "windows": "Sebastian Ballard, 22 February 2008. The opposite approach shows the gables and the run of railings along w148215658. Trees and shrubs stand behind the ironwork."
+    }
+  ],
+  "issues": [
+    "Bay spacing, rail height, glazing bar counts, frame finishes, planting and colour are estimates from the two oblique views. The railings follow the mapped hedge line. The two photographs show different seasons."
+  ]
+}

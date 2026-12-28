@@ -25,6 +25,8 @@ import { walks } from './coveredWalks'
 import { xuPaths } from './XuPaths'
 import { collegeGateSpan } from './collegeGates'
 import { foundressCoping, foundressWall } from './foundressWall'
+import { fisherRailings } from './fisherRailings'
+import { clareBank, clareBankWall } from './clareBankWall'
 import { johnsBoundary } from './regional/johnsIronwork'
 import { paradeForecourt, paradeWall } from './ParadeWall'
 import { paradeCovers, paradeWear } from './ParadePaving'
@@ -103,6 +105,14 @@ export function ground(k: Kit) {
     // Detailed college masonry uses the same collision lines.
     if (f.id === foundressCoping.id) {
       foundressWall(k, f.points)
+      continue
+    }
+    if (f.id === 'w148215658') {
+      fisherRailings(k, f.points)
+      continue
+    }
+    if (f.id === clareBank.id) {
+      clareBankWall(k, f.points)
       continue
     }
     if (f.id === 'w147458665' || f.id === 'w147458667') continue

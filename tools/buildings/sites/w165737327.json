@@ -1,14 +1,21 @@
 {
   "frontages": [
     {
-      "name": "Jerwood Library",
+      "name": "Jerwood Library · river bays",
       "address": "Trinity Hall, south side of Garret Hostel Lane at the east end of the bridge",
       "source": "https://www.greatercambridgeplanning.org/media/k14fr2v5/garret-hostel-lane.pdf#page=4",
       "windows": "The 2016 Historic Core Appraisal shows two stepped glazed gables towards the Cam on page 4 and low lights beside the bridge rail on page 2. Page 5 records four storeys of brick and limed oak under gabled tile roofs, built in 1998."
+    },
+    {
+      "name": "Jerwood Library · lane gable",
+      "address": "Trinity Hall, Garret Hostel Lane, view east from Garret Hostel Bridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Empty_Cambridge,_on_Garret_Hostel_Bridge_-_geograph.org.uk_-_6451161.jpg",
+      "windows": "John Sutton's photograph of 23 April 2020 shows glazed and boarded bands turning the corner of the projecting oak bay, glazing in the triangular head, exposed beam ends below the verge and a circular blue 1998 plaque on the bridge-facing pier."
     }
   ],
   "issues": [
-    "The photograph does not resolve the gable depths, pitch angles, stack profile or all the lane windows. These and the court return are estimates. The 2019 roof survey gives the main ridge height, with sparse returns at the river edge."
+    "The oblique bridge view compresses the lane lights. Their spacing, projection, the depth of the pier and the plaque size are estimates.",
+    "The gable depths, pitch angles, stack profile and court return remain estimates. The 2019 roof survey gives the main ridge height, with sparse returns at the river edge."
   ],
-  "lastVerified": "2026-12-20"
+  "lastVerified": "2026-12-28"
 }

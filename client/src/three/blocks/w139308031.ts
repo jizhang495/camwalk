@@ -4,17 +4,17 @@ import type { Vec2 } from '../../geo'
 import {
   arch,
   cornice,
+  courtStone,
   gate,
   ketton,
   pitch,
   ranges,
   riverfront,
+  riverStone,
   roof,
   sash,
   sides,
   stack,
-  trim,
-  weathered,
 } from './clareOldCourt'
 
 // South range and the *south half* of the west one, including both faces of
@@ -22,10 +22,11 @@ import {
 // https://www.cambridge2000.com/cambridge2000/html/0002/P2260190.html
 // https://www.cambridge2000.com/cambridge2000/html/0005/P5311030.html
 function riverGate(k: Kit, court: boolean) {
+  const { ketton, trim, weathered } = court ? courtStone : riverStone
   gate(k, false, court)
   k.box(0, 8.117, -0.03, 5.486, 6.638, 0.174, ketton)
-  sash(k, 0, 5.947, 1.202, 1.803)
-  sash(k, 0, 9.311, 1.207, 1.804)
+  sash(k, 0, 5.947, 1.202, 1.803, court ? undefined : 9)
+  sash(k, 0, 9.311, 1.207, 1.804, court ? undefined : 9)
   for (const s of sides) {
     const x = s * 2.112
     k.box(x, 7.92, 0.135, 0.572, 6.36, 0.302, trim)
@@ -86,10 +87,12 @@ export default {
     pitch(k, p[6], p[4], east, corner, 2.54)
     pitch(k, p[11], p[8], north, corner, 2.54)
     pitch(k, p[4], p[0], corner, north, 2.54)
-    stack(k, -182.801, -96.86, 17.36)
-    stack(k, -184.483, -108.17, 17.674)
-    // The smaller central stack sits on the axis of the gate.
-    stack(k, -184.5, -116.435, 16.327)
+    // On the bridge sightline the last shaft returns along the southern
+    // ridge and just clears the third. The second stands behind the gate.
+    // https://www.geograph.org.uk/photo/7734769
+    stack(k, -179.72, -97.42, 17.81, riverStone)
+    stack(k, -184.483, -108.17, 18.1, riverStone)
+    stack(k, -184.68, -116.435, 18.54, riverStone)
     stack(k, -155.154, -98.622, 17.516)
   },
 } satisfies BuildingDetail

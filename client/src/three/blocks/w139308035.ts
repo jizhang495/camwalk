@@ -2,14 +2,14 @@ import type { BuildingDetail } from './types'
 import type { Vec2 } from '../../geo'
 import {
   cornice,
+  iron,
   ketton,
   pitch,
   ranges,
   riverfront,
+  riverStone,
   roof,
   stack,
-  trim,
-  weathered,
   valley,
 } from './clareOldCourt'
 
@@ -38,11 +38,16 @@ export default {
       } else if (z < -140) {
         // Quieter brick end facing the River Room. The photographed recesses
         // are blind here, unlike the Master's Garden return.
-        k.box(0, 5.042, 0.026, w, 12.706, 0.141, 'brick:#b28366')
-        k.box(0, 11.354, 0.093, w, 0.247, 0.396, trim)
+        k.box(0, 5.042, 0.026, w, 12.706, 0.141, 'mixedStock:#c5bc90:#ad9f84:0.68')
+        k.box(0, 11.354, 0.093, w, 0.247, 0.396, riverStone.trim)
+        // The corner hopper and iron pipe fall on the brick return.
+        const outlet = w / 2 - 0.132
+        k.cyl(outlet, 5.098, 0.157, 0.066, 0.066, 12.018, iron, 8)
+        k.box(outlet, 11.102, 0.163, 0.353, 0.239, 0.285, iron)
+        for (const y of [1.21, 4.65, 7.75, 10.676]) k.box(outlet, y, 0.151, 0.215, 0.096, 0.168, iron)
         for (const y of [1.862, 5.615, 9.241]) {
-          k.box(1.798, y, 0.108, 1.499, 2.291, 0.156, weathered)
-          k.box(1.798, y, 0.176, 1.239, 2.023, 0.072, 'brick:#8c624f')
+          k.box(1.798, y, 0.108, 1.499, 2.291, 0.156, riverStone.trim)
+          k.box(1.798, y, 0.176, 1.239, 2.023, 0.072, 'mixedStock:#a7a184:#887d69:0.68')
         }
       }
     })
@@ -58,8 +63,11 @@ export default {
       pitch(k, p[3], p[2], north, north, 2.54)
       pitch(k, p[4], p[3], east, north, 2.54)
       valley(k, p[5], east, north)
-      stack(k, -186.065, -127.62, 17.653)
-      stack(k, -187.036, -140.23, 17.526)
+      // The 2008 and 2023 river views show one shaft on the Lodge.
+      // The broad survey patch at the north corner may be temporary
+      // works. It does not resolve a separate shaft.
+      // https://www.geograph.org.uk/photo/7790512
+      stack(k, -185.8, -127.93, 18.83, riverStone)
     })
   },
 } satisfies BuildingDetail

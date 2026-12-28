@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity Hall · Gatehouse Building",
+      "address": "Garret Hostel Lane, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/k14fr2v5/garret-hostel-lane.pdf#page=1",
+      "windows": "The 2016 Historic Core Appraisal identifies the red brick and stone gatehouse and the earlier gateway incorporated in the 1920 building."
+    },
+    {
+      "name": "Latham Lawn · Western stair",
+      "address": "Trinity Hall, Trinity Lane, Cambridge CB2 1TJ",
+      "source": "https://commons.wikimedia.org/wiki/File:Trinity_Hall_-_geograph.org.uk_-_5145224.jpg",
+      "windows": "N Chadwick, 9 April 2016. The far stair at the left of the two oriels has a short gabled roof, a framed landing window, a single light on the return and banded stonework beside the entrance. The taller wing behind has paired square-leaded lights and horizontal parapet courses."
+    },
+    {
+      "name": "Latham Lawn · Position",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2026/03/CentralMap2026-v3.pdf#page=1",
+      "windows": "The college map and the shared corner with the projecting bays on w165737340 place the western stair on the court face of the Gatehouse footprint. The photograph’s geotag alone points to a different court."
+    }
+  ],
+  "issues": [
+    "The western entrance is almost edge-on. Its recessed door, carved head, landing lights and stair roof depths are estimates. The arms and inscriptions cannot be read.",
+    "The visible paired windows guide the spacing on the cropped west wing. Foliage obscures some of the ground-floor openings. The separate back gate on Garret Hostel Lane retains its original model."
+  ],
+  "lastVerified": "2026-12-28"
+}

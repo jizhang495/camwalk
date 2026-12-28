@@ -4,9 +4,22 @@
       "name": "Trinity Hall · Latham range",
       "source": "https://www.greatercambridgeplanning.org/media/k14fr2v5/garret-hostel-lane.pdf#page=5",
       "windows": "Four storeys of red brick with stone trim along the lane."
+    },
+    {
+      "name": "Latham Lawn · Stair and oriels",
+      "address": "Trinity Hall, Trinity Lane, Cambridge CB2 1TJ",
+      "source": "https://www.geograph.org.uk/photo/5145224",
+      "windows": "N Chadwick, Trinity Hall, 9 April 2016. The lower projecting stair has a round-headed timber entrance, carved stone shield, three-light landing window and red gable. Both adjacent stone oriels have canted single-light sides, transoms on the first floor and four flush lights beneath. Twin attic gables rise to the left."
+    },
+    {
+      "name": "Position on Latham Lawn",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2026/03/CentralMap2026-v3.pdf#page=1",
+      "windows": "The college map, the footprint of the projecting stair and the flat-topped east oriel on w165737328 locate this view more closely than the photograph’s geotag in Front Court."
     }
   ],
   "issues": [
-    "The Latham Building spans more than one mapped outline. Inspect the adjoining wall at w165737328 separately."
-  ]
+    "The Latham Building spans more than one mapped outline. Inspect the adjoining wall at w165737328 separately.",
+    "The secondary doorway at far left is outside this frontage. Stair height, upper gables, oriel projection and glazing divisions are estimated from the oblique photograph. The carved shield is simplified and no inscription is legible."
+  ],
+  "lastVerified": "2026-12-28"
 }

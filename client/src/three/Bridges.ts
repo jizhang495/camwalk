@@ -5,6 +5,7 @@ import { absolute, type Kit } from './kit'
 import { bridges, length, yawOf } from './streetPlan'
 import { coursing, surfaceCover } from './Stonework'
 import { silverFacing } from './SilverVault'
+import { trinityVault } from './TrinityVault'
 import { hostelSlip } from './causeway'
 import { causewayRails } from './terrainRails'
 
@@ -117,6 +118,7 @@ function stoneBridge(k: Kit, f: Feature) {
     // from the precisely sampled arch up to the thinner paving slab.
     k.tri([a[0], y, a[1]], [b[0], y, b[1]], [c[0], Y, c[1]], paving)
     k.tri([a[0], y, a[1]], [c[0], Y, c[1]], [d[0], Y, d[1]], paving)
+    if (trinity) return // The three openings need finer chords than the road.
     if (!approach && !silver) {
       k.tri([a[0], bottom, a[1]], [c[0], end, c[1]], [b[0], bottom, b[1]], base)
       k.tri([a[0], bottom, a[1]], [d[0], end, d[1]], [c[0], end, c[1]], base)
@@ -159,17 +161,7 @@ function stoneBridge(k: Kit, f: Feature) {
           0,
           archTilt
         )
-        if (trinity) {
-          // James Essex's 1765 bridge has a solid ashlar parapet.
-          // https://historicengland.org.uk/listing/the-list/list-entry/1331804
-          rail(0.509, 1.104, 0.37, 'stone:#958978')
-          rail(0.091, 0.208, 0.453, base)
-          const blocks = ['portland:#b7b3a9', 'portland:#bcbaab', 'portland:#b5ae9d', 'portland:#bbb2a6']
-          for (let j = 0; j < 3; j++)
-            rail(0.327 + j * 0.253, 0.245, 0.393, blocks[(5 * j + 3 * i + Math.floor(i * 0.45)) % 4], -0.008)
-          rail(0.989, 0.063, 0.427, 'portland:#d4c6af')
-          rail(1.083, 0.118, 0.489, 'stone:#958f85', -0.009)
-        } else if (clare) {
+        if (clare) {
           rail(0.07, 0.29, 0.35, base)
           rail(0.219, 0.07, 0.4, coping)
           rail(0.964, 0.19, 0.32, stone)
@@ -189,6 +181,7 @@ function stoneBridge(k: Kit, f: Feature) {
     }
   })
   if (clare) return clarePiers(k, f)
+  if (trinity) trinityVault(k)
   for (const v of sides)
     for (const t of [0, 1]) {
       const [x, z] = point(t, v * w)

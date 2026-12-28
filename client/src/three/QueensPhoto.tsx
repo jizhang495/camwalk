@@ -10,6 +10,7 @@ import { QueensBridge } from './QueensBridge'
 import { buildingLevel, wallFooting } from './foundations'
 import { courtEave, riverDrop } from './queensLevels'
 import { riverBanks } from './riverBanks'
+import { silverStreetTurret } from './silverStreetTurret'
 
 // Photo control points in pixels, left to right across the upper edge,
 // then the lower edge. The stepped stonework is real geometry and the
@@ -535,15 +536,6 @@ function essexWalls() {
   })
   return p.geometry()
 }
-function towers() {
-  const p = new Panels(500, 666.4)
-  p.on(silver[0], () => {
-    p.sheet(-0.081, 3.712, -0.022, 13.058, 0.357, [88, 268, 132, 250, 74, 552, 127, 557])
-    p.sheet(3.62, 14.332, -0.022, 9.104, 0.112, [141, 309, 254, 252, 137, 552, 254, 570])
-    p.sheet(3.62, 14.332, 9.104, 12.442, 0.112, [190, 194, 191, 194, 141, 309, 254, 252], 0.112, 318 / 243)
-  })
-  return p.geometry()
-}
 function southRange() {
   const p = new Panels(500, 375.5)
   p.on(silver[0], (w) => p.sheet(14.298, w + 0.029, 0.018, 9.089, 0.098, [81, 38, 243, 104, 81, 344, 243, 325]))
@@ -654,7 +646,7 @@ function essexGeometry(k: Kit) {
         for (let i = 0; i < 24; i++)
           k.box((i + 0.5) * step - 0.063, 0.375, 0.078, step - 0.006, 0.092, 0.302, cap[i % cap.length])
         k.box(w / 2, essexString, 0.038, w + 0.174, 0.204, 0.312, trim)
-        k.cyl(w - 0.588, 5.505 + foot / 2, 0.17, 0.047, 0.047, 11.08 - foot, metal, 6)
+        // The shared downpipe sits at the joint, on the stair turret.
       }
       for (const [y, h, d] of [
         [11.165, 0.233, 0.449],
@@ -685,16 +677,22 @@ function essexGeometry(k: Kit) {
 function southGeometry(k: Kit) {
   facade(k, silver[0], (w, level) => {
     const foot = wallFooting(...silver[0], level, 0)
-    k.box(1.803, 6.545 + foot / 2, -1.379, 3.652, 13.115 - foot, 3.396, clay)
+    silverStreetTurret(k, foot)
     k.box(1.804, 13.059, -1.379, 3.811, 0.161, 3.521, clay)
+    const coping = 'portland:#9c978f'
+    k.box(1.804, 12.981, -1.379, 3.856, 0.081, 3.621, coping)
     for (let i = 0; i < 4; i++)
-      for (const z of [0, -2.987]) k.box(0.27 + 1.021 * i, 13.375, z, 0.56, 0.557, 0.618, clay)
+      for (const z of [0, -2.987]) {
+        k.box(0.27 + 1.021 * i, 13.375, z, 0.56, 0.557, 0.618, clay)
+        k.box(0.27 + 1.021 * i, 13.63, z, 0.624, 0.068, 0.674, coping)
+      }
     for (const x of [0.09, 3.53]) {
-      for (let i = 0; i < 23; i++) k.box(x, i * 0.56 + 0.29, 0.36, i % 2 ? 0.19 : 0.274, 0.539, 0.079, trim)
+      for (let i = 0; i < 23; i++)
+        k.box(x, i * 0.56 + 0.29, 0.36, i % 2 ? 0.19 : 0.274, 0.539, 0.079, 'portland:#f2eee8')
       k.box(x, 13.375, -1.487, 0.377, 0.557, 0.642, clay)
+      k.box(x, 13.63, -1.487, 0.432, 0.068, 0.697, coping)
     }
     const mid = 8.976
-    k.tri([3.618, 9.023, 0.017], [14.345, 9.023, 0.017], [mid, 12.409, 0.017], clay)
     for (const d of [-1, 1]) {
       const angle = -d * Math.atan2(3.425, 5.358)
       k.box(mid + 2.679 * d, 10.751, -3.101, 6.486, 0.133, 6.343, 'slate:#ab6e53', 0, 0, angle)
@@ -717,8 +715,10 @@ function southGeometry(k: Kit) {
   for (const wall of silver)
     facade(k, wall, (w, level) => {
       const foot = wallFooting(...wall, level, 0)
-      k.box(w / 2, 0.406 + foot / 2, 0.103, w + 0.023, 0.812 - foot, 0.234, clay)
-      k.box(w / 2, 0.855, 0.131, w + 0.036, 0.119, 0.299, trim)
+      // The plinth starts beneath the third lower window of the gable.
+      const start = wall === silver[0] ? 11.46 : 0
+      k.box((w + start) / 2, 0.406 + foot / 2, 0.103, w - start + 0.023, 0.812 - foot, 0.234, clay)
+      k.box((w + start) / 2, 0.855, 0.131, w - start + 0.036, 0.119, 0.299, trim)
       for (const x of [w - 0.246, w * 0.61])
         k.cyl(x, 4.515 + foot / 2, 0.211, 0.051, 0.051, 9.039 - foot, metal, 8)
     })
@@ -758,7 +758,6 @@ export const queensElevations = [
   ['lodge', lodge, 1.18],
   ['essex', essexWalls, 1.2],
   ['bridge', river, 1.016],
-  ['tower', towers, 1.21],
   ['range', southRange, 1.214],
 ] as const
 function Layer({ entry: [file, build, exposure] }: { entry: (typeof queensElevations)[number] }) {

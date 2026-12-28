@@ -35,11 +35,10 @@ const lawn: Vec2[] = [
   [-174.51, 200.86],
 ]
 const banks = { quay, gate, garden, lawn }
-// Willows n4639199591, t1848, t1842, t1824 and t1827 in Trees.
+// Willows n4639199591, t1842, t1824 and t1827 in Trees.
 // Retain more moss beneath their crowns. Moving shade comes from Trees.
 const willows: Vec2[] = [
   [-154.86, 260.84],
-  [-167, 278],
   [-158, 230],
   [-181, 192],
   [-194, 169],

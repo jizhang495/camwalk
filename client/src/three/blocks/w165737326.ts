@@ -1,5 +1,6 @@
 import type { BuildingDetail } from './types'
 import { leaded, fired, iron, stone, drain } from './garretWindows'
+import { lathamWestStair, westRoof } from './lathamWestStair'
 
 // Gatehouse. The original medieval doorway was reset in this red-brick range.
 // https://www.greatercambridgeplanning.org/media/k14fr2v5/garret-hostel-lane.pdf#page=1
@@ -8,7 +9,11 @@ export default {
   name: 'Trinity Hall · Gatehouse Building',
   view: [-199.89, -231.96, -195.16, -229.69, 3.089],
   wall: fired,
-  extra(k) {
+  shell(building) {
+    return { ...building, points: westRoof(building.points) }
+  },
+  extra(k, { points }, h) {
+    lathamWestStair(k, points, h)
     k.at(-195.16, 0, -229.69, -2.525, () => {
       k.box(0, 1.26, 0.193, 2.522, 2.563, 0.166, 'wood:#40281f')
       for (let i = -7; i <= 7; i++) {
@@ -47,7 +52,8 @@ export default {
       for (const y of [5.187, 8.244, 11.155]) leaded(k, 0, y, 1.633, 1.8, 3)
     })
   },
-  facade(_k, { x, z }) {
-    return x < -190 && z < -226
+  facade(_k, { x, z, yaw }) {
+    const court = x > -194.1 && z > -226.95 && Math.cos(yaw) > 0.67
+    return court || (x < -190 && z < -226)
   },
 } satisfies BuildingDetail
