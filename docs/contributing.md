@@ -1,61 +1,87 @@
 # Contributing to CamWalk
 
-Help make Cambridge recognisable from the pavement. Pick a place you know or choose a task from the [roadmap](../ROADMAP.md).
+Help make Cambridge recognisable from the pavement. Pick a place you know, a component you can improve or a problem from the [roadmap](../ROADMAP.md). Colleges, landmarks, popular destinations and the streets connecting them are good places to start.
 
-**No code needed to report a problem.** [Open an issue](https://github.com/jizhang495/camwalk/issues/new) with the place, viewing direction and what seems wrong. Include a dated reference, screenshot or steps to reproduce it. For performance problems, add your device and browser.
+**Local knowledge helps, even without code.** [Open an issue](https://github.com/jizhang495/camwalk/issues/new) with the location, viewing direction and what looks wrong. A dated photograph or source link helps. For a gameplay bug, include steps to reproduce it, your device and browser.
+
+## Choose a contribution
+
+### 1. World building
+
+| Contribution | Examples |
+| --- | --- |
+| **[Buildings (Exterior/Interior)](../tools/buildings/README.md#edit-one-site)** | Colleges, university departments, landmarks, shops, museums, libraries |
+| **[Roads and paving](../tools/region/STREETS.md#pavements-and-street-life)** | Carriageways, pavements, kerbs, crossings, markings, drainage |
+| **[Landscape and terrain](../tools/terrain/README.md)** | Elevation, riverbanks, parks, gardens, bridges, waterways |
+| **[Vegetation](../client/src/three/vegetation/README.md)** | Trees, hedges, flowers, seasonal variation |
+| **Street furniture** | Benches, bollards, lamps, bicycle racks, postboxes, signage |
+
+### 2. Shared visual assets
+
+| Contribution | Examples |
+| --- | --- |
+| **[Material library](../tools/buildings/MATERIALS.md)** | Procedural textures, masonry, roofing, glass, wear, surface relief |
+| **Architectural components** | Sash windows, doors, arches, chimneys, shopfronts |
+| **Vehicles** | Cars, buses, bicycles, punts, boats |
+| **Characters** | NPC models, avatars, clothing, hairstyles, animations |
+| **Objects and props** | Shop merchandise, furniture, food, books, everyday objects |
+| **Lighting and atmosphere** | Sunlight, shadows, reflections, sky, weather, visual effects |
+
+### 3. Living world
+
+| Contribution | Examples |
+| --- | --- |
+| **[Street life](../docs/tasks/street-life.md)** | Pedestrians, cyclists, buskers, crowds, local activities |
+| **Traffic and transport** | Vehicle movement, traffic signals, public transport |
+| **Soundscape** | Environmental audio, spatial sound, footsteps, location-specific ambience |
+| **World simulation** | Daily routines, opening hours, events, environmental interactions |
+
+### 4. Player experience
+
+| Contribution | Examples |
+| --- | --- |
+| **Gameplay mechanics** | Walking, cycling, punting, teleportation, object interaction |
+| **Multiplayer and social** | Proximity voice, friends, groups, shared activities |
+| **AI and Pip** | Local knowledge, visual understanding, guided exploration |
+| **Map and discovery** | Search, destinations, navigation, recommendations |
+| **UI and accessibility** | HUD, menus, mobile controls, controller support, accessibility |
+
+### 5. Engineering and infrastructure
+
+| Contribution | Examples |
+| --- | --- |
+| **[Rendering and performance](../tools/horizon/README.md)** | Streaming, HLOD, batching, GPU memory, compression |
+| **Physics and collision** | Walking surfaces, stairs, vehicles, physical interactions |
+| **[Geographic data](../client/src/geo/README.md)** | OpenStreetMap, LiDAR, building footprints, measured elevations |
+| **Backend and networking** | Server, persistence, accounts, synchronisation |
+| **Developer tooling** | Authoring tools, asset pipelines, automated verification |
+| **Testing and documentation** | Bug reports, photographic verification, regression tests, guides |
 
 ## Find a place
 
-Start a branch from the latest `main`. With Node.js 22.15 or later installed, run these commands from the repository root.
+Start a branch from the latest `main`. Use Node.js 22.15 or later. Run `npm ci` from the repository root if dependencies are missing or outdated. Start the game with `npm run dev` and open [localhost:5173](http://localhost:5173).
 
-```sh
-npm ci
-npm run dev
-```
-
-Open [localhost:5173](http://localhost:5173) and explore as a guest. In a second terminal, look up a place such as **St Edmund’s College**.
+To find the buildings at St Edmund’s College, run
 
 ```sh
 npm run areas -- "St Edmund's College"
 npm run districts -- --find "St Edmund's College"
-npm run districts -- --batch w5n8
-npm run buildings -- --all w147318813
 ```
 
-The name finds the chapel `w147318813` in regional batch `w5n8`. The Norfolk Building `w60375445` and the Luzio Building `w60375463` have their own IDs. Run `npm run districts`, open `test-results/districts/index.html` and select `w5n8` to see the surrounding footprints, including unnamed ones.
+The chapel is `w147318813` in batch `w5n8`. The Norfolk Building (`w60375445`) and Luzio Building (`w60375463`) have separate IDs. To explore nearby footprints, run `npm run districts` and open `test-results/districts/index.html`.
 
 ## Reserve your work
 
-Select a footprint or way on the local map to see its full ID. The map groups features by location. Check [open issues](https://github.com/jizhang495/camwalk/issues) and [pull requests](https://github.com/jizhang495/camwalk/pulls) for active contributors. Search by place, batch and full ID. Agree a split on the existing thread if work overlaps.
+Search [issues](https://github.com/jizhang495/camwalk/issues) and [pull requests](https://github.com/jizhang495/camwalk/pulls) for the place, ID or component. If work overlaps, agree on a split in the existing thread. Otherwise, open an issue or draft PR. The district map’s **Draft a reservation** button can prefill an issue.
 
-For unclaimed work, choose **Draft a reservation** on the map to prefill a GitHub issue. Review and submit it on GitHub. You can also [open an issue](https://github.com/jizhang495/camwalk/issues/new) directly or start a draft pull request. Include the base from `git rev-parse --short HEAD` and update the thread if you change scope. Here’s a sample reservation.
-
-> **w5n8 · St Edmund’s College Chapel · w147318813**
+> **St Edmund’s College Chapel · w147318813 · w5n8**
 >
-> I’ll model the chapel and check the adjoining paths. The other buildings are outside this change.
+> I’ll model the chapel exterior and check the adjoining paths. The other college buildings remain available.
 
-Keep a building, courtyard and elevations together. Keep each mapped way intact and preserve ID suffixes such as `.2`. Neighbour lists are for review only.
-
-## Make a change
-
-| I want to work on… | Start here |
-| --- | --- |
-| A single building or college | [Building records and models](../tools/buildings/README.md#edit-one-site) · [Shared materials](../tools/buildings/MATERIALS.md) |
-| A street, pavement or local activity | [Choose a regional batch](../tools/region/CONTRIBUTING.md#start-now) · [Model one street](../tools/region/STREETS.md) |
-| Central Cambridge or shared game systems | [Core brief](tasks/core.md) · [Working together](../AGENTS.md) |
-| Checking the city against real views | [Independent street review](../tools/verification/README.md#review-by-hand) |
-| Rooflines, distant landmarks and long views | [Build and check distant Cambridge](../tools/horizon/README.md) |
-
-Check the [Cambridge place notes](places/README.md) and dated evidence for the correct side of the street. Record estimates and leave uncertain tenants unnamed. Model windows, doors, displays and signs so they stay crisp on foot and at 4× zoom. Reuse shared finishes with individual tints. Keep reference images local unless you have [redistribution rights and credits](../THIRD_PARTY_NOTICES.md).
+Keep each building and its elevations together. Preserve full way IDs, including suffixes such as `.2`. Coordinate shared interfaces before changing them so other contributors can work independently.
 
 ## Open a pull request
 
-Keep the change small enough to review together. For a visual change, walk both directions, cross the joins and compare before and after from the same camera. Check ordinary walking and safe arrival. Dedicated in-game previews are optional. Prioritise popular places and landmarks.
+Follow [AGENTS.md](../AGENTS.md) for development conventions, visual verification and testing.
 
-```sh
-npm run buildings
-npm test
-npm run build
-```
-
-Run `npm run verify:destinations` if arrivals or routes changed. Link the issue and include the relevant IDs, evidence, checks, remaining gaps and any work that needs another owner. Include matching views for visual changes and [measure the cost](../tools/region/CONTRIBUTING.md#cost-as-detail-grows) of new detail. Keep local captures and reports under ignored `test-results/`.
+Link the issue, list affected IDs or components and briefly summarise changes, checks and remaining gaps. For buildings and streets, prefer one **Before · After · Real photograph** comparison. Credit the photographer, date and source. Link to the original if you cannot share it. Keep working files in ignored `test-results/`.
