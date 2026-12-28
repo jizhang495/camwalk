@@ -28,43 +28,80 @@ const close: BlockOptions = {
   bands: [[2.82, 0.12, 'gault:#ccad7e']],
   sizes: { W: [2.39, 1.25, 3], w: [1.46, 1.28, 2] },
 }
+// John Sutton, 1 February 2021, looking into the bend from Hills Road.
+// https://www.geograph.org.uk/photo/6743615
+// Two pairs of gables in ochre brick, pale panels over the recessed doors,
+// dark casements and short runs of overlapping tile above the lower windows.
+// Estimate the projection and depth of each hood from the width of the glass.
+// U and V are the window centre on the wall in the frame of edge 8.
+function windowHood(u: number, v: number): NonNullable<BlockOptions['add']>[number] {
+  return {
+    at: [u - 1.12, u + 1.12, v - 0.62, v + 0.04],
+    above: 2.26,
+    eaves: 2.46,
+    ridge: 3.02,
+    roof: 'mono',
+    overhang: 0.05,
+    wall: 'board:#42382e',
+    street: ['.'],
+  }
+}
+
 export default {
   blocks: [
     [
       'w172139888',
       'store',
       {
-        ...close,
         front: 8,
+        floors: 2,
         eaves: 5.7,
         ridge: 8.1,
-        // The near-equal runs of back wall and the roof continue behind
-        // three recessed pairs of front doors. Each forward room has its
-        // own cross-gable, shared where two fronts meet.
+        roof: 'gable',
+        wall: 'brick:#99743a:#837450:0.82',
+        cover: 'concrete:#514b42',
+        frame: '#362e28',
+        sill: '#704636',
+        glazing: 'plain',
+        gutter: '#302d28',
+        trim: '#494039',
+        door: '#71302d',
+        sizes: { W: [2.02, 1.42, 3], w: [1.55, 1.36, 3], n: [0.87, 1.28, 2] },
+        // Keep the long ridge and the previous peak heights of the two
+        // broad cross roofs. Each now falls to a valley between the homes.
         bars: [
           { at: [-24.36, 19.77, 2.69, 9.93], ridges: 'along' },
           { at: [-24.21, -19.99, -1.19, 6.08], ridges: 'across', ridge: 7.72 },
-          { at: [-14.44, -6.29, -0.29, 6.91], ridges: 'across' },
-          { at: [0.04, 8.98, 0, 6.91], ridges: 'across' },
+          { at: [-14.44, -6.29, -0.29, 6.91], roof: 'zigzag', gables: 2, ridge: 8.4 },
+          { at: [0.04, 8.98, 0, 6.91], roof: 'zigzag', gables: 2, ridge: 8.66 },
           { at: [15.13, 19.92, 0.21, 7.28], ridges: 'across', ridge: 7.68 },
           { at: [15.06, 22.43, 7.21, 11.72], roof: 'lean', eaves: 2.48, ridge: 3.28 },
         ],
         walls: {
-          0: ['W'],
+          0: ['w', 'W'],
           2: ['nn', 'dd'],
-          4: ['WW'],
+          3: ['.', 'n'],
+          4: ['ww', 'WW'],
           6: ['nn', 'dd'],
-          8: ['WW'],
+          7: ['.', 'n'],
+          8: ['ww', 'WW'],
           10: ['nn', 'dd'],
-          12: ['W'],
+          12: ['w', 'W'],
           13: ['wn', 'sw'],
           14: ['s'],
           16: ['dw'],
           18: ['WwnWwnWwnWwn', 'WdwwdWWdwwdW'],
           19: ['nsw', 'ns.'],
         },
-        finishes: { l: 'render:#e9ddc5', c: 'tile:#894d38' },
-        clad: { 2: ['l', '.'], 6: ['l', '.'], 10: ['l', '.'], 4: ['c', '.'], 8: ['c', '.'] },
+        finishes: { r: 'render:#e1ded7' },
+        clad: { 2: ['r', '.'], 6: ['r', '.'], 10: ['r', '.'] },
+        add: [
+          windowHood(-12.39, -0.32),
+          windowHood(-8.31, -0.33),
+          windowHood(2.25, 0),
+          windowHood(6.76, 0),
+          windowHood(17.57, 0.21),
+        ],
         stacks: [
           [-17.07, 6.36, 4],
           [-3.2, 6.36, 4],
@@ -107,6 +144,12 @@ export default {
         eaves: 5.7,
         ridge: 8.3,
         door: '#4e493f',
+        // Matching grey-brown tiles and dark joinery are estimates for
+        // the partly obscured return just past the last gable in Sutton's view.
+        cover: 'concrete:#554e45',
+        frame: '#40362d',
+        trim: '#4d443c',
+        lintel: 'gault:#ae885a',
         bars: [
           { at: [-0.19, 7.24, 0, 8.55], ridges: 'along' },
           { at: [-0.22, 3.06, 8.41, 11.48], eaves: 2.41, ridge: 3.32, roof: 'lean' },

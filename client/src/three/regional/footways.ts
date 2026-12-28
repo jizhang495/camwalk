@@ -1,10 +1,12 @@
 import type { Feature } from '../../geo'
 import gaps from '../../geo/footwayGaps.json'
+import { carterWalk } from './carterWalk'
 import { parkMouth } from './parkStreet'
 import type { Kit } from '../kit'
 import { gateAxis, gatePavement } from '../streetPlan'
 import { pavementEdge } from '../pavementEdge'
 import { studies } from './streetStudies'
+import { walkFinish } from './roadFinish'
 import { clearance, footWidth, profiles, ramp, roadSection } from './roadSection'
 export { localFootway, roadSection, streets } from './roadSection'
 
@@ -46,6 +48,8 @@ const rounded: Record<string, [number[], number[]] | undefined> = {
     [1822, 1954],
     [1822, 1954],
   ],
+  // Signal crossing w3986795 at Donkey's Common. Estimate a 3.2 m drop around n9812656938.
+  w52614856: [[], [2012, 2044]],
 }
 function stationsAt(cuts: number[], extra: number[] = []) {
   const openings = cuts.map((s) => [s - clearance, s + clearance])
@@ -123,6 +127,7 @@ export function raisedFootway(
   // These two returns end at the adjoining kerb, instead of crossing
   // the third arm and dropping the overlapping portion below its road.
   const turn = side === 1 ? parkMouth(f, index) : undefined
+  const carter = f.id === 'w3217814' && side === -1 && (index === 8 || index === 9)
   const knots = turn ? [] : bands.get(f)![side < 0 ? 0 : 1]
   const { point, d, half, gate } = section
   if (d < 0.01) return false
@@ -131,7 +136,6 @@ export function raisedFootway(
   const width = footWidth(f)
   // The street file says that this road has no footway.
   if (!width) return true
-  const { tarmac } = studies.get(f.id) ?? {}
   const flags = [f.points[0], f.points[f.points.length - 1]].map(
     (end, i) =>
       (i ? stations[stations.length - 1] : 0) +
@@ -183,34 +187,66 @@ export function raisedFootway(
       backB = pos(v, width, r)
     // At a widening the two textures no longer share one plane. Split
     // the support there too, without doubling the ordinary footway mesh.
-    const split = (gate && a === start) || (turn && (turn.end ? b === stop : a === start))
+    const split = carter || (gate && a === start) || (turn && (turn.end ? b === stop : a === start))
     if (!split) {
       emit?.(frontA, backA, backB, frontB)
       if (!k) return
     }
     const capA = pos(u, 0.17, l),
       capB = pos(v, 0.17, r)
+    const finish = walkFinish(f.id, index, side, b <= flags[0] + 0.01 || a >= flags[1] - 0.01)
     if (split) {
       emit?.(frontA, capA, capB, frontB)
-      emit?.(capA, backA, backB, capB)
+      if (carter) carterWalk(index, capA, backA, backB, capB, finish, k, emit)
+      else emit?.(capA, backA, backB, capB)
     }
     if (!k) return
     function quad(p: Point, q: Point, r: Point, s: Point, material: string) {
       k!.tri(p, q, r, material)
       k!.tri(p, r, s, material)
     }
-    quad(frontA, capA, capB, frontB, 'stone:#b2ada3')
-    // The 1.74 m scan has three courses. Its first joint is 2 cm
-    // inside the top of the image. Fit two courses on a residential
-    // pavement or three on a wider one. Measure along the whole way
-    // so the joints meet at bends, dropped kerbs and streaming seams.
-    const v0 = -0.021
-    const v1 = v0 + (width < 1.7 ? 1.16 : 1.74)
-    const phase = side < 0 ? 0.86 : 0
-    const finish = 'pavement:#cbc5b9'
-    if (tarmac || b <= flags[0] + 0.01 || a >= flags[1] - 0.01)
-      quad(capA, backA, backB, capB, 'asphalt:#aaa6a0')
-    else {
+    // Cut a narrow strip from inside one 600 mm ashlar course. Unfold
+    // the kerb at its lip. The same transverse joint crosses the top and
+    // front even on a dropped crossing or where a way changes direction.
+    const course = side < 0 ? 0.8 : 0.2
+    const lipA = course + frontA[1],
+      lipB = course + frontB[1]
+    k.tri(frontA, capA, capB, 'stone:#b2ada3', [
+      [a, lipA],
+      [a, lipA + 0.17],
+      [b, lipB + 0.17],
+    ])
+    k.tri(frontA, capB, frontB, 'stone:#b2ada3', [
+      [a, lipA],
+      [b, lipB + 0.17],
+      [b, lipB],
+    ])
+    if (finish.startsWith('asphalt:')) {
+      if (!carter) quad(capA, backA, backB, capB, finish)
+    } else if (finish.startsWith('flags:')) {
+      // Transverse concrete blocks. The procedural 450 mm courses become
+      // 100 mm courses with 150–247 mm lengths across the pavement.
+      const span = (width - 0.17) * 3
+      const u0 = a * 4.5
+      const u1 = b * 4.5
+      k.tri(capA, backA, backB, finish, [
+        [0, u0],
+        [span, u0],
+        [span, u1],
+      ])
+      k.tri(capA, backB, capB, finish, [
+        [0, u0],
+        [span, u1],
+        [0, u1],
+      ])
+    } else {
+      // The 1.74 m scan has three courses. Its first joint is 2 cm
+      // inside the top of the image. Fit two courses on a residential
+      // pavement or three on a wider one. Measure along the whole way
+      // so the joints meet at bends, dropped kerbs and streaming seams.
+      const v0 = -0.021
+      const v1 = v0 + (width < 1.7 ? 1.16 : 1.74)
+      const phase = side < 0 ? 0.86 : 0
       k.tri(capA, backA, backB, finish, [
         [a + phase, v0],
         [a + phase, v1],
@@ -222,11 +258,11 @@ export function raisedFootway(
         [b + phase, v0],
       ])
     }
-    function edge(p: Point, q: Point, r: Point, s: Point, material: string) {
-      if (k?.groundWall) k.groundWall(p, q, r, s, material)
+    function edge(p: Point, q: Point, r: Point, s: Point, material: string, along?: [number, number, number]) {
+      if (k?.groundWall) k.groundWall(p, q, r, s, material, along)
       else quad(p, q, r, s, material)
     }
-    if (l || r) edge(pos(u, 0, 0), frontA, frontB, pos(v, 0, 0), 'stone:#807a6f')
+    if (l || r) edge(pos(u, 0, 0), frontA, frontB, pos(v, 0, 0), 'stone:#807a6f', [a, b, course])
     // A dropped kerb lies just below the road. Close the edge of the carriageway
     // there, or the ground would show between the two.
     if (!turn && !gate && (l < level || r < level)) {
@@ -241,7 +277,7 @@ export function raisedFootway(
         'asphalt:#c6c1b7'
       )
     }
-    pavementEdge(k, backA, backB)
+    if (!carter) pavementEdge(k, backA, backB)
   }
   if (turn) {
     // Reach standard width within twelve metres of the wide return.

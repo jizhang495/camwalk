@@ -34,8 +34,12 @@ const garage = { roof: 'lean', eaves: 2.56, ridge: 3.46, more: [0.17, 0.17] } sa
   Extract<Bar, { edge: number }>,
   'edge' | 'deep'
 >
+// John Sutton, 1 February 2021. Patched tarmac inside the bend and
+// alongside the fence, with stone kerbs. Keep the existing kerb lines.
+// https://www.geograph.org.uk/photo/6743615
 export default {
   footway: 1.48,
+  tarmac: true,
   posts: [
     [3, -1, 4.2, 'lamp'],
     [5, -1, 9, 'lamp'],
@@ -100,12 +104,26 @@ export default {
       {
         ...terrace,
         ridge: 8.3,
+        // The west gable and pale returns are visible above the fence
+        // in Sutton's view. The hidden lower window is located by its hood.
+        // Its height, the upper opening and the tile profile are estimates.
+        wall: 'brick:#ad8a48:#998664:0.82',
+        cover: 'concrete:#524b42',
+        // The paint follows the slope on 9 in places/elsworthPlace.ts.
+        finishes: { r: 'render:#d8cdb8' },
+        clad: { 10: ['r'] },
+        canopy: 'none',
+        frame: '#382f28',
+        trim: '#453e35',
+        glazing: 'plain',
         door: '#654238',
         garageDoor: '#525853',
         bars: [
           { edge: 0, deep: 9.55, more: [0.22, 0.22] },
           { ...garage, edge: 4, deep: 2.6 },
-          { ...garage, edge: 8, deep: 2.83 },
+          // The roof over the west pair falls towards the drive. Estimate
+          // its rise against the hood and main eaves in Sutton's view.
+          { ...garage, edge: 8, deep: 2.83, roof: 'mono', eaves: 3.06, ridge: 5.34 },
         ],
         walls: {
           0: ['wWwWwWwW'],
@@ -115,8 +133,23 @@ export default {
           6: ['ww', 'dd'],
           8: ['GG'],
           10: ['w', 'd'],
-          11: ['.s.'],
+          11: ['.s.', 'w..'],
         },
+        widths: { 11: [3.7, 1.65, 3.7] },
+        // Edge 11 runs across the block. Fall away from the wall towards +U.
+        add: [
+          {
+            at: [23.33, 24.01, 1.39, 3.39],
+            above: 2.26,
+            eaves: 2.46,
+            ridge: 3.02,
+            roof: 'lean',
+            ridges: 'across',
+            overhang: 0.05,
+            wall: 'board:#42382e',
+            street: ['.'],
+          },
+        ],
         // The four paths meet the footway at the bend.
         paths: [
           [

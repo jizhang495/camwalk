@@ -1,19 +1,60 @@
-import type { Vec2 } from '../../geo'
-
 // Estimates from the gaps between the buildings and streets in the 16 December
 // 2026 map. At each vertex give the offset of the left and right kerb in
-// metres, positive to the right in stored order. The footways keep their
-// width. An explicit [0, 0] starts a taper at that vertex. An omitted vertex
-// leaves the normal short approach to the following junction.
+// metres, positive to the right in stored order. A third value widens the
+// right walk behind the kerb. [0, 0] starts a taper at that vertex. An
+// omitted vertex leaves the normal short approach to the following junction.
+type Offsets = [left: number, right: number, rightExtra?: number]
 export type KerbFit = {
-  kerbs: (Vec2 | undefined)[]
+  kerbs: (Offsets | undefined)[]
   /** Metres to return to the normal line after the last fitted vertex. */
   fade?: number
   /** Extra bends between two fitted vertices, measured along each original segment. */
-  bends?: Record<number, [metres: number, left: number, right: number][]>
+  bends?: Record<number, [metres: number, ...offsets: Offsets][]>
 }
 
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // Gonville Place. The lowered kerb n9812656938 lies 4.90 m from the
+  // axis, 27.4 m past Queen Anne Terrace. Carry the back just over the
+  // parallel footway ribbons up to the fork for Mill Road. See streets/w52614856.
+  w52614856: {
+    kerbs: [undefined, undefined, undefined, undefined, [0, 0], [0, 1.25, 1.3], [0, 0]],
+    bends: {
+      4: [
+        [2.6, 0, 0.75, 0.84],
+        [27.4, 0, 0.9, 0.95],
+        [37.8, 0, 1, 0.94],
+      ],
+      5: [
+        [22.5, 0, 1.8, 1.99],
+        [36, 0, 0],
+      ],
+    },
+  },
+
+  // Saxon Street runs east. The former Cross Keys (w159705519) stands on
+  // the setts. The south walk follows the stepped fronts of w159705520,
+  // w159707507 and w159707524, then the return of w172029700 at Panton.
+  // See streets/w4040788 for the photographs and estimated width.
+  w4040788: {
+    kerbs: [
+      [-0.55, -1.3],
+      [-1.05, -1.45],
+    ],
+    bends: {
+      0: [
+        [6, -0.2, -2.03],
+        [8.9, 0.22, -2.03],
+        [17.7, -0.01, -2.01],
+        [25.1, -0.17, -2.71],
+        [56.2, -0.39, -2.85],
+        [68.8, -0.52, -2.89],
+        [69.6, -0.52, -2.66],
+        [95.6, -0.68, -2.78],
+        [98.9, -0.7, -1.6],
+        [116.3, -0.8, -2.72],
+      ],
+    },
+  },
   // Fisher Street from Carlyle Road to Victoria Road. The rear corner of
   // the New Chesterton Institute (w136615541) meets the mapped axis 25.8 m
   // past Searle Street. Fit both walks between the houses and the club.
@@ -834,6 +875,21 @@ export const residentialKerbs: Record<string, KerbFit | undefined> = {
         [18, 0.75, 0.75],
       ],
       13: [[16, 0, 0]],
+    },
+  },
+
+  // Angus Close. The gables of w134667519 and w134667524 are 2.34 m left
+  // and 5.1 m right of the line. Fit a 4.6 m carriageway between two 1.05 m
+  // footways, then ease out past the parking on the left. See streets/w4235444.
+  w4235444: {
+    kerbs: [
+      [0, 0],
+      [1.85, 0.55],
+      [0, 0],
+    ],
+    bends: {
+      0: [[9, 1.85, 0.55]],
+      1: [[4.2, 1.85, 0.55]],
     },
   },
 }

@@ -24,8 +24,10 @@ import {
 } from './regional/footways'
 import { boardwalkApron, bridgeRibbon, lammasDeck } from './regional/bridges'
 import { roadFinish } from './regional/roadFinish'
+import { saxonSetts } from './regional/saxonStreet'
 import { expandDeckBounds, regionalDeck } from './regional/bridgeDecks'
 import { railFenceJoins } from './regional/railBoundary'
+import { stationRails, stationTracks } from './regional/stationRails'
 import { perimeter, paintPerimeter } from './Perimeter'
 import { parkMouth } from './regional/parkStreet'
 import { blockPlans } from './regional/homeBlockPlan'
@@ -86,10 +88,13 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
     let t = Math.floor((start - startAt) / step) * step + startAt - start
     for (; t < d; t += step) if (t + size > 0) paint(Math.max(0, t / d), Math.min(1, (t + size) / d))
   }
-  const finish = roadFinish(f, rail)
+  const finish = roadFinish(f, rail, index)
   if (rail) {
+    const ballast = stationTracks.has(f.id)
+    const sleeper = ballast ? 'aggregate:#473e35' : 'marking:#64564c'
+    repeat(0.71, 0.222, 0, (s, t) => band(-1.204, 1.204, y + 0.006, sleeper, s, t))
+    if (ballast) return stationRails(k, section, y, finish)
     band(-half, half, y, finish)
-    repeat(0.71, 0.222, 0, (s, t) => band(-1.204, 1.204, y + 0.006, 'marking:#64564c', s, t))
     for (const r of [-0.7175, 0.7175]) {
       band(r - 0.078, r + 0.078, y + 0.009, 'marking:#674738')
       band(r - 0.037, r + 0.037, y + 0.015, 'marking:#b3ac9e')
@@ -133,8 +138,9 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
   // separately mapped across the paved area. The walking paths are flush.
   const jesus = f.id === 'w53580498'
   const andrew = f.id === 'w43407810'
-  // The outside corner has a separate mitre. Split at the axis like coreRoads.
-  if (turn) {
+  if (f.id === 'w4040788') saxonSetts(k, f.points, section, finish)
+  else if (turn) {
+    // The outside corner has a separate mitre. Split at the axis like coreRoads.
     band(-half, 0, y, finish)
     band(0, half, y, finish)
   } else if (section.bends) {

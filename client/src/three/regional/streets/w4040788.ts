@@ -12,15 +12,24 @@ const brown = 'gault:#93866f'
 const slate = 'slate:#5d5f64'
 
 export default {
+  // The south walk is dark tarmac with a narrow stone lip. Estimate the
+  // width from the doors and the gap opposite the former Cross Keys.
+  // https://www.geograph.org.uk/photo/1615910 (19 February 2009)
+  // https://www.geograph.org.uk/photo/3988291 (21 May 2014)
+  footway: 1.1,
+  tarmac: true,
   homes: [
     {
       // Early cottages on the edge of the setts, sashes of twelve panes, white doors.
       type: 'plainRow',
       eaves: 6,
       ridge: 8.2,
-      wall: 'gault:#a4966f',
+      // Weathered gault in low light. The sun catches the end wall in
+      // Geograph 6060341 (15 February 2019). See the shaded fronts in
+      // https://www.geograph.org.uk/photo/6481161 (21 May 2020).
+      wall: 'gault:#a3947d:#aea494:0.76',
       cover: slate,
-      lintel: 'gault:#b29c6c',
+      lintel: 'gault:#a88f73:#a89c88:0.78',
       panes: [3, 2],
       heads: [2.35, 5.1],
       tall: [1.55, 1.5],

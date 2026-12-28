@@ -29,6 +29,10 @@ export type StreetStudy = {
   footway?: number
   // Tarmac in place of flags, along the whole way.
   tarmac?: boolean
+  // Local pavement evidence on one side of a segment. Left (-1) and
+  // right (+1) follow the mapped direction, as for verges below.
+  // The flags finish here lays small transverse blocks in 100 mm courses.
+  walks?: [segment: number, side: -1 | 1, finish: `${'asphalt' | 'flags'}:#${string}`][]
   // Grass at the kerb of the footway: segment, side (1 is right of the mapped
   // direction), metres along it, and the height of a birch in the middle or at
   // another place along the segment.

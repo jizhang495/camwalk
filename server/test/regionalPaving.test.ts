@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { region } from '../../client/src/geo/region'
+import { Kit } from '../../client/src/three/kit'
 import { eachRegionalFootway, raisedFootway, roadSection } from '../../client/src/three/regional/footways'
 import { streetClear } from '../../client/src/three/streetPlan'
+import { surfaceBuilder, surfaceHeight } from '../../client/src/three/surfaceIndex'
 import { poles } from '../../client/src/three/regional/places/plans/gwydirStreet'
 import { footWidth, profiles } from '../../client/src/three/regional/roadSection'
 
@@ -58,6 +60,38 @@ test('Slab courses follow the kerb continuously through bends and dropped crossi
   assert.deepEqual([...widths].sort(), [1.48, 1.88])
 })
 
+test('Stone joints run over the lip of each kerb along the way, including ramps', () => {
+  const k = new Kit()
+  for (const id of ['w1113762764', 'w4040788', 'w4235444']) {
+    const road = region.roads.find((f) => f.id === id)!
+    const { stations } = profiles.get(road)!
+    for (const side of [-1, 1]) {
+      const caps = new Map<string, number[]>()
+      let shared = 0,
+        last = 0
+      k.tri = (a, b, c, tint, uv) => {
+        if (!tint.startsWith('stone:')) return
+        assert.ok(uv)
+        for (const [i, point] of [a, b, c].entries()) {
+          const key = point.map((n) => n.toFixed(5)).join(',')
+          const cap = caps.get(key)
+          if (cap) {
+            assert.deepEqual(cap, uv[i], id)
+            if (tint === 'stone:#807a6f') shared++
+          }
+          if (tint === 'stone:#b2ada3') {
+            caps.set(key, uv[i])
+            last = Math.max(last, uv[i][0])
+          }
+        }
+      }
+      for (let i = 0; i < road.points.length - 1; i++) raisedFootway(road, i, side, roadSection(road, i), k)
+      assert.ok(shared > 2, id)
+      assert.ok(Math.abs(last - stations.at(-1)!) < 1e-6, id)
+    }
+  }
+})
+
 test('Both Gwydir pavements continue through the Cottages pinch to the cycle link', () => {
   let last: number[][] | undefined
   for (const id of ['w1113762764', 'w3128387', 'w177429419']) {
@@ -83,6 +117,48 @@ test('Both Gwydir pavements continue through the Cottages pinch to the cycle lin
           const [qx, , qz] = point(t, side * (half + width * 0.67), 0)
           assert.ok(pole ? streetClear(qx, qz, 0.46) : streetClear(px, pz, 0.51), [id, i, j / 4, px, pz].join())
         }
+      }
+    }
+  }
+})
+
+test('Devonshire tarmac and divider meet the lower Carter ramp at walking height around the bend', () => {
+  const road = region.roads.find((f) => f.id === 'w3217814')!
+  const path = region.roads.find((f) => f.id === 'w416387004')!
+  const walk = surfaceBuilder(),
+    line = surfaceBuilder(),
+    support = surfaceBuilder()
+  for (const i of [8, 9])
+    raisedFootway(
+      road,
+      i,
+      -1,
+      roadSection(road, i),
+      {
+        tri(a, b, c, finish) {
+          if (finish.startsWith('marking:')) line.add(a, b, c)
+          if (finish.startsWith('asphalt:')) walk.add(a, b, c)
+        },
+      },
+      support.quad
+    )
+  const paint = line.finish(),
+    asphalt = walk.finish(),
+    top = support.finish()
+  for (const i of [4, 5]) {
+    const { point, half } = roadSection(path, i)
+    for (const t of [0.05, 0.5, 0.95]) {
+      const at = (surface: typeof top, offset: number) => {
+        const [x, , z] = point(t, -half - offset, 0)
+        return surfaceHeight(surface, x, z, -1)
+      }
+      assert.equal(at(top, -0.1), -1) // Leave the cycle lane clear.
+      // Sample 1 mm inside the strip to allow for Float32 edge coordinates.
+      assert.ok(Math.abs(at(paint, 0.001) + 0.017) < 0.0001)
+      for (const offset of [0.025, 0.12, 0.8]) {
+        const h = at(offset < 0.05 ? paint : asphalt, offset)
+        assert.ok(h >= -0.018)
+        assert.ok(Math.abs(h - at(top, offset)) < 1e-6)
       }
     }
   }

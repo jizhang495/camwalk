@@ -12,7 +12,9 @@ import type { StreetStudy } from '../streetStudies'
 // Estimates: party lines, doors, window sizes, all backs, and the look of the
 // three small buildings in Pemberton Place.
 const gault = 'gault:#b7a37a',
-  yellow = 'gault:#c9b07c',
+  // The 1992 row has warm buff stretchers. Estimate the tone and light
+  // pointing from the overcast Geograph 1615910 (19 February 2009).
+  saxonBrick = 'brick:#d2ae91:#c9b8a4:0.55',
   slate = 'slate:#66686c',
   stone = 'render:#e4ded0',
   lensfield = 'w874663932',
@@ -121,7 +123,7 @@ export default {
       road: saxon,
       thrift: true,
       outrigger: false,
-      wall: yellow,
+      wall: saxonBrick,
       cover: slate,
       eaves: 5.7,
       ridge: 8.2,
@@ -139,7 +141,7 @@ export default {
         [0.7, 1, 1],
       ],
       stack: 'far',
-      stackWall: yellow,
+      stackWall: saxonBrick,
       pots: 4,
       garden: 'paved',
       homes: [
