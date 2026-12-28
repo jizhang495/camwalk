@@ -605,22 +605,28 @@ export function wings(k: Kit, level: number) {
 // The later west extension.
 const west = { eave: 14.5, ridge: 17.8, over: 0.75 }
 type Column = { x: number; w?: number; low?: boolean; upper?: boolean }
+type WestWallOptions = {
+  ends?: Vec2
+  low?: number[]
+  doors?: number[]
+  step?: number
+  masonry?: string
+  trim?: string
+}
+
 /** Three storeys of paler brick. Upper windows share a shallow recess the height of the wall. */
 function westWall(
   k: Kit,
   w: number,
   base: number,
   columns: Column[],
-  ends: Vec2 = [0, 0],
-  low: number[] = [],
-  doors: number[] = [],
-  step = 0
+  { ends = [0, 0], low = [], doors = [], step = 0, masonry = newBrick, trim = stone }: WestWallOptions
 ) {
   const [l, r] = ends,
-    part = (y: number, h: number, d: number, finish = stone) =>
+    part = (y: number, h: number, d: number, finish = trim) =>
       k.box(((r - l) * d) / 2, y, d / 2 - 0.05, w + (l + r) * d, h, d + 0.1, finish)
   const gaps = doors.map((x): Vec2 => [x, 1.15])
-  const ledge = (lo: number, hi: number, d: number, finish = stone) =>
+  const ledge = (lo: number, hi: number, d: number, finish = trim) =>
     course(k, w, [lo, hi], [d / 2 - 0.05, d + 0.1], finish, gaps, [l * d, r * d])
   ledge(base, 0.5, 0.3)
   ledge(0.5, 0.6, 0.34, weathered)
@@ -631,44 +637,37 @@ function westWall(
   )
   const deep = 0.32
   const tall = columns.map(({ x, w: d = 1.5 }): Opening => opening(x, d, 4.7, 12.9, deep))
-  wall(k, w, [1, 3.35], newBrick, ground)
+  wall(k, w, [1, 3.35], masonry, ground)
   for (const o of ground) barred(k, o.x, o.sill, o.w, o.head - o.sill)
   for (const x of doors) stoneDoor(k, x, step, 1.15, 2.6 - step, '#4b2c24')
-  band(k, w, [3.3, 3.75, 4.35], ends)
-  wall(k, w, [4.3, 13.35], newBrick, tall)
+  band(k, w, [3.3, 3.75, 4.35], ends, 0, trim)
+  wall(k, w, [4.3, 13.35], masonry, tall)
   for (const o of tall) {
     const cols = o.w > 1 ? 4 : 2
-    k.box(o.x, 8.8, -0.21, o.w, 2.7, 0.24, newBrick)
-    steelWindow(k, { ...o, head: 7.45 }, cols, 6, { heavy: 2 })
-    steelWindow(k, { ...o, sill: 10.15 }, cols, 6, { heavy: 2 })
+    k.box(o.x, 8.8, -0.21, o.w, 2.7, 0.24, masonry)
+    steelWindow(k, { ...o, head: 7.45 }, cols, 6, { heavy: 2, sillFinish: trim })
+    steelWindow(k, { ...o, sill: 10.15 }, cols, 6, { heavy: 2, sillFinish: trim })
   }
   part(13.48, 0.34, 0.07)
   part(13.72, 0.14, 0.16)
   part(13.87, 0.16, 0.27)
   part(13.98, 0.08, 0.2, weathered)
   const n = Math.max(1, Math.round(w / 1.55))
-  flat(k, [-w / 2, w / 2], [13.95, west.eave], -0.04, newBrick, 0.75, 0.5)
+  flat(k, [-w / 2, w / 2], [13.95, west.eave], -0.04, masonry, 0.75, 0.5)
   for (let i = 0; i < n; i++) panel(k, ((i + 0.5) / n - 0.5) * w, 14.22, -0.03, 0.72, 0.32, shade)
 }
 
 /** The west extension with its flat link to the older ranges. */
 export function extension(k: Kit, level: number) {
   const { eave: low, ridge: high, over: lip } = west
-  const ring = (
-    a: Vec2,
-    b: Vec2,
-    columns: (w: number) => Column[],
-    ends: Vec2 = [0, 0],
-    low?: number[],
-    doors?: number[],
-    step?: number
-  ) =>
+  const ring = (a: Vec2, b: Vec2, columns: (w: number) => Column[], options: WestWallOptions = {}) =>
     onMap(k, a, b, level, (w, base) => {
-      westWall(k, w, base, columns(w), ends, low, doors, step)
+      westWall(k, w, base, columns(w), options)
+      const [l, r] = options.ends ?? [0, 0]
       eaves(k, w, {
         y: west.eave,
         over: lip,
-        ends: [ends[0] || 0.05, ends[1] || 0.05].map((e) => e * lip) as Vec2,
+        ends: [(l || 0.05) * lip, (r || 0.05) * lip],
         step: 3.1,
       })
     })
@@ -679,19 +678,21 @@ export function extension(k: Kit, level: number) {
   const three = () => [-3.1, 0, 3.1].map((x): Column => ({ x, low: true }))
   const pair = () => [-0.85, 0.85].map((x): Column => ({ x, w: 0.75 }))
   const p = extensionWalls
-  ring(p[0], p[1], even(12))
-  ring(p[1], p[2], three, [1, 1])
-  ring(p[3], p[4], pair, [0, 0], [], [-0.95, 0.95], -0.24)
+  // The shaded north piers look mauve beside pale stone in both January
+  // photographs. Keep the stock courses and pick out the lighter joints.
+  ring(p[0], p[1], even(12), {
+    masonry: 'stock:#d5d2d9:#b2a69b',
+    trim: 'portland:#eae3da',
+  })
+  ring(p[1], p[2], three, { ends: [1, 1] })
+  ring(p[3], p[4], pair, { doors: [-0.95, 0.95], step: -0.24 })
   // Nearly blank middle, with five columns of slits.
-  ring(
-    p[5],
-    p[6],
-    (w) => spread(-w / 2 + 1.35, w / 2 - 1.35, 5).map((x): Column => ({ x, w: 0.8 })),
-    [1, 1],
-    spread(-24, 24, 16)
-  )
-  ring(p[7], p[8], pair, [0, 0], [], [-0.95, 0.95])
-  ring(p[9], p[10], three, [1, 1])
+  ring(p[5], p[6], (w) => spread(-w / 2 + 1.35, w / 2 - 1.35, 5).map((x): Column => ({ x, w: 0.8 })), {
+    ends: [1, 1],
+    low: spread(-24, 24, 16),
+  })
+  ring(p[7], p[8], pair, { doors: [-0.95, 0.95] })
+  ring(p[9], p[10], three, { ends: [1, 1] })
   ring(p[10], p[11], even(12))
   // Returns into the two notches.
   for (const i of [2, 4, 6, 8])

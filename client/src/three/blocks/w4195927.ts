@@ -1,9 +1,11 @@
 import type { BuildingDetail } from './types'
 import { near } from './regionalDetails'
-import { rigid } from '../kit'
+import { rigid, type Kit } from '../kit'
+import { capePool, poolLeft, poolRight } from '../regional/capePool'
 import { stripLights } from '../regional/engineeringGlazing'
 import { labEntrance } from '../regional/westLabEntries'
 import { panel } from '../regional/westCambridgeLabs'
+import { windowGlass } from '../wallPanel'
 
 // Former CAPE building. The low office arc fronts the service bend, with the
 // clean room and its plant behind the atrium. The 2006 contractor account
@@ -13,6 +15,106 @@ import { panel } from '../regional/westCambridgeLabs'
 // https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/electrical-engineering-cape
 const aluminium = 'metal:#cad0cc'
 const ash = 'metal:#737c80'
+const brick = 'stock:#fff2c3:#c7b28e:0.55'
+const frame = 'metal:#47525a'
+const spandrel = 'metal:#bdc5ca'
+const reflections = ['glass:#a3b8c1', 'glass:#879da6', 'glass:#96acba']
+
+function glazing(
+  k: Kit,
+  x: number,
+  w: number,
+  bottom: number,
+  top: number,
+  lights: number,
+  bars: number[],
+  trim = frame
+) {
+  const y = (bottom + top) / 2
+  const spacing = w / lights
+  for (let i = 0; i <= lights; i++) {
+    const u = x - w / 2 + i * spacing
+    k.box(u, y, 0.097, 0.061, top - bottom, 0.08, trim)
+    if (i === lights) break
+    const tint = reflections[(i + Math.round(y)) % reflections.length]
+    windowGlass(k, u + spacing / 2, y, 0.065, spacing, top - bottom, 0, top < 4, tint)
+  }
+  for (const v of bars) k.box(x, v, 0.084, w, 0.057, 0.065, trim)
+}
+
+// Hugh Venables, 9 Nov 2018, https://www.geograph.org.uk/photo/6004338.
+// Seven full-height lights sit above a solid brick base. The sign pier
+// turns into the recessed Graphene entrance beside the cycle shelter.
+function graphene(k: Kit, w: number) {
+  const span = w - 1.74
+  k.box(0, 1.37, 0, w, 3.34, 0.28, brick)
+  k.box(span / 2, 7.69, 0, 1.74, 9.3, 0.28, brick)
+  k.box(0, 12.35, -0.23, w + 0.1, 0.12, 0.97, ash)
+  glazing(k, -0.87, span, 3.04, 12.3, 7, [3.27, 4.58, 6.04, 6.52, 7.36, 8.13, 10.69], aluminium)
+  for (const y of [7.325, 11.495]) panel(k, -0.87, y, 0.077, span, 1.61, ash)
+  for (let i = 0; i <= 7; i++) k.box((span * i) / 7 - w / 2, 7.68, 0.168, 0.15, 9.35, 0.31, aluminium)
+  const style = { vertical: true, font: 'Arial', border: false }
+  for (const [i, name] of ['Centre', 'Graphene', 'Cambridge'].entries()) {
+    const width = i === 0 ? 1.71 : 2.69
+    k.sign(
+      span / 2 + (i - 1) * 0.47,
+      11.79 - width / 2,
+      0.17,
+      width,
+      0.45,
+      name,
+      'transparent',
+      '#272a32',
+      0,
+      style
+    )
+  }
+}
+
+// West end of the taller laboratory. The projecting middle piers frame
+// two banks at each floor, with an uninterrupted dark stack on the right.
+function laboratory(k: Kit, w: number) {
+  k.box(0, 10.42, -6.96, w, 3.54, 13.92, ash)
+  k.box(0, 6.01, -0.081, w, 12.4, 0.24, brick)
+  for (const x of [-4.5, 4.12]) k.box(x, 6.01, 0.113, 0.76, 12.4, 0.26, brick)
+  glazing(k, 5.91, 2.79, 0.19, 12.14, 2, [1.29, 2.41, 3.13, 4.13, 5.21, 6.38, 7.39, 8.45, 9.78, 10.99])
+  glazing(k, -6.14, 2.48, 0.18, 12.14, 2, [1.59, 2.69, 5.63, 6.73, 9.67, 10.77], aluminium)
+  for (const y of [0.18, 4.22, 8.26]) {
+    panel(k, -6.14, y + 3.25, 0.08, 2.48, 1.43, spandrel)
+    glazing(k, -0.19, 7.83, y, y + 3.27, 6, [y + 1.41, y + 2.51], aluminium)
+    panel(k, -0.19, y + 2.89, 0.079, 7.83, 0.72, spandrel)
+    k.box(-0.19, y + 3.64, 0.11, 7.86, 0.77, 0.23, brick)
+  }
+  k.box(-0.19, 3.78, 0.125, 0.37, 7.26, 0.25, brick)
+  k.box(0, 12.29, -6.85, w + 0.84, 0.26, 14.86, ash)
+}
+
+function officeEnd(k: Kit, w: number) {
+  k.box(0, 4.29, -0.11, w, 8.73, 0.29, brick)
+  for (const s of [-1, 1]) {
+    glazing(k, s * (w / 2 - 1.17), 1.43, 0.26, 8.5, 1, [2.59, 3.2, 4.22, 5.12, 7.38])
+    k.box(s * 2.98, 4.04, 0.106, 0.99, 7.56, 0.27, brick)
+  }
+  glazing(k, 0, 4.98, 0.28, 7.34, 4, [1.42, 2.66, 3.34, 4.07, 5.36, 6.48])
+  panel(k, 0, 3.37, 0.077, 4.98, 1.39, spandrel)
+  k.box(0, 7.59, 0.11, 4.97, 0.51, 0.27, brick)
+  for (const offset of [0.07, 0.46]) k.cyl(w / 2 - offset, 4.34, 0.16, 0.165, 0.165, 8.53, aluminium)
+}
+
+// Hugh Venables, 4 March 2024. At the paired posts the office turns
+// into brick-framed bays with horizontal shades, visible on the first chord.
+function officeReturn(k: Kit, w: number) {
+  const pitch = w / 2
+  k.box(0, 4.21, -0.09, w, 8.91, 0.26, brick)
+  for (const x of [-pitch / 2, pitch / 2]) {
+    glazing(k, x, pitch - 0.56, 0.18, 7.53, 3, [1.23, 2.59, 3.48, 4.4, 5.41, 6.79], aluminium)
+    panel(k, x, 3.49, 0.08, pitch - 0.56, 1.81, spandrel)
+    for (const y of [2.59, 6.79]) k.box(x, y, 0.53, pitch - 0.48, 0.074, 1.02, frame)
+  }
+  for (const x of [-w / 2 + 0.13, 0, w / 2 - 0.13])
+    k.box(x, 3.81, 0.109, x === 0 ? 0.53 : 0.27, 7.74, 0.24, brick)
+}
+
 const model: BuildingDetail = {
   id: 'w4195927',
   name: 'Electrical Engineering Division Building',
@@ -21,38 +123,65 @@ const model: BuildingDetail = {
   roof: 'metal:#747a79',
   roofRise: 0,
   eaves: 8.75,
+  shell(site) {
+    // The surveyed outline follows the roof over the pool. End the office
+    // behind the water and retain the original roofline and solid rim.
+    return { ...site, points: [poolRight, ...site.points.slice(1, 33), poolLeft] }
+  },
   facade(k, { a, w, h }) {
-    // W048-A (OSM n1738329977, 26 Dec 2026) sits halfway along the
-    // 5.6 m west-facing return. AccessAble records no canopy here.
-    const porch = near(a, -1670.2, -712.7)
-    const bowed = porch || near(a, -1671.7, -707.3) || near(a, -1692.4, -712.5) || (a[1] > -704 && a[0] < -1635)
+    if (near(a, -1665.4, -750.1)) {
+      graphene(k, w)
+      return true
+    }
+    if (near(a, -1667.8, -734.1)) {
+      // The smaller projecting hood belongs to the glazed link on edge 27.
+      k.box(0, 10.09, -3.8, w, 2.8, 7.6, ash)
+      glazing(k, 0, w - 0.23, 0.06, 11.43, 3, [2.49, 3.28, 6.3, 7.27, 10.31], aluminium)
+      k.box(0, 3.36, 0.79, w - 0.12, 0.14, 1.81, frame)
+      return true
+    }
+    if (near(a, -1670.4, -728.5)) {
+      laboratory(k, w)
+      return true
+    }
+    if (near(a, -1669.5, -734.5) || near(a, -1669.3, -728.2) || near(a, -1674.2, -713.7)) {
+      k.box(0, 6.02, 0, w + 0.04, 12.44, 0.28, brick)
+      return true
+    }
+    if (near(a, -1670.2, -712.7)) {
+      // W048-A (n1738329977) sits on the uncovered 5.6 m return.
+      k.box(0, 9.44, -3.57, w, 1.57, 7.14, aluminium)
+      glazing(k, 0, w - 0.05, 2.82, 9.86, 4, [3.21, 4.35, 5.47, 6.59, 7.71, 8.83])
+      k.box(0, 3.29, 0.145, w - 0.03, 0.12, 0.19, frame)
+      rigid(k, k.scope === 'district' ? k.ground(0, 0.3) : 0, () => labEntrance(k, 'swing'))
+      return true
+    }
+    if (near(a, ...poolLeft)) {
+      officeEnd(k, w)
+      return true
+    }
     k.box(0, h - 0.07, 0.128, w + 0.05, 0.18, 0.3, aluminium)
-    if (bowed) {
+    if (near(a, ...poolRight)) {
+      officeReturn(k, w)
+    } else if (near(a, -1671.7, -707.3)) {
+      glazing(k, 0, w - 0.08, 0.12, 8.4, 2, [2.59, 3.2, 4.22, 5.12, 7.38])
+    } else if (a[1] > -704 && a[0] < -1635) {
       // Carry the floor bands around each chord of the southern bow.
       const n = Math.round(w / 1.47)
       panel(k, 0, 4.31, 0.022, w - 0.055, 8.43, 'glass:#53737e')
-      for (const y of [0.32, 3.85, 4.3, 7.94]) {
-        if (porch && y < 1) continue
-        k.box(0, y, 0.081, w + 0.065, 0.33, 0.17, ash)
-      }
+      for (const y of [0.32, 3.85, 4.3, 7.94]) k.box(0, y, 0.081, w + 0.065, 0.33, 0.17, ash)
       for (let i = 0; i <= n; i++) {
         const x = w * (i / n - 0.5)
-        const bottom = porch && Math.abs(x) < 2.55 ? 3.4 : 0.12
-        k.box(x, (h + bottom) / 2, 0.082, 0.083, h - bottom, 0.17, aluminium)
+        k.box(x, (h + 0.12) / 2, 0.082, 0.083, h - 0.12, 0.17, aluminium)
         if (i < n) k.box(x + w / (2 * n), 6.27, 0.282, 0.075, 3.21, 0.55, aluminium)
-      }
-      if (porch) {
-        // The forecourt lies 0.16 m above the building's median floor.
-        rigid(k, k.scope === 'district' ? k.ground(0, 0.3) : 0, () => labEntrance(k, 'swing'))
-        k.box(0, 3.462, 0.082, 4.207, 0.35, 0.196, aluminium)
-        k.sign(0, 3.462, 0.191, 4.14, 0.297, 'Electrical Engineering', '#303f44', '#f5f4ed')
       }
     } else if (w > 4) {
       for (const base of [1.12, 5.47]) stripLights(k, w, base, 2.1, 1.86, ash, 'glass:#576c76')
     }
     return true
   },
-  extra(k) {
+  extra(k, site, h) {
+    capePool(k, site.points, h)
     // Axes of the northern bar follow the 54 m edge from vertex 24 to 25.
     k.at(-1641.13, 8.75, -735.45, -0.259, () => {
       k.box(0, 1.82, 0, 53.96, 3.66, 15.42, ash)

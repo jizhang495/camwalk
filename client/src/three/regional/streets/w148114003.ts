@@ -45,12 +45,27 @@ export default {
         front: 5,
         eaves: 12.9,
         ridge: 16.3,
+        // Marathon, 18 Sep 2011, https://www.geograph.org.uk/photo/2608795
+        // The brighter right gable still reads red-brown against Bath stone.
+        // Mortar tint and small warm roof tiles are estimates. Leave edge 5
+        // clear for the four-light bay in blocks/w148113981.ts.
+        wall: 'brick:#83422e:#9b7d62:0.85',
+        cover: 'plain:#704c40',
+        // The fine courses are less prominent than the projecting bay.
+        bands: [
+          [0.48, 0.1, 'render:#9c806b'],
+          [3.42, 0.11, 'render:#af9173'],
+          [6.42, 0.09, 'render:#9c806b'],
+          [9.77, 0.1, 'render:#af9173'],
+        ],
+        widths: { 5: [3.2, 4.04, 3.2] },
+        sizes: { ...cavendish.sizes, X: [1.82, 2.76, 2] },
         walls: {
           0: ['.'],
           1: ['ww'],
           2: ['wnw'],
           3: ['wnwwnw'],
-          5: ['wWw', 'w.w', 'w.w'],
+          5: ['...', '...', 'n.n', 'X.X'],
           7: ['www'],
           9: ['.'],
           18: ['nnw'],

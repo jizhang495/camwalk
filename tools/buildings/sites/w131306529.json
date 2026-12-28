@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Haig Court",
+      "source": "https://commons.wikimedia.org/wiki/File:Haig_Court,_Chesterton_-_geograph.org.uk_-_1458220.jpg",
+      "windows": "John Salmon, 25 August 2009, looking west from High Street at the Union Lane corner. A white three-light casement sits under the clock above a dark open timber porch. White casements alternate across buff brick and cream rendered upper bays beneath brown tiled gables. A paved forecourt opens between planted beds behind low buff walls with darker caps."
+    }
+  ],
+  "issues": [
+    "The named apartment outline has no house number. The short east face is edge 5 between High Street on edge 4 and Union Lane on edge 6.",
+    "The Environment Agency 2022 composite gives 7.4 m eaves and a 10.1 m ridge. Ridge paths, lower cross gables, canopy dimensions, clock hands, tile type, bond and colours are estimated from the 2009 view.",
+    "Window spacing, courtyard and rear elevations are inferred. The forecourt follows the mapped pavements. Its finish, planting, wall extents and side gate positions are estimates. Gates are left open and the bollards omitted pending confirmation of access and subsequent alterations."
+  ],
+  "lastVerified": "2026-12-27"
+}

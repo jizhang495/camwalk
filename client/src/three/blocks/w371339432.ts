@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { sheet } from '../regional/placeParts'
+import { along } from '../regional/wallFrame'
 import { yawOf } from '../streetPlan'
 import type { BuildingDetail } from './types'
 
@@ -16,8 +17,11 @@ import type { BuildingDetail } from './types'
 // Agency 1 m survey of 11 December 2019.
 //
 // Estimates: the west and south sides, the depth of the window box, and the rooms.
-const zinc = 'zinc:#4b5054',
-  bronze = 'metal:#a08c70',
+// N Chadwick, https://www.geograph.org.uk/photo/5377314 (14 January
+// 2017). The lining is cool grey in the shadow of the folded return.
+// Pale blue glass faces the open field. Keep the shared probe reflection.
+const zinc = 'zinc:#626b72',
+  lining = 'metal:#97a3ab',
   steel = 'metal:#33383b'
 /** North-east corner and the street front, as mapped. */
 const east: Vec2 = [-964.3, -220],
@@ -44,7 +48,7 @@ function box(k: Kit) {
       [f, g, z],
       [e, g, z],
     ],
-    bronze
+    lining
   )
   sheet(
     k,
@@ -54,7 +58,7 @@ function box(k: Kit) {
       [e, h, z],
       [f, h, z],
     ],
-    bronze
+    lining
   )
   sheet(
     k,
@@ -64,7 +68,7 @@ function box(k: Kit) {
       [e, g, z],
       [e, h, z],
     ],
-    bronze
+    lining
   )
   sheet(
     k,
@@ -74,10 +78,23 @@ function box(k: Kit) {
       [f, h, z],
       [f, g, z],
     ],
-    bronze
+    lining
   )
-  k.box((e + f) / 2, (g + h) / 2, z - 0.02, f - e, h - g, 0.03, 'glass:#46525a')
-  for (let i = 0; i <= 5; i++) k.box(e + ((f - e) * i) / 5, (g + h) / 2, z + 0.02, 0.06, h - g, 0.07, steel)
+  k.box((e + f) / 2, (g + h) / 2, z - 0.02, f - e, h - g, 0.03, 'glass:#c2dcf1')
+  for (let i = 0; i <= 3; i++) k.box(e + ((f - e) * i) / 3, (g + h) / 2, z + 0.02, 0.05, h - g, 0.07, steel)
+}
+
+// The glass link runs down into the pair of doors. Its horizontal
+// rails continue above the transom. Estimate their pitch from the photo.
+function entrance(k: Kit, w: number) {
+  const x = w / 2
+  k.box(x, 5.06, 0.053, w, 5.48, 0.036, 'glass:#a1bdce')
+  k.box(x, 1.16, 0.053, w, 2.32, 0.036, 'glass:#668194')
+  for (const u of [0.046, w - 0.046]) k.box(u, 3.9, 0.093, 0.092, 7.8, 0.09, steel)
+  for (const y of [0.08, 2.32, 3.34, 4, 4.66, 5.32, 5.98, 6.64, 7.3, 7.79])
+    k.box(x, y, 0.106, w, y === 2.32 ? 0.16 : 0.085, 0.084, steel)
+  k.box(x, 1.16, 0.11, 0.069, 2.32, 0.09, steel)
+  for (const u of [x - 0.08, x + 0.08]) k.box(u, 1.12, 0.19, 0.032, 0.47, 0.036, 'metal:#c1c4c2')
 }
 
 const model: BuildingDetail = {
@@ -86,7 +103,8 @@ const model: BuildingDetail = {
   view: [-972.9, -240, -969.4, -221.1, 3.8],
   eaves: 7.9,
   roofRise: 0,
-  extra(k) {
+  extra(k, { points }) {
+    along(k, points[9], points[10], (w) => entrance(k, w))
     k.at(east[0], 0, east[1], yawOf(east, west), () => {
       box(k)
       // The name stands on the brick beside the oak doors.

@@ -7,6 +7,11 @@
       "windows": "Triple windows in the first bay, two bays with one round window each, then a bay with two round windows above each other. Paired arched lights in the attic and small windows between white cheeks in the leaning base."
     },
     {
+      "name": "Castle Building, delivery bays",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_University_Delivery_Office_-_geograph.org.uk_-_1837891.jpg",
+      "windows": "M J Richardson, 23 April 2010, looking southwest from Tennis Court Road. Radially laid buff brick surrounds single panes with a blue rim and dark inner bead. The leaning blue-grey brick base has visible lighter joints. A high, deep delivery recess below the boards stands beside a shallower three-panel door with opposing white triangles and circular grilles."
+    },
+    {
       "name": "Castle Building, south side",
       "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6061127.html",
       "windows": "The 6 June 2000 view shows four bays of blue windows on two storeys, round vents over the inner piers, goods doors to the west and small windows between white cheeks."
@@ -14,7 +19,8 @@
   ],
   "issues": [
     "The map names it the Central Delivery Building and gives only its eastern two thirds. The survey shows a square tower of 21 by 19 m, which is drawn whole.",
+    "The radial joint count, reflected glass colour, lintel levels and recess depths are estimates from the lane photograph. Only part of the door at the back of the deep bay is visible. Its pattern follows the adjacent door. The plinth colour on other sides follows the lane.",
     "The north side, the escape stair, the bins and the bollards by the wall are estimates."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-28"
 }
