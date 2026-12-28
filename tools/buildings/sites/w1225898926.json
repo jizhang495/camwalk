@@ -3,10 +3,13 @@
     {
       "name": "Kelvin House",
       "source": "https://www.geograph.org.uk/photo/3922385",
-      "windows": "Tall three-light windows and a square bay with a hipped entrance tower, seen in 2014 and 2018",
+      "windows": "N Chadwick’s 12 January 2014 view shows two transoms above the tall lower lights, short middle windows in the square bay and a plainer west wing with three pairs below one four-light window.",
       "address": "The Fen Causeway"
     }
   ],
-  "issues": ["The side to the school grounds is an estimate."],
-  "lastVerified": "2026-12-25"
+  "issues": [
+    "The school grounds elevation and the tower behind the branches are estimates.",
+    "The 2014 winter light makes the slate colour and the exact red brick tints uncertain."
+  ],
+  "lastVerified": "2026-12-28"
 }

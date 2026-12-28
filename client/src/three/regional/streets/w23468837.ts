@@ -206,7 +206,12 @@ export default {
     },
   ],
   blocks: [
-    // The western return is the higher of the two ranges on the council plan.
+    // The council's three-storey range north of the entrance. Hugh Venables,
+    // 4 Mar 2024, looking east from Clerk Maxwell Road shows the red gable
+    // on edge 10 and two stacks of balconies along edge 11.
+    // https://www.geograph.org.uk/photo/7723371
+    // Estimate the rise from the 8.3 m return and the photographed pitch.
+    // Keep the flat roofs behind the gable and at the join to w1262952736.
     [
       'w1262952758',
       'cityFlats',
@@ -214,19 +219,50 @@ export default {
         front: 11,
         floors: 3,
         eaves: 8.6,
-        ridge: 8.6,
+        roof: 'gable',
+        ridge: 12.1,
+        cover: clay,
+        crest: '#ae674b',
+        trim: '#aa7558',
+        overhang: 0.12,
         parapet: 0.28,
-        wall: 'brick:#a36b52',
-        upper: 'brick:#a58c77',
+        bars: [
+          { edge: 11, deep: 8.3, more: [0, 0.07] },
+          { at: [0, 8.85, 8.3, 20], roof: 'flat' },
+          { at: [13.5, 22.5, 1.3, 7.26], roof: 'flat' },
+        ],
+        wall: 'brick:#9f533f:#d5c3ad:0.75',
+        bands: [
+          [2.475, 0.075, 'brick:#874634'],
+          [2.5875, 0.15, 'brick:#a75b42'],
+          [2.775, 0.075, 'brick:#874634'],
+          [5.4, 0.3, 'brick:#a55a43'],
+        ],
         frame: metal,
+        panel: 'brick:#74594e:#a39585:0.7',
+        head: 2.45,
+        sizes: { P: [1.65, 2.12, 2], F: [1.47, 2.2, 2], B: [2, 2.35, 3] },
+        widths: { 10: [3, 3, 3, 3, 4, 2] },
+        recesses: {
+          10: { deep: 0.19, sill: 0.055 },
+          11: { deep: 0.16, sill: 0.055 },
+        },
+        balcony: [1.18, true],
+        rail: '#2e3033',
+        slab: '#343639',
         walls: {
           1: ['Wnw', 'wnw'],
           3: ['wWw'],
           8: ['ws'],
           9: ['Ww'],
-          10: ['wnWwWw', 'wnWwWw', 'wnwwWw'],
-          11: ['WgFw', 'Wgww', 'wDww'],
+          10: ['wnW.P.', 'wnw.P.'],
+          11: ['BFFB', 'FDFF'],
         },
+        // Low planting along the photographed end, clear of the tall light.
+        fences: [
+          ['beds', [-0.82, 1.05], [-0.82, 2.65], 0.32],
+          ['beds', [-0.82, 5.6], [-0.82, 7.75], 0.49],
+        ],
         usual: ['.'],
         canopy: 'slab',
       },

@@ -7,22 +7,23 @@ import type { BuildingDetail } from './types'
 // https://vhh.co.uk/project/clare-college/
 // https://commons.wikimedia.org/wiki/File:Clare_College,_Cambridge_-_Lerner_Court.jpg
 const eaves = 9.55
-const wood = ['#b9ad9b', '#c5b7a2', '#beb09f', '#cdbda6', '#baa995', '#c3b49d', '#beaf9d']
+const wood = ['#bfb5a7', '#d0c5b4', '#c6bbaa', '#d8cfbd', '#c5baaa', '#cfc1ad', '#cac0b1']
 const upper = [4.83, 7.82]
 
 function cedar(k: Kit, left: number, right: number) {
   const w = right - left,
     x = (left + right) / 2
   k.box(x, 3.19, 0.044, w, 0.14, 0.15, frame)
-  k.box(x, 6.4, 0.046, w, 6.3, 0.121, '#8d7e6f')
-  // Adjacent boards share a backing. Each visible face takes two triangles.
-  const n = Math.round(w / 0.27)
+  k.box(x, 6.4, 0.046, w, 6.3, 0.121, '#847c75')
+  // Shade the arris across each board. A real 6 mm open seam broke into
+  // dashed lines at the distance of the car park.
+  const n = Math.round(w / 0.158)
   for (let i = 0; i < n; i++) {
     const l = left + (i * w) / n,
-      r = l + w / n - 0.009
+      r = left + ((i + 1) * w) / n
     const c = wood[(i * 3 + Math.floor(i / 6)) % wood.length]
-    k.tri([l, 3.25, 0.12], [r, 3.25, 0.12], [r, eaves, 0.12], c)
-    k.tri([l, 3.25, 0.12], [r, eaves, 0.12], [l, eaves, 0.12], c)
+    k.tri([l, 3.25, 0.12], [r, 3.25, 0.12], [r, eaves, 0.12], c, undefined, [0.88, 1.08, 1.04])
+    k.tri([l, 3.25, 0.12], [r, eaves, 0.12], [l, eaves, 0.12], c, undefined, [0.88, 1.04, 0.84])
   }
   k.box(x, eaves, 0.02, w, 0.076, 0.275, 'metal:#817259')
 }
@@ -56,7 +57,13 @@ function walk(k: Kit, w: number) {
     for (const [j, y] of upper.entries()) oriel(k, x, y, i + j)
     if (i < 9) oriel(k, x, 1.61, i, true)
   }
-  for (const y of upper) casement(k, w / 2 - 1.34, y, 2.46, 1.68, glass[2], 0.146, 0.8)
+  // Return the two corner lights all the way round to the library face.
+  for (const [i, y] of upper.entries())
+    casement(k, w / 2 - 1.15, y, 2.61, 1.67, i ? 'glass:#909fa7' : 'glass:#6a7778', 0.146, 0.34)
+  // A band of high glazing above the iron fence, just below the cedar.
+  casement(k, w / 2 - 3.46, 2.77, 5.24, 0.68, 'glass:#41555c', 0.025, 0.57)
+  k.box(w / 2 - 5.42, 2.77, 0.078, 0.065, 0.63, 0.049, frame)
+  k.cyl(w / 2 - 0.72, 2.96, 0.061, 0.083, 0.083, 0.13, 'enamel:#c7cece', 8, Math.PI / 2)
 }
 
 function courtyard(k: Kit, w: number) {
@@ -99,9 +106,12 @@ export default {
     }
     cedar(k, -w / 2, w / 2)
     if (x < -580) {
-      // Unequal openings above a blind base, from the 2012 car park view.
+      // The 2014 car park view puts the narrow pane on the right.
+      // https://www.geograph.org.uk/photo/3922423
+      k.box(-w / 2 + 0.64, 1.53, 0, 0.017, 3.18, 0.018, '#665b53')
       for (const [i, y] of upper.entries()) {
-        casement(k, -4.31, y, 2.47, 1.67, glass[(i + 1) % 4], 0.146, 0.17)
+        casement(k, -w / 2 + 1.15, y, 2.61, 1.67, i ? 'glass:#729199' : 'glass:#565850', 0.146, 0.79)
+        k.box(-w / 2 - 0.147, y, 0.147, 0.079, 1.67, 0.079, frame)
         casement(k, 0.17, y, 0.86, 1.63, glass[1], 0.146, 0)
         casement(k, 3.49, y, 1.53, 1.63, glass[2 - i], 0.146, 0.4)
       }

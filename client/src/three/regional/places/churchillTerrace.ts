@@ -4,8 +4,9 @@ import { foundationLevel } from '../../foundations'
 import { rigid, terrain, type Kit } from '../../kit'
 import { bamboo, cafeSet, coping, level, music, on, quad, side, study, within } from '../churchillGlass'
 import type { Place } from '../placePainters'
-import { hedge, pave, shrub, type P3 } from '../placeParts'
+import { pave, shrub, type P3 } from '../placeParts'
 import { thicket } from '../ruralParts'
+import { hedge } from '../selwynIvy'
 import plan, { bollards, cafe, laurels, pathLights, planters, tables } from './plans/churchillTerrace'
 
 // Terraces, paths and planting round the Music Centre, the Study Centre and the
@@ -16,8 +17,8 @@ import plan, { bollards, cafe, laurels, pathLights, planters, tables } from './p
 // Bamboo and tables on the terrace: 20 February 2019, https://www.geograph.org.uk/photo/6067536
 // Cafe terrace, planters, ivy and hedge: 26 August 2012, https://www.geograph.org.uk/photo/3108989
 // Trees and levels: Environment Agency lidar, about December 2019.
-// The map gives the service path beside the cafe 3.6 m of width instead of about
-// 1.2 m, so the terrace is narrower here and holds one row of tables instead of two.
+// The service way has no surveyed width. Keep its full default 3.6 m clear
+// across the flags, turf and edge of the terrace, with a single row of tables.
 // Estimated: the exact line of the ramp wall, which the map and the plan place
 // 1.3 m apart, the grass bank, and the position of the low bollards.
 const planks = ['aggregate:#c3c6c7', 'aggregate:#ced0d0', 'aggregate:#b3b7b9', 'aggregate:#c9cbcb'],
@@ -27,6 +28,57 @@ const planks = ['aggregate:#c3c6c7', 'aggregate:#ced0d0', 'aggregate:#b3b7b9', '
   steel = 'metal:#25272a'
 const floor = 0.6
 const site = region.buildings.find((f) => f.id === 'w148247775')!
+// Local +Z follows the last straight of w139486356 south, +X faces the glass.
+const cafeYaw = -Math.atan2(0.4239, 0.9057)
+
+/** Two courses of square flags in turf. Leave both road junctions uncovered. */
+function cafeWalk(k: Kit) {
+  const [x, z] = cafe(0, 0)
+  const start = 4.8, // Beyond Churchill Road's pavement
+    rows = 32,
+    end = start + rows * 0.6
+  const flags = ['aggregate:#e1e9eb', 'aggregate:#dce5e9', 'aggregate:#d9e2e4', 'aggregate:#e2e9ec']
+  terrain(k, () =>
+    k.at(x, 0, z, cafeYaw, () => {
+      // The service ribbon is at -0.021. All of these surfaces follow its terrain.
+      level(k, [-2.14, 1.84], [-end, -start], -0.013, grass)
+      level(k, [-2.13, -0.83], [-end, -start], -0.007, 'aggregate:#919392')
+      for (let i = 0; i < rows; i++) {
+        const s = start + i * 0.6
+        for (const j of [0, 1]) {
+          const t = -2.08 + j * 0.6
+          level(k, [t + 0.006, t + 0.594], [-s - 0.591, -s - 0.009], 0, flags[(i * 3 + j + (i >> 2)) % 4])
+        }
+      }
+    })
+  )
+  // The outer row sits 330 mm beyond the default service ribbon. Flare
+  // the asphalt at the two joins so no slab ends overhang the verge.
+  for (const [s, outer] of [
+    [start, 4.5],
+    [end, 24.23],
+  ])
+    pave(k, [cafe(outer, -1.79), cafe(s, -2.13), cafe(s, -1.79)], -0.014, 'asphalt:#c6c1b7')
+}
+
+/** Dark trough with a close-clipped crown, viewed from both ends of the terrace. */
+function planter(k: Kit, seed: number) {
+  k.box(0, 0.42, 0, 0.4, 0.87, 0.4, 'enamel:#292a2b')
+  k.box(0, 0.855, 0, 0.38, 0.018, 0.38, 'aggregate:#554837')
+  for (const d of [-0.199, 0.199]) {
+    k.box(0, 0.873, d, 0.42, 0.04, 0.022, 'metal:#434341')
+    k.box(d, 0.873, 0, 0.022, 0.04, 0.376, 'metal:#434341')
+  }
+  k.at(0, 0.79, 0, 0, () =>
+    hedge(k, seed, [0.49, 0.45, 0.49], {
+      square: 2,
+      loose: 0.018,
+      tints: ['#bfcb7e', '#9eb05f', '#aab76b'],
+      density: 72,
+      sprig: 0.095,
+    })
+  )
+}
 
 /** Stone planks of mixed lengths along u, with a narrow band of gravel now and then. */
 function boards(k: Kit, [u, U]: Vec2, [v, V]: Vec2, y: number) {
@@ -303,43 +355,63 @@ const place: Place = {
       if (i % 3 === 2) yield
     }
 
-    // Cafe terrace in dark block paving with a pale edge
-    pave(k, [cafe(9.2, 1.7), cafe(23.6, 1.7), cafe(23.6, 4.94), cafe(9.2, 4.5)], -0.02, 'pavers:#6d6a68')
-    pave(k, [cafe(9.05, 1.7), cafe(9.2, 1.7), cafe(9.2, 4.62), cafe(9.05, 4.62)], -0.016, 'stone:#a7a5a0')
+    cafeWalk(k)
+    yield
+    // Dark block paving with a pale edging, separated from the flags by grass.
+    const rim = 'aggregate:#c1c3c2'
     pave(
       k,
-      [cafe(9.05, 4.5), cafe(9.2, 4.5), cafe(17, 4.72), cafe(17, 4.82), cafe(9.05, 4.62)],
-      -0.016,
-      'stone:#a7a5a0'
+      [cafe(9.2, 0.09), cafe(23.6, 0.09), cafe(23.6, 4.94), cafe(17, 4.6), cafe(9.2, 4.5)],
+      -0.004,
+      'pavers:#717881'
     )
+    pave(k, [cafe(9.05, -0.03), cafe(9.2, -0.03), cafe(9.2, 4.62), cafe(9.05, 4.62)], -0.004, rim)
+    pave(k, [cafe(9.2, -0.03), cafe(23.6, -0.03), cafe(23.6, 0.09), cafe(9.2, 0.09)], -0.004, rim)
+    pave(k, [cafe(9.2, 4.5), cafe(17, 4.6), cafe(17, 4.72), cafe(9.2, 4.62)], -0.004, rim)
     const sets = [
-      [0.1, 3.2],
+      [0.1, 3.2, 1.5, 4.8],
       [0, 3, 1.4],
-      [-0.1, 3.3],
+      [-0.1, 3.3, 1.7, 4.6],
       [0.15, 3.1, 4.9],
-      [0, 3.25],
+      [0, 3.25, 1.5, 4.7],
     ]
     for (const [i, p] of tables.entries()) {
-      const [x, z] = cafe(...(p as [number, number]))
-      terrain(k, () => k.at(x, 0, z, 0.438, () => cafeSet(k, sets[i])))
+      const [x, z] = cafe(...p)
+      terrain(k, () => k.at(x, 0, z, cafeYaw, () => cafeSet(k, sets[i])))
     }
     yield
+    for (const [i, p] of planters.entries()) {
+      const [x, z] = cafe(...p)
+      rigid(k, k.ground(x, z), () => k.at(x, 0, z, cafeYaw, () => planter(k, i + 1)))
+    }
     terrain(k, () => {
-      for (const p of planters) {
-        const [x, z] = cafe(...(p as [number, number]))
-        k.at(x, 0, z, 0.438, () => {
-          k.box(0, 0.44, 0, 0.4, 0.92, 0.4, 'matte:#222324')
-          k.ball(0, 1.02, 0, 0.24, 0.22, 0.24, 'foliage:#5f8a3c')
+      for (const p of pathLights) {
+        const [x, z] = cafe(...p)
+        k.at(x, 0, z, cafeYaw, () => {
+          k.box(0, 0.29, 0, 0.1, 0.65, 0.1, 'metal:#c3c8cb')
+          k.box(0, 0.63, 0, 0.11, 0.03, 0.11, 'metal:#e0e3e2')
         })
       }
-      for (const p of pathLights) {
-        const [x, z] = cafe(...(p as [number, number]))
-        k.cyl(x, 0.32, z, 0.05, 0.05, 0.78, 'metal:#b4b8b8', 10)
-        k.cyl(x, 0.73, z, 0.06, 0.06, 0.05, 'metal:#5d6162', 10)
-      }
     })
-    for (const [, line, depth, height] of plan.walls) {
-      hedge(k, line, height, depth, '#57743c')
+    for (const [, [a, b], depth, height] of plan.walls) {
+      // Each clipped hedge runs between the breaks in the plan. Sink the
+      // rounded foot of the core to meet the gently sloping grass.
+      const x = (a[0] + b[0]) / 2,
+        z = (a[1] + b[1]) / 2,
+        span = Math.hypot(b[0] - a[0], b[1] - a[1])
+      rigid(k, k.ground(x, z), () =>
+        k.at(x, -0.24, z, cafeYaw - Math.PI / 2, () => {
+          // Back the outer sprigs and fill the gap under the long crown.
+          k.box(0, 0.86, 0, span * 0.96, 1.62, depth * 0.72, 'grass:#6d8646')
+          hedge(k, span, [span * 1.04, height + 0.22, depth], {
+            square: 10,
+            loose: 0.008,
+            tints: ['#94a569', '#b8bc86', '#869a5d'],
+            density: 12,
+            sprig: 0.19,
+          })
+        })
+      )
       yield
     }
     for (const [i, [x, z]] of laurels.entries()) {

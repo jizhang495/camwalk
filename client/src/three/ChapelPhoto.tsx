@@ -1,7 +1,18 @@
 import { Suspense, useEffect, useMemo } from 'react'
 import { usePhoto, useProjectionRange } from './usePhoto'
 import * as T from 'three'
-import { chapelPlan, crown, cupolaProfile, lodgePlan, screenPlan, screenRise, screenSpring } from './Kings'
+import {
+  chapelPlan,
+  crown,
+  cupolaProfile,
+  eastGable,
+  eastStairs,
+  eastWindow,
+  lodgePlan,
+  screenPlan,
+  screenRise,
+  screenSpring,
+} from './Kings'
 import { nightGlow, texture } from './materials'
 
 // All image measurements use the source's upper left as origin. See
@@ -182,12 +193,13 @@ function east() {
     [439, 377, 796, 390],
     [454, 355, 782, 367],
   ]
-  pane.at(chapelPlan.origin, () => {
-    for (const d of [-1, 1])
-      pane.at([(d * chapelPlan.span) / 2, 0, 0, d * half], () => {
-        pane.light(0, 7.391, 0.116, 11.851, 18.168, 4.35, rows, [318, 326])
-      })
-  })
+  // The west window still uses this survey. The east end now has its own
+  // leaded glass and bars, including the tracery once doubled by the image.
+  pane.at(chapelPlan.origin, () =>
+    pane.at([-chapelPlan.span / 2, 0, 0, -half], () =>
+      pane.light(0, 7.391, 0.116, 11.851, 18.168, 4.35, rows, [318, 326])
+    )
+  )
   return pane.geometry()
 }
 
@@ -200,17 +212,15 @@ function west() {
       for (const s of [-1, 1]) panel.stone(s * 4.936, 1.249, 0.043, 2.982, 5.619, [163, 717, 189, 832], 0.44)
     })
     for (const side of [-1, 1])
-      for (const end of [-1, 1]) {
-        for (let i = 0; i < 8; i++) {
-          panel.at([(end * span) / 2, 0, side * halfWidth, (i * Math.PI) / 4], () => {
-            // Octagonal radii and courses match the actual lantern geometry.
-            const inset = Math.cos(Math.PI / 8)
-            panel.stone(0, 1.198, 2.07 * inset + 0.036, 1.377, 8.011, [116, 649, 144, 829], 0.58)
-            panel.stone(0, 9.585, 2 * inset + 0.036, 1.33, 16.253, [116, 354, 144, 645], 0.58)
-            panel.stone(0, 26.169, 1.948 * inset + 0.042, 1.318, 2.806, [116, 302, 143, 349])
-            panel.stone(0, 29.384, 1.825 * inset + 0.054, 1.215, 5.513, [116, 181, 143, 298])
-          })
-        }
+      for (let i = 0; i < 8; i++) {
+        panel.at([-span / 2, 0, side * halfWidth, (i * Math.PI) / 4], () => {
+          // Octagonal radii and courses match the actual lantern geometry.
+          const inset = Math.cos(Math.PI / 8)
+          panel.stone(0, 1.198, 2.07 * inset + 0.036, 1.377, 8.011, [116, 649, 144, 829], 0.58)
+          panel.stone(0, 9.585, 2 * inset + 0.036, 1.33, 16.253, [116, 354, 144, 645], 0.58)
+          panel.stone(0, 26.169, 1.948 * inset + 0.042, 1.318, 2.806, [116, 302, 143, 349])
+          panel.stone(0, 29.384, 1.825 * inset + 0.054, 1.215, 5.513, [116, 181, 143, 298])
+        })
       }
   })
   return panel.geometry()
@@ -485,40 +495,47 @@ function eastWall() {
     p.at([chapelPlan.span / 2, 0, 0, half], () => {
       p.stone(0, 1.25, 0.095, 12.854, 5.621, [243, 928, 536, 1051], 0.309)
       p.stone(0, 0, 0.332, 12.84, 1.091, [289, 1062, 398, 1089], 0.284)
+      const { sill, width, height, rise } = eastWindow
+      const spring = sill + height - rise,
+        jamb = width / 2,
+        end = 6.48
       for (const d of [-1, 1]) {
-        const l = d < 0 ? 253 : 495
-        p.stone(d * 6.698, 7.077, 0.103, 1.174, 14.018, [l, 600, l + 25, 892], 0.18)
+        const crop: Rect = d < 0 ? [250, 601, 281, 905] : [495, 637, 527, 911]
+        p.stone((d * (jamb + end)) / 2, 7.077, 0.103, end - jamb, spring - 7.077, crop, 0.18)
       }
-      p.grid(0.094, 26, 4, -0.173, (u, v) => {
-        const t = 2 * u - 1
+      // The forecourt shot is oblique. Follow the spring on either side,
+      // then centre the upper courses on the slit above the arch.
+      p.grid(0.094, 32, 8, -0.173, (u, v) => {
+        const x = end * (2 * u - 1),
+          t = x / jamb
+        const aperture = Math.max(-1, Math.min(1, t))
+        const base = 615 + 18 * t - 77 * crown(t)
+        const top = 432 + Math.abs(t) * 38 + 19 * t
         return [
-          t * 6.687,
-          bounds(21.23 + 4.35 * crown(t), 28.416 - 1.552 * Math.abs(t), v),
-          387 + t * 124,
-          bounds(593 - 55 * crown(t), 436 + 34 * Math.abs(t), v),
+          x,
+          bounds(spring + rise * crown(t), eastGable(x), v),
+          bounds(385, 394, Math.min(1, v * 2)) + 98 * aperture + 58 * (t - aperture),
+          bounds(base, top, v + 0.12 * Math.min(v, 3 * (1 - v))),
         ]
       })
     })
+    // Use the string courses to register the broad changes in stone colour.
+    // The upper plain stage and lantern are dressed and pierced in the model.
+    const bands: Rect[] = [
+      [138, 921, 170, 1026],
+      [158, 749, 182, 902],
+      [171, 663, 196, 734],
+      [176, 579, 202, 649],
+      [181, 488, 205, 563],
+    ]
     for (const d of [-1, 1])
       for (let i = 0; i < 8; i++) {
         p.at([chapelPlan.span / 2, 0, d * chapelPlan.halfWidth, (i * Math.PI) / 4], () => {
           const c = Math.cos(Math.PI / 8)
-          p.stone(0, 1.208, 2.07 * c + 0.073, 1.377, 8.013, [138, 921, 170, 1026], 0.299)
-          for (let j = 0; j < 3; j++) {
-            p.stone(
-              0,
-              9.492 + j * 5.491,
-              2 * c + 0.105,
-              1.33,
-              5.452,
-              [
-                [150, 749, 171, 902],
-                [166, 580, 193, 733],
-                [176, 486, 202, 563],
-              ][j] as Rect,
-              0.26
-            )
-          }
+          bands.forEach((crop, j) => {
+            const [lo, hi, r] = eastStairs[j]
+            p.stone(0, lo + 0.03, r * c + 0.038, r * 0.7, hi - lo - 0.272, crop, 0.33)
+          })
         })
       }
   })

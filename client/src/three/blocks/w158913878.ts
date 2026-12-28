@@ -1,6 +1,10 @@
+import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import type { BuildingDetail } from './types'
+import { length, yawOf } from '../roadPlan'
+import { panel } from '../wallPanel'
+import { collegeGlazing } from './collegeGlazing'
 import { spray } from './planting'
+import type { BuildingDetail } from './types'
 
 // Great Gate and the two wings of the First Court east range, 1511–16.
 // https://www.greatercambridgeplanning.org/media/vfldahyb/st-john-s-street.pdf pp.1,5
@@ -188,19 +192,204 @@ function range(k: Kit, left: number, right: number, north: boolean) {
   for (const x of north ? [6.61, 12.46, 17.34] : [-17.53, -9.27]) stacks(k, x, -1.079, 11.022)
 }
 
+// The north return faces the chapel. In Garlick's view the two splayed
+// cheeks carry pairs of lights. A wider group spans the middle of the bay.
+// https://www.geograph.org.uk/photo/7534000 (4 July 2023)
+// https://www.geograph.org.uk/photo/4357830 (10 January 2015)
+const returnStone = 'portland:#fff6dd',
+  coping = 'portland:#d5c9ae',
+  northEaves = 7.76
+
+function bayLights(k: Kit, w: number, sill: number, lights: number, streetSide: boolean) {
+  const h = 1.94,
+    top = sill + h,
+    mid = sill + h / 2,
+    pitch = (w - 0.4) / lights
+  k.box(w / 2, sill - 0.095, 0.065, w + 0.09, 0.19, 0.28, coping)
+  k.box(w / 2, sill - 0.018, 0.107, w + 0.14, 0.064, 0.31, returnStone)
+  k.box(w / 2, top + 0.074, 0.064, w + 0.08, 0.16, 0.24, returnStone)
+  k.box(w / 2, top + 0.17, 0.082, w + 0.13, 0.078, 0.34, coping)
+  for (let i = 0; i <= lights; i++) {
+    const x = 0.2 + i * pitch,
+      outer = i === 0 || i === lights
+    // A pale fillet stands proud of the darker sides of each mullion.
+    const post = outer ? (i ? w - 0.11 : 0.11) : x
+    k.box(post, mid, 0.084, outer ? 0.32 : 0.127, h, 0.19, coping)
+    k.box(post, mid, 0.182, outer ? 0.262 : 0.068, h, 0.069, returnStone)
+    if (i === lights) break
+    const centre = x + pitch / 2,
+      width = pitch - 0.108
+    const curtained = streetSide && (sill < 2 || i === 0)
+    collegeGlazing(k, centre, mid, 0.047, width, h, {
+      style: 'sash',
+      seed: Math.round(sill * 20 + i),
+      curtain: curtained ? 'drawn' : 'none',
+      rail: 0.53,
+    })
+    k.box(centre, sill + h * 0.53, 0.072, width, 0.029, 0.035, lead)
+    k.box(centre, mid, 0.066, 0.014, h, 0.021, lead)
+    // The individual arched heads sit within a square stone frame.
+    const rise = 0.29
+    let u = centre - width / 2,
+      y = top - rise
+    for (let j = 1; j <= 8; j++) {
+      const a = (j * Math.PI) / 8,
+        v = centre - (width / 2) * Math.cos(a),
+        t = top - rise + 0.242 * Math.sin(a) + 0.035 * (1 - Math.abs(Math.cos(a)))
+      k.tri([u, y, 0.137], [v, t, 0.137], [v, top, 0.137], coping)
+      k.tri([u, y, 0.137], [v, top, 0.137], [u, top, 0.137], coping)
+      k.rod(u, y, 0.148, v, t, 0.148, 0.022, returnStone, 5)
+      u = v
+      y = t
+    }
+  }
+}
+
+// Carry the lattice through 75 mm courses. Keep the mortar visible between
+// headers and stagger their colours in the spandrels.
+function northDiaper(k: Kit, w: number, low: number, high: number) {
+  for (let row = Math.ceil(low / 0.075); (row + 1) * 0.075 <= high; row++) {
+    for (let i = 0; i < w / 0.115 - 1; i++) {
+      if ((row + i) % 12 && (row - i) % 12) continue
+      const tint = (row * 7 + i) % 5 < 2 ? '#5f5958' : '#765c53'
+      panel(k, 0.06 + i * 0.115, (row + 0.5) * 0.075, 0.015, 0.098, 0.059, tint)
+    }
+  }
+}
+
+// The merlons continue round the corners of the bay. The pale coping
+// steps down each exposed end and runs along the bottoms of the gaps.
+function bayParapet(k: Kit, w: number, front: boolean, brick: string) {
+  const y = northEaves,
+    end = Math.min(0.6, w * 0.31)
+  k.box(w / 2, y - 0.036, -0.05, w + 0.04, 0.1, 0.35, coping)
+  k.box(w / 2, y + 0.02, -0.05, w + 0.085, 0.046, 0.42, returnStone)
+  const merlon = (x: number, span: number, ends: number[]) => {
+    k.box(x, y + 0.238, -0.052, span, 0.41, 0.327, brick)
+    k.box(x, y + 0.431, -0.045, span + 0.048, 0.075, 0.376, coping)
+    k.box(x, y + 0.49, -0.045, span + 0.094, 0.06, 0.444, returnStone)
+    for (const s of ends) k.box(x + s * (span / 2 - 0.04), y + 0.23, -0.04, 0.105, 0.391, 0.36, returnStone)
+  }
+  merlon(end / 2, end + 0.056, [1])
+  merlon(w - end / 2, end + 0.056, [-1])
+  if (front) merlon(w / 2, 0.77, sides)
+}
+
+// The two-storey bay has a lower parapet than the continuous 8.8 m street
+// wall. Tuck the generic backing under the pitch and draw the five exposed
+// walls on the original outline. The surveyed collider stays untouched.
+function backing([x, z]: Vec2): Vec2 {
+  return [x - 1.18 * Math.cos(1.119), z + 1.18 * Math.sin(1.119)]
+}
+
+function northReturn(k: Kit, p: Vec2[]) {
+  const brick = 'brick:#ffddc8:#d4b79e:0.88'
+  for (let i = 36; i > 31; i--) {
+    const a = p[i],
+      b = p[i - 1],
+      w = length(a, b)
+    k.at(a[0], 0, a[1], yawOf(a, b), () => {
+      const bay = i >= 33 && i <= 35
+      k.box(w / 2, (northEaves - 0.21) / 2, -0.1, w + 0.02, northEaves + 0.21, 0.2, brick)
+      k.box(w / 2, 0.72, 0.048, w + 0.09, 0.134, 0.2, returnStone)
+      if (bay) {
+        for (const sill of [1.36, 4.47]) bayLights(k, w, sill, i === 34 ? 4 : 2, i === 35)
+        northDiaper(k, w, 3.52, 4.28)
+        for (const s of sides) {
+          const x = w / 2 + s * (w / 2 - 0.1)
+          k.box(x, 3.89, 0.056, 0.29, 0.83, 0.16, returnStone)
+        }
+      } else {
+        northDiaper(k, w, 0.83, 6.64)
+      }
+      k.box(w / 2, 6.77, 0.088, w + 0.12, 0.112, 0.33, coping)
+      k.box(w / 2, 6.864, 0.1, w + 0.16, 0.083, 0.38, returnStone)
+      northDiaper(k, w, 6.93, 7.7)
+      bayParapet(k, w, i === 34, brick)
+      if (i !== 36) return
+      // Alternating long and short stones bond the corner into both faces.
+      for (let j = 0; j < 28; j++) {
+        const width = j % 2 ? 0.22 : 0.39,
+          y = (j + 0.5) * 0.273
+        k.box(width / 2 - 0.017, y, 0.01, width, 0.267, 0.068, j % 3 ? returnStone : coping)
+        k.box(0.016, y, -0.11, 0.086, 0.267, j % 2 ? 0.34 : 0.23, returnStone)
+      }
+      // Bring the swan neck clear of the projecting string course.
+      const x = w * 0.49,
+        pipe = 'metal:#85817b'
+      k.cyl(x, 3.24, 0.152, 0.058, 0.067, 6.48, pipe, 8)
+      for (let y = 0.28; y < 6.48; y += 1.48) {
+        k.box(x, y, 0.072, 0.2, 0.065, 0.15, pipe)
+        k.cyl(x, y, 0.152, 0.082, 0.082, 0.083, pipe, 8)
+      }
+      k.rod(x, 6.45, 0.152, x, 6.71, 0.375, 0.059, pipe, 8)
+      k.cyl(x, 6.82, 0.375, 0.065, 0.06, 0.28, pipe, 8)
+      k.cyl(x, 7.04, 0.375, 0.155, 0.079, 0.23, pipe, 8)
+      k.cyl(x, 7.148, 0.375, 0.174, 0.174, 0.047, 'metal:#b5b3a6', 8)
+      k.cyl(x, 7.23, 0.375, 0.033, 0.17, 0.123, pipe, 8)
+      k.rod(x, 7.107, 0, x, 7.107, 0.35, 0.064, pipe, 8)
+    })
+  }
+  // Lead covering over the three projecting facets of the bay.
+  const at = ([x, z]: Vec2): [number, number, number] => [x, northEaves - 0.08, z]
+  k.tri(at(p[35]), at(p[34]), at(p[33]), lead)
+  k.tri(at(p[35]), at(p[33]), at(p[32]), lead)
+  k.tri(at(p[36]), at(p[31]), at(backing(p[31])), lead)
+  k.tri(at(p[36]), at(backing(p[31])), at(backing(p[36])), lead)
+  const [x, z] = p[31]
+  k.at(x, 0, z, yawOf(p[31], backing(p[31])), () => {
+    k.box(0.59, 3.8, -0.1, 1.2, 7.96, 0.2, red)
+  })
+}
+
+// The courses on the chapel side run along the eaves. The stack stands
+// just behind the ridge in both January 2015 and July 2023.
+function chapelSlope(k: Kit, w: number, h: number, depth: number) {
+  const slate = 'slate:#f2f1ed',
+    run = Math.hypot(w, h - northEaves)
+  k.tri([w, northEaves, 0], [w, northEaves, -depth], [0, h, -depth], slate, [
+    [0, 0],
+    [depth, 0],
+    [depth, run],
+  ])
+  k.tri([w, northEaves, 0], [0, h, -depth], [0, h, 0], slate, [
+    [0, 0],
+    [depth, run],
+    [0, run],
+  ])
+  k.rod(0, h, 0, 0, h, -depth, 0.073, lead, 8)
+  const stack = 'brick:#bea694:#d2bfa5:0.87'
+  k.at(-0.66, h, -2.93, 0, () => {
+    k.box(0, -0.13, 0, 1.03, 2.45, 1.65, stack)
+    k.box(0, 1.08, 0, 1.14, 0.115, 1.76, coping)
+    k.box(0, 1.25, 0, 1.25, 0.23, 1.86, stack)
+    k.box(0, 1.41, 0, 1.29, 0.09, 1.93, aged)
+  })
+  // A shorter return closes the space over the back wall.
+  k.tri([0, h, -depth], [w, northEaves, -depth], [0, northEaves, -depth], red)
+  k.tri([0, h, -depth], [0, northEaves, -depth], [-w, 8.797, -depth], red)
+}
+
 function gable(k: Kit, x: number, north: boolean) {
   const w = 3.687,
     h = north ? 12.543 : 13.093
   // The south gable is turned with the street. Align its far end with
   // the return ridge at gate-local X = -23.878 m and overlap it by about 20 cm.
-  const ridge: [number, number, number] = north ? [0, h, -7.81] : [0.61, 12.88, -8.9]
+  const ridge: [number, number, number] = north ? [0, h, -9.27] : [0.61, 12.88, -8.9]
   const depth = -ridge[2]
   k.at(x, 0, 0, 0, () => {
-    k.box(0, 4.403, -0.11, 2 * w, 8.81, 0.234, red)
-    k.tri([-w, 8.79, 0.009], [w, 8.79, 0.009], [0, h, 0.009], red)
-    diaper(k, -w, w, 0.721, 8.387)
+    const right = north ? northEaves : 8.79
+    k.box(0, right / 2 + 0.008, -0.11, 2 * w, right + 0.02, 0.234, red)
+    if (north) k.tri([-w, right, 0.009], [w, right, 0.009], [-w, 8.79, 0.009], red)
+    k.tri([-w, 8.79, 0.009], [w, right, 0.009], [0, h, 0.009], red)
+    diaper(k, -w, w, 0.721, north ? 7.63 : 8.387)
     k.box(0, 0.704, 0.045, 2 * w, 0.101, 0.171, aged)
     for (const s of sides) {
+      if (north && s > 0) {
+        k.rod(w, northEaves, 0.015, 0, h, 0.015, 0.124, ash, 8)
+        chapelSlope(k, w, h, depth)
+        continue
+      }
       k.rod(s * w, 8.797, 0.015, 0, h, 0.015, 0.124, ash, 8)
       k.tri([s * w, 8.797, 0], [0, h, 0], ridge, roof, [
         [0, 0],
@@ -513,16 +702,26 @@ export default {
   eaves: 8.8,
   wall: red,
   roof,
-  // Remove only the four projections supplied by the octagonal towers.
-  // Their original OSM outline continues to control the player collider.
+  // The four towers and north bay use their own masonry on the original
+  // outline. Only the backing shell retreats beneath the chapel-side slope.
   shell: (b) => ({
     ...b,
     tags: { ...b.tags, 'roof:shape': 'flat' },
-    points: b.points.filter(
-      (_, i) => !((i >= 8 && i <= 11) || (i >= 17 && i <= 21) || (i >= 40 && i <= 43) || (i >= 49 && i <= 52))
-    ),
+    points: b.points
+      .map((p, i) => (i === 31 || i === 36 ? backing(p) : p))
+      .filter(
+        (_, i) =>
+          !(
+            (i >= 8 && i <= 11) ||
+            (i >= 17 && i <= 21) ||
+            (i >= 32 && i <= 35) ||
+            (i >= 40 && i <= 43) ||
+            (i >= 49 && i <= 52)
+          )
+      ),
   }),
-  facade(k, { w, yaw }) {
+  facade(k, { w, yaw, z }) {
+    if (z < -444 && w > 9) return true // backing inside the north return
     // Street elevations are built as one continuous sequence in map space.
     // Give the return into First Court its own row of paired stone lights.
     if (w > 7 && Math.cos(yaw - 1.119) < 0.46) {
@@ -538,7 +737,8 @@ export default {
     }
     return true
   },
-  extra(k) {
+  extra(k, b) {
+    northReturn(k, b.points)
     k.at(24.69, 0, -419.54, 1.119, () => {
       k.at(0, 0, 0.015, 0.0175, () => {
         range(k, -20.661, -5.435, false)

@@ -26,6 +26,11 @@ export const chapelPlan = {
   span: 93.86,
   halfWidth: 8.056,
 }
+// The glass at the eastern transom spans just under half the distance
+// between the stair shafts. Leave the wide bands of ashlar on both sides.
+export const eastWindow = { sill: 7.391, width: 8.1, height: 16.05, rise: 3.92 }
+export const eastGable = (x: number) => 29.96 - 0.41 * Math.abs(x)
+
 export const lodgePlan = {
   ground: [-17.705, 0, -38.375, half + 0.108] as const,
   get origin() {
@@ -268,24 +273,110 @@ function battlements(k: Kit, w: number, y: number, n: number, h = 0.89) {
   }
 }
 
+// Three short offsets cluster around the spring of the east window.
+// The stair slits face the Parade on the southern shaft only.
+const plainStage = 23.52
+export const eastStairs: [bottom: number, top: number, radius: number, slit?: number][] = [
+  [1.18, 7.2, 2.07],
+  [7.2, 12.2, 2.07, 9.75],
+  [12.2, 15.4, 2, 14.04],
+  [15.4, 19.21, 2, 18.5],
+  [19.21, plainStage, 2],
+  [plainStage, 29.86, 1.948, 26.2],
+]
+
+// Unwrap the exposed ashlar around the octagon in metres. Cylinder UVs
+// stretch a single block across several faces of the stair.
+function stairAshlar(k: Kit, lo: number, hi: number, r: number) {
+  const halfFace = r * Math.sin(pi / 8),
+    z = r * Math.cos(pi / 8)
+  for (let i = 0; i < 8; i++) {
+    k.at(0, 0, 0, (i * pi) / 4, () => {
+      const u = i * 2 * halfFace,
+        end = u + 2 * halfFace
+      const a: V = [-halfFace, lo, z],
+        b: V = [halfFace, lo, z]
+      const c: V = [halfFace, hi, z],
+        d: V = [-halfFace, hi, z]
+      const tint = 'portland:#e1dfe0'
+      k.tri(a, b, c, tint, [
+        [u, lo],
+        [end, lo],
+        [end, hi],
+      ])
+      k.tri(a, c, d, tint, [
+        [u, lo],
+        [end, hi],
+        [u, hi],
+      ])
+    })
+  }
+}
+
+function stairSlit(k: Kit, y: number, z: number) {
+  const h = y > 25 ? 1.51 : 1.22
+  k.box(0, y, z + 0.13, 0.339, h, 0.047, '#211e1c')
+  for (const s of [-1, 1]) {
+    k.box(s * 0.214, y, z + 0.171, 0.097, h, 0.084, groove)
+    k.box(s * 0.29, y, z + 0.144, 0.08, h, 0.168, rain)
+  }
+  k.box(0, y + h / 2, z + 0.135, 0.735, 0.115, 0.244, groove)
+  k.box(0, y - h / 2, z + 0.128, 0.639, 0.104, 0.214, rain)
+}
+
+function eastLantern(k: Kit, z: number) {
+  // Narrow, dark openings with crossed bars on both sides of the transom.
+  for (const bottom of [29.98, 32.94]) {
+    const top = bottom + 2.76
+    k.box(0, bottom + 1.38, z + 0.025, 0.727, 2.76, 0.052, '#191a1d')
+    for (const s of [-1, 1]) {
+      k.box(s * 0.399, bottom + 1.38, z + 0.083, 0.098, 2.76, 0.165, groove)
+      k.tri([0, top, z + 0.05], [s * 0.357, top, z + 0.05], [0, top + 0.31, z + 0.05], '#191a1d')
+      for (let i = 0; i < 4; i++) {
+        const x = 0.341 * s,
+          y = bottom + i * 0.69
+        quad(
+          k,
+          [-x, y + 0.047, z + 0.085],
+          [-x, y - 0.047, z + 0.085],
+          [x, y + 0.643, z + 0.085],
+          [x, y + 0.737, z + 0.085],
+          '#6a6256'
+        )
+      }
+    }
+    arc(k, 0, top, z + 0.106, 0.318, 0.28, 0.181, groove, 5)
+    k.box(0, bottom, z + 0.083, 1.39, 0.11, 0.214, rain)
+  }
+}
+
 // Four octagonal stair towers with lanterns, crocketed crowns and small pinnacles.
-function turret(k: Kit) {
-  const courses = [
-    [-footing, 1.18, 2.34],
-    [1.18, 9.53, 2.07],
-    [9.53, 26.12, 2],
-    [26.12, 29.34, 1.948],
-    [29.34, 35.22, 1.825],
-  ]
+function turret(k: Kit, eastSide: number) {
+  const courses: typeof eastStairs = eastSide
+    ? [[-footing, 1.18, 2.34], ...eastStairs, [29.86, 36.36, 1.825]]
+    : [
+        [-footing, 1.18, 2.34],
+        [1.18, 9.53, 2.07],
+        [9.53, 26.12, 2],
+        [26.12, 29.34, 1.948],
+        [29.34, 35.22, 1.825],
+      ]
   for (const [lo, hi, r] of courses) {
-    k.cyl(0, (lo + hi) / 2, 0, r, r, hi - lo, lo < 0 ? base : ashlar, 8, 0, pi / 8)
+    if (eastSide && lo === plainStage) stairAshlar(k, lo, hi, r)
+    else k.cyl(0, (lo + hi) / 2, 0, r, r, hi - lo, lo < 0 ? base : eastSide ? rain : ashlar, 8, 0, pi / 8)
     k.cyl(0, hi - 0.182, 0, r + 0.103, r + 0.103, 0.166, groove, 8, 0, pi / 8)
-    k.cyl(0, hi - 0.083, 0, r + 0.171, r + 0.171, 0.154, pale, 8, 0, pi / 8)
+    k.cyl(0, hi - 0.083, 0, r + 0.171, r + 0.171, 0.154, eastSide ? rain : pale, 8, 0, pi / 8)
   }
   for (let i = 0; i < 8; i++) {
     k.at(0, 0, 0, (i * pi) / 4, () => {
-      for (const [lo, hi, r] of courses.slice(1)) {
+      for (const [lo, hi, r, slit] of courses.slice(1)) {
         const z = r * Math.cos(pi / 8)
+        if (eastSide) {
+          k.cyl(r * Math.sin(pi / 8), 0.5 * (lo + hi), z, 0.096, 0.096, hi - lo, rain, 6)
+          if (lo > 29) eastLantern(k, z)
+          if (slit && eastSide === 1 && i === 2) stairSlit(k, slit, z)
+          continue
+        }
         k.cyl(r * Math.sin(pi / 8), 0.5 * (lo + hi), z, 0.113, 0.113, hi - lo, pale, 6)
         if (lo < 10) {
           const h = 1.45,
@@ -316,6 +407,14 @@ function turret(k: Kit) {
   k.ball(0, 44.14, 0, 0.551, 0.711, 0.551, cut)
   k.cyl(0, 45.06, 0, 0.133, 0.257, 1.167, pale, 8)
   k.cyl(0, 45.77, 0, 0, 0.246, 0.504, pale, 8)
+  if (eastSide) {
+    k.cyl(0, 45.053, 0, 0.472, 0.314, 0.74, rain, 8)
+    for (let i = 0; i < 4; i++)
+      k.at(0, 0, 0, i * half, () => {
+        k.cyl(0, 44.92, 0.523, 0.219, 0.108, 0.299, cut, 6)
+        k.cyl(0, 41.71, 1.075, 0.227, 0.098, 0.424, rain, 6)
+      })
+  }
 }
 
 function buttress(k: Kit) {
@@ -370,7 +469,157 @@ function portal(k: Kit, w: number, h: number) {
   arc(k, 0, h * 0.742, 0.26, r + 0.046, h * 0.258 + 0.046, 0.241, pale, 12)
 }
 
-function chapel(k: Kit, highWindow: HighWindow) {
+// The nine lights have two heavier divisions. The upper tracery weaves
+// around pairs of narrow pointed openings.
+function eastLights(k: Kit, w: number, h: number, n: number) {
+  const { rise } = eastWindow
+  const spring = h - rise,
+    r = w / 2,
+    step = w / n
+  const edge = (x: number) => spring + rise * crown(x / r)
+  const rib = '#524d47',
+    lip = '#655f54'
+  const pane = 'leaded:#454951'
+  const transom = spring * 0.508
+  k.box(0, transom / 2, 0.03, w, transom, 0.06, 'leaded:#383b43')
+  k.box(0, (spring + transom) / 2, 0.03, w, spring - transom, 0.06, pane)
+  for (let i = 0; i < 24; i++) {
+    const a = r * Math.sin((i * pi) / 24 - half)
+    const b = r * Math.sin(((i + 1) * pi) / 24 - half)
+    quad(k, [a, spring, 0.06], [b, spring, 0.06], [b, edge(b), 0.06], [a, edge(a), 0.06], pane)
+  }
+  // Keep the folds of the hood proud of the weathered wall panels.
+  for (const [offset, size, z, tint] of [
+    [-0.03, 0.22, 0.115, shadow],
+    [0.14, 0.18, 0.15, rain],
+    [0.31, 0.1, 0.21, groove],
+  ] as const) {
+    arc(k, 0, spring, z, r + offset, rise + offset, size, tint, 14)
+    for (const s of [-1, 1]) k.box(s * (r + offset + size / 2), spring / 2, z / 2, size, spring, z, tint)
+  }
+  k.box(0, -0.058, 0.153, w + 0.62, 0.175, 0.411, ashlar)
+  k.box(0, -0.184, 0.12, w + 0.69, 0.083, 0.348, groove)
+  // Saddle bars form a square grid over the leaded glass. Continue the
+  // horizontal irons behind the mullions so all nine lights share a row.
+  for (const [low, high] of [
+    [0, transom],
+    [transom, spring],
+  ])
+    for (let j = 1; j < 19; j++) k.box(0, low + ((high - low) * j) / 19, 0.076, w, 0.035, 0.019, '#19191b')
+  for (let i = 0; i < n; i++)
+    for (const offset of [1 / 3, 2 / 3])
+      k.box(-r + (i + offset) * step, spring / 2, 0.094, 0.026, spring, 0.014, '#1b1b1d')
+  k.box(0, transom, 0.117, w, 0.103, 0.109, rib)
+  k.box(0, transom, 0.182, w, 0.048, 0.045, '#b2a58c')
+  for (let i = 1; i < n; i++) {
+    const x = -r + i * step,
+      height = edge(x)
+    const width = i % 3 ? 0.094 : 0.185
+    k.box(x, height / 2, 0.099, width, height, 0.15, rib)
+    k.box(x, height / 2, 0.177, width * 0.46, height, 0.058, lip)
+  }
+  for (let i = 0; i < n; i++) {
+    const x = -r + (i + 0.5) * step
+    for (const y of [transom, spring])
+      arc(k, x, y - 0.58, 0.188, step * 0.45, 0.53, 0.055, y === transom ? '#ab9e87' : rib, 5)
+    const top = Math.min(edge(x - step / 2), edge(x + step / 2))
+    if (top <= spring + 0.6) continue
+    // Each triplet has a split centre and curved, crossing ribs on the
+    // flanks. Keep the open eye below each crossing clear of the stem.
+    const riseToCrossing = i % 3 === 1 ? 0 : (top - spring) * 0.43
+    for (const s of [-1, 1]) {
+      arc(k, x + s * step * 0.23, top - 0.37, 0.152, step * 0.2, 0.31, 0.045, rib, 4)
+      if (!riseToCrossing) continue
+      const path = [
+        [0, -0.03],
+        [0.19, 0.048],
+        [0.33, 0.23],
+        [0.34, 0.46],
+        [0.23, 0.76],
+        [0, 1],
+        [-0.21, 1.15],
+        [-0.45, 1.24],
+      ]
+      const point = (j: number, dx: number): V => [
+        x + step * s * path[j][0] + dx,
+        spring + riseToCrossing * path[j][1],
+        0.155 + s * 0.005,
+      ]
+      for (let j = 1; j < path.length; j++)
+        quad(k, point(j - 1, -0.032), point(j - 1, 0.032), point(j, 0.032), point(j, -0.032), rib)
+    }
+    const base = spring + riseToCrossing
+    k.box(x, (top + base) / 2, 0.145, 0.059, top - base, 0.064, rib)
+  }
+}
+
+// A continuous strip of stone around upright quatrefoils. Only the outer
+// edge follows the rake. The inner faces give the openings real depth.
+function piercedStone(k: Kit, x: number, pitch: number) {
+  const point = (i: number, outer: boolean, z: number): V => {
+    const a = (i * pi) / 8,
+      u = Math.cos(a),
+      v = Math.sin(a)
+    if (outer) {
+      const f = 1 / Math.max(Math.abs(u), Math.abs(v))
+      const X = x + (u * f * pitch) / 2
+      return [X, eastGable(X) + 0.71 + v * f * 0.61, z]
+    }
+    const lobe = 0.8 + 0.2 * Math.cos(4 * a)
+    return [x + u * 0.282 * lobe, eastGable(x) + 0.71 + v * 0.446 * lobe, z]
+  }
+  for (let i = 0; i < 16; i++) {
+    const a = point(i, false, 0.189),
+      b = point(i + 1, false, 0.189)
+    quad(k, a, point(i, true, 0.189), point(i + 1, true, 0.189), b, rain)
+    quad(k, a, b, point(i + 1, false, -0.018), point(i, false, -0.018), groove)
+  }
+}
+
+function eastCrest(k: Kit) {
+  k.tri([-7.7, eastGable(7.7), 0], [7.7, eastGable(7.7), 0], [0, eastGable(0), 0], ashlar)
+  // The small slit has a pointed head and a deeply shaded reveal.
+  k.box(0, 26.99, 0.123, 0.85, 1.9, 0.036, '#221f1e')
+  for (const s of [-1, 1]) {
+    k.box(s * 0.487, 26.99, 0.151, 0.129, 1.9, 0.095, groove)
+    k.box(s * 0.591, 26.99, 0.175, 0.083, 1.9, 0.156, rain)
+    k.tri([0, 27.94, 0.14], [s * 0.425, 27.94, 0.14], [s * 0.343, 28.29, 0.14], '#221f1e')
+    k.tri([0, 27.94, 0.14], [s * 0.343, 28.29, 0.14], [0, 28.576, 0.14], '#221f1e')
+  }
+  arc(k, 0, 27.94, 0.177, 0.395, 0.593, 0.176, groove)
+  arc(k, 0, 27.94, 0.229, 0.54, 0.737, 0.097, rain)
+  k.box(0, 25.997, 0.148, 1.268, 0.114, 0.269, rain)
+
+  const pitch = 0.72
+  for (const side of [-1, 1]) {
+    const x = 3.23 * side,
+      angle = -side * Math.atan(0.41)
+    for (const dy of [-0.08, 0.112, 1.312])
+      k.box(x, eastGable(x) + dy, 0.05, 7.024, 0.18, 0.539, dy < 0 ? groove : rain, 0, 0, angle)
+  }
+  // Seventeen visible openings. Every third one carries a raised gable.
+  for (let i = -8; i <= 8; i++) piercedStone(k, i * pitch, pitch)
+  for (let i = -2; i <= 2; i++) {
+    const x = i * 3 * pitch,
+      y = eastGable(x) + 1.312
+    for (const s of [-1, 1]) {
+      const X = x + s * 0.476
+      const start = eastGable(X) + 1.276
+      const height = y + 1.24 - start
+      k.box(X, start + height / 2, 0.074, 0.341, height, 0.39, rain)
+      k.box(x + s * 0.3, y + 1.347, 0.074, 0.797, 0.337, 0.399, rain, 0, 0, -s * 0.514)
+      k.tri([X, y + 0.488, 0.216], [x + s * 0.13, y + 0.729, 0.216], [X, y + 1.134, 0.216], cut)
+    }
+    arc(k, x, y + 0.738, 0.206, 0.233, 0.413, 0.221, cut, 4)
+  }
+  const apex = eastGable(0) + 3.056
+  k.cyl(0, apex + 0.225, 0.069, 0.135, 0.237, 0.57, rain, 8)
+  k.box(0, apex + 0.777, 0.069, 0.173, 0.826, 0.2, cut)
+  k.box(0, apex + 0.916, 0.069, 0.728, 0.144, 0.224, cut)
+  for (const x of [-0.308, 0, 0.308]) k.cyl(x, apex + (x ? 0.916 : 1.189), 0.069, 0.051, 0.14, 0.228, rain, 6)
+}
+
+function chapel(k: Kit, highWindow?: HighWindow) {
   const { span, halfWidth } = chapelPlan
   const bay = span / 12
   k.box(0, 13.418, 0, span, 26.836, halfWidth * 2, ashlar)
@@ -381,7 +630,8 @@ function chapel(k: Kit, highWindow: HighWindow) {
     plinth(k, -span / 2, 1.086, side * 5.889, 0.59, 4.87)
     k.box(-span / 2, 1.17, side * 5.937, 0.833, 0.167, 4.971, pale)
   }
-  k.box(0, 26.842, 0, span + 0.31, 0.366, halfWidth * 2 + 0.451, rain)
+  // Stop the side cornice inside the east face, clear of the gable light.
+  k.box(-0.092, 26.842, 0, span + 0.126, 0.366, halfWidth * 2 + 0.451, rain)
   for (const s of [-1, 1]) {
     k.box(0, 27.814, s * 4.044, span, 0.251, 8.362, lead, s * 0.235)
     k.at(0, 0, s * halfWidth, s < 0 ? pi : 0, () => {
@@ -392,7 +642,7 @@ function chapel(k: Kit, highWindow: HighWindow) {
       }
       for (let i = 0; i < 12; i++) {
         const x = (i - 5.5) * bay
-        k.at(x, 9.237, 0.027, 0, () => highWindow(k, 5.666, 15.911, 5))
+        k.at(x, 9.237, 0.027, 0, () => (highWindow ?? tracery)(k, 5.666, 15.911, 5))
         if (i > 0) k.at(x - bay / 2, 0, -0.08, 0, () => buttress(k))
         if (i === 0 || i === 11) continue
         // The side chapels stop one bay short of the two great end windows.
@@ -410,36 +660,16 @@ function chapel(k: Kit, highWindow: HighWindow) {
     })
     // Nine-light west and east fronts, enclosed by the four corner towers.
     k.at((s * span) / 2, 0, 0, s * half, () => {
-      k.at(0, 7.391, 0.024, 0, () => highWindow(k, 11.851, 18.168, 9))
+      if (s < 0) k.at(0, 7.391, 0.024, 0, () => (highWindow ?? tracery)(k, 11.851, 18.168, 9))
+      else
+        k.at(0, eastWindow.sill, 0.024, 0, () =>
+          (highWindow ?? eastLights)(k, eastWindow.width, eastWindow.height, 9)
+        )
       for (const y of s < 0 ? [6.933, 26.007, 26.667] : [6.933])
         k.box(0, y, 0.175, 16.078, 0.228, 0.432, ashlar)
-      if (s < 0) battlements(k, 16.09, 27.127, 13, 1.198)
+      if (s > 0) eastCrest(k)
       else {
-        // The eastern openwork parapet follows the rake of the roof.
-        // The five raised arches and cross are visible from the Parade.
-        for (const side of [-1, 1]) {
-          for (const dy of [0, 0.86])
-            k.box(3.389 * side, 28.464 + dy - 0.792, 0.061, 7.01, 0.169, 0.523, rain, 0, 0, -side * 0.23)
-          for (let i = 0; i < 7; i++) {
-            const x = side * (i + 0.5) * 0.926
-            k.box(x - side * 0.478, 28.907 - 0.233 * Math.abs(x), 0.124, 0.142, 0.838, 0.261, ashlar)
-            foil(k, x, 28.82 - 0.233 * Math.abs(x), 0.119, 0.464, cut)
-          }
-        }
-        for (let i = -2; i <= 2; i++) {
-          const x = i * 2.304,
-            y = 29.304 - 0.233 * Math.abs(x)
-          for (const side of [-1, 1]) {
-            k.box(x + side * 0.408, y + 0.337, 0.115, 0.174, 0.916, 0.328, rain)
-            k.box(x + side * 0.241, y + 0.891, 0.115, 0.65, 0.162, 0.328, ashlar, 0, 0, -side * 0.543)
-          }
-        }
-        k.box(0, 30.673, 0.028, 0.152, 0.998, 0.235, rain)
-        k.box(0, 30.859, 0.028, 0.675, 0.159, 0.205, rain)
-      }
-      // The east end has a blind lower wall. The western door sits under
-      // carved arms, with engaged shafts framing the pointed opening.
-      if (s < 0) {
+        battlements(k, 16.09, 27.127, 13, 1.198)
         for (const d of [-1, 1]) {
           k.box(d * 3.33, 3.437, 0.087, 0.393, 6.874, 0.326, ashlar)
           for (const o of [-0.112, 0.112]) k.cyl(d * 3.33 + o, 1.849, 0.265, 0.094, 0.094, 3.698, cut, 8)
@@ -449,11 +679,11 @@ function chapel(k: Kit, highWindow: HighWindow) {
         plinth(k, 0, 0.142, 0.148, 6.764, 0.584)
         arc(k, 0, 2.711, 0.183, 2.12, 2.284, 0.153, cut, 12)
         arc(k, 0, 2.711, 0.201, 2.236, 2.403, 0.126, pale, 12)
+        k.box(0, 27.491, 0.106, 0.37, 1.316, 0.085, groove)
+        k.tri([-8, 27, 0], [8, 27, 0], [0, 28.893, 0], ashlar)
       }
-      k.box(0, 27.491, 0.106, 0.37, 1.316, 0.085, groove)
-      k.tri([-8, 27, 0], [8, 27, 0], [0, 28.893, 0], ashlar)
     })
-    for (const d of [-1, 1]) k.at((s * span) / 2, 0, d * halfWidth, 0, () => turret(k))
+    for (const d of [-1, 1]) k.at((s * span) / 2, 0, d * halfWidth, 0, () => turret(k, s > 0 ? d : 0))
   }
 }
 
@@ -935,7 +1165,7 @@ function lodge(k: Kit) {
   cupola(k)
 }
 
-export function kings(k: Kit, highWindow: HighWindow = tracery): void {
+export function kings(k: Kit, highWindow?: HighWindow): void {
   k.at(...chapelPlan.origin, () => chapel(k, highWindow))
   // Centre of the mapped passage between the two porter's lodge entrances.
   k.at(...lodgePlan.origin, () => {

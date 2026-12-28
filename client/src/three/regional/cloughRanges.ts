@@ -1,9 +1,13 @@
 import type { Vec2 } from '../../geo'
+import { historicBrick } from '../brickRepair'
 import type { Kit } from '../kit'
 import {
   aedicule,
+  bright,
+  courtRubbed,
   crown,
   deck,
+  dullLead,
   dusky,
   girdle,
   modillions,
@@ -21,7 +25,6 @@ import {
 } from './cloughHall'
 import {
   arc,
-  carved,
   fanlight,
   iron,
   lead,
@@ -206,35 +209,39 @@ function middle(k: Kit, p: Vec2[], base: number) {
 // Five equal bays to the avenue, each with its own wavy gable. The first
 // is the most easterly, on the left as one looks at the front.
 const bays = 5,
-  valley = 10.32
+  valley = 10.32,
+  courtPipe = 'enamel:#5f666a'
 function courtFront(k: Kit, x0: number, x1: number, z0: number, z1: number, base: number) {
   const a: Vec2 = [x1, z1],
     b: Vec2 = [x0, z0]
-  wall(k, a, b, base, valley, red, (w) => {
+  wall(k, a, b, base, valley, historicBrick.clough, (w) => {
     const bay = w / bays
     k.box(0, 0.25, 0.02, w, 0.5 - 2 * base, 0.1, rubbed)
     for (let i = 0; i < bays; i++) {
       const x = (i - 2) * bay
-      wavy(k, x, valley, { half: bay / 2, rise: 2.42 })
-      if (i) pipe(k, x - bay / 2, base, 8.75)
+      wavy(k, x, valley, { half: bay / 2, rise: 2.42, brick: historicBrick.clough })
+      if (i) pipe(k, x - bay / 2, base, 8.75, courtPipe)
       if (i === 2) {
         entrance(k, x)
         continue
       }
       for (const s of sides) {
         const u = x + s * 0.89
-        sash(k, u, 0.72, 1.32, 2.36)
-        sash(k, u, 4.55, 1.32, 2.14)
-        sash(k, u, 8, 1.32, 1.92)
+        // Number the columns from the left, reserving 4 and 5 for the stair.
+        // Chadwick's May 2017 view has two pale rooms, one cream and one blue.
+        const col = 2 * i + (s > 0 ? 1 : 0)
+        sash(k, u, 0.72, 1.32, 2.36, { court: { seed: col, curtain: col === 8 ? 'parted' : 'open' } })
+        sash(k, u, 4.55, 1.32, 2.14, { court: { seed: 10 + col, curtain: col === 2 ? 'drawn' : 'open' } })
+        sash(k, u, 8, 1.32, 1.92, { court: { seed: 20 + col, curtain: col === 9 ? 'drawn' : 'none' } })
       }
     }
-    pipe(k, -2 * bay, base, 6.2)
+    pipe(k, -2 * bay, base, 6.2, courtPipe)
     // Blind plaque between the two eastern bays.
     k.cyl(-1.5 * bay - 0.33, 2.75, 0.02, 0.31, 0.31, 0.06, '#8d8f8c', 20, Math.PI / 2)
     k.cyl(-1.5 * bay - 0.33, 2.75, 0.045, 0.26, 0.26, 0.04, '#7d827f', 20, Math.PI / 2)
   })
-  wall(k, [x1, back], a, base, valley + 0.2, red)
-  wall(k, b, [x0, back], base, valley + 0.2, red)
+  wall(k, [x1, back], a, base, valley + 0.2, historicBrick.clough)
+  wall(k, b, [x0, back], base, valley + 0.2, historicBrick.clough)
   for (const [p, q] of [
     [[x1, spine], a],
     [b, [x0, spine]],
@@ -250,7 +257,7 @@ function courtFront(k: Kit, x0: number, x1: number, z0: number, z1: number, base
 // Frontispiece of the middle bay, all in rubbed brick.
 function entrance(k: Kit, x: number) {
   k.at(x, 0, 0, 0, () => {
-    k.box(0, 1.55, 0.02, 3.1, 3.1, 0.14, rubbed)
+    k.box(0, 1.55, 0.02, 3.1, 3.1, 0.14, courtRubbed)
     k.box(0, 1.15, 0.1, 1.42, 2.36, 0.1, white)
     k.box(0, 1.52, 0.16, 1.08, 1.4, 0.03, pane)
     for (let i = 1; i < 4; i++) k.box(1.08 * (i / 4 - 0.5), 1.52, 0.18, 0.035, 1.4, 0.03, white)
@@ -260,29 +267,30 @@ function entrance(k: Kit, x: number) {
     k.box(0, 0.02, 0.3, 1.7, 0.09, 0.44, 'flags:#cfc6b2')
     for (const s of sides) {
       panes(k, s * 1.12, 1.15, 0.36, 1.1, 1, 3, { cill: false, frame: 0.06, z: 0.09 })
-      k.box(s * 1.12, 0.6, 0.1, 0.5, 0.8, 0.05, carved)
-      k.box(s * 0.82, 1.3, 0.12, 0.12, 2.5, 0.1, carved)
-      k.box(s * 1.45, 1.3, 0.12, 0.16, 2.5, 0.1, carved)
+      k.box(s * 1.12, 0.6, 0.1, 0.5, 0.8, 0.05, bright)
+      k.box(s * 0.82, 1.3, 0.12, 0.12, 2.5, 0.1, bright)
+      k.box(s * 1.45, 1.3, 0.12, 0.16, 2.5, 0.1, bright)
     }
-    k.box(0, 2.62, 0.1, 3.1, 0.18, 0.2, carved)
-    k.box(0, 2.8, 0.16, 3.4, 0.12, 0.42, dusky)
+    k.box(0, 2.62, 0.1, 3.1, 0.18, 0.2, courtRubbed)
+    k.box(0, 2.8, 0.16, 3.4, 0.12, 0.42, dullLead)
     k.box(0, 2.88, 0.14, 3.24, 0.04, 0.4, lead)
     // Landing window of the stair, half a storey above the others.
-    k.box(0, 4.35, 0.03, 3.1, 2.8, 0.12, rubbed)
+    k.box(0, 4.35, 0.03, 3.1, 2.8, 0.12, courtRubbed)
     k.at(0, 0, 0.09, 0, () => venetian(k, 0, 3.62, 1.32, 4.72, 1.14, 0.36))
-    k.box(0, 3.54, 0.12, 3.24, 0.12, 0.24, dusky)
+    k.box(0, 3.54, 0.12, 3.24, 0.12, 0.24, dullLead)
     for (const s of sides) {
       for (const u of [0.8, 1.46]) {
-        k.box(s * u, 4.42, 0.12, 0.19, 1.66, 0.12, rubbed)
-        k.box(s * u, 5.3, 0.13, 0.28, 0.16, 0.18, carved)
+        k.box(s * u, 4.42, 0.12, 0.19, 1.66, 0.12, courtRubbed)
+        k.box(s * u, 5.3, 0.13, 0.28, 0.16, 0.18, bright)
       }
-      ribbon(k, arc(s * 1.13, 5.48, 0.26, 0.17, Math.PI, 2 * Math.PI, 4), 0.12, 0.09, 0.1, carved)
+      ribbon(k, arc(s * 1.13, 5.48, 0.26, 0.17, Math.PI, 2 * Math.PI, 4), 0.12, 0.09, 0.1, bright)
     }
-    ribbon(k, arc(0, 4.72, 0.75, 0.75, 0, Math.PI, 10), 0.08, 0.16, 0.12, rubbed)
-    k.box(0, 5.62, 0.14, 3.34, 0.14, 0.36, dusky)
-    k.box(0, 5.5, 0.1, 3.16, 0.12, 0.2, rubbed)
-    k.tri([-0.95, 5.7, 0.12], [0.95, 5.7, 0.12], [0, 6.34, 0.12], 'brick:#c39a83')
-    for (const s of sides)
+    ribbon(k, arc(0, 4.72, 0.75, 0.75, 0, Math.PI, 10), 0.08, 0.16, 0.12, courtRubbed)
+    k.box(0, 5.62, 0.14, 3.34, 0.14, 0.36, bright)
+    k.box(0, 5.5, 0.1, 3.16, 0.12, 0.2, courtRubbed)
+    k.tri([-0.95, 5.7, 0.12], [0.95, 5.7, 0.12], [0, 6.34, 0.12], courtRubbed)
+    // Pale flashing follows the two outer slopes of the little pediment.
+    for (const s of sides) {
       ribbon(
         k,
         [
@@ -292,11 +300,23 @@ function entrance(k: Kit, x: number) {
         0.1,
         0.13,
         0.36,
-        dusky
+        bright
       )
+      ribbon(
+        k,
+        [
+          [s * 1.1, 5.78],
+          [0, 6.54],
+        ],
+        0.12,
+        0.045,
+        0.4,
+        lead
+      )
+    }
     // Iron lantern on its bracket.
     k.box(0, 3.34, 0.3, 0.04, 0.04, 0.5, iron)
-    k.cyl(0, 3.06, 0.52, 0.17, 0.11, 0.36, 'glass:#d9cfae', 6)
+    k.cyl(0, 3.06, 0.52, 0.17, 0.11, 0.36, 'glass:#87969f', 6)
     k.cyl(0, 3.3, 0.52, 0.03, 0.2, 0.14, iron, 6)
     k.cyl(0, 2.86, 0.52, 0.12, 0.05, 0.06, iron, 6)
     for (let i = 0; i < 6; i++) {
@@ -314,15 +334,15 @@ function entrance(k: Kit, x: number) {
       )
     }
     // Upper window with an arched hood and a scalloped apron.
-    k.box(0, 8.62, 0.02, 3.1, 1.6, 0.1, rubbed)
+    k.box(0, 8.62, 0.02, 3.1, 1.6, 0.1, courtRubbed)
     k.at(0, 0, 0.08, 0, () => venetian(k, 0, 7.98, 1.16, 9.16, 1.1, 0.34))
-    k.box(0, 7.9, 0.12, 3.24, 0.12, 0.24, dusky)
-    k.box(0, 7.5, 0.03, 2.9, 0.62, 0.12, rubbed)
+    k.box(0, 7.9, 0.12, 3.24, 0.12, 0.24, dullLead)
+    k.box(0, 7.5, 0.03, 2.9, 0.62, 0.12, courtRubbed)
     for (let i = -2; i < 3; i++)
-      k.cyl(i * 0.58, 7.22, 0.03, i % 2 ? 0.2 : 0.28, i % 2 ? 0.2 : 0.28, 0.12, rubbed, 12, Math.PI / 2)
-    for (const s of sides) k.box(s * 1.14, 9.46, 0.1, 0.9, 0.12, 0.3, dusky)
-    ribbon(k, arc(0, 9.16, 0.68, 0.68, 0, Math.PI, 10), 0.06, 0.16, 0.12, rubbed)
-    ribbon(k, arc(0, 9.18, 0.84, 0.84, 0.3, Math.PI - 0.3, 10), 0.12, 0.13, 0.32, dusky)
+      k.cyl(i * 0.58, 7.22, 0.03, i % 2 ? 0.2 : 0.28, i % 2 ? 0.2 : 0.28, 0.12, courtRubbed, 12, Math.PI / 2)
+    for (const s of sides) k.box(s * 1.14, 9.46, 0.1, 0.9, 0.12, 0.3, bright)
+    ribbon(k, arc(0, 9.16, 0.68, 0.68, 0, Math.PI, 10), 0.06, 0.16, 0.12, courtRubbed)
+    ribbon(k, arc(0, 9.18, 0.84, 0.84, 0.3, Math.PI - 0.3, 10), 0.12, 0.13, 0.32, bright)
   })
 }
 

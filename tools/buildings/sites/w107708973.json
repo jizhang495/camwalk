@@ -5,9 +5,22 @@
       "address": "Peterhouse, Granta Place and Little St Mary’s Lane",
       "source": "https://www.greatercambridgeplanning.org/media/s2poqswe/granta-place.pdf#page=1",
       "windows": "Granta Place shows Gault brick, low basement windows, red brick heads, a projecting white bay and attic vents. The lane wall has a few small openings near the corner."
+    },
+    {
+      "name": "Ward Library college entrance",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126153",
+      "windows": "Eight red brick bays between Ketton stone Ionic half-columns, paired at each end. Vases line the balustrade. The last bay on the right has a separate pair of columns with carved shields and lions above the doors. The listing also records a four-centred arch and brick wall at the south end."
+    },
+    {
+      "name": "East elevation seen from Little St Mary’s Lane",
+      "source": "https://www.geograph.org.uk/photo/5367952",
+      "windows": "John Sutton’s 28 April 2017 photograph shows the library plaque, warm ashlar, red infill and a buff brick range to the right. Two bays of recessed white sashes have red sill boxes above and cast iron rainwater pipes beside them. A low cellar light is visible near the lane. A shallow arch with radial brick joints spans the paved access road."
     }
   ],
   "issues": [
-    "The two service elevations use estimates from the 2016 Historic Core Appraisal. The eastern college entrance and courtyard returns retain generic details."
-  ]
+    "The two service elevations use estimates from the 2016 Historic Core Appraisal. Courtyard returns retain generic details.",
+    "The screen length, depths and stone profiles are estimates from the oblique view. The heraldry is simplified. The two northernmost sash bays repeat the visible spacing.",
+    "The arch spans the mapped 3.40 m gap to the Fen Court range. Its springing, thickness, coping height and unseen reverse face are estimates."
+  ],
+  "lastVerified": "2026-12-28"
 }

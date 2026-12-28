@@ -1,4 +1,6 @@
-import { terrain, type Kit } from '../kit'
+import { LatheGeometry, Matrix4, Vector2, type BufferGeometry } from 'three'
+import { stamp, terrain, type Kit } from '../kit'
+import { limestone } from '../limestone'
 import { fitzBoundary } from './fitzBoundary'
 
 // 17 July 2024, Bastian Greshake Tzovaras, Panoramax. The main gate
@@ -6,11 +8,11 @@ import { fitzBoundary } from './fitzBoundary'
 // iron fencing at the garden wicket beside the Marlay link.
 // https://panoramax.openstreetmap.fr/images/a3/20/da/cb/0549-42fb-bf89-27ffd0870192.jpg
 // https://panoramax.openstreetmap.fr/images/74/78/b5/6b/b7ed-4478-96a2-df7096f1aca7.jpg
-const iron = 'metal:#273b35',
+const iron = 'enamel:#31433b',
   gold = 'metal:#ca9d48'
-const stone = 'portland:#c6bcab',
-  plinth = 'portland:#817766',
-  cap = 'portland:#998e7b'
+const stone = limestone('#b9b7ae', 0.12),
+  plinth = limestone('#a3a197', 0.36),
+  cap = limestone('#aba99e', 0.42)
 
 function pier(k: Kit, w: number, wreath: boolean) {
   k.box(0, 0.265, 0, w, 0.818, w, plinth)
@@ -26,27 +28,46 @@ function pier(k: Kit, w: number, wreath: boolean) {
   }
 }
 
+// One turned profile in place of a cone and two blocks. Spend more of
+// the silhouette on the rounded belly than on facets around the shaft.
+// Both ends disappear into the stone courses, even where the grade changes.
+let baluster: BufferGeometry | undefined
+function turnedStone() {
+  const profile = [
+    new Vector2(0.158, 1.013),
+    new Vector2(0.069, 1.158),
+    new Vector2(0.155, 1.235),
+    new Vector2(0.164, 1.354),
+    new Vector2(0.065, 1.637),
+    new Vector2(0.165, 1.872),
+  ]
+  const shape = new LatheGeometry(profile, 5)
+  const { position, uv } = shape.attributes
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.74 * uv.getX(i), position.getY(i))
+  return shape.toNonIndexed()
+}
+
 function balustrade(k: Kit, w: number) {
   k.box(0, 0.421, 0, w, 1.135, 0.558, plinth)
+  k.box(0, 0.514, 0, w, 0.082, 0.617, cap)
   k.box(0, 0.989, 0, w, 0.153, 0.606, cap)
   k.box(0, 1.889, 0, w, 0.135, 0.476, stone)
   k.box(0, 2.003, 0, w, 0.102, 0.584, cap)
-  // Simplified protective rail with cast-iron brackets on the street face.
+  // Shallow S-shaped cast brackets turn back under the protective rail.
   // https://historicengland.org.uk/listing/the-list/list-entry/1126276
-  k.box(0, 0.952, 0.316, w, 0.044, 0.054, iron)
-  const posts = Math.ceil(w / 2.5)
+  k.box(0, 0.952, 0.325, w, 0.046, 0.068, iron)
+  const posts = Math.round(w / 2.02)
   for (let i = 0; i < posts; i++) {
     const x = w * ((i + 0.5) / posts - 0.5)
-    k.box(x, 0.633, 0.316, 0.056, 0.752, 0.062, iron)
-    k.cyl(x, 1.028, 0.316, 0.003, 0.042, 0.096, gold, 6)
+    k.box(x, 0.874, 0.333, 0.073, 0.199, 0.078, iron, 0, 0, -0.57)
+    k.box(x - 0.032, 0.708, 0.327, 0.061, 0.206, 0.071, iron, 0.12, 0, 0.268)
+    k.box(x + 0.038, 0.578, 0.3, 0.083, 0.148, 0.099, iron, 0, 0, 0.726)
   }
   const count = Math.round(w / 0.477)
+  const place = new Matrix4()
   for (let i = 0; i < count; i++) {
     const x = w * ((i + 0.5) / count - 0.5)
-    // Overlap the two sloping courses at every terrain break.
-    k.box(x, 1.14, 0, 0.231, 0.193, 0.231, stone)
-    k.cyl(x, 1.502, 0, 0.065, 0.141, 0.563, stone, 6)
-    k.box(x, 1.769, 0, 0.198, 0.159, 0.198, stone)
+    stamp(k, (baluster ??= turnedStone()), place.makeTranslation(x, 0, 0), 'render:#aaa79e')
   }
 }
 

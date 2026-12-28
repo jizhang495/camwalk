@@ -1,5 +1,7 @@
+import { Matrix4, type BufferGeometry } from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { stamp, type Kit } from '../kit'
 import {
   block,
   brick,
@@ -23,6 +25,7 @@ import {
   weathered,
   type Hole,
 } from '../regional/newHallCourt'
+import { arcRing, shell } from '../regional/newHallShell'
 import { sheet, type P3 } from '../regional/placeParts'
 import type { BuildingDetail } from './types'
 
@@ -36,9 +39,8 @@ import type { BuildingDetail } from './types'
 // The widths of the petals and gores, the joint between brick and concrete on the
 // towers, the half domes and the flue are measured from these views. Estimated:
 // the walls that face the kitchen yard and the two light wells.
-const petal = 'matte:#d8d5c9',
-  reveal = 'matte:#cecbbe',
-  gore = 'matte:#c0bbab',
+const petal = 'castConcrete:#d8d6cc',
+  reveal = 'castConcrete:#c9c8c0',
   seamed = 'metal:#c3c7c7',
   white = '#eceae3'
 
@@ -46,6 +48,7 @@ const slab = 24.78,
   soffit = 24.1,
   sill = 22.75,
   half = 4.9
+let leafShape: BufferGeometry | undefined, towerShape: BufferGeometry | undefined
 
 /** Point on a dome of the given radius and height, t of a right angle above its foot. */
 const onDome = (r: number, h: number, t: number, turn: number, lift = 1): P3 => {
@@ -66,43 +69,53 @@ function dome(k: Kit) {
     top = 0.932,
     [leaf, gap, arch] = [15, 7.5, 3].map((deg) => (deg * Math.PI) / 180)
   const heights = Array.from({ length: rings + 1 }, (_, i) => (i / rings) * top)
+  const right = Math.PI / 8 - gap + 0.006,
+    left = (t: number) => {
+      const u = Math.min(1, Math.max(0, (t - 0.42) / 0.36))
+      return right + (Math.PI / 8 + arch - right) * Math.sqrt(1 - u * u)
+    },
+    glassRow = 13
+  // One smooth casting per leaf, including the recessed concrete up to the glazing.
+  // The two faces share a draw but the reveals still have their own sharp edges.
+  leafShape ??= mergeGeometries([
+    shell(
+      heights.map((t) => arcRing(8.4, 9.7, t, 1 - 0.15 * Math.min(1, t * 1.6))),
+      leaf,
+      8,
+      0.016
+    ),
+    shell(
+      heights.slice(0, glassRow + 1).map((t) => arcRing(7.65, 8.85, t, 0.97)),
+      (j, u) => left(heights[j]) * (1 - u) + right * u,
+      2
+    ),
+  ])
   for (let i = 0; i < 8; i++) {
     const a = (i * Math.PI) / 4,
       b = a + Math.PI / 8
-    // One edge of each leaf stands proud, as if it lapped the next.
-    const across = Array.from({ length: 9 }, (_, j) => 1 - j / 4)
+    stamp(k, leafShape, new Matrix4().makeRotationY(-a).setPosition(0, slab - 0.06, 0), petal)
     skin(
       k,
-      heights.map((t) => across.map((v) => onDome(8.4, 9.7, t, a + v * leaf, 1.008 + 0.008 * v))),
-      petal,
-      // Rain has stained the upper half in streaks.
-      (j, m) => 1 - (0.05 + 0.17 * Math.abs(Math.sin(m * 2.1 + i * 1.3))) * Math.min(1, (j / rings) * 1.4)
-    )
-    const right = b - gap + 0.006,
-      left = (t: number) => {
-        const u = Math.min(1, Math.max(0, (t - 0.42) / 0.36))
-        return right + (b + arch - right) * Math.sqrt(1 - u * u)
-      }
-    skin(
-      k,
-      heights.map((t) => [onDome(8.4, 9.7, t, b + gap), onDome(7.35, 8.5, t, left(t))]),
-      reveal
-    )
-    skin(
-      k,
-      heights.map((t) => [onDome(7.35, 8.5, t, right), onDome(8.4, 9.7, t, b - gap, 1.016)]),
+      heights.map((t) => [onDome(8.4, 9.7, t, b + gap), onDome(7.65, 8.85, t, a + left(t))]),
       reveal,
-      () => 0.8
+      (_, m) => (m ? 0.77 : 0.96)
     )
-    // Concrete to three fifths of the height, then a window under the arch.
     skin(
       k,
-      heights.map((t) => [left(t), (left(t) + right) / 2, right].map((turn) => onDome(7.35, 8.5, t, turn))),
-      (row) => (row < 13 ? gore : 'glass:#5d696b')
+      heights.map((t) => [onDome(7.65, 8.85, t, a + right), onDome(8.4, 9.7, t, b - gap, 1.016)]),
+      reveal,
+      (_, m) => (m ? 0.87 : 0.71)
+    )
+    skin(
+      k,
+      heights
+        .slice(glassRow)
+        .map((t) => [left(t), (left(t) + right) / 2, right].map((turn) => onDome(7.65, 8.85, t, a + turn))),
+      'glass:#5d696b'
     )
   }
-  k.cyl(0, 34.42, 0, 0.98, 1.06, 0.14, weathered, 16)
-  k.cyl(0, 34.5, 0, 0.7, 0.78, 0.06, dark, 16)
+  k.cyl(0, 34.45, 0, 0.95, 1.06, 0.22, 'castConcrete:#888881', 24)
+  k.cyl(0, 34.58, 0, 0.7, 0.78, 0.06, dark, 24)
 }
 
 /** The hall under the dome: four broad arms with a strip of windows below the slab. */
@@ -164,23 +177,21 @@ function tower(k: Kit, x: number, z: number, slit: boolean) {
   k.at(x, 0, z, 0, () => {
     drum(k, 3, [out - 2.5, out + 2.5], [13.3, joint], brick)
     drum(k, 3.03, [out - 2, out + 2], [13.3, 14.05], '#ccd0c8')
-    const turns = Array.from({ length: 15 }, (_, i) => out + Math.PI / 2 - (i / 14) * Math.PI)
-    const rows: [r: number, y: number][] = [
-      [3, joint],
-      [r, joint + 0.06],
-      [r, 24.2],
-      [r, spring],
-      ...[0.2, 0.4, 0.6, 0.8, 1].map((t): [number, number] => [
-        r * Math.cos((t * Math.PI) / 2),
-        spring + 2.8 * Math.sin((t * Math.PI) / 2),
-      ]),
-    ]
-    skin(
-      k,
-      rows.map(([d, y]) => turns.map((a): P3 => [d * Math.cos(a), y, d * Math.sin(a)])),
-      (row) => (row < 3 ? 'plaster:#dad8cd' : 'plaster:#d8cfc6'),
-      (j, i) => (j < 2 ? 1.12 : j === 2 ? 1.05 : 0.9 - 0.06 * (j - 3)) - 0.06 * Math.abs(Math.sin(i * 1.7 + x))
+    // A dark line of runoff marks the springing. Avoid a hard change of normal there.
+    towerShape ??= shell(
+      [
+        [3, joint - spring, 0, 1],
+        [r, joint + 0.06 - spring, 0, 1.03],
+        [r, -0.46, 0, 0.94],
+        [r, -0.07, 0, 0.87],
+        [r, 0, 0, 0.48],
+        arcRing(r, 2.8, 0.022, 0.77),
+        ...Array.from({ length: 10 }, (_, i) => arcRing(r, 2.8, (i + 1) / 10, 0.91 - i * 0.023)),
+      ],
+      Math.PI / 2,
+      20
     )
+    stamp(k, towerShape, new Matrix4().makeRotationY(-out).setPosition(0, spring, 0), 'plaster:#c9cbcc')
     if (slit)
       k.at(0, 0, 0, Math.PI / 2 - out + (x < 0 ? 0.7 : -0.7), () => {
         k.box(0, 20.6, 2.95, 0.55, 1.4, 0.16, concrete)
@@ -191,8 +202,8 @@ function tower(k: Kit, x: number, z: number, slit: boolean) {
     const outline = (s: number, y: number): Vec2[] => [
       [-r * s, y],
       [r * s, y],
-      ...Array.from({ length: 11 }, (_, i): Vec2 => {
-        const a = (i / 10) * Math.PI
+      ...Array.from({ length: 21 }, (_, i): Vec2 => {
+        const a = (i / 20) * Math.PI
         return [r * s * Math.cos(a), spring + 2.8 * s * Math.sin(a)]
       }),
     ]

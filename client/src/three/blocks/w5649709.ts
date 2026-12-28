@@ -1,10 +1,12 @@
 import { ShapeUtils, Vector2 } from 'three'
 import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
+import { limestone } from '../limestone'
 import { museumBoundary } from '../regional/fitzBalustrade'
 import { length, yawOf } from '../streetPlan'
 import {
   ashlar,
+  attic,
   column,
   coffer,
   lantern,
@@ -31,7 +33,8 @@ import type { BuildingDetail } from './types'
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=QM8qH1DXDyT2vleQ72T37A&heading=233&pitch=9
 const iron = 'metal:#433d36'
 const bronze = 'metal:#59473b'
-const dark = 'portland:#ac9f8b'
+const dark = limestone('#bcb9ad', 0.8)
+const sheltered = limestone('#aaa79c', 0.73)
 const low = 7.54
 const left: Vec2 = [161, 420.8],
   right: Vec2 = [144.4, 401.9]
@@ -144,9 +147,9 @@ function order(k: Kit) {
   k.box(0, 0.95, -4.413, w, 2.098, 8.826, ashlar)
   // Shade at the back of the portico is visible even beyond the player's
   // moving shadow map. Do not mask the projecting mouldings.
-  for (const s of [-1, 1]) k.box(s * 6.433, 7.318, -8.843, 10.189, 11.051, 0.021, 'portland:#c8bdad')
+  for (const s of [-1, 1]) k.box(s * 6.433, 7.318, -8.843, 10.189, 11.051, 0.021, sheltered)
   // The central portico is three coffers deep, seven across.
-  k.box(0, 12.876, -4.411, w, 0.148, 8.971, weathered)
+  k.box(0, 12.876, -4.411, w, 0.148, 8.971, sheltered)
   for (let i = -3; i <= 3; i++) {
     for (let j = 0; j < 3; j++) {
       const z = -1.44 - j * 2.927
@@ -159,7 +162,8 @@ function order(k: Kit) {
     const x = s * 15.57
     k.box(s * 17.391, 0.952, -5.617, 10.166, 2.083, 5.649, weathered)
     k.box(s * 17.391, 1.907, -5.607, 10.171, 0.184, 5.642, ashlar)
-    k.box(s * 17.307, 12.979, -5.788, 10.691, 0.343, 5.922, weathered)
+    k.box(s * 17.307, 12.979, -5.788, 10.691, 0.343, 5.922, sheltered)
+    k.box(s * 15.34, 7.337, -8.39, 7.578, 10.878, 0.024, sheltered)
     k.box(x, 0.258, -2.78, 6.72, 0.573, 0.386, dark)
     for (const i of [3.5, 4.5, 5.5]) column(k, s * i * pitch, -3.778)
     k.at(x, 0, -2.79, 0, () => entablature(k, 6.595, 4.134))
@@ -202,22 +206,45 @@ function order(k: Kit) {
   }
   entablature(k, w, 8.847)
   k.at(0, 0, -0.962, 0, () => pediment(k, w + 0.38))
-  // Attic and stair-hall lantern behind the pediment.
-  k.box(0, 15.32, -17.92, 22.19, 4.89, 18.542, ashlar)
-  k.box(0, 17.808, -17.92, 22.59, 0.246, 18.861, weathered)
+  // The projecting stair-hall parapet shows above both returns of the
+  // portico. The roof beneath it and the lantern keep their levels.
+  const width = 24.25,
+    depth = 18.542
+  k.box(0, 15.32, -17.92, width, 4.89, depth, ashlar)
+  k.box(0, 17.808, -17.92, width + 0.4, 0.246, depth + 0.319, weathered)
+  for (const s of [-1, 1]) {
+    k.at(0, 0, -17.92 + (s * depth) / 2, s > 0 ? 0 : Math.PI, () => attic(k, width))
+    k.at((s * width) / 2, 0, -17.92, (s * Math.PI) / 2, () => attic(k, depth))
+  }
   lantern(k)
 }
 
 function pavilion(k: Kit, width: number) {
   entablature(k, width, 0.728)
-  k.box(0, 15.618, -0.599, width - 0.139, 1.314, 1.17, ashlar)
+  // A broad central recess and two narrow ones in each attic. The
+  // stepped frames catch the sun on the approach from the south.
+  // https://commons.wikimedia.org/wiki/File:FitzwilliamMuseum.jpg
+  k.box(0, 15.618, -0.599, width - 0.139, 1.314, 1.17, weathered)
+  for (const y of [15.103, 16.146]) k.box(0, y, 0.028, width - 0.138, 0.211, 0.156, ashlar)
+  for (const side of [-1, 1]) {
+    for (const u of [0.209, 0.449]) k.box(side * u * width, 15.624, 0.027, width * 0.079, 0.839, 0.154, ashlar)
+  }
   k.box(0, 16.322, -0.6, width + 0.015, 0.156, 1.418, weathered)
   for (const s of [-1, 1]) pilaster(k, s * (width / 2 - 0.807))
   niche(k, 0, 5.201, 7.847, 0.896)
   k.box(0, 5.036, 0.091, width - 1.211, 0.208, 0.351, lip)
-  k.box(0, 3.631, 0.036, 2.125, 1.78, 0.118, weathered)
-  k.box(0, 3.631, 0.113, 1.889, 1.522, 0.086, ashlar)
-  k.box(0, 10.407, 0.04, 2.214, 2.057, 0.109, ashlar)
+  // The lower tablet is set back behind its moulded surround.
+  panel(k, 0, 3.631, 0.018, 2.077, 1.695, weathered)
+  for (const s of [-1, 1]) {
+    k.box(0, 3.631 + s * 0.818, 0.077, 2.193, 0.144, 0.201, ashlar)
+    k.box(s * 0.999, 3.631, 0.069, 0.154, 1.506, 0.189, ashlar)
+  }
+  // The wreath sits within a shallow square moulding just above the arch.
+  k.box(0, 10.372, 0.04, 1.643, 1.643, 0.109, weathered)
+  for (const s of [-1, 1]) {
+    k.box(0, 10.372 + s * 0.805, 0.06, 1.677, 0.074, 0.149, ashlar)
+    k.box(s * 0.805, 10.372, 0.06, 0.074, 1.536, 0.149, ashlar)
+  }
   k.box(0, 12.255, 0.035, width - 2.334, 1.047, 0.111, weathered)
   wreathPanel(k)
   k.box(0, 1.883, 0.047, width + 0.091, 0.248, 0.484, weathered)
@@ -468,6 +495,8 @@ const model: BuildingDetail = {
         k.box(0, 6.377, -1.031, width, 12.944, 2.063, ashlar)
         k.box(0, 13.919, -1.309, width + 0.012, 2.119, 1.258, weathered)
         pavilion(k, width)
+        // The bare flagstaff is on the north pavilion only.
+        if (i === 60) k.cyl(0, 18.87, -1.21, 0.037, 0.057, 5.146, '#e7e6dd', 6)
       })
     }
     // Four fluted pilasters on each return, the outer pair on the
@@ -500,8 +529,10 @@ const model: BuildingDetail = {
       }
       k.box(-38.21, 9.302, -32.792, 29.61, 0.097, 0.172, iron)
       for (const x of [-21.938, 21.88]) {
-        k.box(x, 15.497, -5.992, 6.307, 1.521, 9.57, ashlar)
-        k.box(x, 16.323, -5.992, 6.528, 0.182, 9.731, weathered)
+        // Stop the rear range inside the pavilion. The southern front
+        // sits further back and its inset panels need the full reveal.
+        k.box(x, 15.497, -6.339, 6.307, 1.521, 8.876, ashlar)
+        k.box(x, 16.323, -6.339, 6.528, 0.182, 9.037, weathered)
       }
     })
   },

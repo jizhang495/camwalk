@@ -1,4 +1,5 @@
 import type { Kit } from '../kit'
+import { sheet } from '../regional/homeFinish'
 import { alloy, brick, casement, entrance, frame, glass, roofBox } from './lernerCourt'
 import type { BuildingDetail } from './types'
 
@@ -9,23 +10,40 @@ import type { BuildingDetail } from './types'
 const eaves = 7.4
 
 function librarySide(k: Kit, w: number) {
-  // Three uninterrupted tall slots, glass below and a dark screen above.
+  // Narrow recessed link beside the cedar, then three deep slots.
+  // N Chadwick, 12 January 2014. https://www.geograph.org.uk/photo/3922423
   const step = 3.04,
     slot = 2.26,
-    half = step + slot / 2
-  const south = w / 2 + 0.17
+    half = step + slot / 2,
+    link = 1.56,
+    north = w / 2 - link,
+    south = w / 2 + 0.17
+  // Keep the link in the shadow of the north pier, even though its
+  // projection has to fit within the mapped wall clearance.
+  k.box(-w / 2 + link / 2, 3.6, 0.026, link, 7.6, 0.11, 'stock:#c5cdd3:#7d7970:0.86')
+  k.box(-w / 2 + 0.51, 3.69, 0.112, 0.095, 7.42, 0.104, frame)
   for (const s of [-1, 1]) {
-    const end = s > 0 ? south : w / 2
-    k.box((s * (end + half)) / 2, 3.15, 0.088, end - half, 6.7, 0.22, brick)
-    k.box((s * step) / 2, 3.15, 0.088, step - slot, 6.7, 0.22, brick)
+    const end = s > 0 ? south : north
+    k.box((s * (end + half)) / 2, 3.15, 0.144, end - half, 6.7, 0.344, brick)
+    k.box((s * step) / 2, 3.15, 0.144, step - slot, 6.7, 0.344, brick)
   }
-  k.box(0.085, 6.95, 0.088, w + 0.17, 0.9, 0.22, brick)
+  k.box((south - north) / 2, 6.95, 0.144, north + south, 0.9, 0.344, brick)
+  k.box((south - north) / 2, eaves, 0.264, north + south, 0.072, 0.18, 'metal:#857462')
+
+  // Recessed bronze jambs, a dark upper screen and clearer glass below.
+  const panes = ['glass:#667a81', 'glass:#575f61', 'glass:#515e68']
   for (const [i, x] of [-step, 0, step].entries()) {
-    k.box(x, 3.23, 0.02, slot, 6.54, 0.065, frame)
-    k.box(x, 1.26, 0.057, slot - 0.15, 2.39, 0.04, glass[i])
-    k.box(x, 4.52, 0.056, slot - 0.16, 3.84, 0.04, glass[1])
-    for (const y of [2.54, 4.34]) k.box(x, y, 0.09, slot, 0.085, 0.082, alloy)
-    k.box(x, 0.012, 0.096, slot, 0.092, 0.246, 'stone:#837561')
+    const l = x - slot / 2, r = x + slot / 2
+    k.box(x, 3.23, 0.005, slot, 6.54, 0.03, frame)
+    sheet(k, l + 0.08, r - 0.08, 0.06, 2.53, 0.03, panes[i])
+    sheet(k, l + 0.08, r - 0.08, 2.53, 6.41, 0.03, 'glass:#454040')
+    for (const s of [-1, 1]) {
+      k.box(x + s * (slot / 2 - 0.055), 3.24, 0.104, 0.11, 6.47, 0.176, frame)
+      k.box(x + s * (slot / 2 - 0.093), 3.24, 0.192, 0.034, 6.47, 0.024, alloy)
+    }
+    k.box(x, 6.443, 0.12, slot, 0.114, 0.192, frame)
+    for (const y of [2.53, 4.34]) k.box(x, y, 0.066, slot - 0.19, 0.076, 0.092, frame)
+    k.box(x, 0.018, 0.163, slot, 0.101, 0.324, 'stone:#b3ac9b')
   }
 }
 

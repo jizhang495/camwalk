@@ -1,12 +1,15 @@
-import type { Kit } from '../kit'
+import { CylinderGeometry, Matrix4, type BufferGeometry } from 'three'
 import type { Vec2 } from '../../geo'
+import { stamp, type Kit } from '../kit'
+import { limestone } from '../limestone'
 
-// Portland stone. The museum's old west wall is visibly darker than the
-// cleaned colonnade. Use the same metre-scaled finish for the mouldings.
-export const ashlar = 'portland:#eee9e0'
-export const lip = 'portland:#fffcf1'
-export const weathered = 'portland:#d1c8bb'
-const shade = 'portland:#aa9d8e'
+// Pale, nearly neutral limestone. The weathered shoulders and projecting
+// drips retain their contrast even in the shade of the colonnade.
+export const ashlar = limestone('#bcb9ad')
+export const lip = limestone('#c7c3ae')
+export const weathered = limestone('#bcb9ad', 0.46)
+const shade = limestone('#bcb9ad', 0.9)
+const recess = limestone('#99968b', 0.92)
 type Point = [number, number, number]
 
 // On returns and the sides of the carved leaves, projecting solely onto
@@ -96,12 +99,12 @@ export function niche(k: Kit, x: number, base: number, spring: number, radius: n
   const h = spring - base
   k.box(x, base + h / 2, 0.013, 2 * radius, h, 0.044, weathered)
   for (const s of [-1, 1]) k.box(x + s * (radius + 0.06), base + h / 2, 0.054, 0.122, h, 0.17, ashlar)
-  roundHead(k, x, spring, radius, 0.139, 'portland:#c0b4a1')
+  roundHead(k, x, spring, radius, 0.139, weathered)
   k.box(x, base, 0.099, radius * 2 + 0.38, 0.128, 0.28, lip)
 }
 
-// Shallow stepped frames with a folded central rosette. Viewed only
-// from under the portico, so none of the enclosed top faces are needed.
+// The broad eight-petalled bosses lie close to the dark recessed panels.
+// https://commons.wikimedia.org/wiki/File:Fitzwilliam_Museum_portico_underside.jpg
 export function coffer(k: Kit, x: number, z: number) {
   const corner = (i: number, r: number, y: number): Point => [
     x + (i % 4 < 2 ? -r : r),
@@ -118,16 +121,19 @@ export function coffer(k: Kit, x: number, z: number) {
       stoneFacet(k, c, b, d, tint)
     }
   }
-  step(1.346, 12.809, 1.274, 12.676, ashlar)
-  step(1.274, 12.676, 1.126, 12.671, lip)
-  step(1.126, 12.671, 1.006, 12.791, shade)
+  step(1.172, 12.809, 1.066, 12.666, weathered)
+  step(1.066, 12.666, 0.893, 12.671, lip)
+  step(0.893, 12.671, 0.683, 12.778, shade)
+  const back = (i: number) => corner(i, 0.683, 12.778)
+  stoneFacet(k, back(0), back(2), back(1), recess)
+  stoneFacet(k, back(0), back(3), back(2), recess)
   const leaf = (i: number): Point => {
-    const a = (i * Math.PI) / 8,
-      r = i % 2 ? 0.176 : 0.378
-    return [x + r * Math.sin(a), i % 2 ? 12.766 : 12.805, z + r * Math.cos(a)]
+    const a = (i * Math.PI) / 12,
+      r = i % 3 ? 0.474 : 0.234
+    return [x + r * Math.sin(a), i % 3 ? 12.733 : 12.778, z + r * Math.cos(a)]
   }
-  const boss: Point = [x, 12.517, z]
-  for (let i = 0; i < 16; i++) stoneFacet(k, leaf(i), leaf(i + 1), boss, i % 2 ? ashlar : weathered)
+  const boss: Point = [x, 12.627, z]
+  for (let i = 0; i < 24; i++) stoneFacet(k, leaf(i + 1), leaf(i), boss, i % 3 === 1 ? lip : ashlar)
 }
 
 // The three visible courses of the 16-sided stair-hall light nest
@@ -171,22 +177,22 @@ function capital(k: Kit, x: number, z: number, square: boolean) {
         square
           ? [x + (i - 1.5) * 0.306 + u * 0.78, y + v, z + r - 0.37]
           : [x + Math.sin(a) * r + Math.cos(a) * u, y + v, z + Math.cos(a) * r - Math.sin(a) * u]
-      const d = R + 0.108 * level
+      const d = R + 0.082 * level
       // Two courses of acanthus. The ridge turns back under the
       // serrated lobes so the hook reads in silhouette from street level.
       const root = point(0, 0, d - 0.035),
-        ridge = point(0, 0.279, d + 0.161),
-        crown = point(0, 0.498, d + 0.227),
-        tip = point(0, 0.338, d + 0.349)
+        ridge = point(0, 0.279, d + 0.081),
+        crown = point(0, 0.419, d + 0.18),
+        tip = point(0, 0.295, d + 0.282)
       for (const s of [-1, 1]) {
-        const edge = point(s * 0.198, 0.318, d + 0.073)
-        const lobe = point(s * 0.127, 0.419, d + 0.255)
+        const edge = point(s * 0.151, 0.262, d + 0.053)
+        const lobe = point(s * 0.169, 0.274, d + 0.218)
         if (square) stoneFacet(k, root, lobe, ridge, s > 0 ? ashlar : weathered)
         else {
           stoneFacet(k, root, edge, ridge, s > 0 ? ashlar : weathered)
           stoneFacet(k, ridge, edge, lobe, weathered)
         }
-        stoneFacet(k, ridge, lobe, tip, s > 0 ? lip : ashlar)
+        stoneFacet(k, ridge, lobe, tip, weathered)
         stoneFacet(k, tip, lobe, crown, lip)
       }
     }
@@ -194,7 +200,7 @@ function capital(k: Kit, x: number, z: number, square: boolean) {
   for (const side of [-1, 1]) {
     const p = x + side * 0.69
     // The small corner volutes are shallow hollow cones.
-    const depth = z + (square ? 0.428 : 0.713)
+    const depth = z + (square ? 0.508 : 0.833)
     const scroll = (i: number): Point => [
       p + 0.165 * Math.cos((i * Math.PI) / 4),
       12.539 + 0.165 * Math.sin((i * Math.PI) / 4),
@@ -205,7 +211,46 @@ function capital(k: Kit, x: number, z: number, square: boolean) {
       k.tri(scroll(i + 1), scroll(i), [p - side * 0.109, 12.563, depth - 0.249], weathered)
     }
   }
-  k.box(x, 12.735, z, 1.814, 0.197, square ? 0.882 : 1.814, ashlar)
+  // The abacus sweeps up towards the scrolls, with a small flower
+  // between them. See the return order above the lions in July 2014.
+  const depth = square ? 0.403 : 0.776
+  k.box(x, 12.735, z, 1.814, 0.197, depth * 2, ashlar)
+  const centre: Point = [x, 12.637, z + depth],
+    high: Point = [x, 12.833, z + depth]
+  for (const s of [-1, 1]) {
+    const u = x + s * 0.907
+    const corner: Point = [u, 12.705, z + depth + 0.164],
+      upper: Point = [u, 12.842, z + depth + 0.164],
+      base: Point = [u, 12.637, z + depth]
+    stoneFacet(k, centre, corner, high, lip)
+    stoneFacet(k, corner, upper, high, lip)
+    stoneFacet(k, centre, base, corner, weathered)
+    stoneFacet(k, corner, base, upper, weathered)
+    stoneFacet(k, upper, base, [u, 12.833, z + depth], weathered)
+  }
+  const petals: Vec2[] = []
+  for (let i = 0; i < 12; i++) {
+    const a = (i * Math.PI) / 6,
+      r = i % 2 ? 0.065 : 0.132
+    petals.push([x + r * Math.sin(a), r * Math.cos(a)])
+  }
+  raised(k, petals, [x, 0], ashlar, 0.098, 12.713, z + depth + 0.019)
+}
+
+// The generic cylinder scales its texture by the radius. Unroll all
+// fourteen shafts at their actual circumference instead. Three repeats
+// across and two up close the seam over 3.61 m (the mean girth is 3.70 m).
+// The diagonal avoids a distinct horizontal band every metre.
+let shaft: BufferGeometry | undefined
+function shaftShape() {
+  const shape = new CylinderGeometry(0.527, 0.652, 8.84, 20, 1, true)
+  const { position, uv } = shape.attributes
+  for (let i = 0; i < uv.count; i++) {
+    const turn = uv.getX(i),
+      along = position.getY(i) / Math.hypot(3, 2)
+    uv.setXY(i, 3 * turn - 2 * along, 2 * turn + 3 * along)
+  }
+  return shape.toNonIndexed()
 }
 
 export function column(k: Kit, x: number, z: number) {
@@ -218,19 +263,50 @@ export function column(k: Kit, x: number, z: number) {
   ]) {
     k.cyl(x, y, z, r, r, h, ashlar, 10)
   }
-  k.cyl(x, 7.171, z, 0.527, 0.652, 8.84, lip, 20)
+  // Borrow the unjointed, mottled scan for the smooth stone drums.
+  // The return order sits further under the cornice. Its shaded stone
+  // looks cooler than the outer shafts in both street photographs.
+  const tint = z < -2 ? 'honedStone:#bfc0bc' : 'honedStone:#dbdad4'
+  stamp(k, (shaft ??= shaftShape()), new Matrix4().makeTranslation(x, 7.171, z), tint)
+  carving(
+    k,
+    [
+      [x, 6.901, z, 0.597, 0.597],
+      [x, 6.918, z, 0.597, 0.597],
+    ],
+    z < -2 ? '#a8a8a2' : '#bdbbb4',
+    20
+  )
   capital(k, x, z, false)
 }
 
 export function pilaster(k: Kit, x: number) {
   k.box(x, 2.288, 0.118, 1.682, 0.708, 0.63, weathered)
   k.box(x, 2.674, 0.125, 1.549, 0.161, 0.62, ashlar)
-  k.box(x, 7.186, 0.13, 1.218, 9.016, 0.341, ashlar)
-  for (let i = -3; i <= 3; i++) {
-    const u = x + i * 0.154
-    k.tri([u - 0.046, 2.84, 0.302], [u + 0.045, 2.84, 0.302], [u - 0.046, 11.54, 0.302], weathered)
-    k.tri([u + 0.045, 2.84, 0.302], [u + 0.045, 11.54, 0.302], [u - 0.046, 11.54, 0.302], weathered)
+  // Seven grooves between narrow fillets. Carry both angled faces up to
+  // the neck so a low sun catches one edge and leaves the other in shade.
+  k.box(x, 7.186, 0.109, 1.218, 9.016, 0.299, ashlar)
+  let u = x - 0.609,
+    depth = 0.259
+  function fold(v: number, d: number, tint: string) {
+    const a: Point = [u, 2.743, depth],
+      b: Point = [v, 2.743, d]
+    const c: Point = [u, 11.61, depth],
+      e: Point = [v, 11.61, d]
+    k.tri(a, b, c, tint)
+    k.tri(c, b, e, tint)
+    u = v
+    depth = d
   }
+  fold(x - 0.602, 0.302, ashlar)
+  for (let i = -3; i <= 3; i++) {
+    const centre = x + i * 0.154
+    fold(centre - 0.057, 0.302, 'render:#d8d6cf')
+    fold(centre, 0.264, 'render:#aaa89e')
+    fold(centre + 0.057, 0.302, 'render:#aaa89e')
+  }
+  fold(x + 0.602, 0.302, 'render:#d8d6cf')
+  fold(x + 0.609, 0.259, ashlar)
   k.box(x, 11.619, 0.139, 1.34, 0.13, 0.477, lip)
   capital(k, x, 0.12, true)
 }
@@ -249,7 +325,11 @@ export function entablature(k: Kit, width: number, depth: number) {
     [14.932, 0.065, 0.524, weathered],
   ] as const)
     k.box(0, base + height / 2, (out - depth) / 2, width + out * 1.54, height, depth + out, tint)
-  const n = Math.round(width / 0.66)
+  modillions(k, width, 0.66)
+}
+
+function modillions(k: Kit, width: number, spacing: number) {
+  const n = Math.round(width / spacing)
   for (let i = 0; i < n; i++) {
     const x = width * ((i + 0.5) / n - 0.5)
     // Four exposed faces of a sloped bracket under the drip.
@@ -264,6 +344,16 @@ export function entablature(k: Kit, width: number, depth: number) {
     k.tri(c, u, v, lip)
     k.tri(c, v, d, lip)
   }
+}
+
+// The stair-hall attic has its own bracketed cornice and blocking course
+// (Historic England 1126276). Keep the lantern open inside the parapet.
+export function attic(k: Kit, width: number) {
+  k.box(0, 18.877, -0.25, width, 2.113, 0.5, ashlar)
+  k.box(0, 19.619, -0.153, width + 0.16, 0.117, 0.494, weathered)
+  k.at(0, 5.294, -0.193, 0, () => modillions(k, width, 0.921))
+  k.box(0, 19.976, -0.078, width + 0.721, 0.16, 0.882, lip)
+  k.box(0, 20.254, -0.211, width + 0.094, 0.43, 0.517, weathered)
 }
 
 // Folds in a low-relief figure share a ridge, casting a narrow shadow at
@@ -767,7 +857,7 @@ export function pediment(k: Kit, w: number) {
   const half = w / 2,
     rise = 3.82
   const width = Math.hypot(half, rise)
-  k.tri([-half, 14.93, 1.086], [half, 14.93, 1.086], [0, 14.93 + rise, 1.086], 'portland:#c2b8ab')
+  k.tri([-half, 14.93, 1.086], [half, 14.93, 1.086], [0, 14.93 + rise, 1.086], shade)
   k.box(0, 15.132 + rise, -3.683, 0.479, 0.273, 10.587, ashlar)
   // The rake dies into the flat roof over the rear row of columns.
   for (const side of [-1, 1]) {

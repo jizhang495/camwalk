@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { Matrix4, Vector3 } from 'three'
+import { Vector3 } from 'three'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
@@ -18,29 +18,27 @@ function inspect(model: BuildingDetail, interior: Vec2[]) {
   const points = structuredClone(site.points)
   const backing = model.shell!(site)
   const k = new Kit()
-  let frame = new Matrix4()
   const columns: Vec2[] = [],
     feet: Vec2[] = [],
     panes: Vec2[] = []
-  function position(x: number, z: number): Vec2 {
-    const p = new Vector3(x, 0, z).applyMatrix4(frame)
-    return [p.x, p.z]
-  }
-  k.at = (x, y, z, yaw, paint) => {
-    const previous = frame
-    frame = frame.clone().multiply(new Matrix4().makeRotationY(yaw).setPosition(x, y, z))
-    paint()
-    frame = previous
-  }
-  k.box = (x, y, z, w, h, d, tint) => {
-    if (tint.startsWith('plateGlass:') && h > 2 && y - h / 2 < 2.1) panes.push(position(x, z))
-  }
-  k.cyl = (x, y, z, top, bottom, h) => {
-    if (bottom > 0.45 && h > 8) columns.push(position(x, z))
-    if (y < 0.1 && bottom > 0.35 && bottom < 0.5) feet.push(position(x, z))
-  }
   k.tri = k.sign = k.ball = k.rod = () => {}
   model.extra!(k, site, model.eaves!)
+  // Inspect the placed spans, including bespoke instanced stonework.
+  // A turn of the whole portico must not change a column's diameter.
+  k.visitGeometry({
+    instance(shape, matrix, finish) {
+      if (!shape.boundingBox) shape.computeBoundingBox()
+      const bounds = shape.boundingBox!
+      const size = bounds.getSize(new Vector3()).multiply(new Vector3().setFromMatrixScale(matrix))
+      const { x, y, z } = bounds.getCenter(new Vector3()).applyMatrix4(matrix)
+      const narrow = Math.min(size.x, size.z),
+        wide = Math.max(size.x, size.z)
+      if (size.y > 8 && narrow > 0.9 && wide < 1.5) columns.push([x, z])
+      if (y < 0.1 && narrow > 0.7 && wide < 1) feet.push([x, z])
+      if (finish === 'plateGlass' && size.y > 2 && y - size.y / 2 < 2.1) panes.push([x, z])
+    },
+    triangle() {},
+  })
   assert.deepEqual(site.points, points, model.name + ' modified the survey')
   for (const [x, z] of interior) {
     assert.ok(occupies(x, z, site), 'Lost collision at ' + [x, z])

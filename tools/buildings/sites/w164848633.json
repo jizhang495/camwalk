@@ -2,12 +2,28 @@
   "frontages": [
     {
       "name": "King’s College Chapel · east window",
-      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_King%27s_College_Chapel_1446-1544_-_King%27s_Parade_-_View_Up_along_Chapel%27s_East_Wall.jpg"
+      "address": "King’s Parade, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_King%27s_College_Chapel_1446-1544_-_King%27s_Parade_-_View_Up_along_Chapel%27s_East_Wall.jpg",
+      "windows": "Nine lights in three groups, with a narrow transom and intersecting tracery under a deep moulded hood. The broad side piers show irregular bands of weathered stone."
+    },
+    {
+      "name": "King’s College Chapel · east gable from King’s Parade",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_King%27s_College_Cambridge_from_King%27s_Parade_-_geograph.org.uk_-_7017885.jpg",
+      "windows": "Robert Lamb’s 13 November 2021 photograph shows the east glass spanning just under half the distance between tower centres at the transom, a narrow arched opening above and seventeen visible quatrefoils below five raised gables and a cross."
+    },
+    {
+      "name": "King’s College Chapel · eastern stair towers",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_King%27s_Parade_-_View_West_on_King%27s_College_Chapel_1446-1544.jpg",
+      "windows": "The south stair has narrow slit windows. Both octagons have dark, cross-barred lantern openings in two tiers above the plain upper stage."
     },
     {
       "name": "King’s College Chapel · south elevation",
       "source": "https://commons.wikimedia.org/wiki/File:20130808_Kings_College_Chapel_01.jpg"
     }
   ],
-  "issues": ["The north elevation repeats bays from the south. The west window reuses the east window glass."]
+  "issues": [
+    "The 8.1 m east opening, arch height and rake of the parapet are estimates from upward and oblique views. Backlighting limits colour comparison. The carved details are simplified.",
+    "The north elevation repeats bays from the south. The west window still uses the east photograph. The new east glazing approximates the external leading and saddle bars, without the individual stained-glass scenes."
+  ],
+  "lastVerified": "2026-12-28"
 }

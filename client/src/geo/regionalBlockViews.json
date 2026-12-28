@@ -280,6 +280,7 @@
   {"id":"w119609782","name":"Newnham Principal’s Lodge","pos":[-541.6,484.6],"view":[-553.4,494.3],"pitch":0.125,"aliases":["Principal's Lodge"],"connected":true,"partOf":"w628604790"},
   {"id":"w119609784","name":"Newnham Walk Surgery","pos":[-454.2,513.6],"view":[-469,508.4],"pitch":0.0649,"aliases":[],"connected":true},
   {"id":"w119612808","name":"Newnham House","pos":[-296,488.5],"view":[-312.4,494.7],"pitch":0.1372,"aliases":["Newnham House, Corpus Christi College","Newnham House (Corpus Christi College)"],"connected":true},
+  {"id":"w119612809","name":"Causewayside 31–42, Darwin College","pos":[-211,578],"view":[-224.8,603.9],"pitch":0.0755,"aliases":["Causewayside (Darwin College)"],"connected":true},
   {"id":"w119695175","name":"White Cottage Garden Store","pos":[-680,396.4],"view":[-677,394.45],"pitch":0.0056,"aliases":[],"connected":true,"partOf":"w112682557"},
   {"id":"w119695178","name":"White Cottage","pos":[-694,396.2],"view":[-688,391.2],"pitch":0.1424,"aliases":[],"connected":true,"partOf":"w112682557"},
   {"id":"w119695515","name":"Brooklands House","pos":[596,1372.7],"view":[641.1,1400.61],"pitch":0.0296,"aliases":["Historic England East of England Regional Office","24 Brooklands Avenue"],"connected":true},

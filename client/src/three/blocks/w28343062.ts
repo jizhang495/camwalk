@@ -1,4 +1,7 @@
 import type { Kit } from '../kit'
+import { coat, soldiers, type Point } from '../regional/homeFinish'
+import { panel, windowGlass } from '../wallPanel'
+import { masonry, opening } from './botolphMasonry'
 import type { BuildingDetail } from './types'
 
 // T. G. Jackson's Downing Street range, Tennis Court Road corner and old court entrance.
@@ -6,7 +9,7 @@ import type { BuildingDetail } from './types'
 // https://www.artfund.org/explore/museums-and-galleries/university-museum-of-archaeology-and-anthropology
 // https://whichmuseum.co.uk/museum/museum-of-archaeology-and-anthropology-cambridge-4224
 // https://historicengland.org.uk/listing/the-list/list-entry/1120793
-const brick = 'brick:#bfd7ed',
+const brick = 'mixedStock:#efd4c6:#bea884:0.69',
   red = 'brick:#efa995',
   stone = 'portland:#ecd7b7',
   trim = '#ceba9b',
@@ -154,6 +157,169 @@ function corner(k: Kit, h: number) {
   k.cyl(0, 20.674, 0.061, 0.034, 0.192, 1.09, stone, 8)
 }
 
+// The relieving arches spring above the continuous stone string. Rotate
+// the shared brick courses through the fan to keep the joints radial.
+function relievingArch(k: Kit, x: number, w: number) {
+  const bond = coat('gault:#a77e5b:#bfa580:0.75')
+  const point = (i: number, outer: number): Point => {
+    const t = i / 4 - 1
+    return [x + t * (w / 2 + 0.06 * outer), 4.24 + 0.19 * (1 - t * t) + 0.21 * outer, 0.013]
+  }
+  for (let i = 0; i < 8; i++)
+    soldiers(
+      k,
+      [point(i, 0), point(i + 1, 0), point(i + 1, 1), point(i, 1)],
+      bond,
+      0.21,
+      (i * w) / 8,
+      ((i + 1) * w) / 8
+    )
+}
+
+// Jewell, Downing Street, May 2014. The opening next to the public
+// entrance has two lights. A separate small window sits beyond its drain.
+function gallery(k: Kit, door: number, w: number) {
+  const left = -w / 2 + 0.04,
+    right = door - 1.29,
+    mid = (left + right) / 2,
+    span = right - left
+  const recess = 0.18
+  const bays = [
+    { x: door - 2.91, n: 2 },
+    { x: door - 4.93, n: 1 },
+  ]
+  for (let i = 1; i <= 3; i++) for (const s of sides) bays.push({ x: door - i * 7.59 + (s - 1) * 1.944, n: 3 })
+
+  const holes = bays.map(({ x, n }) =>
+    opening(x - mid, 0.718 * n - 0.103, n === 1 ? 1.98 : 1.25, n === 1 ? 2.98 : 3.945, 0.163)
+  )
+  k.at(mid, 0, recess, 0, () => {
+    masonry(k, span, 0.44, 4.17, brick, holes, '#a18e70')
+    k.box(-span / 2, 2.3, -recess / 2, 0.052, 3.74, recess - 0.012, brick)
+    for (const [i, { x, w, sill, head, depth }] of holes.entries()) {
+      const h = head - sill,
+        y = (sill + head) / 2,
+        n = bays[i].n,
+        rail = n === 1 ? y : sill + h * 0.575
+      // Four lower panes, three upper. Pale reflections run down only
+      // some lights, leaving the bars legible in the darker ones too.
+      for (let j = 0; j < n; j++) {
+        const u = x + (j - (n - 1) / 2) * 0.718
+        const reflected = n > 1 && (i + j) % 3 === 0
+        windowGlass(
+          k,
+          u,
+          (sill + rail) / 2,
+          -depth,
+          0.615,
+          rail - sill,
+          0,
+          true,
+          reflected ? 'glass:#8e9898' : 'glass:#655f55'
+        )
+        windowGlass(
+          k,
+          u,
+          (rail + head) / 2,
+          -depth,
+          0.615,
+          head - rail,
+          0,
+          false,
+          reflected ? 'glass:#909ea2' : 'glass:#495154'
+        )
+        k.box(u, y, -0.126, 0.031, h, 0.036, iron)
+        for (const s of sides) panel(k, u + s * 0.29, y, -0.147, 0.034, h, iron)
+        // Each projecting, weathered ledge stops at the stone mullion.
+        if (n > 1) {
+          k.box(u, rail - 0.014, -0.054, 0.603, 0.092, 0.212, stone)
+          k.box(u, rail + 0.035, -0.033, 0.608, 0.045, 0.235, '#dcc496', 0.119)
+        }
+      }
+      if (n === 1) panel(k, x, y, -0.116, w, 0.035, iron)
+      else
+        for (const [lo, hi, count] of [
+          [sill, rail, 4],
+          [rail, head, 3],
+        ])
+          for (let j = 1; j < count; j++) panel(k, x, lo + ((hi - lo) * j) / count, -0.116, w, 0.029, iron)
+      for (let j = 0; j <= n; j++) {
+        const u = x + (j - n / 2) * 0.718
+        k.box(u, y, -0.08, 0.123, h, 0.18, 'portland:#e6cba7')
+        k.box(u, y, 0.016, 0.079, h, 0.037, '#ddc496')
+      }
+      if (n > 1)
+        for (const s of sides) panel(k, x + s * (w / 2 + 0.336), rail, 0.009, 0.514, 0.287, 'portland:#bfa37e')
+      k.box(x, head + 0.084, -0.066, w + 0.363, 0.168, 0.195, 'portland:#bda480')
+      k.box(x, sill - 0.083, -0.072, w + 0.37, 0.166, 0.21, stone)
+      k.box(x, sill - 0.012, -0.038, w + 0.129, 0.05, 0.181, '#ddc496', 0.145)
+    }
+  })
+  for (const { x, n } of bays) if (n > 1) relievingArch(k, x, n * 0.718 + 0.25)
+  k.box(mid, 4.174, 0.128, span, 0.126, 0.318, stone)
+  k.box(mid, 0.206, 0.114, span, 0.559, 0.259, 'mixedStock:#e8decb:#c7b38f:0.7')
+  k.box(mid, 0.491, 0.128, span, 0.129, 0.335, 'portland:#bfaa87')
+  for (const [i, { x, n }] of bays.entries()) {
+    if (n === 1) continue
+    const vent = x - 0.16
+    panel(k, vent, 0.32, 0.251, 0.283, 0.145, '#ad6849')
+    for (const s of sides) panel(k, vent + s * 0.06, 0.32, 0.26, 0.077, 0.1, '#312a24')
+    if (n === 3) {
+      // One grille just below the sill, the next above the arch.
+      const low = i % 2 === 0
+      const u = low ? x : x - 0.68,
+        y = low ? 0.814 : 5.287,
+        z = low ? recess + 0.011 : 0.011
+      panel(k, u, y, z, 0.436, 0.306, '#342f28')
+      for (let j = -2; j <= 2; j++) {
+        panel(k, u, y + j * 0.056, z + 0.009, 0.427, 0.017, '#655342')
+        panel(k, u + j * 0.081, y, z + 0.014, 0.012, 0.296, '#766550')
+      }
+    }
+  }
+}
+
+function rainwaterPipe(k: Kit, x: number, upper = x) {
+  const pipe = 'enamel:#824938'
+  // Keep the upper pipe in the pier above the offset entrance bay.
+  k.cyl(upper, 10.068, 0.311, 0.068, 0.068, 8.884, pipe, 8)
+  k.rod(upper, 5.638, 0.311, x, 5.01, 0.311, 0.068, pipe)
+  k.cyl(x, 2.859, 0.311, 0.068, 0.068, 4.362, pipe, 8)
+  k.rod(x, 0.695, 0.311, x, 0.499, 0.422, 0.068, pipe, 8)
+  k.cyl(x, 0.244, 0.422, 0.068, 0.068, 0.524, pipe, 8)
+  for (const y of [0.727, 2.166, 3.631, 6.568, 9.498, 12.428]) {
+    const u = y < 5 ? x : upper
+    k.box(u, y, 0.173, 0.231, 0.037, 0.305, pipe)
+    k.cyl(u, y, 0.311, 0.089, 0.089, 0.071, 'enamel:#915742', 8)
+  }
+}
+
+// A light metal directory and a small original ceramic motif. The
+// exhibition poster photographed in 2014 was temporary.
+function directory(k: Kit) {
+  const paper = '#f7f4ec',
+    ink = '#3c3840',
+    style = { border: false, weight: 600, pixelsPerMetre: 540 }
+  k.box(0, 1.079, 0, 1.036, 2.158, 0.189, 'metal:#b7aca0')
+  for (const y of [0.32, 0.758]) k.box(0, y, 0.096, 0.986, 0.428, 0.015, '#e0cfb3')
+  k.box(0, 1.333, 0.097, 0.986, 0.694, 0.019, paper)
+  k.box(0, 1.921, 0.097, 0.986, 0.446, 0.019, paper)
+  // Full-width opaque strips preserve the thin strokes in lower mip levels.
+  k.sign(0, 2.045, 0.114, 0.986, 0.198, 'maa', paper, ink, 0, style)
+  k.sign(0, 1.884, 0.114, 0.986, 0.124, 'Museum of Archaeology', paper, ink, 0, style)
+  k.sign(0, 1.76, 0.114, 0.986, 0.124, 'and Anthropology', paper, ink, 0, style)
+  panel(k, -0.19, 1.333, 0.115, 0.51, 0.592, ink)
+  const clay = '#bf6040'
+  panel(k, -0.19, 1.509, 0.122, 0.199, 0.035, clay)
+  for (const s of sides) {
+    const edge: Point = [-0.19 + s * 0.17, 1.374, 0.122]
+    const foot: Point = [-0.19, 1.122, 0.122]
+    k.tri(s < 0 ? edge : foot, s < 0 ? foot : edge, [-0.19, 1.527, 0.122], clay)
+    panel(k, 0.232, 1.333 + s * 0.06, 0.116, 0.266, 0.017, '#897e73')
+  }
+  panel(k, -0.19, 1.356, 0.129, 0.305, 0.028, '#efd598')
+}
+
 function street(k: Kit, w: number, h: number) {
   const door = w / 2 - 14.2
   k.at(w / 2 - 6.355, 0, 0, 0, () => corner(k, h))
@@ -164,23 +330,33 @@ function street(k: Kit, w: number, h: number) {
       const u = x + s * 1.944
       light(k, x + s * 1.001, 11.041, 14.1, 1.768)
       light(k, u, 5.845, 9.13, 1.892)
-      if (i || s < 0) light(k, u, 1.116, 4.101, 2.163, 3)
     }
-    k.cyl(x - 3.651, 7.254, 0.179, 0.079, 0.079, 14.51, iron)
-    for (const y of [4.43, 9.906, 14.492]) k.box(x, y, 0.061, 7.589, 0.124, 0.243, trim)
+    rainwaterPipe(k, i === 0 ? door - 4.125 : x - 3.651, x - 3.651)
+    for (const y of [9.906, 14.492]) k.box(x, y, 0.061, 7.589, 0.124, 0.243, trim)
   }
-  k.box(door, 2.048, 0.121, 2.194, 4.096, 0.213, '#63412d')
+  gallery(k, door, w)
+  // n1958632378, main Downing Street doors, shown closed.
+  k.box(door, 1.952, 0.049, 2.194, 3.904, 0.071, '#734527')
   for (const s of sides) {
-    k.box(door + s * 1.245, 2.034, 0.174, 0.346, 4.068, 0.459, '#ecdfca')
-    for (let j = 0; j < 4; j++) k.box(door + s * 0.529, 0.561 + j * 0.98, 0.253, 0.867, 0.812, 0.081, '#875032')
-    k.box(door + s * 0.087, 1.15, 0.313, 0.047, 0.238, 0.059, 'metal:#c9ac71')
+    const u = door + s * 1.245
+    k.box(u, 2.034, 0.174, 0.346, 4.068, 0.459, '#f5dfb8')
+    k.box(u, 0.31, 0.203, 0.409, 0.624, 0.483, '#e0cfae')
+    k.box(u, 0.643, 0.339, 0.396, 0.058, 0.206, '#e3ccab', 0.183)
+    k.box(u, 3.657, 0.336, 0.37, 0.069, 0.237, '#f0dcba')
+    k.box(u, 3.787, 0.4, 0.344, 0.251, 0.126, '#ebdab9', 0.446)
+    k.box(u, 3.915, 0.376, 0.383, 0.099, 0.293, '#f5dfb8')
+    k.box(door + s * 1.074, 1.931, 0.133, 0.095, 3.862, 0.2, '#bfaa8c')
+    for (let j = 0; j < 4; j++) {
+      const x = door + s * 0.525,
+        y = 0.531 + j * 0.947
+      k.box(x, y, 0.096, 0.879, 0.812, 0.043, '#ab6941')
+      panel(k, x, y, 0.126, 0.79, 0.729, '#9d5c2a')
+    }
+    k.box(door + s * 0.087, 1.15, 0.141, 0.047, 0.238, 0.059, 'metal:#c9ac71')
   }
-  k.box(door, 4.094, 0.183, 2.868, 0.413, 0.465, '#ecdfca')
+  k.box(door, 4.094, 0.183, 2.868, 0.413, 0.465, '#f5dfb8')
   k.box(door, 4.377, 0.221, 3.156, 0.163, 0.578, '#d8c8ae')
-  k.box(door - 2.19, 1.159, 2.14, 1.435, 2.318, 0.199, shade)
-  k.sign(door - 2.19, 1.968, 2.25, 1.395, 0.631, 'maa', '#eee9dc', '#303741')
-  k.sign(door - 2.19, 1.455, 2.25, 1.395, 0.343, 'Museum of Archaeology', '#eee9dc', '#303741')
-  k.sign(door - 2.19, 1.108, 2.25, 1.395, 0.342, 'and Anthropology', '#eee9dc', '#303741')
+  k.at(door - 2.88, 0, 2.14, 0, () => directory(k))
   k.box(door + 8.18, 0.246, 2.42, 11.896, 0.476, 0.414, brick)
   k.box(door + 8.18, 0.497, 2.42, 11.969, 0.11, 0.493, shade)
   for (const s of sides) k.box(door + 3.19, 0.237, 1.419 + s * 0.704, 0.42, 0.427, 0.099, '#d8d3c5')

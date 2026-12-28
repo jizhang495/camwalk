@@ -68,6 +68,8 @@ const [ux, uz] = [0.7775, 0.6289]
 export const gateway = (x: number, z: number): Vec2 => [gate[0] + ux * x - uz * z, gate[1] + uz * x + ux * z]
 export const leaf = 1.35
 export const pier = 1.72
+/** Spreading tree in front of the plant room, estimated from Chadwick (2019). */
+export const gateTree = gateway(-3.9, 1.05)
 
 /** White hooped railings between the footway and the long range. */
 export const railings: Vec2[][] = [
@@ -224,6 +226,7 @@ export default {
     ['round-c', [ring[4], ring[5], ring[6], ring[7]], 0.5],
     ...boxes.map(([x, z, yaw, w], i): [string, Quad, number] => ['box-' + i, turned([x, z], w, 0.8, yaw), 0.6]),
     ['stands', turned([-555.95, -1114.93], 6.6, 1.7, 1.095), 0.9],
+    ['gate-tree', turned(gateTree, 0.17, 0.17, along), 2.2],
     ...lamps.map((p, i): [string, Quad, number] => ['lamp-' + i, turned(road(...p), 0.2, 0.2, along), 3]),
     ['post-box', turned(road(...postBox), 0.5, 0.5, along), 1.6],
     ['bus-flag', turned(road(...busFlag), 0.12, 0.12, along), 3],

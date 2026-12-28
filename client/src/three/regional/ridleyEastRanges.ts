@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { limestone } from '../limestone'
 import {
   aged,
   around,
@@ -68,12 +69,17 @@ import {
 // Principal's Lodge, the range with the gate tower, and the hall wing on
 // Sidgwick Avenue. Sources and estimates stand in blocks/w26987102.ts.
 const { east, west, tower, hall, lodge } = line
+// The avenue stair and turret have quieter red brick than the hall bays
+// and green staining along the projecting strings beneath the windows.
+const stairBrick = 'brick:#cdbfb8:#86725e:0.86'
+const stairStone = limestone('#75765b', 0.4)
 const on = (k: Kit, { a, b }: Span, paint: (w: number) => void) => wall(k, a, b, paint)
 const list = (span: Span) => piers.find((p) => p.on === span)?.list ?? []
 
 type Front = {
   base: number
   top: number
+  tint?: string
   windows?: Win[]
   gables?: Gable[]
   /** Further openings, painted by the caller. */
@@ -81,8 +87,12 @@ type Front = {
   finial?: number
 }
 /** One elevation from end to end with its windows, gables and their copings. */
-function front(k: Kit, w: number, { base, top, windows = [], gables = [], holes = [], finial }: Front) {
-  pierced(k, 0, w, base, skyline(w, top, gables), face, [...windows.map(hole), ...holes])
+function front(
+  k: Kit,
+  w: number,
+  { base, top, windows = [], gables = [], holes = [], finial, tint = face }: Front
+) {
+  pierced(k, 0, w, base, skyline(w, top, gables), tint, [...windows.map(hole), ...holes])
   for (const o of windows) window(k, o)
   for (const g of gables) coping(k, g, { finial })
 }
@@ -813,19 +823,19 @@ export function hallWing(k: Kit, base: number) {
     ]
     const cellar = row([2.15, 5.5, 8.7, 11.4], { n: 2, w: 0.5, sill: 0.55, top: 2.3, bars: [1.7] })
     pierced(k, 0, split, base, 8.62, face, [...windows.map(gothicHole), ...cellar.map(hole)])
-    pierced(k, split, w, base, 9.6, face, block.map(hole))
+    pierced(k, split, w, base, 9.6, stairBrick, block.map(hole))
     for (const o of windows) gothic(k, o)
     for (const o of [...block, ...cellar]) window(k, o)
     battlements(k, 0, split, hallCrown, 0.98, 0.36)
     battlements(k, split, w, { foot: 9.6, gap: 10.15, top: 10.65 }, 1, 0.38)
-    band(k, split, w, 6.95)
+    band(k, split, w, 6.95, 0.17, 0.12, stairStone)
     k.box(split + 0.11, 9.2, -0.67, 0.2, 1.86, 1.3, brick)
     let from = 0
     for (const [x, half] of [...list(fronts.hallNorth).map(([x, w]) => [x, w / 2]), [w, 0]]) {
       // The string below the great windows steps down at the stair block.
       const end = Math.max(from, x - half)
       band(k, from, Math.min(end, split), 4.22)
-      if (end > split) band(k, split, end, 3.7)
+      if (end > split) band(k, split, end, 3.7, 0.17, 0.12, stairStone)
       band(k, from, Math.max(from, x - half), 2.75)
       plinth(k, from, Math.max(from + 0.01, x - half), base, 0.45)
       from = x + half
@@ -875,10 +885,10 @@ function turret(k: Kit, base: number) {
   ] // prettier-ignore
   for (const [a, b, windows] of sides)
     wall(k, a, b, (w) => {
-      front(k, w, { base, top: top + 0.02, windows })
+      front(k, w, { base, top: top + 0.02, windows, tint: stairBrick })
       battlements(k, 0, w, high, 0.95, 0.36)
-      band(k, 0, w, 6.95)
-      band(k, 0, w, 3.7)
+      band(k, 0, w, 6.95, 0.17, 0.12, stairStone)
+      band(k, 0, w, 3.7, 0.17, 0.12, stairStone)
     })
   cover(k, [[w0, n], [w0, s], [e0, s], [e0, n]], 10.7) // prettier-ignore
   wall(k, [w0, n], [w0, hall.north], () => downpipe(k, 1.18, 7.3, 2.6))
@@ -972,16 +982,14 @@ function southSide(k: Kit, base: number) {
 /** Yard rooms along the avenue wall: oak doors, small stone lights and a coped top. */
 function yardRooms(k: Kit, base: number) {
   const [far, near] = yard
-  const room = (
-    { west: w0, east: e0, north, south, top }: (typeof yard)[number],
-    paint: (w: number) => Win[],
-    holes: Light[] = []
-  ) => {
+  const yardBrick = 'brick:#c7b9ad:#9c8975:0.88'
+  const room = (site: (typeof yard)[number], paint: (w: number) => Win[], holes: Light[] = []) => {
+    const { west: w0, east: e0, north, south, top } = site
     // prettier-ignore
     wall(k, [e0, north], [w0, north], (w) => {
       const windows = paint(w)
-      front(k, w, { base, top, windows, holes })
-      k.box(w / 2, top + 0.06, -0.14, w + 0.08, 0.13, 0.42, aged)
+      front(k, w, { base, top, windows, holes, tint: site === near ? yardBrick : face })
+      if (site !== near) k.box(w / 2, top + 0.06, -0.14, w + 0.08, 0.13, 0.42, aged)
       plinth(k, holes[0] ? holes[0].x + holes[0].w / 2 + 0.05 : 0, w, base, 0.35)
     })
     wall(k, [w0, north], [w0, south], (w) => {
@@ -1003,17 +1011,87 @@ function yardRooms(k: Kit, base: number) {
       k.box(leaf.x + i * 0.142, 1.05, -0.07, 0.012, 2.1, 0.014, i ? '#94693a' : '#3a2a1a')
     k.box(leaf.x + 0.1, 1.05, -0.05, 0.04, 0.2, 0.05, '#c9c9c4')
   })
-  // Arched door on the drive side.
+  // The lower wall and return are stained almost black at the base in the
+  // May 2014 view from Sidgwick Avenue. Keep the higher red courses visible.
   wall(k, [near.east, near.south], [near.east, near.north], (w) => {
-    const d = light(1.65, 1.0, base, 1.55, 0.5, 0.25, dress)
-    front(k, w, { base, top: near.top, holes: [d] })
-    orders(k, parallel(d, 0.001), 0.16, 0.02, 0.1, 1, [dress])
-    fill(k, d, -0.24, 'matte:#b98a4e')
-    for (let i = -3; i <= 3; i++) k.box(d.x + i * 0.14, 0.95, -0.23, 0.012, 1.9, 0.014, '#94693a')
-    hoodMould(k, d, 0.22, 0, 0.1, 0.1, aged, 0.05)
-    k.box(w / 2, near.top + 0.06, -0.14, w, 0.13, 0.42, aged)
-    // Bulkhead lamp.
-    k.cyl(2.75, 2.1, 0.08, 0.12, 0.12, 0.1, '#30343a', 10, Math.PI / 2)
+    const d = light(1.65, 1, base, 1.55, 0.5, 0.3, limestone('#888374', 0.45))
+    front(k, w, { base, top: near.top, tint: yardBrick, holes: [d] })
+    for (const run of [
+      [
+        [0, 0],
+        [d.x - 0.67, 0],
+      ],
+      [
+        [d.x + 0.67, 0],
+        [w, 0],
+        [w, -leaf.x + leaf.w / 2 + 0.03],
+      ],
+    ] as Vec2[][]) {
+      course(
+        k,
+        run,
+        [
+          [0, base],
+          [0.065, base],
+          [0.065, 0.76],
+          [0, 0.76],
+        ],
+        'brick:#b4b1a1:#84735c:0.94',
+        { shade: [0.9, 1.26, 0.48, 0.48] }
+      )
+      course(
+        k,
+        run,
+        [
+          [0.065, 0.76],
+          [0.092, 0.78],
+          [0.08, 0.86],
+          [0, 0.9],
+        ],
+        limestone('#7d804e', 0.65)
+      )
+    }
+    // Mitre the coping at the corner, including its dark projecting lip.
+    const top = near.top
+    course(
+      k,
+      [
+        [0, -0.14],
+        [w - 0.14, -0.14],
+        [w - 0.14, near.west - near.east],
+      ],
+      [
+        [0.2, top - 0.015],
+        [0.235, top + 0.06],
+        [0.17, top + 0.105],
+        [-0.21, top + 0.105],
+        [-0.21, top - 0.015],
+      ],
+      limestone('#737741', 0.42),
+      { shade: [0.52, 0.9, 1.12, 0.85, 0.65] }
+    )
+
+    // The old splay ran behind the brick face. Project both orders in
+    // front of the existing opening and return the moulding to the wall.
+    const mould = limestone('#a9a292', 0.5)
+    orders(k, d, 0.16, 0.11, 0.11, 2, [mould, limestone('#b7af9c', 0.38)])
+    for (const s of both)
+      k.box(d.x + s * 0.656, (base + d.spring) / 2, 0.05, 0.04, d.spring - base, 0.11, mould)
+    hoodMould(k, d, 0.17, 0.005, 0.14, 0.125, limestone('#898574', 0.75), 0.03)
+    fill(k, d, -0.29, 'matte:#905b35')
+    for (let i = -3; i <= 3; i++) {
+      const x = i * 0.135,
+        head = d.spring + Math.sqrt(d.rise ** 2 - x * x) - 0.01
+      k.box(d.x + x, (head + base) / 2, -0.285, 0.01, head - base, 0.012, '#543921')
+    }
+    k.box(d.x - 0.36, 1.12, -0.26, 0.038, 0.17, 0.046, 'metal:#b3aba1')
+    // Bulkhead lamp and two small plates. Their lettering is indistinct.
+    k.cyl(2.72, 2.29, 0.05, 0.12, 0.12, 0.1, iron, 10, Math.PI / 2)
+    k.cyl(2.72, 2.29, 0.105, 0.08, 0.08, 0.035, '#9daba7', 10, Math.PI / 2)
+    k.box(2.72, 2.29, 0.126, 0.18, 0.016, 0.018, iron)
+    k.box(2.47, 1.49, 0.016, 0.19, 0.11, 0.034, iron)
+    k.box(3.02, 1.49, 0.016, 0.29, 0.11, 0.034, '#918573')
+    k.box(3.02, 1.49, 0.035, 0.265, 0.088, 0.012, '#322323')
   })
   wall(k, [far.east, near.north + 0.02], [far.east, far.south], (w) => {
     pierced(k, 0, w, near.top - 0.1, far.top, face)

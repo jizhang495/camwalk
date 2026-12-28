@@ -1,4 +1,5 @@
 import type { Feature, Vec2 } from '../../geo'
+import { collegeGlazing } from '../blocks/collegeGlazing'
 import { foundationLevel, wallProfile } from '../foundations'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
@@ -188,6 +189,8 @@ export type Light = {
   plain?: boolean
   tone?: string
   ground?: string
+  /** Clear rows above the blind or dark interior of a square-headed light. */
+  skyRows?: number
 }
 
 const jambOf = (o: Light) => o.jamb ?? 0.2
@@ -304,6 +307,17 @@ export function stoneLight(k: Kit, o: Light, brick: string) {
             )
           }
         const low = tier === h && o.panel ? o.panel[1] : 0
+        if (o.skyRows !== undefined) {
+          const high = cap(u)
+          collegeGlazing(k, u, (low + high) / 2, reveal - 0.02, clear, high - low, {
+            style: 'leaded',
+            seed: Math.round((x + u) * 100 + o.sill * 17),
+            cols: clear > 0.5 ? 4 : 3,
+            rows: Math.round((high - low) / 0.19),
+            skyRows: o.skyRows,
+          })
+          continue
+        }
         const rows = Math.max(2, Math.round((foot - low) / 0.215))
         const columns = clear > 0.52 ? 4 : clear > 0.36 ? 3 : 2
         for (let c = 1; c < columns; c++) {

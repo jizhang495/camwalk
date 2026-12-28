@@ -65,13 +65,21 @@ export default {
         canopy: 'slab',
         usual: ['wWw'],
         pitch: 3.39,
-        bay: [2.51, 0.58],
-        finishes: { b: 'brick:#875a43' },
+        // Mr Ignavy, 1 Aug 2023, https://www.geograph.org.uk/photo/7559601
+        // Allow a strip of brick between the central bows. Split the spare
+        // width either side of the 2.51 m rear bow to keep the entrances fixed.
+        bay: [3.08, 0.58],
+        widths: {
+          1: [3.49, 3.09, 3.49, 3.49, 3.89, 3.89, 3.49, 3.49, 3.09, 3.49],
+          3: [3.49, 3.49, 3.49, 3.88, 2.71, 3.88, 3.49, 3.49, 3.49, 3.49],
+        },
+        finishes: { b: 'brick:#875a43', r: 'brick:#bc957f:#d2c4ba:0.86' },
+        clad: { 1: ['r'] },
         usualClad: ['b'],
         streetClad: ['b'],
         sizes: { w: [1.44, 1.36, 2], W: [2.21, 1.42, 3], T: [3.54, 2.54, 0] },
         paths: false,
-        walls: { 0: ['Www'], 1: ['CwWwwCwWwC', 'CwWwwCwWwC'], 2: ['wnw'], 3: ['wWgwCwwgwW', 'wWDwCwwDwW'] },
+        walls: { 0: ['Www'], 1: ['CWnWCCWnWC'], 2: ['wnw'], 3: ['wWgwCwwgwW', 'wWDwCwwDwW'] },
         bands: [[8.51, 0.19, 'tile:#894c37']],
       },
     ],

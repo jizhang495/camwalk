@@ -22,14 +22,14 @@ const box = (at: typeof cafe, u: number, U: number, v: number, V: number): Four 
 ]
 const spot = (at: typeof cafe, [u, v]: Vec2, half: number) => box(at, u - half, u + half, v - half, v + half)
 
-// Tables keep 1.1 m clear of the service path.
-export const tables = [11.2, 13.9, 16.6, 19.3, 21.9].map((s): Vec2 => [s, 3.72])
+// Keep the full 3.6 m service corridor clear even with chairs to either side.
+export const tables = [11.2, 13.9, 16.6, 19.3, 21.9].map((s): Vec2 => [s, 3.25])
 export const planters: Vec2[] = [
-  [9.75, 3.3],
-  [23.3, 3.1],
+  [23.3, 2.4],
+  [23.3, 3.45],
   [23.3, 4.5],
 ]
-export const pathLights = [7, 13, 19].map((s): Vec2 => [s, -2.2])
+export const pathLights = [8.7, 14.7, 20.7].map((s): Vec2 => [s, -2.35])
 export const bollards = [2.4, 6.6, 10.8, 15].map((u): Vec2 => [u, 16.75])
 export const laurels: Vec2[] = [
   [-1161.2, -1094.6],
@@ -72,7 +72,7 @@ export default {
     ['bamboo', box(study, 8.3, 15.6, -5.7, -3.8), 2.8],
     ...tables.map(([s, t], i): [string, Four, number] => [
       'table-' + i,
-      box(cafe, s - 0.95, s + 0.95, t - 0.6, t + 0.6),
+      box(cafe, s - 0.95, s + 0.95, t - 0.93, t + 0.93),
       0.8,
     ]),
     ...each('planter-', cafe, planters, 0.2, 1.2),

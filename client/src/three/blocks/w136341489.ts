@@ -14,6 +14,7 @@ import {
   lead,
   oldTile,
   pipe,
+  plinth,
   stack,
   type Face,
   type Hole,
@@ -21,6 +22,7 @@ import {
 import { plate } from '../regional/magdaleneRiver'
 import { outline, pierced } from '../regional/quaysideParts'
 import { strip } from '../regional/wallFrame'
+import { windowGlass } from '../wallPanel'
 import { elevation } from './botolphMasonry'
 import type { BuildingDetail } from './types'
 
@@ -32,12 +34,17 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/5628675
 // https://www.geograph.org.uk/photo/5913584
 // https://www.geograph.org.uk/photo/8137649
+// N Chadwick, 20 February 2016, shows olive patches on the street slope,
+// light buff pots and warmer pointing beside the white casements.
+// https://www.geograph.org.uk/photo/5032443
 // The gable on Pike's Walk still carries a faded advertisement, seen on 26 December 2024.
 // https://www.geograph.org.uk/photo/7954702
 // The back of the range is an estimate from the 2022 surface.
 const sides = [-1, 1],
-  rubbed = ['#bd6242', '#ad5539', '#c97250', '#b55c40'],
-  dark = ['#93452f', '#7f3a2a', '#a35439'],
+  streetBrick = 'stock:#dcd4b9:#a39680:0.92',
+  streetTile = 'mossyClay:#5e5226',
+  rubbed = ['#ba7650', '#ae6444', '#c78058', '#b87150'],
+  dark = ['#945a39', '#7f4933', '#a66846'],
   sill = '#2c2b29',
   stone = '#bd9f7a'
 
@@ -83,16 +90,22 @@ function flatArch(k: Kit, x: number, y: number, w: number, h: number, n: number,
   }
 }
 
+// Leave room in the wall mesh for the courses darkened by runoff.
+const belowSill = 0.29
+
 /** Three narrow lights with arched heads in one white frame. */
 function gothic(k: Kit, { x, sill: y, w, h }: Hole) {
   const each = (w - 0.12) / 3,
     z = -0.05
-  k.box(x, y + h / 2, z - 0.03, w, h, 0.02, 'glass:#4a5560')
-  k.box(x, y + h / 2, z - 0.016, w - 0.2, h - 0.1, 0.004, 'plateGlass:#8d979c')
   for (let i = 0; i < 3; i++) {
     const c = x + (i - 1) * each,
       half = each / 2 - 0.045,
       spring = y + h - 0.21
+    // Paler edges flank a darker centre light. A single seed keeps the
+    // head of a blind level across all three lights of the room.
+    const centre = x > 5 ? 'glass:#595b53' : 'glass:#898981'
+    const tint = i === 1 ? centre : y > 3 ? 'glass:#b2b09f' : 'glass:#99947f'
+    windowGlass(k, c, y + h / 2, z - 0.025, each, h, 10 * x + y, false, tint)
     // Frame of one light, cut to a blunt point.
     const head: Vec2[] = []
     for (let j = 0; j <= 8; j++) {
@@ -108,7 +121,7 @@ function gothic(k: Kit, { x, sill: y, w, h }: Hole) {
         [c - each / 2, y + h],
       ],
       [[[c - half, y + 0.09], [c + half, y + 0.09], ...head]],
-      joinery,
+      '#dedcd2',
       z + 0.012
     )
     for (const u of [0.36, 0.68]) k.box(c, y + 0.05 + u * (h - 0.2), z, half * 2, 0.022, 0.03, joinery)
@@ -119,6 +132,12 @@ function gothic(k: Kit, { x, sill: y, w, h }: Hole) {
     k.box(x, y + h / 2 + s * (h / 2 - 0.035), z + 0.02, w, 0.07, 0.06, joinery)
   }
   k.box(x, y - 0.035, 0.03, w + 0.14, 0.07, 0.16, sill)
+  // Keep the surrounding wall's UVs and let the stain fade into the bond.
+  const l = x - w / 2,
+    r = x + w / 2,
+    foot = y - belowSill
+  k.tri([l, foot, 0], [r, foot, 0], [r, y, 0], streetBrick, undefined, [1, 1, 0.55])
+  k.tri([l, foot, 0], [r, y, 0], [l, y, 0], streetBrick, undefined, [1, 0.55, 0.38])
 }
 
 type Line = [string, number?, boolean?]
@@ -197,12 +216,23 @@ function tablet(k: Kit, x: number, lines: Line[], tones: string[]) {
   k.box(x, y - 0.11, 0.015, w + 0.44, 0.07, 0.06, dark[1])
 }
 
+/** Buff chimney pots with soot-darkened lips on the two exposed stacks. */
+function pairedStack(k: Kit, x: number, z: number, low: number, high: number, w: number, d: number) {
+  stack(k, x, z, low, high, w, d, 0, 'stock:#bbb7a9:#8a806d:0.9')
+  for (const s of sides) {
+    const u = x + s * w * 0.24
+    k.cyl(u, high + 0.2, z, 0.105, 0.14, 0.4, '#c6af86', 8)
+    k.cyl(u, high + 0.43, z, 0.14, 0.14, 0.07, '#77604b', 8)
+  }
+}
+
 function front(k: Kit, f: Face) {
   const { w, base, grade } = f,
     holes = windows.flatMap(lights),
+    cuts = holes.map((o) => ({ ...o, sill: o.sill - belowSill, h: o.h + belowSill })),
     entries = doors.map((x): Hole => ({ x, sill: base + 0.01, w: 1.02, h: grade(x) + 2.12 - base })),
     niches = plaques.map((x): Hole => ({ x, sill: 2.98, w: 0.86, h: 0.98, arch: 0.13 }))
-  pierced(k, box(w, base, 4.9), [...holes, ...entries, ...niches], gault, 0.09)
+  pierced(k, box(w, base, 4.9), [...cuts, ...entries, ...niches], streetBrick, 0.09)
   holes.forEach((o, i) => {
     gothic(k, o)
     if (i % 2) flatArch(k, o.x, 4.47, 1.4, 0.2, 15, 0.1)
@@ -212,6 +242,7 @@ function front(k: Kit, f: Face) {
     const foot = grade(x),
       head = foot + 2.12
     door(k, x, foot, 0.86, head - 0.07, black, { panels: 3, z: -0.06, flap: false })
+    if (x > 0) k.box(x, foot + 1.67, -0.04, 0.068, 0.3, 0.04, 'metal:#a0835d')
     for (const s of sides) k.box(x + s * 0.47, (foot + head) / 2, 0, 0.09, head - foot, 0.13, joinery)
     k.box(x, head - 0.035, 0, 1.02, 0.08, 0.13, joinery)
     flatArch(k, x, head + 0.01, 1.04, 0.29, 11, 0.16)
@@ -220,11 +251,19 @@ function front(k: Kit, f: Face) {
   tablet(k, plaques[0], merrill, dark)
   tablet(k, plaques[1], jakenett, rubbed)
   // Two oversailing courses below the gutter.
-  k.box(0, 4.76, 0.02, w, 0.08, 0.05, gault)
-  k.box(0, 4.85, 0.04, w, 0.09, 0.09, gault)
-  k.box(0, 4.98, 0.17, w + 0.06, 0.1, 0.12, iron)
+  k.box(0, 4.76, 0.02, w, 0.08, 0.05, streetBrick)
+  k.box(0, 4.85, 0.04, w, 0.09, 0.09, streetBrick)
+  k.box(0, 4.88, 0.15, w + 0.06, 0.09, 0.14, 'enamel:#45433c')
   pipe(k, -0.05, grade(-0.05) - 0.02, 4.9)
-  k.cyl(w / 2 - 0.2, 2.5, 0.06, 0.02, 0.02, 4.4, iron, 5)
+  // The narrow service run beside the pub starts under a dark box at the eaves.
+  const end = w / 2 - 0.2,
+    foot = grade(end) - 0.02
+  k.box(end, 4.58, 0.09, 0.24, 0.32, 0.18, 'enamel:#434341')
+  k.cyl(end, (foot + 4.44) / 2, 0.06, 0.028, 0.028, 4.44 - foot, iron, 6)
+  // A narrow pale bed above the dark bottom courses runs under the air bricks.
+  const gaps = entries.map(({ x, w }): Vec2 => [x - w / 2, x + w / 2])
+  plinth(k, f, gaps, 0.18, 'stock:#948d78')
+  plinth(k, { ...f, base: 0.18 }, gaps, 0.225, '#b29f7e')
   for (const x of [-6.4, 0.6, 7.3]) k.box(x, 0.3, 0.006, 0.23, 0.15, 0.02, '#232323')
   // Cast plate at the corner of Pike's Walk.
   k.box(-w / 2 + 0.72, 4.52, 0.015, 1.02, 0.19, 0.03, '#1f1f1f')
@@ -240,11 +279,12 @@ function front(k: Kit, f: Face) {
     const tilt = Math.atan2(2.3, 2.9),
       run = 1.5
     k.at(x, 4.9 + run * (2.3 / 2.9) + 0.06, -run, 0, () => {
-      k.box(0, 0, 0, 0.82, 1.1, 0.09, '#cfd2d0', tilt - Math.PI / 2)
+      k.box(0, 0, 0, 0.82, 1.1, 0.09, 'metal:#857d6f', tilt - Math.PI / 2)
       k.box(0, 0.04, 0.03, 0.66, 0.92, 0.06, 'glass:#7f909c', tilt - Math.PI / 2)
+      k.box(0, 0.35, -0.38, 0.87, 0.12, 0.11, lead, tilt - Math.PI / 2)
     })
   }
-  stack(k, 0.35, -2.9, 6.6, 9.1, 0.95, 0.75, 2, 'stock:#b2b0a6')
+  pairedStack(k, 0.35, -2.9, 6.6, 9.1, 0.95, 0.75)
   k.box(0.35, 7.3, -2.9, 1.06, 1.1, 0.86, 'stock:#b2b0a6')
   stack(k, w / 2 - 0.42, -3.1, 6, 10.3, 0.8, 1.35, 3, 'stock:#a8a69e')
 }
@@ -303,18 +343,18 @@ function gable(k: Kit, { w, base }: Face, ring: Vec2[]) {
 
 function letterBox(k: Kit) {
   const [x, z] = pillarBox,
-    red = 'enamel:#b3211c'
+    red = 'enamel:#ae3020'
   // The slot faces the street.
   k.at(x, 0.02, z, Math.PI, () => {
-    k.cyl(0, 0.11, 0, 0.27, 0.28, 0.26, 'enamel:#1d1c1c', 20)
-    k.cyl(0, 0.79, 0, 0.23, 0.23, 1.12, red, 20)
-    k.cyl(0, 1.38, 0, 0.27, 0.255, 0.08, red, 20)
-    k.cyl(0, 1.47, 0, 0.17, 0.265, 0.11, red, 20)
-    k.cyl(0, 1.54, 0, 0.05, 0.17, 0.04, red, 20)
-    k.box(0, 1.17, 0.205, 0.3, 0.075, 0.07, red)
-    k.box(0, 1.155, 0.23, 0.24, 0.035, 0.028, '#241a19')
-    k.box(0, 0.93, 0.218, 0.15, 0.2, 0.03, '#ece8dc')
-    k.box(0, 0.6, 0.212, 0.3, 0.78, 0.03, red)
+    k.cyl(0, 0.18, 0, 0.25, 0.25, 0.4, 'enamel:#282322', 20)
+    k.cyl(0, 0.86, 0, 0.23, 0.23, 0.98, red, 20)
+    k.cyl(0, 1.35, 0, 0.27, 0.27, 0.06, red, 20)
+    k.cyl(0, 1.4, 0, 0.255, 0.255, 0.045, '#591c16', 20)
+    k.cyl(0, 1.46, 0, 0.26, 0.29, 0.08, red, 20)
+    k.box(0, 1.19, 0.215, 0.31, 0.09, 0.08, red)
+    k.box(0, 1.17, 0.255, 0.25, 0.045, 0.018, '#241a19')
+    k.box(0, 0.73, 0.212, 0.28, 0.66, 0.045, 'enamel:#9e281c')
+    k.box(0, 0.94, 0.235, 0.14, 0.18, 0.018, '#cab99a')
   })
 }
 
@@ -342,8 +382,8 @@ export default {
   name: 'Jakenett’s Almshouses',
   aliases: ["Jakenett's Almshouses", 'Jakenetts Almshouses', '90 King Street', '94 King Street'],
   view: [549.6, -372.6, 548.6, -363.5, 3],
-  wall: gault,
-  roof: 'slate:#8c6f5c',
+  wall: streetBrick,
+  roof: streetTile,
   mass(k, site) {
     house(k, site, {
       quad: [a, b, c, d],
@@ -352,7 +392,7 @@ export default {
         [2.95, 7.25],
         [6.2, 4.4],
       ],
-      roof: [oldTile],
+      roof: [streetTile, oldTile],
       wall: gault,
       over: 0.16,
       front: (f) => front(k, f),
@@ -364,7 +404,7 @@ export default {
       },
     })
     // A stack stands on the point of the gable.
-    elevation(k, site, d, a, (w) => stack(k, 0.1, -0.42, 6.9, 9.35, 1.0, 0.72, 2, 'stock:#b2aea2'))
+    elevation(k, site, d, a, () => pairedStack(k, 0.1, -0.42, 6.9, 9.35, 1, 0.72))
     // The end bay runs on a little under a longer slope.
     house(k, site, {
       quad: [d, [554.35, -357.55], [554.4, -356.2], corner],

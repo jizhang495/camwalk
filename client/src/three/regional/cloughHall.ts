@@ -1,5 +1,7 @@
 import type { Vec2 } from '../../geo'
+import { collegeGlazing, type Curtain } from '../blocks/collegeGlazing'
 import type { Kit } from '../kit'
+import { panel as glassPanel } from '../wallPanel'
 import {
   arc,
   carved,
@@ -28,6 +30,8 @@ import {
 export const dusky = 'brick:#a87463',
   // Clean rubbed brick of the hall, more orange than the strings.
   bright = 'brick:#ecb08e',
+  // The rubbed heads and stair surround are close in tone to the court wall.
+  courtRubbed = 'brick:#ffe5d2:#ac7151:0.46',
   // Weathered sheet on level roofs and on the backs of the copings. Clean
   // metal or paint there turns as pale as the sky.
   flatLead = 'felt:#66686a',
@@ -122,7 +126,16 @@ export function modillions(k: Kit, a: Vec2, b: Vec2, y: number) {
   })
 }
 
-type Sash = { cols?: number; rows?: number; mid?: boolean; flat?: boolean; rail?: number; trim?: boolean }
+type CourtRoom = { seed: number; curtain: Curtain }
+type Sash = {
+  cols?: number
+  rows?: number
+  mid?: boolean
+  flat?: boolean
+  rail?: number
+  trim?: boolean
+  court?: CourtRoom
+}
 // White timber light with small panes, almost flush with the brick.
 function casement(
   k: Kit,
@@ -133,15 +146,15 @@ function casement(
   cols: number,
   rows: number,
   mid: boolean,
-  rail: number
+  rail: number,
+  court?: CourtRoom
 ) {
   const f = 0.09,
     y = low + h / 2,
     iw = w - 2 * f,
-    ih = h - 2 * f,
-    [l, r, t] = [x - w / 2 + 0.04, x + w / 2 - 0.04, low + h - 0.04]
-  k.tri([l, low + 0.04, 0.035], [r, low + 0.04, 0.035], [r, t, 0.035], pane)
-  k.tri([l, low + 0.04, 0.035], [r, t, 0.035], [l, t, 0.035], pane)
+    ih = h - 2 * f
+  if (court) collegeGlazing(k, x, y, 0.035, iw, ih, { style: 'sash', rail, ...court })
+  else glassPanel(k, x, y, 0.035, w - 0.08, h - 0.08, pane)
   for (const s of sides) {
     k.box(x + (s * (w - f)) / 2, y, 0.04, f, h, 0.12, white)
     k.box(x, y + (s * (h - f)) / 2, 0.038, iw, f, 0.112, white)
@@ -172,12 +185,12 @@ export function sash(
   low: number,
   w: number,
   h: number,
-  { cols = 4, rows = 4, mid = cols === 4, flat = false, rail = 0.5, trim = true }: Sash = {}
+  { cols = 4, rows = 4, mid = cols === 4, flat = false, rail = 0.5, trim = true, court }: Sash = {}
 ) {
-  casement(k, x, low, w, h, cols, rows, mid, rows > 2 ? rail : 0)
-  if (trim) k.box(x, low - 0.05, 0.05, w + 0.18, 0.1, 0.16, dusky)
+  casement(k, x, low, w, h, cols, rows, mid, rows > 2 ? rail : 0, court)
+  if (trim) k.box(x, low - 0.05, 0.05, w + 0.18, 0.1, 0.16, court ? dullLead : dusky)
   const top = low + h,
-    rise = flat ? 0 : Math.min(0.13, w * 0.1)
+    rise = flat ? 0 : Math.min(court ? 0.09 : 0.13, w * 0.1)
   if (!flat) {
     // The frame follows the curve of the brick head.
     const line = arcHead(x, top - 0.01, w, rise)
@@ -186,36 +199,69 @@ export function sash(
   }
   if (!trim) return
   // Only the face of the brick head can be seen, so it is drawn flat.
-  const foot = arcHead(x, top + 0.01, w + 0.12, rise),
-    brick = cut(rubbed)
+  const foot = arcHead(x, top + 0.01, w + 0.12, rise, court ? 20 : 4),
+    brick = court ? courtRubbed : cut(rubbed)
   for (let i = 1; i < foot.length; i++) {
     const [a, b] = foot[i - 1],
       [c, d] = foot[i]
     const spread = (u: number) => x + (u - x) * 1.12
-    k.tri([a, b, 0.02], [c, d, 0.02], [spread(c), d + 0.24, 0.02], brick)
-    k.tri([a, b, 0.02], [spread(c), d + 0.24, 0.02], [spread(a), b + 0.24, 0.02], brick)
+    // Fan each stretcher from the opening to the outer arch. The shared
+    // 3 m brick repeat has 13 stretchers and 40 staggered courses.
+    const length = 3 / 13,
+      u = (Math.round(x + top) + (i % 2 ? 0 : 0.5)) * length,
+      v = (1 - i) * 0.075
+    k.tri(
+      [a, b, 0.02],
+      [c, d, 0.02],
+      [spread(c), d + 0.24, 0.02],
+      brick,
+      court
+        ? [
+            [u, v],
+            [u, v - 0.075],
+            [u + length, v - 0.075],
+          ]
+        : undefined
+    )
+    k.tri(
+      [a, b, 0.02],
+      [spread(c), d + 0.24, 0.02],
+      [spread(a), b + 0.24, 0.02],
+      brick,
+      court
+        ? [
+            [u, v],
+            [u + length, v - 0.075],
+            [u + length, v],
+          ]
+        : undefined
+    )
   }
-  if (h > 1.4) k.box(x, top + rise + 0.15, 0.015, 0.17, 0.3, 0.12, carved)
+  if (h > 1.4) {
+    k.box(x, top + rise + 0.15, 0.015, 0.17, 0.3, 0.12, court ? bright : carved)
+    // The head of each key on the court side is wider and weathered dark.
+    if (court) k.box(x, top + rise + 0.3, 0.043, 0.27, 0.055, 0.15, dusky)
+  }
 }
 // Left to right over an opening. Four short chords are enough for a flat curve.
-function arcHead(x: number, y: number, w: number, rise: number): Vec2[] {
+function arcHead(x: number, y: number, w: number, rise: number, steps = 4): Vec2[] {
   if (rise < 0.01)
     return [
       [x - w / 2, y],
       [x + w / 2, y],
     ]
-  return Array.from({ length: 5 }, (_, i) => {
-    const t = i / 4 - 0.5
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const t = i / steps - 0.5
     return [x + t * w, y + rise * (1 - 4 * t * t)] as Vec2
   })
 }
 
-// Black downpipe with a lead rainwater head.
-export function pipe(k: Kit, x: number, base: number, top: number) {
-  k.cyl(x, (base + top) / 2, 0.09, 0.055, 0.055, top - base, iron, 7)
-  k.box(x, top + 0.08, 0.13, 0.3, 0.22, 0.22, iron)
-  k.box(x, top + 0.21, 0.13, 0.42, 0.07, 0.3, iron)
-  k.box(x, (base + top) / 2, 0.07, 0.2, 0.07, 0.12, iron)
+// Painted downpipe with a projecting rainwater head.
+export function pipe(k: Kit, x: number, base: number, top: number, finish = iron) {
+  k.cyl(x, (base + top) / 2, 0.09, 0.055, 0.055, top - base, finish, 7)
+  k.box(x, top + 0.08, 0.13, 0.3, 0.22, 0.22, finish)
+  k.box(x, top + 0.21, 0.13, 0.42, 0.07, 0.3, finish)
+  k.box(x, (base + top) / 2, 0.07, 0.2, 0.07, 0.12, finish)
 }
 // Rubbed pilaster strip with a base and cap at each storey.
 export function pilaster(k: Kit, x: number, w: number, stages: Vec2[], out = 0.13, brick = rubbed) {

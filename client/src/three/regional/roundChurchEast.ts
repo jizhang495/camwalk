@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { limestone } from '../limestone'
 import { sheet } from './placeParts'
 import {
   around,
@@ -57,12 +58,25 @@ const greyStone: Bed = {
   long: [0.24, 0.52],
   joint: 0.014,
   tones: [
-    ['portland:#cfc6b2', 0.95],
-    ['portland:#c9bfaa', 0.92],
-    ['portland:#ded6c4', 1.05],
-    ['portland:#bfb49e', 0.88],
-    ['portland:#d6c4a0', 0.95],
-    ['portland:#b4a995', 0.84],
+    [limestone('#a8a8a3'), 0.95],
+    [limestone('#a0a09d'), 0.92],
+    [limestone('#b6b5ad'), 1.05],
+    [limestone('#9c9c9a'), 0.88],
+    [limestone('#aca596'), 0.95],
+    [limestone('#999896'), 0.84],
+  ],
+}
+// Finer, closely matched grey blocks around the west window of the north aisle.
+const northGable: Bed = {
+  ...greyStone,
+  high: [0.15, 0.22],
+  long: [0.22, 0.46],
+  joint: 0.011,
+  tones: [
+    [limestone('#a0a09e'), 0.97],
+    [limestone('#a5a4a1'), 1],
+    [limestone('#9b9c9c'), 0.95],
+    [limestone('#a7a49d'), 0.98],
   ],
 }
 const turretStone: Bed = {
@@ -70,12 +84,12 @@ const turretStone: Bed = {
   high: [0.2, 0.27],
   long: [0.3, 0.62],
   tones: [
-    ['portland:#dcd2bb', 1.02],
-    ['portland:#d2c6ab', 0.95],
-    ['portland:#e2dac8', 1.08],
-    ['portland:#cdc1a4', 0.95],
-    ['portland:#dcc89c', 1],
-    ['portland:#c5baa4', 0.92],
+    [limestone('#b0aea3'), 1.02],
+    [limestone('#aaa89e'), 0.95],
+    [limestone('#b8b7ae'), 1.08],
+    [limestone('#a4a29b'), 0.95],
+    [limestone('#afa799'), 1],
+    [limestone('#a4a3a0'), 0.92],
   ],
 }
 const bellStone: Bed = {
@@ -84,9 +98,9 @@ const bellStone: Bed = {
   long: [0.2, 0.5],
   joint: 0.006,
   tones: [
-    ['portland:#dcbc88', 1.03],
-    ['portland:#d6b684', 1],
-    ['portland:#e0c391', 1.06],
+    [limestone('#b0a58f'), 1.03],
+    [limestone('#aea38c'), 1],
+    [limestone('#b3ab98'), 1.06],
   ],
 }
 
@@ -184,7 +198,7 @@ function tracery(k: Kit, o: Window, lights: number, { louvres = false, transom =
     back = -o.deep - 0.06,
     bar = o.half > 0.8 ? 0.09 : 0.065,
     clear = (2 * o.half - (lights - 1) * bar) / lights,
-    tint = 'portland:#cdb78e',
+    tint = jambStone.tint,
     stone: Stone = { tint, grain: 1.6, light: 0.92 },
     line = outline(o, 0, 7)
   fill(k, line, back, louvres ? '#1b1a18' : glass)
@@ -243,7 +257,7 @@ function tracery(k: Kit, o: Window, lights: number, { louvres = false, transom =
           [u + half, y, back + 0.16],
           [u + half, y + 0.12, back + 0.02],
           [u - half, y + 0.12, back + 0.02],
-          '#5d5a52'
+          '#3c3934'
         )
       }
     } else for (let y = o.foot + 0.5; y < head; y += 0.52) k.box(u, y, back + 0.03, clear, 0.022, 0.025, came)
@@ -412,11 +426,14 @@ function westGables(k: Kit) {
     }
     const holes: Hole[] = [{ arch: bell, grow: 0.15 }]
     pierced(k, [north, -bay], -0.4, line, mortar, holes, { z: -0.02, more: [n] })
-    stones(k, [north, -bay], [-0.2, 9.5], greyStone, 210, {
+    stones(k, [north, -bay], [-0.2, 9.5], northGable, 210, {
       holes,
       line,
       hidden: buried,
-      grime: (x, y) => 1 - 0.35 * Math.max(0, 1 - Math.abs(x + 6.8) / 1.1) * (y < 4.6 ? 1 : 0),
+      grime: (x, y) =>
+        1 -
+        0.35 * Math.max(0, 1 - Math.abs(x + 6.8) / 1.1) * (y < 4.6 ? 1 : 0) -
+        0.24 * Math.max(0, 1 - (line(x) - y) / 1.2),
     })
     frame(k, bell)
     tracery(k, bell, 2, { louvres: true })
@@ -424,7 +441,7 @@ function westGables(k: Kit) {
     const outer = outline(bell, 0.62, 7, bell.spring).slice(1, -1),
       inner = outline(bell, 0.3, 7, bell.spring).slice(1, -1)
     for (let i = 1; i < outer.length; i++) {
-      const s: Stone = { tint: 'rubble:#d8c6a6', grain: 1, light: 1.2 + 0.7 * chance(i * 3.7) }
+      const s: Stone = { tint: 'rubble:#c5cad5', grain: 1, light: 1.6 + 0.6 * chance(i * 3.7) }
       quad(
         k,
         [...inner[i - 1], 0.012],

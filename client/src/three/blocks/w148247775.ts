@@ -12,6 +12,7 @@ import {
   skin,
   within,
 } from '../regional/churchillGlass'
+import { windowGlass } from '../wallPanel'
 import type { BuildingDetail } from './types'
 
 // Music Centre by DSDHA, completed in 2007. Its plan and sections give the bays,
@@ -34,6 +35,50 @@ const long = 47.5,
 const pale = 'matte:#a9b3a9',
   dark = 'matte:#2b2b2a',
   render = 'matte:#a9adb0'
+
+// DS Pugh, 26 August 2012, https://www.geograph.org.uk/photo/3108989
+// Clear green return at the terrace. Keep a sightline right through the corner
+// and subdue the oak seen through the two lights. No solid room backdrop.
+function cornerLights(k: Kit, l: number, r: number, count: number) {
+  const h = top - foot,
+    y = (top + foot) / 2
+  for (let i = 0; i <= count; i++) {
+    const x = l + ((r - l) * i) / count
+    k.box(x, y, 0.001, 0.016, h, 0.014, '#121d1b')
+    k.box(Math.min(r - 0.05, Math.max(l + 0.05, x)), y, -0.11, 0.075, h, 0.15, '#74806b')
+  }
+  windowGlass(k, (l + r) / 2, y, 0, r - l, h, 0, false, 'plateGlass:#a0f5d9')
+  for (const edge of [foot + 0.04, top - 0.04]) k.box((l + r) / 2, edge, -0.04, r - l, 0.08, 0.1, coping)
+}
+
+// Approximate the dark hedge and paler courses seen in the black glass.
+// Recess the low-contrast bands behind the seals. Sky and moving highlights
+// still come from the shared glass probe, without a second scene render.
+function terraceGlass(k: Kit) {
+  const width = 8 / 7,
+    y = (top + foot) / 2
+  for (let i = 0; i < 7; i++) {
+    const l = 3.5 + i * width,
+      r = l + width,
+      mid = (l + r) / 2
+    const shade = 2.25 + ((i * 5) % 3) * 0.016
+    windowGlass(k, mid, (foot + shade) / 2, -0.12, width, shade - foot, 0, true, 'glass:#151a1c')
+    windowGlass(k, mid, (shade + top) / 2, -0.12, width, top - shade, 0, false, 'glass:#3c3431')
+    // Narrow interruptions in the reflected brick bands suggest the
+    // paired lights on the three storeys across the walk.
+    for (let row = 0; row < 3; row++) {
+      const h = shade + row * 0.89
+      for (const rise of [0.04, 0.6]) quad(k, l, r, h + rise, h + rise + 0.03, -0.076, 'glass:#57524f')
+      if (i % 2 === 0) {
+        windowGlass(k, mid - 0.125, h + 0.33, -0.094, 0.21, 0.51, 0, false, 'glass:#25292d')
+        windowGlass(k, mid + 0.125, h + 0.33, -0.094, 0.21, 0.51, 0, false, 'glass:#413f40')
+      }
+    }
+    quad(k, l, r, foot, top, 0, 'plateGlass:#6b7f87')
+    if (i) k.box(l, y, 0, 0.013, top - foot, 0.019, '#121419')
+  }
+  for (const x of [3.51, 11.49]) k.box(x, y, -0.065, 0.02, top - foot, 0.15, coping)
+}
 
 /** Pale walls, dark floor and lit ceiling behind clear glass. Leave out the sides that are glazed. */
 function room(
@@ -120,13 +165,13 @@ const model: BuildingDetail = {
         }
       })
       side(k, [long, 0], [long, deep], (w) => {
-        clear(k, 0, 3.5, foot, top, 3)
-        skin(k, 3.5, 11.5, foot, top)
-        clear(k, 11.5, w, foot, top, 2)
+        cornerLights(k, 0, 3.5, 3)
+        terraceGlass(k)
+        cornerLights(k, 11.5, w, 2)
       })
       side(k, [long, deep], [recess, deep], (w) => {
         const at = (u: number) => long - u
-        clear(k, 0, at(45), foot, top, 2)
+        cornerLights(k, 0, at(45), 2)
         skin(k, at(45), at(40.5), foot, top)
         // The foyer of the Study Centre leans on this stretch.
         quad(k, at(40.5), at(19.5), 0.3, 3.95, 0, 'plaster:#d5d7d1')

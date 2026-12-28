@@ -71,7 +71,9 @@ export function wall(
 const scans: Record<string, number[]> = { brick: [0.897, 1.055, 1.32], stock: [0.939, 1.016, 1.164] }
 const muted = new Map<string, string>()
 export function cut(finish: string) {
-  const [name, hex] = finish.split(':')
+  const [name, hex, mortar] = finish.split(':')
+  // Pointed brick uses the same colour calculation on boxes and cut faces.
+  if (mortar) return finish
   const scan = scans[name]
   if (!scan) return finish
   let tint = muted.get(finish)

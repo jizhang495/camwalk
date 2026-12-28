@@ -3,9 +3,27 @@
     {
       "name": "Gisborne Court, south range",
       "source": "https://www.british-history.ac.uk/rchme/cambs/pp156-167",
-      "address": "Peterhouse"
+      "address": "Peterhouse, Trumpington Street, Cambridge CB2 1RD"
+    },
+    {
+      "name": "Widened west half from Coe Fen",
+      "source": "https://www.geograph.org.uk/photo/4185235",
+      "windows": "John Sutton, 29 September 2014. Two stone-edged gables with paired lights interrupt a low battlement on the south. A shallow slate slope is visible behind them, with tall crenellated turrets on the corners."
+    },
+    {
+      "name": "West end beside the Whittle Building",
+      "source": "https://www.geograph.org.uk/photo/4714664",
+      "windows": "John Sutton, 25 October 2015. The upper end is blind below a stepped parapet and flues. The south return has a string course and two pointed windows beneath the first attic gable. The boundary hides the ground floor."
+    },
+    {
+      "name": "Turret above the Fen wall",
+      "source": "https://www.geograph.org.uk/photo/8384474",
+      "windows": "Mr Ignavy, 14 August 2026. The reverse view beyond Whittle shows the openings at the crown, darkened brick upper courses and a projecting collar."
     }
   ],
-  "issues": ["The court side mirrors the north range and the outer front is an estimate."],
-  "lastVerified": "2026-12-25"
+  "issues": [
+    "The court side mirrors the north range. The ground openings and the narrower eastern half are estimates.",
+    "The survey gives overall roof levels. The break of pitch, concealed flat, battlement heights, flues and stone tracery are estimated from the Coe Fen views."
+  ],
+  "lastVerified": "2026-12-28"
 }
