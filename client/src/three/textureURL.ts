@@ -26,7 +26,6 @@ export function photoFallbackURL(source: string): string | undefined {
 export const skyline = {
   senate: '/senate/south.jpg',
   caius: '/senate/caius.jpg',
-  stmary: '/market-photo/stmary.jpg',
 }
 
 // These fill the opening view. Show a first pass while the city is
@@ -45,14 +44,7 @@ export const openingPhotos = new Set([
 // Permanent projections with matching previews. Only the opening subset
 // has startup priority. The rest first need an actual close view.
 export function replayablePhoto(file: string) {
-  // Keep the Guildhall and No. 12 out. They also supply individual
-  // windows on other buildings outside the projection's bounds.
-  return (
-    openingPhotos.has(file) ||
-    file.startsWith('/parade-photo/') ||
-    file.startsWith('/market-hill/') ||
-    file === '/market-photo/1-3.webp'
-  )
+  return openingPhotos.has(file) || file.startsWith('/parade-photo/') || file.startsWith('/market-hill/')
 }
 
 export const foreground = new Set([
@@ -103,27 +95,20 @@ export const photoCrops: Record<string, PhotoCrop> = {
   '/parade-photo/4.jpg': trim(1996, 3000, 64, 256, 64, 448),
   '/parade-photo/5.jpg': trim(960, 1276, 0, 192, 576, 192),
   '/parade-photo/6.jpg': trim(1996, 3000, 192, 320, 128, 64),
-  '/parade-photo/13.jpg': trim(960, 1443, 128, 256, 64, 0),
   '/queens/lodge.jpg': trim(1920, 1440, 832, 0, 0, 704),
   '/queens/essex.jpg': trim(1920, 1469, 128, 320, 448, 320),
-  '/queens/tower.jpg': trim(1920, 2559, 192, 640, 832, 256),
   '/queens/bridge.jpg': trim(1920, 1440, 0, 192, 192, 512),
   // Keep the full books and market-passage photos for the reflection shader.
   '/sidney-north/blue-boar.jpg': trim(1920, 1440, 0, 0, 64, 384),
   '/sidney-north/book-upper.jpg': trim(960, 1446, 0, 320, 576, 512),
   '/sidney-north/fopp.jpg': trim(960, 720, 0, 64, 384, 192),
   '/sidney-north/green.jpg': trim(960, 1200, 448, 128, 0, 320),
-  '/sidney-north/grocer.jpg': trim(1920, 1440, 640, 0, 128, 192),
-  '/sidney-north/grocer-entrance.jpg': trim(960, 960, 640, 384, 0, 128),
   '/sidney-north/hobbs.jpg': trim(960, 720, 320, 192, 128, 192),
   '/sidney-north/posters.jpg': trim(960, 720, 192, 192, 320, 192),
   '/sidney-north/stationer.jpg': trim(960, 641, 256, 256, 512, 128),
   '/sidney-north/tea.jpg': trim(960, 720, 0, 64, 448, 128),
-  '/sidney-north/whewell.jpg': trim(960, 1442, 256, 256, 256, 384),
   '/trinity/10.jpg': trim(960, 1283, 448, 192, 64, 384),
   '/trinity/14.jpg': trim(960, 1440, 64, 192, 0, 448),
-  '/trinity/aesop.jpg': trim(960, 1440, 64, 768, 128, 0),
-  '/trinity/angel.jpg': trim(960, 1440, 256, 192, 320, 128),
   '/trinity/gate.jpg': trim(1920, 2261, 320, 320, 384, 192),
   '/trinity/pier.jpg': trim(960, 757, 256, 0, 256, 64),
 }
@@ -143,7 +128,6 @@ export const photoSizes: Record<string, [number, number]> = {
   '/materials/comfy_cafe.jpg': [3072, 1536],
   '/materials/decor_shop.jpg': [3072, 1536],
   '/materials/phone_shop.jpg': [3072, 1536],
-  '/benet/eagle.jpg': [2304, 1728],
 }
 export const roomExposures: Record<string, number> = {
   '/materials/warm_restaurant.hdr': 0.84,

@@ -286,7 +286,7 @@ test('scene uploads are bounded, keep recoverable images and reuse only current 
       assert.ok(!stored.has(file))
       return map
     }
-    const file = '/parade-photo/9.jpg'
+    const file = '/parade-photo/2.jpg'
     const map = await original(file)
     assert.equal(savedPreview(map), preview)
     map.image = preview
@@ -294,7 +294,7 @@ test('scene uploads are bounded, keep recoverable images and reuse only current 
     await detailUpload(map, file, signal)
     assert.notEqual(map.image, preview)
     assert.equal(requests, before)
-    assert.equal(savedPreview(await original('/parade-photo/13.jpg')), undefined, 'different crop')
+    assert.equal(savedPreview(await original('/parade-photo/4.jpg')), undefined, 'different crop')
     assert.equal(savedPreview(await original('/sidney-south/82.jpg')), undefined, 'temporary district')
     noStore = true
     assert.equal(savedPreview(await original(file)), undefined, 'each texture respects its own response')

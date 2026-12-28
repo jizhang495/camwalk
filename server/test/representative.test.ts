@@ -7,7 +7,7 @@ import { representative } from '../../tools/materials/representative'
 
 test('Photographic walls use cropped stone and glazing colours even under a white Kit tint', () => {
   const white = new Color(0xffffff)
-  for (const finish of [...Object.keys(skyline), 'guild']) {
+  for (const finish of Object.keys(skyline)) {
     const mean = representative(finish, white)
     assert(
       mean.every((c) => c > 0.08 && c < 0.5),

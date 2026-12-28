@@ -28,10 +28,8 @@ const means: Record<string, readonly [number, number, number]> = {
   // Linear means over the façade UV crops in StMary, Senate, SenateHill
   // and Guildhall, including their material colour gains. The originals
   // contain sky and grass outside the projection.
-  stmary: [0.25276, 0.22138, 0.18721],
   senate: [0.40768, 0.39075, 0.35175],
   caius: [0.25591, 0.20427, 0.1486],
-  guild: [0.14012, 0.13654, 0.12929],
   // Average the exposed strip of each room behind a 2.4 m pane across
   // all viewing sections. Include shopInterior's 0.43 diffuse factor.
   cafeWindow: [0.07797, 0.07582, 0.07159],
