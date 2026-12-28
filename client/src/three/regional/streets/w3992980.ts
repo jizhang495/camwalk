@@ -138,10 +138,31 @@ export default {
       rear: [2.48, 3.47, 'lean'],
       outrigger: false,
       homes: [
+        // 44 Lower Park Street. Four upper lights across the tall pair
+        // from Jesus Green, https://www.geograph.org.uk/photo/4027559
+        // (23 May 2014). Spacing estimated. No. 43 in lowerPark.ts
+        // already builds the four-pot stack on the shared party wall.
         [
           'w100417647',
           'L',
-          { wall: 'gault:#bda880', paint: '#315146', panes: [3, 2], porch: 'round', garden: 'wall' },
+          {
+            wall: 'gault:#a19489:#bdb3a9:0.89',
+            lintel: 'gault:#b3a597',
+            trim: '#827d78',
+            frame: '#faf9f4',
+            sill: '#f0ede6',
+            stack: 'none',
+            paint: '#315146',
+            panes: [3, 2],
+            heads: [2.38, 5.26],
+            tall: [1.61, 1.61],
+            upperWindows: [
+              [0.21, 1.06, 1],
+              [0.68, 1.06, 1],
+            ],
+            porch: 'round',
+            garden: 'wall',
+          },
         ],
       ],
     },

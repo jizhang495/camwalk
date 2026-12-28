@@ -160,7 +160,7 @@ export function finish(source: Paint, sign: boolean, textures: Map<string, T.Tex
       }
       tint.setScalar(1)
     } else warnings.add('A missing or uncredited diffuse scan was replaced with a flat tint.')
-  } else if (map) {
+  } else if (map || source.name === 'sash' || source.name === 'lattice') {
     label = material.roughness < 0.5 ? 'window' : 'facade'
     if (label === 'window') tint.multiply(new T.Color(0x748b9c))
     warnings.add('Photo and shader backdrops were replaced with tinted surfaces.')

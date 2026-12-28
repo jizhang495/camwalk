@@ -9,6 +9,7 @@ import { bicycle, bikeRacks } from './furniture'
 import { fixtures, streetObstacles, surveyedLamps } from './fixtures'
 import { sidneyLights, sidneyPaving, sidneyWear } from './SidneyPaving'
 import { shoppingStreets } from './ShoppingStreets'
+import { senateCourt, senateLawn } from './senateLawn'
 import { senatePassage } from './SenatePassage'
 import { eastPaving } from './EastPaving'
 import { northPaving } from './NorthPaving'
@@ -23,6 +24,7 @@ import { makeShelter } from './surfaceWear'
 import { walks } from './coveredWalks'
 import { xuPaths } from './XuPaths'
 import { collegeGateSpan } from './collegeGates'
+import { foundressCoping, foundressWall } from './foundressWall'
 import { johnsBoundary } from './regional/johnsIronwork'
 import { paradeForecourt, paradeWall } from './ParadeWall'
 import { paradeCovers, paradeWear } from './ParadePaving'
@@ -56,9 +58,10 @@ export function ground(k: Kit) {
     if (f.id === 'r8117433') {
       const { apron, lip } = marketPaving(k, f)
       plane(k, apron, lip, 'setts:#b7a39e')
-    } else plane(k, f, -0.059, f.id === 'w674008067' ? 'york:#d1cbc0' : 'pavement:#e6dcc9')
+    } else if (f.id === 'w95404091') senateCourt(k, f)
+    else plane(k, f, -0.059, f.id === 'w674008067' ? 'york:#d1cbc0' : 'pavement:#e6dcc9')
   }
-  coreLawns(k)
+  coreLawns(k, senateLawn)
   for (const f of city.grass) if (f.id === 'w229900115') plane(k, f, -0.04, 'aggregate:#ac9177')
   let gardenEdges: Vec2[][] = []
   coreRoads(k, (points) => {
@@ -98,8 +101,13 @@ export function ground(k: Kit) {
   for (const f of city.walls) {
     if (!visibleWall(f)) continue
     // Detailed college masonry uses the same collision lines.
+    if (f.id === foundressCoping.id) {
+      foundressWall(k, f.points)
+      continue
+    }
     if (f.id === 'w147458665' || f.id === 'w147458667') continue
     if (f.id === 'w137017535') continue // Gate of Honour and flanking walls, w137017447
+    if (f.id === 'w137017531') continue // Caius bicycle store w137017437 already faces this collision line.
     const low = f.id === 'w95406723' || f.id === 'w95406726'
     const fence = f.tags.barrier === 'fence'
     const edward = f.id === 'w134521039' || f.id === 'w134521031'

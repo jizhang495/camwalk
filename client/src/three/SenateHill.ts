@@ -1,4 +1,8 @@
-import type { Kit } from './kit'
+import { terrainHeight } from '@camwalk/shared'
+import { rigid, type Kit } from './kit'
+import { schoolsFront, schoolsReturn, schoolsWing, warwickVase } from './oldSchools'
+import { warwickUrn } from './SenatePassage'
+import { caiusPassage } from './blocks/caiusWest'
 import { length, yawOf } from './streetPlan'
 import type { Vec2 } from '../geo'
 
@@ -25,7 +29,7 @@ function wall(k: Kit, [left, right]: Wall, build: (w: number) => void) {
 }
 function patch(
   k: Kit,
-  name: 'schools' | 'caius',
+  name: 'caius',
   left: number,
   right: number,
   base: number,
@@ -33,7 +37,7 @@ function patch(
   cut: Crop,
   depth = 0.054
 ) {
-  const size = name === 'schools' ? [1024, 710] : [640, 430]
+  const size = [640, 430]
   const point = (u: number, v: number): Point => [left + (right - left) * u, base + (top - base) * v, depth]
   const uv = (u: number, v: number): Vec2 => {
     const row = (i: number) =>
@@ -49,56 +53,18 @@ function patch(
     k.tri(point(u, 0), point(v, 1), point(u, 1), material, [uv(u, 0), uv(v, 1), uv(u, 1)])
   }
 }
-function balusters(k: Kit, w: number, count: number, y: number) {
-  k.box(w * 0.5, y, 0.105, w + 0.18, 0.24, 0.58, limestone)
-  k.box(w * 0.5, y + 0.98, 0.105, w + 0.16, 0.126, 0.365, limestone)
-  for (let j = 0; j <= count; j++) {
-    const x = 0.16 + ((w - 0.32) * j) / count
-    k.box(x, y + 0.491, 0.068, 0.402, 0.984, 0.445, limestone)
-    k.cyl(x, y + 1.15, 0.068, 0.109, 0.156, 0.298, grey, 10)
-    k.cyl(x, y + 1.43, 0.068, 0.246, 0.119, 0.367, limestone, 12)
-    k.cyl(x, y + 1.718, 0.068, 0.058, 0.245, 0.219, limestone, 12)
-    if (j === count) break
-    for (let l = 1; l < 7; l++) {
-      const u = x + ((w - 0.32) * l) / (7 * count)
-      k.cyl(u, y + 0.52, 0.09, 0.06, 0.079, 0.86, limestone, 7)
-      k.cyl(u, y + 0.463, 0.09, 0.117, 0.073, 0.276, limestone, 7)
-    }
-  }
-}
 
 function eastRange(k: Kit) {
-  wall(k, schools, (w) => {
-    patch(k, 'schools', 0, w, 0, 13.78, [337, 309, 764, 268, 773, 543, 330, 535])
-    for (const y of [4.94, 5.187, 6.05, 12.87]) k.box(w / 2, y, 0.131, w + 0.119, 0.106, 0.39, limestone)
-    for (let i = 0; i < 5; i++) {
-      const x = (w * (i + 0.5)) / 5
-      k.box(x, 5.46, 0.124, 1.967, 0.128, 0.485, limestone)
-      for (const s of [-1, 1]) k.box(x + s * 1.015, 5.701, 0.11, 0.159, 0.618, 0.312, limestone)
-    }
-    balusters(k, w, 6, 13.81)
-  })
-  for (const [a, b, h] of [
-    [[-30.88, -122.94], [-31.83, -131.77], 14.4],
-    [[-33.14, -152.76], [-33.75, -161.47], 10.4],
-    [[-31.83, -131.77], [-28.11, -132.22], 13.8],
-    [[-29.52, -153.02], [-33.14, -152.76], 13.8],
-  ] as [Vec2, Vec2, number][])
-    wall(k, [a, b], (w) => {
-      patch(k, 'schools', 0, w, 0, h, [781, 293, 973, 282, 979, 543, 782, 541], 0.103)
-      k.box(w / 2, 0.3, 0.102, w, 0.61, 0.3, grey)
-      k.box(w / 2, h - 0.12, 0.102, w, 0.24, 0.48, limestone)
-    })
-  // Bronze urn on a square stone plinth.
-  k.at(-10, 0, -145, 0.07, () => {
-    k.box(0, 0.537, 0, 1.18, 1.126, 1.18, grey)
-    for (const y of [0.095, 1.099]) k.box(0, y, 0, 1.37, 0.167, 1.37, limestone)
-    const bronze = 'metal:#536057'
-    k.cyl(0, 1.378, 0, 0.189, 0.365, 0.395, bronze, 18)
-    k.cyl(0, 1.702, 0, 0.626, 0.216, 0.368, bronze, 24)
-    k.cyl(0, 1.933, 0, 0.668, 0.612, 0.156, bronze, 24)
-    k.cyl(0, 2.019, 0, 0.702, 0.679, 0.055, bronze, 24)
-  })
+  const south: Vec2 = [-31.83, -131.77],
+    north: Vec2 = [-33.14, -152.76]
+  wall(k, schools, (w) => schoolsFront(k, w))
+  wall(k, [south, schools[0]], (w) => schoolsReturn(k, w))
+  wall(k, [schools[1], north], (w) => schoolsReturn(k, w))
+  wall(k, [[-30.88, -122.94], south], (w) => schoolsWing(k, w, false))
+  wall(k, [north, [-33.75, -161.47]], (w) => schoolsWing(k, w, true))
+  // The lawn rises about 0.2 m above the building's foundation.
+  const [x, z] = warwickUrn.pos
+  rigid(k, terrainHeight(x, z), () => k.at(x, 0, z, 1.64, () => warwickVase(k)))
 }
 const honey = 'portland:#e0c49d'
 const dressed = 'portland:#f4dfbb'
@@ -211,9 +177,9 @@ function waterhouseGate(k: Kit) {
 function caius(k: Kit) {
   wall(k, tower, (w) => {
     const gate = w * 0.618
-    // Register each wing independently to keep the arch, statues and oriel aligned.
-    // Stop on the stone string above the arch crown at photo row 287.
-    patch(k, 'caius', 0, gate - 2.79, 4.5, 14.62, [68, 126, 262, 129, 251, 280, 50, 273])
+    // The three west bays meet the corner oriel. Keep the tower and
+    // east wing registered to the stone string at photo row 287.
+    caiusPassage(k, gate - 2.79)
     patch(k, 'caius', gate - 2.79, gate + 2.79, 4.5, 14.62, [262, 129, 379, 133, 376, 284, 251, 280])
     patch(k, 'caius', gate + 2.79, w, 4.5, 14.62, [379, 133, 436, 136, 431, 287, 376, 284])
     k.box(w / 2, 2.249, 0.008, w, 4.54, 0.083, honey)
@@ -276,7 +242,8 @@ function caius(k: Kit) {
     for (const y of [9.531, 9.714, 14.816]) k.box(gate, y, 0.34, 2.721, 0.12, 0.89, trim)
     for (const x of [4.22, 6.94, 16.38]) {
       k.box(x, 15.54, -0.46, 1.953, 2.352, 1.033, trim)
-      patch(k, 'caius', x - 0.975, x + 0.975, 14.41, 16.77, [208, 84, 248, 85, 249, 133, 204, 130], 0.078)
+      if (x < gate) crossWindow(k, x, 14.788, 16.525, 1.297, 0.105)
+      else patch(k, 'caius', x - 0.975, x + 0.975, 14.41, 16.77, [208, 84, 248, 85, 249, 133, 204, 130], 0.078)
       k.tri([x - 1.084, 16.7, 0.112], [x + 1.084, 16.7, 0.112], [x, 18.38, 0.112], trim)
       k.cyl(x, 18.403, 0.102, 0.055, 0.127, 0.675, grey, 8)
     }
@@ -353,16 +320,56 @@ function courtWalls(k: Kit) {
 
 // The Fellows' bicycle shed backs onto the brick boundary wall.
 // https://www.cai.cam.ac.uk/sites/default/files/hero-images/Senate%20House%20Passage.JPG
+// The eastward views show brick darkening below the cap and at the foot,
+// a boarded opening and one small grille. Txllxt TxllxT, 12 September 2010.
+// https://commons.wikimedia.org/?curid=71351213 and ?curid=71351217
 function bicycleShed(k: Kit) {
   wall(k, [[-9.37, -182.95], tower[0]], (w) => {
-    k.box(w / 2, 1.78, 0.032, w, 3.64, 0.122, 'brick:#aba7ad')
-    k.box(w / 2, 3.411, 0.064, w, 0.252, 0.128, 'brick:#cbb9a9')
-    k.box(w / 2, 3.626, -0.037, w, 0.193, 0.445, 'stone:#887e71')
-    k.box(w / 2, 3.76, -0.061, w, 0.135, 0.389, 'stone:#676953', 0.21)
+    // Keep continuous metre UVs through the uneven patches of weathering.
+    const brick = 'brick:#aab0aa:#948371:1'
+    k.box(w / 2, 1.68, 0.026, w, 3.84, 0.112, brick)
+    const levels = [-0.24, 0.34, 1.03, 2.22, 2.94, 3.39, 3.57]
+    const light = [0.26, 0.49, 0.74, 0.59, 0.96, 1, 0.4]
+    const value = (i: number, j: number) => light[j] * (0.9 + 0.19 * Math.cos(2.38 * i + 0.7 * j))
+    const at = (i: number, j: number): Point => [(w * i) / 12, levels[j], 0.093]
+    for (let i = 0; i < 12; i++) {
+      for (let j = 0; j < levels.length - 1; j++) {
+        const a = at(i, j),
+          b = at(i + 1, j),
+          c = at(i + 1, j + 1),
+          d = at(i, j + 1)
+        const p = value(i, j),
+          q = value(i + 1, j),
+          r = value(i + 1, j + 1),
+          s = value(i, j + 1)
+        k.tri(a, b, c, brick, undefined, [p, q, r])
+        k.tri(a, c, d, brick, undefined, [p, r, s])
+      }
+    }
+    k.box(w / 2, 3.523, 0.072, w, 0.089, 0.173, 'stone:#655c4f')
+    k.box(w / 2, 3.626, -0.037, w, 0.193, 0.445, 'stone:#786c59')
+    const stones = Math.round(w / 0.83)
+    for (let i = 0; i < stones; i++)
+      k.box(
+        ((i + 0.5) * w) / stones,
+        3.76,
+        -0.061,
+        w / stones - 0.008,
+        0.135,
+        0.389,
+        i % 3 ? 'stone:#706f58' : 'stone:#5e5c4a',
+        0.21
+      )
+    // A closed timber panel, its position inferred relative to the vent.
+    const panel = 5.42
+    k.box(panel, 0.926, 0.111, 1.091, 2.149, 0.047, '#281e1a')
+    for (let i = -4; i <= 4; i++)
+      k.box(panel + i * 0.114, 0.919, 0.136, 0.105, 2.096, 0.026, i % 3 ? '#553a2a' : '#473025')
+    k.box(panel, 2.031, 0.141, 1.274, 0.135, 0.093, '#40302a')
     const vent = w - 2.29
     k.box(vent, 1.295, 0.1, 1.04, 0.833, 0.051, '#3c352e')
     for (let i = -5; i <= 5; i++)
-      k.box(vent + i * 0.091, 1.295, 0.14, 0.079, 0.8, 0.04, i % 2 ? '#857064' : '#927f72')
+      k.box(vent + i * 0.091, 1.295, 0.14, 0.047, 0.8, 0.04, i % 2 ? '#67584b' : '#746357')
     for (const s of [-1, 1]) {
       k.box(vent + s * 0.518, 1.295, 0.143, 0.055, 0.88, 0.072, '#79635a')
       k.box(vent, 1.295 + s * 0.412, 0.143, 1.04, 0.056, 0.072, '#79635a')

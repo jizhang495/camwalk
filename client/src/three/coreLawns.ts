@@ -4,7 +4,7 @@ import type { Kit } from './kit'
 
 // tools/terrain/lawns.py numbers the existing map vertices in source
 // order and appends the few intersections created by merging overlaps.
-export function coreLawns(k: Pick<Kit, 'convexGround'>) {
+export function coreLawns(k: Pick<Kit, 'convexGround'>, painted?: Vec2[]) {
   const points: Vec2[] = []
   for (const f of city.grass) {
     points.push(...f.points)
@@ -17,7 +17,9 @@ export function coreLawns(k: Pick<Kit, 'convexGround'>) {
     const word = data.charCodeAt(i) | (data.charCodeAt(i + 1) << 8)
     ring.push(points[word & 0x7fff])
     if (word & 0x8000) {
-      k.convexGround(ring, -0.04, 'grass:#70a34e')
+      // Standalone courts can lay their own turf on the same map vertices.
+      if (!painted || !ring.every((point) => painted.includes(point)))
+        k.convexGround(ring, -0.04, 'grass:#70a34e')
       ring = []
     }
   }

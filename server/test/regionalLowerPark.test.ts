@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { backAt, kerbAt } from '../../client/src/three/regional/sturtonEdges'
-import { streetClear } from '../../client/src/three/streetPlan'
+import { onWater, streetClear } from '../../client/src/three/streetPlan'
 import * as street from '../../client/src/three/regional/places/plans/lowerParkStreet'
 import * as garden from '../../client/src/three/regional/places/plans/parkStreetGarden'
 import { walkingRoute } from '../../client/src/geo/walkingRoute'
@@ -31,6 +31,19 @@ import {
 const gap = ([x, z]: Vec2, [u, v]: Vec2) => Math.hypot(u - x, v - z)
 const site = (id: string) => region.buildings.find((b) => b.id === id)!
 const middle = ([x, z]: Vec2, [u, v]: Vec2): Vec2 => [(x + u) / 2, (z + v) / 2]
+
+test('Jesus Ditch excludes landings while the path to Lower Park Street stays clear', () => {
+  // Near the drive, before the bend, and beyond it on Jesus Green.
+  for (const [x, z, pathX, pathZ] of [
+    [254.23, -697.97, 250.75, -700.98],
+    [275.81, -722.93, 272.34, -725.94],
+    [297.74, -750.24, 294.26, -753.25],
+  ]) {
+    assert.ok(onWater(x, z, 0))
+    assert.ok(!streetClear(x, z))
+    assert.ok(streetClear(pathX, pathZ, 0.45))
+  }
+})
 
 test('the plan of Lower Park Street follows the mapped outlines', () => {
   stretches.forEach(({ id }, i) => {

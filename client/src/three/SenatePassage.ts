@@ -26,13 +26,17 @@ const sections: Section[] = [
   [-17.21, -179.26, -182.4, -176.97],
   [-9.37, -179.66, -182.97, -177.52],
   [-4.62, -179.91, -183.2, -177.84],
+  [-2.88, -179.998, -183.273, -177.962],
   [5.82, -180.44, -183.64, -178.57],
   [9.71, -180.65, -183.65, -178.84],
   [16.39, -180.99, -183.67, -178.98],
 ]
 
 type Point = [number, number, number]
-const flags = 'flags:#c9c2b5'
+// Riven brown-grey flags, with a darker strip close to the sheltered
+// walls. Westbound 3 Oct 2022. https://www.geograph.org.uk/photo/7299922
+const flags = 'wornFlags:#baaa8f'
+const margin = 'wornFlags:#a39378'
 const iron = 'metal:#26282b'
 
 function paving(k: Kit) {
@@ -57,30 +61,35 @@ function paving(k: Kit) {
       const uv = p.map(([x, , z], j): Vec2 => {
         const s = j < 2 ? a : b
         const offset = z - s[1]
-        if (finish === flags) return [offset * 0.82, x * 0.75]
+        if (finish === flags || finish === margin) return [offset * 0.82, x * 0.75]
         if (finish.startsWith('flint')) return [offset * 1.35, x * 1.62]
         return [x * 1.28, (z - s[offset < 0 ? 2 : 3]) * 1.65]
       })
       k.tri(p[0], p[1], p[2], finish, [uv[0], uv[1], uv[2]])
       k.tri(p[0], p[2], p[3], finish, [uv[0], uv[2], uv[3]])
     }
-    // Full-width flagging between the gates, and at the narrow east end.
-    if ((a[0] >= -35.63 && b[0] <= -30.51) || a[0] >= -4.62) {
-      strip(
-        (s) => s[2],
-        (s) => s[3],
-        flags
-      )
+    // Full-width flagging at the gates and at the narrow east end.
+    // The near corners of the cobbled margins are visible in both
+    // eastward views. https://commons.wikimedia.org/?curid=71351213
+    if ((a[0] >= -35.63 && b[0] <= -30.51) || a[0] >= -2.88) {
+      const north = (s: Section) => s[2] + 0.37
+      const south = (s: Section) => s[3] - 0.46
+      strip((s) => s[2], north, margin)
+      strip(north, south, flags)
+      strip(south, (s) => s[3], margin)
       continue
     }
     const edge = (side: number) => (s: Section) => s[1] + side * 1.06
     strip(edge(-1), edge(1), flags)
     for (const side of [-1, 1]) {
       const wall = (d: number) => (s: Section) => s[side < 0 ? 2 : 3] - side * d
-      strip(edge(side), wall(0.52), 'flint:#b4a89a', 0.009, 0.001)
-      strip(wall(0.52), wall(0.43), 'cobble:#e7dfd3', 0.001, -0.014)
-      strip(wall(0.43), wall(0.34), 'cobble:#e7dfd3', -0.014, 0.001)
-      strip(wall(0.34), wall(0), 'flint:#9a9286', 0.001, 0.026)
+      // Extend the surface colour only. Past the old drainage run,
+      // the apron stays flush and retains its original walking height.
+      const [edgeY, drainY, wallY] = a[0] < -4.62 ? [0.001, -0.014, 0.026] : [0.009, 0.009, 0.009]
+      strip(edge(side), wall(0.52), 'flint:#97846a', 0.009, edgeY)
+      strip(wall(0.52), wall(0.43), 'cobble:#d1bf9a', edgeY, drainY)
+      strip(wall(0.43), wall(0.34), 'cobble:#d1bf9a', drainY, edgeY)
+      strip(wall(0.34), wall(0), 'flint:#816e56', edgeY, wallY)
     }
   }
 }
@@ -134,7 +143,10 @@ const cycles: [x: number, z: number, angle: number, frame: string, basket?: bool
   [-14.95, -177.76, 1.71, '#264c63'],
 ]
 
+// OSM n1106313196, the Warwick Vase on Senate House lawn.
+export const warwickUrn = { pos: [-5.54, -147.42] as Vec2, r: 0.83, h: 2.25 }
 export const passageFurniture: { pos: Vec2; r: number; h: number }[] = [
+  warwickUrn,
   ...lamps.map((pos) => ({ pos, r: 0.149, h: 4.2 })),
   ...bollards.map((pos) => ({ pos, r: 0.097, h: 0.91 })),
 ]

@@ -21,7 +21,7 @@ The library has 19 repeating sets of colour, normal and roughness maps. Four bri
 | Windows and shop displays | `glass:#354153`, `plateGlass:#a1b7be` | Use reflective `glass` in a [sash](../../client/src/three/blocks/sashWindow.ts). Use a thin transparent `plateGlass` pane over [physical stock](../../client/src/three/blocks/shopDisplays.ts). Avoid stacked transparent panes. |
 | Bare metal and painted iron | `metal:#a3a6a7`, `enamel:#263731` | Exposed metal reflects differently from a coated railing. Use `enamel` for glossy paint or a matte tint for dull paint. |
 | Painted sheet cladding | `ribbedMetal:#dcdbd5` | Run U horizontally across the ribs in metres. The 200 mm folds fade with distance. Model changes of plane, openings and trims. See the [sorting office](../../client/src/three/regional/places/cliftonMail.ts). |
-| Timber and painted joinery | `matte:#805a3e`, `#ede7d8` | Model rails, stiles and boards. Vary timber tints subtly. The walk has no dedicated wood scan. Unknown prefixes fall back to a plain material. |
+| Timber and painted joinery | `weatheredOak:#66646d`, `matte:#805a3e`, `#ede7d8` | Model rails, stiles and boards. For exposed oak, use triangles with UVs in metres and V along the grain, as on [Trinity Great Gate](../../client/src/three/trinityGateMasonry.ts). Its fine grain fades with distance. Use a plain tint for painted joinery and instanced boxes. |
 
 ## Match the brickwork
 
@@ -92,6 +92,8 @@ Look along a wall in slanting light, then turn and walk past it. A normal map ch
 Brick, render and other [weathered walls](../../client/src/three/surfaceWear.ts) already have light variation and splash marks near street level. Avoid a second dark stripe. Add local weathering below a sill or drain only where the reference supports it. On kerbs carry the same distance along the edge across the top and front so joints line up, including on ramps.
 
 Choose a dated photograph before setting up the camera. Compare an unchanged view, the revision and the photograph together. Match position, lens and lighting as closely as practical. Judge material, pattern size and colour separately on the same unobstructed parts. Record differences in sun, exposure or building date. Look at the complete street again after a close crop improves. A better colour reading on one wall says little about missing bays, roof shapes or the wrong pavement.
+
+Check what the previous view got right, too. For example, a deeper doorway can still lose a carved surround or the grain of its timber. Keep or restore those details and recheck the same view and an oblique approach.
 
 ## When a shared finish is missing
 

@@ -1,6 +1,7 @@
 import type { Kit } from './kit'
 import { terrainHeight } from '@camwalk/shared'
 import { buildingLevel } from './foundations'
+import { aisleLight, porchCarving, porchPier } from './stMaryAisle'
 
 // Great St Mary's, OSM w26344507. Local X follows the nave from the measured
 // west door to the market. Historic England list entry 1126084 describes the elevations.
@@ -222,112 +223,27 @@ function tower(k: Kit, openings: typeof windowBay, dial: typeof clock) {
   })
 }
 
-// Project Great St Mary’s tracery and dressed stone from the south churchyard
-// photograph, keeping mouldings and buttresses proud of the plane.
-const churchPhoto = 'stmary:#fffaf3'
-const churchUV = (x: number, y: number): [number, number] => [x / 2048, 1 - y / 917]
-
 // In the 11 Dec 2025 photograph the stone piers narrow towards the eaves.
 // Keep the 3.44 m mapped span at the feet of the buttresses, not the roof.
 const porchX = 10.01
 function southPorch(k: Kit) {
-  type Point = [number, number, number]
-  const uv = ([x, y]: Point) => churchUV(979 + x * (128 - 3 * y), 829 - 120 * y)
-  const front = (a: Point, b: Point, c: Point) => k.tri(a, b, c, churchPhoto, [uv(a), uv(b), uv(c)])
-  const apex: Point = [0, 4.02, 0.024]
-  const crown: Point = [0, 2.58, 0.024]
-  // A real opening in the photograph. The door sits in shadow behind the arch.
+  porchCarving(k)
   k.box(0, 1.34, -1.68, 1.56, 2.68, 0.12, '#201d20')
   k.box(0, 2.89, -1.48, 1.5, 0.6, 2.96, recess)
   k.box(0, 0.033, -0.75, 1.56, 0.066, 1.8, weathered)
   for (const s of sides) {
     k.box(s * 1.125, 1.6, -1.48, 0.75, 3.2, 2.96, stone)
     k.box(s * 0.74, 1.32, -0.85, 0.055, 2.64, 1.54, '#61554b')
-    const corner: Point = [s * 1.5, 3.2, 0.024]
-    const foot: Point = [s * 0.75, 0, 0.024]
-    const spring: Point = [s * 0.75, 1.94, 0.024]
-    front([s * 1.5, 0, 0.024], corner, foot)
-    front(foot, corner, spring)
-    let a = spring
-    for (const [x, y] of [
-      [0.72, 2.12],
-      [0.61, 2.28],
-      [0.44, 2.41],
-      [0.24, 2.5],
-      [0, crown[1]],
-    ]) {
-      const b: Point = [s * x, y, 0.024]
-      front(a, corner, b)
-      k.tri(a, b, [b[0], y, -0.84], recess)
-      k.tri(a, [b[0], y, -0.84], [a[0], a[1], -0.84], recess)
-      a = b
-    }
-    front(crown, corner, apex)
     k.box(s * 0.76, 3.58, -1.43, 1.77, 0.11, 3.07, 'slate:#aca99e', 0, 0, -s * 0.5)
     k.box(s * 0.76, 3.66, 0.07, 1.8, 0.125, 0.22, weathered, 0, 0, -s * 0.5)
-    k.box(s * 1.49, 0.7, -0.05, 0.46, 1.4, 0.67, weathered)
-    k.box(s * 1.47, 1.86, -0.11, 0.35, 0.94, 0.53, stone)
-    k.box(s * 1.45, 2.76, -0.15, 0.26, 0.89, 0.42, dress)
-    k.box(s * 1.49, 0.49, -0.04, 0.49, 0.12, 0.73, dress)
+    k.box(s * 1.49, 0.7, -0.05, 0.46, 1.4, 0.67, porchPier)
+    k.box(s * 1.47, 1.86, -0.11, 0.35, 0.94, 0.53, porchPier)
+    k.box(s * 1.45, 2.76, -0.15, 0.26, 0.89, 0.42, porchPier)
+    k.box(s * 1.49, 0.49, -0.04, 0.49, 0.12, 0.73, weathered)
     k.box(s * 1.49, 1.42, -0.02, 0.49, 0.09, 0.71, weathered, 0.25)
     k.box(s * 1.47, 2.35, -0.11, 0.39, 0.1, 0.59, weathered, 0.29)
-    k.box(s * 0.77, 0.99, 0.044, 0.078, 1.98, 0.15, dress)
-    k.box(s * 0.77, 1.96, 0.058, 0.17, 0.12, 0.18, pale)
-  }
-  // The carved figure and niche project in front of the three-light window.
-  k.box(0, 3.89, 0.09, 0.36, 1.28, 0.37, weathered)
-  front([-0.18, 3.25, 0.29], [0.18, 3.25, 0.29], [0.18, 4.53, 0.29])
-  front([-0.18, 3.25, 0.29], [0.18, 4.53, 0.29], [-0.18, 4.53, 0.29])
-  k.box(0, 3.24, 0.11, 0.44, 0.12, 0.45, weathered)
-  k.box(0, 4.53, 0.11, 0.4, 0.13, 0.43, dress)
-  for (const s of sides) {
-    k.tri([0.17, 4.59, 0.11], [0, 4.59, 0.11 + s * 0.17], [0, 5.28, 0.11], dress)
-    k.tri([-0.17, 4.59, 0.11], [0, 4.59, 0.11 + s * 0.17], [0, 5.28, 0.11], dress)
-  }
-}
-
-function aisleLight(k: Kit, x: number, alternate: boolean, porch: boolean, south: boolean) {
-  const west = south && alternate
-  const halfWidth = south ? (alternate ? 2.62 : 1.99) : 2.196,
-    base = south ? (porch ? 4.48 : 1.85) : porch ? 4.63 : 1.32,
-    top = west ? 9.63 : south ? 9.19 : 9.52
-  // Stop the south crop above the niche. It now stands on the gable.
-  const bottom = south ? 288 : 338
-  const a = porch
-    ? [804, 39, 1162, 45, 1158, bottom, 803, bottom]
-    : alternate
-      ? [232, 19, 719, 30, 707, 578, 215, 578]
-      : [1166, 41, 1541, 46, 1561, 579, 1180, 578]
-  // Fold the photograph over the stone jambs on the passage side. The
-  // mullions and glazing stay together on the original central plane.
-  const jamb = alternate ? 0.16 : 0.13
-  const cuts = south ? [0, jamb, jamb + 0.06, 1 - jamb - 0.06, 1 - jamb, 1] : [0, 1]
-  // The broad west bay has more bare rubble than the crop. Mirror its
-  // clear margins out to the corner quoin and the first buttress, keeping
-  // the yew and the adjacent doorway out of the extended photograph.
-  if (west) {
-    cuts.unshift(-0.25)
-    cuts.push(1.25)
-    k.box(x - 3.83, 5.43, 0.03, 0.36, 8.42, 0.16, weathered)
-  }
-  const uv = (cut: number, i: number, j: number) => {
-    const t = cut < 0 ? 0.1 : cut > 1 ? 0.87 : cut
-    return churchUV(a[i] + t * (a[j] - a[i]), a[i + 1] + t * (a[j + 1] - a[i + 1]))
-  }
-  const point = (t: number, y: number): [number, number, number] => [
-    x + (2 * t - 1) * halfWidth,
-    west && y === base && (t <= jamb || t >= 1 - jamb) ? 1.22 : y,
-    t === jamb || t === 1 - jamb ? 0.22 : 0.033,
-  ]
-  for (let i = 1; i < cuts.length; i++) {
-    const u = cuts[i - 1],
-      v = cuts[i]
-    k.tri(point(u, base), point(v, base), point(v, top), churchPhoto, [uv(u, 6, 4), uv(v, 6, 4), uv(v, 0, 2)])
-    k.tri(point(u, base), point(v, top), point(u, top), churchPhoto, [uv(u, 6, 4), uv(v, 0, 2), uv(u, 0, 2)])
-  }
-  if (!porch) {
-    k.box(x, base + 0.26, 0.12, 3.5, 0.162, 0.384, weathered, south ? 0.12 : 0)
-    if (south) k.box(x, base + 0.13, 0.078, 3.43, 0.086, 0.26, '#8b8171')
+    k.box(s * 0.77, 0.99, 0.044, 0.078, 1.98, 0.15, porchPier)
+    k.box(s * 0.77, 1.96, 0.058, 0.17, 0.12, 0.18, porchPier)
   }
 }
 
@@ -340,23 +256,39 @@ function aisles(k: Kit, south: boolean) {
   const side = south ? 1 : -1
   const length = south ? 35.6 : 35.36
   k.at(length / 2, 0, south ? 10.35 : -11.085, south ? 0.003 : Math.PI - 0.016, () => {
-    k.box(0, 5.08, -0.62, length, 10.16, 1.24, stone)
+    // Keep the outside line at z=0 and leave 260 mm for the recessed glass.
+    k.box(0, 5.08, -0.75, length, 10.16, 0.98, stone)
+    for (const s of sides) k.box(s * (length / 2 - 0.035), 5.08, -0.135, 0.07, 10.16, 0.26, stone)
     battlements(k, 0, 10.19, length, 23)
-    for (const y of [0.32, 1.22, 9.63]) k.box(0, y, 0.09, length, 0.19, 0.33, dress)
+    for (const y of [0.32, 1.22, 9.63])
+      k.box(0, y, 0.09, length, 0.19, 0.33, south && y < 2 ? porchPier : dress)
     if (south) {
-      // The small square openings beneath the most westerly sill.
+      // The small square openings beneath the most westerly sill have
+      // broad stone returns. Keep the previous five positions.
       const x = 4.01 - length / 2
-      k.box(x, 1.58, 0.19, 3.45, 0.88, 0.29, dress)
+      k.box(x, 1.239, 0.19, 3.45, 0.198, 0.29, porchPier)
+      k.box(x, 1.941, 0.19, 3.45, 0.158, 0.29, porchPier)
+      for (let j = -3; j < 3; j++) {
+        const l = j === -3 ? -1.725 : j * 0.66 + 0.24
+        const r = j === 2 ? 1.725 : (j + 1) * 0.66 - 0.24
+        k.box(x + (l + r) / 2, 1.6, 0.19, r - l, 0.524, 0.29, porchPier)
+      }
       for (let j = -2; j <= 2; j++) {
-        k.box(x + j * 0.66, 1.6, 0.34, 0.48, 0.53, 0.04, recess)
-        k.box(x + j * 0.66, 1.6, 0.36, 0.41, 0.46, 0.03, '#2d3033')
+        k.box(x + j * 0.66, 1.6, 0.081, 0.48, 0.524, 0.04, recess)
+        k.box(x + j * 0.66, 1.6, 0.11, 0.41, 0.46, 0.03, '#111219')
       }
     }
     const bays = south ? southBays : Array.from({ length: 9 }, (_, i) => (i * length) / 8)
     for (let i = 0; i < bays.length - 1; i++) {
       const x = side * (bays[i] - length / 2)
       const u = x + (side * (bays[i + 1] - bays[i])) / 2
-      aisleLight(k, u, south ? i === 0 : i % 3 === 0, south ? i === 1 : i === 2, south)
+      const porch = south ? i === 1 : i === 2
+      aisleLight(k, u, bays[i + 1] - bays[i], south && i === 0, porch, south)
+      if (!porch) {
+        const base = south ? 1.85 : 1.32
+        k.box(u, base + 0.26, 0.12, 3.5, 0.162, 0.384, weathered, south ? 0.12 : 0)
+        if (south) k.box(u, base + 0.13, 0.078, 3.43, 0.086, 0.26, '#8b8171')
+      }
       if (i === 2 && !south) entrance(k, u - side * 1.6, 1.85, 2.37)
       if (south && (i === 1 || i === 3)) {
         // Rainwater pipes beside the stepped buttresses, visible from m17.

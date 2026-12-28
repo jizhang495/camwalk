@@ -7,6 +7,8 @@ import type { Kit } from './kit'
 import { Model } from './Model'
 import { frontageLevels } from './MarketPhoto'
 import { wallFooting } from './foundations'
+import { sidneyBellcote } from './sidneyBellcote'
+import { sidneyScreen } from './sidneyScreen'
 
 // OSM street edges, ordered north to south. All elevations use local
 // coordinates with the origin at the centre of the surveyed frontage.
@@ -373,47 +375,6 @@ function masonry(k: Kit) {
     })
   )
 }
-const wave = (u: number, v: number) =>
-  Math.sin(9 * u + 7 * v) * 0.043 + Math.sin(13 * u + 8 * v) * 0.038 + Math.sin(42 * u + 7 * v) * 0.019
-function wisteria(s: Survey) {
-  for (const face of courts)
-    s.face(face, (w) => {
-      // Parallel layers of leaves use separate silhouettes and slightly offset
-      // outer contours, so the growth has visible depth at oblique angles.
-      for (let d = 0; d < 2; d++)
-        for (let j = 0; j < 3; j++) {
-          const a = w * (j / 3 - 0.5),
-            b = w * ((j + 1) / 3 - 0.5)
-          const crop: Crop = j === 1 ? [139, 398, 499, 478] : [521, 402, 835, 479]
-          s.patch(
-            crop,
-            (u, v) => {
-              const x = mix(a, b, u),
-                q = wave(x, v)
-              const low = 1.637 + 0.086 * Math.sin(2.54 * x) + 0.027 * Math.cos(8 * x)
-              const high = 3.803 + 0.137 * Math.sin(x * 1.164) + 0.136 * Math.cos(x * 0.711)
-              return [
-                x,
-                mix(low, high, v) - 0.087 * d + q,
-                0.25 + 0.243 * Math.sin(Math.PI * v) + q - 0.298 * d,
-              ]
-            },
-            54,
-            8
-          )
-        }
-      s.patch(
-        [410, 400, 605, 481],
-        (u, v) => [w * (u - 0.5), 3.246 + 0.23 * Math.sin(15 * u), 0.04 - v * 1.281],
-        30,
-        2
-      )
-    })
-  s.face(clock, () => {
-    s.plane(-1.41, 1.41, 10.628, 13.047, 0.099, [458, 353, 505, 381])
-    s.plane(-1.057, 1.057, 13.041, 15.624, 0.094, [467, 310, 497, 351])
-  })
-}
 function gardenWall(s: Survey) {
   for (const face of garden)
     s.face(face, (w) => {
@@ -436,58 +397,13 @@ function screens(k: Kit) {
   for (const wall of courts)
     on(k, wall, (w) => {
       const low = wallFooting(...wall, base(wall), -0.035)
-      k.box(0, (1.827 + low) / 2, -0.019, w + 0.04, 1.827 - low, 0.445, 'brick:#e7d5bc')
-      for (const y of [0.145, 1.841]) k.box(0, y, 0.014, w + 0.041, 0.172, 0.585, honey)
       k.box(0, 2.447, -0.123, w, 1.136, 0.057, iron)
       const n = Math.round(w / 0.135)
       for (let j = 0; j < n; j++) {
         const x = ((j + 0.5) / n - 0.5) * w
         k.box(x, 2.331, 0.168, 0.022, 1.031, 0.023, iron)
       }
-      // Loose racemes emerge at intervals among individual leaflets. Keep
-      // the variety deterministic when this part of the street is revisited.
-      let seed = Math.round(w * 1000)
-      const random = () => ((seed = Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
-      const palette = ['#496c27', '#5b7425', '#698336', '#364d17', '#344911', '#486328', '#7b9237', '#91a63a']
-      for (let stem = 0; stem < 365; stem++) {
-        const start = (random() - 0.5) * w
-        const high = 3.803 + 0.137 * Math.sin(start * 1.164) + 0.136 * Math.cos(start * 0.711)
-        const y = 2.001 + random() * (high - 1.864)
-        const depth = 0.417 + 0.214 * Math.sin((Math.PI * (y - 1.71)) / 2.02) + random() * 0.163
-        const incline = random() - 0.5
-        const height = 0.133 + random() * 0.392
-        for (let j = 0; j < 7; j++) {
-          const t = j / 7,
-            x = start + incline * t * 0.463,
-            a = y - t * height,
-            z = depth + 0.053 * Math.cos(t * 3.1416)
-          const size = 0.052 + random() * 0.079
-          const d = j % 2 ? 1 : -1
-          const colour = palette[Math.floor(random() * (y > 3 ? 8 : 6))]
-          k.tri(
-            [x, a, z],
-            [x + size * d, a - size * 0.15, z + 0.045],
-            [x + size * d * 1.56, a - size * 0.753, z],
-            colour
-          )
-          k.tri(
-            [x, a, z],
-            [x + size * d * 1.56, a - size * 0.753, z],
-            [x + size * d * 0.576, a - size * 0.718, z + 0.035],
-            colour
-          )
-        }
-        if (random() < 0.137) {
-          const height = 0.192 + random() * 0.312
-          for (let j = 0; j < 10; j++) {
-            const t = j / 10,
-              r = 0.019 + (1 - t) * 0.031
-            const x = start + Math.sin(j * 2.86) * r * 0.76 + t * incline * 0.168,
-              z = depth + 0.067 + Math.cos(j * 2.86) * r * 0.763
-            k.ball(x, y - 0.05 - height * t, z, r, r * 0.865, r * 0.921, t < 0.531 ? '#9681b4' : '#b8a2cd')
-          }
-        }
-      }
+      sidneyScreen(k, w, low, wall === courts[0] ? 'hall' : 'chapel')
     })
   for (const face of garden)
     on(k, face, (w) => {
@@ -506,11 +422,7 @@ function screens(k: Kit) {
   })
   on(k, clock, () => {
     k.box(0, 10.848, -0.701, 2.836, 4.457, 1.543, stone)
-    k.box(0, 14.183, -0.746, 2.14, 2.924, 1.627, stone)
-    for (const d of [-1, 1]) {
-      k.cyl(d * 1.027, 15.731, -0.179, 0.031, 0.193, 1.677, trim, 7)
-      k.box(d * 0.542, 15.829, -0.665, 1.344, 0.114, 1.749, trim, 0, 0, -d * 0.643)
-    }
+    sidneyBellcote(k)
   })
 }
 
@@ -643,7 +555,6 @@ export const sidneyCollegeImages = [
   ['wall', gardenWall, 1.323, 640],
   ['range', ranges, 1.154, 640],
   ['oriel', oriels, 1.021, 1446],
-  ['wisteria', wisteria, 0.933, 640],
   ['montagu', montagu, 1.149, 1437],
   ['sussex', sussex, 1.071, 1544],
   ['little', little, 1.056, 638.5],

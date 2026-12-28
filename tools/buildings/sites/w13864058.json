@@ -11,12 +11,29 @@
       "address": "Trinity Lane",
       "source": "https://www.greatercambridgeplanning.org/media/yhmj3edc/trinity-lane.pdf#page=1",
       "windows": "The 2016 Trinity Lane appraisal identifies the ashlar-faced north range. Model the high basement and iron bars facing the narrow gutter, with the stone cross windows of the Trinity Street frontage above."
+    },
+    {
+      "name": "Waterhouse Building · west end of the Tree Court range",
+      "address": "North side of Senate House Passage, Gonville & Caius College, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Senate_House_Passage_-_View_ENE_on_Gonville_%26_Caius_College_1876_Alfred_Waterhouse_-_Stephen_Hawking_was_a_fellow_of_this_College.jpg",
+      "windows": "Txllxt TxllxT’s view of 12 September 2010 shows the near octagonal oriel above the end of the brick boundary wall. Its tall transomed lights sit over pierced panels. Pale courses cross the darker end wall behind a hooded figure and a rainwater pipe."
+    },
+    {
+      "name": "Waterhouse Building · west skyline",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Senate_House_Passage_-_View_ENE_along_Senate_House_on_Gonville_%26_Caius_College_1876_Alfred_Waterhouse_-_Stephen_Hawking_was_a_fellow_of_this_College.jpg",
+      "windows": "The wider view by Txllxt TxllxT on 12 September 2010 shows two faceted slate roofs with metal finials, a panelled chimney with a row of pots, and a small arcade beneath the eaves. Historic England entry 1115408 identifies the Waterhouse ranges at Tree Court."
+    },
+    {
+      "name": "Senate House Passage · three bays west of the tower",
+      "source": "https://www.geograph.org.uk/photo/4290446",
+      "windows": "N Chadwick’s view shows two rows of paired lights with a broad centre pier in the middle bay. The upper windows sit over a row of pierced panels. The two dormers west of the tower have paired lights under triangular gables."
     }
   ],
   "issues": [
     "The gate is shown closed at the mapped wall. The passage, inner arch with its Humilitatis inscription and lodge interior are outside the playable street.",
     "The opening, mouldings and adjacent oriel spacing are estimated from photographs. The shield, ironwork and lower door panels are simplified.",
-    "The bay count, basement vents and ironwork on the Trinity Lane return are estimates. The junction with the lower adjacent range follows the mapped footprints."
+    "The bay count, basement vents and ironwork on the Trinity Lane return are estimates. The junction with the lower adjacent range follows the mapped footprints.",
+    "The 4.85 m survey edge fixes the ends of the west wall. The depths of the oriels, heights of the caps and stack, and the less visible northern lights are estimates. The niche figure and pierced ornament are simplified."
   ],
-  "lastVerified": "2026-12-21"
+  "lastVerified": "2026-12-28"
 }

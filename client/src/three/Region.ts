@@ -51,6 +51,8 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
   // the way to the bank. A second 5 m path around either boundary would
   // float above the Cam. Keep the original ways for names and navigation.
   if (f.id === 'w136330917' || f.id === 'w165737343') return
+  // The Senate House walk and landing are closed outlines paved as core plazas.
+  if (f.id === 'w95404091' || f.id === 'w241715124') return
   // The boardwalk and alley apron already cover this short link.
   if (f.id === 'w1421108252') return
   if (onHillsApproach(f, index) || f.id === quayside) return

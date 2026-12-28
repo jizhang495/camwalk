@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "The Old Schools · East Range",
+      "address": "Senate House Hill, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8220986",
+      "windows": "Alan Murray-Rust, 26 December 2025, looking across the Senate House lawn. Five arches face the lawn beneath a Venetian window and four multi-pane sashes with triangular pediments. Six urns stand above the projecting front. The recessed end bays have round-headed ground-floor windows, blind niches and larger Venetian windows above."
+    },
+    {
+      "name": "The Old Schools · East Range",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126279",
+      "windows": "Historic England identifies Stephen Wright’s 1754–58 Portland stone elevations and the rusticated open loggia. The five projecting bays and the two end bays together form the seven-bay east front. See w135762297 for the opposite elevation towards Cobble Court."
+    },
+    {
+      "name": "Warwick Urn",
+      "address": "Senate House lawn, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1122675",
+      "windows": "Historic England identifies this bronze copy of the Warwick Vase on a stone-cased plinth. The 2025 photograph shows two loop handles, a broad lip and inset pedestal panels. Its position follows OSM n1106313196. Handles and cast relief are simplified, dimensions estimated and the inscription omitted."
+    }
+  ],
+  "issues": [
+    "SenateHill supplies the projecting east front, short returns and lawn elevations of w135762296 and w135762301. Their mapped outlines and survey roofs are separate. The northern wing’s survey eaves are lower than the front cornice in the photograph.",
+    "Opening depths, glazing divisions, stone carving and urn profiles are estimates. The loggia is closed to through movement in the game."
+  ],
+  "lastVerified": "2026-12-28"
+}
