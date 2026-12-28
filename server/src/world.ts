@@ -615,6 +615,8 @@ export function createWorld(
           finishLift()
           socket.emit('fleet', fleet.snapshot(room, player))
           correctPose()
+          // A failed punt arrival also cancels the rider's predicted dismount.
+          if (player.bike) sendBicycles()
           socket.emit('notice', change)
           return
         }
