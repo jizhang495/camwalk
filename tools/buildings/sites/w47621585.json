@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Unex House, north elevation facing the drive to City House",
+      "address": "132–134 Hills Road, Cambridge CB2 8PA",
+      "source": "https://commons.wikimedia.org/wiki/File:Hills_Rd_(A1307)_-_geograph.org.uk_-_3776173.jpg",
+      "windows": "N Chadwick, 5 October 2013. Two dark-edged gables align with the round-headed lights on the projecting north wall. A slate slope is visible above the strip of glazing between them. Broad buff brick piers frame a low parking opening. The recessed west wing has two shorter rows of openings. The red building across the drive is City House."
+    },
+    {
+      "name": "Unex House, Hills Road frontage",
+      "source": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/f561b0602083672bc7883245132f2a8d-unex-house-brochure-march-26.pdf#page=2",
+      "windows": "The March 2026 Bidwells and JLL particulars still show buff brick, gables and round heads, with parking on site. The photographs are undated and do not verify every opening on the north side. Cambridge planning report C/03/0613, section 1, describes the brick banding and slate roof. https://democracy.cambridge.gov.uk/Data/Planning/20030903/Agenda/C030613FP%20126-130%20Hills%20Road.pdf#page=1"
+    }
+  ],
+  "issues": [
+    "P068 is an oblique, partial match. Edge 8 is the projecting 12.25 m wall, with edge 6 on the street side and edge 10 to the west. A tree obscures part of the lower wall. The opening widths, deck levels, rails, recess depth, colours and glazing on the bridge approach are estimates. The slot pattern on edge 4 is inferred from edge 10.",
+    "The tree in the 2013 view coincides with an isolated crown in the Environment Agency 2022 1 m composites, TL4555. First returns minus terrain yield 29 cells at least 3.5 m high around E545982.6 N256935.6. Their 90th percentile is 7.2 m and their equivalent circular diameter is 6.1 m. The stem is estimated at the crown centre. Species and present condition are unknown.",
+    "The regional survey gives one height of 15.1 m, used as the limit for the two gable peaks. The 13.8 m eaves, 14.85 m wing ridges, verge trim, roof pitches, hips and valleys are estimates from the oblique view. The unseen roof behind the north slopes is simplified to a flat deck. The heights of the side windows and grilles are inferred. The parking recesses are closed at the back and the drive stays outside the footprint.",
+    "No tenant signs. Savills announced its move from Unex House on 15 January 2026. https://www.savills.com/insight-and-opinion/savills-news/385944/savills-announces-plans-to-relocate-to-new-cambridge-offices"
+  ],
+  "lastVerified": "2026-12-28"
+}

@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Travelodge Cambridge Newmarket Road",
+      "address": "180–190 Newmarket Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Travelodge,_Newmarket_Rd_-_geograph.org.uk_-_5219958.jpg",
+      "windows": "N Chadwick, 3 June 2016, looking south across the dual carriageway. The projecting entrance on edge 18 has two unequal glazed screens with more crossbars on the left and landing rails on the right. Steps lead to recessed glass doors on the left under the canopy."
+    },
+    {
+      "name": "Newmarket Road pedestrian entrance",
+      "source": "https://www.travelodge.co.uk/hotels/577/Cambridge-Newmarket-Road-hotel",
+      "windows": "The hotel distinguishes the steps on Newmarket Road from its accessible ramp on Harvest Way."
+    }
+  ],
+  "issues": [
+    "The stepped parapet identifies the 6.18 m projecting bay. The original P042 comparison faced edge 20 of the west wing. The photograph's precise camera position is uncertain.",
+    "Screen proportions, frame colours, the 2.2 m recess, five rises and extent of the flagged apron are estimates. The night exposure does not establish daylight colours or paving bond. The name is set in plain lettering.",
+    "The steps stay inside the existing footprint. No public interior or new walking route is modelled. The other elevations, parapet, roof and plant retain the street study's estimates."
+  ],
+  "lastVerified": "2026-12-28"
+}

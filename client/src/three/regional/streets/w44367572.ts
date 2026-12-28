@@ -4,7 +4,7 @@ import type { StreetStudy } from '../streetStudies'
 // the north frontage between Coleridge Road and Palgrave Terrace.
 // The local history contrasts the smaller northern cottages with the
 // houses south of the road. The numbered histories and the photograph
-// at Derby Road indicate former shops in the rows. Keep them unsigned.
+// at Derby Road indicate former shops in the rows. Keep uncertain ones unsigned.
 // https://capturingcambridge.org/coleridge/cherry-hinton-road/cherry-hinton-road-history/
 // https://capturingcambridge.org/projects/coleridge/cherry-hinton-road/
 // https://capturingcambridge.org/coleridge/cherry-hinton-road/125-cherry-hinton-road/
@@ -50,7 +50,16 @@ export default {
               3: { paint: '#704738', coat: 'painted:#e8e1ce' },
               4: { paint: '#335055', garden: 'beds', loft: ['light'] },
               5: { paint: '#3b4740', shop: { paint: '#3d554c', door: 'right', awning: '#b8ab8c' } },
-              6: { paint: '#4a3a32', shop: { paint: '#414546', door: 'left', stall: 0.32, round: 1.67 } },
+              // No. 102, John Sutton, 28 March 2019. The pharmacy has
+              // its own display on the first return in places/rockRoadShops.
+              // https://www.geograph.org.uk/photo/6103026
+              6: {
+                paint: '#596062',
+                doorStyle: 'none',
+                lower: [],
+                shop: { paint: '#62686a', fascia: '#f6f5ed', door: 'right', stall: 0.2, high: 3.08 },
+                walls: { right: { door: 0.135 } },
+              },
             },
           },
         ],

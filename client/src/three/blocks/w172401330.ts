@@ -12,9 +12,11 @@ import type { BuildingDetail } from './types'
 
 // Hythe House, 21 Portugal Place, the north-east end of the red-brick row. Its end
 // wall is in brown gault brick with an orange quoin at the front.
-// https://www.geograph.org.uk/photo/4448741 (26 April 2015)
-// https://www.geograph.org.uk/photo/7795864 (27 April 2024)
-// The end wall and the rear wing are seen from above only, so their windows are estimates.
+// https://www.geograph.org.uk/photo/1012119 (Sebastian Ballard, 11 October 2008)
+// The further white bay and dormer stand just before the change to gault brick.
+// https://www.geograph.org.uk/photo/6224647 (John Sutton, 30 July 2019)
+// The view past the Hawks' Club shows the arched doorway and the orange quoin.
+// Windows on the obscured end wall and rear wing are estimates.
 const end = 'stock:#d3cbba',
   wing = 8.2
 

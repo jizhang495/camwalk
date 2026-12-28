@@ -1,4 +1,6 @@
+import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
+import type { Kit } from '../kit'
 import { deck, opening, sliders } from '../regional/accordiaParts'
 import { pierced, type Opening } from '../regional/ironworksParts'
 import { threshold, walls } from '../regional/placeParts'
@@ -15,9 +17,46 @@ import type { BuildingDetail } from './types'
 const gault = 'stock:#cfcabe',
   slate = 'slate:#69727b',
   chalk = 'matte:#e3e2db'
+// Stephen McKay, 27 May 2012, https://www.geograph.org.uk/photo/2972277
+// The lowest pale strip meets the door head. The other two cross the
+// sashes. Estimate the heights in whole courses of the shared stock.
+const millStock = 'stock:#d9f8ff:#98a098:0.68'
+const buff = 'stock:#e1ffff:#adbdb8:0.31'
+const courses = [
+  [30 / 13, 36 / 13, buff],
+  [50 / 13, 56 / 13, buff],
+  [76 / 13, 82 / 13, buff],
+] as const
+const red = 'stock:#e39280:#98a098:0.56'
+const grey = 'stock:#a3becb:#98a098:0.61'
 const iron = 'metal:#40494b',
   h = 7.4,
   ridge = 12
+
+// Scattered red and grey faces in the mixed courses. The stock UVs run
+// six stretcher/header pairs per 2 m, starting on source row 25.
+function millBricks(k: Kit, width: number, openings: Opening[]) {
+  const random = rng(143469256)
+  const pairs = Math.ceil((width * 3) / 2)
+  for (let row = 1; row < 13 * (h - 0.2); row++) {
+    const y = (row + 0.5) / 13
+    if (courses.some(([low, high]) => y > low && y < high)) continue
+    for (let i = -pairs; i <= pairs; i++) {
+      const pick = random()
+      if (pick > 0.09) continue
+      const header = random() < 0.5
+      const w = header ? 1 / 9 : 2 / 9
+      const x = i / 3 - (row % 2 ? 0 : 1 / 6) + (header ? 5 / 18 : 1 / 9)
+      if (Math.abs(x) + w / 2 > width / 2 - 0.03) continue
+      if (
+        openings.some((o) => Math.abs(x - o.x) < (w + o.w) / 2 + 0.15 && y > o.y - 0.17 && y < o.y + o.h + 0.26)
+      )
+        continue
+      panel(k, x, y, 0.012, w, 1 / 13, pick < 0.05 ? red : grey)
+    }
+  }
+}
+
 const model: BuildingDetail = {
   id: 'w143469256',
   name: 'Millworks',
@@ -103,7 +142,10 @@ const model: BuildingDetail = {
           }
         }
       }
-      pierced(k, [-w / 2, w / 2], [base, h], gault, cuts)
+      if (i === 10) {
+        pierced(k, [-w / 2, w / 2], [base, h], millStock, cuts, courses)
+        millBricks(k, w, cuts)
+      } else pierced(k, [-w / 2, w / 2], [base, h], gault, cuts)
       if (w > 2.4) {
         k.box(0, h - 0.084, 0.069, w, 0.151, 0.174, iron)
         if (w > 7) k.box(w / 2 - 0.18, h / 2, 0.077, 0.106, h, 0.125, iron)

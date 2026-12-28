@@ -55,7 +55,15 @@ export function petersfieldStreet(k: Kit, a: Vec2, b: Vec2, half: number, sample
   const size = length(a, b)
   const at = (s: number, r: number, y: number) => sample((s - start) / size, r + millShift(s), y)
 
-  function band(from: number, to: number, l: number, r: number, y: number, tint: string) {
+  function band(
+    from: number,
+    to: number,
+    l: number,
+    r: number,
+    y: number,
+    tint: string,
+    layout?: (s: number, d: number) => Vec2
+  ) {
     const low = Math.max(from, start),
       high = Math.min(to, start + size)
     if (high - low < 0.0001) return
@@ -66,9 +74,12 @@ export function petersfieldStreet(k: Kit, a: Vec2, b: Vec2, half: number, sample
         q = at(x, r, y),
         v = at(u, r, y),
         w = at(u, l, y)
-      const uv = ([X, , Z]: Point) => millUV(X, Z)
-      k.tri(p, q, v, tint, [uv(p), uv(q), uv(v)])
-      k.tri(p, v, w, tint, [uv(p), uv(v), uv(w)])
+      const uv = ([X, , Z]: Point, s: number, d: number) => (layout ? layout(s, d) : millUV(X, Z))
+      const a = uv(p, x, l),
+        b = uv(q, x, r),
+        c = uv(v, u, r)
+      k.tri(p, q, v, tint, [a, b, c])
+      k.tri(p, v, w, tint, [a, c, uv(w, u, l)])
     }
     let x = low
     for (const [s] of offsets)
@@ -79,6 +90,32 @@ export function petersfieldStreet(k: Kit, a: Vec2, b: Vec2, half: number, sample
     strip(x, high)
   }
   band(10.1, 132.5, -half, half, 0.001, 'asphalt:#aaa8a2')
+
+  // Nos 36A and 36, Keith Edkins, 25 Dec 2020. The dark channels meet
+  // the outer piers. Slab count, inset widths and drain type are estimates.
+  // https://www.geograph.org.uk/photo/6713827
+  function shopWalk(from: number, to: number, outer: number) {
+    const west = 35.65,
+      east = 46.85,
+      pitch = (east - west) / 24
+    // Turn the three 580 mm courses of the pavement scan across the walk.
+    // The 13th joint reaches the shared pier at station 41.71. Keep four
+    // small blocks per flag through the inset courses, even at the bend.
+    const flags = (s: number, d: number): Vec2 => [d - half, ((s - west) / pitch) * 0.58 - 0.021]
+    const inset = (s: number, d: number): Vec2 => [d * 2.4, ((s - west) / pitch) * 4 * 0.45]
+    const grey = 'pavement:#efe4d0',
+      trim = 'flags:#cbbfaf'
+    band(from, west - 0.11, half, outer, 0.014, 'york:#dbccb6')
+    band(west - 0.11, west, half, outer, 0.014, 'grate:#555451')
+    band(west, east, half, 3.44, 0.014, trim, inset)
+    band(west, east, 3.44, 5.91, 0.014, grey, flags)
+    band(west, east, 5.91, 6.22, 0.014, trim, inset)
+    band(west, east, 6.22, 8.58, 0.014, grey, flags)
+    band(west, east, 8.58, outer, 0.014, trim, inset)
+    band(east, east + 0.11, half, outer, 0.014, 'grate:#555451')
+    band(east + 0.11, to, half, outer, 0.014, 'york:#dbccb6')
+  }
+
   function pavement(side: number, from: number, to: number, outer: number) {
     const south = side > 0
     function course(x: number, u: number, l: number, r: number, y: number, tint: string) {
@@ -86,7 +123,8 @@ export function petersfieldStreet(k: Kit, a: Vec2, b: Vec2, half: number, sample
     }
     // Slabs extend a little under the facades, including the steps in the
     // wall at 34/36A and the recessed No. 48. The side streets stay open.
-    course(from, to, half, outer, 0.014, south && to < 62 ? 'york:#dbccb6' : grey)
+    if (south && to < bend) shopWalk(from, to, outer)
+    else course(from, to, half, outer, 0.014, grey)
     course(from, to, half - 0.015, half + 0.192, 0.017, 'grate:#756f62')
     const count = Math.ceil((to - from) / 0.916)
     for (let i = 0; i < count; i++) {

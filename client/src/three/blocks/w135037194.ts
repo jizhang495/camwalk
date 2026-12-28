@@ -1,6 +1,6 @@
 import type { Kit } from '../kit'
 import { coventShop } from '../regional/millCoventShops'
-import { bar, panel, quad } from '../regional/millPanels'
+import { bar, bevel, panel, quad } from '../regional/millPanels'
 import { sashLight, stopEnd } from '../regional/millPenguin'
 import type { BuildingDetail } from './types'
 
@@ -54,9 +54,12 @@ function signage(k: Kit, w: number) {
 }
 
 function garments(k: Kit, w: number) {
-  // Look past the two separate rails into the bright back room. The
-  // central passage stays visible through the pair of green door leaves.
-  k.box(0, 1.448, -0.39, w, 2.827, 0.842, 'shopWindow:#48545c')
+  // The central passage reads darker than the side windows in Keith
+  // Edkins's 25 Dec 2020 view. Estimate shallow returns behind the glass.
+  // https://www.geograph.org.uk/photo/6713827
+  panel(k, 0, 1.448, 0.026, w, 2.827, '#48463e')
+  panel(k, 0, 1.074, 0.034, 1.5, 1.84, '#202524')
+  bevel(k, 0, 1.074, 0.114, 1.66, 2, 0.08, 0.08, '#3b403b')
   for (const s of [-1, 1]) {
     const x = s * 1.619
     panel(k, x, 1.794, 0.051, 1.483, 0.023, '#a9a79d')
@@ -174,7 +177,7 @@ const model: BuildingDetail = {
   aliases: ['36 Mill Road'],
   view: [1164.84, 316.62, 1161.55, 330.15, 3.36],
   ...coventShop(
-    { front: [1163.8, 331.5], wall: 'stock:#c8bb9f', eaves: 5.88, ridge: 7.52, end: 'east' },
+    { front: [1163.8, 331.5], wall: 'stock:#e4e9ed:#b4ab9d:0.84', eaves: 5.88, ridge: 7.52, end: 'east' },
     cleaners
   ),
 }

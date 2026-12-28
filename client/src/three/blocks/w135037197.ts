@@ -13,7 +13,7 @@ const maroon = '#743f48',
   timber = '#45282e',
   ivory = '#efe0bc',
   iron = 'metal:#393638',
-  stock = 'stock:#b6ab92'
+  stock = 'stock:#d6dadf:#aaa294:0.84'
 
 function upstairs(k: Kit) {
   const run = 0.48,
@@ -264,7 +264,9 @@ function counter(k: Kit, w: number) {
     divider = door - 0.625
   const span = divider - left,
     centre = (divider + left) / 2
-  k.box(0, 1.364, 0.021, w - 0.399, 2.749, 0.026, 'restaurantWindow:#513b37')
+  // Keep the entrance in deeper shade than the counter under the menu boards.
+  panel(k, 0, 1.364, 0.018, w - 0.399, 2.749, '#211e20')
+  panel(k, centre, 1.59, 0.029, span, 1.4, '#3a3432')
   // Dark soffit, menu displays and a slatted return beside the recessed
   // door. Keep the view through the counter and across the entrance.
   panel(k, 0, 2.492, 0.042, w - 0.514, 0.421, '#544541')
@@ -281,6 +283,11 @@ function counter(k: Kit, w: number) {
   panel(k, centre, 0.682, 0.068, span - 0.032, 0.508, '#826249')
   for (let i = 1; i < 21; i++) panel(k, left + (i * span) / 21, 0.677, 0.074, 0.029, 0.484, '#533b2f')
   bar(k, centre, 0.949, 0.131, span, 0.071, 0.109, '#d4c4ac')
+  // Small yellow bottle just beyond the centre mullion in the 2020 view.
+  const bottle = centre + 0.199
+  k.cyl(bottle, 1.075, 0.082, 0.042, 0.042, 0.181, '#dba732', 8)
+  k.cyl(bottle, 1.193, 0.082, 0.02, 0.02, 0.055, '#f0bf42', 8)
+  panel(k, bottle, 1.085, 0.126, 0.063, 0.058, '#a74231')
   for (const x of [-1.474, 0.165, 1.668]) {
     for (const i of [-1, 0, 1]) {
       const y = 2.487 + i * 0.157

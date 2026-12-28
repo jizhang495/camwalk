@@ -105,8 +105,11 @@ export function busStops(k: Kit) {
   // https://www.onthemarket.com/details/16528440/
   k.at(14.13, 0.014, 7.68, 0, () => hoop(k))
   k.at(14.18, 0.014, 7.526, pi / 2, () => bicycle(k, '#546e7f', false))
-  for (const x of [36.85, 38.16]) k.at(x, 0.014, 8.625, pi / 2, () => hoop(k))
-  k.at(37.01, 0.014, 8.614, 0, () => bicycle(k, '#923e31', true))
+  // The hoops straddle the 36/36A pier (x = 41.55 in this frame).
+  // Estimate spacing and setback from Keith Edkins, 25 Dec 2020.
+  // https://www.geograph.org.uk/photo/6713827
+  for (const x of [41.42, 42.35]) k.at(x, 0.014, 8.26, pi / 2, () => hoop(k))
+  k.at(41.58, 0.014, 8.25, 0, () => bicycle(k, '#923e31', true))
   k.at(44.55, 0.014, 5.082, 0, () => lamp(k))
 }
 

@@ -11,8 +11,11 @@ import type { BuildingDetail } from './types'
 
 // 22A Portugal Place, the south-west end of the Hythe House row, set back from the
 // painted fronts of 23 to 27. Behind the first 8 m it drops to two storeys.
-// https://www.geograph.org.uk/photo/4448741 (26 April 2015)
-// https://www.geograph.org.uk/photo/517242 (5 August 2007)
+// https://www.greatercambridgeplanning.org/media/1533/historic-core-appraisal-2016-portugal-place.pdf
+// Pages 2–3 identify 22A as part of the pebble-dashed row.
+// https://www.geograph.org.uk/photo/7602051 (John Sutton, 20 September 2023)
+// The bay is partly visible beyond the scaffold. The doorway and panel colour
+// are estimated from the adjoining houses.
 // The depth and height of the lower part follow the lidar surface of 2022. Its
 // windows and those of the side towards the gardens are estimates.
 const low = 5.9

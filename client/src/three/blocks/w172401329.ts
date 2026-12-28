@@ -10,8 +10,8 @@ import type { BuildingDetail } from './types'
 
 // 22 Portugal Place, the middle house of the Hythe House row. Its door and small
 // casement stand on the left of the bay, beside those of No. 22A.
-// https://www.geograph.org.uk/photo/4448741 (26 April 2015)
-// https://www.geograph.org.uk/photo/517242 (5 August 2007)
+// https://www.geograph.org.uk/photo/1012119 (Sebastian Ballard, 11 October 2008)
+// The nearer white bay and dormer are visible above the hedge. The door colour is estimated.
 // The lidar surface of 2022 shows one height from the front slope to the rear
 // wall, 16 m behind it. The rear windows are estimates.
 const model: BuildingDetail = {
