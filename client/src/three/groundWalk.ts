@@ -101,7 +101,8 @@ export function castTarget(
   start: Position,
   direction: Vec2,
   range: number,
-  player?: Rapier.RigidBody
+  player?: Rapier.RigidBody,
+  fits?: (landing: Position) => boolean
 ): Position | undefined {
   const length = Math.hypot(...direction)
   if (!length || !Number.isFinite(length) || !Number.isFinite(range) || range < 0.5) return
@@ -131,7 +132,8 @@ export function castTarget(
   // from the target so a nearer obstacle cannot hide a farther landing.
   for (let d = Math.min(range, blinkRange); ; d = Math.max(0.5, d - 0.1)) {
     const landing = attempt(d)
-    if (landing || d === 0.5) return landing
+    if (landing && (!fits || fits(landing))) return landing
+    if (d === 0.5) return
   }
 }
 

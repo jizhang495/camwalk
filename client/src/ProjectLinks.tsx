@@ -106,6 +106,11 @@ export function HelpDialog({ close, exclusive }: { close: () => void; exclusive?
               <strong>Space</strong> or the touchscreen jump button to hop. Hold either to jump higher.
             </p>
             <p>
+              Press <strong>E</strong> beside a teal bicycle with a flower basket to ride it. Use{' '}
+              <strong>W</strong> to pedal, <strong>A / D</strong> to steer and <strong>S</strong> to brake or
+              back up. You can Blink while riding. Press <strong>E</strong> again to park.
+            </p>
+            <p>
               Scroll the mouse wheel to zoom. Middle-click or press <strong>0</strong> to reset. Use the gear
               for speed, sensitivity and <strong>Comfort Mode</strong>. On touchscreens, use the stick, swipe to
               look and pinch to zoom.

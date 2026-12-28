@@ -4,7 +4,6 @@ import { anchorSlots, dock, marketStalls, type Item, type Pose } from '@camwalk/
 import type { Connection } from '../App'
 import { Model } from './Model'
 import { MarketLights } from './MarketLights'
-import { bicycle, bikeRacks } from './furniture'
 import type { Kit } from './kit'
 import { present, dispose } from './Characters'
 import { target } from './layout'
@@ -97,34 +96,12 @@ function crate(k: Kit) {
     }
   }
 }
-function spillBike(k: Kit) {
-  bicycle(k, '#234a59', true)
-}
-const looseBikes = bikeRacks.map(([x, z, , yaw]) => {
-  const c = Math.cos(yaw),
-    s = Math.sin(yaw)
-  return [x - 0.19 * c + 0.075 * s, z + 0.19 * s + 0.075 * c, yaw]
-})
 
 export function MarketLife() {
   return (
     <>
       <MarketLights />
       <Model paint={streetFurniture} />
-      {looseBikes.map(([x, z, yaw]) => (
-        <RigidBody
-          key={z}
-          position={[x, walkHeight(x, z) + 0.02, z]}
-          rotation={[0, yaw, 0]}
-          enabledRotations={[false, true, false]}
-          linearDamping={2.3}
-          angularDamping={3}
-          colliders={false}
-        >
-          <CuboidCollider position={[0, 0.51, 0]} args={[0.177, 0.51, 0.842]} mass={16} />
-          <Model paint={spillBike} />
-        </RigidBody>
-      ))}
       {[
         [90, -151],
         [89.16, -151],

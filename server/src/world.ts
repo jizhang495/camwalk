@@ -36,6 +36,7 @@ import {
   type Room,
 } from '@camwalk/shared'
 import { hireFleet } from './punts'
+import { bicycleFleet } from './bicycles'
 import { openStore } from './store'
 import { pipVisits } from './pipVisits'
 import { accounts, type AuthServices } from './accounts'
@@ -164,6 +165,7 @@ export function createWorld(
   function enterCity(guest: Guest) {
     const city = cityFor(guest.room)
     city.guests.set(guest.player.id, guest)
+    io.to(guest.player.id).emit('bicycles', city.bicycles.snapshot(guest.room, guest.player))
     if (city === publicCity) io.sockets.sockets.get(guest.player.id)?.join('walkers')
   }
   function refreshCity(room: Room) {
@@ -249,10 +251,15 @@ export function createWorld(
       io.to(g.player.id).emit('voiceLinks', scope, links)
     }
   }
-  // Each exclusive team has its own occupants and punt fleet.
+  // Each exclusive team has its own occupants, punts and bicycles.
   function createCity() {
     const guests = new Map<string, Guest>()
     const fleet = hireFleet(fleetChanged)
+    const bicycles = bicycleFleet(bicyclesChanged)
+    function bicyclesChanged(except?: string) {
+      for (const { room, player } of guests.values())
+        if (player.id !== except) io.to(player.id).emit('bicycles', bicycles.snapshot(room, player))
+    }
     function fleetChanged() {
       for (const { room, player } of guests.values())
         if (!room.lobby) io.to(player.id).emit('fleet', fleet.snapshot(room, player))
@@ -294,7 +301,7 @@ export function createWorld(
       }
       return io.to(ids)
     }
-    return { guests, fleet, fleetChanged, nearby, audience }
+    return { guests, fleet, fleetChanged, bicycles, bicyclesChanged, nearby, audience }
   }
 
   app.use(express.json({ limit: '8kb' }))
@@ -481,6 +488,13 @@ export function createWorld(
         done(target.player)
       })
       onWalk('fleet', () => socket.emit('fleet', cityFor(room).fleet.snapshot(room, player)))
+      function sendBicycles() {
+        socket.emit('bicycles', cityFor(room).bicycles.snapshot(room, player))
+      }
+      onWalk('bicycles', sendBicycles)
+      onWalk('pushBicycle', (bike) => {
+        if (!cityFor(room).bicycles.push(player, bike)) sendBicycles()
+      })
       // Keep one mark per walker in the room so it also reaches a map
       // opened later. A new mark replaces the old one and its timer.
       let pingTimer: NodeJS.Timeout | undefined
@@ -542,15 +556,6 @@ export function createWorld(
         if (!pos || ![pos.x, pos.y, pos.z, pos.yaw, pos.pitch].every(Number.isFinite)) return finishLift()
         const { bodyYaw } = pos
         if (bodyYaw !== undefined && !Number.isFinite(bodyYaw)) return finishLift()
-        if (teleport === 'blink') {
-          const now = auth?.now?.() ?? Date.now()
-          if (now < nextBlink || lift || pos.seated || pos.punt || !inBlinkRange(player, pos)) {
-            finishLift()
-            correctPose()
-            return
-          }
-          nextBlink = now + blinkCooldownMs - castGraceMs
-        }
         const [x, z] = insetCityPoint(pos.x, pos.z)
         const point: Pose = {
           x,
@@ -561,8 +566,26 @@ export function createWorld(
           pitch: clamp(pos.pitch, -1.5, 1.5),
           seated: pos.seated === true,
           punt: pos.punt || undefined,
+          bike: pos.bike,
         }
-        const { guests, fleet, nearby, audience, fleetChanged } = cityFor(room)
+        const { guests, fleet, nearby, audience, fleetChanged, bicycles, bicyclesChanged } = cityFor(room)
+        const bikeError = bicycles.check(player, point, teleport)
+        if (bikeError) {
+          finishLift()
+          correctPose()
+          sendBicycles()
+          socket.emit('notice', bikeError)
+          return
+        }
+        if (teleport === 'blink') {
+          const now = auth?.now?.() ?? Date.now()
+          if (now < nextBlink || lift || pos.seated || pos.punt || !inBlinkRange(player, pos)) {
+            finishLift()
+            correctPose()
+            return
+          }
+          nextBlink = now + blinkCooldownMs - castGraceMs
+        }
         // Resolve simultaneous attempts to take the same chair in server order.
         if (
           point.seated &&
@@ -595,6 +618,7 @@ export function createWorld(
           socket.emit('notice', change)
           return
         }
+        const bikeChanged = bicycles.move(player, point)
         // Bow and stern can straddle the social boundary by Queens'.
         const region = point.punt ? area(point.punt.x, point.punt.z) : area(point.x, point.z)
         const crossed = region !== player.zone
@@ -604,13 +628,13 @@ export function createWorld(
           teleport === true && poseDistance(point, player) >= teleportDistance && (!!lift || startLift())
         if (teleport === true || crossed || change) finishLift(landed)
         Object.assign(player, point, { zone: region })
-        if (teleport === true || teleport === 'blink' || point.punt || point.seated) clearRizz()
+        if (teleport === true || teleport === 'blink' || point.punt || point.bike || point.seated) clearRizz()
         // An active cast has a fixed impact point. Buffered casts must
         // still be in front of the walker when their wind-up begins.
         for (let i = rizzQueue.length - 1; i > 0; i--)
           if (!aimedAt(player, rizzQueue[i])) rizzQueue.splice(i, 1)
         if (landed) signalTeleport('fall')
-        if (crossed || !!previous !== !!point.punt) {
+        if (crossed || !!previous !== !!point.punt || bikeChanged) {
           const groups = new Set([room])
           for (const other of fleet.riders(player) ?? []) groups.add(guests.get(other.id)!.room)
           for (const group of groups) sync(group)
@@ -618,6 +642,7 @@ export function createWorld(
         } else nearby(guest, previous?.control ? fleet.riders(player) : undefined)
         if (change || (crossed && !!point.punt)) fleetChanged()
         else if (crossed) socket.emit('fleet', fleet.snapshot(room, player))
+        if (bikeChanged) bicyclesChanged()
         const peers = audience(guest).except(socket.id)
         if (teleport === true || teleport === 'blink') peers.emit('moved', socket.id, point, teleport)
         else peers.emit('moved', socket.id, point)
@@ -650,7 +675,7 @@ export function createWorld(
       onWalk('rizz', (key, at) => {
         if (typeof key !== 'string' || !Object.hasOwn(rizzRange, key)) return
         const now = auth?.now?.() ?? Date.now()
-        if (now < nextRizz[key] || lift || player.seated || player.punt) return
+        if (now < nextRizz[key] || lift || player.seated || player.punt || player.bike) return
         if (rizzQueue.some((cast) => cast.key === key)) return
         if (!at || ![at.x, at.y, at.z].every(Number.isFinite)) return
         const { x, y, z } = at
@@ -694,7 +719,7 @@ export function createWorld(
         // in case they moved away after opening the menu.
         const item = marketItem(stallId, dishId)
         if (!item) return done('unavailable')
-        if (!canOrderMarket(player, stallId)) return done('too-far')
+        if (player.bike || !canOrderMarket(player, stallId)) return done('too-far')
         if (player.item) return done('hands-full')
         player.item = item
         nextBite = 0
@@ -805,9 +830,11 @@ export function createWorld(
           const city = cityFor(room)
           city.fleet.leave(player)
           city.guests.delete(player.id)
+          if (city.bicycles.leave(player)) city.bicyclesChanged()
           if (city === publicCity) socket.leave('walkers')
           if (room.exclusive && !room.members.length) {
             city.fleet.close()
+            city.bicycles.close()
             exclusiveCities.delete(room)
           } else refreshCity(room)
         }
@@ -843,6 +870,7 @@ export function createWorld(
           guest.listeners = undefined
           Object.assign(player, spawn('parade', player.slot))
           delete player.punt
+          delete player.bike
           player.seated = false
           player.zone = 'parade'
           player.bodyYaw = player.yaw
@@ -875,6 +903,7 @@ export function createWorld(
       session.close()
       await io.close()
       publicCity.fleet.close()
+      publicCity.bicycles.close()
       presence.close()
       db.close()
     },

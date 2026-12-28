@@ -22,35 +22,36 @@ function blooms(k: Kit, r: number, y: number, count: number, offset = 0) {
   }
 }
 
-// Row origin, stand count and yaw. The first bicycle is movable.
-// Keep its mounting point aligned with the fixed stands in Streets.
-export const bikeRacks = [
-  [2.75, -4, 4, -0.08],
-  [3.6, -45, 4, -0.07],
-  [7.26, -67, 7, -0.11],
-  [13.31, -112, 5, -0.08],
-  [86, -156, 4, 0.09],
-  [132, -152, 6, 0.11],
-  // Silver Street, parallel to the Essex frontage on w762083761.
-  [-129.353, 215.337, 4, -0.873],
-] as const
+export { bikeRacks } from '@camwalk/shared'
 
-export function bicycle(k: Kit, color: string, basket: boolean) {
+type BicycleParts = { front: Kit; rear: Kit; fork: Kit; crank: Kit }
+export function rideableBicycle(k: Kit, moving?: BicycleParts) {
+  bicycle(k, '#234a59', true, moving)
+}
+
+// The ridden model splits the same parts at their mechanical pivots.
+// Scenery still batches the entire bicycle as a single static object.
+export function bicycle(k: Kit, color: string, basket: boolean, moving?: BicycleParts) {
+  const steering = moving?.fork ?? k
+  const crank = moving?.crank ?? k
   const rubber = '#332d32',
     metal = '#a4a698'
   // Two wheels in the YZ plane, with separate rim, spokes and hub.
   for (const hub of [-0.536, 0.536]) {
+    const wheel = (hub < 0 ? moving?.rear : moving?.front) ?? k
+    const guard = hub < 0 ? k : steering
     const point = (r: number, a: number): Vec => [0, 0.355 + Math.cos(a) * r, hub + Math.sin(a) * r]
     for (let i = 0; i < 24; i++) {
       const a = (i * tau) / 24,
         b = ((i + 1) * tau) / 24
-      k.rod(...point(0.336, a), ...point(0.336, b), 0.025, rubber, 6)
-      k.rod(...point(0.307, a), ...point(0.307, b), 0.011, metal, 6)
-      if (i % 2 === 0) k.rod(...point(0.021, a), ...point(0.307, a), 0.004, metal, 6)
-      if (i > 18 || i < 5) k.rod(...point(0.384, a), ...point(0.384, b), 0.016, color, 6)
+      wheel.rod(...point(0.336, a), ...point(0.336, b), 0.025, rubber, 6)
+      wheel.rod(...point(0.307, a), ...point(0.307, b), 0.011, metal, 6)
+      if (i % 2 === 0) wheel.rod(...point(0.021, a), ...point(0.307, a), 0.004, metal, 6)
+      if (i > 18 || i < 5) guard.rod(...point(0.384, a), ...point(0.384, b), 0.016, color, 6)
     }
-    k.rod(-0.052, 0.355, hub, 0.052, 0.355, hub, 0.032, metal)
-    k.rod(0, 0.355, hub, 0, 0.734, hub - 0.08, 0.01, metal, 6)
+    if (moving) wheel.box(0, 0.595, hub, 0.016, 0.071, 0.027, '#e7a145')
+    wheel.rod(-0.052, 0.355, hub, 0.052, 0.355, hub, 0.032, metal)
+    guard.rod(0, 0.355, hub, 0, 0.734, hub - 0.08, 0.01, metal, 6)
   }
   const rear: Vec = [0, 0.355, -0.536],
     axle: Vec = [0, 0.317, -0.016],
@@ -63,23 +64,26 @@ export function bicycle(k: Kit, color: string, basket: boolean) {
   k.rod(...axle, ...fork, 0.028, color)
   k.rod(...saddle, 0, basket ? 0.593 : 0.803, 0.104, 0.021, color)
   k.rod(0, basket ? 0.593 : 0.803, 0.104, ...fork, 0.023, color)
-  k.rod(...front, ...fork, 0.021, color)
+  steering.rod(...front, ...fork, 0.021, color)
   k.rod(...saddle, 0, 0.971, -0.241, 0.016, metal)
   k.ball(0, 0.974, -0.242, 0.099, 0.046, 0.157, chestnut)
-  k.rod(...fork, 0, 1.047, 0.363, 0.022, metal)
-  k.rod(-0.214, 1.076, 0.347, 0.214, 1.076, 0.347, 0.018, metal)
+  steering.rod(...fork, 0, 1.047, 0.363, 0.022, metal)
+  steering.rod(-0.214, 1.076, 0.347, 0.214, 1.076, 0.347, 0.018, metal)
   for (const s of [-1, 1]) {
-    k.rod(s * 0.21, 1.076, 0.347, s * 0.222, 1.067, 0.211, 0.025, chestnut)
-    k.rod(s * 0.061, 0.317, -0.016, s * 0.068, 0.317 + 0.126 * s, -0.016, 0.012, iron)
-    k.box(s * 0.102, 0.317 + 0.126 * s, -0.016, 0.085, 0.023, 0.063, rubber)
+    steering.rod(s * 0.21, 1.076, 0.347, s * 0.222, 1.067, 0.211, 0.025, chestnut)
+    crank.rod(s * 0.061, 0.317, -0.016, s * 0.068, 0.317 + 0.126 * s, -0.016, 0.012, iron)
+    const y = 0.317 + 0.126 * s
+    if (moving) crank.rod(s * 0.068, y, -0.016, s * 0.149, y, -0.016, 0.015, rubber)
+    else k.box(s * 0.102, y, -0.016, 0.085, 0.023, 0.063, rubber)
   }
-  k.ball(0.148, 1.1, 0.343, 0.032, 0.032, 0.032, brass)
+  steering.ball(0.148, 1.1, 0.343, 0.032, 0.032, 0.032, brass)
   k.rod(-0.058, 0.317, -0.016, 0.059, 0.317, -0.016, 0.09, patina, 12)
   for (const s of [-1, 1])
     k.rod(0.063, 0.317 + s * 0.08, -0.016, 0.063, 0.355 + s * 0.039, -0.536, 0.008, iron, 6)
   k.box(0, 0.773, -0.557, 0.198, 0.026, 0.324, iron)
   k.box(0, 0.77, -0.731, 0.068, 0.045, 0.026, '#d83834')
   if (!basket) return
+  k = steering
   k.at(0, 0.812, 0.576, 0, () => {
     k.box(0, 0.033, 0, 0.329, 0.092, 0.26, '#a06439')
     for (let i = 0; i < 4; i++) {

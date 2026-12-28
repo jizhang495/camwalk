@@ -4,6 +4,7 @@ import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockCont
 import { Ray, Raycaster, Vector2, Vector3, Euler } from 'three'
 import { streetDepth } from './viewDepth'
 import {
+  bicycleMoveLimit,
   blinkCooldownMs,
   blinkRange,
   canOrderMarket,
@@ -14,7 +15,9 @@ import {
   rizzImpactMs,
   rizzRange,
   saxCase,
+  sprintMultiplier,
   tipCooldownMs,
+  type BicycleState,
   type PipGaze,
   type Pose,
   type RizzKey,
@@ -52,7 +55,10 @@ import { besideLeader, companionLanding } from './companions'
 import { initialHeight, walkHeight } from './walkHeight'
 import { cameraGesture, focusLens, wheelZoom } from './zoom'
 import { hireApproaches } from '../geo/walkingRoute'
-import { passengerEyeHeight } from './Characters'
+import { bicycleEyeHeight, passengerEyeHeight } from './Characters'
+import type { BicycleFleet } from './bicycleFleet'
+import { bicycleFits, dismountPoint, mountPoint } from './bicycleGround'
+import { canReachBicycle, rideBicycle } from './bicycleRide'
 import type { HireFleetState } from './life/hireFleet'
 import { cameraArm, cameraRadius, sweepCamera } from './cameraArm'
 import { pipGazeRange, readPipGaze } from './pipGaze'
@@ -105,6 +111,7 @@ export type PilotProps = {
   show: (p?: Place) => void
   showLift: (offer?: LiftOffer) => void
   fleet: HireFleetState
+  bicycles: BicycleFleet
   onDeck: (mode: PuntMode) => void
   onShoreJump: (available: boolean) => void
   sensitivity: number
@@ -117,12 +124,14 @@ export type PilotProps = {
   onGamepadActivity: (layout?: GamepadLayout) => void
 }
 
-export function samplePose({ x, y, z, yaw, pitch, bodyYaw = yaw, seated, punt }: Pose): Pose {
-  return { x, y, z, yaw, pitch, bodyYaw, seated, punt: punt && { ...punt } }
+export function samplePose({ x, y, z, yaw, pitch, bodyYaw = yaw, seated, punt, bike }: Pose): Pose {
+  return { x, y, z, yaw, pitch, bodyYaw, seated, punt: punt && { ...punt }, bike: bike && { ...bike } }
 }
 
 const stand = makeTarget('seat', 'Stand up', 0, 0, 0, 1, 1, 1)
 const sit = makeTarget('seat', 'Sit down', 0, 0, 0, 1, 1, 1)
+const ride = makeTarget('ride', 'Ride bicycle', 0, 0, 0, 1, 1, 1)
+const dismount = makeTarget('dismount', 'Dismount', 0, 0, 0, 1, 1, 1)
 const take = makeTarget('punting', 'Take control', 0, 0, 0, 1, 1, 1)
 const release = makeTarget('punting', 'Release control', 0, 0, 0, 1, 1, 1)
 const tieUp = makeTarget('punting', 'Moor & release', 0, 0, 0, 1, 1, 1)
@@ -368,6 +377,7 @@ export function Pilot(props: PilotProps) {
         if (transition.effect?.active || current.current.travel?.kind === 'teleport') return
         canvas.focus({ preventScroll: true })
         if (pose.current.punt) return current.current.notify('Step ashore before walking.')
+        if (pose.current.bike) return current.current.notify('Dismount before walking.')
         const ray = cursorRay(rememberCursor(e))
         const walk = groundWalk(
           world,
@@ -570,8 +580,48 @@ export function Pilot(props: PilotProps) {
     )
   }
 
+  function parkBicycle(p: Pose, now: number) {
+    const { x, y, z, bodyYaw = p.yaw } = p
+    // The server parks at the last ridden pose, before the rider steps
+    // aside or departs on a map teleport.
+    sendMove(p, now)
+    current.current.bicycles.park({ id: p.bike!.id, x, y, z, yaw: bodyYaw })
+    p.bike = undefined
+  }
+
+  function toggleBicycle(p: Pose, now: number, nearby?: BicycleState) {
+    const player = body.current
+    if (!player || !motor.current || transition.effect?.active) return
+    const { bicycles, notify } = current.current
+    if (p.bike) {
+      const at = dismountPoint(world, rapier, player, p)
+      if (!at) return notify('No room to dismount. Move to an open spot.')
+      parkBicycle(p, now)
+      Object.assign(p, at)
+    } else if (nearby) {
+      sendMove(p, now)
+      bicycles.mount(nearby.id)
+      const at = mountPoint(world, rapier, player, nearby)
+      if (!at) {
+        bicycles.park(nearby)
+        return notify('No room to ride here. Push the bicycle into the open.')
+      }
+      clearQueuedCasts()
+      arcade.cancel()
+      guide.current = undefined
+      cancel.current = current.current.travel?.id
+      cursor.current = undefined
+      Object.assign(p, at)
+      p.bike = { id: nearby.id, speed: 0, lean: 0 }
+      p.yaw = p.bodyYaw = nearby.yaw
+      p.pitch = clamp(p.pitch, -0.35, -0.18)
+    } else return
+    motor.current.place(player, p)
+    sendMove(p, now)
+  }
+
   function tryRizz(player: RapierRigidBody, p: Pose, now: number) {
-    if (!canCast() || p.punt || p.seated) {
+    if (!canCast() || p.punt || p.seated || p.bike) {
       pendingRizz.current.clear()
       return
     }
@@ -623,7 +673,17 @@ export function Pilot(props: PilotProps) {
         distance = Math.min(distance, Math.hypot(...direction))
       } else distance = 0
     }
-    const at = castTarget('blink', world, rapier, p, direction, distance, player)
+    const heading = Math.atan2(-direction[0], -direction[1])
+    const at = castTarget(
+      'blink',
+      world,
+      rapier,
+      p,
+      direction,
+      distance,
+      player,
+      p.bike ? (point) => bicycleFits(world, rapier, player, point, heading) : undefined
+    )
     if (at) {
       // Send any movement since the last frame before the server measures the jump.
       const old = previous.current
@@ -631,7 +691,8 @@ export function Pilot(props: PilotProps) {
       // Keep the arrival wind around the walker even if a movement
       // key stays down. Only the departure is fixed to the pavement.
       const from = samplePose(p)
-      Object.assign(p, at, { bodyYaw: Math.atan2(-direction[0], -direction[1]) })
+      if (p.bike) p.yaw += heading - facing
+      Object.assign(p, at, { bodyYaw: heading })
       blinks.current.push({ at: p, from })
       motor.current!.place(player, p)
       sendMove(p, now, 'blink')
@@ -659,7 +720,7 @@ export function Pilot(props: PilotProps) {
     const focused = !document.hidden && document.hasFocus()
     const wasMoving = !!(gamepad.input.x || gamepad.input.z)
     const open = onMapInput ? 'map' : onMenuInput ? 'menu' : undefined
-    const canCharge = canCast() && !pose.current.punt && !pose.current.seated
+    const canCharge = canCast() && !pose.current.punt && !pose.current.bike && !pose.current.seated
     if (!canCharge) gamepad.cancelRizz()
     const {
       connected,
@@ -691,7 +752,7 @@ export function Pilot(props: PilotProps) {
     if (jumpPressed) pendingJump.current ??= 'controller'
     if (interactPressed) {
       const offer = cars.current?.offer
-      if (offer) {
+      if (offer && !pose.current.bike) {
         // The controller action calls at a landing. A second press
         // inside moves on by one floor, cycling at the top.
         liftAction(
@@ -756,7 +817,7 @@ export function Pilot(props: PilotProps) {
     const f = paused ? 0 : held('KeyW') - held('KeyS') - pad.current.z - controls.z
     const s = paused ? 0 : held('KeyD') - held('KeyA') + pad.current.x + controls.x
     const sprinting = k.has('ShiftLeft') || k.has('ShiftRight') || controls.sprint
-    const speed = walkingSpeed * (sprinting ? 1.6 : 1)
+    const speed = walkingSpeed * (sprinting ? sprintMultiplier : 1)
     const scale = speed / Math.max(1, Math.hypot(f, s))
     let dx = (s * Math.cos(p.yaw) - f * Math.sin(p.yaw)) * scale
     let dz = (-s * Math.sin(p.yaw) - f * Math.cos(p.yaw)) * scale
@@ -764,6 +825,7 @@ export function Pilot(props: PilotProps) {
     if (
       paused ||
       travel ||
+      p.bike ||
       p.seated ||
       p.punt ||
       jump ||
@@ -818,6 +880,7 @@ export function Pilot(props: PilotProps) {
           else {
             if (!leader) setZoom(1)
             const punt = 'punt' in landing ? landing.punt : undefined
+            if (p.bike) parkBicycle(p, now)
             Object.assign(p, {
               x: landing.x,
               y: landing.y,
@@ -854,6 +917,10 @@ export function Pilot(props: PilotProps) {
           return
         }
         trip.current = id
+        if (p.bike) {
+          finish('Dismount before walking.')
+          return
+        }
         if (p.punt) {
           finish('Step ashore at your berth or teleport to a pin.')
           return
@@ -912,6 +979,14 @@ export function Pilot(props: PilotProps) {
       }
     }
     if (p.seated && !p.punt) return
+    if (p.bike) {
+      rideBicycle(world, rapier, kcc, player, capsule, p, f, s, walkingSpeed, sprinting, paused)
+      // A slow frame can batch several physics steps. Send an intermediate
+      // pose while there is still room for another step under the server limit.
+      const last = previous.current
+      if (last?.bike?.id === p.bike.id && poseDistance(last, p) >= bicycleMoveLimit - 0.75) sendMove(p, now)
+      return
+    }
     if (jump && p.punt && !p.punt.control && !p.seated && puntReadyForShore(p.punt, current.current.fleet)) {
       const to = findPuntShore(world, rapier, p, player)
       if (to) {
@@ -983,6 +1058,9 @@ export function Pilot(props: PilotProps) {
         p.yaw !== old.yaw ||
         p.bodyYaw !== old.bodyYaw ||
         p.pitch !== old.pitch ||
+        p.bike?.id !== old.bike?.id ||
+        p.bike?.speed !== old.bike?.speed ||
+        p.bike?.lean !== old.bike?.lean ||
         p.punt?.id !== old.punt?.id ||
         p.punt?.seat !== old.punt?.seat ||
         p.punt?.control !== old.punt?.control ||
@@ -1000,11 +1078,18 @@ export function Pilot(props: PilotProps) {
     focusLens(camera, zoom.current, dt)
     if (mouse.current) mouse.current.pointerSpeed = props.sensitivity / camera.zoom
     const low = p.punt?.low ?? 0
-    const height = p.seated ? (p.punt ? passengerEyeHeight : 1.3) : standingEyeHeight - 0.54 * low
+    const height = p.bike
+      ? bicycleEyeHeight
+      : p.seated
+        ? p.punt
+          ? passengerEyeHeight
+          : 1.3
+        : standingEyeHeight - 0.54 * low
     eye.set(p.x, p.y + height, p.z)
     camera.rotation.set(p.pitch, p.yaw, 0, 'YXZ')
     camera.getWorldDirection(forward)
     cameraArm(arm, forward)
+    if (p.bike) arm.addScaledVector(forward, -0.82)
     if (p.punt) {
       // Leave space to see both the stroke and the bow. Bring the camera
       // down with the punter before the pole passes under an arch.
@@ -1045,7 +1130,18 @@ export function Pilot(props: PilotProps) {
     else if (mode === 'helm' || mode === 'launch') best = release
     else if (mode === 'moor') best = tieUp
     else if (mode === 'sit') best = sit
-    if (!mode && !shoreJump.current)
+    const nearby =
+      !p.bike &&
+      !p.punt &&
+      !p.seated &&
+      !shoreJump.current &&
+      !casting.current.length &&
+      motor.current?.supported
+        ? props.bicycles.nearest(p)
+        : undefined
+    if (p.bike) best = dismount
+    else if (nearby && canReachBicycle(world, rapier, p, nearby)) best = ride
+    if (!best && !mode && !shoreJump.current)
       for (const place of interactions) {
         const id = place.action
         if (
@@ -1084,6 +1180,7 @@ export function Pilot(props: PilotProps) {
     }
     if (!paused && (trigger.current || pad.current.use) && best) {
       if (p.punt) togglePunt(p, props.fleet)
+      else if (best === ride || best === dismount) toggleBicycle(p, now, nearby)
       else if (best.seat) {
         beforeSeat.current = { x: p.x, y: p.y, z: p.z, bodyYaw: p.bodyYaw }
         body.current?.setEnabled(false)
