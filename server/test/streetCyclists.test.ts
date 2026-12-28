@@ -287,6 +287,58 @@ test('night riders can approach a walker without queuing behind hidden riders', 
   assert.ok(Math.abs(first.pos.distanceTo(walker) - 1.8) < 0.05)
 })
 
+test('Pedalling reuses the paint buffers until the visible riders, lights or rain change', () => {
+  const bikes = bicycles()
+  const camera = new T.PerspectiveCamera(60, 1, 0.08, 300)
+  // Outside the mapped routes, control the visible prefix and suffix directly.
+  camera.position.set(5000, 1.65, 5000)
+  camera.updateMatrixWorld()
+  const riders = [0, 1, 2].map((id) => ({
+    id,
+    kind: 'cycle',
+    speed: 0,
+    crank: 0,
+    rolled: 0,
+    rear: new T.Vector3(4999.47, 0, 4995 - id),
+    front: new T.Vector3(5000.53, 0, 4995 - id),
+    pos: new T.Vector3(5000, 0, 4995 - id),
+  }))
+  const paint = bikes.group.children.slice(1) as T.InstancedMesh[]
+  const versions = () => paint.map((m) => m.instanceColor!.version)
+  const colours = () => paint.map((m) => m.instanceColor!.array.slice(0, m.count * 3))
+  const update = (night = false, rain = false) =>
+    bikes.update(1 / 60, camera, { night, rain }, camera.position, riders)
+  try {
+    update()
+    const original = colours()
+    const first = versions()
+    for (const mesh of paint) assert.equal(mesh.instanceColor!.usage, T.DynamicDrawUsage)
+    const matrices = paint[0].instanceMatrix.version
+    riders[1].crank += 0.3
+    update()
+    assert.ok(paint[0].instanceMatrix.version > matrices)
+    assert.deepEqual(versions(), first)
+    assert.deepEqual(colours(), original)
+
+    riders[1].kind = 'car'
+    update()
+    assert.ok(versions().every((version, i) => version > first[i]))
+    assert.ok(colours().every((values, i) => values.length < original[i].length))
+    riders[1].kind = 'cycle'
+    update()
+    assert.deepEqual(colours(), original)
+    update(true)
+    const lit = colours()
+    assert.notDeepEqual(lit, original)
+    update(true, true)
+    assert.notDeepEqual(colours(), lit)
+    update()
+    assert.deepEqual(colours(), original)
+  } finally {
+    bikes.dispose()
+  }
+})
+
 test('Three instance batches cover the riders. Off-camera passes still reach audio and distant routes stay idle', () => {
   const bikes = bicycles(),
     camera = new T.PerspectiveCamera(60, 1, 0.08, 300)

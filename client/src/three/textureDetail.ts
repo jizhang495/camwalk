@@ -41,6 +41,20 @@ type Detail = {
 const pending = new Map<Texture, Detail>()
 const reflections = new WeakMap<Material, Texture>()
 const dormant = new Map<Texture, number>()
+const lateScans: (() => void)[] = []
+
+// The opening JPEGs can finish together just as the controls appear. The
+// first visible draw then uploads all fourteen normal and roughness maps.
+// Keep their flat previews for a few frames in that case only. A scan
+// requested later on a walk or in the atlas still replaces immediately.
+export function onScanLoad(file: string, replace: (image: HTMLImageElement) => void) {
+  if (!progressiveTextures || !openingUploads()) return replace
+  if (!file.endsWith('-normal.jpg') && !file.endsWith('-rough.jpg')) return replace
+  return (image: HTMLImageElement) => {
+    if (progressiveTextures && openingUploads() === false) lateScans.push(() => replace(image))
+    else replace(image)
+  }
+}
 
 // A shop window can show the opposite elevation even if its own mesh
 // is behind the camera. Both views request the same cached photograph.
@@ -64,6 +78,8 @@ export function beginTextureDetail() {
   nextSample = refreshAt = lastPreview = 0
   return () => {
     progressiveTextures = false
+    // Shared maps can outlive the walk. No more frames will drain this queue.
+    for (const apply of lateScans.splice(0)) apply()
     clearDormantPhotos()
     for (const item of pending.values()) {
       cancel(item)
@@ -484,6 +500,8 @@ export function updateTextureDetail(
   target?: Destination
 ) {
   if (!progressiveTextures) return
+  // Run after each draw, independently of the slower visibility sampler.
+  if (lateScans.length) for (const apply of lateScans.splice(0, 4)) apply()
   if (dormant.size) releaseDormant(performance.now())
   if (!pending.size && !projections.size) {
     last.copy(camera.position)

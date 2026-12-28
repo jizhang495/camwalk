@@ -374,6 +374,90 @@ test('visible zoom upgrades retain the old geometry until ready, then reuse the 
   layer.dispose()
 })
 
+test('a zoom pan immediately covers both streets and waits only for the peripheral refinement', async () => {
+  const targets = [fixture(421, -20), fixture(421, 70)]
+  const detail = [fixture(421, -20, 3), fixture(421, 70, 3)]
+  const entries = index(
+    ...targets.map((f, i) => [f.record[0], f.record[1], ['fedcba0987654321', detail[i].memory]])
+  )
+  const cam = camera(),
+    fog = air()
+  cam.zoom = 4
+  cam.updateProjectionMatrix()
+  const requests: number[][] = []
+  const layer = new Horizon(() => false, 4096, {
+    index: async () => entries,
+    tile: async (file) => {
+      const i = entries.findIndex((cell) => cell.coarse === file || cell.fine === file)
+      requests.push([i, file.error])
+      return (file === entries[i].fine ? detail : targets)[i].data()
+    },
+  })
+  const step = async (time: number) => {
+    const busy = layer.update(cam, fog, 650, time)
+    await turn()
+    return busy
+  }
+  await step(0)
+  await step(16)
+  assert.equal(requests.length, 0)
+  cam.rotation.y = -Math.atan2(421.5, 20)
+  await step(32)
+  await step(48)
+  assert.equal(await step(64), true)
+  assert.deepEqual(requests, [
+    [0, 0.34],
+    [1, 1.8],
+  ])
+  const shown = layer.root.children.slice()
+  assert.equal(shown.length, 2)
+  await step(350)
+  assert.deepEqual(requests[2], [1, 0.34])
+  assert.ok(shown.every((mesh) => mesh.visible && mesh.parent === layer.root))
+  await step(366)
+  assert.equal(layer.root.children.length, 2)
+  assert.equal(shown[0].parent, layer.root)
+  assert.equal(shown[1].parent, null)
+  layer.dispose()
+})
+
+test('returning from a pan reuses the small tiles when a single offscreen mesh can make room', async () => {
+  const files = [fixture(-24), fixture(24), fixture(421, 0, 6), fixture(-421, 0, 6)]
+  const entries = index(...files.map((f) => f.record))
+  const budget = files[0].memory + files[1].memory + files[2].memory
+  assert.ok(files[2].memory * 2 > budget)
+  const calls = [0, 0, 0, 0]
+  const layer = new Horizon(() => false, budget, {
+    index: async () => entries,
+    tile: async (file) => {
+      const i = entries.findIndex((cell) => cell.coarse === file || cell.fine === file)
+      calls[i]++
+      return files[i].data()
+    },
+  })
+  const cam = camera(),
+    fog = air()
+  let now = 0
+  async function face(yaw: number) {
+    cam.rotation.y = yaw
+    for (let i = 0; i < 6; i++) {
+      layer.update(cam, fog, 650, (now += 30))
+      await turn()
+    }
+    return layer.root.children.filter((mesh) => mesh.visible)
+  }
+  const original = await face(0)
+  assert.equal(original.length, 2)
+  assert.equal((await face(-Math.PI / 2)).length, 1)
+  assert.equal((await face(Math.PI / 2)).length, 1)
+  const back = await face(0)
+  assert.equal(back.length, 2)
+  assert.ok(original.every((mesh) => back.includes(mesh)))
+  assert.deepEqual(calls, [1, 1, 1, 1])
+  assert.equal(layer.root.children.length, 3)
+  layer.dispose()
+})
+
 test('a teleport cancels obsolete requests, paces uploads and stays within the cache budget', async () => {
   const f = fixture(),
     cam = camera(),

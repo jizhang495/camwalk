@@ -3,7 +3,16 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as T from 'three'
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js'
-import { wetness, nightGlow, releaseSharedTextures, flintProgram, shopGlass } from './materials'
+import {
+  wetness,
+  nightGlow,
+  releaseSharedTextures,
+  flintProgram,
+  pointedWallProgram,
+  shopGlass,
+  streetFacePrograms,
+} from './materials'
+import { chapelProjection } from './ChapelPhoto'
 import { startupMark } from './startup'
 import { openingUploads } from './firstUpload'
 import { progressiveTextures } from './textureDetail'
@@ -208,6 +217,7 @@ export function travelPrograms() {
     new T.MeshLambertMaterial(), // Punting
     new T.MeshLambertMaterial({ vertexColors: true }), // HirePunt accents
     flintProgram(map),
+    pointedWallProgram(map, true),
   ]) {
     const mesh = new T.InstancedMesh(geometry, material, 1)
     mesh.setColorAt(0, new T.Color())
@@ -229,6 +239,10 @@ export function travelPrograms() {
       new T.MeshStandardMaterial({ map, emissiveMap: map, transparent: true, depthWrite: false })
     ),
     new T.Mesh(geometry, shopGlass(map)),
+    // The chapel pictures can resolve after the opening compile. Use
+    // placeholder samplers for both the projection and the stone returns.
+    new T.Mesh(geometry, chapelProjection(map, 1, 0, map)),
+    ...streetFacePrograms(map).map((material) => new T.Mesh(geometry, material)),
     new T.Mesh(geometry, new T.MeshStandardMaterial({ map })),
     // Cutout lettering in Gwydir Street and Hemingford Road uses alpha
     // testing without an emissive map. Its first draw can block a walk.

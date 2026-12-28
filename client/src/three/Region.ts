@@ -241,10 +241,16 @@ function nearbyRoads(key: string) {
 // Keep the survey, exports and individual buildings on the full painter.
 // Checking membership here mustn't plan any houses outside the selection.
 function streetSections(c: Tile, sections: (k: Kit, distant: boolean) => Iterator<void>) {
+  const homes = c.buildings.some((b) => !placeHomes.has(b.id) && homePlans.has(b.id))
   return {
     ...inSections((k) => sections(k, false)),
-    distantSections: c.buildings.some((b) => !placeHomes.has(b.id) && homePlans.has(b.id))
-      ? (k: Kit) => sections(k, true)
+    distantSections: homes ? (k: Kit) => sections(k, true) : undefined,
+    terraceBounds: homes
+      ? {
+          x: (c.left + c.right) / 2,
+          z: (c.back + c.forward) / 2,
+          radius: Math.hypot(c.right - c.left, c.forward - c.back) / 2,
+        }
       : undefined,
   }
 }
