@@ -52,7 +52,14 @@ import { classicsLink } from './regional/classicsLink'
 import { johnsCoping } from './regional/johnsRails'
 import { perimeter } from './Perimeter'
 import { region } from '../geo/region'
-import { closedSteps, onWater, regionalCrossing, regionalFurniture, waterAreas } from './streetPlan'
+import {
+  closedSteps,
+  millPondIslands,
+  onWater,
+  regionalCrossing,
+  regionalFurniture,
+  waterAreas,
+} from './streetPlan'
 import { headroom, openGround } from './regional/estatePlan'
 import { homeGround } from './homeGround'
 import { addNearGround } from './nearGround'
@@ -679,7 +686,8 @@ export function collisionTrimesh(fields?: TerrainField[]) {
       guardWall(a, b, top, h, k)
     }
   }
-  for (const { a, b } of waterBoundary(waterAreas)) {
+  // Guard the island shores too, keeping the footbridge openings clear.
+  for (const { a, b } of waterBoundary([...waterAreas, ...millPondIslands])) {
     const n = Math.ceil(length(a, b) / 0.42)
     let from = a
     for (let j = 0; j < n; j++) {

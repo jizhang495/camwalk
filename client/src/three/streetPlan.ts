@@ -84,6 +84,7 @@ import { thodayCornerEdges } from './regional/thodayCornersPlan'
 import { sturtonEdges } from './regional/sturtonHallsPlan'
 import { city, type Feature, type Vec2 } from '../geo'
 import { region } from '../geo/region'
+import shore from '../geo/terrainShore.json'
 import { xuZhimo } from '../geo/xuZhimo'
 import { target, type Place } from './layout'
 import { length, nearest, roadWidth, yawOf } from './roadPlan'
@@ -420,7 +421,15 @@ function withHomes(features: Feature[]) {
 // two adjoining reaches are open water at walking height. Their shared
 // edges give CitySurface the two rail guards across the channel.
 export const lammasSpan = 'w431162577'
-export const waterAreas = [...city.water, ...region.water.filter((f) => f.id !== lammasSpan)]
+// The central Mill Pond outline omits the two Darwin islands. Reuse the
+// regional rings subtracted by tools/terrain/hydro.py for walking as well.
+export const millPondIslands = region.grass.filter((f) => shore.islands.includes(f.id))
+export const waterAreas = [
+  ...city.water.map((f) =>
+    f.id === 'r1943297' ? { ...f, holes: millPondIslands.map((island) => island.points) } : f
+  ),
+  ...region.water.filter((f) => f.id !== lammasSpan),
+]
 // The tree renderer streams the regional canopy. Reserve the same stems
 // for landing, routing and walking even before those cells arrive.
 const trunks = Array.from(streetTrees, ([key, [x, z]]) => ({
