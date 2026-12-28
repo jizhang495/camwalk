@@ -65,14 +65,40 @@ test('Both export modes keep the brick tint and mortar without embedding generat
   }
 })
 
+test('irregular rubble retains bright stone tints without embedding the rectangular joint pattern', async (t) => {
+  mockMaps(t)
+  const k = new Kit('building')
+  const stone = 'roughRubble:#fff8da'
+  k.box(0, 1, 0, 2, 2, 0.1, stone)
+  k.tri([0, 3, 0], [2, 3, 0], [0, 5, 0], stone, undefined, [1.83, 1.83, 1.83])
+  const source = k.finish()
+  const tint = new T.Color('#fff8da')
+  const block = representative('roughRubble', tint, undefined, true)
+  const face = representative('roughRubble', tint.clone().multiplyScalar(1.83))
+  for (const split of [false, true]) {
+    const { root, warnings } = await portableBuilding(source, split)
+    assert.equal(root.children.length, 2)
+    assert.match(warnings.join(' '), /Irregular rubble/)
+    for (const mesh of root.children) {
+      assert(mesh instanceof T.Mesh)
+      assert.equal(mesh.material.name, 'camwalk:roughRubble')
+      assert.equal(mesh.material.map, null)
+      const { position, color } = mesh.geometry.attributes
+      const actual = split ? mesh.material.color : new T.Color().fromBufferAttribute(color, 0)
+      close(actual, position.getY(0) >= 3 ? face : block)
+    }
+  }
+})
+
 test('direct Kit roof faces preserve the finish colour without baking in dark asphalt', async (t) => {
   mockMaps(t)
   const k = new Kit('building')
-  for (const name of ['plainClay', 'concreteTile']) {
+  const roofs = ['plainClay', 'agedClay', 'mossyClay', 'concreteTile']
+  for (const name of roofs) {
     k.tri([0, 0, 0], [2, 0, 0], [0, 1, 2], name + ':#ad6758')
   }
   const { root, warnings } = await portableBuilding(k.finish())
-  assert.equal(root.children.length, 2)
+  assert.equal(root.children.length, roofs.length)
   assert.match(warnings.join(' '), /roof tiles/)
   for (const mesh of root.children) {
     assert(mesh instanceof T.Mesh)

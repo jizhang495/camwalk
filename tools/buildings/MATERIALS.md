@@ -11,7 +11,8 @@ The library has 19 repeating sets of colour, normal and roughness maps. Four bri
 | Part | Example | What to check |
 | --- | --- | --- |
 | Cambridge stock or red brick | `stock:#f1e5cb`, `brick:#b96e56` | Match bond, coursing and tint across returns. `paintedStock` keeps the relief under a coat of paint. |
-| Dressed stone and flint | `stone:#e4d8c0`, `portland:#eee9df`, `flint:#ccccca` | The two ashlar finishes share 3 m coursing. Use `rubble` for irregular masonry where supported by evidence. |
+| Dressed stone and flint | `stone:#e4d8c0`, `portland:#eee9df`, `flint:#ccccca` | The two ashlar finishes share 3 m coursing. |
+| Rubble masonry | `rubble:#ffebc8`, `roughRubble:#fff8da` | Use `roughRubble` for broken courses of small, irregular stones like those on Trinity Lane. It reuses the 2.5 m rubble maps and distant colour. Give adjoining wall triangles continuous UVs in metres. |
 | Render and concrete | `render:#eceae3`, `plaster:#efe7d8`, `castConcrete:#cdcac0` | Smooth render and precast concrete take their colour from the tint. `plaster` includes the original patchy colour. Use `concreteTile` for interlocking roofs. |
 | Exposed concrete blockwork | `concreteBlock:#ccc6bb` | Use metre UVs and align courses across returns and openings. The [Grantchester Road houses](../../client/src/three/regional/places/bartonClose.ts) use staggered 16 × 8 inch blocks with recessed joints and shared concrete grain. |
 | Paving | `flags:#e6e1d6`, `herringbone:#d7b59d`, `setts:#efebe5` | Check paving courses, kerb heights and the junction with the next surface. |
@@ -39,6 +40,12 @@ Use `flint` for the full 1.22 m repeat seen at [Selwyn](../../client/src/three/r
 
 On red stretcher walls with a separate mortar colour, the shader varies firing from brick to brick. The variation follows the [baked courses](../materials/courses.ts), fades at the joint edges and disappears as the course gets small on screen. Keep the wall UVs continuous along the façade. Check corners and long runs at walking distance and 4×. A low variation setting also softens the firing differences.
 
+For visibly mixed buff, grey and rose Flemish brick, use a pointed Kit finish such as `mixedStock:#fffffd:#aa9984:0.72`. It shares the stock maps and varies individual faces. Keep ordinary stock on even walls. Follow [Magdalene’s repairs](../../client/src/three/brickRepair.ts) to give a repaired patch its own tint without breaking the courses.
+
+For dressed limestone, [`limestone('#bcb9ad', 0.46)`](../../client/src/three/limestone.ts) takes an unlit colour target and a local stain from 0 to 1. Give exposed faces, sheltered returns and runoff below ledges separate values where the photograph shows staining. It uses the existing Portland finish.
+
+Use `honedStone:#dbdad4` for smooth shafts, steps and carved details without block joints. The tint sets the colour. Shared fine relief, roughness and local weathering keep the stone from looking flat.
+
 ## Match a road and its pavements
 
 Start with the mapped surface and the [regional finish rules](../../client/src/three/regional/roadFinish.ts). Keep the road and each pavement distinct. For example, [Saxon Street](../../client/src/three/regional/streets/w4040788.ts) has stone setts between the kerbs. Asphalt shares its grain with other finishes, but the darker binder belongs only to exposed tarmac. Keep nearby and distant colours consistent through the [representative colour calculation](../materials/representative.ts).
@@ -56,11 +63,15 @@ Keep the measured slopes, eaves and ridges. Match the surface to a photograph an
 | `concrete` | `concreteTile:#766a62` | Larger interlocking tiles in straight columns |
 | `pantile` | `pantile:#ffac7a` | Rounded rolls running down to the gutter |
 
-The home painter models pantile rolls on small, low roofs up close. For bespoke eaves use `pantileUV` in [placeParts.ts](../../client/src/three/regional/placeParts.ts) to align each column of the scan with a modelled roll. Review clay and concrete courses in the walk. The single-building GLB export approximates both with a tinted scan.
+For weathered plain tiles on bespoke slopes, use `agedClay` for varied firing or `mossyClay` for visible green growth. Both share the aggregate maps. Lay out UVs in metres up from the eaves. Use a multiplier in direct Kit calls and a target colour in [`coat()`](../../client/src/three/regional/homeFinish.ts). The single-building GLB export keeps the mean colour of procedural tiles.
+
+The home painter models pantile rolls on small, low roofs up close. For bespoke eaves use `pantileUV` in [placeParts.ts](../../client/src/three/regional/placeParts.ts) to align each column of the scan with a modelled roll. Review clay and concrete courses in the walk.
 
 ## Keep a physical scale
 
 Keep white-painted sashes, reveals, sills and shop displays in geometry. For repeated recessed windows, [windowGlass](../../client/src/three/wallPanel.ts) grades the panes from head to sill and adds occasional blinds. Use one stable seed per room so a blind stays on the upper sash across rebuilds.
+
+For sash curtains or leaded lights inside existing joinery, [collegeGlazing](../../client/src/three/blocks/collegeGlazing.ts) takes the clear opening and a stable room seed. Match the rail height or lead grid to the photograph. Keep larger mullions and surrounding stonework in the building model.
 
 Work in metres. A repeat is the width of one complete texture. The [source table](../../client/public/materials/README.md) records the sizes. For example, stock brick repeats every 2 m and sandstone every 3 m. The shared shader scales instanced masonry boxes to their dimensions. A 4 m stock-brick wall should show two repeats. Avoid changing a cached texture’s repeat or offset for one site.
 

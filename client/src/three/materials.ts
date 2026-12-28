@@ -16,7 +16,8 @@ import { loadScan } from './scanPreview'
 import { aggregateGain, asphaltMean, binder } from './asphalt'
 import { applyPointing, bonds, type Bond } from './masonry'
 import { blockFinish, mineralFinish } from './mineralFinish'
-import { tileMaterial } from './regional/roofFinish'
+import { roughRubble } from './roughRubble'
+import { isTiledRoof, tileMaterial, type TiledRoof } from './regional/roofFinish'
 import { firstUpload } from './firstUpload'
 import { clearDormantPhotos, progressiveTextures, setPhotoActive, startPreview } from './textureDetail'
 
@@ -108,7 +109,8 @@ export function texture(name: string, kind = 'diff') {
 }
 
 export function gradeMasonry(mat: T.Material, finish: string, instanced: boolean) {
-  applyPointing(mat, finish as Bond, texture(finish, 'pointing'), instanced)
+  const mask = texture(finish === 'mixedStock' ? 'stock' : finish, 'pointing')
+  applyPointing(mat, finish as Bond, mask, instanced)
 }
 
 // Start the opening colours and the smaller distant scans while loading
@@ -651,7 +653,7 @@ class ScanMaterial extends T.MeshStandardMaterial {
   }
 }
 
-function tiledRoof(name: 'plainClay' | 'concreteTile', placeholder?: T.Texture) {
+function tiledRoof(name: TiledRoof, placeholder?: T.Texture) {
   return tileMaterial(
     name,
     new ScanMaterial({
@@ -670,7 +672,7 @@ export function acceptsVertexLight(mat: T.MeshStandardMaterial) {
 }
 
 export function surface(name: string, instanced = false): T.Material {
-  if (name === 'plainClay' || name === 'concreteTile') return tiledRoof(name)
+  if (isTiledRoof(name)) return tiledRoof(name)
   if (name === 'bark') {
     const colour = maps.get(barkFiles[0])
     // The loader's single brown fallback texel is for the instanced trees.
@@ -998,12 +1000,18 @@ export function streetFacePrograms(placeholder: T.Texture) {
 const reliefOnly: Record<string, { family: string; strength: number }> = {
   paintedStock: { family: 'stock', strength: 0.64 },
   render: { family: 'plaster', strength: 0.32 },
+  honedStone: { family: 'plaster', strength: 0.19 },
   castConcrete: { family: 'asphalt', strength: 0.45 },
   concreteBlock: { family: 'asphalt', strength: 0.45 },
   ribbedMetal: { family: 'asphalt', strength: 0.074 },
 }
 
 function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) {
+  // The firing differences are applied with the pointing. All four maps
+  // and their physical repeat are identical to ordinary Flemish stock.
+  if (name === 'mixedStock') name = 'stock'
+  const broken = name === 'roughRubble'
+  if (broken) name = 'rubble'
   const greenSetts = name === 'greenSetts'
   if (greenSetts) name = 'setts'
   // Painted finishes take their whole colour from the painter. Keep
@@ -1036,6 +1044,7 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
   }
   if (name === 'stock') mat.color.setRGB(0.92, 1.03, 1.19)
   if (name === 'asphalt') mat.color.fromArray(binder)
+  if (name === 'honedStone') mat.roughness = 0.84
   if (name === 'foliage') mat.normalScale.setScalar(0.6)
   // The painters shape the larger rolls of a pantiled roof.
   if (name === 'pantile') mat.normalScale.setScalar(0.45)
@@ -1199,6 +1208,7 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
     mat.customProgramCacheKey = () => 'cambridge-metre-uv'
   }
   if (Object.hasOwn(bonds, name) || relief || name === 'plaster' || name === 'rubble') wallWear(mat, instanced)
+  if (broken) roughRubble(mat, instanced)
   if (name === 'concreteBlock') blockFinish(mat, instanced, spans[family])
   if (name === 'ribbedMetal') {
     // Shallow folded, painted steel. One 200 mm pitch across U. Resolve
@@ -1244,7 +1254,7 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
     }
     mat.customProgramCacheKey = () => 'flint-' + instanced
   }
-  if (mat.userData.metreUV && name !== 'flint' && name !== 'portland' && name !== 'ribbedMetal')
+  if (mat.userData.metreUV && !broken && name !== 'flint' && name !== 'portland' && name !== 'ribbedMetal')
     vertexLightHooks.add(mat.onBeforeCompile)
   return mat
 }

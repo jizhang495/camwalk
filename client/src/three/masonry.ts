@@ -4,6 +4,13 @@ import { Color, Vector2, Vector3, type Material, type Texture } from 'three'
 // same field is a target and coat() divides it by this effective mean.
 // Keep the source statistics offline. Both the shader and skyline use
 // these linear values, never an average of sRGB bytes.
+const stock = {
+  mean: [0.37, 0.285, 0.206],
+  face: [0.33342, 0.21134, 0.1101],
+  joint: [0.58271, 0.45165, 0.34127],
+  coverage: 0.275,
+} as const
+
 export const bonds = {
   courtBrick: {
     mean: [0.37, 0.285, 0.206],
@@ -17,12 +24,8 @@ export const bonds = {
     joint: [0.58269, 0.46882, 0.36223],
     coverage: 0.16959,
   },
-  stock: {
-    mean: [0.37, 0.285, 0.206],
-    face: [0.33342, 0.21134, 0.1101],
-    joint: [0.58271, 0.45165, 0.34127],
-    coverage: 0.275,
-  },
+  stock,
+  mixedStock: stock,
   brick: {
     // Columns and courses per repeat of the stretcher bake. Other bonds
     // have headers or irregular gauges and must not inherit this grid.
@@ -58,12 +61,36 @@ export function writePointing(data: Uint8Array, i: number, p: Pointing, light = 
   data[i + 3] = 1 + Math.round(254 * p.variation)
 }
 
-// The extra attributes and sampler exist only on batches which use two
-// colours. One shader handles all their different brick and mortar tints.
+// Six stretcher/header pairs per two metres, following the stock bake in
+// tools/materials/courses.ts. Resolve against the narrower header first.
+const flemishCourse = `
+            float x = fract(bed.x);
+            bed.x = floor(bed.x) * 2. + max(1.5 * x, 3. * x - 1.);
+`
+
+// Dark fired, grey, rose and buff faces. The weighted offsets cancel in
+// linear light so the average tracks the plain stock colour on the skyline.
+const mixedFiring = `
+            vec3 offset = fire < .05 ? vec3(-.76, -.73, -.66)
+                        : fire < .30 ? vec3(-.36, -.19, -.035)
+                        : fire < .55 ? vec3( .33, -.15, -.23)
+                                     : vec3( .1011, .27, .2206);
+            diffuseColor.rgb *= 1. + offset * resolvedCourse * grain * face * (1. - mortar);
+`
+
+const redFiring = `
+            float tone = (.333333 - fire * fire) * resolvedCourse * grain * face * (1. - mortar);
+            diffuseColor.rgb *= 1. + vec3(.48, .43, .37) * tone;
+`
+
+// Only the mixed stock opts into a separate program. All other pointed
+// walls retain their existing shared shader and maps.
 export function applyPointing(mat: Material, name: Bond, mask: Texture, instanced: boolean) {
   const previous = mat.onBeforeCompile
   const profile = bonds[name]
-  mat.customProgramCacheKey = () => (instanced ? 'masonry-instances' : 'masonry-faces')
+  const mixed = name === 'mixedStock'
+  const key = instanced ? 'masonry-instances' : 'masonry-faces'
+  mat.customProgramCacheKey = () => (mixed ? key + '-mixed' : key)
   mat.onBeforeCompile = (shader, renderer) => {
     previous.call(mat, shader, renderer)
     shader.uniforms.jointMap = { value: mask }
@@ -71,9 +98,10 @@ export function applyPointing(mat: Material, name: Bond, mask: Texture, instance
     shader.uniforms.jointMean = { value: new Vector3(...profile.joint) }
     shader.uniforms.wallMean = { value: new Vector3(...profile.mean) }
     shader.uniforms.jointCoverage = { value: profile.coverage }
-    shader.uniforms.firingGrid = {
-      value: 'stretchers' in profile ? new Vector2(...profile.stretchers) : new Vector2(),
-    }
+    const grid = new Vector2()
+    if ('stretchers' in profile) grid.set(...profile.stretchers)
+    if (mixed) grid.set(6, 26)
+    shader.uniforms.firingGrid = { value: grid }
     shader.vertexShader =
       'attribute vec4 pointing; varying vec4 vPointing;\n' +
       shader.vertexShader.replace(
@@ -97,12 +125,13 @@ export function applyPointing(mat: Material, name: Bond, mask: Texture, instance
         bool resolved = textureSize(map, 0).x > 16 && textureSize(jointMap, 0).x > 1;
         float mortar = resolved ? texture2D(jointMap, vMapUv).r : jointCoverage;
         float grain = resolved ? (vPointing.a * 255.0 - 1.0) / 254.0 : 0.;
-        // Stretcher courses are baked top to bottom. Keep the cell index
-        // unwrapped so the same dark faces don't recur every three metres.
+        // Courses are baked top to bottom. Keep the cell index unwrapped
+        // so the same fired faces don't recur on each texture repeat.
         vec2 bed = vec2(vMapUv.x, -vMapUv.y) * firingGrid;
         // Looking along a wall, the ends of each brick can be too
         // narrow to resolve even while the courses are still distinct.
         vec2 footprint = fwidth(bed);
+        ${mixed ? 'footprint.x *= 3.;' : ''}
         float resolvedCourse = 1. - smoothstep(.18, .46, max(footprint.x, footprint.y));
         if (vPointing.a > 0.0) {
           vec3 target = mix(wallMean * vColor.rgb, vPointing.rgb, mortar);
@@ -110,15 +139,14 @@ export function applyPointing(mat: Material, name: Bond, mask: Texture, instance
           diffuseColor.rgb = target * mix(vec3(1.0), sampledDiffuseColor.rgb / base, max(0.0, grain));
           if (firingGrid.x > 0. && resolvedCourse > 0. && grain > 0.) {
             bed.x += .5 * mod(floor(bed.y), 2.);
+            ${mixed ? flemishCourse : ''}
             vec2 cell = floor(bed);
             vec2 seed = fract(cell * vec2(.75487767, .56984029));
             float fire = fract((seed.x + .17) * (seed.y + .33) * 31.87 + 12.63 * seed.y);
-            // A few more deeply fired stretchers. Zero mean in linear
-            // light. Feather into the displaced bed and perpend joints.
+            // Feather into the displaced bed and perpend joints.
             vec2 edge = min(fract(bed), 1. - fract(bed));
             float face = smoothstep(.025, .095, min(edge.x, edge.y * .5));
-            float tone = (.333333 - fire * fire) * resolvedCourse * grain * face * (1. - mortar);
-            diffuseColor.rgb *= 1. + vec3(.48, .43, .37) * tone;
+            ${mixed ? mixedFiring : redFiring}
           }
           ${instanced ? 'diffuseColor.rgb *= mix(.48, 1., smoothstep(-.05, .95, aboveStreet + diffuseColor.r*.18));' : ''}
         }
