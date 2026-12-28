@@ -22,6 +22,7 @@ if (source && !process.argv.includes('--force') && upToDate(target, source)) {
 const { buildingDetails } = await import('../../client/src/three/blocks')
 const { Kit, rigid } = await import('../../client/src/three/kit')
 const { coreModels } = await import('../../client/src/three/Architecture')
+const { benetChurch } = await import('../../client/src/three/BenetStreet')
 const { regionalModels, outerWood } = await import('../../client/src/three/Region')
 const { placeWays, places } = await import('../../client/src/three/regional/places')
 const { painters } = await import('../../client/src/three/regional/placePainters')
@@ -134,6 +135,7 @@ for (const group of regionalModels()) {
 }
 add(-65.5, -87.075, structure('kings', 'w164848633', chapelOpenings))
 add(51, -147.76, structure('mary', 'w26344507', towerOpenings))
+add(56.8, 31.64, structure('benet', 'w134521042', benetChurch))
 // Five adjoining footprints share the same rotated court and foundation.
 // Only the street model needs the garden, collision and inward panorama.
 add(

@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "St Bene’t’s Church",
+      "address": "Bene’t Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:St_Bene%27t%27s%27_Tower%2C_Cambridge.jpg",
+      "windows": "ECetc Church Photos’ view of 3 August 2026 shows the paired belfry arches on a central shaft, two higher shuttered lights, small round openings and the rough tower walls with dressed corners. Christopher Hilton’s view of 30 April 2017 shows the three-light west window of the north aisle and the smaller west light in the tower. Brian Westlake’s porch photograph of 20 June 2018 shows stepped stone mouldings, side buttresses and a three-lobed opening above the door. https://www.geograph.org.uk/photo/5985347 https://www.geograph.org.uk/photo/5834731"
+    }
+  ],
+  "issues": [
+    "The heights follow the existing survey model. The depths of the openings, profiles of the mouldings, detail of the tracery, stone colours and number of louvre blades are estimates.",
+    "The east and south faces of the belfry follow the visible north and west faces. Other windows obscured by roofs or planting, including the chancel return, need separate views.",
+    "The right leaf opens inwards as in the 2018 porch view. Its angle, the depth of the shadowed recess and the weathering are estimates. The curled ironwork and porch buttresses are simplified. The churchyard fence posters use a crop of the credited 2026 photograph.",
+    "The west tree t59131 is estimated from the 2017 and 2026 street views, both of which show the north aisle clear. The vane tip is estimated at 25.5 m from the same two photographs. The 18.6 m tower parapet is unchanged."
+  ]
+}

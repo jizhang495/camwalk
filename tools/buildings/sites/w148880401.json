@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Taylor Library, Bene’t Street",
+      "address": "10 Bene’t Street, Corpus Christi College, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Bene%27t_Street_-_View_South.jpg",
+      "windows": "Txllxt TxllxT’s view of 12 September 2010 shows dark frames, two transoms and narrow sidelights under shallow arches, carved hood stops and a projecting upper bay on a shield in a quatrefoil. N Chadwick’s corner view of 9 January 2016 shows paired upper lights and the string courses at https://www.geograph.org.uk/photo/4935544. Historic England identifies the former bank and its white brick and stone dressings at https://historicengland.org.uk/listing/the-list/list-entry/1122620."
+    }
+  ],
+  "issues": [
+    "The two wall lines and 13.2 m eaves follow the mapped footprint and EA survey. The close view crops the ends, so the five-bay spacing, shield position, projection depth and upper window sequence are estimates. The carved heads and shield are simplified.",
+    "The independent Corpus Clock model occupies the chamfer. The Trumpington Street elevation still uses photographic panels."
+  ]
+}

@@ -230,7 +230,11 @@ export function Neighbourhood({ sample, preparedGround, daylight = false }: Neig
   function layer(name: Parameters<typeof showPhoto>[1], content: ReactNode) {
     const visible = showPhoto(view, name)
     if (!visible && !landing?.names.includes(name)) return null
-    return <group visible={visible}>{content}</group>
+    return (
+      <group visible={visible} ref={name === 'benet' ? horizon.benet : undefined}>
+        {content}
+      </group>
+    )
   }
   useLayoutEffect(() => {
     setView(plan.current)

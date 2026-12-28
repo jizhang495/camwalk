@@ -12,6 +12,7 @@ import { sidneyPhotos } from './sidneyPhotos'
 import { length, yawOf } from './streetPlan'
 import { bicycle } from './furniture'
 import { waterstonesFront } from './WaterstonesFront'
+import { grocerEnd, grocerRow } from './sidneyGrocerPlan'
 
 // OSM outlines in street-facing order. Split walls at the actual changes
 // of plane, including the two chamfers at the ends of Market Passage.
@@ -67,16 +68,10 @@ const green: Wall = [
   [171.65, -328.45],
   [159.34, -320.77],
 ]
-const corner: Wall = [
-  [168.88, -333.98],
-  [166.24, -338.51],
-]
+const corner: Wall = [[168.88, -333.98], grocerRow[0]]
 const greenReturn: Wall = [[150.32, -322.98], corner[0]]
-const grocerRow: Wall = [corner[1], [150.55, -362.96]]
-const grocerLeft = span(grocerRow, 0, 0.157),
-  grocer = span(grocerRow, 0.157, 0.696)
-const shoe = span(grocerRow, 0.696, 0.81),
-  travel = span(grocerRow, 0.81, 1)
+const travel = span(grocerRow, 0.81, 1)
+const shoe: Wall = [grocerEnd, travel[0]]
 const northern: Wall = [grocerRow[1], [137.67, -388.07]]
 const fopp = span(northern, 0, 0.34),
   hobbs = span(northern, 0.34, 0.67),
@@ -96,7 +91,7 @@ const base = frontageLevels({
   w1288648579: [mill],
   w1288648576: [green],
   w166139209: [corner, greenReturn],
-  w13864475: [grocerLeft, grocer, shoe, travel, fopp, hobbs, barclays],
+  w13864475: [shoe, travel, fopp, hobbs, barclays],
   r2214089: [whewell],
 })
 const menuLevel = () => terrainHeight(...level(cafe, menu.x, menu.z))
@@ -452,31 +447,8 @@ export const northSidneyPlates: Plate[] = [
       p.patch(greenReturn, 0, 1, 4, 11.65, [4, 1, 199, 1, 199, 215, 4, 246])
       for (let i = 0; i < 3; i++)
         p.patch(greenReturn, i / 3, (i + 1) / 3, 0, 4, [0, 249, 156, 220, 151, 469, 0, 452])
-      p.level = base(grocerLeft)
-      p.patch(grocerLeft, 0, 1, 4, 12.3, [435, 4, 529, 54, 533, 276, 436, 263])
-      p.patch(grocerLeft, 0, 1, 0, 4, [435, 263, 532, 279, 532, 365, 433, 372])
+      p.level = base(shoe)
       p.patch(shoe, 0, 1, 4, 12.3, [434, 4, 529, 54, 533, 276, 436, 263])
-    },
-  },
-  {
-    file: 'grocer',
-    wall: grocer,
-    height: 720,
-    gain: 1.02,
-    paint(p) {
-      p.patch(grocer, 0, 1, 4, 12.3, [373, 247, 805, -111, 842, 389, 368, 472])
-      p.patch(grocer, 0.178, 0.34, 4.21, 5.23, [506, 393, 536, 388, 536, 437, 506, 439], 0.056)
-      p.patch(grocer, 0, 0.254, 0, 4, [362, 472, 444, 458, 440, 546, 363, 554])
-      p.patch(grocer, 0.654, 1, 0, 4, [608, 435, 843, 393, 853, 588, 614, 576])
-    },
-  },
-  {
-    file: 'grocer-entrance',
-    wall: grocer,
-    height: 960,
-    gain: 0.9,
-    paint(p) {
-      p.patch(grocer, 0.254, 0.654, 0, 4, [721, 512, 959, 464, 959, 704, 721, 684])
     },
   },
   {
@@ -901,21 +873,13 @@ function details(k: Kit) {
         k.sign(0.97, 4.61, 0.073, 1.49, 0.212, 'GREEN STREET', '#272526', '#fff7d2')
       }
     })
-  for (const wall of [corner, greenReturn, grocerLeft, grocer, shoe, travel, fopp, hobbs, barclays])
+  for (const wall of [corner, greenReturn, shoe, travel, fopp, hobbs, barclays])
     at(wall, (w) => {
-      const fascia = [grocer, grocerLeft, greenReturn, corner, travel, barclays].includes(wall) ? ivory : iron
+      const fascia = [greenReturn, corner, travel, barclays].includes(wall) ? ivory : iron
       pipes(w, wall === corner || wall === greenReturn ? 11.65 : 12.3)
       cap(w, 4, fascia, 0.344)
       cap(w, 3.149, fascia)
-      if (wall === grocer) {
-        for (const u of [0.023, 0.122, 0.205, 0.73, 0.837, 0.945])
-          k.box(w * u, 1.55, 0.096, 0.054, 2.96, 0.085, 'metal:#544737')
-        for (const u of [0.106, 0.819]) k.box(w * u, 1.561, 0.07, 0.172 * w, 2.948, 0.024, 'shopWindow:#a18e76')
-        posts(w, [0.006, 0.251, 0.65, 0.994], 3.827, ivory, 0.365)
-        for (let j = 0; j < 7; j++) sill(((j + 0.5) * w) / 7, 8.46, 1.27, iron)
-        for (let j = 0.22; j < w; j += 0.57) k.box(j, 12.081, 0.162, 0.141, 0.324, 0.22, 'stone:#867965')
-        sign(w * 0.24, 4.875, 'Sainsbury’s', '#b75217', '#fff5df', 1.15)
-      } else if (wall === greenReturn) {
+      if (wall === greenReturn) {
         posts(w, [0, 0.333, 0.667, 0.995], 3.28, iron)
       } else {
         posts(w, [0.016, 0.986], 3.2, fascia)

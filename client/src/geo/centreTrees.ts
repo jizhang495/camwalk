@@ -89,11 +89,13 @@ const inferred = canopy.missing.map<Marker>(({ id, point: [x, z], tags }) => ({
 }))
 // New trunks participate in the existing route and capsule queries.
 // The churchyard is enclosed. The yew, trees along Free School Lane and
-// the smaller crown by the tower are positioned from the street photos.
+// the crown west of the tower are positioned from the street photos.
 const churchyard: Marker[] = [
   { id: 't59129', point: [59.8, 18.14], tags: { genus: 'Taxus', height: '11.6', diameter_crown: '3.65' } },
   { id: 't59130', point: [54.76, 11.92], tags: { height: '7.4', diameter_crown: '5.15' } },
-  { id: 't59131', point: [41.85, 19.9], tags: { height: '7.93', diameter_crown: '5.7' } },
+  // St Bene’t’s, w134521042. The 2017 west and 2026 tower views both
+  // place the tree beyond the north aisle, in the bed east of w148880453.
+  { id: 't59131', point: [41.56, 30], tags: { height: '15.6', diameter_crown: '3.4' } },
   { id: 't59132', point: [67.3, 25.8], tags: { height: '8.65', diameter_crown: '4.7' } },
   // Estimated positions along the churchyard side of Little St Mary’s Lane.
   // https://www.greatercambridgeplanning.org/media/0dqpyc4b/little-st-mary-s-lane.pdf

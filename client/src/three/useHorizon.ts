@@ -22,6 +22,7 @@ export function useHorizon(
   const layer = useMemo(() => new Group(), [])
   const west = useRef<Group>(null),
     east = useRef<Group>(null),
+    benet = useRef<Group>(null),
     pembroke = useRef<Group>(null)
   const active = useRef<Horizon>()
   const begin = useRef<() => void>()
@@ -40,6 +41,9 @@ export function useHorizon(
           for (const d of region) owners.set(d.key, d)
           const horizon = new Horizon((key, x, z) => {
             if (key === 'kings' || key === 'mary') return nearLandmark(key, x, z)
+            // A pending arrival can mount the street in a hidden group.
+            // Keep the distant tower until the group actually becomes visible.
+            if (key === 'benet') return !!benet.current?.visible
             // Old Court mounts with hysteresis. Use the committed visual
             // group, including the frame when React switches ownership.
             if (key === 'pembroke') return !!pembroke.current
@@ -104,5 +108,5 @@ export function useHorizon(
     if (west.current) west.current.visible = !extended || nearLandmark('kings', x, z)
     if (east.current) east.current.visible = !extended || nearLandmark('mary', x, z)
   }
-  return { layer, west, east, pembroke, update, active }
+  return { layer, west, east, benet, pembroke, update, active }
 }

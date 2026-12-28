@@ -3,11 +3,14 @@ import { buildingDetails } from './blocks'
 import { blueBoarShells } from './BlueBoar'
 import { gibbsId, wallSegments } from './blocks/gibbsPassage'
 import { arcadeWallSegments } from './grandArcade/portals'
+import { cavendishWallSegments } from './cavendishGate'
+import { paintSidneyGrocer } from './sidneyGrocer'
+import { grocerEnd } from './sidneyGrocerPlan'
 import { walks, underStorey, coveredWalk } from './coveredWalks'
 import { eastFacade } from './EastFrontages'
 import { surveyHeight, surveyLift } from '../geo/heights'
 import { trinityFront, trinityHeight } from './TrinityPhoto'
-import { benetEaves, benetFront } from './BenetStreet'
+import { benetEaves, benetFront, paintEagle } from './BenetStreet'
 import { northSidneyHeight, northSidneyFront } from './NorthSidney'
 import { southSidneyFront, southSidneyHeight } from './SouthernSidney'
 import { senateHouse } from './Senate'
@@ -481,11 +484,18 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
   const roofBase = k.scope === 'building' ? h - 0.004 : h
   roof(k, top, roofBase, rise, model?.roof ?? (old ? clay : 'slate:' + slate), sample)
   model?.extra?.(k, footprint, h)
+  if (b.id === 'w149032866') paintEagle(k)
+  if (b.id === 'w13864475') paintSidneyGrocer(k)
   coveredWalk(k, b.id, wall)
   if (lodge) queens(k, k.scope === 'district' ? foundationLevel(footprint) : undefined)
   const entrances = b.points.filter((p) => doors.has(p.join(',')))
+  // The Cavendish arch spans two buildings and has a single painter in the street.
   const segments =
-    b.id === 'w273015950' || b.id === 'w40937938' || b.id === 'w40937939' ? arcadeWallSegments : wallSegments
+    b.id === 'w273015950' || b.id === 'w40937938' || b.id === 'w40937939'
+      ? arcadeWallSegments
+      : k.scope === 'district' && (b.id === 'w119569820' || b.id === 'w131662305')
+        ? cavendishWallSegments
+        : wallSegments
   for (const loop of [b.points, ...(b.holes ?? [])]) {
     const signed = loop.reduce((s, [x, z], i) => {
       const [a, c] = loop[(i + 1) % loop.length]
@@ -493,9 +503,13 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
     }, 0)
     const outline = signed > 0 === (loop === b.points) ? loop.slice().reverse() : loop
     for (let i = 0; i < outline.length; i++) {
-      const a = outline[i],
-        v = outline[(i + 1) % outline.length]
+      const v = outline[(i + 1) % outline.length]
+      // The grocer replaces the first part of the closing wall with a recessed entrance.
+      // Keep the full backing behind the two neighbouring shops.
+      const a = b.id === 'w13864475' && outline[i] === b.points[0] && v === b.points[16] ? grocerEnd : outline[i]
       if (ref === 'SID010' && a[0] < 172.6 && v[0] < 172.6) continue
+      // paintEagle spans all three mapped edges along the recessed south wall.
+      if (b.id === 'w149032866' && Math.min(a[1], v[1]) > 3) continue
       if (length(a, v) > 0.015)
         segments(b.id, a, v, (a, v, bottom, top = h) =>
           k.at((a[0] + v[0]) / 2, 0, (a[1] + v[1]) / 2, yawOf(a, v), () => {

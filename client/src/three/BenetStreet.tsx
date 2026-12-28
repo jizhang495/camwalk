@@ -9,6 +9,12 @@ import { frontageLevels, Panels } from './MarketPhoto'
 import { shopGlass, districtPhotos } from './materials'
 import { length, yawOf } from './streetPlan'
 import { bicycle } from './furniture'
+import { eagleFront, gelatoFront } from './eagleFront'
+import { friarGable, friarLane, smokeEntrance } from './friarHouse'
+import { taylorLibrary } from './taylorLibrary'
+import { eagleWall as eagle, gelatoWall as gelato } from './eaglePlan'
+import { wallFooting } from './foundations'
+import { aisleStone, ashlarFace, churchOpenings, porchStone } from './benetChurch'
 
 const photos = districtPhotos()
 
@@ -34,9 +40,7 @@ const parade: Wall = [
 ]
 const turn: Wall = [parade[1], [13.67, 15.96]]
 const chop: Wall = [turn[1], [25.03, 12.25]]
-const nine: Wall = [chop[1], [33.53, 8.86]]
-const eagle: Wall = [nine[1], [45.1, 4.01]]
-const gelato: Wall = [eagle[1], [48.11, 2.78]]
+const nine: Wall = [chop[1], eagle[0]]
 const crafts: Wall = [gelato[1], [53.48, -0.43]]
 const meat: Wall = [crafts[1], [58.55, -3.13]]
 const bath: Wall = [
@@ -136,6 +140,8 @@ export function benetFront(id: string, x: number, z: number, yaw: number) {
       return south < -0.8
     case 'w134521110':
       return south < -0.8 || east < -0.65
+    case 'w134521108':
+      return east < -0.7 && south > 0.6
     case 'w1095395397':
       return east < -0.8 || south < -0.8
     case 'w148880401':
@@ -195,28 +201,6 @@ const street: Plate[] = [
     },
   },
   {
-    file: 'eagle',
-    wall: eagle,
-    width: 960,
-    height: 720,
-    gain: 0.92,
-    draw(p) {
-      // Use independent charts across this strongly oblique photograph.
-      // A repeat from the centre keeps passers-by out of the west bay.
-      for (let j = 0; j < 2; j++)
-        p.patch(eagle, j * 0.11, (j + 1) * 0.11, 0.19, 3.93, [310, 403, 369, 392, 353, 657, 295, 646])
-      p.patch(eagle, 0.22, 0.414, 0.19, 3.93, [183, 428, 255, 414, 231, 632, 163, 613])
-      p.patch(eagle, 0.414, 0.723, 0.19, 3.93, [253, 414, 373, 390, 355, 662, 228, 631])
-      p.patch(eagle, 0.723, 1, 0.19, 3.93, [373, 390, 525, 357, 519, 693, 355, 662])
-      p.patch(gelato, 0, 1, 0.19, 3.93, [525, 357, 922, 260, 940, 718, 520, 693])
-      for (const w of [eagle, gelato]) {
-        const n = w === eagle ? 5 : 1
-        for (let i = 0; i < n; i++)
-          p.patch(w, i / n, (i + 1) / n, 3.93, 10.05, [345, 117, 420, 62, 405, 381, 329, 397])
-      }
-    },
-  },
-  {
     file: 'sign',
     wall: eagle,
     width: 820,
@@ -232,9 +216,6 @@ const street: Plate[] = [
         p.patch(edge, 0, 1, 3.19, 4.55, [73, 51, 164, 60, 160, 188, 64, 181], 0.058)
         p.patch(edge, 0, 1, 4.61, 5.01, [72, 4, 166, 17, 166, 46, 69, 35], 0.049)
       }
-      p.level = wallLevel(lane)
-      for (let j = 0; j < 2; j++)
-        p.patch(lane, j * 0.5, (j + 1) * 0.5, 3.6, 9.06, [506, 215, 595, 220, 598, 377, 509, 376])
     },
   },
   {
@@ -318,42 +299,14 @@ const street: Plate[] = [
     },
   },
   {
-    file: 'friar',
-    wall: friar,
-    width: 500,
-    height: 667,
-    gain: 0.9,
-    draw(p) {
-      p.patch(friar, 0, 1, 0.11, 9.06, [84, 149, 260, 52, 244, 623, 41, 568])
-      p.gable(friar, 9.05, 11.75, [
-        [90, 151],
-        [150, 6],
-        [251, 51],
-      ])
-      // Two different windows on the return. The round sign and doorway
-      // continue into the first bay of no. 2 beyond the change of plane.
-      p.patch(lane, 0, 1, 0.17, 3.61, [268, 392, 411, 426, 422, 573, 269, 622])
-      p.level = wallLevel(smokeworks)
-      const face = 0.283 // Just beyond the generic stone sill.
-      p.patch(smokeworks, 0, 0.29, 0.08, 3.61, [411, 426, 461, 435, 472, 554, 422, 573], face)
-      // The photo cuts off the lettering beneath the next window. Use
-      // the adjacent white plaster for the plain panel below the sill.
-      p.patch(smokeworks, 0.29, 0.5, 0.86, 3.61, [461, 435, 490, 442, 499, 521, 471, 523], face)
-      p.patch(smokeworks, 0.29, 0.5, 0.08, 0.86, [456, 494, 467, 494, 468, 502, 457, 502], face)
-    },
-  },
-  {
     file: 'library',
-    wall: library,
+    wall: taylor,
     width: 820,
     height: 547,
     gain: 1.16,
     draw(p) {
-      for (const w of [library, inner, taylor]) {
-        const n = w === taylor ? 4 : w === inner ? 2 : 3
-        for (let i = 0; i < n; i++)
-          p.patch(w, i / n, (i + 1) / n, 0.62, 5.24, [295, 160, 633, 152, 643, 538, 304, 540], 0.135)
-      }
+      for (let i = 0; i < 4; i++)
+        p.patch(taylor, i / 4, (i + 1) / 4, 0.62, 5.24, [295, 160, 633, 152, 643, 538, 304, 540], 0.135)
     },
   },
   {
@@ -363,112 +316,37 @@ const street: Plate[] = [
     height: 376,
     gain: 1.16,
     draw(p) {
-      for (const w of [library, inner, taylor]) {
-        const n = w === taylor ? 4 : w === inner ? 2 : 3
-        for (let i = 0; i < n; i++)
-          p.patch(w, i / n, (i + 1) / n, 5.23, 13.22, [11, 43, 70, 40, 60, 181, 5, 180], 0.13)
-      }
+      for (let i = 0; i < 4; i++)
+        p.patch(taylor, i / 4, (i + 1) / 4, 5.23, 13.22, [11, 43, 70, 40, 60, 181, 5, 180], 0.13)
     },
   },
 ]
 
-// The tower occupies the highest plateau in the LiDAR profile. A single
-// height field cannot describe the near-vertical sides of the belfry.
-const tower: Wall = [
-  [50.24, 28.02],
-  [43.26, 28.02],
-]
-const side: Wall = [tower[1], [43.26, 35.35]]
 const aisle: Wall = [
   [62.4, 22.1],
   [43.24, 22.1],
 ]
-const church: Plate[] = [
-  {
-    file: 'tower',
-    wall: porch,
-    width: 500,
-    height: 667,
-    gain: 2.15,
-    draw(p) {
-      const belfry: Wall[] = [tower, side, [side[1], [50.24, 35.35]], [[50.24, 35.35], tower[0]]]
-      for (const w of belfry) {
-        p.patch(w, 0, 1, 10.3, 18.6, [265, 141, 364, 106, 372, 230, 264, 261])
-        p.patch(w, 0, 1, 6.35, 10.3, [266, 267, 372, 239, 372, 293, 266, 323])
-      }
-    },
-  },
-  {
-    file: 'west',
-    wall: porch,
-    width: 452,
-    height: 680,
-    gain: 1.93,
-    draw(p) {
-      p.patch(side, 0, 1, 0.43, 6.36, [303, 361, 372, 313, 391, 543, 305, 547])
-      const end: Wall = [
-        [43.24, 22.32],
-        [43.26, 28.02],
-      ]
-      p.patch(end, 0, 1, 0.63, 6.27, [47, 326, 256, 407, 266, 564, 46, 589], 0.155)
-      p.gable(end, 6.27, 8.3, [
-        [49, 325],
-        [183, 290],
-        [252, 407],
-      ])
-    },
-  },
-  {
-    file: 'porch',
-    wall: porch,
-    width: 500,
-    height: 667,
-    gain: 1.45,
-    draw(p) {
-      p.patch(porch, 0, 1, 0, 3.747, [168, 307, 474, 314, 485, 541, 155, 519], 0.094)
-      p.gable(
-        porch,
-        3.737,
-        6.18,
-        [
-          [167, 303],
-          [302, 68],
-          [481, 306],
-        ],
-        0.094
-      )
-      for (const wall of [
-        aisle,
-        [
-          [64.86, 27.14],
-          [64.82, 23.1],
-        ],
-        [
-          [68.69, 40.67],
-          [68.56, 27.25],
-        ],
-      ] as Wall[]) {
-        const n = Math.round(length(...wall) / 3.9)
-        for (let i = 0; i < n; i++)
-          p.patch(wall, i / n, (i + 1) / n, 1.7, 6.24, [119, 195, 195, 183, 199, 366, 122, 370], 0.136)
-      }
-    },
-  },
-]
 
-function churchBuilding(k: Kit) {
-  const stone = 'stone:#bbac94',
+function churchBuilding(k: Kit, stoneFaces: boolean) {
+  const stone = aisleStone,
     grey = 'slate:#a4a3a4'
   // Aisles, clerestory, chancel and the shorter projecting north porch.
-  function ridge(x: number, z: number, w: number, d: number, y: number, r: number, yaw = 0) {
+  function ridge(x: number, z: number, w: number, d: number, y: number, r: number, yaw = 0, recess = 0) {
     k.at(x, 0, z, yaw, () => {
       const pitch = Math.atan2(2 * r, w),
         span = Math.hypot(w / 2, r)
-      k.box(0, y / 2 - 0.375, 0, w, y + 0.75, d, stone)
+      k.box(0, y / 2 - 0.375, recess / 2, w, y + 0.75, d - recess, stone)
+      if (recess)
+        for (const s of [-1, 1])
+          k.box((s * (w - 0.12)) / 2, y / 2 - 0.375, (recess - d) / 2 + 0.005, 0.12, y + 0.75, recess - 0.01, stone)
       for (const s of [-1, 1]) {
         const f = (d * s) / 2
-        k.tri([-w / 2, y, f], [w / 2, y, f], [0, y + r, f], stone)
-        k.box((s * w) / 4, y + r / 2 + 0.035, 0, span + 0.27, 0.145, d + 0.34, grey, 0, 0, -s * pitch)
+        const facing = recess && stoneFaces ? porchStone : stone
+        ashlarFace(k, [(-s * w) / 2, y, f], [(s * w) / 2, y, f], [0, y + r, f], facing)
+        // Align the shared slate courses with the ridge on each slope.
+        k.at((s * w) / 4, y + r / 2 + 0.035, 0, (s * Math.PI) / 2, () =>
+          k.box(0, 0, 0, d + 0.34, 0.145, span + 0.27, grey, pitch)
+        )
         for (const j of [-1, 1])
           k.box(
             (s * w) / 4,
@@ -477,7 +355,7 @@ function churchBuilding(k: Kit) {
             span + 0.3,
             0.125,
             0.205,
-            lintel,
+            recess ? porchStone : 'matte:#464347',
             0,
             0,
             -s * pitch
@@ -491,7 +369,7 @@ function churchBuilding(k: Kit) {
   ridge(56.8, 31.64, 7.16, 13.15, 9.38, 1.87, Math.PI / 2)
   ridge(53.03, 37.79, 5.59, 19.38, 6.25, 1.71, Math.PI / 2)
   ridge(65.13, 33.87, 7.01, 13.53, 6.13, 3.16)
-  ridge(50.23, 20.29, 5.61, 4.03, 3.73, 2.45)
+  ridge(50.23, 20.29, 5.61, 4.03, 3.73, 2.45, 0, 1.36)
   for (const x of [48, 54.9, 59.65, 62.3]) {
     k.box(x, 2.385, 21.98, 0.43, 6.27, 0.81, stone)
     for (const y of [1, 4.5, 5.55]) k.box(x, y, 21.951, 0.521, 0.194, 0.88, chalk, -0.22)
@@ -500,16 +378,7 @@ function churchBuilding(k: Kit) {
   along(k, aisle, (w) => {
     for (const y of [0.31, 1.63, 6.23]) k.box(w / 2, y, 0.075, w, 0.18, 0.245, lintel)
   })
-  k.box(46.75, 8.91, 31.685, 6.98, 19.32, 7.33, stone)
-  for (const y of [10.29, 14.63, 18.58]) k.box(46.75, y, 31.685, 7.185, 0.128, 7.535, lintel)
-  for (const x of [43.26, 50.24]) for (const z of [28.02, 35.35]) k.box(x, 8.915, z, 0.175, 19.32, 0.175, stone)
-  k.cyl(46.75, 19.42, 31.685, 0.056, 0.091, 1.7, lead, 10)
-  k.ball(46.75, 19.56, 31.685, 0.176, 0.176, 0.176, lead)
-  for (let j = 0; j < 4; j++) {
-    const a = (Math.PI * j) / 2
-    k.rod(46.75, 20.2, 31.685, 46.75 + 0.68 * Math.cos(a), 20.2, 31.685 + 0.68 * Math.sin(a), 0.027, lead)
-  }
-  k.rod(46.75, 20.2, 31.685, 46.75, 20.786, 31.685, 0.032, lead)
+  churchOpenings(k, stoneFaces)
 }
 
 function churchBeds(k: Kit) {
@@ -571,8 +440,14 @@ function railings(k: Kit) {
   })
 }
 
+// The horizon needs the same porch datum and rooflines as the street.
+// Only the street needs individual stones in front of the solid walls.
+export function benetChurch(k: Kit, stoneFaces = false) {
+  rigid(k, wallLevel(porch), () => churchBuilding(k, stoneFaces))
+}
+
 function churchyard(k: Kit) {
-  rigid(k, wallLevel(porch), () => churchBuilding(k))
+  benetChurch(k, true)
   rigid(k, wallLevel(gardenGate), () => railings(k))
   terrain(k, () => churchBeds(k))
   const edge: Wall = [churchFence[0][0], [65.54, 22.74]]
@@ -704,10 +579,13 @@ function chopFront(k: Kit) {
   }
 }
 
-function decoration(k: Kit) {
-  churchyard(k)
+// The two shopfronts replace the south wall. Load them with the shell so
+// the recesses also have a back when the photographic layer is absent.
+export function paintEagle(k: Kit) {
+  const base = (wall: Wall) => k.scope === 'building' ? 0 : wallFooting(...wall, wallLevel(wall), -0.16)
+  along(k, gelato, (w) => gelatoFront(k, w, base(gelato)))
   // The panel below each hanging sign is visible from both approaches.
-  on(k, eagle, (w) => {
+  along(k, eagle, (w) => {
     const x = signX
     k.box(x, 3.87, 0.79, 0.099, 1.472, 1.078, lead)
     k.box(x, 4.81, 0.79, 0.084, 0.427, 1.03, lead)
@@ -723,7 +601,7 @@ function decoration(k: Kit) {
       for (let i = 0; i < 12; i++) k.rod(...a(i), ...a(i + 1), 0.013, lead, 6)
     }
     // Projecting architrave and two small brass lanterns over the pub doorway.
-    const door = w * 0.317
+    const door = eagleFront(k, w, base(eagle))
     for (const y of [3.61, 3.786]) k.box(door, y, 0.178, 2.355, 0.145, 0.415, lintel)
     for (const s of [-1, 1]) {
       k.box(door + s * 0.886, 1.842, 0.113, 0.128, 3.574, 0.177, lintel)
@@ -736,46 +614,36 @@ function decoration(k: Kit) {
     for (const u of [w * 0.756, w * 0.962]) k.box(u, 1.602, 0.104, 0.069, 3.104, 0.141, lead)
     k.box(w * 0.858, 3.15, 0.111, w * 0.223, 0.129, 0.147, lead)
   })
+}
+
+function decoration(k: Kit) {
+  churchyard(k)
   // Eaves and plinth heights in metres, grouped by building.
   const fronts: [Wall, number, number][] = [
     [parade, 10.65, 0.2],
     [turn, 10.65, 0.2],
     [chop, 10.65, 0.2],
     [nine, 10.36, 0.74],
-    [eagle, 10.05, 0.2],
-    [gelato, 10.05, 0.2],
     [crafts, 9.68, 0.2],
     [meat, 9.68, 0.43],
     [bath, 6.94, 0.2],
     [bank, 11.8, 0.2],
     [gifts, 10.1, 0.2],
-    [friar, 9.06, 0.2],
-    [lane, 9.06, 0.2],
-    [library, 13.22, 0.64],
-    [inner, 13.22, 0.64],
     [taylor, 13.22, 0.64],
   ]
   for (const [edge, h, size] of fronts) {
     on(k, edge, (w) => {
-      k.box(
-        w / 2,
-        size / 2 - 0.45,
-        0.067,
-        w,
-        0.91 + size,
-        0.183,
-        edge === friar || edge === lane || edge === meat ? lead : lintel
-      )
-      k.box(w / 2, h - 0.033, 0.049, w + 0.023, 0.138, 0.27, edge === friar || edge === lane ? lead : chalk)
+      k.box(w / 2, size / 2 - 0.45, 0.067, w, 0.91 + size, 0.183, edge === meat ? lead : lintel)
+      k.box(w / 2, h - 0.033, 0.049, w + 0.023, 0.138, 0.27, chalk)
       if (edge !== turn) {
         k.cyl(0.051, h * 0.5, 0.13, 0.046, 0.057, h, lead, 8)
         for (let i = 1; i < h; i += 2.66) k.cyl(0.051, i, 0.13, 0.065, 0.065, 0.062, lead, 8)
       }
-      if (edge === crafts || edge === meat || edge === gelato)
+      if (edge === crafts || edge === meat)
         k.box(w / 2, h / 2, -0.593, w, h, 1.217, edge === meat ? 'brick:#d6b28f' : chalk)
-      if (edge === library || edge === inner || edge === taylor) {
+      if (edge === taylor) {
         for (const y of [5.23, 9.22, 13.24]) k.box(w / 2, y, 0.126, w, 0.162, 0.467, lintel)
-        const bays = edge === taylor ? 4 : edge === inner ? 2 : 3
+        const bays = 4
         for (let j = 0; j < bays; j++) {
           const u = ((j + 0.5) * w) / bays
           k.box(u, 9.538, 0.147, 2.49, 0.13, 0.438, lintel)
@@ -806,29 +674,20 @@ function decoration(k: Kit) {
     k.box(w / 2, 3.746, 0.126, w, 0.13, 0.352, lead)
     for (let j = 0; j < 16; j++) k.ball(w * (0.04 + j * 0.057), 3.6, 0.164, 0.031, 0.037, 0.031, '!#ffde9d')
   })
-  on(k, friar, (w) => {
-    k.tri([0, 9.03, 0], [w, 9.03, 0], [w / 2, 11.78, 0], chalk)
-    for (const s of [-1, 1]) k.rod(w / 2, 11.785, 0.07, w * (0.5 + s * 0.5), 9.06, 0.07, 0.09, lead)
-    // The Tap has a separate entrance and brass pull on Bene’t Street.
-    k.box(4.47, 0.14, 0.165, 1.21, 0.12, 0.243, lintel)
-    k.rod(4.22, 1.21, 0.14, 4.22, 1.47, 0.14, 0.018, brass)
-    for (const y of [1.21, 1.47]) k.box(4.22, y, 0.091, 0.035, 0.035, 0.1, brass)
-  })
+  on(k, library, (w) => taylorLibrary(k, w, 'library'))
+  on(k, inner, (w) => taylorLibrary(k, w, 'inner'))
+  on(k, friar, (w) => friarGable(k, w))
+  on(k, lane, (w) => friarLane(k, w))
   on(k, smokeworks, (w) => {
     // Close the sides of the shopfront over the generic ground-floor sill.
     // Black jambs frame the single-width opening and low stone step.
-    k.box(w / 4, 1.82, 0.138, w / 2, 3.58, 0.28, chalk)
-    k.box(w / 4, 3.61, 0.15, w / 2 + 0.035, 0.137, 0.34, lead)
+    k.box(w / 4, 1.82, 0.138, w / 2, 3.58, 0.28, 'render:#f6f4ef')
     for (const x of [0.62, 1.49]) k.box(x, 1.82, 0.288, 0.11, 3.49, 0.056, lead)
     k.box(1.055, 0.13, 0.293, 0.76, 0.1, 0.063, lintel)
     for (const x of [0.29, 0.5]) k.box(w * x, 2.23, 0.282, 0.084, 2.73, 0.058, lead)
     k.box(w * 0.395, 0.86, 0.282, w * 0.21 + 0.084, 0.081, 0.076, lead)
+    smokeEntrance(k, w)
   })
-  for (const edge of [lane, friar])
-    on(k, edge, (w) => {
-      for (const y of [3.61, 6.563]) k.box(w / 2, y, 0.092, w + 0.072, 0.137, 0.221, lead)
-      for (const x of [0, w]) k.box(x, 1.817, 0.077, 0.198, 3.674, 0.28, lead)
-    })
   on(k, bath, (w) => {
     k.box(w / 2, 2.92, 0.079, w, 0.137, 0.263, lead)
     k.box(w / 2, 4.34, 0.699, 0.104, 1.164, 0.94, '#1d3426')
@@ -841,6 +700,7 @@ function decoration(k: Kit) {
   for (const edge of [nine, eagle])
     on(k, edge, (w) => {
       k.box(w / 2, 3.96, 0.09, w, 0.065, 0.231, lead)
+      if (edge === eagle) return // its lamp loads with the brackets on the pub
       const u = w - 0.53
       for (const y of [4.92, 6.67]) k.cyl(u, y, 0.224, 0.152, 0.155, 0.14, lead, 12)
       k.cyl(u, 5.79, 0.23, 0.109, 0.109, 1.67, '#fcf7e8', 18)
@@ -915,9 +775,11 @@ export function BenetStreet() {
   useLayoutEffect(photos.mount, [])
   return (
     <>
-      <Model paint={decoration} />
+      {/* The district centre updates in steps. Keep the tower until this
+          group hands it to the horizon, even at the street clip boundary. */}
+      <Model landmark paint={decoration} />
       <CornerWindow />
-      {[...street, ...church].map((plate) => (
+      {street.map((plate) => (
         <Elevation key={plate.file} plate={plate} />
       ))}
     </>
