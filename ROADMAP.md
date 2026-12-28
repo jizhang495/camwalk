@@ -1,27 +1,97 @@
 # CamWalk roadmap
 
-Both areas share one quality standard. Follow [AGENTS.md](AGENTS.md) to look up a feature’s area and check a change.
+Our goal is to recreate Cambridge as a recognisable, convincing and inhabited virtual city that anyone can explore together in a browser.
 
-| Area | Scope |
-| --- | --- |
-| [core](docs/tasks/core.md) | Central Cambridge and shared systems |
-| [region](docs/tasks/region.md) | All surrounding districts |
+CamWalk covers approximately 16.4 km² of Cambridge, with over 20,000 building footprints and 10,000 road and path features. Our focus is now on improving the quality, character and interactivity of the world.
 
-## World scope
+See [Contributing](docs/contributing.md) for ways to participate and [AGENTS.md](AGENTS.md) for development conventions.
 
-The [boundary](shared/boundary.json) defines CamWalk’s whole playable world, about 16.4 km². Scenery beyond the edge provides context for the streets inside it.
+## P0 · Playability and reliability
 
-## P0 · Performance and reliability
+Maintain a smooth, accessible experience as Cambridge becomes more detailed.
 
-- Keep exploration smooth on phones and desktops, including when turning, crossing districts or travelling across the map.
-- Load detail progressively and reuse geometry and textures to keep downloads and memory use low.
-- Keep [search, pins, walking and teleport destinations](tools/verification/README.md#destination-checks) consistent with safe public approaches.
-- Maintain reliable collision and multiplayer as the city gains detail. Repeat the [production walks and geometry checks](tools/region/CONTRIBUTING.md#cost-as-detail-grows) as coverage grows. Focus on repeated or disruptive stalls.
+- Keep startup, walking, turning, zooming and teleportation responsive on desktop and mobile.
+- Improve streaming, level of detail, resource management and compression.
+- Maintain reliable collision, navigation, multiplayer and voice communication.
+- Address reproducible performance problems and significant regressions.
 
-## P1 · Street-level fidelity
+Monitor performance as the world grows. Avoid premature optimisation and disproportionate effort on isolated imperfections.
 
-- Recreate Cambridge’s distinctive buildings, shopfronts, paving and public spaces from dated evidence. Prioritise [whole streets in surrounding districts](tools/region/CONTRIBUTING.md), starting with housing, shopping streets and institutions. Preserve the centre as a reference.
-- Preserve the details that make each place recognisable across different lighting and weather conditions.
-- Bring streets and the river to life with [pedestrians, cyclists, traffic, punts and local sounds](docs/tasks/street-life.md).
+## P1 · Visual fidelity
 
-Use the [fixed survey](tools/streets/README.md) to catch regressions. Aim for at least 96 whole-street matches out of 100 in an [independent review](tools/verification/README.md). Report which area was sampled.
+Make Cambridge convincing at walking distance, close inspection and across distant views.
+
+### Shared visual foundations
+
+- Expand the Cambridge material library with realistic colours, textures, surface relief, roughness and subtle weathering.
+- Develop reusable architectural components, including windows, doors, arches, chimneys, shopfronts and roof details.
+- Improve lighting, shadows, reflections, vegetation and contact between objects and the ground.
+- Preserve architectural detail through efficient geometry, procedural generation and appropriate levels of detail.
+
+### Buildings and places
+
+- Reconstruct distinctive buildings from measured geometry and dated photographic evidence.
+- Prioritise colleges, university departments, landmarks, museums, shopping streets and popular destinations.
+- Improve architectural proportions, façades, rooflines, entrances, courtyards and surrounding spaces.
+- Extend successful reusable treatments across similar buildings citywide.
+
+### Streets and landscape
+
+- Improve roads, pavements, kerbs, crossings, markings and transitions between surfaces.
+- Reconstruct terrain, riverbanks, bridges, waterways and public spaces.
+- Improve trees, planting, street furniture and other details that establish local character.
+
+### Visual verification
+
+Compare the game against photographs of the actual places from matching viewpoints. Assess geometry, materials, colour and overall street character. Use independent photographic samples to track progress across the city.
+
+## P2 · A living Cambridge
+
+Make Cambridge feel naturally inhabited and responsive to its surroundings.
+
+- Improve character models, clothing, animation and movement.
+- Expand pedestrian, cyclist and vehicle activity across Cambridge.
+- Introduce believable local activities, interactions and daily routines.
+- Improve vehicles, bicycles, punts and other reusable objects.
+- Develop location-specific soundscapes and spatial audio.
+- Improve time-of-day, weather and seasonal variation.
+
+## P3 · Interiors and exploration
+
+Give players more places to enter, explore and interact with.
+
+- Develop accessible interiors for colleges, museums, shops, libraries and other destinations.
+- Create reusable furniture, merchandise and interior architectural components.
+- Improve transitions between indoor and outdoor spaces.
+- Expand meaningful interactions with objects, buildings and local activities.
+
+## P4 · Player experience
+
+Make exploring Cambridge enjoyable, intuitive and social.
+
+- Refine walking, cycling, punting and other ways of getting around.
+- Improve multiplayer, proximity voice and shared activities.
+- Expand Pip's understanding of Cambridge and the player's surroundings.
+- Improve maps, search, discovery, controls and accessibility.
+
+## P5 · Authoring and scalability
+
+Make it easy for many contributors to develop Cambridge independently.
+
+- Improve building, street and asset authoring tools.
+- Organise places by category, geographic location and development status.
+- Improve geographic data, LiDAR reconstruction and procedural generation.
+- Simplify shared interfaces and reduce unnecessary dependencies.
+- Support lightweight local verification and automated integration checks.
+
+## Current priorities
+
+1. Improve shared materials, surface realism and architectural components.
+2. Reconstruct high-impact buildings and popular destinations.
+3. Improve streets, paving, vegetation and environmental detail.
+4. Expand reusable assets, street life and accessible interiors.
+5. Streamline authoring and parallel development.
+
+These workstreams can progress concurrently. Prioritise improvements that benefit many places or substantially improve the player experience.
+
+Track individual tasks, bugs and proposed improvements in [GitHub Issues](https://github.com/jizhang495/camwalk/issues).
