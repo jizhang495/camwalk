@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type MutableRefObject } from 'react'
 import { X } from 'lucide-react'
+import { bicycleSpeed, maxWalkingSpeed } from '@camwalk/shared'
 import { gameVolume, voiceVolume } from './audio/volume'
 import { LeaveWalkLink } from './ProjectLinks'
 import type { Pad } from './three/Pilot'
@@ -18,7 +19,10 @@ function readValues(value?: Partial<CameraValues>): CameraValues | undefined {
   const sensitivity = value?.sensitivity
   if (typeof sensitivity !== 'number' || sensitivity < min || sensitivity > max) return
   const speed = value?.walkingSpeed
-  return { sensitivity, walkingSpeed: typeof speed === 'number' && speed >= 1 && speed <= 8 ? speed : 4 }
+  return {
+    sensitivity,
+    walkingSpeed: typeof speed === 'number' && speed >= 1 && speed <= maxWalkingSpeed ? speed : 4,
+  }
 }
 
 export function loadCameraPreferences(): CameraPreferences {
@@ -183,14 +187,16 @@ export function CameraSettings({ value, onChange, sound, voice, pad, controllerA
           id="walking-speed"
           type="range"
           min={1}
-          max={8}
+          max={maxWalkingSpeed}
           step={0.5}
           value={value.walkingSpeed}
           aria-valuetext={value.walkingSpeed + ' metres per second'}
           onChange={(e) => changeRange('walking-speed', e.target.valueAsNumber)}
         />
         <p className="fine">
-          Also sets your auto-walk pace. Hold {controllerActive ? 'the right trigger' : 'Shift'} to go faster.
+          Also sets your auto-walk pace. Ride at {bicycleSpeed(value.walkingSpeed).toFixed(1)} m/s, or{' '}
+          {bicycleSpeed(value.walkingSpeed, true).toFixed(1)} m/s with{' '}
+          {controllerActive ? 'the right trigger' : 'Shift'}.
         </p>
         <VolumeSlider channel="game" enabled={sound} onChange={changeRange} />
         {voice !== undefined && (

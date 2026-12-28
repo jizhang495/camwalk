@@ -6,6 +6,8 @@ import { useTravelTransition } from './travelTransition'
 import { useMouseHints } from './useMouseHints'
 import { beginTextureDetail, updateTextureDetail } from './three/textureDetail'
 import { DroppedItems } from './three/MarketLife'
+import { bicycleFleet } from './three/bicycleFleet'
+import { ParkedBicycles } from './three/ParkedBicycles'
 import { Footprints, Plus, Settings } from 'lucide-react'
 import { pipMaxMs, type PipGaze, type Player, type Pose, type Room, type ServerEvents } from '@camwalk/shared'
 import { type Connection } from './App'
@@ -154,7 +156,12 @@ function Visitor({
     if (pose) return
     const p = remote.current,
       to = target.current
-    const blend = Math.hypot(p.x - to.x, p.z - to.z) > 5 ? 1 : 1 - Math.exp(-15 * dt)
+    const changedBike = p.bike?.id !== to.bike?.id
+    const blend = changedBike || Math.hypot(p.x - to.x, p.z - to.z) > 5 ? 1 : 1 - Math.exp(-15 * dt)
+    if (to.bike && p.bike && !changedBike) {
+      p.bike.speed = MathUtils.lerp(p.bike.speed, to.bike.speed, blend)
+      p.bike.lean = MathUtils.lerp(p.bike.lean, to.bike.lean, blend)
+    } else p.bike = to.bike && { ...to.bike }
     if (to.punt) {
       rideVisitor(p, to, fleet.hulls[to.punt.id], blend)
       return
@@ -163,7 +170,11 @@ function Visitor({
     for (const key of ['x', 'y', 'z', 'pitch'] as const) p[key] = MathUtils.lerp(p[key], to[key], blend)
     const d = to.yaw - p.yaw
     p.yaw += Math.atan2(Math.sin(d), Math.cos(d)) * blend
-    p.bodyYaw = to.bodyYaw ?? to.yaw
+    const heading = to.bodyYaw ?? to.yaw
+    if (p.bike && p.bodyYaw !== undefined) {
+      const turn = heading - p.bodyYaw
+      p.bodyYaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * blend
+    } else p.bodyYaw = heading
     p.seated = to.seated
   }, -1.5)
   return (
@@ -220,10 +231,15 @@ export function World({
   const { capture, lock, learn, hint, fade } = useMouseHints()
   const [touchAim, setTouchAim] = useState(() => window.matchMedia('(pointer: coarse)').matches)
   const [target, show] = useState<Place>()
+  const riding = target?.action === 'dismount'
+  const bicycleAction = riding || target?.action === 'ride'
   const [offer, showLift] = useState<LiftOffer>()
   const [deck, onDeck] = useState<PuntMode>()
   const [shoreJump, onShoreJump] = useState(false)
   const fleet = useMemo(() => hireFleet(me.id), [me.id])
+  const city = room.exclusive ? room.code : 'public'
+  const bicycles = useMemo(() => bicycleFleet(me.id, socket), [me.id, socket, city])
+  useEffect(() => bicycles.connect(), [bicycles])
   useEffect(() => {
     socket.on('fleet', fleet.sync)
     socket.on('moved', fleet.moved)
@@ -282,11 +298,13 @@ export function World({
     >
       <PlayScene canvas={canvas} hulls={fleet.hulls} night={night} rain={rain} suspended={!!room.lobby}>
         <StreetDetail />
-        <DroppedItems key={room.exclusive ? room.code : 'public'} socket={socket} />
+        <DroppedItems key={city} socket={socket} />
+        <ParkedBicycles fleet={bicycles} pose={pose} />
         <Pilot
           {...{ travel, walkToGround, finishTravel }}
           walkingSpeed={preferences.walkingSpeed}
           fleet={fleet}
+          bicycles={bicycles}
           onDeck={onDeck}
           onShoreJump={onShoreJump}
           notify={notify}
@@ -327,7 +345,7 @@ export function World({
               }}
             />
           )}
-          {!deck && (capture === 'locked' || touchAim) && (
+          {!deck && !riding && (capture === 'locked' || touchAim) && (
             <div className={'reticle' + (target ? ' aimed' : '')} aria-hidden="true">
               <Plus className="reticle-outline" strokeWidth={6} size={20} />
               <Plus strokeWidth={3} size={20} />
@@ -335,7 +353,9 @@ export function World({
           )}
           {target && (
             <button
-              className={'action primary prompt' + (deck ? ' punt-action' : '')}
+              className={'action primary prompt' + (deck || riding ? ' punt-action' : '')}
+              data-bicycle={(bicycleAction && !me.item) || undefined}
+              aria-keyshortcuts="E"
               aria-description={
                 gamepadLayout && `Press ${controllerButtonLabel(gamepadLayout, 'top')} to interact`
               }
@@ -343,7 +363,15 @@ export function World({
                 pad.current.use = true
               }}
             >
-              {gamepadLayout ? <ControllerButton layout={gamepadLayout} face="top" /> : <kbd>E</kbd>}
+              {gamepadLayout ? (
+                <ControllerButton layout={gamepadLayout} face="top" />
+              ) : target.action === 'ride' ? (
+                <span className="bicycle-key">
+                  <kbd>E</kbd> ·{' '}
+                </span>
+              ) : (
+                <kbd>E</kbd>
+              )}
               {target.label}
             </button>
           )}
@@ -357,7 +385,18 @@ export function World({
             >
               <Settings />
             </button>
-            {deck ? (
+            {riding ? (
+              <div className="punt-tip control-tip" role="status">
+                {gamepadLayout ? (
+                  'Left stick to pedal and steer · RT / R2 to speed up'
+                ) : (
+                  <>
+                    <span>W to pedal · A / D to steer · S to brake · Shift to speed up</span>
+                    <span>Push up to pedal · Steer left or right · Pull down to brake</span>
+                  </>
+                )}
+              </div>
+            ) : deck ? (
               <div className="punt-tip control-tip" role="status">
                 {shoreJump ? (
                   gamepadLayout ? (
@@ -435,7 +474,7 @@ export function World({
           >
             <span />
           </div>
-          {(!deck || shoreJump) && (
+          {!riding && (!deck || shoreJump) && (
             <button
               className="tool jump"
               title={shoreJump ? 'Jump ashore' : 'Jump'}

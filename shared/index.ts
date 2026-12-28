@@ -1,7 +1,9 @@
 import { bridgeSection, camDeckHeight } from './bridgeDecks'
+import type { BicyclePose, BicycleState } from './bicycles'
 import { terrainHeight } from './terrain'
 
 export * from './lobby'
+export * from './bicycles'
 export * from './punts'
 export * from './landingTerrain'
 export * from './millStation'
@@ -77,6 +79,7 @@ export type Pose = {
   bodyYaw?: number
   seated?: boolean
   punt?: PuntPose
+  bike?: BicyclePose
 }
 // The open instrument case sits 0.817 m in front of the musician.
 export const saxCorner = { x: 207.2, z: -232.87 }
@@ -91,6 +94,7 @@ export function canTipSax(p: Pose) {
   return (
     !p.seated &&
     !p.punt &&
+    !p.bike &&
     (p.x - saxCase.x) ** 2 + (p.z - saxCase.z) ** 2 <= 2.85 ** 2 &&
     Math.abs(p.y - terrainHeight(p.x, p.z)) < 0.15
   )
@@ -240,6 +244,8 @@ export type Join = Profile & {
 export type Welcome = { room: Room; token: string; invitedName?: string; meet?: string } | { error: string }
 export interface ClientEvents {
   fleet: () => void
+  bicycles: () => void
+  pushBicycle: (state: BicycleState) => void
   join: (options: Join, done: (reply: Welcome) => void) => void
   acceptInvite: (id: string, done: (reply: Welcome) => void) => void
   lobbyChat: (text: string) => void
@@ -282,6 +288,7 @@ export interface ServerEvents {
   pipInvite: (invite: PipInvite, active: boolean) => void
   pipUpdate: (id: string, update: PipUpdate) => void
   fleet: (boats: PuntState[]) => void
+  bicycles: (bikes: BicycleState[]) => void
   friendsChanged: () => void
   warp: (point: Pose) => void
   room: (room: Room) => void

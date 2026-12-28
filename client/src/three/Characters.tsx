@@ -10,6 +10,7 @@ import { escalatorTime } from './grandArcade/escalators'
 import { passengerFloor } from './grandArcade/lifts'
 import { movingStep, restingFeet, visitingFeet } from './grandArcade/riding'
 import { nightGlow, wetness } from './materials'
+import { riddenBicycle } from './riddenBicycle'
 import { rizzGesture } from './rizzGesture'
 import { walkHeight } from './walkHeight'
 import { poleLength, poleStroke } from './life/poleStroke'
@@ -18,6 +19,7 @@ import { coinFlight, tipRelease } from './life/tipCoins'
 export type Effects = { pipUntil: number; sip: number; sparkle: number; tip: number; rizz: number }
 // Passenger pose and camera share the same origin on the floorboards.
 export const passengerEyeHeight = 1.01
+export const bicycleEyeHeight = 1.73
 type Props = {
   player: Player
   pose: MutableRefObject<Pose>
@@ -785,7 +787,16 @@ function avatarModel(coat: string, slot: number, name: string, local: boolean) {
   const fx = particles()
   hand.add(fx.spark, fx.steam)
   let deck: ReturnType<typeof deckRig> | undefined
-  function aboard(pose: PuntPose | undefined, pitch: number) {
+  let cycle: ReturnType<typeof riddenBicycle> | undefined
+  function aboard(player: Pose, pitch: number, delta: number) {
+    if (player.bike) {
+      if (deck?.active()) deck.release()
+      cycle ??= riddenBicycle(person, body, head.face, splitLegs())
+      cycle.animate(player.bike, player, pitch, delta)
+      return
+    }
+    cycle?.release()
+    const pose = player.punt
     if (pose && (pose.control || pose.seat !== undefined)) {
       deck ??= deckRig(person, body, head.face)
       if (pose.control) deck.animate(pose, pitch)
@@ -819,8 +830,19 @@ function avatarModel(coat: string, slot: number, name: string, local: boolean) {
   return { root, person, tag, badge, pip, head, body, hand, fx, aboard, fade, tint }
 }
 
-// Punter and passengers both need independent shins and planted boots.
-// Build them only when the character first sits or takes the till.
+// Create independent shins and boots on first boarding or mounting.
+function splitLegs() {
+  const lower = new Sculpture(),
+    foot = new Sculpture()
+  calf(lower)
+  shoe(foot)
+  const shin = lower.mesh(),
+    boot = foot.mesh()
+  const legs = [shin, shin.clone()],
+    feet = [boot, boot.clone()]
+  return { legs, feet }
+}
+
 function deckRig(person: T.Group, body: ReturnType<typeof tailoring>, face: T.Object3D) {
   const rig = poleStroke()
   const extras = new T.Group()
@@ -830,14 +852,7 @@ function deckRig(person: T.Group, body: ReturnType<typeof tailoring>, face: T.Ob
   shaft.tube('#6b4132', [0, poleLength - 0.088, 0], 0.027, 0.026, 0.184)
   shaft.tube(brass, [0, poleLength - 0.155, 0], 0.028, 0.028, 0.017)
   const pole = shaft.mesh()
-  const lower = new Sculpture(),
-    foot = new Sculpture()
-  calf(lower)
-  shoe(foot)
-  const shin = lower.mesh(),
-    boot = foot.mesh()
-  const legs = [shin, shin.clone()],
-    feet = [boot, boot.clone()]
+  const { legs, feet } = splitLegs()
   extras.add(pole, ...legs, ...feet)
   extras.visible = false
   for (const child of extras.children) {
@@ -986,10 +1001,10 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
 
   useFrame(({ camera, scene }, delta) => {
     const { body, person, tag, badge, head, pip, hand, fx } = rig
-    const { x, y, z, yaw, pitch, bodyYaw = yaw, seated, punt } = pose.current
+    const { x, y, z, yaw, pitch, bodyYaw = yaw, seated, punt, bike } = pose.current
     const controlling = !!punt?.control
     const passenger = punt?.seat !== undefined
-    const eye = passenger ? passengerEyeHeight : seated ? 1.3 : 1.62
+    const eye = bike ? bicycleEyeHeight : passenger ? passengerEyeHeight : seated ? 1.3 : 1.62
     const m = motion.current!
     const now = performance.now()
     const t = now / 1000
@@ -1011,17 +1026,17 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
     const eating = bite ? amount : 0
     // Two small nods during the pause at the mouth.
     const chew = eating ? eating * Math.sin((sipAge - 0.33) * 11.3) ** 2 : 0
-    const belt = seated || punt ? undefined : movingStep(pose.current)
+    const belt = seated || punt || bike ? undefined : movingStep(pose.current)
     const observed = stride(m, pose.current, belt)
     // Turn the whole model, including its hand, by the shortest arc. This
     // visual turn is independent of camera input and the physics velocity.
     const tipAge = t - ages.current.tip
-    const tipping = !punt && !seated && tipAge < tipRelease + coinFlight
+    const tipping = !punt && !bike && !seated && tipAge < tipRelease + coinFlight
     const facing = tipping ? Math.atan2(x - saxCase.x, z - saxCase.z) : bodyYaw
     const turn = facing - person.rotation.y
     const maxTurn = 4 * Math.PI * delta
     person.rotation.y =
-      !m.init || seated || controlling || observed > 5
+      !m.init || seated || controlling || bike || observed > 5
         ? bodyYaw
         : person.rotation.y + clamp(Math.atan2(Math.sin(turn), Math.cos(turn)), -maxTurn, maxTurn)
     const held = m.visitor?.(belt, y, person.rotation.y)
@@ -1031,13 +1046,13 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
     m.init = true
     m.move = T.MathUtils.damp(
       m.move,
-      seated || controlling ? 0 : Math.min(distance / Math.max(0.001, delta * 1.48), 1),
+      seated || controlling || bike ? 0 : Math.min(distance / Math.max(0.001, delta * 1.48), 1),
       11,
       delta
     )
-    if (!controlling) m.step += Math.min(0.52, distance * 3.7)
-    const walk = seated || controlling ? 0 : Math.sin(m.step) * m.move
-    const bob = seated ? eye - 1.62 : walkBob(pose.current, walk, m.move, floor)
+    if (!controlling && !bike) m.step += Math.min(0.52, distance * 3.7)
+    const walk = seated || controlling || bike ? 0 : Math.sin(m.step) * m.move
+    const bob = seated || bike ? eye - 1.62 : walkBob(pose.current, walk, m.move, floor)
     const height = 1.62 + bob - (controlling ? 0.54 * punt.low : 0)
     const worldHand = m.aim
     person.visible = !clipped
@@ -1055,7 +1070,7 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
       person.position.y = T.MathUtils.lerp(person.position.y, step.y, weight)
     }
     const look = clamp(pitch, -0.74, 0.86) * Math.max(0, Math.cos(yaw - bodyYaw))
-    rig.aboard(punt, look)
+    rig.aboard(pose.current, look, delta)
     rig.fade(opacity)
     if (person.visible) {
       arcadeTint(rig.tint, pose.current, nightGlow.value, wetness.value)
@@ -1070,7 +1085,7 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
         badge.scale.setScalar(0.24 + Math.sin(t * 12) * 0.015)
       }
     }
-    if (!clipped && !controlling) {
+    if (!clipped && !controlling && !bike) {
       head.face.position.set(0, height - 0.03, 0)
       head.face.rotation.set(
         T.MathUtils.lerp(look, -0.08, eating) - 0.045 * chew,
@@ -1149,7 +1164,7 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
       if (!punt && !seated)
         m.rizz(body, head.face, t, ages.current.rizz, distance > 0.001, reduced, gift ? worldHand : undefined)
     }
-    hand.visible = !!gift && !controlling && !clipped
+    hand.visible = !!gift && !controlling && !bike && !clipped
     if (gift && hand.visible) {
       hand.position.copy(worldHand)
       hand.position.x -= 0.09

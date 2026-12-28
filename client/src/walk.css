@@ -897,6 +897,17 @@
   }
 }
 
+/* Keep the rider's feet and rear wheel clear of the action button. */
+@media (min-width: 760px) and (pointer: fine) {
+  .world .prompt[data-bicycle] {
+    bottom: 25px;
+  }
+}
+.bicycle-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 .world .punt-tip {
   pointer-events: none;
   display: block;
@@ -922,6 +933,7 @@
   }
 }
 @media (pointer: coarse) {
+  .bicycle-key,
   .punt-tip > span:first-child,
   .punt-action kbd {
     display: none;

@@ -1,6 +1,6 @@
 import { Box3, Vector3 } from 'three'
 import { type GameType, type MarketStall, type Zone } from '@camwalk/shared'
-export type Action = Zone | GameType | 'lore' | 'fire' | 'seat' | 'tip' | 'order'
+export type Action = Zone | GameType | 'lore' | 'fire' | 'seat' | 'tip' | 'order' | 'ride' | 'dismount'
 export type Place = {
   label: string
   action: Action
