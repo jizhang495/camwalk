@@ -129,7 +129,7 @@ export function inStreetView(a: Player, b: Player) {
 // Short hops beside a teammate do not light up the street.
 export const teleportDistance = 3
 export type TeleportPhase = 'rise' | 'fall' | 'cancel'
-export const blinkCooldownMs = 4000
+export const blinkCooldownMs = 2000
 export const rizzRange = { z: 2, x: 5, c: 8 } as const
 export type RizzKey = keyof typeof rizzRange
 export const rizzCooldownMs = 1200
