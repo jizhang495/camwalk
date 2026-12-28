@@ -1,6 +1,7 @@
 import type { Kit } from '../kit'
 import { shadedReveal } from '../trinityReveal'
 import { panel } from '../wallPanel'
+import { collegeGlazing } from './collegeGlazing'
 import { iron } from './garretWindows'
 
 // The lane side of Great Court has small, uneven groups of lights under
@@ -14,16 +15,23 @@ export function courtWindow(
   h: number,
   count: number,
   pitch: number,
-  stone = 'portland:#d3b794'
+  stone = 'portland:#d3b794',
+  leadSeed?: number
 ) {
   const w = count * pitch
   const front = pitch / 2 - 0.041
   const back = front - 0.056
+  // The leaded lights have a second, round-headed reveal behind the
+  // straight stone lintel. Keep the arch just clear of the casement.
+  const arch = leadSeed === undefined ? 0.179 : 0.122
+  const soffit = leadSeed === undefined ? 0.101 : 0.086
   const trim = '#d6cfbd'
   k.at(x, bottom, 0, 0, () => {
     // The casement and its cross rail are well behind the stone face.
-    panel(k, 0, h / 2, 0.043, w, h, 'glass:#58585a')
-    panel(k, 0, h * 0.53, 0.056, w, 0.025, trim)
+    if (leadSeed === undefined) {
+      panel(k, 0, h / 2, 0.043, w, h, 'glass:#58585a')
+      panel(k, 0, h * 0.53, 0.056, w, 0.025, trim)
+    }
     k.box(0, h + 0.059, 0.093, w + 0.158, 0.119, 0.178, stone)
     k.box(0, -0.053, 0.112, w + 0.171, 0.12, 0.225, stone, 0.174)
     for (let j = 0; j <= count; j++) {
@@ -32,6 +40,17 @@ export function courtWindow(
       k.box(u, h / 2, 0.115, post ? 0.129 : 0.083, h + 0.023, 0.128, stone)
       if (j === count) continue
       const c = u + pitch / 2
+      if (leadSeed !== undefined) {
+        collegeGlazing(k, c, h / 2, 0.043, 2 * back, h, {
+          style: 'leaded',
+          seed: leadSeed + j,
+          cols: 2,
+          rows: 5,
+          skyRows: 0,
+        })
+        panel(k, c, h * 0.8, 0.059, 2 * back, 0.038, trim)
+        k.box(c, h * 0.48, 0.068, 0.021, h * 0.96, 0.016, 'enamel:#343537')
+      }
       shadedReveal(k, c, [back, 0.044], [front, 0.178], h, stone, 0.29)
       for (const sign of [-1, 1]) {
         panel(k, c + (back - 0.013) * sign, h / 2, 0.053, 0.033, h, trim)
@@ -39,7 +58,7 @@ export function courtWindow(
         // of each arch into the recess, using the same curve for both.
         const half = sign * front
         type Point = [number, number, number]
-        const corner: Point = [c + half, h, 0.179]
+        const corner: Point = [c + half, h, arch]
         const edge = (t: number, depth: number): Point => [
           c + half * Math.cos(t),
           h - front * 0.79 * (1 - Math.sin(t)),
@@ -48,10 +67,10 @@ export function courtWindow(
         for (let i = 0; i < 3; i++) {
           const a = ((sign < 0 ? i : i + 1) * Math.PI) / 6,
             b = ((sign < 0 ? i + 1 : i) * Math.PI) / 6
-          const p = edge(a, 0.179),
-            q = edge(b, 0.179)
-          const r = edge(b, 0.101),
-            s = edge(a, 0.101)
+          const p = edge(a, arch),
+            q = edge(b, arch)
+          const r = edge(b, soffit),
+            s = edge(a, soffit)
           // Both halves face outwards, the underside into the opening.
           k.tri(corner, p, q, stone)
           k.tri(p, s, r, stone, undefined, [0.85, 0.3, 0.3])

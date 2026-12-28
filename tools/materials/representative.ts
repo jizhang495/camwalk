@@ -3,6 +3,7 @@ import { aggregateGain, asphaltMean, binder } from '../../client/src/three/aspha
 import { bonds, type Bond, type Pointing } from '../../client/src/three/masonry'
 import { ashlarMeans, flintMean } from '../../client/src/three/mineralFinish'
 import { roofMeans } from '../../client/src/three/regional/roofFinish'
+import { rubbleMean } from '../../client/src/three/roughRubble'
 
 // Mean, linear, diffuse reflectance before lighting. The measured scan means
 // (tools/materials/measure.mts) include material multipliers and rounding.
@@ -11,7 +12,8 @@ const means: Record<string, readonly [number, number, number]> = {
   ...ashlarMeans,
   ...roofMeans,
   plaster: [0.5004, 0.4836, 0.4165],
-  rubble: [0.1751, 0.1377, 0.0888],
+  rubble: rubbleMean,
+  roughRubble: rubbleMean,
   foliage: [0.17995, 0.19185, 0.13696],
   asphalt: [asphaltMean[0] * binder[0], asphaltMean[1] * binder[1], asphaltMean[2] * binder[2]],
   aggregate: [asphaltMean[0] * aggregateGain, asphaltMean[1] * aggregateGain, asphaltMean[2] * aggregateGain],
@@ -48,8 +50,15 @@ const white = [1, 1, 1] as const
 
 // Match scanSurface's instanced walls. Home-plan triangle colours already
 // include the painter's shading under projecting sills and near the ground.
-const masonry = new Set(['stone', 'portland', 'slate', 'pantile', 'plaster', 'rubble', 'flint', 'foliage'])
-const painted = new Set(['paintedStock', 'render', 'castConcrete', 'concreteBlock', 'ribbedMetal'])
+const masonry = new Set(['stone', 'portland', 'slate', 'pantile', 'plaster', 'rubble', 'roughRubble', 'flint', 'foliage'])
+const painted = new Set([
+  'paintedStock',
+  'render',
+  'honedStone',
+  'castConcrete',
+  'concreteBlock',
+  'ribbedMetal',
+])
 export function weathers(finish: string) {
   return Object.hasOwn(bonds, finish) || masonry.has(finish) || painted.has(finish)
 }

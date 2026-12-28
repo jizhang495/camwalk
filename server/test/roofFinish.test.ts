@@ -9,13 +9,15 @@ import { tiles, type Slope } from '../../client/src/three/regional/homeRoof'
 import { roofMeans } from '../../client/src/three/regional/roofFinish'
 import { representative } from '../../tools/materials/representative'
 
-test('The two roof gauges share aggregate maps, the red roughness channel and one program', (t) => {
+test('Both roof gauges share aggregate maps and only the aged finishes use the extra program', (t) => {
   t.mock.method(T.TextureLoader.prototype, 'load', () => new T.Texture())
   const programs = new Set<string>(),
     keys = new Set<string>()
   for (const [name, width, gauge, interlock] of [
     ['plainClay', 0.165, 0.1, 0],
     ['concreteTile', 0.3, 0.32, 1],
+    ['agedClay', 0.165, 0.1, 0],
+    ['mossyClay', 0.165, 0.1, 0],
   ] as const) {
     const source = surface(name)
     for (const mat of [source, source.clone()]) {
@@ -32,6 +34,8 @@ test('The two roof gauges share aggregate maps, the red roughness channel and on
       assert.ok(Math.abs(width * x * mat.map!.repeat.x - 1) < 1e-6)
       assert.ok(Math.abs(gauge * y * mat.map!.repeat.y - 1) < 1e-6)
       assert.equal(z, interlock)
+      const aged = name === 'agedClay' || name === 'mossyClay'
+      assert.equal(shader.uniforms.roofMoss?.value, aged ? Number(name === 'mossyClay') : undefined)
       assert.match(shader.fragmentShader, /texelRoughness\.r/)
       assert.match(shader.fragmentShader, /mapN\.z = sqrt[\s\S]+turn \* tbn/)
       assert.match(shader.fragmentShader, /roughnessFactor -= [^;]*mix\(\.5, fired, detail\)/)
@@ -41,8 +45,8 @@ test('The two roof gauges share aggregate maps, the red roughness channel and on
       mat.dispose()
     }
   }
-  assert.equal(keys.size, 1)
-  assert.equal(programs.size, 1)
+  assert.equal(keys.size, 2)
+  assert.equal(programs.size, 2)
   assert.ok(!keys.has(surface('asphalt').customProgramCacheKey()))
 })
 

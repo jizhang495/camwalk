@@ -1,5 +1,7 @@
 import * as T from 'three'
 import { bonds, type Bond } from '../../three/masonry'
+import { isTiledRoof } from '../../three/regional/roofFinish'
+import { rubbleMean } from '../../three/roughRubble'
 import { backdrop } from './interior'
 
 // Keep a positive list. Kit also uses photos with their own attribution
@@ -23,6 +25,12 @@ const scans = new Map<string, [string, string]>([
 ])
 
 export type Paint = T.MeshStandardMaterial | T.MeshBasicMaterial
+
+// Match the desaturation in the instanced wall shader.
+function muteWall(tint: T.Color) {
+  const grey = tint.r * 0.23 + tint.g * 0.67 + tint.b * 0.1
+  tint.lerp(new T.Color().setScalar(grey), 0.23)
+}
 
 // Several masonry finishes boost the scan above 1 in linear light. glTF
 // clamps both baseColorFactor and COLOR_0. Bake that gain into the pixels
@@ -98,10 +106,16 @@ export function finish(source: Paint, sign: boolean, textures: Map<string, T.Tex
     material.emissive.setScalar(0.26)
     material.userData.credit = room.credit
     warnings.add('Shop windows use a fixed view of a generic interior.')
-  } else if (source.name === 'plainClay' || source.name === 'concreteTile') {
+  } else if (isTiledRoof(source.name)) {
     // The shader samples asphalt for grain only. Its linear mean is already
     // in source.color. Embedding that scan would darken the entire roof.
     warnings.add('Procedural roof tiles use their average colour without the coursing shader.')
+  } else if (source.name === 'roughRubble') {
+    // The shader folds the scan to avoid its rectangular joints. Apply the
+    // mean before glTF clamps the bright stone tints on Trinity Lane.
+    tint.fromArray(rubbleMean)
+    if (metres) muteWall(tint)
+    warnings.add('Irregular rubble uses its average colour without the coursing shader.')
   } else if (map && pbr?.roughnessMap?.format === T.RedFormat) {
     const src: string = map.image?.src ?? ''
     const name = src.match(/\/(?:scene-)?([a-zA-Z]+)-diff(?:-[a-f0-9]+)?\.(?:jpg|webp)$/)?.[1]
@@ -117,10 +131,7 @@ export function finish(source: Paint, sign: boolean, textures: Map<string, T.Tex
         pointing = { face: tint.clone(), coverage: bond.coverage }
         // Ordinary instances use the street shader's muted base. Pointed
         // neighbours in the same batch retain the original face colour.
-        if (metres) {
-          const grey = tint.r * 0.23 + tint.g * 0.67 + tint.b * 0.1
-          tint.lerp(new T.Color().setScalar(grey), 0.23)
-        }
+        if (metres) muteWall(tint)
       } else {
         tint.multiply(new T.Color(0.19812, 0.15234, 0.10809))
         if (source.name === 'greenSetts') tint.multiply(new T.Color(0.93, 1.01, 1.13))

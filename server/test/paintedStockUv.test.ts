@@ -14,10 +14,11 @@ function compile(material: T.Material) {
   return shader
 }
 
-test('smooth render and cast concrete keep the chosen colour and share metre-scale relief', (t) => {
+test('smooth mineral finishes keep the chosen colour and share metre-scale relief', (t) => {
   t.mock.method(T.TextureLoader.prototype, 'load', () => new T.Texture())
   for (const [finish, source, period] of [
     ['render', 'plaster', 1],
+    ['honedStone', 'plaster', 1],
     ['castConcrete', 'asphalt', 4.04],
     ['concreteBlock', 'asphalt', 4.04],
   ] as const) {
@@ -78,6 +79,25 @@ test('dressed limestone reuses the metre-scale ashlar and broadens highlights on
     assert.ok(limestone.uniforms.mineralResponse.value.x > sandstone.uniforms.mineralResponse.value.x)
     assert.ok(dressed.normalScale.x < plain.normalScale.x)
     dressed.dispose()
+    plain.dispose()
+  }
+})
+
+test('irregular coursing shares the rubble maps, physical scale and distant colour', (t) => {
+  t.mock.method(T.TextureLoader.prototype, 'load', () => new T.Texture())
+  const tint = new T.Color('#fff8da')
+  assert.deepEqual(representative('roughRubble', tint.clone()), representative('rubble', tint))
+  for (const instanced of [false, true]) {
+    const broken = surface('roughRubble', instanced)
+    const plain = surface('rubble', instanced)
+    assert.ok(broken instanceof T.MeshStandardMaterial && plain instanceof T.MeshStandardMaterial)
+    assert.equal(broken.map?.repeat.x, 1 / 2.5)
+    assert.equal(broken.map, plain.map)
+    assert.equal(broken.normalMap, plain.normalMap)
+    assert.equal(broken.roughnessMap, plain.roughnessMap)
+    assert.notEqual(broken.customProgramCacheKey(), plain.customProgramCacheKey())
+    assert.notEqual(compile(broken).fragmentShader, compile(plain).fragmentShader)
+    broken.dispose()
     plain.dispose()
   }
 })

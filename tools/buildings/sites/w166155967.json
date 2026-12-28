@@ -5,10 +5,18 @@
       "address": "Trinity Lane, Cambridge",
       "source": "https://www.greatercambridgeplanning.org/media/yhmj3edc/trinity-lane.pdf#page=4",
       "windows": "On the lane side the 2016 appraisal shows dormers, tall clustered flues, rough masonry, small lights and slim rainwater pipes. The westward view in Jo Edkins’ Trinity Lane sequence (latrinity4b) shows recessed glazing and an unobstructed flagged footway under the stacks."
+    },
+    {
+      "name": "Great Court south range, east of Queen’s Gate",
+      "address": "North side of Trinity Lane, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Trinity_College,_Trinity_Lane_-_geograph.org.uk_-_7790588.jpg",
+      "windows": "N Chadwick, 16 July 2023 (CC BY-SA 2.0), looking east. Pale arched surrounds frame paired and single casements with small rectangular panes. A lantern hangs beside a black pipe that bends over the pitched coping. Yellow rubble gives way to a vented brick plinth. The wider view of 6 October 2013 by the same photographer confirms the lane continuing round the bend (https://www.geograph.org.uk/photo/3803719)."
     }
   ],
   "issues": [
-    "The arrangement of single, paired and triple lights and the exact chimney spacing are estimated from oblique photographs. The two towers and gates remain closed."
+    "The arrangement of single, paired and triple lights and the exact chimney spacing are estimated from oblique photographs. The two towers and gates remain closed.",
+    "The eastern window widths, lead grid, pipe and vent positions are estimates. The model repeats the visible treatment towards the gate. The 2023 view has diffuse light, so the stone tint is approximate.",
+    "The eastern rubble courses vary around 115 mm with short, chipped pieces and recessed dark joints. Dimensions are estimated from the nearest paired casement in the 2023 photograph."
   ],
-  "lastVerified": "2026-12-21"
+  "lastVerified": "2026-12-28"
 }

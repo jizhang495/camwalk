@@ -35,6 +35,8 @@ const scans: Record<string, Scan> = {
   zinc: { name: 'matte', mean: [1, 1, 1], colour: '#5f666b', scale: 1 },
   // Roofs. The scan has the size of plain tiles.
   plain: { name: 'slate', mean: roofMeans.slate, colour: '#57483d', scale: 1 },
+  agedClay: { name: 'agedClay', mean: roofMeans.agedClay, colour: '#675345', scale: 1 },
+  mossyClay: { name: 'mossyClay', mean: roofMeans.mossyClay, colour: '#5e5241', scale: 1 },
   slate: { name: 'slate', mean: roofMeans.slate, colour: '#737579', scale: 0.56 },
   concrete: { name: 'slate', mean: roofMeans.slate, colour: '#5d4a40', scale: 0.4 },
   pantile: { name: 'slate', mean: roofMeans.slate, colour: '#6d4a3b', scale: 0.45 },
