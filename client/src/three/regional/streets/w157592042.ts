@@ -68,6 +68,7 @@ export default {
         ridge: 14.1,
         roof: 'hip',
         cover: 'plain:#664942',
+        trim: '#775e50',
         wall: 'brick:#aa745a',
         frame: '#654336',
         pitch: 2.62,
@@ -76,29 +77,37 @@ export default {
         // face has one off-centre stack of four-light windows, with a
         // dark apron between the top pair. Keep the outer pier solid.
         // The entrance turns into the recess, its precise facet estimated.
-        sizes: { W: [2.04, 1.78, 4], F: [2.04, 2.08, 4] },
-        widths: { 102: [3.33, 2.38, 1.4] },
+        sizes: { W: [1.92, 1.68, 4], F: [1.92, 1.91, 4], s: [0.77, 1.54, 2] },
+        widths: { 102: [2.78, 2.26, 2.08], 5: [1.15, 0.96] },
+        recesses: {
+          102: { deep: 0.17, sill: 0.14 },
+          5: { deep: 0.14, sill: 0.07 },
+          6: { deep: 0.14, sill: 0.07 },
+        },
         finishes: {
-          b: 'brick:#cb8462:#d3b899:0.82',
+          b: 'brick:#d28a68:#dec2a4:0.82',
           // The brown panels read as a quiet band, unlike the folded roof.
-          z: 'board:#937764',
-          t: 'board:#39454a',
+          z: 'board:#a58672',
+          t: 'board:#586872',
+          j: 'board:#57443a',
         },
         clad: {
           102: ['ztz', 'btb', 'bbb', 'bbb'],
           0: ['z', 'b', 'b'],
-          2: ['z', 'b', 'b'],
-          3: ['z', 'b', 'b'],
-          4: ['z', 'b', 'b'],
-          5: ['z', 'b', 'b'],
+          1: ['z', 'b', 'j'],
+          2: ['z', 'b', 'j'],
+          3: ['z', 'b', 'j'],
+          4: ['z', 'b', 'j'],
+          5: ['zz', 'bb', 'bb'],
           6: ['z', 'b', 'b'],
         },
         walls: {
           0: ['.'],
+          1: ['.', 'X', 'X'],
           2: ['.', 'X', 'X'],
           3: ['.', 'X', 'D'],
           4: ['.', 'X', 'X'],
-          5: ['.', '.', 'W', '.'],
+          5: ['..', '..', 's.', '..'],
           6: ['.', '.', '.', 'W'],
           7: ['.'],
           14: ['wnw'],
@@ -112,7 +121,11 @@ export default {
           102: ['.F.', '.F.', '.W.', '.W.'],
         },
         bars: [
-          { at: [-53.4, -38.45, -11.85, 24.7] },
+          // Retain the full ridge height and slope inland. Set the standing
+          // seams back from a level eaves band over the splayed corners.
+          { at: [-53.4, -38.45, -7.5, 24.7] },
+          { at: [-49.77, -38.63, -11.8, -6.45], roof: 'flat', eaves: 10.17 },
+          { at: [-49.13, -39.94, -10.66, -7.52], eaves: 10.17, ridge: 11.95, cover: 'zinc:#889695' },
           { at: [-43, -27, 11, 24.7] },
           { at: [-32, -14.5, 7, 22.4] },
           { at: [-16, 1.8, 3.1, 19.85] },
@@ -121,9 +134,10 @@ export default {
           // Geograph 6437831 shows a distinct low metal cap south of
           // the entrance. Estimate the short link and hip against the
           // three visible levels. The EA pair applies to the whole wing.
-          { at: [-44, -31, -5.4, 3] },
-          { at: [-39.05, -36.55, -8.45, -5], roof: 'flat', eaves: 8.68 },
-          { at: [-36.7, -31.26, -10.54, -5.05], eaves: 8.68, ridge: 10.38, cover: 'zinc:#8e9e9e' },
+          { at: [-44, -31, -5.4, 3], eaves: 8.6, ridge: 11.34, cover: 'zinc:#82918f' },
+          { at: [-39.05, -35.35, -8.6, -5], roof: 'flat', eaves: 8.13 },
+          { at: [-35.65, -30.8, -10.63, -5.88], roof: 'flat', eaves: 8.13 },
+          { turret: [-33.18, -8.25, 1.43], sides: 8, eaves: 8.13, ridge: 10, cover: 'zinc:#8e9e9e' },
         ],
         canopy: 'slab',
         door: '#4f3b34',

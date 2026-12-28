@@ -40,10 +40,13 @@ export default {
         ],
       },
     ],
-    // Casey’s Yard and the surviving early terrace on the opposite side.
-    // Cambridge City Council, Suburbs and Approaches, Newmarket Road,
-    // pp 28–30 (2011). Exact date of the replacement doors unknown.
-    // https://greatercambridgeplanning.org/media/zexlm0tk/suburbs-and-approaches-newmarket-road.pdf
+    // Casey’s Yard, 141 Newmarket Road. Painted brick, broad west gable,
+    // a dormer set back into the lower east roof, and a full hipped hood.
+    // EA eaves and ridge for the tall range. The lower heights, roof
+    // junction, obscured entrance and rear are estimates. Retain the
+    // shared entrance at 3/8 of edge 0. See places/caseysYard for the gates.
+    // Mr Ignavy, 27 Oct 2020 https://www.geograph.org.uk/photo/6660596
+    // N Chadwick, 16 Feb 2015 https://www.geograph.org.uk/photo/4372868
     [
       'w171906799',
       'courtFlats',
@@ -52,30 +55,65 @@ export default {
         eaves: 7.3,
         ridge: 9.9,
         floors: 2,
-        ground: 3.82,
+        ground: 3.02,
+        storey: 2.92,
         roof: 'gable',
-        wall: 'gault:#b7a17c',
-        frame: '#ede4d9',
+        gablePosts: false,
+        wall: 'painted:#d1c7b3',
+        frame: '#f0efeb',
         door: '#36413d',
         canopy: 'none',
-        glazing: 'bars',
-        bands: [[3.58, 0.14, 'gault:#c7b590']],
-        cover: 'slate:#5e5e61',
-        sill: '#cfbea4',
+        glazing: 'top',
+        bands: [],
+        lintel: 'painted:#ccc2b0',
+        cover: 'slate:#423e3c',
+        sill: '#e5e1d6',
         usual: ['w.'],
-        sizes: { w: [1.29, 1.89, 2] },
-        head: 2.64,
+        sizes: { w: [1.4, 1.5, 2], n: [0.72, 1.5, 1], s: [1.02, 1.13, 2], W: [2.3, 1.78, 3] },
+        head: 2.45,
         bars: [
-          { edge: 0, deep: 10.12 },
+          { edge: 0, deep: 10.12, eaves: 6.38, ridge: 8.98, ridges: 'along' },
+          { at: [0, 6.98, 0, 10.12], ridges: 'across', ridge: 9.9 },
           { edge: 4, deep: 6.58, ridge: 8.62, ridges: 'across' },
         ],
-        walls: { 0: ['wwww', 'wDww'], 2: ['ww', 'wd'], 7: ['s.w'] },
-        stacks: [
-          [0.6, 4.86, 4],
-          [12.1, 4.86, 3],
+        widths: { 0: [5, 14, 10, 4, 11, 15, 5] },
+        walls: { 0: ['.ss....', '.wn.nw.', '.WD.WW.'], 2: ['ww', 'wd'], 7: ['s.w'] },
+        recesses: { 0: { deep: 0.17, sill: 0.1 } },
+        stacks: [[4.39, 3.42, 1]],
+        stackWall: 'gault:#70604d',
+        add: [
+          {
+            at: [8.59, 12.06, 0.77, 5.1],
+            above: 6.63,
+            eaves: 8.18,
+            ridge: 9.42,
+            roof: 'gable',
+            ridges: 'across',
+            overhang: 0.2,
+            trim: '#766961',
+            walls: { 0: ['w'] },
+            sizes: { w: [1.58, 1.45, 2] },
+            head: 1.72,
+          },
+          {
+            at: [0.57, 12.19, -1.12, 1.12],
+            above: 2.72,
+            eaves: 2.91,
+            ridge: 3.69,
+            roof: 'hip',
+            ridges: 'along',
+            street: ['.'],
+            wall: 'board:#46403b',
+            cover: 'slate:#353234',
+            trim: '#514642',
+            overhang: 0.06,
+          },
         ],
       },
     ],
+    // Cambridge City Council, Suburbs and Approaches, Newmarket Road,
+    // pp 28–30 (2011). Exact date of the replacement doors unknown.
+    // https://greatercambridgeplanning.org/media/zexlm0tk/suburbs-and-approaches-newmarket-road.pdf
     // The first pair east of the pub, probably nos 114–116. The local
     // interest description records two storeys and a shared stack c.1820,
     // plus later glazed doors above the yard. Use two high storeys here

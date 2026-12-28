@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Shop and adjoining houses by the Abbey Street crossing",
+      "address": "Newmarket Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/4372868",
+      "windows": "N Chadwick, 16 February 2015. The dark blue shopfront has paired upper lights. A cream house with a projecting bay separates it from a white end house. The terrace has slate roofs and a rooflight above the cream house."
+    },
+    {
+      "name": "East end of the Newmarket Road terrace",
+      "source": "https://www.geograph.org.uk/photo/6660596",
+      "windows": "Mr Ignavy, 27 October 2020. The white end house now has two dark dormers facing the road. A dentilled hood runs over its door and front window, with a low red brick garden wall in front."
+    }
+  ],
+  "issues": [
+    "The shop name may have changed. Bay projection, window depths, rear elevation and garden boundaries are estimates. The short garden walls leave the public footway and both entrances clear."
+  ],
+  "lastVerified": "2026-12-28"
+}
