@@ -34,6 +34,7 @@ test('The two roof gauges share aggregate maps, the red roughness channel and on
       assert.equal(z, interlock)
       assert.match(shader.fragmentShader, /texelRoughness\.r/)
       assert.match(shader.fragmentShader, /mapN\.z = sqrt[\s\S]+turn \* tbn/)
+      assert.match(shader.fragmentShader, /roughnessFactor -= [^;]*mix\(\.5, fired, detail\)/)
       assert.doesNotMatch(shader.fragmentShader, /texelRoughness\.g/)
       programs.add(shader.vertexShader + shader.fragmentShader)
       keys.add(mat.customProgramCacheKey())

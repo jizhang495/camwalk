@@ -6,16 +6,20 @@
 
 Pass `finish:#rrggbb` to the Kit. The finish selects the [surface](../../client/src/three/materials.ts) and the colour multiplies it. Start with `#ffffff` to see the untinted surface. Reuse the same finish for neighbouring buildings and adjust their colours independently. The renderer shares maps and batches compatible shapes. A plain hex value uses `matte`.
 
+The library has 19 repeating sets of colour, normal and roughness maps. Four brick bonds and the granite setts are generated offline. The other 14 come from existing sources. A finish can reuse those maps with a different tint, layout or response to light. Plain clay and concrete roof tiles, for example, generate their joints in the shader and borrow fine grain from asphalt. A new tint costs no extra texture download.
+
 | Part | Example | What to check |
 | --- | --- | --- |
 | Cambridge stock or red brick | `stock:#f1e5cb`, `brick:#b96e56` | Match bond, coursing and tint across returns. `paintedStock` keeps the relief under a coat of paint. |
 | Dressed stone and flint | `stone:#e4d8c0`, `portland:#eee9df`, `flint:#ccccca` | The two ashlar finishes share 3 m coursing. Use `rubble` for irregular masonry where supported by evidence. |
 | Render and concrete | `render:#eceae3`, `plaster:#efe7d8`, `castConcrete:#cdcac0` | Smooth render and precast concrete take their colour from the tint. `plaster` includes the original patchy colour. Use `concreteTile` for interlocking roofs. |
+| Exposed concrete blockwork | `concreteBlock:#ccc6bb` | Use metre UVs and align courses across returns and openings. The [Grantchester Road houses](../../client/src/three/regional/places/bartonClose.ts) use staggered 16 × 8 inch blocks with recessed joints and shared concrete grain. |
 | Paving | `flags:#e6e1d6`, `herringbone:#d7b59d`, `setts:#efebe5` | Check paving courses, kerb heights and the junction with the next surface. |
 | Hedges, shrubs and grasses | `foliage:#5f7b3c`, `xuLeaves:#929fb2`, `blades:#cbb98d` | Start from the shared painters in [plants.ts](../../client/src/three/plants.ts), or `thicket` for a hedge. `foliage` covers a core in metres. `xuLeaves` and `blades` are cut-out pictures for one-triangle cards. |
 | Trunks of individually modelled trees | `bark:#63554b` | Use the [Scots pine](../../client/src/three/regional/scotsPine.ts) as an example. The surface borrows the grove’s bark maps. Use a whole number of UV repeats around a tapered stem, about 1.4 m per repeat at the foot. |
 | Windows and shop displays | `glass:#354153`, `plateGlass:#a1b7be` | Use reflective `glass` in a [sash](../../client/src/three/blocks/sashWindow.ts). Use a thin transparent `plateGlass` pane over [physical stock](../../client/src/three/blocks/shopDisplays.ts). Avoid stacked transparent panes. |
 | Bare metal and painted iron | `metal:#a3a6a7`, `enamel:#263731` | Exposed metal reflects differently from a coated railing. Use `enamel` for glossy paint or a matte tint for dull paint. |
+| Painted sheet cladding | `ribbedMetal:#dcdbd5` | Run U horizontally across the ribs in metres. The 200 mm folds fade with distance. Model changes of plane, openings and trims. See the [sorting office](../../client/src/three/regional/places/cliftonMail.ts). |
 | Timber and painted joinery | `matte:#805a3e`, `#ede7d8` | Model rails, stiles and boards. Vary timber tints subtly. The walk has no dedicated wood scan. Unknown prefixes fall back to a plain material. |
 
 ## Match the brickwork
@@ -29,7 +33,17 @@ One tint colours the whole wall. To pick out the mortar, append a second hex col
 | Kit | `courtBrick:#f2f7ff:#b4aca5:0.76` | Multiplier on the brick finish |
 | [Regional home plan](../../client/src/three/regional/streets/w4678100.ts), No. 105 Gwydir Street | `wall: 'gault:#a79b86:#968a7a:0.77'` | Target brick colour before lighting. [The home painter](../../client/src/three/regional/homeFinish.ts) compensates for the base colour. |
 
-Home plans accept the mortar option on `gault` (buff stock) and `brick`. Use `painted` when the joints show through paint and `render` for a smooth finish. For broad weathering on free faces, vary the corner shading across the plinth or below a sill. Instanced brick already darkens near street level. Check both brick and mortar in shade before adding more.
+Home plans accept the mortar option on `gault` (buff stock) and `brick`. Use `painted` when the joints show through paint, `render` for a smooth finish and `portland` for pale coursed stone. A home plan takes a target colour for each of these. Keep plan names such as `gault` out of direct Kit calls. Use `stock` there.
+
+Use `flint` for the full 1.22 m repeat seen at [Selwyn](../../client/src/three/regional/streets/w119583203.ts). For pebbledash use `dash` in a home plan. It rotates the same scan and repeats it nine times as often. Both accept target colours.
+
+On red stretcher walls with a separate mortar colour, the shader varies firing from brick to brick. The variation follows the [baked courses](../materials/courses.ts), fades at the joint edges and disappears as the course gets small on screen. Keep the wall UVs continuous along the façade. Check corners and long runs at walking distance and 4×. A low variation setting also softens the firing differences.
+
+## Match a road and its pavements
+
+Start with the mapped surface and the [regional finish rules](../../client/src/three/regional/roadFinish.ts). Keep the road and each pavement distinct. For example, [Saxon Street](../../client/src/three/regional/streets/w4040788.ts) has stone setts between the kerbs. Asphalt shares its grain with other finishes, but the darker binder belongs only to exposed tarmac. Keep nearby and distant colours consistent through the [representative colour calculation](../materials/representative.ts).
+
+If a photo confirms only part of one pavement, specify `walks` in its [street study](../../client/src/three/regional/streets/w3812661.ts). Each entry gives the zero-based way segment, the side looking along the way (−1 left or +1 right), and an asphalt or paver finish. Check both ends and the opposite side on foot. Use `tarmac` for both sides only when the evidence supports the whole way.
 
 ## Choose a roof covering
 
@@ -59,6 +73,14 @@ k.box(0, 3.09, -0.12, 4.08, 0.18, 0.3, 'stone:#e4d8c0')
 - For triangles, `k.tri` projects gentle slopes onto the ground and uses local X and Y for upright faces by default. A vertical return along Z needs its own local wall frame or explicit UVs. For a tiled scan, give the three vertices matching UV pairs in metres. Keep colour, normal and roughness maps aligned. Match courses on either side of a seam and check for stretched or collapsed islands.
 - Keep triangle winding consistent and normals facing out. The Kit computes flat normals for triangle faces. For custom meshes use finite unit normals, hard breaks at masonry corners and smooth shading around curves. Check both sides of an arch and look along the wall at a grazing angle.
 - Walk up to the surface in daylight and inspect it at 1× and 4×. Compare the scale with doors and steps. Look for repeating stains, flicker, seams and flipped lighting. Keep distant detail inexpensive.
+
+## Check relief and wear
+
+Look along a wall in slanting light, then turn and walk past it. A normal map changes the apparent direction of a face. Roughness determines how widely a highlight spreads. Check both in shade as well as sun before adjusting the tint. The [stone and slate finishes](../../client/src/three/mineralFinish.ts) compensate for a bias in the scanned normals. Their roughness varies with the grain and clefts. Run `node --import tsx tools/materials/measure.mts --response` to inspect mean tangent XY, mean roughness and its standard deviation in the source maps. These values precede the shader and lighting.
+
+Brick, render and other [weathered walls](../../client/src/three/surfaceWear.ts) already have light variation and splash marks near street level. Avoid a second dark stripe. Add local weathering below a sill or drain only where the reference supports it. On kerbs carry the same distance along the edge across the top and front so joints line up, including on ramps.
+
+Choose a dated photograph before setting up the camera. Compare an unchanged view, the revision and the photograph together. Match position, lens and lighting as closely as practical. Judge material, pattern size and colour separately on the same unobstructed parts. Record differences in sun, exposure or building date. Look at the complete street again after a close crop improves. A better colour reading on one wall says little about missing bays, roof shapes or the wrong pavement.
 
 ## When a shared finish is missing
 

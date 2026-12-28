@@ -81,6 +81,42 @@ export function useStreetLevel(shader: T.WebGLProgramParametersWithUniforms, dra
   shader.fragmentShader = 'varying float aboveStreet;\n' + shader.fragmentShader
 }
 
+// Soft patches of splash and staining extend across adjoining wall panels.
+// Use the real ground level even where the UV origin is a sill or a gable.
+// The ordinary Kit instances already have broad shading below a metre.
+export function wallWear(mat: T.MeshStandardMaterial, instanced: boolean) {
+  const compile = mat.onBeforeCompile
+  mat.customProgramCacheKey = () => (instanced ? 'wall-instances' : 'wall-faces')
+  mat.onBeforeCompile = function (shader, renderer) {
+    compile.call(this, shader, renderer)
+    if (!instanced) useStreetLevel(shader)
+    shader.fragmentShader = shader.fragmentShader.replace(
+      'mapN.xy *= normalScale;',
+      `
+      vec3 site = cameraPosition - vViewPosition * mat3(viewMatrix);
+      float upright = 1. - smoothstep(.24, .72, abs(dot(normal, viewMatrix[1].xyz)));
+      float visible = upright * (1. - smoothstep(.065, .38, length(fwidth(site))));
+      // Interpolate the four nearest seeded values, in metres. The slight
+      // shift up a wall keeps the patches continuous around a return.
+      vec2 p = site.xz * vec2(1.63, 1.87) + site.y * vec2(.42, -.61);
+      vec2 t = smoothstep(vec2(0.), vec2(1.), fract(p));
+      vec2 origin = floor(p);
+      vec4 x = fract((origin.x + vec4(0., 1., 0., 1.)) * .75487767);
+      vec4 z = fract((origin.y + vec4(0., 0., 1., 1.)) * .56984029);
+      vec4 spots = fract((x + .17) * (z + .33) * 31.87 + 12.63 * z);
+      vec2 pair = mix(spots.xz, spots.yw, t.x);
+      float patina = mix(pair.x, pair.y, t.y) - .5;
+      float porous = clamp(patina + .72 * (texelRoughness.r - .84), -.5, .5);
+      float foot = 1. - smoothstep(.025, .37 + .44 * porous, aboveStreet);
+      float dirt = .115 * patina + foot * (.22 * porous + ${instanced ? '.035' : '.135'});
+      diffuseColor.rgb *= 1. - vec3(.91, .98, 1.07) * (dirt * visible);
+      roughnessFactor = min(.99, roughnessFactor + visible * (.113 * patina + .04 * foot));
+      mapN.xy *= 1. + visible * (.37 * porous - .1 * foot);
+      mapN.xy *= normalScale;`
+    )
+  }
+}
+
 // A single-channel, city-wide map of sheltered edges. Streets and paths
 // share this so dirt gathers along the actual gutters and wall bases even
 // when UVs are rotated or a road is split across several OSM ways.

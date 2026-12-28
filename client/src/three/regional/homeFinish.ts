@@ -1,6 +1,7 @@
 import * as T from 'three'
 import type { Kit } from '../kit'
 import { bonds, readPointing } from '../masonry'
+import { ashlarMeans, flintMean } from '../mineralFinish'
 import { roofMeans } from './roofFinish'
 
 // Colours in the street files are read from photographs. The scans carry
@@ -17,12 +18,15 @@ type Scan = {
 const scans: Record<string, Scan> = {
   brick: { name: 'brick', mean: bonds.brick.mean, colour: '#8d6351', scale: 1 },
   gault: { name: 'stock', mean: bonds.stock.mean, colour: '#cdb98c', scale: 1 },
+  portland: { name: 'portland', mean: ashlarMeans.portland, colour: '#c5bbaa', scale: 1 },
   // Clean render keeps the plaster grain without the stained colour map.
   render: { name: 'render', mean: [1, 1, 1], colour: '#e6e5d5', scale: 1 },
   // Bricks and joints under a coat of paint.
   painted: { name: 'paintedStock', mean: [1, 1, 1], colour: '#e9e6dc', scale: 1 },
-  // Pebbledash uses the flint wall at the size of gravel.
-  dash: { name: 'flint', mean: [0.262, 0.246, 0.232], colour: '#a69477', scale: 9, turn: 0.4 },
+  // Selwyn's flint panels use the full 1.22 m repeat. For pebbledash
+  // rotate the same material and shrink the stones to gravel.
+  flint: { name: 'flint', mean: flintMean, colour: '#898580', scale: 1 },
+  dash: { name: 'flint', mean: flintMean, colour: '#a69477', scale: 9, turn: 0.4 },
   // Align tile hanging with the first floor.
   tile: { name: 'slate', mean: roofMeans.slate, colour: '#8d4f3b', scale: 1, drop: 2.55 },
   board: { name: 'matte', mean: [1, 1, 1], colour: '#e8e6de', scale: 1 },

@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as T from 'three'
 import { build, disposeGroup, Kit } from '../../client/src/three/kit'
-import { bonds, readPointing, writePointing } from '../../client/src/three/masonry'
+import { applyPointing, bonds, readPointing, writePointing } from '../../client/src/three/masonry'
+import { courses } from '../../tools/materials/courses'
 import { texture } from '../../client/src/three/materials'
 import { coat, colourOf, dim, face } from '../../client/src/three/regional/homeFinish'
 import { beginTextureDetail } from '../../client/src/three/textureDetail'
@@ -11,6 +12,18 @@ import { representative } from '../../tools/materials/representative'
 function close(actual: number, expected: number, tolerance = 1e-6) {
   assert(Math.abs(actual - expected) < tolerance, actual + ' ≠ ' + expected)
 }
+
+test('Only stretchers carry the unwrapped firing pattern and it follows the offline bond', () => {
+  for (const bond of ['brick', 'stock', 'courtBrick', 'libraryBrick'] as const) {
+    const wall = new T.MeshStandardMaterial()
+    applyPointing(wall, bond, new T.Texture(), false)
+    const shader = { ...T.ShaderLib.standard, uniforms: {} } as T.WebGLProgramParametersWithUniforms
+    wall.onBeforeCompile(shader, {} as T.WebGLRenderer)
+    const count = shader.uniforms.firingGrid.value.toArray()
+    assert.deepEqual(count, bond === 'brick' ? [courses.brick.pairs, courses.brick.rows] : [0, 0])
+    assert.equal(wall.customProgramCacheKey(), 'masonry-faces')
+  }
+})
 
 test('Unspecified mortar and a perfectly smooth black joint have different encodings', () => {
   assert.equal(readPointing('stock'), undefined)

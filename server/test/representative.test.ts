@@ -38,7 +38,7 @@ test('Every shared shop interior has a diffuse estimate without loading a panora
 
 test('the skyline includes ground weathering once on instanced finishes and honours painted targets', () => {
   const target = new Color('#e4dfdc')
-  for (const name of ['render', 'castConcrete', 'paintedStock']) {
+  for (const name of ['render', 'castConcrete', 'concreteBlock', 'paintedStock']) {
     assert.deepEqual(representative(name, target, undefined, true, 0.35), target.toArray())
     assert.deepEqual(
       representative(name, target, undefined, true, 0),

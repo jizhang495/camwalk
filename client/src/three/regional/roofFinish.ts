@@ -64,7 +64,12 @@ export function tileMaterial(name: keyof typeof gauges, mat: MeshStandardMateria
           // One shallow raised rib beside the interlock.
           float rib = tile.x - .76;
           float turn = rib * (1. - smoothstep(.05, .23, abs(rib))) * tileLayout.z;
-          normal = normalize(normal + detail * (3.8 * turn * tbn[0] + .09 * (.5 - tile.y) * tbn[1]));
+          // The lip shields a rougher band underneath. Harder-fired
+          // faces are smoother. Fade both with the very same tile edges.
+          float tucked = clamp(shade.x + shade.y, 0., 1.);
+          float fired = (.5 - firing) * (1. - tucked);
+          roughnessFactor -= mix(.142, .078, tileLayout.z) * mix(.5, fired, detail);
+          normal = normalize(normal + detail * (3.8 * turn * tbn[0] + (.09 + .05 * firing) * (.5 - tile.y) * tbn[1]));
         `
         )
     scan.call(this, shader, renderer)

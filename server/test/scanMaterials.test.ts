@@ -39,6 +39,36 @@ test('Single-channel roughness preserves every sample used by both wear and refl
   }
 })
 
+test('Stone and slate remove the mean tilt only when their normal scan is present', async (t) => {
+  t.mock.method(T.TextureLoader.prototype, 'load', () => new T.Texture())
+  const programs = new Set<string>()
+  for (const name of ['stone', 'slate']) {
+    const mat = surface(name)
+    assert.ok(mat instanceof T.MeshStandardMaterial)
+    const shader = { ...T.ShaderLib.standard, uniforms: {} } as T.WebGLProgramParametersWithUniforms
+    mat.onBeforeCompile(shader, {} as T.WebGLRenderer)
+    programs.add(mat.customProgramCacheKey())
+    const mean = shader.uniforms.mineralMean.value as T.Vector4
+    const normals = await sharp(fileURLToPath(new URL(name + '-normal.jpg', folder))).stats()
+    const rough = await sharp(fileURLToPath(new URL(name + '-rough.jpg', folder))).stats()
+    assert.ok(Math.abs(normals.channels[0].mean / 127.5 - 1 - mean.x) < 0.002)
+    assert.ok(Math.abs(normals.channels[1].mean / 127.5 - 1 - mean.y) < 0.002)
+    assert.ok(Math.abs(rough.channels[0].mean / 255 - mean.z) < 0.002)
+    const { fragmentShader } = shader
+    assert.match(
+      fragmentShader,
+      /textureSize\(normalMap, 0\).x > 1\) mapN.xy -= mineralMean.xy;[\s\S]*mapN.z = sqrt/
+    )
+    assert.match(fragmentShader, /textureSize\(roughnessMap, 0\).x > 1 \? texelRoughness.r - mineralMean.z/)
+    // Count both alternatives of Three's object/tangent-space normal branch.
+    const original = T.ShaderChunk.normal_fragment_maps + T.ShaderChunk.roughnessmap_fragment
+    const reads = (s: string) => s.match(/texture2D\(/g)?.length
+    assert.equal(reads(fragmentShader), reads(original))
+    mat.dispose()
+  }
+  assert.equal(programs.size, 1)
+})
+
 test('Scanned surfaces and clones sample red and share only matching programs', (t) => {
   t.mock.method(T.TextureLoader.prototype, 'load', () => new T.Texture())
   const surfaces = [
@@ -47,6 +77,8 @@ test('Scanned surfaces and clones sample red and share only matching programs', 
     'portland',
     'render',
     'castConcrete',
+    'concreteBlock',
+    'ribbedMetal',
     'paintedStock',
     'brindle',
     'york',

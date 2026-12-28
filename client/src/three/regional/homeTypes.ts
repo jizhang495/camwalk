@@ -12,7 +12,18 @@ type Hex = `#${string}`
  * `board` is smooth painted boarding, `plank` rough upright boards with open joints, `zinc` metal with
  * seams and `painted` brickwork under paint.
  */
-type Walling = 'brick' | 'gault' | 'render' | 'dash' | 'tile' | 'board' | 'plank' | 'zinc' | 'painted'
+type Walling =
+  | 'brick'
+  | 'gault'
+  | 'portland'
+  | 'flint'
+  | 'render'
+  | 'dash'
+  | 'tile'
+  | 'board'
+  | 'plank'
+  | 'zinc'
+  | 'painted'
 type Roofing = 'plain' | 'concrete' | 'pantile' | 'slate' | 'felt' | 'zinc'
 /** A wall finish with an optional colour: `dash:#b9a98c`. */
 export type Finish = Walling | `${Walling}:${Hex}`
@@ -258,6 +269,8 @@ export type HomeOptions = Extra & {
   quoinsAt?: 'left' | 'right'
   /** String courses, by default at the first floor and the upper sills. `bandAt` names their heights. */
   band?: Finish
+  /** Stand the bricks on end in the band at walking distance. */
+  soldierBand?: boolean
   bandAt?: number[]
   /** Leave the courses off the end walls. */
   bandOn?: 'front'

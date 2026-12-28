@@ -203,7 +203,7 @@ test('Glazing bars divide the panes, and sashes and plain windows differ from th
   assert.ok(counts.bars > counts.mixed + 4, JSON.stringify(counts))
 })
 
-test('Bricks, pebbles and tiles have their real size', () => {
+test('Home rows keep full-scale masonry and fine pebbledash distinct', () => {
   // Repeats of the scan in a metre of wall.
   const density = (wall: NonNullable<HomeChange['wall']>) => {
     const { tint } = coat(wall)
@@ -217,7 +217,8 @@ test('Bricks, pebbles and tiles have their real size', () => {
     assert.ok(high - low < 0.05 * high, `${wall} ${low} ${high}`)
     return low
   }
-  for (const wall of ['brick:#8f5644', 'gault:#cdb98c'] as const) assert.ok(Math.abs(density(wall) - 1) < 0.05)
+  for (const wall of ['brick:#8f5644', 'gault:#cdb98c', 'flint:#858582', 'portland:#aaa9a2'] as const)
+    assert.ok(Math.abs(density(wall) - 1) < 0.05, wall)
   // The flints of the scan are about 0.12 m wide, the pebbles of a dash about 0.01 m.
   const dash = density('dash:#a69477')
   assert.ok(dash > 8 && dash < 18, String(dash))

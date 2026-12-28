@@ -1,5 +1,6 @@
 import { InstancedMesh, Mesh, MeshStandardMaterial, Vector2, type Group } from 'three'
 import { arcadeFloor, bridgeStart, hallEnd, hallHalf, hallPoint, hallStart, hallYaw } from '../arcadePlan'
+import { acceptsVertexLight } from '../materials'
 import type { Section } from './sightlines'
 
 // The district roof shields the interior from the scene light. Approximate
@@ -106,11 +107,7 @@ export function lightArcade(model: Group, section: Section, night: boolean, rain
       if (key !== 'arcade-stone') return
     } else {
       if (!(part instanceof InstancedMesh) || !part.instanceColor || mat.vertexColors) return
-      if (
-        key !== 'cambridge-metre-uv' &&
-        mat.onBeforeCompile !== MeshStandardMaterial.prototype.onBeforeCompile
-      )
-        return
+      if (!acceptsVertexLight(mat)) return
     }
     lit.add(mat)
     // Kit owns these material instances. Chain the metre UV and floor

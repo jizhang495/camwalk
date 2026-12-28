@@ -127,13 +127,80 @@ test('Raised roads, masonry and windows share one survey while draped streets sk
       }
     }
   }
-  for (const name of ['asphalt', 'flags', 'york', 'brick', 'glass', 'sash', 'leaded', 'shopWindow']) {
+  for (const name of [
+    'asphalt',
+    'flags',
+    'york',
+    'brick',
+    'stock',
+    'render',
+    'glass',
+    'sash',
+    'leaded',
+    'shopWindow',
+  ]) {
     const shader = compile(name)
     assert.equal(shader.uniforms.streetLevels.value, levels)
     assert.equal(shader.uniforms.draped.value, false)
     assert.doesNotMatch(shader.fragmentShader, /texture2D\(streetLevels/)
+    assert.equal(shader.vertexShader.match(/uniform sampler2D streetLevels/g)?.length, 1)
   }
   for (const name of ['light', 'plateGlass', 'water', 'metal']) {
     assert.equal(compile(name).uniforms.streetLevels, undefined)
+  }
+})
+
+test('Wear follows the existing material grain and stops at the right surface', (t) => {
+  t.mock.method(T.TextureLoader.prototype, 'load', () => new T.Texture())
+  const fragment = (name: string) => {
+    const material = surface(name)
+    const shader = { ...T.ShaderLib.standard, uniforms: {} } as T.WebGLProgramParametersWithUniforms
+    material.onBeforeCompile(shader, {} as T.WebGLRenderer)
+    material.dispose()
+    return shader.fragmentShader
+  }
+  for (const finish of [
+    'stock',
+    'brick',
+    'courtBrick',
+    'libraryBrick',
+    'render',
+    'paintedStock',
+    'castConcrete',
+    'ribbedMetal',
+  ]) {
+    const s = fragment(finish)
+    assert.match(s, /porous, aboveStreet\)/)
+    assert.match(s, /roughnessFactor[\s\S]*patina[\s\S]*mapN.xy \*=/)
+    assert.doesNotMatch(s, /wetness/)
+  }
+  for (const name of ['enamel', 'foliage', 'flags', 'grass', 'plainClay', 'slate', 'pantile'])
+    assert.doesNotMatch(fragment(name), /patina/)
+  const steel = surface('ribbedMetal') as T.MeshStandardMaterial
+  const concrete = surface('castConcrete') as T.MeshStandardMaterial
+  assert.equal(steel.map, null)
+  assert.equal(steel.normalMap, concrete.normalMap)
+  assert.equal(steel.roughnessMap, concrete.roughnessMap)
+  assert.ok(steel.roughness < concrete.roughness)
+  assert.match(fragment('ribbedMetal'), /fwidth\(pitch\)[\s\S]*sign\(fold\) \* bevel/)
+  assert.doesNotMatch(fragment('castConcrete'), /sign\(fold\)/)
+  steel.dispose()
+  concrete.dispose()
+  for (const name of [
+    'asphalt',
+    'flags',
+    'york',
+    'wornFlags',
+    'cobble',
+    'pavers',
+    'herringbone',
+    'setts',
+    'graniteFan',
+  ]) {
+    const s = fragment(name)
+    assert.ok(s.indexOf('float polish') < s.indexOf('float damp'))
+    assert.match(s, /roughnessFactor[^;]*polish;|roughnessFactor[^;]*polish,/)
+    assert.match(s, /normalScale[^;]*polish/)
+    assert.match(s, /roughnessFactor=mix\(roughnessFactor,.17,damp\)/)
   }
 })
