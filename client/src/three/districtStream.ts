@@ -7,15 +7,33 @@ import { progressiveTextures } from './textureDetail'
 import { releaseUploads } from './uploadedArrays'
 import { detailScale } from './zoom'
 
+type TerraceBounds = { x: number; z: number; radius: number }
+
 export type District = {
   paint: (kit: Kit) => void
   sections?: (kit: Kit) => Iterator<void>
   distantSections?: (kit: Kit) => Iterator<void>
+  terraceBounds?: TerraceBounds
   distance: (x: number, z: number) => number
   detail?: (typeof regionalDistricts)[number]['detail']
 }
 
 type Landing = { x: number; z: number; yaw: number }
+
+// Pilot keeps camera right horizontal. Project the widest edge of the tilted
+// view onto the ground, including the whole tile and 25 m of turning room.
+function inZoomView(camera: PerspectiveCamera, x: number, z: number, bounds: TerraceBounds) {
+  const v = camera.matrixWorld.elements
+  const p = camera.projectionMatrix.elements
+  const depth = v[5] - Math.abs(v[9]) / p[5]
+  if (depth <= 0 || Math.abs(v[1]) > 1e-6 || p[8] || p[9]) return true
+  const dx = bounds.x - x,
+    dz = bounds.z - z
+  const margin = bounds.radius + 25
+  const ahead = dx * v[2] - dz * v[0]
+  const side = Math.abs(dx * v[0] + dz * v[2])
+  return ahead + margin >= Math.max(0, side - margin) * depth * p[0]
+}
 
 type Entry = {
   district: District
@@ -171,8 +189,11 @@ export class DistrictStream {
     })
   }
 
-  private streetDetail(x: number, z: number, zoom: number) {
-    if (zoom === this.streetZoom && (zoom === Infinity || (x === this.lastX && z === this.lastZ))) return
+  private streetDetail(x: number, z: number, camera?: PerspectiveCamera) {
+    const zoom = camera ? Math.max(1, camera.zoom, camera.zoom * detailScale(camera)) : Infinity
+    // At a fixed zoom a stationary turn can bring another terrace into view.
+    if (zoom === this.streetZoom && (zoom === Infinity || (zoom === 1 && x === this.lastX && z === this.lastZ)))
+      return
     this.streetZoom = zoom
     for (const entry of this.active.values()) {
       const { district, model } = entry
@@ -180,8 +201,24 @@ export class DistrictStream {
       // Measure from the nearest edge, including every plot on the tile.
       // Start upgrading before the last 150 m. Leave room for a reversal
       // before spending another frame budget on a retreating terrace.
-      const limit = entry.distant ? 165 : model || entry.advance ? 215 : 175
-      const distant = district.distance(x, z) > limit * zoom
+      // A queued upgrade can still be waiting for its first slice. Until
+      // that starts, use the visible model for the range and cone tests.
+      const onDistant = entry.distant || (!entry.advance && model?.userData.distantStreet)
+      const limit = onDistant ? 165 : model || entry.advance ? 215 : 175
+      const distance = district.distance(x, z)
+      let distant = distance > limit * zoom
+      // Start a new offscreen street with its distant model, even when
+      // arriving zoomed in. Turning away never abandons a full build or
+      // reduces one already on screen.
+      if (
+        !distant &&
+        distance > limit &&
+        camera &&
+        district.terraceBounds &&
+        (onDistant || (!model && !entry.advance)) &&
+        !inZoomView(camera, x, z, district.terraceBounds)
+      )
+        distant = true
       if (distant === !!entry.distant) continue
       entry.distant = distant
       entry.advance = undefined
@@ -194,11 +231,11 @@ export class DistrictStream {
   }
 
   buildPending(budgetMs: number, x = 0, z = 0, camera?: Camera) {
-    const zoom =
+    const lens =
       Number.isFinite(budgetMs) && camera instanceof PerspectiveCamera && !(camera instanceof ArrayCamera)
-        ? Math.max(1, camera.zoom, camera.zoom * detailScale(camera))
-        : Infinity
-    this.streetDetail(x, z, zoom)
+        ? camera
+        : undefined
+    this.streetDetail(x, z, lens)
     this.lastX = Number.isFinite(budgetMs) ? x : undefined
     this.lastZ = z
     this.recent.expire()

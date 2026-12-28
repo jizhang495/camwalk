@@ -86,6 +86,8 @@ export class Horizon {
   private readonly foliage = horizonFoliage(this.leafRange)
   private readonly projection = new Matrix4()
   private readonly last = new Vector3(Infinity, Infinity, Infinity)
+  private readonly aim = new Vector3()
+  private settling = 0
   private readonly trees = new Map<string, [number, number]>()
   private cells?: Cell[]
   private index?: AbortController
@@ -232,6 +234,14 @@ export class Horizon {
     const e = camera.matrixWorldInverse.elements
     const zoomed = camera.zoom * detailScale(camera) >= 2
     if (zoomed) this.sightline.setComponents(e[0], e[4], e[8], e[12])
+    // The edges of a narrow view sweep through several streets in one
+    // pan. Keep the centre sharp, but let a degree of movement postpone
+    // starting a new peripheral upgrade until the lens steadies.
+    const direction = centre.set(e[2], e[6], e[10])
+    if (jumped || !zoomed || this.aim.dot(direction) < 0.99985) {
+      this.aim.copy(direction)
+      this.settling = jumped || !zoomed ? 0 : now + 240
+    }
     this.frustum.setFromProjectionMatrix(
       this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
     )
@@ -289,6 +299,16 @@ export class Horizon {
       c.fineDemand = useful && px > (c.fineDemand ? 3.8 : focused ? 4.1 : 4.8)
       const extra = c.fine.memory - c.coarse.memory
       if (extra <= remaining && c.fineDemand && c.upgradeAt <= now) {
+        if (
+          now < this.settling &&
+          !focused &&
+          c.loaded?.file !== c.fine &&
+          c.request?.file !== c.fine &&
+          extra > 0
+        ) {
+          busy = true
+          continue
+        }
         remaining -= extra
         c.desired = c.fine
       }
@@ -307,8 +327,14 @@ export class Horizon {
   }
 
   private makeRoom(bytes: number, now: number) {
-    if (this.memory + bytes <= this.budget) return true
-    const old = this.cells!.filter((c) => c.loaded && c.seen !== now).sort((a, b) => a.seen - b.seen)
+    const need = this.memory + bytes - this.budget
+    if (need <= 0) return true
+    // A single offscreen detailed mesh can often make room for the new
+    // view. Give smaller tiles one short pan of extra retention to avoid
+    // rebuilding a whole strip on the return. Older views still age out.
+    const retainUntil = (c: Cell) => c.seen + (c.loaded!.tile.bytes < need ? 3000 : 0)
+    const old = this.cells!.filter((c) => c.loaded && c.seen !== now)
+    old.sort((a, b) => retainUntil(a) - retainUntil(b))
     for (const c of old) {
       this.drop(c)
       if (this.memory + bytes <= this.budget) return true

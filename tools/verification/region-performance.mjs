@@ -24,6 +24,7 @@ import { regionView } from '../../client/src/geo/mapView.ts'
 
 const { positionals, values } = parseArgs({
   options: {
+    'adapter-luid': { type: 'string' },
     continuous: { type: 'boolean' },
     skyline: { type: 'boolean' },
     shots: { type: 'boolean' },
@@ -39,6 +40,12 @@ const { positionals, values } = parseArgs({
   },
   allowPositionals: true,
 })
+const adapter = values['adapter-luid']
+if (adapter !== undefined)
+  assert(
+    process.platform === 'win32' && /^-?\d+,\d+$/.test(adapter),
+    '--adapter-luid needs the Windows DXGI high,low pair in decimal'
+  )
 if (values.throttle || values.skyline) values.settle = true
 const modes = [values.pilots, values.routes, values.continuous, values.skyline, values['entry-only']]
 assert(
@@ -232,6 +239,19 @@ function times(intervals) {
   }
 }
 
+// Process the already captured times in Node. A slow first callback
+// after control and a late upgrade need different investigations.
+function arrivalGaps(timestamps) {
+  const gaps = timestamps.slice(1).map((t, i) => t - timestamps[i])
+  const slow = []
+  for (const [i, gap] of gaps.entries()) {
+    const ms = Math.round(gap * 10) / 10
+    if (ms > 100)
+      slow.push({ interval: i + 1, fromMs: Math.round((timestamps[i] - timestamps[0]) * 10) / 10, ms })
+  }
+  return { ...times(gaps), slow }
+}
+
 async function slowerConnection(page, report) {
   const cdp = await page.context().newCDPSession(page)
   const settings = { latency: 50, downloadThroughput: 25e6 / 8, uploadThroughput: 5e6 / 8 }
@@ -406,7 +426,7 @@ async function enter(page) {
     landingTransferBytes,
     landingScriptBytes,
     landingImageBytes,
-    entryFrameGapsMs: times(entryFrames.slice(1).map((t, i) => t - entryFrames[i])),
+    entryFrameGapsMs: arrivalGaps(entryFrames),
   }
 }
 
@@ -493,7 +513,7 @@ async function visit(page, pose) {
       fullMapMs,
       pinMs,
       clickToArrivalMs: Math.round(frames[0] - clicked),
-      arrivalFrameGapsMs: times(frames.slice(1).map((time, i) => time - frames[i])),
+      arrivalFrameGapsMs: arrivalGaps(frames),
     })
   }
   async function walk(pos) {
@@ -609,12 +629,17 @@ let browser
 try {
   browser = await chromium.launch({
     channel: process.env.BROWSER_CHANNEL || 'chrome',
-    args: ['--disable-background-networking', '--enable-precise-memory-info'],
+    args: [
+      '--disable-background-networking',
+      '--enable-precise-memory-info',
+      ...(adapter ? ['--use-adapter-luid=' + adapter] : []),
+    ],
   })
   const mobile = values.touch ? { hasTouch: true, isMobile: true, deviceScaleFactor: 1.5 } : undefined
   const context = await browser.newContext({ viewport, ...mobile })
   await context.addInitScript(observe, { ...values, imagePattern: imagePath.source })
   const report = { browser: browser.version(), viewport, dist, errors }
+  if (adapter) report.requestedAdapter = adapter
   if (skyline) report.skyline = { shots: !!values.shots }
   const page = await context.newPage()
   if (mobile) {

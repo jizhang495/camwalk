@@ -11,17 +11,25 @@ export const views = [
 
 // Resource Timing counts each completed request, including cache hits.
 // A zero transfer can still have a nonzero encoded body. In flight
-// requests completed in a later phase are charged to that phase.
-export function transfers(start = 0) {
-  const rows = performance.getEntriesByType('resource').slice(start)
-  const tiles = rows.filter((r) => new URL(r.name).pathname.startsWith('/assets/horizon/'))
-  const sum = (resources, field) => resources.reduce((v, row) => v + row[field], 0)
+// requests completed in a later phase are charged to that phase. Entries
+// sort by start time, so a late completion can precede the previous last
+// row. Subtract cumulative counters instead of slicing by array length.
+export function transfers(previous) {
+  const cursor = { totalTransfer: 0, horizonTransfer: 0, horizonBytes: 0, horizonRequests: 0 }
+  for (const r of performance.getEntriesByType('resource')) {
+    cursor.totalTransfer += r.transferSize
+    if (!r.name.includes('/assets/horizon/') || !new URL(r.name).pathname.startsWith('/assets/horizon/'))
+      continue
+    cursor.horizonTransfer += r.transferSize
+    cursor.horizonBytes += r.encodedBodySize
+    cursor.horizonRequests++
+  }
   return {
-    cursor: start + rows.length,
-    totalTransfer: sum(rows, 'transferSize'),
-    horizonTransfer: sum(tiles, 'transferSize'),
-    horizonBytes: sum(tiles, 'encodedBodySize'),
-    horizonRequests: tiles.length,
+    cursor,
+    totalTransfer: cursor.totalTransfer - (previous?.totalTransfer ?? 0),
+    horizonTransfer: cursor.horizonTransfer - (previous?.horizonTransfer ?? 0),
+    horizonBytes: cursor.horizonBytes - (previous?.horizonBytes ?? 0),
+    horizonRequests: cursor.horizonRequests - (previous?.horizonRequests ?? 0),
   }
 }
 

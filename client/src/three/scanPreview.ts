@@ -1,6 +1,6 @@
 import { ImageLoader, Texture, TextureLoader } from 'three'
 import { firstUpload } from './firstUpload'
-import { startPreview } from './textureDetail'
+import { onScanLoad, startPreview } from './textureDetail'
 import { bonds, type Bond } from './masonry'
 
 declare const __CAMWALK_SCAN_PREVIEWS__: Record<string, string>
@@ -33,13 +33,13 @@ export function loadScan(file: string, url: string) {
   map.needsUpdate = true
   if (startPreview(map, file)) return map
   const loader = new ImageLoader()
-  function replace(image: HTMLImageElement) {
+  const replace = onScanLoad(file, (image) => {
     // WebGL texture storage has immutable dimensions. Release the preview
     // before uploading the full scan, keeping all material references intact.
     map.dispose()
     map.image = image
     map.needsUpdate = true
-  }
+  })
   // The shared texture can survive an entire session. Give a transient
   // failure of the original JPEG one retry, even for direct normal scans.
   const retry = () => setTimeout(() => loader.load(file, replace), 1200)

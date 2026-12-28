@@ -527,7 +527,12 @@ function eastWall() {
 
 // Keep photographic masonry under the world's sun, shadows and fog. Only
 // translucent parts of each leaded light pick up the warm evening illumination.
-function photographic(map: T.Texture, exposure: number, shadeCorrection: number) {
+export function chapelProjection(
+  map: T.Texture,
+  exposure: number,
+  shadeCorrection: number,
+  placeholder?: T.Texture
+) {
   const mat = new T.MeshStandardMaterial({
     map,
     roughness: 0.86,
@@ -537,7 +542,7 @@ function photographic(map: T.Texture, exposure: number, shadeCorrection: number)
   })
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.nightGlow = nightGlow
-    shader.uniforms.limestone = { value: texture('stone') }
+    shader.uniforms.limestone = { value: placeholder ?? texture('stone') }
     shader.uniforms.shadeCorrection = { value: shadeCorrection }
     shader.vertexShader =
       'attribute float glaze; varying float glazed;\n' +
@@ -587,7 +592,7 @@ function Projection({ sheet: [name, make, exposure, shade] }: { sheet: (typeof c
   const map = usePhoto('/chapel/' + name + '.jpg')
   const geometry = useMemo(make, [make])
   useProjectionRange(map, geometry)
-  const material = useMemo(() => photographic(map, exposure, shade), [map, exposure, shade])
+  const material = useMemo(() => chapelProjection(map, exposure, shade), [map, exposure, shade])
   useEffect(
     () => () => {
       geometry.dispose()

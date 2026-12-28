@@ -63,10 +63,16 @@ export function bicycles() {
   const tyres = batch(wheel(), 2, new T.MeshStandardMaterial({ vertexColors: true }))
   const tubes = batch(new T.CylinderGeometry(1, 1, 1, 7), 40)
   const fabric = batch(new T.SphereGeometry(1, 9, 6), 40)
+  // Pedalling only changes transforms. A rider's ID, the rain and the
+  // lights determine the colours and how many pieces occupy each batch.
+  const painted: number[] = []
+  let repaint = false,
+    lastNight = false,
+    lastRain = false
   function place(mesh: T.InstancedMesh, color?: number) {
     part.updateMatrix()
     mesh.setMatrixAt(mesh.count, matrix.multiplyMatrices(frame.matrix, part.matrix))
-    if (color !== undefined) {
+    if (repaint && color !== undefined) {
       let tint = palette.get(color)
       if (!tint) palette.set(color, (tint = new T.Color(color)))
       mesh.setColorAt(mesh.count, tint)
@@ -209,6 +215,10 @@ export function bicycles() {
     const eye = camera.position
     view.update(camera)
     for (const mesh of batches) mesh.count = 0
+    let visible = 0
+    repaint = night !== lastNight || rain !== lastRain
+    lastNight = night
+    lastRain = rain
     const show = (rider: Rider) => {
       const distance = rider.pos.distanceToSquared(eye)
       if (distance > streetViewDistance ** 2) return false
@@ -216,6 +226,10 @@ export function bicycles() {
         reportStreetSound('cycle', rider.pos.x, rider.pos.z, rider.speed)
       bounds.center.copy(rider.pos)
       if (distance > 65 ** 2 && !view.intersectsSphere(bounds)) return false
+      // A changed rider can shift every subsequent tube and garment.
+      // Keep the matching prefix, then repaint the entire suffix.
+      if (painted[visible] !== rider.id) repaint = true
+      painted[visible++] = rider.id
       draw(rider, night, rain)
       return true
     }
@@ -226,13 +240,16 @@ export function bicycles() {
     }
     let room = onRoads
     for (const rider of others) if (rider.kind === 'cycle' && show(rider) && !--room) break
+    painted.length = visible
     group.visible = tyres.count > 0
     if (!group.visible) return
     for (const mesh of batches) {
       mesh.instanceMatrix.clearUpdateRanges()
       mesh.instanceMatrix.addUpdateRange(0, mesh.count * 16)
       mesh.instanceMatrix.needsUpdate = true
-      if (mesh.instanceColor) {
+      if (repaint && mesh.instanceColor) {
+        // setColorAt creates this attribute lazily, before its first upload.
+        if (mesh.instanceColor.version === 0) mesh.instanceColor.setUsage(T.DynamicDrawUsage)
         mesh.instanceColor.clearUpdateRanges()
         mesh.instanceColor.addUpdateRange(0, mesh.count * 3)
         mesh.instanceColor.needsUpdate = true
