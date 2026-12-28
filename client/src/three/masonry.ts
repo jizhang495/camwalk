@@ -1,4 +1,4 @@
-import { Color, Vector3, type Material, type Texture } from 'three'
+import { Color, Vector2, Vector3, type Material, type Texture } from 'three'
 
 // The colour on a Kit piece multiplies the material. In a home plan the
 // same field is a target and coat() divides it by this effective mean.
@@ -24,6 +24,9 @@ export const bonds = {
     coverage: 0.275,
   },
   brick: {
+    // Columns and courses per repeat of the stretcher bake. Other bonds
+    // have headers or irregular gauges and must not inherit this grid.
+    stretchers: [13, 40],
     mean: [0.437, 0.195, 0.103],
     face: [0.4602, 0.18913, 0.09093],
     joint: [0.33104, 0.22495, 0.16137],
@@ -68,6 +71,9 @@ export function applyPointing(mat: Material, name: Bond, mask: Texture, instance
     shader.uniforms.jointMean = { value: new Vector3(...profile.joint) }
     shader.uniforms.wallMean = { value: new Vector3(...profile.mean) }
     shader.uniforms.jointCoverage = { value: profile.coverage }
+    shader.uniforms.firingGrid = {
+      value: 'stretchers' in profile ? new Vector2(...profile.stretchers) : new Vector2(),
+    }
     shader.vertexShader =
       'attribute vec4 pointing; varying vec4 vPointing;\n' +
       shader.vertexShader.replace(
@@ -80,7 +86,7 @@ export function applyPointing(mat: Material, name: Bond, mask: Texture, instance
     // Use the filtered joint coverage even at coarse mips. Normalise by
     // the same mixture of source means, so the colour stays put on zoom.
     shader.fragmentShader =
-      'varying vec4 vPointing; uniform sampler2D jointMap; uniform float jointCoverage; uniform vec3 faceMean, jointMean, wallMean;\n' +
+      'varying vec4 vPointing; uniform sampler2D jointMap; uniform float jointCoverage; uniform vec2 firingGrid; uniform vec3 faceMean, jointMean, wallMean;\n' +
       shader.fragmentShader
         .replace(
           '#include <color_fragment>',
@@ -91,10 +97,29 @@ export function applyPointing(mat: Material, name: Bond, mask: Texture, instance
         bool resolved = textureSize(map, 0).x > 16 && textureSize(jointMap, 0).x > 1;
         float mortar = resolved ? texture2D(jointMap, vMapUv).r : jointCoverage;
         float grain = resolved ? (vPointing.a * 255.0 - 1.0) / 254.0 : 0.;
+        // Stretcher courses are baked top to bottom. Keep the cell index
+        // unwrapped so the same dark faces don't recur every three metres.
+        vec2 bed = vec2(vMapUv.x, -vMapUv.y) * firingGrid;
+        // Looking along a wall, the ends of each brick can be too
+        // narrow to resolve even while the courses are still distinct.
+        vec2 footprint = fwidth(bed);
+        float resolvedCourse = 1. - smoothstep(.18, .46, max(footprint.x, footprint.y));
         if (vPointing.a > 0.0) {
           vec3 target = mix(wallMean * vColor.rgb, vPointing.rgb, mortar);
           vec3 base = mix(faceMean, jointMean, mortar);
           diffuseColor.rgb = target * mix(vec3(1.0), sampledDiffuseColor.rgb / base, max(0.0, grain));
+          if (firingGrid.x > 0. && resolvedCourse > 0. && grain > 0.) {
+            bed.x += .5 * mod(floor(bed.y), 2.);
+            vec2 cell = floor(bed);
+            vec2 seed = fract(cell * vec2(.75487767, .56984029));
+            float fire = fract((seed.x + .17) * (seed.y + .33) * 31.87 + 12.63 * seed.y);
+            // A few more deeply fired stretchers. Zero mean in linear
+            // light. Feather into the displaced bed and perpend joints.
+            vec2 edge = min(fract(bed), 1. - fract(bed));
+            float face = smoothstep(.025, .095, min(edge.x, edge.y * .5));
+            float tone = (.333333 - fire * fire) * resolvedCourse * grain * face * (1. - mortar);
+            diffuseColor.rgb *= 1. + vec3(.48, .43, .37) * tone;
+          }
           ${instanced ? 'diffuseColor.rgb *= mix(.48, 1., smoothstep(-.05, .95, aboveStreet + diffuseColor.r*.18));' : ''}
         }
       `

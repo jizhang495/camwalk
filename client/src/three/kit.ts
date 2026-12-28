@@ -705,7 +705,14 @@ export class Kit {
   }
   // The ends AB and CD are vertical. Cut the top and foot together
   // at terrain boundaries. A ramp narrows to one point at road level.
-  groundWall(a: Vec, b: Vec, c: Vec, d: Vec, color: string) {
+  groundWall(
+    a: Vec,
+    b: Vec,
+    c: Vec,
+    d: Vec,
+    color: string,
+    course?: [from: number, to: number, offset: number]
+  ) {
     const left = a[1] !== b[1],
       right = c[1] !== d[1]
     if (!left && !right) return
@@ -715,8 +722,10 @@ export class Kit {
       dz = c[2] - a[2]
     const length = Math.sqrt(dx * dx + dz * dz)
     if (!length) return
-    const start = (a[0] * dx + a[2] * dz) / length
-    const uv = (p: Vec): [number, number] => [p === a || p === b ? start : start + length, p[1]]
+    const start = course?.[0] ?? (a[0] * dx + a[2] * dz) / length
+    const end = course?.[1] ?? start + length
+    const offset = course?.[2] ?? 0
+    const uv = (p: Vec): [number, number] => [p === a || p === b ? start : end, offset + p[1]]
     const ends = !left ? [a, c, d] : !right ? [a, b, c] : [a, b, c, d]
     if (this.level !== true) {
       for (let i = 2; i < ends.length; i++)

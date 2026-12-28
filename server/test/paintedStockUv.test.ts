@@ -6,6 +6,7 @@ import { portableBuilding } from '../../client/src/export/portable'
 import { Kit } from '../../client/src/three/kit'
 import { surface } from '../../client/src/three/materials'
 import { coat } from '../../client/src/three/regional/homeFinish'
+import { representative } from '../../tools/materials/representative'
 
 function compile(material: T.Material) {
   const shader = { ...T.ShaderLib.standard, uniforms: {} } as T.WebGLProgramParametersWithUniforms
@@ -18,6 +19,7 @@ test('smooth render and cast concrete keep the chosen colour and share metre-sca
   for (const [finish, source, period] of [
     ['render', 'plaster', 1],
     ['castConcrete', 'asphalt', 4.04],
+    ['concreteBlock', 'asphalt', 4.04],
   ] as const) {
     for (const instanced of [true, false]) {
       const painted = surface(finish, instanced)
@@ -40,8 +42,25 @@ test('smooth render and cast concrete keep the chosen colour and share metre-sca
   assert.equal(coat('painted:#c3bab1').tint, 'paintedStock:#c3bab1')
 })
 
+test('flint and pebbledash use the same colour at different physical scales', () => {
+  const target = new T.Color('#b7afa9').toArray()
+  const wall = coat('flint:#b7afa9')
+  const dash = coat('dash:#b7afa9')
+  assert.equal(wall.tint, dash.tint)
+  assert.ok(wall.scale < dash.scale)
+  const [name, multiplier] = wall.tint.split(':')
+  const distant = representative(name, new T.Color(multiplier).multiplyScalar(wall.gain))
+  assert.ok(distant.every((value, i) => Math.abs(value - target[i]) < 0.005))
+})
+
 test('dressed limestone reuses the metre-scale ashlar and broadens highlights on the same courses', (t) => {
   t.mock.method(T.TextureLoader.prototype, 'load', () => new T.Texture())
+  const { tint, gain } = coat('portland:#aaa9a2')
+  const [name, multiplier] = tint.split(':')
+  assert.equal(name, 'portland')
+  const mean = representative(name, new T.Color(multiplier).multiplyScalar(gain))
+  const target = new T.Color('#aaa9a2').toArray()
+  assert.ok(mean.every((x, i) => Math.abs(x - target[i]) < 0.004))
   for (const instanced of [true, false]) {
     const dressed = surface('portland', instanced),
       plain = surface('stone', instanced)
@@ -51,8 +70,13 @@ test('dressed limestone reuses the metre-scale ashlar and broadens highlights on
     assert.equal(dressed.roughnessMap, plain.roughnessMap)
     assert.equal(exported(dressed, false, new Map(), new Set()).metres, instanced)
     assert.equal(exported(plain, false, new Map(), new Set()).metres, instanced)
-    assert.match(compile(dressed).fragmentShader, /\.56 \+ \.44 \* texelRoughness\.r/)
-    assert.doesNotMatch(compile(plain).fragmentShader, /\.56 \+ \.44 \* texelRoughness\.r/)
+    const limestone = compile(dressed)
+    const sandstone = compile(plain)
+    assert.equal(dressed.customProgramCacheKey(), plain.customProgramCacheKey())
+    assert.equal(limestone.fragmentShader, sandstone.fragmentShader)
+    assert.equal(limestone.uniforms.mineralMean.value, sandstone.uniforms.mineralMean.value)
+    assert.ok(limestone.uniforms.mineralResponse.value.x > sandstone.uniforms.mineralResponse.value.x)
+    assert.ok(dressed.normalScale.x < plain.normalScale.x)
     dressed.dispose()
     plain.dispose()
   }

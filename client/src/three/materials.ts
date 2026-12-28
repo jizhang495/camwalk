@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { paintedPanels } from './KingStreetArt'
 import { xuMosaic } from './XuPaths'
-import { releaseSurfaceWear, shelter, useStreetLevel } from './surfaceWear'
+import { releaseSurfaceWear, shelter, useStreetLevel, wallWear } from './surfaceWear'
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import {
   applyPhotoCrop,
@@ -13,7 +13,9 @@ import {
   textureURL,
 } from './textureURL'
 import { loadScan } from './scanPreview'
-import { applyPointing, type Bond } from './masonry'
+import { aggregateGain, asphaltMean, binder } from './asphalt'
+import { applyPointing, bonds, type Bond } from './masonry'
+import { blockFinish, mineralFinish } from './mineralFinish'
 import { tileMaterial } from './regional/roofFinish'
 import { firstUpload } from './firstUpload'
 import { clearDormantPhotos, progressiveTextures, setPhotoActive, startPreview } from './textureDetail'
@@ -649,16 +651,26 @@ class ScanMaterial extends T.MeshStandardMaterial {
   }
 }
 
+function tiledRoof(name: 'plainClay' | 'concreteTile', placeholder?: T.Texture) {
+  return tileMaterial(
+    name,
+    new ScanMaterial({
+      map: placeholder ?? texture('asphalt'),
+      normalMap: placeholder ?? texture('asphalt', 'normal'),
+      roughnessMap: placeholder ?? texture('asphalt', 'rough'),
+    })
+  )
+}
+
+// Track the compatible hook itself. A custom finish or a second lighting
+// pass replaces it, while an unmodified clone keeps the same behaviour.
+const vertexLightHooks = new WeakSet([T.MeshStandardMaterial.prototype.onBeforeCompile])
+export function acceptsVertexLight(mat: T.MeshStandardMaterial) {
+  return vertexLightHooks.has(mat.onBeforeCompile)
+}
+
 export function surface(name: string, instanced = false): T.Material {
-  if (name === 'plainClay' || name === 'concreteTile')
-    return tileMaterial(
-      name,
-      new ScanMaterial({
-        map: texture('asphalt'),
-        normalMap: texture('asphalt', 'normal'),
-        roughnessMap: texture('asphalt', 'rough'),
-      })
-    )
+  if (name === 'plainClay' || name === 'concreteTile') return tiledRoof(name)
   if (name === 'bark') {
     const colour = maps.get(barkFiles[0])
     // The loader's single brown fallback texel is for the instanced trees.
@@ -879,26 +891,10 @@ export function surface(name: string, instanced = false): T.Material {
       envMapIntensity: 1.05,
     })
   }
-  if (name === 'portland') {
-    const stone = surface('stone', instanced) as T.MeshStandardMaterial
-    stone.color.setRGB(1.65, 1.92, 2.42)
-    // Preserve the coursing and grain of the 3 m ashlar. A dry dressed
-    // limestone face has a broader highlight than the sandstone scan.
-    const scan = stone.onBeforeCompile
-    stone.customProgramCacheKey = () => (instanced ? 'limestone-instances' : 'limestone-faces')
-    stone.onBeforeCompile = (shader, renderer) => {
-      scan.call(stone, shader, renderer)
-      shader.fragmentShader = shader.fragmentShader.replace(
-        'roughnessFactor *= texelRoughness.r;',
-        'roughnessFactor *= .56 + .44 * texelRoughness.r;'
-      )
-    }
-    return stone
-  }
   if (name === 'marking' || name === 'aggregate' || name === 'tactile') {
     const mat = surface('asphalt') as T.MeshStandardMaterial
     const paint = name === 'marking'
-    mat.color.setScalar(paint ? 1.08 : 1.22)
+    mat.color.setScalar(paint ? 1.08 : aggregateGain)
     const compile = mat.onBeforeCompile
     mat.onBeforeCompile = (s, gl) => {
       compile(s, gl)
@@ -980,10 +976,31 @@ export function flintProgram(placeholder: T.Texture) {
   return scanSurface('flint', true, placeholder)
 }
 
+// A wall assembled from instanced boxes uses metre UVs and street-level
+// shading. Its program differs from a merged gable with the same mortar.
+export function pointedWallProgram(placeholder: T.Texture, instanced: boolean) {
+  const wall = scanSurface('stock', instanced, placeholder)
+  applyPointing(wall, 'stock', placeholder, instanced)
+  return wall
+}
+
+// A roof or a pointed gable can be the first non-instanced use of these
+// programs several seconds into a walk. Match Kit's merged face batches.
+export function streetFacePrograms(placeholder: T.Texture) {
+  const faces = [pointedWallProgram(placeholder, false), tiledRoof('plainClay', placeholder)]
+  for (const mat of faces) {
+    mat.vertexColors = true
+    mat.side = T.DoubleSide
+  }
+  return faces
+}
+
 const reliefOnly: Record<string, { family: string; strength: number }> = {
   paintedStock: { family: 'stock', strength: 0.64 },
   render: { family: 'plaster', strength: 0.32 },
   castConcrete: { family: 'asphalt', strength: 0.45 },
+  concreteBlock: { family: 'asphalt', strength: 0.45 },
+  ribbedMetal: { family: 'asphalt', strength: 0.074 },
 }
 
 function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) {
@@ -993,7 +1010,7 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
   // the physical scale of the borrowed relief and its roughness map.
   // The source family must not select the road or stained plaster shader.
   const relief = reliefOnly[name]
-  const family = relief?.family ?? name
+  const family = name === 'portland' ? 'stone' : (relief?.family ?? name)
   if (!spans[family]) return new T.MeshStandardMaterial({ roughness: 0.86, metalness: 0.025 })
   const mat = new ScanMaterial({
     map: relief ? null : (placeholder ?? texture(family)),
@@ -1004,15 +1021,21 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
     envMapIntensity: 0.84,
   })
   if (name === 'pavers') mat.color.setRGB(2.04, 2.44, 2.89)
+  if (name === 'portland') mat.color.setRGB(1.65, 1.92, 2.42)
+  if (name === 'ribbedMetal') {
+    mat.roughness = 0.63
+    mat.metalness = 0.085
+  }
   if (name === 'herringbone') {
     mat.color.setRGB(1.38, 1.32, 1.45)
     mat.normalScale.setScalar(0.62)
   }
   if (name === 'flags') {
     mat.color.setRGB(2.24, 2.21, 2.26)
-    mat.normalScale.setScalar(0.38)
+    mat.normalScale.setScalar(0.57)
   }
   if (name === 'stock') mat.color.setRGB(0.92, 1.03, 1.19)
+  if (name === 'asphalt') mat.color.fromArray(binder)
   if (name === 'foliage') mat.normalScale.setScalar(0.6)
   // The painters shape the larger rolls of a pantiled roof.
   if (name === 'pantile') mat.normalScale.setScalar(0.45)
@@ -1059,13 +1082,29 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
         ${
           name === 'asphalt'
             ? `
-        // Interrupt visible repeats in the tarmac scan with coarser
-        // aggregate and weathering on a different axis and scale.
-        vec3 gritTone=texture2D(map,mat2(.18,-.104,.104,.18)*spot).rgb;
-        vec3 closeGrain=texture2D(map,spot*1.56).rgb;
-        diffuseColor.rgb*=clamp(.55+gritTone*1.24+closeGrain*.71,.68,1.36);
+        // Rolled aggregate is finer than the broad patches in the scan.
+        // Keep the metre-scale wear faint and resolve individual chips
+        // only at walking distance. Both layers converge to unit gain.
+        const vec3 mineral = vec3(${asphaltMean.join(',')});
+        vec3 mottling = texture2D(map,mat2(.18,-.104,.104,.18)*spot).rgb - mineral;
+        vec3 fines = texture2D(map,spot*1.56).rgb - mineral;
+        vec2 pixel = fwidth(spot);
+        float grit = 1. - smoothstep(.003, .019, max(pixel.x, pixel.y));
+        diffuseColor.rgb *= clamp(1. + .43*mottling + (1.35*grit)*fines, .76, 1.38);
+        // The binder wears off exposed aggregate. The same grains that
+        // catch the light lose a little relief, away from sheltered edges.
+        float polish = (1. - edge) * clamp(.28 + 2.8*mottling.g + 3.2*grit*fines.g, 0., 1.);
+        roughnessFactor -= .145 * polish;
         `
-            : ''
+            : name === 'flags'
+              ? ''
+              : `
+        // The pale high spots of the cobbles and block paving wear
+        // first. Keep the joints, sheltered edges and polished setts.
+        float polish = (1. - edge) * smoothstep(.04, .19, sampledDiffuseColor.g)
+                     * smoothstep(.74, .91, roughnessFactor);
+        roughnessFactor -= .115 * polish;
+        `
         }
         float damp=wetness*(.49+.51*smoothstep(.37,.72,roughnessFactor+.38*(worn-.6)));
         diffuseColor.rgb *= 1.0-.39*damp;
@@ -1073,7 +1112,15 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
       `
         )
       if (name === 'flags') dressFlags(shader)
-      else useScanChannels(shader)
+      else {
+        useScanChannels(shader)
+        shader.fragmentShader = shader.fragmentShader.replace(
+          'mapN.xy *= normalScale;',
+          name === 'asphalt'
+            ? 'mapN.xy *= normalScale * (1.14 - .46 * polish);'
+            : 'mapN.xy *= normalScale * (1. - .31 * polish);'
+        )
+      }
       if (greenSetts) {
         // Colour and rounded edges follow the same stone boundaries in
         // the bake. Use the road's mineral grain only at close range.
@@ -1151,6 +1198,36 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
     mat.userData.metreUV = true
     mat.customProgramCacheKey = () => 'cambridge-metre-uv'
   }
+  if (Object.hasOwn(bonds, name) || relief || name === 'plaster' || name === 'rubble') wallWear(mat, instanced)
+  if (name === 'concreteBlock') blockFinish(mat, instanced, spans[family])
+  if (name === 'ribbedMetal') {
+    // Shallow folded, painted steel. One 200 mm pitch across U. Resolve
+    // the light and dark shoulders together or the skin shimmers on a turn.
+    const compile = mat.onBeforeCompile
+    mat.customProgramCacheKey = () => (instanced ? 'ribbed-instances' : 'ribbed-faces')
+    mat.onBeforeCompile = function (s, gl) {
+      compile.call(this, s, gl)
+      s.fragmentShader = s.fragmentShader.replace(
+        'mapN.xy *= normalScale;',
+        `mapN.xy *= normalScale;
+        float pitch = vNormalMapUv.x * (4.04 / .2);
+        float detail = 1. - smoothstep(.17, .48, fwidth(pitch));
+        float fold = fract(pitch + .5) - .5;
+        float crown = 1. - smoothstep(.065, .235, abs(fold));
+        float bevel = 4. * crown * (1. - crown) * detail;
+        mapN.x += .36 * sign(fold) * bevel;
+        roughnessFactor += .075 * bevel;
+        // The foot is dirtier. Adjacent metre-wide sheets catch
+        // slightly different amounts of light even after the folds fade.
+        float panel = pitch * .2;
+        float sheetFade = 1. - smoothstep(.18, .55, fwidth(panel));
+        float wash = fract(floor(panel) * .618034) - .5;
+        float stain = 1. - smoothstep(.2, 3.8, aboveStreet);
+        diffuseColor.rgb *= 1. + .115 * detail * (crown - .3) + .067 * sheetFade * wash - .20 * stain;`
+      )
+    }
+  }
+  if (name === 'stone' || name === 'portland' || name === 'slate') mineralFinish(mat, name, instanced)
   if (name === 'flint') {
     const compile = mat.onBeforeCompile
     mat.onBeforeCompile = (s, gl) => {
@@ -1167,6 +1244,8 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
     }
     mat.customProgramCacheKey = () => 'flint-' + instanced
   }
+  if (mat.userData.metreUV && name !== 'flint' && name !== 'portland' && name !== 'ribbedMetal')
+    vertexLightHooks.add(mat.onBeforeCompile)
   return mat
 }
 
@@ -1210,7 +1289,10 @@ function dressFlags(shader: { fragmentShader: string }) {
     vec2 dyStone=dFdy(vMapUv)*extent/(size*tileSize);
     vec3 chips=textureGrad(map,stoneUV,dxStone,dyStone).rgb;
     vec2 edgeDist=min(localStone,size-localStone);
-    vec2 aa=clamp(fwidth(vMapUv)*.52,.0003,.11);
+    // Keep the joint filter narrow, but fade the tint of entire slabs
+    // as the footprint approaches a course, even at grazing angles.
+    vec2 footprint=fwidth(vMapUv)*.52;
+    vec2 aa=clamp(footprint,.0003,.11);
     vec2 edgeTone=smoothstep(-aa,aa+.004,edgeDist-halfJoint+(.11-chips.g)*.023);
     #ifdef YORKSTONE
       // Subdue the coarse granite grain of the shared scan on sandstone.
@@ -1219,10 +1301,19 @@ function dressFlags(shader: { fragmentShader: string }) {
     #endif
     float detailFade=1.-smoothstep(.011,.073,max(aa.x,aa.y));
     float seam=mix(1.,edgeTone.x*edgeTone.y,detailFade);
-    float variation=mix(1.,.8+.36*grain,1.-smoothstep(.08,.46,max(aa.x,aa.y)));
+    float slabFade=1.-smoothstep(.08,.46,max(footprint.x,footprint.y));
+    float variation=mix(1.,.8+.36*grain,slabFade);
+    // The high part of each flag wears smooth first. Break up its
+    // shoulder with the same filtered grain as the diffuse stone. Keep
+    // the unpolished joint and lose the pattern before a grazing view.
+    float margin=min(edgeDist.x,edgeDist.y);
+    float traffic=smoothstep(.006,.093,margin+.16*(chips.g-.107));
+    float wornFace=slabFade*(traffic*(.65+.32*grain)-.34);
+    float polish=.34+wornFace;
+    diffuseColor.rgb*=1.+.069*wornFace-.055*detailFade*(1.-traffic);
     #ifdef YORKSTONE
       // Keep the bed of grit in the joints visible without a black outline.
-      diffuseColor.rgb*=mix(.41,1.,seam)*mix(vec3(.93,.94,.97),vec3(1.09,1.03,.92),grain);
+      diffuseColor.rgb*=mix(.41,1.,seam)*mix(vec3(.93,.94,.97),vec3(1.09,1.03,.92),mix(.5,grain,slabFade));
     #else
       diffuseColor.rgb*=mix(.22,1.,seam);
     #endif
@@ -1232,7 +1323,8 @@ function dressFlags(shader: { fragmentShader: string }) {
     .replace(
       '#include <roughnessmap_fragment>',
       `
-    float roughnessFactor=roughness*(.5+.5*textureGrad(roughnessMap,stoneUV,dxStone,dyStone).r);
+    float tooth=textureGrad(roughnessMap,stoneUV,dxStone,dyStone).r;
+    float roughnessFactor=roughness*clamp(.958+1.85*(tooth-.9)-.185*polish,.61,1.);
   `
     )
     .replace(
@@ -1240,10 +1332,9 @@ function dressFlags(shader: { fragmentShader: string }) {
       `
     vec3 relief=textureGrad(normalMap,stoneUV,dxStone,dyStone).xyz*2.-1.;
     relief.z=sqrt(max(0.,1.-dot(relief.xy,relief.xy)));
-    relief.xy*=normalScale;
+    relief.xy*=normalScale*(1.17-.51*polish);
     #ifdef YORKSTONE
-      relief.xy*=vec2(extent.x,.68);
-      roughnessFactor=mix(roughnessFactor,.76+.07*grain,.7*seam*(1.-wetness));
+      relief.xy*=vec2(extent.x,.84);
     #endif
     relief.xy+=sign(localStone-.5*size)*(.32*detailFade)*(1.-edgeTone);
     #ifdef WORN_FLAGS

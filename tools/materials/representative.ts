@@ -1,18 +1,20 @@
 import type { Color } from 'three'
+import { aggregateGain, asphaltMean, binder } from '../../client/src/three/asphalt'
 import { bonds, type Bond, type Pointing } from '../../client/src/three/masonry'
+import { ashlarMeans, flintMean } from '../../client/src/three/mineralFinish'
 import { roofMeans } from '../../client/src/three/regional/roofFinish'
 
 // Mean, linear, diffuse reflectance before lighting. The measured scan means
 // (tools/materials/measure.mts) include material multipliers and rounding.
 // No image decoding, Three loader or district lookup required for a tile.
 const means: Record<string, readonly [number, number, number]> = {
-  stone: [0.37744, 0.29019, 0.17596],
-  portland: [0.6228, 0.55716, 0.42582],
+  ...ashlarMeans,
   ...roofMeans,
   plaster: [0.5004, 0.4836, 0.4165],
   rubble: [0.1751, 0.1377, 0.0888],
   foliage: [0.17995, 0.19185, 0.13696],
-  asphalt: [0.24322, 0.22812, 0.21476],
+  asphalt: [asphaltMean[0] * binder[0], asphaltMean[1] * binder[1], asphaltMean[2] * binder[2]],
+  aggregate: [asphaltMean[0] * aggregateGain, asphaltMean[1] * aggregateGain, asphaltMean[2] * aggregateGain],
   // Neutral grass swatch after the lawn shader's blended grain and stripes.
   grass: [0.17186, 0.14406, 0.12132],
   pavement: [0.24064, 0.22037, 0.18094],
@@ -36,8 +38,8 @@ const means: Record<string, readonly [number, number, number]> = {
   phoneWindow: [0.10459, 0.10296, 0.0905],
   restaurantWindow: [0.14085, 0.11659, 0.1003],
   retailWindow: [0.10692, 0.08898, 0.05257],
-  // Approximate patterned flint and other glazing over a whole pane.
-  flint: [0.262, 0.246, 0.232],
+  flint: flintMean,
+  // Approximate glazing over a whole pane.
   sash: [0.136, 0.154, 0.172],
   lattice: [0.163, 0.177, 0.188],
   plateGlass: [0.22, 0.24, 0.26],
@@ -47,7 +49,7 @@ const white = [1, 1, 1] as const
 // Match scanSurface's instanced walls. Home-plan triangle colours already
 // include the painter's shading under projecting sills and near the ground.
 const masonry = new Set(['stone', 'portland', 'slate', 'pantile', 'plaster', 'rubble', 'flint', 'foliage'])
-const painted = new Set(['paintedStock', 'render', 'castConcrete'])
+const painted = new Set(['paintedStock', 'render', 'castConcrete', 'concreteBlock', 'ribbedMetal'])
 export function weathers(finish: string) {
   return Object.hasOwn(bonds, finish) || masonry.has(finish) || painted.has(finish)
 }

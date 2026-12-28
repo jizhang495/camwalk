@@ -8,6 +8,21 @@ const lut = Array.from({ length: 256 }, (_, i) => (i <= 10 ? i / 3294.6 : ((i / 
 const files = await readdir(folder)
 for (const file of files.filter((f) => f.endsWith('-diff.jpg'))) {
   const name = file.slice(0, -9)
+  // Audit the raw linear channels separately from colour. A constant
+  // roughness or a tilted normal field can be hard to spot in a diffuse
+  // photograph. Inspect the full scan before choosing shader gains.
+  if (process.argv.includes('--response')) {
+    const channels = async (suffix: string) =>
+      (await sharp(folder + name + '-' + suffix + '.jpg', { ignoreIcc: true }).stats()).channels
+    const [x, y] = await channels('normal')
+    const [r] = await channels('rough')
+    console.log(name, {
+      meanNormalXY: [x, y].map((c) => digits(c.mean / 127.5 - 1)),
+      roughness: digits(r.mean / 255),
+      roughnessSD: digits(r.stdev / 255),
+    })
+    continue
+  }
   const jpeg = await readFile(folder + file)
   const webp = await sharp(jpeg).webp({ quality: 92, smartSubsample: true }).toBuffer()
   const rgb = await sharp(webp.length < jpeg.length ? webp : jpeg)
@@ -24,6 +39,23 @@ for (const file of files.filter((f) => f.endsWith('-diff.jpg'))) {
     : undefined
   const mean = [0, 0, 0]
   for (let i = 0; i < rgb.length; i++) mean[i % 3] += lut[rgb[i]] / pixels
+  if (name === 'flint') {
+    // Match scanSurface's lime bed and grey nodules before taking the average.
+    const lime = [0.36, 0.333, 0.307],
+      gain = [1.45, 1.59, 1.71]
+    const finish = [0, 0, 0]
+    for (let i = 0; i < rgb.length; i += 3) {
+      const g = lut[rgb[i + 1]]
+      const t = Math.max(0, Math.min(1, (g - 0.008) / 0.038))
+      const stone = t * t * (3 - 2 * t)
+      for (let c = 0; c < 3; c++) {
+        const grey = 0.115 + 0.79 * g + 0.18 * lut[rgb[i + c]]
+        finish[c] += ((lime[c] + stone * (grey - lime[c])) * gain[c]) / pixels
+      }
+    }
+    console.log(name, { mean: mean.map(digits), finish: finish.map(digits) })
+    continue
+  }
   if (!alpha) {
     console.log(name, mean.map(digits))
     continue
