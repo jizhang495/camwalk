@@ -17,15 +17,21 @@
       "windows": "The 26 April 2015 view agrees."
     },
     {
+      "name": "Gateway on Huntingdon Road",
+      "source": "https://www.geograph.org.uk/photo/6674885",
+      "windows": "N Chadwick, 24 September 2019. Two black iron leaves have diagonal braces, spearheads and ball finials on their posts. A tall hedge screens the rectory. A spreading tree and shrubs stand behind the wall beside the plant room."
+    },
+    {
       "name": "Porters’ Lodge and main entrance",
       "source": "https://www.murrayedwards.cam.ac.uk/about-us/our-buildings",
       "windows": "The college dates the revised entrance and new lodge to June 1995."
     }
   ],
   "issues": [
+    "The gates are left fully open for the walk. Plant heights and the tree position are estimated from the 2019 view.",
     "Five curved steps lead up to the real entrance. The walk is level there, so the steps are drawn flush and the glass front is about 0.75 m taller than the real one.",
     "The south side of the wing, the room behind the glass and the roof lights are estimates.",
     "The lower floor of the wing lies below the ground of the walk, so its cycle store is not shown."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-28"
 }

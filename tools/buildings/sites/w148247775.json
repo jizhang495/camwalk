@@ -17,9 +17,9 @@
       "windows": "The 20 February 2019 view shows the same finishes, with aluminium tables on the terrace."
     },
     {
-      "name": "West end",
+      "name": "West end and Study Centre café terrace",
       "source": "https://www.geograph.org.uk/photo/3108989",
-      "windows": "The 26 August 2012 view shows black glass with a clear bay at the south-west corner."
+      "windows": "DS Pugh's 26 August 2012 view shows the hedge and pale bands of the opposite building reflected in black glass. The clear south-west bay looks green. A grass strip separates the two rows of light square flags from the dark block terrace. Aluminium chairs face the tables and three planters stand at the far end."
     },
     {
       "name": "New Music Centre, Churchill College",
@@ -30,7 +30,8 @@
   "issues": [
     "The rooms behind the clear bays are simplified to a few metres of pale wall, dark floor and lit ceiling.",
     "The map includes the open terrace at the east end in the outline of the building.",
+    "West glazing uses the shared sky probe with an approximation of the reflected courses. Flag sizes and movable furniture positions are estimates. One row of tables keeps the full service way clear. The current west seating layout is unconfirmed.",
     "The newest close photograph is from February 2019."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-28"
 }

@@ -1,4 +1,5 @@
 import type { Kit } from '../kit'
+import { block, skin } from '../regional/newHallCourt'
 import { brick, edge, felt, frame, wall, weathered, white, type Part } from '../regional/newHallRanges'
 import { glass, hole, level, quad } from '../regional/wychfieldParts'
 import type { BuildingDetail } from './types'
@@ -12,7 +13,7 @@ import type { BuildingDetail } from './types'
 // the range are estimated.
 const rim = 3.73,
   band = 2.68,
-  render = 'matte:#e9e9e4'
+  render = 'render:#e9e9e4'
 
 const triple = (x: number): Part => {
   const h = hole(x, 1.5, 0.95, 1.5)
@@ -37,14 +38,32 @@ function plantRoom(k: Kit) {
     const w = out
     quad(k, 0, w, -0.2, top, 0, render)
     k.box(w / 2, 1.25, 0.01, w - 0.5, 2.5, 0.04, 'matte:#4d5152')
-    for (let i = 0; i < 19; i++)
-      k.box(w / 2, 0.14 + i * 0.125, 0.05, w - 0.56, 0.018, 0.09, 'metal:#a5a9a8', -0.6)
+    for (let i = 0; i < 38; i++)
+      k.box(w / 2, 0.14 + i * 0.063, 0.05, w - 0.56, 0.015, 0.06, 'metal:#a5a9a8', -0.5)
+    for (const x of [0.26, w / 2, w - 0.26]) k.box(x, 1.25, 0.06, 0.033, 2.5, 0.06, 'metal:#808582')
   })
   quad(k, l, r, -0.2, top, out, render)
   k.at(r, 0, out, Math.PI / 2, () => quad(k, 0, out + 1.3, -0.2, top, 0, render))
   k.at(r, 0, -1.3, Math.PI, () => quad(k, 0, r - 7, -0.2, top, 0, render))
   k.box((l + r) / 2, top + 0.05, out / 2, r - l + 0.12, 0.12, out + 0.12, 'metal:#8f9595')
   k.box((7 + r) / 2, top + 0.05, -0.65, r - 7 + 0.06, 0.12, 1.42, 'metal:#8f9595')
+}
+
+/** Fine runoff marks below the coping on the two elevations seen from Huntingdon Road. */
+function fascia(k: Kit, w: number) {
+  const concrete = 'castConcrete:#929391',
+    count = Math.ceil(w / 0.17)
+  block(k, [-0.05, w + 0.05], [band, rim], [-0.29, 0.05], concrete, 'blrtu')
+  skin(
+    k,
+    [band, rim - 0.24, rim].map((y) =>
+      Array.from({ length: count + 1 }, (_, i) => [(i * (w + 0.1)) / count - 0.05, y, 0.05])
+    ),
+    concrete,
+    (j, i) => 1 - [0.12, 0.31, 0.49][j] * Math.sin(i * 2.49 + Math.sin(i)) ** 2
+  )
+  for (let x = 0.18; x < w; x += 3.2)
+    k.box(x, (band + rim) / 2, 0.052, 0.018, rim - band, 0.005, 'matte:#72736e')
 }
 
 const model: BuildingDetail = {
@@ -60,7 +79,8 @@ const model: BuildingDetail = {
     const face = (i: number, base: number, parts: Part[] = []) =>
       edge(k, p[i], p[(i + 1) % 8], (w) => {
         wall(k, [0, w], [k.scope === 'building' ? -0.12 : base, band], parts)
-        k.box(w / 2, (band + rim) / 2, -0.12, w + 0.1, rim - band, 0.34, weathered)
+        if (i === 0 || i === 1) fascia(k, w)
+        else k.box(w / 2, (band + rim) / 2, -0.12, w + 0.1, rim - band, 0.34, weathered)
         k.box(w / 2, rim + 0.03, -0.12, w + 0.16, 0.06, 0.42, 'metal:#8f9595')
       })
     face(0, -0.88, [...[6.4, 9.8, 13.2, 18.4, 21.8, 25.2].map(triple), slot(31.2, 0.42, 0.2, 2.42)])

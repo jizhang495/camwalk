@@ -2,9 +2,20 @@ import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
 import { bicycle } from '../furniture'
 import { rigid, terrain, type Kit } from '../kit'
-import { foliage, leafyShrub } from '../plants'
+import { foliage, leafCard, leafyShrub } from '../plants'
 import { length, yawOf } from '../streetPlan'
-import { beds, cloughFrame, courtShrubs, hedgeRun, hoops, leaves, rails, railTop, seats, shrubs } from './cloughPlan'
+import {
+  beds,
+  cloughFrame,
+  courtShrubs,
+  hedgeRun,
+  hoops,
+  leaves,
+  rails,
+  railTop,
+  seats,
+  shrubs,
+} from './cloughPlan'
 import { level } from './newnhamFawcett'
 import { iron } from './newnhamLibrary'
 import { bush, evergreen, hedge, laurel, pathLight, plant, stands } from './newnhamPlanting'
@@ -29,13 +40,37 @@ const cycles: [number, string][][] = [
 ]
 const beech = ['#7f9a5c', '#8ba568', '#728c50', '#9a9a5e']
 
+// Loose, arching shoots above the denser shrubs behind the avenue fence.
+function shoots(k: Kit, x: number, z: number, h: number, seed: number) {
+  const r = rng(seed),
+    { tints, light = 1 } = foliage('#a6be69')
+  for (const s of [-1, 1]) {
+    const dx = s * (0.35 + r(0.34)),
+      dz = r(0.52) - 0.26,
+      rise = h * (0.5 + r(0.24))
+    k.rod(x, h * 0.3, z, x + dx, h * 0.3 + rise, z + dz, 0.009, '#675138', 3)
+    for (let j = 0; j < 6; j++) {
+      const t = 0.4 + j * 0.12,
+        run = (j % 2 ? s : -s) * (0.2 + r(0.16)),
+        size = 0.14 + r(0.12)
+      leafCard(
+        k,
+        (u, v) => [x + t * dx + v * run, h * 0.3 + t * rise + size * v + u * 0.068, z + t * dz + u * 0.055],
+        tints[j % tints.length],
+        [0.64 * light, light]
+      )
+    }
+  }
+}
+
 function railing(k: Kit, a: Vec2, b: Vec2) {
   const w = length(a, b),
     bays = Math.max(1, Math.round(w / 2.6)),
     step = w / bays
   k.at(a[0], 0, a[1], yawOf(a, b), () => {
     for (let i = 0; i < bays; i++) {
-      for (const y of [0.18, 1.2, railTop - 0.2]) k.box((i + 0.5) * step, y, 0, step, 0.05, 0.018, iron)
+      for (const y of [0.18, 1.2, railTop - 0.2])
+        k.box((i + 0.5) * step, y, 0, step, y === 1.2 ? 0.022 : 0.034, 0.018, iron)
       const n = Math.round(step / 0.15)
       for (let j = 0; j < n; j++) {
         const x = (i + (j + 0.5) / n) * step
@@ -98,13 +133,26 @@ export function cloughGrounds(k: Kit) {
     for (const p of [rails[0][0], rails[0][1], rails[0][2], [-738.6, 402.77] as Vec2, rails[0][3], rails[1][0]])
       post(k, p)
     for (const [a, b] of hedgeRun.lines) hedge(k, a, b, hedgeRun.height, hedgeRun.depth, beech, 'grass:#6f8450')
-    courtShrubs.forEach(([x, z, w, h], i) =>
-      rigid(k, k.ground(x, z), () =>
+    courtShrubs.forEach(([x, z, w, h], i) => {
+      rigid(k, k.ground(x, z), () => {
         k.at(x, 0, z, i * 2.1, () =>
-          leafyShrub(k, [0, 0, 0], w, h, foliage(['#7f9a5c', '#6d8b45', '#8ba568'][i % 3]), { seed: 60 + i, size: 0.42 })
+          leafyShrub(k, [0, 0, 0], w, h, foliage(['#95ad67', '#7c9952', '#92ab6a'][i % 3]), {
+            seed: 60 + i,
+            size: 0.42,
+          })
         )
+        shoots(k, x, z, h, 81 + i)
+      })
+      // Low spreading shoots bridge the taller crowns behind the railings.
+      // Keep the break in the planting at the gate.
+      if (!i || x - courtShrubs[i - 1][0] > 2) return
+      const [px, pz] = courtShrubs[i - 1]
+      const u = (px + x) / 2,
+        v = (pz + z) / 2
+      rigid(k, k.ground(u, v), () =>
+        leafyShrub(k, [u, 0, v], 1.35, 0.56 * h, foliage('#99ad59'), { seed: 90 + i, size: 0.42, cards: 36 })
       )
-    )
+    })
     k.at(cloughFrame.at[0], 0, cloughFrame.at[1], cloughFrame.yaw, () => {
       hoops.forEach(({ from, to, count }, i) =>
         stands(

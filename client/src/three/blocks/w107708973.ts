@@ -1,6 +1,7 @@
 import { coreFrontage, streetThreshold } from '../coreFrontage'
 import { buildingLevel } from '../foundations'
 import type { BuildingDetail } from './types'
+import { wardLibraryEast } from './wardLibrary'
 
 // Granta Place and the lane are the two warehouse walls, away from the
 // arcaded college entrance. The falling lane exposes the basement. Keep
@@ -16,6 +17,14 @@ export default {
   name: 'Ward Library service frontage',
   view: [-76.73, 343.22, -63.28, 344.89, 3.4],
   facade(k, face) {
+    // The joined east elevation runs south to north past the library door.
+    if (
+      Math.hypot(face.a[0] + 3.61, face.a[1] - 348.28) < 0.05 &&
+      Math.hypot(face.b[0] + 15.31, face.b[1] - 320.83) < 0.05
+    ) {
+      wardLibraryEast(k, face, id)
+      return true
+    }
     // Only the two returns at the north-west corner of PET029.
     const corner = ([x, z]: [number, number]) => Math.hypot(x + 67.12, z - 340.26) < 0.05
     const granta = corner(face.a)

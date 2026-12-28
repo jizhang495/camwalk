@@ -462,6 +462,9 @@ function chapelGable(k: Kit, span: Span, base: number, windows: Gothic[], extra:
     const louvre: Win = { x: w / 2, n: 1, w: 0.34, sill: 7.75, top: 8.75, heads: 'top' }
     pierced(k, 0, w, base, skyline(w, 6.55, [g]), face, [...windows.map(gothicHole), hole(louvre)])
     window(k, louvre)
+    // The east slot is divided by dark sloping louvres above a long stone band.
+    if (span === chapel.east)
+      for (const y of [7.94, 8.15, 8.36, 8.56]) k.box(w / 2, y, -0.1, 0.34, 0.042, 0.14, aged, 0.49)
     coping(k, g, { finial: 0, thick: 0.18 })
     // Cross with a ring.
     const y = g.apex + 0.62
@@ -472,7 +475,8 @@ function chapelGable(k: Kit, span: Span, base: number, windows: Gothic[], extra:
       const t = ((i + 0.5) * Math.PI) / 4
       k.box(w / 2 + 0.2 * Math.sin(t), y + 0.12 + 0.2 * Math.cos(t), -0.13, 0.17, 0.05, 0.08, dress, 0, 0, -t)
     }
-    band(k, w / 2 - 1.42, w / 2 + 1.42, 7.28, 0.17, 0.08, dress)
+    const reach = span === chapel.east ? 2.42 : 1.42
+    band(k, w / 2 - reach, w / 2 + reach, 7.28, 0.17, 0.08, dress)
     along(k, 0, w, parapet.foot - 0.22, windows.filter((o) => o.spring + o.rise > 5.2).map((o): Vec2 => [o.x - o.half - 0.32, o.x + o.half + 0.32])) // prettier-ignore
     extra(w)
   })
@@ -565,20 +569,25 @@ function greatWindow(k: Kit) {
   const o = great,
     { x } = o
   gothic(k, o)
-  const crownAt = (u: number) => o.spring + headAt((u - x) / o.half, o.half, o.rise)
-  for (let i = 0; i <= o.n; i++)
+  // The tracery and the outer arch share a springing line. Intersect
+  // their circles so every bar meets the arch, including the short outer
+  // branches that used to stop as much as 33 cm below it.
+  const radius = 1.75,
+    head = (o.half ** 2 + o.rise ** 2) / (2 * o.half),
+    axis = o.half - head
+  for (let i = 1; i < o.n; i++) {
+    const centre = radius - o.half + (i * 2 * o.half) / o.n,
+      meet = (centre + axis + (head ** 2 - radius ** 2) / (centre - axis)) / 2,
+      end = Math.acos((centre - meet) / radius)
     for (const s of both) {
-      const from = x - o.half + (i * 2 * o.half) / o.n,
-        line: Vec2[] = []
-      for (let j = 0; j <= 9; j++) {
-        const t = (j / 9) * 1.5,
-          u = from + s * 1.75 * (1 - Math.cos(t)),
-          y = o.spring + 1.75 * Math.sin(t)
-        if (Math.abs(u - x) >= o.half || y > crownAt(u)) break
-        line.push([u, y])
+      const line: Vec2[] = []
+      for (let j = 0; j <= 8; j++) {
+        const t = (j / 8) * end
+        line.push([x + s * (centre - radius * Math.cos(t)), o.spring + radius * Math.sin(t)])
       }
-      if (line.length > 2) bar(k, line, -0.12, 0.06, 0.08, dress)
+      bar(k, line, -0.12, 0.06, 0.08, dress)
     }
+  }
   for (const [u, y] of [
     [0, 5.92],
     [-0.66, 5.62],

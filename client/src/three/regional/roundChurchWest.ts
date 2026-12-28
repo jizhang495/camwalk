@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { limestone } from '../limestone'
 import {
   around,
   bent,
@@ -11,6 +12,7 @@ import {
   flat,
   glass,
   iron,
+  jamb,
   lathe,
   lead,
   leads,
@@ -54,32 +56,36 @@ export const eaves = 4.42,
   drumFoot = 7.35
 const line = 2.2
 
+// In the April 2016 view the stones above the sill read as one weathered
+// surface, with fine grey joints. The masonry below it is noticeably paler.
+const lime = { ...mortar, tint: limestone('#918e87', 0.4) }
+const weathered = { ...worn, tint: limestone('#716c63', 0.78) }
 const lower: Bed = {
   scan: 'rubble',
   high: [0.17, 0.25],
   long: [0.24, 0.5],
-  joint: 0.02,
+  joint: 0.014,
   tones: [
-    ['rubble:#e4d3b6', 2.35],
-    ['rubble:#dccbae', 2.05],
-    ['rubble:#e6dac6', 2.6],
-    ['rubble:#d9c096', 2],
-    ['rubble:#cbbba4', 1.65],
+    ['rubble:#c9c9cc', 2.22],
+    ['rubble:#c1c3c8', 2.12],
+    ['rubble:#c8d0d7', 2.38],
+    ['rubble:#ccbeb5', 2.05],
+    ['rubble:#bdbdc5', 1.96],
   ],
 }
 const upper: Bed = {
   scan: 'rubble',
   high: [0.15, 0.2],
   long: [0.18, 0.36],
-  joint: 0.021,
+  joint: 0.012,
   tones: [
-    ['rubble:#c9b18c', 1.5],
-    ['rubble:#c2a67c', 1.35],
-    ['rubble:#b6a893', 1.35],
-    ['rubble:#d6b57e', 1.75],
-    ['rubble:#c9b390', 1.6],
-    ['rubble:#ae9f8a', 1.2],
-    ['rubble:#dcc090', 1.95],
+    ['rubble:#bab2b3', 1.52],
+    ['rubble:#bcb0ab', 1.4],
+    ['rubble:#adaebb', 1.4],
+    ['rubble:#c5b4a7', 1.6],
+    ['rubble:#bdbac0', 1.56],
+    ['rubble:#ada7a9', 1.32],
+    ['rubble:#c5bdbc', 1.7],
   ],
 }
 const stripStone: Bed = {
@@ -88,10 +94,10 @@ const stripStone: Bed = {
   long: [0.24, 0.5],
   joint: 0.01,
   tones: [
-    ['portland:#dcc79c', 1],
-    ['portland:#d2b680', 0.92],
-    ['portland:#cdbb98', 0.85],
-    ['portland:#b39c76', 0.8],
+    [limestone('#97938b'), 1],
+    [limestone('#948b78'), 0.92],
+    [limestone('#918f8b'), 0.85],
+    [limestone('#88827b'), 0.8],
   ],
 }
 const drumStone: Bed = {
@@ -100,12 +106,12 @@ const drumStone: Bed = {
   long: [0.3, 0.62],
   joint: 0.008,
   tones: [
-    ['portland:#eedaae', 1.12],
-    ['portland:#ecd8ae', 1.2],
-    ['portland:#e9d1a0', 1.05],
-    ['portland:#eedfbd', 1.22],
-    ['portland:#e8cb96', 1.06],
-    ['portland:#dcc498', 1],
+    [limestone('#b7b5ab'), 1.12],
+    [limestone('#b2b1a8'), 1.14],
+    [limestone('#b4b3aa'), 1.05],
+    [limestone('#b6b6ae'), 1.16],
+    [limestone('#b5ac99'), 1.06],
+    [limestone('#afaa9e'), 1],
   ],
 }
 
@@ -130,10 +136,10 @@ function aisleWindow(k: Kit, arch: Arch) {
   const f = bent(k, R),
     n = 5,
     ring = (g: number) => outline(arch, g, n)
-  mould(f, [ring(0.13), ring(0.02), ring(0)], [0.012, 0.012, -0.24], [worn, sooty])
+  mould(f, [ring(0.11), ring(0.02), ring(0)], [0.012, 0.012, -0.24], [weathered, sooty])
   fill(f, ring(0), -0.24, glass)
   leads(f, arch, -0.225, [0.22, 0.3])
-  slab(f, arch.x, arch.foot - 0.03, -0.08, 2 * arch.half + 0.12, 0.07, 0.34, buff)
+  slab(f, arch.x, arch.foot - 0.03, -0.08, 2 * arch.half + 0.12, 0.07, 0.34, worn)
 }
 
 export function aisle(k: Kit) {
@@ -148,7 +154,7 @@ export function aisle(k: Kit) {
   }
   const holes = [portal, ...windows.map((arch) => ({ arch, grow: 0.06 }))],
     more = every(-end, end, 0.6)
-  pierced(f, [-end, end], -0.4, line, mortar, holes, { z: -0.02, more })
+  pierced(f, [-end, end], -0.4, line, lime, holes, { z: -0.02, more })
   pierced(f, [-end, end], line, 4.34, darkMortar, holes, { z: -0.02, more })
   stones(f, [-end, end], [-0.28, line - 0.06], lower, 3.1, { holes, grime })
   stones(f, [-end, end], [line + 0.06, 4.33], upper, 8.3, { holes, grime })
@@ -174,10 +180,10 @@ export function aisle(k: Kit) {
       [x + w / 2, -0.3, 0.112],
       [x + w / 2, 4.34, 0.112],
       [x - w / 2, 4.34, 0.112],
-      mortar
+      lime
     )
     stones(f, [x - w / 2, x + w / 2], [0.26, 4.33], stripStone, 40 + i * 9, {
-      grime: (u, v) => grime(u, v) * (deg < 0 ? 0.82 : 1),
+      grime: (u, v) => grime(u, v) * (1 - 0.38 * smooth(line, line + 0.4, v)) * (deg < 0 ? 0.82 : 1),
       z: 0.12,
     })
     // The front stones lie on the strip.
@@ -197,7 +203,7 @@ export function aisle(k: Kit) {
     [-reach(R) - 2, -door],
     [door, reach(R) + 2],
   ])
-    lathe(k, string, from, to, 3, worn)
+    lathe(k, string, from, to, 3, weathered)
 
   // Dark boards under the eaves, then the lead gutter below the first slates.
   const last = reach(8.15)
@@ -239,24 +245,25 @@ export function aisle(k: Kit) {
 
 /** Wire guard above the gutter, on iron brackets that lean over the slates. */
 function snowGuard(k: Kit, last: number) {
-  const n = 2 * Math.round(last / 6)
+  const n = 2 * Math.round(last / 6),
+    wire = 'metal:#51555a'
   for (let i = 0; i <= n; i++) {
     const deg = -last + (2 * last * i) / n,
       [a, b, c] = [onCircle(8.24, deg, 4.32), onCircle(8.27, deg, 4.5), onCircle(8.12, deg, 4.78)]
-    k.rod(...a, ...b, 0.013, iron, 5)
-    k.rod(...b, ...c, 0.013, iron, 5)
+    k.rod(...a, ...b, 0.009, wire, 5)
+    k.rod(...b, ...c, 0.009, wire, 5)
   }
   for (const t of [0, 0.33, 0.66, 1])
     lathe(
       k,
       [
         [8.265 - 0.15 * t, 4.51 + 0.27 * t],
-        [8.258 - 0.15 * t, 4.522 + 0.27 * t],
+        [8.26 - 0.15 * t, 4.519 + 0.27 * t],
       ],
       -last,
       last,
       6,
-      { tint: iron, grain: 1, light: 1 }
+      { tint: wire, grain: 1, light: 1 }
     )
 }
 function downpipe(k: Kit, deg: number) {
@@ -697,12 +704,12 @@ function clerestory(k: Kit, deg: number, i: number) {
     for (const s of sides) {
       const u = s * 0.575,
         z = -0.06,
-        tint = chance(i * 3 + s) > 0.5 ? 'portland:#9c835a' : 'portland:#c2a873'
-      k.box(u, 7.6, z + 0.02, 0.2, 0.07, 0.2, 'portland:#d9c9a5')
+        tint = chance(i * 3 + s) > 0.5 ? worn.tint : jamb.tint
+      k.box(u, 7.6, z + 0.02, 0.2, 0.07, 0.2, buff.tint)
       k.cyl(u, 7.665, z, 0.075, 0.095, 0.07, tint, 8)
       k.cyl(u, 8.18, z, 0.066, 0.066, 1, tint, 9)
-      k.cyl(u, 8.78, z, 0.115, 0.07, 0.17, 'portland:#7d6a4c', 8)
-      for (const v of sides) k.cyl(u + v * 0.065, 8.81, z + 0.065, 0.04, 0.02, 0.1, 'portland:#8d7857', 6)
+      k.cyl(u, 8.78, z, 0.115, 0.07, 0.17, sooty.tint, 8)
+      for (const v of sides) k.cyl(u + v * 0.065, 8.81, z + 0.065, 0.04, 0.02, 0.1, worn.tint, 6)
     }
   })
   for (const s of sides) {
@@ -753,15 +760,16 @@ export function drum(k: Kit) {
   pierced(f, span, 7.5, top, mortar, holes, { z: -0.02, more: every(-half, half, 0.35) })
   stones(f, span, [7.54, top], drumStone, 71, {
     holes,
-    grime: (_, y) => 1 - 0.38 * smooth(9.45, 9.95, y),
+    // Deposits under the corbels and a flint-grey band at the lead apron.
+    grime: (_, y) => 1 - 0.49 * smooth(9.29, 9.92, y) - 0.32 * (1 - smooth(7.56, 8.06, y)),
   })
   for (const [i, deg] of bays.entries()) {
     // The window towards the chancel is hidden between the roofs.
     if (deg < 180) clerestory(k, deg, i)
     const x = -(deg + 22.5) * rad * D,
       w = 0.37
-    slab(f, x, 8.8, 0.045, w, 2.48, 0.11, { ...buff, tint: 'portland:#efddb4' })
-    for (let j = 1; j < 9; j++) slab(f, x, 7.56 + j * 0.277, 0.102, w, 0.008, 0.002, sooty)
+    slab(f, x, 8.8, 0.045, w, 2.48, 0.11, pale)
+    for (let j = 1; j < 9; j++) slab(f, x, 7.56 + j * 0.277, 0.102, w, 0.008, 0.002, mortar)
     slab(f, x, drumFoot + 0.08, 0.12, w + 0.16, 0.2, 0.16, buff)
     slab(f, x, drumFoot + 0.21, 0.09, w + 0.07, 0.07, 0.12, pale)
     if (i < 7) corbels(k, x + w / 2, x + 45 * rad * D - w / 2, i)
@@ -792,7 +800,7 @@ export function drum(k: Kit) {
     -180,
     180,
     7.5,
-    { tint: 'metal:#26292d', grain: 1, light: 1 }
+    { tint: 'metal:#444950', grain: 1, light: 1 }
   )
   for (let i = 0; i < 30; i++) around(k, 4.3, i * 12 + 6, () => k.box(0, 10.2, 0, 0.06, 0.06, 0.26, '#1e1c1b'))
   slateCone(k, { foot: [4.49, 10.27], head: [0.1, 15.85], rows: 34, size: 0.33, span: () => 180 }, 2)

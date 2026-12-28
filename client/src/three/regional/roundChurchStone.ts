@@ -1,5 +1,7 @@
 import type { Vec2 } from '../../geo'
+import { agedStoneSlate } from '../agedRoof'
 import type { Kit } from '../kit'
+import { limestone } from '../limestone'
 
 // Stonework for the Round Church. Faces carry their own texture coordinates,
 // because the stones of the church are far smaller than those of the scans.
@@ -12,16 +14,16 @@ export type Faces = Pick<Kit, 'tri'>
 /** A finish with the scale of its scan and its brightness. */
 export type Stone = { tint: string; grain: number; light: number }
 const stone = (tint: string, grain: number, light = 1): Stone => ({ tint, grain, light })
-export const mortar = stone('portland:#e6dac2', 0.9),
-  darkMortar = stone('portland:#cfc0a4', 0.9, 0.9),
+export const mortar = stone(limestone('#a39f96'), 0.9),
+  darkMortar = stone(limestone('#898681', 0.75), 0.9),
   smallRubble = stone('rubble:#c8cec6', 2.5, 2.2),
-  buff = stone('portland:#e6cf9f', 1.6),
-  ochre = stone('portland:#d0b17e', 1.6),
-  jamb = stone('portland:#bda681', 1.6),
-  pale = stone('portland:#efe3c8', 1.6),
-  worn = stone('portland:#a08c6b', 1.6),
-  sooty = stone('portland:#6f604d', 1.6),
-  coping = stone('portland:#a59c88', 1.3)
+  buff = stone(limestone('#b8b29f'), 1.6),
+  ochre = stone(limestone('#aa9e83'), 1.6),
+  jamb = stone(limestone('#a49d8a', 0.3), 1.6),
+  pale = stone(limestone('#c1beae'), 1.6),
+  worn = stone(limestone('#999485', 0.55), 1.6),
+  sooty = stone(limestone('#807a6f', 0.95), 1.6),
+  coping = stone(limestone('#959083', 0.45), 1.3)
 export const glass = 'glass:#2b3135',
   came = '#5b6163',
   lead = 'matte:#54585b',
@@ -307,7 +309,9 @@ export function stones(
         x += w
         continue
       }
-      const [L, R, B, T] = [x + joint / 2, x + w - joint / 2, y + joint / 2, y + h - joint / 2]
+      // A little more lime shows between the rougher stones than at a dressed joint.
+      const gap = joint * (scan === 'rubble' ? 0.28 + 0.44 * chance(n + 0.8) : 0.5)
+      const [L, R, B, T] = [x + gap, x + w - gap, y + gap, y + h - gap]
       const more: number[] = []
       if (line) {
         // Cut a stone where the slope of a gable leaves it.
@@ -376,18 +380,8 @@ export function ribbon(k: Faces, line: Vec2[], width: number, z: number, tint: s
     flat(k, [...other(i - 1), z], [...other(i), z], [...edge[i], z], [...edge[i - 1], z], tint)
 }
 
-// Roof of thick stone slates, uneven in width and colour. Each one is a small
-// face, and every course stands on a riser. They use the plain middle of one large
-// block in the rubble scan, 0.95 to 1.8 m from its left and 1.2 to 1.6 m up.
-const slates: [tint: string, light: number][] = [
-  ['rubble:#b4b0ae', 1.7],
-  ['rubble:#aca9a8', 1.45],
-  ['rubble:#b5b3b4', 1.9],
-  ['rubble:#a8a39f', 1.55],
-  ['rubble:#bfb9b2', 2.1],
-  ['rubble:#b3aa9f', 1.6],
-]
-const riser: Stone = { tint: 'rubble:#8f8a86', grain: 1, light: 0.75 }
+// Overlapping stone slates. The dark bed is only visible between uneven tails.
+const slateBed = stone('rubble:#65696b', 1)
 export type Cone = { foot: Vec2; head: Vec2; rows: number; size: number; span: (r: number) => number }
 /** Conical roof laid in courses. The span is the reach on either side of the west, in degrees. */
 export function slateCone(k: Faces, { foot, head, rows, size, span }: Cone, seed: number) {
@@ -400,11 +394,11 @@ export function slateCone(k: Faces, { foot, head, rows, size, span }: Cone, seed
   // The courses grow shorter towards the top.
   const level = (i: number) => (i / rows) * (1.12 - 0.12 * (i / rows))
   for (let i = 0; i < rows; i++) {
-    const [r, y] = at(level(i), 0.033),
-      [ri, yi] = at(level(i), 0),
-      [q, v] = at(level(i + 1), 0.008),
-      reach = span(r),
-      n = Math.max(7, Math.round((2 * reach * rad * r) / (size * (1 - 0.3 * (i / rows))))),
+    const [r, y] = at(level(i), 0.018),
+      [q, v] = at(level(i + 1), 0.004),
+      // Run the low end a little way into the chancel so the head meets its wall.
+      reach = span(q),
+      n = Math.max(16, Math.round((2 * reach * rad * r) / (size * (1 - 0.3 * (i / rows))))),
       step = (2 * reach) / n,
       full = reach >= 180,
       shift = chance(seed + i * 3.7)
@@ -417,21 +411,24 @@ export function slateCone(k: Faces, { foot, head, rows, size, span }: Cone, seed
         left = full && j === n - 1 ? joint(0) + 360 : joint(j + 1)
       if (left - right < 0.02) continue
       const pick = chance(seed + i * 17.3 + j * 5.1),
-        [tint, light] = slates[Math.min(slates.length - 1, Math.floor(pick * slates.length))],
-        s: Stone = { tint, light: light * (0.9 + 0.2 * chance(j * 2.3 + i)), grain: 1 },
+        s = agedStoneSlate((r * (left + right) * rad) / 2, y, pick, i / rows),
+        // Vary the length and stand-off of each tail, keeping the gutter line.
+        lap = i ? 0.045 * chance(seed + i * 3.9 + j * 2.3) : 0,
+        [a, b] = at(level(i) - lap / run, 0.012 + 0.013 * chance(i + j * 3.7)),
+        // Sample the plain face of a stone, clear of the scan's own joints.
         u = 0.97 + 0.5 * chance(j * 3.1 + i * 1.7),
-        w = Math.min(0.34, (left - right) * rad * r)
-      quad(k, onCircle(r, left, y), onCircle(r, right, y), onCircle(q, right, v), onCircle(q, left, v), s, [
-        [u, 1.22 + 0.1 * pick],
-        [u + w, 1.22 + 0.1 * pick],
-        [u + w, 1.44 + 0.1 * pick],
-        [u, 1.44 + 0.1 * pick],
+        w = Math.min(0.34, (left - right) * rad * r),
+        h = Math.hypot(q - a, v - b),
+        low = 1.21 + (0.34 - h) * pick
+      // The upper courses of the aisle are sheltered by the drum and its lead apron.
+      if (!full) s.light *= 1 - 0.3 * level(i) ** 2
+      quad(k, onCircle(a, left, b), onCircle(a, right, b), onCircle(q, right, v), onCircle(q, left, v), s, [
+        [u, low],
+        [u + w, low],
+        [u + w, low + h],
+        [u, low + h],
       ])
     }
-    const edge: Vec2[] = [
-      [ri, yi],
-      [r, y],
-    ]
-    lathe(k, edge, -reach, reach, full ? 11.25 : 8, riser)
+    lathe(k, [at(level(i), -0.025), at(level(i + 1), -0.025)], -reach, reach, 10, slateBed)
   }
 }

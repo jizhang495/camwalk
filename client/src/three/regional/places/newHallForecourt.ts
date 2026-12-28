@@ -3,8 +3,9 @@ import type { Feature, Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
 import { bicycle } from '../../furniture'
 import { absolute, terrain, type Kit } from '../../kit'
-import { clump } from '../../plants'
+import { clump, leafyShrub } from '../../plants'
 import { length, yawOf } from '../../streetPlan'
+import { broadTree } from '../castleEndTrees'
 import { raisedFootway } from '../footways'
 import { busStop, cycle } from '../madingleyFurniture'
 import { bush, bushes, type Leaves } from '../margaretPlants'
@@ -12,12 +13,13 @@ import { brick, brickWall, concrete, edge, wall, weathered, type Part } from '..
 import type { Place } from '../placePainters'
 import { along, cycleStand, gardenWall, lampColumn, pave, sheet, stack, type P3 } from '../placeParts'
 import { roadSection } from '../roadSection'
-import { strip } from '../ruralParts'
+import { strip, thicket } from '../ruralParts'
 import { glass, hole, level, quad } from '../wychfieldParts'
 import {
   beds,
   boxes,
   busFlag,
+  gateTree,
   gateway,
   kerbs,
   lamps,
@@ -437,6 +439,50 @@ function* planting(k: Kit) {
     bushes(k, line, depth, height, { laurel, evergreen, berried }[leaves])
     yield
   }
+  // Only the crowns of the laurel overhang the low wall. Set the lower foliage back.
+  thicket(k, [gateway(5.8, 1.35), gateway(2.25, 1.27)], 1.36, 2.4, laurel)
+  for (const [u, h] of [
+    [2.24, 1.78],
+    [3.48, 2],
+    [4.81, 1.9],
+  ]) {
+    const [x, z] = gateway(u, 0.52)
+    absolute(k, () =>
+      leafyShrub(
+        k,
+        [x, terrainHeight(x, z) + 1.58, z],
+        2,
+        h,
+        {
+          core: 'foliage:#829747',
+          tints: ['#c7d876', '#f7eb98', '#bad078', '#d5d790'],
+          light: 1.4,
+        },
+        { seed: u, cards: 196, size: 0.51 }
+      )
+    )
+    yield
+  }
+  // The September photograph shows a low fork and a wide canopy reaching over the louvres.
+  broadTree(k, {
+    at: gateTree,
+    h: 5.7,
+    clear: 2.25,
+    r: 2.35,
+    girth: 0.08,
+    bark: '#5d5348',
+    tints: ['#acb265', '#c0a862', '#9ea859', '#bb895d'],
+    limbs: 13,
+    sprays: 48,
+    stems: 2,
+    tight: 0.92,
+    size: 0.53,
+  })
+  yield
+  for (const x of [-4.65, -5.9]) {
+    bush(k, ...gateway(x, 1.18), x < -5 ? 3.95 : 2.82, 2.18, berried)
+    yield
+  }
   // Garden of the rectory, seen over its inner wall
   for (const [sx, sz, h, w] of [
     [-540.2, -1137.6, 1.2, 1.4],
@@ -519,44 +565,44 @@ function* gates(k: Kit) {
   for (const s of [-1, 1]) {
     terrain(k, () =>
       k.at(gx, 0, gz, yaw, () => {
-        // The pier steps down to the wall in a curve.
-        k.box(s * pier, 0.9, 0, 0.5, 2.1, 0.5, brick)
-        k.box(s * pier, 1.99, 0, 0.6, 0.09, 0.6, weathered)
-        const from = s * (pier + 0.25),
-          to = s * 3.32,
-          n = 5
-        for (let i = 0; i < n; i++) {
-          const [a, b] = [i / n, (i + 1) / n].map((t) => from + (to - from) * t),
-            h = 1.45 + 0.42 * (1 - Math.min(1, (i + 0.5) / 3.6)) ** 2
-          k.box((a + b) / 2, h / 2 - 0.15, 0, Math.abs(b - a) + 0.01, h + 0.3, 0.24, brick)
-          k.box((a + b) / 2, h + 0.03, 0, Math.abs(b - a) + 0.02, 0.06, 0.3, weathered)
-        }
+        // Only the pier carrying the plaque stands proud of the low wall.
+        const h = s < 0 ? 1.95 : 1.48,
+          from = pier + 0.25,
+          run = 3.32 - from
+        k.box(s * pier, (h - 0.15) / 2, 0, 0.5, h + 0.15, 0.5, brick)
+        k.box(s * pier, h + 0.03, 0, 0.54, 0.06, 0.54, weathered)
+        k.box(s * (from + run / 2), 0.575, 0, run + 0.01, 1.75, 0.24, brick)
+        k.box(s * (from + run / 2), 1.48, 0, run + 0.01, 0.06, 0.3, weathered)
         k.cyl(s * leaf, 1, 0.05, 0.05, 0.05, 2.2, iron, 10)
+        for (const y of [0.12, 1.95, 2.08]) k.box(s * leaf, y, 0.05, 0.15, 0.05, 0.15, iron)
         k.ball(s * leaf, 2.18, 0.05, 0.09, 0.09, 0.09, iron)
+        // Dark plaque on the road face of the west pier. The lettering is too small to read.
+        if (s < 0) k.box(-pier, 1.69, -0.263, 0.24, 0.18, 0.03, 'enamel:#474848')
       })
     )
     yield
     const [hx, hz] = gateway(s * leaf, 0.05)
     terrain(k, () =>
       k.at(hx, 0, hz, yaw - Math.PI / 2 + s * 0.09, () => {
-        const w = 1.28,
-          top = (x: number) => 1.72 + 0.26 * Math.sin((x / w) * (Math.PI / 2))
-        for (const y of [0.12, 0.95, 1.05, 1.62]) k.box(w / 2, y, 0, w, 0.045, 0.035, iron)
-        for (const x of [0.03, w - 0.03]) k.box(x, top(x) / 2 + 0.02, 0, 0.05, top(x), 0.045, iron)
+        const w = 1.28
+        for (const y of [0.07, 0.93, 1.78, 1.84]) k.box(w / 2, y, 0, w, 0.035, 0.035, iron)
+        for (const x of [0.03, w - 0.03]) k.box(x, 1, 0, 0.05, 1.94, 0.045, iron)
+        k.rod(0.03, 0.28, 0.026, w - 0.03, 0.88, 0.026, 0.026, iron, 4)
         for (let i = 1; i < 11; i++) {
           const x = (i * w) / 11
-          bar(k, x, 0.1, top(x), 0.02, iron)
-          k.cyl(x, top(x) + 0.06, 0, 0.001, 0.03, 0.13, iron, 4)
+          bar(k, x, 0.07, 1.86, 0.02, iron)
+          k.cyl(x, 1.92, 0, 0.001, 0.03, 0.13, iron, 4)
+          k.cyl(x, 1, 0, 0.001, 0.022, 0.12, iron, 4)
         }
-        for (const x of [0.32, 0.64, 0.96]) k.cyl(x, 1, 0, 0.05, 0.05, 0.02, iron, 10, Math.PI / 2)
       })
     )
     yield
     const [bx, bz] = gateway(s * 0.8, -3.2)
     terrain(k, () => {
-      k.cyl(bx, 0.42, bz, 0.075, 0.085, 1, iron, 12)
-      k.cyl(bx, 0.94, bz, 0.05, 0.085, 0.08, iron, 12)
-      k.cyl(bx, 0.74, bz, 0.088, 0.088, 0.05, '#dcdad2', 12)
+      k.cyl(bx, 0.42, bz, 0.069, 0.078, 1, iron, 12)
+      k.cyl(bx, 0.93, bz, 0.055, 0.084, 0.046, iron, 12)
+      for (const y of [0.22, 0.61]) k.cyl(bx, y, bz, 0.087, 0.087, 0.024, 'metal:#564e47', 12)
+      k.cyl(bx, 0.76, bz, 0.073, 0.073, 0.063, '#c2bfaf', 12)
     })
   }
   yield

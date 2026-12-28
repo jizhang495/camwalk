@@ -1,13 +1,18 @@
+import { rng } from '../../../art/pixel'
 import type { Vec2 } from '../../../geo'
-import { absolute, terrain, type Kit } from '../../kit'
+import { absolute, rigid, terrain, type Kit } from '../../kit'
+import { foliage, leafCard, leafyShrub } from '../../plants'
 import { length, yawOf } from '../../streetPlan'
 import type { Place } from '../placePainters'
 import { hedge, pave, shrub, type P3 } from '../placeParts'
 import { lavender } from '../rayDolbyPlants'
 import {
+  approach,
   boards,
+  braces,
   church,
   gate,
+  handrail,
   headstone,
   hedges,
   north,
@@ -18,6 +23,7 @@ import {
   southWest,
   walls,
   west,
+  yew,
 } from './plans/roundChurchyard'
 
 // Churchyard of the Round Church behind its low brick wall.
@@ -25,13 +31,15 @@ import {
 // 6 July 2026 by ECetc Church Photos on Wikimedia Commons. Wall, boards and beds on
 // Round Church Street: Geograph 5906336 (25 August 2018), and October 2025 for the
 // boards. Path side with its lantern: Geograph 3472379 (23 May 2013).
+// Spread of the upper yew boughs and weathered mortar on Round Church Street:
+// https://www.geograph.org.uk/photo/5145450 (N Chadwick, 10 April 2016).
 // Estimated: the gap for the path on Round Church Street, the exact line of the
 // wall within about 0.3 m, and the kind and place of single plants.
-const brick = 'stock:#bdb8ac',
-  capstone = 'stone:#b1a794',
+const brick = 'stock:#bdbab2:#655f55:0.58',
+  capstone = 'stone:#9099a1',
   flags = 'flags:#d3ccbe',
   soil = 'aggregate:#6f5b49',
-  oak = 'matte:#7f786c',
+  oak = 'matte:#625c52',
   post = 'matte:#57504a',
   red = '#a51f28',
   iron = '#1f2224'
@@ -123,6 +131,101 @@ function stump(k: Kit, [x, z]: Vec2, yaw: number, lean: number) {
   k.at(x, 0, z, yaw, () => k.box(0, 0.55, 0, 0.17, 1.5, 0.15, oak, 0, 0, lean))
 }
 
+// Looking out to St John's, John Sutton, 19 March 2026, https://www.geograph.org.uk/photo/8273979
+// The top landing runs slightly askew to the gate. The walk drops only 7 cm in
+// 2.5 m here. Fit the two treads to that fall, keeping the visible nosings low.
+function gateSteps(k: Kit) {
+  const [x, z] = approach(0, 1.57)
+  const stone = ['#7f7e76', '#8d8a7e', '#81827a', '#8b8b82', '#858478']
+  k.at(x, 0, z, yawOf(gate[1], gate[0]) - 0.17, () => {
+    const course = (back: number, front: number, lift: number, joints: number[]) => {
+      for (let i = 1; i < joints.length; i++) {
+        const u = (joints[i - 1] + joints[i]) / 2,
+          w = joints[i] - joints[i - 1] - 0.012,
+          y = k.ground(u, front) + lift
+        k.box(u, y - 0.04, (front + back) / 2, w, 0.08, front - back - 0.009, 'honedStone:' + stone[i - 1])
+        if (front >= 0) k.box(u, y - 0.033, front - 0.004, w, 0.056, 0.01, 'honedStone:#524f42')
+      }
+    }
+    course(-1.06, -0.55, 0.005, [-1.78, -1.21, -0.38, 0.35, 1.24, 1.78])
+    course(-0.55, 0, 0.016, [-1.78, -0.86, -0.05, 0.8, 1.6, 1.88])
+    course(0, 0.59, 0.012, [-2.05, -1.22, -0.35, 0.52, 1.31, 2.14])
+    course(0.59, 1.2, 0.01, [-2.05, -1.05, -0.19, 0.73, 1.58, 2.14])
+  })
+
+  // A single rail on the north side, with both feet let into the flags.
+  const [a, b] = handrail,
+    rail = 'enamel:#343832',
+    start = k.ground(...a) + 0.86,
+    end = k.ground(...b) + 0.73,
+    run = length(a, b)
+  k.at(a[0], 0, a[1], yawOf(a, b), () => {
+    for (const [s, top] of [
+      [0, start],
+      [run, end],
+    ]) {
+      const foot = k.ground(s, 0) - 0.05
+      k.box(s, (top + foot) / 2, 0, 0.025, top - foot, 0.025, rail)
+      k.box(s, top - 0.034, 0, 0.073, 0.035, 0.042, rail)
+    }
+    k.box(
+      run / 2,
+      (start + end) / 2,
+      0,
+      Math.hypot(run, end - start) + 0.1,
+      0.032,
+      0.056,
+      rail,
+      0,
+      0,
+      Math.atan2(end - start, run)
+    )
+  })
+  for (const [a, b] of braces) {
+    const run = length(a, b),
+      foot = k.ground(...b) + 0.065,
+      rise = k.ground(...a) + 0.75 - foot
+    k.at(a[0], foot, a[1], yawOf(a, b), () => {
+      k.box(run, -0.015, 0, 0.13, 0.15, 0.14, oak)
+      k.box(run / 2, rise / 2, 0, Math.hypot(run, rise), 0.105, 0.095, '#625f56', 0, 0, -Math.atan2(rise, run))
+    })
+  }
+}
+
+// Light passes underneath the clipped crowns. The short forked stems stand
+// in a low bed, leaving the diagonal stays visible through the last branches.
+function gateBox(k: Kit, line: Vec2[], depth: number, height: number) {
+  const leaves = foliage('#526845')
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1],
+      b = line[i],
+      run = length(a, b),
+      first = i === 1 ? 0.44 : 0,
+      last = i === line.length - 1,
+      end = last ? run - 0.44 : run,
+      n = Math.max(1, Math.round((end - first) / 0.78))
+    k.at(a[0], 0, a[1], yawOf(a, b), () => {
+      if (last) terrain(k, () => k.box(run / 2, 0.055, depth * 0.42, run, 0.19, 0.12, 'honedStone:#565247'))
+      for (let j = 0; j < n + Number(last); j++) {
+        const x = first + (end - first) * (j / n),
+          seed = x + a[0],
+          bark = 'bark:#524336'
+        rigid(k, k.ground(x, 0), () => {
+          k.rod(x, -0.06, 0, x + 0.04, 0.33, 0, 0.052, bark, 6)
+          for (const side of [-1, 1])
+            k.rod(x + 0.04, 0.28, 0, x + side * 0.29, 0.81, side * 0.27, 0.031, bark, 5)
+          leafyShrub(k, [x, 0.24, 0], depth * 1.23, height, leaves, {
+            seed,
+            size: 0.26,
+            cards: j === 0 || j === n ? 510 : 300,
+            sides: 8,
+          })
+        })
+      }
+    })
+  }
+}
+
 function board(k: Kit, a: Vec2, b: Vec2) {
   // A and B are its ends from left to right, as read from the street.
   const w = length(a, b)
@@ -142,6 +245,49 @@ function board(k: Kit, a: Vec2, b: Vec2) {
         pixelsPerMetre: 700,
       })
     k.box(0, 1.31, 0.037, 0.16, 0.008, 0.004, '#f3ebdf')
+  })
+}
+
+/** The yew forks low and fans out over the pavement. Fill the open parts
+ * of the surveyed crown with upright sprays, clear of the path beneath. */
+function yewBoughs(k: Kit) {
+  const [x, z, height, spread] = yew,
+    r = rng(157),
+    greens = ['#68775e', '#657355', '#596b53', '#536546']
+  rigid(k, k.ground(x, z), () => {
+    for (let i = 0; i < 16; i++) {
+      const a = i * 2.4,
+        radius = spread * (0.25 + r(0.07)),
+        dx = radius * Math.cos(a),
+        dz = radius * Math.sin(a) - 0.35,
+        top = height - 1.1 - r(1.25),
+        bend: P3 = [x + dx * 0.72, 3.7 + r(0.65), z + dz * 0.72],
+        tip: P3 = [x + dx, top, z + dz]
+      k.rod(x, 1.55, z, ...bend, 0.048, 'bark:#44392d', 5)
+      k.rod(...bend, ...tip, 0.024, 'bark:#44392d', 4)
+      // Start inside the lower canopy. Each spray inclines away from its parent.
+      for (let j = 0; j < 72; j++) {
+        const t = (j + r()) / 72,
+          d = t < 0.4 ? 0.36 + 0.9 * t : 0.72 + 0.28 * ((t - 0.4) / 0.6),
+          y = t < 0.4 ? 2.65 + (bend[1] - 2.65) * (t / 0.4) : bend[1] + (top - bend[1]) * ((t - 0.4) / 0.6),
+          turn = a + j * 2.4,
+          c = Math.cos(turn),
+          s = Math.sin(turn),
+          lean = 0.78 - 0.49 * t + r(0.24),
+          high = 0.55 + 0.28 * t + r(0.32),
+          wide = 0.23 + r(0.17)
+        leafCard(
+          k,
+          (u, v) => [
+            x + dx * d + c * (0.19 + v * lean) - s * u * wide,
+            y + high * v,
+            z + dz * d + s * (0.19 + v * lean) + c * u * wide,
+          ],
+          greens[j % greens.length],
+          [0.45, 0.79 + t * 0.35]
+        )
+      }
+    }
   })
 }
 
@@ -179,7 +325,17 @@ function* paint(k: Kit) {
     'flags:#cfc7b8'
   )
   // From the end of that wall to the path
-  pave(k, [[94.6, -513.6], [96.2, -514.6], [97.4, -513.5], [95.6, -512.5]], level.under, 'flags:#cfc7b8')
+  pave(
+    k,
+    [
+      [94.6, -513.6],
+      [96.2, -514.6],
+      [97.4, -513.5],
+      [95.6, -512.5],
+    ],
+    level.under,
+    'flags:#cfc7b8'
+  )
   // Slabs on both sides of the narrow path, up to the wall and the houses
   const slabs = 'flags:#c9c5bc'
   pave(k, [path(0.4, 0), path(18.4, 0.1), path(24, 0), path(24, -0.95), path(0.4, -0.95)], level.under, slabs)
@@ -281,8 +437,12 @@ function* paint(k: Kit) {
     })
   })
   yield
-  for (const [name, line, depth, height] of hedges)
-    hedge(k, line, height, depth, name === 'box-north' ? '#92a552' : '#6d8d4b')
+  absolute(k, () => gateSteps(k))
+  for (const [name, line, depth, height] of hedges) {
+    if (name === 'turret') hedge(k, line, height, depth, '#6d8d4b')
+    else gateBox(k, line, depth, height)
+    yield
+  }
   yield
   // Grey-blue sage and evergreen shrubs along Round Church Street
   const greens = ['#58793f', '#46683a', '#6b8747', '#527344']
@@ -323,6 +483,7 @@ function* paint(k: Kit) {
     shrub(k, ...northEast(s, d), 0.7 + (i % 2) * 0.15, greens[i])
   yield
   // Low boughs of the yew on the side away from the path
+  yewBoughs(k)
   for (const [i, [s, d]] of [
     [1.5, 2.4],
     [2.9, 1.5],

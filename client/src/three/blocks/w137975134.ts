@@ -1,10 +1,10 @@
 import type { Vec2 } from '../../geo'
+import { historicBrick } from '../brickRepair'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import {
   along,
   arms,
-  bank,
   block,
   boxSash,
   coping,
@@ -21,17 +21,16 @@ import {
   inward,
   iron,
   lead,
-  oldTile,
   pitch,
   plinth,
   prism,
   quoins,
-  redTile,
   ridge,
   sheet,
   shafted,
   stoneDoor,
   up,
+  wall,
   weathered,
   windowWall,
   type Light,
@@ -53,7 +52,11 @@ import type { BuildingDetail } from './types'
 // https://commons.wikimedia.org/wiki/File:1125500_I_MAGDALENE_COLLEGE,_THE_BUILDINGS_SURROUNDING_FIRST_COURT_Cambridge_20250614_0001.jpg
 // https://commons.wikimedia.org/wiki/File:First_Court,_Magdalene_College_2024-03-14.jpg
 // https://www.geograph.org.uk/photo/5894169
-const rose = 'stock:#f6d0c3'
+const rose = historicBrick.range,
+  bank = historicBrick.rose,
+  oldTile = 'agedClay:#784a3b',
+  redTile = 'agedClay:#7e4a33',
+  northTile = 'agedClay:#726353'
 const sides = [-1, 1]
 // The survey averages 9.2 m at the eaves. Penrose heightened just the river
 // wall. The street and court walls stay a storey lower under the same ridge.
@@ -192,6 +195,25 @@ function gateway(k: Kit, base: number) {
   })
 }
 
+// The round lamps are seen against the corners from both approaches. The
+// northern standard is tucked behind the forecourt wall. It has no street foot.
+function streetLamps(k: Kit, w: number) {
+  for (const [x, y, reach] of [
+    [-0.8, 8.66, 0.85],
+    [w - 0.17, 7.45, 1.94],
+  ]) {
+    const foot = x < 0 ? 3 : 6.87,
+      mount = x < 0 ? -0.15 : 0.08
+    k.rod(x, foot, mount, x, y + 0.18, mount, 0.047, iron, 8)
+    k.rod(x, y, mount, x, y, reach, 0.028, iron, 7)
+    k.rod(x, y - 0.34, mount, x, y, 0.39, 0.022, iron, 6)
+    if (x > 0) k.box(x, foot + 0.12, 0.05, 0.16, 0.28, 0.14, iron)
+    k.ball(x, y, reach, 0.27, 0.27, 0.27, 'glass:#b9c5c6')
+    k.cyl(x, y, reach, 0.3, 0.3, 0.05, 'metal:#666761', 16)
+    k.cyl(x, y + 0.23, reach, 0.1, 0.18, 0.08, 'metal:#a1a4a0', 12)
+  }
+}
+
 function street(k: Kit, w: number, base: number, step: (x: number) => number) {
   windowWall(
     k,
@@ -220,6 +242,8 @@ function street(k: Kit, w: number, base: number, step: (x: number) => number) {
   course(k, w, eaves - 0.13, 0.13, 0.08, 'portland:#c9bca8')
   course(k, w, eaves - 0.03, 0.08, 0.15, 'metal:#57534e')
   for (const x of [7.6, 27.95, 39.35]) downpipe(k, x, x === 27.95 ? 0.05 : base + 0.1, eaves)
+  if (k.scope === 'district') streetLamps(k, w)
+  for (const x of [4, 4.4, 4.8]) k.box(x, 6.54, 0.006, 0.13, 0.2, 0.022, '#834b3c')
   quoins(k, w, -1, 0.9, eaves - 0.25)
   gateway(k, base)
   // Penrose's tall group of shafts climbs from a stepped shoulder.
@@ -300,6 +324,7 @@ function oriel(k: Kit) {
               lights: front ? 3 : 1,
               jamb: front ? 0.14 : 0.1,
               splay: 0.13,
+              skyRows: 1,
             },
           ]
         )
@@ -307,12 +332,15 @@ function oriel(k: Kit) {
         k.box(w / 2, 6.09, 0.07, w + 0.18, 0.1, 0.3, dress)
         k.box(w / 2, 6.16, 0.09, w + 0.22, 0.05, 0.35, weathered)
         k.box(w / 2, 6.36, -0.05, w, 0.36, 0.2, dress)
-        const merlons = front ? [0.15, w / 2 - 0.27, w / 2 + 0.27, w - 0.15] : [w / 2]
+        const merlons = front ? [0.15, w / 2 - 0.22, w / 2 + 0.22, w - 0.15] : [w / 2]
         k.box(w / 2, 6.555, -0.04, w, 0.06, 0.27, weathered)
         for (const x of merlons) {
-          k.box(x, 6.72, -0.05, front ? 0.31 : 0.36, 0.38, 0.2, dress)
-          k.box(x, 6.93, -0.05, front ? 0.37 : 0.42, 0.075, 0.3, weathered)
-          k.box(x, 6.98, -0.05, front ? 0.29 : 0.34, 0.05, 0.2, weathered)
+          const width = front ? 0.245 : 0.32
+          k.box(x, 6.72, -0.05, width, 0.38, 0.2, dress)
+          k.box(x, 6.62, 0.04, width - 0.025, 0.17, 0.125, 'portland:#b2a38d')
+          k.box(x, 6.86, -0.035, width + 0.045, 0.055, 0.27, dress)
+          k.box(x, 6.93, -0.05, width + 0.085, 0.075, 0.33, weathered)
+          k.box(x, 6.98, -0.05, width, 0.05, 0.2, weathered)
         }
         if (front)
           for (const x of [0.22, 0.6, w - 0.6, w - 0.22]) k.ball(x, 6.02, 0.15, 0.06, 0.05, 0.05, weathered)
@@ -360,21 +388,21 @@ function riverFront(k: Kit, w: number, base: number, step: (x: number) => number
     [w, river],
   ]
   windowWall(k, w, base, line, bank, [
-    square(3.6, 7.72, 1.38, 1.22, 3),
+    { ...square(3.6, 7.72, 1.38, 1.22, 3), skyRows: 5 },
     slit(6.2, 5.05, 0.4, 0.6),
     // The upper storey, with small lights between the chimneys.
-    pair(7.8, 7.28, 1.22),
-    pair(11.2, 7.28, 1.22),
-    slit(13, 7.3, 0.36, 1.15),
-    slit(16.35, 7.3, 0.34, 1.08),
+    { ...pair(7.8, 7.28, 1.22), skyRows: 4 },
+    { ...pair(11.2, 7.28, 1.22), skyRows: 2 },
+    { ...slit(13, 7.3, 0.36, 1.15), skyRows: 2 },
+    { ...slit(16.35, 7.3, 0.34, 1.08), skyRows: 4 },
     slit(18.7, 7.72, 0.34, 0.56),
     slit(22.9, 7.3, 0.34, 1.08),
     square(26.2, 7.3, 1.38, 1.2, 3),
     pair(35.4, 7.24, 1.2),
     // First floor
-    pair(7.8, second, 1.36),
-    pair(11, second, 1.36),
-    pair(16.45, second, 1.3),
+    { ...pair(7.8, second, 1.36), skyRows: 6 },
+    { ...pair(11, second, 1.36), skyRows: 3 },
+    { ...pair(16.45, second, 1.3), skyRows: 3 },
     slit(18.35, 5, 0.34, 0.72),
     pair(22.2, second, 1.3),
     pair(24.15, second, 1.3),
@@ -405,6 +433,7 @@ function riverFront(k: Kit, w: number, base: number, step: (x: number) => number
     k.box(x, y, -0.04, 0.42, 0.3, 0.11, dress)
   eagle(k, 3.6, 12.05)
   oriel(k)
+  for (const x of [8.78, 9.36, 9.94]) k.box(x, 8.98, 0.004, 0.24, 0.13, 0.021, '#8e5341')
 
   let from = 5.95
   for (const x of [...stacks, w + 1]) {
@@ -571,6 +600,88 @@ function meet(a: Vec2, b: Vec2, c: Vec2, d: Vec2): Vec2 {
 }
 const middle = (a: Vec2, b: Vec2): Vec2 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
 
+// The casement just behind the Old Lodge has a hipped tiled hood. Its
+// cheeks and ridge run into the north roof, below the main ridge.
+function northDormer(k: Kit) {
+  k.at(15.65, 8.14, -0.52, 0, () => {
+    flatDormer(k, 0, 0, 0, { w: 1.38, h: 1.03, depth: 1.18, paint: '#d6cdbd', cheek: 'metal:#53544e' })
+    const left: Point = [-0.84, 1.13, 0.17],
+      right: Point = [0.84, 1.13, 0.17],
+      apex: Point = [0, 1.68, -0.59],
+      back: Point = [0, 1.68, -1.98]
+    pitch(k, [left, right, apex], northTile, 0)
+    pitch(k, [right, [0.84, 1.13, -1.98], back, apex], northTile, 0)
+    pitch(k, [[-0.84, 1.13, -1.98], left, apex, back], northTile, 0)
+    for (const end of [left, right, back]) k.rod(...end, ...apex, 0.05, '#755949', 6)
+  })
+}
+
+// Seen over the Old Lodge on 4 June 2015 (Geograph 4512653). The brickwork
+// above the two windows is blind. Older, heavily pointed masonry below
+// them meets the red return on a rake. Cut both colours in the same plane.
+function lodgeGable(k: Kit, w: number, base: number, line: Vec2[]) {
+  const joint = 6.72,
+    end = w - 1.55,
+    { gable, repair } = historicBrick
+  wall(k, w, joint, line, gable)
+  windowWall(
+    k,
+    end,
+    base,
+    [
+      [0, joint],
+      [end, joint],
+    ],
+    repair,
+    [
+      { x: 20.4, sill: 4.6, w: 1.4, h: 1.53, lights: 2, jamb: 0.13, bare: true, tone: weathered },
+      { x: 19.7, sill: 1.5, w: 1.9, h: 1.5, lights: 4, hood: 'square' },
+      {
+        x: 18.05,
+        sill: 4.7,
+        w: 0.96,
+        h: 1.4,
+        lights: 2,
+        arch: { rise: 0.45, crown: 0.24 },
+        hood: 'brick',
+        jamb: 0.18,
+        tone: weathered,
+      },
+    ]
+  )
+  // The rake steps out by a header at a time.
+  let y = base
+  for (const [high, returnWidth] of [
+    [4.46, 0],
+    [4.98, 0.11],
+    [5.28, 0.22],
+    [5.64, 0.33],
+    [6.09, 0.44],
+    [6.39, 0.55],
+    [joint, 0.66],
+  ]) {
+    const p = end + returnWidth
+    if (p > end) sheet(k, [end, y, 0], [p, y, 0], [p, high, 0], [end, high, 0], repair)
+    sheet(k, [p, y, 0], [w, y, 0], [w, high, 0], [p, high, 0], gable)
+    y = high
+  }
+
+  // Three short stone ties on each slope and the narrow finial at the peak.
+  const apex = line[2][0]
+  for (const side of [line[1][0], w]) {
+    const sign = Math.sign(apex - side)
+    for (const t of [0.13, 0.4, 0.66]) {
+      const x = side + (apex - side) * t + sign * 0.18
+      k.box(x, eaves + (12 - eaves) * t, -0.06, 0.44, 0.21, 0.15, 'portland:#c1b8a8')
+    }
+  }
+  k.box(apex, 12.07, -0.16, 0.33, 0.19, 0.39, dress)
+  k.box(apex, 12.2, -0.16, 0.4, 0.08, 0.43, weathered)
+  k.cyl(apex, 12.49, -0.16, 0.075, 0.13, 0.51, 'portland:#afa596', 6)
+  k.box(apex, 12.64, -0.16, 0.15, 0.1, 0.34, weathered)
+  k.ball(apex, 12.8, -0.16, 0.09, 0.14, 0.09, dress)
+}
+
 const model: BuildingDetail = {
   id: 'w137975134',
   name: 'Magdalene College',
@@ -602,36 +713,29 @@ const model: BuildingDetail = {
     // The Old Lodge covers most of the back wall. The gable of the street
     // range stands clear of it above the forecourt.
     const narrow = 6.3
-    edge(k, site, p[10], p[11], (w, base, step) => {
+    edge(k, site, p[10], p[11], (w, base) => {
       const line: Vec2[] = [
         [0, eaves],
         [w - narrow, eaves],
         [w - 3.4, 12],
         [w, eaves],
       ]
-      windowWall(k, w, base, line, rose, [
-        { x: 20.4, sill: 4.6, w: 1.4, h: 1.35, lights: 3, hood: 'square' },
-        { x: 19.7, sill: 1.5, w: 1.9, h: 1.5, lights: 4, hood: 'square' },
-        { x: 19.8, sill: 8.3, w: 0.9, h: 1, lights: 2 },
-        {
-          x: 18.05,
-          sill: 4.7,
-          w: 0.96,
-          h: 1.4,
-          lights: 2,
-          arch: { rise: 0.45, crown: 0.24 },
-          hood: 'arch',
-          jamb: 0.24,
-        },
-      ])
+      lodgeGable(k, w, base, line)
+      northDormer(k)
       coping(k, line.slice(1))
       gableBack(k, line.slice(1), eaves, rose)
       k.box(w / 2 - 3, eaves - 0.07, 0.05, w - 6, 0.14, 0.22, dress)
       quoins(k, w, -1, 0.6, eaves - 0.2)
-      // One of the rebuilt Tudor stacks behind the Library. Position estimated.
-      shafted(k, 11.6, -0.42, { foot: eaves - 0.4, base: 9.4, top: 13.3, count: 2, r: 0.33, body: rose })
+      // In the north view a square shaft with paired pots rises behind the
+      // Old Lodge. Keep the measured ridge and the existing stack position.
+      block(k, 11.08, 12.12, -0.93, 0.09, eaves - 0.4, 13.12, historicBrick.repair)
+      k.box(11.6, 12.67, -0.42, 1.12, 0.12, 1.1, historicBrick.gable)
+      k.box(11.6, 13.19, -0.42, 1.26, 0.22, 1.24, historicBrick.repair)
       for (const s of sides) {
-        k.cyl(11.6 + s * 0.31, 13.56, -0.42, 0.13, 0.16, 0.55, s > 0 ? '#7c5a45' : '#b0523a', 8)
+        const x = 11.6 + s * 0.27,
+          pot = s > 0 ? '#ad5544' : '#766e62'
+        k.cyl(x, 13.56, -0.42, 0.12, 0.14, 0.55, pot, 8)
+        k.cyl(x, 13.82, -0.42, 0.145, 0.145, 0.045, pot, 8)
       }
     })
 
@@ -654,7 +758,7 @@ const model: BuildingDetail = {
     pitch(k, [up(west[0], river), up(tail, river), up(southEast, top), up(southWest, top)], redTile, 0.1)
     pitch(k, [up(p[2], eaves), up(corner, eaves), up(southWest, top), up(southEast, top)], oldTile)
     pitch(k, [up(p[8], eaves), up(p[9], eaves), up(northEast, top), up(northWest, top)], redTile)
-    pitch(k, [up(p[10], eaves), up(north, eaves), up(northWest, top), up(northEast, top)], redTile)
+    pitch(k, [up(p[10], eaves), up(north, eaves), up(northWest, top), up(northEast, top)], northTile)
     ridge(k, up(west[0], top), up(west[1], top))
     ridge(k, up(southWest, top), up(southEast, top))
     ridge(k, up(northWest, top), up(northEast, top))

@@ -40,7 +40,8 @@ function path(k: Kit, r: Feature) {
   // The service road's round end underlaps Tennis Court Road at the
   // regional link w131625083. Recess it 6 mm below the through asphalt.
   const y = r.tags.bridge ? 0.02 : r.id === 'w358213637' ? -0.014 : asphalt(r) ? -0.008 : -0.019
-  const m = r.tags.name === 'Green Street' ? 'pavers:#d4bdba' : asphalt(r) ? tarmac : 'pavement:#ded6c9'
+  // Ward Library's asphalt service lane stays below the main street at the join.
+  const m = r.tags.name === 'Green Street' ? 'pavers:#d4bdba' : asphalt(r) || r.id === 'w15394834' ? tarmac : 'pavement:#ded6c9'
   along(r, (a, b, d, yaw) => {
     const l = w / 2 + 0.02,
       a0 = Math.sin(yaw) * l,

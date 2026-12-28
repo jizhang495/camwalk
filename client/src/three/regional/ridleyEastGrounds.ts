@@ -18,11 +18,12 @@ import { board, cornerPier, gate, gatePiers, gravelled, hedges, leaves, lowWall,
 // https://www.geograph.org.uk/photo/6451583 (23 April 2020, wall and hedge)
 // https://www.geograph.org.uk/photo/5943049 (16 October 2018, corner of Newnham Walk)
 // https://www.geograph.org.uk/photo/5525556 (20 May 2017, avenue gate and wall)
+// https://www.geograph.org.uk/photo/4055317 (28 May 2014, avenue entrance from the east)
 const wallBrick = 'brick:#d5ab93',
   gravel = 'aggregate:#b3a184',
   soil = 'aggregate:#6d5441'
 
-function lowRun(k: Kit, a: Vec2, b: Vec2) {
+function lowRun(k: Kit, a: Vec2, b: Vec2, avenue: boolean) {
   const w = length(a, b),
     bays = Math.max(1, Math.round(w / 3)),
     step = w / bays,
@@ -30,10 +31,31 @@ function lowRun(k: Kit, a: Vec2, b: Vec2) {
   k.at(a[0], 0, a[1], yawOf(a, b), () => {
     for (let i = 0; i < bays; i++) {
       const x = (i + 0.5) * step
-      k.box(x, h / 2 - 0.2, 0, step, h + 0.24, depth, wallBrick)
-      k.box(x, 0.12, 0, step, 0.3, depth + 0.08, wallBrick)
-      k.box(x, h - 0.03, 0, step - 0.01, 0.13, depth + 0.1, dress)
+      k.box(x, h / 2 - 0.2, 0, step, h + 0.24, depth, avenue ? 'brick:#969e93:#725f4e:0.85' : wallBrick)
+      k.box(x, 0.12, 0, step, 0.3, depth + 0.08, avenue ? 'brick:#687e75:#554c3d:0.8' : wallBrick)
+      if (!avenue) k.box(x, h - 0.03, 0, step - 0.01, 0.13, depth + 0.1, dress)
     }
+    if (!avenue) return
+    // Moss on the sloping shoulders of the shaded Sidgwick Avenue wall.
+    const stones = Math.round(w / 1.25)
+    const caps = ['stone:#7b875f', 'stone:#8e9279', 'stone:#777c65', 'stone:#848c6e']
+    for (let i = 0; i < stones; i++)
+      course(
+        k,
+        [
+          [(i * w) / stones, 0],
+          [((i + 1) * w) / stones - 0.005, 0],
+        ],
+        [
+          [0.21, h - 0.1],
+          [0.21, h - 0.055],
+          [0.14, h + 0.035],
+          [-0.14, h + 0.035],
+          [-0.21, h - 0.055],
+          [-0.21, h - 0.1],
+        ],
+        caps[i % caps.length]
+      )
   })
 }
 
@@ -261,8 +283,7 @@ function domed(k: Kit) {
 }
 
 /** Scroll of flat iron in the plane of a gate leaf. */
-function curl(k: Kit, x: number, y: number, r: number, from: number, to: number) {
-  const n = 7
+function curl(k: Kit, x: number, y: number, r: number, from: number, to: number, n = 7) {
   const p = (i: number): Vec2 => {
     const t = from + ((to - from) * i) / n,
       d = r * (1 - (0.62 * i) / n)
@@ -285,11 +306,42 @@ function curl(k: Kit, x: number, y: number, r: number, from: number, to: number)
     )
   }
 }
-/** One leaf of iron with spear heads and two rows of scrolls. */
-function leaf(k: Kit, a: Vec2, b: Vec2, h: number, scrolls: boolean) {
+/** The side gates on the avenue have swept top rails and paired curls at the waist. */
+function avenueLeaf(k: Kit, w: number, h: number) {
+  const top = (t: number) => h - 0.13 * Math.sin(Math.PI * t)
+  for (const y of [0.15, 0.76, 1.09]) k.box(w / 2, y, 0, w, 0.027, 0.03, iron)
+  for (const x of [0.03, w - 0.03]) {
+    k.box(x, h / 2 + 0.06, 0, 0.05, h + 0.08, 0.05, iron)
+    k.cyl(x, h + 0.18, 0, 0.004, 0.037, 0.17, iron, 5)
+  }
+  const n = Math.round(w / 0.27)
+  for (let i = 0; i < n; i++) {
+    const x = ((i + 0.5) * w) / n,
+      low = top(i / n),
+      high = top((i + 1) / n)
+    for (const offset of [0.08, 0.28])
+      k.box(x, (low + high) / 2 - offset, 0, Math.hypot(w / n, high - low) + 0.003, 0.032, 0.032, iron, 0, 0, Math.atan2(high - low, w / n)) // prettier-ignore
+    curl(k, x, 0.985, 0.105, Math.PI / 2, -Math.PI * 1.25, 9)
+    curl(k, x, 0.865, 0.105, -Math.PI / 2, -Math.PI * 2.25, 9)
+  }
+  for (let i = 1; i < 2 * n; i++) {
+    const t = i / (2 * n),
+      y = top(t) + (i % 2 ? 0 : 0.045)
+    // Alternate uprights end on the rails, leaving the curls in open space.
+    const start = i % 2 ? 1.09 : 0.1
+    if (i % 2) k.box(t * w, 0.43, 0, 0.015, 0.66, 0.015, iron)
+    k.box(t * w, (y + start) / 2, 0, 0.015, y - start, 0.015, iron)
+    k.cyl(t * w, y + 0.055, 0, 0.002, 0.019, 0.12, iron, 4)
+  }
+}
+
+/** One open leaf of the three sets of iron gates. */
+function leaf(k: Kit, a: Vec2, b: Vec2, h: number, entrance: 'road' | 'avenue' | 'walk') {
   const w = length(a, b)
   rigid(k, k.ground((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), () =>
     k.at(a[0], 0, a[1], yawOf(a, b), () => {
+      if (entrance === 'avenue') return avenueLeaf(k, w, h)
+      const scrolls = entrance === 'road'
       const rails = scrolls ? [0.14, 0.62, 1.02, h - 0.5, h - 0.12] : [0.16, 0.95, h - 0.16]
       for (const y of rails) k.box(w / 2, y, 0, w, 0.045, 0.03, iron)
       for (const x of [0.03, w - 0.03]) {
@@ -320,18 +372,36 @@ function leaf(k: Kit, a: Vec2, b: Vec2, h: number, scrolls: boolean) {
 }
 
 /** Dark board with the name, as it hung on a gate pier in 2008 and 2014 and stood by the avenue in 2017. */
-function name(k: Kit, w: number, second = '') {
+function name(k: Kit, w: number, second = '', arrow = 0) {
   const back = '#2d1a1f',
     ink = '#e6e0dc',
-    h = w * 1.28,
+    h = w * (arrow ? 1.5 : 1.28),
     style = { border: false, height: 0.8, weight: 500, font: 'sans-serif', pixelsPerMetre: 700 }
   k.box(0, 0, -0.014, w + 0.02, h + 0.02, 0.022, back)
-  // The flame of the college above its name.
-  for (const [x, y, t] of [
-    [0.012, 0.36, 0.5],
-    [-0.012, 0.29, -0.4],
-  ])
-    k.box(x * w * 2, h * y, 0.001, w * 0.045, h * 0.1, 0.004, ink, 0, 0, t)
+  // One tapered S-shaped flame above the college's name.
+  const flame = (t: number, side: number): [number, number, number] => {
+    const bend = -0.024 * Math.sin(2 * Math.PI * t)
+    const half = 0.002 + 0.013 * Math.sin(Math.PI * t)
+    return [w * (bend + side * half), h * (0.253 + t * 0.176), 0.001]
+  }
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12,
+      b = (i + 1) / 12
+    quad(k, flame(a, -1), flame(a, 1), flame(b, 1), flame(b, -1), ink)
+  }
+  if (arrow) {
+    // Fine white border and a separate directional arrow below the rule.
+    for (const s of [-1, 1]) {
+      k.box(s * w * 0.49, 0, 0, 0.009, h, 0.007, ink)
+      k.box(0, s * h * 0.495, 0, w, 0.009, 0.007, ink)
+      k.box(-arrow * 0.075, -0.15 + s * 0.022, 0, 0.08, 0.014, 0.007, ink, 0, 0, -s * arrow * 0.62)
+    }
+    k.box(-arrow * 0.11, -0.15, 0, 0.14, 0.014, 0.007, ink)
+    k.sign(0, h * 0.145, 0.002, w * 0.78, w * 0.22, 'Ridley Hall', back, ink, 0, style)
+    k.box(0, 0, 0, w * 0.74, 0.006, 0.007, ink)
+    k.sign(0, -h * 0.32, 0.002, w * 0.78, w * 0.22, second, back, ink, 0, style)
+    return
+  }
   k.sign(0, h * 0.08, 0.002, w * 0.86, w * 0.2, 'Ridley Hall', back, ink, 0, style)
   k.box(0, -h * 0.1, 0.001, w * 0.76, 0.006, 0.004, ink)
   if (second) k.sign(0, -h * 0.27, 0.002, w * 0.86, w * 0.14, second, back, ink, 0, style)
@@ -377,10 +447,11 @@ export function ridleyGrounds(k: Kit) {
   backPavement(k, 'w3997937', 1, 1, [-436.7, -403.6], 0.5)
   terrain(k, () => {
     for (const ring of paved) for (const part of bands(ring)) level(k, part, 0.008, 'asphalt:#b4afa7')
-    for (const line of lowWalls) for (let i = 1; i < line.length; i++) lowRun(k, line[i - 1], line[i])
+    for (const [j, line] of lowWalls.entries())
+      for (let i = 1; i < line.length; i++) lowRun(k, line[i - 1], line[i], j === 4)
     hedges.forEach(({ a, b, height, depth }, i) => hedge(k, a, b, height, depth, 71 + i))
     gatePiers.forEach((p) => pier(k, p, Math.PI / 2 + 0.0356))
-    leaves.forEach(({ a, b, height }, i) => leaf(k, a, b, height, i < 2))
+    leaves.forEach(({ a, b, height }, i) => leaf(k, a, b, height, i < 2 ? 'road' : i < 4 ? 'avenue' : 'walk'))
     for (const ring of gravelled) for (const part of bands(ring)) level(k, part, 0.006, gravel)
     // Bed and flagged margin at the foot of the wall.
     for (const [n, s] of [
@@ -417,9 +488,7 @@ export function ridleyGrounds(k: Kit) {
     rigid(k, k.ground(...board), () => {
       for (const s of [-1, 1]) {
         k.box(board[0], 0.95, board[1] + s * 0.33, 0.05, 2, 0.05, iron)
-        k.at(board[0] + s * 0.035, 1.5, board[1], (s * Math.PI) / 2, () =>
-          name(k, 0.62, s > 0 ? '← Entrance' : 'Entrance →')
-        )
+        k.at(board[0] + s * 0.035, 1.5, board[1], (s * Math.PI) / 2, () => name(k, 0.62, 'Entrance', -s))
       }
     })
     rigid(k, k.ground(...plateAt), () =>

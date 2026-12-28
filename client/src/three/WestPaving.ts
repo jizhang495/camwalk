@@ -136,6 +136,7 @@ export function westVerge(k: Kit, id: string, a: Corner, b: Corner, side: number
       const t = (i + 0.5) / n,
         z = p[2] + dz * t
       if (
+        Math.abs(z + 526.8) < 5.5 || // St John’s west gate and flanking piers on w1564060113
         Math.abs(z + 195) < 5 ||
         Math.abs(z - 84) < 3.2 ||
         Math.abs(z + 317) < 6 ||

@@ -1,8 +1,12 @@
 import type { Kit } from '../kit'
+import { sheet } from '../regional/homeFinish'
 
 // Lerner Court, 2009. The two wings share a pale grey brick base, bronze
 // window frames and folded metal roof structures set back from the parapet.
-export const brick = 'stock:#d6cbb6'
+// The shaded library approach on 12 January 2014 shows close, grey-buff
+// pointing and a mottled face. Keep the firing variation under the cedar.
+// https://www.geograph.org.uk/photo/3922423
+export const brick = 'stock:#f8fcfd:#988f89:0.86'
 export const frame = 'enamel:#3d3530'
 export const alloy = 'metal:#947352'
 export const seam = 'metal:#71573e'
@@ -20,7 +24,11 @@ export function casement(
   split = 0.7
 ) {
   k.box(x, y, z, w, h, 0.055, frame)
-  k.box(x, y, z + 0.031, w - 0.12, h - 0.12, 0.028, tint)
+  // The flush windows above the cedar drip are clear in the winter view.
+  // A single pane continues to the corner without the shared box blinds.
+  if (z > 0.1)
+    sheet(k, x - w / 2 + 0.06, x + w / 2 - 0.06, y - h / 2 + 0.06, y + h / 2 - 0.06, z + 0.045, tint)
+  else k.box(x, y, z + 0.031, w - 0.12, h - 0.12, 0.028, tint)
   if (split) k.box(x + w * (split - 0.5), y, z + 0.054, 0.065, h - 0.09, 0.05, frame)
   k.box(x, y - h / 2, z + 0.047, w + 0.04, 0.045, 0.14, 'metal:#554b40')
 }

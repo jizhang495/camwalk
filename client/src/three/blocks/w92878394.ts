@@ -15,6 +15,8 @@ import type { BuildingDetail } from './types'
 // https://commons.wikimedia.org/wiki/File:Round_Church_St,_Cambridge_-_geograph.org.uk_-_5906336.jpg (north side, 25 August 2018)
 // https://www.geograph.org.uk/photo/3472379 (south-west buttress and pier, 23 May 2013)
 // https://www.geograph.org.uk/photo/4421177 (three east gables, date not given)
+// https://www.geograph.org.uk/photo/5145450 (cones and north-west stonework,
+// N Chadwick, 10 April 2016). Slate overlap and stone colours are estimates in backlight.
 //
 // The centre of the circle lies at 96.38, -493.58, and the axis of the church
 // runs 25.9 degrees north of east. Heights start from the sill of the west door.

@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { terrain, type Kit } from '../kit'
+import { foliage, leafCard } from '../plants'
 import { length, nearest, yawOf } from '../streetPlan'
 import { walkHeight } from '../walkHeight'
 import { along, dress, iron, inward, prism, weathered, type Point } from './magdaleneCourt'
@@ -286,21 +287,27 @@ export function riverGates(k: Kit, level: number) {
 
 // Mature wisteria along the river front, thinning towards the kitchens.
 // Photographed in leaf in June 2025 and bare in December 2010.
+// The crowns reach the first-floor lights either side of the oriel in
+// October 2016. https://www.geograph.org.uk/photo/5337194
 // https://www.geograph.org.uk/photo/2210763
-const greens = ['#54782c', '#638a35', '#456628', '#789a42', '#5c8030', '#8ba64f']
+const sunlit = foliage('#8b9928'),
+  shaded = foliage('#6a842e')
 const canopy = (x: number) => {
-  if (x < 2.5) return 2.75 + 0.55 * Math.sin(x * 1.6)
+  if (x < 3.6) return 5.37 - 0.54 * (x - 1.46) ** 2 + 0.12 * Math.sin(5.5 * x)
+  if (x < 13.2) return 4.76 + 0.59 * Math.cos(1.93 * (x - 6.1)) + 0.15 * Math.sin(4.3 * x)
   const tail = Math.min(1, Math.max(0, (30.4 - x) / 3.4))
   return (3.45 + 0.42 * Math.sin(0.93 * x) + 0.26 * Math.sin(2.31 * x + 1)) * (0.35 + 0.65 * tail)
 }
 const leafy = (x: number, y: number) =>
   y < canopy(x) &&
-  !(x > 2.4 && x < 5) &&
+  !(x > 2.56 && x < 4.8 && y > 0.87) &&
+  !(y > 4.93 && Math.abs(x - 6.2) < 0.41) &&
   !(y < 2.75 && y > 1 && [8.6, 22.3].some((u) => Math.abs(u - x) < 0.72))
 
 // The growth swells away from the wall in soft, overhanging shelves.
 const swell = (x: number, y: number) =>
-  0.2 +
+  0.26 +
+  (x < 13.2 ? 0.36 * Math.sin(Math.min(1, y / 5.5) * Math.PI) : 0) +
   0.1 * Math.sin(x * 2.3 + Math.sin(y * 1.9)) +
   0.09 * Math.sin(y * 4.1 + x * 0.8) +
   0.05 * Math.sin(x * 5.7 - y * 3)
@@ -315,17 +322,17 @@ export function wisteria(k: Kit, base: number) {
       y = 0.08 + j * step
     return [x + 0.09 * Math.sin(j * 5 + i), y + 0.07 * Math.sin(i * 3.1), leafy(x, y) ? swell(x, y) : 0.01]
   }
-  const shade = ['#223318', '#2a3e1d', '#30471f']
   for (let i = 0; i < 90; i++)
-    for (let j = 0; j < 13; j++) {
+    for (let j = 0; j < 17; j++) {
       const [a, b, c, d] = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)]
       if ([a, b, c, d].filter((p) => p[2] > 0.02).length < 2) continue
-      k.tri(a, b, c, shade[(i + j) % 3])
-      k.tri(a, c, d, shade[(i * 2 + j) % 3])
+      const core = j > 9 ? sunlit.core : shaded.core
+      k.tri(a, b, c, core)
+      k.tri(a, c, d, core)
     }
-  // Leaves hang over each other like loose shingles.
-  for (let y = 0.2; y < 4.3; y += 0.135)
-    for (let x = 0.2; x < 30.5; x += 0.15) {
+  // Hanging sprays overlap and project clear of the dark core.
+  for (let y = 0.35; y < 5.65; y += 0.17)
+    for (let x = 0.2; x < 30.5; x += 0.17) {
       const u = x + random() * 0.15,
         v = y + random() * 0.13
       if (!leafy(u, v - 0.06) || random() < 0.1) continue
@@ -339,21 +346,17 @@ export function wisteria(k: Kit, base: number) {
 }
 
 function leaflet(k: Kit, x: number, y: number, z: number, random: () => number) {
-  const lean = (random() - 0.5) * 1.9,
-    size = 0.17 + random() * 0.12,
-    wide = 0.045 + random() * 0.03,
-    out = 0.02 + random() * 0.09
+  const lean = (random() - 0.5) * 2.35,
+    size = 0.35 + random() * 0.24,
+    wide = size * 0.23,
+    out = 0.08 + random() * 0.18
   const c = Math.cos(lean),
     s = Math.sin(lean),
-    tint = greens[(random() * greens.length) | 0]
-  const top: Point = [x, y, z],
-    tip: Point = [x + s * size, y - c * size, z + out - 0.05],
-    m = 0.42
-  const side = (d: number): Point => [
-    x + s * size * m + d * wide * c,
-    y - c * size * m + d * wide * s,
-    z + out - 0.012 * Math.abs(d),
-  ]
-  k.tri(top, tip, side(1), tint)
-  k.tri(top, side(-1), tip, tint)
+    { light = 1, tints } = y > 2.85 + random() ? sunlit : shaded
+  leafCard(
+    k,
+    (u, v) => [x + s * size * v - u * wide * c, y - c * size * v - u * wide * s, z + out * v],
+    tints[Math.floor(random() * tints.length)],
+    [0.6 * light, light]
+  )
 }

@@ -1,8 +1,10 @@
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
+import { historicBrick } from '../brickRepair'
 import { foundationLevel } from '../foundations'
 import { bicycle } from '../furniture'
 import { terrain, type Kit } from '../kit'
+import { foliage, leafyShrub } from '../plants'
 import {
   along,
   block,
@@ -10,6 +12,7 @@ import {
   course,
   downpipe,
   edge,
+  headAt,
   iron,
   inward,
   lead,
@@ -26,7 +29,7 @@ import {
   type Light,
   type Point,
 } from '../regional/magdaleneCourt'
-import { groundOver, shrub } from '../regional/magdaleneGrounds'
+import { groundOver } from '../regional/magdaleneGrounds'
 import { prioritySign } from '../regional/magdaleneKerb'
 import { cabinet, driveGate as gate, forecourtDeep, forecourtWall } from '../regional/magdalenePlan'
 import { length, nearest, yawOf } from '../streetPlan'
@@ -47,7 +50,7 @@ const buff = 'stock:#dccfb9',
   brown = 'stock:#bdb2a4',
   honey = 'portland:#d2bf9f',
   tile = 'slate:#d3ab92',
-  stoneTile = 'slate:#c3bcae',
+  lodgeTile = 'agedClay:#675d50',
   mossy = 'slate:#c2b8a2'
 const sides = [-1, 1]
 // Heights from the ground floor of this building.
@@ -340,9 +343,10 @@ function lodgeFront(k: Kit, w: number, base: number) {
   // A long flat hood shelters the window that breaks the eaves.
   k.box(12.8, 4.6, 0.02, 3, 0.09, 0.62, white)
   k.box(12.8, 4.66, 0, 2.94, 0.03, 0.6, lead)
-  k.tri([11.5, 4.67, 0.24], [14.1, 4.67, 0.24], [12.8, 5.65, -1.7], stoneTile)
-  k.tri([11.5, 4.67, 0.24], [12.8, 5.65, -1.7], [11.5, 4.67, -0.7], stoneTile)
-  k.tri([14.1, 4.67, 0.24], [14.1, 4.67, -0.7], [12.8, 5.65, -1.7], stoneTile)
+  const crest: Point = [12.8, 5.65, -1.7]
+  pitch(k, [[11.5, 4.67, 0.24], [14.1, 4.67, 0.24], crest], lodgeTile, 0)
+  pitch(k, [[11.5, 4.67, -0.7], [11.5, 4.67, 0.24], crest], lodgeTile, 0)
+  pitch(k, [[14.1, 4.67, 0.24], [14.1, 4.67, -0.7], crest], lodgeTile, 0)
   k.rod(0, lodge - 0.04, 0.2, 11.3, lodge - 0.04, 0.2, 0.05, '#d9d5c9', 6)
   k.rod(14.3, lodge - 0.04, 0.2, hipAt + 0.2, lodge - 0.04, 0.2, 0.05, '#d9d5c9', 6)
   for (const x of [7.4, 9.7]) k.cyl(x, 2.1, 0.09, 0.045, 0.045, 4, white, 8)
@@ -503,47 +507,62 @@ function plainStack(
 function forecourt(k: Kit, w: number, base: number, step: (x: number) => number) {
   const door = w - 7.5,
     thick = forecourtDeep
-  const top = (x: number) => 3.05 - (x / w) * 0.3
+  // The pavement drops about 0.4 m along the wall. The top of the coping
+  // stays 2.95 m above it, matching the existing collision height.
+  const top = (x: number) => 2.81 - (x / w) * 0.4
   const sill = step(door)
-  const cuts = [0, door - 0.86, door + 0.86, w]
+  const radius = 0.43,
+    frame = radius + 0.23,
+    brick = historicBrick.garden
+  const cuts = [0, door - frame, door + frame, w]
   for (let i = 0; i < 3; i++) {
     const a = cuts[i],
       b = cuts[i + 1],
-      low = i === 1 ? sill + 2.2 : base
-    sheet(k, [a, low, 0], [b, low, 0], [b, top(b), 0], [a, top(a), 0], mixed)
-    k.at(b, 0, -thick, Math.PI, () =>
-      sheet(k, [0, low, 0], [b - a, low, 0], [b - a, top(a), 0], [0, top(b), 0], mixed)
+      low = i === 1 ? sill + 2.13 : base
+    const left = i === 1 ? low : step(a) + 0.23,
+      right = i === 1 ? low : step(b) + 0.23
+    if (i !== 1) sheet(k, [a, low, 0], [b, low, 0], [b, right, 0], [a, left, 0], historicBrick.foot)
+    sheet(k, [a, left, 0], [b, right, 0], [b, top(b), 0], [a, top(a), 0], brick)
+    // Use one origin for the whole garden side so the brick courses and
+    // headers continue across both jambs.
+    k.at(w, 0, -thick, Math.PI, () =>
+      sheet(k, [w - b, low, 0], [w - a, low, 0], [w - a, top(a), 0], [w - b, top(b), 0], brick)
     )
   }
   const tilt = Math.atan2(top(w) - top(0), w)
   k.box(w / 2, (top(0) + top(w)) / 2 + 0.04, -thick / 2, w, 0.1, thick + 0.14, 'stock:#a89884', 0, 0, tilt)
   k.box(w / 2, (top(0) + top(w)) / 2 + 0.11, -thick / 2, w, 0.06, thick - 0.04, 'stock:#a89884', 0, 0, tilt)
-  course(k, w, base + 0.45, 0.9, 0.04, mixed, [[door - 0.9, door + 0.9]])
-  // Weathered stone jambs and lintel around a plank door.
+  // Four-centred head with a dark stone soffit above the recessed plank door.
+  // The jamb spacing and the rise are scaled from Geograph 4512653.
   k.at(door, sill, 0, 0, () => {
-    k.box(0, 0.95, -0.22, 1.1, 1.95, 0.06, '#4b372a')
-    for (const u of [-0.36, -0.12, 0.12, 0.36]) k.box(u, 0.95, -0.185, 0.02, 1.9, 0.02, '#33251c')
-    for (const y of [0.4, 1.4]) k.box(0, y, -0.18, 0.96, 0.06, 0.02, iron)
-    for (const s of sides) {
+    k.box(0, 1.04, -0.22, radius * 2 + 0.04, 2.18, 0.06, '#4b372a')
+    for (const u of [-0.26, -0.09, 0.09, 0.26]) k.box(u, 0.98, -0.185, 0.012, 1.96, 0.02, '#33251c')
+    for (const y of [0.4, 1.4]) k.box(0, y, -0.18, 0.78, 0.06, 0.02, iron)
+    for (const s of sides)
       for (let i = 0; i < 5; i++)
         k.box(
-          s * (0.7 + (i % 2 ? 0 : 0.05)),
-          0.185 + i * 0.39,
-          -0.1,
-          i % 2 ? 0.3 : 0.4,
-          0.375,
-          0.3,
-          i % 2 ? 'portland:#b5a890' : 'portland:#c3b59b'
+          s * (radius + 0.115),
+          0.17 + i * 0.34,
+          -0.16,
+          0.23,
+          0.34,
+          0.4,
+          i % 2 ? 'portland:#c8bca7' : 'portland:#d9ceb7'
         )
-      k.tri(
-        [s * 0.55, 1.6, -0.02],
-        s > 0 ? [s * 0.55, 1.98, -0.02] : [0, 1.98, -0.02],
-        s > 0 ? [0, 1.98, -0.02] : [s * 0.55, 1.98, -0.02],
-        'portland:#bcae95'
-      )
+    const curve = (i: number): Point => [(i * radius) / 6, 1.7 + 0.23 * headAt(i / 6, 0.24), 0.04]
+    for (let i = -6; i < 6; i++) {
+      const a = curve(i),
+        b = curve(i + 1)
+      sheet(k, a, b, [b[0], 2.13, 0.04], [a[0], 2.13, 0.04], 'portland:#e0d6bf')
+      sheet(k, a, [a[0], a[1], -0.19], [b[0], b[1], -0.19], b, weathered, [
+        [a[0], 0],
+        [a[0], 0.23],
+        [b[0], 0.23],
+        [b[0], 0],
+      ])
     }
-    k.box(0, 2.08, -0.1, 1.86, 0.28, 0.3, 'portland:#bcae95')
-    k.box(0, 2.26, -0.06, 2, 0.09, 0.36, weathered)
+    for (const s of sides) k.box(s * (radius + 0.115), 1.915, -0.16, 0.23, 0.43, 0.4, 'portland:#d8ccb6')
+    k.box(0, 2.16, -0.14, frame * 2 + 0.1, 0.06, 0.43, weathered)
     k.box(0, -0.05, -0.1, 1.2, 0.12, 0.5, 'portland:#a99d89')
   })
 }
@@ -602,8 +621,25 @@ function overgrowth(k: Kit, a: Vec2, b: Vec2, ground: (x: number, z: number) => 
   const w = length(a, b)
   overhang.forEach(([d, out, r, foot, h], i) => {
     const [x, z] = inward(a, b, along(a, b, w - d), -out)
-    shrub(k, x, z, r, h, (u, v) => ground(u, v) + foot, i % 2, 2)
+    const y = ground(x, z) + foot
+    leafyShrub(k, [x, y, z], 2.24 * r, h, foliage(i % 2 ? '#778a40' : '#6b8037'), { seed: i, cards: 240 })
+    leafyShrub(k, [x - 0.2, y + 0.15, z + 0.22], 1.84 * r, h * 0.74, foliage('#637c33'), {
+      seed: i + 0.65,
+      cards: 125,
+    })
   })
+  // Bushes rise behind the wall, either side of the Old Lodge's white sash.
+  // The crowns are visible from the pavement in June 2015 (Geograph 4512653).
+  for (const [u, h] of [
+    [7.05, 4.38],
+    [8.33, 5.07],
+    [10.38, 4.88],
+    [11.73, 4.51],
+    [12.95, 4.32],
+  ]) {
+    const [x, z] = inward(a, b, along(a, b, u), 2.45)
+    leafyShrub(k, [x, ground(x, z), z], 2.15, h, foliage('#87a43e'), { seed: u, cards: 240, size: 0.48 })
+  }
   const [x, z] = inward(a, b, along(a, b, w - cabinet.along), -cabinet.out)
   k.at(x, ground(x, z), z, yawOf(a, b), () => {
     const paint = 'matte:#33412f'
@@ -833,10 +869,10 @@ function roofs(k: Kit, site: Feature) {
     recess = 7.7
   const e = (u: number, v: number) => up(at(u, v), lodge),
     r = (u: number) => up(at(u, mid), lodgeRidge)
-  pitch(k, [e(start, 0), e(hipAt, 0), r(apex), r(start)], stoneTile, 0.2)
-  pitch(k, [e(hipAt, 0), e(hipAt, recess), r(apex)], stoneTile, 0.2)
-  pitch(k, [e(hipAt, recess), e(notch, recess), r(notch), r(apex)], stoneTile)
-  pitch(k, [e(notch, depth), e(start, depth), r(start), r(notch)], stoneTile)
+  pitch(k, [e(start, 0), e(hipAt, 0), r(apex), r(start)], lodgeTile, 0.2)
+  pitch(k, [e(hipAt, 0), e(hipAt, recess), r(apex)], lodgeTile, 0.2)
+  pitch(k, [e(hipAt, recess), e(notch, recess), r(notch), r(apex)], lodgeTile)
+  pitch(k, [e(notch, depth), e(start, depth), r(start), r(notch)], lodgeTile)
   k.tri(e(notch, recess), r(notch), e(notch, depth), brown)
   k.tri(e(notch, recess), e(notch, depth), r(notch), brown)
   ridge(k, r(start), r(apex), '#8a8378')
@@ -847,18 +883,18 @@ function roofs(k: Kit, site: Feature) {
     far = w + 2.1
   const c = (u: number, v: number) => up(at(u, v), eaves),
     g = (u: number) => up(at(u, mid), crest)
-  pitch(k, [c(hipAt, 0), c(far, 0), g(far), g(hipAt)], stoneTile, 0.32)
-  pitch(k, [c(far, depth), c(hipAt, depth), g(hipAt), g(far)], stoneTile)
+  pitch(k, [c(hipAt, 0), c(far, 0), g(far), g(hipAt)], lodgeTile, 0.32)
+  pitch(k, [c(far, depth), c(hipAt, depth), g(hipAt), g(far)], lodgeTile)
   ridge(k, g(hipAt), g(far), '#8a8378')
   const a = up(at(hipAt, depth), 3.9),
     b = up(at(hipAt, 0), 3.9)
   sheet(k, a, b, c(hipAt, 0), c(hipAt, depth), brown)
   k.tri(c(hipAt, depth), c(hipAt, 0), g(hipAt), brown)
   // A lean-to against the Old Library covers the back wing.
-  pitch(k, [up(p[4], 4.75), up(at(hipAt, mid), 4.75), up(at(w, mid), 6.6), up(p[3], 6.6)], stoneTile)
+  pitch(k, [up(p[4], 4.75), up(at(hipAt, mid), 4.75), up(at(w, mid), 6.6), up(p[3], 6.6)], lodgeTile)
 
   const turn = yawOf(p[1], p[2])
-  plainStack(k, at(10.4, mid), turn, lodgeRidge - 0.8, 9.75, 0.72, 0.95, 1)
+  plainStack(k, at(10.4, mid), turn, lodgeRidge - 0.8, 9.75, 0.72, 0.95, 2)
   plainStack(k, at(16.9, mid + 1.4), turn, lodge + 0.5, 9.9, 0.8, 1.2, 1)
   for (const [u, h, paint] of [
     [5.1, 0.62, '#9c5240'],

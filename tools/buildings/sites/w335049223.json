@@ -9,7 +9,17 @@
     {
       "name": "Whittle Building from Coe Fen",
       "source": "https://commons.wikimedia.org/wiki/File:Peterhouse,_the_new_part_of_Gisborne_Court_-_geograph.org.uk_-_4714664.jpg",
-      "windows": "The 25 October 2015 view shows a high hipped slate roof over four arches, tall windows and matching gabled dormers. Two smaller windows sit over the larger opening in the lower south end."
+      "windows": "John Sutton’s view of 25 October 2015 shows a high hipped slate roof over four arches, single round-headed sashes and matching gabled dormers. Two smaller windows sit over the larger opening in the lower south end. The sheltered piers are pale below the dark rainwater pipes."
+    },
+    {
+      "name": "Coe Fen boundary beside Whittle",
+      "source": "https://commons.wikimedia.org/wiki/File:Whitte_Building_-_Peterhouse_-_geograph.org.uk_-_6482686.jpg",
+      "windows": "Mr Ignavy’s view of 24 December 2017 shows mixed old brickwork and a buttress below the level cap of the boundary wall. The pitched coping rises by the ivy at the south end. John Sutton’s 29 September 2014 construction view and the 2015 view also show the green bench and the rough meadow beside the path. https://commons.wikimedia.org/wiki/File:New_building_at_Peterhouse_-_geograph.org.uk_-_4185235.jpg"
+    },
+    {
+      "name": "Whittle arcade and Coe Fen path from the north",
+      "source": "https://commons.wikimedia.org/wiki/File:Footpath_on_Coe_Fen_-_geograph.org.uk_-_8384474.jpg",
+      "windows": "Mr Ignavy’s photograph of 14 August 2026 shows the side of the deep pointed arch, round-headed windows, mixed brick under stepped coping, much less ivy and warm exposed aggregate along the path. John Sutton’s September 2025 view looks back towards the gate. https://commons.wikimedia.org/wiki/File:A_stinkpipe_at_the_northern_end_of_Coe_Fen_-_geograph.org.uk_-_8146355.jpg"
     },
     {
       "name": "Whittle Building and rounded link from Granta Place",
@@ -24,6 +34,7 @@
   ],
   "issues": [
     "The roof junctions, upper courses, glazing and tracery are estimates from the survey and photographs. The north return door and joinery are inferred. Large parts of the lower outer wall are obscured in the photographs.",
-    "Recessed iron screens stand in for the service openings on the solid game footprint. The drive below the building, the cloister interior and the separate high boundary wall are outside this building study."
+    "Recessed iron screens stand in for the service openings on the solid game footprint. The drive below the building and the cloister interior remain closed.",
+    "The separate whittleFen plan follows the edge of Coe Fen meadow w3998382 and the projecting corner of the Herbal Garden w157556348. The offset from the building, coping heights and changes of level, ivy, brambles, trees, bench and litter bin are estimated from photographs of 2014–26. The meadow is much drier in the August 2026 view. The public paths and the service approach retain their mapped lines."
   ]
 }

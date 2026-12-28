@@ -5,11 +5,19 @@
       "address": "Bateman Street, Cambridge",
       "source": "https://democracy.cambridge.gov.uk/documents/s9318",
       "windows": "Pale brick with buff stone, dark pantiles, coped gables and leaded lights between stone mullions, also seen in a photograph by Jo Edkins of 2019."
+    },
+    {
+      "name": "Bateman Street entrance and St Eligius Street return",
+      "address": "Bateman Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:St_Eligius_Street_-_geograph.org.uk_-_5511493.jpg",
+      "windows": "Mr Ignavy, 29 October 2016. A low pantiled wing stands in front of a cross gable. An arched door with a stone balcony, a taller stair bay and a high stack separate it from the corner. Four leaded lights below three face Bateman Street on the corner."
     }
   ],
   "issues": [
-    "The number of windows, the two ways in, the court and the range of 1997 to 1999 are estimates.",
-    "Eaves, ridges and the extent of each part come from the Environment Agency 1 m survey flown on 11 December 2019."
+    "The stair bay and cross gable, entrance recess, balustrade, stack and low hedge are estimated from the 2016 photograph. Planting obscures the base of the porch.",
+    "The corner gutter line is estimated at 6.77 m from its gap above the first-floor lintel. The two crossing roofs retain the 11.7 m ridge. The concealed hip and stack positions behind the landing are approximate.",
+    "The remaining window counts, entrances along St Eligius Street, court and range of 1997 to 1999 are estimates.",
+    "The main eaves and ridges follow the Environment Agency 1 m survey flown on 11 December 2019."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-28"
 }

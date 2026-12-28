@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Museum of Archaeology and Anthropology",
+      "address": "Downing Street, south side, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Museum_of_Archaeology_and_Anthropology,_Cambridge_-_geograph.org.uk_-_4003293.jpg",
+      "windows": "Kate Jewell, 17 May 2014, looking east. The nearest tall window has two lights and a transom. A smaller light across the downpipe precedes the triple groups. Shallow relieving arches, varied brown bricks with pale joints, stone strings, vents and a narrow freestanding display identify the range."
+    },
+    {
+      "name": "MAA public entrance",
+      "address": "Downing Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:A_round_the_colleges_route_to_Downing_Street_(138)_-_geograph.org.uk_-_6011936.jpg",
+      "windows": "Basher Eyre, 9 December 2018. Museum lettering is visible inside the glazed lobby behind open panelled timber doors. The stone jambs have wider feet and projecting heads. OSM entrance n1958632378 is on this frontage. The original court door is on a different elevation."
+    }
+  ],
+  "lastVerified": "2026-12-28",
+  "issues": [
+    "Doors are shown closed as in the 2014 view. Recess depths, mortar colour, pipe offsets, vent spacing and bays beyond the photograph are estimates.",
+    "The directory has an original decorative panel. Its position and the current exhibition display are uncertain. The two photographs have different lighting."
+  ]
+}

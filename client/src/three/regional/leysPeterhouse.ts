@@ -45,7 +45,7 @@ const low = (at: number[]): Light => ({ y: 1.05, h: 1.6, w: 1.25, at, lights: 2,
   high = (at: number[]): Light => ({ y: 4.25, h: 1.9, w: 1.25, at, lights: 2, rise: 0.5, rails: [0.5] })
 
 /** The front to the court. Distances run from the end with the stair tower. */
-function courtFront(k: Kit, a: Vec2, b: Vec2, east: boolean, ridge: number, half: number) {
+export function courtFront(k: Kit, a: Vec2, b: Vec2, east: boolean, ridge: number, half: number) {
   onSide(k, a, b, (w) => {
     const at = (list: number[]) => list.map((x) => (east ? w - x : x)).sort((p, q) => p - q)
     const span = (x: number, X: number): Vec2 => (east ? [w - X, w - x] : [x, X])
