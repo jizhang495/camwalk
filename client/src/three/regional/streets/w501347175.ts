@@ -58,6 +58,11 @@ export default {
     // 2D. The short mapped walk w1153597166 passes through the south
     // range roughly 31.6 m from its west end. Keep an open bay right
     // through to paving w1153597163 and a higher range on Market Square.
+    // Wileman Way looking west, Hugh Venables, 16 March 2024.
+    // https://www.geograph.org.uk/photo/7729277
+    // Two buff storeys below the narrow lights and pale projecting bands.
+    // Estimate the glazed screen in the four bays west of the passage.
+    // Its exact ends, recess depths and the stores farther east are uncertain.
     [
       'w501347108',
       'cityFlats',
@@ -71,14 +76,28 @@ export default {
           { edge: 1, deep: 16.2, roof: 'flat', eaves: 18.5 },
         ],
         walls: {
-          0: ['FPFPFFPPFFPFFPPFPF', 'FFFDFFWWFFTFLLFFFF'],
+          0: [
+            '.............nnnnn',
+            'nnnnnnnnnnnnnnnnnn',
+            'nnnnnnnnnnnnnnnnnn',
+            'ssssssssssssssssss',
+            '...D..XXXXT.LLFFFF',
+          ],
           1: ['FFPFFPFFPFF', 'XXXXXDXXXXX'],
           3: ['FPFFPFF', 'FFFDFFF'],
           4: ['FFP.FFF', 'LLL.LLL'],
           5: ['FFPFFF', 'FPFFDF'],
         },
-        clad: { 4: ['.', 't'] },
-        sizes: { ...grid.sizes, T: [2.8, 3.15, 0] },
+        clad: { 0: ['.', '.', '.', 'b', '.'], 4: ['.', 't'] },
+        finishes: { ...square.finishes, b: square.base },
+        sizes: { ...grid.sizes, n: [0.82, 2.37, 1], s: [0.84, 2.05, 1], T: [2.8, 3.15, 0] },
+        recesses: {
+          0: {
+            deep: 0.22,
+            sill: 0.23,
+            screen: { deep: 0.58, frame: 'enamel:#342e30', glass: 'glass:#2c5356' },
+          },
+        },
       },
     ],
     // 2F. Two stair cores on the garden side. The long wall facing

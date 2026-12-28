@@ -28,6 +28,17 @@ const flats = {
   sizes: { w: [1.28, 1.27, 2], J: [1.5, 2.05, 2] },
 } satisfies BlockOptions
 
+// John Sutton, 8 May 2022. The two blocks framing Yeoman Drive have pale
+// buff bricks, dark joinery and warm white trim. The left one is in shade.
+// https://www.geograph.org.uk/photo/7167359
+const yeoman = {
+  ...flats,
+  wall: 'brick:#c7b7a3:#b3a69a:0.64',
+  frame: '#465159',
+  trim: '#eeeae2',
+  finishes: { c: 'render:#eee9de' },
+} satisfies BlockOptions
+
 export default {
   tarmac: true,
   blocks: [
@@ -129,7 +140,7 @@ export default {
       'w190828042',
       'gardenCourt',
       {
-        ...flats,
+        ...yeoman,
         front: 0,
         eaves: 12.4,
         ridge: 14.7,
@@ -153,13 +164,16 @@ export default {
       'w1460179543',
       'gardenCourt',
       {
-        ...flats,
+        ...yeoman,
         front: 0,
         eaves: 11.5,
         ridge: 13.8,
         floors: 4,
         walls: { 0: ['wBJgnBw', 'wFwDnFw'], 1: ['nJn', 'nwn'], 2: ['wnWnWnw'], 3: ['BJw', 'Fww'] },
-        clad: { 0: ['.c...c.'], 3: ['c..'] },
+        // The cream surrounds stop below the top balconies. A narrower
+        // strip picks out the recessed stair between them.
+        clad: { 0: ['...c...', '.c.c.c.', '.c.c.c.'], 3: ['c..'] },
+        widths: { 0: [0.91, 1.26, 0.96, 0.74, 0.96, 1.26, 0.91] },
         fences: [
           ['hedge', [0.6, -3], [7.6, -3], 0.88],
           ['hedge', [10.4, -3], [17.45, -3], 0.88],

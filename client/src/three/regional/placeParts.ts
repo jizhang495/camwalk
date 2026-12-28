@@ -194,14 +194,15 @@ export function glazed(
   h: number,
   {
     frame = '#eceae3',
+    glass = 'glass:#46505a',
     lights = 2,
     transom = 0,
     sill = 'stone:#d5cbb9',
     lintel = '',
-  }: { frame?: string; lights?: number; transom?: number; sill?: string; lintel?: string } = {}
+  }: { frame?: string; glass?: string; lights?: number; transom?: number; sill?: string; lintel?: string } = {}
 ) {
   const mid = y + h / 2
-  k.box(x, mid, 0.012, w - 0.04, h - 0.04, 0.03, 'glass:#46505a')
+  k.box(x, mid, 0.012, w - 0.04, h - 0.04, 0.03, glass)
   for (let i = 0; i <= lights; i++)
     k.box(x + (i / lights - 0.5) * (w - 0.06), mid, 0.032, i % lights ? 0.07 : 0.06, h, 0.06, frame)
   for (const v of [0.03, h - 0.03, ...(transom ? [h * transom] : [])])

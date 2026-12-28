@@ -33,19 +33,28 @@ import {
 } from './homeVilla'
 
 export const glass = 'glass:#354153'
-// Curtains, blinds and lit walls behind the panes differ from room to room.
+// A mix of open rooms, reflected sky and pale blinds behind the bars.
+// Keep the same pane colour when the joinery changes detail level.
 const rooms = [
-  glass,
-  'glass:#4a545b',
-  'glass:#2f3a49',
-  'glass:#626a6b',
-  glass,
-  'glass:#3d4a57',
-  'glass:#767a76',
+  'glass:#607481',
+  'glass:#889395',
+  'glass:#404c5a',
+  'glass:#a4a6a1',
+  'glass:#4e6170',
+  'glass:#657179',
+  'glass:#aeaaa0',
 ]
 /** Height of a painted foot over the datum. */
 export const plinthHigh = 0.38
 export const room = (n: number) => rooms[Math.abs(Math.floor(n)) % rooms.length]
+// Keep each pane's base tint when the bars and reflections come into view.
+// Terrace openings round their position. The simplified back windows in
+// homeVilla keep the fraction. Ordinary casements share one room.
+export function lightRoom({ options, seed }: HomePlan, { x, low, plain }: Hole, i: number) {
+  if (!options.thrift && plain && options.flatBacks) return room(seed + i + x * 7 + low * 3)
+  if (options.thrift || options.glazing === 'sash') return room(seed + Math.round(x * 7 + low * 3) + i)
+  return room(seed + x * 7 + low * 3)
+}
 const white = '#f0efea'
 const lead = '#6b6e70'
 
@@ -359,13 +368,15 @@ export function casement(
   frame = white,
   seed = 0,
   /** Width of the frame of a bay, where the panes of the next side would come through behind it. */
-  corner?: number
+  corner?: number,
+  tint?: string
 ) {
   const f = corner ?? 0.055,
     deep = 0.075,
     within = corner ? corner - 0.002 : 0.02
   const y = low + h / 2
-  sheet(k, x - w / 2 + within, x + w / 2 - within, low + 0.02, low + h - 0.02, z, room(seed + x * 7 + low * 3))
+  const pane = seed + x * 7 + low * 3
+  windowGlass(k, x, y, z, w - 2 * within, h - 0.04, pane, false, tint ?? room(pane))
   for (const s of [-1, 1]) {
     bar(k, x + s * (w / 2 - f / 2), y, z + deep / 2, f, h, deep, frame)
     bar(k, x, y + s * (h / 2 - f / 2), z + deep / 2, w - 2 * f, f, deep, frame)
@@ -404,7 +415,8 @@ function sashes(
   h: number,
   lights: 1 | 2,
   frame: string,
-  seed: number
+  seed: number,
+  tint?: string
 ) {
   const f = 0.053,
     inner = w - 2 * f
@@ -414,7 +426,7 @@ function sashes(
     // The upper sash slides in front of the lower one.
     const [low, high] = s < 0 ? [y - h / 2 + f, y] : [y, y + h / 2 - f]
     const face = z + (s < 0 ? 0.004 : 0.026)
-    windowGlass(k, x, (low + high) / 2, face, inner, high - low, seed + x * 7 + y * 3, s < 0)
+    windowGlass(k, x, (low + high) / 2, face, inner, high - low, seed + x * 7 + y * 3, s < 0, tint)
     if (lights > 1) sheet(k, x - 0.012, x + 0.012, low, high, face + 0.012, frame)
   }
   bar(k, x, y, z + 0.034, inner, 0.062, 0.062, frame)
@@ -462,8 +474,9 @@ export function paintWindow(k: Kit, plan: HomePlan, o: Hole, wall: number) {
     const each = (w - (pairs - 1) * 0.1) / pairs
     for (let i = 0; i < pairs; i++) {
       const at = x + (i - (pairs - 1) / 2) * (each + 0.1)
-      if (o.plain) casement(k, at, low, each, h, -deep, 1, 'top', frame, seed)
-      else sashes(k, at, low + h / 2, -deep, each, h, seed % 3 ? 1 : 2, frame, seed)
+      const tint = lightRoom(plan, o, i)
+      if (o.plain) casement(k, at, low, each, h, -deep, 1, 'top', frame, seed, undefined, tint)
+      else sashes(k, at, low + h / 2, -deep, each, h, seed % 3 ? 1 : 2, frame, seed, tint)
       if (i) bar(k, at - each / 2 - 0.05, low + h / 2, -deep / 2 - 0.005, 0.12, h, deep + 0.01, sill ?? frame)
       if (options.panes && !o.plain)
         smallPanes(

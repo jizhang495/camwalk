@@ -31,6 +31,24 @@ const plaza: BlockOptions = {
   sizes: { F: [1.32, 2.28, 1], w: [1.31, 1.71, 2], B: [2.15, 2.28, 3], D: [1.96, 2.65, 2] },
   paths: false,
 }
+// Hugh Venables, 1 June 2024, looking across the square from Patagonia Way.
+// https://www.geograph.org.uk/photo/8211509
+// Edge 3 on both shop wings. The turquoise panels turn the corners and
+// cover the slab edges. Dark frames and a high transom sit inside pale
+// stretcher brick reveals. Colours on the short returns are inferred.
+const shops = {
+  ...plaza,
+  wall: 'brick:#c9bcb0:#9f9489:0.36',
+  base: 'brick:#695850:#88786c:0.48',
+  trim: '#515759',
+  frame: '#2b3338',
+  sill: '#343a3d',
+  glazing: 'top',
+  rail: 'panel:#409894',
+  slab: '#365958',
+  bands: [],
+  sizes: { ...plaza.sizes, F: [1.16, 2.1, 1], w: [1.04, 1.92, 1], B: [2.15, 2.28, 2] },
+} satisfies BlockOptions
 const mews: BlockOptions = {
   floors: 2,
   eaves: 6.15,
@@ -54,7 +72,7 @@ export default {
       'w1072031845',
       'cityFlats',
       {
-        ...plaza,
+        ...shops,
         walls: {
           0: ['FwB', 'DXX'],
           1: ['nPwFwggwFPwwgn', 'wLwwLDDwLLwwDL'],
@@ -71,8 +89,8 @@ export default {
       'w1072031846',
       'cityFlats',
       {
-        ...plaza,
-        wall: 'gault:#d1bda0',
+        ...shops,
+        wall: 'brick:#c7b9a9:#9e9387:0.38',
         walls: {
           0: ['wFB', 'DXX'],
           1: ['nwPwgFwFwgPwn', 'wLLwDwLLwDwLw'],

@@ -13,9 +13,11 @@ import type { StreetStudy } from '../streetStudies'
 // https://democracy.cambridge.gov.uk/documents/s6319/110876FUL%20Service%20Station%20Histon%20Rd.pdf
 //
 // Measured: eaves and ridges, Environment Agency 1 m height survey of 11 December
-// 2019. It has none for Cranwell Court and the garages. No photograph of any of
-// these was found: windows, doors, colours and the shape of the roofs over Prince
-// Henry Court are estimates.
+// 2019. It has none for Cranwell Court and the garages. N Chadwick, 5 June 2021,
+// https://www.geograph.org.uk/photo/7068425 shows the deep red-brown brick of
+// Cranwell Court, pale frames in pairs and dark fascia. Estimate the colour
+// against Castle Hill in the same backlight. The hedge hides the entrances.
+// Other windows, doors, finishes and the roofs over Prince Henry Court are estimates.
 export default {
   homes: [
     {
@@ -64,16 +66,20 @@ export default {
         front: 0,
         eaves: 7.7,
         ridge: 9.2,
-        wall: 'gault:#b99f70',
-        cover: 'concrete:#5a4a41',
+        wall: 'brick:#704e44:#84695b:0.68',
+        cover: 'concrete:#544943',
+        trim: '#4b3c34',
+        gutter: '#332e2a',
+        frame: '#e0dfdb',
+        glazing: 'top',
         roof: 'hip',
         walls: {
-          0: ['WsWWsWWsW', 'WsWWsWWsW', 'WDWWDWWDW'],
+          0: ['w.ww.ww.w', 'w.ww.ww.w', 'wDwwDwwDw'],
           2: ['WWsWWsWW', 'WWsWWsWW', 'WWsWWsWW'],
           1: ['w..w', 'w..w', 'w..w'],
           3: ['w..w', 'w..w', 'w..w'],
         },
-        sizes: { W: [1.8, 1.25, 2], D: [1.7, 2.3, 2] },
+        sizes: { w: [1.29, 1.83, 1], W: [1.8, 1.25, 2], D: [1.7, 2.3, 2] },
       },
     ],
     [

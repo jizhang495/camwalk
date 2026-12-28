@@ -25,6 +25,16 @@ export type Picture = string[]
 export const letters = '.wWnsFJPBRACgIXDdGLUT'
 export type Size = [wide: number, high: number, lights: number]
 
+/** A flush elevation with recessed windows in place of applied brick piers. */
+export type Recess = {
+  /** Depth behind the wall for ordinary windows (w, W, n, s, F, P). */
+  deep: number
+  /** Projection of the sills and horizontal bands in front of the wall. */
+  sill: number
+  /** Join adjacent X bays into one glazed screen with its own lining. */
+  screen?: { deep: number; frame: string; glass: string; fullHeight?: boolean }
+}
+
 export type RoofShape =
   | 'flat'
   | 'gable'
@@ -137,6 +147,8 @@ export type BlockOptions = RoofOptions & {
   widths?: Record<number, number[]>
   /** Sizes of the openings by letter. */
   sizes?: Partial<Record<string, Size>>
+  /** Recessed joinery by edge. Doors and through passages keep their own depths. */
+  recesses?: Record<number, Recess>
   /** Top of the openings above each floor. */
   head?: number
   /** Panels by edge, drawn like `walls` with the letters of `finishes`. A dot is the plain wall. */

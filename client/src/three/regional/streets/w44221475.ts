@@ -12,6 +12,13 @@ import type { StreetStudy } from '../streetStudies'
 // garden details, shop display and unmeasured heights are estimates. No
 // evidence for a current shop name or the precise ornament on each lintel.
 
+// The two corners of Canterbury Close, Mr Ignavy, 9 April 2026.
+// https://commons.wikimedia.org/wiki/File:Canterbury_Street_-_Canterbury_Close_-_geograph.org.uk_-_8292990.jpg
+// The 72a/72b sign is on the smooth white house. Across the close the
+// red bricks frame roughcast bays and turn onto a buff end.
+// Estimate the bay and lean-to sizes against the surveyed main eaves.
+const cornerBrick = 'brick:#924c3c:#a88d79:0.78'
+
 const older: HomeChange = {
   road: 'w4076093',
   ...archedDoor,
@@ -55,12 +62,28 @@ export default {
   homes: [
     // Row along the footpath to the rec. The short end looks onto the close.
     {
-      type: 'leanPorch',
+      type: 'renderedRow',
       edge: 2,
       depth: 9.35,
       eaves: 6,
       ridge: 7.8,
-      wall: 'gault:#ad9876',
+      cover: 'plain:#59413b',
+      crest: '#70483b',
+      gutter: '#302d2a',
+      trim: '#52463d',
+      stackWall: cornerBrick,
+      stackBand: cornerBrick,
+      wall: cornerBrick,
+      upper: 'dash:#b6a28c',
+      split: 2.05,
+      sides: 'gault:#c9ac78:#a38c6e:0.68',
+      quoins: cornerBrick,
+      porch: 'arch',
+      door: 1.2,
+      upperWindows: [[0.23, 1.02, 1]],
+      bay: { shape: 'square', wide: 2.48, out: 0.58 },
+      heads: [2.56, 5.7],
+      tall: [1.52, 1.55],
       garden: 'beds',
       drive: 'none',
       paving: 'flags',
@@ -73,10 +96,30 @@ export default {
             each: {
               0: { paint: doors[3] },
               1: { paint: doors[1], garden: 'wall' },
-              2: { paint: doors[4], panels: 'board:#e3dbcd' },
-              3: { paint: doors[2] },
-              4: { paint: doors[0], garden: 'hedge' },
-              5: { paint: doors[3], garden: 'open' },
+              2: { paint: doors[4], bay: { apron: 'board:#e3e5e1' } },
+              3: { paint: doors[2], upper: 'dash:#c0af94' },
+              4: { paint: doors[0], garden: 'hedge', upper: 'dash:#ac9283' },
+              5: {
+                paint: doors[3],
+                garden: 'open',
+                walls: { right: { upper: [[0.47, 1.12, 2, 5.54, 1.05]] } },
+                add: [
+                  {
+                    at: [5.2, 7, 0.4, 8.9],
+                    wing: {
+                      eaves: 2.95,
+                      ridge: 3.9,
+                      roof: 'lean',
+                      cover: 'plain:#70483b',
+                      wall: 'gault:#ceae82:#a58d74:0.65',
+                      walls: {
+                        front: { lower: [[0.5, 0.86, 1, 2.42, 1.05]] },
+                        right: { lower: [[0.76, 0.96, 2, 2.48, 1.04]] },
+                      },
+                    },
+                  },
+                ],
+              },
             },
           },
         ],
@@ -151,6 +194,20 @@ export default {
             crossing: 5.13,
             ridge: 7.2,
             depth: 6,
+            roof: 'hip',
+            cover: 'plain:#654239',
+            crest: '#754d43',
+            gutter: '#2e2b2c',
+            wall: 'render:#ebeae7',
+            quoins: cornerBrick,
+            glazing: 'bars',
+            lower: [[0.73, 2.28, 3]],
+            upperWindows: [
+              [0.24, 1.14, 2],
+              [0.73, 1.5, 2],
+            ],
+            tall: [1.48, 1.55],
+            heads: [2.5, 5.45],
             paint: doors[2],
             rear: [3.1, 3.7, 'lean'],
             garden: 'open',

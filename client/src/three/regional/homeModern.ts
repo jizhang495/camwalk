@@ -65,11 +65,28 @@ export function cladding(
   }
 }
 
-export type Rail = 'glass' | 'bars' | `#${string}` | `glass:#${string}`
-/** Balustrade facing +Z from X0 to X1: a sheet of glass or upright bars, in a colour. */
+export type Rail = 'glass' | 'bars' | `#${string}` | `glass:#${string}` | `panel:#${string}`
+export const panelDepth = 0.06
+export const panelPaint = (rail?: Rail) => (rail?.startsWith('panel:') ? 'enamel:' + rail.slice(6) : undefined)
+
+/** Balustrade facing +Z from X0 to X1. Solid panels have their outside face at Z. */
 export function balustrade(k: Kit, x0: number, x1: number, y: number, z: number, kind: Rail, high = 1.1) {
   const w = x1 - x0,
     x = (x0 + x1) / 2
+  const paint = panelPaint(kind)
+  if (paint) {
+    // Powder-coated sheets with narrow vertical joints below a folded top rail.
+    const seam = dim(paint, 0.72)
+    const count = Math.max(1, Math.round(w / 0.36))
+    const cap = y + high - 0.1
+    k.box(x, y + high / 2, z - panelDepth / 2, w, high, panelDepth, paint)
+    for (let i = 1; i < count; i++) {
+      const at = x0 + (w * i) / count
+      sheet(k, at - 0.006, at + 0.006, y, cap, z + 0.01, seam)
+    }
+    sheet(k, x0, x1, cap, cap + 0.014, z + 0.01, seam)
+    return
+  }
   if (kind.startsWith('glass')) {
     const iron = kind.split(':')[1] ?? '#55595c'
     const pane = 'plateGlass:#a9c4c6'

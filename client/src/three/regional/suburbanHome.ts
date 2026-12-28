@@ -3,7 +3,19 @@ import type { Feature, Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { foundationLevel, wallProfile } from '../foundations'
 import { walkHeight } from '../walkHeight'
-import { coat, colourOf, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
+import {
+  coat,
+  colourOf,
+  dim,
+  face,
+  flat,
+  panel,
+  shaded,
+  sheet,
+  soldiers,
+  type Coat,
+  type Point,
+} from './homeFinish'
 import {
   casement,
   paintBay,
@@ -16,7 +28,7 @@ import {
   paintWall,
   paintWindow,
   plinthHigh,
-  room,
+  lightRoom,
   type Hole,
 } from './homeFronts'
 import { paintGarden } from './homeGarden'
@@ -168,7 +180,7 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
   // Openings named in the street file take the place of the usual ones.
   const planned = (about: WallPlan, upper: number) => {
     const bay = block === plan.main && endBays(plan).find((e) => e.edge === edge)?.bay
-    const behind = (x: number, wd: number, floor: 1 | 2) =>
+    const behind = (x: number, wd: number, floor: number) =>
       bay && bay.storeys >= floor && Math.abs(x - bay.centre) < (wd + bay.wide - 0.1) / 2
     if (about.door !== undefined) {
       const step = groundAt(plan, edge, about.door * w, 0.96, inStreet) + 0.07
@@ -183,7 +195,7 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
     for (let i = 1; i < floors; i++)
       for (const [at, wd, n = 1, head = upper, h = high] of about.upper ?? []) {
         const top = head + (i - 1) * storey
-        if (top < roofAt + 0.3 && !behind(at * w, wd, 2))
+        if (top < roofAt + 0.3 && !behind(at * w, wd, i + 1))
           add({ x: at * w, w: wd, low: top - h, top, lights: n })
       }
     for (const [at, wd, n = 1, head, h] of about.gable ?? []) inGable(at * w, wd, n, head, h)
@@ -244,20 +256,21 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
         jamb
       )
     const bays = frontBays(plan)
-    const behind = (x: number, wd: number, low: boolean) =>
-      bays.some((b) => (low || b.storeys === 2) && Math.abs(x - u(b.centre)) < (wd + b.wide - 0.1) / 2)
-    // The wall behind a bay stays closed.
+    const behind = (x: number, wd: number, floor: number) =>
+      bays.some((b) => b.storeys >= floor && Math.abs(x - u(b.centre)) < (wd + b.wide - 0.1) / 2)
+    // Close the wall only as high as the bay. A third storey can have
+    // paired sashes directly above a two-storey projection.
     for (const [at, wd, n = 1, head, h] of options.lower ?? []) {
       const x = place(at)
       const top = head ?? heads(0)
-      if (behind(x, wd, true)) continue
+      if (behind(x, wd, 1)) continue
       if (n) between({ x, w: wd, low: top - (h ?? low), top, lights: n })
       else store(x, wd, head, h)
     }
     for (let i = 1; i < floors; i++)
       for (const [at, wd, n = 1, head, named] of options.upperWindows ?? []) {
         const x = place(at)
-        if (behind(x, wd, false)) continue
+        if (behind(x, wd, i + 1)) continue
         // A small window over the stair is shorter.
         const h = named ?? (wd < 0.7 && n === 1 && glazing !== 'sash' ? Math.min(high, 0.95) : high)
         const top = head === undefined ? heads(i) : head + (i - 1) * storey
@@ -428,19 +441,20 @@ function finishOf(plan: HomePlan, block: Block, edge: Edge): (y: number) => Coat
 
 // Fit the same recess with a single plane. The frame meets the panes
 // edge to edge, without a second surface just behind the glass.
-function distantWindow(k: Kit, { options, seed }: HomePlan, { x, w, low, top, deep, lights }: Hole) {
+function distantWindow(k: Kit, plan: HomePlan, o: Hole) {
+  const { options } = plan
+  const { x, w, low, top, deep, lights } = o
   const left = x - w / 2
   const frame = options.frame ?? '#eeece4'
   const bar = Math.min(0.065, w / (3 * lights), (top - low) / 3)
   const pitch = (w - bar) / lights
-  const n = seed + Math.round(x * 7 + low * 3)
   // paintWall allows a centimetre below the sill.
   sheet(k, left, left + w, low - 0.01, low + bar, -deep, frame)
   sheet(k, left, left + w, top - bar, top, -deep, frame)
   for (let i = 0; i <= lights; i++) {
     const l = left + i * pitch
     sheet(k, l, l + bar, low + bar, top - bar, -deep, frame)
-    if (i < lights) sheet(k, l + bar, l + pitch, low + bar, top - bar, -deep, room(n + i))
+    if (i < lights) sheet(k, l + bar, l + pitch, low + bar, top - bar, -deep, lightRoom(plan, o, i))
   }
 }
 
@@ -568,11 +582,28 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block, distant: boolean) {
         for (const [i, y] of (options.bandAt ?? [split - 0.1, split + 0.85]).slice(0, far ? 1 : 6).entries()) {
           const up = y + courseHigh(options, i)
           const [l, r] = under(tops, up)
-          for (const [a, b] of gaps(w, y, up, blocked, 0.1))
-            if (Math.min(b, r) - Math.max(a, l) > 0.05)
-              if (options.thrift && !far && edge.face === 'front' && /band|both/.test(options.cogged ?? ''))
-                cogs(k, Math.max(a, l), Math.min(b, r), y, up - y, coat(band), phase)
-              else panel(k, Math.max(a, l), Math.min(b, r), y, up, 0.012, coat(band), phase)
+          for (const [a, b] of gaps(w, y, up, blocked, 0.1)) {
+            const from = Math.max(a, l),
+              to = Math.min(b, r)
+            if (to - from <= 0.05) continue
+            if (options.thrift && !far && edge.face === 'front' && /band|both/.test(options.cogged ?? ''))
+              cogs(k, from, to, y, up - y, coat(band), phase)
+            else if (options.soldierBand && !far && !distant)
+              soldiers(
+                k,
+                [
+                  [from, y, 0.012],
+                  [to, y, 0.012],
+                  [to, up, 0.012],
+                  [from, up, 0.012],
+                ],
+                coat(band),
+                up - y,
+                from,
+                to
+              )
+            else panel(k, from, to, y, up, 0.012, coat(band), phase)
+          }
         }
       if (block === plan.main && plinth && !joinedEdge(edge))
         for (const [a, b] of gaps(w, foot, foot + plinthHigh, blocked, 0))
