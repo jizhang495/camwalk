@@ -101,7 +101,7 @@ export function steelWindow(
   o: Opening,
   cols: number,
   rows: number,
-  { heavy = 0, sill = true, z = 0 } = {}
+  { heavy = 0, sill = true, sillFinish = stone, z = 0 } = {}
 ) {
   const { x, w, sill: lo, head: hi, depth } = o,
     h = hi - lo,
@@ -116,7 +116,7 @@ export function steelWindow(
   if (!sill) return
   const front = z + 0.07,
     wide = w / 2 + 0.06
-  flat(k, [x - wide, x + wide], [lo - 0.14, lo], front, stone)
+  flat(k, [x - wide, x + wide], [lo - 0.14, lo], front, sillFinish)
   sheet(
     k,
     [
@@ -125,7 +125,7 @@ export function steelWindow(
       [x + wide, lo + 0.012, back + 0.01],
       [x - wide, lo + 0.012, back + 0.01],
     ],
-    stone
+    sillFinish
   )
 }
 
@@ -309,9 +309,9 @@ export function cornice(k: Kit, w: number, y: number, ends: Vec2 = [0, 0], tints
 }
 
 /** Stone band at the head of the ground floor: frieze, moulding and blocking course. */
-export function band(k: Kit, w: number, [lo, mid, top]: P3, [l, r]: Vec2 = [0, 0], z = 0) {
+export function band(k: Kit, w: number, [lo, mid, top]: P3, [l, r]: Vec2 = [0, 0], z = 0, finish = stone) {
   const part = (a: number, b: number, d: number) =>
-    k.box((r - l) * d * half, (a + b) / 2, z + d / 2 - 0.05, w + (l + r) * d, b - a, d + 0.1, stone)
+    k.box((r - l) * d * half, (a + b) / 2, z + d / 2 - 0.05, w + (l + r) * d, b - a, d + 0.1, finish)
   part(lo, mid - 0.02, 0.05)
   part(mid - 0.02, mid + 0.1, 0.17)
   part(mid + 0.1, mid + 0.22, 0.24)

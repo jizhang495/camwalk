@@ -19,14 +19,16 @@ import type { BuildingDetail } from './types'
 // five storeys of lecture rooms and plant beside Tennis Court Road.
 // https://www.geograph.org.uk/photo/7167497 (lane face, about 2022), from which
 // bays and storeys are scaled.
+// M J Richardson, 23 April 2010, https://www.geograph.org.uk/photo/1837891
+// shows the radial brickwork, projecting blue rims and two different recesses.
 // https://www.cambridge2000.com/cambridge2000/html/0006/P6061127.html (lane and
 // south faces, 6 June 2000).
 // The survey shows a square tower of 21 by 19 m. The map gives its western third
 // to the main building, so the whole tower is drawn here and left out there.
 // Heights of the cornice and roof: Environment Agency 1 m survey. The north face
 // follows the others and is an estimate, like the bins and the stair.
-const black = 'paintedStock:#494b4f',
-  orange = 'paintedStock:#c4864c',
+const plinth = 'stock:#a8c1ec:#828489:0.32',
+  orange = 'paintedStock:#c28c55',
   white = '#e9e6dc',
   panel = '#23252b',
   blue = '#27418f',
@@ -49,7 +51,7 @@ type Side = {
   piers: Vec2[]
   bays: Bay[]
   /** Openings of the base in each bay: windows, a doorway or a goods door. */
-  ground: ('windows' | 'door' | 'goods' | 'blind')[]
+  ground: ('windows' | 'delivery' | 'door' | 'goods' | 'blind')[]
   studs?: boolean
 }
 
@@ -87,16 +89,46 @@ function pier(k: Kit, [x, X]: Vec2, stud: boolean) {
 
 /** Round window in a ring of brick, with a small square light below it. */
 function roundel(k: Kit, x: number, y: number, half: number, small: number) {
-  const z = back + 0.012,
-    light = small < base ? lean(small - 0.48) + 0.012 : z + 0.012
-  ring(k, x, y, z, 1.08, 1.32, 'paintedStock:#d6a06a', 16)
-  for (const s of [-1, 1]) {
-    const [a, b] = s < 0 ? [x - half, x - 1.06] : [x + 1.06, x + half]
-    block(k, [a, b], [y - 0.13, y + 0.13], [back, back + 0.1], white, 'ftu')
+  const n = 36,
+    brick = 'stock:#ffeeca:#d3aa79:0.46',
+    pane = y < 7 ? 'glass:#5e7280' : 'glass:#86a6be'
+  // Turn the courses around the opening. Four 2 m repeats give 104 radial
+  // joints at a mean radius of 1.21 m. The inner bevel seats the single pane.
+  const edge = (i: number) => {
+    const a = (2 * Math.PI * i) / n
+    const at = (r: number, dz: number): P3 => [x + r * Math.cos(a), y + r * Math.sin(a), back + dz]
+    return [at(0.98, 0.024), at(1.02, 0.067), at(1.1, 0.067), at(1.32, 0.012)]
   }
-  disc(k, x, y, z + 0.012, 1.1, 'glass:#456067', 16)
-  ring(k, x, y, z + 0.03, 0.98, 1.12, blue, 16)
-  glazing(k, [x - 0.5, x + 0.5], [small - 0.48, small + 0.48], light, blue, glass, { edge: 0.1 })
+  let [a, b, c, d] = edge(0)
+  for (let i = 1; i <= n; i++) {
+    const [A, B, C, D] = edge(i),
+      v = (8 * (i - 1)) / n,
+      V = (8 * i) / n
+    k.tri([x, y, back + 0.024], a, A, pane)
+    face(k, [a, b, B, A], '#29323c')
+    face(k, [b, c, C, B], '#415d91')
+    k.tri(c, d, D, brick, [
+      [0, v],
+      [0.22, v],
+      [0.22, V],
+    ])
+    k.tri(c, D, C, brick, [
+      [0, v],
+      [0.22, V],
+      [0, V],
+    ])
+    a = A
+    b = B
+    c = C
+    d = D
+  }
+  for (const s of [-1, 1]) {
+    const [l, r] = s < 0 ? [x - half, x - 1.1] : [x + 1.1, x + half]
+    block(k, [l, r], [y - 0.15, y - 0.045], [back, back + 0.12], white, 'ftu')
+    block(k, [l, r], [y - 0.045, y + 0.14], [back, back + 0.105], 'metal:#abb1ad', 'flrt')
+  }
+  const light = (small < base ? lean(small - 0.48) : back) + 0.024
+  glazing(k, [x - 0.53, x + 0.53], [small - 0.48, small + 0.48], light, '#405d92', pane)
 }
 
 /** Brick between two piers with its windows. */
@@ -133,7 +165,7 @@ function bay(k: Kit, x: number, X: number, kind: Bay) {
   } else {
     // The lower round window drops into the base, which rises to meet it.
     rect(k, x, X, 4.9, eaves, back, orange)
-    rect(k, x, X, base - 0.1, 6.6, back + 0.006, black)
+    rect(k, x, X, base - 0.1, 6.6, back + 0.006, plinth)
     roundel(k, c, 11.5, half, 9.4)
     roundel(k, c, 6, half, 3.8)
     return
@@ -188,7 +220,36 @@ function cheek(k: Kit, x: number, y: number, h: number) {
   }
 }
 
-/** Leaning base of blue-black brick with its small windows and doors. */
+/** Three leaves with opposed triangular insets and round louvred vents. */
+function deliveryDoors(k: Kit, mid: number, w: number, head: number, z: number, recessed: boolean) {
+  const pitch = w / 3,
+    inset = recessed ? '#a8997d' : '#e6e5dc',
+    frame = recessed ? '#252627' : '#40413e'
+  rect(k, mid - w / 2, mid + w / 2, foot, head, z, panel)
+  for (let i = -1; i <= 1; i++) {
+    const x = mid + i * pitch,
+      r = pitch / 2 - 0.07
+    for (let row = 0; row < 2; row++) {
+      const y = (head + 0.13) / 2 + (row - 0.5) * pitch
+      rect(k, x - r - 0.05, x + r + 0.05, y - r - 0.045, y + r + 0.045, z + 0.012, frame)
+      const upright = row === 0 ? i !== 0 : i === 0
+      for (const s of [-1, 1]) {
+        const p = (u: number, v: number): P3 =>
+          upright ? [x + s * u, y + s * v, z + 0.024] : [x + s * v, y - s * u, z + 0.024]
+        k.tri(p(-r, r), p(0, 0.05), p(r, r), inset)
+      }
+      if (row && i !== 0) continue
+      disc(k, x, y, z + 0.036, 0.225, '#202223', 14)
+      ring(k, x, y, z + 0.048, 0.17, 0.223, row ? '#583c39' : '#353734', 14)
+      for (let j = -2; j <= 2; j++) {
+        const l = 0.15 - j * j * 0.008
+        rect(k, x - l, x + l, y + j * 0.05, y + j * 0.05 + 0.022, z + 0.053, frame)
+      }
+    }
+  }
+}
+
+/** Leaning base of blue-grey brick with its small windows and doors. */
 function ground(k: Kit, x: number, X: number, kind: Side['ground'][number]) {
   const mid = (x + X) / 2,
     high: Opening = { y: 3.05, w: 0.78, h: 1.2 },
@@ -196,14 +257,14 @@ function ground(k: Kit, x: number, X: number, kind: Side['ground'][number]) {
   if (kind === 'blind') {
     // One small vent, closed at the back.
     const vent: Opening = { y: 1, w: 0.4, h: 0.4 }
-    punched(k, [x, X], [foot, base], lean, mid, [vent], black, 0.1)
+    punched(k, [x, X], [foot, base], lean, mid, [vent], plinth, 0.1)
     rect(k, mid - 0.2, mid + 0.2, vent.y, vent.y + vent.h, lean(vent.y + vent.h) - 0.095, panel)
     return
   }
   if (kind === 'windows') {
     for (const s of [-1, 1]) {
       const c = mid + s * 0.72
-      punched(k, s < 0 ? [x, mid] : [mid, X], [foot, base], lean, c, [low, high], black, 0.2)
+      punched(k, s < 0 ? [x, mid] : [mid, X], [foot, base], lean, c, [low, high], plinth, 0.2)
       for (const o of [low, high])
         glazing(k, [c - o.w / 2, c + o.w / 2], [o.y, o.y + o.h], lean(o.y + o.h) - 0.19, blue, glass, {
           edge: 0.1,
@@ -212,36 +273,20 @@ function ground(k: Kit, x: number, X: number, kind: Side['ground'][number]) {
     for (const { y, h } of [low, high]) for (const s of [-1, 0, 1]) cheek(k, mid + s * 1.3, y, h)
     return
   }
-  const w = kind === 'door' ? 2.4 : 2.7,
-    h = 3.35,
-    depth = kind === 'door' ? 1.1 : 0.7
-  punched(k, [x, X], [foot, base], lean, mid, [{ y: foot, w, h }], black, depth)
-  const z = lean(foot + h) - depth + 0.02
-  if (kind === 'door') {
-    // Black doors with white lozenges.
-    rect(k, mid - w / 2, mid + w / 2, foot, foot + h, z, panel)
-    for (const u of [mid - 0.6, mid + 0.6])
-      for (let j = 0; j < 3; j++) {
-        const v = 0.5 + j * 1.02
-        face(
-          k,
-          [
-            [u, v - 0.49, z + 0.012],
-            [u + 0.48, v, z + 0.012],
-            [u, v + 0.49, z + 0.012],
-            [u - 0.48, v, z + 0.012],
-          ],
-          white
-        )
-      }
-    rect(k, mid - 0.03, mid + 0.03, foot, foot + h, z + 0.024, 'metal:#6d7275')
+  // The opening below the boards is taller and much deeper than the
+  // adjoining door. Keep it closed at the back, outside the walking route.
+  const [w, y, depth] =
+    kind === 'delivery' ? [2.65, 3.1, 1.65] : kind === 'door' ? [2.4, 2.55, 0.28] : [2.7, 2.9, 0.7]
+  punched(k, [x, X], [foot, base], lean, mid, [{ y: foot, w, h: y - foot }], plinth, depth)
+  const z = lean(y) - depth + 0.02
+  if (kind !== 'goods') {
+    deliveryDoors(k, mid, w, y, z, kind === 'delivery')
   } else {
-    rect(k, mid - w / 2, mid + w / 2, foot, foot + h, z, 'metal:#6d7275')
-    for (let y = 0.2; y < 2.8; y += 0.3) rect(k, mid - w / 2, mid + w / 2, y, y + 0.03, z + 0.01, panel)
+    rect(k, mid - w / 2, mid + w / 2, foot, y, z, 'metal:#6d7275')
+    for (let v = 0.2; v < 2.8; v += 0.3) rect(k, mid - w / 2, mid + w / 2, v, v + 0.03, z + 0.01, panel)
   }
   block(k, [mid - w / 2, mid + w / 2], [foot, 0.13], [z, lean(foot) - 0.02], 'pavement:#a9a196', 'tf')
   // Rounded white lintel.
-  const y = foot + h
   sweep(
     k,
     mid - w / 2 - 0.2,
@@ -265,7 +310,7 @@ const roll: Vec2[] = [
   [back - 0.02, base + 0.56],
 ]
 function facade(k: Kit, w: number, { piers, bays, ground: openings, studs = false }: Side) {
-  rect(k, 0, piers[0][1], foot, base, 0, black)
+  rect(k, 0, piers[0][1], foot, base, 0, plinth)
   piers.forEach((p, i) => {
     const inner = studs && i > 0 && i < piers.length - 1
     pier(k, p, inner)
@@ -295,7 +340,7 @@ function facade(k: Kit, w: number, { piers, bays, ground: openings, studs = fals
         [b, base, 0],
         [a, base, 0],
       ],
-      black
+      plinth
     )
   // White roll above the base. It stops at a stacked bay.
   const gap = bays.indexOf('stacked')
@@ -335,7 +380,7 @@ const lane: Side = {
     [18.7, 21],
   ],
   bays: ['plain', 'round', 'round', 'stacked'],
-  ground: ['windows', 'door', 'door', 'blind'],
+  ground: ['windows', 'delivery', 'door', 'blind'],
 }
 const flank: Vec2[] = [
   [0, 1.7],
@@ -483,7 +528,7 @@ const model: BuildingDetail = {
   name: 'Castle Building, Judge Business School',
   partOf: 'w39640956',
   view: [340.5, 449, 334.2, 458.3, 7],
-  wall: black,
+  wall: plinth,
   eaves: 14.4,
   roofRise: 0,
   mass(k: Kit, site: Feature) {
@@ -513,7 +558,7 @@ const model: BuildingDetail = {
       onSide(k, [long, -deep], [0, -deep], (w) => {
         // Just behind the ends of the corner piers
         const z = -0.01
-        rect(k, 0, w, foot, 7.8, z, black)
+        rect(k, 0, w, foot, 7.8, z, plinth)
         rect(k, 0, w, 7.8, 12.82, z, orange)
         rect(k, 0, w, 12.82, 13.7, z, panel)
         sweep(

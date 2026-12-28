@@ -22,6 +22,16 @@
       "windows": "The view of 26 October 2018 shows three windows on each floor of the end pavilion, two narrow windows over brown doors in the notch, and a long middle with five columns of slits."
     },
     {
+      "name": "West extension, north elevation facing Burrell's Walk",
+      "source": "https://www.geograph.org.uk/photo/5382272",
+      "windows": "N Chadwick, 14 January 2017. Two tiers of steel windows above square basement grilles. The shaded piers read muted mauve-brown against pale stone bands and sills. Branches obscure the finer brick pattern between the tiers."
+    },
+    {
+      "name": "West extension, north elevation in brighter diffuse light",
+      "source": "https://www.geograph.org.uk/photo/3922402",
+      "windows": "N Chadwick, 12 January 2014. The same grilles, window recesses and continuous bands are visible. The brick looks warmer in this exposure but still has pale joints and is less yellow than the stone."
+    },
+    {
       "name": "Listing",
       "source": "https://britishlistedbuildings.co.uk/101126281-university-library-cambridge-newnham-ward",
       "windows": "List entry 1126281, Grade II. Giles Gilbert Scott, 1931 to 1934, brown brick with stone dressings and pantiled roofs."
@@ -33,8 +43,9 @@
     "The mapped outline follows the eaves. The lower wings are about a metre deeper than surveyed, and the north link to the front range is missing from the outline.",
     "The mapped north courtyard lies about nine metres too far south. The model places it from the survey.",
     "No photograph of the west ends of the lower wings, the courtyard walls or the fronts of the flat links was found. Their windows and doors are estimates. The door on the courtyard side of the north wing is mapped, but stands about a metre west of its node.",
+    "The brick and stone tints on the north face of the west extension are estimates relative to the shaded stone bands. The two winter photographs differ in exposure and do not resolve the exact bond. The other elevations retain their original finishes.",
     "The roofs of the book stacks, reading room and courtyards come from the survey. Their walls and rooflights are simplified.",
     "Lamp positions are placed by eye, good to about two metres. The kiosk on the forecourt is mapped as a book drop. The gravel stops just outside the book stacks, because the mapped drive runs about two metres too far west to show its whole width."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-28"
 }

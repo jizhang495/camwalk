@@ -1,5 +1,7 @@
 import type { StreetStudy } from '../streetStudies'
 
+const abbeyBays = [1.4, 1.84, 1.84, 1.84, 1.84, 1.84, 1.84, 1.84, 1.4]
+
 // South of Purbeck Road. OSM b4224293 locates the long tennis shed
 // against three short spurs off the east path, the enclosed U west
 // of w4196842, and the one-level nursery on the north side of Harrison
@@ -46,6 +48,11 @@ export default {
       },
     ],
     // 12.7–17.8 on the U. The extra level follows the busway.
+    // West face, Hugh Venables, 5 June 2016. The two white surrounds
+    // have seven lights above two groups of three. Estimate the same
+    // span at the south end of longer edge 16. The coloured panels
+    // between the actual openings are in blocks/w193384096.ts.
+    // https://www.geograph.org.uk/photo/5163570
     [
       'w193384096',
       'studentRooms',
@@ -70,9 +77,26 @@ export default {
           5: ['WPPWPPgPPWPPW', 'WPPWXXDXXWPPW'],
           7: ['gWWPg', 'gXXDg'],
           8: ['PFP'],
-          10: ['PPgPPgP'],
-          12: ['XgXgX'],
+          10: ['WWWWW', 'nnnnn'],
+          11: ['n', '.'],
+          12: ['.nnnnnnn.', '.www.www.', '.F..F.F..'],
+          13: ['.n.', '...'],
+          14: ['WW'],
+          15: ['WW'],
+          16: ['WWW.nnnnnnn.', 'WWW.www.www.', 'WWW.s.ssXXX.'],
           17: ['gWWPPWWg'],
+        },
+        widths: { 12: abbeyBays, 16: [3.07, 3.07, 3.07, ...abbeyBays] },
+        sizes: { n: [0.88, 2.12, 1], w: [0.93, 1.54, 1] },
+        finishes: { a: 'brick:#c9a474:#b59875:0.54', r: 'render:#f5f4ef', t: 'plank:#8a6946' },
+        clad: {
+          10: ['a'],
+          11: ['r', 't'],
+          12: ['r', 't'],
+          13: ['r', 't'],
+          14: ['a'],
+          15: ['a'],
+          16: ['aaarrrrrrrrr', 'aaattttttttt'],
         },
       },
     ],

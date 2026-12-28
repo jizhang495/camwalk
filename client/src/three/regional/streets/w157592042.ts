@@ -72,7 +72,34 @@ export default {
         frame: '#654336',
         pitch: 2.62,
         usual: ['w'],
+        // N Chadwick, 26 October 2018, Geograph 6437831. The west
+        // face has one off-centre stack of four-light windows, with a
+        // dark apron between the top pair. Keep the outer pier solid.
+        // The entrance turns into the recess, its precise facet estimated.
+        sizes: { W: [2.04, 1.78, 4], F: [2.04, 2.08, 4] },
+        widths: { 102: [3.33, 2.38, 1.4] },
+        finishes: {
+          b: 'brick:#cb8462:#d3b899:0.82',
+          // The brown panels read as a quiet band, unlike the folded roof.
+          z: 'board:#937764',
+          t: 'board:#39454a',
+        },
+        clad: {
+          102: ['ztz', 'btb', 'bbb', 'bbb'],
+          0: ['z', 'b', 'b'],
+          2: ['z', 'b', 'b'],
+          3: ['z', 'b', 'b'],
+          4: ['z', 'b', 'b'],
+          5: ['z', 'b', 'b'],
+          6: ['z', 'b', 'b'],
+        },
         walls: {
+          0: ['.'],
+          2: ['.', 'X', 'X'],
+          3: ['.', 'X', 'D'],
+          4: ['.', 'X', 'X'],
+          5: ['.', '.', 'W', '.'],
+          6: ['.', '.', '.', 'W'],
           7: ['.'],
           14: ['wnw'],
           18: ['www', 'wDw'],
@@ -82,7 +109,7 @@ export default {
           37: ['wnw'],
           55: ['ww'],
           93: ['wn'],
-          102: ['ww'],
+          102: ['.F.', '.F.', '.W.', '.W.'],
         },
         bars: [
           { at: [-53.4, -38.45, -11.85, 24.7] },
@@ -91,7 +118,12 @@ export default {
           { at: [-16, 1.8, 3.1, 19.85] },
           { at: [-5, 15, -0.5, 12.1] },
           { at: [14.5, 31.9, -1.9, 10.3] },
-          { at: [-44, -31, -11.8, 3] },
+          // Geograph 6437831 shows a distinct low metal cap south of
+          // the entrance. Estimate the short link and hip against the
+          // three visible levels. The EA pair applies to the whole wing.
+          { at: [-44, -31, -5.4, 3] },
+          { at: [-39.05, -36.55, -8.45, -5], roof: 'flat', eaves: 8.68 },
+          { at: [-36.7, -31.26, -10.54, -5.05], eaves: 8.68, ridge: 10.38, cover: 'zinc:#8e9e9e' },
         ],
         canopy: 'slab',
         door: '#4f3b34',

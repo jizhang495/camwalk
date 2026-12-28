@@ -2,12 +2,24 @@
   "frontages": [
     {
       "name": "Schlumberger Gould Research Centre",
-      "address": "High Cross, Cambridge",
+      "address": "High Cross, Madingley Road, Cambridge CB3 0EL",
       "source": "https://www.hopkins.co.uk/projects/workplace/schlumberger-cambridge-research-centre/",
-      "windows": "Hopkins gives a 24 m central span and four suspension frames. The November 2012 Cambridgeshire Gardens Trust newsletter shows the 1985 building from the south across the garden. The high-level membrane sits between low glass ranges."
+      "windows": "Hopkins gives a 24 m central span and four suspension frames. The November 2012 Cambridgeshire Gardens Trust newsletter shows the 1985 building from the south across the garden. Historic England describes three polygonal sections of white PTFE-coated glass fibre above the single-storey ranges. https://historicengland.org.uk/listing/the-list/list-entry/1438644"
+    },
+    {
+      "name": "Suspension frames and fabric roof",
+      "source": "https://www.tensinet.com/index.php/about/members-of-tensinet?id=3759&view=project",
+      "windows": "TensiNet records eight pairs of tubular masts, 2.4 m wide frames, 1.5 m deep glazed trusses, separate end panels and three fabric bays. The 22 m overall height comes from the University of Fukui survey of 15 June 1999. https://aloss.biz/en/14086/"
+    },
+    {
+      "name": "Membrane seen across the east field",
+      "source": "https://commons.wikimedia.org/wiki/File:Horses_grazing_by_the_Schlumberger_building_-_geograph.org.uk_-_7362881.jpg",
+      "windows": "Hugh Venables, 15 December 2022, Geograph 7362881. Looking northwest, the three raised bays sit between dark pairs of masts. Paired folds run down each skirt to a horizontal joint. Low winter sun lights the south end and leaves much of the east face in shade."
     }
   ],
   "issues": [
-    "The 3.7–5.4 m Environment Agency range represents the side wings. The 22 m mast tops follow ALOSS. Cable curvature, roof tension, glazing divisions and recesses are approximate. The camera is on High Cross and gives no access to the private site."
-  ]
+    "The 3.7–5.4 m Environment Agency range represents the side wings. The model fits three equal bays between the mapped end walls, giving about 19.4 m of fabric per bay against TensiNet’s nominal 18 m.",
+    "Fold heights, fabric bow, seam widths, cable connections and colours are estimates. The west side mirrors the photographed east side. Glazing divisions and recesses remain approximate. The High Cross camera gives no access to the private site."
+  ],
+  "lastVerified": "2026-12-28"
 }

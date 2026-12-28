@@ -12,6 +12,16 @@
       "windows": "The December 2020 organiser pack shows the pale open upper frame, fine rail, glass pyramid with finial, dark gridded glazing and brown brick wings."
     },
     {
+      "name": "Tower, glazed bridge and lawn wing",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Moller_Centre,_Churchill_College_Cambridge_-_geograph.org.uk_-_5274037.jpg",
+      "windows": "Jim Barton, 2 February 2017, Geograph 5274037. Each visible tower face has two tall four-by-seven grids between broad pale piers. A dark-edged glazed bridge stands clear of a lower glazed range with pale posts. Paired bedroom lights, pale courses and dark downpipes flank the deep stair recess."
+    },
+    {
+      "name": "Recess beside the playing field",
+      "source": "https://www.openstreetmap.org/way/148315453",
+      "windows": "The mapped paved apron and steps w148315417 place the recess about 58 to 69 m along the lawn wing from the tower end. The diagonal wall and soffit follow the apron outline."
+    },
+    {
       "name": "Original tower",
       "source": "https://www.maersk.com/~/media_sc9/maersk/corporate/press/publications/files/1993-february-maersk-post-full-issue.pdf#page=9",
       "windows": "February 1993 account of the opening, with a view of the glazed tower housing the dining and common rooms."
@@ -24,7 +34,8 @@
   ],
   "issues": [
     "The tower parapet and long range use the 13.4 and 9.7 m regional height estimates. Pyramid pitch and rail spacing are estimates.",
-    "The mapped triangular light well is open. Glazed links, the diagonal entrance at w148315412, service returns and bedroom bay counts are approximations. The shallow roofs are simplified as flat."
+    "The gap under the bridge opens to the triangular light well. Its height, the court-side glazing and the lower link depth are estimates. The other link, diagonal entrance at w148315412 and service returns are approximate.",
+    "Bedroom bay counts, stair treads and the pair of windows on the diagonal wall are estimated. The recess is exterior detail within the existing building collision outline. The shallow roofs are simplified as flat."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-28"
 }

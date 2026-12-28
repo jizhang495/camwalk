@@ -23,6 +23,9 @@ import type { StreetStudy } from '../streetStudies'
 // Estimates: 3 as a whole apart from its outline, hips and height, the street fronts of 7,
 // 7a and 8, end walls, and every window which none of these views shows.
 const orange = 'brick:#aa6148',
+  // Finer, paler beds in the new teaching building, including the stair
+  // drum. N Chadwick, 14 January 2017, Geograph 5377314.
+  hall = 'brick:#ae6956:#c09e8c:0.74',
   brown = 'brick:#7c594d',
   roughcast = 'dash:#b3a184',
   tiles = 'plain:#74493b',
@@ -387,8 +390,8 @@ export default {
         ground: 3.7,
         storey: 3.9,
         parapet: 0.15,
-        wall: orange,
-        upper: 'zinc:#4b5054',
+        wall: hall,
+        upper: 'zinc:#626b72',
         trim: '#3d4245',
         frame: '#33383b',
         sill: '#3d4245',
@@ -408,7 +411,9 @@ export default {
           4: ['...WWWWW.', 'XXXXFXXXL'],
           5: ['.', '.'],
           7: ['...', 'D..'],
-          9: ['X', 'F'],
+          // The glass link beside the drum spans both floors. See
+          // blocks/w371339432 for the continuous screen and its doors.
+          9: ['.', '.'],
           19: ['.w.w.w.', 'w.W.W.w'],
           17: ['.w.', '...'],
           20: ['.W.', '.w.'],
@@ -419,7 +424,7 @@ export default {
           // The stair drum is brick to the top.
           ...Object.fromEntries([10, 11, 12, 13, 14, 15, 16].map((edge) => [edge, ['r', 'r']])),
         },
-        finishes: { z: 'zinc:#4b5054', r: orange },
+        finishes: { z: 'zinc:#626b72', r: hall },
         widths: { 7: [2.6, 6.2, 1.6] },
         paths: false,
       },
