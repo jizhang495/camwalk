@@ -162,7 +162,6 @@ const shopPreviews = new Set([
   'Aesop',
   'Up & Running',
   'Rohan',
-  'Lululemon',
   'Podarok',
   'SmokeWorks Tap',
   'Smokeworks',
@@ -433,20 +432,12 @@ export const landmarks = [
     aliases: ['the senate house', 'university senate house'],
   },
   {
-    name: 'Cambridge Guildhall',
-    pos: [91, -120],
-    view: [121, -107],
-    pitch: 0.23,
-    aliases: ['guildhall', 'guild hall', 'cambridge guild hall'],
-  },
-  {
     name: '1–3 Market Hill',
     pos: [131, -124],
     view: [139, -138],
     pitch: 0.21,
     aliases: ['market hill shops'],
   },
-  { name: 'Market House', pos: [120, -191.5], view: [129, -192], pitch: 0.31, aliases: ['12 market hill'] },
   {
     name: 'Great St Mary’s',
     pos: [50, -124],
@@ -500,13 +491,6 @@ export const landmarks = [
     view: [83.42, 57.7],
     pitch: 0.366,
     aliases: ['cavendish', 'old cavendish', 'free school lane laboratory'],
-  },
-  {
-    name: 'House of Wizard',
-    pos: [132, -150.4],
-    view: [138, -154],
-    pitch: 0.2,
-    aliases: ['5 market hill', 'house of wizard'],
   },
   {
     name: 'The Mill',

@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Corn Exchange",
+      "address": "Corn Exchange Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:On_Corn_Exchange_Street_-_geograph.org.uk_-_7789883.jpg",
+      "windows": "John Sutton, 5 June 2024, CC BY-SA 2.0. Looking northwest towards Wheeler Street. Each large lower arch frames two narrow round-headed lights and an eye with eight smaller openings. Groups of three lights sit above a slate band. Nine poster cases span two bays between the rainwater pipes. A pitched slate turret rises above the office end."
+    },
+    {
+      "name": "Corn Exchange offices",
+      "address": "Corn Exchange Street at Wheeler Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Corn_Exchange_Street_-_geograph.org.uk_-_1294850.jpg",
+      "windows": "Andrew Tatlow, 19 February 2009, CC BY-SA 2.0. The end of the hall has a stepped pipe, narrow stair lights with red and blue brick arches and a street nameplate by the square-headed openings."
+    },
+    {
+      "name": "Corn Exchange entrance",
+      "address": "Wheeler Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126025"
+    }
+  ],
+  "issues": [
+    "The arcade dimensions, turret profile and colours are estimates from oblique photographs. The poster artwork is abstract. The southern bays inherit the recorded pattern of those to the north. The public entrance on Wheeler Street and the separate court elevation have not been re-surveyed."
+  ],
+  "lastVerified": "2026-12-28"
+}

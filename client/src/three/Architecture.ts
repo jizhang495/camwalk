@@ -18,7 +18,7 @@ import { northSidneyHeight, northSidneyFront } from './NorthSidney'
 import { southSidneyFront, southSidneyHeight } from './SouthernSidney'
 import { senateHouse } from './Senate'
 import { hillDetail, replacesHillWall } from './SenateHill'
-import { guildReturn } from './Guildhall'
+import { guildBacking, guildReturn, guildRoofOutline } from './Guildhall'
 import { hasParadeFront } from './ParadePhoto'
 import { arcade, courtBay, courtEave, riverDrop } from './queensLevels'
 import { Box2, ShapeUtils, Vector2 } from 'three'
@@ -473,7 +473,9 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
   const rise =
     model?.roofRise ??
     (flat ? 0 : survey ? survey.ridge - h : old ? 3.1 : parade ? 2.48 : 1.52 + (id % 4) * 0.29)
-  const top = guild ? { ...b, points: b.points.filter(([x, z]) => !(x >= 114 && x <= 122 && z < -111)) } : b
+  const top = guild
+    ? { ...b, points: guildRoofOutline(b.points).filter(([x, z]) => !(x >= 114 && x <= 122 && z < -111)) }
+    : b
   const material = t['roof:material'],
     shade = t['roof:colour']
   const slate =
@@ -533,6 +535,7 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
                 : wallFooting(a, v, foundationLevel(footprint), bottom))
             if (guild && a[0] >= 114 && v[0] >= 114 && a[0] <= 122 && v[0] <= 122 && a[1] < -111 && v[1] < -111)
               return
+            if (guild && guildBacking(a, v)) return
             k.box(
               0,
               (top + base) / 2 - 0.04,

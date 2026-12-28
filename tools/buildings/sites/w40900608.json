@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Sedgwick Building, north range",
+      "address": "Downing Street, south side, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Sedgwick_Museum_of_Earth_Sciences,_Downing_Street_-_geograph.org.uk_-_699009.jpg",
+      "windows": "Keith Edkins, 21 February 2008, looking east. The eastern blind arch and canted lights terminate at a banded brick turret. Further east are arched ground-floor lights, tall mullioned windows, a projecting cornice, smaller upper lights, white-fronted dormers and a raised gable."
+    },
+    {
+      "name": "Sedgwick Building, Downing Site junction",
+      "address": "Downing Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Downing_Street_-_geograph.org.uk_-_4838143.jpg",
+      "windows": "N Chadwick, 21 June 2015. The eastern cupola, finial and banded piers frame the Downing Site arcade. Its three gated openings and the clock belong to the separate Haddon Library frontage w131636315."
+    }
+  ],
+  "lastVerified": "2026-12-28",
+  "issues": [
+    "The north wall follows points 25–27 of w40900608. The street door at n1448453505 is distinct from the museum entrance n1448453500 in the courtyard. Its leaf details are uncertain.",
+    "The two oblique views establish the major features. Bay counts, far eastern windows, stone colours, cupola height and individual dormer and chimney positions are estimates."
+  ]
+}

@@ -1,4 +1,6 @@
 import type { Kit } from '../kit'
+import { streetHall } from '../cornExchangeStreet'
+import { buildingLevel, wallFooting } from '../foundations'
 import type { BuildingDetail } from './types'
 
 // R. R. Rowe's Corn Exchange. The listing gives the arrangement of the two arcades.
@@ -239,16 +241,19 @@ function hallBay(k: Kit, x: number, door: boolean) {
     k.cyl(x + r * Math.sin(t), 6.19 + r * Math.cos(t), 0.175, 0.134, 0.134, 0.04, glass, 8, Math.PI / 2)
   }
   for (const dx of [-1.23, 0, 1.23]) sash(k, x + dx, 8.24, 0.045, 0.444, 1.63, true)
-  if (door) {
-    k.box(x, 1.41, 0.064, 2.74, 2.78, 0.12, blue)
-    for (const s of [-1, 1]) {
-      k.box(x + s * 0.632, 1.39, 0.12, 1.22, 2.56, 0.08, '#483931')
-      k.box(x + s * 0.632, 1.18, 0.207, 1.04, 0.082, 0.061, iron)
-    }
+  if (door) exitDoors(k, x)
+}
+
+function exitDoors(k: Kit, x: number) {
+  k.box(x, 1.41, 0.064, 2.74, 2.78, 0.12, blue)
+  for (const s of [-1, 1]) {
+    k.box(x + s * 0.632, 1.39, 0.12, 1.22, 2.56, 0.08, '#483931')
+    k.box(x + s * 0.632, 1.18, 0.207, 1.04, 0.082, 0.061, iron)
   }
 }
 
-function arcade(k: Kit, width: number, count: number, court: boolean) {
+function courtArcade(k: Kit, width: number) {
+  const count = 5
   const bay = width / count
   for (let i = 0; i <= count; i++) {
     const u = bay * i - width / 2
@@ -260,37 +265,21 @@ function arcade(k: Kit, width: number, count: number, court: boolean) {
       k.cyl(u, 0.33, 0.306, 0.099, 0.099, 0.68, iron, 8)
       for (const y of [0.71, 3.22, 6.15, 9.24]) k.cyl(u, y, 0.306, 0.087, 0.087, 0.09, iron, 8)
     }
-    if (i < count) hallBay(k, u + bay / 2, court ? i % 2 === 1 : i === 1 || i === 7)
-    if (!court && [5, 6, 8, 9].includes(i)) {
-      // October 2024. Eight black cases below the arched windows facing
-      // the cycle lane. Abstract artwork avoids dating the hall programme.
-      const colours = ['#daa549', '#34546b', '#a54a36', '#563456', '#262426', '#6b853e', '#92293a', '#d7cda0']
-      for (const s of [-1, 1]) {
-        const n = (i % 4) * 2 + (s + 1) / 2
-        k.at(u + bay / 2 + s * 0.617, 1.653, 0.115, 0, () => {
-          k.box(0, 0, 0, 1.064, 1.579, 0.128, 'metal:#232327')
-          k.box(0, 0, 0.072, 0.946, 1.458, 0.026, colours[n])
-          k.cyl(s * 0.071, 0.085, 0.091, 0.315, 0.315, 0.014, colours[(n + 3) % 8], 24, Math.PI / 2)
-          for (const j of [0, 1, 2])
-            k.box(0, 0.565 - j * 0.088, 0.108, 0.83 - j * 0.132, 0.051, 0.01, '#e6dcc5', 0, 0, -0.05 * s)
-          k.box(0, -0.546, 0.096, 0.863, 0.154, 0.01, '#e5dbce')
-          k.box(0, -0.526, 0.104, 0.705, 0.048, 0.008, blue)
-        })
-      }
-    }
+    if (i < count) hallBay(k, u + bay / 2, i % 2 === 1)
   }
   for (const y of [7.67, 8.02, 11.06]) k.box(0, y, 0.084, width, 0.16, 0.22, red)
   k.box(0, 7.86, 0.102, width, 0.14, 0.29, buff)
-  if (!court) {
-    const x = 1.5 * bay - width / 2
-    for (const s of [-1, 1]) {
-      k.box(x + s * 1.79, 1.68, 0.47, 0.68, 3.36, 1.04, gault)
-      for (const y of [0.58, 2.31, 3.14]) k.box(x + s * 1.79, y, 0.53, 0.73, 0.18, 1.06, red)
-    }
-    k.box(x, 3.19, 0.54, 3.11, 0.74, 0.93, gault)
-    k.box(x, 3.52, 0.55, 4.54, 0.198, 1.33, buff)
-    k.box(x, 3.7, 0.56, 4.62, 0.14, 1.36, 'slate:#a9aba7', 0.152)
+}
+
+function sidePorch(k: Kit, x: number) {
+  exitDoors(k, x)
+  for (const s of [-1, 1]) {
+    k.box(x + s * 1.79, 1.68, 0.47, 0.68, 3.36, 1.04, gault)
+    for (const y of [0.58, 2.31, 3.14]) k.box(x + s * 1.79, y, 0.53, 0.73, 0.18, 1.06, red)
   }
+  k.box(x, 3.19, 0.54, 3.11, 0.74, 0.93, gault)
+  k.box(x, 3.52, 0.55, 4.54, 0.198, 1.33, buff)
+  k.box(x, 3.7, 0.56, 4.62, 0.14, 1.36, 'slate:#a9aba7', 0.152)
 }
 
 export default {
@@ -298,29 +287,26 @@ export default {
   name: 'Corn Exchange',
   view: [151.3, -62.8, 146.45, -47.85, 6.58],
   wall: gault,
-  facade(k, { w, h, z }) {
-    k.box(0, 0.244, 0.014, w, 0.489, 0.21, 'stone:#ae9f90')
-    const hall = w > 60 || (w > 27 && z < -15)
-    for (const y of hall ? [0.58, 2.73, h - 0.62] : [0.58, 3.58, 5.12, h - 0.62])
-      k.box(0, y, 0.026, w, 0.154, 0.114, red)
+  facade(k, { a, b, w, h, z }) {
+    const street = w > 60
+    const court = w > 27 && z < -15
+    if (!street) {
+      k.box(0, 0.244, 0.014, w, 0.489, 0.21, 'stone:#ae9f90')
+      for (const y of court ? [0.58, 2.73] : [0.58, 3.58, 5.12]) k.box(0, y, 0.026, w, 0.154, 0.114, red)
+    }
+    k.box(0, h - 0.62, 0.026, w, 0.154, 0.114, red)
     k.box(0, h - 0.445, 0.049, w, 0.103, 0.151, blue)
     k.box(0, h - 0.19, 0.064, w, 0.27, 0.28, buff)
     k.box(0, h, 0.102, w, 0.133, 0.39, iron)
     if (z < -45) wheeler(k, w, h)
-    else if (w > 60) {
-      // The barrel-roof hall starts behind the Wheeler Street offices.
-      const offices = 6.02
-      k.at(-offices / 2, 0, 0, 0, () => arcade(k, w - offices, 10, false))
-      for (const x of [w / 2 - 4.25, w / 2 - 1.74]) {
-        sash(k, x, 1.33, 0.05, 0.64, 1.35)
-        sash(k, x, 5.37, 0.05, 0.76, 3.04)
-      }
-      k.box(w / 2 - 1.74, 0.768, 0.083, 1.87, 0.678, 0.174, buff)
-      k.box(w / 2 - 1.74, 0.773, 0.153, 1.68, 0.556, 0.083, 'stone:#aca8a5')
-      k.box(w / 2 - 2.04, 3.82, 0.058, 2.39, 0.33, 0.154, blue)
-      for (const y of [3.58, 5.12]) k.box((w - offices) / 2, y, 0.033, offices, 0.154, 0.12, red)
-      k.sign(w / 2 - 2.04, 3.82, 0.145, 2.37, 0.318, 'CORN EXCHANGE STREET', '#e8e4d3', '#282728')
-    } else if (w > 27 && z < -15) arcade(k, w, 5, true)
+    else if (street) {
+      const base = k.scope === 'district' ? wallFooting(a, b, buildingLevel('w5094871'), 0) : 0
+      k.at(-w / 2, 0, 0, 0, () => {
+        const width = w - 6.02
+        streetHall(k, w, h, base)
+        sidePorch(k, (1.5 * width) / 10)
+      })
+    } else if (court) courtArcade(k, w)
     else if (w > 5) {
       const count = Math.floor(w / 3.4)
       for (let i = 0; i < count; i++) {

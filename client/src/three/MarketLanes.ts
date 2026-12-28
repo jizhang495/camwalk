@@ -1087,6 +1087,93 @@ export function downingTurn(k: Kit, [mouth, elbow, wall]: Edge[], east: boolean,
   face(c, back, end(east ? -3.095 : 3.095, 0.041))
 }
 
+// The service apron is on the far side of the striped footway, not in
+// the cycle lane. Positions estimated from John Sutton's 5 June 2024
+// view towards Wheeler Street. The older view predates the flex posts.
+// https://www.geograph.org.uk/photo/7789883
+function exchangeApron(k: Kit) {
+  const yaw = yawOf([172.57, -26.94], [178.03, -20.02])
+  // Surface details follow the survey under them. Keep the flat walk
+  // and the short return beside the bins clear of rigid obstructions.
+  k.at(172.57, 0, -26.94, yaw, () => {
+    const edge = (x: number) => -5.95 + 0.174 * x
+    const panel = (p: Vec, q: Vec, r: Vec, s: Vec, finish: string) => {
+      k.tri(p, q, r, finish)
+      k.tri(p, r, s, finish)
+    }
+    // The red bands run towards Wheeler Street from road to apron.
+    // The sloping lip cuts a longer chord than the straight road kerb.
+    for (let far = -2.2; far < 8; far += 1.24) {
+      const x = far + 1.5 * (-3.1 - edge(far))
+      panel(
+        [far, 0.034, edge(far)],
+        [x, 0.034, -3.1],
+        [x + 0.36, 0.034, -3.1],
+        [far + 0.49, 0.034, edge(far + 0.49)],
+        'cobble:#e7ab9f'
+      )
+    }
+    // Sloping in plan. The ends turn back into the original paved bay.
+    const lip = [
+      [-3.48, -8.27],
+      [-2.91, edge(-2.91)],
+      [10.36, edge(10.36)],
+      [14.18, -4.33],
+      [16.36, -8.27],
+    ]
+    for (let i = 1; i < lip.length; i++) {
+      const [x, z] = lip[i - 1],
+        [u, v] = lip[i]
+      const p: Vec = [x, 0.036, z],
+        q: Vec = [u, 0.036, v]
+      if (i > 1) k.tri([x, 0.036, -8.27], p, q, 'asphalt:#b3aaa0')
+      if (i < lip.length - 1) k.tri([x, 0.036, -8.27], q, [u, 0.036, -8.27], 'asphalt:#b3aaa0')
+      const d = Math.hypot(u - x, v - z)
+      k.at(x, 0.036, z, yawOf([x, z], [u, v]), () => {
+        plate(k, d / 2, 0.002, 0.069, d, 0.169, 'stone:#615f58')
+        const count = Math.ceil(d / 0.92)
+        for (let j = 0; j < count; j++)
+          plate(k, ((j + 0.5) * d) / count, 0.005, 0.082, d / count - 0.01, 0.14, 'stone:#c2c1b6')
+      })
+    }
+    // Square metal insets in darker patches just behind the kerb.
+    const turn = -Math.atan(0.174)
+    for (const x of [1.1, 3.09, 5.19, 7.27, 9.19])
+      k.at(x, 0.036, edge(x) - 0.265, turn, () => {
+        plate(k, 0, 0.002, 0, 0.48, 0.445, 'asphalt:#6e6a62')
+        plate(k, 0, 0.005, 0, 0.254, 0.23, iron)
+        plate(k, 0, 0.008, 0, 0.217, 0.195, 'metal:#b0bbc0')
+      })
+    for (const [x, z] of [
+      [9.91, -4.78],
+      [4.46, -5.88],
+      [-2.12, -6.82],
+    ])
+      k.at(x, 0.036, z, turn, () => {
+        plate(k, 0, 0.003, 0, 0.48, 0.35, 'metal:#252624')
+        for (let i = -3; i <= 3; i++) plate(k, i * 0.075, 0.006, 0, 0.018, 0.35, iron)
+        for (const t of [-0.163, 0, 0.163]) plate(k, 0, 0.006, t, 0.48, 0.019, iron)
+      })
+    // Reinstated tarmac around the chamber in the road.
+    plate(k, 3.92, -0.004, -0.45, 1.78, 2.27, 'asphalt:#a69f93')
+    plate(k, 4.82, -0.004, -0.45, 0.026, 2.27, 'asphalt:#746d66')
+    plate(k, 4.05, -0.001, -1.06, 0.66, 0.66, 'asphalt:#736f67')
+    k.cyl(4.05, 0.002, -1.06, 0.27, 0.27, 0.009, iron, 12)
+  })
+  // Flexible wands, like the Huntingdon Road lane dividers.
+  for (const [x, z] of [
+    [181.28, -23.42],
+    [180.12, -25.55],
+    [178.94, -27.74],
+    [177.44, -30.58],
+  ]) {
+    const red = '#d71e26'
+    k.cyl(x, 0.049, z, 0.078, 0.092, 0.027, red, 10)
+    k.cyl(x, 0.484, z, 0.034, 0.039, 0.86, red, 8)
+    for (const y of [0.475, 0.596, 0.717, 0.838]) k.cyl(x, y, z, 0.039, 0.04, 0.062, '#eeefeb', 8)
+  }
+}
+
 function cornExchange(k: Kit) {
   // Cut the 10.99 m garage exit into the slope between the two signs
   // (survey m03). A level slab here would cut through the ground.
@@ -1140,20 +1227,28 @@ function cornExchange(k: Kit) {
       quad(p + 0.015, p + 0.147, 0.041, 'stone:#bdb5a9', 0.041, q + 0.015, q + 0.147)
       quad(p + 0.147, p + 0.948, 0.037, 'flags:#c7c1b8', 0.037, q + 0.147, q + 0.948)
       quad(p + 0.948, a.right + 0.08, 0.038, 'cobble:#817871', 0.038, q + 0.948, b.right + 0.08, 1.55)
+      // A worn red cycle strip and paired lines survive outside the
+      // service apron (Geograph 1294850 and 7789883, 2009 and 2024).
+      const service = row === rows[3] || row === rows[4] || row === rows[5]
       quad(
         -2.92,
         -1.72,
         -0.005,
-        a.along < 25 ? 'cobble:#b5a897' : 'asphalt:#8e8b84',
+        service ? 'asphalt:#b19180' : a.along < 25 ? 'cobble:#b5a897' : 'asphalt:#8e8b84',
         -0.005,
         -2.92,
         -1.72,
         1.42
       )
+      if (service) {
+        quad(-2.92, -2.81, -0.002, 'asphalt:#736962')
+        for (const u of [2.61, 2.73]) quad(-u - 0.047, -u, 0.001, 'marking:#d6ba78')
+      }
       quad(-2.932, -2.92, 0.042, 'stone:#877f72', -0.005)
       quad(-3.099, -2.932, 0.042, 'stone:#c5beb1')
-      outer(-1, 3.099, 0.03, 'cobble:#b3a89c')
-      for (const u of [3.236, 3.622, 4.387, 5.124]) quad(-u - 0.172, -u, 0.032, 'cobble:#b07c6e')
+      outer(-1, 3.099, 0.03, service ? 'cobble:#e0e3e1' : 'cobble:#b3a89c')
+      for (const u of [3.236, 3.622, 4.387, 5.124])
+        quad(-u - 0.172, -u, 0.032, service ? 'cobble:#c7c8c5' : 'cobble:#b07c6e')
       skip(-1.72, 2.12, 0.962)
       continue
     }
@@ -1168,6 +1263,7 @@ function cornExchange(k: Kit) {
       skip(0.372, 3.12, 1.41, 'marking:#bbb5a8')
     } else if (a.along < 63) skip(-1.72, 2.12, 0.962)
   }
+  exchangeApron(k)
   // The dashed crossing abuts the garage exit below the Hilton arcade.
   k.at(corner[0], 0, corner[1], -0.697, () => {
     for (let i = 0; i < 11; i++) k.box(1.38 + 0.973 * i, 0.006, -2.64, 0.504, 0.004, 0.112, white)

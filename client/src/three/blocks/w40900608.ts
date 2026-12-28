@@ -1,5 +1,6 @@
 import type { BuildingDetail } from './types'
 import { sedgwickCourt } from '../Sedgwick'
+import { sedgwickNorth } from './sedgwickNorthRange'
 
 // The laboratory return, viewed from Downing Place.
 // https://www.greatercambridgeplanning.org/media/ambp0xt2/downing-place.pdf#page=1
@@ -12,6 +13,11 @@ export default {
     sedgwickCourt(k, h)
   },
   facade(k, { x, z, w, h, yaw }) {
+    // The Downing Street wall runs uninterrupted from p27 to p25.
+    if (w > 55 && Math.cos(yaw) < -0.9) {
+      sedgwickNorth(k, w, h)
+      return true
+    }
     // Omit generic windows on the courtyard portal and stair turret.
     if (x > 300 && x < 324 && z > 101 && z < 115 && Math.cos(yaw) > -0.55) return true
     if (x < 334 || z > 121 || w < 35) return false

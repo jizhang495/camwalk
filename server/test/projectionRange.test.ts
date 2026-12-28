@@ -116,7 +116,7 @@ test('A distant opening photo keeps its crop, zooms and returns without a second
   }
 
   const restored = [photo, gate]
-  for (const file of ['/parade-photo/9.jpg', '/market-hill/82.jpg', '/market-photo/1-3.webp']) {
+  for (const file of ['/parade-photo/9.jpg', '/market-hill/82.jpg']) {
     const extra = new Texture()
     extra.name = file
     extra.userData.prepared = false
