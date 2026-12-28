@@ -67,6 +67,39 @@ Put search aliases and the arrival on that primary model. For example, both
 The catalogue checks direct ownership and keeps every camera available for
 visual review and streaming.
 
+## Preview one building
+
+From the repository root, use installed Chrome to inspect a model on a flat plane in daylight.
+Pass several IDs or camera angles together to share one browser. The first view loads the
+shared city data and shaders. Later views reuse them. Run one batch at a time. The
+preview reserves local port 5198 to prevent two batches overwriting each other's files.
+
+```sh
+npm run preview:building -- w5094872
+npm run preview:building -- w5094872 w134519862 w148113986 --zoom 1,4
+npm run preview:building -- w5094872 --pose 85.07,-126.33,124.29,0.2323,36.33,6.055 --size 960x640
+```
+
+The default camera fits the building. To match a photograph, give world X and Z in metres,
+heading clockwise from north in degrees, pitch in radians (positive up), vertical field of
+view in degrees and optionally absolute eye elevation in metres. The default eye height
+is standing height above the building's foundation. Zoom is relative to that lens.
+
+For a batch, use `--plan test-results/views.json` with a list like this.
+
+```json
+[
+  { "id": "w5094872", "name": "guildhall", "pos": [85.07, -126.33], "heading": 124.29, "pitch": 0.2323, "vfov": 36.33, "eyeY": 6.055 },
+  { "id": "w134519862", "zoom": 4, "viewSize": [960, 640] }
+]
+```
+
+WebP images and a timing manifest go in ignored `test-results/building-previews/`.
+Copy any baseline you want to keep before reusing its name. This uses the building exporter
+and game materials. It omits neighbouring IDs, separate street overlays, actual terrain
+and scene post-processing. Finish with a street view to check lighting, sightlines,
+ground contact and joins.
+
 ## Find faults before you land
 
 ```sh

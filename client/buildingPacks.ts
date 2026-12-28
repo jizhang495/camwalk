@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs'
 import type { Plugin } from 'vite'
 import cameras from './src/geo/regionalBlockViews.json'
 
@@ -8,12 +9,22 @@ export function packName([x, z]: number[]) {
   return 'region-' + Math.floor((x + 45) / 540) + '-' + Math.floor((z + 270 + 45) / 540)
 }
 
-export function buildingPacks(): Plugin {
+export function buildingPacks(isolated = false): Plugin {
   const packs = new Map<string, string[]>()
-  for (const { id, view } of cameras) {
-    const name = packName(view)
-    if (!packs.has(name)) packs.set(name, [])
-    packs.get(name)!.push(id)
+  if (isolated) {
+    // Preview a new block before regenerating the cameras. All IDs must
+    // remain visible to party-wall logic, but only load the requested model.
+    for (const file of readdirSync(new URL('./src/three/blocks/', import.meta.url))) {
+      if (!/^[wr]\d+(?:\.\d+)?\.ts$/.test(file)) continue
+      const id = file.slice(0, -3)
+      packs.set(id, [id])
+    }
+  } else {
+    for (const { id, view } of cameras) {
+      const name = packName(view)
+      if (!packs.has(name)) packs.set(name, [])
+      packs.get(name)!.push(id)
+    }
   }
   const prefix = 'virtual:camwalk/'
   return {
@@ -27,11 +38,14 @@ export function buildingPacks(): Plugin {
         // Let Vite still discover new, uncatalogued work during development.
         // Only exclude files for which we also generate a pack below.
         const patterns = ['./[wr]*[0-9].ts', ...cameras.map(({ id }) => '!./' + id + '.ts')]
+        const eager = isolated
+          ? '{}'
+          : `import.meta.glob(${JSON.stringify(patterns)}, { eager: true, import: 'default' })`
         const lazy = Array.from(
           packs,
           ([name, ids]) => `{ids:${JSON.stringify(ids)},load:()=>import('${prefix}${name}').then(m=>m.default)}`
         )
-        return `export const eager = import.meta.glob(${JSON.stringify(patterns)}, { eager: true, import: 'default' })
+        return `export const eager = ${eager}
                 export const deferred = [${lazy.join(',')}] `
       }
       if (!id.startsWith('\0' + prefix)) return

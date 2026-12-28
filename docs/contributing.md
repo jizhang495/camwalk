@@ -80,6 +80,8 @@ Search [issues](https://github.com/jizhang495/camwalk/issues) and [pull requests
 
 Keep each building and its elevations together. Preserve full way IDs, including suffixes such as `.2`. Coordinate shared interfaces before changing them so other contributors can work independently.
 
+For quick iterations, [preview one building](../tools/buildings/README.md#preview-one-building) before checking it in the street.
+
 ## Open a pull request
 
 Follow [AGENTS.md](../AGENTS.md) for development conventions, visual verification and testing.

@@ -17,6 +17,7 @@
     "districts": "tsx tools/region/districts.mts",
     "blocks": "tsx tools/blocks/catalog.mts",
     "buildings": "tsx tools/buildings/catalog.mts",
+    "preview:building": "node tools/atlas/preview.mjs",
     "horizon": "node --import tsx tools/horizon/build.mts",
     "buildings:review": "npm run buildings -- --write && node tools/buildings/review.mjs",
     "export:buildings": "node tools/export/buildings.mjs",
