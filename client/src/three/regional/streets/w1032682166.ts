@@ -23,15 +23,23 @@ import type { StreetStudy } from '../streetStudies'
 // https://commons.wikimedia.org/wiki/File:Westfield_House_-_Valparaiso_University_study_center_-_Evangelical_Lutheran_Church_in_England.JPG
 //
 // Measured: eaves, ridges and the rear wings of Nos 40 to 66, Environment Agency
-// 1 m height survey of 11 December 2019 and the mapped outlines. No photograph of
-// the terraces was found. Which house has a bay, a dormer or paint, all doors and
-// every back are estimates.
+// 1 m height survey of 11 December 2019 and the mapped outlines. Except where
+// noted, bays, dormers, paint, doors and rear elevations are estimates.
 const cream = 'painted:#e4ded0',
   white = 'painted:#eceae4',
   grey = 'gault:#a59572',
   red = 'brick:#94604c',
   slate = 'slate:#66686c'
 const doors = ['#33413c', '#7a2f2b', '#2b3d57', '#26282a'] as const
+// Nos 6 to 2. Hugh Venables, 20 August 2011, before the forecourt
+// next door was redeveloped. Weathered grey-brown brick runs behind all
+// three bays. Only Nos 4 and 2 have pale bays. Gault and tints are estimates.
+// https://www.geograph.org.uk/photo/2566225
+// The council's 4 March 2020 report (sections 1.1 and 3.1) confirms brick
+// at No. 4. Later paint and the extent of approved front works are unknown.
+// https://democracy.cambridge.gov.uk/documents/s49167/191506FUL%20-%20Report.pdf
+const weathered = 'gault:#695e4f:#857a69:0.66'
+const ivory = 'render:#ebeae6'
 const wing = (two: number) =>
   [
     [two, [4.9, 6.4, 'shed']],
@@ -179,9 +187,11 @@ export default {
       eaves: 11.4,
       ridge: 14.2,
       depth: 11,
-      wall: grey,
-      stackWall: grey,
-      gardenWall: grey,
+      wall: weathered,
+      stackWall: weathered,
+      gardenWall: weathered,
+      trim: '#403d36',
+      pipes: 'corner',
       raise: 1.25,
       heads: [4, 7.3],
       tall: [2.05, 1.85],
@@ -193,10 +203,17 @@ export default {
         out: 0.85,
         top: 'parapet',
         lights: 1,
+        moulded: true,
+        pier: 0.16,
+        camber: true,
         paint: '#e6e2d6',
         at: 0.68,
       },
-      upperWindows: [[0.17, 0.85, 1]],
+      upperWindows: [
+        [0.17, 0.94, 1],
+        [0.565, 0.94, 1],
+        [0.795, 0.94, 1],
+      ],
       stackHigh: 1.6,
       pots: 10,
       outrigger: false,
@@ -206,8 +223,14 @@ export default {
       homes: [
         [
           'w158291002',
-          'LRL',
-          { each: { 0: { paint: doors[3] }, 1: { paint: doors[0], coat: cream }, 2: { paint: doors[1] } } },
+          'LRR',
+          {
+            each: {
+              0: { paint: doors[3], bay: { brick: weathered, paint: '#746653' } },
+              1: { paint: doors[1], bay: { base: cream, apron: cream } },
+              2: { paint: doors[3], bay: { base: ivory, apron: ivory, paint: '#ebeae6' } },
+            },
+          },
         ],
       ],
     },
@@ -312,7 +335,10 @@ export default {
     // the parapet and a curved corner. Recessed entrances on Histon Road.
     // https://democracy.cambridge.gov.uk/documents/s6319/110876FUL%20Service%20Station%20Histon%20Rd.pdf
     // https://www.cambridge2000.com/cambridge2000/html/2016/P6076897m.html
-    // The number of windows, the colours and the back are estimates.
+    // N Chadwick, 5 June 2021. Brick between pairs of upright dark frames,
+    // with a fine pale surround above the stone base on Histon Road.
+    // https://www.geograph.org.uk/photo/7068425
+    // Estimate the less visible Huntingdon Road return and the back.
     [
       'w363147744',
       'studentRooms',
@@ -322,17 +348,20 @@ export default {
         eaves: 8.9,
         ground: 3.3,
         parapet: 0.45,
-        wall: 'gault:#c8b288',
-        base: 'render:#d8cdb6',
-        trim: '#d8cdb6',
-        frame: '#4a4f52',
+        wall: 'gault:#a3937d:#b7a995:0.69',
+        // Use the fine ashlar courses for the reconstituted stone.
+        base: 'portland:#aaa9a2',
+        trim: '#c9c3b8',
+        frame: '#34393c',
+        glazing: 'top',
+        lintel: 'render:#c9c3b8',
+        sill: '#c9c3b8',
         bands: [
-          [3.2, 0.22, 'render:#d8cdb6'],
-          [8.5, 0.18, 'render:#d8cdb6'],
+          [3.2, 0.22, 'render:#c9c3b8'],
+          [8.5, 0.18, 'render:#c9c3b8'],
         ],
         canopy: 'none',
-        sizes: { w: [1.05, 1.75, 1], F: [1.05, 2.3, 1], P: [1.05, 1.75, 1] },
-        finishes: { a: 'render:#d8cdb6' },
+        sizes: { w: [1.05, 1.75, 2], F: [1.05, 2.3, 2], P: [1.05, 1.75, 2] },
         walls: {
           8: ['.ww.ww.ww.ww.ww.ww.', '.ww.ww.ww.ww.ww.ww.', '.XX.XX.XX.XX.XX.FF.'],
           3: ['.ww.ww.ww.ww.ww.ww.ww.ww.ww.', '.ww.ww.ww.ww.ww.ww.ww.ww.ww.', '.XX.FF.FF.FF.D..FF.FF.FF.FF.'],
@@ -342,10 +371,6 @@ export default {
           4: ['ww.ww.ww', 'ww.ww.ww', '..D..FF.'],
           5: ['w.w.w.w', 'w.w.w.w', 'w.w.w.w'],
           7: ['w.w.w', 'w.w.w', 'w.w.w'],
-        },
-        clad: {
-          8: ['.aa.aa.aa.aa.aa.aa.', '.aa.aa.aa.aa.aa.aa.', '...................'],
-          3: ['.aa.aa.aa.aa.aa.aa.aa.aa.aa.', '.aa.aa.aa.aa.aa.aa.aa.aa.aa.', '............................'],
         },
         top: {
           back: 0.95,

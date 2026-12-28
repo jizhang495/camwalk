@@ -8,8 +8,11 @@ import { cornerWall, hedges, paling } from './plans/bartonClose'
 // Four listed or unusual houses beside Barton Road, with the trees and walls around them.
 //
 // 2 and 2A Grantchester Road. Colin St John Wilson, 1961 to 1964, listed grade II
-// (entry 1392069): pale concrete blocks and beams, square pillars at uneven
-// spaces, dark timber, glass bricks, https://britishlistedbuildings.co.uk/101392069-2-and-2a-grantchester-road-cambridge-newnham-ward
+// https://historicengland.org.uk/listing/the-list/list-entry/1392069
+// The 16 × 8 inch blocks contain crushed Abergele limestone and white cement.
+// White aggregate beams span the colonnade. Warm grey tints, pale staggered
+// joints and dark boarded doors estimated from Smb1001's photo, 12 March 2022
+// https://commons.wikimedia.org/wiki/File:2_Grantchester_Road,_Cambridge.jpg
 // Seen: both street fronts, https://www.modernism-in-metroland.co.uk/grantchester-road.html
 // (undated), and the front, the garden side and the roofs of 2A in sales pictures,
 // https://www.rightmove.co.uk/properties/168223925 (about autumn 2025).
@@ -23,8 +26,8 @@ import { cornerWall, hedges, paling } from './plans/bartonClose'
 // Measured: outlines from the map, heights from the Environment Agency survey of
 // December 2019. Estimated: the garden side of 2, the east front of 49, the west wing
 // and the flats, which no picture shows, and every hedge.
-const block = 'concrete:#8f8779',
-  beam = 'concrete:#a29a8b',
+const block = 'concreteBlock:#bab4a8',
+  beam = 'castConcrete:#c4beb2',
   boards = '#2c2724',
   frame = '#2b2724',
   glassBrick = 'glass:#93a59d',
@@ -64,9 +67,47 @@ function flat(k: Kit, [l, r, f, b]: number[], top: number, edge = beam) {
 }
 const storey = 2.3
 
+// Three slabs across the walk at 2A, with gravel between the colonnade
+// and lawn (Smb1001, above). Estimate the widths, garage approaches and
+// the continuation at No. 2 behind the parked car. Positive Z faces out.
+function forecourt(k: Kit, studio: boolean) {
+  if (k.scope !== 'district') return
+  terrain(k, () => {
+    const shingle = 'aggregate:#cdb289'
+    // The back of the west footway of w3997886 lies 10.9 m from the pillars,
+    // bending in towards No. 2. Stop just under it, clear of the kerb.
+    const end = studio ? 15.1 : 13.4
+    deck(k, box(0, end, -1.25, 0.42), studio ? -0.025 : -0.019, shingle)
+    deck(k, box(studio ? 11.45 : 11, end, studio ? -10.8 : -11, -1.25), -0.019, shingle)
+
+    const centre = studio ? 6.5 : 7.4
+    const left = centre - 0.87
+    // Keep the joints of the 1.74 m pavement scan aligned through the porch.
+    const slabs = (l: number, r: number, back: number, front: number) => {
+      const u = l - left - 0.021,
+        v = r - left - 0.021
+      const flags = 'pavement:#fff8e9'
+      k.tri([l, 0, back], [l, 0, front], [r, 0, front], flags, [
+        [back, u],
+        [front, u],
+        [front, v],
+      ])
+      k.tri([l, 0, back], [r, 0, front], [r, 0, back], flags, [
+        [back, u],
+        [front, v],
+        [back, v],
+      ])
+    }
+    if (studio) slabs(0, 8.2, -4.1, 0)
+    else slabs(3.42, 10.38, -1.1, 0)
+    slabs(left, centre + 0.87, 0, 11)
+  })
+}
+
 /** 2 Grantchester Road, round a patio behind an open row of pillars. */
 function number2(k: Kit, site: Feature) {
   atFront(k, site, 6, () => {
+    forecourt(k, true)
     // Upper floor over the pillars.
     shell(k, box(0, 15.1, 0, 4.1), storey, 5.3, block)
     soffit(k, box(0, 15.1, 0, 4.1), storey, beam)
@@ -118,6 +159,7 @@ function number2(k: Kit, site: Feature) {
 /** 2A Grantchester Road. */
 function number2a(k: Kit, site: Feature) {
   atFront(k, site, 2, () => {
+    forecourt(k, false)
     shell(k, box(0, 13.4, 0, 5.7), storey, 5.2, block)
     shell(k, box(0, 13.4, 0.3, 5.7), low, storey, block, [0])
     soffit(k, box(0, 13.4, 0, 1.1), storey, beam)
@@ -141,9 +183,11 @@ function number2a(k: Kit, site: Feature) {
     ])
       opening(k, x, 3.4, w, 1.15)
     opening(k, 11.3, 3.25, 1.7, 1.45, 2)
-    // Drum and box of the roof lights.
-    k.cyl(6, 5.65, -2.5, 0.55, 0.55, 1, block, 12)
-    k.box(8.5, 5.65, -4.4, 1.5, 0.95, 1.5, block)
+    // Cladding above the parapet. Colour uncertain. Bidwells, 27 March 2025, §3.2
+    // https://docs.planning.org.uk/20250411/179/STSD1FDXJDC00/gowrlpcj4v2zfhi1.pdf
+    const cladding = '#8f8779'
+    k.cyl(6, 5.65, -2.5, 0.55, 0.55, 1, cladding, 12)
+    k.box(8.5, 5.65, -4.4, 1.5, 0.95, 1.5, cladding)
     // Three tall bays towards the garden.
     shell(k, box(6.1, 11.2, 5.7, 11), low, 5.2, block, [0])
     flat(k, [6.1, 11.2, 5.7, 11], 5.2)

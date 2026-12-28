@@ -44,6 +44,17 @@ const pair = {
   ],
   glazing: 'top',
 } satisfies HomeChange
+const projection = (wide: number, lights: number): HomeChange['front'] => ({
+  eaves: 5.4,
+  ridge: 7.29,
+  roof: 'hip',
+  walls: {
+    front: {
+      lower: [[0.5, wide, lights, 2.62, 1.77]],
+      upper: [[0.5, wide, lights, 5.15, 1.52]],
+    },
+  },
+})
 export default {
   homes: [
     // East side before and after the foot link at Sandy Lane.
@@ -155,27 +166,72 @@ export default {
         ],
       ],
     },
-    // West side. Narrow steps at the party line by the first two doors.
+    // Hugh Venables, 2 October 2012, diffuse light across Elizabeth Way.
+    // https://commons.wikimedia.org/wiki/File:Elizabeth_Way_-_geograph.org.uk_-_3160625.jpg
+    // Looking southwest, w192957188 is on the left. EA 2022 composite
+    // (flight date unknown) gives 5.9–7.5 m left and 5.7–7.4 m right.
+    // Keep their shared levels. The front hips reach nearly to the ridge
+    // in the photo. Their rise, stack positions and paint are estimates.
     {
       type: 'lowSemi',
       ...verge,
-      wall: stock,
-      upper: 'render:#e4ded1',
-      gutter: '#464340',
-      cover: 'concrete:#69574b',
+      edge: [1, 3],
       eaves: 5.8,
       ridge: 7.45,
       depth: 7.71,
+      roof: 'hip',
+      ridgeAt: 2.1,
+      cover: 'plain:#79513d',
+      crest: '#824b37',
+      trim: '#423832',
+      gutter: '#383332',
+      pipes: 'corner',
+      stack: 'far',
+      stackIn: 4.2,
+      stackHigh: 1.62,
+      stackWall: 'brick:#9e7458:#ab9180:0.83',
+      pots: 0,
+      // Let the wings inherit both finishes up to and above the sills.
+      wall: 'brick:#95735a:#b19a85:0.86',
+      split: 0.83,
+      glazing: 'bars',
+      // The mapped recesses are only 2.11 and 1.48 m wide. Fit boarded
+      // leaves within them, keeping the existing paths and thresholds.
+      doorStyle: 'none',
       porch: 'none',
-      front: { eaves: 5.4, ridge: 6.27, roof: 'hip', wall: stock },
-      lower: [[0.67, 2.31, 3]],
-      upperWindows: [
-        [0.2, 0.95, 2],
-        [0.65, 1.98, 3],
-      ],
       homes: [
-        ['w192957187', 'L', { edge: [1, 3], paint: '#314d49' }],
-        ['w192957188', 'R', { edge: [1, 3], upper: 'board:#e5dfd2', paint: '#6a3831' }],
+        [
+          'w192957188',
+          'R',
+          {
+            upper: 'dash:#e5e2dc',
+            frame: '#2c5077',
+            front: projection(2.9, 4),
+            storePaint: '#416e9e',
+            lower: [[0.145, 1.72, 0]],
+            upperWindows: [[0.145, 1.7, 2, 5.12, 0.83]],
+            // One uninterrupted slope across the party line at 7.30 m.
+            // The soffit clears both doors. No posts or extra solid walls.
+            add: [
+              {
+                at: [5.1, 8.85, -1.78, 0],
+                wing: { eaves: 2.46, ridge: 4.16, roof: 'lean', open: 2.26, wall: 'board:#4e443c' },
+              },
+            ],
+          },
+        ],
+        [
+          'w192957187',
+          'L',
+          {
+            upper: 'dash:#f6e6c4',
+            frame: '#6b3838',
+            front: projection(2.72, 5),
+            storePaint: '#514a4b',
+            lower: [[0.125, 1.31, 0]],
+            upperWindows: [[0.125, 1.21, 2, 5.12, 0.83]],
+          },
+        ],
       ],
     },
     {

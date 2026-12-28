@@ -15,7 +15,7 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.geograph.org.uk/photo/6298552 and Nos. 89 and 91 in
 // https://www.geograph.org.uk/photo/6298548 (both 17 October 2019).
 //
-// Estimates: the fronts of Nos. 47, 49, 51, 57, 79 to 87 and 80 to 86, the bay of 89, most door
+// Estimates: the fronts of Nos. 47, 49, 51, 57, 85, 87 and 80 to 86, the bay of 89, most door
 // colours, all rear windows, and the walls, doors and finish of every shed.
 //
 // The last three houses before the former shop at 49 Vinery
@@ -68,6 +68,24 @@ const whiteBay = {
   upperWindows: pair,
   // Wide stone piers between the sashes, as at 51A, 53, 75 and 91
   bay: { paint: '#f0efea', pier: 0.24 },
+} satisfies HomeChange
+
+// Nos. 79, 81 and 83 share the same buff brick and red courses. The single upper sash is
+// above the door. The paired sashes sit over the bay. Heights estimated from the front
+// photograph in Bush & Co's No. 81 listing, undated, viewed 27 December 2026.
+// https://www.onthemarket.com/details/17570438/#/photos/1
+const pairedFronts = {
+  wall: 'gault:#c6af7c:#beaf91:0.65',
+  dentil: red,
+  band: 'brick:#994533:#9d684c:0.78',
+  bandAt: [2.66, 2.91, 3.52, 5.55, 5.79],
+  bandHigh: 0.09,
+  bandOn: 'front',
+  upperWindows: [
+    [0.19, 0.84, 1],
+    [0.68, 1.84, 2],
+  ],
+  doorStyle: 'tall',
 } satisfies HomeChange
 
 export default {
@@ -494,34 +512,38 @@ export default {
                 outrigger: { two: 3, one: 4 },
               },
               1: { paint: '#e6e4dc', stack: 'far', garden: 'privet', outrigger: { two: 3, one: 4 } },
-              // Nos. 79 and 81. Red paths, privet on the left and a low brick divider.
-              // Street View, September 2020, looking north-east. Wall heights and tile pattern estimated.
+              // Nos. 79 and 81. Red paths, privet on the left and a shared brick pier.
+              // Street View, September 2020, looking north-east. The later listing above shows
+              // low ironwork too. Its attachment, wall heights and tile pattern are estimates.
               // https://www.google.com/maps/@?api=1&map_action=pano&pano=l2FBvnIXA8e8Gki7UHOOdA&heading=47&pitch=-18
               2: {
-                coat: 'painted:#e6e0cc',
-                paint: '#26384d',
+                ...pairedFronts,
+                paint: '#a71d25',
                 stack: 'none',
                 garden: 'privet',
+                gardenWall: brown,
                 paving: 'tiles',
                 outrigger: { two: 3, one: 3 },
               },
               3: {
-                wall: gault,
-                dentil: gault,
-                paint: '#33453f',
+                ...pairedFronts,
+                paint: '#454b58',
+                garden: 'rail',
+                railFoot: 0.49,
                 gardenWall: 'gault:#b3966c',
                 paving: 'tiles',
                 fences: [
-                  ['wall', [0, 0], [0, -0.66], 0.58],
-                  ['wall', [0, -0.66], [0, -0.9], 0.81],
+                  ['rail', [0, 0], [0, -0.66], 0.86],
+                  ['wall', [0, -0.66], [0, -0.9], 0.96],
                 ],
                 outrigger: { two: 3, one: 3 },
               },
               4: {
-                wall: gault,
-                dentil: gault,
-                paint: '#7a2f2b',
+                ...pairedFronts,
+                paint: '#648eac',
                 stack: 'none',
+                garden: 'rail',
+                railFoot: 0.49,
                 gardenWall: 'gault:#b3966c',
                 outrigger: { two: 3.5 },
               },

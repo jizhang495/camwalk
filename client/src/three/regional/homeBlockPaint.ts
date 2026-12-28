@@ -18,11 +18,13 @@ import {
   type Volume,
   type Wall,
 } from './homeBlockPlan'
-import { coat, colourOf, dim, face, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
+import { coat, colourOf, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
+import type { Recess } from './homeBlocks'
 import { casement, glass, paintHead, paintWall, room, type Hole } from './homeFronts'
+import { windowGlass } from '../wallPanel'
 import { paintItem } from './homeGarden'
 import { flashing, ridgeCap, tube } from './homeBlockProfiles'
-import { balustrade, between, cladding, dormer, steepOver } from './homeModern'
+import { balustrade, between, cladding, dormer, panelDepth, panelPaint, steepOver } from './homeModern'
 import { clip, heightAt, roofHeight, toLocal, toWorld, type HomePlan, type Plane } from './homePlan'
 import { alongEdge, convexParts, creases, tiles, type Slope } from './homeRoof'
 
@@ -42,7 +44,7 @@ function between2(k: Kit, a: Vec2, b: Vec2, paint: (w: number) => void) {
 }
 
 /** Openings in the wall behind each letter. */
-function holesOf(o: Opening, foot: number, step: number): Hole[] {
+function holesOf(o: Opening, foot: number, step: number, screen: boolean): Hole[] {
   const hole = (x: number, w: number, low: number, top: number, deep = o.deep): Hole => ({
     kind: 'passage',
     x,
@@ -70,6 +72,8 @@ function holesOf(o: Opening, foot: number, step: number): Hole[] {
     case 'T':
     case 'O':
       return [hole(o.x, o.w, foot, o.top)]
+    case 'X':
+      return [hole(o.x, o.w, ground && screen ? foot : o.low, o.top)]
     default:
       return [hole(o.x, o.w, o.low, o.top)]
   }
@@ -149,7 +153,10 @@ function slimCasement(
   const [l, r, top] = [x - w / 2, x + w / 2, low + h]
   const [a, b] = [l + frame, r - frame]
   sheet(k, l, r, low, top, z, f.frame)
-  sheet(k, a, b, low + frame, top - frame, z + 0.008, room(f.seed + x * 7 + low * 3))
+  const seed = f.seed + x * 7 + low * 3
+  const tint = room(seed)
+  if (f.close) windowGlass(k, x, low + h / 2, z + 0.008, b - a, h - 2 * frame, seed, false, tint)
+  else sheet(k, a, b, low + frame, top - frame, z + 0.008, tint)
   if (!lights) return
   const bars = f.close && f.glazing === 'bars'
   if (bars) {
@@ -198,7 +205,7 @@ function pane(k: Kit, x: number, low: number, w: number, h: number, z: number, l
   }
 }
 /** Glass from side to side with upright and level bars, for a stair or a shared entrance. */
-function curtain(k: Kit, o: Hole, floors: number[], frame: string, seed: number, flat = false) {
+function curtain(k: Kit, o: Hole, floors: number[], frame: string, seed: number, sheets = false) {
   const { x, w, low, top, deep } = o
   const [l, r, z] = [x - w / 2, x + w / 2, -deep]
   const count = Math.max(1, Math.round(w / 1.05))
@@ -207,7 +214,7 @@ function curtain(k: Kit, o: Hole, floors: number[], frame: string, seed: number,
   for (let i = 1; i < stops.length; i++) sheet(k, l, r, stops[i - 1], stops[i], z, room(seed + i * 5))
   for (let i = 0; i <= count; i++) {
     const at = Math.max(l + 0.035, Math.min(r - 0.035, l + (w * i) / count))
-    if (flat) sheet(k, at - 0.035, at + 0.035, low, top, z + 0.07, frame)
+    if (sheets) sheet(k, at - 0.035, at + 0.035, low, top, z + 0.07, frame)
     else k.box(at, (low + top) / 2, z + 0.03, 0.07, top - low, 0.08, frame)
   }
   const rows = Math.max(1, Math.round((top - low) / 1.35))
@@ -216,6 +223,32 @@ function curtain(k: Kit, o: Hole, floors: number[], frame: string, seed: number,
     sheet(k, l, r, y - 0.03, y + 0.03, z + 0.05, frame)
   }
   for (const y of stops.slice(1, -1)) sheet(k, l, r, y - 0.2, y + 0.05, z + 0.055, dim(frame, 1.25))
+}
+
+/** Leave the floor clear for a stepped entrance. Other screens have a solid kick panel. */
+function recessedScreen(k: Kit, h: Hole, step: number, screen: NonNullable<Recess['screen']>) {
+  const { frame, glass: tint, fullHeight } = screen
+  const { x, low, top, w, deep } = h
+  const sill = fullHeight ? low : Math.min(top - 0.3, Math.max(low + 0.25, step + 0.36))
+  const height = top - sill
+  const transom = top - (fullHeight ? 0.3 : Math.min(1.05, height * 0.27))
+  const left = x - w / 2
+  const bays = Math.max(1, Math.round(w / 3))
+  reveals(k, { ...h, low: sill }, flat(frame))
+  if (!fullHeight) k.box(x, (low + sill) / 2, -deep / 2, w, sill - low, deep, frame)
+  for (let i = 0; i < bays; i++) {
+    const a = left + (w * i) / bays
+    const b = left + (w * (i + 1)) / bays
+    panel(k, a, b, sill, transom, -deep, flat(tint), 0, 0.5, i % 2 ? 0.93 : 1.1)
+    panel(k, a, b, transom, top, -deep, flat(tint), 0, 0.84, 1.32)
+  }
+  for (let i = 0; i <= bays * 3; i++) {
+    const post = i % 3 === 0
+    const at = left + 0.08 + ((w - 0.16) * i) / (bays * 3)
+    const depth = post ? 0.2 : 0.07
+    k.box(at, (sill + top) / 2, depth / 2 - deep, post ? 0.16 : 0.055, height, depth, frame)
+  }
+  k.box(x, transom, 0.06 - deep, w, 0.11, 0.12, frame)
 }
 
 function rails(
@@ -488,7 +521,8 @@ function paintOpening(
   const f: Frame = {
     frame,
     glazing,
-    seed: plan.seed + o.floor * 3,
+    // A 3 m grid repeats the seven room tints when only the pane position varies.
+    seed: plan.seed + o.floor * 3 + (wall.recess ? Math.round(o.x) : 0),
     close: o.level < 4 && plan.volumes[0] === volume,
     sheetFrames: options.sheetFrames,
   }
@@ -541,6 +575,8 @@ function paintOpening(
     return
   }
   if (letter === 'g' || letter === 'X') {
+    const screen = letter === 'X' ? wall.recess?.screen : undefined
+    if (screen) return recessedScreen(k, h, step, screen)
     reveals(k, h, under)
     curtain(k, h, volume.floors, options.frame ?? '#50565a', plan.seed + Math.round(o.x), f.sheetFrames)
     return
@@ -571,7 +607,10 @@ function paintOpening(
   }
   reveals(k, h, under)
   pane(k, h.x, h.low, h.w, h.top - h.low, -h.deep, h.lights, f)
-  if (f.close && !f.sheetFrames) k.box(h.x, h.low - 0.028, 0.0, h.w + 0.09, 0.055, h.deep + 0.09, sill)
+  if (wall.recess && /[wWnsFP]/.test(letter)) {
+    const out = wall.recess.sill + 0.015 // Project past any floor band.
+    k.box(h.x, h.low - 0.03, (out - h.deep) / 2, h.w + 0.09, 0.06, h.deep + out, sill)
+  } else if (f.close && !f.sheetFrames) k.box(h.x, h.low - 0.028, 0.0, h.w + 0.09, 0.055, h.deep + 0.09, sill)
   else {
     const [l, r, y] = [h.x - h.w / 2 - 0.045, h.x + h.w / 2 + 0.045, h.low]
     sheet(k, l, r, y - 0.055, y, 0.045, sill)
@@ -593,6 +632,18 @@ function paintOpening(
   if (letter === 'B' && o.floor) {
     const wide = balconyWide(o),
       [out] = options.balcony ?? [1.35]
+    if (panelPaint(rail)) {
+      // Wrap the slab edge as well as the guard. Both returns butt against the
+      // inside of the front panel, leaving the full width of the opening clear.
+      const back = out - panelDepth
+      const l = o.x - wide / 2,
+        r = o.x + wide / 2
+      k.box(o.x, o.level - 0.1, back / 2, wide - 2 * panelDepth, 0.2, back, slab)
+      balustrade(k, l, r, o.level - 0.2, out, rail, 1.3)
+      k.at(l, 0, 0, -Math.PI / 2, () => balustrade(k, 0, back, o.level - 0.2, 0, rail, 1.3))
+      k.at(r, 0, back, Math.PI / 2, () => balustrade(k, 0, back, o.level - 0.2, 0, rail, 1.3))
+      return
+    }
     k.box(o.x, o.level - 0.1, out / 2, wide, 0.2, out, slab)
     rails(k, o.x - wide / 2 + 0.03, o.x + wide / 2 - 0.03, o.level, out - 0.04, rail)
   }
@@ -602,7 +653,7 @@ function distant(
   k: Kit,
   o: Opening,
   holes: Hole[],
-  { frame = '#f0efea', slab = '#d9d8d2', balcony, panel }: BlockPlan['options']
+  { frame = '#f0efea', slab = '#d9d8d2', balcony, panel, rail }: BlockPlan['options']
 ) {
   for (const h of holes) {
     if (o.letter === 'I') {
@@ -626,8 +677,11 @@ function distant(
         glass
       )
   }
-  if (o.letter === 'B' && o.floor)
-    k.box(o.x, o.level + 0.4, (balcony?.[0] ?? 1.35) / 2, balconyWide(o), 1.1, balcony?.[0] ?? 1.35, slab)
+  if (o.letter === 'B' && o.floor) {
+    const paint = panelPaint(rail)
+    const [out] = balcony ?? [1.35]
+    k.box(o.x, o.level + (paint ? 0.45 : 0.4), out / 2, balconyWide(o), paint ? 1.3 : 1.1, out, paint ?? slab)
+  }
 }
 
 /** Fill the corners above a flat curve, with a course of brick round it. */
@@ -722,9 +776,23 @@ function paintVolume(k: Kit, plan: BlockPlan, volume: Volume) {
         step = walkHeight(x, z) - datum + 0.06
       }
       steps.set(o, step)
-      holes.set(o, holesOf(o, foot, step))
+      holes.set(o, holesOf(o, foot, step, !!wall.recess?.screen))
     }
     const all = far ? [] : [...holes.values()].flat()
+    // A blank, full-height run of the main brick is a solid wall. Offsetting
+    // it like a panel opens a 2 cm seam at every turn and shows the upper
+    // finish behind it (notably the zinc behind Robinson's stair drum).
+    // patchesOf starts 15 cm above grade and stops 2 cm below the coping.
+    const patch = wall.patches.length === 1 && wall.patches[0]
+    const solid =
+      patch &&
+      !wall.openings.length &&
+      patch.finish === main &&
+      /^(brick|gault):/.test(main) &&
+      patch.x0 === 0 &&
+      patch.x1 >= w - 0.001 &&
+      patch.y0 <= floors[0] + 0.151 &&
+      wall.stretches.every((s) => Math.max(s.y0, s.y1) <= patch.y1 + 0.021)
     const face = () => {
       for (const { x0, x1, y0, y1, part } of wall.stretches) {
         if (Math.max(y0, y1) < foot + 0.05) continue
@@ -743,20 +811,24 @@ function paintVolume(k: Kit, plan: BlockPlan, volume: Volume) {
               [x1 - x0, y1 - under],
             ],
             holes: cut,
-            paint,
+            paint: solid ? () => coats[1] : paint,
             phase: phase + x0,
           })
         )
       }
-      for (const { x0, x1, y0, y1, finish } of wall.patches)
-        cladding(k, [x0, x1], [y0, y1], 0.02, finish, all, phase, !far)
+      if (!solid)
+        for (const { x0, x1, y0, y1, finish } of wall.patches)
+          cladding(k, [x0, x1], [y0, y1], 0.02, finish, all, phase, !far)
       const top = Math.min(...wall.stretches.map((s) => Math.min(s.y0, s.y1)))
       if (wall.kind === 'outer')
         for (const [y, high, finish] of options.bands ?? [])
           if (y + high < top)
-            for (const [l, r] of between(0, w, y, y + high, all))
-              panel(k, l, r, y, y + high, 0.014, coat(finish), phase)
-      if (options.piers && wall.kind === 'outer' && wall.bays.length > 2)
+            for (const [l, r] of between(0, w, y, y + high, all)) {
+              const out = wall.recess?.sill
+              if (out && !far) k.box((l + r) / 2, y + high / 2, out / 2, r - l, high, out, coat(finish).tint)
+              else panel(k, l, r, y, y + high, out || 0.014, coat(finish), phase)
+            }
+      if (options.piers && !wall.recess && wall.kind === 'outer' && wall.bays.length > 2)
         for (const [i, x] of wall.bays.entries()) {
           const at = Math.max(0.18, Math.min(w - 0.18, x))
           if (far && i % 2) continue
@@ -780,8 +852,11 @@ function paintVolume(k: Kit, plan: BlockPlan, volume: Volume) {
             },
             far
           )
-        else if (far) distant(k, o, own, options)
-        else if (/[UTO]/.test(o.letter)) {
+        else if (far) {
+          // Distant walls have no holes. Keep flush frames and doors in front of the cladding.
+          if (wall.recess && wall.patches.length) k.at(0, 0, 0.02, 0, () => distant(k, o, own, options))
+          else distant(k, o, own, options)
+        } else if (/[UTO]/.test(o.letter)) {
           const ring = options.arch ? coat(options.lintel ?? options.wall ?? 'brick') : undefined
           if (o.letter !== 'O') parking(k, wall, own[0], o, paint(o.top), foot, ring)
           else if (ring) arch(k, o.x - o.w / 2, o.x + o.w / 2, o.top, paint(o.top), ring)

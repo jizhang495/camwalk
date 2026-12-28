@@ -50,8 +50,16 @@ export function upright(k: Kit, corners: Vec2[], finish: string) {
   for (let i = 1; i < rest.length; i++) k.tri(a, rest[i - 1], rest[i], finish)
 }
 
-/** One wall face at local z = 0, cut by rectangular openings. */
-export function pierced(k: Kit, [l, r]: Vec2, [b, t]: Vec2, finish: string, openings: Opening[] = []) {
+/** One wall face at local z = 0. Cut flush bands on the same courses as
+ * the rest of the wall, leaving the openings and their returns intact. */
+export function pierced(
+  k: Kit,
+  [l, r]: Vec2,
+  [b, t]: Vec2,
+  finish: string,
+  openings: Opening[] = [],
+  bands?: readonly (readonly [bottom: number, top: number, tint: string])[]
+) {
   const cuts = openings.map((o) => ({ l: o.x - o.w / 2, r: o.x + o.w / 2, b: o.y, t: o.y + o.h }))
   openings.forEach((o, i) => {
     if (o.plain) return
@@ -60,13 +68,19 @@ export function pierced(k: Kit, [l, r]: Vec2, [b, t]: Vec2, finish: string, open
     soldiers(k, l, r, head, finish)
   })
   const levels = [b, t, ...cuts.flatMap((c) => [c.b, c.t])].filter((y) => y >= b && y <= t)
+  if (bands)
+    for (const [low, high] of bands) {
+      if (low > b && low < t) levels.push(low)
+      if (high > b && high < t) levels.push(high)
+    }
   const ys = [...new Set(levels.map((y) => Math.round(y * 1e4) / 1e4))].sort((p, q) => p - q)
   ys.slice(1).forEach((top, i) => {
     const mid = (ys[i] + top) / 2
+    const tint = bands?.find(([low, high]) => low < mid && high > mid)?.[2] ?? finish
     let x = l
     const beside = cuts.filter((c) => c.b < mid && c.t > mid).sort((p, q) => p.l - q.l)
     for (const c of [...beside, { l: r, r }]) {
-      if (c.l - x > 1e-3) panel(k, (x + c.l) / 2, mid, 0, c.l - x, top - ys[i], finish)
+      if (c.l - x > 1e-3) panel(k, (x + c.l) / 2, mid, 0, c.l - x, top - ys[i], tint)
       x = Math.max(x, c.r)
     }
   })

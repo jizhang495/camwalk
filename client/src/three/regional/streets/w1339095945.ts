@@ -14,7 +14,6 @@ import type { StreetStudy } from '../streetStudies'
 // from OSM 2026-12-16 storeys and outline steps. No reliable EA heights.
 // The brick sequence and the handedness of the doors are estimates.
 
-const russet = 'brick:#ad6852'
 const slate = 'slate:#59575a'
 const buff = 'gault:#d4bd96'
 const link = {
@@ -30,7 +29,6 @@ const gable = {
   ridges: 'each',
   eaves: 8.35,
   ridge: 10.75,
-  wall: russet,
   cover: slate,
   side: link,
   flatBacks: true,
@@ -68,12 +66,15 @@ export default {
         ['w1376303367', 'R', { paint: '#454e4d' }],
       ],
     },
-    // Plots backing onto the long outside edge of the allotments.
+    // Plots backing onto the long outside edge of the allotments. Hugh
+    // Venables, 8 June 2023, shows pale pointing even on the shaded gables.
+    // https://www.geograph.org.uk/photo/7507379
     {
       type: 'flushRow',
       ...gable,
       edge: 1,
       depth: 12.46,
+      wall: 'brick:#a46e58:#c5ab92:0.52',
       homes: [
         ['w1376303363', 'L', { edge: 3, paint: '#354955' }],
         ['w1196778700', 'R', { paint: '#354955' }],

@@ -3,7 +3,7 @@ import { city, type Feature, type Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { foundationLevel } from '../foundations'
 import { letters, resolveBlock, type Bar, type BlockOptions, type BlockRow } from './homeBlocks'
-import type { Picture, RoofOptions, Size } from './homeBlocks'
+import type { Picture, Recess, RoofOptions, Size } from './homeBlocks'
 import {
   area,
   bounds,
@@ -76,6 +76,7 @@ export type Wall = {
   patches: Patch[]
   /** Lines between the bays. */
   bays: number[]
+  recess?: Recess
 }
 export type Volume = {
   ring: Vec2[]
@@ -552,7 +553,7 @@ function fitted(rows: string[], count: number) {
 
 type Blocked = { from: number; to: number; top: number; low?: number }
 function openingsOf(
-  wall: Run & { stretches: Stretch[] },
+  wall: Wall,
   rows: string[],
   bays: number[],
   o: BlockOptions,
@@ -582,11 +583,13 @@ function openingsOf(
       const l = bays[i]
       let r = bays[i + 1]
       const [w0, h0, lights] = o.sizes?.[letter] ?? usualSize[letter]
-      // Open parking runs on from bay to bay between posts.
+      // A continuous screen or car park can span several upstairs bays.
+      const screen = letter === 'X' ? wall.recess?.screen : undefined
+      const joined = letter === 'U' || !!screen
       let wide = 1
-      if (letter === 'U') while (row[i + 1] === 'U') [r, wide] = [bays[++i + 1], wide + 1]
+      if (joined) while (row[i + 1] === letter) [r, wide] = [bays[++i + 1], wide + 1]
       let x = (l + r) / 2
-      let w = Math.min(letter === 'U' ? Infinity : w0, r - l - (/[XUgIT]/.test(letter) ? 0.34 : 0.3))
+      const w = Math.min(joined ? Infinity : w0, r - l - (/[XUgIT]/.test(letter) ? 0.34 : 0.3))
       let storey = 1
       let top = level + Math.min(o.head ?? 2.2, high - 0.3)
       let low = Math.max(level + 0.04, top - h0)
@@ -615,13 +618,14 @@ function openingsOf(
           b.from < x + w / 2 - 0.05 && b.to > x - w / 2 + 0.05 && b.top > low + 0.3 && (b.low ?? 0) < top - 0.1
       )
       if (shut) continue
+      const inset = wall.recess && /[wWnsFP]/.test(letter) ? wall.recess : screen
       result.push({
         letter,
         x,
         w,
         low,
         top,
-        deep: { R: 1.35, I: 0.6, U: o.parking ?? 5.2 }[letter] ?? 0.1,
+        deep: inset?.deep ?? { R: 1.35, I: 0.6, U: o.parking ?? 5.2 }[letter] ?? 0.1,
         lights: letter === 'U' ? wide : lights,
         floor: f,
         level,
@@ -693,6 +697,7 @@ function planVolume(
     ['clad', o.clad],
     ['boxes', o.boxes],
     ['widths', o.widths],
+    ['recesses', o.recesses],
   ] as const) {
     const taken = new Set<Run>()
     for (const edge of Object.keys(table ?? {})) {
@@ -717,6 +722,7 @@ function planVolume(
     const own = of(o.walls, run)
     const where = `Block ${id}, edge ${run.source.join('+')}`
     const wall: Wall = { ...run, kind, stretches, foot: about.foot, openings: [], patches: [], bays: [] }
+    if (o.recesses) wall.recess = of(o.recesses, run)
     result.walls.push(wall)
     const cladding = of(o.clad, run)
     if (kind === 'party' && !own) continue
@@ -1158,6 +1164,7 @@ export function planBlock([id, type, changes]: BlockRow, street: Feature[]): Blo
       upper: undefined,
       bands: undefined,
       piers: undefined,
+      recesses: undefined,
       walls: top.walls,
       street: undefined,
       clad: undefined,

@@ -1,6 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { yawOf } from '../streetPlan'
 import type { Kit } from '../kit'
+import { sheet as wallFace } from './homeFinish'
 import { glazed, pitched, sheet } from './placeParts'
 
 // Walls and roofs for the painted houses around Barton Close. A plan is measured
@@ -23,6 +24,8 @@ export function side(k: Kit, [u, v]: Vec2, [U, V]: Vec2, paint: (wide: number) =
   k.at(u, 0, -v, yawOf([u, -v], [U, -V]), () => paint(Math.hypot(U - u, V - v)))
 }
 export function wall(k: Kit, w: number, low: number, top: number, finish: string, from = 0) {
+  // Start the block courses at the same datum on the full-height returns and above the colonnade.
+  if (finish.startsWith('concreteBlock:')) return wallFace(k, from, w, low, top, 0, finish)
   sheet(
     k,
     [
