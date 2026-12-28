@@ -2,6 +2,7 @@ import { Color, Matrix4, PlaneGeometry } from 'three'
 import type { Kit } from '../../client/src/three/kit'
 import { chapelRise, crown, kings } from '../../client/src/three/Kings'
 import { clockGold, clockRadius, stMary } from '../../client/src/three/StMary'
+import type { AislePlan } from '../../client/src/three/stMaryAisle'
 import type { Inlay } from './walls'
 import type { RGB } from './types'
 
@@ -33,8 +34,40 @@ export function towerOpenings(k: Kit) {
       panel(kit, 0, -clockRadius, clockRadius * 2, clockRadius * 2, (fine) =>
         dial(rgb(new Color(clockGold)), fine)
       )
-    }
+    },
+    aisleOpening
   )
+}
+
+// Reduce the recessed aisle to one plane. Keep the measured spring and
+// shoulders at both distances, with the three or four lights at zoom.
+function aisleOpening(k: Kit, x: number, { sill, spring, rise, r, count, glass, shoulder }: AislePlan) {
+  const h = spring + rise - sill
+  const y = (spring - sill) / h
+  const pane = rgb(new Color(glass))
+  panel(k, x, sill, 2 * r, h, (fine) => (at, emit, wall) => {
+    const bays = fine ? count : 1
+    const halfBar = 0.047 / (2 * r)
+    const strip = (l: number, r: number, colour: RGB) => {
+      emit(at(l, 0), at(r, 0), at(r, y), colour)
+      emit(at(l, 0), at(r, y), at(l, y), colour)
+    }
+    let left = 0
+    for (let i = 1; i < bays; i++) {
+      strip(left, i / bays - halfBar, pane)
+      strip(i / bays - halfBar, i / bays + halfBar, wall)
+      left = i / bays + halfBar
+    }
+    strip(left, 1, pane)
+    const tip = at(0.5, 1)
+    for (const side of [0, 1]) {
+      const bend = at(0.5 + (side - 0.5) * shoulder[0], y + (1 - y) * shoulder[1])
+      emit(at(side, y), at(0.5, y), bend, pane)
+      emit(at(0.5, y), tip, bend, pane)
+      emit(at(side, y), bend, at(side, 1), wall)
+      emit(at(side, 1), bend, tip, wall)
+    }
+  })
 }
 
 // Fill the whole opening, including both spandrels. At a few hundred

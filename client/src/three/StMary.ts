@@ -1,7 +1,7 @@
 import type { Kit } from './kit'
 import { terrainHeight } from '@camwalk/shared'
 import { buildingLevel } from './foundations'
-import { aisleLight, porchCarving, porchPier } from './stMaryAisle'
+import { aisleFlint, aisleLight, aislePlan, porchCarving, porchPier, type AislePlan } from './stMaryAisle'
 
 // Great St Mary's, OSM w26344507. Local X follows the nave from the measured
 // west door to the market. Historic England list entry 1126084 describes the elevations.
@@ -252,13 +252,19 @@ function southPorch(k: Kit) {
 // for the polygonal stair at the chapel junction.
 const southBays = [0, 8.02, 2 * porchX - 8.02, 16.34, 20.45, 24.4, 28.42, 35.6]
 
-function aisles(k: Kit, south: boolean) {
+type AisleInlay = (k: Kit, x: number, plan: AislePlan) => void
+
+function aisles(k: Kit, south: boolean, inlay?: AisleInlay) {
   const side = south ? 1 : -1
   const length = south ? 35.6 : 35.36
   k.at(length / 2, 0, south ? 10.35 : -11.085, south ? 0.003 : Math.PI - 0.016, () => {
-    // Keep the outside line at z=0 and leave 260 mm for the recessed glass.
-    k.box(0, 5.08, -0.75, length, 10.16, 0.98, stone)
-    for (const s of sides) k.box(s * (length / 2 - 0.035), 5.08, -0.135, 0.07, 10.16, 0.26, stone)
+    // The distant inlay sits flush at z=0. Only the street model needs
+    // a 260 mm cavity behind the flint and the recessed glass.
+    if (inlay) k.box(0, 5.08, -0.62, length, 10.16, 1.24, aisleFlint)
+    else {
+      k.box(0, 5.08, -0.75, length, 10.16, 0.98, stone)
+      for (const s of sides) k.box(s * (length / 2 - 0.035), 5.08, -0.135, 0.07, 10.16, 0.26, stone)
+    }
     battlements(k, 0, 10.19, length, 23)
     for (const y of [0.32, 1.22, 9.63])
       k.box(0, y, 0.09, length, 0.19, 0.33, south && y < 2 ? porchPier : dress)
@@ -283,9 +289,11 @@ function aisles(k: Kit, south: boolean) {
       const x = side * (bays[i] - length / 2)
       const u = x + (side * (bays[i + 1] - bays[i])) / 2
       const porch = south ? i === 1 : i === 2
-      aisleLight(k, u, bays[i + 1] - bays[i], south && i === 0, porch, south)
+      const plan = aislePlan(south && i === 0, porch, south)
+      if (inlay) inlay(k, u, plan)
+      else aisleLight(k, u, bays[i + 1] - bays[i], plan)
       if (!porch) {
-        const base = south ? 1.85 : 1.32
+        const { base } = plan
         k.box(u, base + 0.26, 0.12, 3.5, 0.162, 0.384, weathered, south ? 0.12 : 0)
         if (south) k.box(u, base + 0.13, 0.078, 3.43, 0.086, 0.26, '#8b8171')
       }
@@ -337,13 +345,13 @@ function phoneBox(k: Kit, x: number, z: number, index: number) {
   })
 }
 
-export function stMary(k: Kit, openings = windowBay, dial = clock): void {
+export function stMary(k: Kit, openings = windowBay, dial = clock, aisle?: AisleInlay): void {
   k.at(33.79, buildingLevel('w26344507'), -147.76, 0.0713, () => {
     k.box(17.73, 4.66, -0.31, 35.42, 10.92, 19.82, stone)
     k.box(19.32, 13.98, 0, 19.32, 8.04, 9.16, stone)
     k.box(35.31, 7.02, 0.04, 12.68, 14.04, 7.63, stone)
     for (const s of sides) {
-      aisles(k, s > 0)
+      aisles(k, s > 0, aisle)
       k.at(0, 0, s * 7.3, -half, () => {
         windowBay(k, 0, 2.03, 3.28, 6.68, 4)
         battlements(k, 0, 10.19, 6.05, 4)

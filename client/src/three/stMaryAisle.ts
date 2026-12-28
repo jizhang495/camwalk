@@ -10,6 +10,7 @@ const pale = limestone('#c7b79f')
 const grey = limestone('#a19a8d', 0.29)
 const shade = limestone('#796957', 0.42)
 export const porchPier = limestone('#b3aba0', 0.29)
+export const aisleFlint = 'flint:#d9c8b3'
 const coping = limestone('#887e71', 0.56)
 const carving = limestone('#aa9b81', 0.31)
 const iron = 'metal:#37383b'
@@ -85,7 +86,7 @@ function wall(k: Kit, x: number, span: number, cut: Pt[]) {
         [u, v, 0],
         [p, q, 0],
         [m, n, 0],
-        'flint:#d9c8b3',
+        aisleFlint,
         [uv(u, v), uv(p, q), uv(m, n)],
         [gain(u, v), gain(p, q), gain(m, n)]
       )
@@ -181,13 +182,21 @@ function ventilator(k: Kit, x: number, y: number, half: number) {
   k.box(x, y - 0.387, -0.128, 2 * half - 0.079, 0.019, 0.036, 'metal:#b0b1ae')
 }
 
-export function aisleLight(k: Kit, x: number, span: number, west: boolean, porch: boolean, south: boolean) {
+export function aislePlan(west: boolean, porch: boolean, south: boolean) {
   const base = south ? (porch ? 4.48 : 1.85) : porch ? 4.63 : 1.32
   const sill = base + (porch ? 0 : 0.375)
   const spring = west ? 7.255 : south ? 7.1 : 7.449
   const rise = west ? 1.235 : 1.281
   const r = porch ? 1.006 : west ? 1.381 : 1.302
   const count = porch ? 3 : 4
+  const glass = west ? '#778289' : porch ? '#384451' : '#586674'
+  return { west, porch, south, base, sill, spring, rise, r, count, glass, shoulder: hood[3] }
+}
+
+export type AislePlan = ReturnType<typeof aislePlan>
+
+export function aisleLight(k: Kit, x: number, span: number, plan: AislePlan) {
+  const { west, porch, south, sill, spring, rise, r, count, glass } = plan
   const pitch = (2 * r) / count
   const transom = 5.139
   const frame = (d: number) => opening(x, r + d, sill - d * 0.5, spring, rise + d)
@@ -246,7 +255,7 @@ export function aisleLight(k: Kit, x: number, span: number, west: boolean, porch
   }
   plate(k, inner, holes, -0.096, stone)
   for (const cut of holes) reveal(k, cut, cut, -0.096, 0.105, stone, 0.47)
-  plate(k, inner, [], -0.201, west ? 'leaded:#778289' : porch ? 'leaded:#384451' : 'leaded:#586674')
+  plate(k, inner, [], -0.201, 'leaded:' + glass)
   if (!porch) k.box(x, transom, -0.069, 2 * r, 0.074, 0.11, pale)
   if (west) k.box(x - 3.83, 5.43, 0.03, 0.36, 8.42, 0.16, grey)
 }
