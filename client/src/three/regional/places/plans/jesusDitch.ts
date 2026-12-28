@@ -57,7 +57,7 @@ const crowns = [
 export const lamp = at(26.7, -2.24)
 
 export default {
-  bounds: [246, -765, 315, -685],
+  bounds: [246, -765, 310, -689],
   trees: crowns.map(([s, r, h, d]) => [...at(s, r), h, d]),
   solids: [['lamp', boxAt(lamp, 0, 0.28, 0.28), 3]],
 } satisfies PlacePlan

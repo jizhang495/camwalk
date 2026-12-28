@@ -29,7 +29,7 @@ export const benchPoint = (u: number, v: number): Vec2 => [
 const [x, z] = bin
 
 export default {
-  bounds: [-36, 380, 27, 448],
+  bounds: [-33, 380, 27, 448],
   // The two crowns by the Granta Place gate appear in the 2014 and 2015
   // views. Keep both trunks off the branching footpaths.
   trees: [

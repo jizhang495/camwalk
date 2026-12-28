@@ -16,13 +16,13 @@ import { walkHeight } from '../../client/src/three/walkHeight'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 
 type Box = { at: Vector3[]; low: number; finish: string }
-type Capture = { boxes: Box[]; ridges: Vector3[][]; tiles: number; dials: Vector3[]; shafts: number }
+type Capture = { boxes: Box[]; ridges: Vector3[][]; tiles: number; dials: Vector3[]; flues: number }
 
 // Record the parts in map metres, with heights above the river datum.
 function capture(model: BuildingDetail, scope: 'building' | 'district') {
   const site = region.buildings.find((f) => f.id === model.id)!
   const lift = foundationLevel(site)
-  const out: Capture = { boxes: [], ridges: [], tiles: 0, dials: [], shafts: 0 }
+  const out: Capture = { boxes: [], ridges: [], tiles: 0, dials: [], flues: 0 }
   const k = new Kit(scope)
   const world = (x: number, y: number, z: number) => {
     const v = new Vector3(x, y, z).applyMatrix4((k as unknown as { base: Matrix4 }).base)
@@ -34,7 +34,7 @@ function capture(model: BuildingDetail, scope: 'building' | 'district') {
       v = new Vector3(...c).sub(new Vector3(...a))
     const area = u.cross(v)
     assert.ok([...a, ...b, ...c].every(Number.isFinite), `${model.id} ${finish}`)
-    if (!finish.startsWith('slate:')) return
+    if (!finish.startsWith('slate:') && !finish.startsWith('agedClay:')) return
     // Tiles face the sky, never the rafters.
     assert.ok(area.y > 0, `${model.id} ${finish} ${a}`)
     out.tiles += area.y / 2
@@ -57,8 +57,8 @@ function capture(model: BuildingDetail, scope: 'building' | 'district') {
   }
   k.cyl = (x, y, z, _top, _bottom, _h, finish) => {
     if (finish === '#263d63') out.dials.push(world(x, y, z))
-    // Each brick shaft ends in a dark flue.
-    if (finish === '#2d2622') out.shafts++
+    // Each brick shaft or chimney pot ends in a dark flue.
+    if (finish === '#2d2622') out.flues++
   }
   assert.equal(model.mass!(k, site), true)
   return out
@@ -116,8 +116,8 @@ test('First Court, the Hall and the Chapel share their ridge lines and keep one 
       [0, 2, 0, 0]
     )
     assert.ok(b.dials[0].distanceTo(b.dials[1]) < 2.1)
-    // Four groups of three on the river wall, one on the street, two behind.
-    assert.equal(a.shafts, 4 * 3 + 3 + 2)
+    // Four triples on the river wall, one on the street and paired pots behind the Old Lodge.
+    assert.equal(a.flues, 4 * 3 + 3 + 2)
     for (const q of [a, b, c, d]) assert.ok(q.tiles > 100 && q.tiles < 1300)
   }
 })

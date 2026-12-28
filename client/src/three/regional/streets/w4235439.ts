@@ -108,7 +108,8 @@ export default {
       porchSize: [5.12, 0.82],
       homes: [
         ['w884948924', 'L', { paint: '#233749' }],
-        ['w884948925', 'R', { paint: '#71363a' }],
+        // Allow an estimated nine courses above the ridge on the unpotted stack.
+        ['w884948925', 'R', { paint: '#71363a', stackHigh: 0.675 }],
         // A shallow turn before the arch puts the ridge just off centre.
         ['w134670097', 'L', { edge: [2, 3], ridgeAt: 3.91, paint: '#314d40', garden: 'beds' }],
       ],

@@ -1091,15 +1091,18 @@ export function downingTurn(k: Kit, [mouth, elbow, wall]: Edge[], east: boolean,
 // the cycle lane. Positions estimated from John Sutton's 5 June 2024
 // view towards Wheeler Street. The older view predates the flex posts.
 // https://www.geograph.org.uk/photo/7789883
-function exchangeApron(k: Kit) {
+function exchangeApron(k: Kit, along: number) {
   const yaw = yawOf([172.57, -26.94], [178.03, -20.02])
   // Surface details follow the survey under them. Keep the flat walk
   // and the short return beside the bins clear of rigid obstructions.
   k.at(172.57, 0, -26.94, yaw, () => {
     const edge = (x: number) => -5.95 + 0.174 * x
+    // Match the footway's across/along coordinates, including the road's run to this bend.
+    const uv = ([x, , z]: Vec): Vec2 => [z, along + x]
+    const face = (p: Vec, q: Vec, r: Vec, finish: string) => k.tri(p, q, r, finish, [uv(p), uv(q), uv(r)])
     const panel = (p: Vec, q: Vec, r: Vec, s: Vec, finish: string) => {
-      k.tri(p, q, r, finish)
-      k.tri(p, r, s, finish)
+      face(p, q, r, finish)
+      face(p, r, s, finish)
     }
     // The red bands run towards Wheeler Street from road to apron.
     // The sloping lip cuts a longer chord than the straight road kerb.
@@ -1126,8 +1129,8 @@ function exchangeApron(k: Kit) {
         [u, v] = lip[i]
       const p: Vec = [x, 0.036, z],
         q: Vec = [u, 0.036, v]
-      if (i > 1) k.tri([x, 0.036, -8.27], p, q, 'asphalt:#b3aaa0')
-      if (i < lip.length - 1) k.tri([x, 0.036, -8.27], q, [u, 0.036, -8.27], 'asphalt:#b3aaa0')
+      if (i > 1) face([x, 0.036, -8.27], p, q, 'asphalt:#b3aaa0')
+      if (i < lip.length - 1) face([x, 0.036, -8.27], q, [u, 0.036, -8.27], 'asphalt:#b3aaa0')
       const d = Math.hypot(u - x, v - z)
       k.at(x, 0.036, z, yawOf([x, z], [u, v]), () => {
         plate(k, d / 2, 0.002, 0.069, d, 0.169, 'stone:#615f58')
@@ -1230,6 +1233,7 @@ function cornExchange(k: Kit) {
       // A worn red cycle strip and paired lines survive outside the
       // service apron (Geograph 1294850 and 7789883, 2009 and 2024).
       const service = row === rows[3] || row === rows[4] || row === rows[5]
+      if (row === rows[4]) exchangeApron(k, a.along)
       quad(
         -2.92,
         -1.72,
@@ -1263,7 +1267,6 @@ function cornExchange(k: Kit) {
       skip(0.372, 3.12, 1.41, 'marking:#bbb5a8')
     } else if (a.along < 63) skip(-1.72, 2.12, 0.962)
   }
-  exchangeApron(k)
   // The dashed crossing abuts the garage exit below the Hilton arcade.
   k.at(corner[0], 0, corner[1], -0.697, () => {
     for (let i = 0; i < 11; i++) k.box(1.38 + 0.973 * i, 0.006, -2.64, 0.504, 0.004, 0.112, white)
