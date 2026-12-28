@@ -1,5 +1,6 @@
 [
   {"id":"r14376982","name":"12–15 St Edward’s Passage","pos":[52.5,-69],"view":[50.76,-73.62],"pitch":0.0969,"aliases":[],"connected":true},
+  {"id":"r1840656","name":"Chimney Court gate, Pembroke College","pos":[116.34,184.61],"view":[122.72,187.47],"pitch":0.4687,"aliases":["Chimney Court"],"connected":true},
   {"id":"r18902596","name":"David Attenborough Building on Corn Exchange Street","pos":[224.198,31.757],"view":[196.482,28.886],"pitch":0.3195,"aliases":["David Attenborough Building"],"connected":true},
   {"id":"r18902598","name":"Whale Hall glass entrance court","pos":[197.11,92.21],"view":[213.3,87.4],"pitch":0.2055,"aliases":["Museum of Zoology"],"connected":false},
   {"id":"r2007578","name":"Lodge wing on New Court at Corpus Christi","pos":[50.807,130.996],"view":[70.938,127.127],"pitch":0.1833,"aliases":["Master's Lodge"],"connected":false},

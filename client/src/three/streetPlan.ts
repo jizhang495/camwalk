@@ -13,6 +13,7 @@ import { apronRun, bankOpening } from './bridgeProfile'
 import { channels, hostelSlip, rails } from './causeway'
 import { pembrokeIds, pembrokeClear } from './pembrokePlan'
 import { gibbsId, gateRadius, offset } from './blocks/gibbsPassage'
+import { pathologyColumns } from './blocks/pathologyPorchPlan'
 import { walks } from './coveredWalks'
 import { streetTrees } from '../geo/streetTrees'
 import { boundarySpan } from './regional/boundarySpan'
@@ -528,6 +529,7 @@ export const regionalFurniture = [
     tags: {},
     points: points.map(([x, s]) => hallPoint(x, s)),
   })),
+  ...pathologyColumns,
 ]
 const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.railReserves]),
   furniture = withHomes([...regionalFurniture, ...closedSteps]),

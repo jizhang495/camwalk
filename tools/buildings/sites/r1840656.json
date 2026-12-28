@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Chimney Court gate, Pembroke College",
+      "address": "Pitt Building, south side of Pembroke Street, east of Ivy Court",
+      "source": "https://www.geograph.org.uk/photo/3899478",
+      "windows": "Roger Kidd’s photograph of 19 March 2014 shows recessed timber leaves under a broad segmental arch, stepped stone supports beneath two canted oriels, pedimented attic windows, narrow flanking lights and ball finials on the gables."
+    },
+    {
+      "name": "Pitt Building attic and stacks",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1087091",
+      "windows": "The listing identifies Caröe’s 1907 building between Ivy Court and the Old Master’s Lodge. The red brick front has stone dressings, mullioned lights, four arcade bays, a slate roof and grouped chimney shafts."
+    },
+    {
+      "name": "Pembroke Street approach from the west",
+      "source": "https://www.geograph.org.uk/photo/5897643",
+      "windows": "N Chadwick’s view of 22 April 2018 confirms both oriels and the narrow lights beside the drainpipes. The gate is further east than the plain Ivy Court range."
+    },
+    {
+      "name": "Chimney Court roofline from Pembroke Street",
+      "source": "https://www.geograph.org.uk/photo/7818439",
+      "windows": "N Chadwick’s 16 July 2023 view confirms the pair of smaller gables between the pedimented bays and the height of the red chimney groups above the street."
+    }
+  ],
+  "issues": [
+    "Opening widths, corbel profiles, chimney heights and the arcade beside Caröe’s screen are estimated. The mapped gate is private and shown closed. The court elevations and returns retain their general treatment. The separate screen, Ivy Court, public paving and Porters’ Lodge arrival are unchanged."
+  ],
+  "lastVerified": "2026-12-28"
+}

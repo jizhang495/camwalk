@@ -1,9 +1,11 @@
 import type { Feature, Vec2 } from '../../../geo'
 import type { Kit } from '../../kit'
 import type { Place } from '../placePainters'
-import { pitched, sheet, threshold, walls } from '../placeParts'
+import { dormer, letters } from '../burleighParts'
+import { pitched, sheet, threshold, walls, type P3 } from '../placeParts'
 import { glass, hole, level, pierced, quad, type Hole } from '../wychfieldParts'
 import { shallowDisplay } from '../../blocks/shopDisplays'
+import { depth as wallDepth, gardenWalls, height as wallHeight } from './plans/barnwellAbbey'
 
 // The Abbey Road bend at Newmarket Road. Footprints from the map at
 // 774e0cc2a. Eaves and ridges follow the EA 2022 composite except where
@@ -442,6 +444,154 @@ function stalls(
   roof(k, site, 0, depth, eaves, ridge, wall, slate)
 }
 
+// N Chadwick, 16 February 2015, https://www.geograph.org.uk/photo/4372868
+// Mr Ignavy, 27 October 2020, https://www.geograph.org.uk/photo/6660596
+// The second view shows the bay beside the shop, two newer dormers over
+// the white house and a narrow light on its return. Bay depth, rear finish
+// and joinery colours are estimates. Keep the shop anonymous.
+function abbeyTerrace(k: Kit, site: Feature) {
+  const eaves = 6.4,
+    ridge = 9.1,
+    run = 4.3,
+    slope = (ridge - eaves) / run,
+    whitewash = 'render:#dfddd7'
+  walls(k, site, eaves, (face, base, i) => {
+    const w = face.w
+    if (i === 1) {
+      const side = hole(7.1 - w / 2, 0.44, 4.14, 1.04)
+      pierced(k, [-w / 2, w / 2], [base, eaves], [side], whitewash)
+      return glass(k, side, -0.17, { frame: '#434143' })
+    }
+    if (i !== 0) {
+      if (w > 3 && i !== site.points.length - 1) yard(k, w, eaves)
+      return quad(k, -w / 2, w / 2, base, eaves, 0, stock)
+    }
+    // Metres east from the joint with the former Oddfellows.
+    k.at(-w / 2, 0, 0, 0, () => {
+      const shop: Hole[] = [],
+        middle: Hole[] = [],
+        end: Hole[] = []
+      const foot = (x: number) => Math.max(base, threshold(k, site, face, x - w / 2))
+      const light = (holes: Hole[], x: number, width: number, frame: string, count = 1, y = 3.75) => {
+        const a = hole(x, width, y, 1.82, 0.16)
+        holes.push(a)
+        glass(k, a, -0.15, {
+          lights: count,
+          frame,
+          tint: holes === end ? 'glass:#383a3b' : 'glass:#596164',
+          bars: [holes === end ? 0.49 : 0.74],
+          bar: 0.067,
+        })
+        k.box(x, y - 0.044, 0.01, width + 0.16, 0.09, 0.177, stone)
+      }
+      const blue = 'enamel:#223866',
+        white = 'enamel:#f2efe9'
+      panelDoor(k, shop, 0.85, foot(0.85), '#39312c')
+      shop.push(hole(3.56, 3.62, 0.012, 2.64, 0.64))
+      // Both the 2015 view and OSM n12086137866 show a barber here.
+      // Screen the lower glass and show only the trade on the fascia.
+      display(k, 1.75, 5.37, blue, 5)
+      letters(k, 3.56, 2.94, 0.131, 2.42, 0.32, 'BARBERS', '#f0eee1', 'Georgia,serif')
+      k.box(1.84, 1.49, 0.133, 0.162, 1.29, 0.074, white)
+      for (let i = 0; i < 5; i++) {
+        const y = 0.88 + i * 0.24
+        sheet(
+          k,
+          [
+            [1.759, y, 0.178],
+            [1.921, y + 0.13, 0.178],
+            [1.921, y + 0.23, 0.178],
+            [1.759, y + 0.1, 0.178],
+          ],
+          '#ab3334'
+        )
+      }
+      k.box(4.36, 2.65, 0.25, 2.06, 0.06, 0.52, blue, 0.19)
+      k.box(4.36, 2.53, 0.5, 2.06, 0.14, 0.04, blue)
+      light(shop, 0.85, 0.83, white)
+      light(shop, 3.12, 1.8, white, 2)
+      // Paired segmental heads and a broad centre stile over the shop.
+      k.box(3.12, 4.67, -0.028, 0.131, 1.84, 0.177, white)
+      for (const x of [2.64, 3.6]) {
+        const p = (i: number, rise = 0, z = 0.08): P3 => [x + i * 0.16, 5.55 + rise - i * i * 0.013, z]
+        const edge = x < 3 ? -3 : 3
+        const cap = [p(edge), p(edge, 0, 0), p(edge, 0.19, 0), p(edge, 0.19)]
+        sheet(k, edge > 0 ? cap : cap.reverse(), white)
+        for (let i = -3; i < 3; i++) {
+          const j = i + 1
+          sheet(k, [p(i), p(j), p(j, 0.19), p(i, 0.19)], white)
+          sheet(k, [p(i, 0, -0.12), p(j, 0, -0.12), p(j), p(i)], white)
+          sheet(k, [p(i, 0.19), p(j, 0.19), p(j, 0.19, 0), p(i, 0.19, 0)], white)
+        }
+      }
+      pierced(k, [0, 5.56], [base, eaves], shop, 'stock:#afb3a5:#968d7b:0.82')
+
+      // The narrow canted bay has a dentilled cornice below the upper sill.
+      const bay: Vec2[] = [
+        [6.07, 0],
+        [6.68, 0.28],
+        [8.39, 0.28],
+        [9, 0],
+      ]
+      for (let j = 0; j < 3; j++) {
+        const [x, z] = bay[j],
+          [u, v] = bay[j + 1],
+          span = Math.hypot(u - x, v - z)
+        k.at(x, 0, z, Math.atan2(z - v, u - x), () => {
+          quad(k, 0, span, base, 0.68, 0, lime)
+          glass(k, hole(span / 2, span, 0.68, 1.93), 0, { lights: j === 1 ? 2 : 1, bars: [0.73], frame: cream })
+          quad(k, 0, span, 2.61, 2.93, 0, lime)
+          for (const y of [0.65, 2.64, 2.94]) k.box(span / 2, y, 0.02, span + 0.06, 0.094, 0.14, stone)
+          for (let a = 0.12; a < span; a += 0.27) k.box(a, 2.816, 0.033, 0.094, 0.16, 0.105, cream)
+        })
+      }
+      level(k, bay, 2.96, '#655f56')
+      panelDoor(k, middle, 9.9, foot(9.9), '#e4e1d9')
+      for (const x of [7.12, 9.21]) light(middle, x, 1.06, white, 2)
+      pierced(k, [5.56, 10.83], [base, eaves], middle, lime)
+
+      const timber = 'matte:#3d3836'
+      panelDoor(k, end, 11.72, foot(11.72), '#403833')
+      for (const x of [13.54, 15.17]) light(end, x, 1.21, timber, 1, 0.72)
+      for (const x of [12.31, 14.92]) light(end, x, 1.12, timber)
+      for (const y of [2.78, 3.24]) k.box(14.34, y, 0.02, 3.72, 0.103, 0.18, white)
+      for (let j = 0; j < 12; j++) k.box(12.75 + j * 0.29, 3.12, 0.043, 0.1, 0.16, 0.131, whitewash)
+      pierced(k, [10.83, w], [base, eaves], end, whitewash)
+      for (const x of [5.56, 10.83, w - 0.12]) k.cyl(x, 3.13, 0.069, 0.057, 0.057, 6.31, 'enamel:#443e3b', 7)
+
+      // Compress the low garden walls against the houses to preserve the
+      // narrow footway on Newmarket Road. Leave a gap at each door.
+      for (const { l, r, z } of gardenWalls) {
+        const mid = (l + r) / 2,
+          top = wallHeight - 0.07
+        k.box(mid, (base + top) / 2, z, r - l - 0.04, top - base, wallDepth - 0.04, 'brick:#844b3a')
+        k.box(mid, top + 0.035, z, r - l, 0.07, wallDepth, 'brick:#734338')
+      }
+
+      for (const x of [0.42, 5.98]) stack(k, x, -run, ridge, 'stock:#928d83', 4)
+      dormer(k, { x: 2, w: 1.15, d: 0.89, eaves: 7.88, apex: 8.42, base: eaves, slope })
+      for (const x of [12.31, 14.92]) {
+        dormer(k, {
+          x,
+          w: 1.17,
+          d: 0.85,
+          eaves: 8.04,
+          apex: 8.51,
+          base: eaves,
+          slope,
+          verge: timber,
+          frame: timber,
+        })
+      }
+      const pitch = Math.atan(slope)
+      k.box(8.59, eaves + 2 * slope + 0.032, -2, 1.05, 0.1, 1.29, 'metal:#34373c', pitch)
+      k.box(8.59, eaves + 2 * slope + 0.096, -1.96, 0.88, 0.06, 1.1, 'glass:#84959d', pitch)
+    })
+  })
+  level(k, site.points, eaves, '#695e51')
+  roof(k, site, 0, run * 2, eaves, ridge, whitewash, 'slate:#797b80')
+}
+
 export default {
   homes: {
     w137124127: abbeyHouse,
@@ -468,7 +618,7 @@ export default {
       roof(k, site, 4, 9.41, 6.9, 8.37, red, slate)
     },
     w171906783(k, site) {
-      stalls(k, site, [5.56, 10.83, 16.44], ['#3b535a', '#645243', '#5e3036'], 6.4, 9.1, 8.6, stock)
+      abbeyTerrace(k, site)
       roof(k, site, 2, 5.27, 6.4, 7.39, stock, slate)
       roof(k, site, 12, 7.11, 6.4, 7.22, stock, slate)
     },

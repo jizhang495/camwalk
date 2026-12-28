@@ -3,11 +3,38 @@
     {
       "name": "Cambridge Observatory",
       "address": "Institute of Astronomy, Madingley Road, Cambridge CB3 0HA",
+      "source": "https://commons.wikimedia.org/wiki/File:Institute_of_Astronomy,_Cambridge_2026_40.jpg",
+      "windows": "Mike Peel, 29 September 2026, CC BY-SA 4.0. The south elevation has a four-column portico, upper sashes above tall lower lights, a low pedimented projection to the west and a green observing dome behind the portico."
+    },
+    {
+      "name": "Cambridge Observatory south front",
+      "source": "https://commons.wikimedia.org/wiki/File:Institute_of_Astronomy,_Cambridge_2026_39.jpg",
+      "windows": "Mike Peel, 29 September 2026, CC BY-SA 4.0. The west half has three closely spaced window axes and a fourth farther west. The small porch sits below the upper sash. Fluted shafts flank a wider central opening, with a red door behind."
+    },
+    {
+      "name": "Cambridge Observatory east front",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Observatory_(1823)_East_Front._-_geograph.org.uk_-_372511.jpg",
+      "windows": "Mark Hurn, 21 March 2007, CC BY-SA 2.0. Tall glazed openings, shuttered upper windows and a central door below a short balcony with a diagonal lattice guard."
+    },
+    {
+      "name": "Cambridge Observatory chimneys",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Observatory_(1823)_chimneys_-_geograph.org.uk_-_379003.jpg",
+      "windows": "Mark Hurn, 27 March 2007, CC BY-SA 2.0. A single broad stack with six capped pots sits above slate roofs with lead ridges."
+    },
+    {
+      "name": "Cambridge Observatory portico",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Observatory_(1823)_the_front_door_-_geograph.org.uk_-_380258.jpg",
+      "windows": "Mark Hurn, 28 March 2007, CC BY-SA 2.0. Two studded panels on each leaf, diamond bars across the rectangular fanlight, globe lamps and a notice to the right."
+    },
+    {
+      "name": "Cambridge Observatory",
+      "address": "Institute of Astronomy, Madingley Road, Cambridge CB3 0HA",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126156",
       "windows": "The 1950 listing describes two storeys, ashlar, slate and lead, a four-column south portico and two rear wings. The Institute places the library on the south front. https://www.ast.cam.ac.uk/about/history The front door, dome and sashes follow https://artuk.org/visit/venues/institute-of-astronomy-university-of-cambridge-7194 and https://www.cam.ac.uk/stories/open-cambridge-drop-in-events. Drum motif from https://www.parksandgardens.org/places/observatory-the-cambridge"
     }
   ],
   "issues": [
-    "CamWalk regional map at b4224293 and the Environment Agency 2022 composite give the 6.8–8.7 m roof range. The lower roof lines, rear openings, bay rhythm, dome height, shutter position, star spacing and colours are estimates. The portico uses the footprint of the mapped projection, approached by steps w137226470. No interior access is implied."
-  ]
+    "CamWalk regional map at b4224293 and the Environment Agency 2022 composite give the 6.8–8.7 m roof range. The lower roof lines, chimney locations, west return and rear openings, dome height, shutter direction, star spacing and stone colours are estimates. The 2007 details may have changed. The five stone risers recessed into the portico are an estimate where mapped steps w137226470 meet the footprint. No interior access is implied."
+  ],
+  "lastVerified": "2026-12-28"
 }
