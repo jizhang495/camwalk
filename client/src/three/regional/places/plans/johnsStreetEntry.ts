@@ -13,8 +13,9 @@ const street = ruler([
 ])
 export const upstream = street.yaw(0) - Math.PI / 2
 export const zone = street.at(0.55, 3.97)
-export const cabinet = street.at(1.25, 3.68)
-export const control = street.at(2.4, 3.33)
+// Group the cabinet with the zone sign, leaving a way past the control to the No. 13 viewpoint.
+export const cabinet = street.at(0.32, 3.54)
+export const control = street.at(2.66, 3.33)
 export const lamp = street.at(3.35, 3.71)
 // The mapped shops close right up to the eastern kerb. Stand against the
 // middle light of No. 13 and carry the warning plates out on a short arm.

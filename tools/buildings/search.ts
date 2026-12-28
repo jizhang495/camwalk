@@ -39,14 +39,19 @@ export function searchBuildings(buildings: BuildingRecord[], query: string) {
   const entrances: BuildingRecord[] = []
   const exact: BuildingRecord[] = []
   const partial: BuildingRecord[] = []
+  const matchesEntrance = (a: { name: string; address?: string }) =>
+    normalize(a.name) === key || normalize(a.address ?? '') === key
   for (const b of buildings) {
     const labels = [b.name, b.address, ...b.aliases, ...b.frontages.map((f) => f.address)]
     const text = normalize([...labels, b.tags.operator, b.tags.brand, b.tags.ref].join(' '))
     if (!words.every((word) => (/^\d/.test(word) ? text.split(' ').includes(word) : text.includes(word))))
       continue
-    // Prefer the entrance with a preview over a similarly named structure,
-    // such as the car park above Grand Arcade.
-    if (b.approaches.some((a) => normalize(a.name) === key || normalize(a.address ?? '') === key))
+    // A shop with the primary camera is omitted from approaches. Its sourced
+    // frontage still outranks a neighbouring outline with the same mapped address.
+    if (
+      b.approaches.some(matchesEntrance) ||
+      (b.model && b.frontages.some((f) => f.name === b.name && matchesEntrance(f)))
+    )
       entrances.push(b)
     else if (labels.some((label) => label && normalize(label) === key)) exact.push(b)
     else partial.push(b)
