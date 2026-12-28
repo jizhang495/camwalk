@@ -103,6 +103,19 @@ test('Only the rider can move or Blink a claimed bicycle', { timeout: 10000 }, a
   assert.deepEqual(blinks[0].bike, end.bike)
 })
 
+test('A failed transfer to a punt restores the riding pose and bicycle occupancy together', async (t) => {
+  const { a, flush } = await pair(t)
+  a.emit('move', start, true)
+  a.emit('move', mount)
+  await flush()
+  const events: string[] = []
+  a.once('warp', (p) => events.push('pose:' + p.bike?.id))
+  a.once('bicycles', ([first]) => events.push('rider:' + first.rider))
+  a.emit('move', start, true, 'departed-teammate')
+  await flush()
+  assert.deepEqual(events, ['pose:0', 'rider:' + a.id])
+})
+
 test('A private ride and a public ride are separate, and map travel leaves the bike behind', async (t) => {
   const { a, b, state } = await pair(t, true)
   for (const rider of [a, b]) {
