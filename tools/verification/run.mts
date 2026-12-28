@@ -9,6 +9,7 @@ import { createServer } from 'vite'
 import type { Capture } from '../../client/src/verify'
 import { heldOutSites } from './sample.mjs'
 import { frontSites, regionalSites, waySites } from './region.mjs'
+import { photoSites } from './photo.mjs'
 import { archivedStreet, writeComparison } from './replay.mjs'
 
 const { values } = parseArgs({
@@ -23,9 +24,15 @@ const { values } = parseArgs({
     rain: { type: 'boolean' },
     note: { type: 'string' },
     replay: { type: 'string' },
+    photos: { type: 'string' },
   },
 })
 if (values.front) assert(values.way?.length === 1, '--front requires a single --way')
+if (values.photos !== undefined)
+  assert(
+    !values.way && !values.region && values.replay === undefined && values.seed === undefined,
+    '--photos is a separate set of matched development views'
+  )
 if (values.way)
   assert(
     !values.region && values.replay === undefined && values.seed === undefined,
@@ -37,14 +44,19 @@ if (values.replay !== undefined)
     '--replay uses the archived central positions, weather and seed'
   )
 const archive = values.replay === undefined ? undefined : await archivedStreet(values.replay)
-const seed = values.way
+const photos =
+  values.photos === undefined ? undefined : photoSites(JSON.parse(await readFile(values.photos, 'utf8')))
+const development = !!(values.way || photos)
+const seed = development
   ? undefined
   : (archive?.seed ?? (values.seed === undefined ? randomInt(1, 2 ** 32) : Number(values.seed)))
-const sites = values.way
-  ? values.front
-    ? frontSites(values.way, values.front)
-    : waySites(values.way)
-  : (archive?.sites ?? (values.region ? regionalSites(seed!) : heldOutSites(seed!)))
+const sites =
+  photos ??
+  (values.way
+    ? values.front
+      ? frontSites(values.way, values.front)
+      : waySites(values.way)
+    : (archive?.sites ?? (values.region ? regionalSites(seed!) : heldOutSites(seed!))))
 const limit = Number(values.limit ?? sites.length)
 assert(
   Number.isInteger(limit) && limit >= 1 && limit <= sites.length,
@@ -55,7 +67,7 @@ const timestamp = new Date().toISOString()
 const folder = path.join(
   'test-results',
   'verification',
-  values.way ? 'development' : String(seed),
+  development ? 'development' : String(seed),
   timestamp.replace(/:/g, '-')
 )
 const hash = (data: Buffer | string) => createHash('sha256').update(data).digest('hex')
@@ -65,7 +77,7 @@ const weather = new URLSearchParams()
 if (values.night) weather.set('night', '1')
 if (values.rain) weather.set('rain', '1')
 const plan = {
-  area: values.region || values.way ? 'region' : 'core',
+  area: photos ? 'photos' : values.region || values.way ? 'region' : 'core',
   seed,
   timestamp,
   commit: git('rev-parse', 'HEAD'),
@@ -74,14 +86,14 @@ const plan = {
   rain: Boolean(values.rain),
   note: values.note,
   replay: archive?.round,
-  viewport,
+  viewport: photos ? undefined : viewport,
   sites,
 }
 // Freeze all cameras before collecting any evidence. Even a partial run retains
 // the whole denominator, without borrowing grades from the development sample.
 await mkdir(folder, { recursive: true })
 await save('plan.json', JSON.stringify(plan, null, 2))
-if (values.way) console.log('Planned', sites.length, 'developer views ·', folder)
+if (development) console.log('Planned', sites.length, 'developer views ·', folder)
 else
   console.log(
     archive ? 'Replaying' : 'Sampled',
@@ -120,6 +132,13 @@ try {
       await page.goto(app.resolvedUrls!.local[0] + 'verify.html?' + weather, { waitUntil: 'domcontentloaded' })
       for (const site of sites.slice(0, limit)) {
         await page.waitForFunction(() => !!window.verifyAt)
+        const size = 'viewport' in site ? site.viewport : viewport
+        if (photos) {
+          await page.setViewportSize(size)
+          await page.evaluate(
+            () => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())))
+          )
+        }
         const ready = await page.evaluate((site) => window.verifyAt!(site), site)
         if (!ready) {
           unavailable.push(site.id)
@@ -134,11 +153,11 @@ try {
           bytes.length > 4096 && bytes.toString('ascii', 8, 12) === 'WEBP',
           site.id + ' blank or corrupt frame'
         )
-        const zoom = values.front && 'zoom' in site && typeof site.zoom === 'number' ? site.zoom : 1
-        const expected = (360 / Math.PI) * Math.atan(Math.tan((75 * Math.PI) / 360) / zoom)
+        const zoom = 'zoom' in site && typeof site.zoom === 'number' ? site.zoom : 1
+        const expected =
+          'vfov' in site ? site.vfov : (360 / Math.PI) * Math.atan(Math.tan((75 * Math.PI) / 360) / zoom)
         assert(
-          Math.abs(camera.fov - expected) < 0.001 &&
-            Math.abs(camera.aspect - viewport.width / viewport.height) < 0.001,
+          Math.abs(camera.fov - expected) < 0.001 && Math.abs(camera.aspect - size.width / size.height) < 0.001,
           site.id + ' unexpected camera'
         )
         const sha256 = hash(bytes)
@@ -156,16 +175,29 @@ try {
 } finally {
   await app.close()
 }
-assert(frames.length, 'No camera had walkable ground. Check the physics setup.')
+// A blocked photo still needs a record, even for a single-camera run.
+assert(photos || frames.length, 'No camera had walkable ground. Check the physics setup.')
 const manifest = { ...plan, frames, unavailable }
 const round = hash(JSON.stringify(manifest))
 await save('manifest.json', JSON.stringify({ round, ...manifest }, null, 2))
-if (values.way) {
+if (development) {
   // Developer captures have no grades or independent-review denominator.
   const cards = sites.slice(0, limit).map((site) => {
     const { name, id, heading } = site
-    const title = name.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-    const caption = title + ' · ' + id + ' · ' + heading + '°' + ('zoom' in site ? ' · ' + site.zoom + '×' : '')
+    const escape = (text: string) =>
+      text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
+    const caption =
+      escape(name) +
+      ' · ' +
+      id +
+      ' · ' +
+      heading +
+      '°' +
+      ('source' in site
+        ? ' · <a href="' + escape(site.source) + '">' + escape(site.credit + ' · ' + site.date) + '</a>'
+        : 'zoom' in site
+          ? ' · ' + site.zoom + '×'
+          : '')
     return unavailable.includes(id)
       ? '<p>Unavailable · ' + caption + '</p>'
       : '<figure><a href="' +
@@ -184,7 +216,7 @@ if (values.way) {
     <title>CamWalk · Street studies</title><style>
     body{color:#133431;background:#f4f5ef;margin:2.5vw;font:15px/1.5 system-ui}
     main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(470px,100%),1fr));gap:20px}
-    h1{font:2rem Georgia;margin:0}figure{margin:0}img{width:100%;aspect-ratio:16/9}
+    h1{font:2rem Georgia;margin:0}figure{margin:0}img{width:100%;height:auto}
     </style><h1>Street studies</h1><p>Development views · ${plan.commit.slice(0, 8)}${plan.dirty ? ' + local changes' : ''} · ${timestamp.slice(0, 10)}</p>
     <main>${cards.join('')}</main>`
   )
