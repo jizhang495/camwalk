@@ -813,18 +813,6 @@ export function surface(name: string, instanced = false): T.Material {
       roughness: 0.78,
       color: new T.Color().setScalar(0.91),
     })
-  if (name === 'stmary')
-    return new T.MeshStandardMaterial({
-      map: photo(skyline.stmary),
-      roughness: 0.71,
-      envMapIntensity: 0.79,
-    })
-  if (name === 'guild')
-    return new T.MeshStandardMaterial({
-      map: photo('/market-photo/guildhall.webp'),
-      roughness: 0.82,
-      color: new T.Color().setScalar(1.33),
-    })
   const room = rooms.get(name)
   if (room) return shopInterior(room)
   // A thin outer pane over physical displays. Reflect the environment

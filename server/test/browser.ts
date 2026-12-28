@@ -1345,7 +1345,6 @@ try {
   for (const name of [
     '4',
     'hitcham',
-    'eagle',
     'comfy_cafe',
     'decor_shop',
     'phone_shop',
@@ -1360,6 +1359,8 @@ try {
   assert(![...downloads].some((path) => path.startsWith('/assets/standby-')), 'Unexpected room fallback')
   assert(!downloads.has('/materials/setts-normal.jpg'))
   assert(!downloads.has('/materials/setts-rough.jpg'))
+  assert(!downloads.has('/benet/eagle.jpg'))
+  assert(![...downloads].some((path) => path.startsWith('/assets/preview-eagle-')))
   assert(
     ![...downloads].some((path) => /^\/assets\/scene-(hitcham|eagle|cambridge)-/.test(path)),
     'Premature detail'

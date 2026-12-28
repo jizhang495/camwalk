@@ -223,15 +223,42 @@ export function sceneTextures(): Plugin {
         ...materials
           .filter((f) => /-(diff|normal|rough)\.jpg$/.test(f) && !openingScans.has(f.split('-')[0]))
           .map((f) => '/materials/' + f),
-        '/market-photo/1-3.webp',
         '/memorials/hitcham.jpg',
         '/memorials/marlowe.jpg',
         // Across the Cam these elevations can enter a reflection long
         // before the player turns towards them or gets close to the bank.
-        ...['lodge', 'essex', 'tower', 'bridge', 'range'].map((name) => '/queens/' + name + '.jpg'),
+        ...['lodge', 'essex', 'bridge', 'range'].map((name) => '/queens/' + name + '.jpg'),
         // No. 5 already has a narrow crop. Nos. 4, 6 and 7 are in foreground.
-        ...[2, 3, 9, 10, 11, 13].map((n) => '/parade-photo/' + n + '.jpg'),
+        ...[2, 3].map((n) => '/parade-photo/' + n + '.jpg'),
       ]
+      // Retain the source photographs as references for the modelled frontages.
+      // They no longer need runtime textures or a generated low-resolution copy.
+      const references = new Set([
+        '/benet/eagle.jpg',
+        '/benet/friar.jpg',
+        '/benet/porch.jpg',
+        '/benet/west.jpg',
+        '/free-school-lane/arch.jpg',
+        '/market-hill/20.jpg',
+        '/market-hill/62.jpg',
+        '/market-hill/145.jpg',
+        '/market-hill/185.jpg',
+        '/market-hill/190.jpg',
+        '/market-hill/199.jpg',
+        '/parade-photo/13.jpg',
+        '/sidney-college/wisteria.jpg',
+        '/sidney-north/grocer.jpg',
+        '/sidney-north/grocer-entrance.jpg',
+        '/sidney-north/whewell.jpg',
+        '/trinity/20.jpg',
+        '/trinity/35.jpg',
+        '/trinity/aesop.jpg',
+        '/trinity/angel.jpg',
+        '/trinity/bar.jpg',
+        '/trinity/books.jpg',
+        '/trinity/reiss.jpg',
+        '/trinity/rohan.jpg',
+      ])
       for (const folder of [
         'benet',
         'free-school-lane',
@@ -246,7 +273,8 @@ export function sceneTextures(): Plugin {
           // Both window shaders sample 99 directly. Keep the first view of
           // the optician's small display crops in 59 at full resolution too.
           if (folder === 'sidney-south' && (file === '99.jpg' || file === '59.jpg')) continue
-          if (file.endsWith('.jpg')) previewSources.push('/' + folder + '/' + file)
+          const url = '/' + folder + '/' + file
+          if (file.endsWith('.jpg') && !references.has(url)) previewSources.push(url)
         }
       }
       for (const source of new Set([...sources, ...previewSources, layerTile]))
