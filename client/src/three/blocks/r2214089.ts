@@ -2,6 +2,8 @@ import type { BuildingDetail } from './types'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import type { Vec2 } from '../../geo'
+import { masonry, opening, panel, sheet, type Point } from './botolphMasonry'
+import { whewellOriel } from './whewellOriel'
 
 // Whewell's Court, east range. OSM gives both corner points and the entrance.
 // The tower looks across the bend of Bridge Street towards Jesus Lane.
@@ -43,6 +45,83 @@ function lights(k: Kit, x: number, y: number, n: number, h: number, step = 0.614
     k.box(x, y + h / 2 + 0.123, 0.174, w + 0.448, 0.091, 0.281, pale)
     for (const s of [-1, 1]) k.box(x + s * (w / 2 + 0.163), y + h / 2 - 0.012, 0.206, 0.111, 0.266, 0.166, pale)
   }
+}
+
+// The lower run is weathered up to the stringcourse. The paler storey
+// above follows the gables. Both use the same three lights as the base,
+// set back behind a continuous ashlar face rather than a projected strip.
+function southBays(k: Kit, span: number) {
+  for (const high of [false, true]) {
+    const base = high ? 7.165 : 4.17,
+      top = high ? 11.856 : 7.165,
+      y = high ? 9.13 : 5.56,
+      h = high ? 2.08 : 2.14,
+      step = high ? 0.625 : 0.683,
+      centres = high ? [3.146, 9.614, 16.088] : [3.412, 9.419, 15.712],
+      tint = high ? 'portland:#f5edda' : 'portland:#d8c3a6'
+    k.at(span / 2, 0, 0.178, 0, () => {
+      const holes = centres.map((x) => opening(x - span / 2, 3 * step + 0.081, y - h / 2, y + h / 2, 0.15))
+      masonry(k, span, base, top, tint, holes, 'portland:#c5b69d')
+      const end = span / 2
+      sheet(k, [end, base, 0], [end, base, -0.128], [end, top, -0.128], [end, top, 0], tint)
+    })
+    k.at(0, 0, -0.092, 0, () => {
+      for (const x of centres) lights(k, x, y, 3, h, step)
+    })
+  }
+  k.box(span / 2, 4.183, 0.13, span, 0.099, 0.179, sill)
+}
+
+// Only the end of the south return is visible in Chadwick's 2015 view.
+// The two generic bays nearest the corner are omitted in Architecture.
+// The narrow upper lights line up beside the downpipe, not over the pair.
+function southReturn(k: Kit) {
+  const width = 5.37,
+    middle = width / 2
+  const bottom = opening(middle - 2.46, 1.346, 2.172, 4.054)
+  const lower = opening(middle - 4.31, 0.383, 5.906, 6.993)
+  const upper = opening(middle - 4.31, 0.343, 9.438, 10.342)
+  const warm = 'portland:#d5be9c',
+    high = 'portland:#efe7d5'
+  // The gable continues past the long wall gutter. Bring just the upper
+  // masonry forward over it, with the setback under the stringcourse.
+  const gable = 0.246
+  for (const o of [lower, upper]) {
+    const above = o === upper,
+      z = above ? gable : 0.183,
+      lo = above ? 7.761 : 0.547,
+      hi = above ? 11.869 : 7.761,
+      tint = above ? high : warm
+    k.at(-middle, 0, z, 0, () => {
+      masonry(k, width, lo, hi, tint, above ? [o] : [bottom, o], tint)
+      const y = (o.head + o.sill) / 2
+      panel(k, o.x, y, -o.depth, o.w, o.head - o.sill, 'glass:#2d3948')
+      panel(k, o.x, y, -o.depth + 0.014, o.w, 0.026, iron)
+      k.box(o.x, o.sill - 0.032, -0.056, o.w + 0.095, 0.079, 0.237, 'portland:#e8d9bd')
+      sheet(k, [-middle, lo, -z], [-middle, lo, 0], [-middle, hi, 0], [-middle, hi, -z], tint)
+    })
+  }
+  k.at(0, 0, -0.092, 0, () => lights(k, -2.46, 3.113, 2, 1.882, 0.631))
+  k.box(-middle, 0.303, 0.103, width, 0.577, 0.205, 'stone:#c0b6a7')
+  k.box(-middle, 0.622, 0.157, width, 0.091, 0.152, 'portland:#e8d9bd')
+  k.box(-middle, 7.749, 0.16, width, 0.149, 0.291, sill)
+  k.box(-middle, 7.839, 0.207, width, 0.057, 0.263, 'metal:#6d6967')
+  k.rod(-4.865, 0.067, 0.304, -4.865, 11.736, 0.304, 0.049, iron, 8)
+  for (const y of [0.83, 3.764, 6.713, 9.809]) k.cyl(-4.865, y, 0.304, 0.072, 0.072, 0.058, iron, 8)
+  k.box(-4.865, 11.629, 0.309, 0.161, 0.196, 0.16, iron)
+
+  const peak = 13.475,
+    span = 1.816
+  k.tri([-middle - span, 11.869, gable], [-middle + span, 11.869, gable], [-middle, peak, gable], high)
+  for (const s of [-1, 1]) {
+    k.rod(-middle + s * span, 11.849, gable + 0.011, -middle, peak, gable + 0.011, 0.067, 'metal:#625d59', 6)
+    k.box(-middle + (s * (span + middle)) / 2, 11.831, gable, middle - span, 0.083, 0.12, 'metal:#625d59')
+    const eave: Point = [-middle + s * span, 11.869, gable]
+    const ridge: Point = [-middle, 11.869, -1.385]
+    k.tri([-middle, peak, gable], s < 0 ? ridge : eave, s < 0 ? eave : ridge, 'slate:#8d8d8a')
+  }
+  k.box(-middle, peak + 0.08, gable - 0.032, 0.192, 0.236, 0.196, sill)
+  k.cyl(-middle, peak + 0.286, gable - 0.032, 0.011, 0.121, 0.222, sill, 4)
 }
 
 // Pointed timber leaf, recessed orders of stonework and two curling straps.
@@ -133,10 +212,13 @@ export default {
   name: 'Trinity College · Whewell’s Court, east range',
   view: [128.32, -416.11, 123.41, -412.19, 3.882],
   extra(k) {
-    k.at(start[0], 0, start[1], yawOf(start, end), () => {
-      // Retain the photographed upper bays and oriel towards Sidney Street.
+    const yaw = yawOf(start, end)
+    k.at(136.6, 0, -393.45, yaw - Math.PI / 2, () => whewellOriel(k))
+    k.at(start[0], 0, start[1], yawOf([107.25, -373.2], start), () => southReturn(k))
+    k.at(start[0], 0, start[1], yaw, () => {
       k.box(width / 2, 2.108, 0.031, width, 4.222, 0.094, 'portland:#dbc7ac')
       const half = width / 2
+      southBays(k, half)
       k.box(half * 1.5, 7.978, 0.023, half, 7.851, 0.082, ashlar)
       for (const y of [0.318, 0.613, 7.165, 11.856])
         k.box(width / 2, y, 0.109, width, 0.157, 0.237, y > 7 ? sill : pale)
@@ -149,8 +231,20 @@ export default {
         }
         const top = x < 20 ? 11.861 : 10.828,
           span = x > 35 ? 1.71 : 2.413
-        k.tri([x - span, top, 0.075], [x + span, top, 0.075], [x, top + 2.891, 0.075], pale)
+        k.tri(
+          [x - span, top, 0.075],
+          [x + span, top, 0.075],
+          [x, top + 2.891, 0.075],
+          x < 20 ? 'portland:#f5edda' : pale
+        )
         for (const s of [-1, 1]) k.rod(x + s * span, top, 0.129, x, top + 2.903, 0.126, 0.066, sill, 6)
+        // Small terminals break the outline of the two receding gables.
+        // The exact carving is indistinct from the corner.
+        if (x === 9.614 || x === 16.088) {
+          k.box(x, top + 2.93, 0.074, 0.211, 0.272, 0.231, pale)
+          k.cyl(x, top + 3.15, 0.074, 0.011, 0.121, 0.222, sill, 4)
+          if (x === 9.614) k.rod(x, top + 3.199, 0.074, x, top + 3.66, 0.074, 0.027, iron, 6)
+        }
       }
       for (const y of [2.41, 5.49]) lights(k, 34.057, y, 1, 1.981, 0.55, false)
       for (const x of [0.998, 6.397, 12.611, 19.769, 29.245, 35.254, 38.412]) {

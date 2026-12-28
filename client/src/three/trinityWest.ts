@@ -1,8 +1,9 @@
 import type { Vec2 } from '../geo'
 import { surveyHeight } from '../geo/heights'
-import { buildingLevel } from './foundations'
 import type { Kit } from './kit'
-import { Panels } from './MarketPhoto'
+import { panel, sheet } from './blocks/botolphMasonry'
+import type { Panels } from './MarketPhoto'
+import { westDormer, westLoops, westSills, westWindows } from './trinityWestWindows'
 import { shadedReveal, shopReveal } from './trinityReveal'
 import { length, yawOf } from './streetPlan'
 
@@ -12,7 +13,6 @@ import { length, yawOf } from './streetPlan'
 // See public/trinity/credits.html for Tilman2007's original photographs.
 const a: Vec2 = [42.92, -259.35],
   b: Vec2 = [46.88, -275.33]
-const edge: [Vec2, Vec2] = [a, b]
 const w = length(a, b),
   top = surveyHeight('w1288738592')!.eaves
 const h = 4.14,
@@ -24,19 +24,6 @@ const slate = '#3b424b',
   stone = 'portland:#d9bf96'
 const gables = [0.071, 0.207, 0.354, 0.504, 0.64, 0.789, 0.927]
 
-// The two upper-storey plates were rectified separately. Follow the
-// photographed stone bands in local metres while retaining the roof line.
-// Centre, width and the two sill heights from rohan.jpg then 35.jpg.
-const sills = [
-  [1.53, 1.48, 4.35, 9.92],
-  [3.92, 1.49, 4.39, 9.97],
-  [6.21, 0.88, 4.51, 9.9], // narrow light at the downpipe
-  [8.45, 1.27, 4.27, 9.56],
-  [10.59, 1.29, 4.29, 9.6],
-  [12.74, 1.34, 4.29, 9.53],
-  [14.79, 1.37, 4.25, 9.68],
-] as const
-
 type Portal = { x: number; radius: number; number: '37' | '36' }
 function portal(l: number, r: number, number: Portal['number']): Portal {
   return { x: ((l + r) * w) / 2, radius: ((r - l) * w) / 2 - 0.237, number }
@@ -45,15 +32,14 @@ const coats = portal(0.28, split, '37'),
   shoes = portal(0.614, next, '36')
 const pane = 'plateGlass:#b2c0c9'
 
-// The curve and the mouldings use the same stations. Coordinates run
-// along the elevation, out from the shop, then top and bottom image pixels.
-const bay: Bay = [
-  [0.812, 0.088, 430, 1041, 434, 1351],
-  [0.815, 0.166, 436, 1040, 440, 1352],
-  [0.822, 0.245, 445, 1037, 449, 1354],
-  [0.834, 0.291, 457, 1034, 462, 1356],
-  [0.849, 0.309, 469, 1031, 480, 1358],
-  [0.976, 0.309, 673, 991, 711, 1371],
+// No 35. Glass and mouldings follow the same survey stations.
+const bay: [number, number][] = [
+  [0.812, 0.088],
+  [0.815, 0.166],
+  [0.822, 0.245],
+  [0.834, 0.291],
+  [0.849, 0.309],
+  [0.976, 0.309],
 ]
 type Bay = [along: number, depth: number, topX: number, topY: number, bottomX: number, bottomY: number][]
 
@@ -72,7 +58,7 @@ function bayPhoto(p: Panels, [a, b]: [Vec2, Vec2], line: Bay, low: number, high:
   }
 }
 
-function bayTrim(k: Kit, width: number, line: Bay, trim: (span: number) => void) {
+function bayTrim(k: Kit, width: number, line: [number, number][] | Bay, trim: (span: number) => void) {
   for (let i = 1; i < line.length; i++) {
     const [u, z] = line[i - 1],
       [v, depth] = line[i]
@@ -216,56 +202,171 @@ export function cornerTrim(k: Kit, w: number, h: number, top: number, z: number)
   })
 }
 
-function interior(p: Panels, { x, radius }: Portal, crop: Parameters<Panels['patch']>[5]) {
-  p.patch(edge, (x - radius + 0.08) / w, (x + radius - 0.08) / w, 0.101, 2.578, crop, 0.045)
+// Sport mannequins sit between the mullions. Keep the shallow limbs and
+// their contrasting shorts behind the 249 mm glazing line.
+function runner(k: Kit, x: number, base: number, shirt: string, shorts: string) {
+  const resin = '#dedad0'
+  const stride = Math.sin(4 * x) > 0 ? 1 : -1
+  k.ball(x, base + 1.62, 0.126, 0.091, 0.137, 0.096, resin)
+  k.cyl(x, base + 1.493, 0.123, 0.055, 0.055, 0.117, resin, 7)
+  // The waist narrows below the shoulders. Offset the forearms and hands
+  // to clear the shirt front inside the shallow cabinet.
+  k.ball(x, base + 1.373, 0.11, 0.217, 0.099, 0.109, shirt)
+  k.ball(x, base + 1.172, 0.118, 0.181, 0.284, 0.11, shirt)
+  k.box(x, base + 0.97, 0.119, 0.319, 0.151, 0.172, shirt)
+  for (const s of [-1, 1]) {
+    const hand = x + 0.257 * s,
+      foot = x + s * 0.137 + stride * 0.047,
+      wrist = hand - 0.119 * stride,
+      lift = base + 0.928 + s * stride * 0.118
+    k.rod(x + s * 0.142, base + 1.38, 0.108, x + s * 0.219, base + 1.2, 0.117, 0.081, shirt, 7)
+    k.rod(x + s * 0.217, base + 1.198, 0.117, hand, base + 1.05, 0.12, 0.049, resin, 6)
+    k.rod(hand, base + 1.05, 0.12, wrist, lift, 0.193, 0.04, resin, 6)
+    k.ball(wrist, lift, 0.196, 0.051, 0.053, 0.041, resin)
+    k.box(x + s * 0.087, base + 0.752, 0.116, 0.167, 0.314, 0.163, shorts, 0, 0, s * 0.065)
+    k.rod(x + s * 0.093, base + 0.665, 0.113, foot, base + 0.088, 0.105, 0.053, resin, 7)
+    k.box(foot, base + 0.068, 0.127, 0.118, 0.095, 0.203, '#38393c')
+    k.box(foot, base + 0.023, 0.127, 0.128, 0.037, 0.211, '#cfcdc3')
+  }
 }
 
-function rohan() {
-  const p = new Panels(960, 1440)
-  // Three upper bays up to the rainwater pipe. Avoid the bunting.
-  p.patch(edge, 0, split, h, top, [143, 530, 490, 246, 505, 870, 136, 969], 0.094)
-  // The projecting iron bracket cuts diagonally across a sash in this
-  // oblique view. Continue the glazing bars and brick from just above it.
-  p.patch(edge, 1.06 / w, 2.29 / w, 5.36, 6.18, [178.3, 862.6, 230.9, 842.5, 231.1, 819, 178.6, 840.5], 0.1)
-  p.patch(edge, 2.29 / w, 3.05 / w, 4.94, 5.76, [232, 818.6, 268.3, 803.8, 268.2, 845.6, 231.8, 858.9], 0.1)
-  // The figures cross the left-hand pilaster. Extend the unobstructed
-  // display into that end pane, retaining the original glazing bars.
-  p.patch(edge, 0, 0.28, 2.56, 3.39, [151, 1059, 389, 1019, 393, 1072, 156, 1105], 0.195)
-  p.patch(edge, 0.108, 0.28, 0.37, 2.56, [222, 1097, 379, 1079, 387, 1296, 221, 1281], 0.166)
-  p.patch(edge, 0.012, 0.108, 0.37, 2.56, [150, 1103, 227, 1098, 231, 1170, 149, 1168], 0.166)
-  interior(p, coats, [465, 1080, 518, 1074, 528, 1354, 478, 1356])
-  // Up & Running. The rightmost panes continue to the separate
-  // fanlight at 36 which is visible in the other photograph.
-  p.patch(edge, split, 0.614, 0.37, 3.4, [555, 984, 957, 924, 959, 1367, 590, 1338], 0.156)
-  return p.geometry()
+// The jamb racks are much shallower than the cabinets. The silhouette
+// of a trainer and a pale sole remain visible through the narrow arch.
+function trainers(k: Kit, x: number, y: number, z: number, rows: number, pairs: number) {
+  const shades = ['#ce592f', '#e9c334', '#376998', '#ece6d4', '#7f9944']
+  for (let j = 0; j < rows; j++) {
+    const v = y + j * 0.241
+    k.box(x, v, z, pairs * 0.321, 0.026, 0.042, '#b5a589')
+    for (let i = 0; i < pairs; i++) {
+      const u = x + (i - (pairs - 1) / 2) * 0.321
+      const tint = shades[(i + j * 2 + (i % 3) * j) % shades.length]
+      k.box(u, v + 0.035, z, 0.253, 0.044, 0.04, '#eee7ce')
+      const front = z + 0.018
+      sheet(
+        k,
+        [u - 0.123, v + 0.057, front],
+        [u + 0.123, v + 0.057, front],
+        [u - 0.016, v + 0.145, front],
+        [u - 0.116, v + 0.13, front],
+        tint
+      )
+      k.tri([u - 0.016, v + 0.145, front], [u + 0.123, v + 0.057, front], [u + 0.113, v + 0.091, front], tint)
+    }
+  }
 }
-function aesop() {
-  const p = new Panels(960, 1440)
-  // Rectify the visible shoe shelves separately. A single projection of
-  // this opening made the jamb lean right at walking height.
-  interior(p, shoes, [192, 1149, 232, 1145, 230, 1378, 194, 1387])
-  p.patch(edge, next, 1, 3.34, h, [236, 994, 711, 869, 721, 987, 242, 1073], 0.224)
-  bayPhoto(p, edge, bay, 0.4, 3.34)
-  return p.geometry()
+
+function sportDisplays(k: Kit) {
+  // Separate top lights, each fitted to the existing fascia and transom.
+  for (const [l, r, tint] of [
+    [0.014, 0.279, slate],
+    [0.424, 0.613, black],
+  ] as const) {
+    const x = ((l + r) * w) / 2,
+      span = (r - l) * w
+    panel(k, x, 1.9, 0.008, span, 3.0, l < 0.4 ? '#b89c70' : '#423728', 0.37, 1.04)
+    k.box(x, 2.973, 0.116, span, 0.777, 0.045, 'glass:#a0a197')
+    k.box(x, 2.976, 0.192, span, 0.776, 0.008, pane)
+    if (l > 0.4)
+      for (let i = 1; i < 6; i++) k.box(l * w + (span * i) / 6, 2.975, 0.221, 0.046, 0.783, 0.066, tint)
+    for (let j = 0; j < 3; j++)
+      k.box(x + (j - 1) * span * 0.31, 2.426, 0.066, 0.373, 0.048, 0.082, 'light:#ffefcf')
+    k.box(x, 0.414, 0.117, span, 0.043, 0.239, '#c4b5a2')
+  }
+  for (const [x, shirt, shorts] of [
+    [2.404, '#6a98ad', '#a83938'],
+    [3.68, '#3e6956', '#373c48'],
+  ] as const) {
+    runner(k, x, 0.435, shirt, shorts)
+    k.cyl(x, 2.151, 0.126, 0.084, 0.113, 0.083, '#454749', 10)
+    k.cyl(x, 2.111, 0.126, 0.116, 0.116, 0.018, '#393b3b', 10)
+  }
+  // A rail of outdoor jackets at the south end of Rohan's display.
+  k.box(0.986, 1.97, 0.113, 1.328, 0.035, 0.037, 'metal:#8e7a57')
+  for (const [i, tint] of [
+    '#3c5678',
+    '#b46639',
+    '#c3ae80',
+    '#405b56',
+    '#776665',
+    '#435070',
+    '#974947',
+  ].entries()) {
+    const x = 0.493 + 0.165 * i
+    k.box(x, 1.904, 0.117, 0.017, 0.138, 0.017, 'metal:#b18f69')
+    k.box(x, 1.387, 0.119, 0.146, 0.942 - (i % 3) * 0.03, 0.157, tint, 0, -0.23)
+    k.box(x + 0.019, 1.408, 0.195, 0.081, 0.713, 0.057, tint, 0, 0, -0.094)
+  }
+  panel(k, shoes.x, 1.314, 0.008, shoes.radius * 2 - 0.181, 2.49, '#916c4b', 0.39, 0.93)
+  trainers(k, shoes.x, 0.781, 0.033, 7, 2)
+  trainers(k, 8.488, 0.65, 0.037, 7, 8)
+  // A lit plinth, stacked shoe boxes and two running figures at No 36.
+  for (const [i, x] of [7.507, 8.504, 9.545].entries()) {
+    k.box(x, 0.513, 0.135, 0.752, 0.16, 0.187, '#c7c9c0')
+    if (i) runner(k, x, 0.593, i === 1 ? '#dd8344' : '#507994', '#252e41')
+    else
+      for (let j = 0; j < 4; j++) {
+        k.box(x, 0.653 + 0.134 * j, 0.125, 0.51, 0.119, 0.152, j % 2 ? '#314f78' : '#b64b32')
+        panel(k, x - 0.143, 0.653 + 0.134 * j, 0.205, 0.151, 0.069, '#d9c9a9')
+      }
+  }
 }
-function upper() {
-  // The older view of the four northern bays is free of pennants.
-  const p = new Panels(960, 1283)
-  p.patch(edge, split, 1, h, top, [117, 536, 692, 167, 743, 727, 53, 895], 0.094)
-  // Clear the silhouettes of the two brackets and an earlier tenant’s
-  // hanging board. Repeat the adjacent transom and unobstructed iron
-  // grille on their own courses, leaving the display below untouched.
-  p.patch(edge, 10.24 / w, 11.08 / w, 5.52, 7.68, [354.4, 647.6, 415.8, 622.9, 410.9, 732.9, 347, 752.6], 0.1)
-  p.patch(edge, 11.08 / w, 11.99 / w, 4.96, 6.58, [278.4, 656.5, 333.3, 633.2, 327.4, 708.2, 271.1, 728.2], 0.1)
-  p.patch(edge, 11.99 / w, 13.4 / w, 4.14, 5.55, [482.8, 707.9, 617.8, 666, 621.5, 755.3, 481.5, 789.5], 0.1)
-  p.patch(edge, 13.4 / w, 14.06 / w, 4.14, 5.37, [428, 671.4, 481.9, 652.2, 480.8, 719.7, 425.6, 736.4], 0.1)
-  return p.geometry()
+
+function apothecary(k: Kit) {
+  const x = w * 0.895
+  k.box(((next + 1) * w) / 2, 3.64, 0.164, (1 - next) * w, 0.557, 0.225, wine)
+  panel(k, x, 1.878, 0.008, w * 0.166, 2.971, '#79694d', 0.46, 0.84)
+  // The back shelves sit in shadow behind the illuminated copper display.
+  for (let j = 0; j < 3; j++) {
+    const y = 1.562 + j * 0.268
+    k.box(x - 0.118, y, 0.059, 1.524, 0.039, 0.09, '#423023')
+    for (let i = 0; i < 9; i++) {
+      const u = x - 0.118 + (i - 4) * 0.156,
+        height = 0.116 + 0.02 * ((i + j) % 3)
+      k.cyl(u, y + height / 2 + 0.021, 0.066, 0.048, 0.05, height, '#4e2d1a', 7)
+      k.cyl(u, y + height + 0.049, 0.066, 0.025, 0.025, 0.057, '#1c1a19', 6)
+      panel(k, u, y + 0.102, 0.117, 0.068, 0.07, '#ded1ae')
+    }
+  }
+  k.box(x, 1.235, 0.135, 1.165, 0.437, 0.029, '#bb8369')
+  for (const s of [-1, 1]) {
+    k.box(x + s * 0.57, 1.235, 0.189, 0.03, 0.437, 0.116, '#926249')
+    k.box(x, 1.235 + s * 0.203, 0.194, 1.115, 0.03, 0.133, '#d39c75')
+    k.box(x + s * 0.513, 0.708, 0.165, 0.033, 0.616, 0.033, '#5d4334')
+  }
+  k.box(x - 0.23, 1.188, 0.175, 0.472, 0.243, 0.032, '#342820')
+  for (let j = 0; j < 6; j++) {
+    const u = x - 0.422 + j * 0.075
+    k.box(u, 1.157, 0.229, 0.06, 0.171, 0.044, '#753e25')
+    panel(k, u, 1.152, 0.254, 0.057, 0.083, '#e5dac6')
+  }
+  k.box(x, 1.392, 0.198, 1.063, 0.018, 0.035, 'light:#ffd2a2')
+  for (let i = 0; i < 4; i++)
+    k.cyl(x + (i - 1.5) * 0.537, 2.871, 0.062, 0.043, 0.043, 0.036, 'light:#ffe7af', 7)
+  // Potted plants in the curved bay at No 35.
+  for (const [i, u] of [13.735, 14.01, 14.698, 15.352, 15.671].entries()) {
+    k.cyl(u, 0.509, 0.174, 0.087, 0.062, 0.209, '#8b745a', 7)
+    const y = 0.926 + (i % 2) * 0.329
+    k.rod(u, 0.577, 0.175, u + 0.058, y, 0.175, 0.008, '#73704b', 5)
+    for (let j = 0; j < 15; j++) {
+      const v = 0.598 + (j * (y - 0.598)) / 14,
+        s = j % 2 ? -1 : 1
+      const a = u + (0.058 * j) / 14,
+        reach = s * (0.142 + Math.sin(j * 7) * 0.04)
+      sheet(
+        k,
+        [a, v, 0.176],
+        [a + reach / 2, v + 0.084 - s * 0.046, 0.215],
+        [a + reach, v + 0.167, 0.237],
+        [a + reach / 2, v + 0.084 + s * 0.046, 0.181],
+        j % 3 ? '#7fa83e' : '#b4c958'
+      )
+    }
+  }
+  k.sign(0.915 * w, 1.946, 0.326, 1.139, 0.379, 'Aēsop', 'transparent', '#f9f4e6', 0, {
+    font: 'Georgia,serif',
+    weight: 400,
+  })
 }
-export const westShops = [
-  { file: 'rohan', create: rohan, strength: 0.95 },
-  { file: 'aesop', create: aesop, strength: 1.14 },
-  { file: '35', create: upper, strength: 1.03 },
-]
 
 function column(k: Kit, x: number, tint: string) {
   k.box(x, 1.96, 0.18, 0.206, 3.92, 0.247, tint)
@@ -281,17 +382,23 @@ function column(k: Kit, x: number, tint: string) {
     k.box(x, y, 0.206, width, height, 0.284, tint)
 }
 
-// No 37. Lift the two rails out of the narrow photo crop. Keep the clothing
-// in the photograph and place the hanger shoulders just behind the glass.
+// No 37. Two tiers of hanging coats in the recessed doorway.
 function coatDisplay(k: Kit) {
   const { x } = coats
+  panel(k, x, 1.319, 0.009, 1.532, 2.472, '#8a653f', 0.19, 0.87)
+  k.box(x, 0.552, 0.042, 1.471, 0.087, 0.056, '#8c582d')
+  panel(k, x, 0.499, 0.05, 1.418, 0.023, 'light:#f4bb6a')
+  const fabric = ['#4c494a', '#50403a', '#293241', '#855c3a', '#333637', '#373435']
   for (const [y, slope, hooks] of [
     [2.271, -0.026, [-0.494, -0.269, -0.064, 0.171, 0.392, 0.577]],
     [1.71, 0, [-0.48, -0.282, 0.143, 0.341, 0.56]],
   ] as const) {
     k.box(x, y, 0.061, 1.49, 0.017, 0.018, 'metal:#997854', 0, 0, slope)
-    for (const u of hooks) {
+    for (const [i, u] of hooks.entries()) {
       const rail = y + slope * u
+      const height = (y > 2 ? 0.438 : 0.848) + (i % 3) * 0.033
+      k.box(x + u, rail - 0.061 - height / 2, 0.043, 0.174, height, 0.046, fabric[i])
+      panel(k, x + u + 0.041, rail - 0.06 - height / 2, 0.07, 0.047, height * 0.88, fabric[i], 0.5, 1.31)
       k.box(x + u, rail - 0.013, 0.069, 0.01, 0.048, 0.011, 'metal:#b69c76')
       for (const s of [-1, 1])
         k.box(x + u + s * 0.041, rail - 0.051, 0.074, 0.091, 0.013, 0.016, '#926744', 0, 0, -s * 0.41)
@@ -374,8 +481,12 @@ function arch(k: Kit, { x, radius, number }: Portal) {
 }
 
 function roundWindow(k: Kit) {
+  for (let i = 1; i < bay.length; i++) {
+    const [u, z] = bay[i - 1],
+      [v, t] = bay[i]
+    sheet(k, [u * w, 0.4, z], [v * w, 0.4, t], [v * w, 3.34, t], [u * w, 3.34, z], pane)
+  }
   bayTrim(k, w, bay, (span) => {
-    k.box(0, 1.867, 0.013, span, 2.932, 0.008, pane)
     k.box(0, 0.199, -0.046, span + 0.014, 0.398, 0.126, wine)
     for (const y of [0.062, 0.344, 0.398, 2.564, 3.338])
       k.box(0, y, 0.027, span + 0.034, 0.046, 0.092, y === 0.398 ? '#754c40' : wine)
@@ -407,26 +518,33 @@ function roundWindow(k: Kit) {
 }
 
 export function westShopTrim(k: Kit) {
-  k.at(a[0], buildingLevel('w1288738592'), a[1], yawOf(a, b), () => {
+  // The shell supplies the street level once. In a standalone model the
+  // same doorway threshold starts at the building's own ground line.
+  k.at(a[0], 0, a[1], yawOf(a, b), () => {
     k.box(w / 2, h - 0.018, 0.078, w, 0.14, 0.596, 'slate:#534840', -0.23)
+    westWindows(k, w, h, top)
     k.box(w / 2, top - 0.09, 0.089, w, 0.176, 0.414, stone)
     for (const x of [0.018, split * w - 0.05, w - 0.016]) {
       k.cyl(x, (top + h) / 2, 0.19, 0.058, 0.062, top - h, black, 9)
       for (let y = h + 0.183; y < top; y += 2.16) k.cyl(x, y, 0.19, 0.078, 0.08, 0.049, black, 9)
     }
-    for (const [i, [x, width, low, high]] of sills.entries()) {
+    for (const [i, [x, width, low, high]] of westSills.entries()) {
       for (const y of [low, high]) {
-        k.box(x, y, 0.078, width, 0.112, 0.18, stone)
-        if (i > 1 && i < 5) continue
-        guard(k, x, y, 0.094, width + 0.044, (i < 2 ? 0.61 : 0.66) + (y === high ? 0.16 : 0))
+        if (i > 1 && i < 5) {
+          for (const v of [0.186, 0.374]) k.box(x, y + v, 0.178, width - 0.181, 0.018, 0.022, black)
+          for (const s of [-1, 1])
+            k.box(x + s * (width / 2 - 0.095), y + 0.215, 0.151, 0.018, 0.37, 0.075, black)
+          continue
+        }
+        const rise = (i < 2 ? 0.61 : 0.66) + (y === high ? 0.16 : 0)
+        guard(k, x, y, 0.094, width + 0.044, rise)
+        westLoops(k, x, y + rise, width + 0.044)
       }
     }
-    for (const t of gables) {
+    for (const [index, t] of gables.entries()) {
       const x = t * w
       k.box(x, top + 0.509, -0.604, 1.63, 1.163, 1.579, 'brick:#b8805f')
-      k.box(x, top + 0.531, 0.189, 1.107, 0.897, 0.063, 'sash:#c6b9a3')
-      k.tri([x - 0.921, top + 1.079, 0.18], [x + 0.921, top + 1.079, 0.18], [x, top + 2.095, 0.18], stone)
-      k.ball(x, top + 2.102, 0.148, 0.057, 0.092, 0.058, stone)
+      westDormer(k, x, top, index + 1)
       for (const s of [-1, 1])
         k.box(x + s * 0.464, top + 1.569, -0.493, 1.425, 0.09, 1.48, 'slate:#514848', 0, 0, -s * 0.826)
     }
@@ -459,12 +577,14 @@ export function westShopTrim(k: Kit) {
       for (let i = 1; i <= 2; i++) k.box((l + ((r - l) * i) / 3) * w, 1.47, 0.229, 0.048, 2.131, 0.097, tint)
     }
     coatDisplay(k)
+    sportDisplays(k)
+    apothecary(k)
     arch(k, coats)
     arch(k, shoes)
     roundWindow(k)
     k.box(0.517 * w, 3.668, 0.204, 3.207, 0.527, 0.103, black)
     k.box(0.142 * w, 3.666, 0.198, 0.276 * w, 0.562, 0.119, slate)
-    k.sign(0.142 * w, 3.66, 0.265, 2.175, 0.372, 'Rohan', 'transparent', '#f5f5f4', 0, {
+    k.sign(0.142 * w, 3.66, 0.265, 2.175, 0.435, 'Rohan', 'transparent', '#f5f5f4', 0, {
       font: 'Arial',
       weight: 700,
       height: 0.84,

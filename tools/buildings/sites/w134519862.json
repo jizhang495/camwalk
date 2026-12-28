@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Primavera",
+      "address": "10 King’s Parade",
+      "windows": "Blue gallery fascia and canted display leading into a recessed glazed entrance. The blue door to the upper floors is between the two shops. A narrow sash with a plain guard sits above the first-floor balcony.",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_10_and_11,_King%27s_Parade_-_20230930072502.jpg"
+    },
+    {
+      "name": "Fudge Kitchen",
+      "address": "11 King’s Parade",
+      "windows": "Two displays of unequal width flank the recessed door under a pale blind and a plum fascia. Full-length casements and iron balconies occupy both floors above.",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_10_and_11,_King%27s_Parade_-_20230930072434.jpg"
+    }
+  ],
+  "issues": [
+    "Whn64’s two photographs of 30 September 2023 overlap. Historic England confirms the two bays, three balconies and single upper sash (https://historicengland.org.uk/listing/the-list/list-entry/1126175).",
+    "Shop names and signs follow the 2023 views. Colours, recess depths, ironwork, side returns and stock are estimates. The display art is representative.",
+    "The plate beside the first-floor balcony appears in both photographs. Tablet sizes are estimated from the nearby window widths. The inscriptions are indistinct and the interior behind the counter is shallow."
+  ],
+  "lastVerified": "2026-12-28"
+}

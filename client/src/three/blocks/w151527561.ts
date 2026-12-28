@@ -1,6 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import { terrain, type Kit } from '../kit'
+import { cheek, sash as glazedSash } from '../regional/groveParts'
 import { adcAt, adcDoor as recess, adcYaw, yardStair } from '../regional/parkStreetPlan'
 import { level, slabs, theatreForecourt, theatreYard } from '../regional/parkStreetGround'
 import { cut, downpipe, onWall, plane, reveal, ring, smallSash, type Hole } from '../regional/tenisonMasonry'
@@ -16,6 +17,7 @@ import type { BuildingDetail } from './types'
 // the hall, the fly tower and the rear range follow the 2019 surface survey.
 // https://www.adctheatre.com/blog/posts/history-of-the-adc-theatre-1973-2020/
 // https://www.geograph.org.uk/photo/4993945 (14 May 2016, frontal)
+// https://www.geograph.org.uk/photo/4904461 (18 October 2015, service bay and splayed entrance)
 // https://www.geograph.org.uk/photo/743010 (29 March 2008, from the north)
 // https://www.geograph.org.uk/photo/6964080 (5 October 2020, roofs from the south)
 // https://www.geograph.org.uk/photo/7865653 (28 July 2023, yard gate and stair)
@@ -113,8 +115,10 @@ function floodlights(k: Kit) {
     k.box(x, 6.82, 0.02, 0.1, 0.14, 0.04, black)
     k.rod(x, 6.82, 0.03, x + 0.04, 6.9, arm, 0.016, black, 5)
     k.at(x + 0.04, 6.86, arm, 0, () => {
-      k.box(0, 0, 0, 0.27, 0.2, 0.13, 'metal:#33373a', 0.62)
-      k.box(0, -0.055, -0.055, 0.23, 0.15, 0.02, '#c9ccc6', 0.62)
+      // Black pivot, metal housing and the pale face tilted back at the sign.
+      k.cyl(0, 0, 0, 0.034, 0.034, 0.3, black, 8, 0, 0, Math.PI / 2)
+      k.box(0, 0, 0, 0.26, 0.19, 0.115, 'metal:#414447', -0.62)
+      k.box(0, -0.037, -0.052, 0.211, 0.141, 0.016, '#c9ccc6', -0.62)
     })
   }
 }
@@ -157,42 +161,31 @@ function banner(k: Kit, x: number, cloth: string) {
 function entrance(k: Kit, base: number, ground: (n: number, v: number) => number) {
   const { from, to, inner, head, deep } = recess
   const z = -deep
-  // Level soffit, a square cheek on the left and a splayed one on the right.
-  plane(
-    k,
-    [
-      [from, head, 0],
-      [from, head, z],
-      [inner, head, z],
-      [to, head, 0],
-    ],
-    'matte:#dcdcd8'
-  )
-  plane(
-    k,
-    [
-      [from, base, 0],
-      [from, base, z],
-      [from, head, z],
-      [from, head, 0],
-    ],
-    white
-  )
-  plane(
-    k,
-    [
-      [inner, base, z],
-      [to, base, 0],
-      [to, head, 0],
-      [inner, head, z],
-    ],
-    white
-  )
+  // The white walls lose skylight towards the glazed doors and under
+  // the soffit. Keep the open entrance and the splayed cheek on plan.
+  const lining = (a: P, b: P, c: P, d: P, [u, v, w, t]: [number, number, number, number]) => {
+    if (k.scope === 'building') return plane(k, [a, b, c, d], 'matte:#cbcaca')
+    k.tri(a, b, c, white, undefined, [u, v, w])
+    k.tri(a, c, d, white, undefined, [u, w, t])
+  }
+  lining([from, head, 0], [from, head, z], [inner, head, z], [to, head, 0], [0.39, 0.11, 0.11, 0.39])
+  lining([from, base, 0], [from, base, z], [from, head, z], [from, head, 0], [0.78, 0.19, 0.08, 0.4])
+  lining([inner, base, z], [to, base, 0], [to, head, 0], [inner, head, z], [0.2, 0.78, 0.41, 0.08])
+  k.box(from + 0.006, ground(from, z / 2) + 0.05, z / 2, 0.012, 0.12, deep, '#26292c')
   const splay = yawOf([inner, z], [to, 0])
   k.at((inner + to) / 2, 0, z / 2, splay, () => {
     k.box(0.1, 1.08, 0.012, 0.15, 0.2, 0.024, '#202326')
+    k.box(0.1, 1.08, 0.028, 0.127, 0.175, 0.012, 'metal:#67696b')
     k.box(-0.35, 2.05, 0.03, 0.09, 0.13, 0.06, '#202326')
-    k.box(0, ground(7.3, -0.6) + 0.05, 0.006, Math.hypot(to - inner, deep), 0.12, 0.012, '#26292c')
+    k.box(
+      0,
+      ground((inner + to) / 2, z / 2) + 0.05,
+      0.006,
+      Math.hypot(to - inner, deep),
+      0.12,
+      0.012,
+      '#26292c'
+    )
   })
   if (k.scope === 'building')
     plane(k, [[from, 0, 0], [to, 0, 0], [inner, 0, z], [from, 0, z]], paving) // prettier-ignore
@@ -240,6 +233,41 @@ function entrance(k: Kit, base: number, ground: (n: number, v: number) => number
   k.box(7.83, g + 0.012, z + 0.02, 1.16, 0.03, 0.18, 'metal:#a6a79f')
 }
 
+// Four rows of putty bars. The low sash in the white wall is distinctly
+// paler than those above when looking along the street from Jesus Lane.
+function streetSash(k: Kit, o: Hole, depth: number, cols: number, glass: string, tint: string) {
+  reveal(k, ring(o), 0, -depth, tint, tint, 0.89)
+  glazedSash(k, o.x, o.sill, o.w, o.head - o.sill, -depth, {
+    cols,
+    glass,
+    fine: true,
+    paint: '#ecebe4',
+    frame: 0.05,
+  })
+  // A slim painted front edge with a darker undercut behind the drip.
+  k.box(o.x, o.sill - 0.035, 0.042, o.w + 0.18, 0.07, 0.124, '#f6f5ef')
+  k.box(o.x, o.sill - 0.079, 0.036, o.w + 0.156, 0.018, 0.091, '#a6a59e')
+}
+
+function servicePipes(k: Kit, foot: number, louvre: Hole) {
+  const paint = 'enamel:#7396bd',
+    rain = strip + 0.12,
+    waste = strip + 0.3,
+    rim = louvre.head + 0.42
+  // In the street photograph the hopper is just above the louvre. A
+  // second, taller pipe bends into it and projects above the low roof.
+  downpipe(k, rain, rim - 0.12, foot, paint, 0.096)
+  downpipe(k, rain, 6.105, rim, paint, 0.096)
+  downpipe(k, waste, 6.95, rim + 0.12, paint, 0.09)
+  k.rod(waste, rim + 0.12, 0.09, rain + 0.058, rim - 0.016, 0.096, 0.038, paint, 8)
+  k.box(rain + 0.015, rim - 0.104, 0.11, 0.257, 0.19, 0.202, paint)
+  k.box(rain + 0.015, rim - 0.018, 0.11, 0.292, 0.04, 0.22, paint)
+  for (const y of [3.79, 4.16, 5.86]) {
+    k.box(waste, y, 0.057, 0.142, 0.035, 0.115, paint)
+    k.cyl(waste, y, 0.09, 0.052, 0.052, 0.052, paint, 8)
+  }
+}
+
 function front(k: Kit, base: number, ground: (n: number, v: number) => number) {
   const upper: Hole = { x: 2.9, w: 0.72, sill: 5, head: 6.6 },
     lower: Hole = { x: 2.72, w: 1, sill: 1.35, head: 2.9 }
@@ -259,13 +287,11 @@ function front(k: Kit, base: number, ground: (n: number, v: number) => number) {
     [ring(upper), ring(lower)],
     white
   )
-  for (const o of [upper, lower]) {
-    reveal(k, ring(o), 0, -0.17, white)
-    k.box(o.x + 0.02, o.sill - 0.06, 0.05, o.w + 0.3, 0.12, 0.13, '#f1f1ec')
-  }
-  smallSash(k, upper, -0.17, 3, 2, frame)
-  smallSash(k, lower, -0.17, 4, 2, frame)
-  k.box(lower.x, (lower.sill + lower.head) / 2, -0.12, 0.06, lower.head - lower.sill, 0.05, frame)
+  streetSash(k, upper, 0.17, 3, 'glass:#6b7881', white)
+  streetSash(k, lower, 0.17, 4, 'glass:#bac5c5', white)
+  // A small dark fitting on the white pier beside the upper sash.
+  k.box(2.26, 6.06, 0.031, 0.094, 0.13, 0.066, '#bab9ae')
+  k.box(2.26, 6.09, 0.094, 0.115, 0.093, 0.102, 'enamel:#36393d')
   // Black foot of the render, set back from its face.
   for (const [a, b] of [
     [left, from],
@@ -290,7 +316,7 @@ function front(k: Kit, base: number, ground: (n: number, v: number) => number) {
 
   // The blue strip under the low end of the roof.
   const door = { x: 0.62, w: 0.84, head: 2.16 },
-    louvre: Hole = { x: 0.62, w: 0.86, sill: 2.56, head: 3.1 },
+    louvre: Hole = { x: door.x, w: door.w, sill: door.head + 0.044, head: door.head + 0.584 },
     sash: Hole = { x: 1, w: 0.98, sill: 4.4, head: 5.86 }
   const l = door.x - door.w / 2,
     r = door.x + door.w / 2,
@@ -310,18 +336,40 @@ function front(k: Kit, base: number, ground: (n: number, v: number) => number) {
     [ring(louvre), ring(sash)],
     blue
   )
+  // The painted brick of the Meeting House terminates about 70 mm behind
+  // this edge. Carry the paint back past the joint under the pipework.
+  cheek(k, strip, base, 6.05, 0, -0.13, blue, -1)
   reveal(k, ring({ x: door.x, w: door.w, sill: base, head: door.head }), 0, -0.09, blue)
   k.box(door.x, (door.head + base) / 2, -0.11, door.w, door.head - base, 0.05, 'matte:#7e9fc6')
-  for (const y of [0.55, 1.35]) k.box(door.x, foot + y, -0.08, door.w - 0.2, 0.66, 0.012, 'matte:#7897be')
-  k.box(door.x, foot + 1.32, -0.072, 0.17, 0.27, 0.008, '#e4e8ec')
-  k.cyl(door.x, foot + 1.36, -0.066, 0.06, 0.06, 0.008, '#2459a5', 12, Math.PI / 2)
-  k.box(door.x + 0.32, foot + 1.02, -0.06, 0.04, 0.14, 0.05, 'metal:#a9adad')
+  // The louvre and the inset leaf share a narrow blue frame. Carry the
+  // jambs up to the vent and support the blades at both ends.
+  const jamb = 'enamel:#56749b'
+  for (const x of [l, r]) k.box(x, (base + louvre.head) / 2, -0.039, 0.037, louvre.head - base, 0.098, jamb)
+  k.box(door.x, (door.head + louvre.sill) / 2, 0.008, door.w + 0.037, louvre.sill - door.head, 0.022, jamb)
+  k.box(door.x, louvre.head, 0.004, door.w + 0.055, 0.042, 0.032, jamb)
+  k.box(door.x, foot + 1.32, -0.074, 0.19, 0.27, 0.024, '#e4e8ec')
+  k.box(door.x, foot + 1.32, -0.062, 0.17, 0.25, 0.005, '#2459a5')
+  k.cyl(door.x, foot + 1.36, -0.057, 0.061, 0.061, 0.009, '#e4e8ec', 16, Math.PI / 2)
+  for (const y of [1.223, 1.257]) k.box(door.x, foot + y, -0.056, 0.145, 0.012, 0.01, '#e4e8ec')
+  k.box(door.x + 0.32, foot + 1.02, -0.074, 0.044, 0.14, 0.026, 'metal:#a9adad')
+  k.rod(door.x + 0.32, foot + 1.055, -0.07, door.x + 0.32, foot + 1.055, -0.012, 0.014, iron, 8)
+  k.rod(door.x + 0.32, foot + 1.055, -0.012, door.x + 0.212, foot + 1.055, -0.012, 0.014, iron, 8)
   reveal(k, ring(louvre), 0, -0.09, blue)
-  k.box(louvre.x, 2.83, -0.1, louvre.w, 0.54, 0.03, '#2d3d4e')
-  for (let i = 0; i < 8; i++) k.box(louvre.x, 2.59 + i * 0.068, -0.055, louvre.w, 0.014, 0.07, '#6d8fb6', 0.6)
-  reveal(k, ring(sash), 0, -0.12, blue)
-  smallSash(k, sash, -0.12, 4, 2, frame)
-  k.box(sash.x, sash.sill - 0.05, 0.05, sash.w + 0.16, 0.1, 0.13, '#eeeee8')
+  const height = louvre.head - louvre.sill
+  k.box(louvre.x, louvre.sill + height / 2, -0.1, louvre.w, height, 0.03, '#2d3d4e')
+  for (let i = 0; i < 8; i++)
+    k.box(
+      louvre.x,
+      louvre.sill + ((i + 0.5) / 8) * height,
+      -0.055,
+      louvre.w - 0.028,
+      0.014,
+      0.07,
+      '#6d8fb6',
+      0.6
+    )
+  streetSash(k, sash, 0.12, 4, 'glass:#657480', blue)
+  k.box(1.45, 6.12, 0.018, 0.115, 0.106, 0.042, 'enamel:#3b526c')
   const slope = Math.atan2(eaves - 6.05, left - strip)
   k.box(
     (left + strip) / 2,
@@ -335,10 +383,7 @@ function front(k: Kit, base: number, ground: (n: number, v: number) => number) {
     0,
     slope
   )
-  // Rainwater hopper and the taller waste pipe, painted with the wall.
-  downpipe(k, strip + 0.12, 5.55, foot, 'enamel:#7396bd', 0.09)
-  k.box(strip + 0.14, 5.62, 0.11, 0.3, 0.26, 0.2, 'enamel:#7396bd')
-  downpipe(k, strip + 0.3, 6.95, 5.4, 'enamel:#7396bd', 0.09)
+  servicePipes(k, foot, louvre)
 
   entrance(k, base, ground)
   logo(k)

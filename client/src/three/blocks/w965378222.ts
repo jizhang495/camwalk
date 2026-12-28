@@ -1,5 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { cheek, pane as brickFace, sash as glazedSash, shelf } from '../regional/groveParts'
 import { level, meetingForecourt, meetingFurniture } from '../regional/parkStreetGround'
 import {
   between,
@@ -339,9 +340,52 @@ function entrance(k: Kit, site: Feature) {
   })
 }
 
+// Paint bridges the joints of the shallow flat arches on Park Street.
+// Share the splayed edges so the heads stay closed from an oblique view.
+function paintedArch(k: Kit, { x, w, head }: Hole) {
+  const top = head + 0.253,
+    out = 0.011,
+    n = 13
+  const edge = (i: number, extra = 0) => x + (i / n - 0.5) * (w + extra)
+  for (let i = 0; i < n; i++) {
+    plane(
+      k,
+      [
+        [edge(i), head, out],
+        [edge(i + 1), head, out],
+        [edge(i + 1, 0.104), top, out],
+        [edge(i, 0.104), top, out],
+      ],
+      i % 2 ? 'matte:#f1dfbf' : 'matte:#eddcba'
+    )
+  }
+  const trim = 'matte:#e5d4b2'
+  shelf(k, edge(0), edge(n), head, 0, out, trim, -1)
+  shelf(k, edge(0, 0.104), edge(n, 0.104), top, 0, out, trim)
+  for (const i of [0, n]) {
+    const l = edge(i),
+      r = edge(i, 0.104),
+      a = i ? out : 0,
+      b = out - a
+    plane(
+      k,
+      [
+        [l, head, a],
+        [l, head, b],
+        [r, top, b],
+        [r, top, a],
+      ],
+      trim
+    )
+  }
+}
+
 /** Meeting room of 1777: rough painted brick, thick bars and flat arches. */
 function meetingRoom(k: Kit, site: Feature) {
   between(k, site, seam, far, (w, base, ground) => {
+    // The Park Street room reads cream against the ADC's white render.
+    // https://www.geograph.org.uk/photo/4904461 (N Chadwick, 18 October 2015)
+    const cream = 'paintedStock:#f5e2bd'
     const o = -w / 2 - 2.6
     const upper = [4.55, 6.75, 8.95, 11.1].map((x): Hole => ({ x: o + x, w: 1.05, sill: 4.7, head: 6.2 }))
     const lower = [
@@ -351,33 +395,26 @@ function meetingRoom(k: Kit, site: Feature) {
       [11.45, 1.2],
     ].map(([x, wide]): Hole => ({ x: o + x, w: wide, sill: 1.12, head: 2.6 }))
     const slot: Hole = { x: o + 8.02, w: 0.3, sill: 1.45, head: 2.55 }
-    wall(k, -w / 2, w / 2, base, room, [...upper, ...lower, slot])
-    for (const h of [...upper, ...lower]) {
-      sash(k, h, white, 4, 2, -0.09)
-      ledge(k, h, 0.07, '#e9e5da')
-      // Flat arch of splayed bricks, painted over with the wall.
-      const n = 13
-      for (let i = 0; i < n; i++) {
-        const t = (2 * (i + 0.5)) / n - 1
-        k.box(
-          h.x + t * (h.w / 2 + 0.05),
-          h.head + 0.14,
-          0.004,
-          h.w / n,
-          0.27,
-          0.02,
-          i % 2 ? '#e6e2d7' : '#dfdbcf',
-          0,
-          0,
-          -t * 0.2
-        )
-      }
+    wall(k, -w / 2, w / 2, base, room, [...upper, ...lower, slot], cream)
+    for (const [i, h] of [...upper, ...lower].entries()) {
+      reveal(k, ring(h), 0, -0.125, cream, cream, 0.88)
+      const glass = h.sill > 4 ? 'glass:#79858c' : i % 2 ? 'glass:#697178' : 'glass:#565a60'
+      glazedSash(k, h.x, h.sill, h.w, h.head - h.sill, -0.125, {
+        cols: 4,
+        fine: true,
+        paint: joinery,
+        frame: 0.051,
+        glass,
+      })
+      ledge(k, h, 0.07, '#eee1c4')
+      paintedArch(k, h)
     }
-    reveal(k, ring(slot), 0, -0.1, white)
+    reveal(k, ring(slot), 0, -0.1, cream)
     k.box(slot.x, 2, -0.1, 0.3, 1.1, 0.03, 'glass:#354153')
     k.box(slot.x, 2, -0.06, 0.03, 1.1, 0.03, joinery)
     ledge(k, slot, 0.05)
-    // The lower wall stands a little forward and ends in uneven courses.
+    // Keep brick courses aligned through the shallow steps between the
+    // windows. The last pier has a narrower projecting rib beside the ADC.
     const stops = [
       -w / 2,
       ...[...lower, slot].flatMap((h) => [h.x - h.w / 2 - 0.12, h.x + h.w / 2 + 0.12]),
@@ -386,10 +423,20 @@ function meetingRoom(k: Kit, site: Feature) {
     for (let i = 0; i < stops.length; i += 2) {
       const [a, b] = [stops[i], stops[i + 1]],
         top = 2.98 - 0.09 * (i % 3)
-      if (b - a > 0.12) k.box((a + b) / 2, (top + base) / 2, 0.01, b - a, top - base, 0.05, white)
+      if (b - a <= 0.12) continue
+      brickFace(k, a, b, base, top, 0.035, cream)
+      cheek(k, a, base, top, 0.035, 0, cream, -1)
+      cheek(k, b, base, top, 0.035, 0, cream)
+      shelf(k, a, b, top, 0, 0.035, cream)
     }
-    k.box(o + 10.42, 2.32, 0.03, 0.44, 0.34, 0.05, 'stone:#d6cdb6')
-    k.box(o + 10.42, 2.32, 0.057, 0.34, 0.24, 0.006, 'stone:#c3b99f')
+    const rib = w / 2 - 0.64
+    brickFace(k, rib, rib + 0.218, base, 2.73, 0.109, cream)
+    cheek(k, rib, base, 2.73, 0.109, 0.035, cream, -1)
+    cheek(k, rib + 0.218, base, 2.73, 0.109, 0.035, cream)
+    shelf(k, rib, rib + 0.218, 2.73, 0.035, 0.109, cream)
+    // The small rectangular fitting projects on a dark mounting plate.
+    k.box(o + 10.42, 2.32, 0.048, 0.306, 0.323, 0.036, 'enamel:#464548')
+    k.box(o + 10.42, 2.32, 0.114, 0.267, 0.291, 0.112, 'enamel:#99999d')
     downpipe(k, o + 7.78, room - 0.1, 2.95, pipe)
     downpipe(k, o + 7.62, 2.95, ground(o + 7.7) + 0.05, pipe, 0.1)
     k.rod(o + 7.78, 3, 0.085, o + 7.62, 2.9, 0.1, 0.038, pipe, 8)

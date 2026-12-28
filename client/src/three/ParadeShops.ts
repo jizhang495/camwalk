@@ -1,5 +1,7 @@
 import { type Kit, terrain } from './kit'
 import { arch } from './GreenNorth'
+import { wilfredsGreen, wilfredsShop } from './Wilfreds'
+import { wilfredsDisplay } from './WilfredsDisplay'
 
 // The six plates nearest the start of the walk. Offsets are measured from
 // the left edge of each rectified image in ParadePhoto. Frame 3 includes
@@ -9,6 +11,43 @@ const cream = '#e3dacc',
   navy = '#17212c',
   brass = 'metal:#b69a68',
   iron = 'metal:#373535'
+const metal = 'metal:#383535'
+
+export function paradeBalcony(k: Kit, x: number, y: number, w: number, h = 0.72) {
+  k.box(x, y - 0.042, 0.22, w + 0.06, 0.085, 0.48, '#d6cabc')
+  for (const t of [0.06, h - 0.14, h]) k.box(x, y + t, 0.444, w, 0.027, 0.031, metal)
+  for (let i = 0; i <= 12; i++) {
+    const u = x + (i / 12 - 0.5) * w
+    k.cyl(u, y + h / 2, 0.44, 0.014, 0.014, h, metal, 6)
+    // A pierced balcony reads as a row of small diamonds on the approach.
+    if (i % 2 === 0) k.box(u, y + h - 0.245, 0.44, 0.067, 0.067, 0.033, metal, 0, 0, Math.PI / 4)
+  }
+  for (const s of [-1, 1]) k.box(x + (s * w) / 2, y + h, 0.235, 0.025, 0.03, 0.43, metal)
+}
+
+export function paradeBlade(k: Kit, x: number, y: number, text: string, tint: string, letter: string) {
+  k.rod(x, y, 0, x, y, 1.06, 0.019, metal)
+  k.rod(x, y + 0.31, 0.03, x, y, 0.84, 0.017, metal)
+  for (const z of [0.281, 0.928]) k.rod(x, y, z, x, y - 0.21, z, 0.016, metal)
+  k.at(x, y - 0.65, 0.601, Math.PI / 2, () => {
+    k.box(0, 0, 0, 0.776, 0.944, 0.052, tint)
+    for (const s of [-1, 1]) k.sign(0, 0, s * 0.029, 0.732, 0.88, text, tint, letter, s === 1 ? 0 : Math.PI)
+  })
+}
+
+export function paradeDrain(k: Kit, u: number, top: number) {
+  k.cyl(u, top / 2, 0.146, 0.048, 0.052, top, metal, 10)
+  for (let y = 0.23; y < top; y += 2.46) k.cyl(u, y, 0.146, 0.074, 0.074, 0.102, metal, 10)
+}
+
+export function paradeStack(k: Kit, x: number, top: number) {
+  k.box(x, top + 1.24, -2.72, 1.02, 3, 0.92, 'brick:#a0866b')
+  k.box(x, top + 2.72, -2.72, 1.13, 0.182, 1.02, 'brick:#ad9373')
+  for (const dx of [-0.246, 0.228]) {
+    k.cyl(x + dx, top + 3.024, -2.72, 0.126, 0.198, 0.53, '#a55c45', 9)
+    k.cyl(x + dx, top + 3.217, -2.72, 0.175, 0.18, 0.096, '#a8664d', 9)
+  }
+}
 
 // Leave the photographed stock and interior on the original wall plane.
 // Separate the shop glass from it, with a dark reveal under the lintel and
@@ -180,6 +219,8 @@ function kettleWindows(k: Kit, w: number) {
 // Individual returns of the shopfronts around the bend. Retain the
 // photographic stock, raising just the shelf edges and projecting items.
 export function paradeJoinery(k: Kit, no: number, w: number) {
+  // Close the space below the projecting shop steps on the downhill side.
+  k.box(w / 2, -0.069, 0.11, w, 0.188, 0.35, 'stone:#a2998b')
   if (no === 3) return kettleDoor(k, w)
   if (no === 4) return kettleWindows(k, w)
   if (no === 5) {
@@ -233,28 +274,45 @@ export function paradeJoinery(k: Kit, no: number, w: number) {
     grate(k, w * 0.692, 0.894)
   }
   if (no === 9) {
-    const green = '#283c37'
+    const green = wilfredsGreen
+    wilfredsShop(k, w)
     entrance(k, 0.384 * w, 0.509 * w, 2.185, green, 1, 2)
     entrance(k, 0.857 * w, 0.985 * w, 1.794, cream, 1)
     // The two sweet shop windows have shallow curved heads and dark
     // cellar grilles, flanking the steps. The white door serves 9A.
-    for (const [a, b] of [
-      [0.052, 0.337],
-      [0.552, 0.799],
-    ]) {
+    for (const [a, b, side] of [
+      [0.052, 0.337, 'left'],
+      [0.552, 0.799, 'right'],
+    ] as const) {
       const x = (a + b) * w * 0.5
       const span = (b - a) * w
-      display(k, a * w, b * w, 0.637, 2.886, green)
-      // Leave a recessed panel for the worn gold lettering below the sill.
+      // Project the plate glass to 274 mm. The shelves occupy the reveal
+      // between this pane and the back of the bay.
+      k.at(0, 0, 0.082, 0, () => display(k, a * w, b * w, 0.637, 2.886, green))
+      k.at(x, 0, 0, 0, () => wilfredsDisplay(k, span - 0.052, side))
+      k.box(x, 1.557, 0.296, span, 0.039, 0.044, green)
+      arch(k, x, span, 2.566, 0.285, green, 0.331)
+      k.box(x, 0.464, 0.139, span, 0.243, 0.25, '#4e615e')
+      k.box(x, 0.344, 0.15, span, 0.027, 0.277, green)
+      // Old pale undercoat breaks through at the front edge of the rail.
+      const lengths = side === 'right' ? [0.076, 0.336, 0.069, 0.14, 0.154] : [0.17, 0.064, 0.095, 0.322, 0.045]
+      for (const [i, len] of lengths.entries())
+        k.box(x + (i - 2) * span * 0.181, 0.349, 0.292, len, 0.012 + (i % 3) * 0.003, 0.008, '#a6aaa0')
+      if (side === 'right')
+        k.sign(x, 0.48, 0.27, span - 0.17, 0.113, 'TRADITIONAL SWEET SHOP', 'transparent', '#ac9766', 0, {
+          border: false,
+          weight: 400,
+        })
       k.box(x, 0.171, 0.134, span, 0.352, 0.197, green)
-      k.box(x, 1.557, 0.177, span, 0.046, 0.102, green)
-      arch(k, x, span, 2.566, 0.285, green, 0.246)
       k.box(x, 0.183, 0.237, 0.886, 0.287, 0.016, '#161b1b')
+      const grille = 'metal:#808682'
+      for (const y of [0.046, 0.317]) k.box(x, y, 0.265, 0.89, 0.025, 0.042, grille)
       for (const s of [-1, 1]) {
-        k.box(x + s * (span / 2 - 0.03), 0.458, 0.136, 0.06, 0.245, 0.212, green)
-        k.box(x + s * 0.253, 0.183, 0.263, 0.024, 0.279, 0.041, iron)
+        k.box(x + s * (span / 2 - 0.03), 0.458, 0.16, 0.06, 0.245, 0.262, green)
+        k.box(x + s * 0.348, 0.183, 0.263, 0.017, 0.279, 0.033, grille)
+        k.box(x + s * 0.253, 0.183, 0.263, 0.024, 0.279, 0.041, grille)
         for (const t of [-1, 1])
-          k.box(x + s * 0.126, 0.183 + t * 0.058, 0.264, 0.281, 0.023, 0.037, iron, 0, 0, -s * t * 0.431)
+          k.box(x + s * 0.126, 0.183 + t * 0.058, 0.264, 0.281, 0.023, 0.037, grille, 0, 0, -s * t * 0.431)
       }
     }
   }

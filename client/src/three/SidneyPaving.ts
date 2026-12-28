@@ -27,7 +27,6 @@ export const sidneyLights: Vec2[] = [
   beside(7, 0.39, -4.18),
   beside(10, 0.92, 2.63),
   beside(14, 0.67, 2.58),
-  beside(15, 0.27, -2.47),
 ]
 const posts: { pos: Vec2; yaw: number }[] = []
 function post(i: number, f: number, side: number) {

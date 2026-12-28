@@ -1,12 +1,18 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { Box3, Mesh, Texture, TextureLoader } from 'three'
+import { Box3, Mesh, Texture, TextureLoader, Vector3 } from 'three'
 import { terrainHeight } from '@camwalk/shared'
+import { city } from '../../client/src/geo'
+import { surveyHeight } from '../../client/src/geo/heights'
+import wilfreds from '../../client/src/three/blocks/w134519860'
+import primavera from '../../client/src/three/blocks/w134519862'
 import { campkins } from '../../client/src/three/Campkins'
 import { chapelSurvey } from '../../client/src/three/ChapelPhoto'
 import { buildingLevel } from '../../client/src/three/foundations'
-import { build, disposeGroup, terrain } from '../../client/src/three/kit'
-import { campkinsFront, paradePhotos } from '../../client/src/three/ParadePhoto'
+import { build, disposeGroup, Kit, rigid, terrain } from '../../client/src/three/kit'
+import { campkinsFront, hasParadeFront, paradePhotos, shoppeFront } from '../../client/src/three/ParadePhoto'
+import { paradeShoppe } from '../../client/src/three/ParadeShoppe'
+import { wilfredsFront } from '../../client/src/three/Wilfreds'
 import { paradeForecourt } from '../../client/src/three/ParadeWall'
 import { length } from '../../client/src/three/streetPlan'
 
@@ -55,10 +61,12 @@ test('The gate forecourt follows the survey through the passage without a second
 })
 
 test('King’s Parade shop thresholds sit within a step of the adjoining street', () => {
+  const { points } = city.buildings.find(({ id }) => id === primavera.id)!
+  const gallery = { site: primavera.id, wall: [points.at(-1)!, points[0]] }
   for (const {
     site,
     wall: [a, b],
-  } of [campkinsFront, ...paradePhotos]) {
+  } of [campkinsFront, shoppeFront, wilfredsFront, gallery, ...paradePhotos]) {
     const floor = buildingLevel(site)
     for (let i = 0; i <= 20; i++) {
       const x = a[0] + ((b[0] - a[0]) * i) / 20
@@ -68,6 +76,50 @@ test('King’s Parade shop thresholds sit within a step of the adjoining street'
   }
 })
 
+for (const [model, required] of [
+  [wilfreds, ['Wilfreds', 'ITTOU']],
+  [primavera, ['PRIMAVERA', 'FUDGE KITCHEN']],
+] as const) {
+  test(`${model.name} has one frontage at the same anchor in the walk and standalone export`, () => {
+    const site = city.buildings.find(({ id }) => id === model.id)!
+    const floor = buildingLevel(site.id)
+    assert.ok(!paradePhotos.some(({ site: id }) => id === site.id))
+    function frontage(scope: Kit['scope']) {
+      const k = new Kit(scope)
+      const signs: string[] = []
+      k.sign = (_x, _y, _z, _w, _h, text) => {
+        signs.push(text)
+      }
+      const paint = () => model.extra!(k, site, surveyHeight(site.id)!.eaves)
+      if (scope === 'district') rigid(k, floor, paint)
+      else paint()
+      for (const text of required) assert.ok(signs.includes(text))
+      const panes: Vector3[] = []
+      k.visitGeometry({
+        instance(_, matrix, finish) {
+          if (finish !== 'plateGlass') return
+          const pane = new Vector3().setFromMatrixPosition(matrix)
+          if (scope === 'building') pane.y += floor
+          panes.push(pane)
+        },
+        triangle() {},
+      })
+      // A glazed door can add a pane. A second frontage would repeat a centre.
+      assert.ok(panes.length >= 2)
+      for (const [i, pane] of panes.entries())
+        assert.ok(
+          panes.slice(0, i).every((p) => p.distanceTo(pane) > 0.001),
+          'duplicate shop glazing'
+        )
+      return panes
+    }
+    const live = frontage('district')
+    const exported = frontage('building')
+    assert.equal(live.length, exported.length)
+    live.forEach((pane, i) => assert.ok(pane.distanceTo(exported[i]) < 1e-6))
+  })
+}
+
 test('Campkins leaves St Edward’s Passage clear and stops at the newsagent', (t) => {
   t.mock.method(TextureLoader.prototype, 'load', () => new Texture())
   const [a, b] = campkinsFront.wall
@@ -76,11 +128,18 @@ test('Campkins leaves St Edward’s Passage clear and stops at the newsagent', (
   try {
     const bounds = new Box3().setFromObject(shop)
     assert.ok(bounds.min.x >= -0.001 && bounds.max.x <= w + 0.001)
-    const adjacent = paradePhotos.filter(({ site }) => site === campkinsFront.site)
-    assert.deepEqual(
-      adjacent.map(({ wall }) => wall[0]),
-      [b]
-    )
+    assert.deepEqual(shoppeFront.wall[0], b)
+    assert.equal(shoppeFront.site, campkinsFront.site)
+    assert.ok(hasParadeFront(campkinsFront.site))
+    assert.ok(!paradePhotos.some(({ site }) => site === campkinsFront.site))
+    const width = length(...shoppeFront.wall)
+    const neighbour = build((k) => paradeShoppe(k, width))
+    try {
+      const box = new Box3().setFromObject(neighbour)
+      assert.ok(box.min.x >= -0.001 && box.max.x <= width + 0.001)
+    } finally {
+      disposeGroup(neighbour)
+    }
   } finally {
     disposeGroup(shop)
   }

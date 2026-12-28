@@ -76,10 +76,6 @@ const northern: Wall = [grocerRow[1], [137.67, -388.07]]
 const fopp = span(northern, 0, 0.34),
   hobbs = span(northern, 0.34, 0.67),
   barclays = span(northern, 0.67, 1)
-const whewell: Wall = [
-  [136.59, -393.39],
-  [114.61, -425.13],
-]
 
 const base = frontageLevels({
   w135595983: [books],
@@ -92,7 +88,6 @@ const base = frontageLevels({
   w1288648576: [green],
   w166139209: [corner, greenReturn],
   w13864475: [shoe, travel, fopp, hobbs, barclays],
-  r2214089: [whewell],
 })
 const menuLevel = () => terrainHeight(...level(cafe, menu.x, menu.z))
 
@@ -503,32 +498,6 @@ export const northSidneyPlates: Plate[] = [
       p.patch(fopp, 0.031, 0.424, 0.24, 3.58, [46, 189, 191, 209, 190, 381, 51, 393], 0.06)
     },
   },
-  {
-    file: 'whewell',
-    wall: whewell,
-    height: 1442,
-    gain: 1.08,
-    paint(p) {
-      // Northern bays and the gate tower have distinct window spacing and
-      // three-dimensional tracery in blocks/r2214089.ts.
-      for (let i = 0; i < 3; i++) {
-        const section = span(whewell, i / 6, (i + 1) / 6)
-        // Crop out the people and road in the oblique view. The ground
-        // floor is built in relief where the source is most foreshortened.
-        p.patch(section, 0, 1, 4.2, 11.9, [562, 411, 633, 523, 629, 980, 547, 970])
-      }
-      // The oriel wraps around the corner of Whewell's Court on Sidney
-      // Street. Rotate each aspect separately so the tracery follows the bay.
-      for (let i = 0; i < 8; i++) {
-        const side = (j: number): Vec2 => [
-          136.6 + 1.1 * Math.cos((-j * Math.PI) / 4),
-          -393.45 + 1.1 * Math.sin((-j * Math.PI) / 4),
-        ]
-        p.patch([side(i), side(i + 1)], 0, 1, 4, 8.4, [362, 611, 444, 632, 414, 923, 338, 903], 0.02)
-        p.patch([side(i), side(i + 1)], 0, 1, 8.4, 12.1, [392, 343, 466, 351, 439, 560, 376, 541], 0.02)
-      }
-    },
-  },
 ]
 export function northSidneyGeometry(plate: Plate) {
   const p = new Panels(960, plate.height, true)
@@ -889,11 +858,4 @@ function details(k: Kit) {
       if (wall === hobbs || wall === barclays || wall === fopp)
         for (let i = 0; i < 3; i++) for (const y of [4.105, 8.43]) sill((w * (i + 0.5)) / 3, y, 1.36)
     })
-  k.at(136.6, base(whewell), -393.45, 0, () => {
-    k.cyl(0, 3.675, 0, 1.16, 0.46, 0.74, limestone, 8)
-    k.cyl(-0.31, 1.71, -0.22, 0.34, 0.57, 3.47, limestone, 8)
-    for (const y of [4.08, 8.42, 12.13]) k.cyl(0, y, 0, 1.193, 1.176, 0.18, limestone, 8)
-    k.cyl(0, 13.64, 0, 0.02, 1.2, 2.98, 'metal:#798896', 8)
-    k.rod(0, 15.06, 0, 0, 15.9, 0, 0.034, iron)
-  })
 }

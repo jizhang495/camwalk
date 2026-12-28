@@ -32,11 +32,14 @@ const both = [-1, 1]
 
 type End = 'party' | 'gable'
 type Finish = string | undefined
+type Corners = [number, number, number, number]
 type Plan = {
   w: number
   d: number
   tint: string
   base: number
+  /** Simplified small fittings on the long central terrace. */
+  compact?: boolean
   /** Distance behind the street wall and height, from the front to the yard. */
   profile: Vec2[]
   /** Roof finish between each pair of points. */
@@ -53,10 +56,13 @@ type Plan = {
 function plan(
   k: Kit,
   b: Feature,
-  front: number,
+  front: number | Corners,
   paint: (p: Omit<Plan, 'tint' | 'profile' | 'finishes'>) => void
 ) {
-  const ring = [0, 1, 2, 3].map((i) => b.points[(front + i) % 4])
+  const ring =
+    typeof front === 'number'
+      ? [0, 1, 2, 3].map((i) => b.points[(front + i) % 4])
+      : front.map((i) => b.points[i])
   const [A, B] = ring
   const x = (A[0] + B[0]) / 2,
     z = (A[1] + B[1]) / 2,
@@ -156,10 +162,10 @@ const hole = ({ x, y, w, h }: Sash): Hole => ({
 })
 
 // White reveals frame a sash set well back in the brick.
-function sash(k: Kit, { x, y, w, h, lights = 3 }: Sash, ledge = true) {
+function sash(k: Kit, { x, y, w, h, lights = 3 }: Sash, ledge = true, glaze = sashWindow) {
   for (const s of both) k.box(x + s * (w / 2 + 0.028), y, -0.062, 0.056, h + 0.09, 0.148, lime)
   k.box(x, y + h / 2 + 0.025, -0.062, w + 0.01, 0.05, 0.146, lime)
-  sashWindow(k, x, y, -0.135, w, h, lights, lime)
+  glaze(k, x, y, -0.135, w, h, lights, lime)
   if (ledge) k.box(x, y - h / 2 - 0.086, 0.036, w + 0.271, 0.127, 0.357, stone)
 }
 
@@ -210,7 +216,8 @@ function railing(k: Kit, p: Plan, from: number, to: number, z: number, step: num
     const d = main ? 0.05 : 0.02
     k.box(u, v + 0.66, z, d, 1.02, d, iron)
     if (main) {
-      k.ball(u, v + 1.25, z, 0.04, 0.066, 0.04, iron)
+      if (p.compact) k.cyl(u, v + 1.25, z, 0.012, 0.04, 0.12, iron, 6)
+      else k.ball(u, v + 1.25, z, 0.04, 0.066, 0.04, iron)
       k.cyl(u, v + 1.175, z, 0.04, 0.026, 0.04, iron, 6)
     } else k.cyl(u, v + 1.21, z, 0, 0.022, 0.09, iron, 4)
   }
@@ -231,11 +238,12 @@ function steps(k: Kit, p: Plan, x: number, top: number, w: number, z: number, tr
   const end = 0.12 + (n - 1) * tread
   for (const s of both) {
     const u = x + s * (w / 2 + 0.035)
-    const low = p.ground(u, z) + 1.09
-    k.rod(u, low, z, u, top + 0.92, 0.02, 0.02, iron, 6)
+    const low = p.ground(u, z) + 1.09,
+      high = top + (p.compact ? 0.779 : 0.92)
+    k.rod(u, low, z, u, high, 0.02, p.compact ? 0.013 : 0.02, iron, 6)
     for (let i = 1; i < 4; i++) {
       const t = i / 4,
-        y = low + (top + 0.92 - low) * (1 - t),
+        y = low + (high - low) * (1 - t),
         v = z * t
       const under = top - Math.max(0, Math.ceil((v - 0.12) / tread)) * rise
       k.cyl(u, (y + under) / 2, v, 0.011, 0.011, y - under, iron, 5)
@@ -249,7 +257,13 @@ const panel = (k: Kit, x: number, y: number, z: number, w: number, h: number, pa
   k.box(x, y, z + 0.012, w - 0.055, h - 0.055, 0.03, paint)
 }
 
-type Dormer = { x: number; low: number; high: number; w: number; lights: SashLights }
+// Rear openings and dormers on the long central run retain their physical
+// reveals. Let the shared sash finish provide the smaller bars and meeting rail.
+function inset(k: Kit, x: number, y: number, z: number, w: number, h: number) {
+  k.box(x, y - 0.02, z + 0.026, w, h + 0.04, 0.026, 'sash:#d7d5d3')
+}
+
+type Dormer = { x: number; low: number; high: number; w: number; lights?: SashLights }
 /** Lead-roofed box with zinc cheeks, running back into the slates. */
 function dormer(k: Kit, { x, low, high, w, lights }: Dormer, front: number, back: number, turn = false) {
   const paint = () => {
@@ -259,7 +273,8 @@ function dormer(k: Kit, { x, low, high, w, lights }: Dormer, front: number, back
     k.box(x, high + 0.03, (back + 0.04) / 2, w + 0.08, 0.06, 0.04 - back + 0.02, lead)
     for (const s of both) k.box(x + s * (w / 2 - 0.055), y, -0.012, 0.11, h, 0.05, lime)
     for (const s of both) k.box(x, y + s * (h / 2 - 0.05), -0.012, w - 0.21, 0.1, 0.05, lime)
-    sashWindow(k, x, y, -0.052, w - 0.2, h - 0.18, lights, lime)
+    if (lights) sashWindow(k, x, y, -0.052, w - 0.2, h - 0.18, lights, lime)
+    else inset(k, x, y, -0.052, w - 0.2, h - 0.18)
   }
   if (turn) k.at(0, 0, front, Math.PI, paint)
   else k.at(0, 0, front, 0, paint)
@@ -389,6 +404,15 @@ export type MalcolmHouse = {
   gable?: 'left' | 'right'
   /** Side of each stack and its number of pots. */
   stacks: ['left' | 'right', number][]
+  /** The central run has a parapet, shallower dormers and two kinds of window guard. */
+  central?: {
+    corners: Corners
+    tint: string
+    /** Distance of the flue centre behind the front wall. */
+    stack: number
+    glaze: typeof sashWindow
+    guard: (k: Kit, x: number, sill: number, n: number) => void
+  }
 }
 
 /** Cornice of the central houses, above their floor datum. */
@@ -396,30 +420,34 @@ export const cornice = 6.894
 const lean = 0.62
 
 export function malcolmHouse(k: Kit, b: Feature, house: MalcolmHouse) {
-  const { number: n, shift, slope, ridge, gable, stacks } = house
-  if (b.points.length !== 4) return false
-  // The even side faces east, with its street wall second in the outline.
-  const front = malcolmEdge(n)
+  const { number: n, shift, slope, ridge, gable, stacks, central } = house
+  if (central ? central.corners.some((i) => !b.points[i]) : b.points.length !== 4) return false
+  const front = central?.corners ?? malcolmEdge(n)
   plan(k, b, front, (part) => {
     const { w, d } = part
     const trim = cornice + shift,
       rear = trim - 0.12,
-      tint = gault[n % 3]
+      tint = central?.tint ?? gault[n % 3]
+    // The front roof is behind the coping. Its measured upper break is
+    // distinct from the lower edge of the gutter and the height of the wall.
+    const lip = central ? trim + 0.18 : trim
     const profile: Vec2[] = [
-      [0, trim],
-      [0.1, trim + 0.02],
-      [lean, slope],
+      [0, lip],
+      [central ? 0.92 : 0.1, lip + 0.02],
+      [central ? 1.83 : lean, slope],
       [d / 2, ridge],
       [d - lean, slope],
       [d, rear],
     ]
-    const p: Plan = { ...part, tint, profile, finishes: [lead, slate, tiles, tiles, slate] }
-    const door = malcolmDoor(w),
-      sitting = w / 4
+    const p: Plan = { ...part, tint, profile, finishes: [lead, slate, tiles, tiles, slate], compact: !!central }
+    const wide = n === 21,
+      door = wide ? -w / 3 : malcolmDoor(w),
+      sitting = wide ? w / 3 : w / 4
     const threshold = 0.477 + shift,
       pave = p.ground(sitting, 0.4)
-    const upper: Sash[] = [door, sitting].map((x) => ({ x, y: 5.104 + shift, w: 1.238, h: 1.891 }))
-    const lower: Sash = { x: sitting, y: 2.322 + shift, w: 1.256, h: 2.052 }
+    const bays = wide ? [0, sitting] : [sitting]
+    const upper: Sash[] = [door, ...bays].map((x) => ({ x, y: 5.104 + shift, w: 1.238, h: 1.891 }))
+    const lower: Sash[] = bays.map((x) => ({ x, y: 2.322 + shift, w: 1.256, h: 2.052 }))
     const head = threshold - 0.07,
       foot = Math.max(pave + 0.05, head - 0.62)
     const light: Sash = { x: sitting, y: (head + foot) / 2, w: 1.202, h: head - foot, lights: 2 }
@@ -439,7 +467,7 @@ export function malcolmHouse(k: Kit, b: Feature, house: MalcolmHouse) {
     } as const
     shell(k, p, {
       ...ends,
-      front: [...upper, lower, light].map(hole).concat(way),
+      front: [...upper, ...lower, light].map(hole).concat(way),
       rear: [...back.map(hole), exit],
       gable: north ? [hole(attic)] : [],
     })
@@ -454,12 +482,18 @@ export function malcolmHouse(k: Kit, b: Feature, house: MalcolmHouse) {
     k.box(sitting, (threshold + head + 0.05) / 2, 0.012, light.w + 0.11, threshold - head - 0.05, 0.03, white)
     if (foot - 0.04 > p.base)
       k.box(sitting, (p.base + foot - 0.04) / 2, 0.012, light.w + 0.11, foot - 0.04 - p.base, 0.03, white)
-    sash(k, light, false)
+    sash(k, light, false, central ? inset : sashWindow)
     for (const o of upper) {
-      sash(k, o)
-      guard(k, o.x, o.y - o.h / 2 - 0.02, 1.22, 0.3)
+      sash(k, o, true, central?.glaze)
+      const sill = o.y - o.h / 2 - 0.02
+      if (central) central.guard(k, o.x, sill, n)
+      else guard(k, o.x, sill, 1.22, 0.3)
     }
-    sash(k, lower)
+    for (const o of lower) sash(k, o, true, central?.glaze)
+    if (central) {
+      for (const o of [...upper, ...lower]) flatArch(k, o, tint)
+      k.box(0, lip + 0.04, -0.05, w, 0.09, 0.32, worn)
+    }
 
     // Entablature: two stone courses with brick dentils between them.
     const reach = ends.right === 'gable' ? 0.17 : 0,
@@ -491,15 +525,22 @@ export function malcolmHouse(k: Kit, b: Feature, house: MalcolmHouse) {
     steps(k, p, door, threshold - 0.01, 1.3, rail, 0.17)
     railing(k, p, door + gap, w / 2, rail, 0.155)
     railing(k, p, -w / 2, door - gap, rail, 0.155)
-    downpipe(k, w / 2 - 0.111, p.ground(w / 2, 0.2) - 0.05, trim - 0.46, 0.1)
+    downpipe(k, w / 2 - 0.111, p.ground(w / 2, 0.2) - 0.05, trim - 0.46, 0.1, !!central)
 
     for (const s of both) {
       const c = trim + 1.083
-      dormer(k, { x: (s * w) / 4, low: c - 0.711, high: c + 0.711, w: 1.18, lights: 2 }, -0.06, -0.62)
-      dormer(k, { x: s * 1.4, low: c - 0.6, high: c + 0.6, w: 1, lights: 2 }, -d + 0.02, -0.72, true)
+      if (central) dormer(k, { x: (s * w) / 4, low: c - 0.62, high: c + 0.55, w: 1.12 }, -0.87, -1.01)
+      else dormer(k, { x: (s * w) / 4, low: c - 0.711, high: c + 0.711, w: 1.18, lights: 2 }, -0.06, -0.62)
+      dormer(
+        k,
+        { x: s * 1.4, low: c - 0.6, high: c + 0.6, w: 1, lights: central ? undefined : 2 },
+        -d + 0.02,
+        -0.72,
+        true
+      )
     }
     side(k, corner(p, 1), corner(p, -1), (v) => {
-      for (const o of back) sash(k, o)
+      for (const o of back) sash(k, o, true, central ? inset : sashWindow)
       plainDoor(k, exit, '#5d6a5b')
       k.box(0, rear + 0.01, 0.06, v, 0.12, 0.13, iron)
       downpipe(k, v / 2 - 0.12, yard - 0.1, rear, 0.09)
@@ -511,7 +552,8 @@ export function malcolmHouse(k: Kit, b: Feature, house: MalcolmHouse) {
     for (const [at, pots] of stacks) {
       const s = at === 'left' ? -1 : 1
       const end = gable === at || (n === 6 && s < 0) || (n === 25 && s > 0)
-      flue(k, p, s, 2.65, 1 + pots * 0.2, ridge + 0.5, pots, end)
+      if (central) flue(k, p, s, central.stack, 0.34 + (pots - 1) * 0.316, ridge + 0.18, pots, end)
+      else flue(k, p, s, 2.65, 1 + pots * 0.2, ridge + 0.5, pots, end)
     }
     if (n === passageGate.house) gate(k, p)
   })
