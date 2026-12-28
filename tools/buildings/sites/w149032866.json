@@ -3,9 +3,14 @@
     {
       "name": "The Eagle",
       "address": "8 Bene’t Street",
-      "source": "https://www.greeneking.co.uk/pubs/cambridgeshire/eagle/find-us"
+      "source": "https://www.greeneking.co.uk/pubs/cambridgeshire/eagle/find-us",
+      "windows": "North side. The pub and No. 6 share two rows of eight recessed six-over-six sashes in pale render above dressed stone. The pub has three tall windows west of its front door and two east of it, followed by the black-framed passage. No. 6 has blue joinery, a left-hand door and a serving window beneath a six-pane upper light."
     }
   ],
-  "issues": ["The pub lists Bene’t Street. The house number comes from the mapped building."],
-  "lastVerified": "2026-12-18"
+  "issues": [
+    "The pub lists Bene’t Street. The house number comes from the mapped building.",
+    "Jack’s Gelato lists 6 Bene’t Street at https://www.jacksgelato.com/opening-times. Its frontage shares this elevation in BenetStreet but its destination remains on the adjoining w134519866.",
+    "Window spacing, colour, curtains, signs and the counter are estimated from Smb1001, 17 September 2022, https://commons.wikimedia.org/wiki/File:6-8_Bene%27t_Street%2C_Cambridge.jpg. The passage is a shallow exterior recess, limited by the overlapping hostel wall. The shop display and notices may have changed."
+  ],
+  "lastVerified": "2026-12-28"
 }

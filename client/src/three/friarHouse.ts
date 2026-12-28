@@ -1,0 +1,339 @@
+import type { Kit } from './kit'
+import { buildingLevel } from './foundations'
+import { panel, windowGlass } from './wallPanel'
+import { sashWindow } from './blocks/sashWindow'
+
+// w134521110. The separate Tap and restaurant doors follow the wall axes in
+// BenetStreet. Smb1001's 17 Sep 2022 view (benet/friar.jpg) shows the corner.
+// Cmglee's view from the Eagle (benet/sign.jpg) shows the lane roof and dormer.
+const lime = 'render:#f6f4ef',
+  infill = 'render:#f0efed',
+  white = '#f5f0df'
+const frame = '#322e2b',
+  ink = '#27252a',
+  iron = 'metal:#353331',
+  brass = 'metal:#be9254'
+const clay = 'plainClay:#b08a77',
+  amber = '#b88952'
+const sides = [-1, 1]
+type Point = [number, number, number]
+
+function upper(k: Kit, w: number, face: 'gable' | 'lane' | 'restaurant') {
+  const lane = face !== 'gable'
+  const restaurant = face === 'restaurant'
+  const eaves = restaurant ? 9 : 9.06
+  // The restaurant threshold is downhill. The shop head and floor rail in
+  // the Eagle view continue horizontally across both measured footprints.
+  const lift = restaurant ? buildingLevel('w134521110') - buildingLevel('w134521108') : 0
+  // Shallow panels of painted render with a projecting black bressummer.
+  k.box(w / 2, (3.61 + eaves) / 2, 0.014, w, eaves - 3.61, 0.071, lime)
+  k.box(w / 2, 6.563 + lift, 0.077, w + 0.072, 0.105, 0.18, ink)
+  if (restaurant) {
+    k.box(w / 2, 3.61 + lift, 0.15, w + 0.035, 0.105, 0.34, ink)
+    k.box(w / 2, 3.61 + lift / 2, 0.145, w, lift + 0.014, 0.274, white)
+    k.box(0, 6.304, 0.027, 0.107, 5.398, 0.074, lime)
+  } else {
+    k.box(w / 2, 3.61, 0.077, w + 0.072, 0.105, 0.18, ink)
+    k.box(w / 2, 3.458, 0.097, w, 0.147, 0.245, white)
+  }
+  if (lane) k.box(w / 2, eaves - 0.027, 0.072, w + 0.044, 0.137, 0.322, iron)
+  if (!restaurant) {
+    const x = lane ? 0.018 : w - 0.018
+    k.box(x, 6.334, 0.051, 0.089, 5.441, 0.159, ink)
+    if (lane) k.box(x, 6.349, 0.109, 0.165, 0.305, 0.181, frame, -0.371)
+  }
+  for (const [low, high] of [
+    [3.857 + lift, 6.444 + lift],
+    [6.661 + lift, eaves - 0.135],
+  ]) {
+    const top = high > 8
+    for (let i = 0; i < 5; i++) {
+      const pitch = (w - 0.248) / 5
+      const x = 0.124 + pitch * (i + 0.5)
+      k.box(x, (low + high) / 2, 0.054, pitch - 0.082, high - low, 0.039, infill)
+    }
+    const y = (top ? 7.897 + lift / 2 : 5.183 + lift) + (lane ? 0 : 0.095)
+    const centres = restaurant ? [0.731] : lane ? [0.302, 0.758] : [0.475]
+    for (const centre of centres) {
+      const x = w * centre
+      // Keep the heads under each building's own surveyed gutter.
+      const h = top ? 1.814 - lift : 1.923
+      const span = lane ? 1.058 : 1.424
+      k.box(x, y, 0.072, span + 0.184, h + 0.174, 0.024, frame)
+      sashWindow(k, x, y, 0.085, span, h, 3, white)
+      for (const s of sides) k.box(x + s * (span / 2 + 0.05), y, 0.112, 0.089, h + 0.174, 0.097, ink)
+      k.box(x, y + h / 2 + 0.048, 0.108, span, 0.084, 0.101, ink)
+      if (lane)
+        for (const s of sides) {
+          const u = x + s * 0.808
+          k.box(u, y, 0.079, 0.491, h + 0.117, 0.064, frame)
+          sashWindow(k, u, y, 0.112, 0.394, h, 1, white)
+        }
+      k.box(x, y - h / 2 - 0.054, 0.124, lane ? 2.21 : 1.62, 0.079, 0.169, iron)
+      k.box(x, low + 0.194, 0.084, lane ? 2.184 : 1.557, 0.324, 0.055, lime)
+    }
+  }
+}
+
+function atticLight(k: Kit, x: number, y: number, z: number, w: number, h: number) {
+  k.box(x, y, z, w + 0.17, h + 0.145, 0.105, ink)
+  windowGlass(k, x, y, z + 0.057, w, h, 4, false, 'glass:#788595')
+  for (let i = -2; i <= 2; i++)
+    k.box(x + (i * w) / 4, y, z + 0.071, i === 0 ? 0.063 : 0.03, h + 0.044, 0.036, white)
+  for (let i = 0; i <= 3; i++) k.box(x, y + (i / 3 - 0.5) * h, z + 0.092, w, 0.03, 0.039, white)
+}
+
+function gableRoof(k: Kit, w: number) {
+  const top: Point = [w / 2, 11.78, 0.052],
+    rear: Point = [3.344, 11.78, -7.935]
+  k.tri([0, 9.028, 0.052], [w, 9.028, 0.052], top, lime)
+  // Project the rear corners of the same footprint into the gable frame.
+  // The tile rows run along the ridge, rising from each surveyed eave.
+  const end: Point[] = [
+    [-0.588, 9.06, -8.047],
+    [7.276, 9.06, -7.823],
+  ]
+  for (const i of [0, 1]) {
+    const front: Point = [i * w, 9.06, 0.052]
+    k.tri(front, top, rear, clay, [
+      [0, 0],
+      [0, 5.168],
+      [7.988, 4.782],
+    ])
+    k.tri(front, rear, end[i], clay, [
+      [0, 0],
+      [7.988, 4.782],
+      [0.052 - end[i][2], 0],
+    ])
+    k.rod(front[0], 9.06, 0.086, w / 2, 11.78, 0.086, 0.068, '#665042', 8)
+  }
+  k.tri(end[0], rear, end[1], lime)
+  k.rod(...top, ...rear, 0.074, '#8e5840', 8)
+  atticLight(k, w * 0.459, 10.113, 0.089, 1.461, 1.052)
+}
+
+function dormer(k: Kit, w: number) {
+  const x = 0.668 * w
+  // Dark upright cheeks set back from the gutter, with a tiled hood.
+  k.box(x, 10.187, -1.713, 1.297, 0.918, 1.744, frame)
+  atticLight(k, x, 10.18, -0.807, 1.113, 0.688)
+  k.tri([x - 0.753, 10.627, -0.81], [x + 0.753, 10.627, -0.81], [x, 11.054, -0.81], frame)
+  for (const s of sides) {
+    const a: Point = [x + s * 0.806, 10.601, -0.72],
+      b: Point = [x, 11.106, -0.72]
+    const c: Point = [x, 11.106, -3.484],
+      d: Point = [a[0], 10.601, -3.484]
+    k.tri(a, b, c, clay, [
+      [0, 0],
+      [0, 0.953],
+      [2.764, 0.953],
+    ])
+    k.tri(a, c, d, clay, [
+      [0, 0],
+      [2.764, 0.953],
+      [2.764, 0],
+    ])
+  }
+  const stack = w - 0.784
+  k.box(stack, 11.652, -3.648, 0.915, 1.821, 0.941, 'brick:#b38a74')
+  k.box(stack, 12.504, -3.648, 1.043, 0.174, 1.065, 'brick:#b69880')
+  for (const s of sides)
+    for (const t of sides)
+      k.cyl(stack + s * 0.227, 12.769, -3.648 + t * 0.245, 0.114, 0.139, 0.427, '#996045', 8)
+}
+
+function barWindow(k: Kit, x: number, w: number, sill: number, panes: number, z = 0) {
+  const top = 3.373,
+    h = top - sill
+  const middle = sill + h / 2
+  const tap = panes === 5
+  k.box(x, middle, z + 0.054, w, h, 0.07, '#241f20')
+  for (const s of sides)
+    k.box(x + s * w * 0.435, middle, z + 0.099, 0.112 * w, h, 0.018, z ? '#705344' : '#766c5c')
+  for (const s of sides) k.box(x + (s * w) / 2, middle, z + 0.142, 0.109, h, z ? 0.14 : 0.224, frame)
+  for (const y of [sill, top]) k.box(x, y, z + 0.161, w + 0.202, 0.093, z ? 0.15 : 0.254, frame)
+  // Timber counter, dark lower panels and bottles behind the glazing. Keep
+  // the five low Tap panes separate from the taller lights along the lane.
+  const counter = sill + h / (tap ? 5 : 4)
+  if (tap) k.box(x, sill + h / 10, 0.158, w, h / 5, 0.031, '#19171a')
+  for (const row of [0, 1]) {
+    const y = row ? sill + h * 0.639 : counter + 0.069
+    const n = Math.floor(w / (row ? 0.344 : 0.273))
+    k.box(x, y, z + 0.129, w, row ? 0.027 : 0.063, 0.109, row ? '#47362f' : '#956c4a')
+    for (let j = 0; j < n; j++) {
+      if ((j + row + panes) % 5 === 0 || (row && (j + panes) % 3 === 1)) continue
+      const i = j + row * 2
+      const u = x + w * ((j + 0.46) / n - 0.5)
+      const b = y + (row ? 0.013 : 0.031),
+        height = 0.163 + (i % 3) * 0.045
+      const bottle = ['#4f674c', '#874624', '#795532', '#586260'][i % 4]
+      k.cyl(u, b + height / 2, z + 0.137, 0.037, 0.037, height, bottle, 6)
+      k.cyl(u, b + height + 0.041, z + 0.137, 0.017, 0.017, 0.082, bottle, 6)
+      panel(k, u, b + height * 0.52, z + 0.176, 0.058, 0.076, i % 2 ? amber : white)
+    }
+  }
+  k.box(x, middle, z + 0.19, w, h, 0.009, 'plateGlass:#99b2be')
+  for (let i = 1; i < panes; i++) k.box(x + (i / panes - 0.5) * w, middle, z + 0.21, 0.042, h, 0.048, frame)
+  const rows = tap ? 5 : 4
+  for (let j = 1; j < rows; j++) k.box(x, sill + (h * j) / rows, z + 0.214, w, 0.038, 0.053, frame)
+  k.box(x, sill - 0.062, z + 0.172, w + 0.137, 0.041, 0.125, ink)
+}
+
+function bracket(k: Kit, x: number) {
+  k.box(x, 3.332, 0.164, 0.314, 0.147, 0.369, frame)
+  k.box(x, 3.148, 0.168, 0.204, 0.377, 0.232, frame, -0.457)
+  for (const s of [-1, 0, 1]) k.rod(x + s * 0.068, 3.291, 0.327, x + s * 0.047, 2.985, 0.204, 0.018, ink, 6)
+}
+
+// Round black wall badge with a small red and white fire motif.
+function badge(k: Kit, x: number, y: number, z: number, r: number) {
+  k.cyl(x, y, z, r, r, 0.033, ink, 18, Math.PI / 2)
+  for (let i = 0; i < 20; i++) {
+    const a = (i * Math.PI) / 10
+    k.box(
+      x + Math.cos(a) * r * 0.895,
+      y + Math.sin(a) * r * 0.895,
+      z + 0.016,
+      r * 0.309,
+      r * 0.157,
+      0.018,
+      i < 5 || i > 14 ? '#93ab9a' : '#a3382b',
+      0,
+      0,
+      a
+    )
+  }
+  k.cyl(x, y, z + 0.018, r * 0.519, r * 0.519, 0.018, '#a3382b', 18, Math.PI / 2)
+  for (const s of [-1, 0, 1]) {
+    const u = x + s * 0.262 * r
+    k.tri(
+      [u - 0.105 * r, y - 0.318 * r, z + 0.03],
+      [u + 0.092 * r, y - 0.311 * r, z + 0.03],
+      [u + 0.116 * r, y + 0.427 * r, z + 0.03],
+      white
+    )
+  }
+}
+
+export function friarGable(k: Kit, w: number) {
+  upper(k, w, 'gable')
+  gableRoof(k, w)
+  k.box(w / 2, 1.361, 0.035, w, 4.456, 0.083, frame)
+  for (const [a, b] of [
+    [0.489, 3.558],
+    [5.33, w - 0.431],
+  ]) {
+    const x = (a + b) / 2,
+      span = b - a
+    barWindow(k, x, span, 0.965, 5)
+    k.box(x, 0.467, 0.124, span + 0.14, 0.941, 0.142, lime)
+    k.box(x, 0.494, 0.209, span - 0.132, 0.686, 0.039, ink)
+    const right = x > 4.47
+    if (right) {
+      badge(k, x, 0.495, 0.232, 0.277)
+      k.sign(x - 0.806, 0.517, 0.236, 0.945, 0.248, 'Craft Beers', 'transparent', white, 0, {
+        font: 'cursive',
+        weight: 400,
+        border: false,
+      })
+      // Centre the lettering on each pane using one fixed-pitch sheet.
+      // The sign painter uses 96.9% of the width on a borderless sign.
+      const labels = ['RUM', 'COCKTAILS', 'CRAFT BEERS', 'GIN', 'BOURBON']
+        .map((label) => label.padStart((13 + label.length) / 2).padEnd(13))
+        .join('')
+      k.sign(x, 1.214, 0.204, span / 0.969, 0.155, labels, 'transparent', white, 0, {
+        font: 'monospace',
+        border: false,
+        weight: 700,
+        height: 0.851,
+      })
+    }
+    k.sign(
+      x + (right ? 0.807 : 0),
+      0.489,
+      0.236,
+      right ? 1.034 : span - 0.454,
+      right ? 0.247 : 0.341,
+      right ? 'Cocktails' : 'BBQ • BOURBON • BEER',
+      'transparent',
+      white,
+      0,
+      { font: 'cursive', weight: 400, border: false, height: 0.881 }
+    )
+  }
+  for (const x of [0.221, 3.743, 5.191, w - 0.212]) {
+    k.box(x, 1.703, 0.1, 0.317, 3.461, 0.222, frame)
+    bracket(k, x)
+  }
+  // Retain the established 120 mm step and pull at the Tap stop.
+  const door = 4.47
+  k.box(door, 0.14, 0.165, 1.21, 0.12, 0.243, 'stone:#c7b28c')
+  k.box(door, 1.767, 0.053, 1.21, 3.122, 0.079, '#272421')
+  for (const [y, h] of [
+    [1.896, 1.458],
+    [2.984, 0.475],
+  ]) {
+    k.box(door, y, 0.091, 0.754, h, 0.043, frame)
+    panel(k, door, y, 0.118, 0.681, h - 0.086, 'glass:#50413a')
+  }
+  k.box(door, 0.679, 0.088, 0.701, 0.672, 0.036, frame)
+  k.rod(4.22, 1.21, 0.14, 4.22, 1.47, 0.14, 0.018, brass)
+  for (const y of [1.21, 1.47]) k.box(4.22, y, 0.118, 0.035, 0.035, 0.046, brass)
+}
+
+export function friarLane(k: Kit, w: number) {
+  upper(k, w, 'lane')
+  dormer(k, w)
+  k.box(w / 2, 1.361, 0.019, w, 4.456, 0.093, lime)
+  barWindow(k, w * 0.284, 2.426, 1.029, 4)
+  barWindow(k, w * 0.766, 1.943, 0.963, 3)
+  // Stand the plate proud of the projecting window head.
+  k.box(w * 0.239, 3.492, 0.25, 2.107, 0.189, 0.087, frame)
+  k.sign(w * 0.239, 3.492, 0.296, 2.081, 0.163, 'FREE SCHOOL LANE', '#e9dfcc', ink, 0, {
+    height: 0.833,
+    weight: 700,
+  })
+  k.sign(w * 0.766, 0.661, 0.082, 1.299, 0.238, 'COCKTAILS', 'transparent', ink, 0, { border: false })
+  for (const s of sides) {
+    const vent = w * 0.766 + s * 0.508
+    k.box(vent, 0.231, 0.078, 0.24, 0.345, 0.06, '#c7c3b9')
+    for (let i = -2; i <= 2; i++) panel(k, vent, 0.237 + i * 0.051, 0.11, 0.179, 0.022, '#7a736a')
+  }
+  k.box(0.602, 2.111, 0.102, 0.55, 0.886, 0.121, frame)
+  panel(k, 0.602, 2.11, 0.17, 0.494, 0.833, '#e7d9ba')
+  panel(k, 0.602, 2.416, 0.177, 0.456, 0.131, '#973e29')
+  for (let j = 0; j < 5; j++) panel(k, 0.603, 2.254 - 0.094 * j, 0.181, 0.388, 0.028, '#5d5044')
+  // Two doglegs follow the projecting floor and the corner bracket.
+  const pipe: Point[] = [
+    [0.21, 9.089, 0.18],
+    [0.21, 6.547, 0.18],
+    [0.061, 6.201, 0.254],
+    [0.061, 4.01, 0.254],
+    [0.322, 3.556, 0.278],
+    [0.132, 3.248, 0.221],
+    [0.132, 0.092, 0.221],
+  ]
+  for (let i = 1; i < pipe.length; i++) {
+    k.rod(...pipe[i - 1], ...pipe[i], 0.052, iron, 8)
+    k.cyl(...pipe[i], 0.064, 0.064, 0.072, iron, 8)
+  }
+}
+
+// No. 2 Free School Lane (w134521108). The painted panels continue across
+// the restaurant to a third triple sash in the view from the Eagle. Retain
+// the surveyed 9 m eaves and the shell, step and jambs in BenetStreet.
+export function smokeEntrance(k: Kit, w: number) {
+  upper(k, w, 'restaurant')
+  k.box(w * 0.75, 1.82, 0.138, w / 2, 3.58, 0.28, lime)
+  k.box(1.055, 1.848, 0.285, 0.76, 3.333, 0.014, ink)
+  panel(k, 1.055, 2.091, 0.3, 0.635, 2.395, 'glass:#383333')
+  k.box(1.337, 1.306, 0.329, 0.033, 0.405, 0.051, brass)
+  badge(k, 0.291, 2.626, 0.307, 0.254)
+  for (const x of [0.313, 1.841]) k.at(x, 0, 0.12, 0, () => bracket(k, 0))
+  // The neighbouring shell comes further forward than the Tap wall.
+  // Keep the shelf contents outside its 278 mm face.
+  barWindow(k, w * 0.395, w * 0.21 - 0.202, 0.922, 3, 0.196)
+  // Far end largely hidden by the churchyard tree. Continue the dark
+  // timber grid without copying temporary advertising onto the low plinth.
+  barWindow(k, w * 0.742, w * 0.414, 0.922, 4, 0.196)
+}
