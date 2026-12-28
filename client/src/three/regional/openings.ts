@@ -41,6 +41,7 @@ import { foundationLevel } from '../foundations'
 import { lodgeCeilings, lodgeOpening } from './stEdmundsAccess'
 import { schoolOutline, schoolWing } from './unionSchoolFront'
 import { whiteSwanRing } from './whiteSwanPlan'
+import { bentinckDoor } from './places/plans/bentinckCorner'
 import { region } from '../../geo/region'
 import { arcadeRoofs } from './johnsThirdPlan'
 import { buckinghamRing } from './buckinghamDecks'
@@ -200,6 +201,10 @@ if (unionWing) openRings.set(schoolWing, schoolOutline(unionWing))
 // The White Swan's entrance cuts across the corner of Mill Road and Kingston Street.
 const swan = points('w134949669')
 if (swan.length === 8) openRings.set('w134949669', whiteSwanRing(swan))
+// The former shop on Bentinck Street has a diagonal door under the square upper floor.
+const bentinck = points('w151072482')
+if (bentinck.length === 4)
+  openRings.set('w151072482', [bentinck[0], ...bentinckDoor(bentinck), ...bentinck.slice(2)])
 if (start >= 0) openRings.set(dolby, [...ring.slice(0, start + 1), ...corner, ...ring.slice(start + 1)])
 if (lab.length === 10)
   openRings.set(

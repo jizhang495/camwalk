@@ -4,6 +4,7 @@ import { bicycle } from '../furniture'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { spray } from '../XuGarden'
+import { millCrossing } from './millCrossing'
 import { millUV } from './shopPaving'
 
 // Mill Road conservation area appraisal (2011), §4.4 and townscape map p.64.
@@ -207,8 +208,10 @@ function serviceEntrance(k: Kit) {
 // Use the street's own mitres at each change of bearing. Stop the kerb
 // before the side roads and the service lane west of No. 2. The ordinary
 // footway continues below the joins and the two lowered crossing points.
-export function millFootways(k: Kit, a: Vec2, b: Vec2, half: number, point: Sample) {
+export function millFootways(k: Kit, a: Vec2, b: Vec2, half: number, point: Sample, start = 0) {
   const d = length(a, b)
+  if (a[0] === 1349.8 && a[1] === 439.1) return millCrossing(k, point, half, start, d, 1)
+  if (b[0] === 1349.8 && b[1] === 439.1) return millCrossing(k, point, half, start, d, -1)
   const willis = a[0] === 1072.5 && a[1] === 262
   const west = b[0] === 1072.5 && b[1] === 262
   const first = b[0] === 1058.5 && b[1] === 251.7

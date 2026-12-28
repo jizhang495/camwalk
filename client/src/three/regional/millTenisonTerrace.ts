@@ -1,8 +1,12 @@
 import type { Feature, Vec2 } from '../../geo'
+import { collegeGlazing } from '../blocks/collegeGlazing'
 import type { BuildingDetail } from '../blocks/types'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import { yawOf } from '../streetPlan'
+import { windowGlass } from '../wallPanel'
+import { coat, face, flat, panel as brickPanel, shaded } from './homeFinish'
+import { paintWall, type Hole } from './homeFronts'
 import {
   along,
   apron,
@@ -17,14 +21,11 @@ import {
   gutter,
   iron,
   lead,
-  masonry,
   mix,
-  opening,
   panel,
   mainRange,
   quad,
   red,
-  slate,
   stack,
   strip,
   wing,
@@ -46,8 +47,16 @@ export const terraceEaves = 6.35,
 // gutter, dentils and ridge run through every party wall.
 const datum = 10.1
 const deep = 8.02
-const rubbed = ['stone:#e6a788', 'stone:#dc9c7c', 'stone:#eeb092', 'stone:#e0a182']
+const rubbed = ['stone:#ffbe94', 'stone:#e29d78', 'stone:#ffca9c', 'stone:#f0ae84']
 const tiles = ['#59463c', '#4d5850', '#6d5a49', '#46525b', '#63493f', '#58604f']
+// Hugh Venables, 30 May 2017. Pale stock with dark joints, soot below the
+// gutter, pebbledash on the dormer cheeks and pale curtains at 94 and 96.
+// https://www.geograph.org.uk/photo/5419370
+const buff = coat('gault:#ded0a6:#92856f:0.72')
+const stained = shaded(buff, 0.69)
+const cheek = coat('dash:#b4a58a')
+const slate = 'slate:#bba67c'
+const trim = 'brick:#dfb8a6'
 
 /** Rubbed voussoirs with a shallow cambered soffit, radiating over one light. */
 export function rubbedHead(k: Kit, x: number, head: number, w: number, rise = 0.075, height = 0.29) {
@@ -91,12 +100,46 @@ function topLight(k: Kit, x: number, y: number, w: number, h: number, z: number,
       )
 }
 
+// At No. 96 one casement is swung out and the net curtain hangs over
+// the sill in the 2017 photograph. Angle and folds are approximate.
+function openCasement(k: Kit, x: number, low: number, w: number, high: number, paint: string) {
+  const h = high - low
+  k.at(x + w / 2, low, -0.04, 1.04, () => {
+    for (const u of [-w + 0.02, -0.02]) k.box(u, h / 2, 0, 0.04, h, 0.04, paint)
+    for (const y of [0.02, h - 0.02]) k.box(-w / 2, y, 0, w - 0.08, 0.04, 0.04, paint)
+    panel(k, -w / 2, h / 2, 0, w - 0.08, h - 0.08, 'plateGlass:#a0afb6')
+  })
+  const fold = (i: number): Point[] => {
+    const t = i / 6,
+      ripple = i % 2 ? 0.017 : 0
+    return [
+      [x - 0.36 + 0.25 * t, low - 0.26 + 0.11 * (t - 0.5) ** 2, 0.26 + ripple],
+      [x - 0.24 + 0.2 * t, low + 0.16, 0.16 + ripple],
+      [x - 0.14 + 0.23 * t, high, -0.086 + ripple],
+    ]
+  }
+  let a = fold(0)
+  for (let i = 1; i <= 6; i++) {
+    const b = fold(i)
+    for (const j of [0, 1]) quad(k, a[j], b[j], b[j + 1], a[j + 1], '#f8f6f4')
+    a = b
+  }
+}
+
 /** One light, with a mullion through the wide ones and a transom at the leads. */
-function light(k: Kit, x: number, w: number, sill: number, head: number, paint: string, curtain: number) {
+function light(
+  k: Kit,
+  x: number,
+  w: number,
+  sill: number,
+  head: number,
+  paint: string,
+  curtain: number | 'drawn' | 'ajar'
+) {
   const z = -0.1,
     transom = head - 0.46,
     count = w > 0.7 ? 2 : 1
-  k.box(x, (sill + head) / 2, z - 0.02, w, head - sill, 0.03, dark)
+  panel(k, x, (sill + head) / 2, z - 0.022, w, head - sill, dark)
   for (const s of [-1, 1])
     k.box(x + s * (w / 2 - 0.03), (sill + head) / 2, z + 0.02, 0.06, head - sill, 0.08, paint)
   for (const [y, h] of [
@@ -110,8 +153,21 @@ function light(k: Kit, x: number, w: number, sill: number, head: number, paint: 
   for (let i = 0; i < count; i++) {
     const u = x + (i - (count - 1) / 2) * (span + 0.07)
     topLight(k, u, (transom + head) / 2, span, head - transom - 0.11, z + 0.002, i + Math.round(w * 20))
+    if (typeof curtain !== 'number') {
+      const low = sill + 0.09,
+        high = transom - 0.0375
+      if (curtain === 'ajar' && i === 1) openCasement(k, u, low, span, high, paint)
+      else
+        collegeGlazing(k, u, (low + high) / 2, z, span, high - low, {
+          style: 'sash',
+          seed: Math.round(10 * x) + i,
+          rail: 0,
+          curtain: 'drawn',
+        })
+    }
   }
-  if (curtain) drapes(k, x, sill + 0.1, w - 0.12, transom - sill - 0.15, z + 0.004, curtain)
+  if (typeof curtain === 'number' && curtain)
+    drapes(k, x, sill + 0.1, w - 0.12, transom - sill - 0.15, z + 0.004, curtain)
 }
 
 /** Slender stone shaft between the lights, ringed half way and pointed at the head. */
@@ -154,22 +210,23 @@ export function terraceDormer(k: Kit, x: number, paint: string, frame: string) {
   // Cheeks run back until they meet the main slates.
   for (const s of [-1, 1]) {
     const u = x + s * half
-    const face = (p: Point[], uv: [number, number][]) => {
+    const slope = (p: Point[], uv: Vec2[]) => {
       // Wind both hands of the dormer outwards.
       const n = s > 0 ? [0, 1, 2] : [0, 2, 1]
       k.tri(p[n[0]], p[n[1]], p[n[2]], slate, [uv[n[0]], uv[n[1]], uv[n[2]]])
     }
+    const side: Point[] = [
+      [u, foot, z],
+      [u, shoulder, back(shoulder)],
+      [u, shoulder, z],
+    ]
+    if (s < 0) side.reverse()
     face(
-      [
-        [u, foot, z],
-        [u, shoulder, back(shoulder)],
-        [u, shoulder, z],
-      ],
-      [
-        [0, foot],
-        [z - back(shoulder), shoulder],
-        [0, shoulder],
-      ]
+      k,
+      side,
+      cheek,
+      side.map(([, y, v]) => [s * (z - v), y]),
+      s < 0 ? [1, 0.63, 0.74] : [0.74, 0.63, 1]
     )
     const run = half + 0.12,
       low = apex + 0.05 - ((apex - shoulder) * run) / half
@@ -178,7 +235,7 @@ export function terraceDormer(k: Kit, x: number, paint: string, frame: string) {
       c: Point = [x + s * run, low, back(low) - 0.05],
       d: Point = [x, apex + 0.05, back(apex + 0.05) - 0.05]
     const slant = Math.hypot(run, a[1] - low)
-    face(
+    slope(
       [a, b, c],
       [
         [0, slant],
@@ -186,7 +243,7 @@ export function terraceDormer(k: Kit, x: number, paint: string, frame: string) {
         [b[2] - c[2], 0],
       ]
     )
-    face(
+    slope(
       [a, c, d],
       [
         [0, slant],
@@ -202,10 +259,9 @@ export function terraceDormer(k: Kit, x: number, paint: string, frame: string) {
   k.box(x, shoulder + 0.01, z + 0.02, half * 2, 0.08, 0.08, paint)
   const sill = foot + 0.1,
     h = shoulder - sill - 0.05
-  k.box(x, sill + h / 2, z + 0.012, 1.1, h, 0.03, dark)
+  windowGlass(k, x, sill + h / 2, z + 0.02, 1.1, h, 0, false, 'glass:#adc0cc')
   for (const u of [-0.53, 0, 0.53]) k.box(x + u, sill + h / 2, z + 0.03, u ? 0.07 : 0.085, h, 0.06, frame)
   for (const s of [-1, 1]) k.box(x, sill + h / 2 + s * (h / 2 - 0.035), z + 0.03, 1.1, 0.07, 0.06, frame)
-  drapes(k, x, sill + 0.08, 0.95, h - 0.16, z + 0.03, 0.42)
   quad(
     k,
     [x - half - 0.05, foot - 0.06, z + 0.13],
@@ -236,14 +292,41 @@ export type House = {
   paving?: [number, number]
 }
 
-function upper(k: Kit, w: number, house: House) {
+function upper(k: Kit, w: number, house: House, id: string) {
   const sill = 3.74,
     head = 5.52
-  const { single, triple, frame, curtain = 0 } = house
+  const { single, triple } = house
+  const pale = id === 'w135028963' || id === 'w135029005'
+  const curtain = pale ? 'drawn' : (house.curtain ?? 0)
+  const frame = pale ? '#d9dcd9' : house.frame
   const lights = [-0.72, 0, 0.72] as const
-  const holes = [opening(single, 0.95, sill, head, 0.1), opening(triple, 2.02, sill, head, 0.1)]
-  masonry(k, w, 2.93, terraceEaves, gault, holes, '#a89a82')
-  light(k, single, 0.95, sill, head, frame, curtain)
+  const opening = (x: number, span: number, lights: number): Hole => ({
+    kind: 'window',
+    x: x + w / 2,
+    w: span,
+    low: sill,
+    top: head,
+    deep: 0.1,
+    lights,
+  })
+  // Keep one phase through the sheltered bands, the piers and the sills.
+  k.at(-w / 2, 0, 0, 0, () => {
+    brickPanel(k, 0, w, 2.93, 3.46, 0, stained, 0, 0.36, 0.8)
+    paintWall(k, {
+      w,
+      base: 3.46,
+      tops: [
+        [0, 5.84],
+        [w, 5.84],
+      ],
+      holes: [opening(single, 0.95, 1), opening(triple, 2.02, 3)],
+      paint: (y) => (y < 3.62 ? stained : buff),
+      reveal: flat('#83745f'),
+      sills: 'street',
+    })
+    brickPanel(k, 0, w, 5.84, terraceEaves, 0, buff, 0, 1, 0.32)
+  })
+  light(k, single, 0.95, sill, head, frame, id === 'w135028963' ? 'ajar' : curtain)
   rubbedHead(k, single, head, 1.03)
   keystone(k, single, head)
   for (const u of lights) {
@@ -257,14 +340,14 @@ function upper(k: Kit, w: number, house: House) {
     [single, 1.24],
     [triple, 2.36],
   ])
-    k.box(x, sill - 0.06, 0.01, span, 0.12, 0.2, dressed)
+    k.box(x, sill - 0.06, 0.01, span, 0.12, 0.23, dressed)
   // Red blocks tooth into the gault, three courses at a time.
   for (const s of [-1, 1])
     for (let i = 0; i < 10; i++) {
       const span = i % 2 ? 0.115 : 0.225
-      k.box(s * (w / 2 - span / 2), 3.62 + i * 0.225, 0.004, span, 0.225, 0.03, red)
+      k.box(s * (w / 2 - span / 2), 3.62 + i * 0.225, 0.004, span, 0.225, 0.03, trim)
     }
-  dentils(k, w, 5.88, 0.31)
+  dentils(k, w, 5.88, 0.31, trim)
   k.box(0, 6.22, 0.05, w, 0.07, 0.14, iron)
   gutter(k, w, 6.31)
   if (house.pipe !== undefined) downpipe(k, house.pipe, 6.28, 3.55, house.pipeTint)
@@ -290,7 +373,7 @@ export function terraceShop(
       const up = datum - foundationLevel(site)
       const eaves = terraceEaves + up,
         ridge = terraceRidge + up
-      const { left, right } = mainRange(k, site, main, { eaves, ridge, wall: gault })
+      const { left, right } = mainRange(k, site, main, { eaves, ridge, wall: gault, slate, crest: '#645448' })
       for (const side of house.stacks ?? []) {
         const at = side === 'left' ? left : right,
           other = side === 'left' ? right : left
@@ -316,7 +399,7 @@ export function terraceShop(
       })
       elevation(k, site, a, b, (w) => {
         k.at(0, up, 0, 0, () => {
-          upper(k, w, house)
+          upper(k, w, house, site.id)
           terraceDormer(k, house.triple, ...house.dormer)
         })
         shop(k, w)

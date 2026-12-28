@@ -49,18 +49,25 @@ function plantRoom(k: Kit) {
   k.box((7 + r) / 2, top + 0.05, -0.65, r - 7 + 0.06, 0.12, 1.42, 'metal:#8f9595')
 }
 
-/** Fine runoff marks below the coping on the two elevations seen from Huntingdon Road. */
+/** Rain marks under the coping on the two elevations seen from Huntingdon Road. */
 function fascia(k: Kit, w: number) {
-  const concrete = 'castConcrete:#929391',
+  // The same mottled lime-grey surface as the little dome. The smooth cast
+  // finish has fine relief alone, which loses the broader stains in shade.
+  const concrete = 'plaster:#bac0c4',
     count = Math.ceil(w / 0.17)
+  const runoff = Array.from({ length: count + 1 }, (_, i) => {
+    const broad = 0.5 + 0.5 * Math.sin(i * 0.69 + Math.sin(i * 0.33) + w)
+    const drip = Math.sin(i * 2.49 + Math.sin(i)) ** 2
+    return 0.64 * broad + 0.36 * drip
+  })
   block(k, [-0.05, w + 0.05], [band, rim], [-0.29, 0.05], concrete, 'blrtu')
   skin(
     k,
-    [band, rim - 0.24, rim].map((y) =>
+    [band, rim - 0.34, rim].map((y) =>
       Array.from({ length: count + 1 }, (_, i) => [(i * (w + 0.1)) / count - 0.05, y, 0.05])
     ),
     concrete,
-    (j, i) => 1 - [0.12, 0.31, 0.49][j] * Math.sin(i * 2.49 + Math.sin(i)) ** 2
+    (j, i) => 1 - [0.18, 0.41, 0.67][j] * runoff[i]
   )
   for (let x = 0.18; x < w; x += 3.2)
     k.box(x, (band + rim) / 2, 0.052, 0.018, rim - band, 0.005, 'matte:#72736e')

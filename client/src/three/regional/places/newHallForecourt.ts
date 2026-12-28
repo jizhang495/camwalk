@@ -9,6 +9,7 @@ import { broadTree } from '../castleEndTrees'
 import { raisedFootway } from '../footways'
 import { busStop, cycle } from '../madingleyFurniture'
 import { bush, bushes, type Leaves } from '../margaretPlants'
+import { skin } from '../newHallCourt'
 import { brick, brickWall, concrete, edge, wall, weathered, type Part } from '../newHallRanges'
 import type { Place } from '../placePainters'
 import { along, cycleStand, gardenWall, lampColumn, pave, sheet, stack, type P3 } from '../placeParts'
@@ -558,6 +559,31 @@ function* boundaries(k: Kit) {
   yield
 }
 
+/** Damp feet and darker courses under the exposed coping in the 2019 gate view. */
+function gateBrick(k: Kit, x: number, w: number, depth: number, foot: number, top: number) {
+  const l = x - w / 2,
+    r = x + w / 2,
+    d = depth / 2
+  // Match the instanced coping. The piers stand level, the adjoining lengths
+  // of wall follow the grade between their two ends.
+  const a = k.ground(w < 1 ? x : l, 0),
+    b = w < 1 ? a : k.ground(r, 0)
+  const n = Math.ceil(w / 0.22)
+  const outline = Array.from({ length: n + 1 }, (_, i): Vec2 => [r - (w * i) / n, -d])
+  outline.push([l, d], [r, d], [r, -d])
+  const damp = outline.map(([u, z]) => 0.5 + 0.5 * Math.sin(27 * u + 4 * z + Math.sin(13 * u)))
+  absolute(k, () =>
+    skin(
+      k,
+      [foot, 0.025, 0.19, top - 0.18, top].map((y) =>
+        outline.map(([u, z]): P3 => [u, y + a + ((b - a) * (u - l)) / w, z])
+      ),
+      brick,
+      (j, i) => 1 - [0.77, 0.61, 0.06, 0.12, 0.53][j] * (0.52 + 0.48 * damp[i])
+    )
+  )
+}
+
 /** Iron gates between two brick piers. Both leaves stand open. */
 function* gates(k: Kit) {
   const yaw = yawOf(gateway(0, 0), gateway(1, 0))
@@ -569,9 +595,9 @@ function* gates(k: Kit) {
         const h = s < 0 ? 1.95 : 1.48,
           from = pier + 0.25,
           run = 3.32 - from
-        k.box(s * pier, (h - 0.15) / 2, 0, 0.5, h + 0.15, 0.5, brick)
+        gateBrick(k, s * pier, 0.5, 0.5, -0.15, h)
         k.box(s * pier, h + 0.03, 0, 0.54, 0.06, 0.54, weathered)
-        k.box(s * (from + run / 2), 0.575, 0, run + 0.01, 1.75, 0.24, brick)
+        gateBrick(k, s * (from + run / 2), run + 0.01, 0.24, -0.3, 1.45)
         k.box(s * (from + run / 2), 1.48, 0, run + 0.01, 0.06, 0.3, weathered)
         k.cyl(s * leaf, 1, 0.05, 0.05, 0.05, 2.2, iron, 10)
         for (const y of [0.12, 1.95, 2.08]) k.box(s * leaf, y, 0.05, 0.15, 0.05, 0.15, iron)

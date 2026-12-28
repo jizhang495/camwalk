@@ -129,8 +129,10 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
     return
   }
   const arterial = /^(trunk|primary|secondary|tertiary|motorway)$/.test(tags.highway)
-  // The narrow carriageway opposite Willis Road has no centre dashes.
-  const millParade = f.id === 'w1530338643' && [a, b].some(([x, z]) => x === 1072.5 && z === 262)
+  // Willis Road has no centre dashes. The Ditchburn crossing has its own approach markings.
+  const millParade =
+    f.id === 'w1530338643' &&
+    [a, b].some(([x, z]) => (x === 1072.5 && z === 262) || (x === 1349.8 && z === 439.1))
   const dashed =
     !millParade && arterial && half > 2.64 && tags.oneway !== 'yes' && tags.junction !== 'roundabout'
   if (bridge && bridgeRibbon(k, f, index, section, finish, dashed)) return
@@ -188,7 +190,7 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
     }
   }
   if (f.id === 'w1530338643') {
-    millFootways(k, a, b, half, point)
+    millFootways(k, a, b, half, point, start)
     petersfieldStreet(k, a, b, half, point)
   }
   if (f.id === 'w3987082' && index === 1) cemeteryDrive(k, a, b)

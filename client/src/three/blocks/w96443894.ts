@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
-import { panel, sheet } from '../regional/homeFinish'
+import { coat, flat, panel, sheet } from '../regional/homeFinish'
 import { black, buff, felt, glassOf, ribbon, tower, type Span } from '../regional/carlyleParts'
 import type { BuildingDetail } from './types'
 
@@ -15,6 +15,9 @@ import type { BuildingDetail } from './types'
 // glazed link of three storeys with a dark panel, a canopy before the door and
 // white window bands along Carlyle Road.
 // https://www.cambridge2000.com/cambridge2000/html/0003/P3040235.html
+// Hugh Venables, 20 February 2015, shows the narrower lights on Chesterton
+// Road, the open rail in front of the recessed top floor and the east end.
+// https://www.geograph.org.uk/photo/4368648
 // The appraisal of June 2012 adds the steel frame, the flat roof and white
 // railings at the ramps.
 // https://www.greatercambridgeplanning.org/media/1616/castle-and-victoria-road-conservation-area-appraisal-2012_with-addendum-2013.pdf
@@ -25,7 +28,8 @@ import type { BuildingDetail } from './types'
 // the photograph hides are estimates.
 const white = 'matte:#e4e4de',
   navy = 'matte:#2b3448',
-  sage = 'matte:#97a398'
+  sage = 'matte:#808e82',
+  endBrick = coat('brick:#a68d6c:#ac9d87:0.68')
 
 // U from the west corner of the front, V into the block.
 const wall = (k: Kit, [u, v]: Vec2, [U, V]: Vec2, paint: (w: number) => void) =>
@@ -41,46 +45,95 @@ const main = 12.9,
 const storeys = [-1.05, 2.45, 5.95, 9.45],
   low = [-0.85, 2.95, 6.75]
 
+// Nine freestanding white posts between the brick returns. Each of the
+// ten intervals has three lights below a row of short opening lights.
+const bays = 10
+const officeGlass = ['glass:#606c6e', 'glass:#414e53', 'glass:#727e7c', 'glass:#505b60']
+const paleGlass = ['glass:#b6cccc', 'glass:#c4d6d1', 'glass:#b1c7c7']
+const balconyGlass = ['glass:#8e9e9a', 'glass:#a3b1ac', 'glass:#88969a']
+
+function officeBand(k: Kit, w: number, floor: number, sill: number, head: number, z: number) {
+  const panes = bays * 3,
+    width = (w - 0.5) / panes,
+    bar = head - 0.455
+  // The second-floor band is pale across the entire elevation in the
+  // winter view. Keep the glass response on the lighter panes too.
+  const colours = floor === 3 ? balconyGlass : floor === 2 ? paleGlass : officeGlass
+  sheet(k, 0.25, w - 0.25, sill, head, z, white)
+  for (let i = 0; i < panes; i++) {
+    const left = 0.25 + i * width + 0.033,
+      right = left + width - 0.066,
+      n = i * 5 + (i >> 2) + floor * 3
+    // The top lights sit in the shadow of the projecting roof. Keep the
+    // lower strip of reflected sky visible through the open rail.
+    const shade = floor === 3 ? 0.42 : 0.83
+    panel(k, left, right, sill + 0.048, bar - 0.024, z + 0.014, flat(colours[n % colours.length]), 0, 1, shade)
+    panel(
+      k,
+      left,
+      right,
+      bar + 0.024,
+      head - 0.045,
+      z + 0.014,
+      flat(colours[(n + 1) % colours.length]),
+      0,
+      shade,
+      shade * 0.8
+    )
+  }
+  for (const y of [sill, bar, head]) k.box(w / 2, y, z + 0.035, w - 0.5, 0.052, 0.067, white)
+}
+
 function front(k: Kit) {
   const [u, U, V] = [9.6, 40.6, 12.5],
     foot = -1.7
-  const bays = 9,
-    each = (U - u - 0.5) / bays
+  const each = (U - u - 0.5) / bays
   wall(k, [u, 0], [U, 0], (w) => {
-    // Brick returns frame the glass at both ends.
-    for (const x of [0, w - 0.25]) panel(k, x, x + 0.25, foot, main, 0, buff)
-    k.box(w / 2, (foot + storeys[0] + 0.9) / 2, -0.06, w - 0.5, storeys[0] + 0.9 - foot, 0.1, '#b9b6ad')
+    const y = storeys[3],
+      back = 1.5
+    // Return the brick all the way to the glazing behind the balcony.
+    for (const x of [0, w - 0.25]) panel(k, x, x + 0.25, foot, main, 0, endBrick)
+    for (const s of [-1, 1])
+      k.at(s < 0 ? w - 0.25 : 0.25, 0, 0, (s * Math.PI) / 2, () =>
+        panel(k, Math.min(0, s * back), Math.max(0, s * back), y, main, 0, endBrick)
+      )
     for (let f = 0; f < 3; f++) {
-      const y = storeys[f] + 0.95
-      ribbon(k, [0.25, w - 0.25], [y, y + 1.75], {
-        panes: bays * 2,
-        spandrel: f ? [y - 1.6, sage] : undefined,
-        n: f * 7,
-        transom: 0.34,
-      })
-      k.box(w / 2, y + 1.86, 0.05, w - 0.5, 0.2, 0.12, white)
+      const sill = storeys[f] + 0.56,
+        head = storeys[f] + 2.98,
+        bottom = f ? storeys[f - 1] + 2.98 : foot
+      officeBand(k, w, f, sill, head, 0)
+      panel(k, 0.25, w - 0.25, bottom, sill, 0.008, flat(f ? sage : '#b9b6ad'), 0, 1, 0.77)
     }
-    // The top storey stands back behind the columns.
-    const [y, back] = [storeys[3], 1.5]
-    k.box(w / 2, y + 0.15, -0.02, w - 0.5, 1.55, 0.06, '#c9ccc6')
-    sheet(k, 0.25, w - 0.25, y, y + 1, -back, white)
-    sheet(k, 0.25, w - 0.25, y + 1, main - 0.4, -back, white)
+    // The projecting slab carries an open metal guard. At this height a
+    // single face is enough for each narrow upright between the rails.
+    k.box(w / 2, y - 0.26, -0.7, w - 0.5, 0.52, 1.62, 'castConcrete:#bfbaa9')
+    sheet(k, 0.25, w - 0.25, y, y + 0.55, -back, sage)
+    officeBand(k, w, 3, y + 0.55, main - 0.42, -back)
+    const rail = 'enamel:#a3a79e'
+    for (const h of [0.13, 0.86, 1.05]) k.box(w / 2, y + h, 0.018, w - 0.5, 0.047, 0.055, rail)
     for (let i = 0; i < bays; i++)
-      sheet(k, 0.3 + i * each, 0.25 + (i + 1) * each - 0.05, y + 1.05, main - 0.5, 0.02 - back, glassOf(i))
-    k.tri([0.25, y + 0.1, 0], [w - 0.25, y + 0.1, 0], [w - 0.25, y + 0.1, -back], felt)
-    k.tri([0.25, y + 0.1, 0], [w - 0.25, y + 0.1, -back], [0.25, y + 0.1, -back], felt)
-    k.box(w / 2, main - 0.2, -0.7, w + 0.024, 0.42, 1.7, white)
-    for (let i = 0; i <= bays; i++)
-      k.box(0.25 + i * each, (main - 0.4 + foot) / 2, 0.09, 0.16, main - 0.4 - foot, 0.16, white)
+      for (let j = 1; j < 13; j++) {
+        const x = 0.25 + (i + j / 13) * each
+        sheet(k, x - 0.014, x + 0.014, y + 0.13, y + 1.05, 0.016, rail)
+      }
+    // A thin bright cap above the much duller exposed concrete fascia.
+    k.box(w / 2, main - 0.21, -0.7, w - 0.5, 0.42, 1.7, 'castConcrete:#797258')
+    k.box(w / 2, main - 0.43, -0.7, w - 0.5, 0.035, 1.7, '#605c50')
+    k.box(w / 2, main, 0.05, w - 0.5, 0.05, 0.22, '#cabfa8')
+    for (let i = 1; i < bays; i++)
+      k.box(0.25 + i * each, (main - 0.42 + foot) / 2, 0.104, 0.148, main - 0.42 - foot, 0.19, white)
   })
   for (const [a, b, n] of [
     [[u, V], [u, 0], 0],
     [[U, 0], [U, V], 1],
   ] as [Vec2, Vec2, number][])
     wall(k, a, b, (w) => {
-      panel(k, 0, w, foot, main, 0, buff)
-      for (const y of storeys)
+      panel(k, 0, w, foot, main, 0, endBrick)
+      for (const [i, y] of storeys.entries()) {
+        // The exposed top of the east return is continuous brick.
+        if (n && i === 3) continue
         ribbon(k, n ? [3, 4.2] : [w - 4.2, w - 3], [y + 1, y + 2.3], { panes: 1, n: n + 3 })
+      }
       k.box(w / 2, main + 0.02, -0.1, w, 0.1, 0.3, '#cfcdc4')
     })
   wall(k, [U, V], [u, V], (w) => {

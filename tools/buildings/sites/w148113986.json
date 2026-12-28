@@ -10,10 +10,16 @@
       "name": "Great Hall approach through the Cavendish Building",
       "source": "https://www.homerton.cam.ac.uk/sites/default/files/2025-02/homerton_site_plan_2025.pdf#page=1",
       "windows": "The 2024.1 plan lists the Great Hall under the Cavendish and Griffin doors. The hall shares walls with w148113978 to the north, w148113981 to the east and w148113994 to the west. The newer Dining Hall is farther west at w1054171496."
+    },
+    {
+      "name": "Great Hall garden gable and east porch",
+      "source": "https://commons.wikimedia.org/wiki/File:Homerton_College,_Cambridge_-_geograph.org.uk_-_2608795.jpg",
+      "windows": "Marathon, 18 September 2011. Two broad groups of transomed lights flank the centre of edge 5 below a projecting cornice and a radial rose. The stepped pinnacles have stone caps. An open belfry with a green spire rises above the brown roof. The chamfer on edge 8 faces the end of w148114026 and has a pointed timber doorway below a castellated parapet."
     }
   ],
   "issues": [
-    "The mapped party walls establish the extent of the hall at ground level. The junctions of the adjoining roofs and the position of the spire along the ridge remain unmeasured."
+    "The mapped party walls establish the extent of the hall at ground level. The junctions of the adjoining roofs and the position of the spire along the ridge remain unmeasured.",
+    "The exact light count and tracery, side aisle heights, timber panels, belfry framing and stone mouldings are estimates. The view partly obscures the base of the doorway and does not establish its current use."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-28"
 }

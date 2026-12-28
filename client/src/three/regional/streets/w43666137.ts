@@ -247,22 +247,35 @@ export default {
         ],
       },
     ],
+    // The gable onto the lawn has a canted bay below a three-light
+    // window, with single narrow lights to either side. Keep the lower
+    // window flush where the w505382056 footway hugs the gable.
+    // Ibn Musa, 17 December 2015, https://www.geograph.org.uk/photo/6136329
+    // Bay depth, stack setback and the single brick course are estimates.
     [
       'w134670107',
       'courtFlats',
       {
         ...corner,
         front: 7,
+        cover: 'slate:#4c515c',
+        trim: '#deded9',
+        bands: [[3.05, 0.095, 'brick:#995539']],
+        glazing: 'top',
+        bay: [2.67, 0.67],
+        slab: '#434952',
+        stacks: [[10.3, 6.37, 1]],
+        stackWall: 'brick:#94523e',
         walls: {
           7: ['w.WW.w', 'w.WD.w'],
-          9: ['wW.w', 'wW.w', 'wW.w'],
+          9: ['.s.', 'nCn', 'nsn'],
           0: ['..', '.T'],
           1: ['w.w'],
           2: ['.'],
           5: ['.'],
         },
-        widths: { 0: [0.5, 1.37] },
-        sizes: { ...corner.sizes, T: [1, 2.3, 0] },
+        widths: { 0: [0.5, 1.37], 9: [4.14, 3.13, 3.21] },
+        sizes: { ...corner.sizes, T: [1, 2.3, 0], s: [1.76, 1.47, 3], n: [0.61, 1.47, 1] },
         gablets: [[7, 0.45, 4.3, 2.35]],
       },
     ],

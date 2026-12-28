@@ -1,27 +1,64 @@
 import type { Kit } from '../kit'
+import { foodStorePrint } from '../regional/millFoodStorePrint'
 import { doorway, goods, glazing, panel, quad, room, run, threshold } from '../regional/millTenisonShops'
 import { terraceShop } from '../regional/millTenisonTerrace'
 import type { BuildingDetail } from './types'
 
-// 96 Mill Road. White glazed brick piers, blue window frames and a deep
-// green signboard, from Keith Edkins' photograph of 25 December 2020. The
-// strip of product photographs and the window posters are plain bands here.
+// 96 Mill Road. Keith Edkins' 2020 record identifies the blue frames,
+// glazed brick piers and double doors. Sign proportions, lettering, fruit
+// and bottles follow Hugh Venables' view along Mill Road, 30 May 2017.
 // https://www.geograph.org.uk/photo/6713620
-const blue = '#2a72b5',
-  tile = 'paintedStock:#efeee8',
-  grocery = ['#b4402f', '#d6a33c', '#5b7d45', '#e6dfcd', '#7d5134', '#3f6484']
+// https://www.geograph.org.uk/photo/5419370
+const blue = 'enamel:#2465ae',
+  tile = 'paintedStock:#dfd6bf',
+  head = 2.29,
+  grocery = ['#583c31', '#635436', '#48503a', '#877864', '#42382f', '#394048']
 
-function shelves(k: Kit) {
-  goods(k, -1.72, -0.75, 1.6, 4, grocery)
-  goods(k, 1.8, -0.8, 1.4, 4, grocery, 4)
+// Four rows of bottles, close behind the right pane. Keep the pale labels
+// on the glass bodies and the narrow necks above the shelf-edge tickets.
+function offLicence(k: Kit, x: number) {
+  const bottles = ['#4c3927', '#384534', '#683e23', '#383b30', '#6c6349']
+  const labels = ['#f4e8cb', '#412f1f', '#f8f6ec', '#ac4933', '#d3b67e']
+  k.box(x, 1.39, -0.37, 1.53, 1.64, 0.035, '#352f28')
+  for (let row = 0; row < 4; row++) {
+    const shelf = 0.63 + row * 0.39
+    k.box(x, shelf - 0.02, -0.2, 1.53, 0.04, 0.31, '#725238')
+    for (let i = 0; i < 11; i++) {
+      const n = (i * 7 + row * 3) % 13
+      if (n === 9) continue
+      const u = x + (i - 5) * 0.137 + ((n % 3) - 1) * 0.009,
+        h = 0.166 + (n % 4) * 0.024,
+        glass = bottles[n % bottles.length],
+        r = 0.04 + (n % 3) * 0.008,
+        neck = r * 0.38
+      // Turn the hexagon so a flat facet faces the street. A forward
+      // vertex otherwise bisects the paper labels at close range.
+      const turn = Math.PI / 6,
+        front = -0.16 + r * Math.cos(turn)
+      k.cyl(u, shelf + h / 2, -0.16, r, r, h, glass, 6, 0, turn)
+      k.cyl(u, shelf + h + 0.02, -0.16, neck, r, 0.04, glass, 6, 0, turn)
+      k.cyl(u, shelf + h + 0.074, -0.16, neck, neck, 0.068, n % 3 ? glass : '#bf9954', 6, 0, turn)
+      panel(k, u, shelf + h * 0.5, front + 0.003, r, h * 0.53, labels[n % labels.length])
+      panel(k, u, shelf + h * 0.61, front + 0.005, r * 0.8, 0.016, n % 2 ? '#f1ca86' : '#854427')
+      panel(k, u, shelf + h + 0.098, -0.157 + neck, neck, 0.02, n % 3 ? '#e4dcb2' : '#852e25')
+      if (n % 3 === 1) panel(k, u, shelf - 0.018, -0.04, 0.09, 0.028, '#f9eac0')
+    }
+  }
+}
+
+function shelves(k: Kit, leftBay: number, rightBay: number) {
+  goods(k, -1.72, -1.28, 1.6, 4, grocery)
+  offLicence(k, rightBay)
   goods(k, 0.2, -2.45, 4.6, 5, grocery, 7)
-  // Crates of fruit in the left window.
-  for (const [i, x] of [-2.25, -1.72, -1.19].entries()) {
-    k.box(x, 0.66, -0.3, 0.48, 0.2, 0.36, '#a37b4a')
+  // Produce stacked above the lower papers in the left window.
+  k.box(leftBay, 0.85, -0.3, 1.54, 0.85, 0.4, '#624931')
+  for (let i = 0; i < 3; i++) {
+    const x = leftBay + (i - 1) * 0.51
+    k.box(x, 1.29, -0.3, 0.49, 0.125, 0.36, '#a37b4a')
     for (let j = 0; j < 10; j++)
       k.ball(
         x - 0.18 + (j % 5) * 0.09,
-        0.79,
+        1.37 + (j % 3) * 0.015,
         -0.38 + Math.floor(j / 5) * 0.16,
         0.05,
         0.05,
@@ -29,7 +66,33 @@ function shelves(k: Kit) {
         ['#d8792d', '#7f9c3b', '#b8392d'][i]
       )
   }
-  for (const x of [-1.7, 1.7]) k.box(x, 2.6, -0.9, 1.4, 0.035, 0.08, 'light:#fff6df')
+  for (const x of [-1.7, 1.7]) k.box(x, head - 0.03, -0.9, 1.4, 0.035, 0.08, 'light:#fff6df')
+  k.box(leftBay, 2.1, -0.064, 1.61, 0.235, 0.044, blue)
+}
+
+// Narrow fruit stand tucked into the left reveal, clear of the pavement.
+function fruitStand(k: Kit) {
+  const steel = 'metal:#a39d8e'
+  for (const x of [-0.77, -0.39]) {
+    k.box(x, 0.66, -0.065, 0.021, 1.19, 0.021, steel)
+    k.cyl(x, 0.075, -0.115, 0.04, 0.04, 0.04, '#302e2b', 6, Math.PI / 2)
+  }
+  for (let i = 0; i < 4; i++) {
+    const y = 0.13 + i * 0.29
+    k.box(-0.58, y, -0.185, 0.4, 0.035, 0.29, steel)
+    k.box(-0.58, y + 0.095, -0.045, 0.39, 0.014, 0.015, steel)
+    k.ball(-0.58, y + 0.13, -0.186, 0.154, 0.117, 0.121, i === 3 ? '#aebb4f' : '#446a2d')
+  }
+  // A cut melon on the top tray and a pack of water against the other jamb.
+  k.box(-0.58, 1.27, -0.185, 0.41, 0.026, 0.29, steel)
+  k.ball(-0.58, 1.328, -0.178, 0.132, 0.051, 0.102, '#b7c680')
+  k.ball(-0.58, 1.344, -0.151, 0.126, 0.045, 0.09, '#d84443')
+  for (const x of [0.365, 0.451, 0.537]) {
+    k.cyl(x, 0.145, -0.525, 0.041, 0.041, 0.22, 'glass:#8da2ad', 6)
+    k.cyl(x, 0.271, -0.525, 0.016, 0.041, 0.032, 'glass:#a7b5b5', 6)
+    k.cyl(x, 0.297, -0.525, 0.018, 0.018, 0.02, blue, 6)
+  }
+  k.box(0.451, 0.195, -0.525, 0.262, 0.058, 0.089, '#5985ae')
 }
 
 const model: BuildingDetail = {
@@ -63,8 +126,7 @@ const model: BuildingDetail = {
         r = w / 2 - 0.2
       const left = l + 0.6,
         right = r - 0.42
-      room(k, { l: left, r: right, depth: 2.7, head: 2.62, tint: '#c4c1b4', floor: '#a9a397' })
-      shelves(k)
+      room(k, { l: left, r: right, depth: 2.7, head, tint: '#565047', floor: '#968e7f' })
       for (const [a, b] of [
         [l + 0.02, left],
         [right, r],
@@ -74,8 +136,8 @@ const model: BuildingDetail = {
       }
       const light = (span: number) => {
         k.box(0, 0.24, -0.05, span, 0.5, 0.14, '#202226')
-        glazing(k, span, 0.5, 2.62, blue, { stile: 0.1, rail: 0.1 })
-        k.box(0, 2.4, 0.01, span - 0.18, 0.34, 0.05, '#d8e6ea')
+        glazing(k, span, 0.5, head, blue, { stile: 0.078, rail: 0.085 })
+        k.box(0, 0.515, 0.026, span, 0.036, 0.09, '#ddd5c6')
       }
       const lobby: [number, number][] = [
         [-0.88, 0],
@@ -83,41 +145,35 @@ const model: BuildingDetail = {
         [0.66, -0.75],
         [0.94, 0],
       ]
+      const leftBay = (left + lobby[0][0]) / 2,
+        rightBay = (right + lobby[3][0]) / 2
+      shelves(k, leftBay, rightBay)
+      fruitStand(k)
       run(k, [left, 0], lobby[0], light)
       run(k, lobby[0], lobby[1], light)
       run(k, lobby[2], lobby[3], light)
       run(k, lobby[3], [right, 0], light)
-      run(k, lobby[1], lobby[2], (span) =>
-        doorway(k, 0, span, 2.62, '#e9e9e6', { double: true, transom: 2.12, kick: 0.3 })
-      )
+      run(k, lobby[1], lobby[2], (span) => {
+        doorway(k, 0, span, head, '#b4b1a8', { double: true, transom: 2.06, kick: 0.49 })
+        for (const s of [-1, 1]) {
+          const x = (s * (span - 0.14)) / 4
+          panel(k, x, 0.275, 0.021, 0.46, 0.385, '#292929')
+          panel(k, x, 1.56, 0.012, 0.21, 0.11, s === 1 ? '#e2d9bc' : '#d3a34d')
+        }
+      })
       threshold(k, lobby[0][0], lobby[3][0], 0)
       const floor = lobby.map(([x, z]): [number, number, number] => [x, 0.032, z])
       quad(k, floor[0], floor[3], floor[2], floor[1], '#8e8a81')
-      const top = lobby.map(([x, z]): [number, number, number] => [x, 2.61, z])
-      quad(k, top[0], top[1], top[2], top[3], '#dedbd2')
-      // Two-tier box sign, brought forward of the old fascia.
+      const top = lobby.map(([x, z]): [number, number, number] => [x, head - 0.01, z])
+      quad(k, top[0], top[1], top[2], top[3], '#756c5e')
+      // The deep box sign extends nearly to the head of the doors.
       const x = (left + right) / 2,
         span = right - left + 0.24
-      k.box(x, 3.03, 0.05, span, 0.86, 0.2, '#e9ebe6')
-      k.box(x, 3.21, 0.06, span - 0.06, 0.44, 0.22, '#17723a')
-      k.box(x, 2.9, 0.06, span - 0.06, 0.16, 0.22, '#1c62ad')
-      k.box(x, 3.5, 0.06, span + 0.08, 0.06, 0.34, '#bdb7a4')
-      k.sign(x, 3.21, 0.176, span - 0.16, 0.42, 'INTERNATIONAL FOOD STORE', 'transparent', '#f7f8f2', 0, {
-        font: 'Impact,"Arial Narrow",Arial,sans-serif',
-        weight: 700,
-        height: 0.72,
-        border: false,
-        pixelsPerMetre: 300,
-      })
-      k.sign(x, 2.9, 0.176, span - 0.5, 0.15, 'OFF-LICENCE   EUROPEAN PRODUCTS', 'transparent', '#f4f6f4', 0, {
-        font: 'Arial,sans-serif',
-        weight: 700,
-        height: 0.74,
-        border: false,
-        pixelsPerMetre: 400,
-      })
-      k.box(l + 0.4, 2.72, 0.07, 0.18, 0.2, 0.09, '#d9a62f')
-      for (const u of [-1.6, 1.85]) panel(k, u, 0.24, 0.024, 0.32, 0.09, '#8c8f90')
+      k.box(x, 2.875, 0.05, span, 1.17, 0.2, '#e9ebe6')
+      k.box(x, 3.483, 0.06, span + 0.08, 0.05, 0.34, '#bdb7a4')
+      k.box(x, 2.274, 0.055, span + 0.04, 0.04, 0.28, '#a49d8d')
+      k.cyl(l + 0.3, 2.88, 0.088, 0.17, 0.17, 0.12, '#d9a62f', 6, Math.PI / 2)
+      foodStorePrint(k, x, span, leftBay, rightBay, l + 0.3)
       k.box(l + 0.09, 1.7, 0.05, 0.05, 3.4, 0.05, '#e7e5dc')
     }
   ),

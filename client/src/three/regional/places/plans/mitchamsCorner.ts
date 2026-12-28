@@ -179,7 +179,9 @@ export const stands: { from: Vec2; to: Vec2; count: number; bikes: number[] }[] 
 /** Tall columns beside the main road, then the green ones of Victoria Avenue. */
 export const lamps: [x: number, z: number, yaw: number, paint: 'grey' | 'green'][] = [
   [661.2, -1182.3, 3.46, 'grey'],
-  [622, -1166.8, 3.4, 'grey'],
+  // Keep this estimated column east of the crossing mapped on
+  // 21 December 2026 (OSM w1596130254). The old spot was on its centre line.
+  [625, -1167.56, 3.4, 'grey'],
   [585.4, -1155.5, 3.4, 'grey'],
   [588.9, -1168.2, 0.3, 'grey'],
   [697.4, -1193.4, 3.5, 'grey'],

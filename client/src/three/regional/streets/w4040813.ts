@@ -11,8 +11,11 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.cambridge2000.com/cambridge2000/html/0004/P4060494.html
 // The flats stand 2 to 4 m further south than the mapped outline, which is kept here.
 //
-// Estimates: on which side that entrance stands, the other windows, and every wall of
-// the club and the pavilion, of which no photograph was found.
+// Mr Ignavy, 21 February 2009, https://www.geograph.org.uk/photo/1648294
+// The stair faces the avenue on edge 14. There are horizontal groups of windows either
+// side of the stair and a brown hip over the south link. Estimate its eaves and ridge
+// around the former 4.2 m flat approximation. Keep the north link and main roof levels.
+// The hidden bays and the club and pavilion elevations remain estimates.
 const brick = 'gault:#bdb39b' as const,
   tile = 'plain:#8f5442' as const,
   timber = '#b0733c'
@@ -37,22 +40,22 @@ export default {
         eaves: 8.8,
         ridge: 10.6,
         gablePosts: false,
-        canopy: 'hood',
+        canopy: 'none', // Curved lead hood and arched glazing in places/brooklandsCourt.
         door: timber,
         overhang: 0.5,
         bars: [
           { at: [-5.6, 22, -0.4, 12.4] },
           { at: [-5.6, 22, 34.7, 48] },
-          { at: [25.2, 37.6, 7, 40.2], ridges: 'across' },
-          { at: [21.5, 35.6, 0.9, 12], roof: 'flat', eaves: 4.2 },
+          { at: [25.2, 37.6, 7, 40.2], ridges: 'across', cover: 'plain:#705347' },
+          { at: [21.5, 35.6, 0.9, 12], roof: 'hip', eaves: 3.15, ridge: 5.25, cover: 'plain:#675043' },
           { at: [21.5, 35.6, 35.5, 45.6], roof: 'flat', eaves: 4.2 },
         ],
         gablets: [[14, 0.5, 4.6, 2.3]],
-        walls: { 14: ['wwFww', 'wwFww', 'wsDsw'] },
-        widths: { 14: [1, 1, 1.1, 1, 1] },
+        walls: { 14: ['wWgWw', 'wWgWw', 'wsDsw'] },
+        widths: { 14: [1.95, 0.85, 1.12, 0.85, 1.95] },
         usual: ['wWw'],
         pitch: 3.1,
-        sizes: { w: [0.75, 0.95, 1], W: [1.9, 0.95, 3], s: [0.55, 0.9, 1], F: [1.6, 2.4, 2], D: [2, 2.3, 2] },
+        sizes: { w: [0.75, 0.95, 1], W: [1.9, 0.95, 3], s: [0.55, 0.9, 1], g: [1.55, 5.25, 3], D: [2, 2.3, 2] },
       },
     ],
     // Clubhouse: the hall for the indoor rinks and a lower range along its east end.

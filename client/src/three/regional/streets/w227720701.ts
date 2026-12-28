@@ -171,30 +171,64 @@ export default {
     ],
     // Cherry Hinton Telephone Exchange, 152 Coleridge Road.
     // Greater Cambridge HELAA 2021, Map 16. The long flank is north
-    // of the private service drive. Grilles and door positions estimated.
+    // of the private drive. The Coleridge Road details are in blocks/w33899730.
     // https://democracy.cambridge.gov.uk/documents/s56615/App.%20I5%20-%20Greater_Cambridge_HELAA_Appendix_4_Part_A.pdf#page=89
     [
       'w33899730',
       'store',
       {
         front: 5,
-        eaves: 4.67,
-        ridge: 7.33,
+        // On this eight-corner footprint the EA 4.7/7.3 m pair represents
+        // P18/P94. Fit the pictured pitches to reproduce those bounds.
+        eaves: 4.15,
+        ridge: 7.51,
         roof: 'gable',
-        wall: 'brick:#a4775b',
-        cover: 'concrete:#69584d',
-        trim: '#eee5d5',
+        wall: 'brick:#6e4434:#a09684:0.95',
+        cover: 'pantile:#884e3a',
+        trim: '#593b30',
+        gutter: '#b2ab97',
         frame: '#5c6060',
         bars: [
-          { at: [0, 39.15, 0, 11.43] },
-          { at: [1, 9.96, 10.7, 16.62], roof: 'hip', eaves: 3.12, ridge: 4.44 },
+          { at: [0, 39.15, 0, 11.12] },
+          {
+            at: [1, 9.96, 10.7, 16.62],
+            ridges: 'across',
+            ridgeAt: 2.6,
+            eaves: 2.88,
+            ridge: 5.46,
+            cover: 'pantile:#493329',
+          },
         ],
         door: '#56625b',
         head: 3.77,
-        sizes: { W: [1.96, 2.46, 4], s: [1.55, 0.62, 4] },
-        walls: { 5: ['wwLLwWWWWWWL'], 4: ['W.W'], 1: ['sLs'], 6: ['snw'], 7: ['ssssWwwWw'] },
+        sizes: { W: [1.96, 2.46, 4], s: [1.55, 0.62, 4], n: [0.92, 1.76, 3], F: [2.44, 2.56, 6] },
+        walls: { 5: ['wwLLwWWWWWWL'], 4: ['.nFn.'], 2: ['.W'], 1: ['sLs'], 6: ['snw'], 7: ['ssssWwwWw'] },
+        widths: { 4: [0.87, 2.9, 3.46, 2.9, 0.87], 2: [1.07, 4.4] },
+        recesses: { 4: { deep: 0.15, sill: 0.06 }, 2: { deep: 0.13, sill: 0.05 } },
         piers: 0.126,
-        bands: [[0.65, 0.15, 'brick:#865843']],
+        // Retain a grass strip to the pavement and a clear entrance at each end.
+        fences: [
+          ['fence', [0, -0.45], [-2.4, -0.45], 1.09, '#756653'],
+          ['fence', [-2.4, -0.45], [-2.4, 3.45], 1.13, '#72604f'],
+          ['fence', [-2.4, 3.45], [-2.4, 7.6], 1.11, '#785342'],
+          ['fence', [-2.4, 7.6], [-2.4, 11.2], 1.04, '#796251'],
+          ['fence', [-2.4, 11.2], [-2.4, 13.9], 1.08, '#604a3e'],
+          ['fence', [-2.4, 13.9], [-1.4, 14.58], 1.1, '#797773'],
+          ['fence', [-1.4, 14.58], [-0.5, 15.3], 1.1, '#704f40'],
+          ['fence', [-0.5, 15.3], [1.07, 15.3], 1.33, '#46627b'],
+        ],
+        add: [
+          {
+            at: [-3.13, -2.46, 3.13, 5.28],
+            street: ['.'],
+            eaves: 1.31,
+            ridge: 1.31,
+            overhang: 0,
+            wall: 'zinc:#454e4d',
+            cover: 'felt:#52605c',
+            trim: '#384641',
+          },
+        ],
       },
     ],
   ],

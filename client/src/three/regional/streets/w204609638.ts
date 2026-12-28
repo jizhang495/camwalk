@@ -86,6 +86,22 @@ const court: BlockOptions = {
   sizes: { F: [1.67, 2.12, 2], J: [1.92, 2.13, 2], W: [2.42, 1.64, 3] },
   top: { back: 1.47, high: 2.91, wall: 'zinc:#5d6264', usual: ['FWF'] },
 }
+
+// Looking west down the Elizabeth Way approach, Hugh Venables, 14 June 2014.
+// https://www.geograph.org.uk/photo/4040280
+// The two shaded corners have quieter buff brick, weathered boards and
+// blue-grey metalwork. The south plinth and the north corner decks follow
+// these openings in places/kingsleyWalkEdge.ts. Colours are estimates.
+const approach = {
+  ...court,
+  wall: 'gault:#ab9b7b:#a99e87:0.44',
+  base: 'gault:#a59678:#a39882:0.44',
+  frame: '#46555d',
+  panel: 'plank:#bda995',
+  rail: '#51616a',
+  slab: '#424d54',
+} satisfies BlockOptions
+
 export default {
   blocks: [
     [
@@ -162,14 +178,16 @@ export default {
       'w204519909',
       'cityFlats',
       {
-        ...court,
+        ...approach,
         front: 0,
         eaves: 12.02,
         ridge: 12.02,
         balcony: [1.38],
+        // Three tall lights behind the corner deck. W stays shorter on the penthouse.
+        sizes: { ...court.sizes, s: [2.42, 2.12, 3] },
         walls: {
-          0: ['wFBPwgFPBFw', 'wFFPwDFPFFw'],
-          1: ['FPwBFPwBFPwBFP', 'FPwFFPwFFPwFFP'],
+          0: ['wFBPwgFPBwF', 'wFFPwDFPFwF'],
+          1: ['sPwBFPwBFPwBFP', 'sPwFFPwFFPwFFP'],
           2: ['FB', 'FF'],
           3: ['BB', 'FF'],
           4: ['BF', 'FF'],
@@ -210,17 +228,30 @@ export default {
       'w583379802',
       'cityFlats',
       {
-        ...court,
+        ...approach,
+        wall: 'gault:#b9ae8d:#b5ac93:0.44',
+        base: 'gault:#b3a787:#b1a68c:0.44',
         front: 8,
         eaves: 11.62,
         ridge: 11.62,
+        // The narrow light alternates sides of one boarded opening.
+        widths: {
+          5: [...Array<number>(20).fill(3.15), 0.73, 1.14, 1.14, 0.47, 2.82],
+          6: [2.82, 3.62, 3.22, 3.22],
+        },
+        sizes: { ...court.sizes, n: [0.84, 2.08, 1], J: [1.76, 2.12, 2] },
         walls: {
           0: ['FPwBFPwBFPw', 'FPwFFPwFFPw'],
           1: ['BwPwgFPB', 'FwPwDFPF'],
           2: ['wPFBwPFBwPF', 'wPFFwPFFwPF'],
           4: ['BFPwFPBFwFPwBFPwF', 'FFPwFPFFwFPwFFPwF'],
-          5: ['FJwPFFJwPFFJwPFFJwPFFJ', 'FFwPFFFwPFFFwPFFFwPFFF'],
-          6: ['BFwP', 'FFwP'],
+          5: [
+            'FJwPFFJwPFFJwPFFJwPF.n..J',
+            'FJwPFFJwPFFJwPFFJwPF..n.J',
+            'FJwPFFJwPFFJwPFFJwPF.n..J',
+            'FFwPFFFwPFFFwPFFFwPF..n.F',
+          ],
+          6: ['n.wP'],
           8: ['FBRwFPgFwPFB', 'FFFwFPDFwPFF'],
         },
         top: { ...court.top!, back: 1.52, high: 2.82 },

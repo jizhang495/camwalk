@@ -14,6 +14,12 @@ export function walkFinish(id: string, segment: number, side: number, corner = f
 // may still supply a surveyed cross section, forecourt or bridge surface.
 export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = false, index = 0): string {
   if (rail) return stationTracks.has(id) ? 'aggregate:#816854' : 'asphalt:#a79584'
+  // The dark carriageways on either side of the island at Mitcham’s Corner.
+  if (id === 'w3994613' || id === 'w3994614') return 'asphalt:#8e9093'
+  // Warm exposed aggregate past Whittle, fading to the default beyond the bend.
+  // https://www.geograph.org.uk/photo/8146355 and /photo/8384474, 2025–26.
+  if (id === 'w143724083' && index <= 4)
+    return index < 3 ? 'asphalt:#d6a57f' : index === 3 ? 'asphalt:#d0ae91' : 'asphalt:#cbb8a4'
   // Red cycle strip beside the lower Carter Bridge walk, up to the splitter.
   if (id === 'w416387004' && index >= 2 && index <= 5) return 'asphalt:#a57d75'
   // Mapped paths coincide with the widened walk beside Donkey’s Common before branching away.

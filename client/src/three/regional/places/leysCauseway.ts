@@ -1,8 +1,7 @@
-import { rng } from '../../../art/pixel'
 import type { Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
-import { rigid, terrain, type Kit } from '../../kit'
-import { leafCard } from '../../plants'
+import { terrain, type Kit } from '../../kit'
+import { clippedHedge } from '../clippedHedge'
 import { footwayBack, forecourt } from '../footwayBack'
 import { spears } from '../groveJudgeParts'
 import { parkedCar } from '../parking'
@@ -43,43 +42,12 @@ function schoolWalk(k: Kit) {
   })
 }
 
-/** The hedge is open between its stems, with glimpses through to the parked cars. */
-function* carParkHedge(k: Kit) {
-  const r = rng(3922385),
-    tints = ['#a9b88d', '#bcb794', '#aab17b', '#b5b79c']
+/** The low clipped line sits just below the spearheads, with cars visible above. */
+function carParkHedge(k: Kit) {
   // A narrow strip of soil under the shrubs, just inside the plinth.
   const [[a], [b]] = behind
   pave(k, [front(a, 3.08), front(b, 3.08), front(b, 3.56), front(a, 3.56)], -0.003, 'aggregate:#6c5946')
-  for (let x = a, i = 0; x < b; x += 0.37 + r(0.22), i++) {
-    const [, z] = front(x, 3.37),
-      top = 1.15 + 0.075 * Math.sin(x * 1.3) + r(0.08)
-    rigid(k, k.ground(x, z), () => {
-      // Fan the shoots out from the foot of the hedge. Leave some of
-      // the bare branches visible against the parking bays behind them.
-      for (const side of [-1, 1]) {
-        const arm = side * (0.13 + r(0.14)),
-          stem = top * 0.7
-        k.rod(x, -0.04, z, x + arm, stem, z, 0.014, '#786554', 3)
-        for (let j = 0; j < 6; j++) {
-          const t = 0.16 + j * 0.15,
-            reach = side * (0.12 + r(0.2)),
-            depth = r(0.36) - 0.18,
-            rise = top - stem * t - (1 - t) * r(0.65)
-          leafCard(
-            k,
-            (u, v) => [
-              x + arm * t + reach * v + u * 0.066,
-              stem * t + rise * v - side * u * 0.04,
-              z + depth * v,
-            ],
-            tints[j % tints.length],
-            [0.62, 1.18]
-          )
-        }
-      }
-    })
-    if (i % 12 === 11) yield
-  }
+  clippedHedge(k, behind, 1.18, 0.38, '#77855f')
 }
 
 export default {
@@ -122,7 +90,8 @@ export default {
     gardenWall(k, railed, 0.065, brick, cap, 0.21)
     spears(k, railed, 0.12, 1.5)
     yield
-    yield* carParkHedge(k)
+    carParkHedge(k)
+    yield
     for (const [line, height, finish] of [
       [lodge, 0.85, brick],
       [high, 2.15, pale],

@@ -22,7 +22,7 @@ export const lamps: Vec2[] = [
 ]
 /** "No entry" posts at the west mouth. */
 export const signs: Vec2[] = [
-  [2.3, -2.3],
+  [-0.32, -1.72],
   [1.9, 3.75],
 ]
 /** Bicycles against the railings, with their distance along the street. */
@@ -56,7 +56,7 @@ export const lowRail: Vec2[] = [
 ]
 
 export default {
-  bounds: [183, 335, 288, 423],
+  bounds: [182, 335, 288, 423],
   homes: [
     'w151554020',
     'w151554018',

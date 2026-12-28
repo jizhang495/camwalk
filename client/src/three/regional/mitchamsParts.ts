@@ -172,6 +172,8 @@ export type Shop = {
   pierTint?: string
   room?: string
   cornice?: string
+  /** Replace the standard goods in each window. The glass is at z = -0.09 m. */
+  display?: (k: Kit, left: number, right: number) => void
   seed?: number
 }
 const goods = ['#b9a184', '#7f8f87', '#c7c0ae', '#8b6f58', '#5f6d78', '#b58a62', '#d6d1c4', '#6e5b4c']
@@ -241,6 +243,7 @@ export function shopfront(k: Kit, s: Shop) {
       for (let m = 1; m < small; m++)
         k.box(a + (long * (i + m / small)) / n, (transom + head) / 2, glass, 0.028, head - transom, 0.06, paint)
     }
+    if (s.display) return s.display(k, a, b)
     // A few plain goods in each window, so that it has some depth.
     for (let i = 0; i < n; i++) {
       const u = a + (long * (i + 0.5)) / n,

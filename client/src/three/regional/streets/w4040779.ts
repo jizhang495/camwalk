@@ -111,7 +111,24 @@ export default {
             each: {
               0: { paint: '#4a1f24' },
               1: { paint: '#24427a' },
-              2: { paint: '#2f3a35', outrigger: { two: 2.2, one: 1.6, eaves: 4.8, side: 'left' } },
+              // 3 February 2019, https://www.geograph.org.uk/photo/6046077
+              // The old shop's corner door and round heads load with places/bentinckCorner.
+              2: {
+                paint: '#a39b8d',
+                wall: 'gault:#a99366:#a89672:0.84',
+                sides: 'gault:#a28c60:#988466:0.82',
+                trim: '#908266',
+                lintel: 'gault:#948359:#978568:0.8',
+                lower: [[0.57, 1.42, 1, 2.34, 1.85]],
+                upperWindows: [[0.57, 0.94, 1, 5.26, 1.75]],
+                walls: {
+                  right: {
+                    lower: [[0.75, 1.42, 1, 2.34, 1.85]],
+                    upper: [[0.247, 0.94, 1, 5.26, 1.75]],
+                  },
+                },
+                outrigger: { two: 2.2, one: 1.6, eaves: 4.8, side: 'left' },
+              },
             },
           },
         ],

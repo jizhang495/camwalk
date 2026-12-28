@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { cut } from '../regional/cutLetters'
 import {
   archedSash,
   block,
@@ -90,34 +91,152 @@ function unit(k: Kit, { at: [l, r], brick, shop, lights = [], more }: Unit) {
 }
 const sashes = (...xs: number[]): Light[] => xs.map((x) => ({ x, w: 0.92, low: 3.78, top: 5.28, panes: [1, 1], head: 'none' }))
 
+const sash52 = [1.12, 3.12]
+const blue = '#365495'
+const plum = '#5b2150'
+const buffBrick = 'stock:#f4e5d2:#b3a68d:0.7'
+
+// The lower panels and letter plates sit inside the recessed shop doors.
+function doorPanel(k: Kit, x: number, z: number, tint: string, slot: number) {
+  k.box(x, 0.62, z, 0.68, 0.63, 0.04, tint)
+  k.box(x, 0.58, z + 0.023, 0.5, 0.4, 0.025, dim(tint, 0.82))
+  k.box(x, slot, z + 0.044, 0.32, 0.088, 0.02, 'metal:#c7c1b2')
+  k.box(x, slot, z + 0.057, 0.259, 0.036, 0.01, '#2c292c')
+}
+
+// Two monochrome portrait cards and a short line of bottles in the window at 52.
+// The paper silhouettes are original. Leave the changing shop names off the signs.
+function display52(k: Kit, left: number, right: number) {
+  const ink = '#29262c'
+  k.box((left + right) / 2, 0.55, -0.59, right - left, 0.06, 0.98, ink)
+  for (const [x, y, h] of [[1.46, 1.47, 1.01], [2.66, 1.67, 0.62]]) {
+    const bottom = y - h / 2 + 0.054
+    sheet(k, x - 0.23, x + 0.23, bottom - 0.054, y + h / 2, -0.13, '#c9c7bc')
+    const head = y + h / 2 - 0.2
+    const outline = [[-0.08, -0.13], [0.06, -0.12], [0.14, -0.015], [0.08, 0.11], [0, 0.14], [-0.12, 0.11], [-0.14, 0]]
+    outline.forEach(([u, v], i) => {
+      const [a, b] = outline[(i + 1) % outline.length]
+      k.tri([x, head, -0.12], [x + u, head + v, -0.12], [x + a, head + b, -0.12], i < 2 ? '#776c65' : ink)
+    })
+    const coat = x < 2 ? ink : '#627170'
+    sheet(k, x - 0.17, x + 0.18, bottom, head - 0.21, -0.12, coat)
+    k.tri([x - 0.17, head - 0.21, -0.12], [x + 0.18, head - 0.21, -0.12], [x, head - 0.04, -0.117], coat)
+    k.tri([x, head - 0.33, -0.112], [x + 0.052, head - 0.15, -0.112], [x - 0.052, head - 0.15, -0.112], white)
+  }
+  for (const y of [1.4, 1.8]) {
+    sheet(k, right - 0.46, right - 0.24, y - 0.16, y + 0.16, -0.12, white)
+    sheet(k, right - 0.44, right - 0.26, y - 0.13, y + 0.14, -0.115, ink)
+  }
+  for (const [x, h] of [[1.08, 0.18], [1.22, 0.25], [1.38, 0.23], [2.74, 0.3], [2.89, 0.21], [3.37, 0.27]]) {
+    k.cyl(x, 0.58 + h / 2, -0.31, 0.043, 0.05, h, h > 0.23 ? white : '#988063', 6)
+    k.box(x, 0.61 + h, -0.31, 0.05, 0.06, 0.05, ink)
+  }
+  // Warm pendant lights in the transom, with the street number above the door.
+  for (const x of [0.92, 1.77, 2.64, 3.45]) {
+    k.box(x, 2.48, -0.47, 0.015, 0.24, 0.015, ink)
+    k.cyl(x, 2.36, -0.47, 0.033, 0.109, 0.1, '#8b5939', 8)
+    k.box(x, 2.29, -0.47, 0.11, 0.05, 0.09, 'light:#ffd49a')
+  }
+  k.sign(4.35, 2.33, -0.235, 0.26, 0.16, '52', ink, white, 0, { border: false })
+  doorPanel(k, 4.35, -0.25, plum, 0.87)
+  k.box(4.35, 1.51, -0.231, 0.057, 1.02, 0.052, plum)
+}
+
+function display50(k: Kit, left: number, right: number) {
+  const width = right - left, middle = (left + right) / 2
+  const navy = '#192e5e', gold = '#e3cf4a'
+  sheet(k, left, right, 2.2, 2.74, -0.16, '#3d647d')
+  // Only the large, legible words on the 2017 posters. The small copy is uncertain.
+  for (const [i, x] of [0.84, 1.63, 2.13, 2.86].entries()) {
+    const pale = i % 2 ? '#e8ece3' : gold
+    const l = x - 0.207, r = x + 0.207
+    sheet(k, l, r, 0.72, 2.15, -0.17, '#294761')
+    sheet(k, l, r, 1.68, 2.13, -0.16, pale)
+    sheet(k, l, r, 0.72, 0.86, -0.16, gold)
+    cut(k, i % 2 ? 'LIVE' : 'BEST', 0.336, 0.14, navy, (u, v) => [x + u, 1.944 + v, -0.15], 0.15)
+    if (i % 2) {
+      for (const y of [1.76, 1.83]) sheet(k, l + 0.04, r - 0.04, y, y + 0.038, -0.15, navy)
+      k.tri([l, 0.87, -0.16], [r, 1.66, -0.16], [x, 1.58, -0.16], '#bac7c1')
+      k.tri([x, 0.86, -0.15], [r, 0.98, -0.15], [r, 1.37, -0.15], '#96544a')
+    } else {
+      cut(k, 'PRICE', 0.344, 0.112, navy, (u, v) => [x + u, 1.773 + v, -0.15], 0.15)
+      for (const y of [1.04, 1.27, 1.5]) {
+        sheet(k, l + 0.025, r - 0.025, y, y + 0.122, -0.16, '#cbcec1')
+        sheet(k, l + 0.055, r - 0.108, y + 0.052, y + 0.081, -0.15, navy)
+      }
+    }
+  }
+  doorPanel(k, 4, -0.2, blue, 0.56)
+  // Raised stiles and rails, with a stone plinth below the panels.
+  k.box(middle, 0.08, 0.06, width, 0.23, 0.1, 'stone:#a8a395')
+  for (const y of [0.24, 0.6]) k.box(middle, y, 0.077, width, 0.09, 0.07, '#4766a4')
+  for (let i = 0; i <= 3; i++) k.box(left + 0.045 + (width - 0.09) * i / 3, 0.42, 0.075, 0.09, 0.28, 0.067, blue)
+}
+
+// The centre toplight has a slender bar. Small frames line the broad sill
+// and the lower part of the narrow bay is screened off in the photograph.
+function bays50(k: Kit) {
+  oriel(k, { x: 1.5, half: 1.27, front: 0.98, out: 0.42, low: 3.88, top: 5.2, lights: [1, 3, 1], transom: 0.7 })
+  oriel(k, { x: 3.95, half: 0.46, front: 0.24, out: 0.32, low: 3.88, top: 5.2, lights: [1, 1, 1], transom: 0.7 })
+  k.box(1.5, 4.96, 0.379, 0.023, 0.31, 0.032, white)
+  for (const [x, w, h] of [[0.72, 0.091, 0.11], [0.89, 0.13, 0.15], [1.53, 0.112, 0.19], [2.21, 0.102, 0.17]]) {
+    sheet(k, x - w / 2, x + w / 2, 3.95, 3.95 + h, 0.373, '#e3d4b4')
+    sheet(k, x - w / 3, x + w / 3, 3.98, 3.93 + h, 0.38, '#67544a')
+  }
+  sheet(k, 3.79, 4.11, 3.95, 4.39, 0.275, '#d9ba78')
+}
+
+function sign50(k: Kit) {
+  const iron = 'enamel:#232936'
+  k.box(2.42, 3.16, 0.135, 4.69, 0.71, 0.085, '#465c90')
+  k.box(2.56, 3.53, 0.23, 2.72, 0.086, 0.27, iron)
+  k.box(2.56, 3.48, 0.29, 2.57, 0.025, 0.1, white)
+  // The blade hangs from the right pier above head height.
+  k.box(4.63, 3.14, 0.21, 0.09, 0.52, 0.09, iron)
+  k.box(4.63, 3.35, 0.73, 0.058, 0.06, 1.12, iron)
+  k.rod(4.63, 2.99, 0.22, 4.63, 3.34, 0.68, 0.023, iron, 5)
+  for (const z of [0.55, 1.1]) k.box(4.63, 3.1, z, 0.025, 0.45, 0.025, iron)
+  k.box(4.63, 2.71, 0.835, 0.079, 0.37, 0.95, '#c9c9bd')
+  k.box(4.63, 2.71, 0.835, 0.084, 0.32, 0.9, '#243b79')
+}
+
 function shops(k: Kit) {
   // Number 52, with splayed white lintels and two dormers.
   unit(k, {
     at: [0, 5.25],
     brick: gault,
-    shop: { head: 2.6, board: 0.8, paint: '#e6e2dc', fascia: '#5b2150', cornice: '#4a1b42', stall: 0.55, riser: '#8a7a5c', lights: 3, transom: 2.1, door: { at: 4.35, tint: '#5b2150', deep: 0.25 }, pier: 0.42, pierTint: '#a18f69', seed: 1 },
-    lights: sashes(1.6, 3.7),
+    shop: {
+      head: 2.6, board: 0.8, paint: '#e6e2dc', fascia: '#722861', cornice: '#4a1b42',
+      stall: 0.55, riser: buffBrick, lights: 2, transom: 2.1,
+      door: { at: 4.35, tint: plum, deep: 0.25 }, pier: 0.42, pierTint: buffBrick,
+      room: '#2a262a', display: display52,
+    },
+    lights: sash52.map((x) => ({ x, w: 1.07, low: 3.76, top: 5.23, panes: [2, 1], head: 'none' })),
     more: (k, w) => {
-      for (const x of [1.6, 3.7]) {
-        const [a, b, y, t] = [x - 0.52, x + 0.52, 5.28, 5.52]
+      for (const x of sash52) {
+        const [a, b, y, t] = [x - 0.54, x + 0.54, 5.23, 5.52]
         k.tri([a, y, 0.02], [b, y, 0.02], [b + 0.12, t, 0.02], '#e4e1d8')
         k.tri([a, y, 0.02], [b + 0.12, t, 0.02], [a - 0.12, t, 0.02], '#e4e1d8')
       }
       downpipe(k, 0.06, eaves - 0.1, 3.5, dark, 0.09)
       downpipe(k, w - 0.12, eaves - 0.1, 3.5, '#e3e1da', 0.09)
-      k.box(0.55, 4.45, 0.09, 0.18, 0.32, 0.16, '#26272a')
+      k.box(0.33, 4.45, 0.09, 0.18, 0.32, 0.16, '#26272a')
     },
   })
+  // Pale return and lower lip framing the plum fascia.
+  for (const x of [0.06, 5.19]) k.box(x, 3, 0.117, 0.05, 0.8, 0.073, white)
+  for (const y of [2.62, 3.38]) k.box(2.625, y, 0.13, 5.08, 0.04, 0.052, white)
   // Number 50: a wide timber bay and a narrow one, blue shopfront.
   unit(k, {
     at: [5.25, 10.1],
     brick: gault,
-    shop: { head: 2.75, board: 0.85, paint: '#34508f', stall: 0.7, lights: 5, transom: 2.2, door: { at: 4, tint: '#34508f', deep: 0.2 }, pier: 0.16, seed: 4 },
-    more: (k) => {
-      oriel(k, { x: 1.5, half: 1.2, front: 0.92, out: 0.42, low: 3.88, top: 5.2, lights: [1, 3, 1], transom: 0.7 })
-      oriel(k, { x: 3.95, half: 0.46, front: 0.24, out: 0.32, low: 3.88, top: 5.2, lights: [1, 1, 1], transom: 0.7 })
+    shop: {
+      head: 2.75, board: 0.85, paint: blue, stall: 0.7, lights: 3, transom: 2.2,
+      door: { at: 4, tint: blue, deep: 0.2 }, pier: 0.16, room: '#1d2732', display: display50,
     },
+    more: bays50,
   })
+  k.at(5.25, 0, 0, 0, () => sign50(k))
   // Number 48: brown boards, a square clock and three steel shutters.
   unit(k, {
     at: [10.1, 14.7],
@@ -267,8 +386,12 @@ function parade(k: Kit) {
     ])
       k.rod(...a, ...b, 0.09, '#6e6353', 4)
   }
-  for (const u of [1.75, 3.75])
-    gabledDormer(k, { u, v: face + 0.95, w: 1.3, sill: eaves + 0.95 * pitch, eaves: 7.3, ridge: 7.95, pitch, cheek: '#5d6165', cover: slate, lights: 2, board: '#eceae4' })
+  for (const u of sash52) {
+    const v = face + 0.85, sill = eaves + 0.85 * pitch
+    gabledDormer(k, { u, v, w: 1.26, sill, eaves: 7.38, ridge: 7.88, pitch, cheek: '#5d6165', cover: slate, lights: 2, board: '#eceae4' })
+    k.box(u, (sill + 7.42) / 2, -v + 0.01, 1, 0.048, 0.052, white)
+    k.tri([u - 0.6, 7.38, -v + 0.01], [u + 0.6, 7.38, -v + 0.01], [u, 7.85, -v + 0.01], '#535257')
+  }
   // Stacks at the party walls: tall ones with buff pots, and low broad ones without.
   const tall = (u: number, pots: number, top = 9.55, tint: string[] = buff) => chimney(k, { u: [u - 0.3, u + 0.3], v: [3.9, 5.15], foot: 7.1, top, brick: soot, pots, tint, high: 0.5 })
   const broad = (u: number) => chimney(k, { u: [u - 0.36, u + 0.36], v: [3.6, 5.2], foot: 7.1, top: 8.95, brick: soot, pots: 0 })

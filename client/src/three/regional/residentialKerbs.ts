@@ -13,6 +13,23 @@ export type KerbFit = {
 }
 
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // Fitzwilliam Street runs west. Follow the north fronts of No 25 and
+  // the pharmacy, leaving about 1.4 m to the walls at their two corners.
+  // The dropped return to Trumpington Street is in fitzStreetCorner.ts.
+  w3993097: {
+    kerbs: [
+      [0, 0],
+      [0, -2.02],
+    ],
+    bends: {
+      0: [
+        [107.8, 0, 0],
+        [115.22, 0, -0.56],
+        [120.66, 0, -1.2],
+      ],
+    },
+  },
+
   // Gonville Place. The lowered kerb n9812656938 lies 4.90 m from the
   // axis, 27.4 m past Queen Anne Terrace. Carry the back just over the
   // parallel footway ribbons up to the fork for Mill Road. See streets/w52614856.
