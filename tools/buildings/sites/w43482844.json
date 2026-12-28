@@ -9,10 +9,16 @@
       "name": "West elevation and north return",
       "source": "https://commons.wikimedia.org/wiki/File:Brooklands_Lodge_-_geograph.org.uk_-_4986208.jpg",
       "windows": "The 12 March 2016 photograph shows a raised pale door with a divided fanlight, two paired Gothic casements with dark shutters, low basement lights, stone steps and two pairs of chimney pots. The 16 July 2023 view confirms the door and fanlight through foliage. The undated oblique view in the November 2016 Cambridgeshire Gardens Trust newsletter (fig. 10) shows the two openings on the north end. https://commons.wikimedia.org/wiki/File:Brooklands_Lodge_-_geograph.org.uk_-_7780695.jpg https://cambridgeshiregardenstrust.org.uk/wp-content/uploads/2019/11/cambridgeshire_gardens_trust_newsletter_2016_11-1.pdf#page=8"
+    },
+    {
+      "name": "Brooklands Lodge from across the brook",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklands_Lodge_-_geograph.org.uk_-_7184123.jpg",
+      "windows": "N Chadwick, 24 December 2021. The west front shows weathered buff brick with pale joints, a single Y in the door fanlight, smaller forks above the two casements in each window and shaped dark shutters. The slate ridge extends between the pairs of pots. Tints are estimates in diffuse winter light. Two fine horizontal rails flank the steps. Tawny grasses to the north and dense green shrubs to the south screen much of the lower wall."
     }
   ],
   "issues": [
-    "The 9 m regional eaves sample has no ridge estimate and is inconsistent with the low roof above the door. The model uses the 10.47 m frontage and door proportions to estimate 4.46 m eaves, 1.22 m roof rise and a threshold about 1.2 m above the brook-side ground.",
-    "The steps are shallower than in the photographs to keep the upper flight against the mapped wall. The semi-basement depth, chimney positions and garden-side openings are estimates. The south return follows the north. No occupancy is assumed. The viewpoint remains across the water on the public footway."
+    "The 9 m regional eaves sample has no ridge estimate and is inconsistent with the low roof above the door. The model uses the 10.47 m frontage and door proportions to estimate 4.46 m eaves and a threshold about 1.2 m above the brook-side ground. The 2021 view suggests a 5.47 m ridge and a 2.15 m rise allowing for perspective, assuming the ridge lies halfway back across the mapped footprint.",
+    "The steps are shallower than in the photographs to keep the upper flight against the mapped wall. The semi-basement depth, chimney positions and garden-side openings are estimates. The south return follows the north. No occupancy is assumed. The viewpoint remains across the water on the public footway.",
+    "The inner rails follow the compressed stair posts. Plant heights and spacing between the lodge and Hobson’s Brook (w784275647) are estimates from the 2021 view. The heavier railing across the water belongs to the public approach and is outside this model."
   ]
 }

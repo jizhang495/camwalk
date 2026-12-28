@@ -151,6 +151,10 @@ export default {
     [845, 707, 15.2, 9],
     [832.6, 729.4, 7, 4.5],
     [853, 694.5, 6.5, 4.5],
+    // Terrington House corner, looking from Hills Road, 5 June 2021.
+    // Estimate the left-hand crown and trunk relative to the office
+    // and the pavement from https://www.geograph.org.uk/photo/7061639
+    [...stPauls(10.2, -7.6), 10.6, 7.7],
   ],
   walls: [
     ...boundary.map((line, i) => wall('churchyard' + i, line, 0.35, 1)),

@@ -3,6 +3,7 @@ import { spray } from '../blocks/planting'
 import { sashWindow, type SashLights } from '../blocks/sashWindow'
 import type { Kit } from '../kit'
 import { gauged, halfRound, lining, planes, rect, roundRing, sides } from './bridgeLaneParts'
+import { panel, type Coat } from './homeFinish'
 import { plate, type Point } from './magdaleneRiver'
 import type { Bay, Cage, Stoop } from './portugalPlan'
 import { leaf, outline, type Hole } from './quaysideParts'
@@ -258,7 +259,7 @@ export function bay(
   b: Bay,
   [foot, head]: [number, number],
   storeys: Storey[],
-  { tint, frame, cap = 'metal:#7f878d', under = tint }: { tint: string; frame?: string; cap?: string; under?: string }
+  { tint, frame, cap = 'metal:#7f878d', under }: { tint: string | Coat; frame?: string; cap?: string; under?: string }
 ) {
   const { x, half, front, out } = b
   const plan: Vec2[] = [
@@ -267,6 +268,7 @@ export function bay(
     [x + front, out],
     [x + half, 0],
   ]
+  let distance = 0
   for (let i = 0; i < 3; i++) {
     const [p, q] = [plan[i], plan[i + 1]],
       run = Math.hypot(q[0] - p[0], q[1] - p[1])
@@ -281,7 +283,20 @@ export function bay(
           lights: i === 1 ? lights : side,
         })
       )
-      plate(k, rect(-run / 2, foot, run / 2, head), lights.map(outline), tint)
+      if (typeof tint === 'string') plate(k, rect(-run / 2, foot, run / 2, head), lights.map(outline), tint)
+      else {
+        // Keep the grain continuous round both corners and across the window openings.
+        const edge = run / 2,
+          phase = distance + edge
+        let low = foot
+        for (const { sill, h, w } of lights) {
+          panel(k, -edge, edge, low, sill, 0, tint, phase)
+          panel(k, -edge, -w / 2, sill, sill + h, 0, tint, phase)
+          panel(k, w / 2, edge, sill, sill + h, 0, tint, phase)
+          low = sill + h
+        }
+        panel(k, -edge, edge, low, head, 0, tint, phase)
+      }
       for (const o of lights) {
         const { sill, w, h, lights: n = 1 } = o,
           y = sill + h / 2
@@ -295,6 +310,7 @@ export function bay(
         } else k.box(0, sill - 0.04, 0.03, w + 0.12, 0.08, 0.14, '#e9e7e0')
       }
     })
+    distance += run
   }
   const flat = (y: number, paint: string, grow = 0) => {
     const [a, q, c, d] = plan.map(([u, v]): [number, number, number] => [
@@ -305,7 +321,7 @@ export function bay(
     k.tri(a, q, c, paint)
     k.tri(a, c, d, paint)
   }
-  if (foot > 0.5) flat(foot, under)
+  if (foot > 0.5) flat(foot, under ?? (typeof tint === 'string' ? tint : trim))
   // Lead or felt over the head, with a thin edge.
   flat(head + 0.07, cap, 0.07)
   flat(head - 0.005, frame ?? trim, 0.07)

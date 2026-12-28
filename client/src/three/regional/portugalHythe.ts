@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { at, halfRound, lining, planes, rect, sides } from './bridgeLaneParts'
+import { coat } from './homeFinish'
 import { plate } from './magdaleneRiver'
 import { bay, casements, doorRing, trim } from './portugalDoors'
 import type { Bay } from './portugalPlan'
@@ -9,13 +10,14 @@ import { outline } from './quaysideParts'
 // Hythe House, 21 to 22A Portugal Place: a terrace of the early C20 in orange-red
 // brick with white roughcast bays, round-arched doors and a steep tiled roof
 // that is cut off flat. Heights follow the 2022 lidar surface.
-// https://www.geograph.org.uk/photo/4448741 (26 April 2015), the row from the lane
-// https://www.geograph.org.uk/photo/517242 (5 August 2007), bays and doors
-// https://www.geograph.org.uk/photo/7795864 (27 April 2024)
+// https://www.greatercambridgeplanning.org/media/1533/historic-core-appraisal-2016-portugal-place.pdf
+// The map on p. 2 and schedule on p. 3 identify all three pebble-dashed houses.
+// https://www.geograph.org.uk/photo/1012119 (Sebastian Ballard, 11 October 2008)
+// Nos. 22 and 21 seen past No. 23. Sun on the panels makes the precise white an estimate.
 export const brick = 'brick:#dba987',
   tile = 'slate:#c9745c',
   leadFlat = 'metal:#8b9196',
-  roughcast = 'dash:#eeebe2',
+  roughcast = coat('dash:#eeebe2'),
   eaves = 5.95,
   crown = 8.6,
   /** Depth of the edge of the flat roof, and the reach of the eaves. */

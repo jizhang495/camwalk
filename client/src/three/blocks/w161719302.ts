@@ -1,6 +1,16 @@
 import { foundationLevel, wallFooting, wallProfile } from '../foundations'
 import { terrain, type Kit } from '../kit'
-import { archedSash, band, casement, lining, panel, pierced, wall, type Hole } from '../regional/libraryParts'
+import {
+  archBand,
+  archedSash,
+  band,
+  casement,
+  lining,
+  panel,
+  pierced,
+  wall,
+  type Hole,
+} from '../regional/libraryParts'
 import { pitched } from '../regional/placeParts'
 import { yawOf } from '../streetPlan'
 import { glazedEntrance } from './shopDisplays'
@@ -14,9 +24,12 @@ import type { BuildingDetail } from './types'
 // reference inform the entrance. See tools/buildings/sites/w161719302.json.
 // https://stas.org.uk/facilities-at-st-augustines/
 // https://www.cambridge.gov.uk/media/bsbfw2bv/st-augustines-church-01-720.jpg
-const gault = 'stock:#dcc69d'
-const arch = 'stock:#c9ab7b'
-const tile = 'slate:#aa5f47'
+// Tiger, 27 March 2021, looking WNW from Richmond Road. The gault is
+// pale even against the white painted bars. The red tiles sit in shade.
+// https://www.geograph.org.uk/photo/6788271
+const gault = 'stock:#e8efce:#c2b596:0.85'
+const arch = 'stock:#e2e6c6:#b8aa8b:0.86'
+const tile = 'plainClay:#553735'
 const white = '#eeeae0'
 const zinc = 'metal:#737b7b'
 const iron = 'metal:#484946'
@@ -66,34 +79,19 @@ function hall(k: Kit, foot: number) {
     k.cyl(10.5, (4.75 + foot) / 2, z, 0.046, 0.046, 4.75 - foot, iron, 8)
     for (const y of [0.75, 3.9]) k.box(10.44, y, z, 0.23, 0.035, 0.13, iron)
   }
-  k.at(6.425, 0, 0, 0, () => {
-    const high: Hole[] = [-1.62, 0, 1.62].map((x) => [x - 0.49, x + 0.49, 3.49, 4.55])
-    pierced(k, [-3.925, 3.925], [3.08, eaves], high, gault)
-    for (const hole of high) {
-      lining(k, hole, 0, -0.14, arch)
-      casement(k, hole, { frame: white, lights: 2, back: -0.14 })
-      band(k, hole[0] - 0.08, hole[1] + 0.08, 3.41, 3.49, 0.075, 'stone:#c6bb9d')
-    }
-    band(k, -3.925, 3.925, 4.67, 4.81, 0.052, arch)
-    // Louvred vent, coping and the small cross at the crown.
-    k.box(0, 5.83, 0.022, 0.78, 0.99, 0.083, arch)
-    k.box(0, 5.83, 0.067, 0.56, 0.82, 0.02, iron)
-    for (let i = 0; i < 7; i++) k.box(0, 5.49 + i * 0.108, 0.097, 0.56, 0.053, 0.08, zinc, 0.3)
-    k.box(0, 7.46, 0.08, 0.36, 0.31, 0.36, 'stone:#b8ab91')
-    k.box(0, 8.06, 0.08, 0.106, 1.17, 0.109, iron)
-    k.box(0, 8.28, 0.08, 0.73, 0.108, 0.114, iron)
-  })
-  k.at(6.425, 0, -15, Math.PI / 2, () =>
+  // Set the stock gable 16 cm behind the pierced street elevation so
+  // the central light can rise above the eaves. Keep the rear at -30 m.
+  k.at(6.425, 0, -15.08, Math.PI / 2, () =>
     pitched(k, {
-      w: 15,
+      w: 14.92,
       d: 3.925,
       eaves,
       ridge,
       finish: tile,
       wall: gault,
       over: 0.2,
-      verge: 0.12,
-      trim: white,
+      verge: 0.32,
+      trim: iron,
     })
   )
   chimney(k)
@@ -156,26 +154,84 @@ function light(k: Kit, hole: Hole, lights: number) {
   band(k, hole[0] - 0.046, hole[1] + 0.046, hole[2] - 0.074, hole[2] + 0.008, 0.065, 'stone:#d6d0bf')
 }
 
-function entrance(k: Kit, foot: number, sill: number) {
-  const door: Hole = [5.25, 7.6, sill, 2.69]
-  const lights: Hole[] = [
-    [1.8, 4.88, 0.39, 2.69],
-    [7.97, 9.92, 0.39, 2.69],
+// The painted heads fill the segment over flat-topped casements. Each
+// light has two columns of panes and three rows on either side of the rail.
+function frontLight(k: Kit, hole: Hole, lights: number) {
+  const [l, r, low, top] = hole
+  const w = r - l
+  const rise = w * 0.09
+  const spring = top - rise
+  const rail = (spring - low) / 2
+  lining(k, hole, 0, -0.12, gault)
+  archBand(k, { x: (l + r) / 2, w, spring, rise }, 0.19, 0.014, -0.12, arch, { fill: gault })
+  panel(k, l, r, spring, top, white, -0.12)
+  casement(k, [l, r, low, spring], { frame: white, lights, rail, back: -0.12, glass: 'glass:#364e49' })
+  for (let i = 0; i < lights; i++) {
+    const x = l + ((i + 0.5) * w) / lights
+    panel(k, x - 0.014, x + 0.014, low, spring, white, -0.086)
+  }
+  for (const row of [1, 2, 4, 5]) {
+    const y = low + (row * rail) / 3
+    panel(k, l, r, y - 0.014, y + 0.014, white, -0.082)
+  }
+  band(k, l - 0.05, r + 0.05, low - 0.076, low, 0.065, white)
+}
+
+function porch(k: Kit, sill: number) {
+  // Thin clear surround over the recessed double doors. Keep the
+  // projection within the former canopy. Depth is an estimate.
+  const glass = 'plateGlass:#9cbdb3'
+  const h = 2.84 - sill
+  lining(k, [-0.92, 0.92, sill, 2.84], 0, -0.34, white)
+  k.at(0, sill, -0.34, 0, () => glazedEntrance(k, 1.84, h, white, true))
+  const mid = sill + h / 2
+  k.box(0, mid, 0.64, 2.34, h, 0.014, glass)
+  k.box(0, 2.84, 0.32, 2.36, 0.018, 0.64, glass)
+  k.box(0, 2.84, 0.65, 2.38, 0.038, 0.04, iron)
+  k.box(0, mid, 0.653, 0.018, h, 0.018, iron)
+  for (const side of [-1, 1]) {
+    k.box(side * 1.18, mid, 0.32, 0.014, h, 0.64, glass)
+    k.box(side * 1.18, mid, 0.64, 0.03, h, 0.03, iron)
+    k.box(side * 1.18, 2.84, 0.32, 0.03, 0.03, 0.64, iron)
+    k.box(side * 0.08, sill + 1.29, 0.68, 0.03, 1.43, 0.07, zinc)
+  }
+}
+
+function front(k: Kit, foot: number, sill: number) {
+  const flank: Hole[] = [
+    [-2.76, -1.52, 1.65, 4.32],
+    [1.52, 2.76, 1.65, 4.32],
   ]
-  pierced(k, [0, 10.35], [foot, 3.08], [door, ...lights], gault)
-  for (const hole of lights) light(k, hole, 3)
-  lining(k, door, 0, -0.34, white)
-  k.at(6.425, sill, -0.34, 0, () => glazedEntrance(k, 2.35, 2.69 - sill, white, true))
-  k.box(6.425, 2.76, 0.225, 2.88, 0.104, 0.83, zinc)
-  k.box(6.425, 2.7, 0.66, 2.89, 0.107, 0.055, white)
-  k.at(0.89, 0, 0, 0, () => notices(k))
+  const top = 5.55
+  const half = 3.925
+  const shoulder = (half * (ridge - top)) / (ridge - eaves)
+  pierced(k, [-half, half], [foot, eaves], [...flank, [-0.92, 0.92, sill, eaves]], gault)
+  // Continue the same courses around the raised middle light to the apex.
+  k.tri([-half, eaves, 0], [-shoulder, eaves, 0], [-shoulder, top, 0], gault)
+  panel(k, -shoulder, -0.92, eaves, top, gault)
+  panel(k, 0.92, shoulder, eaves, top, gault)
+  k.tri([shoulder, eaves, 0], [half, eaves, 0], [shoulder, top, 0], gault)
+  k.tri([-shoulder, top, 0], [shoulder, top, 0], [0, ridge, 0], gault)
+  for (const hole of flank) frontLight(k, hole, 2)
+  frontLight(k, [-0.92, 0.92, 2.91, top], 3)
+  porch(k, sill)
+  band(k, -6.425, -1.2, 1.39, 1.46, 0.067, arch)
+  band(k, 1.2, half, 1.39, 1.46, 0.067, arch)
+  k.at(2.18, -0.81, 0, 0, () => notices(k))
+  // Narrow vent and iron cross above the middle arch.
+  k.box(0, 6.46, 0.007, 0.105, 0.62, 0.022, iron)
+  k.box(0, 7.95, 0.16, 0.068, 1.17, 0.085, iron)
+  k.box(0, 8.16, 0.16, 0.58, 0.066, 0.087, iron)
+}
+
+function entrance(k: Kit, foot: number, sill: number) {
+  k.at(6.425, 0, 0, 0, () => front(k, foot, sill))
+  panel(k, 0, 2.5, foot, 3.08, gault)
   wall(k, [0, -2.2], [0, 0], (w) => panel(k, -w / 2, w / 2, foot, 3.08, gault))
   k.box(1.25, 3.1, -1.07, 2.68, 0.17, 2.34, zinc)
-  k.box(5.175, 2.986, 0.085, 10.53, 0.16, 0.092, white)
-  for (const x of [0.1, 10.21]) {
-    k.cyl(x, (2.96 + foot) / 2, 0.088, 0.043, 0.043, 2.96 - foot, zinc, 7)
-    for (const y of [0.51, 2.39]) k.box(x, y, 0.066, 0.114, 0.04, 0.151, iron)
-  }
+  k.box(1.25, 2.986, 0.085, 2.68, 0.16, 0.092, iron)
+  k.cyl(0.1, (2.96 + foot) / 2, 0.088, 0.043, 0.043, 2.96 - foot, zinc, 7)
+  for (const y of [0.51, 2.39]) k.box(0.1, y, 0.066, 0.114, 0.04, 0.151, iron)
   // A low side extension turns into the court behind the front wall.
   wall(k, [-2.7, -2.2], [0, -2.2], (w) => {
     const hole: Hole = [-0.87, 0.87, 0.9, 2.58]
@@ -207,18 +263,24 @@ function entrance(k: Kit, foot: number, sill: number) {
     k.box(-1.51, 3.39, z, 1.14, 0.03, 1.58, 'glass:#63777d')
   }
   if (k.scope !== 'building')
-    terrain(k, () =>
-      k.convexGround(
-        [
-          [0, -0.04],
-          [0, 3.91],
-          [10.35, 3.91],
-          [10.35, -0.04],
-        ],
-        -0.03,
-        'flags:#c6bdab'
-      )
-    )
+    terrain(k, () => {
+      // Same forecourt boundary. Pale flags lead to the door between
+      // darker small pavers. Their exact bond is unclear in the photo.
+      const pave = (l: number, r: number, finish: string) =>
+        k.convexGround(
+          [
+            [l, -0.04],
+            [l, 3.91],
+            [r, 3.91],
+            [r, -0.04],
+          ],
+          -0.03,
+          finish
+        )
+      pave(0, 5.24, 'setts:#aa9e86')
+      pave(5.24, 7.61, 'flags:#ebdfc2')
+      pave(7.61, 10.35, 'setts:#aa9e86')
+    })
 }
 
 const model: BuildingDetail = {

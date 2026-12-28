@@ -175,9 +175,12 @@ export default {
     ],
     // Eastern Gate hotel. The curved east nose is in the footprint.
     // The 2010 presentation shows three brick and two cedar floors and
-    // rooftop plant. A 2013 photograph places access on Harvest Way.
+    // rooftop plant. The accessible entrance is on Harvest Way. Steps
+    // rise inside the projecting bay on Newmarket Road (edge 18).
     // https://democracy.cambridge.gov.uk/mgAi.aspx?ID=1470
     // https://www.cambridge2000.com/cambridge2000/html/2013/P70618918.html
+    // https://www.travelodge.co.uk/hotels/577/Cambridge-Newmarket-Road-hotel
+    // https://www.geograph.org.uk/photo/5219958
     [
       'w238100179',
       'cityFlats',
@@ -193,9 +196,19 @@ export default {
         usual: ['F'],
         pitch: 3.15,
         sizes: { F: [1.05, 1.98, 1] },
-        finishes: { c: 'board:#976e52' },
+        finishes: { c: 'board:#976e52', m: 'board:#454749' },
         usualClad: ['c', 'c', '.', '.', '.'],
         streetClad: ['c', 'c', '.', '.', '.'],
+        // Leave the backing for the two unequal screens in places/newmarketHotel.ts.
+        clad: { 18: ['m'] },
+        widths: { 18: [0.22, 5.74, 0.22] },
+        recesses: {
+          18: {
+            deep: 0.1,
+            sill: 0,
+            screen: { deep: 2.2, frame: '#41464b', glass: 'lamplitGlass:#87908d', fullHeight: true },
+          },
+        },
         bands: [[9.4, 0.17, 'zinc:#6e6f70']],
         walls: {
           0: ['FFFg', 'XXXg'],
@@ -204,7 +217,7 @@ export default {
           8: ['FFF', 'XXX'],
           10: ['FFFFFFFFFFFFF', 'XXFFFFFFFFFFF'],
           16: ['FFFFFFFFFFFFFFF', 'FFFXXXFFFFXXFFF'],
-          18: ['gg'],
+          18: ['...', '.X.'],
           20: ['FFFFFFFgFFF', 'FFFFFFFgFFF'],
         },
         plant: [
