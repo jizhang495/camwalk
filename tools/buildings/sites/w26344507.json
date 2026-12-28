@@ -4,7 +4,7 @@
       "name": "Great St Mary’s south porch",
       "address": "St Mary’s Passage",
       "source": "https://panoramax.openstreetmap.fr/#focus=pic&pic=6d6cba24-be4b-4b0d-90d8-00df60a24e84",
-      "windows": "The 11 December 2025 photograph shows a three-light window behind the gable, a figure above the entrance and small openings below the four-light window towards Senate House Hill."
+      "windows": "The 11 December 2025 photograph by kkbbxym shows a three-light window behind the gable and a projecting carved niche above the entrance. Cusped lights, two small ventilators and the row of openings below the sill distinguish the four-light window towards Senate House Hill. The bays to the east have darker medallions below their transoms."
     },
     {
       "name": "Great St Mary’s south aisle",
@@ -20,7 +20,8 @@
     }
   ],
   "issues": [
-    "The porch footprint follows the mapped outline. Roof height, depth of the arch and window reveals, lower opening count and spacing towards the stair turret are estimates. The south aisle repeats sections of the credited churchyard photograph."
+    "The porch footprint follows the mapped outline. Roof height, depth of the arch and window reveals, lower opening count and spacing towards the stair turret are estimates.",
+    "The shield patterns, figure, small finials and stone weathering are simplified. The north aisle still uses the south window proportions and needs independent photographic evidence."
   ],
   "lastVerified": "2026-12-19"
 }

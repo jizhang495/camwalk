@@ -15,6 +15,7 @@ import { streetTrees } from '../geo/streetTrees'
 import { boundarySpan } from './regional/boundarySpan'
 import { parkingGuards } from './regional/parkingPlan'
 import { placeFences } from './regional/places'
+import { jesusDitch } from './regional/places/plans/jesusDitch'
 import { openRings } from './regional/openings'
 import { sidgwickWall } from './regional/sidgwickWall'
 import { coleridgeFurniture } from './regional/coleridgePlan'
@@ -429,6 +430,7 @@ export const waterAreas = [
     f.id === 'r1943297' ? { ...f, holes: millPondIslands.map((island) => island.points) } : f
   ),
   ...region.water.filter((f) => f.id !== lammasSpan),
+  jesusDitch,
 ]
 // The tree renderer streams the regional canopy. Reserve the same stems
 // for landing, routing and walking even before those cells arrive.

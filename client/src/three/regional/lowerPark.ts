@@ -37,17 +37,20 @@ import { cut, downpipe, face } from './tenisonMasonry'
 
 // 19 to 43 Lower Park Street. Sources and dates are in lowerParkPlan.ts.
 type P = [number, number, number]
-// The brick is as sooty as that of Park Street. The scan is darker than the tint.
-const brick = 'stock:#d8dbce',
-  arches = 'stock:#f0ecd0',
-  sooty = 'stock:#bbbdb6',
+// From Jesus Green the weathered buff stock reads cooler than the arches,
+// with pale sashes and distinct red pots against the trees. Bill Boaden,
+// 23 May 2014, https://www.geograph.org.uk/photo/4027559. Tints estimated
+// in different light, retaining the soot at the foot and on the stacks.
+const brick = 'stock:#f0edf9:#c2b6aa:0.89',
+  arches = 'stock:#f5ede0',
+  sooty = 'stock:#bcbfd1',
   slates = 'slate:#8b8c90',
   crest = '#76746f',
   lead = 'metal:#9aa1a8',
   black = 'metal:#282a28',
-  white = '#efeadd',
+  white = '#faf9f4',
   green = 'enamel:#285843',
-  clay = 'matte:#b5613f',
+  clay = ['matte:#d47855', 'matte:#c8694b', 'matte:#da7553'],
   flags = 'pavement:#c9c2b4',
   stone = 'stone:#b8ad99',
   timber = 'matte:#4a443c'
@@ -129,7 +132,7 @@ function brickwork(k: Kit, l: number, r: number, base: number, top: number, hole
   )
 }
 
-const glass = ['glass:#354153', 'glass:#3d4854', 'glass:#2f3a49', 'glass:#6f7a80']
+const glass = ['glass:#586774', 'glass:#71818a', 'glass:#454f5e', 'glass:#97a2a6']
 /** White sash of twelve panes in a flat box, which lies flush with the brick. */
 function boxSash(k: Kit, o: Arched, seed: number, paint = white) {
   const { x, w, low, spring } = o
@@ -161,8 +164,8 @@ function boxSash(k: Kit, o: Arched, seed: number, paint = white) {
     k.box(x, y, z, wide, h, 0.02, pane)
     for (const s of [-1, 1]) k.box(x + s * (wide / 2 - 0.018), y, z + 0.015, 0.04, h, 0.045, paint)
     k.box(x, upper ? y1 - 0.02 : y0 + 0.035, z + 0.017, wide, upper ? 0.04 : 0.07, 0.045, paint)
-    for (const s of [-1, 1]) k.box(x + (s * wide) / 6, y, z + 0.018, 0.021, h, 0.022, paint)
-    k.box(x, y + (upper ? -0.005 : 0.015), z + 0.019, wide, 0.021, 0.022, paint)
+    for (const s of [-1, 1]) k.box(x + (s * wide) / 6, y, z + 0.018, 0.025, h, 0.022, paint)
+    k.box(x, y + (upper ? -0.005 : 0.015), z + 0.019, wide, 0.025, 0.022, paint)
   }
   k.box(x, mid, -0.052, wide, 0.042, 0.07, paint)
   // Sides and sill of the box behind the flat front, and a dark room, so that no daylight shows past the sashes.
@@ -533,13 +536,16 @@ function chimney(k: Kit, [x, z]: Vec2, yaw: number, high: number, seed: number, 
       k.box(0, top - 0.1, 0, w + 0.09, 0.02, d + 0.09, '#6d675c')
       k.box(0, top - 0.005, 0, w - 0.1, 0.05, d - 0.1, '#7d786f')
     })
+    // The exposed pots are just under half the height of the upper
+    // sashes in the view from the Green. Keep their narrow rolled lip.
     for (let i = 0; i < pots; i++) {
       const v = out + (i - (pots - 1) / 2) * (1.26 / pots),
         n = seed * 3 + i,
-        h = 0.6 + (n % 4) * 0.03
-      k.cyl(0, top + h / 2, v, 0.098, 0.12, h, clay, 10)
-      k.cyl(0, top + h - 0.02, v, 0.122, 0.122, 0.05, clay, 10)
-      k.cyl(0, top + h + 0.008, v, 0.085, 0.085, 0.01, '#2f2a27', 10)
+        h = 0.74 + (n % 4) * 0.03,
+        pot = clay[(seed + i) % clay.length]
+      k.cyl(0, top + h / 2, v, 0.106, 0.12, h, pot, 10)
+      k.cyl(0, top + h - 0.02, v, 0.132, 0.132, 0.05, pot, 10)
+      k.cyl(0, top + h + 0.008, v, 0.094, 0.094, 0.01, '#2f2a27', 10)
       if (n % 7 === 2)
         for (const y of [0.3, 0.38, 0.46]) k.cyl(0, top + y, v, 0.124, 0.124, 0.03, 'matte:#8d4a35', 10)
     }

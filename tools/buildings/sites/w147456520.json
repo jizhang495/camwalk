@@ -6,6 +6,11 @@
       "windows": "Cambridge 2000, 24 April 2000. The seven bays have paired transomed lights, carved shields, openwork battlements, two tall pinnacles and a bellcote directly over the deep pointed doorway. There is a narrower entrance in the second bay from the left."
     },
     {
+      "name": "Bellcote from Sidney Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Sidney_Street_-_View_ENE_on_the_Wisteria_of_Sidney_Sussex_College_-_Buildings_altered_in_early_19th_Century_to_the_designs_of_Sir_Jeffrey_Wyattville.jpg",
+      "windows": "Txllxt TxllxT, 12 September 2010, looking east-northeast. A round teal dial in a projecting hood sits below the opening. Sky shows above, beside and below the hanging bell. Stepped shoulders flank the pointed arch and three pinnacles rise above the gable."
+    },
+    {
       "name": "Garden side above the Mong gallery",
       "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9042325.html",
       "windows": "Cambridge 2000, 4 September 2000. Deep hood moulds, a continuous sill course and grouped chimneys behind the white entrance canopy."
@@ -18,6 +23,7 @@
   ],
   "issues": [
     "The college plan identifies the Old Library and Chapel as adjoining ranges. The entrance facing Chapel Court is on way 147456520. The chapel projects farther south on way 147456533. https://www.sid.cam.ac.uk/sites/default/files/2025-07/guest_handbook.pdf#page=7",
-    "The existing clock and bell from SidneyCollege now follow this wall and its foundation. The previous registration left the clock suspended several metres out in the court. The EA 9 m eaves and 11.4 m ridge guide the roof. The arch depth, arms, parapet carving, stacks and window spacing behind the gallery are estimates."
+    "The clock and bell from SidneyCollege follow this wall and its foundation. The previous registration left the clock suspended several metres out in the court. The EA 9 m eaves and 11.4 m ridge guide the roof. The arch depth, arms, parapet carving, stacks and window spacing behind the gallery are estimates.",
+    "The bell profile, hanging depth, crest heights and simple hour marks are estimated from the street photograph. The hands are fixed at approximately 1:40."
   ]
 }

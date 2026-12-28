@@ -3,6 +3,7 @@ import type {Kit} from '../kit'
 import {crossWindow,plinth} from '../SenateHill'
 import {bicycle} from '../furniture'
 import { downpipe, grille, laneFooting, vent, waterTable } from './caiusLane'
+import { caiusWest } from './caiusWest'
 
 // Tree Court's Trinity Street range. The Senate House return and corner
 // oriel are already surveyed separately in SenateHill.
@@ -206,6 +207,13 @@ export default {
   view:[41.04,-220.43,33.91,-216.18,5.39],eaves:14.56,wall:'portland:#c0a785',
   facade(k,face){
     const {w,x,z,yaw,h}=face
+    if (
+      Math.hypot(face.a[0] - 5.91, face.a[1] + 188.47) < 0.05 &&
+      Math.hypot(face.b[0] - 5.82, face.b[1] + 183.62) < 0.05
+    ) {
+      caiusWest(k, face)
+      return true
+    }
     if(Math.cos(yaw)<-.93 && z< -251 && z> -253 && w>24){
       // Trinity Lane is the darker northern return. Keep the tall
       // basement, guards and the narrow openings distinct from the lodge.

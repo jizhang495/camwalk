@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Foundress Court, Pembroke College",
+      "address": "Tennis Court Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Tennis_Court_Road_and_Pembroke_College_Foundress_Court_-_geograph.org.uk_-_6236289.jpg",
+      "windows": "John Sutton, 12 August 2019, CC BY-SA 2.0. The sundial sits above two recessed lights. Three bays turn onto the road, with blank stone panels at first-floor level, slits at the top and grey service gates below."
+    },
+    {
+      "name": "Foundress Court terrace return",
+      "address": "Tennis Court Terrace, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Tennis_Court_Terrace_-_geograph.org.uk_-_6236285.jpg",
+      "windows": "John Sutton, 12 August 2019, CC BY-SA 2.0. The return above the brick boundary has a plain limestone face and thin dark roof edge. The lower wing is visible at the left edge of the sundial photograph."
+    }
+  ],
+  "lastVerified": "2019-08-12",
+  "issues": [
+    "The two-storey return is estimated at 6.17 m from the photographed roofline and the neighbouring south range. The EA 2022 grid records only heights above the main eaves. Unseen openings and the service gate depths are estimates.",
+    "The sundial lines, figures, fixing and rod are approximations from a street photograph. Some incisions are obscured. The dial is not calibrated to show solar time.",
+    "The upper clerestory lights in Smb1001’s 19 March 2022 view of the terrace boundary are on the adjacent south range w31774332. Wall w136601353 is separate."
+  ]
+}

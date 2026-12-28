@@ -10,6 +10,7 @@ import { usePrepareShader } from './Optics'
 import { Panels } from './MarketPhoto'
 import type { Kit } from './kit'
 import { nightGlow } from './materials'
+import { gateCurve, gateLights, gateOak, gateTowerFace } from './trinityGateMasonry'
 import { shopFacades, shopTrim, shopWall, shopHeights } from './trinityShops'
 
 // The eastern elevation and its two octagonal towers on w151179441.
@@ -43,8 +44,8 @@ export function eastGate() {
     [-3.81, 0],
     [3.81, 0],
   ]
-  // The masonry itself is a ruler. Project the main lower & upper floors,
-  // then reproject individual carved reliefs on their proud stone blocks.
+  // Keep the carving and inscription on their individual stone blocks.
+  // The oak, windows, plain ashlar and octagonal shafts are in gateDetails.
   const relief = (x: number, y: number, r: number, b: number, z: number) => {
     p.patch(
       wall,
@@ -56,43 +57,39 @@ export function eastGate() {
       z
     )
   }
-  relief(622, 697, 1297, 1688, 0.184)
-  // One photograph has a temporary site barrier and visitors at the base.
-  // Carry the clear oak boards and side jambs down to the original sill.
-  p.patch(wall, 0, 1, 1.72, 4.6, [632, 1686, 1283, 1686, 1266, 1932, 638, 1932], 0.183)
-  p.patch(wall, 0, 0.623, 0, 1.72, [639, 1836, 1034, 1836, 1034, 1951, 639, 1951], 0.183)
-  p.patch(wall, 0.623, 1, 0, 1.72, [1034, 1855, 1262, 1855, 1262, 1950, 1034, 1950], 0.183)
-  p.patch(wall, 0.693, 0.918, 0.02, 1.77, [692, 1833, 819, 1833, 819, 1988, 692, 1988], 0.19)
-  relief(913, 1133, 1017, 1455, 0.388)
-  relief(854, 1472, 1069, 1607, 0.338)
+  relief(622, 697, 1297, 817, 0.184)
+  relief(622, 1455, 1297, 1685, 0.184)
+  relief(887, 1133, 1037, 1455, 0.186)
+  // Follow the curved underside of the carved spandrel down to the two
+  // jambs. The lower vertices tuck just inside the projecting stone hood.
+  for (let j = -12; j <= 12; j++) {
+    const t = j / 12,
+      u = gateCurve(t),
+      x = 2.16 + 1.2 * u,
+      tex = (1155 + 100 * u) / 1920
+    const n = p.positions.length / 3
+    p.positions.push(x, 1.757 + 1.11 * (1 - Math.abs(t)), 0.185, x, (2100 - 1685) / 90, 0.185)
+    p.uv.push(tex, 1 - (1846 + 78 * Math.abs(t)) / 2261, tex, 1 - 1685 / 2261)
+    if (j > -12) p.faces.push(n - 2, n, n + 1, n - 2, n + 1, n - 1)
+  }
   relief(916, 874, 1004, 962, 0.267)
   for (const x of [624, 770, 916, 1062, 1207]) relief(x, 653, x + 87, 704, 0.242)
-  // Map the unobscured upper courses around the eight sides of both
-  // turrets. Lower parts reuse a worn brick course clear of the trees.
-  for (const side of [-1, 1]) {
-    const point = (angle: number): Vec2 => [side * 5.1 + 1.647 * Math.sin(angle), 1.647 * Math.cos(angle)]
-    for (let i = 0; i < 8; i++) {
-      const edge: [Vec2, Vec2] = [point(((i - 0.5) * Math.PI) / 4), point(((i + 0.5) * Math.PI) / 4)]
-      for (const [bottom, top] of [
-        [0.5, 5.12],
-        [5.12, 9.12],
-        [9.12, 13.84],
-        [13.84, 18.65],
-      ]) {
-        const u = (i + (bottom > 9 ? 0 : 1)) % 2 === 0 ? 444 : 1371
-        p.patch(edge, 0, 1, bottom, top, [u, 422, u + 100, 422, u + 100, 822, u, 822], 0.012)
-      }
-    }
-  }
   return p.geometry()
 }
 
 function gateDetails(k: Kit) {
   // The gatehouse spans the old King's Hall range. The street door is closed.
   k.box(0, 11.55, -3.66, 10.26, 7.53, 7.47, 'brick:#af9383')
-  k.box(0, 7.69, 0.09, 7.64, 15.38, 0.14, ashlar)
+  k.box(0, 7.69, 0.09, 7.64, 15.38, 0.14, 'portland:#e7f0ff')
   k.box(0, 15.466, -3.61, 10.14, 0.294, 7.28, shaded)
-  for (const y of [0.18, 5.09, 7.22, 11.85, 14.45]) k.box(0, y, 0.212, 7.6, 0.078, 0.213, shaded)
+  for (const y of [5.09, 7.22, 11.85, 14.45]) k.box(0, y, 0.212, 7.6, 0.078, 0.213, shaded)
+  // The low plinth stops at the door jambs.
+  for (const [l, r] of [
+    [-3.8, -3.344],
+    [0.484, 1.096],
+    [3.224, 3.8],
+  ])
+    k.box((l + r) / 2, 0.18, 0.212, r - l, 0.078, 0.213, shaded)
   k.box(0, 9.01, 0.218, 1.124, 3.5, 0.313, shaded)
   k.box(0, 6.223, 0.22, 2.371, 1.48, 0.216, shaded)
   k.box(0.038, 13.133, 0.21, 0.976, 0.966, 0.099, trim)
@@ -109,6 +106,7 @@ function gateDetails(k: Kit) {
         k.box(x + sx * 0.985, yy, 0.195, 0.056, 1.973, 0.092, ashlar)
       }
   }
+  gateLights(k)
   // Segmental mouldings over the two portals, with a narrower wicket.
   for (const [x, start, rise, r] of [
     [-1.43, 2.815, 1.55, 1.914],
@@ -132,7 +130,7 @@ function gateDetails(k: Kit) {
           v = b
         }
       }
-    k.box(x, 1.21, 0.201, 0.036, 2.42, 0.066, lead)
+    gateOak(k, x, start, rise, r)
   }
   for (let i = -2; i <= 2; i++) k.box(i * 1.65, 15.82, 0.004, 1.002, 0.553, 0.427, ashlar)
   for (const s of [-1, 1]) {
@@ -143,19 +141,15 @@ function gateDetails(k: Kit) {
       k.cyl(x, y, 0, 1.635, 1.72, 0.133, ashlar, 8, 0, Math.PI / 8)
       k.cyl(x, y - 0.091, 0, 1.684, 1.656, 0.073, shaded, 8, 0, Math.PI / 8)
     }
-    k.cyl(x, 18.993, 0, 1.657, 1.657, 0.593, ashlar, 8, 0, Math.PI / 8)
+    const cap = 'portland:#d1d7dc'
+    k.cyl(x, 18.993, 0, 1.657, 1.657, 0.593, cap, 8, 0, Math.PI / 8)
     for (let i = 0; i < 8; i++) {
       k.at(x, 0, 0, (i * Math.PI) / 4, () => {
         for (const side of [-1, 1]) {
-          k.box(side * 0.471, 19.479, 1.368, 0.383, 0.439, 0.326, ashlar)
-          k.box(side * 0.472, 19.726, 1.37, 0.405, 0.081, 0.363, shaded)
+          k.box(side * 0.471, 19.479, 1.368, 0.383, 0.439, 0.326, cap)
+          k.box(side * 0.472, 19.726, 1.37, 0.405, 0.081, 0.363, 'portland:#b1b6bc')
         }
-        if (i === 0 || i === (8 - s) % 8)
-          for (const y of [3.93, 8.13, 12.66]) {
-            k.box(0, y, 1.556, 0.373, 0.877, 0.079, ashlar)
-            k.box(0, y + 0.03, 1.605, 0.162, 0.62, 0.028, '#352e2a')
-            k.cyl(0, y - 0.02, 1.631, 0.018, 0.018, 0.585, lead, 6)
-          }
+        gateTowerFace(k, s, i)
       })
     }
   }

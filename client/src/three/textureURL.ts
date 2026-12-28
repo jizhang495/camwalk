@@ -25,7 +25,6 @@ export function photoFallbackURL(source: string): string | undefined {
 // have finished building. Only the small images need an early start.
 export const skyline = {
   senate: '/senate/south.jpg',
-  schools: '/senate/schools.jpg',
   caius: '/senate/caius.jpg',
   stmary: '/market-photo/stmary.jpg',
 }

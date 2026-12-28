@@ -2,6 +2,7 @@ import * as T from 'three'
 import { paintedPanels } from './KingStreetArt'
 import { xuMosaic } from './XuPaths'
 import { releaseSurfaceWear, shelter, useStreetLevel, wallWear } from './surfaceWear'
+import { releaseWeatheredOak, weatheredOak } from './weatheredOak'
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import {
   applyPhotoCrop,
@@ -61,6 +62,7 @@ export function releaseSharedTextures() {
   instanceDepth.dispose()
   clearDormantPhotos()
   releaseSurfaceWear()
+  releaseWeatheredOak()
   for (const map of uploaded) map.dispose()
   for (const map of maps.values()) map.dispose()
 }
@@ -160,8 +162,7 @@ export function districtPhotos() {
   }
 }
 
-// The market shots are also used for detailed sash and casement windows
-// on nearby buildings. Share one decode per source across the whole city.
+// Share one decode per source across the whole city.
 export function photo(file: string, usage: Usage = 'district') {
   return cachedPhoto(file, usage)
 }
@@ -243,8 +244,6 @@ function loadPhoto(file: string, usage: Usage) {
     }
     // Nearby streets can be mounted behind the camera. Leave those
     // textures on the CPU until Three actually draws their elevations.
-    // The original Market Hill WebPs also supply close sash and casement
-    // windows. Avoid decoding them synchronously in the middle of a draw.
     const prepared = usage === 'district' && url !== file ? undefined : firstUpload(map, url)
     if (prepared) void prepared.catch(recover)
     else map = new T.TextureLoader().load(url, undefined, undefined, recover)
@@ -252,71 +251,92 @@ function loadPhoto(file: string, usage: Usage) {
   return map
 }
 
-// Upper-left, upper-right, lower-right, lower-left in the original image.
-// Assign a stable crop per window instead of repeating one strip of glazing.
-const sashWindows = [
-  [315, 726, 438, 721, 427, 952, 300, 956],
-  [556, 713, 687, 708, 688, 949, 551, 952],
-  [567, 428, 683, 418, 684, 588, 565, 596],
-  [809, 406, 934, 393, 942, 568, 813, 579],
-  [340, 451, 450, 442, 442, 604, 331, 609],
-]
-const casements = [
-  [807, 428, 875, 406, 877, 500, 806, 518],
-  [683, 601, 742, 587, 743, 681, 682, 694],
-  [1086, 531, 1153, 517, 1157, 630, 1089, 640],
-  [807, 569, 877, 552, 881, 659, 809, 670],
-  [1090, 710, 1158, 702, 1161, 841, 1094, 845],
-]
-function sash(large: boolean) {
-  const map = photo(large ? '/market-photo/guildhall.webp' : '/market-photo/12.webp')
-  const samples = large ? casements : sashWindows
-  const uv = (p: number[]) => new T.Vector4(p[0] / mapW, 1 - p[1] / mapH, p[2] / mapW, 1 - p[3] / mapH)
-  const mapW = large ? 1769 : 1280,
-    mapH = large ? 1224 : 1707
-  const mat = new T.MeshStandardMaterial({ map, roughness: 0.38, metalness: 0.11, envMapIntensity: 1.15 })
+// A complete opening occupies one Kit box. Work in metres on its front
+// and back, with a solid painted edge on the narrow returns. Keep the
+// glazing pattern fixed for a whole bay, varying only the room behind it.
+function sash(casement: boolean) {
+  const mat = new T.MeshStandardMaterial({ roughness: 0.38, metalness: 0.11, envMapIntensity: 1.15 })
   mat.onBeforeCompile = (shader) => {
     useStreetLevel(shader)
-    shader.uniforms.topEdge = { value: samples.map((q) => uv(q)) }
-    shader.uniforms.bottomEdge = { value: samples.map((q) => uv([q[6], q[7], q[4], q[5]])) }
+    shader.uniforms.casement = { value: casement }
     shader.uniforms.nightGlow = nightGlow
+    const opening = `
+      uniform bool casement;
+      varying vec2 sashUv, sashSize, sashGrid;
+      varying float bulb;
+    `
     shader.vertexShader =
-      `uniform vec4 topEdge[5],bottomEdge[5]; varying float bulb; varying vec2 sashUv;\n` +
+      opening +
       shader.vertexShader.replace(
         '#include <uv_vertex>',
-        `
-      #include <uv_vertex>
-      bulb = fract(52.982 * fract(dot(instanceMatrix[3].xyz,vec3(.06711,.00583,.0147))));
-      int tile = min(4,int(5.*bulb));
-      sashUv=uv;
-      vec4 edges = mix(bottomEdge[tile],topEdge[tile],uv.y);
-      vMapUv = mix(edges.xy,edges.zw,uv.x);
-    `
+        `#include <uv_vertex>
+        #ifdef USE_INSTANCING
+          sashSize=max(vec2(.01),vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz)));
+          bulb=fract(52.982*fract(dot(instanceMatrix[3].xyz,vec3(.06711,.00583,.0147))));
+        #else
+          sashSize=vec2(1.2,1.8);
+          bulb=.5;
+        #endif
+        sashUv=position.xy+.5;
+        // Wide college lights have two physical mullions at the thirds.
+        // Narrow sashes need only a meeting rail. Retain the short cellar
+        // lights and dormers without squeezing four rows into them.
+        if (casement) {
+          float bays=sashSize.x>=1.4 ? 3. : 2.;
+          sashGrid=vec2(bays*max(1.,floor(sashSize.x/(bays*.224)+.5)),max(2.,floor(sashSize.y/.308+.5)));
+        } else {
+          float columns=sashSize.x<.9 ? 1. : (sashSize.x<1.18 ? 2. : 3.);
+          float rows=sashSize.y<.91 ? 1. : (sashSize.y<1.48 || columns<2. ? 2. : 4.);
+          sashGrid=vec2(columns,rows);
+        }`
       )
     shader.fragmentShader =
-      'varying float bulb; varying vec2 sashUv; uniform float nightGlow;\n' +
+      opening +
+      'uniform float nightGlow;\n' +
       shader.fragmentShader.replace(
         '#include <emissivemap_fragment>',
-        `
-      #include <emissivemap_fragment>
-      float pane=1.-smoothstep(.43,.75,sampledDiffuseColor.r);
-      ${windowReflection}
-      totalEmissiveRadiance+=pane*skyReflection*.59;
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.24,.64,.12))),.36);
-      diffuseColor.rgb*=.47+.56*fract(bulb*17.3);
-      // Let light through the individual panes. Retain the meeting rails
-      // and curtain shadows even when the photograph is in a dark crop.
-      vec2 frame=abs(sashUv-.5);
-      vec2 paneUv=sashUv*vec2(2.,4.);
-      vec2 grid=abs(fract(paneUv)-.5);
-      vec2 aa=fwidth(paneUv)*.5+.001;
-      vec2 bars=1.-smoothstep(.474-aa,.474+aa,grid);
-      float glazing=bars.x*bars.y*(1.-smoothstep(.419,.466,max(frame.x,frame.y)));
-      float draw=.18+.225*fract(bulb*17.);
-      float curtain=mix(1.,.32+.11*sin(91.*sashUv.x),smoothstep(draw-.02,draw+.08,frame.x));
-      float room=curtain*glazing*(.39+.61*sashUv.y)*(.39+.53*bulb);
-      totalEmissiveRadiance+=nightGlow*step(.63,fract(bulb*13.))*pane*vec3(1.,.36+bulb*.23,.145)*room;
-    `
+        `#include <emissivemap_fragment>
+        vec2 pitch=sashSize/sashGrid;
+        vec2 pixel=max(vec2(.0001),fwidth(sashUv)*sashSize);
+        vec2 frame=min(sashUv,1.-sashUv)*sashSize;
+        vec2 paneUv=sashUv*sashGrid;
+        vec2 distanceToBar=abs(fract(paneUv+.5)-.5)*pitch;
+        // Box-filter even very fine bars, then blend to their mean coverage
+        // as each pane approaches a pixel. A dark room stays dark at range.
+        float bar=casement ? .012 : .021;
+        vec2 bars=min(clamp((.5*bar-distanceToBar)/pixel+.5,0.,1.),bar/pixel);
+        vec2 blur=smoothstep(.24,.76,pixel/pitch);
+        bars=mix(bars,bar/pitch,blur);
+        float stile=casement ? .038 : .046;
+        vec2 wood=max(bars,clamp((stile-frame)/pixel+.5,0.,1.));
+        if (!casement && sashGrid.y>1.) {
+          float rail=abs(sashUv.y-.5)*sashSize.y;
+          wood.y=max(wood.y,clamp((.028-rail)/pixel.y+.5,0.,min(1.,.056/pixel.y)));
+        }
+        float pane=(1.-wood.x)*(1.-wood.y);
+        float detail=1.-max(blur.x,blur.y);
+        float light=fract(bulb+dot(floor(paneUv),vec2(.371,.613)));
+        vec3 room=vec3(.067,.073,.079)*(.5+.65*bulb+.48*sashUv.y);
+        // A pair of curtains drawn back by different amounts. Fade the
+        // folds before they flicker in the long view down the terrace.
+        float draw=.09+.46*fract(bulb*17.);
+        float shift=.18*(fract(bulb*7.)-.5);
+        float curtain=smoothstep(draw-.02,draw+.04,abs(sashUv.x-.5+shift));
+        float fold=1.+.21*sin(69.*sashUv.x*sashSize.x)*(1.-smoothstep(.014,.049,pixel.x));
+        room=mix(room,vec3(.39,.356,.304)*fold,curtain*(casement ? .16 : .78));
+        room*=.66+.34*smoothstep(stile,stile+.073,min(frame.x,frame.y));
+        vec3 joinery=casement ? vec3(.32,.302,.267) : vec3(.65,.628,.582);
+        diffuseColor.rgb*=mix(joinery,room,pane);
+        roughnessFactor=mix(.7,roughnessFactor,pane);
+        metalnessFactor*=pane;
+        ${windowReflection}
+        // At a grazing angle the opposite terrace dominates dark interiors.
+        // Modulate the same probe sample gently across individual panes.
+        float grazing=1.-abs(dot(normal,normalize(vViewPosition)));
+        float reflection=(.74+1.14*grazing*grazing)*(1.+.23*detail*(light-.5));
+        totalEmissiveRadiance+=pane*skyReflection*reflection;
+        float glow=step(.63,fract(bulb*13.))*pane*(1.-.68*curtain)*(.39+.61*sashUv.y)*(.39+.53*bulb);
+        totalEmissiveRadiance+=nightGlow*vec3(1.,.36+bulb*.23,.145)*glow;`
       )
   }
   return mat
@@ -673,6 +693,7 @@ export function acceptsVertexLight(mat: T.MeshStandardMaterial) {
 
 export function surface(name: string, instanced = false): T.Material {
   if (isTiledRoof(name)) return tiledRoof(name)
+  if (name === 'weatheredOak' && !instanced) return weatheredOak()
   if (name === 'bark') {
     const colour = maps.get(barkFiles[0])
     // The loader's single brown fallback texel is for the instanced trees.
@@ -780,11 +801,11 @@ export function surface(name: string, instanced = false): T.Material {
     m.customProgramCacheKey = () => name
     return m
   }
-  if (name === 'schools' || name === 'caius')
+  if (name === 'caius')
     return new T.MeshStandardMaterial({
-      map: photo(skyline[name]),
+      map: photo(skyline.caius),
       roughness: 0.81,
-      color: new T.Color().setScalar(name === 'schools' ? 1.64 : 0.86),
+      color: new T.Color().setScalar(0.86),
     })
   if (name === 'senate')
     return new T.MeshStandardMaterial({

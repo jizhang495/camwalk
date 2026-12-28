@@ -50,6 +50,7 @@ import { groundRailLimits, riversideWalk, roadSection } from './regional/roadSec
 import { railFenceJoins } from './regional/railBoundary'
 import { classicsLink } from './regional/classicsLink'
 import { johnsCoping } from './regional/johnsRails'
+import { foundressCoping } from './foundressWall'
 import { perimeter } from './Perimeter'
 import { region } from '../geo/region'
 import {
@@ -521,7 +522,8 @@ export function collisionTrimesh(fields?: TerrainField[]) {
     // The bike racks provide an elevated takeoff beside the high brick
     // enclosures on Hobson Street. Match the coping modelled in EastPaving.
     const hobson = ['w147488061', 'w147488079', 'w147488083'].includes(f.id)
-    const height = f.id === 'w166139327' ? 4.2 : hobson ? 3.05 : low ? 0.62 : 1.48
+    const coping = f.id === foundressCoping.id ? foundressCoping.top : 1.48
+    const height = f.id === 'w166139327' ? 4.2 : hobson ? 3.05 : low ? 0.62 : coping
     // The two low King's Parade walls can still be hopped in both directions.
     const segment = low ? wall : fence
     for (let i = 1; i < f.points.length; i++) segment(f.points[i - 1], f.points[i], height)

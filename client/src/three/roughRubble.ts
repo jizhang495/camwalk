@@ -35,31 +35,35 @@ export function roughRubble(mat: MeshStandardMaterial, instanced: boolean) {
           // after the shorter upright joints have begun to blur.
           float resolved = 1. - smoothstep(.012, .062, max(.55 * pixel.x, pixel.y));
           if (resolved > 0.) {
-            // Break the beds along the clefts of the same filtered scan.
+            // The long beds drift over the wall and kink at the clefts
+            // of the same filtered scan. A short run of packing stones
+            // can taper away as its neighbour takes up more of the lift.
             wall += vec2(.072, .055) * mapN.xy;
-            wall.y += .052 * abs(fract(dot(wall, vec2(1.27, .47))) - .5);
-            // Split each 230 mm lift into one thicker and one thinner bed.
+            wall.y += .084 * abs(fract(dot(wall, vec2(1.43, .33))) - .5) + .04 * abs(fold.y);
             float lift = floor(wall.y / .23);
-            float split = .071 + .088 * fract(.61803 * lift);
+            float split = .061 + .216 * abs(fract(.71 * wall.x + .61803 * lift) - .5);
             float y = wall.y - .23 * lift;
             float high = step(split, y);
             float row = lift * 2. + high;
             float h = mix(split, .23 - split, high);
             y -= high * split + .5 * h;
-            // Unequal pairs, independent broken ends and slanted joints.
-            float tipped = smoothstep(.65, .78, fract(.6823 * row));
-            float span = (.42 + .26 * fract(.75231 * row)) * (1. - .5 * tipped);
-            float lean = fract(.4362 * row) - .5 + 1.3 * tipped;
+            // Narrow pieces set on edge lean in either direction.
+            float tipped = step(.69, fract(.6823 * row));
+            float span = (.405 + .322 * fract(.75231 * row)) * (1. - .55 * tipped);
+            float lean = fract(.4362 * row) - .5;
+            lean += 1.24 * tipped * sign(lean);
             float u = (wall.x + y * lean) / span + fract(.3883 * row);
             float index = floor(u);
-            float cut = .23 + .54 * fract(index * .67613 + row * .8912);
+            float cut = .155 + .69 * fract(index * .67613 + row * .8912);
             float side = step(cut, fract(u));
             float w = span * mix(cut, 1. - cut, side);
             vec2 centre = vec2((fract(u) - .5 * (cut + side)) * span, y);
             float pick = fract(index * .3254 + row * .7711 + side * .573);
             vec2 gap = .5 * vec2(w, h) - abs(centre);
-            gap.y -= .014 * fract(7.13 * pick) * (1. + 2. * centre.x * sign(y) / w);
-            float corner = .7071 * (gap.x + gap.y - .017 - .024 * pick);
+            float chip = fract(7.13 * pick);
+            gap -= vec2(.003 * (1. - chip), .012 * chip)
+                 * (1. + 2. * centre.yx * sign(centre) / vec2(h, w));
+            float corner = .7071 * (gap.x + gap.y - .009 - .038 * pick);
             float edge = min(gap.x, gap.y);
             vec2 axis = mix(vec2(0., 1.), vec2(1., 0.), step(gap.x, gap.y));
             axis = mix(axis, vec2(.7071), step(corner, edge));
@@ -73,7 +77,7 @@ export function roughRubble(mat: MeshStandardMaterial, instanced: boolean) {
             // Balance the scan mean at 64% exposed face coverage.
             float grain = clamp(13. * (sampledDiffuseColor.g - .0562), -.34, .43);
             vec3 tint = mix(vec3(.35, .42, .52), vec3(1.39, 1.35, 1.295), face);
-            tint *= (1. + grain + .58 * (pick - .5) * face) * (1. + .68 * bevel.y - .23 * bevel.x);
+            tint *= (1. + grain + .58 * (pick - .5) * face) * (1. + .56 * bevel.y - .35 * bevel.x);
             diffuseColor.rgb *= mix(vec3(1.), tint, resolved);
             mapN.xy += .49 * resolved * bevel;
             roughnessFactor = mix(roughnessFactor, .97, resolved * (1. - face));
