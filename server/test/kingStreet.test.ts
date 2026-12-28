@@ -10,6 +10,7 @@ import pub from '../../client/src/three/blocks/w93900090'
 import shops from '../../client/src/three/blocks/w1037990951'
 import court from '../../client/src/three/blocks/w13219655'
 import { eastFacade } from '../../client/src/three/EastFrontages'
+import { malcolmMass } from '../../client/src/three/MalcolmStreet'
 import type { Kit } from '../../client/src/three/kit'
 import { length, nearest, streetClear, yawOf } from '../../client/src/three/streetPlan'
 
@@ -39,7 +40,9 @@ function signs(id: string, model?: BuildingDetail) {
   const result: { text: string; x: number; z: number; nx: number; nz: number }[] = []
   let frame = new Matrix4()
   const kit = {
+    scope: 'district',
     box() {},
+    tri() {},
     cyl() {},
     ball() {},
     rod() {},
@@ -56,7 +59,10 @@ function signs(id: string, model?: BuildingDetail) {
       result.push({ text, x: p.x, z: p.z, nx: n.x, nz: n.z })
     },
   } as unknown as Kit
-  const ring = city.buildings.find((b) => b.id === id)!.points.slice()
+  const building = city.buildings.find((b) => b.id === id)!
+  // Like Architecture, paint a complete house once before trying individual walls.
+  if (model?.mass?.(kit, building) || malcolmMass(kit, building)) return result
+  const ring = building.points.slice()
   const area = ring.reduce((sum, [x, z], i) => {
     const [u, v] = ring[(i + 1) % ring.length]
     return sum + x * v - z * u

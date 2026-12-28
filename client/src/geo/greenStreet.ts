@@ -40,20 +40,17 @@ export const greenShops = [
     'Cloud & Co'
   ),
 ]
+// Include only the three Trinity Street shops at the junction. Other Trinity
+// Street addresses further north share the same OSM way prefix.
+const greenAddress = /^(?:\d+(?:[-–]\d+)? Green|(?:10|13|14) Trinity) Street$/
 export const greenFronts = [
-  ...blocks.filter(
-    (b) =>
-      b.id.startsWith('w128864') &&
-      [b.name, ...b.aliases].some((label) => /^\d.* (?:Green|Trinity) Street$/.test(label))
-  ),
+  ...blocks.filter((b) => [b.name, ...b.aliases].some((label) => greenAddress.test(label))),
   ...greenShops,
 ]
 export const greenAddresses = Object.fromEntries(
   greenFronts.flatMap(({ name, aliases }) => {
     if (/^\d/.test(name)) return []
-    const address = aliases
-      .filter((a) => /^\d.* (?:Green|Trinity) Street$/.test(a))
-      .sort((a, b) => b.length - a.length)[0]
+    const address = aliases.filter((a) => greenAddress.test(a)).sort((a, b) => b.length - a.length)[0]
     return address ? [[name, address]] : []
   })
 )

@@ -250,9 +250,11 @@ export default {
       doorStyle: 'none',
       lower: [[0.48, 0.76, 1, 2.67, 1.59]],
       upperWindows: [[0.83, 0.84, 1, 5.26, 1.38]],
+      // Set the boundary just behind the paving. The splayed side wall
+      // meets the gate 3 cm in from the front corner at this depth.
       fences: [
-        ['wall', [-2.94, -0.13], [-0.93, -0.13], 2.15, '#a79576'],
-        ['fence', [-0.93, -0.13], [-0.03, -0.13], 2, '#343c34'],
+        ['wall', [-2.94, 0.15], [-0.87, 0.15], 2.15, '#a79576'],
+        ['fence', [-0.87, 0.15], [0.03, 0.15], 2, '#343c34'],
       ],
       outrigger: false,
       homes: [['w136107242', 'C']],
