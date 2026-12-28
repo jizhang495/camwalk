@@ -4,7 +4,7 @@ import { buildingPacks } from './buildingPacks'
 import { sceneTextures } from './sceneTextures'
 
 const target = 'http://127.0.0.1:3001'
-export default defineConfig({
+const game = defineConfig({
   plugins: [
     react(),
     buildingPacks(),
@@ -52,4 +52,16 @@ export default defineConfig({
     strictPort: true,
     proxy: { '/api': target, '/socket.io': { target, ws: true } },
   },
+})
+
+export default defineConfig(({ command, mode }) => {
+  // Like the standalone exporter, use the original public scans and HDR.
+  // No lobby, full-scene texture preparation or API proxy for a single model.
+  if (command === 'serve' && mode === 'building-preview')
+    return {
+      plugins: [buildingPacks(true)],
+      css: { postcss: { plugins: [] } },
+      optimizeDeps: { entries: ['src/previewBuilding.ts'] },
+    }
+  return game
 })
