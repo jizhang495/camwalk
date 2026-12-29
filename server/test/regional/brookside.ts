@@ -10,9 +10,10 @@ import { streetClear } from '../../../client/src/three/streetPlan'
 // front of each canted bay projects about 0.8 m beyond the brickwork.
 test('Brookside forecourts end at the wall or the projecting bay', () => {
   const faces: Vec2[] = [
-    // Nos 5 and 6, then the terrace from 17 down to 8 and the corner at 18–19.
-    [371.105, 928.444],
-    [368.999, 912.981],
+    // Nos 5 and 6 stand about 3.1 m behind the mapped line in the 2019 EA survey.
+    [372.561, 926.804],
+    [370.967, 909.427],
+    // Terrace from 17 down to 8 and the corner at 18–19.
     [361.056, 811.187],
     [362.625, 826.456],
     [363.51, 835.061],
@@ -26,7 +27,7 @@ test('Brookside forecourts end at the wall or the projecting bay', () => {
     [360.619, 808.224],
     [358.877, 795.755],
     // Projecting centres at 6, 12, 14, 16 and the corner house.
-    [368.633, 918.245],
+    [370.356, 913.5],
     [365.006, 857.928],
     [363.742, 845.14],
     [361.548, 823.803],

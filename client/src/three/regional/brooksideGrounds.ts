@@ -86,7 +86,9 @@ export function* fringe(k: Kit, a: Vec2, b: Vec2, dense: boolean) {
       hedge(k, [back(between(p, q, 0.04)), back(between(p, q, 0.95))], 1.25 + (i % 3) * 0.22, 1.1, tints[0])
     }
     const [x, z] = between(p, q, 0.35)
-    shrub(k, x - (dense ? 1.7 : 0.9), z, (dense ? 1.3 : 0.85) + ((i * 7) % 5) * 0.14, tints[(i + 1) % 3])
+    // The two bushes opposite Nos. 5 and 6 are part of the mixed border in brooksideLawn.
+    if (dense || z < 918 || z > 929)
+      shrub(k, x - (dense ? 1.7 : 0.9), z, (dense ? 1.3 : 0.85) + ((i * 7) % 5) * 0.14, tints[(i + 1) % 3])
     yield
   }
 }

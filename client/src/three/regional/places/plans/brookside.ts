@@ -38,6 +38,8 @@ export const east: [from: number, to: number][] = [
   [969.4, 977.6],
 ]
 export const gate = 5
+// The short garden rail stops clear of No. 5's flight and the side passage.
+export const schoolRail = [beside(925.5, gate), beside(932.55, gate)]
 // The two 1851 bridges at Pemberton Terrace and midway along Brookside
 // are w23799056 and w23799054. Carry the water just under their edges.
 // The wider reach south of the second bridge narrows by the cycleway.
@@ -89,7 +91,8 @@ export default {
     [345.2, 910.5, 11.5, 6],
     [354, 970, 12.5, 6],
     [355.5, 953, 9, 5],
-    [357.5, 940, 11, 5.5],
+    // EA canopy over the lawn. The exact stem within the crown is estimated.
+    [357.3, 937.75, 21.3, 16.6],
     [344.6, 815, 19, 9],
     [348, 805.5, 16.5, 7.5],
     [347.6, 824, 13, 6],
@@ -106,6 +109,7 @@ export default {
       0.36,
       0.64,
     ],
+    ['school-rail', schoolRail, 0.1, 1.35],
     ...west.map((line, i): [string, Vec2[], number, number] => ['west-' + i, line, 0.12, 1.2]),
     ...east.map(([a, b], i): [string, Vec2[], number, number] => [
       'front-' + i,

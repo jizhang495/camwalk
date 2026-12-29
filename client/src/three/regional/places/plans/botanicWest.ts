@@ -26,6 +26,8 @@ export const low: [at: number, half: number, eaves: number, ridge: number][] = [
   [88, 2.7, 1.8, 3],
 ]
 export const front = 27.7
+/** Top of the ventilator over the western house, EA first returns 7.07–7.15 m. */
+export const teakPeak = 7.1
 // The projecting porch and round-headed doorway share the middle bay.
 export const tropicalCentre = 58.5
 export const porchHalfWidth = 2.9
@@ -63,7 +65,7 @@ export const glasshouseOutline = [
 ]
 
 export default {
-  bounds: [557, 1045, 645, 1083],
+  bounds: [557, 1045, 645, 1091],
   homes: [
     'w138142283',
     'w138142289',
@@ -79,7 +81,7 @@ export default {
   ],
   solids: [
     ['corridor', corridor.outline, 4.4],
-    ['teak', teak.outline, 6.6],
+    ['teak', teak.outline, teakPeak],
     ['tropical', tropical.outline, 8],
     ['tropical-porch', porch.outline, 5],
     ['sheds', sheds.outline, 2.4],
