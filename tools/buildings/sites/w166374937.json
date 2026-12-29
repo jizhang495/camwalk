@@ -10,17 +10,19 @@
       "name": "11 and 13 Victoria Avenue",
       "address": "11 and 13 Victoria Avenue, Cambridge CB4",
       "source": "https://www.geograph.org.uk/photo/7239997",
-      "windows": "The view of 28 July 2022 gives the painted brick, two windows each, balcony rails and the dark and pale shopfronts. Tenants are left unnamed."
+      "windows": "Martin Tester’s view of 28 July 2022 shows an open fanlight above the dark awning at No. 11. No. 13 has short projecting metal rails, a pale fascia and coloured bands across the broad middle pane."
     },
     {
       "name": "15 Victoria Avenue",
       "address": "15 Victoria Avenue, Cambridge CB4",
       "source": "https://www.geograph.org.uk/photo/1559898",
-      "windows": "Keith Edkins's view of 29 October 2009 gives the blue tiles, door on the cut corner and blank board above. Colours follow the view of 28 July 2022 (https://www.geograph.org.uk/photo/7239997). Its south wall, flat rear rooms, lean-to and garage follow views from Trafalgar Street of 30 September 2016 and 15 July 2015 (https://www.geograph.org.uk/photo/5137790, https://www.geograph.org.uk/photo/4577980)."
+      "windows": "Keith Edkins's view of 29 October 2009 gives the blue tiles and door on the cut corner. Martin Tester’s view of 28 July 2022 (https://www.geograph.org.uk/photo/7239997) shows the cream and burgundy fascia on both streets, a lit counter towards Victoria Avenue and an illustrated panel facing Trafalgar Street. Its south wall, flat rear rooms, lean-to and garage follow views from Trafalgar Street of 30 September 2016 and 15 July 2015 (https://www.geograph.org.uk/photo/5137790, https://www.geograph.org.uk/photo/4577980)."
     }
   ],
   "issues": [
     "Storeys and materials of 9 to 15 agree with the Cambridge Historic Core Appraisal (https://www.greatercambridgeplanning.org/media/2c5oefwk/victoria-avenue.pdf). Ridges at 9.9 m and 7.5 m come from the Environment Agency survey.",
-    "Widths of the shops may be 0.3 m out. The yard walls, the wing beside the yard and the rear of number 9 have no photograph and are estimates."
-  ]
+    "Widths of the shops may be 0.3 m out. The yard walls, the wing beside the yard and the rear of number 9 have no photograph and are estimates.",
+    "Martin Tester’s 2022 photograph shows mydentist at 13 and A. Waller & Son at 15. Present trading names are unverified. The model uses the trades on the fascias. Stock, display artwork and fittings are approximate. The small blue board is illegible."
+  ],
+  "lastVerified": "2026-12-29"
 }

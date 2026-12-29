@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
+import { gaultRange, place } from '../../romseyShopsPlan'
 import { gardenRow, guards, merge, offset, parked, type Edge, type Yard } from '../../yardPlan'
 import { thick } from './millcroftCourt'
 
@@ -415,10 +416,12 @@ export const lines: [side: -1 | 1, from: number, to: number][] = [
   [1, 5, 27],
   [1, 98, 119],
 ]
-/** Signs for a dead end on the two corner houses, facing Mill Road. */
-export const signs: [at: Vec2, yaw: number][] = [
+/** Signs for a dead end on the two corner houses, facing Mill Road.
+ * At 268 the plate stands just behind the pipe, on a short wall bracket.
+ * Estimate the centre from Geograph 8391534, 290 mm out from the gable. */
+export const signs: [at: Vec2, yaw: number, bracket?: number][] = [
   [[2017.1, 766.4], Math.PI],
-  [[2009.5, 765.4], Math.PI],
+  [place(gaultRange, [-0.29, 0.36]), gaultRange.yaw, 0.29],
 ]
 const plan = guards(yard)
 

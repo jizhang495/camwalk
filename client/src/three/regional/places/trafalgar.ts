@@ -5,6 +5,8 @@ import { parkedCar } from '../parking'
 import { coat } from '../homeFinish'
 import { along, gardenWall, garageDoor, lampColumn, pave, shrub } from '../placeParts'
 import type { Place } from '../placePainters'
+import { offset } from '../yardPlan'
+import { avenue, trafalgarMouth } from './plans/mitchamsCorner'
 import { cars, garage, lamps, yardWall, zoneSign } from './plans/trafalgar'
 
 // Trafalgar Road and Trafalgar Street: narrow tarmac pavements straight before
@@ -14,6 +16,7 @@ import { cars, garage, lamps, yardWall, zoneSign } from './plans/trafalgar'
 //   https://www.geograph.org.uk/photo/5106003 (8 April 2016), looking south
 //   https://www.geograph.org.uk/photo/4577970 (15 July 2015), corner and lamp
 //   https://www.geograph.org.uk/photo/4577980 (15 July 2015), west end
+//   https://www.geograph.org.uk/photo/7239997 (28 July 2022), both kerb returns at Victoria Avenue
 //   https://www.geograph.org.uk/photo/6666987 (24 September 2019), parking bay
 // Widths are read from the photographs and fitted between the mapped fronts.
 // The west side south of Trafalgar Street was not seen in any of them.
@@ -44,6 +47,24 @@ type Side = {
   /** Pieces of the kerb with double yellow lines, as shares of its length. */
   lines?: Vec2[]
 }
+// West end of Trafalgar Street. Share the two bends with the tarmac so
+// there is no strip of the old, flat walk between the gutter and the road.
+const shopTurn: Vec2[] = [
+  [568.6, -1099.2],
+  [566.78, -1099.09],
+  [566.12, -1099.18],
+  [565.56, -1099.51],
+  [565.18, -1100.02],
+  offset(avenue, trafalgarMouth[0], -2.95),
+]
+const houseTurn: Vec2[] = [
+  offset(avenue, trafalgarMouth[1], -2.95),
+  [565.31, -1093],
+  [565.57, -1093.54],
+  [566.01, -1093.94],
+  [566.59, -1094.21],
+  [570.2, -1094.62],
+]
 const sides: Side[] = [
   // East side of Trafalgar Road, round the corner of 34 to Boathouse Court.
   {
@@ -135,6 +156,24 @@ const sides: Side[] = [
     ],
     lines: [[0, 0.7]],
   },
+  {
+    kerb: shopTurn,
+    back: [
+      [565, -1101.8],
+      [567.25, -1101.8],
+      [567.25, -1100.05],
+      [568.6, -1100.25],
+    ],
+  },
+  {
+    kerb: houseTurn,
+    back: [
+      [570.2, -1093.55],
+      [569.4, -1093.45],
+      [569.4, -1090.1],
+      [565.29, -1090.1],
+    ],
+  },
 ]
 const carriageway: Vec2[][] = [
   [
@@ -189,11 +228,10 @@ const carriageway: Vec2[][] = [
   [
     [590.3, -1100.98],
     [591.5, -1096.88],
-    [566, -1094.2],
-    [563.8, -1093],
-    [563.8, -1100.8],
-    [566, -1099.1],
-    [568.6, -1099.2],
+    ...houseTurn.slice().reverse(),
+    [563.8, -1092.38],
+    [563.8, -1100.88],
+    ...shopTurn.slice().reverse(),
   ],
   [
     [643.95, -1099],
@@ -256,33 +294,20 @@ function* paint(k: Kit) {
       for (const inset of [0.3, 0.44]) course(k, part(moved(kerb, -inset), share), 0.055, -0.008, yellow)
     yield
   }
-  // Corners towards Victoria Avenue.
-  pave(
-    k,
-    [
-      [568.6, -1099.2],
-      [566.3, -1099.9],
-      [566.3, -1101.8],
-      [567.25, -1101.8],
-      [567.25, -1100.05],
-      [568.6, -1100.2],
-    ],
-    -0.034,
-    path
-  )
-  pave(
-    k,
-    [
-      [570.2, -1094.62],
-      [566.3, -1093.8],
-      [566.3, -1091.6],
-      [569.4, -1091.6],
-      [569.4, -1093.45],
-      [570.2, -1093.55],
-    ],
-    -0.034,
-    path
-  )
+  // Match the wider spacing on Victoria Avenue, then taper to the two
+  // edge courses here. Stop the northern pair at the first parking bay.
+  for (const [inset, side] of [
+    [0.2, 0.3],
+    [0.38, 0.44],
+  ]) {
+    const north = moved(shopTurn, -side)
+    const south = moved(houseTurn, -side)
+    north[north.length - 1] = offset(avenue, trafalgarMouth[0], inset - 2.95)
+    south[0] = offset(avenue, trafalgarMouth[1], inset - 2.95)
+    course(k, part(north, [0.13, 1]), 0.055, -0.008, yellow)
+    course(k, south, 0.055, -0.008, yellow)
+  }
+  yield
   // Behind the pavement of Boathouse Court, up to the end wall of 34.
   pave(
     k,
