@@ -16,7 +16,7 @@ export const pits = [7.35, 23.56]
 // Both mapped outlines are part of the same residential building. The
 // tower rises through the base, so the existing footprint covers both.
 export default {
-  bounds: [1279, 1669, 1307, 1735],
+  bounds: [1266, 1634, 1307, 1735],
   homes: ['w326545377', 'w384977572'],
   trees: [
     [...along(pits[0], 2.72), 10.3, 4.34],

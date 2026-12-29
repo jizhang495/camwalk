@@ -6,6 +6,21 @@ import { foundationLevel } from '../../foundations'
 import type { Kit } from '../../kit'
 import { frame, wall } from '../magdaleneRiver'
 import { marqueFront, marqueTerrace } from '../marqueHills'
+import {
+  estateFront,
+  foldDepth,
+  foldedScreen,
+  ground,
+  hillsScreen,
+  openDeck,
+  pale,
+  recess,
+  rise,
+  setback,
+  silver,
+  terrace,
+  towerReturn,
+} from '../marqueScreen'
 import type { Place } from '../placePainters'
 import { pave, sheet, threshold, walls, type P3 } from '../placeParts'
 import { along, front, pits } from './plans/marqueCorner'
@@ -25,8 +40,6 @@ import { along, front, pits } from './plans/marqueCorner'
 // The two rings in OSM (774e0cc2a) overlap. Split the lower street walls
 // where the screen begins. Both painters measure from the same floor.
 
-const ground = 3.86
-const rise = 2.97
 const junction = ground + 4 * rise
 const crown = ground + 9 * rise
 const metal = 'metal:#444549'
@@ -202,14 +215,37 @@ const streetFaces: Record<number, [string, string]> = {
   2: ['XDDX', 'BFFB'],
   3: ['wDw.wwDwwL', 'BFJnFgFBFnF'],
   4: ['wDwwL', 'JnFFJ'],
-  // Cherry Hinton Road, followed by the two folds at the junction.
+  // Cherry Hinton Road. The fold and the Hills Road screen follow the
+  // April 2022 view in marqueScreen.
   5: ['XDX.XXXXDX.XXXDX', 'FFJnnFBBFgFnJFFJ'],
   6: ['XXDXXX', 'BFBFFB'],
-  7: ['X', 'F'],
-  8: ['X', 'F'],
-  9: ['XXXDXX', 'BFFBFB'],
 }
-const lowerScreenEdges = [2, 6, 7, 8, 9]
+
+function wrap(k: Kit, w: number, bottom: number, top: number) {
+  k.box(-setback / 2, (bottom + top) / 2, 0.01, w - setback, top - bottom, 0.16, silver)
+  panel(k, -setback / 2, bottom, top, 0.017, 0.096, pale)
+}
+
+// Both roof plates meet the recessed brick wall. Extending the lower
+// one to the shop line cuts through the metal screen above the balcony.
+function behindHillsScreen(a: Vec2, b: Vec2) {
+  const street = frame(a, b)
+  return [a, b].map((point) => street.world([street.local(point)[0], -recess]))
+}
+
+// The projecting Cherry Hinton Road balconies finish before the last
+// bay. A flush end panel turns into the silver jamb on the junction.
+function cherryCorner(k: Kit, w: number, first: number, end: number, bays: string) {
+  const bay = w / bays.length
+  k.at(-bay / 2, 0, 0, 0, () => screen(k, w - bay, first, end, bays.slice(0, -1)))
+  const x = (w - bay) / 2
+  for (let i = first; i < end; i++) {
+    const y = ground + (i - 1) * rise
+    k.box(x, y + rise / 2, 0.01, bay, rise - 0.007, 0.16, silver)
+    k.at(x - 0.39, 0, 0.08, 0, () => light(k, 0, y + 0.42, y + 2.48, 1.32, 0.17))
+  }
+  if (end === 10) k.box(0, crown + 0.43, 0.01, w, 0.86, 0.16, silver)
+}
 
 function wings(k: Kit, site: Feature) {
   const corner = region.buildings.find((f) => f.id === 'w384977572')!
@@ -225,12 +261,27 @@ function wings(k: Kit, site: Feature) {
           for (let f = 0; f < 4; f++) balcony(k, face.w * (2.5 / 19 - 0.5), ground + f * rise, 3.15, 1.18)
         return
       }
+      if (i >= 7 && i <= 9) {
+        estateFront(k, site, face, base, i)
+        if (i === 7) foldedScreen(k, face.w, 3, 5)
+        else if (i === 8) wrap(k, face.w, ground + 2 * rise, junction)
+        else hillsScreen(k, face.w, 2, 5)
+        return
+      }
       const [street, upper] = streetFaces[i]
-      const tower = lowerScreenEdges.includes(i)
+      const tower = i === 2 || i === 6
       const brick = i === 5 ? 'brick:#926d58' : sideBrick
       panel(k, 0, base, ground, face.w, 0, tower ? '#555558' : 'brick:#806557')
-      panel(k, 0, ground, junction, face.w, 0, tower ? '#444342' : brick)
       lobby(k, site, face, street)
+      if (i === 6) {
+        // Stop at the same two-bay line as the tower. Sky is visible
+        // through the double-height gallery above the corner fascia.
+        k.at(-face.w / 3, 0, 0, 0, () => screen(k, face.w / 3, 1, 3, upper.slice(0, 2)))
+        panel(k, face.w / 6, ground, terrace, (2 * face.w) / 3, 0, metal)
+        cherryCorner(k, face.w, 3, 5, upper)
+        return
+      }
+      panel(k, 0, ground, junction, face.w, 0, tower ? '#444342' : brick)
       if (tower) screen(k, face.w, 1, 5, upper)
       else {
         rooms(k, face.w, upper, 1, 5)
@@ -241,7 +292,10 @@ function wings(k: Kit, site: Feature) {
     },
     ring
   )
-  const step = marqueTerrace(k, ring, junction - rise, junction)
+  openDeck(k, corner.points)
+  // Return to the original corner before continuing along the shop wing.
+  const cap = [...ring.slice(0, 9), ...behindHillsScreen(ring[9], ring[10]), ring[10]]
+  const step = marqueTerrace(k, cap, junction - rise, junction)
   roof(k, step.roof, junction)
   roof(k, step.terrace, junction - rise)
   // Recessed lift housings on the roof behind the brick parapet.
@@ -276,7 +330,9 @@ function tower(k: Kit, site: Feature) {
     // corner and the short balcony return are estimates within the step.
     const cut = at(width / 3, 0)
     const south = at(width / 3, 11.8)
-    const bend = at(13.7, 10.8)
+    // The high plateau extends farther south behind the projecting
+    // balconies, to about (1289.45, 1657.3) in the 1 m EA survey.
+    const bend = at(10.41, 11.43)
     const buff = 'stock:#d5b286:#a88b6b:0.77'
     const level = (storeys: number) => ground + (storeys - 1) * rise
     const edge = (a: Vec2, b: Vec2, first: number, end: number, bays: string, screened = false) =>
@@ -293,28 +349,33 @@ function tower(k: Kit, site: Feature) {
         k.box(0, top + 0.86, -0.04, w, 0.053, 0.3, 'metal:#807d78')
       })
     // Only expose walls above the adjoining terrace in each direction.
-    edge(p[7], p[8], 5, 6, 'F', true)
-    edge(p[8], p[0], 5, 6, 'BFFBFB', true)
+    wall(k, p[7], p[8], (w) => wrap(k, w, junction, level(6) + 0.97))
+    wall(k, p[8], p[0], (w) => hillsScreen(k, w, 5, 6))
     edge(p[0], p[1], 5, 6, 'FnJF')
     edge(p[1], p[4], 5, 6, 'Fn')
-    roof(k, [p[7], p[8], p[0], p[1], p[4], south, bend], level(6))
+    roof(k, [p[7], ...behindHillsScreen(p[8], p[0]), p[1], p[4], south, bend], level(6))
 
     edge(south, p[4], 6, 7, 'Fn')
     edge(p[4], p[5], 5, 7, 'BFFn')
     edge(p[5], cut, 5, 7, 'BF', true)
     roof(k, [p[4], p[5], cut, south], level(7))
 
-    edge(cut, p[6], 5, 10, 'BFFB', true)
-    edge(p[6], p[7], 5, 10, 'F', true)
-    edge(p[7], bend, 6, 10, 'BBn')
-    edge(bend, south, 6, 10, 'nn')
+    wall(k, cut, p[6], (w) => cherryCorner(k, w, 5, 10, 'BFFB'))
+    wall(k, p[6], p[7], (w) => foldedScreen(k, w, 5, 10))
+    wall(k, p[7], bend, (w) => towerReturn(k, w))
+    edge(bend, south, 6, 10, 'n')
     edge(south, cut, 7, 10, 'nFJn')
-    roof(k, [cut, p[6], p[7], bend, south], crown)
-    const [x, z] = at(13.8, 4.85)
+    // Leave the steelwork above the last balcony open to the sky.
+    const fold = frame(p[6], p[7])
+    const behind = (point: Vec2) => fold.world([fold.local(point)[0], -foldDepth])
+    roof(k, [cut, behind(p[6]), behind(p[7]), p[7], bend, south], crown)
+    // The small group of 32–33.5 m returns lies near the eastern roof
+    // step, well clear of the oblique wall above the front balconies.
+    const [x, z] = at(8.85, 7.28)
     k.at(x, crown, z, axis.yaw, () => {
-      k.box(0, 0.67, 0, 7.7, 1.34, 6.14, 'metal:#65615f')
-      k.box(0, 1.37, 0, 7.94, 0.093, 6.38, 'metal:#8a8782')
-      for (const x of [-2.24, 0, 2.24]) k.box(x, 1.48, 0.35, 1.68, 0.18, 2.34, 'metal:#515354')
+      k.box(0, 1.27, 0, 2.36, 2.54, 4.44, 'metal:#65615f')
+      k.box(0, 2.58, 0, 2.54, 0.093, 4.62, 'metal:#8a8782')
+      for (let j = 0; j < 5; j++) k.box(0, 1.47 + j * 0.158, 2.25, 1.94, 0.076, 0.1, 'metal:#515354')
     })
   })
 }
@@ -325,6 +386,27 @@ export default {
     // Keep the shop apron below the adjoining raised footway.
     const local = frame(front[0], front[1]).local
     pave(k, [front[0], front[1], along(67.72, 3.5), along(0, 3.5)], -0.029, 'flags:#b7aba1', local)
+    yield
+    // Continue the same flag courses to the junction. Follow the inside
+    // edges of the footways of w49996514 and w436110099 under the kerbs.
+    const p = region.buildings.find((f) => f.id === 'w384977572')!.points
+    pave(
+      k,
+      [
+        p[6],
+        p[7],
+        p[8],
+        front[1],
+        along(67.72, 3.5),
+        [1272.37, 1650],
+        [1266.65, 1634.34],
+        [1278, 1636.86],
+        [1281.45, 1637.69],
+      ],
+      -0.029,
+      'flags:#b7aba1',
+      local
+    )
     yield
     for (const u of pits) {
       pave(

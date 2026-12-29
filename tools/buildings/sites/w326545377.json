@@ -7,6 +7,12 @@
       "windows": "Mr Ignavy, 14 March 2026. Buff brick runs down between the shops. The last bay has a dark Yi Fang fascia, with green edges farther up the street. Three rows of recessed dark windows continue round the south corner. A pale upper storey stands behind a railed terrace. The brickwork steps back up on the south return."
     },
     {
+      "name": "The Marque, corner shop and open terrace",
+      "address": "Hills Road and Cherry Hinton Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7171019",
+      "windows": "Mr Ignavy, 17 April 2022. A dark Carter Jonas fascia turns the corner over framed shop windows with suspended cards. The terrace above opens through to Cherry Hinton Road between tall brick piers. Broad pale panels stagger over inset balconies, with the next storey on w384977572."
+    },
+    {
       "name": "The Marque, adjoining corner screen",
       "address": "Hills Road and Cherry Hinton Road, Cambridge",
       "source": "https://democracy.cambridge.gov.uk/documents/s28175/Barry%20Shaw%20Report.pdf",
@@ -15,7 +21,8 @@
   ],
   "issues": [
     "Setback distances, apartment divisions, rail spacing and colours are estimates. The overall EA survey spans the joint with the taller building. The roof terrace keeps the existing slab levels.",
-    "Only the corner name is legible with confidence. The shop divisions, fascia decoration, displays, service door and obscured northern bays are estimates. Other occupants remain unnamed.",
+    "The southern Yi Fang name and the northern Carter Jonas fascia follow the 2026 and 2022 views respectively. Current tenants are unverified. Other occupants remain unnamed.",
+    "Shop divisions, doors, blinds, display cards, courtyard depth, column spacing, soffits and the limits of the flags at the junction are estimates. The sheltered ground floor is closed within the mapped footprint.",
     "Two deciduous stems and the flags in front of the shops follow the March view. The trunk stations and crown sizes in leaf are estimates."
   ],
   "lastVerified": "2026-12-29"
