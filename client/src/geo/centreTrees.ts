@@ -126,6 +126,25 @@ const bankCrowns: Record<string, Marker['tags'] | undefined> = {
   // Christ's New Court magnolia. EA first returns reach 8.74 m west of
   // the mapped stem beside the stair, https://www.geograph.org.uk/photo/7018193
   n14157627933: { height: '8.7', diameter_crown: '6.8', crown_lean_x: '-1.15' },
+  // Trinity's South Paddock from Garret Hostel Lane, Christopher Hilton,
+  // 30 April 2017, https://www.geograph.org.uk/photo/5982944. The small
+  // riverside crown at the gravel bend reaches just above the corner
+  // turrets in this view. EA first returns rise 6.4 m towards the water.
+  n7276089780: { height: '7.15', diameter_crown: '4.25', crown_lean_x: '0.48' },
+  n7276100093: { height: '5.6', diameter_crown: '5.2', crown_lean_x: '-0.87' },
+  n7276100098: { height: '8.65', diameter_crown: '6.6' },
+  n7277073735: { height: '4.45', diameter_crown: '4.7' },
+  // Estimate the short hanging branches at the foot of the east ramp.
+  // Keep the larger willow by the punts separate.
+  n7277073751: { genus: 'Salix', height: '6.45', diameter_crown: '8.4', crown_lean_x: '-1.62' },
+  // Use the individual measured heights and spreads at the end of
+  // The Avenue in place of the uniform 24 m by 5 m map estimates.
+  n7276100114: { height: '19', diameter_crown: '6.8' },
+  n7280732318: { height: '19.1', diameter_crown: '6.8' },
+  n7280732319: { height: '17.7', diameter_crown: '6.4' },
+  n7280732320: { height: '19', diameter_crown: '6.8' },
+  n7280732321: { height: '19.9', diameter_crown: '7.2' },
+  n289809100: { height: '20.2', diameter_crown: '7.2' },
   // John Sutton, 30 March 2026, https://www.geograph.org.uk/photo/8282533
   // From Garret Hostel the small open crown is nearest the landing.
   // The next tree trails over the water in front of Trinity Bridge.
@@ -292,7 +311,10 @@ for (let i = 0; i < 25; i++) {
       understorey: 'clare',
     },
   })
-  if (i % 2 === 0) plant(x, -204.31 + 0.048 * i, 12.4 + (i % 5), 8.7)
+  // The EA crown peaks at [−283.68, −202.61]. Estimate its root from
+  // Geograph 5982944 on the drain side of footway w218221812.
+  if (i === 20) plant(-284.25, -202.02, 14.97, 8.2)
+  else if (i % 2 === 0) plant(x, -204.31 + 0.048 * i, 12.4 + (i % 5), 8.7)
 }
 // Smaller crowns beside the rail in All Saints’ Garden. The June 2018
 // passage panorama shows the white birches in front of the larger canopy.

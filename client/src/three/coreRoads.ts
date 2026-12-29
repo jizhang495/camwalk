@@ -58,19 +58,19 @@ function path(k: Kit, r: Feature) {
   const y = r.tags.bridge ? 0.02 : r.id === 'w358213637' ? -0.014 : asphalt(r) ? -0.008 : -0.019
   // Ward Library's asphalt service lane stays below the main street at the join.
   const m =
-    r.tags.name === 'Green Street' ? 'pavers:#d4bdba' : asphalt(r) || r.id === 'w15394834' ? tarmac : 'pavement:#ded6c9'
+    r.tags.name === 'Green Street'
+      ? 'pavers:#d4bdba'
+      : asphalt(r) || r.id === 'w15394834'
+        ? tarmac
+        : 'pavement:#ded6c9'
   const l = w / 2 + 0.02
-  let rest = r
-  // Trinity's South Paddock, geograph.org.uk/photo/8282533 (30 March 2026).
-  // Share the corners through the two bends by Trinity Bridge. The
-  // fifth span ends where the footway turns away from the Cam.
+  // Trinity's South Paddock, geograph.org.uk/photo/8282533 and /5982944.
+  // Keep the riverside gravel through the turn into the lawn.
+  // The continuation around its shaded edge is an estimate.
   if (r.id === 'w218221812') {
     const gravel = 'aggregate:#d6b987'
     const uv = ([x, , z]: Vec): Vec2 => [x * 0.22, -z * 0.22]
-    const sections = streetSections(r.points.slice(0, 6))
-    rest = { ...r, points: r.points.slice(5) }
-    // Cut the gravel on the exact starting edge of the paved return.
-    sections[5] = streetSections(rest.points.slice(0, 2))[0]
+    const sections = streetSections(r.points)
     for (let i = 1; i < sections.length; i++) {
       const p = sections[i - 1].point(-l, y)
       const s = sections[i - 1].point(l, y)
@@ -79,8 +79,9 @@ function path(k: Kit, r: Feature) {
       k.tri(p, s, t, gravel, [uv(p), uv(s), uv(t)])
       k.tri(p, t, q, gravel, [uv(p), uv(t), uv(q)])
     }
+    return
   }
-  along(rest, (a, b, d, yaw) => {
+  along(r, (a, b, d, yaw) => {
     const a0 = Math.sin(yaw) * l,
       a1 = Math.cos(yaw) * l
     const p: Vec = [a[0] - a0, y, a[1] - a1]

@@ -1,6 +1,7 @@
 import survey from './terrainData.json'
 import { hauserTerrain } from './hauserTerrain'
 import { settleLanding } from './landingTerrain'
+import { settleTrinityBank } from './trinityTerrain'
 
 // The river is the vertical origin for every world pose. Only the offline
 // survey needs the national grid or an absolute height above Ordnance Datum.
@@ -63,6 +64,7 @@ function decode(index: number) {
   }
   if (p !== data.length) throw Error('Terrain grid dimensions do not match survey')
   if (grid === forum) return (decoded[index] = hauserTerrain(grid, levels, (x, z) => sample(grid.parent, x, z)))
+  settleTrinityBank(grid, levels)
   return (decoded[index] = levels)
 }
 
