@@ -3,6 +3,7 @@ import { surveyHeight } from '../geo/heights'
 import { buildingLevel } from './foundations'
 import type { Kit } from './kit'
 import { cornerPhoto, cornerTrim } from './trinityWest'
+import { sageBrown } from './trinitySageBrown'
 import { Panels } from './MarketPhoto'
 import { length, yawOf } from './streetPlan'
 import { dressForm } from './blocks/displayForms'
@@ -12,25 +13,39 @@ import { dressForm } from './blocks/displayForms'
 // can be defined separately when an oriel or a cornice changes its plane.
 type Patch = Parameters<Panels['patch']>[5]
 type Wall = [Vec2, Vec2]
-type Shop = {
+type Frontage = {
   id: string
   edge: Wall
-  file: string
-  upper: Patch
-  glass: Patch
+  file?: string
   shopTop: number
   trim: string
-  aspect?: number
-  strength?: number
   depth?: number
   bottom?: number
   post?: number[]
   bay?: number[]
 }
+type Shop = Frontage & {
+  file: string
+  upper: Patch
+  glass: Patch
+  aspect?: number
+  strength?: number
+}
 
 // The 1983 view of 30–31 shows the pilaster between Buckles and the
-// children's shop. No. 31 occupies only the south end of w1288738589.
+// children's bookshop. No. 31 occupies only the south end of w1288738589.
 const sageEnd = 0.375
+// No. 29 shares the 'past' upper window sheet with No. 30. The photograph
+// of SageBrown belongs to neither of these two Seasalt entrances.
+const no29: Frontage = {
+  id: 'w1288738585',
+  edge: [
+    [48.34, -303.9],
+    [47.27, -310.77],
+  ],
+  shopTop: 4.24,
+  trim: '#25354a',
+}
 const shops: Shop[] = [
   {
     file: 'past',
@@ -40,27 +55,14 @@ const shops: Shop[] = [
       [48.34, -303.9],
     ],
     aspect: 321,
-    upper: [8, 2, 473, 3, 476, 107, 8, 94],
+    // Left edge of the old upper crop at 37.5% after perspective correction.
+    upper: [169.316, 2.347, 473, 3, 476, 107, 170.278, 98.508],
     glass: [0, 97, 476, 111, 476, 275, 2, 277],
     shopTop: 4.14,
     trim: '#333139',
-    post: [0.013, sageEnd],
+    post: [sageEnd],
     bay: [0.117, 0.318, 0.509, 0.693, 0.861],
     strength: 1.15,
-  },
-  {
-    file: 'sage',
-    id: 'w1288738585',
-    edge: [
-      [48.34, -303.9],
-      [47.27, -310.77],
-    ],
-    aspect: 321,
-    upper: [56, 1, 435, 1, 435, 40, 55, 41],
-    glass: [48, 5, 425, 5, 428, 313, 48, 312],
-    shopTop: 4.24,
-    trim: '#25354a',
-    strength: 1.25,
   },
   {
     file: '19',
@@ -240,6 +242,8 @@ const shops: Shop[] = [
   },
 ]
 
+const frontages: Frontage[] = [no29, ...shops]
+
 // Avoid exposed duplicate ground-floor trim where OSM includes a college
 // block around the separately mapped shop footprints.
 export const shopHeights: Record<string, number> = { w13864467: 10.28, w680923107: 10.16 }
@@ -252,18 +256,17 @@ export function shopWall(id: string, x: number, z: number, yaw: number) {
   // supplies its brick side, sashes and the door below the street plate.
   if (id === 'w1288738587' && Math.cos(yaw) > 0.9 && z > -256) return true
   if (id === 'w1288644220' && z < -270 && Math.cos(yaw) < -0.72) return true
-  const shop = shops.find((s) => s.id === id)
+  const shop = frontages.find((s) => s.id === id)
   return !!shop && sign * (shop.edge[1][1] - shop.edge[0][1]) < 0 && Math.abs(sign) > 0.66 && x > 36 && x < 56.5
 }
 
-const height = (s: Shop) => surveyHeight(s.id)!.eaves
-const past = shops.find((s) => s.file === 'past')!
+const height = (s: Frontage) => surveyHeight(s.id)!.eaves
 function elevation(s: Shop) {
   const p = new Panels(480, s.aspect ?? 641)
   const { edge, upper, glass, shopTop, depth = 0.096 } = s
   const top = height(s)
   if (s.file === 'past') {
-    const n = shops.find((s) => s.file === 'sage')!
+    const n = no29
     p.level = buildingLevel(n.id) - buildingLevel(s.id)
     for (let i = 0; i < 3; i++)
       p.patch(
@@ -280,20 +283,17 @@ function elevation(s: Shop) {
     for (let i = 0; i < 3; i++)
       p.patch(
         edge,
-        0,
+        sageEnd,
         1,
         shopTop + ((top - shopTop) * i) / 3,
         shopTop + ((top - shopTop) * (i + 1)) / 3,
         upper,
         depth
       )
-  } else if (s.file === 'sage') {
-    // The photograph is of 31. The neighbouring 29 bay is dressed below.
-    p.patch(past.edge, 0, sageEnd, 0.02, past.shopTop, glass, depth + 0.034)
   } else p.patch(edge, 0, 1, shopTop - 0.02, top, upper, depth)
   // Leave the old ground-floor signage out where current joinery is modelled.
   if (s.file === '38') cornerPhoto(p, edge)
-  else if (!['10', '13', '14', 'past', 'sage', '32'].includes(s.file))
+  else if (!['10', '13', '14', 'past', '32'].includes(s.file))
     p.patch(edge, 0, 1, s.bottom ?? 0.016, shopTop, glass, depth + 0.034)
   if (s.file === '33') {
     p.patch(edge, 0.014, 0.28, 0.05, 2.55, [237, 483, 306, 487, 317, 588, 224, 571], depth + 0.05)
@@ -303,7 +303,7 @@ function elevation(s: Shop) {
   return p.geometry()
 }
 export const shopFacades = shops.map((s) => ({
-  id: s.file === 'sage' ? past.id : s.id,
+  id: s.id,
   file: s.file,
   create: () => elevation(s),
   strength: s.strength,
@@ -431,26 +431,30 @@ function balcony(k: Kit, x: number, y: number, z: number, w: number) {
 }
 
 export function shopTrim(k: Kit) {
-  for (const shop of shops) {
+  for (const shop of frontages) {
     const {
       edge: [a, b],
       shopTop: h,
       trim,
-      file,
+      file = '',
       depth: z = 0.096,
     } = shop
     const w = length(a, b),
       top = height(shop)
     k.at(a[0], buildingLevel(shop.id), a[1], yawOf(a, b), () => {
       k.box(w / 2, top - 0.052, z - 0.027, w, 0.128, 0.352, sill)
-      k.box(w / 2, h, z + 0.015, w, 0.107, 0.417, trim)
-      k.box(w / 2, h - 0.116, z + 0.025, w, 0.067, 0.261, trim)
+      const start = file === 'past' ? w * sageEnd : 0
+      const centre = (start + w) / 2
+      k.box(centre, h, z + 0.015, w - start, 0.107, 0.417, trim)
+      k.box(centre, h - 0.116, z + 0.025, w - start, 0.067, 0.261, trim)
       const bottom = shop.bottom ?? 0.136
       if (file === '38') cornerTrim(k, w, h, top, z)
-      else k.box(w / 2, bottom / 2, z - 0.046, w, bottom, 0.239, trim)
-      if (file === 'past') k.at((w * (1 + sageEnd)) / 2, 0, 0, 0, () => boutique(k, w * (1 - sageEnd), h, 30))
-      if (file === 'sage' || file === '32')
-        k.at(w / 2, 0, 0, 0, () => boutique(k, w, h, file === '32' ? 32 : 29))
+      else k.box(centre, bottom / 2, z - 0.046, w - start, bottom, 0.239, trim)
+      if (file === 'past') {
+        sageBrown(k, start, h, top)
+        k.at(centre, 0, 0, 0, () => boutique(k, w - start, h, 30))
+      }
+      if (shop === no29 || file === '32') k.at(w / 2, 0, 0, 0, () => boutique(k, w, h, file === '32' ? 32 : 29))
       if (file === '27') jigsaw(k, w, h)
       for (const t of file === '13' || file === '14' ? [] : (shop.post ?? []))
         k.box(w * t, (h - 0.08) / 2, z + 0.048, 0.115, h - 0.08, 0.163, trim)
@@ -462,6 +466,7 @@ export function shopTrim(k: Kit) {
         }
       }
       for (const t of shop.bay ?? []) {
+        if (w * t < start) continue
         const fw = Math.min((w / (shop.bay!.length + 1)) * 0.694, 1.59)
         const balconyPresent = ['27', '32', '16', '13'].includes(file)
         const rows = ['13', '16'].includes(file) ? 3 : 2
@@ -471,7 +476,7 @@ export function shopTrim(k: Kit) {
           else k.box(t * w, y, z + 0.047, fw + 0.075, 0.076, 0.174, sill)
         }
       }
-      if (file === 'past' || file === 'sage')
+      if (file === 'past' || shop === no29)
         for (let j = 1; j <= 2; j++)
           k.box(w * 0.5, h + ((top - h) * j) / 3, z + 0.045, w, 0.18, 0.21, 'brick:#ac714d')
       if (file === '14') {
