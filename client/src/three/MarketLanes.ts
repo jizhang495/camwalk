@@ -5,6 +5,7 @@ import { length, yawOf } from './streetPlan'
 import { bicycle } from './furniture'
 import { spray } from './blocks/planting'
 import { hobsonBins, hobsonsPassage } from './HobsonsPassage'
+import { fisherFurniture, fisherSquare } from './fisherSquare'
 import { cycleCourt } from './blocks/w147487987'
 import type { Kit } from './kit'
 import { plate } from './Stonework'
@@ -623,6 +624,7 @@ function guildhall(k: Kit) {
   parsons(k)
   guildhallStreet(k)
   guildhallPlace(k)
+  fisherSquare(k)
   const street: Row[] = [
     // End the Petty Cury flags and drain under the Market Hill kerb
     // return. Keep the wider outer edge by the corner shop.
@@ -667,13 +669,53 @@ const peasCycles = [
 ]
 const rackX = (z: number) => 94.209 + (z + 88) * 0.092
 function peas(k: Kit) {
-  for (const { bed, quad } of sections(k, [
+  function lay(p: Vec, q: Vec, r: Vec, s: Vec, finish: string, uv: (point: Vec) => Vec2) {
+    k.tri(p, q, r, finish, [uv(p), uv(q), uv(r)])
+    k.tri(p, r, s, finish, [uv(p), uv(r), uv(s)])
+  }
+  const york = ([x, , z]: Vec): Vec2 => [(89 - x) * 0.85, (z + 110.39) * 0.81]
+  for (const { a, b, quad } of sections(k, [
     [90.46, -118.8, 6.9, 6.48],
     [88.89, -108.44, 8.8, 7.48],
     [89.07, -90.83, 8.98, 7.97],
     [91.18, -64.75, 9.46, 9.62],
   ])) {
-    bed(0.007, 'york:#d6c9b6', 0.92)
+    // The buff grid crosses the walk at the north end of the seats.
+    // Mr Ignavy, 30 Nov 2024, https://www.geograph.org.uk/photo/7939435
+    // John Sutton, 28 Apr 2017, https://www.geograph.org.uk/photo/5367980
+    let p = a.point(-a.left, 0.007),
+      q = a.point(a.right, 0.007)
+    const r = b.point(b.right, 0.007),
+      s = b.point(-b.left, 0.007)
+    if (a.along === 0) {
+      // Estimate the joint from the bin and seat feet. Interpolate along
+      // the original edges so the strips still meet the frontage and kerb.
+      const offset = ([x, , z]: Vec) => z + 110.39 + 0.164 * (x - 89)
+      const side =
+        (a: Vec, b: Vec) =>
+        (back: number): Vec => {
+          const t = (offset(a) + back) / (offset(a) - offset(b))
+          return [a[0] + t * (b[0] - a[0]), 0.007, a[2] + t * (b[2] - a[2])]
+        }
+      const east = side(p, s),
+        west = side(q, r)
+      // Reuse the same 450 mm row of flags for straight joints. A shift
+      // by a complete repeat picks different stones on adjoining rows.
+      const pitch = 0.42
+      const grid = (v: Vec): Vec2 => [(89 - v[0] + 0.164 * (v[2] + 110.39)) * 1.42, (offset(v) * 0.45) / pitch]
+      lay(p, q, west(6 * pitch), east(6 * pitch), 'flags:#cbbda6', grid)
+      for (let i = 0; i < 6; i++) {
+        const start = (i + 1) * pitch,
+          end = i * pitch
+        lay(east(start), west(start), west(end), east(end), 'york:#d7bb98', (point) => {
+          const [u, v] = grid(point)
+          return [u + 1.8 * i, v + 0.45 * (i + 1)]
+        })
+      }
+      p = east(0)
+      q = west(0)
+    }
+    lay(p, q, r, s, 'york:#b9b6ae', york)
     for (const s of [-1, 1]) {
       quad(s * 2.574, s * 2.67, 0.009, grille)
       quad(s * 2.67, s * 2.935, 0.009, 'flags:#9e9385')
@@ -875,7 +917,7 @@ for (let i = 0; i < 9; i++) {
     0.94
   )
 }
-marketFurniture.push(...hobsonBins, ...cycleCourt)
+marketFurniture.push(...hobsonBins, ...cycleCourt, ...fisherFurniture)
 for (let i = 0; i < 22; i++) {
   const x = 47.23 + i * 1.418
   for (const t of [-0.577, 0, 0.577]) {

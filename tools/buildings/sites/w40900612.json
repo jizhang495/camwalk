@@ -20,11 +20,19 @@
       "name": "West gate approach",
       "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/university-of-cambridge-parking-central-sites",
       "windows": "Downing Site parking photograph of 23 July 2024 (image metadata) confirms the southern stone doorcase and dark metal casements beside the gate."
+    },
+    {
+      "name": "1934 west extension, D013-A and the D-J gate",
+      "address": "Downing Site, Tennis Court Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Downing_Site_-_geograph.org.uk_-_7857158.jpg",
+      "windows": "N Chadwick, 28 July 2023, CC BY-SA 2.0. The casements have red-brown soldier heads, dark sills and a continuous sill below the short upper lights. Recessed attic windows face west between fins and south between broader metal panels. A stepped stone surround, paired pots and three lights above identify D013-A beside the open iron gate."
     }
   ],
   "issues": [
     "The survey eaves and ridge anchor the original range. The roof outline, later attic equipment, service doors, individual rear spacings and remaining basement exposure are estimates.",
     "Steps are recessed into the mapped wall and the ramp is represented in relief. The spiral stair ends at a high landing so pedestrians retain the existing clear route. Full projections and walkable access would need coordinated changes to the ground and collision model.",
-    "Corinthian capitals, lamp fittings and the carvings around the roundels are simplified."
-  ]
+    "Corinthian capitals, lamp fittings and the carvings around the roundels are simplified.",
+    "The D013-A crest, attic divisions, ironwork and pier offsets are estimates from an oblique photograph. The south pier is set back clear of the private footpath. The gate notice is too small to read."
+  ],
+  "lastVerified": "2026-12-29"
 }

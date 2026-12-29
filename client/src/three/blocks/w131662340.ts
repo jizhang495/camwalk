@@ -1,6 +1,7 @@
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
+import { zoologyEast } from './zoologyEast'
 import { zoologyFront } from './zoologyFront'
 
 // The public approach, not the glass museum entrance beyond the yard.
@@ -148,8 +149,10 @@ export default {
       arch(k, h, step)
     })
   },
-  facade(k, { x, z, w, h }) {
+  facade(k, wall) {
+    const { x, z, w, h } = wall
     if (x < 207 && x > 204 && z > 117 && z < 121) return true
+    if (zoologyEast(k, wall)) return true
     if (w < 44 || z < 111) return false
     zoologyFront(k, w, h)
     return true

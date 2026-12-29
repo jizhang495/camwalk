@@ -21,12 +21,20 @@
       "address": "Downing Site, Tennis Court Road",
       "source": "https://commons.wikimedia.org/wiki/File:Entrance_to_the_Department_of_Pathology_-_geograph.org.uk_-_1037550.jpg",
       "windows": "Ben Harris, 7 November 2008, Geograph 1037550. The oblique view shows a projecting porch with Ionic capitals, dentils on the returns and rakes, a hanging lantern, the profiled arch above six lights and carved stone under the sill. The low sun gives the stone a warm cast."
+    },
+    {
+      "name": "Pathology pedestrian gate on Tennis Court Road",
+      "address": "Downing Site, Tennis Court Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Fence_and_gates_to_Downing_Site,_Tennis_Court_Road,_Cambridge.jpg",
+      "windows": "Smb1001, 19 March 2022. The view towards D017-A shows the scrollwork standards and bow, swept brick walls with stone caps, spear railings and the box and department plaque to the south. Beyond them are the door pull and two bright plates, a pale band across the stair light and shaded casements with high transoms and radiating brick heads."
     }
   ],
   "issues": [
     "The mapped north recess spans only 8 m. Its seven lights wrap around both returns, including D038. The south end wing is in shallow relief to retain the mapped wall line.",
-    "Column centres 0.78 m out from the wall and the depth of the porch follow the photograph approximately. The date panel, carving, lantern and stone colours are estimates. The steps stay shallow. The boundary, railings and hedges need a separate ground survey.",
+    "Column centres 0.78 m out from the wall and the depth of the porch follow the photograph approximately. The date panel, carving, lantern and stone colours are estimates. The steps stay shallow.",
+    "The west casement heights, depths of the blinds and dark door insets are approximate. The glass reflects much more blue light in the March 2022 view than in the oblique 2008 photograph.",
+    "The pedestrian gates stand open to keep w131625113 clear. The photograph shows them closed. The sweep, hinge positions, iron details, lengths of the outer railings and depths of the hedges are estimates.",
     "Roof lab setbacks follow the height grid approximately. The rear window spacing, service plant, unphotographed door finishes and carved ornament are estimates."
   ],
-  "lastVerified": "2026-12-28"
+  "lastVerified": "2026-12-29"
 }

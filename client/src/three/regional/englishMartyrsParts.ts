@@ -3,7 +3,9 @@ import {
   archLine,
   archRing,
   ashlarFace,
+  block,
   foil,
+  gablet,
   light,
   plate,
   reveal,
@@ -22,7 +24,9 @@ export const stone = 'portland:#cdc4b1',
   dark = 'matte:#2a2725',
   lead = 'metal:#83898c'
 export const dressed: Dressing = { stone, mould, glass: 'leaded:#4d565f' }
-const louvred: Dressing = { stone, mould, glass: dark }
+// Exposed stone at the belfry and spire, with darker recessed orders and drip edges.
+export const towerStone = 'portland:#b9b0a1'
+const recess = 'portland:#827967'
 export const both = [-1, 1]
 
 /** Regular prism or taper round an upright axis. Eight sides put a face to each side of the church. */
@@ -79,15 +83,20 @@ export function string(k: Kit, a: number, b: number, y: number, out = 0.14, h = 
   k.box((a + b) / 2, y, out / 2 - 0.02, Math.abs(b - a), h, out + 0.04, mould)
 }
 
-/** Parapet with a row of sunk quatrefoils, drawn as dark lozenges, between two mouldings. */
+/** The tall bell-stage parapet has sunk quatrefoils. Use lozenges on the narrow aisle bands. */
 export function pierced(k: Kit, a: number, b: number, y: number, h = 0.95, deep = 0.3) {
   const w = b - a,
-    n = Math.max(1, Math.round(w / 0.8))
+    tall = h > 1,
+    n = Math.max(1, Math.round(w / (tall ? 0.62 : 0.8)))
   k.box((a + b) / 2, y + h / 2, -deep / 2 + 0.06, w, h, deep, stone)
   for (const v of [0.04, h]) k.box((a + b) / 2, y + v, -deep / 2 + 0.08, w, 0.13, deep + 0.12, mould)
   const r = h * 0.29
   for (let i = 0; i < n; i++) {
     const x = a + ((i + 0.5) * w) / n
+    if (tall) {
+      plate(k, foil(x, y + h / 2, 0.3, 4, Math.PI / 4, 3), [], 0.08, 'portland:#514a42')
+      continue
+    }
     plate(
       k,
       [
@@ -155,27 +164,64 @@ export function traceried(k: Kit, a: Arch, lights: number, near: boolean) {
   if (near) ribbon(k, archLine(a, 0.23, small), 0.14, -0.02, 0.1, mould)
 }
 
-/** Large window over the west door: six lights under three rows of circles. */
-export function greatTracery(a: Arch): Pt[][] {
+/** Six west lights with two larger enclosing arches and a central wheel. */
+export function greatTracery(k: Kit, a: Arch) {
   const pitch = a.w / 6,
-    spring = a.spring - 0.55
-  const circles: [number, number, number][] = [
-    [-2, 0.75, 0.4],
-    [0, 0.75, 0.4],
-    [2, 0.75, 0.4],
-    [-1, 1.5, 0.42],
-    [1, 1.5, 0.42],
-    [0, 2.35, 0.46],
-    [-1, 2.55, 0.2],
-    [1, 2.55, 0.2],
-    [0, 3.3, 0.3],
-  ]
-  return [
-    ...Array.from({ length: 6 }, (_, i) =>
-      light(a.x + (i - 2.5) * pitch, pitch - 0.12, a.sill, spring, spring + 0.75)
-    ),
-    ...circles.map(([x, y, r]) => foil(a.x + x * pitch, a.spring + y * 1.02, r, 4, Math.PI / 4, 3)),
-  ]
+    spring = a.spring - 0.42
+  const bar = (line: Pt[], width: number, z: number) => ribbon(k, line, width, -0.63, z, mould)
+  plate(k, archRing(a), [], -0.63, dressed.glass)
+  reveal(k, archRing(a), archRing(a), -0.5, 0.13, mould)
+  for (let i = -2; i <= 2; i++) {
+    const x = a.x + i * pitch
+    bar(
+      [
+        [x, a.sill],
+        [x, i === 0 ? a.spring : spring],
+      ],
+      i === 0 ? 0.16 : 0.1,
+      -0.47
+    )
+  }
+  for (let i = -3; i < 3; i++)
+    bar(
+      archLine({ ...a, x: a.x + (i + 0.5) * pitch, w: pitch, spring, apex: spring + 0.83 }, 0, 4),
+      0.09,
+      -0.48
+    )
+  for (const s of both) {
+    bar(archLine({ ...a, x: a.x + s * pitch * 1.5, w: pitch * 3, apex: a.spring + 1.9 }, 0, 5), 0.13, -0.42)
+    const x = a.x + s * pitch * 1.5
+    const trefoil = foil(x, a.spring + 0.9, 0.53, 3, Math.PI / 2, 4)
+    bar([...trefoil, trefoil[0]], 0.085, -0.44)
+    bar(
+      [
+        [x, a.spring + 0.37],
+        [x, a.spring + 0.65],
+      ],
+      0.095,
+      -0.46
+    )
+    bar(
+      [
+        [x, a.spring + 1.37],
+        [x, a.spring + 1.9],
+      ],
+      0.095,
+      -0.46
+    )
+  }
+  const wheel = foil(a.x, a.spring + 2.03, 0.81, 6, 0, 3)
+  bar([...wheel, wheel[0]], 0.12, -0.4)
+  for (const s of both)
+    bar(
+      [
+        [a.x + s * 0.41, a.spring + 2.59],
+        [a.x + s * 0.93, a.spring + 3.23],
+        [a.x + s * 1.47, a.spring + 3.36],
+      ],
+      0.1,
+      -0.45
+    )
 }
 
 const circle = (x: number, y: number, r: number, n: number): Pt[] =>
@@ -197,19 +243,111 @@ export function rose(k: Kit, x: number, y: number, r: number) {
   ribbon(k, [...circle(x, y, r + 0.28, 20), [x + r + 0.28, y]], 0.16, -0.02, 0.1, mould)
 }
 
-/** Belfry opening: two lights in two tiers under a circle, with louvres in the dark behind. */
+/** Recessed three-register frieze below the bell stage. */
+export const grilleHole: Pt[] = [
+  [-2.62, 20.15],
+  [2.62, 20.15],
+  [2.62, 22.4],
+  [-2.62, 22.4],
+]
+export function grille(k: Kit) {
+  reveal(k, grilleHole, grilleHole, 0, 0.23, mould)
+  plate(k, grilleHole, [], -0.23, 'portland:#514a42')
+  for (let i = -3; i <= 3; i++) block(k, i * 0.655, 20.15, 22.4, 0.079, -0.23, 0.025, recess)
+  for (const y of [20.9, 21.65]) k.box(0, y, -0.1, 5.24, 0.09, 0.22, mould)
+  for (const y of [20.08, 22.47]) k.box(0, y, 0.036, 5.34, 0.14, 0.16, recess)
+}
+
+/** The lower bell panels have lozenges. Sloping timber louvres fill only the upper tier. */
+function bellScreen(k: Kit, a: Arch, middle: number) {
+  const pitch = (a.w - 0.04) / 4,
+    step = (middle - 0.25 - a.sill) / 7
+  // Clip the crossing strips to the field behind the cusped stone openings.
+  for (const s of both)
+    for (let j = -3; j < 7; j++) {
+      const u = Math.max(0, -j),
+        v = Math.min(4, 7 - j)
+      const x = a.x + s * (u - 2) * pitch,
+        y = a.sill + (j + u) * step
+      const X = a.x + s * (v - 2) * pitch,
+        Y = a.sill + (j + v) * step
+      plate(
+        k,
+        [
+          [x, y - 0.04],
+          [X, Y - 0.04],
+          [X, Y + 0.04],
+          [x, y + 0.04],
+        ],
+        [],
+        -0.5 + s * 0.016,
+        recess
+      )
+    }
+  const l = a.x - a.w / 2 + 0.026,
+    r = a.x + a.w / 2 - 0.026
+  for (let i = 0; i < 12; i++) {
+    const y = middle + 0.08 + (i * (a.spring - middle - 0.24)) / 12
+    const wood = 'matte:#51483e'
+    k.tri([l, y, -0.47], [r, y, -0.47], [r, y + 0.14, -0.6], wood)
+    k.tri([l, y, -0.47], [r, y + 0.14, -0.6], [l, y + 0.14, -0.6], wood)
+  }
+}
+
+/** Paired trefoils in two tiers under a pierced head and hood mould. */
 export function belfry(k: Kit, a: Arch, middle: number) {
   const half = a.w / 4
-  const holes = both.flatMap((s) => [
-    light(a.x + s * half, a.w / 2 - 0.16, a.sill + 0.1, middle - 1, middle - 0.3),
-    light(a.x + s * half, a.w / 2 - 0.16, middle + 0.25, a.spring - 0.2, a.spring + 0.5),
-  ])
-  holes.push(foil(a.x, a.spring + (a.apex - a.spring) * 0.52, a.w * 0.17))
-  reveal(k, archRing(a, 0.15, 0.3), archRing(a, 0, 0), 0, 0.42, stone, 0.6)
-  plate(k, archRing(a, 0.012, 0.012), holes, -0.42, stone)
-  plate(k, archRing(a, 0.012, 0.012), [], -0.6, louvred.glass)
-  for (let y = a.sill + 0.5; y < middle - 0.7; y += 0.6) k.box(a.x, y, -0.52, a.w - 0.1, 0.1, 0.1, mould, 0.5)
-  ribbon(k, archLine(a, 0.22), 0.14, -0.02, 0.1, mould)
+  const holes = both.map((s) =>
+    light(a.x + s * half, a.w / 2 - 0.11, a.sill + 0.1, middle - 0.72, middle - 0.08)
+  )
+  // The upper arch is open around the slender cusps. Carry the central mullion up to their springing.
+  holes.push(archRing({ ...a, w: a.w - 0.14, sill: middle + 0.07, apex: a.apex - 0.16 }))
+  reveal(k, archRing(a, 0.15, 0.3), archRing(a), 0, 0.42, mould, 0.58)
+  plate(k, archRing(a, 0.012, 0.012), holes, -0.42, recess)
+  plate(k, archRing(a), [], -0.62, dark)
+  bellScreen(k, a, middle)
+  block(k, a.x, middle + 0.04, a.spring - 0.49, 0.095, -0.46, -0.395, mould)
+  for (const s of both) {
+    const head = light(a.x + s * half, a.w / 2, middle, a.spring - 0.52, a.spring + 0.15)
+    ribbon(k, head.slice(2), 0.075, -0.46, -0.39, mould)
+  }
+  const eye = foil(a.x, a.spring + 0.57, 0.58, 4, Math.PI / 4, 3)
+  ribbon(k, [...eye, eye[0]], 0.07, -0.46, -0.38, recess)
+  const hood = archLine(a, 0.21)
+  ribbon(
+    k,
+    [[hood[0][0], a.sill - 0.28], ...hood, [hood[hood.length - 1][0], a.sill - 0.28]],
+    0.12,
+    -0.02,
+    0.14,
+    mould
+  )
+  for (const s of both) k.box(a.x + s * (a.w / 2 + 0.21), a.spring - 0.04, 0.075, 0.21, 0.2, 0.23, recess)
+}
+
+/** The paired blind lights stand above a projecting sill on each setback of the tower. */
+export function towerPier(k: Kit, x: number, base: number, top: number, out: number, rise: number) {
+  block(k, x, base, top, 1.05, -0.05, out, base > 14 ? towerStone : stone)
+  const sill = top - 1.64
+  k.box(x, sill, out / 2 + 0.035, 1.21, 0.14, out + 0.19, mould)
+  gablet(k, x, 1.05, top, rise, out, mould)
+  for (const s of both) {
+    const centre = x + s * 0.195
+    plate(k, light(centre, 0.325, sill + 0.07, top - 0.22, top + 0.14), [], out + 0.014, recess)
+    plate(k, light(centre, 0.3, top - 0.26, top - 0.21, top + 0.11), [], out + 0.03, dark)
+  }
+  ribbon(
+    k,
+    [
+      [x - 0.55, top - 0.23],
+      [x, top + rise * 0.84],
+      [x + 0.55, top - 0.23],
+    ],
+    0.11,
+    out - 0.05,
+    out + 0.13,
+    mould
+  )
 }
 
 export const portalHole = (a: Arch) => archRing(a, 0.75, 0)
@@ -269,21 +407,54 @@ export function figure(k: Kit, x: number, y: number, h: number) {
   k.box(x, y - 0.04, 0.07, h * 0.44, 0.1, 0.16, mould)
 }
 
-/** Clock in a dark blue case on a bracket, with a dial to each side along the road. */
+/** The bracket projects diagonally from the corner. The dark gable is visible between the two dials. */
 export function clock(k: Kit, x: number, y: number, z: number) {
-  const navy = 'enamel:#26344a'
-  k.box(x, y, z + 1.35, 0.85, 2.2, 2.2, navy)
-  k.box(x, y + 1.18, z + 1.35, 1, 0.16, 2.36, navy)
-  k.box(x, y + 1.34, z + 1.35, 0.7, 0.16, 1.9, navy)
-  for (let i = 0; i < 4; i++) k.box(x, y - 1.3 - i * 0.5, z + 0.95 - i * 0.25, 0.6, 0.52, 1.9 - i * 0.5, stone)
-  for (const s of both)
-    k.at(x + s * 0.44, y, z + 1.35, (s * Math.PI) / 2, () => {
-      plate(k, circle(0, 0, 0.92, 20), [], 0, '#ece9dd')
-      for (let i = 0; i < 12; i++) {
-        const t = (i * Math.PI) / 6
-        k.box(0.76 * Math.sin(t), 0.76 * Math.cos(t), 0.008, 0.06, 0.2, 0.01, dark, 0, 0, -t)
-      }
-      k.box(0.16, 0.18, 0.016, 0.07, 0.52, 0.01, dark, 0, 0, -0.72)
-      k.box(-0.1, 0.3, 0.016, 0.05, 0.72, 0.01, dark, 0, 0, 0.32)
-    })
+  const navy = 'enamel:#293542'
+  // Nearly diagonal, with the west dial seen obliquely from Regent Street.
+  k.at(x, y, z, 0.71, () => {
+    const out = 1.88
+    k.box(0, 0, out, 1.04, 2.22, 2.2, navy)
+    k.rod(-0.554, 0, out, 0.554, 0, out, 1.065, 'matte:#434443', 24)
+    for (const h of [-1.13, 1.13]) k.box(0, h, out, 1.18, 0.11, 2.36, navy)
+    for (let i = 0; i < 5; i++) {
+      const reach = 2.94 - i * 0.5
+      k.box(0, -1.39 - i * 0.425, reach / 2, 0.92 - i * 0.085, 0.43, reach, recess)
+    }
+    for (const s of both) {
+      k.box(s * 0.31, 1.47, out, 0.93, 0.085, 2.41, navy, 0, 0, -s * 0.78)
+      k.at(0, 0, out + s * 1.1, s > 0 ? 0 : Math.PI, () => {
+        plate(
+          k,
+          [
+            [-0.59, 1.17],
+            [0.59, 1.17],
+            [0, 1.77],
+          ],
+          [],
+          0,
+          navy
+        )
+        plate(k, light(0, 0.69, -0.94, 0.39, 0.95), [], 0.015, 'enamel:#111821')
+      })
+      k.at(s * 0.56, 0, out, (s * Math.PI) / 2, () => {
+        plate(k, circle(0, 0, 1.01, 24), [], 0, 'enamel:#e0e5df')
+        for (let i = 0; i < 12; i++) {
+          const t = (i * Math.PI) / 6
+          const tick = (d: number, w: number): Pt => [
+            d * Math.sin(t) + w * Math.cos(t),
+            d * Math.cos(t) - w * Math.sin(t),
+          ]
+          plate(
+            k,
+            [tick(0.7, -0.073), tick(0.7, 0.073), tick(0.97, 0.056), tick(0.97, -0.056)],
+            [],
+            0.015,
+            navy
+          )
+        }
+        k.box(0.16, 0.18, 0.026, 0.105, 0.57, 0.02, dark, 0, 0, -0.72)
+        k.box(-0.1, 0.3, 0.033, 0.09, 0.78, 0.02, dark, 0, 0, 0.32)
+      })
+    }
+  })
 }

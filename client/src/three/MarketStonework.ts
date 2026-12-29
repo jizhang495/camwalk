@@ -1,69 +1,41 @@
 import { terrainHeight } from '@camwalk/shared'
 import { fountain, marketPillars } from './CitySurface'
+import { conduitBed, conduitHead, conduitPlant } from './marketConduit'
 import { walkHeight } from './walkHeight'
 import type { Kit } from './kit'
 
 // Today's Market Hill conduit head. Cambridge's water supply here was
 // disconnected in the 1960s. Four granite spurs flank the overgrown troughs.
 function conduit(k: Kit) {
-  const grey = 'stone:#c2c4c2',
-    granite = 'stone:#adaeac',
-    dark = 'stone:#85837b',
-    moss = 'stone:#95957b'
+  const grey = 'honedStone:#a2a4a4',
+    granite = 'stone:#adaeac'
   k.at(fountain[0], terrainHeight(...fountain), fountain[1], 0.12, () => {
     for (const [r, y, h] of [
       // The granite falls 15 cm at the northeast spur. Extend the
       // lowest course and the four feet down 7 cm, keeping the rim level.
       [2.25, -0.028, 0.289],
       [2.02, 0.177, 0.122],
-      [1.56, 0.467, 0.449],
     ]) {
       k.cyl(0, y, 0, r, r, h, granite, 16)
     }
-    k.cyl(0, 0.704, 0, 1.567, 1.56, 0.064, grey, 16)
-    k.cyl(0, 0.742, 0, 1.237, 1.244, 0.049, '#342b24', 24)
+    k.cyl(0, 0.467, 0, 1.56, 1.56, 0.449, grey, 16)
+    conduitBed(k)
     for (let i = 0; i < 4; i++)
       k.at(0, 0, 0, ((i + 0.5) * Math.PI) / 2, () => {
         k.box(0, -0.021, 1.87, 0.974, 0.313, 0.92, granite)
         k.box(0, 0.182, 1.73, 0.868, 0.116, 0.927, granite)
         k.box(0, 0.475, 1.574, 0.651, 0.485, 0.819, grey)
-        k.box(0, 0.741, 1.574, 0.589, 0.051, 0.763, granite)
+        // Keep the ends just above the coping where they cross the soil.
+        k.box(0, 0.744, 1.574, 0.589, 0.057, 0.763, 'honedStone:#bcc0c2')
         k.cyl(0, 0.54, 1.532, 0.056, 0.056, 0.117, 'metal:#403d39', 12, Math.PI / 2, Math.PI / 4)
       })
-    k.cyl(0, 0.889, 0, 0.403, 0.628, 0.275, dark, 12)
-    k.cyl(0, 1.041, 0, 0.628, 0.416, 0.118, dark, 12)
-    k.cyl(0, 1.124, 0, 0.689, 0.655, 0.062, granite, 12)
-    k.cyl(0, 1.42, 0, 0.357, 0.421, 0.545, 'stone:#a29e8c', 16)
-    k.cyl(0, 1.703, 0, 0.391, 0.378, 0.054, granite, 16)
-    k.cyl(0, 1.85, 0, 0.237, 0.409, 0.26, moss, 16)
-    k.cyl(0, 2.051, 0, 0.127, 0.262, 0.167, grey, 16)
-    k.cyl(0, 2.18, 0, 0.114, 0.146, 0.104, moss, 12)
-    k.ball(0, 2.258, 0, 0.129, 0.121, 0.129, grey)
-    for (let i = 0; i < 8; i++)
-      k.at(0, 0, 0, (i * Math.PI) / 4, () => {
-        for (const s of [-1, 1]) k.rod(0, 1.49, 0.391, s * 0.151, 1.301, 0.397, 0.026, dark, 6)
-        k.ball(0, 1.216, 0.394, 0.11, 0.065, 0.109, granite)
-        k.ball(0, 1.189, 0.46, 0.05, 0.046, 0.054, dark)
-      })
+    conduitHead(k)
     for (let i = 0; i < 138; i++) {
       const r = 0.654 + ((i * 73) % 68) / 119,
         a = i * 2.39996,
         x = r * Math.sin(a),
         z = r * Math.cos(a)
-      const y = 0.79 + 0.04 * Math.sin(a * 11)
-      k.ball(x, y, z, 0.128, 0.108, 0.121, i % 2 ? '#466633' : '#6b772f')
-      if (i % 4 === 0) continue
-      const h = 0.09 + 0.037 * Math.cos(i * 0.35)
-      k.rod(x, y, z, x + 0.025, y + h, z, 0.006, '#448741')
-      k.ball(
-        x + 0.025,
-        y + h,
-        z,
-        0.047,
-        0.04,
-        0.043,
-        ['#e48129', '#f3d544', '#6d4599', '#fff4d9'][Math.floor(i / 15) % 4]
-      )
+      conduitPlant(k, x, z, i, a)
     }
   })
 }

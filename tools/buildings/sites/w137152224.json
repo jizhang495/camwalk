@@ -1,6 +1,11 @@
 {
   "frontages": [
     {
+      "name": "Chapel of St John Fisher and west gable from Fisher Square",
+      "source": "https://commons.wikimedia.org/wiki/File:Fisher_house_Cambridge_Catholic_chaplaincy_02.jpg",
+      "windows": "Secretlondon, 17 April 2026. Dark buff-brown stretchers with quiet joints surround a lighter blocked opening. The west bay has a narrow dark return and a broad reflective light meeting at a projecting corner above a metal apron. Two louvres interrupt the timber-framed strip beneath the dark coursed gable. The chapel name is now dark on a buff board crossed at its left end. The tall pale chaplaincy plaque remains on the link."
+    },
+    {
       "name": "Chapel of St John Fisher, Fisher Square elevation",
       "address": "Fisher House, Guildhall Street, Cambridge CB2 3NH",
       "source": "https://www.geograph.org.uk/photo/6095017",
@@ -13,8 +18,9 @@
     }
   ],
   "issues": [
+    "The oriel angles, cap depth and gable cladding are estimated from the oblique 2026 view. The finish approximates the visible dark overlapping courses. The oriel uses the mapped turn of Lion Yard w40937938 for its reflected frontage. The reflected bays are estimates and the individual tree is absent from the reflection.",
     "The 2019 height survey and the photographed proportions guide the two roof heights. The octagon's rear facets, overhangs, glazing divisions, door recesses and brick colours are estimates. Views into the court and along the service side are limited. The position and glazing of the court entrance are inferred from the passage and lane entrance.",
     "The attached older hall on Guildhall Place is a separate model, w1206340006. The Fisher House approach on Guildhall Street, w137152220, remains the directory entrance for the chapel."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-29"
 }

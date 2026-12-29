@@ -1,102 +1,42 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { carving, ashlar, lip, weathered, roundHead, stoneFacet, pilaster, entablature } from './fitzwilliam'
+import { ashlar, lip, weathered, roundHead, stoneFacet, pilaster, entablature } from './fitzwilliam'
+import { lion } from './fitzLions'
 
 type Point = [number, number, number]
 const shadow = 'portland:#a1988e'
-const patina = 'portland:#817d70'
+const patina = 'portland:#898988'
 const bronze = 'metal:#443328'
 
-// Nicholl’s recumbent lions have crossed paws, a split lower mane and a
-// broad brow above the muzzle. The two side flights are mirrored.
-// https://historyworks-media-01.s3.amazonaws.com/media/uploads/the_lions_at_the_fitzwilliam_museum_laminate.pdf
-// https://www.usmodernist.org/AJUK/AJUK-1924-03-12.pdf#page=2
-function lion(k: Kit, side: number) {
-  // Crouched body rising towards the shoulders.
-  carving(
-    k,
-    [
-      [0, -0.035, -0.62, 0.46, 0.77],
-      [0, 0.209, -0.59, 0.52, 0.81],
-      [0, 0.618, -0.55, 0.483, 0.722],
-      [0, 0.846, -0.28, 0.402, 0.45],
-      [0, 0.958, -0.22, 0, 0],
-    ],
-    shadow,
-    10
-  )
-  carving(
-    k,
-    [
-      [0, 0.232, 0.011, 0.201, 0.169],
-      [0, 0.529, -0.069, 0.568, 0.351],
-      [0, 0.958, -0.125, 0.57, 0.487],
-      [0, 1.266, -0.118, 0.426, 0.39],
-      [0, 1.419, -0.144, 0.191, 0.223],
-      [0, 1.456, -0.123, 0, 0],
-    ],
-    patina,
-    16,
-    0.105
-  )
-  // Sculpt the face beyond the ruff. Split the jaw and taper the nose.
-  carving(
-    k,
-    [
-      [0, 0.624, 0.237, 0.115, 0.109],
-      [0, 0.739, 0.282, 0.169, 0.156],
-      [0, 0.994, 0.252, 0.244, 0.162],
-      [0, 1.163, 0.202, 0.268, 0.177],
-      [0, 1.321, 0.132, 0.173, 0.11],
-      [0, 1.38, 0.115, 0, 0],
-    ],
-    weathered,
-    9
-  )
-  for (const s of [-1, 1]) {
-    const p = side * s
-    carving(
-      k,
-      [
-        [-p * 0.153, -0.008, 0.344, 0.136, 0.158],
-        [-p * 0.121, 0.135, 0.36, 0.15, 0.181],
-        [p * 0.107, 0.223 + s * 0.062, 0.192, 0.17, 0.191],
-        [p * 0.353, 0.352, -0.094, 0.148, 0.241],
-        [p * 0.334, 0.503, -0.118, 0, 0],
-      ],
-      s > 0 ? weathered : shadow,
-      7
-    )
-    carving(
-      k,
-      [
-        [s * 0.283, 1.154, 0.11, 0.097, 0.102],
-        [s * 0.272, 1.31, 0.113, 0.087, 0.081],
-        [s * 0.292, 1.349, 0.083, 0, 0],
-      ],
-      shadow,
-      5
-    )
-    const brow: Point = [s * 0.129, 1.056, 0.406]
-    stoneFacet(k, [s * 0.201, 1.068, 0.339], brow, [s * 0.072, 1.034, 0.409], patina)
-    stoneFacet(k, brow, [s * 0.216, 1.108, 0.348], [s * 0.061, 1.084, 0.424], ashlar)
-    stoneFacet(k, [s * 0.061, 1.084, 0.424], [s * 0.086, 0.915, 0.494], [s * 0.179, 0.872, 0.356], ashlar)
-    stoneFacet(k, [s * 0.086, 0.915, 0.491], [0, 0.873, 0.489], [s * 0.179, 0.872, 0.356], weathered)
-    stoneFacet(k, [s * 0.085, 0.914, 0.49], [0, 0.875, 0.491], [0, 0.919, 0.504], 'portland:#564f45')
-    const muzzle: Point = [s * 0.148, 0.812, 0.353]
-    stoneFacet(k, muzzle, [0, 0.875, 0.491], [0, 0.791, 0.449], ashlar)
-    stoneFacet(k, muzzle, [0, 0.791, 0.449], [0, 0.758, 0.445], patina)
-    stoneFacet(k, muzzle, [0, 0.758, 0.445], [0, 0.711, 0.423], weathered)
-    // Ridged locks, broad at the temples, tapering towards the paws.
-    for (let i = 0; i < 3; i++) {
-      const x = s * (0.226 + i * 0.096)
-      const a: Point = [x, 0.98 - i * 0.039, 0.277 - i * 0.055],
-        b: Point = [x * 0.74, 0.453 + i * 0.039, 0.331 - i * 0.065]
-      const tip: Point = [x + s * 0.088, 0.691, 0.284 - i * 0.054]
-      stoneFacet(k, a, b, tip, shadow)
-      stoneFacet(k, a, tip, [x + s * 0.119, 0.786, 0.198 - i * 0.064], weathered)
+// The side vista has a single line of stepped rectangular panels. Leave
+// the flower coffers of the wider central order and the gaps between them.
+// https://commons.wikimedia.org/wiki/File:Fitzwilliam_Museum,_Cambridge.jpg
+export function passagePanel(k: Kit, width: number, depth: number) {
+  const corner = (i: number, inset: number, drop: number): Point => [
+    (i < 2 ? -1 : 1) * (width / 2 - inset),
+    -drop,
+    (i === 0 || i === 3 ? -1 : 1) * (depth / 2 - inset),
+  ]
+  let ring = [0, 1, 2, 3].map((i) => corner(i, 0, 0))
+  for (const [inset, drop, tint] of [
+    [0.08, 0.102, weathered],
+    [0.174, 0.102, lip],
+    [0.206, 0.041, patina],
+    [0.302, 0.041, shadow],
+    [0.345, 0.145, weathered],
+    [0.397, 0.145, ashlar],
+    [0.445, 0.028, patina],
+  ] as const) {
+    const next = ring.map((_, i) => corner(i, inset, drop))
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4
+      stoneFacet(k, ring[i], ring[j], next[i], tint)
+      stoneFacet(k, next[i], ring[j], next[j], tint)
     }
+    ring = next
   }
+  stoneFacet(k, ring[0], ring[2], ring[1], shadow)
+  stoneFacet(k, ring[0], ring[3], ring[2], shadow)
 }
 
 export function lionStair(k: Kit, width: number) {
@@ -109,6 +49,7 @@ export function lionStair(k: Kit, width: number) {
   // and jambs continue back over the landing.
   k.box(0, 12.499, -2.881, width - 0.637, 0.595, 2.434, shadow)
   k.box(0, 12.18, -1.658, width - 0.718, 0.157, 0.238, lip)
+  k.at(0, 12.202, -2.933, 0, () => passagePanel(k, width - 3.47, 2.186))
   k.box(0, 12.927, -2.016, width, 0.263, 4.11, weathered)
   entablature(k, width, 4.092)
   k.box(0, 15.57, -1.993, width - 0.133, 1.171, 3.94, ashlar)
@@ -133,14 +74,20 @@ export function lionStair(k: Kit, width: number) {
     const u = s * (width / 2 - 0.851)
     k.box(u, 7.372, -2.546, 1.674, 10.89, 3.054, ashlar)
     k.at(0, 0, -1.017, 0, () => pilaster(k, u))
-    // Tall cheek walls, dark base course and the two stepped caps.
+    // The rain-darkened coping projects over a fine drip and two paler
+    // descending ledges. Retain the stair clearance and the paw line.
     const x = s * 1.746
-    k.box(x, 1.104, -0.857, 1.596, 2.264, 2.562, ashlar)
+    k.box(x, 0.998, -0.857, 1.596, 2.052, 2.562, ashlar)
     k.box(x, 0.294, -0.811, 1.745, 0.624, 2.691, shadow)
     k.box(x, 0.631, -0.813, 1.668, 0.118, 2.602, weathered)
-    k.box(x, 2.16, -0.848, 1.741, 0.194, 2.695, weathered)
-    k.box(x, 2.272, -0.838, 1.823, 0.113, 2.782, lip)
-    k.box(x, 2.378, -0.774, 1.472, 0.142, 2.451, patina)
+    k.box(x, 2.057, -0.852, 1.641, 0.066, 2.614, weathered)
+    k.box(x, 2.107, -0.848, 1.693, 0.034, 2.654, lip)
+    k.box(x, 2.166, -0.848, 1.741, 0.084, 2.695, shadow)
+    k.box(x, 2.226, -0.838, 1.783, 0.036, 2.734, 'portland:#686769')
+    k.box(x, 2.281, -0.838, 1.823, 0.074, 2.782, 'tooledStone:#70736e')
+    k.box(x, 2.334, -0.838, 1.797, 0.032, 2.761, shadow)
+    // The toes bear on the top block, just behind the projecting drip.
+    k.box(x, 2.399, -0.733, 1.472, 0.098, 2.535, 'tooledStone:#626561')
     k.at(x, 2.445, 0.04, 0, () => lion(k, s))
   }
 }

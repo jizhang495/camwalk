@@ -1,9 +1,9 @@
 import type { Kit } from '../kit'
+import { casements, hood, labPediment, laneFace } from './agricultureNorth'
 import { opening, panel, sheet, stroke } from './botolphMasonry'
 import {
   ancaster,
   boards,
-  clay,
   course,
   eaves,
   hip,
@@ -20,21 +20,23 @@ import type { BuildingDetail } from './types'
 
 // A. B. Mitchell's former School of Agriculture. The two south fronts
 // look almost alike from Downing College. Only the eastern one has a door.
-const bronze = 'metal:#498979'
+const bronze = 'metal:#83bcae'
+const clay = 'agedClay:#594c43'
 const arris = '#af9677'
 
 function ground(wall: Wall, x: number, w: number) {
-  const { k, holes } = wall
+  const { k, holes, stone } = wall
+  const reveal = stone === ancaster ? '#ab9477' : 'portland:#aba8a4'
   holes.push(opening(x, w, 1.711, 5.819))
   panel(k, x, 3.765, -0.16, w, 4.108, 'glass:#54636c', 0.89, 0.56)
   for (const s of [-1, 1]) {
     panel(k, x + (w * s) / 4, 3.712, -0.131, 0.03, 4, steel)
-    panel(k, x + (w / 2 + 0.046) * s, 3.648, 0.023, 0.137, 3.876, '#ab9477')
+    panel(k, x + (w / 2 + 0.046) * s, 3.648, 0.023, 0.137, 3.876, reveal)
   }
   for (let j = 1; j <= 7; j++) panel(k, x, 1.711 + j * 0.503, -0.129, w, 0.029, steel)
-  k.box(x, 3.733, -0.03, 0.102, 4.046, 0.198, ancaster)
-  panel(k, x, 3.741, 0.071, w, 0.101, ancaster)
-  k.box(x, 1.605, 0.03, w + 0.356, 0.224, 0.384, ancaster)
+  k.box(x, 3.733, -0.03, 0.102, 4.046, 0.198, stone)
+  panel(k, x, 3.741, 0.071, w, 0.101, stone)
+  k.box(x, 1.605, 0.03, w + 0.356, 0.224, 0.384, stone)
   // Carry each segmental head into the string course between windows.
   const v = (u: number) => 5.796 - 0.286 * u * u
   for (let i = -2; i < 2; i++) {
@@ -42,25 +44,28 @@ function ground(wall: Wall, x: number, w: number) {
       b = (i + 1) / 2,
       l = x + (a * w) / 2,
       r = x + (b * w) / 2
-    sheet(k, [l, v(a), 0.04], [r, v(b), 0.04], [r, 5.837, 0.04], [l, 5.837, 0.04], ancaster)
+    sheet(k, [l, v(a), 0.04], [r, v(b), 0.04], [r, 5.837, 0.04], [l, 5.837, 0.04], stone)
     stroke(k, l, v(a), r, v(b), 0.181, 0.091, '#675544')
-    stroke(k, l, v(a) + 0.112, r, v(b) + 0.112, 0.193, 0.166, ancaster)
+    stroke(k, l, v(a) + 0.112, r, v(b) + 0.112, 0.193, 0.166, stone)
   }
 }
 
-function pair(wall: Wall, x: number, w = 1.665, plain = false) {
+function pair(wall: Wall, x: number, w = 1.665, lane = false) {
   const { k } = wall
   ground(wall, x, w)
+  if (lane) {
+    casements(wall, x, w, 6.904, 10.1, 2, true)
+    casements(wall, x, w, 11.862, 14.77, 2)
+    return
+  }
   lights(wall, x, w, 6.904, 10.1, 2)
   lights(wall, x, w, 11.862, 14.77, 2)
-  if (!plain) {
-    panel(k, x, 6.483, 0.037, w + 0.243, 0.571, ancaster, 0.88, 0.67)
-    panel(k, x, 6.597, 0.049, 0.226, 0.112, '#736250')
-    k.box(x, 10.443, 0.083, w + 0.379, 0.123, 0.26, ancaster)
-    k.box(x, 10.337, 0.174, 0.362, 0.479, 0.153, ancaster)
-    panel(k, x, 11.396, 0.032, w + 0.255, 0.664, ancaster, 0.91, 0.71)
-    panel(k, x, 11.448, 0.058, w + 0.061, 0.413, '#c2aa87')
-  }
+  panel(k, x, 6.483, 0.037, w + 0.243, 0.571, ancaster, 0.88, 0.67)
+  panel(k, x, 6.597, 0.049, 0.226, 0.112, '#736250')
+  k.box(x, 10.443, 0.083, w + 0.379, 0.123, 0.26, ancaster)
+  k.box(x, 10.337, 0.174, 0.362, 0.479, 0.153, ancaster)
+  panel(k, x, 11.396, 0.032, w + 0.255, 0.664, ancaster, 0.91, 0.71)
+  panel(k, x, 11.448, 0.058, w + 0.061, 0.413, '#c2aa87')
 }
 
 function bays(wall: Wall, n: number, border: number, width = 1.696) {
@@ -115,6 +120,7 @@ function gibbs(wall: Wall, x: number, door: boolean) {
 // The shallow relief stands in for the agricultural carving.
 function portal(wall: Wall, x: number, w: number, front: boolean, door = true) {
   const { k } = wall
+  const glaze = front ? lights : casements
   if (front) gibbs(wall, door ? 0.378 : 0, door)
   else {
     boards(wall, x, 1.766, 2, 3.016, 'glazed')
@@ -125,8 +131,8 @@ function portal(wall: Wall, x: number, w: number, front: boolean, door = true) {
   for (const s of [-1, 1]) {
     const u = x + s * 1.688
     if (!front) lights(wall, u, 0.677, 1.532, 5.255, 1)
-    lights(wall, u, 0.775, 6.579, 9.998, 1)
-    lights(wall, u, 0.775, 11.719, 14.729, 1)
+    glaze(wall, u, 0.775, 6.579, 9.998, 1)
+    glaze(wall, u, 0.775, 11.719, 14.729, 1)
     pilaster(wall, x + s * (w / 2 - 0.396), 0.624)
     const p = x + s * (w / 2 - 0.396)
     for (let j = 0; j < 5; j++) {
@@ -135,15 +141,30 @@ function portal(wall: Wall, x: number, w: number, front: boolean, door = true) {
       for (const side of [-1, 1])
         stroke(k, p, y - 0.152, p + side * (0.204 - j * 0.017), y + 0.115, 0.25, 0.087, '#b09d80')
     }
-    stroke(k, x + s * 1.29, 10.615, x, 11.092, 0.211, 0.192, ancaster)
+    if (front) stroke(k, x + s * 1.29, 10.615, x, 11.092, 0.211, 0.192, ancaster)
   }
-  lights(wall, x, 1.82, 6.586, 9.964, 2)
-  lights(wall, x, 1.82, 11.714, 14.723, 2)
+  glaze(wall, x, 1.82, 6.586, 9.964, 2)
+  glaze(wall, x, 1.82, 11.714, 14.723, 2)
+  if (!front) {
+    // Recessed spandrel and projecting arch over the service door.
+    k.box(x, 6.236, 0.058, 2.171, 0.428, 0.149, 'portland:#bdb7a8')
+    k.box(x, 6.379, 0.125, 2.02, 0.118, 0.266, 'portland:#83796d')
+    panel(k, x, 6.254, 0.142, 0.22, 0.111, '#55534d')
+    const crown = (u: number) => 6.05 - 0.3 * u * u
+    for (let j = -3; j < 3; j++) {
+      const a = j * 0.354,
+        b = (j + 1) * 0.354
+      stroke(k, x + a, crown(a), x + b, crown(b), 0.221, 0.186, 'portland:#b6ada0')
+      stroke(k, x + a, crown(a) - 0.147, x + b, crown(b) - 0.147, 0.212, 0.101, '#56504a')
+    }
+    hood(k, x)
+    labPediment(k, x, w + 0.237, 1.984)
+    return
+  }
   k.tri([x - 1.322, 10.51, 0.148], [x + 1.322, 10.51, 0.148], [x, 11.086, 0.148], arris)
   k.box(x, 10.496, 0.107, 2.737, 0.154, 0.278, ancaster)
   k.box(x, 10.313, 0.165, 0.314, 0.452, 0.202, ancaster)
   pediment(wall, x, w + 0.237, 1.984, ancaster)
-  if (!front) return
   for (const s of [-1, 1]) {
     for (let i = 0; i < 4; i++) {
       const u = x + s * (0.586 + i * 0.301)
@@ -165,29 +186,41 @@ function east(wall: Wall) {
   for (const s of [-1, 1]) {
     pair(wall, s * 1.141, 1.766)
     pilaster(wall, s * 2.748, 0.698)
-    k.box(s * 2.756, 17.481, -1.29, 0.975, 5.441, 0.976, plum)
-    k.box(s * 2.756, 20.274, -1.29, 1.193, 0.187, 1.184, ancaster)
+    const x = s * 2.756
+    k.box(x, 17.481, -1.29, 0.82, 5.441, 0.883, plum)
+    k.box(x, 20.105, -1.29, 0.96, 0.159, 0.98, 'brick:#929da9')
+    k.box(x, 20.274, -1.29, 1.075, 0.187, 1.087, 'stone:#bcb6ac')
+    k.box(x, 20.395, -1.29, 0.96, 0.061, 0.98, 'metal:#565352')
+    k.cyl(x, 20.478, -1.29, 0.119, 0.133, 0.124, '#423c3a', 8)
   }
-  pediment(wall, 0, 6.708, 2.328, ancaster)
+  labPediment(k, 0, 6.708, 2.328)
 }
 
 function north(wall: Wall) {
   const { k } = wall
   course(wall)
-  for (const x of [-25.257, -22.055, -18.852, -15.662]) {
+  // Four pairs with a narrower return light alongside each. The
+  // segmental aprons below them leave a shadow over the arched heads.
+  for (const x of [-25.597, -22.395, -19.192, -16.002]) {
     pair(wall, x, 1.566, true)
-    panel(k, x, 6.483, 0.045, 1.827, 0.596, ancaster)
+    casements(wall, x + 1.35, 0.61, 6.904, 10.1, 1)
+    casements(wall, x + 1.35, 0.61, 11.862, 14.77, 1)
   }
   for (const x of [-11.173, 19.47]) portal(wall, x, 5.883, false)
   const door = -7.046
   boards(wall, door, 1.555, 1, 2.871, 'glazed')
   lights(wall, door, 1.451, 3.506, 5.386, 2)
-  lights(wall, door, 1.471, 6.901, 10.093, 2)
-  lights(wall, door, 1.471, 11.862, 14.77, 2)
+  casements(wall, door, 1.471, 6.901, 10.093, 2)
+  casements(wall, door, 1.471, 11.862, 14.77, 2)
   for (let i = 0; i < 8; i++) pair(wall, -4.382 + i * 2.681, 1.571, true)
   pair(wall, 24.284, 1.584, true)
-  for (const x of [-23.613, -14.213, -0.348, 7.691, 15.765, 22.724])
-    k.box(x, 7.657, 0.099, 0.08, 15.414, 0.127, steel)
+  k.box(0, 14.998, 0.054, wall.w, 0.114, 0.18, wall.stone)
+  for (const x of [-26.984, -24.677, -18.272, -14.146, -8.194, -0.348, 7.691, 15.765, 22.724]) {
+    const iron = 'enamel:#4a5055'
+    k.rod(x, 0.041, 0.197, x, 14.893, 0.197, 0.066, iron, 7)
+    k.rod(x, 14.869, 0.197, x + 0.22, 15.409, 0.366, 0.069, iron, 7)
+    for (const y of [1.468, 5.67, 10.918, 14.831]) k.box(x, y, 0.138, 0.171, 0.065, 0.296, steel)
+  }
   stair(k, 25.335)
 }
 
@@ -214,7 +247,7 @@ function leanTo(wall: Wall) {
 }
 
 function cupola(k: Kit) {
-  const dark = 'metal:#376658'
+  const dark = 'metal:#477a73'
   k.box(0, 18.514, 0, 2.621, 3.587, 2.621, bronze)
   k.box(0, 20.19, 0, 2.823, 0.2, 2.839, dark)
   for (const s of [-1, 1]) {
@@ -232,23 +265,40 @@ function cupola(k: Kit) {
   k.box(0, 22.832, 0, 2.751, 0.29, 2.751, dark)
   k.cyl(0, 23.152, 0, 1.275, 1.275, 0.481, bronze, 16)
   k.ball(0, 23.267, 0, 1.24, 1.195, 1.24, bronze)
-  for (let i = 0; i < 8; i++) {
-    const a = (i * Math.PI) / 4
-    k.rod(
-      Math.sin(a) * 1.227,
-      23.393,
-      Math.cos(a) * 1.227,
-      Math.sin(a) * 0.615,
-      24.308,
-      Math.cos(a) * 0.615,
-      0.045,
-      dark
-    )
-  }
+  // The small dark openings sit below the standing seams. A straight
+  // chord between drum and apex disappears into the dome at mid-height.
+  for (let i = 0; i < 8; i++)
+    k.at(0, 0, 0, (i * Math.PI) / 4, () => {
+      if (i % 2 === 0) {
+        k.cyl(0, 23.2, 1.28, 0.205, 0.205, 0.135, bronze, 10, Math.PI / 2)
+        k.cyl(0, 23.2, 1.355, 0.117, 0.117, 0.027, '#263938', 10, Math.PI / 2)
+      }
+      for (let j = 0; j < 4; j++) {
+        const a = 0.094 + j * 0.336,
+          b = a + 0.336
+        k.rod(
+          0,
+          23.267 + 1.208 * Math.sin(a),
+          1.257 * Math.cos(a),
+          0,
+          23.267 + 1.208 * Math.sin(b),
+          1.257 * Math.cos(b),
+          0.032,
+          dark,
+          5
+        )
+      }
+    })
   k.cyl(0, 24.44, 0, 0.175, 0.175, 0.265, dark, 8)
-  k.cyl(0, 25.146, 0, 0.041, 0.041, 1.4, steel, 8)
-  k.ball(0, 24.79, 0, 0.138, 0.138, 0.138, dark)
-  k.box(0.149, 25.481, 0, 0.744, 0.065, 0.051, steel)
+  k.cyl(0, 25.48, 0, 0.032, 0.042, 2.04, steel, 8)
+  k.ball(0, 25.255, 0, 0.117, 0.117, 0.117, dark)
+  k.box(0.069, 26.123, 0, 0.628, 0.046, 0.051, steel)
+  // A pale open finial against the sky. The motif is indistinct.
+  for (const s of [-1, 1]) {
+    k.rod(0, 26.46, 0, s * 0.24, 26.605, 0, 0.026, 'metal:#c9a45a', 5)
+    k.rod(s * 0.24, 26.605, 0, s * 0.178, 26.834, 0, 0.026, 'metal:#c9a45a', 5)
+    k.rod(s * 0.178, 26.834, 0, 0, 26.733, 0, 0.026, 'metal:#c9a45a', 5)
+  }
 }
 
 export default {
@@ -283,22 +333,31 @@ export default {
         },
         ancaster
       )
-    face(10, 11, east, plum, true)
-    face(11, 17, north, plum, true)
+    laneFace(k, site, 10, 11, east)
+    laneFace(k, site, 11, 17, north)
     face(17, 19, leanTo, plum, true)
     face(19, 20, (w) => bays(w, 3, 0.619), plum, true)
     face(20, 21, (w) => bays(w, 3, 0.401), plum, true)
     face(21, 22, (w) => course(w), plum, true)
     face(22, 0, (w) => bays(w, 4, 0.831), plum, true)
     k.at(270.48, 0, 219.42, 0.397825, () => {
-      for (const z of [-3.117, -9.399]) k.at(33.596, eaves, z, 0, () => hip(k, 67.542, 6.304, 3.371))
-      k.at(6.646, eaves, -17.202, Math.PI / 2, () => hip(k, 13.021, 10.002, 3.429))
+      for (const z of [-3.117, -9.399]) k.at(33.596, eaves, z, 0, () => hip(k, 67.542, 6.304, 3.371, clay))
+      k.at(6.646, eaves, -17.202, Math.PI / 2, () => hip(k, 13.021, 10.002, 3.429, clay))
       for (const x of [18.596, 51.806]) {
-        k.at(x, eaves, -0.562, Math.PI / 2, () => hip(k, 7.226, 5.943, 2.737))
+        k.at(x, eaves, -0.562, Math.PI / 2, () => hip(k, 7.226, 5.943, 2.737, clay))
         k.box(x, 17.781, -0.76, 1.659, 4.623, 1.11, plum)
         k.box(x, 20.133, -0.76, 1.848, 0.186, 1.279, ancaster)
       }
       k.at(35.393, 0, -3.124, 0, () => cupola(k))
+      // Low stack just beyond the cupola in the view down the lane.
+      // Its depth along the north roof is estimated from the ridge.
+      k.at(35.393, 0, -9.399, 0, () => {
+        k.box(0, 19.186, 0, 1.85, 1.81, 1.068, plum)
+        k.box(0, 20.035, 0, 1.96, 0.11, 1.16, 'brick:#8e9da4')
+        k.box(0, 20.161, 0, 2.05, 0.148, 1.22, 'portland:#9a9690')
+        k.box(0, 20.268, 0, 1.97, 0.07, 1.17, 'metal:#565554')
+        for (const s of [-1, 1]) k.cyl(s * 0.39, 20.346, 0, 0.109, 0.133, 0.114, '#433d38', 8)
+      })
     })
     return true
   },

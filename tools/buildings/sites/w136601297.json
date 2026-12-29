@@ -5,9 +5,20 @@
       "address": "Pembroke Street, south side, east of Old Court",
       "source": "https://www.greatercambridgeplanning.org/media/ekdh5zit/pembroke-street.pdf#page=2",
       "windows": "The 2016 Historic Core Appraisal shows paired low lights in weathered red brick, a narrow upper light between pairs, Ketton stone dressings, gabled dormers and grouped chimney shafts. The street wall has no public doorway."
+    },
+    {
+      "name": "Ivy Court, eastern bays beside Chimney Court",
+      "source": "https://www.geograph.org.uk/photo/5897643",
+      "windows": "N Chadwick, 22 April 2018. The three eastern pairs have short recessed lights, dark returned hoods and paler inner stone edges. The right-hand first-floor panes catch the sky. Lower jambs and the mixed brown brick darken near the pavement."
+    },
+    {
+      "name": "North range from western Pembroke Street",
+      "source": "https://www.geograph.org.uk/photo/7818439",
+      "windows": "N Chadwick, 16 July 2023. A narrow upper opening interrupts the paired lights. The dark gutter and slim downpipes with collars continue along the mixed brick front to the junction with the rubble wall."
     }
   ],
   "issues": [
-    "The spacing of the openings, dormer slopes and pot heights are estimates from the photographs and 1 m survey. The court side retains standard details. The mapped boundary beside Chimney Court and the higher roof at the western junction need a separate survey."
-  ]
+    "The bond, weathering, reveal depth, opening dimensions, dormer slopes and pot heights are estimates from oblique photographs and the 1 m survey. The court side retains standard details. The mapped boundary beside Chimney Court and the higher roof at the western junction need a separate survey."
+  ],
+  "lastVerified": "2026-12-29"
 }

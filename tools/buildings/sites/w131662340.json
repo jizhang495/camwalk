@@ -11,11 +11,18 @@
       "address": "Downing Street",
       "source": "https://www.geograph.org.uk/photo/632924",
       "windows": "RichTea’s 11 December 2007 view shows pairs of arched grilles between triplets of small basement lights, narrow raised sashes and deep hooded windows on brackets. N Chadwick’s view east on 21 June 2015 shows the lower rustication and grilles from the opposite direction (https://www.geograph.org.uk/photo/4838143)."
+    },
+    {
+      "name": "Zoology Building, eastern corner",
+      "address": "Downing Street at Corn Exchange Street",
+      "source": "https://commons.wikimedia.org/wiki/File:New_Museums_Site_-_geograph.org.uk_-_7857163.jpg",
+      "windows": "N Chadwick, 28 July 2023, Geograph 7857163, CC BY-SA 2.0. Five bays face the lightwell and two turn the corner. Stone mullions and transoms divide the tall lights above a pair of basement grilles. A raised cartouche crowns the splayed wall. The low screen in front carries a closed timber door."
     }
   ],
   "issues": [
     "The street tablet and stonework follow the reference views listed with the model. The bottom rails follow the high jamb. The split in height between the arch and the first window is estimated from the pavement and upper storeys.",
-    "The oblique view constrains the western 32 metres best. Bay spacing, fanlight divisions, relief and stone colours are estimates. The eastern end and attic rhythm are less certain."
+    "The oblique view constrains the western 32 metres best. Bay spacing, fanlight divisions, relief and stone colours are estimates. The last seven bays of the west elevation remain less certain.",
+    "The 2023 view looks north from outside the Haddon Library. The EA 2022 composite supports the existing roof height. The transoms, joint spacing, weathering, attic openings, cartouche and column are visual estimates. Only part of the Corn Exchange Street return is visible. The estimated screen joins the two corners across the lightwell. No public passage is assumed there."
   ],
-  "lastVerified": "2026-12-28"
+  "lastVerified": "2026-12-29"
 }

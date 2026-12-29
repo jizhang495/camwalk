@@ -21,6 +21,8 @@ import {
   dressed,
   figure,
   greatTracery,
+  grille,
+  grilleHole,
   lead,
   mould,
   opened,
@@ -35,6 +37,8 @@ import {
   string,
   taper,
   tile,
+  towerPier,
+  towerStone,
   traceried,
 } from '../regional/englishMartyrsParts'
 import { sheet } from '../regional/placeParts'
@@ -54,6 +58,8 @@ import type { BuildingDetail } from './types'
 // Seen: both street sides and the tower, in geograph.org.uk/photo/7199999 (24 December 2021), 6462833
 // (28 October 2018), 5030180 (20 February 2016), 4303134 (29 October 2014) and 7646245 (3 March 2023).
 // The stages of the tower are scaled from the first of these.
+// The diagonal clock, bell screens and west window head follow Robert Lamb's Regent Street view,
+// https://www.geograph.org.uk/photo/7017818 (13 November 2021). The angle and carving are approximate.
 //
 // Estimated: the side towards the Scott Polar Research Institute, the sacristy windows, tracery patterns
 // and all carving, which is only suggested.
@@ -95,13 +101,24 @@ const gable = (x: number, half: number, eaves: number, apex: number): Pt[] => [
   [x - half, eaves],
 ]
 /** Two slopes with their ridge along X, or across it. */
-function roof(k: Kit, [a, b]: Vec2, middle: number, half: number, eaves: number, ridge: number, along = true) {
+function roof(
+  k: Kit,
+  [a, b]: Vec2,
+  middle: number,
+  half: number,
+  eaves: number,
+  ridge: number,
+  along = true,
+  westInset = 0
+) {
   for (const s of both) {
     const at = (t: number, y: number, o: number): [number, number, number] =>
       along ? [t, y, s * o - middle] : [middle + s * o, y, -t]
     const [p, q] = s > 0 === along ? [a, b] : [b, a]
     const [l, r] = along ? [p, q] : [q, p]
-    tileSlope(k, at(l, eaves, half), at(r, eaves, half), at(r, ridge, 0), at(l, ridge, 0), tile)
+    const inset = s < 0 ? westInset : 0
+    const low = eaves + (inset * (ridge - eaves)) / half
+    tileSlope(k, at(l, low, half - inset), at(r, low, half - inset), at(r, ridge, 0), at(l, ridge, 0), tile)
   }
 }
 
@@ -138,7 +155,8 @@ function westFront(k: Kit) {
     const great: Arch = { x: -mid, w: 5.3, sill: 6.7, spring: 11.3, apex: 15.8 }
     const door: Arch = { x: -mid, w: 2.7, sill: 0.05, spring: 2.5, apex: 4.3 }
     plate(k, gable(-mid, 4.8, 15.3, 21.2), [windowHole(great, 0.3), portalHole(door)], 0, stone)
-    pointedWindow(k, great, greatTracery(great), dressed, { depth: 0.5, drop: 0.3 })
+    pointedWindow(k, great, undefined, dressed, { depth: 0.5, drop: 0.3 })
+    greatTracery(k, great)
     portal(k, door, 6.6)
     coping(k, -mid, 4.8, 15.3, 21.2, 1.3)
     figure(k, -mid, 17.2, 2.2)
@@ -192,7 +210,14 @@ function westFront(k: Kit) {
     plate(k, slab(0.3, 8.4, foot, ante.eaves), [], 0, stone)
     plate(k, slab(17.5, 20.8, 5, ante.eaves), [], 0, stone)
   })
-  roof(k, [0.3, 20.9], x, half + 0.1, ante.eaves - 0.05, ante.ridge, false)
+  // The west eave crossed the head of the great window, 63 cm behind the face.
+  // Keep both flanks intact and terminate the hidden central slope behind the glass.
+  for (const [a, b, inset] of [
+    [0.3, 9.6, 0],
+    [9.6, 16.3, 0.5],
+    [16.3, 20.9, 0],
+  ])
+    roof(k, [a, b], x, half + 0.1, ante.eaves - 0.05, ante.ridge, false, inset)
   // Low chapel in the corner behind it
   part(k, { at: [ante.to, 12.5, 0.6, 4.7], foot, top: 5.6, wall: stone, roof: false, left: false, back: false })
   tileSlope(k, [12.6, 5.6, -0.5], [12.6, 5.6, -4.7], [ante.to, 9, -4.7], [ante.to, 9, -0.5], tile)
@@ -484,23 +509,20 @@ function spireTower(k: Kit) {
           else plate(k, slab(-r, r, 8, 14.9), [], 0, stone)
           if (road) portal(k, door, 6.4)
           if (street) for (const y of [4.6, 7.6, 10.6]) k.box(-2.15, y, 0.01, 0.24, 1.3, 0.03, dark)
-          plate(k, slab(-r, r, 14.9, 20), [windowHole(slit)], 0, stone)
+          plate(k, slab(-r, r, 14.9, 20), [windowHole(slit)], 0, towerStone)
           pointedWindow(k, slit, undefined, dressed)
           plate(k, archRing(slit), [], -0.34, dark)
-          // Sunk grid under the bells
-          plate(k, slab(-2.6, 2.6, 20.2, 22.1), [], 0.015, dark)
-          for (let n = 0; n <= 9; n++) k.box(-2.6 + n * 0.578, 21.15, 0.03, 0.13, 1.95, 0.06, mould)
-          for (const y of [20.2, 21.15, 22.05]) k.box(0, y, 0.032, 5.3, 0.11, 0.064, mould)
-          const bells = both.map((s): Arch => ({ x: s * 1.28, w: 1.65, sill: 23.6, spring: 29.7, apex: 32 }))
+          const bells = both.map((s): Arch => ({ x: s * 1.28, w: 1.8, sill: 23.6, spring: 29.7, apex: 32 }))
           plate(
             k,
             slab(-r, r, 20, 34.2),
-            bells.map((a) => archRing(a, 0.15, 0.3)),
+            [grilleHole, ...bells.map((a) => archRing(a, 0.15, 0.3))],
             0,
-            stone
+            towerStone
           )
-          for (const a of bells) belfry(k, a, 27.2)
-          k.box(0, 27.6, 0.12, 0.34, 8.8, 0.24, stone)
+          grille(k)
+          for (const a of bells) belfry(k, a, 26.8)
+          k.box(0, 27.6, 0.12, 0.24, 8.8, 0.24, towerStone)
           for (const y of [14.9, 23, 34.1]) string(k, -r, r, y, 0.2, 0.26)
           // Plinth, broken for the door
           const gap = road ? 1.95 : 0
@@ -509,22 +531,25 @@ function spireTower(k: Kit) {
           pierced(k, -r, r, 34.3, 1.15)
           for (const s of both)
             for (const { from, top, out, cap } of stages)
-              if (!joined || from > 14) buttress(k, s * (r - 0.55), 1.05, from, [[top, out]], stone, mould, cap)
+              if (!joined || from > 14) towerPier(k, s * (r - 0.55), from, top, out, cap)
         })
       )
     for (const s of both)
       for (const t of both) {
         pinnacle(k, s * (r + 0.15), 33.2, t * (r + 0.15), 0.62, 4.2)
         // Turrets at the foot of the spire
-        k.box(s * 2.55, 37.6, t * 2.55, 1.35, 5, 1.35, stone)
+        k.box(s * 2.55, 37.6, t * 2.55, 1.35, 5, 1.35, towerStone)
         k.box(s * 2.55, 40.1, t * 2.55, 1.6, 0.2, 1.6, mould)
         pinnacle(k, s * 2.55, 40.1, t * 2.55, 0.85, 4.2)
       }
     // Spire, with a gabled light towards each side
-    taper(k, [0, 0], [34.6, 64.3], [3.35, 0.07], stone)
-    for (const y of [46.5, 54.5]) {
-      const at = (h: number) => 3.35 - ((h - 34.6) * 3.28) / 29.7
-      taper(k, [0, 0], [y, y + 0.3], [at(y) + 0.07, at(y + 0.3) + 0.07], mould)
+    taper(k, [0, 0], [34.6, 64.3], [3.35, 0.07], 'portland:#938b81')
+    // Continuous rolls on the arrises instead of broad horizontal collars.
+    for (let i = 0; i < 8; i++) {
+      const angle = ((i + 0.5) * Math.PI) / 4
+      const c = Math.cos(angle),
+        s = Math.sin(angle)
+      k.rod(3.35 * s, 34.6, 3.35 * c, 0.07 * s, 64.3, 0.07 * c, 0.062, 'matte:#716a62', 4)
     }
     k.rod(0, 64, 0, 0, 65.4, 0, 0.05, dark, 6)
     k.box(0, 65, 0, 0.6, 0.07, 0.07, dark)
@@ -532,8 +557,9 @@ function spireTower(k: Kit) {
       k.at(0, 0, 0, (i * Math.PI) / 2, () => {
         k.box(0, 38.2, 2.35, 1.3, 5.4, 1.1, stone)
         k.at(0, 0, 2.9, 0, () => {
-          plate(k, archRing({ x: 0, w: 0.7, sill: 36.6, spring: 39.3, apex: 40.3 }), [], 0.015, dark)
-          k.box(0, 38.2, 0.03, 0.1, 3, 0.05, mould)
+          plate(k, archRing({ x: 0, w: 0.94, sill: 36.6, spring: 39.3, apex: 40.3 }), [], 0.015, dark)
+          k.box(0, 37.9, 0.045, 0.08, 2.6, 0.075, mould)
+          for (const s of both) k.box(s * 0.23, 39.42, 0.045, 0.065, 0.66, 0.075, mould, 0, 0, -s * 0.75)
           plate(
             k,
             [
@@ -549,7 +575,7 @@ function spireTower(k: Kit) {
         for (const s of both)
           k.at(s * 0.4, 41.8, 2.1, 0, () => k.box(0, 0, 0, 0.12, 2.05, 1.75, mould, 0, 0, s * 0.4))
       })
-    k.at(0, 0, 0, Math.PI, () => clock(k, 2.55, 22.7, r))
+    k.at(0, 0, 0, Math.PI, () => clock(k, r - 0.4, 21.32, r - 0.18))
   })
 }
 

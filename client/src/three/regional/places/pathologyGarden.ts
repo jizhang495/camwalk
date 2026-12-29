@@ -3,6 +3,7 @@ import { absolute, type Kit } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
 import { boundarySpan } from '../boundarySpan'
 import { clippedHedge } from '../clippedHedge'
+import { pathologyGate } from '../pathologyGate'
 import type { Place } from '../placePainters'
 import { pave } from '../placeParts'
 import { flanks, lawn, recess } from './plans/pathologyGarden'
@@ -11,7 +12,7 @@ import { flanks, lawn, recess } from './plans/pathologyGarden'
 // and round off the last few inches inside each planted strip.
 function approach(k: Kit, [name, [a, b], depth, height]: typeof recess) {
   const north = name === 'north'
-  const tint = north ? '#535e42' : '#4b563a'
+  const tint = north ? '#687d3f' : '#60743b'
   const length = Math.hypot(b[0] - a[0], b[1] - a[1])
   const inset = (d: number): Vec2 => [b[0] + ((a[0] - b[0]) * d) / length, b[1] + ((a[1] - b[1]) * d) / length]
   pave(k, boundarySpan(a, b, depth).points, -0.006, 'aggregate:#64513c')
@@ -49,6 +50,7 @@ function crowns(
 
 export default {
   *paint(k) {
+    yield* pathologyGate(k)
     for (const border of flanks) {
       approach(k, border)
       yield

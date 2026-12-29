@@ -13,6 +13,12 @@
       "windows": "Tower doorway, octagonal baptistery, five bays of aisle and clerestory, rose window of the transept, chapel and apse. Photographed on 3 March 2023."
     },
     {
+      "name": "Bell stage and west gable from Regent Street",
+      "address": "Junction of Hills Road and Lensfield Road",
+      "source": "https://www.geograph.org.uk/photo/7017818",
+      "windows": "Robert Lamb, 13 November 2021, CC BY-SA 2.0. A gabled projecting clock, three rows of recessed panels, diamond screens below the paired louvres and open tracery over the west lights. The spire has continuous ribs."
+    },
+    {
       "name": "Listing",
       "address": "Hills Road",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1349061",
@@ -21,8 +27,9 @@
   ],
   "issues": [
     "Roof heights follow the height survey of 11 December 2019. The spire reaches 65 m as published.",
-    "Tracery, statues and carving are simplified. High windows are flatter than in life.",
+    "The clock angle, grille spacing, stone weathering and tracery patterns are estimates. Statues and carving are simplified.",
+    "The 13 November 2021 photograph is backlit. Its location tag is southeast of the apse, but the visible west front and tower correspond to the Regent Street approach.",
     "The side towards the car park behind the church and the sacristies are estimates."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-29"
 }
