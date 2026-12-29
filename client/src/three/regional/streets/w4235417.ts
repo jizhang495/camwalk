@@ -9,8 +9,8 @@ import type { StreetStudy } from '../streetStudies'
 // Measured: eaves, both ridges with the valley between them, gables and wings, from the Environment
 // Agency 1 m height survey flown on 11 December 2019.
 //
-// Estimates: the other houses follow their pairs. Backs, end walls and colours are estimates, and so
-// are all openings in Drosier Road. The pointed heads of the doors are drawn round.
+// Estimates: the other houses follow their pairs. Backs, end walls and colours are estimates.
+// The pointed heads of the doors are drawn round.
 const gault = 'gault:#8b8069',
   coping = '#e9e7df',
   boards = '#2b2724',
@@ -153,7 +153,10 @@ export default {
     },
   ],
   blocks: [
-    // Drosier Road: two storeys of flats under one tiled roof.
+    // Drosier Road from Harvey Road, Sebastian Ballard, 30 July 2008.
+    // https://www.geograph.org.uk/photo/971703
+    // Plain buff return on the visible portion, dark fascias and inset
+    // lights. The outermost upper light and the obscured bays are estimates.
     [
       'w171234473',
       'courtFlats',
@@ -163,10 +166,15 @@ export default {
         eaves: 5,
         ridge: 7.2,
         roof: 'gable',
-        wall: 'gault:#a2946f',
-        lintel: 'gault:#a2946f',
+        wall: 'gault:#aa9e7f:#a99f86:0.83',
+        lintel: 'gault:#ad9f84',
+        bands: [],
+        trim: '#584f42',
+        gutter: '#343331',
+        frame: '#dbd9cd',
         cover: 'concrete:#5a4a42',
-        walls: { 3: ['wwnwwnww', 'wwDwwDww'], 1: ['w.ww.w'] },
+        recesses: { 3: { deep: 0.105, sill: 0.075 } },
+        walls: { 0: ['.n..', '....'], 3: ['wwnwwnww', 'wwDwwDww'], 1: ['w.ww.w'] },
       },
     ],
   ],

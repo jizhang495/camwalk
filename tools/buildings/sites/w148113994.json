@@ -10,11 +10,28 @@
       "name": "The Tower",
       "source": "https://www.homerton.cam.ac.uk/sites/default/files/2025-09/Whole-Newsletter-revised-23-Sep-25-compressed.pdf#page=33",
       "windows": "The College’s 2025 Tower Tales describes the single tower and its coloured glass. The College gallery at https://www.universityrooms.com/en-GB/city/cambridge/college/homertoncambridge shows a polygonal red brick crown with a crenellated parapet and pointed lights. The slender green spire belongs to the Hall."
+    },
+    {
+      "name": "Cavendish west gable and lawn return beside Ibberson",
+      "source": "https://commons.wikimedia.org/wiki/File:Ibberson_Building,_Homerton_College,_Cambridge.jpg",
+      "windows": "Smb1001, 20 April 2022, looking across the lawn. A broad capped chimney tops the west gable. Two isolated stone-framed lights and round wall plates show above and beside Ibberson. The lawn return has a projecting cornice, white dormers with dark studs and paired divided lights. The lower wall is partially obscured by planting."
+    },
+    {
+      "name": "Cavendish rear court from Harrison Drive",
+      "source": "https://commons.wikimedia.org/wiki/File:Homerton_College_old_and_new_-_geograph.org.uk_-_5539884.jpg",
+      "windows": "John Sutton, 17 September 2017, Geograph 5539884, looking east. The west return beside the steel stair has one narrow shed dormer, a ribbed stack and two white gables with dark uprights over divided lights. There are further gables along the back of the lawn range. The nearer contrasting gables by the road belong to the adjoining buildings."
+    },
+    {
+      "name": "Cavendish stair gable",
+      "source": "https://commons.wikimedia.org/wiki/File:Building_work_at_Homerton_College_-_geograph.org.uk_-_6136870.jpg",
+      "windows": "John Sutton, 30 April 2019, Geograph 6136870. The reverse view shows three steel landings, alternating flights, tall central openings, stone jambs and dark transoms. The outer lights move inwards below a mottled brick gable and louvre. A tall stack, shed dormer and paired lights are visible on the east return clear of w148113978. The escape aligns with private steps w148114041 on edge 11. Building work is visible in the yard."
     }
   ],
   "issues": [
+    "EA 2022 TL4555 last-return DSM minus terrain confirms a crest near 16.8 m and raised points near 15 m about 3 and 7 m from the western corner along edge 5. The existing ridge and eaves remain. The first two dormer faces, stonework, plate positions, pot count and chimney tops around 18.2 m on the gable and 16.8 m on the lawn are estimates from the 2022 view. Preserve the door axis on edge 5 and the closed party wall with Ibberson w1054171495 on edge 2.",
     "EA flight P_10771 on 11 December 2019 has 19 one-metre last returns over 19 m above terrain inside this outline. The highest is 22.51 m near (1248.25, 2002.49). The return cluster locates the tower at the east end of the lawn elevation. See https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_last_return_dsm/2022/1/TL4555.",
-    "The eight sides, diameter, glass colours, tracery and battlement spacing are estimates. The adjoining roof breaks, stacks, rear windows and doors are also approximate. Visitors use the College approach at the Mary Allan Building."
+    "EA 2022 composite TL4555 DSM minus DTM at 1 m gives a crest around 16.8 m on the long return by the stair and two higher points of 18.27 and 18.37 m near (1244, 1991) and (1246, 1990). The cross range over the former yard reaches 16.03 m. Keep this later roof even where it hides dormers visible in 2017. The lower outer strip lacks reliable returns and follows the mapped footprint at an estimated height.",
+    "The tower sides, diameter, glass colours, tracery and battlement spacing are estimates. So are the roof junctions, extent of later works, window spacing, stack and dormer dimensions, brick variation and stair flights. The exposed end of edge 10 is about 6.6 m long. Its chimney height is estimated from the reverse photograph and opposing stack. The stair is exterior detail only. Visitors use the College approach at the Mary Allan Building."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-29"
 }

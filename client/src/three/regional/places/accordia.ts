@@ -3,6 +3,7 @@ import { rigid, terrain, type Kit } from '../../kit'
 import { clump, foliage, leafyShrub } from '../../plants'
 import { brassBuilding, lightBuilding } from '../accordiaFlats'
 import { houses } from '../accordiaHomes'
+import { copseGarage } from '../copseWay'
 import type { Place } from '../placePainters'
 import { along, boardFence, hedge, pave, shrub, type P3 } from '../placeParts'
 import plan from './plans/accordia'
@@ -35,7 +36,6 @@ const courts: Record<string, [number, number, number]> = {
   w134683701: [-6.63, 3.48, court], // south
   w161848545: [-3.38, 2.19, turn],
   w1113730534: [-3.38, 2.19, turn],
-  w134683698: [-7.97, 2.23, court], // Copse Way
   w4040825: [-6.93, 4.75, court], // Richard Foster Road
   w4040823: [-4.76, 4.55, court], // Wilkinson Place
 }
@@ -64,6 +64,19 @@ function blockwork(k: Kit, a: P3, b: P3, c: P3, d: P3, finish: string, diagonal:
   k.tri(a, c, d, finish, [uv(a), uv(c), uv(d)])
 }
 const ribbon: NonNullable<Place['ribbon']> = (k, f, i, { point, d, half }) => {
+  // Copse Way, 17 April 2022, https://www.geograph.org.uk/photo/7162311
+  // Flush herringbone continues past the mapped end of the centre line,
+  // under the flank of the villa and out to the east walk.
+  if (f.id === 'w134683698') {
+    const a = point(0, -8.08, court),
+      b = point(0, 2.23, court)
+    const c = point(1 + 6.9 / d, 2.23, court),
+      e = point(1 + 9 / d, -8.08, court)
+    const blocks = 'herringbone:#f6f2d1'
+    k.tri(a, b, c, blocks)
+    k.tri(a, c, e, blocks)
+    return
+  }
   const limits = courts[f.id]
   const blocks = f.id === 'w4040825' ? foster : f.id === 'w4040826' ? gilmour : undefined
   const avenue = f.id === 'w161809966',
@@ -321,7 +334,21 @@ const place: Place = {
     for (const [name, line, depth, height] of plan.walls ?? []) {
       if (name.startsWith('gate-')) gardenGate(k, line, height)
       else if (name.startsWith('studio')) boardFence(k, line, height, '#927962')
-      else hedge(k, line, height, depth, '#637648')
+      else if (name === 'copse-bed') {
+        const [a, b] = line
+        for (let j = 0; j < 9; j++) {
+          const t = (j + 0.5) / 9
+          const x = a[0] + t * (b[0] - a[0]),
+            z = a[1] + t * (b[1] - a[1])
+          rigid(k, k.ground(x, z), () =>
+            leafyShrub(k, [x, 0, z], depth, height + 0.025 * (j % 3), foliage('#607141'), {
+              seed: j,
+              cards: 32,
+              size: 0.14,
+            })
+          )
+        }
+      } else hedge(k, line, height, depth, '#637648')
       yield
     }
     for (const [i, [x, z]] of borders.entries()) {
@@ -331,6 +358,30 @@ const place: Place = {
     for (const [name, ring] of plan.solids ?? []) {
       const x = (ring[0][0] + ring[2][0]) / 2,
         z = (ring[0][1] + ring[2][1]) / 2
+      if (name === 'copse-link') {
+        copseGarage(k)
+        yield
+        continue
+      }
+      if (name === 'copse-pot') {
+        rigid(k, k.ground(x, z), () => {
+          k.box(x, 0.155, z, 0.52, 0.45, 0.52, 'enamel:#313331')
+          k.box(x, 0.381, z, 0.47, 0.01, 0.47, '#554738')
+          clump(k, [x, 0.384, z], 0.13, 0.36, '#767847')
+        })
+        continue
+      }
+      if (name.startsWith('copse-tree-')) {
+        rigid(k, k.ground(x, z), () => {
+          k.cyl(x, 0.86, z, 0.047, 0.069, 1.85, 'bark:#6c604b', 6)
+          const leaves = foliage('#657c39')
+          k.cyl(x, 1.21, z, 0.56, 0.27, 0.3, leaves.core, 7)
+          leafyShrub(k, [x, 1.32, z], 2.03, 1.78, leaves, { seed: z, cards: 206, size: 0.31 })
+          leafyShrub(k, [x, 0, z], 0.82, 0.36, foliage('#647344'), { seed: x, cards: 45, size: 0.16 })
+        })
+        yield
+        continue
+      }
       if (name.startsWith('pot-')) {
         pot(k, x, z, name === 'pot-0' || name === 'pot-3')
         yield

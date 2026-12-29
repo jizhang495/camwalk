@@ -19,6 +19,7 @@ import {
   weathered,
   windowBay,
 } from './accordiaParts'
+import { copseFlank, copseTerrace } from './copseWay'
 import { reveal } from './eddingtonElevations'
 import { coat } from './homeFinish'
 import { paintWall, type Hole } from './homeFronts'
@@ -88,6 +89,7 @@ function villa(kind: 'FCB06' | 'ABA01' | 'FCB07', party: number): Draw {
     const brooklands = kind !== 'FCB07',
       brooks = kind === 'ABA01'
     const front = brooklands ? 2 : 1
+    const copse = site.id === 'w161815603'
     const side: Side = party === (front + 1) % 4 ? 1 : -1
     const high = brooks ? 9.2 : 8.92
     const green = 'metal:#78a398'
@@ -95,6 +97,7 @@ function villa(kind: 'FCB06' | 'ABA01' | 'FCB07', party: number): Draw {
     walls(k, site, high, (face, base, i) => {
       const { w } = face,
         half = w / 2
+      if (copse && i === 0) return copseFlank(k, w, base, high)
       const cuts: Opening[] = []
       if (i === front) {
         const x = side * (half - 1.19)
@@ -115,9 +118,11 @@ function villa(kind: 'FCB06' | 'ABA01' | 'FCB07', party: number): Draw {
         if (!brooks) guard(k, 0, high, 0.011, w - 0.09)
         else k.box(0, high - 0.04, 0.14, w, 0.18, 0.44, green)
       } else if (i === (front + 2) % 4) {
-        cuts.push(windowBay(0, 0.05, w - 0.99, 2.4, 4))
+        // At Copse Way the upper doors open onto the planted garage deck.
+        if (copse) base = 2.9
+        else cuts.push(windowBay(0, 0.05, w - 0.99, 2.4, 4))
         cuts.push(opening(0, 3.02, w - 1.28, 2.53, sliders(4), 1.08, cedar))
-        guard(k, 0, 3.03, 0.01, w - 1.23, true)
+        if (!copse) guard(k, 0, 3.03, 0.01, w - 1.23, true)
         cuts.push(
           windowBay(-side * 0.24 * w, 6.5, w * 0.3, 1.92),
           windowBay(side * 0.21 * w, 6.5, w * 0.39, 1.92)
@@ -641,7 +646,7 @@ export const houses: Record<string, Draw> = {
   w161805687: court(2, 1, 5.88, 8.53, true),
   w161810658: court(2, 7, 5.88, 8.53),
   w161805690: court(0, 1, 5.88, 8.53, true),
-  w161805693: court(0, 7, 5.88, 8.53),
+  w161805693: copseTerrace,
   w161789371: courtside(2, 7, 5.76, 6.82),
   w161789372: courtside(0, 6, 6.51, 7.6, true),
   // Four narrow Kingfisher fronts turn onto Wilkinson Place. The other

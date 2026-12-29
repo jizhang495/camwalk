@@ -630,43 +630,41 @@ const bands: Ring[] = [
   ],
 ]
 
-// Earl of Derby, looking south from Brookgate. N Chadwick, 17 July 2023.
-// https://www.geograph.org.uk/photo/7845229
-// Three pale piers and a dark plinth. The photograph shows a buff post
-// against the gate. Its junction with the open yard is uncertain, so keep
-// the existing gap and use the 1.4 m guard height at both ends.
+// Earl of Derby from Brookgate. N Chadwick, 17 and 29 July 2023,
+// https://www.geograph.org.uk/photo/7845229 and /photo/7915167.
+// Three rendered piers, then buff brick towards the gate. The gate looks
+// close to this pier in projection. Keep the approach open between them.
 function pubRailings(k: Kit) {
-  const [a, b] = at.pubWall,
-    render = 'render:#c0bfbc',
-    coping = 'honedStone:#9f9179',
-    plinth = 'render:#353538',
-    iron = 'enamel:#1d1c1f'
-  along(k, at.pubWall, 2.8, (size, _, last) => {
-    k.box(0, 0.02, 0, size, 0.34, 0.24, plinth)
-    k.box(0, 0.45, 0, size, 0.54, 0.22, render)
-    k.box(0, 0.724, 0, size, 0.024, 0.25, '#544c42')
-    k.box(0, 0.763, 0, size, 0.055, 0.28, coping)
+  const render = 'render:#aeb2bd',
+    coping = 'honedStone:#938471',
+    plinth = 'render:#282830',
+    iron = 'enamel:#242126'
+  const bay = (l: number, r: number, count: number) => {
+    const width = r - l,
+      mid = (l + r) / 2
+    k.box(mid, 0.03, 0, width, 0.36, 0.24, plinth)
+    k.box(mid, 0.49, 0, width, 0.56, 0.22, render)
+    k.box(mid, 0.782, 0, width, 0.024, 0.25, '#544c42')
+    k.box(mid, 0.82, 0, width, 0.052, 0.28, coping)
+    for (const y of [0.915, 1.292]) k.box(mid, y, 0.012, width, 0.024, 0.026, iron)
+    for (let i = 0; i < count; i++)
+      k.box(l + ((i + 0.5) * width) / count, 1.12, -0.009, 0.018, 0.49, 0.018, iron)
+  }
+  along(k, at.pubWall, 2.5, (size, _, last) => {
+    bay(-size / 2 + 0.14, size / 2 - (last ? 0.18 : 0.14), 18)
     for (const x of last ? [-size / 2, size / 2] : [-size / 2]) {
       const yard = x > 0,
-        w = yard ? 0.34 : 0.28
-      k.box(x, 0.02, 0, w + 0.012, 0.34, w + 0.012, plinth)
-      k.box(x, 0.76, 0, w, 1.15, w, yard ? 'stock:#f1debb' : render)
-      k.box(x, 1.337, 0, w + 0.024, 0.024, w + 0.024, '#655944')
-      k.box(x, 1.374, 0, w + 0.072, 0.052, w + 0.072, coping)
+        top = yard ? at.pubPierHeight : 1.4,
+        w = yard ? 0.36 : 0.28
+      k.box(x, 0.03, 0, w + 0.012, 0.36, w + 0.012, plinth)
+      k.box(x, top / 2 + 0.07, 0, w, top - 0.28, w, yard ? 'stock:#f0e7cf:#9b8c7c:0.72' : render)
+      k.box(x, top - 0.063, 0, w + 0.024, 0.024, w + 0.024, '#655944')
+      k.box(x, top - 0.026, 0, w + 0.072, 0.052, w + 0.072, coping)
     }
-    // The square bars stand slightly proud of the two straps. Leave the
-    // small open gap between the bottom strap and the coping.
-    for (const y of [0.878, 1.285]) k.box(0, y, 0.012, size, 0.028, 0.026, iron)
-    const clear = size - 0.28
-    for (let i = 0; i < 17; i++) k.box(((i + 0.5) / 17 - 0.5) * clear, 1.101, -0.009, 0.021, 0.55, 0.021, iron)
   })
-  terrain(k, () => {
-    // Keep the short return below the bars beside the lobby.
-    k.at(a[0] + 0.22, 0, a[1] + 0.5, yawOf(b, a) + Math.PI / 2, () => {
-      k.box(0, 0.02, 0, 1, 0.34, 0.22, plinth)
-      k.box(0, 0.45, 0, 1, 0.54, 0.2, render)
-      k.box(0, 0.755, 0, 1, 0.07, 0.25, coping)
-    })
+  along(k, at.pubReturn, 1, (size) => {
+    bay(-size / 2 + 0.14, size / 2, 7)
+    k.box(size / 2, 1.11, 0, 0.041, 0.56, 0.04, iron)
   })
 }
 

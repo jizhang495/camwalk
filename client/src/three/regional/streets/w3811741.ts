@@ -15,14 +15,25 @@ import type { StreetStudy } from '../streetStudies'
 const red = 'brick:#a9644f'
 const buff = 'gault:#c6b081'
 export default {
+  // Asphalt walks from the Hills Road junction. John Sutton, 20 January
+  // and 27 November 2025, geograph.org.uk/photo/7961395 and /8201855.
+  // From Rock Road, 12 January 2026, geograph.org.uk/photo/8233034.
+  // The two timber poles and the lamp with the 20 roundel are north.
+  walks: [
+    [0, -1, 'asphalt:#a29c92'],
+    [0, 1, 'asphalt:#a29c92'],
+    [1, -1, 'asphalt:#938f87'],
+    [1, 1, 'asphalt:#938f87'],
+  ],
   posts: [
     [0, -1, 66.2, 'lamp'],
     [0, 1, 96.2, 'lamp'],
     [1, -1, 22.5, 'lamp'],
     [1, 1, 56.2, 'pole'],
-    [1, 1, 92, 'lamp'],
+    [1, -1, 91.5, 'pole'],
     [1, -1, 117.4, 'lamp'],
-    [1, 1, 136.4, 'lamp'],
+    [1, -1, 133.9, 'pole'],
+    [1, -1, 137.4, 'limit'],
   ],
   homes: [
     // North side, reaching the curve from Hills Road.
@@ -58,32 +69,111 @@ export default {
         ],
       ],
     },
+    // From Rock Road, John Sutton, 12 January 2026. The smaller house
+    // beyond the gap has buff brick up to its white eaves and bay trim.
+    // https://www.geograph.org.uk/photo/8233034
     {
       type: 'detached',
       edge: 0,
       eaves: 5.3,
       ridge: 7.9,
       depth: 7.98,
-      wall: 'brick:#ae765c',
-      upper: 'dash:#e1d5bc',
+      wall: 'gault:#bfaa78',
+      band: red,
+      bandAt: [3.32],
+      bandHigh: 0.11,
+      stackWall: 'gault:#998765',
+      cover: 'slate:#606061',
+      bay: { top: 'parapet', paint: '#e8e5da' },
       garden: 'hedge',
       drive: 'none',
+      screen: false, // w1491631866 runs through this gap.
       rear: [4.8, 5.73, 'gable'],
       homes: [['w172167297', 'L', { paint: '#64372d', flank: 'hedge' }]],
     },
+    // EA 1 m surface less terrain reaches 5.95 m at the gutter, 8.32 m
+    // near the ridge and 7.75–7.90 m over the two outer window groups.
+    // Sutton shows a small front gable on each dormer, slate cheeks and
+    // no stacks on either end. The red string course stops at the corner.
     {
       type: 'stoneBayVilla',
       edge: 0,
-      eaves: 6.3,
+      eaves: 5.9,
       ridge: 8.3,
+      ridgeAt: 4.1,
       depth: 9.8,
-      wall: buff,
+      cover: 'slate:#575654',
+      crest: '#504d49',
+      trim: '#aca28e',
+      stack: 'none',
+      dormers: [{ at: 0.72, wide: 1.4, high: 0.73, up: 0.57, lights: 2, roof: 'gable' }],
+      wall: 'gault:#cead67:#ac9064:0.69',
+      sides: 'gault:#b69b6b:#806d55:0.72',
+      band: red,
+      bandAt: [3.25],
+      bandHigh: 0.1,
+      bandOn: 'front',
+      heads: [2.31, 4.91],
+      tall: [1.28, 1.23],
+      upperWindows: [
+        [0.19, 0.68, 1],
+        [0.75, 1.5, 2],
+      ],
+      lower: [[0.38, 0.48, 1, 2.31, 1.05]],
+      bay: {
+        storeys: 1,
+        top: 'hip',
+        at: 0.75,
+        wide: 2.36,
+        out: 0.61,
+        lights: 2,
+        pier: 0.12,
+        moulded: false,
+        base: buff,
+        paint: '#eeeae0',
+        fascia: '#383836',
+      },
+      porch: 'none',
+      keystone: false,
+      doorLintel: true,
       garden: 'wall',
-      gardenWall: buff,
+      gardenWall: 'gault:#947448:#6e533f:0.75',
+      // A low return below the bay sills, including the east end.
+      divider: 'wall',
+      dividerHigh: 0.54,
       lintel: red,
+      upperLintel: 'gault:#cead67:#ac9064:0.69',
       homes: [
         ['w172167295', 'R', { flank: 'hedge', paint: '#2d4144' }],
-        ['w176973562', 'L', { garden: 'privet', paint: '#763d2e', loft: ['lights'] }],
+        [
+          'w176973562',
+          'L',
+          {
+            walls: { right: {} },
+            paint: '#415352',
+            pipes: 'corner',
+            pipe: '#d5cdad',
+            frame: '#353634',
+            bay: { paint: '#2b2b2b', lowerGlass: '#b7b8b1' },
+            // Sutton shows a thin dark roof above the posts, clear
+            // of the white cover below. Depth and pitch estimated.
+            add: [
+              {
+                at: [6, 11.08, 0.55, 5.49],
+                wing: {
+                  eaves: 2.42,
+                  ridge: 2.51,
+                  roof: 'lean',
+                  open: 2.26,
+                  posts: true,
+                  wall: 'board:#8a7859',
+                  trim: '#574e3c',
+                  cover: 'felt:#575243',
+                },
+              },
+            ],
+          },
+        ],
       ],
     },
 

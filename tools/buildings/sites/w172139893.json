@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "151 Hills Road",
+      "address": "151 Hills Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8271460",
+      "windows": "Mr Ignavy, 14 March 2026. The number is on the low white frontage across the private drive from the Marque. Two flat-topped dormers with red-brown frames project from brown tiles. A broad divided window and a glazed entrance with a shallow arch sit beneath dark eaves."
+    }
+  ],
+  "issues": [
+    "Attribution follows the visible number, private drive and the mapped eight-metre frontage. The map polygon has no street number. No occupant inferred.",
+    "The 6.1 m eaves and 8.5 m ridge apply to the high range. The low front eave near 3 m and the slope into the high roof are estimated from EA returns and the photograph. Dormer depths, arch profile, side and rear finishes are approximate. The door follows the mapped approach."
+  ],
+  "lastVerified": "2026-12-29"
+}

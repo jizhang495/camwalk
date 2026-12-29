@@ -8,9 +8,11 @@ import type { StreetStudy } from '../streetStudies'
 // The OSM outlines at b4224293 and EA 2022 composite put 9.2 and 9.1 m
 // flat roofs in line here. Split the eight houses 6 + 2 as an estimate.
 // The survey puts the detached end pavilion at 14.3–15.4 m. There is
-// no fit for Scholars Court. Its height steps, glazing grid, colours,
-// door positions, hidden side elevations and plant layout are estimates.
-const red = 'brick:#a1634f'
+// no whole-building fit for Scholars Court. The front range returns
+// about 12 m. Keep the higher west and rear estimates separate.
+// Mr Ignavy, Harrison Drive, 17 April 2022, Geograph 7172071.
+// places/harrisonFronts uses these same garden, doorway and roof plans.
+const red = 'brick:#a66750:#c6b299:0.82'
 const charcoal = '#423f40'
 
 export default {
@@ -79,13 +81,15 @@ export default {
         walls: {
           0: ['FBFJ', 'FDFJ'],
           2: ['FBPggPBF', 'FFPDXPFF'],
-          3: ['FJBF', 'FdFF'],
+          3: ['F.BFF', 'Fd..F'],
+          5: ['B', 'F'],
           6: ['FJFJPF', 'FJFdPF'],
           7: ['FBPBF', 'FFPFF'],
           9: ['BFPF', 'FFPF'],
           11: ['FBFP', 'FDFP'],
           15: ['XXFPXXFFPXXFFPXXFFPX', 'FFPPFFPPFFPPFFPPFFPP'],
         },
+        widths: { 3: [2, 2, 2, 1, 1] },
         balcony: [1.1],
         rail: '#62443b',
         slab: '#77574a',

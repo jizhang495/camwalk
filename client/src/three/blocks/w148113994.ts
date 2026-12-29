@@ -1,4 +1,5 @@
 import { light, masonry, opening, stone } from '../regional/barnabasChurch'
+import { cavendishRear } from '../regional/cavendishRear'
 import { yawOf } from '../streetPlan'
 import type { BuildingDetail } from './types'
 
@@ -13,6 +14,7 @@ const model: BuildingDetail = {
   partOf: 'w148113995',
   view: [1238.4, 2027.6, 1249.4, 2004.5, 12.25],
   extra(k, { points }) {
+    cavendishRear(k, points)
     const end = points[6]
     k.at(end[0], 0, end[1], yawOf(points[5], end), () => {
       const radius = 2.25

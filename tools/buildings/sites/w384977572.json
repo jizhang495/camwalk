@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "The Marque, upper tower",
+      "address": "Hills Road and Cherry Hinton Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8271460",
+      "windows": "Mr Ignavy, 14 March 2026. The lighter screen along Hills Road ends below the brick corner tower. Stacked balconies on the south side end below a plain parapet. A pair of narrow windows faces the street across the roof of the lower wing."
+    },
+    {
+      "name": "The Marque, screened elevations",
+      "address": "Hills Road and Cherry Hinton Road, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s28175/Barry%20Shaw%20Report.pdf",
+      "windows": "Barry Shaw's 2015 independent review for Cambridge City Council illustrates the corner screen. The lower storeys sit on w326545377."
+    }
+  ],
+  "issues": [
+    "The EA 1 m composite shows distinct plateaux near 19.6 m along Hills Road, 22.6 m at the east end and 31.6 m near the junction. Return the inner wing to the shared 16 m roof where the mapped outlines overlap.",
+    "The edges of these roofs are approximate. Balcony spacing, the eastern return, rear openings and lift enclosure are estimated. The photographed sun and the simulation light the brickwork from different directions."
+  ],
+  "lastVerified": "2026-12-29"
+}

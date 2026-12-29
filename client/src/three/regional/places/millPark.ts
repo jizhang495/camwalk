@@ -5,6 +5,7 @@ import { length, yawOf } from '../../streetPlan'
 import { pavilion } from '../millPavilions'
 import { along, gardenWall, hedge } from '../placeParts'
 import type { Place } from '../placePainters'
+import { sapling } from '../ruralParts'
 import { tiled } from '../stationRoadParts'
 import * as at from './plans/millPark'
 
@@ -36,7 +37,7 @@ const tar = 'asphalt:#b0a68e',
   black = 'metal:#26282a',
   steel = 'metal:#b4b9bb',
   rust = 'metal:#7a4a30',
-  bronze = 'metal:#4a4238'
+  bronze = 'metal:#798079'
 /** Levels above the ground, from the lowest sheet up. */
 const paved = -0.014,
   street = -0.01,
@@ -157,6 +158,10 @@ const meade: Ring = [
 const onRoad = across((u, v) => at.road(60 + u, v)),
   onCourt = across(at.court),
   onLawn = across(at.lawn)
+// The broad buff slabs of the court continue through the line of posts to
+// the kerb. Cut the pavement at the building corners, without an overlay.
+const byWatson = (r: number) => at.road(100.7, r),
+  byMeade = (r: number) => at.road(125.1, r)
 
 function* millPark(k: Kit) {
   // The road runs a little way under both kerbs, which fall to the slabs behind.
@@ -170,7 +175,9 @@ function* millPark(k: Kit) {
   tiled(k, quad(at.road, 226, 233.2, -2.7, 2.7), -0.0212, tar)
   yield
   // A slot drain before the west kerb, and double yellow lines
-  stripe(k, centre.slice(0, -4), -2.42, 0.08, painted, 'metal:#3c3e3e')
+  stripe(k, [...centre.slice(0, 4), byWatson(0)], -2.42, 0.08, painted, 'metal:#3c3e3e')
+  stripe(k, [byWatson(0), centre[4], byMeade(0)], -2.42, 0.15, painted, 'grate:#94938e')
+  stripe(k, [byMeade(0), ...centre.slice(5, -4)], -2.42, 0.08, painted, 'metal:#3c3e3e')
   const lines = [at.road(12, 0), ...centre.slice(1, -4), at.road(208, 0)]
   for (const r of [2.06, 2.24]) stripe(k, lines, r, 0.07, painted, yellow)
   for (const r of [-2.24, -2.06]) stripe(k, [at.road(106, 0), at.road(150, 0)], r, 0.07, painted, yellow)
@@ -189,11 +196,12 @@ function* millPark(k: Kit) {
     }
   })
   // Pavement before the pavilions, as far as the line of their fronts
+  tiled(k, [byMeade(-2.8), westBack[5], ...meade.slice(0, 2)], paved, flags, onRoad)
   tiled(
     k,
     [
-      ...westBack.slice(0, 6),
-      ...meade.slice(0, 2),
+      ...westBack.slice(0, 4),
+      byWatson(-2.8),
       ...watson.slice(0, 2),
       ...gilbert.slice(0, 2),
       ...huxley.slice(0, 2),
@@ -326,6 +334,9 @@ function* courts(k: Kit) {
     [
       meade[2],
       meade[1],
+      byMeade(-2.8),
+      westBack[4],
+      byWatson(-2.8),
       watson[0],
       watson[3],
       watson[2],
@@ -338,9 +349,17 @@ function* courts(k: Kit) {
       [1211.5, 1152.8],
     ],
     paved,
-    flags,
-    onCourt
+    'flags:#fff2cf',
+    onRoad,
+    0.78
   )
+  // Flush service cover between the two posts nearest the northern front tree.
+  tiled(k, quad(at.court, 28.08, 28.82, 7.1, 8.44), inlay, black)
+  tiled(k, quad(at.court, 28.11, 28.79, 7.13, 8.41), painted, 'metal:#877d6e')
+  for (const v of [7.23, 8.31]) {
+    tiled(k, quad(at.court, 28.38, 28.52, v - 0.05, v + 0.05), 0, black)
+    tiled(k, quad(at.court, 28.4, 28.5, v - 0.024, v + 0.024), 0.003, steel)
+  }
   yield
   const field = (from: typeof at.court, u: number, U: number, v: number, V: number) => {
     tiled(k, quad(from, u, U, v, V), inlay, gold)
@@ -355,7 +374,7 @@ function* courts(k: Kit) {
     ])
       tiled(k, quad(from, a, b, v, V), painted, granite)
   }
-  field(at.court, 10.3, 24.3, 6, 18)
+  field(at.court, 10.3, 26.9, 5.3, 18.7)
   yield
   tiled(
     k,
@@ -461,7 +480,9 @@ function* bed(k: Kit, [name, ring, wall, kind, size]: (typeof at.beds)[number]) 
       jog = (q: number) => (Math.abs(Math.sin(seed * q)) - 0.5) * 0.4,
       u = ((i % n) + 0.5 + jog(12.9) + (m > 1 ? (row % 2) * 0.4 - 0.2 : 0)) / n,
       v = (row + 0.5 + (m > 1 ? jog(7.3) : 0)) / m
-    const mix = (j: 0 | 1) => (1 - v) * (a[j] + (b[j] - a[j]) * u) + v * (d[j] + (c[j] - d[j]) * u)
+    // Leave the strip of grasses visible behind the court coping.
+    const t = name === 'court' ? u * 0.81 : u
+    const mix = (j: 0 | 1) => (1 - v) * (a[j] + (b[j] - a[j]) * t) + v * (d[j] + (c[j] - d[j]) * t)
     const [x, z] = [mix(0), mix(1)],
       tall = size * (0.72 + 0.4 * Math.abs(Math.sin(seed * 3.1))),
       tints = planting[kind],
@@ -477,10 +498,41 @@ function* bed(k: Kit, [name, ring, wall, kind, size]: (typeof at.beds)[number]) 
     })
     if (i % 6 === 5) yield
   }
+  if (name === 'court') {
+    const edge = at.along(b, c)
+    for (let i = 0; i < 18; i++) {
+      const [x, z] = edge(0.96 + 0.61 * i, 0.58)
+      rigid(k, k.ground(x, z) + wall - 0.09, () =>
+        clump(k, [x, 0, z], 0.24 + 0.05 * Math.sin(i), 0.59, i % 3 ? '#91a44a' : '#a59653', {
+          seed: i,
+          cards: 7,
+        })
+      )
+    }
+    yield
+  }
+}
+
+/** The two coloured crowns in the court have visible spreading lower limbs. */
+function courtTree(k: Kit, [x, z]: Vec2, height: number, crown: number, tint: string) {
+  sapling(k, x, z, height, crown, foliage(tint).tints)
+  rigid(k, k.ground(x, z), () => {
+    for (let i = 0; i < 5; i++) {
+      const a = i * 2.4 + x,
+        y = height * (0.28 + 0.075 * i),
+        reach = crown * (0.2 - 0.014 * i)
+      k.rod(x, y, z, x + reach * Math.cos(a), y + 0.17 * height, z + reach * Math.sin(a), 0.024, '#75695a', 5)
+    }
+  })
 }
 
 function* plants(k: Kit) {
   for (const b of at.beds) yield* bed(k, b)
+  // Purple and copper foliage rises above the green planting within the
+  // existing raised bed. Positions and species uncertain.
+  courtTree(k, at.court(2.7, 7.5), 6.8, 5.3, '#76524c')
+  courtTree(k, at.court(4, 5.6), 5.1, 3.8, '#b58b48')
+  yield
   for (const [name, line, depth, height] of at.hedges) {
     hedge(k, line, height, depth, name === 'gravel' ? '#6b7f42' : '#50763c')
     yield
@@ -547,33 +599,34 @@ function lamp(k: Kit) {
 }
 /** Robed figure in dark bronze on a brick plinth. Folds run down the robe. */
 function figure(k: Kit) {
-  k.box(0, 0.24, 0, 1, 0.6, 1, buff)
-  k.box(0, 0.6, 0, 1.08, 0.12, 1.08, coping)
-  k.box(0, 0.7, 0, 0.72, 0.08, 0.72, bronze)
-  k.cyl(0, 1.2, 0, 0.21, 0.33, 0.95, bronze, 14)
+  k.box(0, 0.24, 0, 1, 0.6, 1, 'stock:#fff1cb:#b9a17c:0.72')
+  k.box(0, 0.6, 0, 1.08, 0.12, 1.08, 'stone:#ead9b6')
+  // The photographed hem draws in to the foot, leaving the cap exposed.
+  k.box(0, 0.678, 0, 0.53, 0.036, 0.53, bronze)
+  k.cyl(0, 1.185, 0, 0.255, 0.21, 0.99, bronze, 14)
   for (let i = 0; i < 11; i++) {
     const a = (i * 2 * Math.PI) / 11 + 0.2
     k.rod(
-      0.33 * Math.cos(a),
-      0.74,
-      0.33 * Math.sin(a),
-      0.17 * Math.cos(a + 0.12),
+      0.21 * Math.cos(a),
+      0.69,
+      0.21 * Math.sin(a),
+      0.235 * Math.cos(a + 0.14),
       1.72,
-      0.16 * Math.sin(a + 0.12),
-      0.045,
+      0.23 * Math.sin(a + 0.14),
+      0.032,
       bronze,
       5
     )
   }
-  k.cyl(0, 1.86, 0, 0.25, 0.2, 0.42, bronze, 12)
-  k.cyl(0, 2.12, 0, 0.11, 0.25, 0.14, bronze, 12)
+  k.cyl(0, 1.87, 0, 0.27, 0.255, 0.4, bronze, 14)
+  k.cyl(0, 2.13, 0, 0.11, 0.28, 0.136, bronze, 14)
   // A mantle falls from the left shoulder across the front.
-  for (const x of [-0.16, -0.08, 0]) k.rod(x, 2.08, 0.1, x + 0.2, 1.25, 0.22, 0.05, bronze, 5)
+  for (const x of [-0.16, -0.08, 0]) k.rod(x, 2.08, 0.18, x + 0.16, 1.25, 0.22, 0.05, bronze, 5)
   // Left arm down at the side, right arm bent across the body
-  k.rod(-0.26, 2.04, 0, -0.33, 1.7, 0.03, 0.065, bronze, 7)
-  k.rod(-0.33, 1.7, 0.03, -0.28, 1.36, 0.14, 0.055, bronze, 7)
-  k.rod(0.26, 2.04, 0, 0.34, 1.72, 0.08, 0.065, bronze, 7)
-  k.rod(0.34, 1.72, 0.08, 0.1, 1.68, 0.27, 0.052, bronze, 7)
+  k.rod(-0.24, 2.04, 0, -0.29, 1.7, 0.03, 0.068, bronze, 7)
+  k.rod(-0.29, 1.7, 0.03, -0.21, 1.36, 0.14, 0.055, bronze, 7)
+  k.rod(0.24, 2.04, 0, 0.29, 1.72, 0.08, 0.068, bronze, 7)
+  k.rod(0.29, 1.72, 0.08, 0.1, 1.68, 0.27, 0.052, bronze, 7)
   k.cyl(0, 2.24, 0, 0.065, 0.075, 0.14, bronze, 9)
   k.ball(0, 2.43, 0.01, 0.115, 0.145, 0.125, bronze)
   k.ball(0, 2.45, -0.05, 0.135, 0.15, 0.13, bronze)
@@ -633,6 +686,7 @@ function* furniture(k: Kit) {
       k.cyl(x, 0.46, z, 0.057, 0.057, 1.02, steel, 10)
       k.cyl(x, 0.98, z, 0.05, 0.058, 0.02, '#d5d8d8', 10)
     }
+    for (const [x, z] of at.courtPosts) k.cyl(x, -0.008, z, 0.084, 0.084, 0.022, 'metal:#655f52', 10)
     for (const [p, to] of at.lamps) k.at(p[0], 0, p[1], facing(p, to), () => lamp(k))
   })
   yield
@@ -686,6 +740,11 @@ function* furniture(k: Kit) {
   for (const [i, [x, z]] of [...old, ...at.grilles].entries())
     terrain(k, () =>
       k.at(x, 0, z, onCourt, () => {
+        if (i >= old.length) {
+          k.cyl(0, 0, 0, 0.65, 0.65, 0.016, 'grate:#a29b8d', 18)
+          k.cyl(0, 0.01, 0, 0.224, 0.224, 0.008, soil, 12)
+          return
+        }
         k.cyl(0, 0, 0, 0.65, 0.65, 0.016, '#3d3a36', 18)
         if (i > 5) return
         for (let j = 0; j < 8; j++) {

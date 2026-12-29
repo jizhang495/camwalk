@@ -29,6 +29,8 @@ export const corners = {
 } satisfies Record<string, Vec2>
 type Villa = keyof typeof corners
 type Solid = NonNullable<PlacePlan['solids']>[number]
+// The low range west of No. 9 sits outside the mapped main rectangle.
+export const schoolWing = { left: -3.6, back: -8.6, front: -0.35, eaves: 4.5 }
 /** Bays, steps and porches in front of the mapped walls. */
 const block = (id: Villa, name: string, [u, U]: Vec2, [v, V]: Vec2, height = 4): Solid => [
   id + '-' + name,
@@ -137,6 +139,13 @@ export default {
     ],
   ],
   solids: [
+    block(
+      'w134809479',
+      'west-wing',
+      [schoolWing.left, 0],
+      [schoolWing.back, schoolWing.front],
+      schoolWing.eaves
+    ),
     block('w134809479', 'bay-west', [0.8, 3.5], [0, 0.65]),
     block('w134809479', 'bay-east', [9.5, 12.2], [0, 0.65]),
     block('w134809479', 'steps', [4.8, 8.2], [-0.3, 1.6], 1.4),

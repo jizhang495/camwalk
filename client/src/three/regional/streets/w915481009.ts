@@ -110,21 +110,37 @@ export default {
         walls: { 0: ['GL'], 1: ['swLw'], 3: ['sws'] },
       },
     ],
+    // Timber L beside the sports ground. Mr Ignavy, 17 April 2022.
+    // https://www.geograph.org.uk/photo/7172048
+    // The EA roof cross-section falls from 5.8 to about 3 m in four
+    // metres. The map keeps the corner several metres east of the
+    // survey. Keep the measured outline and take the pitch from EA.
+    // The two rooflights and lapped boards are in blocks/w915481010.
     [
       'w915481010',
       'store',
       {
         front: 2,
-        eaves: 4.2,
+        eaves: 3.02,
         ridge: 5.8,
         roof: 'gable',
-        wall: 'brick:#ad795d',
-        cover: 'concrete:#63554b',
-        frame: '#d0cfc9',
-        walls: { 0: ['sG'], 1: ['WsWWd'], 2: ['LG'], 3: ['swwsswws'] },
+        wall: 'board:#422e23',
+        cover: 'plain:#994834',
+        crest: '#91412b',
+        trim: '#4c3021',
+        gutter: '#d5dbda',
+        door: '#724329',
+        garageDoor: '#63402a',
+        frame: '#d9d9ce',
+        head: 1.84,
+        sizes: { W: [1.48, 1.1, 2], n: [0.74, 0.98, 1] },
+        // One light in the east gable and a pair in the south gable.
+        // Keep the lower openings and service axes behind the fence.
+        walls: { 0: ['sG'], 1: ['WsWWd'], 2: ['..n..', '.L.G.'], 3: ['swwsswws'], 5: ['W', 'w'] },
+        widths: { 2: [0.09, 0.32, 0.18, 0.32, 0.09] },
         bars: [
-          { edge: 3, deep: 8.75, more: [0.28, 0.28] },
-          { edge: 4, deep: 8.6, more: [0.35, 0.25] },
+          { edge: 3, deep: 8.34, more: [0.28, 0.28] },
+          { edge: 4, deep: 8.5, ridge: 5.8, more: [0.35, 0.25] },
         ],
       },
     ],

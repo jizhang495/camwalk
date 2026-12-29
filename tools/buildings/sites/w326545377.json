@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "The Marque, Hills Road shops",
+      "address": "Hills Road at the private drive opposite No. 151, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8271460",
+      "windows": "Mr Ignavy, 14 March 2026. Buff brick runs down between the shops. The last bay has a dark Yi Fang fascia, with green edges farther up the street. Three rows of recessed dark windows continue round the south corner. A pale upper storey stands behind a railed terrace. The brickwork steps back up on the south return."
+    },
+    {
+      "name": "The Marque, adjoining corner screen",
+      "address": "Hills Road and Cherry Hinton Road, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s28175/Barry%20Shaw%20Report.pdf",
+      "windows": "Barry Shaw, 2015 independent review for Cambridge City Council, paragraphs 38, 67 to 71 and 75 to 79. The lower wings meet the taller screened corner on w384977572."
+    }
+  ],
+  "issues": [
+    "Setback distances, apartment divisions, rail spacing and colours are estimates. The overall EA survey spans the joint with the taller building. The roof terrace keeps the existing slab levels.",
+    "Only the corner name is legible with confidence. The shop divisions, fascia decoration, displays, service door and obscured northern bays are estimates. Other occupants remain unnamed.",
+    "Two deciduous stems and the flags in front of the shops follow the March view. The trunk stations and crown sizes in leaf are estimates."
+  ],
+  "lastVerified": "2026-12-29"
+}

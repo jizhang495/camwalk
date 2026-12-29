@@ -70,7 +70,7 @@ export const beds: [
   plants: 'bright' | 'green' | 'grey',
   size: number,
 ][] = [
-  ['court', [court(-0.2, 5.1), court(5.5, 3.3), court(5.7, 15.6), court(1.9, 16)], 0.45, 'bright', 1.6],
+  ['court', [court(-0.2, 5.1), court(5.5, 3.3), court(5.7, 15.6), court(1.9, 16)], 0.45, 'green', 1.6],
   ['watson', box(court, 2.4, 9.6, 23, 24.1), 0, 'green', 1],
   [
     'lane-north',
@@ -214,10 +214,8 @@ export const benches: [at: Vec2, to: Vec2][] = [
 export const statue = court(19.3, 12.05)
 export const crane: Vec2 = [1213.6, 1165]
 export const bins: Vec2[] = [[1191.8, 1184.6], [1186.5, 1163], court(8.2, 20.4)]
-export const bollards: Vec2[] = [
-  ...Array.from({ length: 7 }, (_, i) => court(28.9, 4.3 + i * 2.6)),
-  ...[1.9, 4.6, 7.3, 10].map((v) => gravel(31.3, v)),
-]
+export const courtPosts = Array.from({ length: 7 }, (_, i) => court(28.9, 4.3 + i * 2.6))
+export const bollards: Vec2[] = [...courtPosts, ...[1.9, 4.6, 7.3, 10].map((v) => gravel(31.3, v))]
 /** Lamps, and the way their arms point. */
 export const lamps: [at: Vec2, to: Vec2][] = [
   ...[22, 50, 80, 112, 143].map((s): [Vec2, Vec2] => [road(s, 3.15), road(s, 0)]),
@@ -244,8 +242,15 @@ export const stands: Vec2[] = [
   [1177.2, 1184.6],
   [1178.3, 1185.1],
 ]
-/** Trees placed in the paving, with a round grille. */
-export const grilles: Vec2[] = [court(21.3, 8.5), court(21.3, 15.6), court(14.2, 8.5), court(14.2, 15.5)]
+// Height and spread estimated from the August 2026 view across Mill Park.
+// The broadest tree is beside Watson. Keep all four stems on their grilles.
+const courtTrees: [centre: Vec2, height: number, crown: number][] = [
+  [court(21.3, 8.5), 8.1, 6.9],
+  [court(21.3, 15.6), 10.1, 10.4],
+  [court(14.2, 8.5), 6.8, 5.8],
+  [court(14.2, 15.5), 7.1, 6.2],
+]
+export const grilles = courtTrees.map(([centre]) => centre)
 /** Clipped cones and the hedge between them along the east side of the mill, on both sides of the entrance. */
 export const mill = along([1268.1, 1193.2], [1283.1, 1164.8])
 export const millBeds: [from: number, to: number][] = [
@@ -272,11 +277,11 @@ export default {
   ],
   unraised: ['w190852457'],
   trees: [
-    ...grilles.map(([x, z], i): [number, number, number, number, string] => [
+    ...courtTrees.map(([[x, z], h, crown]): [number, number, number, number, string] => [
       x,
       z,
-      6.5 - (i % 3) * 0.3,
-      4.5 - (i % 2) * 0.3,
+      h,
+      crown,
       'Prunus',
     ]),
     [1221.8, 1203, 6, 3.5, 'Betula'],

@@ -6,7 +6,8 @@ import { sheet, threshold, walls, type P3 } from './placeParts'
 // Shared parts of the four brick pavilions by Mill Park: slot windows that move
 // from floor to floor, balconies in glass or in bronze with a pattern of leaves,
 // a bronze ground storey and a bronze attic. places/millPark.ts lists the sources.
-const brick = 'stock:#bdc3d3',
+const stock = 'stock:#bdc3d3',
+  watsonStock = 'stock:#dce2df:#aaa18e:0.65',
   bronze = 'metal:#7a6f57',
   attic = 'metal:#6e675c',
   frame = 'matte:#3a3733',
@@ -41,27 +42,26 @@ type Gap = {
   /** One brick jamb slopes in from this side. */
   splay?: number
   lights?: number
-  balcony?: 'glass' | 'leaf'
+  balcony?: 'glass' | 'leaf' | 'mixed'
   inset?: boolean
   tone?: number
 }
 
 const flat = (k: Kit, l: number, r: number, y: number, Y: number, z: number, tint: string) => {
-  if (r - l > 1e-3 && Y - y > 1e-3)
-    sheet(
-      k,
-      [
-        [l, y, z],
-        [r, y, z],
-        [r, Y, z],
-        [l, Y, z],
-      ],
-      tint
-    )
+  if (r - l <= 1e-3 || Y - y <= 1e-3) return
+  const a: P3 = [l, y, z],
+    b: P3 = [r, y, z],
+    c: P3 = [r, Y, z],
+    d: P3 = [l, Y, z]
+  if (tint === watsonStock) {
+    // Use façade coordinates through every spandrel so the bed joints meet.
+    k.tri(a, b, c, tint)
+    k.tri(a, c, d, tint)
+  } else sheet(k, [a, b, c, d], tint)
 }
 
 /** One storey of brick with its openings, from left to right. */
-function course(k: Kit, w: number, y: number, Y: number, gaps: Gap[]) {
+function course(k: Kit, w: number, y: number, Y: number, gaps: Gap[], brick: string, watson = false) {
   let from = -w / 2
   for (const g of [...gaps].sort((a, b) => a.x - b.x)) {
     const l = g.x - g.w / 2,
@@ -72,7 +72,7 @@ function course(k: Kit, w: number, y: number, Y: number, gaps: Gap[]) {
     from = r
   }
   flat(k, from, w / 2, y, Y, 0, brick)
-  for (const g of gaps) opening(k, g)
+  for (const g of gaps) opening(k, g, brick, watson)
 }
 
 /** Depth lies across a quad between two points of an elevation. */
@@ -89,7 +89,7 @@ function fold(k: Kit, a: Vec2, b: Vec2, front: number, back: number, tint: strin
   )
 }
 
-function opening(k: Kit, g: Gap) {
+function opening(k: Kit, g: Gap, brick: string, watson: boolean) {
   const { y, h, splay = 0, depth = 0.24, lights = 1, tone = 0 } = g
   let l = g.x - g.w / 2,
     r = g.x + g.w / 2
@@ -125,23 +125,51 @@ function opening(k: Kit, g: Gap) {
       tint = glass[(tone + i) % 3]
     // Tall windows have a solid light at the foot.
     const foot = lights === 1 && h > 2 ? 0.62 : 0
-    if (foot) flat(k, a, a + pane - 0.05, y + 0.06, y + foot, back + 0.014, 'glass:#3a4245')
-    flat(k, a, a + pane - 0.05, y + foot + 0.06, top - 0.06, back + 0.014, tint)
+    const court = watson && y >= ground
+    if (foot)
+      flat(k, a, a + pane - 0.05, y + 0.06, y + foot, back + 0.014, court ? 'glass:#c9d1d3' : 'glass:#3a4245')
+    if (court) {
+      // Thin instances let the shared glass shader choose a blind per light.
+      const finish = ['glass:#859598', 'glass:#a9bec5', 'glass:#b5bcb8'][(tone + i) % 3]
+      k.box(a + (pane - 0.05) / 2, y + (h + foot) / 2, back + 0.01, pane - 0.05, h - foot - 0.12, 0.008, finish)
+    } else flat(k, a, a + pane - 0.05, y + foot + 0.06, top - 0.06, back + 0.014, tint)
   }
   if (g.balcony) balcony(k, (l + r) / 2, y, g.balcony, g.inset)
 }
 const slope = 0.95
 
+/** Tall lozenges on Watson's bronze screens. Two triangles per diagonal, clipped at the frame. */
+function lattice(k: Kit, a: Vec2, b: Vec2, y: number, h: number) {
+  const w = length(a, b),
+    cols = Math.max(1, Math.round(w / 0.17)),
+    rows = Math.max(1, Math.round(h / 0.39))
+  const point = (u: number, v: number): P3 => {
+    const t = Math.max(0, Math.min(1, u / cols))
+    return [a[0] + (b[0] - a[0]) * t, y + (h * v) / rows, a[1] + (b[1] - a[1]) * t]
+  }
+  for (let i = 1 - rows; i < cols; i++) {
+    const low = Math.max(0, -i),
+      high = Math.min(rows, cols - i)
+    for (const mirror of [false, true]) {
+      const x = mirror ? cols - i - low : i + low,
+        X = mirror ? cols - i - high : i + high
+      k.tri(point(x - 0.1, low), point(x + 0.1, low), point(X + 0.1, high), 'metal:#c6bc9b')
+      k.tri(point(x - 0.1, low), point(X + 0.1, high), point(X - 0.1, high), 'metal:#c6bc9b')
+    }
+  }
+}
+
 /** Slab, screen and handrail. `inset` keeps the screen at the wall. */
-function balcony(k: Kit, x: number, y: number, kind: 'glass' | 'leaf', inset = false) {
+function balcony(k: Kit, x: number, y: number, kind: NonNullable<Gap['balcony']>, inset = false) {
   const w = inset ? 2.6 : 2.75,
     d = inset ? 0.06 : 1.5,
     height = 1.13
   if (!inset) k.box(x, y - 0.19, d / 2, w, 0.34, d, slab)
-  const tint = kind === 'leaf' ? leaf : 'plateGlass:#c3d3d3',
-    size = kind === 'leaf' ? 0.75 : 1
-  const screen = (a: Vec2, b: Vec2) => {
-    const run = length(a, b) * size,
+  const screen = (a: Vec2, b: Vec2, patterned: boolean) => {
+    if (patterned && kind === 'mixed') return lattice(k, a, b, y, height)
+    const tint = patterned ? leaf : 'plateGlass:#c3d3d3',
+      size = patterned ? 0.75 : 1,
+      run = length(a, b) * size,
       up = height * size
     const p: P3[] = [
       [a[0], y, a[1]],
@@ -163,11 +191,15 @@ function balcony(k: Kit, x: number, y: number, kind: 'glass' | 'leaf', inset = f
   const l = x - w / 2 + 0.03,
     r = x + w / 2 - 0.03,
     z = d - 0.03
-  screen([l, z], [r, z])
+  screen([l, z], [r, z], kind === 'leaf')
   k.box(x, y + height, z, w, 0.045, 0.05, rail)
   if (inset) return
-  screen([l, 0], [l, z])
-  screen([r, z], [r, 0])
+  screen([l, 0], [l, z], kind !== 'glass')
+  screen([r, z], [r, 0], kind !== 'glass')
+  if (kind === 'mixed') {
+    for (const u of [l, x, r]) k.box(u, y + height / 2, z, 0.034, height, 0.052, rail)
+    flat(k, l, r, y - 0.36, y - 0.31, d + 0.009, frame)
+  }
   for (const u of [l, r]) k.box(u, y + height, d / 2, 0.05, 0.045, d, rail)
 }
 
@@ -196,7 +228,8 @@ function oriel(k: Kit, x: number, y: number, tone: number) {
 /** Bronze screens over the ground storey between two points, with glazed doors at one of them. */
 function screens(k: Kit, l: number, r: number, base: number, door?: number, step = 0, name?: string) {
   const top = ground - 0.08
-  k.box((l + r) / 2, (base + top) / 2, 0.03, r - l, top - base, 0.06, bronze)
+  const watson = name === 'watson'
+  k.box((l + r) / 2, (base + top) / 2, 0.03, r - l, top - base, 0.06, watson ? 'metal:#c7b793' : bronze)
   k.box((l + r) / 2, top + 0.03, 0.05, r - l + 0.06, 0.08, 0.12, 'metal:#a39a83')
   const panels = (a: number, b: number) => {
     if (b - a < 0.9) return
@@ -206,7 +239,7 @@ function screens(k: Kit, l: number, r: number, base: number, door?: number, step
       const p = a + i * w + 0.12,
         q = p + w - 0.24
       // Every fourth panel is a plain pair of doors.
-      if (i % 4 === 2) {
+      if (i % 4 === 2 && !watson) {
         for (const x of [(p + q) / 2 - 0.02, (p + q) / 2 + 0.02])
           k.box(x, (step + 2.7) / 2 + 0.05, 0.065, 0.02, 2.6 - step, 0.012, frame)
         continue
@@ -214,6 +247,11 @@ function screens(k: Kit, l: number, r: number, base: number, door?: number, step
       const low = base + 0.3,
         run = (q - p) * 0.75,
         up = (top - 0.2 - low) * 0.75
+      if (watson) {
+        flat(k, p, q, low, top - 0.2, 0.07, 'matte:#403e32')
+        lattice(k, [p, 0.095], [q, 0.095], low, top - 0.2 - low)
+        continue
+      }
       k.tri([p, low, 0.075], [q, low, 0.075], [q, top - 0.2, 0.075], leaf, [
         [0, 0],
         [run, 0],
@@ -227,19 +265,37 @@ function screens(k: Kit, l: number, r: number, base: number, door?: number, step
     }
   }
   if (door === undefined) return panels(l, r)
-  panels(l, door - 1.5)
-  panels(door + 1.2, r)
-  flat(k, door - 1, door + 1, step, step + 2.4, 0.075, glass[2])
-  for (const x of [-1, 0, 1]) k.box(door + x, step + 1.2, 0.09, 0.08, 2.4, 0.06, frame)
-  k.box(door, step + 2.42, 0.09, 2.08, 0.08, 0.06, frame)
+  const height = watson ? 2.58 : 2.4
+  if (watson) {
+    // A plain bronze surround, with the name to the left of the glass.
+    panels(l, door - 3.55)
+    for (const dx of [-3.55, 1.53]) k.box(door + dx, (step + top) / 2, 0.065, 0.024, top - step, 0.012, frame)
+    k.box(door - 1.5, step + 1.73, 0.119, 0.18, 0.28, 0.12, frame)
+    k.box(door - 1.5, step + 1.73, 0.186, 0.137, 0.241, 0.022, 'enamel:#e3e4da')
+    k.box(door + 1.37, step + 1.4, 0.087, 0.142, 0.39, 0.058, frame)
+    k.box(door + 1.37, step + 1.5, 0.121, 0.1, 0.08, 0.014, 'metal:#c3c5bc')
+    flat(k, door - 1, door, step, step + height, 0.075, 'glass:#818e71')
+    flat(k, door, door + 1, step, step + height, 0.075, 'glass:#596c65')
+    k.box(door, step + 0.055, 0.091, 2, 0.11, 0.05, 'metal:#77766b')
+    k.box(door + 0.14, step + 1.15, 0.11, 0.095, 0.2, 0.062, 'metal:#a6a596')
+  } else {
+    panels(l, door - 1.5)
+    panels(door + 1.2, r)
+    flat(k, door - 1, door + 1, step, step + 2.4, 0.075, glass[2])
+  }
+  for (const x of [-1, 0, 1]) k.box(door + x, step + height / 2, 0.09, 0.08, height, 0.06, frame)
+  k.box(door, step + height + 0.02, 0.09, 2.08, 0.08, 0.06, frame)
   k.rod(door + 0.14, step + 0.8, 0.15, door + 0.14, step + 1.5, 0.15, 0.016, 'metal:#b9bdbd', 6)
-  if (name)
-    k.sign(door - 0.35, step + 2.72, 0.068, 1.5, 0.42, name, 'transparent', '#f2efe6', 0, {
+  if (name) {
+    const x = door - (watson ? 1.42 : 0.35)
+    const ink = watson ? '#181917' : '#f2efe6'
+    k.sign(x, step + 2.72, 0.068, 1.5, 0.42, name, 'transparent', ink, 0, {
       font: 'Arial,sans-serif',
       weight: 500,
       height: 0.72,
       border: false,
     })
+  }
 }
 
 /** Set-back top storey under a thin canopy with cut corners. */
@@ -285,11 +341,17 @@ function crown(k: Kit, w: number, d: number, from: number, top: number, back: nu
 
 export function pavilion(k: Kit, site: Feature, spec: Pavilion) {
   const { wall, top, open, phase } = spec
+  // A quieter brown-grey stock with buff pointing on Watson, including its returns.
+  const brick = site.id === 'w260097237' ? watsonStock : stock
   const floors = Math.floor((wall - ground + 0.1) / storey) - (open ? 1 : 0)
   const level = (n: number) => ground + (n - 1) * storey,
     upper = open ? level(floors + 1) : wall
   walls(k, site, wall, (face, base, i) => {
     const { w } = face
+    // Watson House, facing Meade. John Sutton, Geograph 8378087, 5 August 2026.
+    // The two upper balconies over the entrance align and have glazed fronts
+    // and patterned returns. Keep the stagger elsewhere.
+    const watson = site.id === 'w260097237' && i === 1
     const at = (u: number) => (i === 1 ? u - w / 2 : w / 2 - u)
     const kind = (n: number, j: number) => ((n + j + phase) % 3 ? 'glass' : 'leaf')
     const square = (x: number, n: number, tone: number): Gap => ({
@@ -307,7 +369,12 @@ export function pavilion(k: Kit, site: Feature, spec: Pavilion) {
       splay,
       tone,
     })
-    const doors = (x: number, n: number, balcony: 'glass' | 'leaf', more: Partial<Gap> = {}): Gap => ({
+    const doors = (
+      x: number,
+      n: number,
+      balcony: NonNullable<Gap['balcony']>,
+      more: Partial<Gap> = {}
+    ): Gap => ({
       x,
       y: level(n) + 0.02,
       w: 2.4,
@@ -347,16 +414,22 @@ export function pavilion(k: Kit, site: Feature, spec: Pavilion) {
       } else {
         const inset = i === 3 && spec.inset,
           more = inset ? { inset, depth: 1.1 } : {}
-        gaps.push(doors(at(3.2 + (inset ? 0 : shift)), n, kind(n, i), more))
-        gaps.push(square(at(6.5 - shift * 0.4), n, n + i))
-        gaps.push(doors(at(9.6 - (inset ? 0 : shift)), n, kind(n, i + 1), more))
+        if (watson && n >= 3) {
+          gaps.push(doors(at(3.2 + shift), n, 'glass'))
+          gaps.push(tall(at(6.5), n, n + i))
+          gaps.push(doors(at(10.4), n, 'mixed'))
+        } else {
+          gaps.push(doors(at(3.2 + (inset ? 0 : shift)), n, kind(n, i), more))
+          gaps.push(square(at(6.5 - shift * 0.4), n, n + i))
+          gaps.push(doors(at(9.6 - (inset ? 0 : shift)), n, kind(n, i + 1), more))
+        }
         gaps.push(square(at(12.7 + shift * 0.4), n, n + i + 1))
         gaps.push(tall(at(15.7), n, n + i, i === 1 ? 1 : -1))
         gaps.push(square(at(18.4 - shift * 0.4), n, n + i + 2))
         if (w > 25.2) gaps.push(tall(at(20.9), n, n + i + 1, i === 1 ? -1 : 1))
         gaps.push(corner(at(w - 1.95), n))
       }
-      course(k, w, level(n), n < floors ? level(n + 1) : upper, gaps)
+      course(k, w, level(n), n < floors ? level(n + 1) : upper, gaps, brick, watson)
     }
     // Ground storey
     const step = (u: number) => threshold(k, site, face, u)
@@ -377,15 +450,23 @@ export function pavilion(k: Kit, site: Feature, spec: Pavilion) {
     } else {
       const side = i === 1 ? spec.north : spec.south
       if (side) {
-        const [a, b] = [at(side[0]), at(side[1])]
+        const [a, b] = [at(side[0]), at(watson ? 12.45 : side[1])]
         zone = [Math.min(a, b), Math.max(a, b), side[2] === undefined ? undefined : at(side[2]), side[3]]
       }
-      for (const u of [2.6, 6, 9.4, 12.8, 16, 19.2])
-        if (!side || u > side[1] + 0.9 || u < side[0] - 0.9)
-          low.push({ x: at(u), y: 0.42, w: 1.1, h: 2.4, tone: Math.round(u) })
+      for (const u of watson ? [14.15, 19.2] : [2.6, 6, 9.4, 12.8, 16, 19.2]) {
+        if (!watson && side && u <= side[1] + 0.9 && u >= side[0] - 0.9) continue
+        if (watson && u === 14.15) {
+          // The broad paired lights start just after the end of the bronze lobby.
+          const x = at(u)
+          low.push({ x, y: 0.42, w: 2.68, h: 2.4, lights: 2, tone: 1 })
+          k.box(x, 0.38, 0.047, 2.73, 0.084, 0.13, 'stone:#b3aa99')
+          for (const dx of [-1.31, 0, 1.31]) k.box(x + dx, 0.76, 0.08, 0.04, 0.68, 0.045, rail)
+          k.box(x, 1.1, 0.08, 2.68, 0.049, 0.058, rail)
+        } else low.push({ x: at(u), y: 0.42, w: 1.1, h: 2.4, tone: Math.round(u) })
+      }
       if (!spec.shop || i === 1) low.push(corner(at(w - 1.95), 0))
     }
-    course(k, w, base, ground, low)
+    course(k, w, base, ground, low, brick)
     if (zone) screens(k, zone[0], zone[1], base, zone[2], zone[2] === undefined ? 0 : step(zone[2]), zone[3])
     if (spec.shop && i > 1) {
       // Obscured glass in bronze frames, round the corner by the park

@@ -4,8 +4,11 @@ import { region } from '../../../geo/region'
 import type { Elevation } from '../../blocks/types'
 import { foundationLevel } from '../../foundations'
 import type { Kit } from '../../kit'
+import { frame, wall } from '../magdaleneRiver'
+import { marqueFront, marqueTerrace } from '../marqueHills'
 import type { Place } from '../placePainters'
-import { sheet, threshold, walls, type P3 } from '../placeParts'
+import { pave, sheet, threshold, walls, type P3 } from '../placeParts'
+import { along, front, pits } from './plans/marqueCorner'
 
 // The Marque, Hills Road and Cherry Hinton Road. Barry Shaw's independent
 // review (2015) for Cambridge City Council, paras 38, 67-71, 75-79. Use the
@@ -16,11 +19,11 @@ import { sheet, threshold, walls, type P3 } from '../placeParts'
 // five-storey brick wings in the completed scheme. The EA 2022 composite range of
 // 14.4 / 19.6 m is across the joint. Estimate the shared slab levels, roof
 // housings, colours, window divisions, shopfronts, guardrails and backs.
-// No occupant names. Leave the two mapped outside stairways unobstructed.
+// See marqueHills for the March 2026 shopfronts and setback on the west
+// wing. Leave the two mapped outside stairways unobstructed.
 //
 // The two rings in OSM (774e0cc2a) overlap. Split the lower street walls
-// where the screen begins, then carry just the upper five floors on the
-// smaller ring. Both painters measure from the same floor.
+// where the screen begins. Both painters measure from the same floor.
 
 const ground = 3.86
 const rise = 2.97
@@ -194,8 +197,7 @@ function lobby(k: Kit, site: Feature, face: Elevation, bays: string) {
 }
 
 const streetFaces: Record<number, [string, string]> = {
-  // South return, east side of Hills Road wing, central court.
-  0: ['wDww.', 'FJnFJ'],
+  // East side of Hills Road wing, central court.
   1: ['LL.wwDww.wLw', 'BFFnnBFgFJFFB'],
   2: ['XDDX', 'BFFB'],
   3: ['wDw.wwDwwL', 'BFJnFgFBFnF'],
@@ -206,7 +208,6 @@ const streetFaces: Record<number, [string, string]> = {
   7: ['X', 'F'],
   8: ['X', 'F'],
   9: ['XXXDXX', 'BFFBFB'],
-  10: ['XXDX.XXXXDX..XXDXXL', 'FJBFnFFJgFFnFBFFJFnF'],
 }
 const lowerScreenEdges = [2, 6, 7, 8, 9]
 
@@ -218,9 +219,15 @@ function wings(k: Kit, site: Feature) {
     site,
     junction,
     (face, base, i) => {
+      if (i === 0 || i === 10) {
+        marqueFront(k, site, face, base, ground, rise, i === 10)
+        if (i === 10)
+          for (let f = 0; f < 4; f++) balcony(k, face.w * (2.5 / 19 - 0.5), ground + f * rise, 3.15, 1.18)
+        return
+      }
       const [street, upper] = streetFaces[i]
       const tower = lowerScreenEdges.includes(i)
-      const brick = i === 5 ? 'brick:#926d58' : i === 10 ? 'stock:#c2b29a' : sideBrick
+      const brick = i === 5 ? 'brick:#926d58' : sideBrick
       panel(k, 0, base, ground, face.w, 0, tower ? '#555558' : 'brick:#806557')
       panel(k, 0, ground, junction, face.w, 0, tower ? '#444342' : brick)
       lobby(k, site, face, street)
@@ -234,7 +241,9 @@ function wings(k: Kit, site: Feature) {
     },
     ring
   )
-  roof(k, ring, junction)
+  const step = marqueTerrace(k, ring, junction - rise, junction)
+  roof(k, step.roof, junction)
+  roof(k, step.terrace, junction - rise)
   // Recessed lift housings on the roof behind the brick parapet.
   for (const [x, z, yaw, wide] of [
     [1306.4, 1708.1, -1.217, 8.31],
@@ -251,25 +260,58 @@ function wings(k: Kit, site: Feature) {
   }
 }
 
-const towerFaces = ['FnJF', 'BFFgFB', 'BFFB', 'nFJFFn', 'BFFn', 'BFBFFB', 'F', 'F', 'BFFBFB']
-
+// EA composite, 1 m DSM minus DTM. The 31.6 m plateau only covers
+// the apex. The screen along Hills Road stops near 19.6 m, and the
+// east end facing Cherry Hinton Road near 22.6 m. The return into
+// the court at points 2–3 is already roofed by the 16 m wing.
 function tower(k: Kit, site: Feature) {
   const base = region.buildings.find((f) => f.id === 'w326545377')!
   const correction = k.scope === 'building' ? 0 : foundationLevel(base) - foundationLevel(site)
   k.at(0, correction, 0, 0, () => {
-    walls(k, site, crown, (face, _, i) => {
-      // The first two returns and the two inner court returns emerge
-      // from the roof. Above the street keep the same bay rhythm below
-      // and above the split, including the two short faces at the point.
-      const outer = i === 2 || i >= 5
-      panel(k, 0, junction, crown, face.w, 0, outer ? '#454549' : '#807971')
-      if (outer) screen(k, face.w, 5, 10, towerFaces[i])
-      else rooms(k, face.w, towerFaces[i], 5, 10)
-      k.box(0, crown + 0.15, -0.04, face.w, 0.3, 0.2, cream)
-      k.box(0, crown + 0.326, -0.04, face.w, 0.053, 0.3, 'metal:#807d78')
-    })
-    roof(k, site.points, crown)
-    k.at(1290.8, crown, 1656.2, -0.217, () => {
+    const p = site.points
+    const axis = frame(p[5], p[6])
+    const width = Math.hypot(p[6][0] - p[5][0], p[6][1] - p[5][1])
+    const at = (u: number, v: number) => axis.world([u - width / 2, -v])
+    // Break after two of the six bays in the screen below. The back
+    // corner and the short balcony return are estimates within the step.
+    const cut = at(width / 3, 0)
+    const south = at(width / 3, 11.8)
+    const bend = at(13.7, 10.8)
+    const buff = 'stock:#d5b286:#a88b6b:0.77'
+    const level = (storeys: number) => ground + (storeys - 1) * rise
+    const edge = (a: Vec2, b: Vec2, first: number, end: number, bays: string, screened = false) =>
+      wall(k, a, b, (w) => {
+        const top = level(end)
+        if (screened) {
+          screen(k, w, first, end, bays)
+          if (end !== 10) k.box(0, top, 0.72, w, 0.17, 1.42, slab)
+          k.box(0, top + 0.43, -0.042, w, 0.86, 0.17, cream)
+        } else {
+          panel(k, 0, level(first), top + 0.86, w, 0, buff)
+          rooms(k, w, bays, first, end)
+        }
+        k.box(0, top + 0.86, -0.04, w, 0.053, 0.3, 'metal:#807d78')
+      })
+    // Only expose walls above the adjoining terrace in each direction.
+    edge(p[7], p[8], 5, 6, 'F', true)
+    edge(p[8], p[0], 5, 6, 'BFFBFB', true)
+    edge(p[0], p[1], 5, 6, 'FnJF')
+    edge(p[1], p[4], 5, 6, 'Fn')
+    roof(k, [p[7], p[8], p[0], p[1], p[4], south, bend], level(6))
+
+    edge(south, p[4], 6, 7, 'Fn')
+    edge(p[4], p[5], 5, 7, 'BFFn')
+    edge(p[5], cut, 5, 7, 'BF', true)
+    roof(k, [p[4], p[5], cut, south], level(7))
+
+    edge(cut, p[6], 5, 10, 'BFFB', true)
+    edge(p[6], p[7], 5, 10, 'F', true)
+    edge(p[7], bend, 6, 10, 'BBn')
+    edge(bend, south, 6, 10, 'nn')
+    edge(south, cut, 7, 10, 'nFJn')
+    roof(k, [cut, p[6], p[7], bend, south], crown)
+    const [x, z] = at(13.8, 4.85)
+    k.at(x, crown, z, axis.yaw, () => {
       k.box(0, 0.67, 0, 7.7, 1.34, 6.14, 'metal:#65615f')
       k.box(0, 1.37, 0, 7.94, 0.093, 6.38, 'metal:#8a8782')
       for (const x of [-2.24, 0, 2.24]) k.box(x, 1.48, 0.35, 1.68, 0.18, 2.34, 'metal:#515354')
@@ -277,4 +319,21 @@ function tower(k: Kit, site: Feature) {
   })
 }
 
-export default { homes: { w326545377: wings, w384977572: tower } } satisfies Place
+export default {
+  homes: { w326545377: wings, w384977572: tower },
+  *paint(k) {
+    // Keep the shop apron below the adjoining raised footway.
+    const local = frame(front[0], front[1]).local
+    pave(k, [front[0], front[1], along(67.72, 3.5), along(0, 3.5)], -0.029, 'flags:#b7aba1', local)
+    yield
+    for (const u of pits) {
+      pave(
+        k,
+        [along(u - 0.54, 2.28), along(u + 0.54, 2.28), along(u + 0.54, 3.16), along(u - 0.54, 3.16)],
+        -0.016,
+        'grate:#6c655a',
+        local
+      )
+    }
+  },
+} satisfies Place

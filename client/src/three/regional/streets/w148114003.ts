@@ -152,25 +152,63 @@ export default {
         front: 5,
         eaves: 13.1,
         ridge: 16.8,
+        ground: 3.5,
+        head: 2.84,
+        wall: 'brick:#90583f:#a58468:0.94',
+        cover: 'plain:#714f45',
+        trim: '#796455',
+        frame: '#806948',
+        lintel: 'render:#c8a673',
+        sill: '#d1b586',
+        sheetFrames: true,
+        sizes: { ...cavendish.sizes, n: [0.82, 1.84, 1], F: [1.08, 2.76, 1], D: [1.43, 2.96, 1] },
+        bands: [
+          [0.48, 0.11, 'render:#92725b'],
+          [3.39, 0.11, 'render:#9c8067'],
+          [6.55, 0.11, 'render:#9c8067'],
+          [9.72, 0.11, 'render:#9c8067'],
+        ],
+        // Keep the later service range in the survey, even where it
+        // obscures the older court in the 2017 Harrison Drive view.
+        bars: [
+          { at: [-0.04, 38.95, 0, 11.32], ridge: 16.8 },
+          { edge: 12, deep: 10.15, more: [0.17, 14], eaves: 11.85, ridge: 17.05 },
+          { at: [-0.05, 16.62, 15, 25.02], eaves: 11.45, ridge: 15.86 },
+          { at: [6.45, 14.8, 8.4, 19.6], eaves: 11.4, ridge: 15.5 },
+          { at: [-3.98, 16.62, 11.32, 27.4], roof: 'flat', eaves: 5.55 },
+        ],
         walls: {
-          4: ['wwn'],
-          5: ['wwwWwwwWwww', 'wwdWwwwWwww'],
+          // The planner joins edges 1 and 2. Keep the Ibberson party wall closed.
+          1: ['...', 'ww.'],
+          // West end from the Ibberson lawn, 20 Apr 2022. The top pair of
+          // timbered dormers and end stack are detailed in cavendishRear.ts.
+          4: ['wn.', 'w..', 'w.n'],
+          5: ['....WwwwWwww', 'wwwwWwwwWwww', 'wwwdWwwwWwww'],
           8: ['.'],
           9: ['.'],
-          10: ['.'],
-          11: ['www', 'wdw'],
+          // Only the end beyond w148113978 is exposed. The dormer,
+          // chimney and stone dressings are in cavendishRear.ts.
+          10: ['....', '.w.w', '.w.w'],
+          11: ['..nFn..', '.n.F.n.', '.n.D.n.'],
+          12: ['......', 'nwnwnw', 'nwnwnw'],
+          13: ['....', 'wwww', 'wwww'],
+          14: ['..W.', '.wWw', 'wwww'],
           15: ['www'],
-          17: ['nwn'],
+          16: ['.', 'w'],
+          17: ['...', 'nWn'],
+          18: ['.', 'W'],
         },
-        gablets: [
-          [5, 0.275, 4.15, 2.44],
-          [5, 0.72, 4.15, 2.44],
-        ],
-        stacks: [
-          [2.11, 7.8, 3],
-          [19.23, 8, 3],
-          [29.32, 14.1, 3],
-        ],
+        widths: {
+          1: [2.89, 2.89, 6.51],
+          4: [3.77, 4.5, 3.05],
+          // Two pairs of casements. Preserve the third bay's door axis
+          // at 2.5/11 and every opening beyond the first three bays.
+          5: [0.85, 0.575, 0.575, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+          10: [21.15, 2.28, 1.54, 2.48],
+          11: [1.31, 1.17, 1.27, 2.62, 1.27, 1.17, 1.31],
+          12: [2.1, 2.07, 3.05, 2.1, 2.9, 2.67],
+        },
+        gablets: [[5, 0.72, 4.15, 2.44]],
       },
     ],
     // The private tunnel w148114078 is under Cavendish alongside edge 5.
