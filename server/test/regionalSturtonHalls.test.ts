@@ -107,3 +107,12 @@ test('The forecourt of the chapel leads to both doors', () => {
     assert.ok(!streetClear(mid(0), mid(1), 0.2))
   }
 })
+
+test('The pavement slopes into the chapel drive without a step', () => {
+  // Cross the back of the asphalt, clear of the kerb and both gate posts.
+  const at = (d: number) => walkHeight(...chapelPoint(4, d))
+  for (let i = 0; i < 9; i++) {
+    const d = -14.9 + i / 10
+    assert.ok(Math.abs(at(d) - at(d + 0.1)) < 0.03, 'step at ' + d)
+  }
+})

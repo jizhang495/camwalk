@@ -12,12 +12,15 @@ import type { BuildingDetail } from './types'
 // joins it to the chapel.
 // Seen on: https://www.geograph.org.uk/photo/5359491 (19 April 2017), which
 // shows the door and the two north bays of the west side.
+// N Chadwick, https://www.geograph.org.uk/photo/6654631 (14 April 2019),
+// shows the piers and pale render from the street. Allow for deep backlight
+// on this elevation when estimating the warmth of the cream and brown.
 // Date: https://capturingcambridge.org/sturton-town/sturton-street/primitive-methodist-chapel/
 // The survey gives a level roof at 4.6 m. The other bays and sides repeat what
 // the photograph shows as an estimate.
-const brick = coat('brick:#ab7048'),
-  render = coat('render:#dbca9c'),
-  tile = '#86563f',
+const brick = coat('brick:#966752:#97877c:0.72'),
+  render = coat('render:#d2c8b5'),
+  tile = '#76574b',
   white = '#f1f0ea',
   blue = '#1f74c4'
 const high = 4.36,

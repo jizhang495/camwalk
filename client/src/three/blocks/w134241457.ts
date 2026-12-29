@@ -1,7 +1,8 @@
 import type { Vec2 } from '../../geo'
-import { terrain, type Kit } from '../kit'
-import { coat, face, flat, panel, sheet, type Point } from '../regional/homeFinish'
+import { rigid, terrain, type Kit } from '../kit'
+import { coat, face, panel, sheet, type Point } from '../regional/homeFinish'
 import {
+  board,
   lights,
   onEdge,
   onFront,
@@ -13,21 +14,34 @@ import {
   type Opening,
   type Site,
 } from '../regional/gwydirParts'
-import { chapelBins, chapelFence, chapelPoint, chapelPorch, hallPoint } from '../regional/sturtonHallsPlan'
-import { floodlight, gableCoping, lid, pair, paned } from '../regional/sturtonParts'
+import { gravelUV, pave } from '../regional/placeParts'
+import {
+  chapelBins,
+  chapelBoards,
+  chapelDrive,
+  chapelFence,
+  chapelPoint,
+  chapelPorch,
+  chapelRails,
+  hallPoint,
+} from '../regional/sturtonHallsPlan'
+import { floodlight, gableCoping, lid, pair } from '../regional/sturtonParts'
 import { bin } from '../regional/tenisonTerraces'
 import { fence } from '../regional/vineryWalls'
+import { radialStock } from './radialStock'
 import type { BuildingDetail } from './types'
 
 // Cambridge Islamic College at 58 Sturton Street, built as a Methodist chapel
 // and opened in 1954 in place of one bombed in 1941. Buff brick, a low porch
 // between splayed cream jambs, and a stepped gable with one round-headed window.
 // Seen on: https://www.geograph.org.uk/photo/5359491 (19 April 2017).
+// West porch, boards and rails, N Chadwick, 14 April 2019 (CC BY-SA 2.0).
+// https://www.geograph.org.uk/photo/6654631
 // History: https://capturingcambridge.org/sturton-town/sturton-street/primitive-methodist-chapel/
 // The front and the south side follow the photograph. The survey gives eaves at
 // 4.75 m and the ridge at 6.85 m. The north side and the east gable repeat them
-// as an estimate, and so does the kind of roof tile. No sign showed the name.
-const brick = coat('gault:#c2b288'),
+// as an estimate, and so does the kind of roof tile.
+const brick = coat('gault:#b9ac99:#ab9f90:0.62'),
   tiles = coat('concrete:#4c4a48')
 const mossy = '#6b614c',
   cream = '#dcc6ae',
@@ -136,7 +150,19 @@ function roundWindow(k: Kit, { x, w, low, top }: Opening) {
     const t = Math.PI * (i / n)
     return [x + radius * Math.cos(t), spring + radius * Math.sin(t), d]
   }
-  const pane = 'glass:#39444d'
+  // The jointed arch projects a little beyond the reveal. Keep the
+  // semicircle clear above the springing apart from the centre bar.
+  const arc = (radius: number) =>
+    Array.from({ length: n + 1 }, (_, i): Vec2 => {
+      const [u, y] = at(n - i, radius, 0)
+      return [u, y]
+    })
+  radialStock(k, arc(w / 2), arc(w / 2 + 0.117), coat('gault:#968976:#9f9586:0.57').tint, {
+    front: 0.018,
+    back: z,
+    rim: 0,
+  })
+  const pane = 'glass:#73828e'
   sheet(k, x - r, x + r, low, spring, z + 0.01, pane)
   for (let i = 0; i < n; i++) {
     k.tri([x, spring, z + 0.01], at(i, r, z + 0.01), at(i + 1, r, z + 0.01), pane)
@@ -164,19 +190,20 @@ function roundWindow(k: Kit, { x, w, low, top }: Opening) {
     k.box(x + s * (r - 0.035), (low + spring) / 2, z + 0.03, 0.07, spring - low, 0.06, white)
   k.box(x, (low + top - 0.1) / 2, z + 0.03, 0.035, top - low - 0.16, 0.035, white)
   for (let y = spring; y > low + 0.1; y -= 0.47) k.box(x, y, z + 0.028, 2 * r - 0.1, 0.03, 0.033, white)
-  k.box(x, spring + 0.24, z + 0.028, 2 * r - 0.18, 0.026, 0.033, white)
 }
 
 function front(k: Kit, s: Site) {
   const [l, r] = porch
   const floor = s.grade(centre, 0.3) + 0.04
   const at = (x: number) => x - l
-  const small = [-1.9, 1.9].map((d) => opening(at(centre + d), 0.54, 1.24, 2.22, 0.08))
-  const way = opening(at(centre), 2.12, floor, 2.44, 0.62)
+  const small = [-1.9, 1.9].map((d) => opening(at(centre + d), 0.54, 1.24, 2.22, 0.14))
+  // The underside of the hood is almost level with the heads of the
+  // flanking lights. Both have a small opening light above a tall pane.
+  const way = opening(at(centre), 2.12, floor, 2.28, 0.62)
   wall(k, s, [l, 0], [r, 0], { tops: 3, bands: bricks(), ops: [...small, way] }, () => {
     for (const o of small) {
-      lights(k, o, { frame: white, parts: 2, bars: 3, glass: 'glass:#59635f' })
-      k.box(o.x, o.low - 0.035, 0, o.w + 0.14, 0.07, 0.2, '#5b4a38')
+      lights(k, o, { frame: '#cec3ac', parts: 2, transom: o.top - 0.29, glass: 'glass:#9b9686' })
+      k.box(o.x, o.low - 0.035, -0.022, o.w + 0.1, 0.07, 0.254, '#564d40')
     }
     // Rounded jambs run in from the face of the wall to the doors.
     const n = 8
@@ -212,13 +239,45 @@ function front(k: Kit, s: Site) {
       // Joints of the cast blocks.
       for (const y of [0.85, 1.65]) k.box(way.x + t * 1.0, floor + y, 0.012, 0.09, 0.012, 0.02, '#b7a18b')
     }
-    const leaves: Opening = { ...way, w: 1.38, deep: 0.55, low: floor + 0.02 }
-    pair(k, leaves, '#3b3738', '#494445')
+    const leaves: Opening = { ...way, w: 1.38, low: floor + 0.02, top: way.top - 0.065 }
+    pair(k, leaves, '#f6efe6', '#dcd0c0')
+    // Timber lining and planted stops, just inside the curved jambs.
+    k.box(way.x, leaves.top + 0.032, -0.542, 1.38, 0.066, 0.154, '#b5a18c')
+    k.box(way.x, leaves.top - 0.008, -0.458, 1.36, 0.05, 0.028, '#dfcdb1')
+    for (const s of [-1, 1]) {
+      k.box(way.x + s * 0.648, (leaves.top + floor) / 2, -0.512, 0.066, leaves.top - floor, 0.11, '#e1cfb8')
+      const x = leaves.x + (s * leaves.w) / 4
+      const mid = (leaves.low + 0.79 + leaves.top - 0.2) / 2
+      const height = leaves.top - leaves.low - 0.99
+      const z = -leaves.deep + 0.073
+      k.box(x, mid, z, 0.423, height, 0.022, '#ebe2d8')
+      for (const side of [-1, 1]) {
+        k.box(x + side * 0.218, mid, z + 0.018, 0.036, height, 0.029, white)
+        k.box(x, mid + (side * height) / 2, z + 0.018, 0.47, 0.034, 0.029, white)
+      }
+    }
+    // Pale plaque outside the right-hand window. Its text is illegible.
+    const plaque = r - l - 0.405
+    k.box(plaque, 1.49, 0.018, 0.53, 0.404, 0.046, 'honedStone:#998c7b')
+    k.box(plaque, 1.49, 0.053, 0.51, 0.386, 0.027, 'honedStone:#fffcf5')
+    for (const side of [-1, 1])
+      for (const end of [-1, 1])
+        k.cyl(
+          plaque + 0.222 * side,
+          1.49 + end * 0.159,
+          0.069,
+          0.011,
+          0.011,
+          0.012,
+          'metal:#74675a',
+          6,
+          Math.PI / 2
+        )
     k.box(way.x, floor, -0.2, 2.1, 0.06, 0.75, '#8c867b')
     // Slab over the doors with a dark edge, and the lamp below it.
-    k.box(way.x, 2.54, 0.02, 2.44, 0.19, 0.66, '#544d45')
-    k.box(way.x, 2.645, 0.02, 2.48, 0.03, 0.7, '#7f8183')
-    k.ball(way.x - 0.2, 2.42, 0.1, 0.17, 0.06, 0.1, '#d9c7a8')
+    k.box(way.x, way.top + 0.095, 0.02, 2.36, 0.19, 0.66, 'enamel:#586679')
+    k.box(way.x, way.top + 0.197, 0.02, 2.4, 0.024, 0.7, 'metal:#8a8e8e')
+    k.ball(way.x - 0.2, way.top - 0.019, 0.1, 0.17, 0.06, 0.1, '#d9c7a8')
     k.box(way.x + 1.42, 2.02, 0.06, 0.12, 0.28, 0.12, '#f0eee6')
     k.box(way.x + 1.42, 1.87, 0.06, 0.12, 0.08, 0.12, '#2b2928')
     floodlight(k, 0.35, 2.66, 0)
@@ -334,24 +393,123 @@ function sides(k: Kit, s: Site) {
   k.box(centre, peak + 0.43, -15.6, 0.64, 0.06, 0.64, '#6e7070')
 }
 
-/** Gravel and slabs between the pavement, the chapel and the hall. The lawn is the ground of the map. */
+function entranceRail(k: Kit, width: number, joined: boolean) {
+  const paint = 'enamel:#252526'
+  const count = Math.round(width / 0.15)
+  for (const y of [0.18, 0.82]) k.box(width / 2, y, 0, width, 0.032, 0.042, paint)
+  // One post at the right angle beside No. 60. The shorter iron bars
+  // have a collar and a four-sided spear point above the top rail.
+  for (let i = joined ? 1 : 0; i <= count; i++) {
+    const x = (width * i) / count
+    const post = !i || i === count
+    const w = post ? 0.075 : 0.022
+    const y = post ? 1.04 : 0.985
+    k.box(x, y / 2, 0, w, y, w, paint)
+    k.box(x, y - 0.057, 0, w + 0.038, 0.036, w + 0.038, paint)
+    // Flared foot and shoulders of the spear, with a taller cap on each post.
+    const shoulder = post ? 0.074 : 0.05
+    k.cyl(x, y - 0.017, 0, shoulder, w * 0.48, 0.042, paint, 4)
+    k.cyl(x, y + 0.066, 0, 0.002, shoulder, 0.126, paint, 4)
+    if (post) k.box(x, 0.842, 0, 0.103, 0.064, 0.1, paint)
+  }
+}
+
+/** Two boards in the April 2019 view. Only the name is legible. */
+function nameBoard(k: Kit) {
+  const frame = 'matte:#77422c'
+  const edge = 'metal:#6d6a61'
+  for (const s of [-1, 1]) {
+    k.box(s * 0.526, 1.017, -0.041, 0.088, 2.2, 0.093, frame)
+    k.box(s * 0.466, 1.73, 0.046, 0.01, 0.692, 0.008, edge)
+    k.box(0, 1.73 + s * 0.346, 0.046, 0.942, 0.01, 0.008, edge)
+  }
+  k.box(0, 1.73, 0.013, 1.05, 0.8, 0.063, '#e5e2dd')
+  // One opaque face lets the letters filter down with distance. A plain
+  // roundel indicates the seal's position without reproducing its artwork.
+  board(
+    k,
+    0,
+    1.73,
+    0.051,
+    0.918,
+    0.68,
+    (c, width, height) => {
+      c.fillStyle = '#e5e2dd'
+      c.fillRect(0, 0, width, height)
+      c.scale(width / 320, height / 236)
+      c.fillStyle = c.strokeStyle = '#504e4c'
+      c.lineWidth = 3
+      for (const radius of [35, 42]) {
+        c.beginPath()
+        c.arc(88, 108, radius, 0, 2 * Math.PI)
+        c.stroke()
+      }
+      c.textAlign = 'left'
+      c.font = '500 22px Georgia, serif'
+      for (const [i, line] of ['CAMBRIDGE', 'ISLAMIC', 'COLLEGE'].entries())
+        c.fillText(line, 142, 83 + 25 * i, 145)
+      c.fillRect(39, 169, 242, 1.6)
+    },
+    { scale: 360 }
+  )
+}
+
+/** Gravel, a narrow grass verge under the rails and the flagged walk to the hall. */
 function forecourt(k: Kit, s: Site) {
   const near = ([u, d]: Vec2): Vec2 => [u, -d]
   const fenceLine = chapelFence.map(near)
   const hall = (u: number, d: number) => s.local(hallPoint(u, d))
+  const { left, right, front } = chapelDrive
+  // Cut the pale crossing out of the gravel. It ends at the back of
+  // the public footway, leaving the kerb and parked vehicles in place.
+  const apron = -front - 0.09
+  const pavement = 13.8
+  // The short return at No. 60 stands in grass. Share the ragged edge
+  // between this strip and the gravel, clear of the pale drive crossing.
+  const [garden] = chapelRails[0][0]
+  const verge: Vec2[] = [
+    [garden, pavement],
+    [garden, apron - 0.07],
+    [garden + 0.38, apron + 0.05],
+    [left - 0.56, apron - 0.04],
+    [left - 0.2, apron - 0.01],
+    [left, apron],
+  ]
+  pave(k, [...verge, [left, pavement]], 0.026, 'grass:#77804b')
+  pave(
+    k,
+    [
+      [-0.3, 1.05],
+      [-0.3, pavement],
+      ...verge,
+      [right, apron],
+      [right, pavement],
+      [12.15, pavement],
+      // Loose edge of the turning area against the lawn by the hall path.
+      [12.15, 1.58],
+      [11.63, 1.47],
+      [11.3, 1.53],
+      [10.17, 1.27],
+      [9.6, 1.05],
+    ],
+    0.026,
+    'looseGravel:#bdab98',
+    gravelUV
+  )
+  for (const [x, d] of chapelBoards) rigid(k, k.ground(x, -d), () => k.at(x, 0, -d, 0, () => nameBoard(k)))
   terrain(k, () => {
+    chapelRails.forEach(([a, b], i) => onEdge(k, near(a), near(b), (width) => entranceRail(k, width, i === 1)))
     const lay = (ring: Vec2[], y: number, finish: string) => k.convexGround(ring, y, finish)
-    const gravel = 'aggregate:#b9a37e',
-      slabs = 'flags:#b3aea2'
+    const slabs = 'flags:#b3aea2'
     lay(
       [
-        [-0.3, 1],
-        [-0.3, 14.2],
-        [12.15, 14.2],
-        [12.15, 1],
+        [left, apron],
+        [left, pavement],
+        [right, pavement],
+        [right, apron],
       ],
-      0.026,
-      gravel
+      0.032,
+      slabs
     )
     // The path crosses the front of the porch and follows the south side to the blue door.
     lay(

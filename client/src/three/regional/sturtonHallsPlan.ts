@@ -35,6 +35,28 @@ export const chapelFence: Vec2[] = [
   [23.5, 10.3],
 ]
 
+// April 2019, https://www.geograph.org.uk/photo/6654631. The ironwork
+// returns from No. 60’s garden. Leave the full drive open between posts.
+export const chapelDrive = { left: 2.54, right: 5.36, front: -12.94 }
+export const chapelRails: [Vec2, Vec2][] = [
+  [
+    [1.24, -13.65],
+    [1.24, chapelDrive.front],
+  ],
+  [
+    [1.24, chapelDrive.front],
+    [chapelDrive.left, chapelDrive.front],
+  ],
+  [
+    [chapelDrive.right, chapelDrive.front],
+    [8.12, chapelDrive.front],
+  ],
+]
+export const chapelBoards: Vec2[] = [
+  [0.81, -12.55],
+  [6.47, -12.55],
+]
+
 export const linnettPoint = behind([1565, -10.1], [1570.6, 13.3])
 /** Linnett House along and behind its street front. */
 export const linnett = {
@@ -81,6 +103,10 @@ export const sturtonEdges: (Feature & { height: number })[] = [
   ...chapelFence
     .slice(1)
     .map((p, i) => span('sturton-fence-' + i, chapelPoint(...chapelFence[i]), chapelPoint(...p), 0.12, 1.8)),
+  ...chapelRails.map(([a, b], i) => span('chapel-rail-' + i, chapelPoint(...a), chapelPoint(...b), 0.088, 1.2)),
+  ...chapelBoards.map(([u, d], i) =>
+    box('chapel-board-' + i, chapelPoint, [u - 0.57, u + 0.57], [d - 0.05, d + 0.09], 2.13)
+  ),
   // Retaining wall of the terrace and of the ramp, which run into the lawn.
   span('studio-terrace', studioPoint(terrace.edge, 2.5), studioPoint(terrace.edge, terrace.north), 0.2, 1.1),
   span(
