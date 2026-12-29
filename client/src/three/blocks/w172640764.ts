@@ -49,9 +49,8 @@ const upper = ([from, to]: Vec2): Item => ({
       k,
       { ...o, low: sill },
       [
-        { wide: 1.25, glass: pale },
-        { wide: 0.75, glass: 'glass:#4a565c' },
-        { wide: 1, glass: pale, bars: [0.62], hinged: white },
+        { wide: 1.95, glass: 'glass:#c6c1ae' },
+        { wide: 1.05, glass: 'glass:#adaea0', bars: [0.62], hinged: white },
       ],
       { frame: white, f: 0.065 }
     )
@@ -283,35 +282,43 @@ function hood(k: Kit, s: Site) {
 function yard(k: Kit, s: Site) {
   const { u, v, top } = garage,
     g = s.grade(u[0], (v[0] + v[1]) / 2)
-  // Brick piers stand on both sides of one wide boarded door.
+  // The 2021 Suez Road photograph shows narrow horizontal boards above
+  // a dark door, the metal head rail and an oval plate on the left.
   front(k, s, run('west', u[0], ...v), {
     eaves: top - 0.05,
     coats: [brick],
     items: [
       {
-        from: v[0] + 0.42,
+        from: v[0] + 0.29,
         to: v[1] - 0.2,
         low: g + 0.03,
         top: top - 0.05,
         deep: 0.12,
         paint: (k, o) => {
-          const door = 2.3 + g,
-            z = -o.deep
-          k.box(o.x, (door + o.top) / 2, z + 0.06, o.w, o.top - door, 0.08, '#2e2321')
-          k.box(o.x, door + 0.01, z + 0.12, o.w, 0.05, 0.03, '#8d8a85')
-          k.box(o.x, (o.low + door) / 2, z + 0.03, o.w, door - o.low, 0.05, '#3a2925')
-          const n = Math.round(o.w / 0.15)
-          for (let i = 1; i < n; i++)
-            k.box(
-              o.x - o.w / 2 + (i * o.w) / n,
-              (o.low + door) / 2,
-              z + 0.058,
-              0.014,
-              door - o.low - 0.04,
-              0.012,
-              '#211715'
-            )
-          k.box(o.x, o.low + 0.95, z + 0.08, 0.16, 0.05, 0.05, '#9a9a96')
+          const door = 2.1 + g,
+            z = -o.deep,
+            left = o.x - o.w / 2
+          k.box(o.x, (o.low + o.top) / 2, z + 0.02, o.w, o.top - o.low, 0.04, '#181513')
+          const boards = (a: number, b: number, count: number, paint: string) => {
+            const h = (b - a) / count
+            for (let i = 0; i < count; i++)
+              k.box(
+                o.x,
+                a + h * (i + 0.5),
+                z + 0.058,
+                o.w - 0.02,
+                h - 0.012,
+                0.04,
+                dim(paint, 1 + (i % 3) * 0.035)
+              )
+          }
+          boards(door, o.top, 7, '#352e2b')
+          boards(o.low, door, 5, '#34251f')
+          k.box(o.x, door, z + 0.096, o.w, 0.046, 0.04, 'metal:#938e86')
+          k.box(o.x, o.low + 0.95, z + 0.1, 0.16, 0.04, 0.04, 'metal:#a5a5a0')
+          // The plate's lettering is cut off by the edge of the photograph.
+          k.ball(left + 0.4, o.low + 1.52, z + 0.081, 0.164, 0.065, 0.01, 'metal:#bb9561')
+          k.ball(left + 0.4, o.low + 1.52, z + 0.092, 0.153, 0.055, 0.006, '#36271e')
         },
       },
     ],

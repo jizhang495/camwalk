@@ -12,27 +12,32 @@ import type { StreetStudy } from '../streetStudies'
 // https://democracy.cambridge.gov.uk/documents/s22894/Planning%20Report%20for%2013-1250-OUT%20Homerton.pdf
 export default {
   blocks: [
+    // Purbeck House. Mr Ignavy, 17 April 2022, https://www.geograph.org.uk/photo/7171690.
+    // The pale wings and signed red projection step back from the garden
+    // edge. places/purbeckHouse.ts retains both doors and the rear bays
+    // of this plan, and fits the upper storeys to the 1 m EA returns.
     [
       'w650348233',
       'studentRooms',
       {
         front: 0,
-        eaves: 12.25,
+        eaves: 11.82,
+        parapet: 0.13,
+        overhang: 0,
         floors: 4,
+        ground: 2.76,
         pitch: 3.08,
         wall: 'brick:#a66350',
         base: 'brick:#845245',
         panel: 'zinc:#b9babe',
         frame: '#4a5155',
-        top: { back: 1.36, high: 3.07, keep: [1], wall: 'zinc:#b3b3ae', usual: ['wP'], walls: { 1: ['.'] } },
         walls: {
           0: ['PPPPgPPPPgPPPPPP', 'PPPPDXXXPgPPPPPP'],
           1: ['.'],
-          3: ['gPPPPPg', 'gXXXXDg'],
+          3: ['gPPP...', 'gXXXXD.'],
         },
-        clad: { 0: ['....a....a......', '................'], 3: ['aa...aa', '.......'] },
+        clad: { 0: ['....a....a......', '................'], 3: ['aa.....', '.......'] },
         finishes: { a: 'render:#eeeae1' },
-        plant: [[19, 8.7, 8.6, 5.2, 1.92]],
       },
     ],
     [

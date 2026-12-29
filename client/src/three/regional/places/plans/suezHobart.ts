@@ -40,7 +40,9 @@ export default {
     [2181.4, 1139.1, 7, 3.5],
     [2176.2, 1135.9, 6.6, 4.5],
     // Behind 125 Suez Road and 127 Hobart Road.
-    [2227.5, 1197.4, 9, 6.5],
+    // EA peak 10.28 m. Taxus selects the conical evergreen form, species uncertain.
+    // Verbcatcher, 26 Nov 2021, https://commons.wikimedia.org/wiki/File:St_Martin%27s_Church_Cambridge.jpg
+    [2227.5, 1197.4, 10.3, 6.5, 'Taxus'],
     [2261, 1176.5, 7.4, 3.5],
     [2257.2, 1178.3, 9, 3.5],
   ],

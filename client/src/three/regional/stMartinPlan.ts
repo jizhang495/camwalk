@@ -69,8 +69,9 @@ export const churchRing: Vec2[] = (
 export const ramp = { u: [51, 63.5] as Vec2, v: [-14.75, -13.55] as Vec2 }
 
 export const house: Box = { u: [15.62, 25.4], v: [1.04, 11.3], top: 5 }
-/** Flat garage at the road end of the court and the lower store behind it. Neither is on the map. */
-export const garage: Box = { u: [-2.7, 3.2], v: [8.75, 12.5], top: 3.05 },
+/** Flat garage and the lower store behind it. The 15 survey samples inside
+ * the garage have a median height of 3.22 m. Neither building is on the map. */
+export const garage: Box = { u: [-2.7, 3.2], v: [8.75, 12.5], top: 3.22 },
   store: Box = { u: [-3.1, 0.5], v: [12.7, 19], top: 2.3 }
 
 /** Beech hedge beside the ramp. */
@@ -93,11 +94,12 @@ export const pickets: [Vec2, Vec2][] = [
     [-8.85, 6.5],
   ],
 ]
+// Spacing estimated from the Suez Road view of 26 November 2021.
 export const bollards: Vec2[] = [
   [0.45, 0.62],
-  [0.42, 2.7],
-  [0.42, 5],
-  [0.42, 7.3],
+  [0.42, 2.4],
+  [0.42, 4.56],
+  [0.42, 6.58],
 ]
 /** Notice board on two posts. It faces the road. */
 export const board = { u: -5.3, v: [-6, -3.3] as Vec2, high: 2.3 }

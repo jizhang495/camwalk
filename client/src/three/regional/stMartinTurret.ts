@@ -10,7 +10,7 @@ import { black } from './stMartinParts'
 // on the court view. The survey shows it as one blurred point at the same place.
 const silver = '#dbe2e6',
   // The turret is browner than the walls, and the rain has blackened its head.
-  brick = coat('gault:#b08457')
+  brick = coat('gault:#af855c:#af9779:0.79')
 const narrow = turret.top + 0.17,
   sill = 3.42
 
