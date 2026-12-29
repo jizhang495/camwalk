@@ -132,24 +132,6 @@ export default {
       },
     ],
     [
-      'w135077620',
-      'studentRooms',
-      {
-        ...campus,
-        front: 6,
-        eaves: 14.3,
-        ridge: 14.3,
-        walls: {
-          6: ['WWWWW', 'XXXDX'],
-          0: ['.'],
-          1: ['WWWW'],
-          3: ['wnw'],
-          4: ['.'],
-          5: ['WWWWgWWWWgW', 'WWWWdWWWWdW'],
-        },
-      },
-    ],
-    [
       'w135077614',
       'studentRooms',
       {

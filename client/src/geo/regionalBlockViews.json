@@ -730,6 +730,7 @@
   {"id":"w135037410","name":"Wollaston Lodge","pos":[1019,358],"view":[1029.5,345.1],"pitch":0.197,"aliases":["Wollaston Lodge 1"],"connected":true},
   {"id":"w135077617","name":"David Building, Anglia Ruskin University","pos":[1191.466,68.611],"view":[1215.454,80.427],"pitch":0.1456,"aliases":["David"],"connected":true},
   {"id":"w135077619","name":"Peter Taylor House","pos":[1218.6,112.6],"view":[1236.75,119.65],"pitch":0.1739,"aliases":["Peter Taylor House, Anglia Ruskin University"],"connected":true},
+  {"id":"w135077620","name":"Helmore Building, Bradmore Street end","pos":[1039.29,9.89],"view":[1056.55,14.01],"pitch":0.2494,"aliases":[],"connected":true,"partOf":"w135077623"},
   {"id":"w135077621","name":"Helmore Building, south part","pos":[1054.6,-31.4],"view":[1071.6,-12.1],"pitch":0.174,"aliases":[],"connected":true,"partOf":"w135077623"},
   {"id":"w135077623","name":"Helmore Building","pos":[1075.2,-44.6],"view":[1085.1,-29.3],"pitch":0.2534,"aliases":["Anglia Ruskin University, Helmore Building"],"connected":true},
   {"id":"w135077624","name":"Coslett Building","pos":[1239.2,149.46],"view":[1244.55,160.75],"pitch":0.3157,"aliases":["Coslett"],"connected":true},
