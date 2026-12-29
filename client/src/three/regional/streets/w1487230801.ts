@@ -21,6 +21,15 @@ const park: BlockOptions = {
   parapet: 0.24,
   balcony: [0.66],
 }
+// Mr Ignavy, 27 October 2025. The tower has flush lights and a dark glazed
+// base. Its neighbours have balconies. The curved light over the first two
+// chords and the bronze panels are in places/parksideTower.ts.
+// https://commons.wikimedia.org/wiki/File:Cambridge_Fire_Station_-_geograph.org.uk_-_8220138.jpg
+const towerReveal = {
+  deep: 0.4,
+  sill: 0.018,
+  screen: { deep: 0.23, frame: '#3a3734', glass: 'glass:#687d82', fullHeight: true },
+}
 export default {
   blocks: [
     [
@@ -95,25 +104,35 @@ export default {
         eaves: 27.4,
         ridge: 27.4,
         floors: 8,
-        ground: 4.37,
+        ground: 5.28,
+        storey: 2.99,
+        head: 2.7,
+        sizes: { F: [2.06, 2.42, 1] },
+        wall: 'render:#b7a288',
+        base: 'render:#443d37',
+        // Pale end pier beyond the bronze fascia at the East Road return.
+        clad: { 5: ['..', 'SS'] },
+        finishes: { S: 'render:#b7a288' },
+        trim: '#58534e',
+        frame: '#322e2a',
+        sill: '#766957',
+        sheetFrames: true,
+        canopy: 'none',
+        recesses: { 2: towerReveal, 3: towerReveal, 4: towerReveal, 5: towerReveal },
         walls: {
-          0: ['F'],
-          1: ['F'],
-          2: ['BF', 'XX'],
-          3: ['FBF', 'XDX'],
-          4: ['BF', 'XX'],
-          5: ['FF', 'XX'],
+          0: ['.'],
+          1: ['.'],
+          2: ['FF', 'XX'],
+          3: ['FFF', 'XDX'],
+          4: ['FF', 'XX'],
+          5: ['FF', '..'],
           6: ['gPg', 'gDg'],
           7: ['.'],
           8: ['.'],
           9: ['.'],
           10: ['.'],
         },
-        bands: [
-          [4.37, 0.24, 'render:#e1d8c9'],
-          [13.92, 0.21, 'render:#dfd2c1'],
-          [27.09, 0.26, 'zinc:#746f65'],
-        ],
+        bands: [[27.51, 0.074, 'zinc:#59514a']],
       },
     ],
     [

@@ -15,5 +15,8 @@ export default {
   walks: [
     [4, 1, 'asphalt:#b2aba4'],
     [5, 1, 'asphalt:#b2aba4'],
+    // Parker's Piece side, under the guard rail. Mr Ignavy, 27 October 2025.
+    // https://www.geograph.org.uk/photo/8220138
+    [5, -1, 'asphalt:#9d9688'],
   ],
 } satisfies StreetStudy
