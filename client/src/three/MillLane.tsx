@@ -6,6 +6,7 @@ import { districtPhotos } from './materials'
 import { Model } from './Model'
 import { usePrepareShader } from './Optics'
 import { millQuayDetail } from './millQuay'
+import { flowerBox, millBoard, millDoor, millFront, millRoof } from './millPub'
 import { MillAttendant } from './life/MillAttendant'
 import type { Kit } from './kit'
 import { buildingLevel, wallFooting } from './foundations'
@@ -20,38 +21,7 @@ const west: Wall = [corner, [-95.23, 288.52]]
 const ink = 'metal:#292a28'
 const chalk = '#e7e0d7'
 const blue = 'metal:#425d74'
-function walls() {
-  const street = new Panels(960, 720)
-  const pond = new Panels(960, 720)
-  // Keep passers-by and the pavement out of the rectified ground floors.
-  street.patch(north, 0, 0.155, 0, 6.6, [1, 313, 83, 304, 79, 514, 1, 512])
-  street.patch(north, 0.155, 0.31, 0, 6.6, [1, 313, 83, 304, 79, 514, 1, 512])
-  street.patch(north, 0.31, 1, 0.45, 6.6, [91, 305, 747, 164, 770, 544, 82, 499])
-  // Patch the passer-by and the two half boards at the plinth with
-  // nearby clear wall, leaving both of the eastern doors in place.
-  street.patch(north, 0.383, 0.466, 0.429, 2.79, [676, 393, 746, 389, 749, 495, 676, 494], 0.066)
-  street.patch(north, 0.345, 0.381, 0.61, 2.68, [107, 438, 121, 436, 117, 509, 101, 508], 0.073)
-  street.patch(north, 0.698, 0.737, 0.432, 1.08, [319, 489, 351, 489, 350, 518, 319, 517], 0.066)
-  street.patch(north, 0.872, 0.895, 0.431, 0.957, [443, 494, 476, 494, 476, 522, 443, 522], 0.066)
-  // The Granta Place ground floor is obscured in both views. Use the
-  // two window positions and lintel in the 2015 photo, the menu left
-  // of the door in 2026 and unobscured finishes from the north face.
-  pond.patch(west, 0, 1, 2.86, 6.6, [400, 244, 915, 233, 917, 384, 402, 390])
-  for (let i = 0; i < 5; i++)
-    street.patch(
-      west,
-      i / 5,
-      (i + 1) / 5,
-      0.417,
-      2.86,
-      i % 2 ? [748, 414, 673, 416, 675, 503, 753, 503] : [673, 416, 748, 414, 753, 503, 675, 503]
-    )
-  street.patch(west, 0.175, 0.255, 0.965, 2.862, [603, 398, 661, 396, 665, 497, 605, 495], 0.064)
-  street.patch(west, 0.668, 0.752, 0.899, 2.69, [402, 412, 439, 407, 440, 496, 400, 495], 0.064)
-  street.patch(west, 0.356, 0.403, 1.107, 1.833, [558, 452, 591, 451, 592, 501, 560, 501], 0.064)
-  // Continue the recessed doors below the bottom of each main sheet.
-  for (const { wall, left, right, step, lintel } of entrances)
-    street.patch(wall, left, right, step, lintel, [499, 404, 540, 403, 540, 536, 499, 534], 0.072)
+function stationPanels() {
   // Keep the painted fascia from the clear end of the 2026 photo.
   // Letter it at street resolution in ticketHatch, above the open bays.
   const name = new Panels(960, 640)
@@ -64,35 +34,9 @@ function walls() {
     // Restrict the reflected sky to the fanlights.
     name.patch(pane(1.183, 2.08), 0, 1, 2.04, 2.365, [578, 485, 766, 480, 766, 495, 578, 498], 0.03)
   }
-  return { north: street.geometry(), west: pond.geometry(), station: name.geometry() }
+  return name.geometry()
 }
 
-function flowerBox(k: Kit, left: number, right: number) {
-  // A single tapered five-sided instance for both sizes. Turn the broad
-  // faces out towards the river, with the foliage still visible behind.
-  const n = Math.ceil((right - left) / 0.091)
-  const colours = ['#ab1743', '#b84279', '#c82248', '#fdebe1', '#743b68', '#b30839']
-  for (let i = 0; i < n; i++) {
-    const u = left + ((i + 0.5) * (right - left)) / n
-    const y = 3.294 + 0.122 * Math.sin(4 * i) + 0.102 * Math.cos(u * 3.8)
-    const z = 0.146 + 0.042 * Math.sin(u * 9)
-    k.cyl(u, y, z, 0.09, 0.05, 0.12, ['#354625', '#344120', '#29491d'][i % 3], 5, 1.31, i, 0.4 * Math.sin(i))
-    for (let j = 0; j < 3; j++)
-      k.cyl(
-        u + Math.sin(j + i) * 0.042,
-        y + 0.033 * Math.cos(j * 7.6 + i),
-        z + 0.062,
-        0.027,
-        0.015,
-        0.046,
-        colours[(i + j * 3) % 6],
-        5,
-        1.22,
-        i + j,
-        0.4 * Math.sin(i + j)
-      )
-  }
-}
 // The Mill, w136330946. Keep the building on one datum. The street
 // rises to the east and along Granta Place so the two thresholds have
 // different offsets. Entrance depths and the obscured return are estimates.
@@ -106,8 +50,10 @@ function pubDoor(k: Kit, entrance: (typeof entrances)[number], span: number) {
   const half = ((right - left) * span) / 2
   const foot = wallFooting(wall[0], wall[1], buildingLevel('w136330946'), -0.019)
   function plinth(a: number, b: number) {
-    k.box((a + b) / 2, (foot + 0.443) / 2, 0.036, b - a, 0.443 - foot, 0.129, 'brick:#615a52')
+    k.box((a + b) / 2, (foot + 0.443) / 2, 0.046, b - a, 0.443 - foot, 0.157, 'paintedStock:#494339')
   }
+  millFront(k, span, wall === north, { x, w: half * 2, sill: 0.43, head: lintel, depth: 0.091 })
+  millDoor(k, x, half * 2, step, lintel)
   plinth(0, x - half - 0.16)
   plinth(x + half + 0.16, span)
   k.at(x, 0, 0, 0, () => {
@@ -117,7 +63,10 @@ function pubDoor(k: Kit, entrance: (typeof entrances)[number], span: number) {
     k.box(0, step - 0.028, 0.214, width + 0.012, 0.056, 0.052, 'stone:#cebea7')
     for (const side of [-1, 1]) {
       // Deep painted jambs and the small inset stop around the door.
-      k.box(side * (half + 0.078), step + h / 2, 0.114, 0.172, h, 0.142, ink)
+      k.box(side * (half + 0.078), step + h / 2, 0.114, 0.172, h, 0.142, 'enamel:#383637')
+      k.box(side * (half + 0.137), step + h / 2, 0.194, 0.033, h, 0.035, '#554f46')
+      k.box(side * (half + 0.044), step + h / 2, 0.19, 0.021, h, 0.031, '#514c48')
+      k.box(side * (half + 0.078), lintel - 0.057, 0.137, 0.215, 0.065, 0.174, '#4d4740')
       k.box(side * (half - 0.015), step + h / 2, 0.093, 0.044, h, 0.044, '#4e4539')
       k.box(side * (half + 0.078), step + 0.116, 0.12, 0.193, 0.232, 0.17, ink)
     }
@@ -127,37 +76,45 @@ function pubDoor(k: Kit, entrance: (typeof entrances)[number], span: number) {
     k.rod(-half + 0.113, 1.206, 0.139, -half + 0.113, 1.443, 0.139, 0.014, brass)
     for (const y of [1.206, 1.443]) k.rod(-half + 0.113, y, 0.082, -half + 0.113, y, 0.139, 0.014, brass)
     if (wall === north) {
-      k.box(0, 3.108, 0.11, 1.46, 0.413, 0.135, ink)
-      for (const y of [2.917, 3.319]) k.box(0, y, 0.129, 1.542, 0.042, 0.185, ink)
-      k.sign(0, 3.141, 0.183, 1.052, 0.303, 'THE MILL', 'transparent', '#f2eee4', 0, {
+      k.box(0, 3.108, 0.11, 1.46, 0.413, 0.135, 'enamel:#302e2c')
+      for (const y of [2.917, 3.319]) {
+        k.box(0, y, 0.129, 1.542, 0.042, 0.185, ink)
+        k.box(0, y + 0.019, 0.184, 1.562, 0.024, 0.098, '#5a5349')
+      }
+      k.sign(0, 3.112, 0.188, 1.083, 0.27, 'THE MILL', 'transparent', '#fffaf0', 0, {
         border: false,
         font: 'Arial,sans-serif',
-        weight: 500,
-        tracking: 0.033,
-        height: 0.61,
-        pixelsPerMetre: 184,
+        weight: 600,
+        tracking: 0.043,
+        height: 0.776,
+        pixelsPerMetre: 423,
+        raised: true,
       })
     }
   })
 }
 function menuCase(k: Kit, x: number, w: number, y: number, h: number) {
-  const frame = '#643624'
+  // Glass-fronted timber frame, narrow paper within a brass mount.
+  const wood = '#853f24'
+  k.box(x, y, 0.132, w, h, 0.051, '#a97651')
+  k.box(x, y, 0.162, w * 0.744, h * 0.899, 0.009, '#f8f1e3')
+  k.sign(x, y + h * 0.357, 0.174, w * 0.524, h * 0.079, 'THE MILL', 'transparent', '#573020', 0, {
+    border: false,
+    height: 0.82,
+  })
+  for (let j = 0; j < 16; j++) {
+    const width = j % 4 ? 0.509 - (j % 3) * 0.045 : 0.263
+    k.box(x, y + h * (0.266 - j * 0.041), 0.17, w * width, j % 4 ? 0.007 : 0.011, 0.004, '#8b755e')
+  }
   for (const s of [-1, 1]) {
-    k.box(x + (s * w) / 2, y, 0.094, 0.062, h, 0.097, frame)
-    k.box(x, y + (s * h) / 2, 0.1, w + (s > 0 ? 0.153 : 0.07), 0.069, s > 0 ? 0.166 : 0.097, frame)
+    k.box(x + (s * w) / 2, y, 0.161, 0.074, h, 0.098, wood)
+    k.box(x, y + (s * h) / 2, 0.167, w + (s > 0 ? 0.143 : 0.07), 0.077, s > 0 ? 0.152 : 0.097, wood)
+    k.box(x + s * w * 0.411, y, 0.178, 0.012, h - 0.079, 0.026, '#bb8f55')
   }
-}
-
-function sash(k: Kit, x: number, width: number, bottom: number, top: number) {
-  // Keep the dark room in the photograph behind the glazing bars.
-  const y = (bottom + top) / 2
-  k.box(x, bottom, 0.111, width + 0.135, 0.091, 0.162, ink)
-  for (const side of [-1, 1]) {
-    k.box(x + (side * (width - 0.053)) / 2, y, 0.074, 0.058, top - bottom, 0.064, ink)
-    k.box(x + (side * (width - 0.1)) / 6, y, 0.089, 0.019, top - bottom, 0.018, ink)
+  if (h > 0.8) {
+    k.box(x, 2.156, 0.172, 0.119, 0.136, 0.117, '#efe9d4')
+    k.box(x, 2.241, 0.18, 0.157, 0.054, 0.161, ink)
   }
-  k.box(x, y, 0.08, width - 0.1, top - bottom - 0.09, 0.009, 'plateGlass:#506268')
-  k.box(x, y, 0.096, width, 0.051, 0.049, ink)
 }
 
 function house(k: Kit) {
@@ -175,21 +132,14 @@ function house(k: Kit) {
           [0.565, 0.462, 2.598],
         ]) {
           const x = r * w
+          millDoor(k, x, 1.05, bottom, top, false)
           k.box(x, bottom - 0.064, 0.071, 1.173, 0.128, 0.215, 'stone:#837568')
           for (const side of [-1, 1])
             k.box(x + side * 0.528, (top + bottom) / 2, 0.096, 0.132, top - bottom, 0.117, ink)
           k.box(x, top, 0.102, 1.225, 0.107, 0.137, ink)
         }
-        menuCase(k, 0.887 * w, 0.742, 1.427, 0.982)
-        sash(k, 0.485 * w, 1.061, 0.731, 2.525)
-        sash(k, 0.638 * w, 1.061, 0.851, 2.632)
-        sash(k, 0.765 * w, 1.012, 0.951, 2.802)
-        sash(k, 0.926 * w, 1.032, 1.108, 2.866)
-      } else {
-        menuCase(k, 0.379 * w, 0.504, 1.472, 0.699)
-        sash(k, 0.215 * w, 0.894, 0.98, 2.862)
-        sash(k, 0.71 * w, 0.946, 0.926, 2.69)
-      }
+        menuCase(k, 0.889 * w, 0.622, 1.366, 0.899)
+      } else menuCase(k, 0.379 * w, 0.504, 1.472, 0.699)
       k.box(w / 2, 6.557, 0.064, w, 0.133, 0.304, ink)
       k.rod(0, 6.544, 0.247, w, 6.544, 0.247, 0.081, ink)
       for (const x of wall === north ? [0.315 * w, w - 0.193] : [0.144, w - 0.201]) {
@@ -198,35 +148,22 @@ function house(k: Kit) {
       }
       if (wall === north) {
         flowerBox(k, 0.328 * w, 0.826 * w)
-        flowerBox(k, 0.888 * w, 0.994 * w)
-        k.at(w - 1.093, 4.969, 0.441, Math.PI / 2, () => {
-          k.rod(-0.82, 0.799, 0, 0.581, 0.799, 0, 0.023, ink)
-          k.rod(-0.8, 1.048, 0, 0.24, 0.799, 0, 0.021, ink)
-          k.box(0, 0, 0, 0.839, 1.436, 0.06, ink)
-          for (const s of [-1, 1])
-            k.sign(0, 0, s * 0.041, 0.783, 1.284, 'THE MILL', '#212b2b', '#f7f1e6', s === 1 ? 0 : Math.PI)
-        })
+        flowerBox(k, 0.88 * w, w + 0.159)
+        k.at(w - 0.759, 4.916, 0.592, Math.PI / 2, () => millBoard(k))
       } else {
-        flowerBox(k, 0.033 * w, 0.454 * w)
+        flowerBox(k, -0.089, 0.454 * w)
         flowerBox(k, 0.676 * w, 0.97 * w)
-        k.box(0.584 * w, 4.329, 0.078, 1.021, 0.079, 0.243, ink)
-        k.box(0.825 * w, 4.979, 0.078, 0.654, 0.079, 0.243, ink)
       }
-      // Projecting dormers on the red tile roof.
-      for (const u of wall === north ? [0.405, 0.618, 0.796] : [0.226]) {
-        const x = w * u
-        k.box(x, 7.398, -1.29, 1.32, 1.558, 1.673, 'brick:#a96148')
-        k.box(x, 7.396, -0.441, 1.141, 1.282, 0.168, chalk)
-        k.box(x, 7.39, -0.345, 0.996, 1.11, 0.069, 'sash:#eee5d7')
-        k.box(x, 7.39, -0.294, 0.062, 1.121, 0.056, chalk)
-        k.box(x, 7.996, -1.36, 1.012, 0.647, 1.881, 'brick:#d5b79b')
-        for (const s of [-1, 1])
-          k.box(x + s * 0.405, 8.206, -1.318, 1.035, 0.114, 2.13, 'slate:#7e4436', 0, 0, -s * 0.593)
-      }
+      millRoof(k, w, wall === north)
       for (const u of wall === north ? [0.373, 0.768] : [0.443]) {
-        k.box(w * u, 8.455, -2.443, 1.154, 3.608, 0.816, 'brick:#9d806b')
-        k.box(w * u, 10.183, -2.443, 1.24, 0.192, 0.914, 'brick:#70554a')
-        for (const s of [-1, 0, 1]) k.cyl(w * u + s * 0.328, 10.552, -2.443, 0.118, 0.149, 0.702, '#a57952', 10)
+        k.box(w * u, 8.455, -2.443, 1.154, 3.608, 0.816, 'mixedStock:#bea487:#aba08d:0.68')
+        k.box(w * u, 10.183, -2.443, 1.24, 0.192, 0.914, 'stock:#786d62')
+        k.box(w * u, 9.973, -2.443, 1.182, 0.077, 0.847, 'stock:#9e8a72')
+        for (const s of [-1, 0, 1]) {
+          const x = w * u + s * 0.328
+          k.cyl(x, 10.552, -2.443, 0.118, 0.149, 0.702, '#a57952', 10)
+          k.cyl(x, 10.866, -2.443, 0.135, 0.136, 0.062, '#725545', 10)
+        }
       }
     })
   }
@@ -466,33 +403,16 @@ function architecture(k: Kit) {
 const photos = districtPhotos()
 export function MillLane() {
   useLayoutEffect(photos.mount, [])
-  const geo = useMemo(walls, [])
-  const refs = { north: usePrepareShader(), west: usePrepareShader(), station: usePrepareShader() }
-  useEffect(
-    () => () => {
-      for (const geometry of Object.values(geo)) geometry.dispose()
-    },
-    [geo]
-  )
+  const geometry = useMemo(stationPanels, [])
+  const prepare = usePrepareShader()
+  useEffect(() => () => geometry.dispose(), [geometry])
   return (
     <>
       <Model paint={architecture} />
       <MillAttendant />
-      {(['north', 'west', 'station'] as const).map((key) => (
-        <mesh
-          key={key}
-          receiveShadow
-          ref={refs[key]}
-          geometry={geo[key]}
-          position-y={key === 'station' ? 0 : buildingLevel('w136330946')}
-        >
-          <meshStandardMaterial
-            map={photos.get('/mill-lane/' + key + '.jpg')}
-            roughness={0.9}
-            color={key === 'north' ? '#deddda' : '#fffaf4'}
-          />
-        </mesh>
-      ))}
+      <mesh receiveShadow ref={prepare} geometry={geometry}>
+        <meshStandardMaterial map={photos.get('/mill-lane/station.jpg')} roughness={0.9} color="#fffaf4" />
+      </mesh>
     </>
   )
 }
