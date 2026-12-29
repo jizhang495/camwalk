@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Helmore Building, Bradmore Street end",
+      "address": "Anglia Ruskin University, East Road, Cambridge CB1 1PT",
+      "source": "https://commons.wikimedia.org/wiki/File:Anglia_Ruskin_University,_Cambridge_-_geograph.org.uk_-_7523209.jpg",
+      "windows": "David Howard, 25 June 2023, Geograph 7523209, CC BY-SA 2.0. Three tiers of tall narrow lights with dark rails in thirds, an extra lower opening, a pale plinth and a basement light. A slatted screen spans the approach from the dark roof edge."
+    }
+  ],
+  "issues": [
+    "The entrance tree obscures much of the glazing. Its divisions, doors, depth and the spacing of the canopy supports are estimates. The partial canopy on the Bradmore return is unclear.",
+    "The 2019 Environment Agency roof survey gives a height of 14.3 m. The mapped forecourt slope is shallower than the survey. The low light follows the playable ground.",
+    "Only the first opening on the Bradmore Street return is visible. The remainder of that elevation and the windows to the yard repeat the East Road pattern."
+  ],
+  "lastVerified": "2026-12-29"
+}
