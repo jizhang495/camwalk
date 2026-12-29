@@ -149,7 +149,7 @@ export function paintItem(k: Kit, plan: HomePlan, { kind, a, b, thick, height, c
       return
     }
     if (kind === 'picket') {
-      const tone = seed % 2 ? '#e4e1d7' : '#8a8a86'
+      const tone = colour ?? (seed % 2 ? '#e4e1d7' : '#8a8a86')
       const count = Math.max(2, Math.round(long / 0.17))
       for (const y of [0.24, height - 0.22]) k.box(0, y, -0.01, long, 0.07, 0.035, tone)
       for (let i = 0; i < count; i++) {

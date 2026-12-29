@@ -1284,6 +1284,7 @@ export function paintBay(
       bands.forEach(([sill, topOf], n) => {
         const paint = n ? apron : foot
         const lowerGlass = n ? undefined : bay.lowerGlass
+        const casementTint = !sash && !bay.walls && lowerGlass ? 'glass:' + lowerGlass : undefined
         panel(k, 0, l, y, sill, 0, paint, line[i - 1][0], n ? 1 : 0.84, 1)
         if (l < 0.12) {
           panel(k, 0, l, sill, topOf + 0.06, 0, flat(frame))
@@ -1301,7 +1302,7 @@ export function paintBay(
               sill + 0.06,
               topOf - 0.05,
               0.012,
-              glass
+              casementTint ?? glass
             )
         } else {
           const n = lights(i)
@@ -1330,7 +1331,20 @@ export function paintBay(
             sashes(k, l / 2, mid, -0.07, l - 0.08, topOf - sill, n > 2 ? 2 : 1, frame, seed, lowerGlass)
           else {
             const square = bay.shape === 'square' ? 0.077 : 0.055
-            casement(k, l / 2, sill, l, topOf - sill, -0.075, n, sash ? 'top' : glazing, frame, seed, square)
+            casement(
+              k,
+              l / 2,
+              sill,
+              l,
+              topOf - sill,
+              -0.075,
+              n,
+              sash ? 'top' : glazing,
+              frame,
+              seed,
+              square,
+              casementTint
+            )
             if (options.panes && glazing === 'top')
               smallPanes(
                 k,

@@ -11,6 +11,24 @@ const tarmac = 'asphalt:#bdb8ae',
   bark = 'aggregate:#6f604d'
 
 function* paint(k: Kit) {
+  // Pale aggregate repair across part of the turning head, just inside the kerbs.
+  // Outline estimated from John Sutton, 3 February 2021, geograph.org.uk/photo/6745102.
+  pave(
+    k,
+    [
+      [2025.05, 1680.54],
+      [2024.83, 1680.81],
+      [2023.6, 1680.85],
+      [2022.33, 1680.75],
+      [2021.65, 1680.62],
+      [2021.43, 1680.21],
+      [2022.03, 1680.37],
+      [2023.88, 1680.55],
+      [2024.99, 1680.38],
+    ],
+    -0.003,
+    'asphalt:#c9c1ae'
+  )
   // From the end of the road to the garage and the door of 9.
   pave(
     k,
