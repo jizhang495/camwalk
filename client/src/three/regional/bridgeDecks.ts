@@ -368,6 +368,7 @@ function makeDeck(roads: Map<string, Feature>, profile: Profile) {
     if (way.id === 'w42282141') branch(1, 1, (a, b) => sideFlight(roads, a, b, 'w272542830', 'w272542825'))
     if (way.id === 'w1558210078')
       gate(-1, 1 + 11.23, 1 + 13.07, (a, b) => sideFlight(roads, a, b, 'w108856416'))
+    if (way.id === 'w53664089') gate(1, -22.1, -17.9, (a, b) => academyWalk(roads.get('w1469447351')!, a, b))
     if (way.id === 'w3986910') {
       // Victoria Avenue. Both paths meet on the approach above the
       // towpath. The 1 m last-return DSM puts each flight partly on
@@ -559,6 +560,32 @@ function lookout(roads: Map<string, Feature>, id: string, a: Point, b: Point) {
     connection(loop, ring[i], ring[(i + 7) % 8], [x, y, z], ring[i + 1], i === 0 ? 0 : 5, true, i)
 }
 
+// The north approach of Hills Road meets the first-floor entrance of
+// Academy House. EA 1 m surface returns follow the walk at 19.3–19.9 m
+// ODN, some 5 m above the ground model. The mapped end runs to the road
+// axis, so cut it back to the opening in the parapet.
+function academyWalk(way: Feature, left: Point, right: Point) {
+  for (const [i, y] of [
+    [2, 14.13],
+    [1, 14.21],
+  ]) {
+    const { point } = roadSection(way, i)
+    const a = point(0, 1.5, y)
+    const b = point(0, -1.5, y)
+    connection(way, left, right, b, a, 3, true, i)
+    left = a
+    right = b
+  }
+  // Turn the landing along the chamfer of w331111614 to its glazed door.
+  // Estimate the outer edge from the drop in surface returns beyond it.
+  const [x, z] = way.points[0]
+  const corner: Point = [x, 14.34, z]
+  const outside: Point = [x + 2.27, 14.34, z - 1.96]
+  connection(way, left, right, corner, outside, 3, true)
+  const end = ([u, y, v]: Point): Point => [u + 5.62, y, v + 6.51]
+  connection(way, end(corner), end(outside), outside, corner, 6, true)
+}
+
 // The upper path and the stair share one mitred turn. Follow the
 // surveyed way down from the deck edge to the actual ground at each
 // foot. At Hills Road the upper return is part of the same way.
@@ -700,6 +727,7 @@ function build() {
     'w24493056',
     'w24493056.2',
     'w108856416',
+    'w1469447351',
     'w1131980869',
     'w127722320',
     'w127722319',
