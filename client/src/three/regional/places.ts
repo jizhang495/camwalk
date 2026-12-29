@@ -176,5 +176,7 @@ const fenced = [
   'parkersPieceNorth',
   'parkTerraceVerandas-bench',
   'parkTerraceVerandas-bin',
+  'hillsBusway-guard',
+  'hillsBusway-wire',
 ]
 export const placeFences = placeGuards.filter(({ id }) => fenced.some((name) => id.startsWith(name + '-')))

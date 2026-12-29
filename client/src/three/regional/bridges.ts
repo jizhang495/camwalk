@@ -8,6 +8,7 @@ import { classicsLink } from './classicsLink'
 import { regionalDeck, sighsLevel } from './bridgeDecks'
 import { carterCover, carterRamp } from './carterBridge'
 import { fenCausewayBridge } from './fenCausewayBridge'
+import { hillsRoadBridge } from './hillsRoadBridge'
 import { abutments, ironParapet, ironRails, ironSpan } from './magdaleneBridge'
 import { jesusLock } from './jesusLock'
 import {
@@ -300,6 +301,7 @@ export function bridgeRibbon(
     if (ironRails.has(f.id)) ironSpan(k, deck, deck[0].rails === 1)
     if (f.id === 'w3992971') abutments(k, deck)
     const fenLength = fenCausewayBridge(k, deck)
+    const hillsEnd = f.id === 'w53664089' ? hillsRoadBridge(k, deck) : undefined
     for (const strip of deck) {
       const { a, b, c, d, rails, walks, start, end, under, cover, tie = 0, centre } = strip
       if (cover && !gallery) {
@@ -316,6 +318,7 @@ export function bridgeRibbon(
         s = lower(c, under[2]),
         t = lower(d, under[3])
       const fen = fenLength !== undefined && start >= 0 && end <= fenLength + 0.001
+      const brickParapet = hillsEnd !== undefined && start >= 0 && end <= hillsEnd + 0.001
       const fascia = fen ? 'castConcrete:#a7a698' : stone
       quad(k, l, t, s, r, fen ? 'stone:#605f58' : 'stone:#8b8274')
       if (rails & 1) quad(k, a, d, t, l, fascia)
@@ -332,7 +335,7 @@ export function bridgeRibbon(
           strip === deck.at(-1) && (f.tags.highway === 'steps' ? index === 0 : !regionalDeck(f, index + 1))
         const rail = ironRails.has(f.id) ? ironParapet : parapet
         if (rails & 1) rail(k, a, d, cap)
-        if (rails & 2) rail(k, b, c, cap)
+        if (rails & 2 && !brickParapet) rail(k, b, c, cap)
         if (rails & 4) parapet(k, b, a, false)
       }
       // A residential carriageway between separately mapped paths can
