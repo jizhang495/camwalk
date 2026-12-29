@@ -108,6 +108,25 @@ const span = (faces: Face[], axis: 0 | 1 | 2) => {
 }
 const near = (a: number, b: number, by = 0.03) => assert.ok(Math.abs(a - b) < by, a + ' for ' + b)
 
+test('A ground-floor casement tint stays on its own bay at both viewing distances', () => {
+  const tint = 'glass:#435467'
+  const [home, neighbour] = pair(
+    'LR',
+    'paleSemi',
+    {
+      glazing: 'top',
+      bay: { storeys: 2, top: 'flat', shape: 'square' },
+    },
+    { bay: { lowerGlass: '#435467' } }
+  )
+  for (const far of [false, true]) {
+    const faces = drawn({ ...neighbour, far }, tint)
+    const [bottom, top] = span(faces, 1)
+    assert.ok(bottom > 0 && top <= bayHeads(neighbour, neighbour.bay!).lower)
+    assert.deepEqual(drawn({ ...home, far }, tint), [])
+  }
+})
+
 test('A flared head is wider at its top, and a scalloped one hangs over the frame', () => {
   const heads = (arch: 'flared' | 'scalloped') => {
     const [plan] = pair('LR', 'flatFront', {
@@ -366,7 +385,7 @@ test('A canopy with a size of its own runs past a free corner and not over the n
   assert.ok(smallPorch(over).r < over.wide)
 })
 
-test('A boundary between two gardens has a height of its own, and hedges a colour', () => {
+test('Garden boundaries honour the specified heights and colours', () => {
   const houses = (change: HomeChange) =>
     planHomes([
       {
@@ -398,10 +417,15 @@ test('A boundary between two gardens has a height of its own, and hedges a colou
   const k = {
     at: (...o: unknown[]) => (o[4] as () => void)(),
     box: (...o: unknown[]) => seen.push(o[6] as string),
+    tri: (...o: unknown[]) => seen.push(o[3] as string),
   } as unknown as Kit
   for (const { plan, item } of items({ leaves: '#123456' }, 'hedge')) paintItem(k, plan, item, plan.seed)
   assert.ok(seen.length)
   assert.deepEqual([...new Set(seen)], ['foliage:#123456'])
+  seen.length = 0
+  const pickets = items({ fences: [['picket', [0, -1], [2, -1], 0.9, '#75675b']] }, 'picket')
+  for (const { plan, item } of pickets) paintItem(k, plan, item, plan.seed)
+  assert.deepEqual([...new Set(seen)], ['#75675b'])
 })
 
 test('A paved forecourt is laid like the footway of its street', () => {

@@ -108,7 +108,7 @@ export type Bay = {
   base?: Finish
   /** Lights across the front. */
   lights?: number
-  /** Tint behind the lower sliding sash on the ground floor, e.g. pale net curtains. */
+  /** Ground-floor tint for a glazed bay. Covers casements or just the lower sliding sash. */
   lowerGlass?: Hex
   /** Width of the stone piers at the corners and between two narrow sashes in front. For `sash` glazing. */
   pier?: number
@@ -419,7 +419,7 @@ export type HomeOptions = Extra & {
   bins?: boolean
   /**
    * Boundaries anywhere around the home, 1.8 m high unless named. Both ends are in metres from the
-   * front left corner. The colour is for boards and for the coping of a wall.
+   * front left corner. The colour applies to boards, pickets and wall coping.
    */
   fences?: [
     kind: 'hedge' | 'fence' | 'picket' | 'wall' | 'rail',

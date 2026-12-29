@@ -1,9 +1,8 @@
 import type { StreetStudy } from '../streetStudies'
 
 // Bateson Road. OSM 16 Dec 2026 identifies two-storey brick and
-// plaster pairs with hipped roofs on the north side. EA regional ranges
-// are reconciled across the joins. Height for w161613791 follows its
-// neighbours. Door sides, porches, paving, posts and tones are estimates.
+// plaster pairs with hipped roofs on the north side. Door sides outside
+// the photographed stretch, paving, posts and tones are estimates.
 // Studio Undercover, 72 Stretten Avenue, Sep 2024, pp. 5–7, identifies
 // off-white render, clay tiles and gabled corners, including the side
 // enlargements at 1 and 2 Bateson. The new detached plot on Stretten
@@ -14,12 +13,39 @@ const red = 'brick:#9d6451'
 const buff = 'gault:#c8b187'
 const tile = 'plain:#62493b'
 const hip = { cover: tile, wall: buff, gutter: '#393836', porch: 'hood', stackWall: 'gault:#b49d78' } as const
+
+// North side looking towards Stretten Avenue. John Sutton, 4 Aug 2020,
+// Geograph 6559228, CC BY-SA 2.0. Brick courses are visible on the end
+// of w161613793 despite the OSM plaster tag. The plaque is too small to read.
+// https://commons.wikimedia.org/wiki/File:Bateson_Road,_The_2000th_House_-_geograph.org.uk_-_6559228.jpg
+// All three front slopes in the EA 1 m survey begin about 2 m inside the
+// mapped edge. At w161613793 they climb from 4.97 m to 7.81 m in 4 m.
+// Apply that pitch to the existing footprint with a small overhang.
+const north = {
+  cover: 'concrete:#544d47',
+  crest: '#62534c',
+  trim: '#dedbd4',
+  gutter: '#312f2e',
+  pipe: '#302c29',
+  overhang: 0.21,
+  stackWall: 'gault:#b4a786:#918875:0.78',
+  stackBand: 'gault:#746758',
+  potColour: '#994f37',
+  glazing: 'top',
+  doorStyle: 'panel',
+  porch: 'recess',
+  stepColour: '#89847a',
+  screen: false,
+} as const
+
 export default {
   tarmac: true,
+  // Opposite lamp by the far pair. Overhead lines run back towards
+  // the loop. The unseen support on the south side is an estimate.
   posts: [
     [1, 1, 17.7, 'lamp'],
-    [1, 1, 42, 'pole'],
-    [2, 1, 19.1, 'lamp'],
+    [3, 1, 9.3, 'pole'],
+    [1, -1, 26.9, 'lamp'],
   ],
   homes: [
     // The two pairs straddle the corner diagonally. The narrow edges at
@@ -101,28 +127,36 @@ export default {
       ],
     },
 
-    // North side, towards the little loop. Long rear projections sit
-    // on the outer ends of the first pair and behind the house at 7.
-    // The ends alternate between w1448083695 and the closer raised walk.
+    // The two plainer pairs have a common stack and the entrance at
+    // each outer end. The EA crest reaches 7.7–7.8 m between the stacks.
     {
-      type: 'councilRow',
+      type: 'councilPlain',
+      ...north,
       crossing: 3.83,
-      ...hip,
       edge: 7,
-      eaves: 5.5,
-      ridge: 7.5,
+      eaves: 5.05,
+      ridge: 7.78,
       depth: 7.95,
       rear: [2.55, 3.45, 'lean'],
-      drive: 'front',
-      garden: 'wall',
+      wall: 'gault:#c7b78e:#b0a78e:0.72',
+      stack: 'far',
+      stackHigh: 1.03,
+      pots: 3,
+      heads: [2.19, 4.69],
+      lower: [[0.65, 1.55, 2]],
+      upperWindows: [
+        [0.16, 0.44, 1, 4.69, 1.04],
+        [0.66, 1.22, 2],
+      ],
+      walls: { right: {} },
       homes: [
         [
           'w161613789',
           'LR',
           {
             each: {
-              0: { crossing: 3.9, garden: 'hedge', paving: 'gravel', paint: '#573c2f' },
-              1: { paving: 'block', paint: '#415247' },
+              0: { crossing: 3.9, garden: 'picket', paving: 'gravel', paint: '#573c2f' },
+              1: { garden: 'hedge', leaves: '#66733e', paving: 'block', paint: '#415247' },
             },
           },
         ],
@@ -132,32 +166,98 @@ export default {
           {
             edge: 5,
             depth: 7.7,
-            wall: red,
+            eaves: 5.14,
+            wall: 'gault:#c0af86:#aba48e:0.68',
+            cover: 'concrete:#50483f',
             each: {
-              0: { paving: 'block', porch: 'glazed' },
-              1: { crossing: 3.88, garden: 'privet', paving: 'concrete', paint: '#254657' },
+              0: { garden: 'hedge', leaves: '#655e3d', paving: 'block', paint: '#43392f' },
+              1: {
+                crossing: 3.88,
+                drive: 'side',
+                paving: 'concrete',
+                paint: '#544035',
+                fences: [
+                  ['picket', [0.06, -2.88], [3.82, -3.12], 1.04, '#8b4e31'],
+                  ['fence', [0.06, -2.85], [0.06, -0.2], 1.18, '#7c462e'],
+                ],
+              },
             },
           },
         ],
       ],
     },
+    // The commemorated pair reverses the arrangement. Both doors
+    // face the dividing fence and each projecting bay has a tiled hip.
     {
       type: 'paleSemi',
+      ...north,
       edge: 7,
-      wall: chalk,
-      cover: tile,
-      eaves: 5.8,
-      ridge: 7.6,
+      wall: 'gault:#ccba90:#b2a98f:0.75',
+      eaves: 5.02,
+      ridge: 7.84,
       depth: 7.9,
       rear: 2.75,
+      stack: 'far',
+      stackIn: 0.48,
+      stackLong: 1.03,
+      stackHigh: 0.86,
+      pots: 2,
+      pipes: 'corner',
+      heads: [2.27, 4.67],
+      tall: [1.26, 1.21],
+      bay: {
+        shape: 'square',
+        top: 'hip',
+        hipRise: 0.49,
+        out: 0.84,
+        wide: 1.94,
+        at: 0.66,
+        lights: 2,
+        fascia: '#463e39',
+      },
+      hood: 'plain:#694c3b',
+      door: 0.77,
+      porchSize: [1.06, 0.54],
+      upperWindows: [
+        [0.14, 0.45, 1, 4.67, 1.02],
+        [0.66, 1.18, 2],
+      ],
+      // Estimated lengths from the photograph, inset from w1448083695.
+      // Short returns flank both paths. The side drive beyond the
+      // projecting bay is paved between the two runs in batesonFronts.
+      garden: 'open',
       homes: [
         [
           'w161613793',
-          'LR',
+          'RL',
           {
             each: {
-              0: { crossing: 3.8, garden: 'hedge', drive: 'front', paving: 'gravel' },
-              1: { crossing: 3.9, garden: 'wall', drive: 'front', paint: '#45413a' },
+              0: {
+                crossing: 3.8,
+                drive: 'none',
+                paving: 'concrete',
+                paint: '#40362d',
+                fences: [
+                  ['fence', [-2.4, -3.02], [-2.4, -0.22], 1.43, '#704c37'],
+                  ['picket', [-2.36, -3.02], [4.12, -2.85], 1.02, '#7d786e'],
+                  ['picket', [4.12, -2.81], [4.12, -1.83], 1.02, '#726c61'],
+                  ['fence', [5.52, -3.04], [5.52, -0.22], 1.54, '#704733'],
+                ],
+              },
+              1: {
+                crossing: 3.9,
+                drive: 'none',
+                paving: 'concrete',
+                paint: '#25272a',
+                bay: { lowerGlass: '#435467' },
+                walls: { right: { lower: [[0.42, 0.49, 1, 2.26, 1.3]] } },
+                patches: [[0.41, 0.75, 3.79, 4.22, 'render:#a9a293']],
+                fences: [
+                  ['picket', [1.36, -3.05], [5.66, -3.09], 1.02, '#756f65'],
+                  ['picket', [8.52, -3.07], [11.74, -3.12], 1.07, '#605b53'],
+                  ['picket', [1.36, -3.01], [1.36, -2.02], 1.02, '#726c61'],
+                ],
+              },
             },
           },
         ],

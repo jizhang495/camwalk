@@ -17,7 +17,7 @@ import type { StreetStudy } from '../streetStudies'
 // back gardens and the use of the outbuilding are estimates too.
 const cream = 'render:#e6dfc4'
 const white = 'render:#eae8df'
-const pebbles = 'dash:#ab9975'
+const pebbles = 'dash:#b2a28a'
 const dark = '#33302d'
 
 const pale = {
@@ -67,18 +67,26 @@ const back = (end: number, right: number, left?: number, from = 9): Fences => {
 export default {
   tarmac: true,
   footway: 2.8,
+  // John Sutton, 3 February 2021, https://www.geograph.org.uk/photo/6745102.
+  // The walks are darker than the road. Allow for wet surfaces in the photograph.
+  walks: [
+    [0, 1, 'asphalt:#96948f'],
+    [0, -1, 'asphalt:#96948f'],
+  ],
   // Grass at the kerb on both sides, open before every drive.
   verges: [
     [0, 1, 62, 70],
     [0, 1, 85, 92],
     [0, 1, 104, 111],
-    [0, 1, 119.4, 124.5],
+    [0, 1, 122.4, 130.6],
     [0, -1, 62.7, 68.5],
     [0, -1, 87, 93.5],
     [0, -1, 124, 130],
   ],
   posts: [
-    [0, 1, 121.5, 'lamp'],
+    // In the near end of the grass opposite the first tree, clear of the way into 8.
+    // Estimate from the gable of 6 and the stem across the road in 6745102.
+    [0, 1, 130, 'lamp', 0.4],
     [0, 1, 77.2, 'lamp'],
     [0, -1, 98.5, 'pole'],
   ],
@@ -86,7 +94,8 @@ export default {
     [0, 50.5, -1.9, 0],
     [0, 78.3, -1.9, 4],
     [0, 99.5, 1.9, 1],
-    [0, 111.5, -1.9, 5],
+    // Silver car pointing south beside the west verge. Occupancy is illustrative.
+    [0, 125.6, -1.9, 4, true],
   ],
   homes: [
     // East side, from the north. The higher number stands on the left. 8 and 7.
@@ -99,9 +108,12 @@ export default {
       ridge: 8.15,
       depth: 8.9,
       roof: 'hip',
-      glazing: 'bars',
+      trim: dark,
+      gutter: dark,
+      cover: 'plain:#514a43',
+      glazing: 'top',
       porch: 'lean',
-      hood: 'plain:#5b4b42',
+      hood: 'plain:#48433c',
       homes: [
         // Flat-roofed rooms on two floors at the side and behind.
         [
@@ -114,7 +126,9 @@ export default {
               behind(2, 6, 8.9, 11.4, 2.8),
             ],
             fences: back(18, 6.1, -2.4, 11.4),
-            garden: 'hedge',
+            // Short stretch of timber visible beside the hedge of 7 in 6745102.
+            garden: 'fence',
+            dividerHigh: 0.95,
             drive: 'front',
             paving: 'gravel',
           },
@@ -124,6 +138,16 @@ export default {
           'w171783426',
           'R',
           {
+            // The narrow light beside the brown door and the pair of top vents above it.
+            paint: '#654b38',
+            sideLight: true,
+            upperWindows: [
+              [0.22, 1.18, 2, 5.1, 1.42],
+              [0.72, 1.05, 2],
+            ],
+            leaves: '#a4b772',
+            dividerHigh: 0.92,
+            pipes: 'corner',
             add: [
               {
                 at: [5.9, 9.7, 1.6, 9.4],
@@ -131,6 +155,7 @@ export default {
                   eaves: 2.6,
                   ridge: 4.9,
                   roof: 'hip',
+                  trim: dark,
                   wall: 'gault:#b9a67c',
                   walls: { front: { lower: [[0.45, 2.6, 4]] } },
                 },
@@ -154,16 +179,35 @@ export default {
       ridge: 8.35,
       depth: 8.7,
       trim: dark,
+      gutter: dark,
       bay: { wide: 2.7 },
       porch: 'hood',
+      porchPaint: '#e3e1d8',
       hood: '#e6e4da',
-      upperWindows: [[0.16, 0.7, 1]],
+      upperWindows: [[0.16, 0.98, 2]],
       rear: [5.9, 6.9, 'hip'],
       homes: [
         [
           'w171783430',
           'L',
-          { fences: back(18, 7.8, -0.4, 12.4), garden: 'privet', drive: 'side', paving: 'gravel' },
+          {
+            // North gable in 6745102. The small square light is nearer the
+            // street than the long stair window. Heights estimated from the eaves.
+            walls: {
+              left: {
+                upper: [
+                  [0.52, 0.82, 1, 5.62, 1.76],
+                  [0.65, 0.5, 1, 5.06, 0.56],
+                ],
+              },
+            },
+            fences: back(18, 7.8, -0.4, 12.4),
+            garden: 'hedge',
+            leaves: '#b8b25d',
+            dividerHigh: 0.95,
+            drive: 'side',
+            paving: 'gravel',
+          },
         ],
         ['w171783427', 'R', { fences: back(18, 7.4), garden: 'hedge', drive: 'none' }],
       ],
@@ -297,6 +341,9 @@ export default {
       ridge: 8,
       depth: 7.6,
       bay: { wide: 2.6 },
+      gutter: dark,
+      trim: dark,
+      porchPaint: '#e4e3de',
       porch: 'hood',
       hood: '#e6e4da',
       homes: [
@@ -306,9 +353,11 @@ export default {
           {
             add: [{ at: [0, 4, 7.6, 10.9], wing: [5.8, 7.2, 'hip'] }, behind(4, 6.5, 7.6, 11)],
             fences: back(18, 6.6, -2.4, 11),
-            garden: 'wall',
+            // Low planting between the paved drives in the southward view.
+            garden: 'beds',
+            dividerHigh: 0.78,
             drive: 'side',
-            paving: 'concrete',
+            paving: 'tarmac',
           },
         ],
         [
@@ -321,7 +370,8 @@ export default {
               behind(0.1, 4.9, 7.6, 11),
             ],
             fences: back(18, 9.4),
-            garden: 'privet',
+            garden: 'beds',
+            dividerHigh: 0.78,
             drive: 'front',
             paving: 'gravel',
           },
@@ -338,6 +388,8 @@ export default {
       ridge: 8.1,
       depth: 7.7,
       pipe: '#2f3132',
+      pipes: 'corner',
+      gutter: dark,
       bay: { wide: 2.9 },
       upperWindows: [
         [0.18, 0.75, 1],
@@ -350,7 +402,7 @@ export default {
           'R',
           {
             stackWall: 'gault:#a58f66',
-            walls: { right: { lower: [[0.62, 0.7, 1]], upper: [[0.62, 0.5, 1]] } },
+            walls: { right: { lower: [[0.62, 0.7, 1]], upper: [[0.62, 0.5, 1, 5.08, 0.55]] } },
             add: [{ at: [2, 6.6, 7.7, 10.8], wing: [5.2, 6.4, 'hip'] }, behind(0.1, 2, 7.7, 10.5)],
             fences: back(18, 9),
             garden: 'beds',

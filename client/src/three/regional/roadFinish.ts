@@ -21,6 +21,9 @@ export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = fa
   if (id === 'w87281292' && index <= 3) return walkFinish('w3997799', 2, -1)
   // The dark carriageways on either side of the island at Mitcham’s Corner.
   if (id === 'w3994613' || id === 'w3994614') return 'asphalt:#8e9093'
+  // Coniston Road. Estimate the dry grey of the carriageway from the damp
+  // surface at the turning head, geograph.org.uk/photo/6745102 (February 2021).
+  if (id === 'w4235904') return 'asphalt:#a6a6a4'
   // Warm exposed aggregate past Whittle, fading to the default beyond the bend.
   // https://www.geograph.org.uk/photo/8146355 and /photo/8384474, 2025–26.
   if (id === 'w143724083' && index <= 4)
