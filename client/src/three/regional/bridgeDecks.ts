@@ -9,6 +9,7 @@ import { crippsFloors } from './crippsPlan'
 import { economicsFloors } from './economicsPlan'
 import type { Floor } from './placeFloors'
 import { typewriterFloors } from '../typewriterPlan'
+import { hillsRoadSoffit } from './places/plans/hillsRoadBridge'
 import { shellyFloors } from './places/plans/shellyTerrace'
 import { polarFloors } from './places/plans/unionRoad'
 import { arcadeFloors } from './johnsThirdPlan'
@@ -459,6 +460,9 @@ function makeDeck(roads: Map<string, Feature>, profile: Profile) {
       if (t >= 1 && profile.end !== undefined) y = end ? y + (tail[i] - y) * ((t - 1) / end) : tail[i]
       p[1] = y
       const thin = y - regionalDeckDepth
+      // Only the first three bays span the busway. The measured street
+      // crown continues climbing towards the railway above this level soffit.
+      if (first.way.id === 'w1558210078' && t >= 0 && t <= 3 / 8) return hillsRoadSoffit
       if (fen && t > 0 && t < 1) return fenCausewayArch.height(t)
       if (arch !== undefined) {
         const u = (2 * (t - arch)) / (1 - arch) - 1
