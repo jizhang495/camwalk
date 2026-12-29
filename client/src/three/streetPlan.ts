@@ -7,7 +7,7 @@ import { inLibrary, libraryFloor } from './grandArcade/libraryPlan'
 import { lionFixtures } from './grandArcade/lionFixtures'
 import { hiltonDoors, hiltonPorch } from './hiltonPlan'
 import { eagleRing, gelatoRing } from './eaglePlan'
-import { grocerRing } from './sidneyGrocerPlan'
+import { grocerExit, grocerRing } from './sidneyGrocerPlan'
 import { marksRing, nextRing } from './sidneyShopPlan'
 import { heffersRing, heffersStart } from './heffersPlan'
 import { apronRun, bankOpening } from './bridgeProfile'
@@ -178,7 +178,17 @@ for (const b of buildings) {
   if (b.id === 'w1288648592')
     entranceRings.set(b, [...p.slice(0, 4), [100.783, -285.269], [100.255, -283.577], ...p.slice(5)])
   if (b.id === 'w1288644221') entranceRings.set(b, [...p.slice(0, -1), ...marvins])
-  if (b.id === 'w166139209') entranceRings.set(b, [...p.slice(0, 10), marvins[1], marvins[0], ...p.slice(11)])
+  if (b.id === 'w166139209')
+    entranceRings.set(b, [
+      p[0],
+      p[1],
+      grocerExit.sidney,
+      grocerExit.green,
+      ...p.slice(3, 10),
+      marvins[1],
+      marvins[0],
+      ...p.slice(11),
+    ])
 }
 // The oak leaves of Nevile’s Gate project from the mapped fence in
 // Trinity Lane. Follow the rear stonework, both piers and the closed

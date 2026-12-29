@@ -370,20 +370,28 @@ export function splay(
   p: Plot,
   [a, tip, b]: [Vec2, Vec2, Vec2],
   head: number,
-  o: { trim: string; board: string; lights?: [number, number]; ceiling?: string; doorHead?: number }
+  o: { trim: string; board: string; lights?: [number, number]; ceiling?: string; doorHead?: number; clearDoor?: boolean }
 ) {
   const { trim, board, lights = [0.55, 0.55], doorHead = 2.45 } = o
   const y = p.grade(tip[0])
   side(k, a, b, (w) => {
     const top = head - 0.62
     k.box(w / 2, (top + head) / 2, -0.04, w, head - top, 0.1, board)
-    k.box(w / 2, (p.base + top) / 2, -0.09, w - 0.02, top - p.base, 0.04, 'glass:#46535a')
+    if (o.clearDoor) k.box(w / 2, (p.base + top) / 2, -0.08, w - 0.02, top - p.base, 0.008, 'plateGlass:#a1b7be')
+    else k.box(w / 2, (p.base + top) / 2, -0.09, w - 0.02, top - p.base, 0.04, 'glass:#46535a')
     k.box(w / 2, y + 0.06, -0.03, w, 0.16, 0.12, trim)
     k.box(w / 2, y + doorHead, -0.03, w, 0.09, 0.11, trim)
     const [l, r] = [lights[0], w - lights[1]]
     for (const x of [0.04, l, (l + r) / 2, r, w - 0.04])
       k.box(x, (y + top) / 2, -0.028, x === (l + r) / 2 ? 0.11 : 0.08, top - y, 0.12, trim)
-    for (const s of sides) k.box((l + r) / 2 + s * 0.17, y + 1.15, 0.06, 0.035, 0.55, 0.05, 'metal:#c2c5c4')
+    for (const s of sides) {
+      const x = (l + r) / 2 + s * 0.17
+      k.box(x, y + 1.15, 0.06, 0.035, 0.55, 0.05, 'metal:#c2c5c4')
+      if (o.clearDoor) {
+        k.box(x, y + 1.15, -0.209, 0.035, 0.55, 0.05, 'metal:#c2c5c4')
+        for (const h of [0.94, 1.36]) k.box(x, y + h, -0.074, 0.023, 0.023, 0.269, 'metal:#c2c5c4')
+      }
+    }
   })
   level(k, [a, tip, b].reverse(), head, o.ceiling ?? soffit, -1)
   floor(k, [a, tip, b])

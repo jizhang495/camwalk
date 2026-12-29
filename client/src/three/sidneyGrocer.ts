@@ -1,11 +1,18 @@
 import { Mesh, MeshStandardMaterial, PlaneGeometry } from 'three'
 import { masonry, opening, panel, sheet, stroke, type Opening, type Point } from './blocks/botolphMasonry'
 import { sashWindow } from './blocks/sashWindow'
+import type { Vec2 } from '../geo'
+import { greenGrocer, shopStart } from './greenStreetReturn'
+import { cornerGate } from './sidneyGrocerExit'
+import { supermarket } from './sidneySupermarket'
 import { buildingLevel, wallFooting } from './foundations'
 import { paintedSheet, type Kit } from './kit'
 import {
+  greenStreetStart,
+  grocerCorner,
   grocerEnd,
   grocerEntry,
+  grocerExit,
   grocerJoin,
   grocerPiers,
   grocerRow,
@@ -227,15 +234,14 @@ function pilaster(k: Kit, x: number, half: number, base: number) {
   panel(k, x, 3.566, 0.263, w - 0.177, 0.604, cream)
 }
 
-// Position the glazing on the shop line, with a shallow physical display
-// case behind it. The right-hand windows have a frosted lower band.
+// Each of the four windows opens on the same sales floor. Only the
+// lower film and the opening hours board interrupt the view.
 function display(k: Kit, a: number, b: number, base: number, index: number) {
   const w = b - a,
     x = (a + b) / 2
   k.box(x, (base + 0.24) / 2, -0.288, w, 0.24 - base, 0.648, metal)
-  panel(k, x, 1.672, -0.785, w, 2.977, '#242524', 0.79, 0.44)
   k.box(x, 3.053, -0.346, w, 0.078, 0.856, '#766b59')
-  for (const u of [a, b]) k.box(u, 1.627, -0.477, 0.064, 3.017, 0.72, '#726863')
+  for (const u of [a, b]) k.box(u, 1.627, -0.149, 0.064, 3.017, 0.262, '#726863')
   const count = index === 3 ? 1 : 3
   for (let i = 0; i <= count; i++) k.box(a + (i * w) / count, 1.66, -0.018, 0.036, 2.904, 0.079, metal)
   if (index >= 3) {
@@ -245,12 +251,10 @@ function display(k: Kit, a: number, b: number, base: number, index: number) {
     for (let i = 0; i < count; i++) {
       const mid = a + (i + 0.5) * panelWidth
       panel(k, mid, 0.951, -0.077, panelWidth, 1.461, i === 1 ? '#557470' : '#526e6a', 0.61, 0.97)
-      k.box(mid, 1.713, -0.599, panelWidth - 0.083, 0.215 + i * 0.05, 0.26, '#5e5541')
-      k.box(mid, 2.681, -0.508, panelWidth * 0.617, 0.028, 0.177, '#afa585')
     }
   } else if (index === 1) {
     const sign = x - 0.23
-    panel(k, sign, 1.65, -0.116, 1.677, 2.78, '#b94911')
+    k.box(sign, 1.65, -0.13, 1.677, 2.78, 0.028, '#b94911')
     panel(k, sign, 1.496, -0.104, 1.452, 1.852, '#292522')
     k.sign(sign, 2.675, -0.094, 1.33, 0.382, 'Sainsbury’s', '#b94911', '#fff0d3', 0, {
       weight: 400,
@@ -260,29 +264,7 @@ function display(k: Kit, a: number, b: number, base: number, index: number) {
       const width = i % 3 === 2 ? 0.899 : 0.493
       panel(k, sign - 0.592 + width / 2, 2.192 - i * 0.2, -0.091, width, i === 0 ? 0.059 : 0.027, '#ede8d5')
     }
-    for (const s of sides) panel(k, x + s * w * 0.32, 1.025, -0.331, w * 0.36, 1.652, '#405851')
-  } else {
-    const paints = ['#856f3f', '#7d3d2d', '#bfa772', '#496353', '#4d6171']
-    for (let row = 0; row < 3; row++) {
-      const y = 0.428 + row * 0.355
-      k.box(x, y, -0.401, w - 0.121, 0.046, 0.418, '#ab9980')
-      for (let i = 0; i < 14; i++) {
-        const step = (w - 0.166) / 14
-        const u = x + (i - 6.5) * step
-        const family = (Math.floor(i / 3) + row * 2) % paints.length
-        k.box(
-          u,
-          y + 0.118 + family * 0.011,
-          -0.381,
-          step - 0.018,
-          0.195 + family * 0.022,
-          0.231,
-          paints[family]
-        )
-        panel(k, u, y + 0.119, -0.261, step * 0.612, 0.056, '#d6cdb5')
-      }
-    }
-    k.box(x, 2.609, -0.539, w * 0.66, 0.057, 0.187, '#d7cfb5')
+    for (const s of sides) panel(k, x + s * w * 0.32, 0.824, -0.061, w * 0.36, 1.185, '#405851')
   }
   panel(k, x, 1.656, 0.016, w, 2.843, 'plateGlass:#94a6a8')
 }
@@ -357,40 +339,13 @@ function entrance(k: Kit, base: number) {
   const { left, right, jamb, depth } = grocerEntry
   const span = right - left,
     centre = (right + left) / 2
-  // Keep the threshold close to the measured walk (0.084–0.111 m above
-  // the common datum), with no projecting step across the public path.
-  k.box(centre, (0.116 + base) / 2, -depth / 2, span, 0.116 - base, depth, 'honedStone:#847a70')
+  // Sit the recessed threshold just above the draped flags.
+  k.box(centre, (0.144 + base) / 2, -depth / 2, span, 0.144 - base, depth, 'honedStone:#847a70')
   k.box(centre, 3.061, -depth / 2, span, 0.103, depth, '#b0a892')
   k.box(right + 0.046, 1.59, -depth / 2, 0.095, 2.96, depth, '#b9b2a4')
   const w = right - jamb,
     x = (right + jamb) / 2
-  // A short, lit vestibule visible through the closed doors. The public
-  // recess still ends on the outside of the sliders.
-  panel(k, x, 1.59, -depth - 1.73, w, 2.947, '#958769', 0.42, 0.91)
-  k.box(x, 0.055, -depth - 0.862, w, 0.12, 1.737, 'honedStone:#b1aa98')
-  k.box(x, 2.907, -depth - 0.862, w, 0.114, 1.737, '#beb79e')
-  for (const u of [jamb, right]) {
-    k.box(u, 1.588, -depth - 0.862, 0.036, 2.957, 1.739, '#c7bca4')
-    k.box(u, 1.588, -depth - 0.163, 0.076, 2.957, 0.404, metal)
-  }
-  for (const offset of [0.441, 1.293]) k.box(x, 2.26, -depth - offset, 1.684, 0.043, 0.171, '!#fff0c3')
-  // Stagger the two shelf ends, leaving a clear view down the aisle.
-  for (const s of sides) {
-    const mid = x + 0.856 * s,
-      d = -depth - (s < 0 ? 1.421 : 0.817)
-    k.box(mid, 1.025, d - 0.095, 0.694, 1.795, 0.092, '#72664b')
-    for (let j = 0; j < 4; j++) {
-      const y = 0.463 + j * 0.342
-      k.box(mid, y, d + 0.056, 0.727, 0.053, 0.297, '#c0ac79')
-      for (let i = 0; i < 4; i++) {
-        const u = mid + (i - 1.5) * 0.159
-        const colour = ['#a0522d', '#bda457', '#bbc09a', '#588172', '#8a4841'][(j * 3 + (i >> 1) + s + 1) % 5]
-        k.box(u, y + 0.15, d + 0.083, 0.136, 0.219, 0.174, colour)
-        panel(k, u, y + 0.163, d + 0.174, 0.103, 0.044, '#e0d9bf')
-      }
-    }
-    k.box(mid, 1.964, d, 0.721, 0.176, 0.202, s < 0 ? '#cb641f' : '#627568')
-  }
+  for (const u of [jamb, right]) k.box(u, 1.588, -depth - 0.022, 0.076, 2.957, 0.122, metal)
   for (const y of [0.179, 2.473, 2.952]) k.box(x, y, -depth + 0.028, w, 0.108, 0.136, metal)
   k.box(x, 2.507, -depth + 0.127, 0.216, 0.113, 0.078, '#20201e')
   for (const s of sides) {
@@ -400,10 +355,10 @@ function entrance(k: Kit, base: number) {
     panel(k, u, 1.119, -depth + 0.085, w / 2 - 0.073, 0.056, '#e3e1d7')
   }
   k.box(x, 2.757, -depth, w, 0.379, 0.067, 'glass:#425051')
-  k.box(x, 0.125, -depth + 0.118, w, 0.022, 0.162, metal)
+  k.box(x, 0.154, -depth + 0.118, w, 0.022, 0.162, metal)
   const length = Math.hypot(jamb - left, depth)
   k.at(left, 0, 0, Math.atan2(depth, jamb - left), () => {
-    panel(k, length / 2, 1.585, -0.054, length, 2.974, 'glass:#827a61')
+    k.box(length / 2, 1.091, -0.047, length, 1.924, 0.028, '#e8d8bd')
     peachPrint(k, length)
     for (const u of [0, length]) k.box(u, 1.58, 0, 0.062, 2.963, 0.065, metal)
     panel(k, length / 2, 1.578, 0.03, length, 2.912, 'plateGlass:#bfb6a1')
@@ -451,5 +406,82 @@ export function paintSidneyGrocer(k: Kit) {
     k.at(grocerJoin / 2, 0, 0, 0, () => sideHouse(k, grocerJoin))
     k.at((grocerJoin + grocerWidth) / 2, 0, 0, 0, () => blueBoar(k, grocerWidth - grocerJoin))
     shopfront(k, base)
+    supermarket(k)
   })
+}
+
+// Sidney Street ends at the tangent of the curved window. The two
+// printed cards hang behind the last two panes (Geograph 3363338).
+function exit(k: Kit, w: number, base: number, top: number, wall: string) {
+  const frame = 'enamel:#545954'
+  const { setback, turn } = grocerExit
+  const span = w - setback,
+    mid = setback / 2,
+    start = setback - w / 2
+  k.box(0, (4 + top) / 2, -0.105, w, top - 4, 0.21, wall)
+  k.at(start, 0, 0, -turn, () => {
+    k.at(-setback * Math.cos(turn), 0, 0, 0, () => cornerGate(k, base))
+  })
+  k.box(mid, 3.586, 0.106, span, 0.839, 0.245, '#f3f1e9')
+  k.box(mid, 3.995, 0.175, span, 0.103, 0.322, 'metal:#a1a19e')
+  k.box(mid, 3.152, 0.168, span, 0.084, 0.193, '#f3f1e9')
+  k.sign(1.016, 3.563, 0.234, 2.334, 0.486, 'Sainsbury’s', 'transparent', '#b04319', 0, {
+    weight: 400,
+    height: 0.82,
+    border: false,
+    pixelsPerMetre: 384,
+  })
+  k.box(mid, 2.825, 0.036, span, 0.636, 0.162, 'glass:#313538')
+  k.box(mid, (0.43 + base) / 2, 0.024, span, 0.43 - base, 0.332, frame)
+  k.box(mid, 0.427, 0.125, span, 0.057, 0.209, frame)
+  k.box(mid, 2.542, 0.154, span, 0.095, 0.101, frame)
+  k.box(w / 2 - 0.071, 1.59, 0.064, 0.142, 3.141, 0.322, frame)
+  for (const x of [0.49, 1.54]) k.box(x, 1.791, 0.144, 0.055, 2.712, 0.065, frame)
+  panel(k, mid, 1.49, 0.116, span, 2.127, 'plateGlass:#91a4ab')
+  for (const [i, x] of [1.017, 2.059].entries()) {
+    k.box(x, 1.383, 0.006, 0.96, 1.511, 0.03, '#eee9da')
+    panel(k, x, 1.383, 0.024, 0.911, 1.463, i ? '#973737' : '#247994')
+    panel(k, x, 1.798, 0.026, 0.911, 0.56, i ? '#3b8faa' : '#afd5de')
+    for (let j = 0; j < 4; j++) {
+      const u = x + (j - 1.5) * 0.212
+      const y = i ? 1.658 - (j % 2) * 0.309 : 1.696
+      const tint = ['#933636', '#b9b745', '#eee6d9', '#955370'][j]
+      panel(k, u, y, 0.03, 0.172, 0.265, tint)
+      panel(k, u, y + 0.148, 0.03, 0.115, 0.036, tint)
+      panel(k, u, y - 0.063, 0.034, 0.072, 0.032, '#c98434')
+      panel(k, u, y + 0.033, 0.034, 0.132, 0.079, cream)
+    }
+    if (!i) {
+      k.sign(x, 1.36, 0.035, 0.414, 0.124, 'ONLY', 'transparent', cream, 0, { border: false })
+      k.sign(x, 1.013, 0.035, 0.61, 0.508, '£1', 'transparent', cream, 0, { border: false })
+    } else {
+      for (const y of [0.873, 0.961, 1.049]) panel(k, x, y, 0.035, 0.622, 0.036, cream)
+    }
+  }
+}
+
+// Both building shells normally close the party wall. Keep the upper
+// floors separate while joining the sales floor across the whole seam.
+export function paintGrocerWall(k: Kit, id: string, a: Vec2, b: Vec2, base: number, top: number, wall: string) {
+  const w = Math.hypot(b[0] - a[0], b[1] - a[1])
+  if (id === 'w166139209' && a[0] === grocerCorner[0] && b[0] === grocerRow[0][0]) {
+    exit(k, w, base, top, wall)
+    return true
+  }
+  const shared = Math.min(a[0], b[0]) === 153.95 && Math.max(a[0], b[0]) === grocerRow[0][0]
+  const green = id === 'w166139209' && a[0] === greenStreetStart[0] && b[0] === 166.83
+  const end = id === 'w166139209' && a[0] === 166.83 && b[0] === grocerCorner[0]
+  if (!shared && !green && !end) return false
+  const low = shared ? 3.18 : end ? 4 : 3.107
+  k.box(0, (top + low) / 2, -0.105, w, top - low, 0.21, wall)
+  if (green) {
+    // The wall still backs 1–2 Green Street. The three glazed bays run
+    // across a small change of bearing at the last mapped vertex.
+    k.box((shopStart - w) / 2, (base + low) / 2, -0.105, shopStart, low - base, 0.21, wall)
+    const dx = grocerCorner[0] - a[0],
+      dz = grocerCorner[1] - a[1]
+    const angle = Math.atan2(-dz, dx) - Math.atan2(a[1] - b[1], b[0] - a[0])
+    k.at(-w / 2, 0, 0, angle, () => greenGrocer(k, Math.hypot(dx, dz) - grocerExit.setback))
+  }
+  return true
 }

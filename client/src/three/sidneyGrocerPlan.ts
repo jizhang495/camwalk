@@ -6,6 +6,24 @@ export const grocerRow: [Vec2, Vec2] = [
   [166.24, -338.51],
   [150.55, -362.96],
 ]
+// The central party line to Blue Boar and the two street returns meet at vertex 0.
+export const grocerCorner: Vec2 = [168.88, -333.98]
+export const greenStreetStart: Vec2 = [150.32, -322.98]
+// The exit cuts across the mapped right angle. Use the actual two street
+// bearings for the tangent points, the closed gate and the pavement edge.
+const bearing = ([x, z]: Vec2, [u, v]: Vec2) => Math.atan2(z - v, u - x)
+const greenYaw = bearing(greenStreetStart, grocerCorner)
+const sidneyYaw = bearing(grocerCorner, grocerRow[0])
+const turn = (sidneyYaw - greenYaw) / 2
+const setback = 1.3
+const along = (yaw: number, d: number): Vec2 => [
+  grocerCorner[0] + d * Math.cos(yaw),
+  grocerCorner[1] - d * Math.sin(yaw),
+]
+const green = along(greenYaw, -setback)
+const sidney = along(sidneyYaw, setback)
+const centre: Vec2 = [(green[0] + sidney[0]) / 2, (green[1] + sidney[1]) / 2]
+export const grocerExit = { green, sidney, centre, setback, turn, yaw: sidneyYaw - turn }
 const [[x, z], [u, v]] = grocerRow
 const row = Math.hypot(u - x, v - z)
 const c = (u - x) / row,

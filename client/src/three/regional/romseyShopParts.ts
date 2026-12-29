@@ -122,6 +122,8 @@ export type Unit = {
   /** Panels under a window. */
   panels?: string
   frosted?: number
+  /** Fittings attached to this opening, relative to the middle of the sill. */
+  ledge?: (k: Kit, width: number) => void
   /** Without a bar below the top lights. */
   plain?: boolean
 }
@@ -138,7 +140,9 @@ export type Front = {
   sill?: number
   transom?: number
   riser?: string
-  room?: string
+  /** A room painter starts on the floor at the left end of the whole frontage.
+   *  A colour alone keeps the individual shallow cases of the other shops. */
+  room?: string | ((k: Kit, width: number, height: number) => void)
   stock?: 'shelves' | 'seats' | 'posters' | 'none'
   out?: number
 }
@@ -212,7 +216,7 @@ function room(k: Kit, a: number, b: number, floor: number, head: number, tint: s
     }
 }
 
-/** Shopfront in the current wall, with windows into shallow rooms and doors standing back. */
+/** The same frame, windows and door leaves face the pavement and the shop floor. */
 export function shopfront(k: Kit, f: Front) {
   const { span, floor, foot, head, top, frame, fascia, units, riser = frame, out = 0.14 } = f
   const sum = units.reduce((n, u) => n + u.w, 0),
@@ -222,6 +226,8 @@ export function shopfront(k: Kit, f: Front) {
   k.box(mid, (head + top) / 2, out / 2 - 0.12, wide, top - head, out + 0.24, fascia)
   k.box(mid, top + 0.03, out / 2 - 0.1, wide, 0.07, out + 0.36, 'metal:#4b4a48')
   k.box(mid, head + 0.02, out / 2 - 0.1, wide - 0.02, 0.05, out + 0.24, frame)
+  const interior = f.room
+  if (typeof interior === 'function') k.at(span[0], floor, 0, 0, () => interior(k, wide, head - floor))
   const transom = f.transom ?? head - 0.5
   let at = span[0]
   units.forEach((unit, i) => {
@@ -260,7 +266,7 @@ export function shopfront(k: Kit, f: Front) {
         ],
         '#b9b3a6'
       )
-      panel(k, x, (floor + head) / 2, z, w, head - floor, 'glass:#5a656b')
+      panel(k, x, (floor + head) / 2, z, w, head - floor, typeof interior === 'function' ? plate : 'glass:#5a656b')
       for (const s of [-1, 1])
         k.box(x + s * (w / 2 - 0.035), (floor + head) / 2, z + 0.03, 0.07, head - floor, 0.08, paint)
       k.box(x, high, z + 0.03, w, 0.08, 0.08, paint)
@@ -274,6 +280,10 @@ export function shopfront(k: Kit, f: Front) {
         k.box(m, high - 0.08, z + 0.035, r - l, 0.1, 0.05, paint)
         const h = i ? l + 0.05 : n > 1 ? r - 0.05 : r - 0.06
         k.box(h, floor + 1.05, z + 0.1, 0.025, 0.34, 0.03, 'metal:#c4c0b4')
+        if (typeof interior === 'function') {
+          k.box(h, floor + 1.05, z - 0.036, 0.025, 0.34, 0.03, 'metal:#c4c0b4')
+          for (const y of [0.91, 1.19]) k.box(h, floor + y, z + 0.032, 0.023, 0.023, 0.142, 'metal:#c4c0b4')
+        }
       }
       return
     }
@@ -308,7 +318,9 @@ export function shopfront(k: Kit, f: Front) {
           )
       }
       k.box(x, sill + 0.03, 0.0, w, 0.07, 0.2, paint)
-      room(k, a, b, sill, head, f.room ?? '#8f8371', f.stock)
+      if (typeof interior !== 'function') room(k, a, b, sill, head, interior ?? '#8f8371', f.stock)
+      const ledge = unit.ledge
+      if (ledge) k.at(x, sill, 0, 0, () => ledge(k, w))
       panel(k, x, (sill + head) / 2, -0.03, w, head - sill, plate)
       if (unit.frosted) panel(k, x, sill + 0.06 + unit.frosted / 2, -0.022, w - 0.08, unit.frosted, '#dfe3e1')
       for (let i = 0; i <= lights; i++) {

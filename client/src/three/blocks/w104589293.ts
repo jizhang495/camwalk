@@ -23,7 +23,8 @@ import {
 } from '../regional/fitzroySouthParts'
 import { pitch } from '../regional/magdaleneRiver'
 import { strip } from '../regional/wallFrame'
-import { displayCase } from './shopDisplays'
+import { backway, cafe } from './fitzroyDisplays'
+import { displayCase, type Display } from './shopDisplays'
 import type { BuildingDetail } from './types'
 
 // 22 to 28 Fitzroy Street, 1980s: buff brick, a brown tiled roof with deep
@@ -63,9 +64,9 @@ const board = (
   })
 
 /** Window with its board, set in the brickwork of a side wall. */
-export const showcase = (board: string, trim: string, i: number) => (k: Kit, h: { l: number; r: number; b: number; t: number }) =>
+export const showcase = (board: string, trim: string, i: number, goods: Display = i % 2 ? 'home' : 'prints') => (k: Kit, h: { l: number; r: number; b: number; t: number }) =>
   k.at((h.l + h.r) / 2, h.b, -0.36, 0, () => {
-    displayCase(k, h.r - h.l, h.t - h.b, trim, i % 2 ? 'home' : 'prints', i)
+    displayCase(k, h.r - h.l, h.t - h.b, trim, goods, i)
     k.box(0, h.t - h.b - 0.3, 0.32, h.r - h.l, 0.6, 0.08, board)
     k.box(0, 0.02, 0.2, h.r - h.l, 0.08, 0.36, band)
   })
@@ -110,7 +111,7 @@ function front(k: Kit, p: Plot, top: (q: Vec2) => number) {
   const shops = [
     { l: 3.3, r: 9.2, goods: 'prints', trim: 'enamel:#7d868a', door: [8.1, 1.7] },
     { l: 10.2, r: 16.6, goods: 'home', trim: black, door: [13.4, 1.8] },
-    { l: 17.6, r: 23.8, goods: 'shelves', trim: black },
+    { l: 17.6, r: 23.8, goods: 'clear', trim: black },
   ] as const
   shops.forEach((s, i) => {
     shop(k, { ...s, door: 'door' in s ? [...s.door] : undefined }, grade, head - 0.02, i * 3)
@@ -150,7 +151,7 @@ const model: BuildingDetail = {
         board(k, [10.7, 1.138, 0.07], [1.14, 0.176], 'EDEN STREET', '#eceeec', 0.136, 0.04)
         board(k, [10.7, 0.962, 0.07], [1.14, 0.176], 'BACKWAY', '#eceeec', 0.136, 0.04)
       })
-      wall(k, f, r[2], base, head, brick, [{ l: 0.6, r: 6.1, b: grade(w) + 0.45, t: head - 0.04, paint: showcase(nero, black, 5) }])
+      wall(k, f, r[2], base, head, brick, [{ l: 0.6, r: 6.1, b: grade(w) + 0.45, t: head - 0.04, paint: showcase(nero, black, 5, backway) }])
       side(k, f, r[2], () => board(k, [3.35, 3.21, 0.012], [5.48, 0.58], 'CAFFÈ NERO', nero, 0.336))
 
       // Eden Street, drawn from its south end.
@@ -175,7 +176,8 @@ const model: BuildingDetail = {
         o = { tray: band, trayHigh: 0.14, glass: 'glass:#7d929c' }
       oriel(k, [toward(r[1], r[0], 2.9), r[1], toward(r[1], r[2], 2.9)], 0.38, ys, [2, 2], bronze, o)
       oriel(k, [toward(r[0], r[10], 2.9), r[0], toward(r[0], r[1], 2.9)], 0.38, ys, [2, 2], bronze, o)
-      splay(k, p, [e, r[1], f], head, { trim: black, board: nero, lights: [0.45, 1.15] })
+      splay(k, p, [e, r[1], f], head, { trim: black, board: nero, lights: [0.45, 1.15], clearDoor: true })
+      cafe(k, p, e, f)
       splay(k, p, [g, r[0], h], head, { trim: 'enamel:#7d868a', board: blue, lights: [0.7, 0.7] })
 
       // Rear walls. A piece above the flat roof closes the back of the front range.
