@@ -1,0 +1,40 @@
+{
+  "frontages": [
+    {
+      "name": "Old Divinity School",
+      "address": "All Saints’ Passage · garden side",
+      "source": "https://www.geograph.org.uk/photo/6702615",
+      "windows": "Mr Ignavy’s 10 August 2020 view shows the red buttresses, uninterrupted upper lights and paired lower openings with steep stone hoods towards the octagonal turret."
+    },
+    {
+      "name": "Old Divinity School",
+      "address": "Hall above the south range",
+      "source": "https://www.geograph.org.uk/photo/6815564",
+      "windows": "Mr Ignavy’s view across All Saints’ Garden on 12 April 2021 shows the chequered chimney stacks on either side of a round-headed recess behind the lower pitched roof."
+    },
+    {
+      "name": "Old Divinity School",
+      "address": "Corfield Court return",
+      "source": "https://www.geograph.org.uk/photo/7949571",
+      "windows": "Mr Ignavy’s 30 December 2024 photograph shows a stone-capped gable with two dressed panels and tracery above the iron gate. The infill, details behind the trees and exact widths are estimates."
+    },
+    {
+      "name": "Old Divinity School",
+      "address": "St John’s Street and All Saints’ Passage · octagonal turret",
+      "source": "https://www.geograph.org.uk/photo/8206976",
+      "windows": "John Sutton’s 5 December 2025 photograph and Mr Ignavy’s 2020 close view show a projecting carved band, two tiers of narrow stair windows over red brick panels, three blind arches per side and a smaller pierced lantern below a stone finial. The hall windows have rectangular leading, cusped heads and dressed stone spandrels."
+    },
+    {
+      "name": "Old Divinity School",
+      "address": "St John’s Street · view from the south",
+      "source": "https://commons.wikimedia.org/wiki/File:St_John%27s_College_front,_Cambridge.jpg",
+      "windows": "The wub’s 1 January 2013 photograph shows glazing on the central south face as well as the two flanking faces, with paired openings under the upper lantern tracery. Winter sun washes out the stone, so the August 2020 view guides the brick and stone finishes."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 1 m TL4055 survey puts the two chimney caps near 16.3 and 16.6 m above ground. The south range is offset from the map by several metres. The model retains the existing street line, turret and eaves and fits the lower roof rise to those walls.",
+    "The turret retains its 15.32 m tip. The curve of the cap, fretwork, leading and vertical spacings are estimated from the garden and street. The west and south stair lights repeat the clearer garden-facing pattern.",
+    "The separate Quincentenary Gate at n2702384625 remains open and unmodelled. The location and clear width of the passage need checking before adding ironwork."
+  ],
+  "lastVerified": "2026-12-29"
+}

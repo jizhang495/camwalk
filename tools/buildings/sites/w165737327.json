@@ -11,11 +11,18 @@
       "address": "Trinity Hall, Garret Hostel Lane, view east from Garret Hostel Bridge",
       "source": "https://commons.wikimedia.org/wiki/File:Empty_Cambridge,_on_Garret_Hostel_Bridge_-_geograph.org.uk_-_6451161.jpg",
       "windows": "John Sutton's photograph of 23 April 2020 shows glazed and boarded bands turning the corner of the projecting oak bay, glazing in the triangular head, exposed beam ends below the verge and a circular blue 1998 plaque on the bridge-facing pier."
+    },
+    {
+      "name": "Jerwood Library · north river oriel",
+      "address": "Trinity Hall, nearest river gable immediately south of Garret Hostel Bridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Empty_Cambridge,_on_Garret_Hostel_Bridge_-_geograph.org.uk_-_6451161.jpg",
+      "windows": "John Sutton’s 23 April 2020 view shows a ribbed flue rising behind the lane roof. Small lights continue above the stone cap of the bridge-facing pier. Beside a dark downpipe the nearest oriel has three narrow lights, a pale boarded band and a glazed return under a short sloping roof."
     }
   ],
   "issues": [
     "The oblique bridge view compresses the lane lights. Their spacing, projection, the depth of the pier and the plaque size are estimates.",
-    "The gable depths, pitch angles, stack profile and court return remain estimates. The 2019 roof survey gives the main ridge height, with sparse returns at the river edge."
+    "The gable depths, pitch angles, stack profile and court return remain estimates. The 2019 roof survey gives the main ridge height, with sparse returns at the river edge.",
+    "The river oriel’s shoulder, projection of the glazed return, window spacing beyond the right edge of the photograph and the hidden roof junction are inferred. The 11 December 2019 survey does not resolve the valley or individual lights. The photograph has direct sun on the pier and stack."
   ],
-  "lastVerified": "2026-12-28"
+  "lastVerified": "2026-12-29"
 }

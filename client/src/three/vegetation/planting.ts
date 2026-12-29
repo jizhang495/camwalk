@@ -20,7 +20,11 @@ export function trunkFoot(x: number, z: number, radius: number, lean: number) {
 }
 
 export function willowClearance(id: string, x: number, z: number) {
-  if (inCam(x, z)) return 0.3
+  // Above the Trinity punt approach and the Brewhouse footpath, keep the
+  // hanging sprays high. Let them trail to the grass in between.
+  const trinity = id === 'n7277073748'
+  if (inCam(x, z)) return trinity ? 3.6 : 0.3
+  if (trinity && x > -232.65) return terrainHeight(x, z) + 4.2
   // Leave space for a third-person camera on the path to the memorial.
   return terrainHeight(x, z) + (id === 't1836' && x < -249.4 ? 4.2 : 0.3)
 }

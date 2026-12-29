@@ -71,14 +71,24 @@ function plaque(k: Kit) {
 }
 
 // Turn the capping and the small clerestory lights with the brick pier.
-function pier(k: Kit, w: number, brick: string) {
+function pier(k: Kit, w: number, brick: string, lights: number) {
   k.box(w / 2, 3.945, -0.41, w, 8.21, 0.82, brick)
   k.box(w / 2, 8.12, -0.405, w + 0.062, 0.182, 0.87, 'stone:#e5e3dc')
-  k.box(w / 2, 8.416, -0.22, w, 0.434, 0.153, recess)
-  for (let i = 0; i < 3; i++)
-    windowGlass(k, ((i + 0.5) * w) / 3, 8.408, -0.136, w / 3 - 0.118, 0.332, 3, false, 'glass:#344a60')
-  for (let i = 0; i <= 3; i++) k.box((i * w) / 3, 8.416, -0.088, 0.092, 0.434, 0.154, oak)
-  k.box(w / 2, 8.646, -0.16, w, 0.1, 0.35, recess)
+  k.box(w / 2, 8.416, -0.153, w, 0.434, 0.172, recess)
+  for (let i = 0; i < lights; i++)
+    windowGlass(
+      k,
+      ((i + 0.5) * w) / lights,
+      8.408,
+      -0.058,
+      w / lights - 0.084,
+      0.332,
+      3,
+      false,
+      'glass:#42698b'
+    )
+  for (let i = 0; i <= lights; i++) k.box((i * w) / lights, 8.416, -0.02, 0.067, 0.434, 0.126, oak)
+  k.box(w / 2, 8.775, -0.128, w, 0.32, 0.312, recess)
 }
 
 // Local X runs towards the Cam. Keep the surveyed ridge and both existing
@@ -142,12 +152,14 @@ export function jerwoodLaneGable(k: Kit, width: number, brick: string, tiles: st
   k.box((corner + end) / 2, 10.38, 0.054, end - corner, 0.096, 0.142, oak)
   for (let i = 1; i <= 3; i++) k.box(corner + (i * (end - corner)) / 3, 9.53, 0.064, 0.092, 1.7, 0.104, oak)
 
-  for (const tip of [0, width + 0.27]) {
+  const eave = width + 0.27
+  k.tri([end, top(eave), 0.02], [eave, top(eave), 0.02], [end, 10.38, 0.02], recess)
+  for (const tip of [0, eave]) {
     const tilt = Math.atan((13.3 - top(tip)) / (ridge - tip))
     const run = Math.hypot(13.3 - top(tip), ridge - tip)
     const mid = (ridge + tip) / 2,
       y = (13.3 + top(tip)) / 2
-    const depth = tip === 0 ? 0.94 : 2.52
+    const depth = tip === 0 ? 0.94 : 3.38
     // Tile courses run along the ridge. Carry the eave beyond the whole
     // clerestory so the last jamb sits underneath the roof.
     k.at(mid, y, 0.94 - depth / 2, Math.PI / 2, () => k.box(0, 0, 0, depth, 0.121, run + 0.12, tiles, -tilt))
@@ -157,16 +169,20 @@ export function jerwoodLaneGable(k: Kit, width: number, brick: string, tiles: st
       k.box(tip - Math.sign(tip) * 0.05, top(tip) - 0.137, z, 0.381, 0.112, 0.066, oak, 0, 0, tilt)
   }
 
-  // The splayed brick pier faces the bridge. Its west side and the small
-  // plaque catch the sun whilst the lane elevation is in shade.
-  const start = end + 0.26
-  const run = width + 0.17 - start
-  const w = Math.hypot(run, 0.684)
-  k.at(corner, 0, 0.04, Math.atan2(-0.484, start - corner), () =>
-    pier(k, Math.hypot(start - corner, 0.484), brick)
-  )
-  k.at(start, 0, 0.524, Math.atan2(0.684, run), () => {
-    pier(k, w, brick)
-    k.at(w * 0.52, 2.278, 0, 0, () => plaque(k))
+  // One long stone cap over the bridge-facing pier. The first four lights
+  // have brick below them. The final three sit above a transomed return.
+  const front = width + 0.067
+  const run = front - corner - 0.27
+  k.at(corner, 0, 0.04, Math.atan2(0.04 - out, run), () => pier(k, Math.hypot(run, out - 0.04), brick, 4))
+  k.at(front, 0, out, Math.PI / 2, () => {
+    const pitch = 0.454
+    pier(k, pitch * 7, brick, 7)
+    k.at(0.401, 2.278, 0, 0, () => plaque(k))
+    for (let i = 4; i < 7; i++) {
+      const u = pitch * (i + 0.5)
+      windowGlass(k, u, 7.27, 0.017, pitch, 1.421, 3, true, 'glass:#427193')
+      k.box(u, 7.537, 0.047, pitch, 0.073, 0.107, oak)
+    }
+    for (let i = 4; i <= 7; i++) k.box(i * pitch, 7.27, 0.057, 0.074, 1.495, 0.119, oak)
   })
 }

@@ -4,7 +4,12 @@
       "name": "The Old Granary",
       "address": "Silver Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/6514966",
-      "windows": "John Sutton’s photograph of 22 June 2020 shows two stopped brick arches on each street and yard elevation. On Silver Street there is a white door below the Henry Morris blue plaque on the left and a smaller window on the right. Two slot windows and a single tripartite group sit above the arcade. A small white oriel projects over the lower library link."
+      "windows": "John Sutton’s photograph of 22 June 2020 shows two stopped brick arches on each street and yard elevation. On Silver Street there is a white door below the Henry Morris blue plaque on the left and a smaller window on the right. Two slot windows and a single tripartite group sit above the arcade. A small white oriel is visible beside the lower library link."
+    },
+    {
+      "name": "Old Granary gable from Silver Street",
+      "source": "https://www.geograph.org.uk/photo/1131543",
+      "windows": "Sebastian Ballard’s photograph of 27 December 2008 shows dark brick arch heads and narrow pale imposts, three panes in each slot, paired casements beneath the right arch and a letterbox in the left door. A small white oriel projects from the left pier. The three taller windows have two columns of three panes. A shouldered stack rises through the left pitch."
     },
     {
       "name": "River return beside the Study Centre",
@@ -19,6 +24,7 @@
   ],
   "issues": [
     "The survey does not separate ridge and eaves here. Heights are estimated against the adjoining Granary and the street view. The side door follows the mapped entrance. The link roof, oriel depth, gutter junction and concealed part of the yard arcade are approximate.",
-    "The small plaque has no lettering."
+    "The small plaque has no lettering. It follows the later 2020 view.",
+    "The central mullion, curtains, stack setback and brick repairs are estimated from the 2008 winter view. The slot window divisions on the yard side are inferred from Silver Street."
   ]
 }

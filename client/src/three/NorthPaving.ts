@@ -5,6 +5,7 @@ import { bicycle } from './furniture'
 import { trinityBin } from './TrinityFurniture'
 import { trinityLane } from './TrinityLane'
 import { spray } from './blocks/planting'
+import { gardenFurniture } from './allSaintsGarden'
 
 // The pale York stone, narrow granite kerb, slot drain and brindle blocks
 // continue through the change in street name beside Trinity College Chapel.
@@ -417,6 +418,7 @@ const gardenRail = Array.from(
 )
 export const northFurniture = [
   ...angelPosts,
+  ...gardenFurniture,
   ...passageBikes.flatMap(([x, z]) =>
     [-0.435, 0, 0.435].map((t) => ({ pos: [x + t, z - t] as Vec2, r: 0.265, h: 1.015 }))
   ),

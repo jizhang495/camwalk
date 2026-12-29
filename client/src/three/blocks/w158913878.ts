@@ -25,7 +25,8 @@ const lead = 'metal:#544f48'
 const shadow = '#33271f'
 const gilding = '#cc973f'
 const gilt = '#ffdb7d'
-const door = '#362923'
+const door = '#483f39'
+const oak = ['weatheredOak:#504843', 'weatheredOak:#574f48', 'weatheredOak:#584e45', 'weatheredOak:#514942']
 const ash = 'stone:#d0bd9c'
 
 // Carry the lattice through the same 75 mm courses on all elevations.
@@ -68,7 +69,16 @@ function arch(
   }
 }
 
-function light(k: Kit, x: number, sill: number, h: number, w: number, arched: boolean, count = 2) {
+function light(
+  k: Kit,
+  x: number,
+  sill: number,
+  h: number,
+  w: number,
+  arched: boolean,
+  count = 2,
+  eastGate = false
+) {
   const crown = arched ? w * 0.416 : 0,
     spring = sill + h - crown
   const pitch = w / count
@@ -78,10 +88,24 @@ function light(k: Kit, x: number, sill: number, h: number, w: number, arched: bo
   for (let i = 0; i < count; i++) {
     const dx = x - w / 2 + (i + 0.5) * pitch
     const v = spring + (arched ? 0.075 : -0.176)
-    const panes = sill > 6.8 ? 'glass:#697188' : 'leaded:#393c40'
-    k.box(dx, (sill + v) / 2, 0.106, pitch - 0.053, v - sill, 0.029, panes)
-    for (let j = 1; j <= 5; j++)
+    const panes = eastGate ? 'glass:#424a53' : sill > 6.8 ? 'glass:#697188' : 'leaded:#393c40'
+    if (eastGate) {
+      // Fine leading around the canopied figure, with heavier saddle bars.
+      // https://www.geograph.org.uk/photo/6702615 (10 August 2020)
+      collegeGlazing(k, dx, (sill + v) / 2, 0.121, pitch - 0.053, v - sill, {
+        style: 'leaded',
+        seed: i + (x < 0 ? 3 : 0) + (sill > 9 ? 7 : 0),
+        cols: 3,
+        rows: 6,
+        skyRows: 0,
+      })
+    } else {
+      k.box(dx, (sill + v) / 2, 0.106, pitch - 0.053, v - sill, 0.029, panes)
+    }
+    for (let j = 1; j <= 5; j++) {
+      if (eastGate && j % 2) continue
       k.box(dx, sill + ((v - sill) * j) / 6, 0.134, pitch - 0.024, 0.027, 0.027, lead)
+    }
     arch(k, dx, v, 0.148, pitch / 2 - 0.025, arched ? 0.335 : 0.17, 0.037, buff, panes)
     if (arched && sill > 6.8) {
       for (const s of sides) {
@@ -469,6 +493,18 @@ function gable(k: Kit, x: number, north: boolean) {
   })
 }
 
+// Looking up St John’s Street, four lights share one oblique face
+// of the nearer turret. On the other they step round onto the return.
+// https://commons.wikimedia.org/wiki/File:St_John%27s_College_front,_Cambridge.jpg
+// https://www.geograph.org.uk/photo/7534000 (looking south)
+const southStair: Partial<Record<number, number[]>> = { 7: [1.42, 4.17, 7.17, 10.13] }
+const northStair: Partial<Record<number, number[]>> = {
+  1: [1.52],
+  2: [4.59],
+  6: [7.72],
+  7: [4.48, 10.13],
+}
+
 // The four octagonal stair towers have staggered limestone quoins, slit
 // lights at each landing and two projecting string courses.
 function turret(k: Kit, x: number, z: number, front: boolean) {
@@ -476,11 +512,14 @@ function turret(k: Kit, x: number, z: number, front: boolean) {
     const radius = 1.509
     const side = radius * Math.cos(Math.PI / 8)
     const drum = (y: number, h: number, r: number, m: string) => k.cyl(0, y, 0, r, r, h, m, 8, 0, Math.PI / 8)
-    const clay = 'brick:#f7ecd9:#ccbeac:0.97'
+    const clay = front ? 'brick:#ecdccf:#bfac97:0.97' : 'brick:#f7ecd9:#ccbeac:0.97'
+    const stair = x < 0 ? southStair : northStair
     shaft(k, 8.674, 17.348, radius, clay)
     drum(17.396, 0.046, radius - 0.076, lead)
     shaft(k, 0.52, 1.04, radius + 0.01, burnt)
-    for (const y of [1.02, 5.314, 10.224, 17.338]) {
+    // A short section of brick separates the upper drip from the merlons.
+    const courses = front ? [1.02, 6.895, 11.31, 16.805] : [1.02, 5.314, 10.224, 17.338]
+    for (const y of courses) {
       drum(y - 0.108, 0.115, radius + 0.036, aged)
       drum(y, 0.1, radius + 0.127, coping)
       drum(y + 0.068, 0.071, radius + 0.082, returnStone)
@@ -494,20 +533,29 @@ function turret(k: Kit, x: number, z: number, front: boolean) {
           const w = i % 2 ? 0.395 : 0.21
           for (const s of sides) {
             const stained = (i * 3 + j + s) % 7 === 0 || (i < 10 && i % 3 !== 1)
-            k.box(s * (0.584 - w / 2), y, side + 0.009, w, 0.529, 0.038, stained ? returnStone : dressed)
+            const worn = front && i < 12 ? 'portland:#c7b697' : returnStone
+            k.box(s * (0.584 - w / 2), y, side + 0.009, w, 0.529, 0.038, stained ? worn : dressed)
           }
         }
-        k.box(0, 17.684, side - 0.131, 0.608, 0.694, 0.331, clay)
-        k.box(0, 18.036, side - 0.133, 0.693, 0.116, 0.419, coping)
+        k.box(0, 17.684, side - 0.131, 0.608, 0.694, 0.331, front ? dressed : clay)
+        k.box(0, 18.036, side - 0.133, 0.693, 0.116, 0.419, front ? drip : coping)
         for (const s of sides) k.box(s * 0.239, 17.682, side + 0.032, 0.098, 0.618, 0.04, returnStone)
-        if (front && (j === 0 || j === (x < 0 ? 7 : 1))) {
+        const sills = front && stair[j]
+        if (sills) {
           k.at(0, 0, side + 0.03, 0, () => {
-            for (const y of j === 0 ? [2.066, 4.012, 6.594, 9.015] : [2.871, 5.657, 7.776]) {
+            for (const y of sills) {
               k.box(0, y + 0.407, 0.02, 0.273, 0.825, 0.108, shadow)
               k.box(0, y + 0.389, 0.082, 0.141, 0.795, 0.04, 'leaded:#242427')
-              for (const s of sides) k.box(s * 0.184, y + 0.409, 0.079, 0.104, 0.861, 0.144, aged)
+              // The projecting stone hoods darken at their lip and return
+              // just below the lintel. Leave the narrow stair lights recessed.
+              for (const s of sides) {
+                k.box(s * 0.184, y + 0.409, 0.079, 0.104, 0.861, 0.144, aged)
+                k.box(s * 0.119, y + 0.405, 0.128, 0.039, 0.81, 0.064, coping, 0, s * 0.502)
+                k.box(s * 0.251, y + 0.785, 0.132, 0.055, 0.102, 0.096, drip)
+              }
               k.box(0, y - 0.031, 0.087, 0.512, 0.072, 0.144, ash)
               k.box(0, y + 0.855, 0.09, 0.557, 0.083, 0.183, buff)
+              k.box(0, y + 0.904, 0.099, 0.612, 0.033, 0.216, drip)
             }
           })
         }
@@ -645,6 +693,29 @@ function ornament(k: Kit) {
     k.cyl(i * 0.149, 9.573, 0.496, 0.018, 0.104, 0.764 - Math.abs(i) * 0.136, gilt, 5)
 }
 
+// The recessed door is grey-brown in both winter views. Run the grain up
+// the boards and cut their heads to the arch, retaining the raised stiles.
+// https://www.geograph.org.uk/photo/8206976 (5 December 2025)
+// https://www.geograph.org.uk/photo/7949571 (30 December 2024)
+function gateBoard(k: Kit, x: number, spring: number, tint: string) {
+  const height = (u: number) => {
+    const r = Math.abs(u) / 2.061
+    return spring + 1.1 * (0.72 * Math.sqrt(1 - r * r) + 0.28 * (1 - r))
+  }
+  const left = x - 0.182,
+    right = x + 0.182,
+    z = 0.227
+  const a = height(left),
+    b = height(right)
+  k.tri([left, 0, z], [right, 0, z], [right, spring, z], tint, undefined, [0.73, 0.73, 1])
+  k.tri([left, 0, z], [right, spring, z], [left, spring, z], tint, undefined, [0.73, 1, 1])
+  k.tri([left, spring, z], [right, spring, z], [right, b, z], tint, undefined, [1, 1, 0.51])
+  k.tri([left, spring, z], [right, b, z], [left, a, z], tint, undefined, [1, 0.51, 0.51])
+  const stile = x < 0 ? left : right
+  const h = height(stile)
+  k.box(stile, h / 2, 0.238, 0.045, h, 0.077, '#392f29')
+}
+
 function gate(k: Kit) {
   k.box(0, 7.034, -3.806, 8.052, 14.068, 7.631, red)
   diaper(k, -3.284, 3.284, 6.731, 13.071)
@@ -655,8 +726,8 @@ function gate(k: Kit) {
       k.box(0, 13.142, 0.068, 6.271, 0.142, 0.325, buff)
       k.box(0, 6.67, 0.039, 6.187, 0.211, 0.294, ash)
       for (const v of sides) {
-        light(k, v * 1.486, 6.93, 2.659, 1.622, true)
-        light(k, v * 1.486, 10.015, 2.337, 1.606, true)
+        light(k, v * 1.486, 6.93, 2.659, 1.622, true, 2, s === 1)
+        light(k, v * 1.486, 10.015, 2.337, 1.606, true, 2, s === 1)
       }
     })
     k.at(s * 4.035, 0, -3.76, (s * Math.PI) / 2, () => {
@@ -677,9 +748,7 @@ function gate(k: Kit) {
   for (const s of sides) {
     for (let i = 0; i < 5; i++) {
       const x = s * (0.209 + i * 0.406)
-      const h = 3.087 + 1.091 * (0.721 * Math.sqrt(1 - (x / 2.085) ** 2) + 0.279 * (1 - Math.abs(x) / 2.085))
-      k.box(x, h / 2, 0.205, 0.363, h, 0.044, i % 2 ? '#41322b' : '#30231f')
-      k.box(x + s * 0.184, h / 2, 0.238, 0.045, h, 0.077, '#221a18')
+      gateBoard(k, x, spring, oak[(i + (s > 0 ? 1 : 0)) % oak.length])
     }
     for (const y of [0.37, 1.984, 3.054]) {
       k.box(s * 1.036, y, 0.268, 2.061, 0.131, 0.092, door)
@@ -695,8 +764,12 @@ function gate(k: Kit) {
     ] as const)
       k.cyl(s * x, spring / 2, z, r, r, spring, m, 8)
   }
-  k.box(0.701, 0.955, 0.321, 0.961, 1.919, 0.062, '#281f1b')
-  for (let i = 0; i < 5; i++) k.box(0.351 + i * 0.176, 0.949, 0.353, 0.158, 1.795, 0.066, door)
+  k.box(0.701, 0.955, 0.321, 0.961, 1.919, 0.062, '#322d29')
+  for (let i = 0; i < 5; i++) {
+    const x = 0.351 + i * 0.176
+    k.box(x, 0.949, 0.366, 0.158, 1.795, 0.032, door)
+    panel(k, x, 0.949, 0.386, 0.158, 1.795, oak[i % oak.length])
+  }
   k.box(4.095, 1.519, 2.259, 0.892, 0.688, 0.05, '#184637')
   k.sign(4.095, 1.702, 2.292, 0.822, 0.108, 'ST JOHN’S COLLEGE', '#184637', '#ead8ac', 0, {
     border: false,

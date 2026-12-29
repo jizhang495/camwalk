@@ -10,10 +10,21 @@
       "name": "Friars’ Court and the east window above Queens’ Lane",
       "source": "https://history.queens.cam.ac.uk/college/buildings/chapel",
       "windows": "The archive distinguishes Bodley and Garner’s early elevations from the 1889–91 building. Five choir bays on the north, an ante-chapel with opposing entrances and a seven-light window in the east gable. The low vestry takes up the wedge between the east gable and Queens’ Lane. A 2008 roof repair photograph shows red plain tiles and a cross finial."
+    },
+    {
+      "name": "Low vestry, Queens’ Lane",
+      "source": "https://www.geograph.org.uk/photo/3856475",
+      "windows": "John Sutton’s 21 February 2014 photograph looking south shows three square-headed windows above pale panels. The mullions fork into narrow points below the lintels. Pointed buttress caps divide the bays. Small projecting corbels carry the moulding below the framed parapet."
+    },
+    {
+      "name": "Vestry from the northern approach",
+      "source": "https://www.geograph.org.uk/photo/7362975",
+      "windows": "John Sutton’s 16 December 2022 photograph shows the continuous sloping stone foot, broad lower panels and deep window jambs beside the pavement."
     }
   ],
   "issues": [
-    "The main ridge follows the EA survey. The east wall setback follows the archive’s alignment with the roof of the Walnut Tree Building. Vestry openings, gable details and north door use design elevations as estimates. The buttresses are shallower at path level, and tracery, carved stone and stained glass are simplified."
+    "The main ridge follows the EA survey. The east wall setback follows the archive’s alignment with the roof of the Walnut Tree Building. Gable details and the north door use design elevations as estimates. The buttresses are shallower at path level, and tracery, carved stone and stained glass are simplified.",
+    "Vestry sill and fork heights, mullion depths, parapet divisions, corbel and cap profiles and the colour of the leaded glass are estimated from oblique winter photographs."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-29"
 }

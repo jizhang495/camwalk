@@ -4,6 +4,7 @@ import { doorBay as bayPlan, tower as plan, turrets } from './newCourtPlan'
 import {
   aged,
   arch,
+  barDepth,
   battlements,
   both,
   buttress,
@@ -16,11 +17,11 @@ import {
   fillet,
   finial,
   gault,
-  glass,
   hole,
   ketton,
   label,
   lattice,
+  latticePane,
   lead,
   light,
   mullion,
@@ -252,13 +253,13 @@ function oriel(k: Kit) {
     each = w / n,
     r = each / 2 - 0.065
   k.at(0, 0, 0.66, 0, () => {
-    const pane = -0.16
+    const pane = -0.19
     for (const [low, high] of [
       [4.95, 7.2],
       [9.1, 11.12],
       [13.4, 15.26],
     ])
-      quad(k, [-w / 2, low, pane], [w / 2, low, pane], [w / 2, high, pane], [-w / 2, high, pane], glass)
+      latticePane(k, -w / 2, w / 2, low, high, pane)
     // Stone backs of the shields and of the panels between the storeys.
     for (const [low, high] of [
       [4.2, 4.95],
@@ -273,7 +274,7 @@ function oriel(k: Kit) {
       k.box(x, 4.6, -0.04, 0.24, 0.24, 0.07, dressed)
       k.box(x, 4.47, -0.04, 0.17, 0.17, 0.07, dressed, 0, 0, Math.PI / 4)
       // Tall lights below an ogee, with two small ones above it.
-      lattice(k, x, 5.0, 6.62, r * 2 - 0.02, pane + 0.012)
+      lattice(k, x, 5.0, 6.62, r * 2 - 0.02, pane + barDepth)
       for (const s of both) {
         fillet(
           k,
@@ -301,7 +302,7 @@ function oriel(k: Kit) {
         [9.15, 11.12],
         [13.45, 15.26],
       ]) {
-        lattice(k, x, low, high - 0.16, r * 2 - 0.02, pane + 0.012)
+        lattice(k, x, low, high - 0.16, r * 2 - 0.02, pane + barDepth)
         cinquefoil(k, x, high - r * 1.42, r, high, -0.06, dressed)
       }
       // Pairs of cusped panels fill the storeys between the lights.
@@ -314,7 +315,8 @@ function oriel(k: Kit) {
       k.box(x, 8.1, -0.07, 0.05, 1.6, 0.06, dressed)
       k.box(x, 12.45, -0.07, 0.05, 1.5, 0.06, dressed)
     }
-    for (let i = 0; i <= n; i++) mullion(k, (i - n / 2) * each, 4.2, 15.3, 0.05, i % n ? 0.13 : 0.19, -0.14)
+    for (let i = 0; i <= n; i++)
+      mullion(k, (i - n / 2) * each, 4.2, 15.3, 0.05, i % n ? 0.13 : 0.19, pane, pale)
   })
   // The narrow sides hold blind lights.
   for (const s of both)
@@ -824,9 +826,22 @@ function lanternFace(k: Kit, dial: boolean) {
   if (dial) {
     k.box(0, 22.5, 0.02, 1.76, 1.92, 0.05, dressed)
     k.box(0, 22.5, 0.045, 1.6, 1.76, 0.04, aged)
-    k.cyl(0, 22.5, 0.06, 0.8, 0.84, 0.12, pale, 24, Math.PI / 2)
-    k.cyl(0, 22.5, 0.09, 0.62, 0.66, 0.1, dressed, 24, Math.PI / 2)
-    k.cyl(0, 22.5, 0.15, 0.03, 0.03, 0.03, iron, 6, Math.PI / 2)
+    // A hollow around the unnumbered dial. The pale centre sits below
+    // the lip, clear of the square backing and the narrow dark bevel.
+    const at = (i: number, r: number, z: number): Point => {
+      const t = (i * Math.PI) / 12
+      return [r * Math.cos(t), 22.5 + r * Math.sin(t), z]
+    }
+    for (let i = 0; i < 24; i++) {
+      const a = at(i, 0.72, 0.21),
+        b = at(i + 1, 0.72, 0.21)
+      const c = at(i, 0.6, 0.11),
+        d = at(i + 1, 0.6, 0.11)
+      quad(k, at(i, 0.84, 0.06), at(i + 1, 0.84, 0.06), b, a, pale)
+      quad(k, a, b, d, c, deep)
+      k.tri([0, 22.5, 0.11], c, d, ketton)
+    }
+    k.cyl(0, 22.5, 0.13, 0.03, 0.03, 0.05, iron, 6, Math.PI / 2)
     // A small battlement runs along the top of the frame.
     for (let i = -4; i <= 4; i++) k.box(i * 0.19, 23.86, 0.06, 0.11, 0.14, 0.1, dressed)
   }
@@ -839,13 +854,13 @@ function lanternFace(k: Kit, dial: boolean) {
     const [p, q] = s < 0 ? [0, pane] : [pane, 0]
     quad(k, [a, sill - 0.2, p], [b, sill - 0.2, q], [b, 27.5, q], [a, 27.5, p], dressed, undefined, [1, 0.8])
   }
-  quad(k, [-w, sill, pane], [w, sill, pane], [w, head, pane], [-w, head, pane], glass)
+  quad(k, [-w, sill, pane], [w, sill, pane], [w, head, pane], [-w, head, pane], 'glass:#464341')
   k.box(0, sill - 0.08, pane + 0.08, 2 * w, 0.18, 0.18, dressed)
   k.box(0, head + 0.08, pane + 0.08, 2 * w, 0.2, 0.18, dressed)
-  k.box(0, 25.6, pane + 0.06, 0.11, 2.9, 0.12, dressed)
+  mullion(k, 0, sill, head, pane + 0.16, 0.16, pane, pale)
   for (const s of both) {
     const m = s * w * 0.5
-    cames(k, m - 0.25, m + 0.25, sill, 26.05, pane + 0.012)
+    cames(k, m - 0.25, m + 0.25, sill, 26.05, pane + barDepth)
     // Ogee heads, then two narrow lights over each.
     fillet(
       k,
@@ -858,11 +873,12 @@ function lanternFace(k: Kit, dial: boolean) {
         [m + 0.2, 25.92],
         [m + 0.27, 25.72],
       ],
-      pane + 0.02,
-      0.075,
-      0.09
+      pane + barDepth,
+      0.095,
+      0.09,
+      pale
     )
-    k.box(m, 26.72, pane + 0.05, 0.07, 1.05, 0.1, dressed)
+    k.box(m, 26.72, pane + 0.06, 0.09, 1.05, 0.12, pale)
     for (const f of both) {
       const u = m + f * 0.145
       for (const g of both) k.box(u + g * 0.052, 27.2, pane + 0.05, 0.05, 0.24, 0.08, dressed, 0, 0, g * 0.5)

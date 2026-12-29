@@ -14,19 +14,24 @@ type Point = [number, number, number]
 // indistinct, so only suggest the divisions of the shield in relief.
 // https://www.geograph.org.uk/photo/1024580 (18 October 2008)
 // https://www.geograph.org.uk/photo/5997944 (11 December 2018)
+// John Sutton's south elevation shows the pale plinth, dark cornice
+// and weathering below the coping even in sun, 30 March 2026.
+// https://www.geograph.org.uk/photo/8282533
 function pier(k: Kit, a: number, b: number) {
   const x = along((a + b) / 2)
   const radius = ((b - a) * pitch) / 2 + 0.082
   const y = height((a + b) / (2 * (bottom.length - 1)))
   // A paler course runs back under the arch from the rounded cutwater.
   // Keep the dark tide mark on the foot rather than across the full cap.
-  k.box(x, -0.035, 0, 2 * radius, 0.28, 2 * w - 0.41, 'stone:#797965')
-  k.box(x, 0.167, 0, 2 * radius + 0.012, 0.14, 2 * w - 0.413, 'portland:#c5c4b7')
+  const tide = 'stone:#524f3e'
+  const cap = 'portland:#dbd1b9'
+  k.box(x, -0.035, 0, 2 * radius, 0.28, 2 * w - 0.41, tide)
+  k.box(x, 0.167, 0, 2 * radius + 0.012, 0.14, 2 * w - 0.413, cap)
   for (const side of sides) {
     const end = side * (w - 0.21)
-    k.cyl(x, -0.035, end, radius, radius, 0.28, 'stone:#726f59', 12)
-    k.cyl(x, 0.164, end, radius + 0.007, radius + 0.007, 0.132, 'portland:#bcbcae', 12)
-    k.cyl(x, 0.251, end, radius - 0.069, radius + 0.007, 0.058, 'stone:#ada58d', 12)
+    k.cyl(x, -0.035, end, radius, radius, 0.28, tide, 12)
+    k.cyl(x, 0.164, end, radius + 0.007, radius + 0.007, 0.132, cap, 12)
+    k.cyl(x, 0.251, end, radius - 0.069, radius + 0.007, 0.058, 'stone:#8a805f', 12)
     k.at(x, y - 0.69, side * w, side < 0 ? Math.PI : 0, () => {
       const edge: Point[] = [
         [-0.24, 0.32, 0.052],
@@ -61,17 +66,18 @@ function pier(k: Kit, a: number, b: number) {
   }
 }
 
-// Distance out from the intrados in the elevation, then relief from
-// the wall. At the springing this runs across the pier, at the crown up.
+// Distance out from the intrados, relief from the wall and finish of
+// each strip ending there, starting with the soffit. The outer fillet
+// collects dirt above the pale inner roll.
 const moulding = [
-  [0, 0.051],
-  [0.064, 0.051],
-  [0.088, 0.021],
-  [0.179, 0.021],
-  [0.2, 0.069],
-  [0.241, 0.069],
-  [0.25, 0],
-]
+  [0, 0.051, 'portland:#cbbfaf'],
+  [0.064, 0.051, 'portland:#dfd6bf'],
+  [0.088, 0.021, 'stone:#948977'],
+  [0.179, 0.021, 'portland:#d4c8b2'],
+  [0.2, 0.069, 'stone:#706452'],
+  [0.241, 0.069, 'portland:#9c8d72'],
+  [0.25, 0, 'stone:#80725c'],
+] as const
 
 function arch(k: Kit, a: number, b: number) {
   const ring = (i: number, side: number) => {
@@ -90,7 +96,7 @@ function arch(k: Kit, a: number, b: number) {
       const next = ring(i, side)
       const [l, r] = side > 0 ? [prev, next] : [next, prev]
       for (let j = 1; j < next.length; j++) {
-        const tint = j === 2 || j === 4 ? 'stone:#a19a8e' : 'portland:#c8c6c1'
+        const tint = moulding[j][2]
         k.tri(l[j - 1], r[j - 1], r[j], tint)
         k.tri(l[j - 1], r[j], l[j], tint)
       }
@@ -99,9 +105,14 @@ function arch(k: Kit, a: number, b: number) {
   }
 }
 
+// Stop the outside face at the foot of the teeth. Extending it up
+// to the projecting course hides the recessed stone between them.
+const dentilFoot = 0.169
+const dentilHeight = 0.128
+
 function parapet(k: Kit) {
   const dx = (2 * half) / deckSteps
-  const blocks = ['portland:#b9b8b2', 'portland:#c4c2b9', 'portland:#b3b1a4', 'portland:#bfbbb2']
+  const blocks = ['portland:#aba797', 'portland:#c3bfaf', 'portland:#a09a87', 'portland:#b8b09e']
   for (let i = 0; i < deckSteps; i++) {
     const y = height(i / deckSteps),
       rise = height((i + 1) / deckSteps) - y,
@@ -121,27 +132,27 @@ function parapet(k: Kit) {
         run + 0.012,
         0.33,
         0.164,
-        'portland:#b7b3a9',
+        'portland:#746b5d',
         0,
         0,
         tilt
       )
-      rail(0.694, 0.752, 0.37, 'stone:#958978')
-      rail(0.382, 0.129, 0.453, 'stone:#a39987')
+      rail(0.694, 0.752, 0.37, 'stone:#867c6b')
+      rail(0.382, 0.129, 0.453, 'stone:#766c57')
       rail(0.703, 0.522, 0.393, blocks[(3 * i + Math.floor(i * 0.45)) % 4], -0.011)
-      rail(0.989, 0.063, 0.427, 'portland:#d4c6af')
-      rail(1.081, 0.13, 0.489, 'stone:#958f85')
-      rail(0.317, 0.061, 0.523, 'stone:#c1b6a2')
+      rail(0.989, 0.063, 0.427, 'portland:#bfb299')
+      rail(1.081, 0.13, 0.489, 'stone:#827a69')
+      rail(0.317, 0.061, 0.523, 'stone:#887b66')
       for (let j = 0; j < 5; j++) {
         const t = (j + 0.5) / 5
         k.box(
           x + dx * t,
-          y + rise * t + 0.233,
+          y + rise * t + dentilFoot + dentilHeight / 2,
           side * (w + 0.118),
           0.111,
-          0.128,
+          dentilHeight,
           0.18,
-          'stone:#dbd0b9',
+          'stone:#bfb195',
           0,
           0,
           tilt
@@ -156,9 +167,9 @@ export function trinityVault(k: Kit) {
     // The photo suggests roughly 36 cm courses beneath the arch. The
     // shared 3 m scan has five courses. Follow the true intrados length.
     let course = 0
-    const damp = (y: number) => Math.min(1, 0.48 + Math.max(0, y) * 0.67)
+    const damp = (y: number) => Math.min(1, 0.36 + Math.max(0, y) * 0.49)
     // Slight run-off directly under the ashlar joints, fading down the face.
-    const gutter = (i: number) => (i % bridge.subdivisions ? 1 : 0.87)
+    const gutter = (i: number) => (i % bridge.subdivisions ? 1 : 0.8 + 0.13 * Math.sin(i * 0.78))
     for (let i = 1; i < bottom.length; i++) {
       const a = along(i - 1),
         b = along(i),
@@ -167,7 +178,7 @@ export function trinityVault(k: Kit) {
       const end = course + Math.hypot(pitch, h - l) * (0.6 / 0.36)
       const v = w + moulding[0][1]
       const u = v * 1.42
-      const facing = 'portland:#cbbfaf'
+      const facing = moulding[0][2]
       k.tri(
         [a, l, -v],
         [b, h, -v],
@@ -197,9 +208,9 @@ export function trinityVault(k: Kit) {
         const z = w * side
         const p: Point = [a, l, z],
           q: Point = [b, h, z],
-          r: Point = [b, height(i / (bottom.length - 1)) + 0.304, z],
-          s: Point = [a, height((i - 1) / (bottom.length - 1)) + 0.304, z]
-        const face = 'portland:#c4c4c2'
+          r: Point = [b, height(i / (bottom.length - 1)) + dentilFoot, z],
+          s: Point = [a, height((i - 1) / (bottom.length - 1)) + dentilFoot, z]
+        const face = 'portland:#c9c1b1'
         if (side > 0) {
           k.tri(p, q, r, face, undefined, [damp(l), damp(h), gutter(i)])
           k.tri(p, r, s, face, undefined, [damp(l), gutter(i), gutter(i - 1)])

@@ -1,6 +1,10 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { pitch, type Point } from '../regional/magdaleneRiver'
+import { strip } from '../regional/wallFrame'
 import { yawOf } from '../streetPlan'
+import { panel } from '../wallPanel'
+import { collegeGlazing } from './collegeGlazing'
 import type { BuildingDetail } from './types'
 
 // Old Divinity School, Basil Champneys. Control points on the five bays
@@ -9,7 +13,9 @@ import type { BuildingDetail } from './types'
 // https://victorianweb.org/art/architecture/champneys/4.html
 // https://capturingcambridge.org/centre/trinity-street/old-divinity-school/
 // https://historicengland.org.uk/listing/the-list/list-entry/1126274
-const fired = 'brick:#f4d3b9',
+// The August close-up shows pale pointing in the orange-red brick.
+// Keep the contrast with the warmer, much lighter stone dressings.
+const fired = 'brick:#fce6be:#c5af94:0.85',
   freestone = 'portland:#fff1d4',
   warm = 'portland:#e9d5b1',
   worn = 'stone:#c6b39c',
@@ -64,7 +70,7 @@ function arch(
   }
 }
 
-function foil(k: Kit, x: number, y: number, z: number, r: number) {
+function foil(k: Kit, x: number, y: number, z: number, r: number, pane = glass) {
   k.cyl(x, y, z, r, r, 0.036, freestone, 12, Math.PI / 2)
   for (let i = 0; i < 4; i++) {
     const a = (i * Math.PI) / 2
@@ -75,7 +81,7 @@ function foil(k: Kit, x: number, y: number, z: number, r: number) {
       r * 0.365,
       r * 0.365,
       0.014,
-      glass,
+      pane,
       7,
       Math.PI / 2
     )
@@ -83,13 +89,9 @@ function foil(k: Kit, x: number, y: number, z: number, r: number) {
 }
 
 // Window datum is at the sill, with the local wall surface at Z=0.
-function tracery(k: Kit, w: number, h: number, n: number) {
-  const r = w / 2,
-    pitch = w / n,
-    rise = Math.min(w * 0.458, h * 0.546),
-    spring = h - rise
-  k.box(0, spring / 2, 0.058, w, spring, 0.074, glass)
-  arch(k, 0, spring, 0.109, r, rise, 0.167, freestone, glass)
+function surround(k: Kit, w: number, spring: number, rise: number, pane: string) {
+  const r = w / 2
+  arch(k, 0, spring, 0.109, r, rise, 0.167, freestone, pane)
   arch(k, 0, spring, 0.137, r + 0.131, rise + 0.131, 0.068, sill)
   k.box(0, -0.086, 0.081, w + 0.513, 0.171, 0.307, freestone)
   k.box(0, -0.207, 0.126, w + 0.582, 0.086, 0.331, sill)
@@ -98,6 +100,14 @@ function tracery(k: Kit, w: number, h: number, n: number) {
     k.box(s * (r + 0.208), spring / 2, 0.127, 0.046, spring, 0.211, sill)
     k.box(s * (r + 0.142), spring, 0.167, 0.254, 0.09, 0.169, warm)
   }
+}
+
+function tracery(k: Kit, w: number, h: number, n: number) {
+  const pitch = w / n,
+    rise = Math.min(w * 0.458, h * 0.546),
+    spring = h - rise
+  k.box(0, spring / 2, 0.058, w, spring, 0.074, glass)
+  surround(k, w, spring, rise, glass)
   for (let i = 1; i < n; i++) {
     const u = (i - n / 2) * pitch,
       top = h - Math.abs(u) * 0.55
@@ -341,53 +351,331 @@ function crossWing(k: Kit, w: number, south: boolean) {
   for (const x of south ? [-2.161, 0.829] : [-3.11, 0, 3.11]) setWindow(k, x, 2.193, 0, 1.051, 1.571, 2)
 }
 
+// Cut a trefoil into a square head. Only the spandrels and the inner
+// reveal are solid, so the sky shows through the lantern from both streets.
+function cusp(k: Kit, x: number, y: number, z: number, r: number, h: number, depth: number) {
+  for (const s of sides) {
+    const top: Point = [x + s * r, y + h, z]
+    let a: Point = [x + s * r, y, z]
+    for (const [u, v] of [
+      [0.85, 0.32],
+      [0.45, 0.35],
+      [0.52, 0.57],
+      [0.37, 0.78],
+      [0, 0.91],
+    ]) {
+      const b: Point = [x + s * u * r, y + v * h, z],
+        c: Point = [b[0], b[1], z - depth]
+      k.tri(top, a, b, freestone)
+      k.tri(a, b, c, worn)
+      k.tri(a, c, [a[0], a[1], z - depth], worn)
+      a = b
+    }
+    k.tri(top, a, [x, y + h, z], freestone)
+  }
+}
+
+// Lights in the stair turret. The deeper lower stage has a
+// quatrefoil above the two small lights. Neither has a full-width transom.
+function stairLight(k: Kit, high: boolean) {
+  const foot = high ? 7.95 : 4.46,
+    spring = foot + (high ? 0.94 : 1.12),
+    pair = spring + 0.32,
+    head = high ? 9.91 : 6.97
+  k.box(0, foot - 0.118, 1.483, 0.827, 0.214, 0.203, warm, 0.48)
+  for (const s of sides) {
+    k.box(s * 0.33, (head + foot) / 2, 1.486, 0.142, head - foot, 0.145, freestone)
+    k.box(s * 0.271, (head + foot) / 2, 1.56, 0.042, head - foot, 0.065, sill)
+  }
+  collegeGlazing(k, 0, (foot + spring) / 2, 1.46, 0.53, spring - foot, {
+    style: 'leaded',
+    seed: high ? 17 : 41,
+    cols: 3,
+    rows: 5,
+    skyRows: high ? 4 : 3,
+  })
+  panel(k, 0, spring + 0.416, 1.457, 0.535, 0.832, high ? 'glass:#9aabb4' : 'glass:#788897')
+  cusp(k, 0, spring, 1.537, 0.267, 0.32, 0.073)
+  k.box(0, pair + 0.25, 1.502, 0.062, 0.512, 0.103, freestone)
+  for (const s of sides) cusp(k, s * 0.148, pair + 0.288, 1.55, 0.12, 0.225, 0.082)
+  const top = pair + 0.512
+  k.box(0, (head + top) / 2, 1.476, 0.533, head - top, 0.106, warm)
+  if (!high) foil(k, 0, 6.671, 1.53, 0.265, 'glass:#73818b')
+}
+
+// Low relief in the moulded band. The small paired leaves are a
+// simplification of the scrolls seen over the garden rail.
+function carvedBand(k: Kit) {
+  for (const x of [-0.41, 0, 0.41]) {
+    for (const s of sides) {
+      const foot: Point = [x, 2.72, 1.579],
+        tip: Point = [x + s * 0.184, 2.72 + s * 0.09, 1.568],
+        centre: Point = [x + s * 0.09, 2.72 + 0.042 * s, 1.641]
+      for (const t of sides) {
+        const edge: Point = [x + s * 0.096 - t * 0.043, 2.72 + 0.04 * s + t * 0.093, 1.569]
+        k.tri(foot, centre, edge, warm)
+        k.tri(edge, centre, tip, freestone)
+      }
+      k.rod(x, 2.72, 1.583, x + s * 0.204, 2.72 - s * 0.055, 1.59, 0.028, sill, 5)
+    }
+  }
+}
+
+// Each open face has two small lower lights and a larger upper trefoil.
+// The three slopes above it follow one octagonal hip, ending at the
+// finial. Use flat stone facets and carry the moulding over both bends.
+function lanternFace(k: Kit) {
+  k.box(0.47, 12.125, 1.135, 0.224, 0.972, 0.202, freestone, 0, Math.PI / 8)
+  k.box(0, 11.844, 1.139, 0.061, 0.41, 0.128, sill)
+  for (const s of sides) {
+    cusp(k, s * 0.203, 11.823, 1.203, 0.174, 0.229, 0.126)
+    k.box(s * 0.332, 12.339, 1.13, 0.109, 0.525, 0.144, freestone)
+  }
+  k.box(0, 12.07, 1.134, 0.789, 0.057, 0.154, sill)
+  cusp(k, 0, 12.098, 1.204, 0.282, 0.51, 0.139)
+
+  const profile = [
+    [12.89, 1.36],
+    [13.355, 1.23],
+    [13.86, 0.91],
+    [14.43, 0.13],
+  ]
+  const edge = (y: number, r: number): Point => [r * Math.sin(Math.PI / 8), y, r * Math.cos(Math.PI / 8)]
+  for (let i = 1; i < profile.length; i++) {
+    const [y, r] = profile[i - 1],
+      [top, radius] = profile[i],
+      a = edge(y, r),
+      b = edge(top, radius),
+      c: Point = [-b[0], top, b[2]],
+      d: Point = [-a[0], y, a[2]]
+    k.tri(d, a, b, warm)
+    k.tri(d, b, c, warm)
+    k.rod(...a, ...b, 0.04, sill, 5)
+    if (i < 3) k.cyl(b[0], top + 0.046, b[2], 0.023, 0.075, 0.18, freestone, 5)
+  }
+}
+
+// John Sutton, 5 December 2025 and Mr Ignavy, 10 August 2020.
+// https://www.geograph.org.uk/photo/8206976
+// https://www.geograph.org.uk/photo/6702615
+// Three glazed faces and the open lantern from St John’s Street, 1 January 2013.
+// https://commons.wikimedia.org/wiki/File:St_John%27s_College_front,_Cambridge.jpg
+// Keep the surveyed footprint and existing 15.32 m tip. Above the triple
+// blind arcade the open lantern steps in behind a projecting stone lip.
 function corner(k: Kit) {
-  const count = 8
-  k.cyl(0, 6.814, 0, 1.543, 1.543, 13.628, fired, count, 0, Math.PI / 8)
+  const halfAngle = Math.PI / 8,
+    face = 1.543 * Math.cos(halfAngle),
+    width = 2 * 1.543 * Math.sin(halfAngle)
   for (const [y, h, r] of [
     [0.227, 0.113, 1.616],
     [0.935, 0.217, 1.683],
-    [4.009, 0.111, 1.626],
-    [4.422, 0.263, 1.65],
-    [8.143, 0.158, 1.645],
-    [11.443, 0.209, 1.627],
-    [12.798, 0.126, 1.601],
-    [13.762, 0.187, 1.58],
+    [2.39, 0.073, 1.703],
+    [2.51, 0.121, 1.744],
+    [2.72, 0.312, 1.706],
+    [2.913, 0.102, 1.768],
+    [7.048, 0.125, 1.731],
+    [10.014, 0.173, 1.72],
+    [11.4, 0.108, 1.703],
+    [11.56, 0.236, 1.673],
+    [12.681, 0.166, 1.362],
+    [12.832, 0.143, 1.437],
   ])
-    k.cyl(0, y, 0, r, r, h, freestone, count, 0, Math.PI / 8)
-  for (let i = -2; i <= 4; i++)
+    k.cyl(0, y, 0, r, r, h, freestone, 8, 0, halfAngle)
+  for (let i = 0; i < 8; i++) {
     k.at(0, 0, 0, (i * Math.PI) / 4, () => {
-      for (const s of sides) k.box(s * 0.53, 7.088, 1.404, 0.172, 12.842, 0.264, freestone)
-      for (const y of [1.472, 2.236, 3.093])
-        for (const s of sides) k.box(s * 0.419, y, 1.456, 0.186, 0.211, 0.115, warm)
-      for (const y of [5.129, 8.68]) setWindow(k, 0, y, 1.422, 0.664, 2.392, 1)
-      for (const x of [-0.193, 0.193]) k.box(x, 12.141, 1.442, 0.166, 0.455, 0.093, warm)
-      foil(k, 0, 13.255, 1.465, 0.358)
+      // Flat brick faces keep the courses in metres. The back of the
+      // octagon is inside the cross-wing below the roof.
+      panel(k, 0, 5.7, face, width, 11.4, fired)
+      if (i <= 4) {
+        // The mapped vertices 22 and 23 stand proud of a regular octagon.
+        // Keep the dressed edges and the west glass clear of that wall.
+        const proud = i === 1 || i === 2
+        for (const s of sides) {
+          k.box(s * 0.516, 1.279, proud ? 1.503 : 1.443, 0.164, 2.311, 0.165, freestone)
+          for (const y of [1.284, 1.924]) k.box(s * 0.38, y, proud ? 1.516 : 1.455, 0.147, 0.25, 0.131, warm)
+          k.box(s * 0.497, 6.444, 1.476, 0.204, 7.025, 0.217, freestone)
+          k.box(s * 0.458, 6.448, 1.591, 0.055, 7.026, 0.068, sill)
+        }
+        carvedBand(k)
+        if (i >= 1 && i <= 3)
+          k.at(0, 0, proud ? 0.102 : 0, 0, () => {
+            stairLight(k, false)
+            stairLight(k, true)
+          })
+        if (i === 4) k.box(0, 9.108, 1.475, 0.797, 0.402, 0.184, sill, 0.41)
+      }
+      for (const s of sides) {
+        k.box(s * 0.516, 10.728, 1.476, 0.188, 1.267, 0.182, warm)
+        k.box(s * 0.161, 10.674, 1.467, 0.115, 1.158, 0.153, freestone)
+      }
+      for (let j = -1; j <= 1; j++) cusp(k, j * 0.322, 10.926, 1.55, 0.104, 0.247, 0.122)
+      k.box(0, 10.168, 1.461, 0.882, 0.143, 0.132, sill)
+      k.box(0, 11.268, 1.468, 0.933, 0.197, 0.159, freestone)
+      lanternFace(k)
     })
-  k.cyl(0, 14.07, 0, 0.497, 1.529, 0.573, sill, count, 0, Math.PI / 8)
-  k.cyl(0, 14.493, 0, 0.091, 0.542, 0.381, lead, count)
-  k.ball(0, 14.769, 0, 0.117, 0.13, 0.117, worn)
-  k.rod(0, 14.837, 0, 0, 15.324, 0, 0.042, lead)
-  k.rod(-0.166, 15.173, 0, 0.166, 15.173, 0, 0.036, lead)
+  }
+  k.cyl(0, 14.694, 0, 0.068, 0.152, 0.694, sill, 8, 0, halfAngle)
+  k.cyl(0, 14.536, 0, 0.158, 0.158, 0.084, freestone, 8)
+  for (let i = 0; i < 4; i++)
+    k.at(0, 0, 0, (i * Math.PI) / 2, () => {
+      k.rod(0, 14.69, 0, 0.147, 14.876, 0, 0.053, freestone, 5)
+      k.rod(0.147, 14.853, 0, 0.113, 15.011, 0, 0.049, warm, 5)
+    })
+  k.cyl(0, 15.071, 0, 0.114, 0.114, 0.148, warm, 8)
+  k.cyl(0, 15.232, 0, 0.023, 0.075, 0.184, freestone, 5)
+}
+
+// Looking across All Saints’ Garden, 12 April 2021 and 30 December 2024.
+// https://www.geograph.org.uk/photo/6815564
+// https://www.geograph.org.uk/photo/7949571
+// The paired chequered stacks stand on the taller hall behind the
+// transverse roof. Keep the survey's 15.3 m ridge between them.
+function hallEnd(k: Kit) {
+  const apex: Point = [0, 15.3, 0.046]
+  k.box(0, 11.722, -0.989, 5.52, 4.14, 2.062, fired)
+  k.tri([-2.76, 13.77, 0.046], [2.76, 13.77, 0.046], apex, fired)
+  k.tri([2.76, 13.77, -2], [-2.76, 13.77, -2], [0, 15.3, -2], fired)
+  k.cyl(0, 12.984, 0.045, 1.021, 1.021, 0.115, warm, 18, Math.PI / 2)
+  k.cyl(0, 12.984, 0.094, 0.878, 0.878, 0.066, 'brick:#976a54', 18, Math.PI / 2)
+  k.box(0, 13.983, 0.121, 0.229, 0.342, 0.137, sill)
+  for (const s of sides) {
+    const foot: Point = [s * 2.76, 13.77, 0.046]
+    strip(k, foot, apex, 0.202, 0.293, freestone)
+    pitch(k, [foot, [foot[0], foot[1], -2], [0, 15.3, -2], apex], tiles)
+    k.at(s * 2.2, 0, 0.113, 0, () => {
+      // Unsmoothed TL4055 DSM minus DTM. The two caps are about
+      // 16.32 m at 49.83, -419.01 and 16.65 m at 53.80, -417.90.
+      const top = s < 0 ? 16.23 : 16.56
+      k.box(0, (top + 10) / 2, 0, 1.233, top - 10, 1.473, freestone)
+      for (const u of [-0.329, 0, 0.329]) {
+        for (let i = 0; i < 7; i++) k.box(u, top - 0.514 - i * 0.643, 0.738, 0.172, 0.304, 0.031, fired)
+        k.box(u, top - 2.431, 0.761, 0.045, 4.426, 0.054, worn)
+      }
+      k.box(0, top - 0.132, 0, 1.329, 0.265, 1.542, warm)
+      k.box(0, top + 0.042, 0, 1.416, 0.091, 1.632, sill)
+    })
+  }
+}
+
+// End wall above the Quincentenary Gate, between survey vertices 26
+// and 27. The two panels below the foils appear bricked in.
+function eastGable(k: Kit) {
+  const peak: Point = [0, 12.529, 0.119]
+  k.tri([-4.4, 9.665, 0.04], [4.4, 9.665, 0.04], [0, 12.529, 0.04], fired)
+  k.box(0, 8.084, 0.062, 8.821, 0.164, 0.21, freestone)
+  for (const s of sides) {
+    strip(k, [s * 4.4, 9.672, 0.119], peak, 0.209, 0.309, warm)
+    const x = s * 0.924
+    k.box(x, 9.195, 0.096, 1.732, 2.174, 0.152, warm)
+    k.box(x, 9.128, 0.157, 1.332, 1.946, 0.086, fired)
+    k.box(x, 9.613, 0.208, 1.204, 0.63, 0.023, 'brick:#b0988f')
+    k.box(x, 9.221, 0.222, 1.421, 0.105, 0.169, sill)
+    k.box(x, 9.604, 0.219, 0.084, 0.712, 0.099, freestone)
+    foil(k, s * 0.646, 10.825, 0.132, 0.372)
+  }
+  foil(k, 0, 11.612, 0.124, 0.393)
+  for (const y of [1.043, 4.562, 7.693]) k.box(1.234, y, 0.032, 11.244, 0.12, 0.17, warm)
+  // The short return beyond the gable has a single arched recess.
+  k.box(5.602, 8.042, 0.072, 1.543, 0.668, 0.116, warm)
+  k.box(5.602, 8.091, 0.139, 1.296, 0.555, 0.033, 'brick:#b0988f')
+  arch(k, 5.602, 8.368, 0.174, 0.648, 0.546, 0.127, warm, 'brick:#b0988f', 6)
+}
+
+// The August 2020 close view shows uninterrupted upper lights and two
+// stone-headed pairs under dark, steeply sloped hoods by the turret.
+// https://www.geograph.org.uk/photo/6702615
+function lowerPair(k: Kit) {
+  k.box(0, 2.553, 0.059, 1.936, 1.985, 0.21, freestone)
+  for (const s of sides) {
+    const x = s * 0.438
+    k.box(x, 2.491, 0.165, 0.68, 1.493, 0.029, glass)
+    arch(k, x, 3.203, 0.193, 0.34, 0.235, 0.059, warm, glass, 4)
+    k.box(x, 2.55, 0.187, 0.043, 1.607, 0.046, worn)
+  }
+  k.box(0, 1.521, 0.121, 2.153, 0.138, 0.352, sill)
+}
+
+// The garden range has three uninterrupted lights. The small central
+// pair and quatrefoil sit higher than the two cusped side openings.
+function gardenWindow(k: Kit, bayIndex: number) {
+  const spring = 2.098
+  k.box(0, 2.774, -0.05, 2.79, 1.352, 0.136, freestone)
+  surround(k, 1.89, spring, 0.866, 'glass:#5c6878')
+  arch(k, 0, spring, 0.197, 1.134, 1.061, 0.055, warm)
+  for (let j = -1; j <= 1; j++) {
+    const x = j * 0.63
+    collegeGlazing(k, x, spring / 2, 0.089, 0.56, spring, {
+      style: 'leaded',
+      seed: 7 * bayIndex + j + 1,
+      cols: 3,
+      rows: 7,
+      skyRows: 3 + ((bayIndex + j + 1) % 2),
+    })
+    cusp(k, x, 1.766, 0.166, 0.277, 0.339, 0.068)
+  }
+  k.box(0, 2.283, 0.136, 0.057, 0.374, 0.097, freestone)
+  foil(k, 0, 2.679, 0.155, 0.224, 'glass:#758696')
+  for (const s of sides) {
+    k.box(s * 0.315, 1.412, 0.134, 0.086, 2.824, 0.108, freestone)
+    cusp(k, s * 0.152, 2.249, 0.172, 0.125, 0.216, 0.053)
+    cusp(k, s * 0.63, 2.123, 0.171, 0.274, 0.31, 0.054)
+    k.rod(s * 0.328, 2.22, 0.177, s * 0.673, 2.608, 0.177, 0.036, sill, 5)
+    k.rod(s * 0.254, 3.133, 0.181, 0, 3.359, 0.178, 0.048, sill, 6)
+    // Brick slits and small reliefs between the moulding and the buttress.
+    panel(k, s * 1.257, 2.926, 0.027, 0.128, 0.623, fired)
+    cusp(k, s * 1.257, 3.082, 0.079, 0.067, 0.164, 0.048)
+    k.rod(s * 1.045, 3.084, 0.046, s * 0.948, 3.237, 0.073, 0.046, warm, 5)
+    k.rod(s * 1.045, 3.084, 0.046, s * 1.127, 3.219, 0.067, 0.046, warm, 5)
+  }
 }
 
 function allSaints(k: Kit) {
   const w = 16.05
+  // The low roof runs from the existing St John's Street gable to the
+  // exposed court end. Keep the roughly 2.8 m rise over the surveyed
+  // south eaves, starting at the model's continuous 9.7 m wall head.
+  const west: Point = [-10.952, 13.058, -4.021],
+    east: Point = [8.025, 12.529, -4.406]
+  pitch(k, [[-10.952, 9.665, -0.48], [-8.077, 9.665, 0], [8.025, 9.665, 0], east, west], tiles)
+  pitch(k, [[-10.952, 9.665, -7.562], west, east, [8.025, 9.665, -8.806]], tiles)
+  strip(k, west, east, 0.132, 0.221, lead)
+  k.at(8.025, 0, -4.406, Math.PI / 2, () => eastGable(k))
+  k.at(0.37, 0, -11.545, 0, () => hallEnd(k))
   plinth(k, w, 0)
   checkers(k, w, 9.446, 0.072)
+  k.rod(-w / 2, 9.762, 0.144, w / 2, 9.762, 0.144, 0.069, lead)
+  for (const s of sides) {
+    const u = s * (w / 2 - 0.163)
+    k.cyl(u, 4.889, 0.216, 0.062, 0.062, 9.572, lead)
+    k.box(u, 9.484, 0.178, 0.319, 0.421, 0.298, lead)
+    for (const y of [1.36, 4.233, 7.806]) k.box(u, y, 0.114, 0.187, 0.045, 0.283, iron)
+  }
   k.box(0, 5.163, 0.095, w, 0.096, 0.206, sill)
   for (let i = 0; i < 5; i++) {
     const x = (i - 2) * 3.16
-    setWindow(k, x, 5.659, 0, 1.89, 2.964)
-    if (i === 2) k.at(x, 0, 0, 0, () => entrance(k))
-    else setWindow(k, x, 2.22, 0, 1.244, 1.421, 2)
-    if (i < 3) k.box(x, 3.937, 0.145, 2.614, 0.264, 0.503, sill, 0.211)
-    else for (let j = -1; j <= 1; j++) foil(k, x + j * 0.416, 4.633, 0.111, 0.167)
+    k.at(x, 5.659, 0, 0, () => gardenWindow(k, i))
+    if (i < 2) k.at(x, 0, 0, 0, () => lowerPair(k))
+    else if (i === 2) entrance(k)
+    else setWindow(k, x, 1.972, 0, 0.742, 1.435, 1)
+    if (i < 3) {
+      const y = i === 2 ? 3.804 : 3.591
+      k.box(x, y, 0.148, 2.44, 0.134, 0.414, warm)
+      for (let j = -1; j <= 1; j++)
+        k.box(x + j * 0.806, y + 0.29, 0.161, 0.799, 0.139, 0.683, 'stone:#867e70', 0.973)
+      k.box(x, y + 0.56, 0.029, 2.452, 0.059, 0.149, lead)
+    }
   }
   for (let i = 1; i < 5; i++) {
     const x = (i - 2.5) * 3.16
     k.box(x, 6.467, 0.122, 0.373, 4.097, 0.347, fired)
     for (const y of [5.267, 8.345]) k.box(x, y, 0.156, 0.477, 0.207, 0.38, freestone)
+    k.box(x, 5.126, 0.197, 0.493, 0.094, 0.44, sill)
+    k.box(x, 8.469, 0.166, 0.494, 0.079, 0.419, worn)
+    for (const s of sides) {
+      const edge = x + 0.192 * s
+      k.tri([edge, 8.49, -0.112], [edge, 8.49, 0.278], [edge, 8.86, -0.112], warm)
+    }
+    k.box(x, 8.665, 0.154, 0.408, 0.148, 0.484, 'stone:#998971', 0.816)
   }
 }
 

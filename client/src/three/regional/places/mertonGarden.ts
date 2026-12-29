@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../geo'
 import { rigid, type Kit } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
+import { mertonCorner, mertonLevel } from '../../queensRoadNorth'
 import { kerbside } from '../castleEndGround'
 import { hoopRailings, pieredWall, reachOf, smallGate } from '../gardenIron'
 import { gardenWall as listedWall, onHouse } from '../mertonPlan'
@@ -61,13 +62,8 @@ const driveway: Vec2[] = [
   onHouse(-7.6, -2.9),
   [-384.6, -649.8],
 ]
-/** Queen's Road runs from north to south. The mapped footway ends 8.8 m from its middle. */
-const pathEdge: Vec2[] = [
-  [-418.6, -620.6],
-  [-411.8, -632.85],
-  [-404.35, -643.4],
-  [-392.7, -658.6],
-]
+/** The inner asphalt seam follows the mapped footway until the flared corner. */
+const pathEdge: Vec2[] = [[-418.6, -620.6], [-411.8, -632.85], [-404.35, -643.4], mertonCorner[0]]
 
 const blooms = ['#c9727a', '#cf8a50', '#b8475c', '#d3a49b'],
   stems = ['#8d9a48', '#7a9042', '#9f9a4c', '#6d8a42']
@@ -163,22 +159,15 @@ function* paint(k: Kit) {
     shrub(k, ...range(s, out), size, tint)
   yield
 
-  pave(k, [...listedWall.map(([x, z]): Vec2 => [x + 0.1, z + 0.07]), ...pathEdge], -0.024, 'asphalt:#b8ad96')
-  pave(k, driveway, over, tarmac)
-  // From the opening to the footway of the junction.
   pave(
     k,
-    [
-      [-391.3, -656.1],
-      [-392.7, -658.6],
-      [-393.4, -664],
-      [-392.6, -670.4],
-      [-386.9, -670.2],
-      [-387.15, -660.3],
-    ],
-    over - 0.001,
-    tarmac
+    [...listedWall.map(([x, z]): Vec2 => [x + 0.1, z + 0.07]), ...pathEdge, driveway[0]],
+    mertonLevel,
+    'asphalt:#b8ad96'
   )
+  pave(k, driveway, over, tarmac)
+  // The Queen's Road path meets the apron along the flared approach.
+  pave(k, [driveway[0], ...mertonCorner, driveway[1]], mertonLevel, tarmac)
   yield
   // Paved edge along the front of the house and a bed of tall plants beside it.
   pave(k, [onHouse(-0.4, -0.9), onHouse(18.6, -0.9), onHouse(18.6, 0.2), onHouse(-0.4, 0.2)], -0.029, flags)

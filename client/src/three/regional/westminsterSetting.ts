@@ -46,8 +46,12 @@ import { both } from './wesleyRanges'
 // https://www.geograph.org.uk/photo/2369331 (19 March 2011, gates and sign)
 // https://www.geograph.org.uk/photo/784835 (14 April 2008, piers and wall)
 // https://www.geograph.org.uk/photo/783938 (14 April 2008, corner of Pound Hill)
-const red = 'brick:#9d9d9b',
+// https://www.geograph.org.uk/photo/7513258 (3 April 2023, cap staining and ironwork)
+const red = 'brick:#8e8586',
   coping = 'stone:#bdb7ab',
+  plinth = 'stone:#96958c',
+  moulding = 'stone:#a5a39d',
+  finial = 'honedStone:#6e6c65',
   gravel = 'aggregate:#cdbd9c',
   apron = 'asphalt:#a7a29a',
   verge = 'aggregate:#b7a88b'
@@ -97,8 +101,7 @@ function gates(k: Kit) {
       leaf(k, s)
     }
     overthrow(k)
-    // Stone kerb of the drive between the piers.
-    k.sign(3.1, 1.86, pierSize / 2 + 0.03, 0.66, 0.36, 'WESTMINSTER COLLEGE', '#17181a', '#d9cba0', 0, {
+    k.sign(3.1, 1.86, pierSize / 2 + 0.046, 0.66, 0.36, 'WESTMINSTER COLLEGE', '#17181a', '#d9cba0', 0, {
       height: 0.2,
       weight: 600,
       border: true,
@@ -109,66 +112,53 @@ function gates(k: Kit) {
 function pier(k: Kit, u: number, carved: boolean) {
   const w = pierSize
   k.at(u, 0, 0, 0, () => {
-    k.box(0, 0.12, 0, w + 0.34, 0.6, w + 0.34, worn)
-    k.box(0, 0.5, 0, w + 0.18, 0.2, w + 0.18, ashlar)
-    k.box(0, 2.3, 0, w, 3.6, w, ashlar)
-    for (const s of both) {
-      // Raised panels between the corners.
-      k.box(0, 2.3, (s * w) / 2, w - 0.26, 3.2, 0.05, ashlar)
-      k.box((s * w) / 2, 2.3, 0, 0.05, 3.2, w - 0.26, ashlar)
-    }
-    for (const [y, out, h] of [
-      [4.1, 0.1, 0.12],
-      [4.24, 0.26, 0.16],
-      [4.4, 0.42, 0.16],
-      [4.53, 0.3, 0.1],
-    ])
-      k.box(0, y, 0, w + out, h, w + out, y > 4.35 ? worn : ashlar)
-    k.box(0, 4.68, 0, 0.62, 0.22, 0.62, worn)
+    k.box(0, 0.12, 0, w + 0.34, 0.6, w + 0.34, plinth)
+    k.box(0, 0.47, 0, w + 0.23, 0.1, w + 0.23, moulding)
+    k.box(0, 0.56, 0, w + 0.16, 0.08, w + 0.16, worn)
+    k.box(0, 2.32, 0, w, 3.44, w, worn)
+    // Narrow, weathered margins set off the long raised panels on the outer piers.
+    for (let i = 0; i < 4; i++)
+      k.at(0, 0, 0, (i * Math.PI) / 2, () => {
+        k.box(0, 2.32, w / 2 + 0.01, w - 0.22, 3.32, 0.02, moulding)
+        k.box(0, 2.32, w / 2 + 0.03, w - 0.31, 3.22, 0.02, carved ? 'stone:#c5c1b9' : 'stone:#d0cdc4')
+      })
+    for (const [y, out, h, tint] of [
+      [4.1, 0.1, 0.12, moulding],
+      [4.24, 0.26, 0.16, worn],
+      [4.4, 0.42, 0.16, plinth],
+      [4.53, 0.3, 0.1, moulding],
+    ] as const)
+      k.box(0, y, 0, w + out, h, w + out, tint)
+    k.box(0, 4.68, 0, 0.62, 0.22, 0.62, plinth)
     for (const [a, b] of [
       [1, 1],
       [1, -1],
       [-1, 1],
       [-1, -1],
     ]) {
-      k.cyl(a * 0.3, 4.76, b * 0.3, 0.15, 0.15, 0.2, worn, 10, Math.PI / 2, (a * b * Math.PI) / 4)
-      k.ball(a * 0.2, 4.95, b * 0.2, 0.13, 0.1, 0.13, worn)
+      k.cyl(a * 0.3, 4.76, b * 0.3, 0.15, 0.15, 0.2, moulding, 10, Math.PI / 2, (a * b * Math.PI) / 4)
+      k.ball(a * 0.2, 4.9, b * 0.2, 0.13, 0.13, 0.13, finial)
     }
-    // A smooth ball. Eight bands of sixteen faces hold up at close range.
-    const r = 0.42,
-      y = 5.36
-    for (let j = 0; j < 8; j++) {
-      const a = (j / 8) * Math.PI - Math.PI / 2,
-        b = ((j + 1) / 8) * Math.PI - Math.PI / 2
-      k.cyl(
-        0,
-        y + (r * (Math.sin(a) + Math.sin(b))) / 2,
-        0,
-        r * Math.cos(b),
-        r * Math.cos(a),
-        r * (Math.sin(b) - Math.sin(a)),
-        worn,
-        16
-      )
-    }
+    k.cyl(0, 4.9, 0, 0.23, 0.19, 0.24, moulding, 12)
+    k.ball(0, 5.31, 0, 0.38, 0.38, 0.38, finial)
     if (!carved) return
     // Shield in a wreath with a cherub over it and drapery below, front and back.
     for (const s of both) {
-      const z = s * (w / 2 + 0.05)
-      k.box(0, 3.25, z, 0.42, 0.5, 0.08, worn)
-      k.box(0, 3.25, z + s * 0.045, 0.3, 0.36, 0.05, ashlar)
+      const z = s * (w / 2 + 0.068)
+      k.box(0, 3.25, z, 0.42, 0.5, 0.08, moulding)
+      k.box(0, 3.25, z + s * 0.045, 0.3, 0.36, 0.05, worn)
       for (let i = 0; i < 9; i++) {
         const a = (i / 9) * 2 * Math.PI
-        k.ball(0.34 * Math.cos(a), 3.25 + 0.4 * Math.sin(a), z, 0.12, 0.1, 0.07, i % 2 ? ashlar : worn)
+        k.ball(0.31 * Math.cos(a), 3.25 + 0.38 * Math.sin(a), z, 0.13, 0.14, 0.08, i % 2 ? worn : moulding)
       }
       k.ball(0, 3.78, z + s * 0.02, 0.1, 0.11, 0.09, ashlar)
       for (const t of both) k.ball(t * 0.2, 3.78, z, 0.14, 0.07, 0.05, worn)
       for (const [x, y2, h] of [
-        [-0.24, 2.62, 0.2],
-        [0.24, 2.62, 0.2],
-        [0, 2.5, 0.26],
+        [-0.24, 2.7, 0.2],
+        [0.24, 2.7, 0.2],
+        [0, 2.58, 0.26],
       ])
-        k.ball(x, y2, z, 0.08, h, 0.06, worn)
+        k.ball(x, y2, z, 0.08, h, 0.06, moulding)
     }
   })
 }
@@ -176,22 +166,23 @@ function pier(k: Kit, u: number, carved: boolean) {
 function bay(k: Kit, a: number, b: number) {
   const x = (a + b) / 2,
     w = Math.abs(b - a)
-  k.box(x, 0.2, 0, w, 0.62, 0.36, worn)
-  k.box(x, 0.53, 0, w, 0.08, 0.44, ashlar)
-  for (const y of [0.72, 1.5, 2.55, 2.68]) k.box(x, y, 0, w, 0.045, 0.045, black)
-  const n = Math.round(w / 0.15)
+  k.box(x, 0.2, 0, w, 0.62, 0.36, plinth)
+  k.box(x, 0.53, 0, w, 0.08, 0.44, worn)
+  // The upper pair of rails continues almost up to the overthrow. Four
+  // divisions with heavier stays, each replacing a regular upright.
+  for (const y of [0.72, 1.57, 3.02, 3.34]) k.box(x, y, 0, w, 0.052, 0.05, black)
+  const quarter = 11,
+    n = 4 * quarter
   for (let i = 1; i < n; i++) {
-    const u = Math.min(a, b) + (i / n) * w,
-      tall = i % 2 === 0
-    k.box(u, tall ? 1.75 : 1.2, 0, 0.022, tall ? 2.4 : 1.3, 0.022, black)
-    k.cyl(u, tall ? 3.02 : 1.91, 0, 0.003, 0.028, 0.16, black, 4)
-  }
-  // Stays with a scroll in every quarter.
-  for (const f of [0.25, 0.5, 0.75]) {
-    const u = a + (b - a) * f
-    k.box(u, 1.7, 0, 0.06, 2.4, 0.06, black)
-    k.rod(u, 2.2, 0, u, 0.5, -0.5, 0.018, black, 5)
-    k.ball(u, 3, 0, 0.05, 0.09, 0.05, black)
+    const u = a + ((b - a) * i) / n
+    if (i % quarter === 0) {
+      k.box(u, 2.12, 0, 0.065, 3.14, 0.065, black)
+      k.rod(u, 2.82, 0, u, 0.5, -0.5, 0.022, black, 5)
+      k.ball(u, 3.72, 0, 0.06, 0.11, 0.06, black)
+    } else {
+      k.box(u, 2.03, 0, 0.033, 2.96, 0.033, black)
+      k.cyl(u, 3.59, 0, 0.003, 0.038, 0.18, black, 4)
+    }
   }
 }
 /** One leaf of the gates, turned back into the forecourt. */
@@ -222,7 +213,7 @@ function scroll(k: Kit, x: number, y: number, size: number, turns = 1.35, spin =
       r = Math.abs(size) * (1 - 0.75 * t),
       a = spin + t * turns * 2 * Math.PI
     const p: Vec2 = [x + s * r * Math.cos(a), y + r * Math.sin(a)]
-    if (last) k.rod(last[0], last[1], 0, p[0], p[1], 0, 0.018, black, 4)
+    if (last) k.rod(last[0], last[1], 0, p[0], p[1], 0, 0.022, black, 4)
     last = p
   }
 }
@@ -231,47 +222,47 @@ function overthrow(k: Kit) {
   const half = gateHalf
   for (const s of both) {
     // Fixed panels of scrolls beside the leaves.
-    for (const u of [half - 0.02, half - 0.3]) k.box(s * u, 1.75, 0, 0.04, 3.4, 0.04, black)
-    for (let y = 0.5; y < 3; y += 0.36) scroll(k, s * (half - 0.16), y, s * 0.12, 1.1)
+    for (const u of [half - 0.02, half - 0.3]) k.box(s * u, 1.85, 0, 0.04, 3.6, 0.04, black)
+    for (let y = 0.4; y < 3.25; y += 0.39) scroll(k, s * (half - 0.16), y, s * 0.13, 1.1)
   }
-  for (const y of [3.05, 3.16, 3.42]) k.box(0, y, 0, 2 * half, 0.04, 0.05, black)
-  for (let i = 1; i < 26; i++) k.box((i / 26 - 0.5) * 2 * half, 3.29, 0, 0.018, 0.24, 0.018, black)
+  for (const y of [3.28, 3.39, 3.65]) k.box(0, y, 0, 2 * half, 0.05, 0.05, black)
+  for (let i = 1; i < 26; i++) k.box((i / 26 - 0.5) * 2 * half, 3.52, 0, 0.025, 0.24, 0.025, black)
   // An arched frame that climbs to the middle in steps.
   const line: Vec2[] = [
-    [2.5, 3.45],
-    [2.05, 3.62],
-    [1.62, 4.06],
-    [1.1, 4.24],
+    [2.5, 3.67],
+    [2.05, 3.82],
+    [1.62, 4.18],
+    [1.1, 4.34],
     [0.62, 4.62],
     [0, 4.86],
   ]
   for (const s of both) {
     for (let i = 1; i < line.length; i++) {
       const [a, b] = [line[i - 1], line[i]]
-      k.rod(s * a[0], a[1], 0, s * b[0], b[1], 0, 0.022, black, 5)
+      k.rod(s * a[0], a[1], 0, s * b[0], b[1], 0, 0.029, black, 5)
     }
     for (const [x, y, r] of [
-      [2.05, 3.6, 0.16],
-      [1.6, 3.74, 0.26],
-      [1.02, 3.86, 0.34],
+      [2.05, 3.8, 0.16],
+      [1.6, 3.91, 0.26],
+      [1.02, 3.99, 0.34],
       [0.72, 4.34, 0.2],
-      [0.45, 3.62, 0.17],
+      [0.45, 3.82, 0.17],
       [0.3, 4.66, 0.14],
     ] as const) {
       scroll(k, s * x, y, s * r, 1.4, 0.4)
       scroll(k, s * (x - r * 0.6), y + r * 0.7, -s * r * 0.6, 1.2)
     }
     for (const [x, y] of [
-      [2.3, 3.62],
-      [1.62, 4.2],
-      [1.1, 4.42],
+      [2.3, 3.87],
+      [1.62, 4.32],
+      [1.1, 4.47],
       [0.55, 4.8],
     ]) {
-      k.box(s * x, y, 0, 0.018, 0.34, 0.018, black)
+      k.box(s * x, y, 0, 0.029, 0.34, 0.029, black)
       k.cyl(s * x, y + 0.2, 0, 0.003, 0.03, 0.12, black, 4)
     }
   }
-  k.box(0, 4.98, 0, 0.03, 0.5, 0.03, black)
+  k.box(0, 4.78, 0, 0.035, 0.9, 0.035, black)
   for (const [y, w] of [
     [5.02, 0.3],
     [5.14, 0.2],
@@ -294,7 +285,7 @@ function overthrow(k: Kit) {
       4
     )
   }
-  k.box(0, 3.84, 0, 0.05, 0.22, 0.03, '#c9a64c')
+  k.box(0, 3.8, 0, 0.05, 0.31, 0.03, '#c9a64c')
   for (const [x, y, r] of [
     [0, 4.1, 0.11],
     [-0.1, 4.02, 0.08],
@@ -485,7 +476,7 @@ function streetFurniture(k: Kit) {
   // No photograph shows the cipher of the box or the words on the blue plaque.
   k.at(pillarBox[0], 0.01, pillarBox[1], gateYaw, () => letterBox(k, false))
   k.at(gateCentre[0], 0, gateCentre[1], gateYaw, () => {
-    k.cyl(gatePiers[3] - 0.18, 2.5, pierSize / 2 + 0.045, 0.24, 0.24, 0.03, '#2a66b0', 24, Math.PI / 2)
+    k.cyl(gatePiers[3] - 0.18, 2.5, pierSize / 2 + 0.055, 0.24, 0.24, 0.03, '#2a66b0', 24, Math.PI / 2)
   })
   for (const [name, at, yaw, wide] of streetNames)
     k.at(at[0], 0, at[1], yaw, () => {
