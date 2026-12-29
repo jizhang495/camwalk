@@ -5,7 +5,8 @@ import { panel } from '../../wallPanel'
 import { flatRoof } from '../bandedWall'
 import { block, corners, flat, guard, mass, silver, slab, storey, tower, unit, white } from '../mottParts'
 import type { Place } from '../placePainters'
-import { cycleStand, glazed, sheet, threshold, walls, type P3 } from '../placeParts'
+import { cycleStand, glazed, threshold, walls } from '../placeParts'
+import { aprons, resonance } from '../resonanceCentre'
 
 // Cavendish II after Physics moved in October 2025, before strip-out.
 // The Council notice of 28 May 2026 names six buildings. Bragg w14473479,
@@ -276,59 +277,6 @@ function eastRange(k: Kit, site: Feature, kapitza: boolean) {
   })
 }
 
-// The separate Magnetic Resonance Research Centre w14473027 is outside
-// the six-building scheme. Its July 2025 statement §§2–3 places its east
-// side in the earth bank. Keep the lower east wall blind. The sloping green
-// roof, guard and existing flue precede the proposed extension. No EA fit.
-// W044-A, n1760077351, marks the west front door in OpenStreetMap.
-// Slope direction, bank height, glazing and flue height are inferred.
-// https://docs.planning.org.uk/20250724/179/SZG7XDDXHAN00/py7hg0voxope8kdu.pdf
-function resonance(k: Kit, site: Feature) {
-  const heights = [6.18, 6.18, 8.55, 8.55]
-  const top = site.points.map(([x, z], i): P3 => [x, heights[i], z])
-  sheet(k, top, 'grass:#74824b')
-  walls(k, site, 7.35, (face, base, i) => {
-    const { w } = face,
-      h = heights[i],
-      H = heights[(i + 1) % 4]
-    sheet(
-      k,
-      [
-        [-w / 2, base, 0],
-        [w / 2, base, 0],
-        [w / 2, H, 0],
-        [-w / 2, h, 0],
-      ],
-      'brick:#ac805e'
-    )
-    const n = Math.round(w / 3.9)
-    for (let j = 0; j < n; j++) {
-      const x = ((j + 0.5) / n - 0.5) * w
-      if (i === 2 && j === 3) {
-        const entry = -3.73
-        const foot = threshold(k, site, face, entry)
-        glazed(k, entry, foot, 2.21, 2.46, { frame: dark, transom: 0.86, sill: '' })
-        for (const side of [-1, 1]) {
-          const offset = entry + side * 1.68
-          glazed(k, offset, foot + 0.44, 1, 2.02, { frame: dark, lights: 1, transom: 0.83 })
-        }
-      } else if (i !== 0 && !(i === 2 && j === 4)) {
-        glazed(k, x, 1.1, 2.05, 1.46, { frame: dark, transom: 0.66 })
-      }
-      glazed(k, x, 4.21, w / n - 0.35, 1.39, { frame: dark, lights: 3 })
-    }
-    for (const y of [0, 0.53, 1.05]) k.rod(-w / 2, h + y, 0, w / 2, H + y, 0, y === 0 ? 0.16 : 0.037, silver, 6)
-    const posts = Math.round(w / 2.3)
-    for (let j = 0; j < posts; j++)
-      k.box((j / posts - 0.5) * w, h + ((H - h) * j) / posts + 0.51, 0, 0.07, 1.1, 0.07, silver)
-  })
-  const [a, , c] = site.points,
-    x = (a[0] + c[0]) / 2,
-    z = (a[1] + c[1]) / 2
-  k.cyl(x, 8.54, z, 0.2, 0.2, 2.82, silver, 12)
-  for (const y of [7.6, 9.78]) k.cyl(x, y, z, 0.24, 0.24, 0.1, dark, 12)
-}
-
 // The four little footprints beside w164348406 follow the cycle track
 // with increasing depth. Assume open cycle stores, after the pair by
 // Mott. Their use, posts and low roofs have no separate survey.
@@ -348,6 +296,7 @@ function shelter(k: Kit, site: Feature) {
 }
 
 export default {
+  paint: aprons,
   homes: {
     w14473479: bragg,
     w14473637: rutherford,
