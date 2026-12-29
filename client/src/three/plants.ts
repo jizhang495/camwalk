@@ -38,6 +38,48 @@ const branch = [0.165, 0.279, 0.071],
   surface = 0.17
 const known = new Map<string, Foliage>()
 
+/** A loose cluster of sprays around the end of a bough, including its underside. */
+export function leafSprays(
+  k: Kit,
+  [x, height, z]: P3,
+  radius: number,
+  { tints, light = 1 }: Foliage,
+  rand: (range?: number) => number,
+  count = Math.round(radius * 27)
+) {
+  // Short sprays along the outside of each head. Vary their inclination
+  // independently of the limb, including the hanging tips underneath.
+  // Keep young tips in proportion to small branches near the footway.
+  const scale = Math.min(1, radius * 0.38)
+  for (let i = 0; i < count; i++) {
+    const a = i * 2.4 + rand(0.68)
+    const v = (2 * (i + rand())) / count - 1
+    const spread = Math.sqrt(1 - v * v)
+    const c = Math.cos(a),
+      s = Math.sin(a)
+    const r = radius * (0.66 + rand(0.23))
+    const u = x + r * c * spread
+    const y = height + v * r
+    const w = z + r * s * spread
+    const rise = (rand(2.3) - 1.15) * scale
+    const reach = (0.8 + rand(0.78)) * scale
+    const half = 0.21 * reach
+    const turn = a + 1.17 + rand(0.8)
+    const along = Math.cos(turn),
+      across = Math.sin(turn)
+    leafCard(
+      k,
+      (p, t) => [
+        u + along * reach * (t - 0.45) - across * p * half,
+        y + rise * (t - 0.45) + p * half * 0.6,
+        w + across * reach * (t - 0.45) + along * p * half,
+      ],
+      tints[i % tints.length],
+      [0.78 * light, 1.05 * light]
+    )
+  }
+}
+
 /** Leaves of the given colour. They are darker than it, because sunlit leaves reflect little. */
 export function foliage(color: string): Foliage {
   let look = known.get(color)

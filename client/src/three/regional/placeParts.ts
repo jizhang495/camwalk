@@ -237,15 +237,22 @@ export function stack(k: Kit, x: number, z: number, from: number, top: number, b
     k.cyl(x + (i - (pots - 1) / 2) * 0.32, top + 0.2, z, 0.1, 0.12, 0.42, '#a5644a', 8)
 }
 
+// Loose gravel on the Clarkson and Spring House drives. At 0.22×, the
+// main layer of the aggregate scan repeats every 11 m. Its two-texel
+// flecks are about 11 mm across on the full map.
+export function gravelUV([x, z]: Vec2): Vec2 {
+  return [0.203 * x + 0.086 * z, 0.086 * x - 0.203 * z]
+}
+
 /** Drape any simple outline, concave or convex, at a small offset from the ground. */
-export function pave(k: Kit, outline: Vec2[], y: number, finish: string) {
+export function pave(k: Kit, outline: Vec2[], y: number, finish: string, uv?: (point: Vec2) => Vec2) {
   const ring = outline.map(([x, z]) => new Vector2(x, z))
   terrain(k, () => {
     for (const face of ShapeUtils.triangulateShape(ring, [])) {
       const [a, b, c] = face.map((i) => outline[i])
       const down = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0
       const p = down ? [a, c, b] : [a, b, c]
-      k.tri([p[0][0], y, p[0][1]], [p[1][0], y, p[1][1]], [p[2][0], y, p[2][1]], finish)
+      k.tri([p[0][0], y, p[0][1]], [p[1][0], y, p[1][1]], [p[2][0], y, p[2][1]], finish, uv && p.map(uv))
     }
   })
 }

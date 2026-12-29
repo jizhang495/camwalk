@@ -888,8 +888,11 @@ export function surface(name: string, instanced = false): T.Material {
         `
             : `#include <color_fragment>
         float run=channel.y*19.+channel.x*7.;
-        float blur=clamp(fwidth(run)*.53,.01,.55);
+        float pitch=fwidth(run);
+        float blur=clamp(pitch*.53,.01,.55);
         float slots=smoothstep(.208-blur,.208+blur,abs(fract(run)-.5));
+        // As the slots become subpixel, retain the mean lit fraction 1 - 2 * .208.
+        slots=mix(slots,.584,smoothstep(.34,.65,pitch));
         diffuseColor.rgb*=mix(.155,1.,slots);`
         )
     }
@@ -911,10 +914,11 @@ export function surface(name: string, instanced = false): T.Material {
       envMapIntensity: 1.05,
     })
   }
-  if (name === 'marking' || name === 'aggregate' || name === 'tactile') {
+  if (name === 'marking' || name === 'aggregate' || name === 'looseGravel' || name === 'tactile') {
     const mat = surface('asphalt') as T.MeshStandardMaterial
     const paint = name === 'marking'
     mat.color.setScalar(paint ? 1.08 : aggregateGain)
+    if (name === 'looseGravel') mat.normalScale.setScalar(1)
     const compile = mat.onBeforeCompile
     mat.onBeforeCompile = (s, gl) => {
       compile(s, gl)
@@ -933,6 +937,12 @@ export function surface(name: string, instanced = false): T.Material {
           : `
         vec3 grain=texture2D(map,vMapUv*1.63).rgb;
         vec3 variation=texture2D(map,mat2(.263,-.138,.138,.263)*vMapUv).rgb;
+        // Loose chips have stronger edges than compacted aggregate. Keep
+        // the broad wear and let the filtered grain settle to its mean.
+        if (looseGravel) {
+          const vec3 mean=vec3(${asphaltMean.join(',')});
+          grain=clamp(mean+1.95*(grain-mean),.045,.58);
+        }
         diffuseColor.rgb*=mix(grain,variation,.285);
       `
       )
@@ -940,8 +950,9 @@ export function surface(name: string, instanced = false): T.Material {
         // Use the warm aggregate program at crossings. A separate shader
         // used to block the walk on the first visible tactile slab.
         s.uniforms.tactilePaving = { value: name === 'tactile' }
+        s.uniforms.looseGravel = { value: name === 'looseGravel' }
         s.fragmentShader =
-          'uniform bool tactilePaving;\n' +
+          'uniform bool tactilePaving, looseGravel;\n' +
           s.fragmentShader.replace(
             '#include <metalnessmap_fragment>',
             `

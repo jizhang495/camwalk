@@ -152,6 +152,8 @@ type Joinery = {
   up?: number
   frame?: string
   glass?: string
+  /** Override the lower sash where the meeting rail divides room and sky. */
+  lowerGlass?: string
   sill?: string
   /** Height of a segmental head inside the opening. */
   rise?: number
@@ -167,6 +169,7 @@ export function sash(
     up = 2,
     frame = white,
     glass = 'glass:#3a4654',
+    lowerGlass = glass,
     sill: ledge = 'stone:#d9cdb4',
     rise = 0,
     blind = 0,
@@ -177,7 +180,7 @@ export function sash(
     z = -depth,
     inner = w - 0.12
   panel(k, x, mid + h / 4, z + 0.022, w, h / 2, glass, 0.95, 0.7)
-  panel(k, x, mid - h / 4, z, w, h / 2, glass, 1, 0.85)
+  panel(k, x, mid - h / 4, z, w, h / 2, lowerGlass, 1, 0.85)
   if (blind) panel(k, x, head - (blind * h) / 2, z + 0.027, inner, blind * h, '#cfc9b8', 0.9, 0.66)
   for (const s of [-1, 1])
     k.box(x + s * (w / 2 - 0.035), mid - rise / 2, z + 0.045, 0.07, h - rise, 0.09, frame)

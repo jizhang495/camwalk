@@ -8,6 +8,11 @@ import { rubbleMean } from '../../client/src/three/roughRubble'
 // Mean, linear, diffuse reflectance before lighting. The measured scan means
 // (tools/materials/measure.mts) include material multipliers and rounding.
 // No image decoding, Three loader or district lookup required for a tile.
+const aggregate = [
+  asphaltMean[0] * aggregateGain,
+  asphaltMean[1] * aggregateGain,
+  asphaltMean[2] * aggregateGain,
+] as const
 const means: Record<string, readonly [number, number, number]> = {
   ...ashlarMeans,
   ...roofMeans,
@@ -16,7 +21,8 @@ const means: Record<string, readonly [number, number, number]> = {
   roughRubble: rubbleMean,
   foliage: [0.17995, 0.19185, 0.13696],
   asphalt: [asphaltMean[0] * binder[0], asphaltMean[1] * binder[1], asphaltMean[2] * binder[2]],
-  aggregate: [asphaltMean[0] * aggregateGain, asphaltMean[1] * aggregateGain, asphaltMean[2] * aggregateGain],
+  aggregate,
+  looseGravel: aggregate,
   // Neutral grass swatch after the lawn shader's blended grain and stripes.
   grass: [0.17186, 0.14406, 0.12132],
   pavement: [0.24064, 0.22037, 0.18094],
