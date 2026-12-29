@@ -4,6 +4,7 @@ import { gatePanels, gateRelief } from './ChristsGate'
 import { christsLane } from './ChristsLane'
 import { christsGable, christsRange } from './ChristsRange'
 import { passageReturn } from './marketPassageArches'
+import { courtDisplay, leatherFront, leatherHeads } from './sussexWindows'
 import { yusufHamied } from './YusufHamied'
 
 // Front walls in the eastern street survey (tools/streets/east.json).
@@ -426,6 +427,18 @@ export function terraceUpper(k: Kit, w: number) {
   k.box(0, 6.641, 0.188, w + 0.126, 0.109, 0.204, iron)
 }
 
+// The X staircase block supplies the pitched roof and low court return.
+// Keep the two rows of three sashes on the red Hobson Street elevation.
+export function xStaircaseFront(k: Kit, w: number, h: number, base: number, brickwork: string) {
+  k.box(0, (h + base) / 2, -0.083, w, h - base, 0.166, brickwork)
+  k.at(0, 0, -0.03, 0, () => {
+    for (const y of [2.75, 5.97]) row(k, w, y, 3, 1.91, '#443c35')
+  })
+  k.box(0, (0.28 + base) / 2, 0.006, w, 0.28 - base, 0.039, 'render:#554e45')
+  k.box(0, h - 0.067, 0.092, w + 0.036, 0.147, 0.249, 'render:#d5cbb9')
+  k.box(0, h + 0.009, 0.212, w + 0.067, 0.096, 0.103, 'enamel:#343235')
+}
+
 // Continue shopfronts through the returns at the junctions, while leaving
 // shared party walls, service yards and existing photo-mapped walls alone.
 export function eastFacade(
@@ -463,11 +476,7 @@ export function eastFacade(
   else if (id === 'w147456536' && nx > 0.95 && w > 15) sussexHouse(k, w, h)
   else if (id === 'w1047150810' && nx > 0.96 && w > 15) centralCinema(k, w, Math.max(7.6, h))
   else if (id === 'w147487996' && nx < -0.94 && w > 23) plainWall(k, w, h, false)
-  else if (id === 'w1047162156' && nx < -0.93 && w > 8) {
-    cover(k, w, h, 'stock:#d1bfa1')
-    for (const y of [2.75, 5.97]) row(k, w, y, 3, 1.91, '#443c35')
-    k.box(0, 0.55, 0.089, w, 1.1, 0.164, 'brick:#b89183')
-  } else if (id === 'w147456496' && nz > 0.74 && z > -395 && w > 2.24) {
+  else if (id === 'w147456496' && nz > 0.74 && z > -395 && w > 2.24) {
     // Vertical piers and folded metal parapet of Blundell Court.
     cover(k, w, h, 'brick:#a67a67')
     k.box(0, h - 0.845, 0.113, w, 1.69, 0.136, 'metal:#807e79')
@@ -496,7 +505,9 @@ export function eastFacade(
         // past the bridge as the music shop's street window.
         const u = w * ((i + 0.5) / 4 - 0.5)
         const paint = ['#374441', '#4c3345', '#353537', '#393b3b'][i]
-        shop(k, u, w / 4 - 0.19, paint, 'retailWindow:#d9cbb5', label, trim)
+        const span = w / 4 - 0.19
+        shop(k, u, span, paint, ['#564b40', '#5b454a', '#413c39', '#37383a'][i], label, trim)
+        k.at(u, 0, 0, 0, () => courtDisplay(k, span, i))
         if (i < 3) hanging(k, u + 1.877, ['FRAMING', 'Bravissimo', 'T & D'][i], paint, i === 1)
         if (!i)
           for (const [x, y, a, b] of [
@@ -539,8 +550,9 @@ export function eastFacade(
       k.box(w / 2 - 0.212, 0.346 + i * 0.713, 0.067, 0.465, 0.291, 0.122, 'brick:#b89784')
   } else if (id === 'w135595261' && nx < -0.72 && nz < -0.59 && x > 219 && w > 7) {
     georgian(k, w, h, brick, 3)
-    shop(k, 0, w - 0.124, '#322c29', 'retailWindow:#b69871', 'CAMBRIDGE LEATHER BAGS', trim)
-    hanging(k, 1.99, 'LEATHER', '#483129')
+    leatherHeads(k, w, 3.54 + ((h - 3.54) * 0.51) / (h > 11.5 ? 3 : 2) + 1.775 / 2)
+    shop(k, 0, w - 0.124, '#3e332e', '#936348')
+    leatherFront(k, w - 0.124)
   } else if (id === 'w147456510' && nx < -0.92 && w > 4) {
     cover(k, w, h, brick)
     k.box(0, 1.719, 0.096, w, 3.491, 0.173, bath)

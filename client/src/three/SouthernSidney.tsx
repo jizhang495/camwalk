@@ -18,7 +18,13 @@ import { frontageLevels, Panels } from './MarketPhoto'
 import { nightGlow } from './materials'
 import { sidneyPhotos } from './sidneyPhotos'
 import { bicycle } from './furniture'
-import { dressForm } from './blocks/displayForms'
+import { sidneyNext } from './sidneyNext'
+import { sidney16, sidney16Brick } from './sidney16'
+import { sidney18 } from './sidney18'
+import { unitMarket, unitSidney } from './sidneyCorner'
+import { market2 } from './market2'
+import { sidneyMarks } from './sidneyMarks'
+import { sidneyFostersFront } from './sidneyFostersFront'
 import { chancelButtress, holyTrinityChancel } from './holyTrinityChancel'
 
 // Street-facing OSM way segments in walking order. Keep the measured turns
@@ -28,11 +34,11 @@ const next: Wall = [
   [226.08, -234.69],
   [237.7, -210.63],
 ]
-const itsu: Wall = [
+const no16: Wall = [
   [222.51, -243.64],
   [226.08, -234.69],
 ]
-const jack: Wall = [
+const no18: Wall = [
   [217.18, -253.39],
   [222.51, -243.64],
 ]
@@ -64,6 +70,7 @@ const taylor: Wall = [
   [209.38, -246.77],
   [200.3, -276.66],
 ]
+const unitEnd = 0.294 // Unit A ends where the Market Passage frontage begins.
 const market: Wall = [
   [199.85, -243.49],
   [209.38, -246.77],
@@ -87,7 +94,7 @@ const trinity: Vec2[] = [
   [188.19, -219.96],
 ]
 const nave: Wall[] = trinity.map(([x, z], i) => [trinity[(i + 1) % trinity.length], [x, z]])
-// The previously surveyed rear of Next and flat shop canopy at itsu
+// The previously surveyed rear of Next and flat shop canopy at No. 16
 // differ considerably from the retained historic facades at the pavement.
 export const southSidneyHeight: Record<string, number> = {
   w1047150807: 8.61,
@@ -96,8 +103,8 @@ export const southSidneyHeight: Record<string, number> = {
 }
 const walls: Record<string, Wall[]> = {
   w1047150807: [next],
-  w1047150808: [itsu],
-  w1047150809: [jack],
+  w1047150808: [no16],
+  w1047150809: [no18],
   w229676052: [marks],
   w229676053: [bank, annexe, returnWall],
   w229676051: [bootsFront],
@@ -158,130 +165,6 @@ const k6 = [
   [212.75, -214.7],
 ] as const
 const images = [
-  photo(99, 500, 333, 1.03, marks, (p) => {
-    // Separate glass displays, lettering and parapets. A second exposure
-    // from the opposite direction restores the obscured entrance below.
-    p.patch(marks, 0, 0.692, 5.74, 12.03, [50, 66, 488, 1, 497, 159, 36, 181], 0.084)
-    p.patch(marks, 0.363, 0.692, 0.145, 4.112, [235, 225, 498, 226, 499, 316, 233, 296], 0.14)
-  }),
-  photo(98, 500, 336, 1.08, marks, (p) => {
-    p.patch(marks, 0, 0.365, 0.15, 4.095, [260, 203, 418, 201, 418, 289, 259, 267], 0.15)
-  }),
-  photo(16, 500, 375, 1.05, marks, (p) => {
-    p.patch(marks, 0.691, 1, 4.12, 11.989, [75, 77, 445, 76, 495, 333, 38, 333], 0.111)
-  }),
-  photo(1020, 960, 640, 1.29, marks, (p) => {
-    p.patch(marks, 0.689, 1, 0.16, 4.15, [604, 303, 848, 286, 850, 393, 601, 353], 0.147)
-    p.patch(marks, 0, 0.69, 4.064, 5.837, [794, 243, 928, 214, 925, 269, 795, 278], 0.194)
-  }),
-  photo(15, 500, 375, 1.12, marks, (p) => {
-    p.patch(marks, 0.098, 0.594, 4.067, 5.818, [4, 257, 495, 256, 494, 318, 2, 320], 0.202)
-  }),
-  // Mr Ignavy, Geograph 5293057. Fit each lit display independently.
-  // The central opening is below the oriel at 42.6% of the measured wall.
-  photo(110, 500, 375, 0.89, next, (p) => {
-    p.patch(next, 0.105, 0.312, 0.201, 3.13, [95, 105, 199, 121, 199, 235, 95, 245], 0.175)
-    p.patch(next, 0.335, 0.517, 0.09, 3.13, [227, 159, 279, 165, 279, 230, 227, 233], 0.09)
-    p.patch(next, 0.54, 0.789, 0.201, 3.13, [323, 146, 401, 159, 401, 217, 323, 226], 0.175)
-  }),
-  photo(109, 500, 375, 1.03, next, (p) => {
-    p.patch(next, 0.793, 1, 0.201, 3.13, [280, 182, 475, 166, 475, 302, 280, 285], 0.175)
-  }),
-  photo(82, 960, 840, 1.18, next, (p) => {
-    p.patch(next, 0, 1, 4.36, 8.63, [427, 275, 909, 363, 922, 449, 427, 393], 0.121)
-    p.gable(
-      span(next, 0.286, 0.566),
-      8.6,
-      11.73,
-      [
-        [587, 298],
-        [655, 200],
-        [726, 314],
-      ],
-      0.129
-    )
-    p.level = base(itsu)
-    p.patch(itsu, 0, 1, 4.33, 10.28, [47, 124, 447, 198, 446, 396, 44, 373], 0.094)
-    p.gable(
-      span(itsu, 0.322, 0.852),
-      10.25,
-      13.62,
-      [
-        [178, 132],
-        [292, 31],
-        [388, 177],
-      ],
-      0.116
-    )
-    p.patch(itsu, 0, 1, 2.08, 4.4, [51, 382, 458, 403, 460, 522, 56, 519], 0.185)
-  }),
-  photo(80, 960, 720, 1.26, itsu, (p) => {
-    p.patch(itsu, 0, 0.698, 0.118, 3.432, [444, 319, 957, 269, 959, 559, 443, 520], 0.197)
-    p.patch(itsu, 0.697, 1, 0.119, 3.454, [802, 332, 953, 318, 958, 560, 804, 550], 0.196)
-    p.level = base(jack)
-    p.patch(jack, 0, 1, 0.148, 3.694, [79, 353, 262, 344, 262, 506, 82, 489], 0.201)
-  }),
-  photo(83, 500, 753, 1.2, jack, (p) => {
-    p.patch(jack, 0, 1, 4.35, 16.33, [154, 175, 424, 52, 442, 407, 134, 440], 0.121)
-  }),
-  photo(84, 960, 720, 1.51, jack, (p) => {
-    p.patch(jack, 0, 1, 3.601, 4.411, [478, 293, 817, 235, 821, 262, 482, 326], 0.173)
-  }),
-  // Joshua Taylor's old department store wraps onto Market Street.
-  photo(134, 960, 1253, 1.09, market, (p) => {
-    p.patch(market, 0, 0.349, 0.131, 3.491, [530, 726, 898, 698, 949, 1092, 533, 1081], 0.161)
-    p.patch(market, 0.349, 0.576, 0.132, 3.493, [196, 761, 382, 741, 359, 1056, 182, 1050], 0.151)
-    p.patch(market, 0.575, 0.818, 0.129, 3.487, [238, 766, 363, 747, 354, 1042, 241, 1044], 0.17)
-    p.patch(market, 0.817, 1, 0.129, 3.488, [552, 722, 738, 714, 755, 1086, 558, 1072], 0.165)
-    p.patch(taylor, 0, 0.294, 4.12, 8.84, [96, 316, 853, 85, 892, 583, 72, 677], 0.124)
-    p.patch(taylor, 0, 0.294, 0.13, 4.16, [80, 680, 906, 602, 940, 1095, 100, 1054], 0.183)
-    p.patch(taylor, 0.003, 0.053, 0.347, 2.523, [207, 849, 298, 847, 299, 1011, 201, 1010], 0.199)
-    p.patch(taylor, 0.109, 0.167, 0.344, 1.449, [532, 925, 706, 924, 710, 1026, 534, 1021], 0.2)
-    for (const u of [0.092, 0.156, 0.221])
-      p.patch(taylor, u - 0.021, u + 0.021, 8.74, 9.73, [458, 146, 559, 107, 570, 160, 472, 195], 0.153)
-  }),
-  photo(103, 500, 375, 1.11, market, (p) => {
-    p.patch(market, 0, 1, 4.1, 8.823, [79, 65, 309, 3, 310, 164, 68, 201], 0.112)
-  }),
-  photo(804, 960, 1283, 1.04, scribbler, (p) => {
-    p.patch(scribbler, 0, 1, 3.972, 10.32, [309, 183, 635, 180, 674, 751, 259, 751], 0.109)
-    p.patch(scribbler, 0, 1, 0.091, 4.061, [253, 763, 676, 763, 692, 1125, 224, 1126], 0.147)
-    p.patch(scribbler, 0.073, 0.398, 0.168, 2.565, [533, 879, 652, 880, 652, 1114, 533, 1114], 0.156)
-  }),
-  photo(221, 960, 1314, 0.82, bank, (p) => {
-    // Alfred Waterhouse's banded facade. Deep oriels, two shaped gables
-    // and the clock sit out from the main wall with independent relief.
-    p.patch(bank, 0, 0.813, 1.22, 11.514, [69, 431, 684, 409, 697, 751, 65, 758], 0.133)
-    p.patch(bank, 0.807, 1, 0.138, 11.535, [684, 392, 767, 389, 814, 809, 655, 806], 0.181)
-    p.patch(bank, 0.015, 0.789, 0.49, 1.244, [217, 754, 338, 752, 338, 773, 216, 774], 0.146)
-    p.patch(bank, 0, 0.025, 0.505, 1.594, [205, 741, 231, 742, 231, 772, 205, 772], 0.145)
-    p.patch(bank, 0.779, 0.817, 0.476, 1.414, [205, 741, 231, 742, 231, 772, 205, 772], 0.153)
-    p.patch(bank, 0.82, 0.988, 0.092, 5.492, [669, 600, 808, 595, 805, 804, 673, 802], 0.401)
-    p.patch(bank, 0.814, 0.923, 5.419, 10.746, [690, 399, 759, 396, 769, 592, 695, 599], 0.194)
-    p.patch(bank, 0.008, 0.234, 11.36, 12.118, [70, 405, 246, 396, 250, 431, 70, 440], 0.151)
-    p.patch(bank, 0.563, 0.813, 11.36, 12.25, [494, 381, 684, 373, 681, 426, 491, 435], 0.153)
-    for (const [a, b] of [
-      [0.045, 0.198],
-      [0.598, 0.76],
-    ]) {
-      p.patch(bank, a, b, 8.284, 12.891, [99, 359, 209, 355, 211, 525, 96, 528], 0.392)
-      p.gable(
-        span(bank, a, b),
-        12.852,
-        15.444,
-        [
-          [100, 354],
-          [162, 273],
-          [206, 349],
-        ],
-        0.391
-      )
-    }
-    for (const wall of [span(bank, 0.814, 0.971), clockSide(-1), clockSide(1)]) {
-      p.patch(wall, 0, 1, 11.104, 15.441, [691, 231, 752, 228, 758, 381, 698, 385], 0.199)
-      p.patch(wall, 0.122, 0.878, 12.164, 14.632, [696, 289, 749, 286, 750, 344, 695, 347], 0.219)
-    }
-  }),
   photo(205, 960, 718, 0.89, annexe, (p) => {
     p.patch(annexe, 0, 0.509, 1.15, 11.504, [560, 314, 692, 295, 715, 619, 569, 616], 0.121)
     p.patch(annexe, 0.506, 1, 1.151, 11.503, [700, 298, 849, 307, 870, 620, 720, 618], 0.118)
@@ -347,21 +230,12 @@ const images = [
   }),
 ]
 
-function clockSide(direction: number): Wall {
-  const u = direction > 0 ? 0.971 : 0.814,
-    zin = direction > 0 ? -0.031 : -2.847,
-    zout = direction > 0 ? -2.847 : -0.031
-  return [point(bank, u, zin), point(bank, u, zout)]
-}
 const limestone = 'stone:#cebfa9',
   shadow = 'stone:#94816d',
   coping = 'stone:#e4d5ba',
-  red = 'brick:#ad6751',
-  slate = 'slate:#645854',
   iron = 'metal:#272729'
 // Three-dimensional gable cheeks run into the existing roof surface.
-// The photographic triangle covers the street face only.
-function gable(k: Kit, x: number, y: number, w: number, h: number, finish: string, d = 0.06) {
+function gable(k: Kit, x: number, y: number, w: number, h: number, finish: string, d: number, roof: string) {
   k.tri([x - w / 2, y, d], [x + w / 2, y, d], [x, y + h, d], finish)
   k.tri([x, y + h, d], [x + w / 2, y, d], [x - w / 2, y, d], finish)
   for (const s of [-1, 1]) {
@@ -372,7 +246,7 @@ function gable(k: Kit, x: number, y: number, w: number, h: number, finish: strin
       Math.hypot(w * 0.5, h),
       0.139,
       2.33,
-      slate,
+      roof,
       0,
       0,
       -s * Math.atan2(h, w * 0.5)
@@ -393,52 +267,7 @@ function gable(k: Kit, x: number, y: number, w: number, h: number, finish: strin
 }
 function fosters(k: Kit) {
   local(k, bank, (W) => {
-    k.box(W * 0.5, 0.245, 0.098, W, 0.493, 0.28, limestone)
-    k.box(W * 0.5, 1.161, 0.11, W, 0.092, 0.239, limestone)
-    for (const y of [4.391, 7.997, 11.45]) {
-      k.box(W * 0.4, y, 0.12, W * 0.8, 0.123, 0.239, coping)
-      k.box(W * 0.4, y - 0.084, 0.099, W * 0.8, 0.077, 0.182, shadow)
-    }
-    for (const u of [0.12, 0.679]) {
-      const x = W * u
-      k.box(x, 11.668, -0.342, 4.422, 0.774, 0.824, limestone)
-      k.box(x, 10.535, 0.175, 3.154, 4.773, 0.381, limestone)
-      gable(k, x, 12.83, 3.46, 2.57, red, 0.303)
-      for (const y of [8.25, 11.587, 12.841]) k.box(x, y, 0.284, 3.624, 0.131, 0.49, coping)
-      for (const s of [-1, 1]) {
-        k.box(x + s * 1.613, 10.619, 0.145, 0.167, 4.85, 0.452, coping)
-        k.cyl(x + s * 1.633, 13.187, 0.211, 0.014, 0.178, 0.605, limestone, 8)
-        k.box(x + s * 0.973, 8.036, 0.258, 0.169, 0.339, 0.375, shadow)
-      }
-      k.cyl(x, 15.565, 0.251, 0.027, 0.165, 0.596, coping, 8)
-    }
-    for (const x of [6.73, 12.378]) {
-      k.box(x, 13.04, -2.155, 0.676, 2.557, 0.974, red)
-      k.box(x, 14.349, -2.155, 0.784, 0.149, 1.028, coping)
-    }
-    const tx = 0.892 * W,
-      tz = -1.38
-    k.box(tx, 12.846, tz, 3.265, 5.241, 2.945, red)
-    for (const y of [4.632, 11.374, 12.081, 14.638, 15.427]) k.box(tx, y, tz, 3.872, 0.158, 3.337, coping)
-    k.box(tx, 2.765, 0.175, 3.39, 5.438, 0.409, limestone)
-    for (const s of [-1, 1]) {
-      k.box(tx + s * 1.536, 2.379, 0.312, 0.201, 4.658, 0.464, coping)
-      k.box(tx + s * 1.626, 13.461, -0.014, 0.136, 4.026, 0.301, coping)
-      k.cyl(tx + s * 1.496, 15.738, -0.017, 0.019, 0.173, 0.706, limestone, 8)
-    }
-    k.box(tx, 4.818, 0.403, 3.564, 0.145, 0.591, limestone)
-    k.cyl(tx, 15.915, tz, 1.403, 1.948, 0.933, slate, 8)
-    k.cyl(tx, 16.474, tz, 1.484, 1.535, 0.25, limestone, 8)
-    k.cyl(tx, 16.89, tz, 1.089, 1.363, 0.726, red, 8)
-    k.cyl(tx, 18.167, tz, 0.501, 1.229, 1.93, slate, 8)
-    k.cyl(tx, 19.732, tz, 0.352, 0.541, 1.214, limestone, 8)
-    k.cyl(tx, 20.986, tz, 0.011, 0.519, 1.338, slate, 8)
-    k.cyl(tx, 21.779, tz, 0.011, 0.036, 0.596, iron, 6)
-    for (let j = 0; j < 8; j++)
-      k.at(tx, 0, tz, j * Math.PI * 0.25, () => {
-        k.box(0, 16.864, 1.187, 0.283, 0.512, 0.072, 'leaded:#312d2c')
-        k.box(0, 19.73, 0.441, 0.137, 0.678, 0.072, iron)
-      })
+    sidneyFostersFront(k, W)
     for (let i = 0; i < 5; i++) {
       const x = 2.44 + i * 2.476
       const y = terrainHeight(...point(bank, x / W, 1.148)) - base(bank)
@@ -452,7 +281,7 @@ function fosters(k: Kit) {
       k.box(W / 2, 0.724, 0.153, W, 1.448, 0.126, limestone)
       for (const y of [1.166, 4.295, 7.659, 11.5]) k.box(W / 2, y, 0.128, W, 0.118, 0.21, limestone)
       for (const t of edge === annexe ? [0.285, 0.778] : [0.546])
-        gable(k, W * t, 11.42, W * 0.351, 2.56, limestone, 0.081)
+        gable(k, W * t, 11.42, W * 0.351, 2.56, limestone, 0.081, 'slate:#645854')
       k.cyl(0.055, 5.731, 0.166, 0.066, 0.066, 11.43, iron, 7)
     })
 }
@@ -511,152 +340,16 @@ function church(k: Kit) {
   })
 }
 function shops(k: Kit) {
-  // Fascias, slim posts and mullions follow the glazing plane. Recess the
-  // plinth slightly to retain deep shadows beneath the shop windows.
-  function fascia(
-    edge: Wall,
-    h: number,
-    top: number,
-    posts: number[],
-    frame: string,
-    ledge = limestone,
-    end = 1
-  ) {
-    local(k, edge, (width) => {
-      const W = width * end
-      k.box(W * 0.5, 0.114, 0.062, W, 0.224, 0.168, frame)
-      k.box(W * 0.5, h, 0.153, W, 0.117, 0.303, frame)
-      k.box(W * 0.5, top, 0.095, W, 0.162, 0.332, ledge)
-      for (const u of posts) {
-        const hPost = h - 0.84
-        k.box(u * W, hPost * 0.5, 0.18, 0.104, hPost, 0.13, frame)
-      }
-      for (const x of [0.045, W - 0.045]) {
-        k.box(x, h * 0.5, 0.134, 0.122, h, 0.221, frame)
-        k.cyl(x, top * 0.5, 0.128, 0.041, 0.049, top, iron, 7)
-      }
-    })
-  }
-  fascia(marks, 5.79, 12, [], 'metal:#484038')
-  fascia(next, 4.47, 8.57, [], iron)
-  fascia(itsu, 4.38, 10.25, [0.076, 0.919], '#ded7c9')
-  fascia(jack, 4.39, 16.359, [0.065, 0.339, 0.523, 0.675, 0.916], '#44352c')
-  fascia(taylor, 4.118, 8.81, [0.348, 0.628], 'metal:#1e4432', iron, 0.294)
-  fascia(market, 4.12, 8.811, [0.071, 0.416, 0.918], 'metal:#21422c')
-  fascia(scribbler, 3.99, 10.316, [0.096, 0.418, 0.623, 0.933], '#929054')
-  local(k, taylor, (W) => {
-    for (const x of [0.092, 0.156, 0.221]) {
-      k.box(W * x, 9.251, -0.477, 1.415, 0.968, 1.193, iron)
-      k.box(W * x, 9.79, -0.388, 1.615, 0.142, 1.362, slate)
-    }
-    for (let i = 0; i < 42; i++)
-      k.box(0.196 + i * 0.209, 3.306, 0.295, 0.209, 0.097, 0.361, i % 2 === 0 ? '#ddded4' : '#2c7352', 0.389)
-    k.sign(1.309, 4.797, 0.148, 1.847, 0.281, 'SIDNEY STREET', '#e8e5d6', '#27231f')
+  local(k, no16, (width) => {
+    gable(k, width * 0.584, 10.235, width * 0.53, 3.412, sidney16Brick, 0.142, 'plainClay:#84665a')
+    sidney16(k, width)
   })
-  local(k, market, (W) => {
-    for (let i = 0; i < 47; i++)
-      k.box(0.181 + i * 0.21, 3.2, 0.302, 0.21, 0.112, 0.412, i % 2 === 0 ? '#ddded4' : '#2c7352', 0.44)
-    for (const f of [0.009, 0.351, 0.435, 0.577, 0.821, 0.991])
-      k.box(f * W, 1.672, 0.199, 0.134, 3.34, 0.159, 'metal:#1f3f2d')
-    for (const y of [0.211, 2.697, 3.22]) k.box(W * 0.5, y, 0.198, W, 0.117, 0.163, 'metal:#1f3c2e')
-    k.box(W * 0.433, 1.34, 0.194, 1.565, 2.679, 0.088, 'glass:#473f32')
-    for (const f of [0.35, 0.432, 0.514]) k.box(W * f, 1.371, 0.236, 0.076, 2.677, 0.129, 'metal:#1a3828')
-    for (const f of [0.417, 0.447]) k.cyl(W * f, 1.171, 0.32, 0.022, 0.024, 0.612, 'metal:#d8ad71', 8)
-    k.sign(W * 0.53, 3.714, 0.226, W * 0.936, 0.621, 'PIZZA PILGRIMS', '#173d2d', '#fff6e5')
-    k.sign(1.017, 4.832, 0.128, 1.809, 0.279, 'MARKET STREET', '#e8e5d6', '#27231f')
-    for (let j = 0; j < 3; j++) {
-      const x = W * (0.188 + j * 0.312)
-      k.box(x, 9.236, -0.439, 1.412, 1.042, 1.296, '#564e44')
-      k.box(x, 9.291, 0.241, 1.277, 0.881, 0.126, 'sash:#d7cab1')
-      k.box(x, 9.813, -0.279, 1.625, 0.163, 1.372, slate)
-    }
-  })
-  local(k, itsu, (W) => gable(k, W * 0.584, 10.235, W * 0.53, 3.412, red))
-  local(k, next, (W) => {
-    gable(k, W * 0.426, 8.527, W * 0.28, 3.171, red)
-    const trim = 'metal:#353432'
-    const brick = 'brick:#a47666'
-    const mid = 0.426 * W
-    const half = 0.091 * W
-    // Recessed side access, brick jambs and projecting head moulding.
-    k.box(W * 0.048, 1.61, 0.085, W * 0.095, 3.16, 0.105, 'metal:#44464b')
-    k.box(W * 0.048, 1.12, 0.165, 0.048, 2.24, 0.097, trim)
-    k.box(W * 0.048, 2.24, 0.165, W * 0.096, 0.07, 0.097, trim)
-    for (const [x, width] of [
-      [0.1, 0.012],
-      [0.3235, 0.023],
-      [0.5285, 0.023],
-      [0.791, 0.01],
-    ])
-      k.box(W * x, 1.57, 0.22, W * width, 3.14, 0.44, brick)
-    k.box(W / 2, 4.35, 0.22, W, 0.26, 0.463, limestone)
-    k.box(W / 2, 4.187, 0.217, W, 0.075, 0.385, trim)
-    k.box(W / 2, 3.66, 0.21, W, 1.01, 0.157, trim)
-    k.box(W / 2, 3.129, 0.226, W, 0.064, 0.393, trim)
-    k.sign(mid, 3.648, 0.306, 3.54, 0.945, 'next', '#353432', '#fff5d9', 0, {
-      font: 'Arial',
-      weight: 400,
-      tracking: -0.06,
-      height: 1.02,
-      border: false,
-    })
-    // Place the display forms between the photograph and the glass. The
-    // rail across each window casts a narrow shadow below the fascia.
-    for (const [left, right] of [
-      [0.105, 0.312],
-      [0.54, 0.789],
-      [0.797, 0.996],
-    ]) {
-      const x = (W * (left + right)) / 2
-      const width = W * (right - left)
-      k.box(x, 0.192, 0.285, width, 0.135, 0.438, trim)
-      k.box(x, 2.937, 0.284, width, 0.052, 0.261, trim)
-      k.box(x, 1.673, 0.565, width, 2.861, 0.008, 'plateGlass:#a7b2b6')
-      for (const side of [-1, 1]) {
-        k.box(x + (side * width) / 6, 1.667, 0.54, 0.024, 2.854, 0.061, trim)
-        const u = x + side * width * 0.241
-        k.box(u, 0.314, 0.356, 0.893, 0.145, 0.369, '#ded8c7')
-        k.cyl(u, 2.85, 0.304, 0.067, 0.072, 0.18, trim, 8)
-        k.cyl(u, 2.751, 0.304, 0.059, 0.059, 0.021, '!#fff1c8', 8)
-      }
-      k.at(x, 0.387, 0.145, 0, () => {
-        dressForm(k, -width * 0.241, 0, left < 0.3 ? '#3a4b63' : '#9c5f52', 'jacket')
-        dressForm(k, width * 0.241, 0, left < 0.6 ? '#5a736a' : '#a4835a', 'skirt')
-      })
-    }
-    // Keep the glass doors shut on the existing collision line. Thin
-    // metal rails sit proud of the warm interior and the threshold.
-    k.box(mid, 0.119, 0.205, half * 2, 0.117, 0.416, 'stone:#b3a593')
-    for (const y of [0.253, 2.62]) k.box(mid, y, 0.143, 2 * half, 0.092, 0.081, trim)
-    for (const side of [-1, 1]) {
-      for (const u of [0.012, 0.517, 0.985])
-        k.box(mid + side * half * u, 1.423, 0.156, 0.062, 2.384, 0.098, trim)
-      k.cyl(mid + side * 0.171, 1.275, 0.245, 0.026, 0.026, 0.955, 'metal:#d6c7a7', 8)
-      for (const y of [0.91, 1.64]) k.box(mid + side * 0.171, y, 0.189, 0.045, 0.05, 0.147, trim)
-    }
-    k.box(0.199 * W, 5.904, 0.167, 0.098, 2.718, 0.206, '#b9b4ab')
-    k.box(0.981 * W, 5.805, 0.15, 0.103, 2.72, 0.212, iron)
-  })
-  local(k, jack, (W) => {
-    for (const u of [0.117, 0.31, 0.5, 0.697, 0.882])
-      for (const y of [4.922, 9.131, 13.568]) k.box(u * W, y, 0.14, 1.273, 0.112, 0.294, coping)
-    k.box(W * 0.5, 4.473, 0.392, 2.232, 0.138, 0.881, limestone)
-    k.box(W * 0.5, 5.385, 0.832, 2.278, 0.077, 0.055, iron)
-    for (let j = 0; j < 14; j++) k.box(W * 0.5 - 1.059 + j * 0.162, 4.929, 0.832, 0.035, 0.904, 0.034, iron)
-    for (let i = 0; i < 3; i++) {
-      const x = (0.182 + i * 0.319) * W
-      k.box(x, 3.099, 0.661, 3.403, 0.107, 1.204, '#2a2929', 0.411)
-      k.sign(x, 2.841, 1.224, 3.247, 0.291, 'Jack Wills', '#282628', '#f0e4d2')
-    }
-  })
-  local(k, marks, (W) => {
-    for (const u of [0.004, 0.183, 0.36, 0.541, 0.69, 0.839, 0.984])
-      k.box(u * W, 2.012, 0.192, 0.124, 4.023, 0.158, iron)
-    k.box(W * 0.346, 4.063, 0.174, W * 0.686, 0.132, 0.356, iron)
-    for (const u of [0.089, 0.121, 0.207, 0.262, 0.294]) k.box(W * u, 2.054, 0.169, 0.081, 4.043, 0.139, iron)
-    k.box(W * 0.688, 8.971, 0.107, 0.207, 6.06, 0.235, limestone)
-    k.box(W * 0.348, 5.864, 0.149, W * 0.691, 0.104, 0.493, iron)
-  })
+  local(k, no18, (width) => sidney18(k, width))
+  local(k, scribbler, (width) => market2(k, width))
+  local(k, market, (width) => unitMarket(k, width))
+  local(k, taylor, (width) => unitSidney(k, width * unitEnd))
+  local(k, next, (W) => sidneyNext(k, W))
+  local(k, marks, (W) => sidneyMarks(k, W))
 }
 function Projection({ id, exposure, build }: (typeof images)[number]) {
   // Use the same texture that the detail scheduler observes and upgrades.
@@ -733,7 +426,7 @@ const shopfronts = [
     at: taylor[1],
     view: (
       <Shopfront key="market" site="w1099846442">
-        <MarketPassage start={point(taylor, 0.294)} corner={taylor[1]} />
+        <MarketPassage start={point(taylor, unitEnd)} corner={taylor[1]} />
       </Shopfront>
     ),
   },

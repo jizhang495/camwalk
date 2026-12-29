@@ -75,7 +75,8 @@ const walks: Walk[] = [
   // and looking into the shops on King's Parade and Green Street.
   // https://www.greatercambridgeplanning.org/media/zq2mkxpo/sidney-street.pdf#page=2
   [222, -210, 233.3, -215.9, 0.86, { seconds: 14 }, 1, 'cross'],
-  [242.2, -198.3, 230.6, -193.2, 1.36, { seconds: 14 }, 1, 'cross'],
+  // Leave 0.41 m from the projecting display mullions at M&S (w229676052).
+  [241.98, -198.2, 230.6, -193.2, 1.36, { seconds: 14 }, 1, 'cross'],
   [14.58, -30, 15.65, -42, 0.89, 0.82, 1, 'browseRight'],
   // Live queues and diners replace these browsers and the bakery pair.
   [93, -143, 94.53, -130, 0.66, 0.93, 1, 'browseLeft', true],

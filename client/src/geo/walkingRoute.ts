@@ -394,7 +394,15 @@ export const landmarks = [
     pos: [6, -26.5],
     view: [14, -18],
     pitch: 0.19,
-    aliases: ['inner space', 'nomads', 'parade shops', '5 King’s Parade', '6 King’s Parade'],
+    aliases: [
+      'inner space',
+      'innerspace',
+      'the meditation centre',
+      'nomads',
+      'parade shops',
+      '5 King’s Parade',
+      '6 King’s Parade',
+    ],
   },
   {
     name: 'Gonville & Caius College',

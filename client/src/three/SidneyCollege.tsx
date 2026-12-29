@@ -6,10 +6,14 @@ import { length, yawOf } from './streetPlan'
 import type { Kit } from './kit'
 import { Model } from './Model'
 import { frontageLevels } from './MarketPhoto'
+import { streetThreshold } from './coreFrontage'
 import { wallFooting } from './foundations'
 import { sidneyBellcote } from './sidneyBellcote'
+import { displayStart, sidneyDisplay } from './sidneyDisplay'
 import { sidneyHallRange } from './sidneyHallRange'
 import { sidneyScreen } from './sidneyScreen'
+import { montaguEntrance, montaguWindows } from './sussexWindows'
+import { montaguUpper } from './sidneyMontagu'
 
 // OSM street edges, ordered north to south. All elevations use local
 // coordinates with the origin at the centre of the surveyed frontage.
@@ -432,30 +436,15 @@ function screens(k: Kit) {
   })
 }
 
-// Montagu House turns the corner into Sussex Street. Its brick return
-// rises above the plainer neighbouring shops on the long street frontage.
-function montagu(s: Survey) {
-  s.face(corner, (w) => {
-    s.plane(-w / 2, w / 2, 0, 4.368, 0.087, [315, 841, 696, 829, 302, 1366, 697, 1402])
-    s.plane(-w / 2, w / 2, 4.369, 13.376, 0.089, [392, 106, 675, 58, 312, 839, 692, 831])
-    s.plane(-1.607, 1.607, 4.434, 13.019, 0.273, [432, 100, 610, 68, 382, 836, 635, 825])
-  })
-  s.face(shops, (w) => s.plane(11.27, w / 2, 4.332, 13.37, 0.081, [695, 72, 884, 213, 720, 834, 944, 870]))
-}
-function sussex(s: Survey) {
-  s.face(cafe, (w) => {
-    s.plane(-w / 2, w / 2, 4.381, 13.379, 0.081, [602, 223, 889, 375, 631, 959, 955, 1009])
-  })
-  s.face(corner, () => s.plane(-1.221, 1.221, 13.53, 15.446, -0.135, [416, 57, 528, 44, 413, 159, 532, 149]))
-}
 function little(s: Survey) {
   s.face(shops, (w) => {
     s.plane(-w / 2, -10.92, 0.014, 6.96, 0.085, [68, 13, 656, -2, 63, 475, 651, 506])
     s.plane(-17.883, -14.1, 0.527, 2.986, 0.308, [134, 287, 411, 286, 135, 445, 412, 454])
-    // Window bays in grey Gault brick.
+    // Stop at the first modelled bay. Fit a whole sash over the bookshop.
     for (let j = 0; j < 8; j++) {
       const left = -w / 2 + ((w / 2 + 11.27) * j) / 8,
-        right = -w / 2 + ((w / 2 + 11.27) * (j + 1)) / 8
+        right = Math.min(displayStart, -w / 2 + ((w / 2 + 11.27) * (j + 1)) / 8)
+      if (left >= right) break
       s.plane(left, right, 6.951, 9.685, 0.052, [696, 0, 941, 172])
       if (j >= 2) s.plane(left, right, 4.036, 6.969, 0.048, [698, 0, 948, 174])
     }
@@ -471,14 +460,7 @@ function bookshop(s: Survey) {
     s.plane(-5.326, 2.269, 0.014, 4.081, 0.084, [64, 123, 939, 1, 54, 625, 946, 720])
   })
 }
-function display(s: Survey) {
-  s.face(shops, () => {
-    s.plane(2.257, 6.04, 0.021, 4.053, 0.096, [103, 285, 346, 259, 106, 457, 346, 478])
-    s.plane(6.04, 7.894, 0.021, 4.053, 0.096, [346, 259, 481, 247, 346, 478, 481, 488])
-    s.plane(7.894, 11.27, 0.021, 4.053, 0.096, [481, 247, 661, 229, 481, 488, 661, 505])
-    s.plane(11.036, 11.239, 0.021, 4.053, 0.102, [777, 232, 804, 518])
-  })
-}
+// No. 25 and the corner above it share a single model across three faces.
 function montaguHouse(k: Kit) {
   for (const face of [cafe, corner, shops])
     on(k, face, (w) => {
@@ -488,8 +470,32 @@ function montaguHouse(k: Kit) {
       // The pavement drops around the corner. Keep the windows level
       // and bring the plinth below the low end of each frontage.
       const low = wallFooting(...face, base(face), 0)
-      k.box(0, (0.055 + low) / 2, 0.059, w, 0.055 - low, 0.17, honey)
-      k.box(x, 11.335, -2.238, end - start, 4.056, 4.465, brick)
+      // The recessed shop has its own threshold measured at the door.
+      if (face === shops) {
+        const left = (displayStart - w / 2) / 2
+        k.box(left, (0.055 + low) / 2, 0.059, w / 2 + displayStart, 0.055 - low, 0.17, honey)
+        k.cyl(11.271, (low + 9.62) / 2, 0.332, 0.047, 0.047, 9.62 - low, iron, 8)
+        const [x, z, yaw] = place(shops)
+        const step = streetThreshold(k, 'w147456518', { x, z, yaw }, 6.97)
+        sidneyDisplay(k, step, low)
+      }
+      k.box(x, (0.055 + low) / 2, 0.059, end - start, 0.055 - low, 0.17, honey)
+      // The chamfer and Sidney return meet at slightly over 90 degrees.
+      // Set the deep infill back at that joint so its end cannot emerge
+      // through the upper sashes of the adjoining face.
+      const inset = face === cafe ? 0 : 0.115
+      k.box(
+        x + (face === corner ? inset : -inset),
+        11.335,
+        -2.238,
+        end - start - 2 * inset,
+        4.056,
+        4.465,
+        brick
+      )
+      k.at(x, 0, 0, 0, () =>
+        montaguUpper(k, end - start, face === corner ? 'corner' : face === cafe ? 'sussex' : 'sidney')
+      )
       k.box(x, 4.331, 0.117, end - start + 0.052, 0.139, 0.434, trim)
       for (const y of [13.358, 13.512]) k.box(x, y, 0.039, end - start + 0.258, 0.216, 0.752, '#393333')
       k.box(x, 14.623, -1.074, end - start, 2.95, 0.122, slate, -0.673)
@@ -498,35 +504,16 @@ function montaguHouse(k: Kit) {
         const u = mix(start, end, (j + 0.5) / count)
         k.box(u, 14.464, -0.931, 2.344, 1.94, 1.537, slate)
         k.box(u, 15.426, -1.04, 2.611, 0.135, 1.96, slate)
-        if (face !== corner) {
-          k.box(u, 14.484, -0.164, 1.669, 1.625, 0.12, 'glass:#827e76')
-          for (let t = -2; t < 3; t++) {
-            k.box(u + t * 0.411, 14.484, -0.087, 0.051, 1.702, 0.067, trim)
-            k.box(u, 14.484 + t * 0.409, -0.087, 1.701, 0.055, 0.061, trim)
-          }
+        k.box(u, 14.484, -0.164, 1.669, 1.625, 0.12, 'glass:#827e76')
+        for (let t = -2; t < 3; t++) {
+          k.box(u + t * 0.411, 14.484, -0.087, 0.051, 1.702, 0.067, trim)
+          k.box(u, 14.484 + t * 0.409, -0.087, 1.701, 0.055, 0.061, trim)
         }
       }
       if (face === corner) {
-        k.box(0, 8.526, 0.131, 3.18, 8.474, 0.245, honey)
-        k.box(0, 7.532, 0.342, 3.131, 0.121, 0.552, stone)
-        k.box(0, 7.776, 0.497, 2.884, 0.057, 0.082, trim)
-        for (let i = -7; i <= 7; i++) k.cyl(0.192 * i, 7.671, 0.492, 0.036, 0.051, 0.252, trim, 6)
-        for (const d of [-1, 1]) {
-          k.box(d * 2.299, 1.994, 0.152, 0.083, 3.958, 0.214, honey)
-          k.box(d * 0.903, 11.468, 0.298, 1.976, 0.14, 0.365, trim, 0, 0, -0.292 * d)
-        }
+        montaguEntrance(k, w)
       } else {
-        for (const y of [0.117, 0.786, 3.41]) k.box(x, y, 0.146, end - start, 0.133, 0.226, '#52251f')
-        k.box(x, 1.797, 0.049, end - start, 3.496, 0.11, 'glass:#938578')
-        for (let j = 0; j < 5; j++) {
-          const u = mix(start, end, (j + 0.5) / 5)
-          k.box(u, 2.683, 0.116, (end - start) * 0.137, 0.058, 0.082, '!#f2c797')
-          k.box(u, 2.572, 0.107, (end - start) * 0.118, 0.143, 0.037, '#7d5446')
-        }
-        for (let i = 0; i < 6; i++) k.box(mix(start, end, i / 5), 1.817, 0.177, 0.083, 3.259, 0.138, '#4a3028')
-        k.box(x, 3.504, 0.775, end - start - 0.176, 0.121, 1.566, '#69252c', 0.285)
-        k.box(x, 3.172, 1.49, end - start - 0.175, 0.352, 0.081, '#56202a')
-        k.sign(x, 3.151, 1.536, 2.013, 0.277, 'C O S T A', '#56202a', '#f5ece0')
+        k.at(x, 0, 0, 0, () => montaguWindows(k, end - start, face === cafe))
       }
     })
   on(k, shops, (w) => {
@@ -536,9 +523,7 @@ function montaguHouse(k: Kit) {
     for (let i = 0; i < 3; i++)
       k.box(-12.787, -0.017 + 0.081 * i, 0.377 - i * 0.102, 2.682, 0.089, 0.265, 'pavement:#a59787')
     for (const u of [-10.932, -5.324, 2.29, 11.24]) k.box(u, 2.022, 0.087, 0.149, 4.045, 0.171, 'brick:#bdad98')
-    for (const u of [-10.957, 11.271]) k.cyl(u, 4.771, 0.234, 0.047, 0.047, 9.581, iron, 8)
-    k.box(7.9, 2.036, 0.054, 0.19, 4.028, 0.158, 'brick:#84705d')
-    k.box(6.04, 2.036, 0.054, 0.19, 4.028, 0.158, 'brick:#84705d')
+    k.cyl(-10.957, 4.771, 0.234, 0.047, 0.047, 9.581, iron, 8)
     for (const u of [-17.41, -14.978, -12.601]) {
       k.box(u, 4.382, 0.198, 1.436, 0.095, 0.463, trim)
       k.box(u, 5.249, 0.424, 1.446, 0.051, 0.067, iron)
@@ -561,11 +546,8 @@ export const sidneyCollegeImages = [
   ['wall', gardenWall, 1.323, 640],
   ['range', ranges, 1.154, 640],
   ['oriel', oriels, 1.021, 1446],
-  ['montagu', montagu, 1.149, 1437],
-  ['sussex', sussex, 1.071, 1544],
   ['little', little, 1.056, 638.5],
   ['premier', premier, 1.082, 720],
-  ['bubble', display, 0.809, 720],
   ['oxfam', bookshop, 1.203, 720],
 ] as const
 function Layer({ entry: [file, paint, exposure, height] }: { entry: (typeof sidneyCollegeImages)[number] }) {

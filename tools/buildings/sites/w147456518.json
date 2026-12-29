@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Montagu House",
+      "address": "25 Sidney Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Montagu_House_-_geograph.org.uk_-_6671348.jpg",
+      "windows": "N Chadwick, 24 September 2019. Three white four-light sashes rise above the corner entrance. Carved scrolls flank the lower window. The middle one has a projecting stone balustrade, brackets and a pediment bearing a coloured shield. Recessed sashes and rusticated brick bands continue around both returns."
+    },
+    {
+      "name": "ECCO",
+      "address": "25 Sidney Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Spring_green_in_Sussex_Street_-_geograph.org.uk_-_7739795.jpg",
+      "windows": "John Sutton, 2 April 2024. Dark framed Sussex Street display glass, grilles, transom, lit shelves and a square hanging sign. The earlier Costa signs and awnings have gone."
+    },
+    {
+      "name": "Bubble Pop",
+      "address": "26–27 Sidney Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Trading_on_Sidney_Street_-_geograph.org.uk_-_8212138.jpg",
+      "windows": "Mr Ignavy, 30 October 2025. Two illuminated displays with rounded corners flank a glazed entrance and transom. Four narrow sashes above have a wider gap over the doorway. There is no visible fascia sign."
+    }
+  ],
+  "lastVerified": "2026-12-29",
+  "issues": [
+    "The mapped ECCO shop n302362884 faces the Sussex Street corner at No. 25. Its present doorway fittings, displays, carving depths and the small devices in the shield are estimates. The two returns meet the chamfer at different apparent angles from the older photograph.",
+    "The mapped shop n847875750 occupies Nos. 26–27. The dusk photograph crops the upper storey and makes the brick look dark. The higher windows, shelf depth and merchandise are estimates."
+  ]
+}
