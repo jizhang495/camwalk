@@ -1,11 +1,17 @@
+import { rng } from '../../../art/pixel'
+import type { Vec2 } from '../../../geo'
 import { absolute, type Kit } from '../../kit'
+import { clump, foliage, leafSprays, leafyShrub } from '../../plants'
 import { regionalDeck } from '../bridgeDecks'
 import type { Place } from '../placePainters'
-import type { P3 } from '../placeParts'
+import { gravelUV, pave, sheet, type P3 } from '../placeParts'
 import {
   bridgeEnd,
   bridgeLength,
   bridgeYaw,
+  gardenLength,
+  gardenStart,
+  gardenYaw,
   gateway,
   onBridge,
   parapetLine,
@@ -22,6 +28,9 @@ import {
 // https://commons.wikimedia.org/wiki/File:1332216_I_ST_JOHN%27S_COLLEGE,_THE_BUILDINGS_SURROUNDING_THE_THIRD_COURT_Cambridge_20260523_0002.jpg
 // Balustrade and gravel, 22 December 2011: https://www.geograph.org.uk/photo/2741271
 // and https://www.geograph.org.uk/photo/2741270
+// West bank looking northeast, Sandy Gerrard, 3 April 2023, CC BY-SA 2.0:
+// https://www.geograph.org.uk/photo/7513070. The sweep of the brick coping,
+// width of gravel, cord, notice and weather marks are estimated from this view.
 // The photograph of 2026 shows the carving of the south side and the gate piers. On
 // the north side the published plate shows a rose and a portcullis in the other
 // order and figures over the piers, too small to name. Spans and panels are
@@ -135,7 +144,7 @@ function voussoirs(k: Kit, arch: Arch, left: number, right: number, top: (s: num
       const back = outline.map(([s, y]): P3 => [s, y, side * face])
       const front = outline.map(([s, y]): P3 => {
         const length = Math.hypot(s - mid[0], y - mid[1]),
-          inset = Math.min(0.9, 0.032 / length)
+          inset = Math.min(0.9, 0.015 / length)
         return [s + (mid[0] - s) * inset, y + (mid[1] - y) * inset, side * (face + out)]
       })
       const centre: P3 = [mid[0], mid[1], side * (face + out)]
@@ -153,11 +162,30 @@ function voussoirs(k: Kit, arch: Arch, left: number, right: number, top: (s: num
 function vault(k: Kit, arch: Arch) {
   const { cy, at } = curve(arch),
     first = Math.asin(Math.max(0, (low - cy) / (arch.rise - cy)))
+  // Carry the stone courses along the barrel. Projecting a vertical part
+  // onto the arch face would stretch a single texel across the whole vault.
   const n = 18
+  let along = 0
   for (let i = 0; i < n; i++) {
     const [s, y] = at(first + ((Math.PI - 2 * first) * i) / n),
       [u, v] = at(first + ((Math.PI - 2 * first) * (i + 1)) / n)
-    quad(k, [s, y, -face], [u, v, -face], [u, v, face], [s, y, face], i % 2 ? shade : worn)
+    const next = along + Math.hypot(u - s, v - y)
+    const a: P3 = [s, y, -face],
+      b: P3 = [u, v, -face],
+      c: P3 = [u, v, face],
+      d: P3 = [s, y, face]
+    const tint = Math.max(y, v) < 0.46 ? 'stone:#968c72' : worn
+    k.tri(a, b, c, tint, [
+      [-face, along],
+      [-face, next],
+      [face, next],
+    ])
+    k.tri(a, c, d, tint, [
+      [-face, along],
+      [face, next],
+      [face, along],
+    ])
+    along = next
   }
 }
 
@@ -178,39 +206,55 @@ function pier(k: Kit, [from, to]: number[], top: number) {
     // back to the face of the pier.
     const nose = side * (face + 0.98),
       back = side * face
-    const quoin = (y: number, top: number, nib: number, grow: number, finish: string) => {
+    const quoin = (y: number, top: number, nib: number, grow: number, finish: string, foot = y) => {
       const a = s - w / 2 - grow,
         c = s + w / 2 + grow,
         tip = nose + side * grow
       const faces: [P3, P3, P3, P3][] = [
         [
           [a, y, back],
-          [s, y, tip],
+          [s, foot, tip],
           [s, nib, tip],
           [a, top, back],
         ],
         [
-          [s, y, tip],
+          [s, foot, tip],
           [c, y, back],
           [c, top, back],
           [s, nib, tip],
         ],
       ]
-      for (const [p, q, u, v] of faces)
-        if (side > 0) quad(k, p, q, u, v, finish)
-        else quad(k, q, p, v, u, finish)
-      return [
+      for (const [p, q, u, v] of faces) sheet(k, side > 0 ? [p, q, u, v] : [q, p, v, u], finish)
+      const corners: P3[] = [
         [a, top, back],
         [s, nib, tip],
         [c, top, back],
-      ] as P3[]
+      ]
+      return side > 0 ? corners : corners.reverse()
     }
-    const roof = (corners: P3[], finish: string) => {
-      const [a, b, c] = side > 0 ? corners : corners.reverse()
-      k.tri(a, b, c, finish)
-    }
-    roof(quoin(low, 0.62, 0.62, 0.06, worn), worn)
-    roof(quoin(0.62, 1.84, 0.68, 0, stone), 'stone:#9d998e')
+    // Algae climb a little higher at the nose. Keep the two stone courses
+    // above this line distinct at water level, even in the shade.
+    quoin(low, 0.12, 0.19, 0.06, 'stone:#756c4c')
+    quoin(0.12, 0.36, 0.36, 0.06, shade, 0.19)
+    sheet(k, quoin(0.36, 0.62, 0.62, 0.06, worn), worn)
+    // Measure along the inclined face. Rain darkens the centre of the
+    // slope, leaving a pale margin along the two weathered arrises.
+    const [a, b, c] = quoin(0.62, 1.84, 0.68, 0, stone)
+    const centre: P3 = [s, (a[1] + c[1] + b[1]) / 3, (back * 2 + nose) / 3]
+    const uv = (p: P3): Vec2 => [p[0], Math.hypot(p[1] - a[1], p[2] - back)]
+    for (const [p, q] of [
+      [a, b],
+      [b, c],
+      [c, a],
+    ])
+      k.tri(
+        p,
+        q,
+        centre,
+        'stone:#bbb6a7',
+        [uv(p), uv(q), uv(centre)],
+        [p === b ? 0.65 : 1, q === b ? 0.65 : 1, 0.33]
+      )
   }
 }
 
@@ -402,6 +446,16 @@ function* balustrade(k: Kit, level: Level) {
     k.box(s, y + 0.895, mid, 0.48, 0.13, run + 0.1, pale)
     k.box(s, y + 0.42, to - side * 0.2, 0.36, 0.74, 0.4, stone)
     for (let j = 0; j < 5; j++) baluster(k, s, y + 0.14, from + side * (0.16 + 0.29 * j), stone)
+    if (side < 0) {
+      // Small red enamel plate on the outer end, just clear of the rising turf.
+      k.at(s, y + 0.122, to, Math.PI, () => {
+        k.box(0, 0, 0.012, 0.48, 0.224, 0.026, '#d7cba9')
+        k.box(0, 0, 0.03, 0.46, 0.204, 0.016, 'enamel:#932b1e')
+        const style = { border: false, weight: 700, font: 'Arial,sans-serif', height: 0.79 }
+        k.sign(0, 0.043, 0.041, 0.36, 0.085, 'PRIVATE', 'transparent', '#fffbee', 0, style)
+        k.sign(0, -0.043, 0.041, 0.43, 0.085, 'NO MOORING', 'transparent', '#fffbee', 0, style)
+      })
+    }
   }
 }
 
@@ -566,7 +620,246 @@ function gate(k: Kit) {
   k.ball(0, 4, 0, 0.035, 0.05, 0.035, gilt)
 }
 
+/** Grey stock brick beside the Fellows' Bowling Green. Keep the courses
+ * level through the sweep, including on the garden side. */
+function gardenWall(k: Kit) {
+  const brick = 'mixedStock:#beb8a6:#a39a88:0.8'
+  const start = -0.5,
+    front = 0.04,
+    back = -0.36
+  const line: Vec2[] = [[start, 5.25]]
+  for (let i = 0; i <= 10; i++) {
+    const t = (Math.PI * i) / 20
+    line.push([5.4 - 2.2 * Math.cos(t), 5.25 - 2.15 * Math.sin(t)])
+  }
+  line.push([gardenLength, 3.1])
+  k.at(gardenStart[0], 0, gardenStart[1], gardenYaw, () => {
+    // Short brick return from the edge of the mapped bank to the stone
+    // gate pier. Keep it behind the pier and clear of both open gate leaves.
+    k.box(-0.53, 2.51, -0.065, 0.28, 5.42, 0.55, brick)
+    k.box(-0.6, 5.246, -0.065, 0.21, 0.108, 0.6, 'stone:#b9a786')
+    for (let i = 1; i < line.length; i++) {
+      const [x, y] = line[i - 1],
+        [u, h] = line[i]
+      quad(k, [x, 0.18, front], [u, 0.18, front], [u, h, front], [x, y, front], brick)
+      quad(k, [u, low, back], [x, low, back], [x, y, back], [u, h, back], brick)
+      k.box(
+        (x + u) / 2,
+        (y + h) / 2,
+        -0.16,
+        Math.hypot(u - x, h - y) + 0.018,
+        0.108,
+        0.47,
+        'stone:#b9a786',
+        0,
+        0,
+        Math.atan2(h - y, u - x)
+      )
+    }
+    quad(
+      k,
+      [start, low, front],
+      [gardenLength, low, front],
+      [gardenLength, 0.18, front],
+      [start, 0.18, front],
+      'stock:#746d50'
+    )
+    sheet(
+      k,
+      [
+        [start, low, back],
+        [start, low, front],
+        [start, 5.25, front],
+        [start, 5.25, back],
+      ],
+      brick
+    )
+    sheet(
+      k,
+      [
+        [gardenLength, low, front],
+        [gardenLength, low, back],
+        [gardenLength, 3.1, back],
+        [gardenLength, 3.1, front],
+      ],
+      brick
+    )
+  })
+}
+
+// Two straight reaches of the west bank, south of the returned parapet.
+const west = (z: number) => -137 - (z + 447.7) * (z < -447.7 ? 0.99 / 3.36 : 3.83 / 17.53)
+
+// The tan spur from w136443034 has a worn, unkerbed edge where it meets
+// the turf. Share its outline between both surfaces and the short grass.
+const verge: Vec2[] = [
+  [-137.15, -448.85],
+  [-137.94, -448.28],
+  [-138.78, -447.37],
+  [-139.14, -446.91],
+  [-139.18, -446.64],
+  [-139.4, -446.1],
+  [-139.64, -445.8],
+  [-139.7, -445.36],
+  [-140.06, -444.7],
+  [-140.16, -444.14],
+  [-140.46, -443.64],
+  [-140.48, -443.32],
+  [-140.81, -442.63],
+  [-141.29, -442.06],
+  [-141.41, -441.55],
+  [-141.83, -440.89],
+  [-143.71, -437.35],
+  [-146.4, -433.74],
+  [-150.8, -428.7],
+]
+
+/** The pale gravel flares out to the pair of parallel walks, w23502260
+ * and w158913979. */
+function approach(k: Kit) {
+  pave(k, [...verge, [-140.83, -430.17], [-137, -447.7], [west(-449.24), -449.24]], -0.028, 'grass:#79a149')
+  pave(
+    k,
+    [...verge, [-152.4, -429.11], [-146.2, -441.4], [-142.1, -450.5], onBridge(19, -3.95)],
+    -0.009,
+    'aggregate:#d6ae7a',
+    gravelUV
+  )
+  pave(
+    k,
+    [
+      onBridge(bridgeLength, 1.82),
+      onBridge(bridgeLength, -1.82),
+      onBridge(18.48, -4.08),
+      verge[0],
+      onBridge(21.8, -4.91),
+      onBridge(24, -4.83),
+      onBridge(26.2, -4.64),
+      onBridge(26, 0.88),
+      onBridge(23, 1.32),
+      onBridge(20.4, 1.76),
+    ],
+    0.004,
+    'looseGravel:#e0d0ac',
+    gravelUV
+  )
+}
+
+/** A low garden cord and tufts beside the water. Stay inside the bank
+ * guard and leave the path up to the west end of the bridge open. */
+function vergePlanting(k: Kit) {
+  const rand = rng(7513070)
+  let last: P3 | undefined
+  for (let i = 0; i <= 8; i++) {
+    const z = -448.72 + i * 2.24,
+      x = west(z) - 0.12,
+      y = k.ground(x, z)
+    const p: P3 = [x, y + 0.145, z]
+    k.cyl(x, y + 0.058, z, 0.013, 0.013, 0.22, iron, 6)
+    if (last) k.rod(...last, ...p, 0.004, iron, 4)
+    last = p
+  }
+  // Short blades across the clipped grass, denser at the ragged edge of
+  // the path and along the cord where the mower misses a narrow strip.
+  for (let i = 1; i < verge.length; i++) {
+    const [a, b] = verge[i - 1],
+      [c, d] = verge[i]
+    const count = Math.round((d - b) * (d < -440 ? 155 : 45))
+    for (let j = 0; j < count; j++) {
+      const t = rand(),
+        z = b + (d - b) * t
+      if (z > -430.25) continue
+      const path = a + (c - a) * t,
+        bank = west(z) - 0.06
+      const x = j % 3 === 0 ? path + rand(0.14) : j % 3 === 1 ? bank - rand(0.19) : path + rand(bank - path)
+      clump(
+        k,
+        [x, k.ground(x, z) - 0.038, z],
+        0.036 + rand(0.036),
+        0.048 + rand(0.044),
+        rand() < 0.7 ? '#79a344' : '#a0ad5c',
+        { seed: rand(6.28), cards: 1, spikes: true }
+      )
+    }
+  }
+}
+
+/** Lateral boughs of the three existing deciduous trees. Their projecting
+ * heads follow the EA first returns, in metres above the Cam. Forks and
+ * density are estimates. Leave gaps around the Third Court gables. */
+function bankCrowns(k: Kit) {
+  const rand = rng(26201064),
+    bark = 'bark:#665d4e'
+  function bough(stem: P3, fork: P3, tint: string, heads: [number, number, number, number][]) {
+    k.rod(...stem, ...fork, 0.087, bark, 6)
+    const leaves = foliage(tint)
+    for (const [x, y, z, radius] of heads) {
+      const split: P3 = [
+        (fork[0] + x) / 2 + rand(0.6) - 0.3,
+        (fork[1] + y) / 2,
+        (fork[2] + z) / 2 + rand(0.6) - 0.3,
+      ]
+      k.rod(...fork, ...split, 0.055, bark, 5)
+      for (let i = 0; i < 5; i++) {
+        const turn = 2.4 * i + rand(0.6)
+        k.rod(...split, x + 0.65 * Math.cos(turn), y - rand(0.5), z + 0.65 * Math.sin(turn), 0.018, bark, 4)
+      }
+      leafSprays(k, [x, y, z], radius, leaves, rand, Math.round(radius * 86))
+    }
+  }
+  // West bank. The outermost sprays descend towards the gravel.
+  const westStem: P3 = [-135.22, 4.8, -462.43]
+  bough(westStem, [-136.3, 7.2, -462.1], '#90a850', [
+    [-137, 9.75, -462.45, 1.6],
+    [-135.75, 11.36, -462.7, 1.67],
+    [-134.3, 11.04, -465.1, 1.65],
+    [-136.4, 6.7, -460.64, 1.15],
+  ])
+  bough(westStem, [-134.2, 7.86, -461.6], '#91ab58', [
+    [-132.9, 11.1, -463.04, 1.65],
+    [-132.67, 9.36, -461.4, 1.42],
+    [-134.48, 8.93, -460.5, 1.55],
+    [-135.14, 6.3, -459.64, 1.12],
+  ])
+  // The two taller crowns meet over the evergreen by the bowling green.
+  const eastStem: P3 = [-109.9, 5.66, -440.34]
+  bough(eastStem, [-110.07, 10.88, -442.46], '#799451', [
+    [-110.38, 14.5, -444.67, 1.65],
+    [-107.7, 14.95, -443.16, 1.78],
+    [-110.17, 15.24, -441.84, 1.78],
+    [-111.68, 13.5, -442.23, 1.55],
+  ])
+  bough(eastStem, [-111.7, 9.57, -440.36], '#6e8849', [
+    [-112.63, 13.17, -440.76, 1.9],
+    [-111.83, 15.24, -439.18, 1.74],
+    [-113.48, 13.27, -437.91, 1.78],
+  ])
+  bough([-107.86, 5.56, -435.28], [-109.56, 10.9, -435.64], '#7c994f', [
+    [-111.57, 15.75, -435.93, 1.87],
+    [-109.9, 14.83, -433.85, 1.83],
+    [-107.04, 15.57, -433.5, 1.75],
+  ])
+}
+
 export default {
+  *paint(k) {
+    absolute(k, () => gardenWall(k))
+    yield
+    approach(k)
+    yield
+    absolute(k, () => {
+      vergePlanting(k)
+      // Dark evergreen understorey visible over the low end of the sweep.
+      for (const [x, z, w, h] of [
+        [-115, -442, 3.5, 3.4],
+        [-116.7, -438, 4.3, 4.8],
+        [-116.5, -435.4, 4.4, 3.1],
+      ])
+        leafyShrub(k, [x, k.ground(x, z) - 0.13, z], w, h, foliage('#456338'), { seed: -x, cards: 125 })
+    })
+    yield
+    absolute(k, () => bankCrowns(k))
+  },
   ribbon(k, f, index) {
     const deck = regionalDeck(f, index)
     if (!deck) return

@@ -17,6 +17,21 @@ export const gateway = { s: 0.42, half: 0.44, check: 0.38, hinge: 0.94, leaf: 0.
 /** The balustrade turns along the west bank for this distance. */
 export const returned = 2.05
 
+// The brick wall round the Fellows' Bowling Green, from the gate pier to the
+// corner of the Master's Garden. Follow w148187173 in the map of the river.
+// The returns of the 1 m survey are up to 3 m inside this line. Keep the
+// coping on the visible shore and use the returns for height only.
+export const gardenStart: Vec2 = [-118.36, -445.69]
+export const gardenYaw = Math.atan2(-25.08, -7.36)
+export const gardenLength = Math.hypot(25.08, 7.36)
+// Local Z points out over the water. The wall is 0.4 m thick.
+function wallCentre(s: number): Vec2 {
+  return [
+    gardenStart[0] + Math.cos(gardenYaw) * s - Math.sin(gardenYaw) * 0.16,
+    gardenStart[1] - Math.sin(gardenYaw) * s - Math.cos(gardenYaw) * 0.16,
+  ]
+}
+
 const block = (s: number, z: number, w: number, d: number): [Vec2, Vec2, Vec2, Vec2] => [
   onBridge(s - w / 2, z - d / 2),
   onBridge(s + w / 2, z - d / 2),
@@ -33,6 +48,24 @@ export const kitchenGate = [-1, 1].map((side) => onBridge(s + leaf / 2 - 0.2, si
 
 export default {
   ways: ['w26201064'],
+  bounds: [-153, -468, -104, -420],
+  // Absolute coping falls from 5.25 to 3.1 m over the Cam. The ground on
+  // the garden side descends another 1.7 m towards the southern end.
+  walls: [
+    ['head', [wallCentre(-0.5), wallCentre(3.4)], 0.4, 2.8],
+    ['sweep', [wallCentre(3.4), wallCentre(4.2)], 0.4, 1.7],
+    ['green', [wallCentre(4.2), wallCentre(10)], 0.4, 1.25],
+    ['bank', [wallCentre(10), wallCentre(16)], 0.4, 1.8],
+    ['garden', [wallCentre(16), wallCentre(gardenLength)], 0.4, 2.25],
+  ],
+  // Environment Agency first returns reach 17–18 m above Cam on the
+  // eastern bank. The stems are estimates inside the canopy. The darker
+  // evergreen is identified only by shape in Geograph 7513070.
+  trees: [
+    [-109.6, -440.7, 15.1, 12.4],
+    [-108.4, -435.4, 16.5, 13.5],
+    [-114.6, -438.6, 9.3, 9.1, 'Taxus'],
+  ],
   solids: [-1, 1].flatMap((side): NonNullable<PlacePlan['solids']> => {
     const name = side < 0 ? 'south' : 'north'
     return [

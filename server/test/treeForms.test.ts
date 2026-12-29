@@ -104,6 +104,18 @@ test('Only surveyed trees take a form, and a tall dark evergreen is a conifer', 
   assert.ok(form(20, 7).branches > form(9, 8).branches)
 })
 
+test('A young tree keeps a stem when the smaller branches disappear', () => {
+  const cell = new Grove()
+  grow(cell, tree(31, 4, 2.5), true)
+  assert.ok(cell.leaves.count > 0)
+  assert.equal(cell.stems.count, 1)
+  grow(cell, tree(32, 18, 10), true)
+  assert.equal(cell.trunks.count, 1)
+  assert.equal(cell.stems.count, 1)
+  cell.clear()
+  assert.equal(cell.stems.count, 0)
+})
+
 test('The distant shapes keep the outline of the near ones', () => {
   for (const [near, far, least] of [
     [woodShape(true), woodShape(true, true), 7],

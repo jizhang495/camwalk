@@ -9,7 +9,10 @@ export default {
   trees: [
     // By New Court and the bridges
     [-131.2, -484.8, 10.2, 11.5, 'Taxus'],
-    [-135, -462.3, 9.5, 6.5],
+    // Crown above the gravel. Peak 13.31 m above Cam, ground 2.23 m.
+    // Spread estimated from the returns and Sandy Gerrard, 3 April 2023,
+    // https://www.geograph.org.uk/photo/7513070 (CC BY-SA 2.0).
+    [-135, -462.3, 11.1, 8.8],
     // Beside the long walks to Queens' Road
     [-256.1, -501.7, 11.7, 15.5, 'Taxus'],
     [-238.3, -468.7, 11, 13.5, 'Quercus ilex'],

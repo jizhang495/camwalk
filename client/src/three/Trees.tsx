@@ -11,6 +11,7 @@ import { homertonLimes } from './regional/homerton'
 import { centreTrees, grantaTrees, regionalTreePoint, trinityTrees, westernTrees } from '../geo/trees'
 import { Model } from './Model'
 import { pavementLift } from './pavementHeight'
+import { queensGrove } from './queensGrove'
 import { walkHeight } from './walkHeight'
 import type { Kit } from './kit'
 import { rng } from '../art/pixel'
@@ -112,10 +113,13 @@ export function garden([twig, bark, normal]: T.Texture[]) {
   }
   function plant(key: string, markers: Marker[], g: Grove, simple = false) {
     g.clear()
-    for (const tree of markers) grow(g, tree, simple)
+    for (const tree of markers) {
+      grow(g, tree, simple)
+      if (tree.id === 't1824') queensGrove(g)
+    }
     const [x, z] = key.split(',').map((n) => (Number(n) + 0.5) * cellWidth)
     const base = draw(trunk, wood, g.trunks),
-      branches = draw(limbs, wood, g.wood)
+      branches = draw(limbs, wood, g.stems, undefined, g.wood)
     const leavesMesh = draw(leaves, foliage.mat, g.leaves, foliage.depth, g.detail)
     leavesMesh.userData.trees = markers.length
     const extras: T.InstancedMesh[] = []
@@ -126,6 +130,8 @@ export function garden([twig, bark, normal]: T.Texture[]) {
       z,
       base,
       branches,
+      stems: g.stems.count,
+      allWood: branches.count,
       leavesMesh,
       extras,
       // Leaves hide most branches of the outer trees, so four sides are enough.
@@ -200,9 +206,11 @@ export function garden([twig, bark, normal]: T.Texture[]) {
     for (const tile of collection) {
       const d = (x - tile.x) ** 2 + (z - tile.z) ** 2
       tile.leavesMesh.visible = d < treeRadius ** 2
-      // Young trees have no trunk of their own, and some evergreens no branches.
-      tile.base.visible = tile.base.count > 0 && d < treeRadius ** 2
-      tile.branches.visible = tile.branches.count > 0 && d < 178 ** 2
+      // Keep thin stems at the front of the branch buffer, visible as
+      // long as the crowns. Distant young trees otherwise float in air.
+      tile.base.visible = tile.base.count > 0 && tile.leavesMesh.visible
+      tile.branches.count = d < 178 ** 2 ? tile.allWood : tile.stems
+      tile.branches.visible = tile.branches.count > 0 && tile.leavesMesh.visible
       // Half a tile nearer, a trunk is a few pixels wide and a branch one or two.
       tile.base.geometry = d < 150 ** 2 ? trunk : farTrunk
       tile.branches.geometry = d < 104 ** 2 ? tile.limbs : farLimbs

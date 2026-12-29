@@ -12,6 +12,9 @@ import { courtEave, riverDrop } from './queensLevels'
 import { riverBanks } from './riverBanks'
 import { silverStreetTurret } from './silverStreetTurret'
 import { essexStreet } from './essexStreet'
+import { archRing, archTop, plate, reveal } from './regional/bodleyMasonry'
+import { panel } from './wallPanel'
+import { lantern } from './blocks/hotelSigns'
 
 // Photo control points in pixels, left to right across the upper edge,
 // then the lower edge. The stepped stonework is real geometry and the
@@ -261,8 +264,8 @@ function chimneys(k: Kit, xs: number[], base: number, high: number, z: number, p
 // The brick courses in the distant photograph are only a few pixels high.
 // Continue the metre-scaled brick scan round each corner instead, including
 // the weathered courses below the low string visible from a punt.
-function riverBrick(k: Kit, w: number, h: number, level: number) {
-  k.box(w / 2, (h - level) / 2, -0.047, w + 0.014, h + level, 0.19, riverClay)
+function riverBrick(k: Kit, w: number, h: number, level: number, finish = riverClay) {
+  k.box(w / 2, (h - level) / 2, -0.047, w + 0.014, h + level, 0.19, finish)
   k.box(w / 2, 0.42 - level, 0.026, w + 0.035, 0.97, 0.138, 'brick:#bdad96')
   k.box(w / 2, 0.174 - level, 0.069, w + 0.04, 0.424, 0.098, 'brick:#929a75')
   k.box(w / 2, 0.936 - level, 0.075, w + 0.08, 0.108, 0.175, 'stone:#fff7dc')
@@ -282,6 +285,50 @@ function blindArch(k: Kit, x: number, y: number, z: number, radius: number, rise
     k.tri(edge(a, 0), edge(b, 0), edge(b, 0.156), brick)
     k.tri(edge(a, 0), edge(b, 0.156), edge(a, 0.156), brick)
   }
+}
+
+// Anthony Foster, Geograph 6999585, 24 August 2021, and SportiWoman's
+// December 2023 lodge.jpg. The lower lights are seen almost edge-on
+// from the river. Keep the splayed stone and twin openings in relief.
+function gateLight(k: Kit, x: number, sill: number, height: number) {
+  const single = x === 0
+  const apex = sill + height
+  const spring = apex - (single ? 0.739 : 0.864)
+  const frame = { x, sill, w: single ? 1.106 : 1.542, spring, apex }
+  const stone = 'honedStone:#d4c9b0'
+  const outer = archRing(frame, 0, 0, 5)
+  const rim = archRing(frame, -0.053, -0.054, 5)
+  const inside = archRing(frame, -0.142, -0.158, 5)
+  reveal(k, outer, outer, 0.029, -0.123, stone, 1)
+  plate(k, outer, [rim], 0.152, stone)
+  reveal(k, rim, inside, 0.152, 0.05, stone, 0.82)
+
+  const lights = (single ? [0] : [-0.285, 0.285]).map((u) => ({
+    x: x + u,
+    w: single ? 0.604 : 0.422,
+    sill: sill + 0.224,
+    spring: spring + 0.042,
+    apex: spring + (single ? 0.502 : 0.417),
+  }))
+  const holes = lights.map((a) => archRing(a, 0, 0, 4))
+  plate(k, inside, holes, 0.102, stone)
+  lights.forEach((a, i) => {
+    const hole = holes[i]
+    reveal(k, hole, hole, 0.102, 0.041, stone, 0.61)
+    plate(k, hole, [], 0.061, 'glass:#41444a')
+    // Narrow rectangular quarries below and through the pointed heads.
+    const lead = '#89877d'
+    const n = single ? 4 : 3
+    for (let col = 1; col < n; col++) {
+      const u = a.x + (col / n - 0.5) * a.w
+      const top = archTop(a, u)
+      panel(k, u, (a.sill + top) / 2, 0.068, 0.014, top - a.sill, lead)
+    }
+    for (let row = 1; row <= 5; row++) {
+      const y = a.sill + ((a.spring - a.sill) * row) / 5
+      panel(k, a.x, y, 0.072, a.w, 0.016, lead)
+    }
+  })
 }
 
 // Keep the opening centred between the existing jambs. A fitted stone
@@ -322,24 +369,8 @@ function bridgePortal(k: Kit) {
     k.box(board, (top + sill) / 2, 0.167, 0.141, top - sill, 0.037, i % 3 ? '#34261c' : '#3e2e23')
   }
   for (const h of [sill + 0.443, spring - 0.474]) k.box(0, h, 0.189, 1.667, 0.059, 0.036, metal)
-  k.box(0, 3.766, 0.25, 0.477, 0.065, 0.463, metal)
-  k.cyl(0, 4.011, 0.368, 0.149, 0.117, 0.39, '!#fbdba1', 6)
-  k.cyl(0, 4.267, 0.368, 0.041, 0.192, 0.127, metal, 6)
-  for (let i = -1; i <= 1; i++) {
-    const a = (i * Math.PI) / 3
-    k.box(
-      0.134 * Math.sin(a),
-      4.005,
-      0.368 + 0.134 * Math.cos(a),
-      0.022,
-      0.424,
-      0.022,
-      metal,
-      0.082 * Math.cos(a),
-      0,
-      -0.082 * Math.sin(a)
-    )
-  }
+  lantern(k, 0, 3.87, 0.52)
+  k.ball(0, 3.915, 0.52, 0.049, 0.051, 0.049, '!#fbdba1')
 }
 
 function lodgeGeometry(k: Kit) {
@@ -399,13 +430,17 @@ function lodgeGeometry(k: Kit) {
       begin = -16.73,
       run = 4.171
     k.box(-0.915, 3.84 - level / 2, -0.216, end - begin, 7.84 + level, 0.401, clay)
-    // Leave the portal and the ends of the timber bridge clear.
-    for (const [a, b] of [
-      [-5.3, -1.84],
-      [1.84, end],
-    ])
-      k.at(a, 0, 0, 0, () => riverBrick(k, b - a, h, level))
-    k.box(0, 3.87 - level / 2, -0.04, 3.67, 7.74 + level, 0.165, riverClay)
+    // Pale pointing and dark fired faces around the gate in both
+    // /queens/lodge.jpg and Geograph 6999585. End behind the two stacks.
+    const gateBrick = 'brick:#c3ccd4:#b29d83:0.98'
+    for (const [a, b, finish] of [
+      [-5.3, -4.2, riverClay],
+      [-4.2, -1.84, gateBrick],
+      [1.84, 4.2, gateBrick],
+      [4.2, end, riverClay],
+    ] as const)
+      k.at(a, 0, 0, 0, () => riverBrick(k, b - a, h, level, finish))
+    k.box(0, 3.87 - level / 2, -0.04, 3.67, 7.74 + level, 0.165, gateBrick)
     // Long tiled ridgeline, joined to the projecting bay at its northern end.
     for (const d of [-1, 1]) {
       k.box(
@@ -424,10 +459,10 @@ function lodgeGeometry(k: Kit) {
     k.box(-0.907, h + 3.4, -run, end - begin, 0.133, 0.175, clay)
     for (const y of [3.844, h - 0.072]) k.box(-0.53, y, 0.122, 30.056, 0.092, 0.228, y < 5 ? trim : metal)
     for (const x of [-4.2, 4.2]) {
-      k.box(x, 6.403 - level / 2, 0.119, 1.211, 12.83 + level, 0.668, riverClay)
+      k.box(x, 6.403 - level / 2, 0.119, 1.211, 12.83 + level, 0.668, gateBrick)
       k.box(x, 0.233 - level, 0.171, 1.223, 0.548, 0.639, 'brick:#9b9570')
       for (const y of [0.544 - level, 3.844, 7.761, 9.747, 12.555, 12.693])
-        k.box(x, y, 0.128, 1.312, 0.128, 0.772, y < 8 ? trim : clay)
+        k.box(x, y, 0.128, 1.312, 0.128, 0.772, y < 8 ? trim : 'plaster:#706858')
     }
     chimneys(k, [-14.1, -10.031], h, 12.274, -2.781)
     for (const x of [-7.231, -1.183, 6.284, 11.993]) {
@@ -443,6 +478,11 @@ function lodgeGeometry(k: Kit) {
       for (const y of [1.147 - level, 3.844, 7.553]) k.box(x, y, z - 0.045, 0.207, 0.073, 0.219, metal)
     }
     bridgePortal(k)
+    for (const x of [-2.337, 2.337]) {
+      gateLight(k, x, 4.71, 2.443)
+      gateLight(k, x, 1.405, 2.362)
+    }
+    gateLight(k, 0, 4.71, 2.443)
     k.box(oriel, 5.388, 0.237, 2.621, 2.745, 0.586, 'portland:#e0cfb8')
     for (const y of [4.041, 6.757]) k.box(oriel, y, 0.34, 2.742, 0.169, 0.623, trim)
     for (const y of [4.79, 7.053]) k.box(northSash, y, 0.115, 1.467, 0.144, 0.229, trim)
@@ -466,15 +506,8 @@ function lodge() {
   // The remaining sheets are small roof panels and individual windows.
   const p = new Panels(1920, 1440, [4, 2])
   p.on(west, () => {
-    // Two stacks frame three pointed windows. Only the upper tips
-    // survive above the bridge on the lower storey in the source view.
     const left: T.Vector4Tuple = [1466, 375, 1544, 537]
     const single: T.Vector4Tuple = [1610, 367, 1664, 516]
-    for (const x of [-2.337, 2.337]) {
-      p.lancet(x, 4.71, 1.542, 2.443, x < 0 ? left : doubleLight)
-      p.lancet(x, 1.405, 1.542, 2.362, x < 0 ? left : doubleLight)
-    }
-    p.lancet(0, 4.71, 1.106, 2.443, single)
     p.lancet(northSash, 1.65, 1.534, 2.078, left)
     p.sheet(
       northSash - 0.625,
