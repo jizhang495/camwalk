@@ -7,6 +7,7 @@ import { terrainBreaks } from '../terrainDrape'
 import { classicsLink } from './classicsLink'
 import { regionalDeck, sighsLevel } from './bridgeDecks'
 import { carterCover, carterRamp } from './carterBridge'
+import { fenCausewayBridge } from './fenCausewayBridge'
 import { abutments, ironParapet, ironRails, ironSpan } from './magdaleneBridge'
 import { jesusLock } from './jesusLock'
 import {
@@ -298,6 +299,7 @@ export function bridgeRibbon(
     if (f.id === 'w30335817') return jesusLock(k, deck)
     if (ironRails.has(f.id)) ironSpan(k, deck, deck[0].rails === 1)
     if (f.id === 'w3992971') abutments(k, deck)
+    const fenLength = fenCausewayBridge(k, deck)
     for (const strip of deck) {
       const { a, b, c, d, rails, walks, start, end, under, cover, tie = 0, centre } = strip
       if (cover && !gallery) {
@@ -313,15 +315,17 @@ export function bridgeRibbon(
         r = lower(b, under[1]),
         s = lower(c, under[2]),
         t = lower(d, under[3])
-      quad(k, l, t, s, r, 'stone:#8b8274')
-      if (rails & 1) quad(k, a, d, t, l, stone)
-      if (rails & 2) quad(k, c, b, r, s, stone)
+      const fen = fenLength !== undefined && start >= 0 && end <= fenLength + 0.001
+      const fascia = fen ? 'castConcrete:#a7a698' : stone
+      quad(k, l, t, s, r, fen ? 'stone:#605f58' : 'stone:#8b8274')
+      if (rails & 1) quad(k, a, d, t, l, fascia)
+      if (rails & 2) quad(k, c, b, r, s, fascia)
       if (rails & 4) quad(k, b, a, l, r, stone)
       // Seal the exposed lip at each dry approach without adding a
       // handrail or obstructing the path of the walking controller.
       if (tie & 1) quad(k, b, a, l, r, surface)
       if (tie & 2) quad(k, d, c, s, t, surface)
-      if (!ramp && (!gallery || !cover) && rails) {
+      if (!fen && !ramp && (!gallery || !cover) && rails) {
         // Flights run down from the deck. At Hills Road the upper
         // return shares this way and occupies the next source segment.
         const cap =

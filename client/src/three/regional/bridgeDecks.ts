@@ -68,6 +68,21 @@ export const regionalDeckDepth = 0.25
 // The enclosed gallery floor is inferred from the roof at 13.98 m ODN.
 export const sighsLevel = 3.64
 
+// The main Fen Causeway span (Roy Hughes, Geograph 7179880, May 2022).
+// The surveyed deck is 4.44 m above game water. Estimate the springing
+// near the local river level, 1.49 m higher in the EA survey. The short
+// intervals close the abutments down to the actual game water plane.
+export const fenCausewayArch = {
+  north: 'w1430230230',
+  road: 'w3993075',
+  south: 'w87285860',
+  stations: [0.003, 0.257, ...Array.from({ length: 25 }, (_, i) => 0.26 + i * 0.02), 0.743, 0.997],
+  height(t: number) {
+    const u = (t - 0.5) / 0.24
+    return Math.abs(u) > 1 ? -0.15 : 3.76 - 2.33 * u * u
+  },
+}
+
 // Absolute metres over the in-game Cam. Samples follow the mapped way in
 // equal fractions of its length, including the curved paths at Equiano.
 // Environment Agency 1 m last-return DSM, using the local water convention
@@ -162,9 +177,9 @@ const profiles: Profile[] = [
   },
   {
     lanes: [
-      { id: 'w1430230230', before: ['w1430230233'], after: ['w1430230231'], reverse: true },
-      { id: 'w3993075', before: ['w37779166'], after: ['w4276106'] },
-      { id: 'w87285860', before: ['w87285856'], after: ['w87285863'], reverse: true },
+      { id: fenCausewayArch.north, before: ['w1430230233'], after: ['w1430230231'], reverse: true },
+      { id: fenCausewayArch.road, before: ['w37779166'], after: ['w4276106'] },
+      { id: fenCausewayArch.south, before: ['w87285856'], after: ['w87285863'], reverse: true },
     ],
     levels: [4.07, 4.36, 4.44, 4.29, 3.95],
     start: 20,
@@ -321,10 +336,13 @@ function makeDeck(roads: Map<string, Feature>, profile: Profile) {
   const { levels, start = 0, end = 0, arch, walks = 0 } = profile
   const tracks = profile.lanes.map((l) => track(roads, l, profile))
   const knots = levels.map((_, i) => i / (levels.length - 1))
+  const first = tracks[0]
+  // Divide all three ways at the same stations for the vault and collision.
+  const fen = first.way.id === fenCausewayArch.north
+  if (fen) knots.push(...fenCausewayArch.stations)
   // At Equiano the walking and cycle decks part at a fork. Split the
   // approach across its middle and meet at the intersection of the two
   // inner kerbs. Only the outside rail continues over a fork.
-  const first = tracks[0]
   const fork = first.way.id === 'w24493044' ? 2 : first.way.id === 'w24493046' ? 1 : 0
   const south = 4.65 / first.total,
     north = 1 - 2.78 / first.total
@@ -441,6 +459,7 @@ function makeDeck(roads: Map<string, Feature>, profile: Profile) {
       if (t >= 1 && profile.end !== undefined) y = end ? y + (tail[i] - y) * ((t - 1) / end) : tail[i]
       p[1] = y
       const thin = y - regionalDeckDepth
+      if (fen && t > 0 && t < 1) return fenCausewayArch.height(t)
       if (arch !== undefined) {
         const u = (2 * (t - arch)) / (1 - arch) - 1
         return -0.15 + (thin + 0.15) * Math.sqrt(Math.max(0, 1 - u * u))

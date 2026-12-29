@@ -71,6 +71,21 @@ test('The Jesus Lock island plinth blocks the lower level and leaves the footbri
   assert.equal(streetClear(x, z, 0, false, walkHeight(x, z)), true)
 })
 
+test('The main Fen Causeway arch clears the Cam under both paths and the road', () => {
+  for (const id of ['w1430230230', 'w3993075', 'w87285860']) {
+    const { point } = roadSection(way(id), 0)
+    const [x, , z] = point(0.5, 0, 0)
+    assert.ok(inCam(x, z))
+    near(regionalDeckHeight(x, z), 4.44, 0.02)
+    assert.equal(regionalDeckHeight(x, z, 3.5), undefined)
+    near(regionalDeckHeight(x, z, 3.9), 4.44, 0.02)
+    const [u, , v] = point(0.33, 0, 0)
+    assert.ok(inCam(u, v))
+    assert.equal(regionalDeckHeight(u, v, 2.25), undefined)
+    assert.ok(regionalDeckHeight(u, v, 2.95)! > 4.2)
+  }
+})
+
 test('The three staggered ways on western Fen Causeway share a level deck and clear both banks', () => {
   for (const id of ['w1430230234', 'w37779165', 'w87285858']) {
     const f = way(id)
