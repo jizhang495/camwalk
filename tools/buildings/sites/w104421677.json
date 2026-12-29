@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Little St Mary’s Church, east gable and vestry",
+      "address": "Trumpington Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_of_St_Mary_the_Less_-_geograph.org.uk_-_7780818.jpg",
+      "windows": "N Chadwick, 16 July 2023, CC BY-SA 2.0. From across Trumpington Street the six-light east window sits between stepped buttresses. A low canopied niche stands left of the sill, a small pointed recess below it and a narrow opening above the tracery. Darker stones mark the head of the gable. The warmer vestry wall has two lower pairs of pointed lights and one upper pair, each under a square hood. The upper course rises towards the church."
+    }
+  ],
+  "issues": [
+    "The window heights, depths of the mouldings, finish of the vestry and pattern of darker stones are estimates. Summer foliage hides much of the right-hand tracery and buttress. The right niche follows the visible left one. The neighbouring building partly obscures the south return.",
+    "The Environment Agency 1 m survey gives heights of 15.6 to 15.8 m near the east ridge. The model retains the surveyed 9.9 m eaves and 15.6 m ridge. The slope of the coping is estimated against the existing wall."
+  ],
+  "lastVerified": "2026-12-29"
+}

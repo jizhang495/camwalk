@@ -25,6 +25,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/3166237
 // https://www.geograph.org.uk/photo/4828901
 // https://www.geograph.org.uk/photo/5342360
+// https://www.geograph.org.uk/photo/6308667 (John Sutton, 29 October 2019)
 // https://cambridge2000.com/cambridge2000/html/0002/P2260174.html
 // Small field stones and flints in wide pale mortar.
 const rubble = 'flint:#e8d3ad',
@@ -32,10 +33,10 @@ const rubble = 'flint:#e8d3ad',
   worn = 'portland:#aca495',
   shade = 'portland:#857d6f',
   spire = 'portland:#b9b5ab',
-  tile = 'slate:#b79a86',
+  tile = 'agedClay:#76543d',
   oak = '#665c4f',
   lead = '#8f9597',
-  louvre = '#5c5a55'
+  louvre = '#a59e8a'
 export const nave = { eaves: 4.5, ridge: 8.3 }
 export const tower = { side: 5.2, strings: [4.45, 8], cornice: 11.7, parapet: 12.2, tip: 22 }
 
@@ -237,7 +238,8 @@ function church(k: Kit, site: Feature) {
     // West, south, east and north. The lower east wall is in the nave.
     for (const i of [0, 1, 2, 3]) {
       if (i === 2 && !level) continue
-      const holes: Opening[] = level === 2 ? [opening(long / 2 - d, 0.74, 8.42, 10.5, 0)] : []
+      const span = i % 2 ? tower.side : long
+      const holes: Opening[] = level === 2 ? [opening(span / 2 - d, 0.56, 8.6, 10.26, 0)] : []
       if (!i && !level) holes.push(opening(long / 2, 1.5, 1.55, 3.95, 0.3))
       wall(
         k,
@@ -248,8 +250,10 @@ function church(k: Kit, site: Feature) {
         rubble,
         holes,
         (list, w, base) => {
-          if (level === 2) lancet(k, list[0].x, 8.42, 0.74, 2.08, rubble, true)
-          else if (!i && !level) westWindow(k, list[0])
+          if (level === 2) {
+            const { x, sill, w, head } = list[0]
+            lancet(k, x, sill, w, head - sill, rubble, true)
+          } else if (!i && !level) westWindow(k, list[0])
           const n = Math.round((to - base) / 0.4),
             h = (to - base) / n
           for (const s of [-1, 1])
@@ -341,17 +345,22 @@ function church(k: Kit, site: Feature) {
         -((i + 1) * Math.PI) / 4 + Math.PI / 2
       )
     }
-    const lucarne = (face: number, y: number, w: number, h: number) =>
+    const lucarne = (face: number, y: number, w: number, h: number, infill = '#23221f') =>
       k.at(0, 0, 0, face, () => {
         const flat = (v: number) => half * (1 - (v - leads) / rise)
         const z = flat(y) + 0.16,
           depth = z - flat(y + h) + 0.1
         for (const s of [-1, 1]) k.box((s * w) / 2, y + h * 0.36, z - depth / 2, 0.12, h * 0.72, depth, ashlar)
         k.box(0, y - 0.04, z - depth / 2 + 0.05, w + 0.24, 0.1, depth, ashlar)
-        panel(k, 0, y + h * 0.42, z - 0.12, w, h * 0.84, '#23221f')
         const top = y + h,
           foot = y + h * 0.66,
           reach = w / 2 + 0.17
+        // The shadow runs up to the apex of the narrow lights, with
+        // pale stone returning from the gable to the recessed opening.
+        const back = z - 0.12,
+          peak = top - 0.08
+        panel(k, 0, (y + foot) / 2, back, w, foot - y, infill)
+        k.tri([-w / 2, foot, back], [w / 2, foot, back], [0, peak, back], infill)
         for (const s of [-1, 1]) {
           const q: Point[] = [
             [s * reach, foot, z + 0.03],
@@ -371,15 +380,26 @@ function church(k: Kit, site: Feature) {
           if (s > 0) f.reverse()
           k.tri(f[0], f[1], f[2], ashlar)
           k.tri(f[0], f[2], f[3], ashlar)
+          const inner: Point[] = [
+            [s * w * 0.42, foot, z + 0.03],
+            [(s * w) / 2, foot, back],
+            [0, peak, back],
+            [0, peak, z + 0.03],
+          ]
+          if (s > 0) inner.reverse()
+          sheet(k, inner[0], inner[1], inner[2], inner[3], worn)
         }
-        k.box(0, y + h * 0.3, z - 0.08, 0.06, h * 0.6, 0.06, ashlar)
+        if (w > 0.4) k.box(0, y + h * 0.3, z - 0.08, 0.06, h * 0.6, 0.06, ashlar)
         k.ball(0, top + 0.22, z, 0.07, 0.11, 0.07, ashlar)
       })
-    for (const f of [0, Math.PI / 2]) lucarne(f, leads + 2.7, 0.34, 1.05)
-    for (const f of [Math.PI, -Math.PI / 2]) {
-      lucarne(f, leads + 0.35, 0.56, 1.6)
-      lucarne(f, leads + 4.6, 0.3, 0.9)
-    }
+    // From the green, two gables face south above the bell opening.
+    // The lower one reads as pale infill. One light projects to the west.
+    lucarne(0, leads + 0.45, 0.56, 1.5, '#ddd7c9')
+    lucarne(0, leads + 4.15, 0.3, 0.9)
+    lucarne(-Math.PI / 2, leads + 3, 0.34, 1.05)
+    lucarne(Math.PI / 2, leads + 2.7, 0.34, 1.05)
+    lucarne(Math.PI, leads + 0.35, 0.56, 1.6)
+    lucarne(Math.PI, leads + 4.6, 0.3, 0.9)
     // The pierced vane carries the letters A and P.
     const t = tower.tip
     k.ball(0, t, 0, 0.15, 0.17, 0.15, ashlar)

@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
-import { terrain, type Kit } from '../kit'
+import { rigid, terrain, type Kit } from '../kit'
 import { spray } from '../blocks/planting'
+import { clump, foliage, leafyShrub } from '../plants'
 import { length, yawOf } from '../streetPlan'
 import {
   figPlanter,
@@ -11,6 +12,7 @@ import {
   planterHeight,
   railHeight,
 } from './castleEndPlan'
+import { thicket } from './ruralParts'
 
 // The visitor yard behind Castle Street, laid with buff-brown bricks, and the
 // low garden wall that divides it from St Peter’s churchyard.
@@ -153,29 +155,28 @@ export function houseGarden(k: Kit) {
       k.box(0, 0.72, 0, 0.46, 1.64, 0.46, 'stock:#c39a80')
       k.box(0, 1.58, 0, 0.56, 0.1, 0.56, cap)
     })
-    const hedge = (a: Vec2, b: Vec2, h: number) =>
-      k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yawOf(a, b), () => {
-        const w = length(a, b),
-          n = Math.ceil(w / 0.5)
-        k.box(0, h / 2 - 0.06, 0, w, h + 0.12, 0.7, 'grass:#4f6a38')
-        for (let i = 0; i < n; i++)
-          for (const s of [-1, 1])
-            k.at(
-              -w / 2 + ((i + 0.5) * w) / n,
-              h * (0.55 + 0.3 * Math.sin(i * 2.1 + s)),
-              s * 0.3,
-              s < 0 ? Math.PI : 0,
-              () => spray(k, 0, 0, 0, 0.21)
-            )
-      })
-    for (const { a, b, h } of houseHedges) hedge(a, b, h)
-    for (const [x, z, r] of [
-      [-242.9, -763.4, 0.55],
-      [-241.2, -763, 0.45],
-      [-234.6, -761.8, 0.7],
-      [-246.4, -766.6, 0.6],
-    ])
-      for (let i = 0; i < 16; i++)
-        k.at(x, 0, z, i * 2.4, () => spray(k, 0, 0.2 + r * 1.6 * ((i * 0.618) % 1), r * 0.6, r * 0.5))
   })
+  // John Sutton, Geograph 6308667, 2019. Low, broken growth between the
+  // hedges shows through the rail. A denser patch sits inside the return.
+  for (const [x, z, width, h] of [
+    [-244.62, -762.92, 0.97, 0.62],
+    [-244.05, -762.81, 0.74, 0.44],
+    [-242.21, -762.54, 0.64, 0.39],
+    [-235.17, -761.24, 1.12, 0.68],
+    [-234.68, -761.89, 0.87, 0.86],
+  ])
+    rigid(k, k.ground(x, z), () =>
+      leafyShrub(k, [x, -0.04, z], width, h, foliage('#628047'), { seed: x, size: 0.28, cards: 45 })
+    )
+  for (const [x, z, h] of [
+    [-244.33, -762.67, 0.51],
+    [-243.7, -762.62, 0.42],
+    [-243.44, -762.78, 0.36],
+    [-242.85, -762.43, 0.49],
+    [-242.48, -762.56, 0.65],
+    [-242, -762.36, 0.47],
+  ])
+    rigid(k, k.ground(x, z), () => clump(k, [x, -0.02, z], h, 0.45, '#879451', { seed: z, cards: 8 }))
+  for (const { a, b, h, depth } of houseHedges)
+    thicket(k, [a, b], depth, h, { rough: 0.055, size: 0.29, sprays: 15 })
 }

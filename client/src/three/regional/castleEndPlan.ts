@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { yawOf } from '../roadPlan'
-import { frameAt, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidLine, solidPost, solidShrub, type Solid } from './solidSpans'
 
 // Walls, railings, posts and stems of Castle End and the Magdalene village.
 // The painters and the route planner both read these figures. Heights are to
@@ -170,10 +170,16 @@ export const gardenRail: Vec2[] = [
   [-233.1, -763],
 ]
 export const railHeight = 1.1
-/** Clipped hedges behind the railings. */
-export const houseHedges: { a: Vec2; b: Vec2; h: number }[] = [
-  { a: [-239.2, -762.4], b: [-236.4, -759.9], h: 0.95 },
-  { a: [-247.6, -764.4], b: [-244.8, -763.6], h: 0.8 },
+/** Clipped hedges behind the railings, with the opening between the bows. */
+export const houseHedges: { a: Vec2; b: Vec2; h: number; depth: number }[] = [
+  { a: [-241.6, -762.48], b: [-239, -761.88], h: 1.16, depth: 0.54 },
+  { a: [-247.6, -764], b: [-244.8, -763.2], h: 0.8, depth: 0.7 },
+]
+// The two domes meet behind the west end of the fence. The 1 m EA first
+// returns reach 3.07 and 3.16 m near (−247, −766), falling towards the House.
+export const houseShrubs: [at: Vec2, width: number, height: number][] = [
+  [[-247.95, -765.85], 3.48, 3.18],
+  [[-246.13, -765.25], 2.62, 2.68],
 ]
 
 // The yard between the wing and the old inn keeps a tall wall of worn gault
@@ -216,7 +222,11 @@ export const stems = {
   maple: { at: [-231.4, -794], girth: 0.24 },
   sycamore: { at: [-246.4, -797.3], girth: 0.42 },
   birch: { at: [-226.3, -752], girth: 0.14 },
-  cherry: { at: [-246, -752], girth: 0.13 },
+  // Sutton's 2019 view and the EA returns leave the centre of the green
+  // open. The 4.23 m crown peaks over the rail, so estimate a stem just
+  // inside it. The smaller tree stands behind the ironwork by the west bow.
+  cherry: { at: [-236.35, -759.25], girth: 0.13 },
+  house: { at: [-243.95, -764.45], girth: 0.065 },
   mallory: { at: [-167.6, -679.5], girth: 0.075 },
 } satisfies Record<string, { at: Vec2; girth: number }>
 // Pollarded limes inside the Castle Street wall, seen from both sides.
@@ -264,7 +274,8 @@ export const castleEndSolids: Solid[] = [
   ...wall('kettles-planter', figPlanter, planterHeight + 0.07, 0.3),
   ...solidLine('kettles-rail', gardenRail, 0.1, railHeight),
   solidPost('kettles-pier', gardenRail[3], 0.46, 1.63, yawOf(gardenRail[2], gardenRail[3])),
-  ...houseHedges.flatMap(({ a, b, h }, i) => solidLine('kettles-hedge-' + i, [a, b], 0.7, h)),
+  ...houseHedges.flatMap(({ a, b, h, depth }, i) => solidLine('kettles-hedge-' + i, [a, b], depth, h)),
+  ...houseShrubs.flatMap(([at, w, h], i) => solidShrub('kettles-shrub-' + i, at, w, h)),
   ...wall('museum-wall', yardWall, yardHeight + 0.09, 0.34),
   ...wall('museum-wall-end', yardEnd, yardHeight + 0.09, 0.34),
   ...solidLine('museum-gate', yardGate, 0.06, 2.05),

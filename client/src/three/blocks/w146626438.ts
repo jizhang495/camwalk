@@ -1,6 +1,8 @@
+import type { Vec2 } from '../../geo'
 import { houseGarden } from '../regional/kettlesGround'
-import { ridgeTile, smallPanes, tile, white } from '../regional/kettlesYard'
-import { slope, surveyFrame, type Wall } from '../regional/surveyFrame'
+import { smallPanes, white } from '../regional/kettlesYard'
+import { sheet, type P3 } from '../regional/placeParts'
+import { surveyFrame, type Wall } from '../regional/surveyFrame'
 import type { Kit } from '../kit'
 import { chimneyPot, masonry, opening } from './botolphMasonry'
 import type { BuildingDetail } from './types'
@@ -10,10 +12,13 @@ import type { BuildingDetail } from './types'
 // were joined and given their bows and round corner in 1957.
 // https://historicengland.org.uk/listing/the-list/list-entry/1126115
 // https://cambridge2000.com/cambridge2000/html/0002/P2260173.html (26 February 2000)
-// https://www.geograph.org.uk/photo/6308667 (29 October 2019)
+// https://www.geograph.org.uk/photo/6308667 (John Sutton, 29 October 2019)
 // https://www.geograph.org.uk/photo/2199602 (north side, 17 December 2010)
-const brick = 'stock:#cfc3a6',
+const brick = 'stock:#e5dfc0:#bfb39a:0.90',
   newer = 'stock:#dcbf9c',
+  tile = 'agedClay:#856f53',
+  upperTile = 'mossyClay:#62533e',
+  ridgeTile = '#6e5844',
   lining = '#a89d86',
   gutter = '#2c2a28',
   leadRoof = 'metal:#8d9498'
@@ -28,6 +33,26 @@ const east = 2.4,
   axis = front / 2
 const sides = [-1, 1]
 
+// A box maps a single metre of procedural tiles over its entire face.
+// Start each sheet along the eave, so both the 165 mm tile width and
+// 100 mm gauge follow the actual lengths on each side of the break.
+function tiledSlope(k: Kit, l: number, r: number, [z, y]: Vec2, [Z, Y]: Vec2, finish: string) {
+  const top: P3[] = [
+    [l, y, z],
+    [r, y, z],
+    [r, Y, Z],
+    [l, Y, Z],
+  ]
+  const t = 0.12 / Math.hypot(z - Z, Y - y)
+  const back = top.map(([u, h, d]): P3 => [u, h - t * (z - Z), d - t * (Y - y)])
+  sheet(k, top, finish)
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    sheet(k, [top[i], back[i], back[j], top[j]], ridgeTile)
+  }
+  sheet(k, back.reverse(), '#473b31')
+}
+
 function sashBars(k: Kit, x: number, sill: number, w: number, h: number) {
   smallPanes(k, x, sill + h / 2, -0.09, w, h, 1, 3, 4)
   k.box(x, sill + h / 2, -0.03, w - 0.06, 0.06, 0.06, white)
@@ -41,8 +66,8 @@ function bow(k: Kit, x: number, base: number) {
     R = (chord * chord) / (8 * sag) + sag / 2,
     half = Math.asin(chord / 2 / R),
     n = 5
-  const low = 0.95,
-    high = 2.62
+  const low = 0.77,
+    high = 2.42
   const rim = (i: number, r: number): [number, number] => {
     const a = -half + (2 * half * i) / n
     return [x + r * Math.sin(a), sag - R + r * Math.cos(a)]
@@ -59,13 +84,13 @@ function bow(k: Kit, x: number, base: number) {
       k.box(0, high + 0.185, 0, w + 0.09, 0.05, 0.3, leadRoof)
     })
     const [p, q] = [rim(i, R + 0.14), rim(i + 1, R + 0.14)]
-    k.tri([p[0], high + 0.2, p[1]], [q[0], high + 0.2, q[1]], [x, high + 0.42, 0], leadRoof)
+    k.tri([p[0], high + 0.2, p[1]], [q[0], high + 0.2, q[1]], [x, high + 0.3, 0], leadRoof)
   }
   for (const s of sides) {
     const p = rim(s < 0 ? 0 : n, R + 0.14)
     const a: [number, number, number] = [p[0], high + 0.2, p[1]],
       b: [number, number, number] = [p[0], high + 0.2, 0],
-      c: [number, number, number] = [x, high + 0.42, 0]
+      c: [number, number, number] = [x, high + 0.3, 0]
     if (s < 0) k.tri(b, a, c, leadRoof)
     else k.tri(a, b, c, leadRoof)
   }
@@ -74,15 +99,16 @@ function bow(k: Kit, x: number, base: number) {
 function south(k: Kit, put: Wall) {
   put([west, front], [east, front], (w, base) => {
     const u = (v: number) => (west + east) / 2 - v
-    const holes = [opening(u(11.45), 1.16, 3.42, 4.42, 0.1), opening(u(7.5), 1.86, 3.42, 4.42, 0.1)]
+    // The shorter two-light sits left of its bow. The wider three-light
+    // lines up with the dormer and the second bow.
+    const holes = [opening(u(11.66), 0.98, 3.29, 4.29, 0.1), opening(u(7.55), 1.86, 3.29, 4.29, 0.1)]
     masonry(k, w, base, eaves, brick, holes, lining)
-    smallPanes(k, holes[0].x, 3.92, -0.07, 1.16, 1, 2, 2, 3)
-    smallPanes(k, holes[1].x, 3.92, -0.07, 1.86, 1, 3, 2, 3)
-    for (const { x, w } of holes) {
-      k.box(x, 3.38, 0.03, w + 0.24, 0.07, 0.2, white)
-      k.box(x, 4.46, 0.02, w + 0.24, 0.07, 0.1, white)
-    }
-    for (const v of [11.05, 7.5]) bow(k, u(v), base)
+    holes.forEach(({ x, w, sill, head }, i) => {
+      smallPanes(k, x, (sill + head) / 2, -0.07, w, head - sill, i + 2, 2, 3)
+      k.box(x, sill - 0.04, 0.03, w + 0.15, 0.07, 0.2, white)
+      k.box(x, head + 0.04, 0.02, w + 0.15, 0.07, 0.1, white)
+    })
+    for (const v of [11.05, 7.55]) bow(k, u(v), base)
     k.box(0, eaves - 0.06, 0.2, w + 0.1, 0.1, 0.13, gutter)
     k.cyl(-w / 2 + 0.12, eaves / 2, 0.08, 0.045, 0.045, eaves, gutter, 8)
     // White board along the change of pitch, stopping at the dormer.
@@ -246,8 +272,11 @@ function outshot(k: Kit, put: Wall) {
     const d = opening(-0.9, 0.62, 1.1, 1.95)
     smallPanes(k, d.x, 1.52, 0.01, 0.62, 0.85, 1, 2, 3)
   })
-  slope(k, west - 0.05, end + 0.12, [-b - 0.2, low - 0.12], [-mid, high + 0.05], tile)
-  slope(k, west - 0.05, end + 0.12, [-a + 0.2, low - 0.12], [-mid, high + 0.05], tile)
+  const half = (end - west + 0.17) / 2
+  for (const turn of [0, Math.PI])
+    k.at(west - 0.05 + half, 0, -mid, turn, () =>
+      tiledSlope(k, -half, half, [mid - a + 0.2, low - 0.12], [0, high + 0.05], 'agedClay:#5c503f')
+    )
   k.box((west + end) / 2 + 0.05, high + 0.07, -mid, end - west + 0.2, 0.12, 0.22, ridgeTile)
 }
 
@@ -273,20 +302,24 @@ const model: BuildingDetail = {
       put([east, front], [east, 0], (w, base) => gambrel(k, w, base, brick))
       const l = east - 0.1,
         r = west + 0.1
-      for (const [d, s] of [
-        [front, 1],
-        [0, -1],
-      ]) {
-        const z = (v: number) => -(d - s * v)
-        slope(k, l, r, [z(-0.2), eaves - 0.16], [z(inset), kink], tile)
-        slope(k, l, r, [z(inset - 0.09), kink - 0.03], [-axis, ridge + 0.04], tile)
-      }
+      // Face each eave outwards so the lap runs uphill on both pitches.
+      // Smaller mottled plain tiles below the white board read lighter
+      // than the weathered upper faces in the October view.
+      for (const turn of [0, Math.PI])
+        k.at((l + r) / 2, 0, -axis, turn, () => {
+          const half = (r - l) / 2
+          tiledSlope(k, -half, half, [axis + 0.2, eaves - 0.16], [axis - inset, kink], tile)
+          tiledSlope(k, -half, half, [axis - inset + 0.09, kink - 0.03], [0, ridge + 0.04], upperTile)
+        })
       k.box((l + r) / 2, ridge + 0.06, -axis, r - l, 0.13, 0.24, ridgeTile)
-      // Central stack with red pots.
-      k.box(9.75, 7.95, -axis, 1, 1.25, 0.72, 'stock:#c9bfa8')
-      k.box(9.75, 8.61, -axis, 1.12, 0.12, 0.84, 'stock:#b5ab93')
-      k.box(9.75, 7.55, -axis, 1.08, 0.12, 1.1, leadRoof)
-      for (const x of [9.42, 9.75, 10.08]) chimneyPot(k, x, 8.66, -axis)
+      // Two separated pots visible against the tree, west of the dormer.
+      k.at(9.35, 0, -axis, 0, () => {
+        k.box(0, 7.95, 0, 1, 1.25, 0.72, brick)
+        k.box(0, 8.52, 0, 1.06, 0.1, 0.78, brick)
+        k.box(0, 8.61, 0, 1.12, 0.12, 0.84, 'stock:#b5ab93')
+        k.box(0, 7.55, 0, 1.08, 0.12, 1.1, leadRoof)
+        for (const s of sides) chimneyPot(k, s * 0.24, 8.66, 0)
+      })
       turret(k, ground(3.5, 6.8) - 0.3)
       link(k, put)
       outshot(k, put)
