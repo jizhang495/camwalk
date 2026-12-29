@@ -1,11 +1,11 @@
 import { rng } from '../../../art/pixel'
 import type { Vec2 } from '../../../geo'
 import { rigid, terrain, type Kit } from '../../kit'
-import { clump, foliage, leafyShrub } from '../../plants'
+import { clump, foliage, leafCard, leafyShrub, leafSprays } from '../../plants'
 import { length, yawOf } from '../../streetPlan'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
-import { along, hedge, pave } from '../placeParts'
+import { along, hedge, pave, sheet, type P3 } from '../placeParts'
 import { strip, thicket } from '../ruralParts'
 import { barFence, cycleRow } from '../stEdmundsCycles'
 import {
@@ -21,11 +21,13 @@ import {
   court,
   flagpole,
   garden,
+  gardenLamps,
   lamps,
   lawn,
   leaves,
   rails,
   range,
+  seat,
   sign,
   stands,
   timbers,
@@ -38,13 +40,15 @@ import {
 // Geograph 732987 (21 March 2008). Avenue: the same survey and Geograph 5631193
 // (19 December 2017). Car park: Cambridge 2000 (22 August 2000 and 24 May 2004).
 // Forecourt, gravel garden and bridge: the architects' ground plan. Garden plants:
-// Geograph 7565862 (6 August 2023). Beds in New Court: Geograph 7209863 (25 June 2022). Hedge lines and trees: 1 m lidar, December 2019.
+// Chris, Geograph 7565860 and 7565862 (6 August 2023). Beds in New Court:
+// Geograph 7209863 (25 June 2022). Hedge lines and trees: 1 m lidar, December 2019.
 // The arch stands at the first bend of the cycle path, where the 2016 picture lines
 // up with the corner of the building. Real beds round the foyer lie half a metre
 // below the lawn. The game keeps its bare ground there.
 // Estimates: the size and place of the beds in New Court, bays and cars, stands,
 // both open gates, lamps and single plants.
 // https://www.geograph.org.uk/photo/732987
+// https://www.geograph.org.uk/photo/7565860
 // https://www.geograph.org.uk/photo/7565862
 const sandstone = 'flags:#c9c0ab',
   slabs = 'flags:#cfc7b5',
@@ -56,7 +60,6 @@ const sandstone = 'flags:#c9c0ab',
   kerb = 'stone:#bdb6a8',
   white = 'marking:#dcdacf',
   black = 'enamel:#1d1f20',
-  steel = 'metal:#3d4654',
   galvanised = 'metal:#a3a8aa'
 const front = yawOf(court(0, 0), court(1, 0)),
   hall = yawOf(lawn(0, 0), lawn(1, 0))
@@ -134,7 +137,11 @@ function* surfaces(k: Kit) {
   // Auditorium forecourt and the garden that wraps the foyer
   pave(k, ring(lawn, 28.5, 0.02, 34.45, 0.02, 34.45, 15.7, 28.5, 15.7), -0.016, slabs)
   const { left, right, back, front } = garden
-  pave(k, ring(lawn, left, front, right, front, right, 0.05, left, 0.05), -0.034, 'aggregate:#bfa98a')
+  // Gravel behind the mixed border. The long bed between the two rows
+  // of sleepers has dark mulch visible between the paler trailing leaves.
+  pave(k, ring(lawn, left, front, right, front, right, 13.8, left, 13.8), -0.034, gravel)
+  pave(k, ring(lawn, left, 13.8, 40.57, 13.8, 40.57, 0.05, left, 0.05), -0.034, 'aggregate:#a89072')
+  pave(k, ring(lawn, 40.57, 13.8, right, 13.8, right, 0.05, 40.57, 0.05), -0.034, 'aggregate:#aa8c68')
   pave(k, ring(lawn, 40.1, 0.05, right, 0.05, right, -14.8, 40.1, -14.8), -0.034, 'aggregate:#bfa98a')
   pave(k, ring(lawn, left, -14.8, right, -14.8, right, back, left, back), -0.034, 'aggregate:#bfa98a')
   yield
@@ -401,29 +408,273 @@ function* courtBeds(k: Kit) {
   }
 }
 
+// The lime on the east lawn already has its stem and high crown in
+// groveGardens. A fork of its low western bough hangs out over the turf.
+function lawnBough(k: Kit) {
+  const r = rng(1163),
+    look = foliage('#779745'),
+    bark = '#635946'
+  upright(k, [-818, -1163], 0, () => {
+    const elbow: P3 = [-1.7, 5.57, -2.68],
+      fork: P3 = [-2.1, 5.88, -4.41]
+    k.rod(0, 3.65, -0.15, ...elbow, 0.118, bark, 6)
+    k.rod(...elbow, ...fork, 0.069, bark, 5)
+    for (const [from, tip, radius] of [
+      [elbow, [-3.3, 4.23, -1.22], 1.17],
+      [elbow, [-3.43, 5.05, -1.79], 1.23],
+      [elbow, [-2.4, 5.68, -2.98], 1.3],
+      [fork, [-2.72, 6.02, -3.88], 1.14],
+      [fork, [-2.14, 5.62, -4.98], 1.15],
+      [fork, [-2.82, 5.05, -5.52], 1.11],
+      [fork, [-3.28, 5.33, -5.82], 0.86],
+    ] as [P3, P3, number][]) {
+      k.rod(...from, ...tip, 0.034, bark, 5)
+      leafSprays(k, tip, radius, look, r, 68)
+    }
+  })
+}
+
+function gardenFurniture(k: Kit) {
+  const post = 'enamel:#afacaa'
+  for (const p of gardenLamps)
+    upright(k, p, 0, () => {
+      k.cyl(0, 1.94, 0, 0.042, 0.055, 4.08, post, 8)
+      k.cyl(0, 3.9, 0, 0.22, 0.052, 0.2, post, 10)
+      k.cyl(0, 3.99, 0, 0.39, 0.32, 0.055, 'enamel:#b3b6b4', 12)
+      k.cyl(0, 4.155, 0, 0.2, 0.38, 0.31, 'enamel:#f1f2ee', 12)
+      k.cyl(0, 4.32, 0, 0.19, 0.21, 0.035, 'enamel:#e0e3df', 12)
+    })
+  const wood = '#816557',
+    rail = '#765b4e'
+  upright(k, lawn(seat.s, seat.t), hall + Math.PI / 2, () => {
+    for (const end of [-1.15, 1.15]) {
+      k.box(end, 0.23, 0.21, 0.076, 0.68, 0.076, rail)
+      k.box(end, 0.43, -0.22, 0.08, 1.1, 0.08, wood, -0.13)
+      k.box(end, 0.36, 0, 0.07, 0.09, 0.54, rail)
+      k.box(end, 0.59, 0, 0.092, 0.05, 0.59, wood)
+    }
+    for (let i = 0; i < 5; i++) k.box(0, 0.43, 0.22 - 0.094 * i, seat.length, 0.043, 0.085, wood)
+    for (let i = -9; i <= 9; i++) k.box(i * 0.115, 0.66, -0.245, 0.062, 0.49, 0.038, wood, -0.13)
+    k.box(0, 0.926, -0.28, seat.length, 0.095, 0.065, rail)
+  })
+}
+
+// Expose the long grain on each side of the sleepers. The lawn lip stays
+// almost flush. The full depth of the sunken bed is below the game terrain.
+function sleepers(k: Kit, line: Vec2[], top: number, courses: number) {
+  along(k, line, 2.2, (length, i) => {
+    const half = length / 2 - 0.007,
+      lift = (top + 0.04) / courses
+    k.box(0, (top - 0.11) / 2, 0, length, top + 0.09, 0.142, '#504132')
+    for (let j = 0; j < courses; j++) {
+      const y = top - j * lift,
+        bottom = y - lift + 0.009,
+        finish = 'weatheredOak:' + ['#9f8871', '#8d765e', '#ad9983'][(i + j) % 3]
+      for (const s of [-1, 1]) {
+        const z = s * 0.08,
+          x = s * half
+        sheet(
+          k,
+          [
+            [-x, y, z],
+            [-x, bottom, z],
+            [x, bottom, z],
+            [x, y, z],
+          ],
+          finish
+        )
+      }
+      if (!j)
+        sheet(
+          k,
+          [
+            [-half, y, -0.08],
+            [-half, y, 0.08],
+            [half, y, 0.08],
+            [half, y, -0.08],
+          ],
+          finish
+        )
+    }
+  })
+}
+
+// Loose yellow plumes and rounded violet heads over the long leaves.
+// Spread the blooms in patches rather than giving every plant a flower.
+function* summerBorder(k: Kit) {
+  const r = rng(7565860),
+    amber = foliage('#ffdc49'),
+    blue = foliage('#b4a7e9'),
+    red = foliage('#e44935'),
+    greens = ['#a2bf66', '#91b153', '#82a844', '#a1b779'].map(foliage)
+  for (const [s, t, height, petals] of [
+    [39.5, 11.1, 1.15, amber],
+    [38.8, 10.7, 0.86, amber],
+    [39.1, 9.1, 0.69, red],
+    [39.8, 8.2, 0.72, blue],
+    [39.9, 7, 1, blue],
+    [39.2, 6.4, 0.81, blue],
+    [37.1, 6.8, 1.14, amber],
+    [37.6, 6.1, 0.94, amber],
+  ] as const) {
+    const gold = petals === amber,
+      light = petals.light ?? 1
+    for (let j = 0; j < 5; j++) {
+      const at = lawn(s + r(0.7) - 0.35, t + r(1.25) - 0.63)
+      upright(k, at, 0, () => {
+        const leaves = greens[j % 4]
+        clump(k, [0, -0.045, 0], 0.23 + r(0.14), 0.83, '#a0af56', { seed: r(6), cards: 6, light: 1.24 })
+        for (let i = 0; i < (gold ? 12 : 7); i++) {
+          const a = r(6.28),
+            c = Math.cos(a),
+            d = Math.sin(a),
+            reach = 0.16 + r(0.38),
+            h = height * (0.72 + r(0.32)) - reach * 0.1,
+            w = gold ? 0.083 : 0.068,
+            head = gold ? 0.19 : 0.115
+          leafCard(
+            k,
+            (p, v) => [
+              c * reach * (0.42 + 0.58 * v) - d * w * p,
+              v * (h + 0.05) - 0.04,
+              d * reach * (0.42 + 0.58 * v) + c * w * p,
+            ],
+            leaves.tints[i % 4],
+            [0.7, 1.34]
+          )
+          for (const turn of [a, a + 1.57]) {
+            const roll = w * 0.65 * Math.sin(turn * 2.41)
+            leafCard(
+              k,
+              (p, v) => [
+                c * (reach + 0.062 * v) - Math.sin(turn) * p * w,
+                h + (v - 0.15) * head + roll * p,
+                d * (reach + 0.062 * v) + Math.cos(turn) * p * w,
+              ],
+              petals.tints[i % 4],
+              [0.83 * light, 1.36 * light]
+            )
+          }
+        }
+      })
+    }
+    yield
+  }
+  // Bronze foliage folds round the end of the border by the foyer.
+  const bronze = ['#846555', '#83664e', '#795955', '#98786b', '#798050'].map(foliage)
+  for (let i = 0; i < 13; i++) {
+    const rear = i === 7 || i === 9,
+      at = lawn(rear ? 38.15 : 39.6 + r(0.91), 0.5 + 0.34 * i + r(0.28))
+    upright(k, at, 0, () =>
+      leafyShrub(k, [0, -0.06, 0], 1.26 + r(0.56), rear ? 1.34 : 0.57 + r(0.47), bronze[i % 5], {
+        seed: i,
+        size: 0.52,
+        cards: 36,
+      })
+    )
+    if (i % 6 === 5) yield
+  }
+  // Low trailing shoots overlap at the soil and run over the sleeper
+  // edges. Leave a little bare gravel below the two ends of the bridge.
+  const sage = ['#acbb71', '#c3be85', '#aebf99', '#b7c284', '#8fa450'].map(foliage),
+    grow = rng(7565862)
+  for (let i = 0; i < 126; i++) {
+    const bank = i % 7,
+      s = bank === 0 ? 40.73 : bank === 1 ? 44.56 : 40.91 + grow(3.52),
+      t = 0.21 + grow(11.7),
+      at = lawn(s, t)
+    upright(k, at, 0, () => {
+      const look = sage[Math.floor(grow(sage.length))],
+        light = look.light ?? 1,
+        h = bank === 0 ? 0.41 : 0.11 + grow(0.18),
+        phase = grow(6.28)
+      for (let j = 0; j < 4; j++) {
+        const a = j * 2.4 + phase,
+          x = Math.cos(a),
+          z = Math.sin(a),
+          reach = 0.31 + grow(0.36),
+          up = h * (1.62 - reach * 1.3),
+          width = 0.078 + grow(0.126),
+          roll = Math.min(width, up) * Math.sin(a * 1.73 + i) * 0.81,
+          tint = look.tints[j]
+        leafCard(
+          k,
+          (p, v) => [
+            x * reach * v * 0.54 - z * width * p,
+            up * v - 0.04 + p * roll,
+            z * reach * v * 0.54 + x * width * p,
+          ],
+          tint,
+          [0.52 * light, 1.12 * light]
+        )
+        if (j) {
+          // A trailing tip turns and twists as it falls away from the
+          // supporting shoot, with some leaves nearly edge-on to the sun.
+          const turn = a + 0.74 * Math.cos(a * 2.15),
+            c = Math.cos(turn),
+            d = Math.sin(turn),
+            fall = 0.44 + 0.23 * Math.sin(a),
+            twist = Math.min(width, up) * Math.cos(a * 1.73 + i)
+          leafCard(
+            k,
+            (p, v) => [
+              reach * (0.4 * x + 0.6 * c * v) - d * width * p,
+              up * (0.76 - fall * v) - 0.035 + p * twist,
+              reach * (0.4 * z + 0.6 * d * v) + c * width * p,
+            ],
+            tint,
+            [0.88 * light, 1.22 * light]
+          )
+        }
+      }
+    })
+    if (i % 16 === 15) yield
+  }
+  for (const [s, t] of [
+    [42.6, 5],
+    [43.2, 10],
+    [40.9, 7.5],
+  ]) {
+    for (let i = 0; i < 3; i++)
+      upright(k, lawn(s + grow(0.35) - 0.17, t + grow(0.43) - 0.21), 0, () =>
+        clump(k, [0, -0.04, 0], 0.32 + grow(0.22), 0.68, '#839f45', { seed: s + i, cards: 5, light: 1.21 })
+      )
+  }
+}
+
 function* gravelGarden(k: Kit) {
-  // Timber edge towards the lawn
-  for (const line of timbers)
-    along(k, line, 2.4, (size) => k.box(0, 0.1, 0, size + 0.02, 0.42, 0.14, 'matte:#5b4e42'))
-  // Five level rails on flat posts beside the bridge
+  lawnBough(k)
+  yield
+  gardenFurniture(k)
+  for (const [line, height] of timbers) sleepers(k, line, height, height < 0.1 ? 1 : 2)
+  yield
+  // Two silver frames. Only the end posts have the full handrail section.
+  const silver = 'enamel:#e7e9e8'
   for (const line of bridge)
-    along(k, line, 1.2, (size, _, last) => {
-      for (const x of last ? [-size / 2, size / 2] : [-size / 2]) k.box(x, 0.45, 0, 0.09, 1.1, 0.05, steel)
-      for (const y of [0.18, 0.36, 0.54, 0.72]) k.box(0, y, 0, size, 0.03, 0.025, steel)
-      k.box(0, 0.98, 0, size + 0.04, 0.05, 0.1, steel)
+    along(k, line, 1.37, (size, i, last) => {
+      for (const x of last ? [-size / 2, size / 2] : [-size / 2]) {
+        const end = i === 0 || x > 0
+        k.box(x, 0.455, 0, end ? 0.086 : 0.04, 1.01, 0.065, silver)
+        k.box(x, 0.002, 0, 0.145, 0.04, 0.13, galvanised)
+      }
+      for (const y of [0.23, 0.38, 0.53, 0.68, 0.83]) k.box(0, y, 0, size, 0.033, 0.041, 'enamel:#d0d5d4')
+      k.box(0, 0.97, 0, size + 0.012, 0.07, 0.095, silver)
     })
   yield
+  yield* summerBorder(k)
+  // Retain the separate gravel planting along the other side of the foyer.
   const rand = rng(7565)
   const looks = [foliage('#8b9879'), foliage('#7c4f52'), foliage('#6f8a4c'), foliage('#98834f')]
   for (let i = 0; i < 120; i++) {
     const s = garden.left + 0.6 + rand(garden.right - garden.left - 1.2),
       t = garden.back + 0.6 + rand(garden.front - garden.back - 1.2)
-    // Keep the foyer, the bridge path and a way in from the forecourt clear.
-    if ((s < 40.9 && t < 0.8 && t > -15.5) || (t > 12.6 && s > 34)) continue
+    // Preserve the seed sequence behind the foyer when replacing the front bed.
+    if ((s < 40.9 && t < 0.8 && t > -15.5) || t > 12.6) continue
+    const size = 0.8 + rand(0.5)
+    if (t > 0) continue
     const [x, z] = lawn(s, t)
     rigid(k, k.ground(x, z), () => {
-      const kind = i % 7,
-        size = 0.8 + rand(0.5)
+      const kind = i % 7
       if (kind < 3)
         leafyShrub(k, [x, -0.03, z], 0.9 * size, 0.42 * size, looks[(i >> 1) % 4], {
           seed: i,
@@ -489,6 +740,10 @@ const place: Place = {
       case 'w1532421679':
         // The footway carries on across the entrance.
         return wide(1.8, gravel, -0.014, f.id === 'w100307862' && !i ? 6.3 : 0)
+      case 'w93411677':
+      case 'w155187244':
+      case 'w155187250':
+        return wide(0.95, 'flags:#decfb9', -0.016)
       default:
         return wide(0.95, slabs, -0.016)
     }

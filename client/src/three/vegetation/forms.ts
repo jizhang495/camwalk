@@ -87,12 +87,33 @@ const forms: Record<string, Form> = {
 
 const whiteBark: Form['bark'] = [8, 11.5, 15.5]
 const broad: Form = { branches: 8, base: 0.29, span: 0.64 }
+// The two copper beeches at Fitzwilliam. Longer limbs carry smaller,
+// lighter sprays, leaving sky between the forks. The lower crown has
+// pendulous tips while the taller tree spreads in horizontal tiers.
+const copper: Form = {
+  branches: 21,
+  base: 0.115,
+  span: 0.83,
+  width: (t) => 1.56 * Math.sqrt(1 - 0.42 * t * t),
+  lean: [1.08, 0.93],
+  size: 1.1,
+  leaf: '#e6a4ed',
+}
+const lowCopper: Form = {
+  ...copper,
+  branches: 22,
+  base: 0.14,
+  width: (t) => 1.5 * Math.sqrt(1 - 0.31 * t * t),
+  lean: [1.42, 0.91],
+  leaf: '#e1ade9',
+}
 
 /** Undefined for a plain mapped tree, which has no surveyed size. */
 export function formOf({ genus, height, diameter_crown }: Marker['tags']): Form | undefined {
   const crown = Number(diameter_crown),
     slender = Number(height) / crown
   if (!crown) return
+  if (genus === 'Fagus sylvatica Purpurea') return slender > 1.3 ? copper : lowCopper
   // The surveys name any dark evergreen Taxus. A tall one is a conifer.
   if (genus === 'Taxus' && Number(height) > 10 && slender > 1.1) return conical
   if (forms[genus]) return forms[genus]

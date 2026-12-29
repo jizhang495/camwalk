@@ -68,8 +68,11 @@ export const stands = {
 export const lamps: Vec2[] = [
   ...line(court, 20.2, 4.2, 28.2, 4.2, 36.4, 4.2, -2.2, 13.9),
   ...line(court, 47.6, -9.2, 54.8, -20),
-  ...line(lawn, 24.4, 5.6),
 ]
+// The two white shades on the lawn and the seat under the taller beech.
+// Estimated from Geograph 7565860, 6 August 2023.
+export const gardenLamps = line(lawn, 29, 19.5, 24.1, 16.1)
+export const seat = { s: 27.2, t: 20.82, length: 2.46 }
 export const bollards = line(lawn, 26.2, 1, 27.6, 3.6, 28, 9)
 /** Bays on both sides of the car park, 2.45 m wide. */
 export const bays = {
@@ -82,13 +85,18 @@ export const cars: [s: number, t: number, paint: number, turned: boolean][] = [
 ]
 /** The gravel garden, and the rails of the bridge that crosses it. */
 export const garden = { left: 34.45, right: 44.7, back: -17, front: 16 }
-export const bridge = [line(lawn, 40.5, 13.75, 45.2, 13.95), line(lawn, 45.2, 15.85, 40.5, 15.65)]
+export const bridge = [line(lawn, 40.5, 13.75, 44.6, 13.93), line(lawn, 44.6, 15.83, 40.5, 15.65)]
 /** Beds in front of New Court. Clipped box runs round the first. */
 export const beds = {
   box: line(range, 43.4, -22.3, 51.4, -22.3, 51.4, -16.4, 43.4, -16.4, 43.4, -22.3),
   wild: line(range, 34.4, -22.3, 41.9, -22.3, 41.9, -16.4, 34.4, -16.4),
 }
-export const timbers = [line(lawn, 36, 16.1, 40.3, 16.1), line(lawn, 44.75, 13.7, 44.75, -17.1, 34.6, -17.1)]
+export const timbers: [line: Vec2[], height: number][] = [
+  [line(lawn, 36, 16.1, 40.3, 16.1), 0.045],
+  [line(lawn, 44.75, 13.88, 44.75, 0.05), 0.012],
+  [line(lawn, 40.57, 0.05, 40.57, 13.68, 44.75, 13.86), 0.18],
+  [line(lawn, 44.75, 0.05, 44.75, -17.1, 34.6, -17.1), 0.35],
+]
 
 type Wall = NonNullable<PlacePlan['walls']>[number]
 type Solid = NonNullable<PlacePlan['solids']>[number]
@@ -114,8 +122,8 @@ export default {
   ],
   // Heights and crowns: first returns of the 1 m lidar, December 2019.
   trees: [
-    [-843.8, -1178, 18, 14, 'Fagus'],
-    [-849.5, -1161.1, 22, 14, 'Fagus'],
+    [-843.8, -1178, 18, 14.5, 'Fagus sylvatica Purpurea'],
+    [-849.5, -1161.1, 22, 16, 'Fagus sylvatica Purpurea'],
     [-842.8, -1123.9, 22, 10, 'Tilia'],
     [-837.5, -1132.8, 23, 10, 'Tilia'],
     [-832.3, -1141.6, 22, 10, 'Tilia'],
@@ -139,7 +147,7 @@ export default {
       0.9,
     ]),
     ...each(bridge, 'bridge', (at) => ['', at, 0.08, 1]),
-    ...each(timbers, 'timber', (at) => ['', at, 0.16, 0.35]),
+    ...each(timbers, 'timber', ([at, height]) => ['', at, 0.16, height]),
     ['box', beds.box, 0.38, 0.38],
   ],
   solids: [
@@ -149,6 +157,8 @@ export default {
     ['board', box(court, 40.3, 19.6, 1.9, 0.12), 1.1],
     ...arch.map((p, i): Solid => ['arch-' + i, post(p, 0.07), 2.7]),
     ...lamps.map((p, i): Solid => ['lamp-' + i, post(p, 0.08), 3]),
+    ...gardenLamps.map((p, i): Solid => ['garden-lamp-' + i, post(p, 0.08), 3]),
+    ['garden-seat', box(lawn, seat.s, seat.t, 0.64, seat.length), 0.98],
     ...bollards.map((p, i): Solid => ['bollard-' + i, post(p, 0.08), 0.9]),
     ...cars.map(([s, t], i): Solid => ['car-' + i, box(court, s, t, 1.85, 4.4), 1.45]),
   ],
