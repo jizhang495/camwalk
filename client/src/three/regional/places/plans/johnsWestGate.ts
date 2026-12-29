@@ -49,11 +49,12 @@ export const forecourt = [
 
 export default {
   bounds: [-434, -538, -423, -515],
-  // The crowns overlap above the ironwork. Stem positions and diameters
-  // are estimates. The existing avenue runs further into the grounds.
+  // The October canopy reaches across the ironwork and down behind the
+  // railings. Use the rounded evergreen form for the lower north screen.
+  // Spread and species are estimates. Keep the avenue and stems in place.
   trees: [
-    [...at(-5.8, -3.2), 11.4, 10.2],
-    [...at(2.85, -2.53), 10.5, 9.7],
+    [...at(-5.8, -3.2), 11.4, 14.3, 'Quercus ilex'],
+    [...at(2.85, -2.53), 10.5, 13.1],
   ],
   walls: wings.flatMap(({ side, eagle, ball, leaf, curve, wall, hedge }): NonNullable<PlacePlan['walls']> => {
     const label = side < 0 ? '-north' : '-south'

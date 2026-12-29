@@ -1,24 +1,38 @@
 import { terrain, type Kit } from '../../kit'
 import { onGround } from '../brickWalls'
 import type { Place } from '../placePainters'
-import { along, hedge, pave } from '../placeParts'
+import { along, hedge, pave, type P3 } from '../placeParts'
 import { spearRailing } from '../stPetersFront'
 import { forecourt, gate, wings, yaw } from './plans/johnsWestGate'
 
 const ashlar = 'portland:#f6e6ce',
-  pale = 'portland:#fff5df',
+  pale = 'honedStone:#e3d1b3',
   worn = 'stone:#b7a790',
+  copingStone = 'portland:#dccfb7',
   plinth = 'portland:#f5e5cc',
   iron = 'enamel:#191c1d',
-  gilt = 'metal:#d4ac61'
+  gilt = 'enamel:#e6c483'
+
+// Smb1001, 16 Oct 2021, Commons 111149064. The exposed ball sits on a
+// scalloped neck. A similar fan is visible under the north eagle's claws.
+function scallops(k: Kit, y: number, radius: number) {
+  for (let i = 0; i < 12; i++) {
+    k.at(0, y, 0, (i * Math.PI) / 6, () => {
+      k.rod(0, 0.133, radius - 0.114, 0, 0.013, radius, 0.025, 'honedStone:#b4a589', 5)
+    })
+  }
+}
 
 // Perched eagles, partially in the trees. Shallow sweeps along the backs of the
 // half-raised wings pick out the long primaries in the stone silhouette.
 function eagle(k: Kit, side: number) {
   k.cyl(0, 0.08, 0, 0.23, 0.4, 0.16, worn, 8)
+  scallops(k, 0.012, 0.381)
   k.ball(0, 0.18, 0, 0.25, 0.1, 0.2, ashlar)
   for (const s of [-1, 1]) {
     k.rod(s * 0.09, 0.24, 0.1, s * 0.08, 0.38, 0, 0.044, worn, 5)
+    for (const toe of [-1, 1])
+      k.rod(s * 0.09, 0.255, 0.095, s * 0.09 + toe * 0.046, 0.205, 0.184, 0.018, pale, 5)
     k.ball(s * 0.163, 0.566, -0.014, 0.112, 0.204, 0.121, worn)
     for (let j = 0; j < 4; j++) {
       const x = s * (0.15 + j * 0.036)
@@ -34,27 +48,46 @@ function eagle(k: Kit, side: number) {
 // Portcullis relief on the tall pair, roses and a hanging stem on the outer pair.
 function relief(k: Kit, inner: boolean) {
   if (inner) {
-    k.box(0, 0, 0.005, 0.32, 0.402, 0.01, 'stone:#917b5c')
+    k.box(0, 0, 0.005, 0.32, 0.402, 0.01, 'honedStone:#806c53')
     for (let n = -2; n <= 2; n++) {
       k.box(n * 0.074, 0, 0.028, 0.031, 0.5, 0.066, pale)
       k.cyl(n * 0.074, -0.26, 0.031, 0.036, 0, 0.09, ashlar, 4)
       k.box(0, n * 0.089, 0.065, 0.37, 0.026, 0.027, pale)
     }
     for (const s of [-1, 1]) {
-      k.rod(s * 0.18, 0.22, 0.046, 0, 0.32, 0.046, 0.028, pale, 5)
+      // Shallow crown and the side chains of the portcullis.
+      k.rod(s * 0.18, 0.22, 0.046, s * 0.087, 0.269, 0.046, 0.028, pale, 5)
+      k.rod(s * 0.087, 0.269, 0.046, 0, 0.284, 0.046, 0.028, pale, 5)
       k.rod(s * 0.19, 0.22, 0.04, s * 0.212, -0.245, 0.04, 0.021, worn, 5)
       for (let i = 0; i < 5; i++)
         k.box(s * (0.19 + 0.004 * i), 0.172 - i * 0.098, 0.059, 0.049, 0.055, 0.045, pale, 0, 0, s * 0.64)
     }
+    k.cyl(0, 0.35, 0.032, 0.045, 0.078, 0.103, ashlar, 6)
+    k.box(0, 0.393, 0.041, 0.139, 0.037, 0.073, pale)
   } else {
-    for (let n = 0; n < 6; n++) {
-      const a = (Math.PI * n) / 3
-      k.ball(Math.cos(a) * 0.08, Math.sin(a) * 0.08, 0.033, 0.057, 0.057, 0.049, pale)
+    // The centre is almost flat. A narrow shadow separates it from
+    // the ring of petals, and the two leaves fold below the stem.
+    k.cyl(0, 0, 0.012, 0.137, 0.137, 0.024, worn, 16, Math.PI / 2)
+    const petal = (i: number, r: number, z: number): P3 => {
+      const a = (Math.PI * i) / 4
+      return [Math.cos(a) * r, Math.sin(a) * r, z]
     }
-    k.ball(0, 0, 0.07, 0.057, 0.057, 0.04, ashlar)
+    for (let n = 0; n < 8; n++) {
+      const a = petal(n - 0.5, 0.112, 0.048),
+        b = petal(n + 0.5, 0.112, 0.048),
+        tip = petal(n, 0.144, 0.021),
+        bud = petal(n, 0.078, 0.026),
+        fold = petal(n, 0.108, 0.068)
+      k.tri(a, tip, fold, pale)
+      k.tri(fold, tip, b, ashlar)
+      k.tri(bud, a, fold, ashlar)
+      k.tri(bud, fold, b, pale)
+    }
+    k.cyl(0, 0, 0.039, 0.061, 0.069, 0.048, pale, 12, Math.PI / 2)
+    k.box(0, -0.237, 0.027, 0.034, 0.224, 0.047, ashlar)
     for (const s of [-1, 1]) {
-      k.rod(s * 0.094, -0.16, 0.03, -s * 0.065, -0.33, 0.03, 0.024, ashlar, 5)
-      k.box(s * 0.084, -0.29, 0.042, 0.064, 0.116, 0.05, pale, 0, 0, s * 0.86)
+      k.rod(s * 0.122, -0.148, 0.034, 0, -0.28, 0.034, 0.025, pale, 5)
+      k.box(s * 0.073, -0.31, 0.036, 0.058, 0.131, 0.052, pale, 0, 0, s * 0.96)
     }
   }
 }
@@ -64,7 +97,8 @@ function pier(k: Kit, post: (typeof wings)[number]['eagle'], side: number, inner
   onGround(k, centre, yaw, () => {
     k.box(0, 0.055, 0, w, 0.49, w, plinth)
     k.box(0, 0.35, 0, w - 0.02, 0.12, w - 0.02, ashlar)
-    k.box(0, h / 2 + 0.076, 0, w - 0.107, h - 0.65, w - 0.107, ashlar)
+    k.box(0, h / 2 + 0.076, 0, w - 0.107, h - 0.65, w - 0.107, 'honedStone:#d6c3a6')
+    k.box(0, 0.409, 0, w - 0.045, 0.038, w - 0.045, copingStone)
     for (let face = 0; face < 4; face++)
       k.at(0, 0, 0, (face * Math.PI) / 2, () => {
         const z = w / 2 - 0.052
@@ -84,7 +118,9 @@ function pier(k: Kit, post: (typeof wings)[number]['eagle'], side: number, inner
     else {
       k.cyl(0, h + 0.085, 0, 0.2, 0.34, 0.17, worn, 8)
       k.cyl(0, h + 0.22, 0, 0.088, 0.25, 0.14, ashlar, 8)
+      scallops(k, h + 0.155, 0.245)
       k.cyl(0, h + 0.33, 0, 0.117, 0.077, 0.12, worn, 8)
+      k.cyl(0, h + 0.307, 0, 0.136, 0.136, 0.033, pale, 12)
       k.ball(0, h + 0.547, 0, 0.196, 0.203, 0.196, ashlar)
     }
   })
@@ -113,7 +149,9 @@ function overthrow(k: Kit) {
     k.rod(s * 1.16, 2.86, 0, s * 0.167, 3.53, 0, 0.019, iron, 5)
     for (const [x, y, r, dir] of [
       [0.34, 3.105, 0.205, 1],
+      [0.389, 3.091, 0.097, -1],
       [0.66, 3.055, 0.155, -1],
+      [0.795, 2.994, 0.093, 1],
       [0.96, 3.01, 0.112, 1],
       [0.42, 3.47, 0.121, -1],
       [0.86, 3.213, 0.152, -1],
@@ -130,9 +168,9 @@ function overthrow(k: Kit) {
   // in the road photograph, so leave the back of the shield plain.
   for (const y of [3.2, 3.44]) k.box(0, y, -0.023, 0.365, 0.026, 0.029, iron)
   k.ball(0, 3.32, 0.006, 0.174, 0.255, 0.058, gilt)
-  k.ball(0, 3.32, 0.03, 0.153, 0.23, 0.051, 'enamel:#215471')
+  k.ball(0, 3.32, 0.03, 0.153, 0.23, 0.051, 'enamel:#387aa2')
   for (const s of [-1, 1]) {
-    k.box(s * 0.057, 3.32 + s * 0.077, 0.076, 0.103, 0.14, 0.014, 'enamel:#9e382b')
+    k.box(s * 0.057, 3.32 + s * 0.077, 0.076, 0.103, 0.14, 0.014, 'enamel:#be4f36')
     for (const t of [-1, 1]) k.box(s * 0.057, 3.32 + s * 0.077 + t * 0.024, 0.088, 0.065, 0.014, 0.009, gilt)
   }
   k.box(0, 3.32, 0.088, 0.266, 0.012, 0.008, gilt)
@@ -203,10 +241,21 @@ export default {
         const depth = curving ? 0.355 : 0.318
         along(k, line, 3, (w) => {
           const span = w + (curving ? 0.078 : 0)
-          k.box(0, 0.052, 0, span, 0.447, depth + 0.012, plinth)
-          k.box(0, 0.46, 0, span, 0.384, depth, curving ? ashlar : 'stock:#ffe0bc:#b69980:0.67')
+          // The reddish, buff-patched brickwork descends closer to
+          // the pavement than the dressed stone of the curved cheeks.
+          const joint = curving ? 0.27 : 0.212
+          k.box(0, joint / 2 - 0.085, 0, span, joint + 0.17, depth + 0.012, plinth)
+          const wall = curving ? ashlar : 'mixedStock:#ffdfbe:#d2b89e:0.46'
+          k.box(0, (joint + 0.64) / 2, 0, span, 0.676 - joint, depth, wall)
+          k.box(0, joint, 0, span, 0.033, depth + 0.026, copingStone)
           k.box(0, 0.651, 0, span, 0.046, depth + 0.036, worn)
-          k.box(0, 0.716, 0, span, 0.091, depth + 0.077, ashlar)
+          k.box(0, 0.716, 0, span, 0.091, depth + 0.042, ashlar)
+          // Rounded nosing on the weathered coping, including the turn
+          // into the forecourt. Keep it inside the original projection.
+          for (const side of [-1, 1]) {
+            const z = side * (depth / 2 + 0.002)
+            k.rod(-span / 2, 0.716, z, span / 2, 0.716, z, 0.036, copingStone, 8)
+          }
         })
         yield* spearRailing(k, line, 0.75, 2.12, { gap: 0.134, bay: curving ? 0.74 : 2.6 })
       }

@@ -9,6 +9,7 @@ import { causewayRails } from './terrainRails'
 import { length, streetAxes, yawOf } from './streetPlan'
 import { trinityBin } from './TrinityFurniture'
 import { touringCoach } from './QueensRoadCoach'
+import { johnsBeacons, johnsWestCrossing, johnsZebra } from './johnsWestCrossing'
 
 // Sections at the Backs. Widths and colours are visual estimates.
 // https://www.greatercambridgeplanning.org/media/k14fr2v5/garret-hostel-lane.pdf
@@ -295,7 +296,9 @@ for (const c of signals) {
     }
   }
 }
-// Both ends of each signal crossing have a short dropped kerb. Cut the
+westFurniture.push(...johnsBeacons)
+const drops = [...signals, johnsZebra]
+// Both ends of each crossing have a short dropped kerb. Cut the
 // existing stone profile along its own mitres, including the bevel. The
 // 15 mm lift and 0.9 m transition here are estimates below LiDAR resolution.
 export function crossingKerb(
@@ -305,9 +308,9 @@ export function crossingKerb(
   b: Corner,
   rim: (a: Corner, b: Corner, p: number, q: number) => void
 ) {
-  const signal = ([x, z]: Vec2) => signals.find((s) => x === s.x && z === s.z)
-  const start = signal(from)
-  const crossing = start ?? signal(to)
+  const drop = ([x, z]: Vec2) => drops.find((s) => x === s.x && z === s.z)
+  const start = drop(from)
+  const crossing = start ?? drop(to)
   if (!crossing) return false
   const span = length(from, to)
   function cut(distance: number): Corner {
@@ -375,9 +378,8 @@ function waitingArea(k: Kit, s: number, c: Signal) {
 
 // The tactile shader uses a separate UV square for each slab. Preserve
 // those edges when a slab straddles a change of gradient.
-function tactile(k: Kit, x: number, z: number, color: string) {
-  const y = platform + 0.003,
-    r = 0.198
+function tactile(k: Kit, x: number, z: number, color: string, y = platform + 0.003) {
+  const r = 0.198
   const a: Point = [x - r, y, z - r],
     b: Point = [x - r, y, z + r]
   const c: Point = [x + r, y, z + r],
@@ -420,6 +422,11 @@ function approach(k: Kit, s: number, c: Signal) {
   }
 }
 function crossing(k: Kit) {
+  johnsWestCrossing(k)
+  k.at(johnsZebra.x, 0, johnsZebra.z, johnsZebra.angle, () => {
+    for (let i = 0; i < 5; i++)
+      for (const u of [-4.35, -4.75]) tactile(k, u, johnsZebra.offset + (i - 2) * 0.4, 'tactile:#dc9b85', 0.009)
+  })
   // Queen's Road at Burrell's Walk. The red kiosk is beyond the signal,
   // set back at the edge of the woods, rather than in the cycle track.
   for (const c of signals) {
@@ -519,7 +526,13 @@ function linework(k: Kit) {
         const u = Math.max(0, j - total),
           v = Math.min(d, j - total + 2)
         const z = a[1] + ((b[1] - a[1]) * (u + v) * 0.5) / d
-        if (v - u > 0.01 && Math.abs(z + 195) > 22 && Math.abs(z - 109) > 7 && Math.abs(z - 84) > 19)
+        if (
+          v - u > 0.01 &&
+          Math.abs(z - johnsZebra.z) > 20 &&
+          Math.abs(z + 195) > 22 &&
+          Math.abs(z - 109) > 7 &&
+          Math.abs(z - 84) > 19
+        )
           k.box(
             (u + v) / 2,
             -0.003,
@@ -533,12 +546,9 @@ function linework(k: Kit) {
     })
     total += d
   }
-  // Follow the road axes either side of each stop bar. The two legs
-  // have different bearings at both crossings.
-  for (const { x, z, half, toucan } of signals) {
-    // The 2024 Queen's Road junction view shows an unmarked run of
-    // asphalt south from the lights. Zigzags are present by Burrell's Walk.
-    if (!toucan) continue
+  // Follow the two bearings at St John's and Burrell's Walk. The
+  // 2024 view at Queens' Green shows bare asphalt south from the lights.
+  for (const { x, z, half } of [johnsZebra, ...signals.filter((c) => c.toucan)]) {
     const ix = route.findIndex(([X, Z]) => X === x && Z === z)
     for (const s of [-1, 1]) {
       const [X, Z] = route[ix + s]

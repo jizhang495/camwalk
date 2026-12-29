@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../roadPlan'
-import { panel } from '../wallPanel'
+import { panel, windowGlass } from '../wallPanel'
 import { collegeGlazing } from './collegeGlazing'
 import { spray } from './planting'
 import type { BuildingDetail } from './types'
@@ -13,8 +13,10 @@ import type { BuildingDetail } from './types'
 // Local zero is the mapped doorway, +X goes north along the range. The
 // survey gives an 11 m ridge on the wings and 14 m over the gatehouse.
 const sides = [-1, 1]
-const red = 'brick:#e5cebb'
-const burnt = 'brick:#d2bcad'
+// Pale pointing is visible even high on the stair turrets. The corner
+// brick is browner than the orange-red fields of the north bay.
+const red = 'brick:#f9eee4:#cebaa7:0.94'
+const burnt = 'brick:#d4c8be:#b4a390:0.91'
 const pale = 'stone:#fff6ed'
 const buff = 'stone:#ecdfce'
 const aged = 'stone:#a4927c'
@@ -26,18 +28,14 @@ const gilt = '#ffdb7d'
 const door = '#362923'
 const ash = 'stone:#d0bd9c'
 
-// Blue-grey headers arranged in a diagonal lattice. The little rectangular
-// faces are batched into one mesh. Keep mortar between adjacent courses.
+// Carry the lattice through the same 75 mm courses on all elevations.
+// Keep the mortar visible between the dark headers.
 function diaper(k: Kit, start: number, end: number, base: number, top: number) {
-  for (let n = 0; base + n * 0.092 < top; n++) {
-    const y = base + n * 0.092
-    for (const s of n % 6 ? sides : [1]) {
-      for (let x = start + s * (n % 12) * 0.106; x < end - 0.114; x += 1.272) {
-        if (x < start) continue
-        const ink = Math.sin(22 * x + n * 31) > 0.12 ? '#463e40' : '#54494b'
-        k.tri([x, y, 0.016], [x + 0.098, y, 0.016], [x + 0.098, y + 0.075, 0.016], ink)
-        k.tri([x, y, 0.016], [x + 0.098, y + 0.075, 0.016], [x, y + 0.075, 0.016], ink)
-      }
+  for (let row = Math.ceil(base / 0.075); (row + 1) * 0.075 <= top; row++) {
+    for (let i = 0; i < (end - start) / 0.115 - 1; i++) {
+      if ((row + i) % 12 && (row - i) % 12) continue
+      const tint = (row * 7 + i) % 5 < 2 ? '#5f5958' : '#765c53'
+      panel(k, start + 0.06 + i * 0.115, (row + 0.5) * 0.075, 0.016, 0.098, 0.059, tint)
     }
   }
 }
@@ -197,7 +195,9 @@ function range(k: Kit, left: number, right: number, north: boolean) {
 // https://www.geograph.org.uk/photo/7534000 (4 July 2023)
 // https://www.geograph.org.uk/photo/4357830 (10 January 2015)
 const returnStone = 'portland:#fff6dd',
+  dressed = 'honedStone:#dfd0b7',
   coping = 'portland:#d5c9ae',
+  drip = 'stone:#948971',
   northEaves = 7.76
 
 function bayLights(k: Kit, w: number, sill: number, lights: number, streetSide: boolean) {
@@ -207,26 +207,30 @@ function bayLights(k: Kit, w: number, sill: number, lights: number, streetSide: 
     pitch = (w - 0.4) / lights
   k.box(w / 2, sill - 0.095, 0.065, w + 0.09, 0.19, 0.28, coping)
   k.box(w / 2, sill - 0.018, 0.107, w + 0.14, 0.064, 0.31, returnStone)
+  k.box(w / 2, sill - 0.075, 0.221, w + 0.115, 0.054, 0.074, drip)
   k.box(w / 2, top + 0.074, 0.064, w + 0.08, 0.16, 0.24, returnStone)
   k.box(w / 2, top + 0.17, 0.082, w + 0.13, 0.078, 0.34, coping)
+  k.box(w / 2, top + 0.119, 0.203, w + 0.1, 0.054, 0.074, drip)
   for (let i = 0; i <= lights; i++) {
     const x = 0.2 + i * pitch,
       outer = i === 0 || i === lights
     // A pale fillet stands proud of the darker sides of each mullion.
     const post = outer ? (i ? w - 0.11 : 0.11) : x
     k.box(post, mid, 0.084, outer ? 0.32 : 0.127, h, 0.19, coping)
-    k.box(post, mid, 0.182, outer ? 0.262 : 0.068, h, 0.069, returnStone)
+    k.box(post, mid, 0.182, outer ? 0.262 : 0.068, h, 0.069, dressed)
     if (i === lights) break
     const centre = x + pitch / 2,
       width = pitch - 0.108
     const curtained = streetSide && (sill < 2 || i === 0)
-    collegeGlazing(k, centre, mid, 0.047, width, h, {
-      style: 'sash',
-      seed: Math.round(sill * 20 + i),
-      curtain: curtained ? 'drawn' : 'none',
-      rail: 0.53,
-    })
-    k.box(centre, sill + h * 0.53, 0.072, width, 0.029, 0.035, lead)
+    // The uncurtained lights reflect the shaded chapel opposite, with
+    // little change in brightness across their meeting rail.
+    if (curtained) {
+      collegeGlazing(k, centre, mid, 0.047, width, h, { style: 'sash', seed: 2, curtain: 'drawn' })
+    } else {
+      const tint = i % 2 ? 'glass:#2a2620' : 'glass:#39332d'
+      windowGlass(k, centre, mid, 0.035, width, h, i, true, tint)
+    }
+    k.box(centre, sill + h * 0.53, 0.072, width, 0.029, 0.035, curtained ? lead : 'enamel:#928a7b')
     k.box(centre, mid, 0.066, 0.014, h, 0.021, lead)
     // The individual arched heads sit within a square stone frame.
     const rise = 0.29
@@ -236,23 +240,11 @@ function bayLights(k: Kit, w: number, sill: number, lights: number, streetSide: 
       const a = (j * Math.PI) / 8,
         v = centre - (width / 2) * Math.cos(a),
         t = top - rise + 0.242 * Math.sin(a) + 0.035 * (1 - Math.abs(Math.cos(a)))
-      k.tri([u, y, 0.137], [v, t, 0.137], [v, top, 0.137], coping)
-      k.tri([u, y, 0.137], [v, top, 0.137], [u, top, 0.137], coping)
-      k.rod(u, y, 0.148, v, t, 0.148, 0.022, returnStone, 5)
+      k.tri([u, y, 0.137], [v, t, 0.137], [v, top, 0.137], drip)
+      k.tri([u, y, 0.137], [v, top, 0.137], [u, top, 0.137], drip)
+      k.rod(u, y, 0.148, v, t, 0.148, 0.024, dressed, 5)
       u = v
       y = t
-    }
-  }
-}
-
-// Carry the lattice through 75 mm courses. Keep the mortar visible between
-// headers and stagger their colours in the spandrels.
-function northDiaper(k: Kit, w: number, low: number, high: number) {
-  for (let row = Math.ceil(low / 0.075); (row + 1) * 0.075 <= high; row++) {
-    for (let i = 0; i < w / 0.115 - 1; i++) {
-      if ((row + i) % 12 && (row - i) % 12) continue
-      const tint = (row * 7 + i) % 5 < 2 ? '#5f5958' : '#765c53'
-      panel(k, 0.06 + i * 0.115, (row + 0.5) * 0.075, 0.015, 0.098, 0.059, tint)
     }
   }
 }
@@ -262,11 +254,11 @@ function northDiaper(k: Kit, w: number, low: number, high: number) {
 function bayParapet(k: Kit, w: number, front: boolean, brick: string) {
   const y = northEaves,
     end = Math.min(0.6, w * 0.31)
-  k.box(w / 2, y - 0.036, -0.05, w + 0.04, 0.1, 0.35, coping)
+  k.box(w / 2, y - 0.036, -0.05, w + 0.04, 0.1, 0.35, drip)
   k.box(w / 2, y + 0.02, -0.05, w + 0.085, 0.046, 0.42, returnStone)
   const merlon = (x: number, span: number, ends: number[]) => {
     k.box(x, y + 0.238, -0.052, span, 0.41, 0.327, brick)
-    k.box(x, y + 0.431, -0.045, span + 0.048, 0.075, 0.376, coping)
+    k.box(x, y + 0.431, -0.045, span + 0.048, 0.075, 0.376, drip)
     k.box(x, y + 0.49, -0.045, span + 0.094, 0.06, 0.444, returnStone)
     for (const s of ends) k.box(x + s * (span / 2 - 0.04), y + 0.23, -0.04, 0.105, 0.391, 0.36, returnStone)
   }
@@ -283,7 +275,7 @@ function backing([x, z]: Vec2): Vec2 {
 }
 
 function northReturn(k: Kit, p: Vec2[]) {
-  const brick = 'brick:#ffddc8:#d4b79e:0.88'
+  const brick = 'brick:#ffede0:#dfcdb6:0.94'
   for (let i = 36; i > 31; i--) {
     const a = p[i],
       b = p[i - 1],
@@ -294,37 +286,40 @@ function northReturn(k: Kit, p: Vec2[]) {
       k.box(w / 2, 0.72, 0.048, w + 0.09, 0.134, 0.2, returnStone)
       if (bay) {
         for (const sill of [1.36, 4.47]) bayLights(k, w, sill, i === 34 ? 4 : 2, i === 35)
-        northDiaper(k, w, 3.52, 4.28)
+        diaper(k, 0, w, 3.52, 4.28)
         for (const s of sides) {
           const x = w / 2 + s * (w / 2 - 0.1)
           k.box(x, 3.89, 0.056, 0.29, 0.83, 0.16, returnStone)
         }
       } else {
-        northDiaper(k, w, 0.83, 6.64)
+        diaper(k, 0, w, 0.83, 6.64)
       }
       k.box(w / 2, 6.77, 0.088, w + 0.12, 0.112, 0.33, coping)
       k.box(w / 2, 6.864, 0.1, w + 0.16, 0.083, 0.38, returnStone)
-      northDiaper(k, w, 6.93, 7.7)
+      k.rod(-0.066, 6.818, 0.275, w + 0.066, 6.818, 0.275, 0.038, drip, 6)
+      diaper(k, 0, w, 6.93, 7.7)
       bayParapet(k, w, i === 34, brick)
       if (i !== 36) return
       // Alternating long and short stones bond the corner into both faces.
       for (let j = 0; j < 28; j++) {
         const width = j % 2 ? 0.22 : 0.39,
           y = (j + 0.5) * 0.273
-        k.box(width / 2 - 0.017, y, 0.01, width, 0.267, 0.068, j % 3 ? returnStone : coping)
+        k.box(width / 2 - 0.017, y, 0.01, width, 0.267, 0.068, j % 3 ? dressed : returnStone)
         k.box(0.016, y, -0.11, 0.086, 0.267, j % 2 ? 0.34 : 0.23, returnStone)
       }
       // Bring the swan neck clear of the projecting string course.
       const x = w * 0.49,
-        pipe = 'metal:#85817b'
+        pipe = 'enamel:#565454'
       k.cyl(x, 3.24, 0.152, 0.058, 0.067, 6.48, pipe, 8)
       for (let y = 0.28; y < 6.48; y += 1.48) {
         k.box(x, y, 0.072, 0.2, 0.065, 0.15, pipe)
         k.cyl(x, y, 0.152, 0.082, 0.082, 0.083, pipe, 8)
+        k.cyl(x, y + 0.041, 0.152, 0.09, 0.09, 0.022, 'metal:#ada79a', 8)
       }
       k.rod(x, 6.45, 0.152, x, 6.71, 0.375, 0.059, pipe, 8)
       k.cyl(x, 6.82, 0.375, 0.065, 0.06, 0.28, pipe, 8)
       k.cyl(x, 7.04, 0.375, 0.155, 0.079, 0.23, pipe, 8)
+      k.cyl(x, 6.969, 0.375, 0.123, 0.123, 0.045, 'metal:#b5b3a6', 8)
       k.cyl(x, 7.148, 0.375, 0.174, 0.174, 0.047, 'metal:#b5b3a6', 8)
       k.cyl(x, 7.23, 0.375, 0.033, 0.17, 0.123, pipe, 8)
       k.rod(x, 7.107, 0, x, 7.107, 0.35, 0.064, pipe, 8)
@@ -345,19 +340,43 @@ function northReturn(k: Kit, p: Vec2[]) {
 // The courses on the chapel side run along the eaves. The stack stands
 // just behind the ridge in both January 2015 and July 2023.
 function chapelSlope(k: Kit, w: number, h: number, depth: number) {
-  const slate = 'slate:#f2f1ed',
+  const slate = 'slate:#f9faf5',
     run = Math.hypot(w, h - northEaves)
-  k.tri([w, northEaves, 0], [w, northEaves, -depth], [0, h, -depth], slate, [
-    [0, 0],
-    [depth, 0],
-    [depth, run],
-  ])
-  k.tri([w, northEaves, 0], [0, h, -depth], [0, h, 0], slate, [
-    [0, 0],
-    [depth, run],
-    [0, run],
-  ])
-  k.rod(0, h, 0, 0, h, -depth, 0.073, lead, 8)
+  // About thirty exposed courses between parapet and ridge. The shared
+  // slate has thirty rows per 3 m repeat. Keep the joints continuous as
+  // the lighter, weathered patches near the ridge fade down the slope.
+  const count = 14,
+    gauge = run / 1.7
+  const crown = (i: number) => 1.35 + 0.53 * Math.sin(2.4 * i) + 0.23 * Math.sin(1.3 * i)
+  // A dark band of runoff under the bleached ridge softens into the
+  // lower courses. End the variation there to avoid long vertical streaks.
+  const pitch = (z: number, f: number): [number, number, number] => [
+    w * (1 - f),
+    northEaves + f * (h - northEaves),
+    -z,
+  ]
+  for (let i = 0; i < count; i++) {
+    const a = (i * depth) / count,
+      b = ((i + 1) * depth) / count
+    const u = a / 1.55,
+      v = b / 1.55
+    const band = (low: number, high: number, base: number, left: number, right: number) => {
+      const p = pitch(a, low),
+        q = pitch(b, low),
+        r = pitch(b, high),
+        s = pitch(a, high)
+      const P: Vec2 = [u, low * gauge],
+        Q: Vec2 = [v, low * gauge],
+        R: Vec2 = [v, high * gauge],
+        S: Vec2 = [u, high * gauge]
+      k.tri(p, q, r, slate, [P, Q, R], [base, base, right])
+      k.tri(p, r, s, slate, [P, R, S], [base, right, left])
+    }
+    band(0, 0.75, 1.21, 1.16, 1.16)
+    band(0.75, 0.9, 1.16, 0.77, 0.77)
+    band(0.9, 1, 0.77, crown(i), crown(i + 1))
+    k.rod(0, h, -a, 0, h, -b, 0.078, i % 3 ? 'honedStone:#979a9b' : 'honedStone:#858786', 8)
+  }
   const stack = 'brick:#bea694:#d2bfa5:0.87'
   k.at(-0.66, h, -2.93, 0, () => {
     k.box(0, -0.13, 0, 1.03, 2.45, 1.65, stack)
@@ -368,6 +387,44 @@ function chapelSlope(k: Kit, w: number, h: number, depth: number) {
   // A shorter return closes the space over the back wall.
   k.tri([0, h, -depth], [w, northEaves, -depth], [0, northEaves, -depth], red)
   k.tri([0, h, -depth], [0, northEaves, -depth], [-w, 8.797, -depth], red)
+}
+
+// The end light of the projecting oriel reads as two clear sashes in
+// Garlick's north approach. The stepped stonework returns beneath the sill.
+function oriel(k: Kit) {
+  const sill = 4.49,
+    h = 2.29
+  k.box(0, sill - 0.22, 0.451, 4.346, 0.31, 1.05, coping)
+  k.box(0, sill + h / 2, 0.488, 4.208, h + 0.19, 1.063, returnStone)
+  k.at(0, 0, 1.015, 0, () => light(k, 0, sill, h, 3.922, false, 5))
+  for (const s of sides) {
+    k.at(s * 2.103, sill, 0.614, (s * Math.PI) / 2, () => {
+      const mid = h / 2,
+        frame = 'enamel:#635848'
+      k.box(0, mid, 0.033, 0.83, h, 0.084, shadow)
+      collegeGlazing(k, 0, mid, 0.104, 0.695, h - 0.064, {
+        style: 'sash',
+        curtain: 'parted',
+        seed: 4,
+      })
+      for (const edge of sides) {
+        k.box(edge * 0.361, mid, 0.129, 0.045, h, 0.087, frame)
+        k.box(edge * 0.429, mid, 0.123, 0.096, h, 0.205, returnStone)
+        k.box(edge * 0.435, mid, 0.228, 0.048, h, 0.04, coping)
+      }
+      k.box(0, mid, 0.123, 0.018, h - 0.067, 0.024, frame)
+      k.box(0, mid, 0.148, 0.708, 0.061, 0.08, frame)
+      k.box(0, mid + 0.024, 0.19, 0.708, 0.017, 0.035, returnStone)
+      k.box(0, -0.078, 0.088, 1.035, 0.156, 0.311, returnStone)
+      k.box(0, -0.172, 0.054, 1.064, 0.056, 0.34, aged)
+    })
+    // The little pendant brackets sit under the two projecting corners.
+    k.cyl(s * 1.988, sill - 0.456, 0.843, 0.223, 0.121, 0.21, coping, 8)
+    k.cyl(s * 1.988, sill - 0.577, 0.843, 0.14, 0.118, 0.066, returnStone, 8)
+    k.ball(s * 1.988, sill - 0.663, 0.843, 0.104, 0.1, 0.104, aged)
+  }
+  k.box(0, sill + h + 0.099, 0.51, 4.474, 0.23, 1.292, returnStone)
+  k.box(0, sill + h + 0.221, 0.51, 4.578, 0.054, 1.367, coping)
 }
 
 function gable(k: Kit, x: number, north: boolean) {
@@ -404,14 +461,8 @@ function gable(k: Kit, x: number, north: boolean) {
     }
     light(k, 0, 9.43, 1.417, 1.161, false)
     for (const s of sides) light(k, s * 1.642, 1.217, 2.098, 1.884, false, 3)
-    if (north) {
-      k.box(0, 4.64, 0.451, 4.346, 0.447, 1.05, buff)
-      k.box(0, 6.193, 0.488, 4.208, 2.741, 1.063, ash)
-      k.at(0, 0, 1.015, 0, () => light(k, 0, 4.99, 2.43, 3.922, false, 5))
-      for (const s of sides)
-        k.at(s * 2.103, 0, 0.614, (s * Math.PI) / 2, () => light(k, 0, 4.99, 2.43, 0.791, false, 1))
-      k.box(0, 7.714, 0.51, 4.474, 0.23, 1.292, pale)
-    } else light(k, 0, 4.646, 2.518, 4.087, false, 5)
+    if (north) oriel(k)
+    else light(k, 0, 4.646, 2.518, 4.087, false, 5)
     k.cyl(0, h + 0.369, 0, 0.076, 0.156, 0.741, buff)
     k.ball(0, h + 0.529, 0, 0.185, 0.214, 0.185, ash)
     k.ball(0, h + 0.847, 0, 0.091, 0.131, 0.091, pale)
@@ -425,13 +476,14 @@ function turret(k: Kit, x: number, z: number, front: boolean) {
     const radius = 1.509
     const side = radius * Math.cos(Math.PI / 8)
     const drum = (y: number, h: number, r: number, m: string) => k.cyl(0, y, 0, r, r, h, m, 8, 0, Math.PI / 8)
-    shaft(k, 8.674, 17.348, radius, red)
+    const clay = 'brick:#f7ecd9:#ccbeac:0.97'
+    shaft(k, 8.674, 17.348, radius, clay)
     drum(17.396, 0.046, radius - 0.076, lead)
     shaft(k, 0.52, 1.04, radius + 0.01, burnt)
     for (const y of [1.02, 5.314, 10.224, 17.338]) {
       drum(y - 0.108, 0.115, radius + 0.036, aged)
-      drum(y, 0.1, radius + 0.127, ash)
-      drum(y + 0.068, 0.071, radius + 0.082, pale)
+      drum(y, 0.1, radius + 0.127, coping)
+      drum(y + 0.068, 0.071, radius + 0.082, returnStone)
     }
     for (let j = 0; j < 8; j++) {
       k.at(0, 0, 0, (j * Math.PI) / 4, () => {
@@ -439,13 +491,15 @@ function turret(k: Kit, x: number, z: number, front: boolean) {
         // limestone quoins. A brick field remains down each face.
         for (let i = 0; i < 32; i++) {
           const y = 0.274 + i * 0.538
-          const w = i % 2 ? 0.376 : 0.19
-          for (const s of sides)
-            k.box(s * (0.584 - w / 2), y, side + 0.009, w, 0.534, 0.038, i < 10 ? buff : pale)
+          const w = i % 2 ? 0.395 : 0.21
+          for (const s of sides) {
+            const stained = (i * 3 + j + s) % 7 === 0 || (i < 10 && i % 3 !== 1)
+            k.box(s * (0.584 - w / 2), y, side + 0.009, w, 0.529, 0.038, stained ? returnStone : dressed)
+          }
         }
-        k.box(0, 17.684, side - 0.131, 0.608, 0.694, 0.331, burnt)
-        k.box(0, 18.036, side - 0.133, 0.693, 0.116, 0.419, buff)
-        for (const s of sides) k.box(s * 0.239, 17.682, side + 0.032, 0.098, 0.618, 0.04, buff)
+        k.box(0, 17.684, side - 0.131, 0.608, 0.694, 0.331, clay)
+        k.box(0, 18.036, side - 0.133, 0.693, 0.116, 0.419, coping)
+        for (const s of sides) k.box(s * 0.239, 17.682, side + 0.032, 0.098, 0.618, 0.04, returnStone)
         if (front && (j === 0 || j === (x < 0 ? 7 : 1))) {
           k.at(0, 0, side + 0.03, 0, () => {
             for (const y of j === 0 ? [2.066, 4.012, 6.594, 9.015] : [2.871, 5.657, 7.776]) {

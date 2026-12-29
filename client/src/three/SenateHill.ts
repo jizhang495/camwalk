@@ -3,6 +3,7 @@ import { rigid, type Kit } from './kit'
 import { schoolsFront, schoolsReturn, schoolsWing, warwickVase } from './oldSchools'
 import { warwickUrn } from './SenatePassage'
 import { caiusPassage } from './blocks/caiusWest'
+import { coat, soldiers } from './regional/homeFinish'
 import { length, yawOf } from './streetPlan'
 import type { Vec2 } from '../geo'
 
@@ -283,6 +284,101 @@ function caius(k: Kit) {
 // way segments are coincident with the Gate of Honour itself.
 // https://www.geograph.org.uk/photo/5141985
 function courtWalls(k: Kit) {
+  // Andrew Abbott, 3 June 2022. The first blocked arch starts just past
+  // the stone return of the gate. Both blocked bays are visible looking
+  // west in John Sutton's longer view, 3 October 2022.
+  // https://www.geograph.org.uk/photo/7254894
+  // https://commons.wikimedia.org/?curid=158715856
+  const joint = 'honedStone:#4c4034'
+  // Worn, uneven arrises, with more of the old mortar visible at one end.
+  function block(a: number, b: number, y: number, top: number, seed: number, colour: string, light: number) {
+    const gap = (n: number) => 0.007 + 0.004 * Math.sin(1.34 * seed + 4.3 * n)
+    const p: Point = [a + gap(0), y + gap(1), 0.177],
+      q: Point = [b - gap(2), y + gap(3), 0.177],
+      r: Point = [b - gap(4), top - gap(5), 0.177],
+      s: Point = [a + gap(6), top - gap(7), 0.177]
+    const tint = 'honedStone:' + colour
+    k.tri(p, q, r, tint, undefined, [0.71 * light, 0.91 * light, light])
+    k.tri(p, r, s, tint, undefined, [0.71 * light, light, 1.08 * light])
+  }
+  function blockedArch(x: number, half: number, spring: number, patched = false) {
+    const stone = ['#b9996d', '#978165', '#a27364', '#c4ab83', '#ad9572', '#937755', '#a68d6b']
+    const left = x - half,
+      right = x + half
+    k.box(x, spring / 2, 0.148, 2 * half, spring, 0.038, joint)
+    // A larger pale block interrupts two of the courses below the head.
+    // The second bay is foreshortened so only repeat the broad pattern.
+    const courses = [5, 4, 5, 6, 4, 6, 5, 6, 5, 5, 5, 6]
+    const bed = (row: number) => {
+      const t = row / courses.length
+      return spring * t + 0.013 * Math.sin(t * Math.PI * 7)
+    }
+    for (const [row, n] of courses.entries()) {
+      const patch = patched && (row === 9 || row === 10)
+      const light = Math.min(1, 0.42 + row * 0.084)
+      let a = left
+      for (let j = 1; j <= n; j++) {
+        const seed = j * 17 + row * 31 + Math.round(x * 11)
+        let b = j === n ? right : left + (2 * half * j) / n + 0.049 * Math.sin(seed)
+        if (patch && j === 2) b = x - 0.155
+        if (patch && j === 3) {
+          b = x + 0.166
+          if (row === 9) block(a, b, bed(9), bed(11), seed, '#c2ae8d', 1)
+        } else {
+          const tone = light * (0.88 + 0.15 * Math.cos(seed * 0.78))
+          block(a, b, bed(row), bed(row + 1), seed, stone[seed % stone.length], tone)
+        }
+        a = b
+      }
+    }
+    // The single dark ring has radial joints. Use whole stretchers so a
+    // perpend from the next course cannot divide each brick in half.
+    const head = (t: number, out: number): Point => [
+      x + t * (half + out * 0.48),
+      spring + (1 - Math.abs(t)) * (0.26 + 0.045 * Math.abs(t)) + out,
+      0.184,
+    ]
+    const red = coat('brick:#532f23:#40332b:1')
+    for (let j = 0; j < 4; j++) {
+      const a = j / 2 - 1,
+        b = a + 0.5
+      const l = head(a, 0),
+        r = head(b, 0)
+      const span = Math.hypot(r[0] - l[0], r[1] - l[1])
+      soldiers(k, [l, r, head(b, 0.203), head(a, 0.203)], red, 0.203, l[0], l[0] + span)
+      k.tri([x, spring, 0.167], [r[0], r[1], 0.167], [l[0], l[1], 0.167], joint)
+      const p: Point = [l[0] + 0.008, spring + 0.006, 0.177],
+        q: Point = [r[0] - 0.008, spring + 0.006, 0.177]
+      const tint = j === 1 || j === 2 ? 'honedStone:#b7a07c' : 'honedStone:#9e8866'
+      const top: Point = [q[0], r[1] - 0.006, 0.177],
+        end: Point = [p[0], l[1] - 0.006, 0.177]
+      if (j < 3) k.tri(p, q, top, tint, undefined, [0.9, 1, 0.72])
+      if (j > 0) k.tri(p, j === 3 ? q : top, end, tint, undefined, [0.9, 0.72, 0.8])
+    }
+  }
+
+  // The red Flemish bond and eastern rubble meet the same steep, stepped
+  // stone coping. Leave a short flat shoulder beside each gate pier.
+  // https://www.geograph.org.uk/photo/7513077 (Sandy Gerrard, 3 April 2023)
+  function coping(w: number, east: boolean) {
+    const width = w - 0.202,
+      start = east ? 0.202 : 0,
+      n = Math.ceil(width / 0.83)
+    k.box(w / 2, 3.076, 0, w + 0.014, 0.093, 0.391, east ? 'portland:#776e60' : 'portland:#a7a093')
+    k.box(start + width / 2, 3.209, 0, width, 0.217, 0.198, 'portland:#827b72')
+    // Abbott shows a grey apron below a much darker mottled crest.
+    const apron = east ? ['portland:#949396', 'portland:#a19a90'] : ['portland:#c1baad', 'portland:#a59f98']
+    const crest = east ? ['rubble:#878c99', 'rubble:#b5bccc'] : ['rubble:#c6cdd3', 'rubble:#9c9896']
+    for (let j = 0; j < n; j++) {
+      const x = start + ((j + 0.5) * width) / n,
+        span = width / n - 0.009
+      for (const side of [-1, 1]) {
+        k.box(x, 3.195, side * 0.14, span, 0.086, 0.224, apron[j % 3 ? 0 : 1], side * 0.803)
+        k.box(x, 3.358, side * 0.059, span, 0.084, 0.222, crest[j % 4 ? 0 : 1], side * 0.916)
+      }
+    }
+  }
+
   const runs: Wall[] = [
     [
       [-44.46, -180.79],
@@ -295,25 +391,49 @@ function courtWalls(k: Kit) {
   ]
   runs.forEach((edge, i) =>
     wall(k, edge, (w) => {
-      const x = w / 2
-      k.box(x, 1.52, 0, w + 0.024, 3.12, 0.31, i ? 'stock:#d7c6a2' : 'brick:#deb49f')
-      k.box(x, 0.176, 0.013, w, 0.392, 0.336, i ? 'stock:#b8a987' : 'stone:#a29888')
-      k.box(x, 3.078, 0, w + 0.039, 0.091, 0.391, 'stone:#8b7c68')
-      const n = Math.ceil(w / 0.87)
-      for (let j = 0; j < n; j++) {
-        const u = ((j + 0.5) * w) / n
-        for (const side of [-1, 1])
-          k.box(
-            u,
-            3.181,
-            0.107 * side,
-            w / n - 0.006,
-            0.124,
-            0.266,
-            j % 3 ? 'stone:#9b8e78' : 'stone:#8f836d',
-            side * 0.376
-          )
+      const east = i === 1
+      const brick = 'mixedStock:#cea298:#afa491:0.96'
+      // The west end falls 22 cm below the gate datum. Bury the foot
+      // while keeping the long coping level with the gate entablature.
+      k.box(w / 2, 1.36, 0, w + 0.024, 3.42, 0.292, east ? 'rubble:#f0e2ce' : brick)
+      const tint = east ? 'roughRubble:#fff9ed' : brick
+      const heights = [-0.34, 0.34, 0.92, 1.89, 2.75, 3.066]
+      const shade = east ? [0.34, 0.57, 0.86, 0.99, 0.82, 0.41] : [0.35, 0.47, 0.79, 0.95, 0.89, 0.51]
+      const n = Math.ceil(w / 0.72)
+      const at = (col: number, row: number): Point => [(col * w) / n, heights[row], 0.155]
+      const tone = (col: number, row: number) =>
+        shade[row] * (1 + (east ? 0.27 : 0.18) * Math.sin(1.9 * col + row * 0.86))
+      // Estimate 12–18 cm across from the opening, about half the length
+      // of the Trinity Lane pieces. Keep the same lifts and continuous beds.
+      const uv = ([u, v]: Point): Vec2 => [u * (east ? 1.84 : 1), v]
+      for (let col = 0; col < n; col++) {
+        for (let row = 1; row < heights.length; row++) {
+          const a = at(col, row - 1),
+            b = at(col + 1, row - 1),
+            c = at(col + 1, row),
+            d = at(col, row)
+          const p = tone(col, row - 1),
+            q = tone(col + 1, row - 1),
+            r = tone(col + 1, row),
+            s = tone(col, row)
+          k.tri(a, b, c, tint, [uv(a), uv(b), uv(c)], [p, q, r])
+          k.tri(a, c, d, tint, [uv(a), uv(c), uv(d)], [p, r, s])
+        }
       }
+      if (east) {
+        // A narrow run of dressed stones turns the corner at the pier.
+        k.box(0.085, 1.56, 0.143, 0.176, 3.031, 0.048, joint)
+        const bed = (j: number) => 0.045 + (2.99 * j) / 15 + 0.021 * Math.sin(j * 2.13)
+        for (let j = 0; j < 15; j++) {
+          const light = j < 3 ? 0.55 + j * 0.1 : 0.94 + 0.12 * Math.sin(j * 3.83)
+          block(-0.003, 0.173, bed(j), bed(j + 1), j, j % 3 ? '#c6af8c' : '#a99175', light)
+        }
+        blockedArch(0.786, 0.602, 1.744, true)
+        blockedArch(6.12, 0.62, 1.765)
+      } else {
+        k.box(w / 2, -0.02, 0.022, w, 0.661, 0.316, 'rubble:#eeeadb')
+      }
+      coping(w, east)
     })
   )
 }

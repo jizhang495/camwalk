@@ -3,12 +3,14 @@ import { limestone } from '../limestone'
 
 // Gate of Honour, Senate House Passage. Both views in w137017447's record
 // show the front order. Abbott's oblique view resolves the east return.
-export const ashlar = limestone('#b9a68c', 0.14)
-export const pale = 'honedStone:#ae9a80'
-export const dark = 'honedStone:#655c50'
-export const worn = limestone('#9b907f', 0.46)
+export const ashlar = limestone('#b5a38e', 0.24)
+export const pale = 'honedStone:#a3917c'
+export const dark = 'honedStone:#514b44'
+export const worn = limestone('#988d7e', 0.52)
+export const patina = limestone('#5a5650', 0.66)
+const pier = limestone('#a69784', 0.38)
 const soot = 'honedStone:#433e39'
-export const edgeStone = 'honedStone:#9e8c77'
+export const edgeStone = 'honedStone:#897963'
 const iron = 'metal:#443833'
 const both = [-1, 1]
 type Point = [number, number, number]
@@ -63,35 +65,88 @@ function flower(k: Kit, x: number, y: number, z: number, r: number, count: numbe
     return [x + r * d * Math.cos(a), y + r * d * Math.sin(a), z + lift]
   }
   for (let j = 0; j < count; j++) {
-    const a = at(j, 0, 0.009),
-      b = at(j - 0.42, 0.68, 0),
-      c = at(j, 1, 0.024),
-      d = at(j + 0.42, 0.68, 0)
-    k.tri(a, b, c, pale)
-    k.tri(a, c, d, pale)
+    const tip = 0.96 + 0.035 * Math.cos(2.3 * j + 9 * x)
+    const a = at(j, 0, 0.01),
+      b = at(j - 0.46, 0.73, 0),
+      c = at(j, tip, 0.005),
+      d = at(j + 0.46, 0.73, 0)
+    if (count < 12) {
+      // The broader flowers turn back at the tips. Pick up the outer
+      // lip and leave a darker channel between the adjacent leaves.
+      const fold = at(j, 0.64, 0.026)
+      k.tri(a, b, fold, edgeStone)
+      k.tri(b, c, fold, pale)
+      k.tri(c, d, fold, pale)
+      k.tri(d, a, fold, edgeStone)
+    } else {
+      const ridge = at(j, tip, 0.018)
+      k.tri(a, b, ridge, pale)
+      k.tri(a, ridge, d, pale)
+    }
   }
-  k.cyl(x, y, z + 0.015, r * 0.16, r * 0.2, 0.021, pale, 6, Math.PI / 2)
+  for (let j = 0; j < count; j++) k.tri(at(j, 0.21, 0.016), at(j + 1, 0.21, 0.016), at(j, 0, 0.031), pale)
 }
 
-// A shadowed, worn foot to each fluted pilaster. Both photographs
-// show deposits rising unevenly off the pavement to about knee height.
+// Mitred margins continue round the jamb. The centre is the actual
+// stone of the jamb, visible inside the two bevels.
+export function jambPanel(k: Kit, width: number) {
+  const frame = (d: number, z: number): Point[] => {
+    const x = width / 2 - d
+    return [
+      [-x, 0.056 + d, z],
+      [x, 0.056 + d, z],
+      [x, 1.759 - d, z],
+      [-x, 1.759 - d, z],
+    ]
+  }
+  const outer = frame(0, -0.003),
+    rim = frame(0.018, 0.013),
+    inner = frame(0.033, -0.003)
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    k.tri(outer[i], outer[j], rim[i], pale)
+    k.tri(rim[i], outer[j], rim[j], pale)
+    k.tri(rim[i], rim[j], inner[i], edgeStone)
+    k.tri(inner[i], rim[j], inner[j], edgeStone)
+  }
+}
+
+// Cut the five flutes into the front of each pilaster. Runoff follows
+// the grooves and the dark deposit at the pavement rises unevenly.
 export function pilaster(k: Kit, x: number) {
   const width = 0.298
-  k.box(x, 1.283, 0.089, width, 2.445, 0.186, pale)
-  const bottom = 0.212,
-    top = 0.757,
-    z = 0.184
-  const a: Point = [x - width / 2, bottom, z],
-    b: Point = [x + width / 2, bottom, z]
-  const c: Point = [x + width / 2, top, z],
-    d: Point = [x - width / 2, top + 0.084, z]
-  k.tri(a, b, c, pale, undefined, [0.115, 0.135, 1])
-  k.tri(a, c, d, pale, undefined, [0.115, 1, 1])
+  k.box(x, 1.283, 0.075, width, 2.445, 0.158, worn)
+  const profile = [[x - width / 2, 0.154]]
   for (let i = -2; i <= 2; i++) {
-    const u = x + i * 0.049
-    line(k, u, 0.239, u, 2.313, 0.186, 0.009, dark)
+    const u = x + i * 0.052
+    profile.push([u - 0.019, 0.182], [u, 0.175], [u + 0.019, 0.182])
   }
-  for (const y of [0.09, 0.195, 2.407]) k.box(x, y, 0.148, 0.386, 0.087, 0.221, y > 1 ? pale : dark)
+  profile.push([x + width / 2, 0.154])
+  const strip = ([u, z]: number[]) => {
+    const streak = Math.sin(u * 26 + x * 3)
+    const gain = z === 0.175 ? 0.72 + 0.1 * streak : 1
+    const levels = [0.225, 0.421 + 0.061 * streak, 0.707 + 0.089 * streak, 1.9, 2.323]
+    const stain = [0.046, 0.22 + 0.065 * streak, 0.84 + 0.1 * streak, 0.97, 0.63 + 0.12 * streak]
+    return levels.map((y, i) => ({ point: [u, y, z] as Point, tint: stain[i] * gain }))
+  }
+  let a = strip(profile[0])
+  for (const row of profile.slice(1)) {
+    const b = strip(row)
+    for (let j = 1; j < a.length; j++) {
+      const p = a[j - 1],
+        q = b[j - 1],
+        r = b[j],
+        t = a[j]
+      k.tri(p.point, q.point, r.point, pier, undefined, [p.tint, q.tint, r.tint])
+      k.tri(p.point, r.point, t.point, pier, undefined, [p.tint, r.tint, t.tint])
+    }
+    a = b
+  }
+  // The west plinth extends below the gate datum into the falling lane.
+  k.box(x, 0.021, 0.139, 0.376, 0.343, 0.211, patina)
+  k.box(x, 0.169, 0.148, 0.391, 0.037, 0.226, soot)
+  k.box(x, 0.212, 0.148, 0.386, 0.052, 0.221, dark)
+  k.box(x, 2.407, 0.148, 0.386, 0.087, 0.221, pale)
   k.box(x, 2.338, 0.172, 0.329, 0.046, 0.082, dark)
   for (let i = -2; i <= 2; i++) diamond(k, x + i * 0.058, 2.341, 0.215, 0.026, 0.026)
 }
@@ -102,10 +157,12 @@ function socket(k: Kit, x: number) {
   const edge = 0.323
   const depth = (u: number) => 0.016 + 0.114 * (u / edge) ** 2
   const profile = [
-    [0.21, 0.26],
-    [0.468, 0.62],
-    [1.15, 0.86],
-    [1.428, 0.43],
+    [0.21, 0.16],
+    [0.447, 0.49],
+    [0.683, 0.87],
+    [0.927, 0.92],
+    [1.172, 0.86],
+    [1.428, 0.39],
   ]
   const half = 0.071
   for (const s of both) {
@@ -124,12 +181,19 @@ function socket(k: Kit, x: number) {
         b = point(i + 1, lo),
         c = point(i + 1, hi),
         d = point(i, hi)
-      k.tri(a, b, c, ashlar, undefined, [shade, shade, light])
-      k.tri(a, c, d, ashlar, undefined, [shade, light, light])
+      // Shorter, uneven courses in the scoops. The east niche has
+      // several conspicuously darker stones near its left edge.
+      const joint = j % 2 ? 5 : 3
+      const block = i < joint ? 0.82 + 0.15 * Math.sin(x + j * 2) : 0.97
+      const drip = (n: number) => block * (1 - 0.16 * Math.cos(n * 1.27 + x))
+      const left = drip(i),
+        right = drip(i + 1)
+      k.tri(a, b, c, pier, undefined, [shade * left, shade * right, light * right])
+      k.tri(a, c, d, pier, undefined, [shade * left, light * right, light * left])
     }
   }
   // Keep the weathered toe grounded on the rising paving.
-  k.box(x, 0.099, 0.064, 0.77, 0.275, 0.181, dark)
+  k.box(x, 0.057, 0.064, 0.77, 0.359, 0.181, patina)
   k.box(x, 0.181, 0.113, 0.791, 0.035, 0.114, worn)
   const at = (u: number, v: number, lift = 0): Point => [
     x + u * (0.32 - 0.148 * v),
@@ -164,9 +228,9 @@ function socket(k: Kit, x: number) {
 function strap(k: Kit, x: number) {
   k.box(x, 1.484, 0.113, 0.659, 0.126, 0.067, dark)
   for (const s of both)
-    for (let j = 0; j < 44; j++) {
-      const at = (i: number) => i / 44
-      const y = (i: number) => 1.484 + s * 0.032 * Math.sin(at(i) * Math.PI * 9)
+    for (let j = 0; j < 36; j++) {
+      const at = (i: number) => i / 36
+      const y = (i: number) => 1.484 + s * 0.034 * Math.sin(at(i) * Math.PI * 6)
       line(
         k,
         x + at(j) * 0.628 - 0.314,
@@ -174,7 +238,7 @@ function strap(k: Kit, x: number) {
         x + at(j + 1) * 0.628 - 0.314,
         y(j + 1),
         0.152 + s * 0.002,
-        0.012,
+        0.015,
         edgeStone
       )
     }
@@ -187,14 +251,15 @@ export function relief(k: Kit, w: number) {
     // carved strip under the lintel. The inscrutable rim text is omitted.
     socket(k, x)
     strap(k, x)
-    k.cyl(x, 1.98, 0.043, 0.309, 0.309, 0.105, ashlar, 24, Math.PI / 2)
+    k.cyl(x, 1.98, 0.043, 0.309, 0.309, 0.105, worn, 24, Math.PI / 2)
     bead(k, x, 1.98, 0.095, 0.31, 0.31, 0.047, 0.039, true)
-    flower(k, x, 1.98, 0.098, 0.113, 10)
+    flower(k, x, 1.98, 0.098, 0.122, 10)
     k.box(x, 2.307, 0.08, 0.74, 0.036, 0.163, pale)
     bead(k, x, 2.322, 0.051, 0.366, 0.127, 0.035, 0.066)
   }
 
-  k.box(0, 2.816, 0.048, w, 0.377, 0.136, worn)
+  k.box(0, 2.816, 0.048, w, 0.377, 0.136, limestone('#90755e', 0.55))
+  k.box(0, 2.564, 0.224, w + 0.075, 0.024, 0.049, dark)
   const pitch = (w - 0.45) / 12
   for (let j = 0; j < 13; j++) {
     const u = (j - 6) * pitch
@@ -207,16 +272,17 @@ export function relief(k: Kit, w: number) {
   }
   for (const s of both) {
     k.box(s * 0.384, 3.066, 0.15, 0.254, 0.19, 0.24, dark)
-    k.box(s * 0.384, 3.107, 0.239, 0.311, 0.118, 0.13, worn)
+    k.box(s * 0.384, 3.107, 0.239, 0.311, 0.118, 0.13, patina)
+    for (const d of [-1, 0, 1]) diamond(k, s * 0.384 + d * 0.077, 3.037, 0.272, 0.033, 0.042)
   }
 }
 
-function diamond(k: Kit, x: number, y: number, z: number, w: number, h: number) {
+export function diamond(k: Kit, x: number, y: number, z: number, w: number, h: number) {
   const a: Point = [x - w, y, z],
     b: Point = [x, y - h, z],
     c: Point = [x + w, y, z],
     d: Point = [x, y + h, z]
-  const tip: Point = [x, y, z + 0.033]
+  const tip: Point = [x, y, z + Math.min(0.033, w * 0.6)]
   k.tri(a, b, tip, pale)
   k.tri(b, c, tip, pale)
   k.tri(c, d, tip, pale)
@@ -227,54 +293,72 @@ function diamond(k: Kit, x: number, y: number, z: number, w: number, h: number) 
 // the foot, between the outlying obelisks and upper arcade.
 export function returns(k: Kit) {
   const sweep = [
-    [2.17, 3.192],
-    [1.85, 3.373],
-    [1.587, 3.594],
-    [1.393, 3.866],
-    [1.249, 4.214],
-    [1.154, 4.624],
-    [1.103, 4.911],
+    [2.17, 3.192, 0.11],
+    [1.85, 3.373, 0.16],
+    [1.587, 3.594, 0.24],
+    [1.393, 3.866, 0.31],
+    [1.249, 4.214, 0.87],
+    [1.154, 4.624, 0.94],
+    [1.103, 4.911, 0.55],
   ]
+  // On the east face the sheltered head is buff. A washed pale course
+  // separates it from the dark belt on the steeper part of the sweep.
+  const belt = limestone('#777269', 0.56)
+  const washed = limestone('#d1cbba', 0.1)
+  const buff = limestone('#dab17c', 0.14)
+  const courses = [patina, worn, belt, belt, washed, buff]
+  const cuts = [0, 0.13, 0.32, 0.51, 0.66, 0.81, 1]
+  const seam = [0, 0.008, -0.009, 0.016, -0.006, -0.021, 0]
+  const patches = [0.77, 1.04, 0.72, 1.13, 0.85, 0.67, 0.89]
   for (const s of both) {
+    const surface = (row: number, j: number): Point => {
+      const [x, y] = sweep[row]
+      const depth = s > 0 ? 1 - cuts[j] : cuts[j]
+      const variation = row === 4 ? seam[j] : 0
+      return [s * x, y + variation, -1.546 + depth * 1.577]
+    }
     let run = 0
     for (let i = 1; i < sweep.length; i++) {
-      const [a, b] = sweep[i - 1],
-        [x, y] = sweep[i]
+      const [a, b, low] = sweep[i - 1],
+        [x, y, high] = sweep[i]
       const point = (u: number, v: number, front: boolean): Point => [u * s, v, front ? 0.031 : -1.546]
-      const q = point(a, b, s > 0),
-        r = point(x, y, s > 0),
-        t = point(a, b, s < 0),
-        u = point(x, y, s < 0)
-      const finish = i <= 3 ? worn : ashlar
       // Follow the curving stone in metres. XY projection collapses the
       // side texture into a single streak when seen from along the passage.
       const end = run + Math.hypot(x - a, y - b)
-      const low = 0.16 + 0.84 * Math.min(1, (b - 3.19) / 1.24)
-      const high = 0.16 + 0.84 * Math.min(1, (y - 3.19) / 1.24)
-      k.tri(
-        q,
-        t,
-        r,
-        ashlar,
-        [
-          [q[2], run],
-          [t[2], run],
-          [r[2], end],
-        ],
-        [low, low, high]
-      )
-      k.tri(
-        r,
-        t,
-        u,
-        ashlar,
-        [
-          [r[2], end],
-          [t[2], run],
-          [u[2], end],
-        ],
-        [high, low, high]
-      )
+      for (let j = 0; j + 1 < cuts.length; j++) {
+        const q = surface(i - 1, j),
+          r = surface(i, j),
+          t = surface(i - 1, j + 1),
+          u = surface(i, j + 1)
+        const finish = i === 4 && (j === 1 || j === 4) ? worn : courses[i - 1]
+        const lo = patches[(i + j) % patches.length],
+          hi = patches[(i + j + 1) % patches.length]
+        const base = i === 5 ? 0.61 : 0.94
+        k.tri(
+          q,
+          t,
+          r,
+          finish,
+          [
+            [q[2], run],
+            [t[2], run],
+            [r[2], end],
+          ],
+          [lo * base, hi * base, patches[j]]
+        )
+        k.tri(
+          r,
+          t,
+          u,
+          finish,
+          [
+            [r[2], end],
+            [t[2], run],
+            [u[2], end],
+          ],
+          [patches[j], hi * base, patches[j + 1]]
+        )
+      }
       run = end
       for (const side of both) {
         const left: Point = point(1.094, b, side > 0)
@@ -282,11 +366,11 @@ export function returns(k: Kit) {
           v = point(x, y, side > 0),
           w = point(1.094, y, side > 0)
         if (side === s) {
-          k.tri(left, p, v, finish, undefined, [low, low, high])
-          k.tri(left, v, w, finish, undefined, [low, high, high])
+          k.tri(left, p, v, ashlar, undefined, [low, low, high])
+          k.tri(left, v, w, ashlar, undefined, [low, high, high])
         } else {
-          k.tri(left, v, p, finish, undefined, [low, high, low])
-          k.tri(left, w, v, finish, undefined, [low, high, high])
+          k.tri(left, v, p, ashlar, undefined, [low, high, low])
+          k.tri(left, w, v, ashlar, undefined, [low, high, high])
         }
       }
     }
@@ -297,7 +381,7 @@ export function returns(k: Kit) {
       k.box(x, 3.451, z, 0.257, 0.123, 0.252, worn)
       diamond(k, x, 3.379, z + 0.156, 0.062, 0.096)
       diamond(k, x, 3.248, z + 0.156, 0.059, 0.05)
-      k.cyl(x, 4.128, z, 0.039, 0.139, 1.124, worn, 4, 0, Math.PI / 4)
+      k.cyl(x, 4.128, z, 0.039, 0.124, 1.124, patina, 4, 0, Math.PI / 4)
       k.ball(x, 4.751, z, 0.061, 0.086, 0.061, soot)
     }
   }
@@ -321,7 +405,7 @@ function scroll(k: Kit, s: number, width: number) {
       end: Point = [s * width * u, v, 0.019]
     const x = (s * width * (a + u)) / 2,
       y = (b + v) / 2
-    const tip: Point = [x, y + 0.015, 0.068],
+    const tip: Point = [x, y + 0.015, 0.047],
       lo: Point = [x, y - s * d, 0.016],
       hi: Point = [x, y + s * d, 0.016]
     k.tri(start, lo, tip, pale)
@@ -336,7 +420,7 @@ function scroll(k: Kit, s: number, width: number) {
 }
 
 function pediment(k: Kit, width: number) {
-  k.tri([-width / 2, 5.042, 0], [width / 2, 5.042, 0], [0, 5.478, 0], ashlar)
+  k.tri([-width / 2, 5.042, 0], [width / 2, 5.042, 0], [0, 5.478, 0], worn, undefined, [0.73, 0.79, 0.39])
   for (const s of both) {
     const span = width / 2 + 0.035
     k.box(
@@ -346,7 +430,7 @@ function pediment(k: Kit, width: number) {
       Math.hypot(span, 0.455),
       0.057,
       0.141,
-      dark,
+      soot,
       0,
       0,
       -s * Math.atan2(0.455, span)
@@ -358,17 +442,35 @@ function pediment(k: Kit, width: number) {
       Math.hypot(span, 0.455),
       0.026,
       0.071,
-      pale,
+      edgeStone,
       0,
       0,
       -s * Math.atan2(0.455, span)
     )
     scroll(k, s, width)
   }
-  flower(k, 0, 5.207, 0.013, 0.144, 9)
-  for (let i = 0; i < 22; i++) {
-    const u = width * ((i + 0.5) / 22 - 0.5)
-    line(k, u, 4.97, u, 5.015, 0.055, 0.023, dark)
+  // Both photographs resolve a central raised boss and ring between
+  // the two scrolls. The carving itself remains an approximation.
+  const rim = (i: number): Point => {
+    const a = (i * Math.PI) / 6
+    return [0.132 * Math.cos(a), 5.215 + 0.122 * Math.sin(a), i % 2 ? 0.024 : 0.012]
+  }
+  for (let i = 0; i < 12; i++) k.tri(rim(i), rim(i + 1), [0, 5.22, 0.115], i % 3 ? edgeStone : pale)
+  bead(k, 0, 5.146, 0.075, 0.061, 0.058, 0.026, 0.027, true)
+  // Short projecting dentils in the recessed band under all three eaves.
+  const n = Math.round(width / 0.093),
+    z = width > 2 ? 0.043 : 0.006
+  for (let i = 0; i < n; i++) {
+    const u = width * ((i + 0.5) / n - 0.5)
+    const a: Point = [u - 0.031, 4.947, z],
+      b: Point = [u + 0.031, 4.947, z],
+      c: Point = [u + 0.021, 5.006, z],
+      d: Point = [u - 0.021, 5.006, z],
+      tip: Point = [u, 4.977, z + 0.029]
+    k.tri(a, b, tip, edgeStone)
+    k.tri(b, c, tip, worn)
+    k.tri(c, d, tip, dark)
+    k.tri(d, a, tip, worn)
   }
 }
 
@@ -377,7 +479,7 @@ function pediment(k: Kit, width: number) {
 // without inventing legible hour labels or claiming a working instrument.
 function dial(k: Kit, lattice: boolean) {
   const face = 'matte:#b0c3d3',
-    edge = 'matte:#908675',
+    edge = 'matte:#71685b',
     black = 'matte:#484348'
   k.box(0, 0, 0, 0.779, 0.81, 0.034, face)
   for (const s of both) {
@@ -418,7 +520,7 @@ function dial(k: Kit, lattice: boolean) {
       const length = Math.min(0.289 / Math.abs(Math.sin(a)), 0.523 / Math.cos(a))
       line(k, 0, hinge, length * Math.sin(a), hinge - length * Math.cos(a), 0.024, 0.007, black)
     }
-    k.cyl(0, hinge, 0.035, 0.084, 0.084, 0.018, 'metal:#c3a572', 14, Math.PI / 2)
+    k.cyl(0, hinge, 0.035, 0.084, 0.084, 0.018, 'metal:#ac9570', 14, Math.PI / 2)
     k.rod(0, hinge, 0.035, 0, -0.309, 0.455, 0.012, iron, 6)
     k.rod(0, -0.038, 0.024, 0, -0.154, 0.334, 0.008, iron, 5)
     for (const s of both)
@@ -432,13 +534,14 @@ function dial(k: Kit, lattice: boolean) {
 
 function pinnacle(k: Kit, x: number, z: number, centre: boolean) {
   const base = centre ? 5.33 : 5.047
-  k.box(x, (base + 5.763) / 2, z, 0.148, 5.763 - base, 0.152, centre ? ashlar : worn)
-  k.box(x, 5.773, z, 0.204, 0.052, 0.206, dark)
-  for (const y of [5.502, 5.661]) {
-    diamond(k, x, y, z + 0.077, 0.047, 0.056)
-    k.at(x, y, z, x < 0 ? -Math.PI / 2 : Math.PI / 2, () => diamond(k, 0, 0, 0.075, 0.046, 0.056))
+  k.box(x, (base + 5.958) / 2, z, 0.148, 5.958 - base, 0.152, worn)
+  k.box(x, 5.977, z, 0.204, 0.052, 0.206, soot)
+  k.box(x, 5.768, z, 0.157, 0.017, 0.16, dark)
+  for (const y of [5.68, 5.858]) {
+    diamond(k, x, y, z + 0.077, 0.047, 0.065)
+    k.at(x, y, z, x < 0 ? -Math.PI / 2 : Math.PI / 2, () => diamond(k, 0, 0, 0.075, 0.046, 0.065))
   }
-  k.ball(x, 5.875, z, 0.071, 0.099, 0.071, soot)
+  k.ball(x, 6.079, z, 0.071, 0.099, 0.071, soot)
 }
 
 // Short flutes, narrow necking and folded leaves on the four capitals.
@@ -470,21 +573,35 @@ export function order(k: Kit, x: number) {
   }
 }
 
-// A shallow shell fan sits inside each of the three little blind arches.
+// Shallow blind niches with a shell at the head. The panels are stained
+// along their sides and beneath the fan, with a lighter patch at mid-height.
 export function shellHead(k: Kit, x: number) {
+  const back: Point = [x, 3.941, 0.141]
+  const corners: Point[] = [
+    [x - 0.159, 3.705, 0.144],
+    [x + 0.159, 3.705, 0.144],
+    [x + 0.159, 4.309, 0.144],
+    [x - 0.159, 4.309, 0.144],
+  ]
+  const tint = [0.65, 0.87, 0.56, 0.49]
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    k.tri(corners[i], corners[j], back, pier, undefined, [tint[i], tint[j], 1.12 - 0.08 * x])
+  }
   const p: Point = [x, 4.293, 0.153]
   for (let i = 0; i < 11; i++) {
     const at = (j: number): Point => [
       x + 0.143 * Math.cos((j * Math.PI) / 11),
       4.301 + 0.134 * Math.sin((j * Math.PI) / 11),
-      0.151,
+      j % 2 ? 0.151 : 0.169,
     ]
-    k.tri(p, at(i), at(i + 1), i % 2 ? dark : edgeStone)
+    k.tri(p, at(i), at(i + 1), worn)
   }
-  k.box(x, 4.302, 0.176, 0.318, 0.023, 0.061, pale)
+  k.box(x, 4.302, 0.176, 0.318, 0.023, 0.061, edgeStone)
   for (const s of both) {
     k.box(x + s * 0.227, 4.48, 0.198, 0.078, 0.049, 0.112, edgeStone)
     k.box(x + s * 0.166, 4.287, 0.173, 0.068, 0.04, 0.075, edgeStone)
+    for (const y of [3.794, 3.921, 4.048, 4.175]) diamond(k, x + s * 0.166, y, 0.204, 0.016, 0.026)
   }
 }
 
@@ -498,19 +615,21 @@ function cap(k: Kit, z: number) {
     [0.915, 7.034, 0.73],
     [0.909, 7.064, 1.05],
     [0.862, 7.077, 0.58],
-    [0.852, 7.279, 0.84],
-    [0.821, 7.421, 0.98],
-    [0.768, 7.533, 1.04],
-    [0.642, 7.649, 0.92],
-    [0.42, 7.768, 1.04],
-    [0.116, 7.88, 0.86],
+    [0.851, 7.31, 0.84],
+    [0.814, 7.524, 0.98],
+    [0.728, 7.729, 1.04],
+    [0.601, 7.882, 0.92],
+    [0.433, 8.038, 1.04],
+    [0.106, 8.199, 0.86],
   ]
-  const stone = limestone('#736d62', 0.36)
+  const stone = limestone('#4a4948', 0.68)
   const at = (i: number, stage: number): Point => {
     const theta = (i * Math.PI) / 3,
       [r, y] = profile[stage]
     return [r * Math.sin(theta), y, z + r * Math.cos(theta)]
   }
+  // Lighter worn ridges break up the dark cap above its drip mould.
+  const wear = (n: number, row: number) => (row < 6 ? 1 : 1 + 0.22 * Math.cos((n % 6) * 3.8 + row * 2.1))
   let height = 0
   for (let j = 1; j < profile.length; j++) {
     const [r, y, lo] = profile[j - 1],
@@ -522,6 +641,10 @@ function cap(k: Kit, z: number) {
         c = at(i + 1, j),
         d = at(i, j)
       const u = i * 0.864
+      const left = lo * wear(i, j - 1),
+        right = lo * wear(i + 1, j - 1),
+        upperLeft = hi * wear(i, j),
+        upperRight = hi * wear(i + 1, j)
       k.tri(
         a,
         b,
@@ -532,7 +655,7 @@ function cap(k: Kit, z: number) {
           [u + r, height],
           [u + v, top],
         ],
-        [lo, lo, hi]
+        [left, right, upperRight]
       )
       k.tri(
         a,
@@ -544,14 +667,15 @@ function cap(k: Kit, z: number) {
           [u + v, top],
           [u, top],
         ],
-        [lo, hi, hi]
+        [left, upperRight, upperLeft]
       )
     }
     height = top
   }
-  k.cyl(0, 8.02, z, 0.112, 0.117, 0.304, worn, 6)
-  k.cyl(0, 8.191, z, 0.137, 0.137, 0.042, dark, 6)
-  k.ball(0, 8.283, z, 0.074, 0.098, 0.074, dark)
+  // A short tapered neck and projecting collar under the egg finial.
+  k.cyl(0, 8.349, z, 0.093, 0.116, 0.406, patina, 6)
+  k.cyl(0, 8.561, z, 0.135, 0.119, 0.046, dark, 6)
+  k.ball(0, 8.707, z, 0.088, 0.132, 0.088, dark)
 }
 
 export function crown(k: Kit) {
@@ -565,7 +689,66 @@ export function crown(k: Kit) {
     for (const x of [-1.129, 0, 1.129]) pinnacle(k, x, z + s * 0.813, x === 0)
     pinnacle(k, s * 1.116, z, true)
   }
-  k.cyl(0, 6.127, z, 0.865, 0.865, 1.89, ashlar, 6)
+  // Blackened masonry behind the pediment continues partway up the
+  // six faces of the lantern. Keep the dial plates themselves clean.
+  k.box(0, 5.31, z, 2.226, 0.48, 1.582, limestone('#514f4c', 0.71))
+  for (let i = 0; i < 4; i++) {
+    const [w, d, topW, topD] = i % 2 ? [0.791, 1.113, 0.38, 0.63] : [1.113, 0.791, 0.63, 0.38]
+    k.at(0, 0, z, (i * Math.PI) / 2, () => {
+      const a: Point = [-w, 5.55, d],
+        b: Point = [w, 5.55, d],
+        c: Point = [topW, 5.828, topD],
+        e: Point = [-topW, 5.828, topD]
+      k.tri(a, b, c, patina, undefined, [0.39, 0.46, 0.83])
+      k.tri(a, c, e, patina, undefined, [0.39, 0.83, 0.67])
+    })
+  }
+  const point = (i: number, y: number): Point => {
+    const a = (i * Math.PI) / 3
+    return [0.865 * Math.sin(a), y, z + 0.865 * Math.cos(a)]
+  }
+  const levels = [
+    [5.49, 0.08],
+    [5.71, 0.24],
+    [6.09, 0.89],
+    [6.98, 0.75],
+  ]
+  for (let i = 0; i < 6; i++) {
+    const u = 0.865 * i,
+      v = 0.865 * (i + 1)
+    for (let j = 1; j < levels.length; j++) {
+      const [lo, bottom] = levels[j - 1],
+        [hi, top] = levels[j]
+      const a = point(i, lo),
+        b = point(i + 1, lo),
+        c = point(i + 1, hi),
+        d = point(i, hi)
+      k.tri(
+        a,
+        b,
+        c,
+        ashlar,
+        [
+          [u, lo],
+          [v, lo],
+          [v, hi],
+        ],
+        [bottom, bottom, top]
+      )
+      k.tri(
+        a,
+        c,
+        d,
+        ashlar,
+        [
+          [u, lo],
+          [v, hi],
+          [u, hi],
+        ],
+        [bottom, top, top]
+      )
+    }
+  }
   const reach = 0.865 * Math.cos(Math.PI / 6) + 0.016
   for (const s of both)
     for (const a of [Math.PI / 6, Math.PI / 2]) {
