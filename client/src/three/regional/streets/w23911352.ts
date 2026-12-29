@@ -80,8 +80,11 @@ const panels: Fences[number] = ['fence', [0, 5.21], [2.84, 5.21], 2.12, '#86845f
 // slabs on the tall one and red bricks on edge on the low one.
 const pale = '#b3aa98',
   brick = '#8c4d3a'
-// The same photograph has cars nose to tail along the west side. Their places
-// are estimates. They leave the garages, paths and side ways free.
+// Cars stand nose to tail along the west side. At the south end John Sutton's
+// view of 28 August 2025 shows a white hatchback behind a smaller silver car.
+// The final three birches follow the survey crowns and the gaps in that view.
+// Summer heights and centres of the stems are estimates.
+// https://www.geograph.org.uk/photo/8136031
 export default {
   tarmac: true,
   footway,
@@ -105,7 +108,7 @@ export default {
     [2, 1, 152, 164, 8, 154.4],
     [2, 1, 166, 180, 8, 172], // E
     [2, 1, 182, 198, 7, 189.3], // E
-    [2, 1, 200, 226, 8, 206.7], // E
+    [2, 1, 200, 226, 9.9, 208], // E
     [1, -1, 0.5, 8.5],
     [2, -1, 0.5, 14.5],
     [2, -1, 17.4, 32, 6.5, 24.6],
@@ -118,8 +121,8 @@ export default {
     [2, -1, 113.8, 135.9, 7.8, 124.4],
     [2, -1, 138.7, 160],
     [2, -1, 162, 191.6, 9, 181], // E
-    [2, -1, 193.4, 206, 9, 199.5], // E
-    [2, -1, 207.4, 226, 8, 213.8], // E
+    [2, -1, 193.4, 206, 10.1, 205.4], // E
+    [2, -1, 207.4, 226, 8.3, 221.4], // E
   ],
   // The lamp beside the hall in the view of March 2024.
   posts: [[0, -1, 7.1, 'lamp']],
@@ -141,8 +144,8 @@ export default {
     [2, 172.5, 2.07, 0],
     [2, 178, 2.06, 5],
     [2, 183.6, 2.08, 1],
-    [2, 195.2, 2.09, 3],
-    [2, 200.8, 2.07, 4],
+    [2, 204.6, 2.05, 2, true],
+    [2, 210.45, 2.07, 4],
   ],
   homes: [
     // 56 to 64, from the north. The places of the garages of 62 and 64 are estimates.
@@ -354,7 +357,7 @@ export default {
       ],
       garden: 'open',
       drive: 'none',
-      gardenWall: 'gault:#b79c78',
+      gardenWall: 'gault:#c3a677:#a48b6f:0.55',
       fences: [
         ['wall', [-11.6, -8.09], [0.2, -8.09], 1.85, pale],
         ['wall', [1.4, -7.87], [8.2, -7.87], 1.85, pale],
