@@ -6,7 +6,9 @@ import { inCam } from '../terrainMesh'
 import { terrainBreaks } from '../terrainDrape'
 import { classicsLink } from './classicsLink'
 import { regionalDeck, sighsLevel } from './bridgeDecks'
+import { carterCover, carterRamp } from './carterBridge'
 import { abutments, ironParapet, ironRails, ironSpan } from './magdaleneBridge'
+import { jesusLock } from './jesusLock'
 import {
   boardwalkLevel,
   boardwalkOpening,
@@ -276,6 +278,7 @@ export function bridgeRibbon(
     return true
   }
   const gallery = f.id === 'w172186487'
+  const carterEast = f.id === 'w3709356' && index === 0
   // Both Elizabeth Way carriageways are built north to south. Their
   // adjacent edges form one median between the opposing directions.
   const median = f.id === 'w23207128' ? 2 : f.id === 'w397798560' ? 1 : 0
@@ -292,12 +295,18 @@ export function bridgeRibbon(
   if (gallery && index === 1)
     rigid(k, sighsLevel - 0.031, () => sighs(k, f.points[index], f.points[index + 1], section.half))
   absolute(k, () => {
+    if (f.id === 'w30335817') return jesusLock(k, deck)
     if (ironRails.has(f.id)) ironSpan(k, deck, deck[0].rails === 1)
     if (f.id === 'w3992971') abutments(k, deck)
     for (const strip of deck) {
       const { a, b, c, d, rails, walks, start, end, under, cover, tie = 0, centre } = strip
-      if (cover && !gallery) canopy(k, a, b, c, d, cover)
-      if (f.tags.highway === 'steps') steps(k, a, b, c, d)
+      if (cover && !gallery) {
+        canopy(k, a, b, c, d, cover)
+        if (carterEast) carterCover(k, strip)
+      }
+      const ramp = carterEast && !cover
+      if (ramp) carterRamp(k, strip)
+      else if (f.tags.highway === 'steps') steps(k, a, b, c, d)
       else quad(k, a, b, c, d, surface)
       const lower = ([x, , z]: Point, y: number): Point => [x, y, z]
       const l = lower(a, under[0]),
@@ -312,7 +321,7 @@ export function bridgeRibbon(
       // handrail or obstructing the path of the walking controller.
       if (tie & 1) quad(k, b, a, l, r, surface)
       if (tie & 2) quad(k, d, c, s, t, surface)
-      if ((!gallery || !cover) && rails) {
+      if (!ramp && (!gallery || !cover) && rails) {
         // Flights run down from the deck. At Hills Road the upper
         // return shares this way and occupies the next source segment.
         const cap =

@@ -35,7 +35,7 @@ import { footWidth, streets } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
 import { openings, paintHome, threshold } from '../../client/src/three/regional/suburbanHome'
 import { nearest, roadWidth, streetClear } from '../../client/src/three/streetPlan'
-import { walkHeight } from '../../client/src/three/walkHeight'
+import { regionalFloor, walkHeight } from '../../client/src/three/walkHeight'
 
 // What every home of the house kit has to keep to. regionalSuburbs.test.ts asks this of each
 // type on test outlines, and the regionalHomes files share out the homes of the street files.
@@ -758,6 +758,10 @@ function leadsHome(streets: ReturnType<typeof listed>) {
       for (let j = 0; j <= n; j++) {
         const at: Vec2 = [a[0] + ((b[0] - a[0]) * j) / (n || 1), a[1] + ((b[1] - a[1]) * j) / (n || 1)]
         if (streetClear(...at, 0)) continue
+        // These routes start and finish at street level. A bridge crossing can
+        // pass above a support that blocks the same plan position below.
+        const deck = regionalFloor(...at)
+        if (deck !== undefined && streetClear(...at, 0, false, deck)) continue
         lost.push(`${id} has a way through something solid at ${at.map((v) => v.toFixed(1))}`)
         break
       }

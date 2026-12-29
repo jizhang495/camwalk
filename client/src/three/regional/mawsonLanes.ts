@@ -3,6 +3,8 @@ import { rng } from '../../art/pixel'
 import { region } from '../../geo/region'
 import { elevation, masonry, opening, type Point } from '../blocks/botolphMasonry'
 import { terrain, type Kit } from '../kit'
+import { surfaceCover } from '../Stonework'
+import { yawOf } from '../roadPlan'
 import { spray } from '../XuGarden'
 import { leaf } from './mawsonJoinery'
 import {
@@ -17,6 +19,7 @@ import {
   rearRangeSize,
 } from './mawsonPlan'
 import { roadSection } from './roadSection'
+import { tuft } from './ruralParts'
 
 // The mapped fronts stand only four to five metres apart at the north end
 // of Mawson Road and about six in Felton Street, so the usual 5.9 m road
@@ -73,14 +76,16 @@ export const cornerEast: Row[] = [
   [8.4, 0.98, 1.48],
 ]
 // Felton Street, looking from Mawson Road towards Tenison Road.
+// The north channel tapers past the workshop, without stepping sideways
+// at its two corners. N Chadwick, 28 July 2023, Geograph 7873409.
 export const feltonNorth: Row[] = [
   [4.4, 2.5, 2.95, -0.02],
   [5.8, 1.95, 2.95],
   [21.6, 1.72, 2.64],
-  [24.2, 1.75, 3.14],
-  [30.4, 1.75, 3.06],
-  [31.6, 1.5, 2.42],
-  [38, 1.75, 2.8],
+  [24.2, 1.697, 3.14],
+  [30.4, 1.635, 3.06],
+  [31.6, 1.62, 2.42],
+  [38, 1.55, 2.8],
   [49.7, 1.12, 1.85],
   [57.6, 2.1, 3.06],
   [59.6, 2.6, 3.1],
@@ -137,7 +142,15 @@ function strip(
 
 function footway(k: Kit, road: Sample, side: number, rows: Row[]) {
   const { point, d } = road
-  for (const [a, b] of split(rows)) {
+  const felton = rows === feltonNorth || rows === feltonSouth
+  // The speckled flags on Felton Street abut a worn, narrow kerb.
+  // Keep both the kerb line and the backs of the flags on the fitted rows.
+  const runs = split(rows, felton ? 0.93 : 2.4)
+  const paving = felton ? 'flags:#bcae9e' : flags
+  const offset = felton ? 0 : -0.021
+  const stones = felton ? ['stone:#978e81', 'stone:#8d877e', 'stone:#9a9388', 'stone:#938a7d'] : [kerbstone]
+  const cap = (r: Row) => Math.min(r[2], r[1] + (felton ? 0.116 : course))
+  for (const [i, [a, b]] of runs.entries()) {
     const at = ([s, , b, h]: Row, r: number, y = h! + (r === b ? 0.012 : 0)) => point(s / d, side * r, y)
     const quad = (r: [number, number], q: [number, number], finish: string, uv?: [number, number][]) => {
       const ring = [at(a, r[0]), at(a, q[0]), at(b, q[1]), at(b, r[1])]
@@ -150,20 +163,20 @@ function footway(k: Kit, road: Sample, side: number, rows: Row[]) {
         k.tri(ring[set[0]], ring[set[1]], ring[set[2]], finish, uv && set.map((n) => uv[n]))
       }
     }
-    const cap = (r: Row) => Math.min(r[2], r[1] + course)
-    quad([a[1], b[1]], [cap(a), cap(b)], kerbstone)
+    quad([a[1], b[1]], [cap(a), cap(b)], stones[i % stones.length])
     // Courses of slabs follow the street at the pitch of the wider flags.
-    const v = (r: Row) => r[2] - cap(r) - 0.021
-    quad([cap(a), cap(b)], [a[2], b[2]], flags, [
-      [a[0], -0.021],
+    const v = (r: Row) => r[2] - cap(r) + offset
+    quad([cap(a), cap(b)], [a[2], b[2]], paving, [
+      [a[0], offset],
       [a[0], v(a)],
       [b[0], v(b)],
-      [b[0], -0.021],
+      [b[0], offset],
     ])
     const front = [at(a, a[1], -0.037), at(a, a[1]), at(b, b[1]), at(b, b[1], -0.037)] as const
     if (side < 0) k.groundWall(front[3], front[2], front[1], front[0], riser)
     else k.groundWall(...front, riser)
   }
+  if (felton) feltonGutter(k, road, side, runs)
 }
 
 // The carriageway of Mawson Road is mapped right up to the axis of Mill Road
@@ -247,9 +260,72 @@ function doubleYellow(k: Kit, road: Sample, side: number, rows: Row[], from: num
   }
 }
 
+// The Felton lines have ragged edges and intermittent thin patches.
+// Share endpoints, including at the turns, so light cannot show through.
+function feltonGutter(k: Kit, road: Sample, side: number, fragments: ReturnType<typeof split>) {
+  const random = rng(4235420 + side)
+  for (const inset of [0.16, 0.283]) {
+    let previous: [number, number, number] | undefined
+    for (const [a, b] of fragments) {
+      const s = Math.max(5.4, a[0]),
+        t = Math.min(58.6, b[0])
+      if (t <= s) continue
+      const edges = (u: number): [number, number, number] => {
+        const r = a[1] + ((b[1] - a[1]) * (u - a[0])) / (b[0] - a[0]) - inset + random(0.014)
+        return [u, r - 0.042 - random(0.019), r]
+      }
+      const p = previous ?? edges(s),
+        q = edges(t)
+      const paint = random()
+      const tint = paint < 0.12 ? 'marking:#756539' : paint < 0.47 ? 'marking:#8c763c' : 'marking:#9e8748'
+      // Scuffs take short bites out of the edge facing the traffic.
+      const line = [p, q]
+      if (random() < (inset > 0.2 ? 0.34 : 0.12)) {
+        const u = 0.25 + random(0.5)
+        const r = p[2] + u * (q[2] - p[2])
+        line.splice(1, 0, [s + (t - s) * u, r - 0.008 - random(0.014), r])
+      }
+      strip(k, road, side, tint, line, 0.003)
+      previous = q
+    }
+  }
+  // Join the dark silt at the foot of the kerb across successive stones.
+  // The widths vary independently of the patches of growth.
+  let width = 0.017
+  for (const [a, b] of fragments) {
+    if (a[0] < 6 || b[0] > 57) continue
+    const moss = random() < (side < 0 ? 0.79 : 0.42)
+    const span = (s: number, width: number): [number, number, number] => {
+      const u = a[0] + (b[0] - a[0]) * s,
+        r = a[1] + (b[1] - a[1]) * s
+      return [u, r - width, r]
+    }
+    const next = 0.014 + random(moss ? 0.062 : 0.021)
+    const mid = 0.23 + random(0.54)
+    const tint = moss ? (random() < 0.4 ? 'grass:#d7bb79' : 'grass:#c3ca89') : 'asphalt:#b1a480'
+    const patch = [span(0, width), span(mid, 0.015 + random(moss ? 0.068 : 0.023)), span(1, next)]
+    strip(k, road, side, tint, patch, 0.002)
+    width = next
+    if (moss && random() < 0.64) {
+      const [u, r] = span(mid, 0.032)
+      const [x, , z] = road.point(u / road.d, side * r, 0)
+      tuft(k, x, z, 0.108 + random(0.016), '#686b38')
+    }
+  }
+}
+
 // A road marking in a unit square, read by someone travelling along the
 // way (or back down it) and stretched in that direction like the real one.
-function stencil(k: Kit, { point, d }: Sample, s: number, r: number, wide: number, long: number, back = false) {
+function stencil(
+  k: Kit,
+  { point, d }: Sample,
+  s: number,
+  r: number,
+  wide: number,
+  long: number,
+  back = false,
+  ink = white
+) {
   const way = back ? -1 : 1
   const at = ([u, v]: Vec2) => point((s + way * v * long) / d, r + way * u * wide, 0.004)
   return (line: Vec2[], pen: number) => {
@@ -265,8 +341,8 @@ function stencil(k: Kit, { point, d }: Sample, s: number, r: number, wide: numbe
         at([e + x + y, f + y - x]),
         at([a - x + y, b - y - x]),
       ]
-      k.tri(ring[0], ring[1], ring[2], white)
-      k.tri(ring[0], ring[2], ring[3], white)
+      k.tri(ring[0], ring[1], ring[2], ink)
+      k.tri(ring[0], ring[2], ring[3], ink)
     }
   }
 }
@@ -277,8 +353,8 @@ const oval = (x: number, y: number, a: number, b: number, n: number, from = 0, t
   })
 
 function twenty(k: Kit, road: Sample, s: number, r: number, back = false) {
-  const draw = stencil(k, road, s, r, 1, 1.9, back)
-  draw(oval(0, 0, 0.92, 0.9, 28), 0.13)
+  const draw = stencil(k, road, s, r, 1, 1.9, back, 'marking:#aba594')
+  draw(oval(0, 0, 0.92, 0.9, 28), 0.116)
   draw([...oval(-0.32, 0.22, 0.2, 0.2, 8, -1.45, 2.2), [-0.52, -0.42], [-0.1, -0.42]], 0.1)
   draw(oval(0.34, 0, 0.21, 0.42, 16), 0.1)
 }
@@ -346,7 +422,16 @@ function noEntry(k: Kit, { point, d }: Sample, s: number, r: number) {
 
 // Square timber posts with a chamfered top stop cars turning over the corner.
 function posts(k: Kit, places: Vec2[], tint = '#7b6f60') {
-  for (const [x, z] of places) {
+  for (const [i, [x, z]] of places.entries()) {
+    if (places === feltonPosts) {
+      const wood = i % 2 ? 'wood:#877865' : 'wood:#706150'
+      k.box(x, 0.047, z, 0.15, 0.174, 0.15, 'wood:#534938', 0, postTurn)
+      k.box(x, 0.535, z, 0.15, 0.803, 0.15, wood, 0, postTurn)
+      for (const y of [0.794, 0.841]) k.box(x, y, z, 0.155, 0.026, 0.155, 'enamel:#88362c', 0, postTurn)
+      // These are the same 155 mm square posts as in the walking plan.
+      k.cyl(x, 0.968, z, 0.037, 0.106, 0.064, wood, 4, 0, postTurn + Math.PI / 4)
+      continue
+    }
     for (const y of [0.8, 0.86]) k.box(x, y, z, 0.155, 0.03, 0.155, '#a5382f', 0, postTurn)
     k.box(x, 0.46, z, 0.15, 1.0, 0.15, tint, 0, postTurn)
     k.box(x, 0.98, z, 0.105, 0.05, 0.105, tint, 0, postTurn)
@@ -434,17 +519,33 @@ export function feltonStreet(k: Kit, site: Feature) {
   terrain(k, () => {
     footway(k, road, -1, feltonNorth)
     footway(k, road, 1, feltonSouth)
-    for (const [side, rows] of [
-      [-1, feltonNorth],
-      [1, feltonSouth],
-    ] as const)
-      doubleYellow(k, road, side, rows, 5.4, 58.6)
     twenty(k, road, 12.5, 0.2)
     twenty(k, road, 55.5, 0.12, true)
+    // A narrow repair extends either side of the small casting.
+    strip(
+      k,
+      road,
+      1,
+      'asphalt:#b2aaa4',
+      [
+        [26.28, -0.88, 0.29],
+        [26.72, -0.95, 0.35],
+        [26.9, -0.84, 0.31],
+      ],
+      -0.001
+    )
+    const [x, , z] = road.point(26.6 / road.d, -0.37, 0)
+    const [a, , b] = road.point(27.6 / road.d, -0.37, 0)
+    surfaceCover(k, x, z, -0.003, yawOf([x, z], [a, b]), 0.418, 0.664)
     posts(k, feltonPosts)
   })
   southWall(k, site)
   northWall(k, site)
+  // The foliage spills over the end of the office yard by No. 41.
+  // Keep it behind the existing wall, away from the door and pavement.
+  elevation(k, site, ...feltonWalls.office.ends, (width) =>
+    shrub(k, width / 2 - 0.963, 2.632, -0.324, 1.52, 7873409)
+  )
 }
 
 // A flint garden wall and a garage beyond David Joy Architects, seen from
