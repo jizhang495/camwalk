@@ -38,7 +38,32 @@ const canted = { shape: 'canted', lights: 3, wide: 2.35, out: 0.56, top: 'hip' }
 
 export default {
   tarmac: true,
+  // South towards St Luke's, John Sutton, 19 April 2021.
+  // https://www.geograph.org.uk/photo/6811496
+  // Both kerbs are lined with parked cars. The gaps and colours are
+  // illustrative. Leave the garage on the east side at 9–13 m clear
+  // and over 3.25 m between the rows on this 7.2 m carriageway.
+  parking: [
+    [9, 5.3, 2.55, 2],
+    [9, 21.9, 2.54, 3],
+    [9, 31.2, 2.57, 4],
+    [9, 38, 2.55, 6],
+    [9, 44.1, 2.54, 1],
+    [9, 50.1, 2.56, 2],
+    [9, 12.8, -2.54, 4],
+    [9, 19.6, -2.57, 6, true],
+    [9, 25.9, -2.55, 1],
+    [9, 32.5, -2.56, 6],
+    [9, 37.6, -2.54, 4, true],
+    [9, 44.8, -2.57, 6],
+    [9, 52.4, -2.55, 3],
+  ],
   posts: [
+    // Lamp and the fan of wires on the east side, estimated from
+    // the white pair and the garage in the same view. The pole top
+    // appears just above the gable ridge, the lamp below its eaves.
+    [9, 1, 16.4, 'lamp', 0.25, 6.2],
+    [9, 1, 29.1, 'pole', 0.25, 10.2],
     [9, 1, 88, 'lamp'],
     [9, 1, 112, 'pole'],
     [10, 1, 12, 'lamp'],

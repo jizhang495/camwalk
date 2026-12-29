@@ -11,10 +11,9 @@ const steel = '#98a1a4',
   iron = '#33363a',
   timber = ['#6b5744', '#5f4e3e', '#75604b'],
   wire = '#34373a'
-const tall = 8,
-  /** Ring which carries the wires. */
-  ring = 7.62,
-  reach = 23
+const reach = 23
+/** Ring which carries the wires, measured down from the top of each pole. */
+const ringHeight = (height: number) => height - 0.38
 
 /** Everything on posts beside one mapped segment. */
 export function paintPosts(k: Kit, id: string, index: number) {
@@ -22,17 +21,18 @@ export function paintPosts(k: Kit, id: string, index: number) {
     if (post.way !== id || post.segment !== index) return
     const [x, z] = post.at
     rigid(k, k.ground(x, z), () =>
-      k.at(x, 0, z, post.yaw, () => (post.kind === 'pole' ? pole(k, i) : lamp(k, post)))
+      k.at(x, 0, z, post.yaw, () => (post.kind === 'pole' ? pole(k, i, post.height) : lamp(k, post)))
     )
     if (post.kind === 'pole') absolute(k, () => later(k, () => wires(k, post)))
   })
 }
 
-function pole(k: Kit, i: number) {
+function pole(k: Kit, i: number, tall: number) {
+  const ring = ringHeight(tall)
   k.cyl(0, tall / 2 - 0.1, 0, 0.098, 0.14, tall + 0.2, timber[i % timber.length], 10)
   k.cyl(0, tall + 0.02, 0, 0.1, 0.105, 0.05, iron, 10)
   // Steps for the engineer, out of reach from the ground.
-  for (let j = 0; j < 9; j++)
+  for (let j = 0; 3.1 + j * 0.42 < ring - 0.9; j++)
     k.rod(0, 3.1 + j * 0.42, 0, j % 2 ? 0.27 : -0.27, 3.1 + j * 0.42, 0, 0.011, iron, 5)
   k.box(0.02, 1.7, -0.13, 0.12, 0.09, 0.02, '#d9d7cf')
   // Steel sleeve over the cable where it goes underground.
@@ -50,8 +50,7 @@ function pole(k: Kit, i: number) {
   k.box(-0.13, ring - 0.36, 0, 0.09, 0.34, 0.13, iron)
 }
 
-function lamp(k: Kit, { side, kind }: KerbPost) {
-  const top = 5.7
+function lamp(k: Kit, { side, kind, height: top }: KerbPost) {
   k.cyl(0, 0.6, 0, 0.066, 0.07, 1.24, steel, 10)
   k.cyl(0, (top + 1.2) / 2, 0, 0.036, 0.046, top - 1.2, steel, 10)
   // The head reaches over the road.
@@ -86,12 +85,13 @@ function hung(k: Kit, a: V, b: V, thick: number) {
   for (let i = 0; i < pieces; i++) k.rod(...at(i), ...at(i + 1), thick, wire, 3)
 }
 
-const head = ([x, z]: Vec2, [u, v]: Vec2): V => {
+const head = ({ at: [x, z], height }: KerbPost, [u, v]: Vec2): V => {
   const d = Math.hypot(u - x, v - z)
-  return [x + ((u - x) / d) * 0.24, terrainHeight(x, z) + ring + 0.05, z + ((v - z) / d) * 0.24]
+  return [x + ((u - x) / d) * 0.24, terrainHeight(x, z) + ringHeight(height) + 0.05, z + ((v - z) / d) * 0.24]
 }
-function* wires(k: Kit, { way, at }: KerbPost) {
+function* wires(k: Kit, post: KerbPost) {
   // One to the eaves of each home on the street within reach, at its open corner.
+  const { way, at } = post
   const [x, z] = at
   const place = { west: x - reach, east: x + reach, north: z - reach, south: z + reach }
   yield* homePlans.prepare(place)
@@ -99,10 +99,10 @@ function* wires(k: Kit, { way, at }: KerbPost) {
     if (p.way.id !== way) continue
     const home = toWorld(p.frame, [p.side > 0 ? p.wide - 0.3 : 0.3, -0.04])
     if (Math.hypot(home[0] - x, home[1] - z) > reach) continue
-    hung(k, head(at, home), [home[0], p.datum + p.eaves - 0.16, home[1]], 0.006)
+    hung(k, head(post, home), [home[0], p.datum + p.eaves - 0.16, home[1]], 0.006)
   }
   // And one on to the next pole.
   const row = kerbPosts.filter((p) => p.way === way && p.kind === 'pole'),
     next = row[row.findIndex((p) => p.at === at) + 1]
-  if (next) hung(k, head(at, next.at), head(next.at, at), 0.008)
+  if (next) hung(k, head(post, next.at), head(next, at), 0.008)
 }

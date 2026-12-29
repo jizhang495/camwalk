@@ -53,9 +53,9 @@ export type Verge = (typeof verges)[number]
  * Their X axis runs along the street and Z to the right of it.
  */
 export const kerbPosts = [...studies].flatMap(([id, { posts = [] }]) =>
-  posts.map(([segment, side, along, kind, behind = 0.25]) => {
+  posts.map(([segment, side, along, kind, behind = 0.25, height = kind === 'pole' ? 8 : 5.7]) => {
     const { at, yaw } = kerbLine(id, segment, side)
-    return { way: id, segment, side, kind, at: at(along, behind), yaw }
+    return { way: id, segment, side, kind, at: at(along, behind), yaw, height }
   })
 )
 export type KerbPost = (typeof kerbPosts)[number]

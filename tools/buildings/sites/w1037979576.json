@@ -1,13 +1,15 @@
 {
   "frontages": [
     {
-      "name": "38 Fitzroy Street",
+      "name": "Superdrug",
       "address": "38 Fitzroy Street, Cambridge",
-      "source": "https://www.geograph.org.uk/photo/1681986",
-      "windows": "No close view was found. Height, outline and hipped roof come from the survey, the materials from the adjoining buildings of the same scheme."
+      "source": "https://www.geograph.org.uk/photo/8392589",
+      "windows": "The black fascia and pharmacy cross turn the corner into City Road. Four dark-framed windows face Fitzroy Street, with two more beside the ventilation grilles on City Road. A continuous strip of glazing under the pale soffit leads to the projecting stair block. Its two narrow windows face the square."
     }
   ],
   "issues": [
-    "The places of all windows, shop fronts and doors are estimates. The boards are blank."
-  ]
+    "Mr Ignavy, 21 August 2026, Geograph 8392589 (CC BY-SA 2.0), shows the pharmacy from the Grafton square. The low viewpoint hides most of the hipped roof. The survey supplies the outline and heights.",
+    "The shop displays and advertising colours are approximate. The survey puts the stair parapet near 9.7 m. Its projection above the pavement is estimated from the photograph. The double doors retain their earlier position. The small entrance beside No. 36 and the service openings down City Road are partly obscured."
+  ],
+  "lastVerified": "2026-12-29"
 }
