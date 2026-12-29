@@ -5,10 +5,21 @@
       "address": "Philippa Fawcett Drive, Cambridge CB3 0AS",
       "source": "https://oar.archi/wp-content/uploads/2022/12/CV-Anca-Mihalache-WEB.pdf#page=13",
       "windows": "The 2016–17 University Estate Management report records completion. Anca Mihalache’s 2022 portfolio shows the bronze curved west front with a dark horizontal band, large windows and taller copper-coloured laboratory cladding behind it. The department confirms the address at https://www.ceb.cam.ac.uk/contact-us. W111-A meets the steps w603618789 at OpenStreetMap n4290628491. AccessAble records a sheltered, signed entrance with one 1.04 m automatic outer door. https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-chemical-engineering-and-biotechnology-building"
+    },
+    {
+      "name": "West drum and south laboratory",
+      "source": "https://commons.wikimedia.org/wiki/File:Department_of_Chemical_Engineering_and_Biotechnology,_Philippa_Fawcett_Drive,_West_Cambridge.jpg",
+      "windows": "Curt1us, 10 May 2017, CC BY-SA 4.0. From southwest of the drum, the folded metal balconies and projecting soffits read silver in sunshine. The lower parapet steps up near the centre. Broad dark glazing, bronze rails and a shaded base separate them. Two narrow copper-clad walls flank a glazed slot. Small punched windows face west. On the south face, projecting copper-clad fins frame tall glazing with pale horizontal shades."
+    },
+    {
+      "name": "North laboratory",
+      "source": "https://www.geograph.org.uk/photo/6438067",
+      "windows": "N Chadwick, 26 October 2018, CC BY-SA 2.0. Seen across the car park from the northeast, the glazed curtain wall has a narrow end light, six broad suspended piers, continuous dark mullions and a high screened plant level. Its windows lack the projecting shades of the south face."
     }
   ],
   "issues": [
-    "The hinge side, weather hood, sign proportions, fin pitch, east service screens, terrace depths and setback of the upper slab are estimates. The Environment Agency roof range is 13.9–18.3 m. The five steps, bypass ramp and Level 2 landing need a measured profile."
+    "Environment Agency roof range 13.9–18.3 m. The intermediate roof deck, setback, pier spacing, copper panel joints, east service screens, balcony depths, 225 mm fold pitch and ground-floor infill are estimates. The silver highlights and copper colour vary substantially between direct sun and overcast light.",
+    "Hinge side, weather hood and sign proportions at W111-A are estimated. The five steps, bypass ramp and Level 2 landing need a measured profile."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-28"
 }

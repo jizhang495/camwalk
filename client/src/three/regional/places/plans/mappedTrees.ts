@@ -2,13 +2,20 @@ import type { PlacePlan } from '../../places'
 
 // OpenStreetMap records these trees without a size, and the shared default is a
 // tree of 8 to 15 m. Each row takes the place of the plain one at the same spot.
-// Heights and crowns are from the Environment Agency 1 m first return survey of
-// December 2019. Trees around the Ray Dolby Centre may have grown since.
+// Heights and crowns are from the Environment Agency 1 m first return survey
+// of December 2019 unless otherwise noted.
 export default {
   trees: [
     // J J Thomson Avenue
-    [-1781.7, -908.8, 7.4, 5.4, 'Tilia'],
-    [-1786.1, -890.5, 7.7, 6, 'Tilia'],
+    // John Sutton, 21 July 2025, https://www.geograph.org.uk/photo/8100915.
+    // The west row outside the Ray Dolby Centre has grown into a canopy
+    // over the verge. Estimate its spread from the spacing of the trunks.
+    [-1781.7, -908.8, 10.6, 8.6, 'Tilia'],
+    [-1783.5, -900.9, 11.3, 9.3, 'Tilia'],
+    [-1786.1, -890.5, 10.4, 8.9, 'Tilia'],
+    [-1788.8, -880.4, 10.4, 8.5, 'Tilia'],
+    [-1792.3, -867.1, 9.6, 7.9, 'Tilia'],
+    // December 2019 survey.
     [-1846.1, -664.9, 7.4, 6.3, 'Tilia'],
     [-1824.1, -697.4, 8.7, 7.1, 'Tilia'],
     [-1833.9, -660.7, 8.6, 6.7, 'Tilia'],
@@ -43,12 +50,9 @@ export default {
     [-1784.6, -848, 7.4, 6.6, 'Tilia'],
     [-1797.5, -851.2, 7.1, 5.4, 'Tilia'],
     [-1780.3, -863, 8.2, 6.5, 'Tilia'],
-    [-1792.3, -867.1, 6.4, 5, 'Tilia'],
     [-1775.2, -875.5, 8, 5.3, 'Tilia'],
-    [-1788.8, -880.4, 8.2, 6.4, 'Tilia'],
     [-1771.6, -885.3, 7.7, 5.8, 'Tilia'],
     [-1769, -894.8, 7.7, 5.8, 'Tilia'],
-    [-1783.5, -900.9, 7.5, 4.6, 'Tilia'],
     [-1764.2, -911.8, 8.8, 6.4, 'Tilia'],
     [-1766.1, -905.5, 7.1, 5.7, 'Tilia'],
     [-1792.4, -817.8, 5.8, 4.6, 'Tilia'],

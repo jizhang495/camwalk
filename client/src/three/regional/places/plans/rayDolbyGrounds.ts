@@ -50,6 +50,11 @@ export const columns: Vec2[] = [
 const tree = (u: number, v: number, height: number, crown: number, genus: string) =>
   [...at(u, v).map((n) => +n.toFixed(2)), height, crown, genus] as [number, number, number, number, string]
 
+// Short square posts along the cut edge of the north-east meadow.
+// Estimated from John Sutton's July 2025 view, Geograph 8100915.
+export const meadowEdge = (u: number) => 0.04 * (u - 105) + 0.05
+export const meadowPosts = Array.from({ length: 9 }, (_, i) => 92.25 + 2.5 * i)
+
 export default {
   bounds: [-1930, -955, -1782, -742],
   // Piazza, stair, the line across them, the ramp and the passage below. The short
@@ -76,20 +81,20 @@ export default {
     tree(-8.7, -2.2, 6.1, 3.6, 'Amelanchier'),
     tree(-2.7, 2.4, 6.7, 3.8, 'Betula'),
     tree(-2.9, -1.7, 5.5, 3.4, 'Acer'),
-    // North-east garden, as drawn. A few also stand beyond the north path.
-    tree(84.6, 14.5, 8.1, 4.8, 'Betula'),
-    tree(89.4, 15.4, 7.6, 4.6, 'Betula'),
-    tree(94.7, 13.6, 7.8, 4.8, 'Betula'),
-    tree(89.3, 11.6, 8.4, 4.8, 'Betula'),
-    tree(84.4, 8.4, 8.6, 5.2, 'Acer'),
-    tree(89.2, 7.5, 7.8, 4.8, 'Betula'),
-    tree(84.3, 2.5, 8, 5, 'Betula'),
-    tree(89.2, 3.3, 8.4, 5.2, 'Acer'),
-    tree(104.5, 12.5, 9, 5.4, 'Acer'),
+    // The 2025 photograph shows young planting in front of the glass.
+    // Keep the drawn group by the path, then two pale stems in the
+    // open meadow. These are estimates, separate from the mapped limes.
+    tree(84.6, 14.5, 4.3, 2.1, 'Betula'),
+    tree(89.4, 15.4, 4.6, 2.3, 'Betula'),
+    tree(94.7, 13.6, 4.4, 2.1, 'Betula'),
+    tree(89.3, 11.6, 5, 2.4, 'Betula'),
+    tree(84.4, 8.4, 4.6, 2.1, 'Acer'),
+    tree(89.2, 7.5, 4.9, 2.2, 'Betula'),
+    tree(84.3, 2.5, 3.6, 1.8, 'Betula'),
+    tree(89.2, 3.3, 4.2, 2, 'Acer'),
+    tree(99.65, 4.55, 6.2, 2.4, 'Betula'),
+    tree(100.3, 10.8, 5.9, 2.2, 'Betula'),
     tree(110.1, 10.7, 8, 4.8, 'Prunus'),
-    tree(104.5, 6.6, 8.8, 5.4, 'Acer'),
-    tree(110.1, 4.5, 8.2, 4.8, 'Prunus'),
-    tree(110, -1.3, 7.6, 4.6, 'Prunus'),
     tree(119.6, 12.5, 8.8, 5.4, 'Acer'),
     tree(124.2, 10.5, 8, 4.8, 'Betula'),
     tree(124.1, 4.3, 8.2, 4.8, 'Betula'),
@@ -153,5 +158,9 @@ export default {
     ['bench-north', block(98.3, 100.7, 14.3, 14.9), 0.5],
     ['bench-lawn', block(113.8, 116.2, 8.7, 9.3), 0.5],
     ['bin', block(-1.4, -0.1, -3.9, -3.3), 1.1],
+    ...meadowPosts.map((u, i): Solid => {
+      const v = meadowEdge(u)
+      return ['light-' + i, block(u - 0.09, u + 0.09, v - 0.09, v + 0.09), 0.58]
+    }),
   ],
 } satisfies PlacePlan

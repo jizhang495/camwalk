@@ -1,5 +1,7 @@
 import { ShapeUtils, Vector2 } from 'three'
+import { rng } from '../../../art/pixel'
 import { rigid, terrain, type Kit } from '../../kit'
+import { leafCard } from '../../plants'
 import { yawOf } from '../../streetPlan'
 import type { Place } from '../placePainters'
 import { along, cycleStand } from '../placeParts'
@@ -320,6 +322,10 @@ function verges(k: Kit) {
     e = east.slice(1)
   lay(k, [...w, [156.4, -9.6], [159, -7.9], ...between(inner, -171, 158.4).reverse()], verge, lawn)
   lay(k, [...e, [161, -23.4], ...between(outer, -171.8, 161).reverse()], verge, lawn)
+  // The short dry turf under the limes starts beyond the crossing of
+  // w502764238, opposite the Ray Dolby meadow in Geograph 8100915.
+  const cut = [...between(w, 90.2, 126.9), ...between(inner, 90.2, 126.9).reverse()]
+  lay(k, cut, verge + 0.003, 'grass:#8b8749')
   for (const [u, v] of limes) {
     const ring = Array.from({ length: 9 }, (_, i): UV => {
       const a = (i / 9) * Math.PI * 2,
@@ -332,8 +338,18 @@ function verges(k: Kit) {
 
 function paths(k: Kit) {
   const edge = 'portland:#aaa8a0'
-  band(k, footway, -1.5, 1.5, path, blocks)
-  for (const s of [-1, 1]) band(k, footway, s * 1.5, s * 1.6, path + 0.003, edge)
+  for (const run of runs(footway, [[79.7, 126.9]])) {
+    band(k, run, -1.5, 1.5, path, blocks)
+    for (const s of [-1, 1]) band(k, run, s * 1.5, s * 1.6, path + 0.003, edge)
+  }
+  // John Sutton, 21 July 2025, https://www.geograph.org.uk/photo/8100915.
+  // Short, staggered grey pavers across w32943348. Estimate 18 × 14 cm
+  // from their pitch against the path width. Keep the mapped bend.
+  const dolby = between(footway, 79.7, 126.9)
+  const east = beside(dolby, -1.43),
+    west = beside(dolby, 1.43)
+  lay(k, [...east, ...west.reverse()], path, 'setts:#87949f', ([u, v]) => [0.71 * (v + 0.032 * u), -0.82 * u])
+  for (const s of [-1, 1]) band(k, dolby, s * 1.43, s * 1.6, path + 0.003, 'pavement:#66665f')
   // Asphalt beside the cycle park, blocks to the north and south.
   const [south, , , north, end] = eastPath
   band(k, [south, [-71, -28.72]], -1.5, 1.6, path, blocks)
@@ -617,6 +633,73 @@ function furniture(k: Kit) {
   )
 }
 
+// Mown turf and a little fallen lime litter along the blocks in Geograph
+// 8100915. The edge dips towards the dry grass, wider on the garden side.
+function* dolbyVerges(k: Kit) {
+  const run = between(footway, 90.3, 126.7)
+  for (const side of [-1, 1]) {
+    const [a, b] = beside(run, side * 1.58)
+    const tint = side > 0 ? 'grass:#95984d' : 'grass:#838041'
+    const fringe = (i: number): UV[] => {
+      const t = i / 60,
+        u = a[0] + (b[0] - a[0]) * t,
+        v = a[1] + (b[1] - a[1]) * t
+      const width = (side > 0 ? 0.32 : 0.17) * (1 + 0.33 * Math.sin(u * 2.1) + 0.39 * Math.sin(u * 5.7))
+      return [
+        [u, v],
+        [u, v + side * width],
+      ]
+    }
+    let [p, q] = fringe(0)
+    for (let i = 1; i <= 60; i++) {
+      const [r, s] = fringe(i)
+      lay(k, [p, r, s, q], (x) => (x === p || x === r ? path : path - 0.0025), tint)
+      p = r
+      q = s
+    }
+    // A few centimetres of the drift spill over the outer edging course.
+    const [l, r] = beside(run, side * 1.55)
+    const [s, t] = beside(run, side * 2.15)
+    lay(k, [l, r, t, s], path + 0.006, 'litter:#e6dfc6', (x) => [
+      x[0] / 5.7 + side * 0.26,
+      x === l || x === r ? 0.94 : 0.1,
+    ])
+    yield
+  }
+
+  // Low hanging sprays inside the five existing western lime crowns. Keep
+  // them near the verge, above head height even over the crossing.
+  const rand = rng(4107847619)
+  for (const [u, v] of limes) {
+    if (u < 72 || v < -12) continue
+    grid(k, () =>
+      rigid(k, k.ground(u, -v), () => {
+        for (let i = 0; i < 200; i++) {
+          const a = i * 2.39996 + u,
+            c = Math.cos(a),
+            s = Math.sin(a),
+            r = Math.sqrt(rand())
+          const x = u + c * 2.85 * r,
+            y = 4.28 + rand(1.7),
+            z = -v + s * 1.65 * r,
+            d = 0.64 + rand(0.6)
+          leafCard(
+            k,
+            (w, t) => [
+              x + c * t * d - s * w * 0.35,
+              y - t * 0.6 + w * 0.09,
+              z + s * t * d * 0.54 + c * w * 0.35,
+            ],
+            leaves.dark.tints[i % leaves.dark.tints.length],
+            [0.55, 1.03]
+          )
+        }
+      })
+    )
+    yield
+  }
+}
+
 /** Paved strip between the shared path and the glass of the Ray Dolby Centre. */
 function* dolbyFront(k: Kit) {
   lay(
@@ -676,6 +759,7 @@ const place: Place = {
       part(k)
       yield
     }
+    yield* dolbyVerges(k)
     yield* dolbyFront(k)
     yield
     for (const p of lamps) lamp(k, p)

@@ -1,4 +1,5 @@
 import { ShapeUtils, Vector2 } from 'three'
+import { rng } from '../../../art/pixel'
 import { foundationLevel } from '../../foundations'
 import { rigid, terrain, type Kit } from '../../kit'
 import { cycleStand, sheet, type P3 } from '../placeParts'
@@ -19,7 +20,7 @@ import {
   type UV,
 } from '../rayDolbyDecks'
 import { dolbySite, grid, tint } from '../rayDolbyPlan'
-import { columns } from './plans/rayDolbyGrounds'
+import { columns, meadowEdge, meadowPosts } from './plans/rayDolbyGrounds'
 import { soffit } from '../rayDolbyParts'
 import { bush, featherGrass, lavender, leaves } from '../rayDolbyPlants'
 
@@ -785,6 +786,100 @@ function gardens(k: Kit) {
   rigid(k, level + ground(-0.9, -3.4), () => grid(k, () => twinBin(k, -0.75, -3.6, 0)))
 }
 
+// John Sutton, 21 July 2025, https://www.geograph.org.uk/photo/8100915.
+// Low lights mark the edge of the long grass. A broad strip of cut grass
+// runs from them to the avenue path. Widths and post pitch are estimates.
+function* northMeadow(k: Kit) {
+  drape(
+    k,
+    [
+      [82, -4.35],
+      [88.9, -4.35],
+      [126.9, -5.6],
+      [126.9, meadowEdge(126.9)],
+      [92, meadowEdge(92)],
+      [82, -0.8],
+    ],
+    -0.019,
+    'grass:#aba353'
+  )
+  drape(
+    k,
+    [
+      [92, meadowEdge(92)],
+      [126.9, meadowEdge(126.9)],
+      [126.9, 7.4],
+      [92, 7.4],
+    ],
+    -0.019,
+    'grass:#b2a04c'
+  )
+  terrain(k, () =>
+    grid(k, () => {
+      for (const u of meadowPosts) {
+        const z = -meadowEdge(u)
+        k.box(u, 0.2, z, 0.18, 0.62, 0.18, 'enamel:#686966')
+        k.box(u, 0.525, z, 0.164, 0.03, 0.164, '#c6c4b1')
+        k.box(u, 0.56, z, 0.19, 0.04, 0.19, 'metal:#8c8a84')
+      }
+    })
+  )
+  yield
+  // The verge is cut low at the lights. The straw rises behind them.
+  // Crop the middle of the shared grass fan to keep the stems upright
+  // and give each patch a broad foot instead of a common point.
+  const rand = rng(20250721)
+  const straw = ['#cab16d', '#c9ac65', '#d4bc81', '#b2aa5d', '#a8a457']
+  for (let row = 0; row < 10; row++) {
+    grid(k, () => {
+      const near = row < 4
+      const step = near ? 0.18 : 0.5
+      const depth = near ? row * 0.22 : 1.08 + (row - 4) * 0.91
+      for (let i = 0; i * step < 34; i++) {
+        const u = 92.28 + (i + rand(0.84)) * step
+        const v = meadowEdge(u) + 0.24 + depth + rand(near ? 0.18 : 0.48)
+        const h = Math.min(0.51, 0.15 + depth * 0.5) + rand(0.11) + 0.05 * Math.sin(u * 1.4 + v)
+        const a = rand(2.6) - 1.3,
+          half = (near ? 0.105 : 0.16) + rand(0.04)
+        const dx = half * Math.cos(a),
+          dz = half * Math.sin(a)
+        const tint = row ? straw[Math.floor(rand(straw.length))] : '#9aa14c'
+        rigid(k, k.ground(u, -v), () => {
+          const p: P3 = [u - dx, -0.045, -v - dz],
+            q: P3 = [u + dx, -0.045, -v + dz],
+            r: P3 = [u + dx + 0.04, h, -v + dz],
+            s: P3 = [u - dx + 0.04, h, -v - dz]
+          k.tri(
+            p,
+            q,
+            r,
+            'blades:' + tint,
+            [
+              [0.18, 0.24],
+              [0.32, 0.24],
+              [0.32, 1],
+            ],
+            [0.76, 0.76, 1.1]
+          )
+          k.tri(
+            p,
+            r,
+            s,
+            'blades:' + tint,
+            [
+              [0.18, 0.24],
+              [0.32, 1],
+              [0.18, 1],
+            ],
+            [0.76, 1.1, 1.1]
+          )
+        })
+      }
+    })
+    yield
+  }
+}
+
 function northEastGarden(k: Kit) {
   // The path runs round three sides of a planted square and on along the north wing.
   const path = 'flags:#d0cabd'
@@ -822,16 +917,16 @@ function northEastGarden(k: Kit) {
     -0.04,
     'asphalt:#a9a69f'
   )
-  for (const [u0, u1, v0, v1] of [
-    [82.8, 96, 15.6, 17.8],
-    [83, 91, -3.4, -0.6],
-    [102.6, 111.6, 7.6, 10],
-    [97.5, 108, -3.4, -1.2],
-    [117.8, 126, 14.2, 17.8],
-    [113.5, 126, -3.4, -2.2],
+  // Close planting around the corner under the young trees by the glass.
+  for (const [u0, u1, v0, v1, pitch] of [
+    [82.8, 96, 15.6, 17.8, 1.2],
+    [82.5, 91.8, -0.38, 1.7, 0.95],
+    [82.5, 84.4, 1.7, 15.6, 0.95],
+    [102.6, 111.6, 7.6, 10, 1.2],
+    [117.8, 126, 14.2, 17.8, 1.2],
   ]) {
     drape(k, rect(u0, u1, v0, v1), -0.02, bark)
-    evergreens(k, u0, u1, v0, v1, 1.2)
+    evergreens(k, u0, u1, v0, v1, pitch)
   }
   terrain(k, () =>
     grid(k, () => {
@@ -912,6 +1007,7 @@ const place: Place = {
     yield
     northEastGarden(k)
     yield
+    yield* northMeadow(k)
     westLawns(k)
   },
 }

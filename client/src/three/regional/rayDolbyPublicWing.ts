@@ -1,15 +1,17 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { windowGlass } from '../wallPanel'
 import { sheet, type P3 } from './placeParts'
+import { panels } from './rayDolbyNorthWing'
 import { curtain, doorPair, folded, guard, joints, nameplate, plate, soffit } from './rayDolbyParts'
-import { bands, faces, fins, grid, levels, onFace, tint } from './rayDolbyPlan'
+import { bands, faces, fins, grid, levels, onFace, screenTop, tint } from './rayDolbyPlan'
 
 // Avenue front, open south end and north end of the public wing.
 // Fin width and spacing, band heights, the climbing band and the open corner are scaled
 // from the frontal photograph in the Concrete Centre case study (2025). The skewed glass
 // and half bays follow the fin plan and floor plans in the Architects' Journal (September
-// 2025). The entrance follows the Jestico + Whiles photographs (2025). Room depths, the
-// position of the drums and the whole north end are estimates.
+// 2025). The entrance follows the Jestico + Whiles photographs (2025). Room depths and
+// the positions of the drums are estimates.
 
 const [low, middle, high] = bands,
   deep = 0.8,
@@ -125,9 +127,16 @@ function bay(k: Kit, l: number, r: number, base: number, back: number) {
 function avenue(k: Kit, base: number) {
   for (let i = 0; i <= fins.bays; i++) {
     const u = fin(i) + fins.width / 2
+    if (i === fins.bays) {
+      // Keep the folded panes enclosed but leave room for the recessed
+      // north glazing. Only a thin return of the fin reaches the corner.
+      const y = (base + high) / 2
+      k.box(u - 0.12, y, -0.6, fins.width - 0.24, high - base, 1.2, tint.concrete)
+      k.box(u + fins.width / 2 - 0.12, y, -0.035, 0.24, high - base, 0.07, tint.concrete)
+      break
+    }
     k.box(u, (base + high) / 2, -0.6, fins.width, high - base, 1.2, tint.concrete)
     joints(k, [fin(i), fin(i) + fins.width], [0, 0], [], [middle, middle - thick, eaves])
-    if (i === fins.bays) break
     const l = fin(i) + fins.width,
       r = fin(i + 1),
       m = (l + r - fins.width) / 2
@@ -378,24 +387,93 @@ function southEnd(k: Kit, base: number) {
   }
 }
 
+// The references show trees reflected below and sky above. Slight
+// differences in pane angle break up the sky reflection at the mullions.
+function northLights(
+  k: Kit,
+  [l, r]: Vec2,
+  [b, t]: Vec2,
+  depth: number,
+  glass: string,
+  corner: string,
+  last: string
+) {
+  const pitch = (r - l) / 7
+  const mid = (b + t) / 2
+  const width = r - l
+  const x = (l + r) / 2
+  for (let i = 0; i < 7; i++) {
+    const yaw = (((i * 3) % 7) - 3) * 0.0028
+    const finish = i === 0 ? corner : i === 6 ? last : glass
+    k.at(l + (i + 0.5) * pitch, mid, -depth, yaw, () => windowGlass(k, 0, 0, 0, pitch, t - b, 3, false, finish))
+  }
+  // Pale aluminium caps on the dark gaskets pick up the light even at
+  // the foot of the glass. A narrow corner post stands behind the return.
+  for (let i = 0; i <= 7; i++) {
+    const u = l + i * pitch
+    k.box(u, mid, 0.044 - depth, 0.096, t - b, 0.108, tint.dark)
+    plate(k, u - 0.034, b, u + 0.034, t, 0.108 - depth, 'enamel:#e3edef')
+  }
+  k.box(b === middle ? 1.04 : 0.69, mid, 0.04 - depth, 0.088, t - b, 0.116, tint.dark)
+  k.box(x, t - 0.07, -0.077, width, 0.14, 0.14, tint.dark)
+  k.box(x, b + 0.039, -0.07, width, 0.078, 0.16, tint.steel)
+}
+
+// John Sutton, 21 July 2025, looking along J J Thomson Avenue.
+// https://commons.wikimedia.org/wiki/File:The_Ray_Dolby_Centre,_J_J_Thomson_Avenue_-_geograph.org.uk_-_8100915.jpg
+// Distances from the avenue corner. Carry the two existing slab edges
+// round the corner, with seven lights below a deeper concrete head.
 function northEnd(k: Kit) {
   onFace(k, faces.publicNorth, (w, base) => {
-    // The end fin already covers the first 1.2 m.
-    const l = 1.2 - w / 2
-    plate(k, l, base, w / 2, high, 0, tint.concrete)
-    joints(k, [l, w / 2], [base, high], [-5.4, -1.8, 1.8, 5.4, 9], [levels.first, 7.5, middle, high - 1.6])
-    for (const [b, t] of [
-      [0.2, 3.2],
-      [middle + 0.9, eaves - 0.4],
-    ])
-      curtain(k, [-8.4, -5.5], [b, t], 2, { glass: tint.clear, frame: tint.dark, z: 0.014 })
-    curtain(k, [2.4, 3.3], [0.2, 15.4], 1, {
-      glass: tint.ribbon,
-      frame: tint.dark,
-      transoms: [levels.first, 7.5, middle],
-      z: 0.014,
+    k.at(-w / 2, 0, 0, 0, () => {
+      const corner = 0.09,
+        end = 10.46,
+        foot = Math.max(base + 0.06, sill(faces.publicNorth.a[0])),
+        first = band(faces.publicNorth.a[0]),
+        head = 14.96,
+        left = 16.45,
+        right = 18.46,
+        slot = 14.72
+      // The room lining at U 79.3 leaves just over 20 cm behind the slot.
+      const depth = 0.15
+      const tiers = [
+        [foot, first - thick, 'glass:#40593f', 'glass:#6898ac', 'glass:#426774'],
+        [first, middle - thick, 'glass:#80c2dc', 'glass:#94cada', 'glass:#45849b'],
+        [middle, head, 'glass:#39b0d4', 'glass:#8bbfd1', 'glass:#219ec9'],
+      ] as const
+      const holes = tiers.map(([y, top]) => ({ x: (corner + end) / 2, w: end - corner, y, h: top - y }))
+      holes.push({ x: (left + right) / 2, w: right - left, y: foot, h: slot - foot })
+      panels(k, [0, w], [base, high], holes, depth, 'castConcrete:#e2ebea')
+      for (const [x, bottom] of [
+        [0.64, head],
+        [5.93, head],
+        [end, base],
+        [13.42, base],
+        [left, slot],
+        [right, base],
+      ]) {
+        plate(k, x, bottom, x + 0.035, high, 0.01, 'matte:#989fa2')
+        plate(k, x + 0.035, bottom, x + 0.066, high, 0.01, 'matte:#f6f6f4')
+      }
+      const seams = [levels.first, levels.second, middle]
+      joints(k, [end, left], [base, high], [], seams, 0.014)
+      joints(k, [right, w], [base, high], [], seams, 0.014)
+      k.box(w / 2, high - 0.026, -0.12, w, 0.08, 0.34, 'metal:#b3bbbf')
+      for (const [bottom, top, glass, turn, last] of tiers)
+        northLights(k, [corner, end], [bottom, top], depth, glass, turn, last)
+      // A low pair of framed lights is just visible behind the planting.
+      const bay = (end - corner) / 7
+      doorPair(k, end - bay, foot, 0.03 - depth, 2 * bay - 0.11, 2.35)
+
+      // Slim horizontal rails repeat at closer spacing in the tall dark slot.
+      curtain(k, [left, right], [foot, slot], 1, { glass: 'glass:#154051', z: -depth })
+      const step = (slot - foot) / 13
+      for (let i = 1; i < 13; i++)
+        k.box((left + right) / 2, slot - i * step, 0.05 - depth, right - left, 0.078, 0.11, tint.steel)
     })
   })
+  // A fine folded metal edge runs across the set-back north screen.
+  grid(k, () => k.box(78.5, screenTop - 0.026, -12.75, 0.33, 0.08, 23.45, 'metal:#5a6872'))
 }
 
 /** Drawn in map coordinates, with y = 0 at the ground floor. */
