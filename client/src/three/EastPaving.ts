@@ -9,6 +9,8 @@ import type { Kit } from './kit'
 import { bicycle } from './furniture'
 import { roadStencil } from './roadStencil'
 import { kingArtwork, kingPosts } from './KingStreetArt'
+import { kingShopPosts, kingShopWalk, shopBollards } from './kingShopWalk'
+import { serviceGateway, servicePost } from './christsServiceGate'
 import { sussexCourt, sussexFurniture } from './SussexCourt'
 import { passage, sussex } from './sidneySurface'
 import { andrewWalk, walkFurniture } from './andrewWalk'
@@ -391,6 +393,112 @@ function crossingApron(k: Kit, a: Station, b: Station, y: number) {
   }
 }
 
+// The drive at Christ's College crosses the bend in Hobson Street.
+// John Sutton, 3 July 2023. https://www.geograph.org.uk/photo/7530116
+// Replace just the east walk here. Return its cut end to the usual painter
+// so the gutter, kerb joints and double lines finish outside the crossover.
+function serviceCrossing(k: Kit, a: Station, b: Station, roadY: number): Station {
+  const north = a.z === -292.22
+  const bend = north ? a.chain : b.chain
+  const sign = north ? 1 : -1
+  const limit = north ? 5.71 : 1.33
+  const mouth = north ? 2.77 : 0.45
+  const top = 0.026
+  // u runs from the mitre out along either arm, v from the kerb to the
+  // college. At the back follow the original edge under the boundary wall.
+  const fraction = (u: number) => (bend + sign * u - a.chain) / (b.chain - a.chain)
+  function at(u: number, v?: number, y = top): P {
+    const f = fraction(u)
+    const p = a.point(v === undefined ? a.right : a.half + v, y)
+    const q = b.point(v === undefined ? b.right : b.half + v, y)
+    return [p[0] + f * (q[0] - p[0]), y, p[2] + f * (q[2] - p[2])]
+  }
+  function face(p: P, q: P, r: P, finish: string) {
+    if (north) k.tri(p, q, r, finish)
+    else k.tri(p, r, q, finish)
+  }
+  function band(p: P, q: P, r: P, s: P, finish: string) {
+    face(p, q, r, finish)
+    face(p, r, s, finish)
+  }
+  // The asphalt meets the road directly. Two short stone returns taper
+  // to the same section. Keep the walking surface and road at their grades.
+  const drive = 'asphalt:#b5a597'
+  const walk = north ? 'asphalt:#a7a49f' : 'asphalt:#8d8986'
+  const edge = 0.162
+  band(at(0, -0.006, roadY), at(0, edge), at(mouth, edge), at(mouth, -0.006, roadY), drive)
+  const ramp = (v: number) => roadY + ((top - roadY) * (v + 0.006)) / (edge + 0.006)
+  for (const [i, j, toe, h] of [
+    [mouth, mouth + 0.39, ramp(0), ramp(0.018)],
+    [mouth + 0.39, limit, 0.024, 0.029],
+  ]) {
+    const p = (v: number, y: number) => at(i, v, y)
+    const q = (v: number, y: number) => at(j, v, y)
+    band(p(-0.006, roadY), p(0, toe), q(0, 0.024), q(-0.006, roadY), 'stone:#676059')
+    band(p(0, toe), p(0.018, h), q(0.018, 0.029), q(0, 0.024), 'stone:#b4afa7')
+    band(p(0.018, h), p(edge, top), q(edge, top), q(0.018, 0.029), 'stone:#928b82')
+  }
+  // The corners curl into the opening. The north shoulder broadens
+  // beneath the gable and has a pale repair against the fixed screen.
+  let inner = at(0, edge),
+    seam = at(mouth, edge),
+    outer = at(limit, edge)
+  const rows = north
+    ? [
+        [2.57, 0.48],
+        [2.62, 1.25],
+        [3.25, 2.82],
+      ]
+    : [
+        [0.17, 0.38],
+        [0.04, 0.63],
+      ]
+  for (const [u, v] of rows) {
+    const l = at(0, v),
+      m = at(u, v),
+      r = at(limit, v)
+    band(inner, l, m, seam, drive)
+    band(seam, m, r, outer, walk)
+    inner = l
+    seam = m
+    outer = r
+  }
+  if (north) {
+    // Carry the joint under both leaves through the change of bearing
+    // in w147488083. These are the centre catch and north hinge positions.
+    const centre = at(1.77, 4.57),
+      hinge = at(3.88, 4.04)
+    const l = at(0, 4.42),
+      c = at(1.77, 4.32),
+      r = at(3.88, 3.79)
+    face(inner, l, c, drive)
+    face(inner, c, seam, drive)
+    face(seam, c, r, drive)
+    band(l, at(0, 4.54), centre, c, 'stone:#988f80')
+    band(c, centre, hinge, r, 'stone:#a59b8a')
+    band(seam, r, at(limit, 3.56), outer, 'asphalt:#beb7a8')
+    band(r, hinge, at(limit, 3.81), at(limit, 3.56), 'stone:#aba08f')
+    band(at(0, 4.54), at(0), at(1.77), centre, walk)
+    band(centre, at(1.77), at(3.88), hinge, walk)
+    band(hinge, at(3.88), at(limit), at(limit, 3.81), walk)
+  } else {
+    const corner = at(0, 0.91)
+    face(inner, corner, seam, drive)
+    band(seam, corner, at(limit, 0.91), outer, walk)
+    band(corner, at(0), at(limit), at(limit, 0.91), walk)
+  }
+  const f = fraction(limit)
+  const half = a.half + f * (b.half - a.half)
+  const right = a.right + f * (b.right - a.right)
+  return {
+    ...a,
+    chain: bend + sign * limit,
+    half,
+    right,
+    point: (d, y) => at(limit, d === right ? undefined : d - half, y),
+  }
+}
+
 // White paint on Hobson Street follows the kerbs as they diverge. Work
 // back from each actual lip so marks at bends remain in the correct lane.
 function kerbRun(a: Station, b: Station, s: number, inset: number) {
@@ -557,6 +665,41 @@ function motorcycleBay(k: Kit, a: Station, b: Station) {
   })
 }
 
+// Grey flags and two flush outlets across the footway at 8–10 Jesus Lane.
+// Alan Murray-Rust, 26 December 2025. https://www.geograph.org.uk/photo/8224266
+function jesusLaneFlags(k: Kit, a: Station, b: Station, east: boolean, lip: number) {
+  // Measure east from the bend at (171.46, -458.17). Keep the existing
+  // mitres, kerb and crossfall, splitting the surface at the two pipes.
+  const bend = east ? b.chain : a.chain
+  const dx = (b.x - a.x) / (b.chain - a.chain)
+  const dz = (b.z - a.z) / (b.chain - a.chain)
+  function cut(offset: number): Station {
+    const chain = bend - offset
+    const x = a.x + dx * (chain - a.chain)
+    const z = a.z + dz * (chain - a.chain)
+    return { ...a, x, z, chain, point: (d, y) => [x - dz * d, y, z + dx * d] }
+  }
+  const pavers = 'pavers:#aaa599',
+    flags = 'flags:#949697',
+    outlet = '#393733'
+  let start = a
+  function run(end: Station, finish: string) {
+    segment(k, start, end)(3.055, start.right, lip, finish, 3.055, end.right, 0.005, 0.923)
+    start = end
+  }
+  if (east) {
+    run(cut(12), pavers)
+    for (const pipe of [6.12, 5.83]) {
+      run(cut(pipe + 0.052), flags)
+      run(cut(pipe - 0.052), outlet)
+    }
+    run(b, flags)
+  } else {
+    run(cut(-3.42), flags)
+    run(b, pavers)
+  }
+}
+
 function roads(k: Kit) {
   const kerbWidth = 0.162
   // The OSM line runs along the through lane beside the three bus stands.
@@ -681,8 +824,6 @@ function roads(k: Kit) {
       for (const s of [-1, 1]) {
         if (mouth || (open && s === -1)) continue
         const side = s === -1 ? 'left' : 'right'
-        const halfA = s === -1 ? a.leftHalf : a.half,
-          halfB = s === -1 ? b.leftHalf : b.half
         if (andrew && i === 1 && s === 1) {
           emmanuelStreet(
             k,
@@ -695,8 +836,16 @@ function roads(k: Kit) {
         }
         let origin = a
         if (spur && i === 1 && s === 1) origin = west
-        const end =
+        let end =
           king && i === nodes.length - 1 && s < 0 ? sideStreetMouth(b, a, [411.6, -373.9], [411.9, -378.5]) : b
+        const service = hobson && s === 1 && (a.z === -292.22 || b.z === -292.22)
+        if (service) {
+          const cut = serviceCrossing(k, a, b, y)
+          if (a.z === -292.22) origin = cut
+          else end = cut
+        }
+        const halfA = s === -1 ? a.leftHalf : origin.half,
+          halfB = s === -1 ? b.leftHalf : end.half
         const edge = origin === a && end === b ? lay : segment(k, origin, end)
         const strip = (l: number, r: number, h: number, color: string, high = h) =>
           edge(s * (halfA + l), s * (halfA + r), h, color, s * (halfB + l), s * (halfB + r), high)
@@ -744,18 +893,20 @@ function roads(k: Kit) {
           // railings the darker margin follows the two rows of houses,
           // which diverge from the back edges of the paving profile.
           const top = kerbHeight - 0.003
-          if (terrace && a.z === -452) {
+          if (king && s === 1 && (a.x === 338.12 || a.x === 365.28)) {
+            kingShopWalk(k, a, b, margin, top, paving)
+          } else if (terrace && a.z === -452) {
             const [near, far] = s < 0 ? [3.94, 4.25] : [4.11, 3.66]
             edge(s * (halfA + margin), s * near, top, paving, s * (halfB + margin), s * far, top, 0.76)
             edge(s * near, s * a[side], top, 'flags:#ada18d', s * far, s * b[side], top, 0.76)
           } else
             edge(
               s * (halfA + margin),
-              s * a[side],
+              s * origin[side],
               top,
               paving,
               s * (halfB + margin),
-              s * b[side],
+              s * end[side],
               top,
               terrace ? 0.76 : 0.89
             )
@@ -809,7 +960,7 @@ function roads(k: Kit) {
         }
         if (d > 11) {
           const [x, , z] = origin.point(s * (a.half - 0.08), 0),
-            [u, , v] = end.point(s * (b.half - 0.08), 0)
+            [u, , v] = (service ? b : end).point(s * (b.half - 0.08), 0)
           k.at(x + (u - x) * 0.61, y + 0.002, z + (v - z) * 0.61, yaw, () => {
             k.box(0, 0.002, 0, 0.494, 0.008, 0.18, iron)
             for (let j = -7; j <= 7; j++) k.box(0.031 * j, 0.006, 0, 0.015, 0.005, 0.159, '#161715', 0, 0.14)
@@ -880,7 +1031,8 @@ function roads(k: Kit) {
       pavementEdge(k, a.point(-a.left, 0.004), b.point(-b.left, 0.004))
     }
     const back = corner ? bridgeReturn : b.right
-    lay(3.055, a.right, lip, 'pavers:#aaa599', 3.055, back, 0.005, 0.923)
+    if (i === 2 || i === 3) jesusLaneFlags(k, a, b, i === 2, lip)
+    else lay(3.055, a.right, lip, 'pavers:#aaa599', 3.055, back, 0.005, 0.923)
     pavementEdge(k, b.point(back, 0.005), a.point(a.right, 0.005))
     if (corner) continue
     const d = b.chain - a.chain
@@ -987,6 +1139,51 @@ function festoons(k: Kit) {
   }
 }
 
+const greenFlags = 'flags:#dbc7af'
+const greenScale = 0.837
+
+// Nos. 3–5, north walk. Mr Ignavy, 25 October 2021, shows buff riven
+// flags and a dark outlet from the party pipe at Modish.
+// https://www.geograph.org.uk/photo/7023920
+function greenShopFlags(k: Kit, a: Station, b: Station) {
+  // Split the existing surface between the same two mitres. Keep the
+  // metre UVs of segment() so the courses continue into the older flags.
+  function row(chain: number) {
+    const t = (chain - a.chain) / (b.chain - a.chain)
+    function edge(u: number, v: number) {
+      const p = a.point(u, 0.022),
+        q = b.point(v, 0.022)
+      const point: P = [p[0] + t * (q[0] - p[0]), 0.022, p[2] + t * (q[2] - p[2])]
+      const uv: Vec2 = [(u + t * (v - u)) * greenScale, chain * greenScale]
+      return { point, uv }
+    }
+    return [edge(a.half + 0.248, b.half + 0.248), edge(a.right, b.right)]
+  }
+  let [p, q] = row(a.chain)
+  function run(end: number, finish: string) {
+    const [s, r] = row(end)
+    k.tri(p.point, q.point, r.point, finish, [p.uv, q.uv, r.uv])
+    k.tri(p.point, r.point, s.point, finish, [p.uv, r.uv, s.uv])
+    p = s
+    q = r
+  }
+  // The w1288644219 downpipe is 44 mm west of the party line. Change
+  // tints at whole flag joints approaching the outlet and No. 6.
+  const outlet = a.chain + 13.62
+  const lip = outlet + 0.052
+  const course = 0.45 / greenScale
+  const first = Math.ceil(lip / course)
+  const last = Math.round((a.chain + 27.93) / course)
+  run(outlet - 0.052, greenFlags)
+  run(lip, '#574a3e')
+  run((first + 1) * course, 'york:#e7d4ba')
+  run((first + 2) * course, 'york:#efe0bb')
+  run((last - 3) * course, 'york:#f6e9bc')
+  run((last - 1) * course, 'york:#ebd9b4')
+  run(last * course, 'york:#e0cbb0')
+  run(b.chain, greenFlags)
+}
+
 function greenStreet(k: Kit) {
   festoons(k)
   for (let i = 1; i < greenNodes.length; i++) {
@@ -1036,15 +1233,19 @@ function greenStreet(k: Kit) {
         0.022
       )
       lip(k, a, b, s)
+      if (s === 1 && i === 2) {
+        greenShopFlags(k, a, b)
+        continue
+      }
       lay(
         s * (a.half + 0.248),
         s * a[side],
         0.022,
-        'flags:#dbc7af',
+        greenFlags,
         s * (b.half + 0.248),
         s * b[side],
         0.022,
-        0.837
+        greenScale
       )
     }
   }
@@ -1278,11 +1479,11 @@ function terracesAt(k: Kit) {
           k.box(u, 0.543, 0.886, 0.03, 0.671, 0.895, '#242423')
           for (const s of [-1, 1]) {
             const facing = s * Math.PI * 0.5
-            k.sign(u + s * 0.027, 0.597, 0.886, 0.713, 0.117, 'YOUR LOCAL', '#242423', '#eee7d8', facing, {
+            k.sign(u + s * 0.027, 0.597, 0.886, 0.713, 0.117, 'BLANK STREET', '#242423', '#eee7d8', facing, {
               pixelsPerMetre: 410,
               border: false,
             })
-            k.sign(u + s * 0.027, 0.478, 0.886, 0.747, 0.124, 'INDEPENDENT', '#242423', '#eee7d8', facing, {
+            k.sign(u + s * 0.027, 0.478, 0.886, 0.747, 0.124, 'COFFEE', '#242423', '#eee7d8', facing, {
               pixelsPerMetre: 410,
               border: false,
             })
@@ -1334,7 +1535,9 @@ function terracesAt(k: Kit) {
 export const eastFurniture = [
   ...andrewFurniture,
   ...walkFurniture,
+  servicePost,
   ...kingPosts.map((pos) => ({ pos, r: 0.131, h: 0.973 })),
+  ...shopBollards,
   ...sussexFurniture,
   ...christBins.map((pos) => ({ pos, r: 0.392, h: 1.215 })),
   { pos: wayfinder, r: 0.287, h: 2.294 },
@@ -1584,6 +1787,7 @@ export function eastPaving(k: Kit) {
       }
       bicycle(k, ['#544548', '#2d3339', '#355868', '#624035'][i % 4], i === 1 || i === 6)
     })
+  kingShopPosts(k)
   // Along the bend on King Street the college wall screens the ground
   // floor of the residences. Step the coping down at the Malcolm corner.
   const boundary = city.walls.find((f) => f.id === 'w147456628')!.points
@@ -1615,7 +1819,9 @@ export function eastPaving(k: Kit) {
   // enclosures, not the low garden walls used elsewhere.
   for (const id of ['w147488061', 'w147488079', 'w147488083']) {
     const wall = city.walls.find((f) => f.id === id)!.points
+    if (id === 'w147488083') serviceGateway(k, wall)
     for (let i = 1; i < wall.length; i++) {
+      if (id === 'w147488083' && i >= 2) break
       const a = wall[i - 1],
         b = wall[i],
         w = length(a, b)

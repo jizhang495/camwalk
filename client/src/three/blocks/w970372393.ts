@@ -26,7 +26,7 @@ import type { BuildingDetail } from './types'
 // Outline: OpenStreetMap. Roof heights: Environment Agency 1 m lidar, 11 December 2019.
 // Piece front: cambridge2000.com P31116065m, March 2019, Geograph 6414067 and 5737478, and a
 // Wikimedia Commons view of 2022 filed under Furness Lodge. Porte-cochere: cambridge2000.com
-// P80215517m, August 2018, and Geograph 5737474, 2018.
+// P80215517m, August 2018, Geograph 5737474, 2018 and 7494898, May 2023.
 // Estimated: sizes of windows and mouldings, most of the Park Terrace front, the north-east
 // end, and the roofs behind the parapets, where two small light wells are covered.
 const pale = 'stock:#ecd2b8',
@@ -126,18 +126,127 @@ function turret(k: Kit, x: number, z: number, half: number, from: number) {
   })
 }
 
+// Mark Percy, 23 May 2023, Geograph 7494898. The green doors and
+// fanlights are behind the drive, with a second order against the brick.
+const ashlar = 'honedStone:#ebdec8'
+const bed = 'honedStone:#cabb9f'
+const spring = 5.47
+const bronze = 'metal:#85634b'
+
+/** Fluted stone with a slight swell below mid-height. Shade the hollows
+ * and the spaces between adjacent shafts independently of the sun. */
+function doric(k: Kit, x: number, rear = false) {
+  const z = rear ? 0 : -0.55
+  const depth = rear ? 0.35 : 1.3
+  const top = spring - 1.09
+  const bottom = 0.82
+  for (const u of [x - 0.315, x + 0.315]) {
+    for (const v of rear ? [0] : [-0.22, -0.88]) {
+      // The engaged order against the brick needs just the front half.
+      const rib = (i: number) => {
+        const a = (i * Math.PI) / 16,
+          dx = Math.sin(a),
+          dz = Math.cos(a)
+        const inward = Math.max(0, u < x ? dx : -dx, rear ? 0 : v < z ? dz : -dz)
+        const shade = (1 - 0.42 * inward ** 4) * (i % 2 ? 0.79 : 1)
+        const point = (y: number, radius: number, light: number) => {
+          const r = radius - (i % 2 ? 0.01 : 0)
+          const p: P3 = [u + r * dx, y, v + r * dz * (rear ? 0.43 : 1)]
+          const uv: Vec2 = [a * 0.26, y]
+          return { p, uv, light: shade * light }
+        }
+        return [point(bottom, 0.285, 0.76), point(2.12, 0.28, 1), point(top, 0.216, 0.9)]
+      }
+      let left = rib(-8)
+      for (let i = -8; i < (rear ? 8 : 24); i++) {
+        const right = rib(i + 1)
+        for (let j = 0; j < 2; j++) {
+          const [a, b, c, d] = [left[j], right[j], right[j + 1], left[j + 1]]
+          k.tri(a.p, b.p, c.p, ashlar, [a.uv, b.uv, c.uv], [a.light, b.light, c.light])
+          k.tri(a.p, c.p, d.p, ashlar, [a.uv, c.uv, d.uv], [a.light, c.light, d.light])
+        }
+        left = right
+      }
+      if (!rear) {
+        k.cyl(u, top + 0.023, v, 0.237, 0.237, 0.058, bed, 16)
+        k.cyl(u, top + 0.093, v, 0.303, 0.226, 0.092, ashlar, 16)
+      } else k.box(u, top + 0.068, v, 0.53, 0.14, 0.26, ashlar)
+    }
+  }
+  k.box(x, (low + 0.68) / 2, z, 1.29, 0.68 - low, depth, 'honedStone:#ad9075')
+  k.box(x, (0.68 + bottom) / 2, z, 1.27, bottom - 0.68, depth - 0.02, bed)
+  k.box(x, top + 0.17, z, 1.32, 0.075, depth, ashlar)
+  k.box(x, top + 0.248, z, 1.52, 0.096, depth + 0.17, bed)
+  k.box(x, top + 0.528, z, 1.36, 0.47, depth, ashlar)
+  k.box(x, top + 0.797, z, 1.48, 0.069, depth + 0.17, bed)
+  k.box(x, top + 0.916, z, 1.68, 0.173, depth + 0.32, ashlar)
+  k.box(x, top + 1.046, z, 1.72, 0.09, depth + 0.38, bed)
+}
+
+function hotelDoor(k: Kit, x: number, plaque: string) {
+  const green = 'enamel:#20513e'
+  const trim = '#376852'
+  const head = 4.48
+  const back = -0.246
+  const fan = arch(x, spring, 2.9, 1.45, ellipse, 14)
+  spandrel(k, fan, spring + 1.46, 0, ashlar)
+  for (let i = 1; i < fan.length; i++) {
+    const [a, b] = fan[i - 1],
+      [c, d] = fan[i]
+    sheet(
+      k,
+      [
+        [a, b, back],
+        [c, d, back],
+        [c, d, 0],
+        [a, b, 0],
+      ],
+      bed
+    )
+    k.tri([x, spring, back], [c, d, back], [a, b, back], 'glass:#263939')
+  }
+  ribbon(k, fan, 0.184, 0.028, 0.089, bed)
+  // The glazed squares in the leaves have crossed bars. The dark
+  // semicircle above continues their spacing either side of the mullion.
+  const pane = (u: number, y: number, size: number) => {
+    panel(k, u, y, back + 0.01, size + 0.075, size + 0.075, '#102d25')
+    panel(k, u, y, back + 0.019, size, size, 'glass:#20363a')
+    panel(k, u, y, back + 0.028, 0.028, size, trim)
+    panel(k, u, y, back + 0.029, size, 0.028, trim)
+    for (const s of [-1, 1]) k.box(u, y, back + 0.047, 0.033, size * 1.39, 0.032, trim, 0, 0, (s * Math.PI) / 4)
+  }
+  panel(k, x, (low + head) / 2, back, 2.04, head - low, green)
+  panel(k, x, (head + 0.59) / 2, back + 0.021, 0.029, head - 0.59, '#132e24')
+  for (const s of [-1, 1]) {
+    const u = x + s * 0.51
+    for (const y of [1.37, 2.62, 3.85]) pane(u, y, 0.62)
+    pane(u, spring + 0.471, 0.7)
+    k.box(x + s * 1.104, (head + 0.52) / 2, 0.045, 0.168, head - 0.52, 0.183, ashlar)
+    k.box(x + s * 0.086, 1.78, back + 0.059, 0.037, 0.36, 0.058, bronze)
+  }
+  k.box(x, head + 0.093, 0.066, 2.424, 0.186, 0.199, ashlar)
+  k.box(x, spring - 0.294, 0.067, 3.076, 0.588, 0.194, ashlar)
+  k.box(x, spring - 0.074, 0.165, 3.131, 0.11, 0.093, bed)
+  k.box(x, 4.879, 0.179, 1.074, 0.374, 0.112, bronze)
+  panel(k, x, 4.879, 0.242, 0.997, 0.299, plaque)
+}
+
+function sconce(k: Kit, x: number) {
+  const y = spring + 1.24
+  k.cyl(x, y, 0.047, 0.184, 0.184, 0.109, bronze, 12, Math.PI / 2)
+  k.rod(x, y, 0.087, x, y, 0.456, 0.067, bronze)
+  k.cyl(x, y, 0.456, 0.043, 0.028, 1.085, bronze, 8)
+  k.cyl(x, y + 0.513, 0.456, 0.239, 0.104, 0.174, bronze)
+  k.cyl(x, y + 0.619, 0.456, 0.301, 0.301, 0.048, ink)
+}
+
 /** Stone porch for cars: three arches on paired columns, one opening at each end. */
 function porch(k: Kit, a: Vec2, b: Vec2, inner: [Vec2, Vec2]) {
-  const base = 0.62,
-    top = 8.9,
+  const top = 8.9,
     w = Math.hypot(b[0] - a[0], b[1] - a[1]),
     span = 3.9,
-    spring = 4.6,
     crown = spring + span / 2,
     xs = [w / 2 - 5.05, w / 2, w / 2 + 5.05]
-  const joints = (l: number, r: number) => {
-    for (let y = base + 0.75; y < top - 1.2; y += 0.62) panel(k, (l + r) / 2, y, 0.006, r - l, 0.035, '#b9a88c')
-  }
   k.at(a[0], 0, a[1], Math.atan2(a[1] - b[1], b[0] - a[0]), () => {
     const ends = [xs[0] - span / 2, xs[2] + span / 2]
     // Both faces of the arcade, then the soffits between them
@@ -146,58 +255,144 @@ function porch(k: Kit, a: Vec2, b: Vec2, inner: [Vec2, Vec2]) {
       [-1.1, Math.PI],
     ])
       k.at(turn ? w : 0, 0, z, turn, () => {
-        wall(k, [0, 0], [w, 0], [crown, top + 0.15], lime)
-        wall(k, [0, 0], [ends[0], 0], [low, crown], lime)
-        wall(k, [ends[1], 0], [w, 0], [low, crown], lime)
+        wall(k, [0, 0], [w, 0], [crown, top + 0.15], ashlar)
+        // The darker lower stones step out towards the pavement, leaving
+        // the clear widths through the arcade and the drive unchanged.
+        for (const [l, r] of [
+          [0, ends[0]],
+          [ends[1], w],
+        ]) {
+          wall(k, [l, 0], [r, 0], [1.45, crown], ashlar)
+          wall(k, [l, 0], [r, 0], [low, 1.45], 'portland:#d9b990')
+          band(k, r, 1.4, 0.1, 0.069, bed, l)
+        }
         for (const [i, x] of xs.entries()) {
           const curve = arch(x, spring, span, span / 2, ellipse, 13)
-          spandrel(k, curve, crown, 0, lime)
-          if (!turn) ribbon(k, curve, 0.45, 0.02, 0.06, 'portland:#dcc9a9')
+          spandrel(k, curve, crown, 0, ashlar)
           if (i) panel2(k, xs[i - 1] + span / 2, x - span / 2, spring, crown)
         }
       })
     for (const x of xs) {
       const curve = arch(x, spring, span, span / 2, ellipse, 13)
+      const inner = arch(x, spring, span - 0.16, span / 2 - 0.08, ellipse, 13)
       for (let i = 1; i < curve.length; i++) {
         const [[p, q], [r, s]] = [curve[i - 1], curve[i]]
+        const [l, h] = [inner[i - 1], inner[i]]
+        // A shallow rebate under the front lip, then the deeper soffit.
+        sheet(
+          k,
+          [
+            [p, q, -0.16],
+            [r, s, -0.16],
+            [r, s, 0],
+            [p, q, 0],
+          ],
+          ashlar
+        )
+        sheet(
+          k,
+          [
+            [...l, -0.16],
+            [...h, -0.16],
+            [r, s, -0.16],
+            [p, q, -0.16],
+          ],
+          bed
+        )
+        sheet(
+          k,
+          [
+            [...l, -1.1],
+            [...h, -1.1],
+            [...h, -0.16],
+            [...l, -0.16],
+          ],
+          bed
+        )
         sheet(
           k,
           [
             [p, q, -1.1],
             [r, s, -1.1],
-            [r, s, 0],
-            [p, q, 0],
+            [...h, -1.1],
+            [...l, -1.1],
           ],
-          lime
+          bed
+        )
+      }
+      for (const s of [-1, 1]) {
+        const u = x + (s * (span - 0.08)) / 2
+        sheet(
+          k,
+          [
+            [u - 0.04, spring, -1.1],
+            [u + 0.04, spring, -1.1],
+            [u + 0.04, spring, -0.16],
+            [u - 0.04, spring, -0.16],
+          ],
+          bed
         )
       }
     }
     for (const x of ends) {
       const s = x < w / 2 ? 1 : -1
-      k.at(x, 0, s > 0 ? 0 : -1.1, (s * Math.PI) / 2, () => wall(k, [0, 0], [1.1, 0], [low, spring], lime))
+      k.at(x, 0, s > 0 ? 0 : -1.1, (s * Math.PI) / 2, () => wall(k, [0, 0], [1.1, 0], [low, spring], ashlar))
     }
-    // Paired Doric columns below an impost block
     for (const x of [(xs[0] + xs[1]) / 2, (xs[1] + xs[2]) / 2]) {
-      k.box(x, spring - 0.28, -0.55, 1.35, 0.56, 1.3, lime)
-      k.box(x, spring - 0.68, -0.55, 1.15, 0.24, 1.12, lime)
-      for (const u of [-0.3, 0.3])
-        for (const z of [-0.22, -0.88]) {
-          k.cyl(x + u, (base + spring - 0.8) / 2, z, 0.23, 0.29, spring - 0.8 - base, lime, 8)
-          k.box(x + u, base + 0.02, z, 0.62, 0.2, 0.62, lime)
-        }
-      k.at(x, 5.6, 0.32, 0, () => {
-        k.cyl(0, 0, 0, 0.24, 0.1, 0.5, ink, 6)
-        k.rod(0, -0.25, 0, 0, -0.5, -0.3, 0.03, ink, 5)
-      })
+      doric(k, x)
+      sconce(k, x)
+      // The drive deepens by a metre towards the Piece.
+      const beam = 4.02 + x / w
+      k.box(x, 7.526, -1.1 - beam / 2, 0.71, 0.659, beam, bed)
     }
-    joints(0, ends[0])
-    joints(ends[1], w)
-    band(k, w, top - 0.42, 0.62, 0.05, 'portland:#dcc9a9')
-    k.sign(w / 2, top - 0.42, 0.065, 8.6, 0.46, 'UNIVERSITY ARMS HOTEL', '#dccfb4', '#6d5f49')
-    for (let i = 0; i <= 16; i++) k.box(0.2 + (i * (w - 0.4)) / 16, top + 0.02, 0.2, 0.24, 0.2, 0.4, lime)
-    band(k, w + 0.4, top + 0.24, 0.24, 0.55, lime, -0.4)
-    for (let i = 0; i <= 26; i++) k.cyl((i * w) / 26, top + 0.62, 0.35, 0.09, 0.2, 0.3, copper, 4)
-    k.box(w / 2, top + 0.44, 0.35, w + 0.6, 0.14, 0.2, copper)
+    // The bed joints turn up the arch, leaving the face flush above the keystone.
+    const line = (l: number, r: number, y: number) => panel(k, (l + r) / 2, y, 0.01, r - l, 0.026, '#826f5e')
+    for (let i = 0; i <= 6; i++) {
+      line(0, ends[0], spring - i * 0.73)
+      line(ends[1], w, spring - i * 0.73)
+    }
+    for (let i = 1; i < 14; i++) {
+      const a = (i * Math.PI) / 14
+      const s = Math.sin(a),
+        c = Math.cos(a)
+      for (const x of xs) {
+        const point = (r: number, t: number): P3 => [x + r * c - t * s, spring + r * s + t * c, 0.011]
+        sheet(k, [point(1.95, -0.012), point(2.5, -0.012), point(2.5, 0.012), point(1.95, 0.012)], '#826f5e')
+      }
+      if (i > 4) continue
+      const dx = 2.5 * c,
+        y = spring + 2.5 * s
+      line(0, xs[0] - dx, y)
+      line(xs[0] + dx, xs[1] - dx, y)
+      line(xs[1] + dx, xs[2] - dx, y)
+      line(xs[2] + dx, w, y)
+    }
+    k.sign(w / 2, top - 0.46, 0.016, 14.8, 0.56, 'UNIVERSITY ARMS HOTEL', 'transparent', '#deceb3', 0, {
+      border: false,
+      weight: 500,
+      height: 0.89,
+      tracking: 0.64,
+      raised: true,
+    })
+    band(k, w + 0.085, top - 0.142, 0.061, 0.142, bed, -0.085)
+    for (const x of spread(68, 0, w)) k.box(x, top, 0.12, 0.135, 0.224, 0.24, ashlar)
+    band(k, w + 0.29, top + 0.156, 0.104, 0.33, bed, -0.29)
+    band(k, w + 0.37, top + 0.286, 0.164, 0.446, ashlar, -0.37)
+    k.box(w / 2, top + 0.42, 0.32, w + 0.6, 0.097, 0.2, copper)
+    for (let i = 0; i <= 14; i++) {
+      const x = (i * w) / 14
+      const size = i === 0 || i === 14 ? 0.44 : 0.23
+      // Folded copper fans with taller end ornaments.
+      const rim = (j: number): P3 => {
+        const a = (j - 5) * 0.16
+        const r = j % 2 ? size : size * 0.87
+        return [x + r * Math.sin(a), top + 0.451 + r * Math.cos(a), j % 2 ? 0.401 : 0.363]
+      }
+      for (let j = 0; j < 10; j++) k.tri([x, top + 0.451, 0.375], rim(j + 1), rim(j), copper)
+    }
+    k.cyl(xs[0], 7.03, -2.8, 0.017, 0.017, 1.59, ink, 6)
+    k.cyl(xs[0], 6.215, -2.8, 0.413, 0.381, 0.074, bronze, 16)
+    k.cyl(xs[0], 6.121, -2.8, 0.36, 0.189, 0.12, 'light:#eadaba')
   })
   // Ends towards Park Terrace and the Piece
   for (const [p, q] of [
@@ -231,12 +426,12 @@ function porch(k: Kit, a: Vec2, b: Vec2, inner: [Vec2, Vec2]) {
   // Vault over the drive, seen from below
   sheet(
     k,
-    [inner[0], inner[1], b, a].map(([x, z]): P3 => [x, 7.4, z]),
+    [inner[0], inner[1], b, a].map(([x, z]): P3 => [x, 7.81, z]),
     '#e3d6bf'
   )
 }
 const panel2 = (k: Kit, l: number, r: number, from: number, to: number) =>
-  wall(k, [l, 0], [r, 0], [from, to], lime)
+  wall(k, [l, 0], [r, 0], [from, to], ashlar)
 
 const block: BuildingDetail = {
   id: 'w970372393',
@@ -452,6 +647,109 @@ function oldRange(k: Kit, r: Vec2[]) {
   })
 }
 
+/** Sashes with pale gathered curtains showing through the fine bars. */
+function hotelSash(k: Kit, x: number, sill: number, head: number) {
+  const y = (sill + head) / 2,
+    h = head - sill
+  const height = h * (0.65 + 0.04 * (Math.round(x + sill) % 3))
+  panel(k, x, y + height / 2, -0.145, 1.2, h - height, 'glass:#96b1b2', 1, 0.65)
+  for (const [i, dx] of spread(9, -0.6, 0.6).entries()) {
+    panel(k, x + dx, sill + height / 2, -0.145, 1.2 / 9, height, i % 2 ? 'glass:#c0d8ce' : 'glass:#a1c1bf')
+  }
+  for (const u of [-0.565, 0.565]) panel(k, x + u, y, -0.09, 0.07, h, paint)
+  for (const u of [-0.35, -0.115, 0.115, 0.35]) panel(k, x + u, y, -0.107, 0.018, h, '#dfe8de')
+  k.box(x, y, -0.078, 1.15, 0.069, 0.067, paint)
+  k.box(x, sill - 0.04, -0.017, 1.35, 0.08, 0.302, ashlar)
+}
+
+/** The arched dormer by the south return stays below the existing 18.2 m ridge. */
+function regentDormer(k: Kit) {
+  k.at(2.16, 0, -0.84, 0, () => {
+    const lead = 'metal:#687381'
+    const head = 17.72,
+      depth = 1.96
+    const curve = arch(0, head, 1.18, 0.302, segment, 8)
+    k.box(0, (head + 16.3) / 2, -depth / 2, 1.18, head - 16.3, depth, lead)
+    panel(k, 0, head - 0.49, 0.012, 1.18, 0.98, glass)
+    for (let i = 1; i < curve.length; i++) {
+      const [p, q] = [curve[i - 1], curve[i]]
+      sheet(
+        k,
+        [
+          [...p, 0],
+          [...q, 0],
+          [...q, -depth],
+          [...p, -depth],
+        ],
+        lead
+      )
+      k.tri([0, head, 0.012], [...q, 0.012], [...p, 0.012], glass)
+      k.tri([0, head, -depth], [...p, -depth], [...q, -depth], lead)
+    }
+    ribbon(k, curve, 0.078, 0.03, 0.11, paint)
+    for (const x of [-0.55, 0.55]) panel(k, x, head - 0.49, 0.052, 0.08, 0.98, paint)
+    for (const x of [-0.26, 0, 0.26]) panel(k, x, head - 0.37, 0.04, x ? 0.03 : 0.07, 1.22, paint)
+    panel(k, 0, head - 0.4, 0.057, 1.1, 0.065, paint)
+  })
+}
+
+/** The same pale brick, sash lights and mouldings continue either side of the drive. */
+function regentFace(k: Kit, a: Vec2, b: Vec2, top: number, side: 'north' | 'drive' | 'south') {
+  const brick = 'stock:#fff1df:#ceb9a5:0.44'
+  const entries = side === 'drive' ? [3.95, 8.32, 12.69] : []
+  const windows =
+    side === 'drive' ? [3.54, 8.08, 12.62, 17.16] : side === 'north' ? spread(3, 0, 9.9) : [2.025, 5.25]
+  const rows: Vec2[] = [[11.96, 13.5]]
+  if (side !== 'drive') {
+    front(k, a, b, [low, 4.4], brick, {
+      floors: [
+        { at: windows, w: 1.44, sill: 1.45, head: 3.96, look: [3, 3], over: 'arch', stone: ashlar, thin: true },
+      ],
+    })
+    rows.push([4.95, 7.53], [8.86, 10.78])
+  }
+  const sashes = rows.flatMap(([sill, head]) => windows.map((x) => ({ x, w: 1.2, sill, head, depth: 0.145 })))
+  wall(k, a, b, [side === 'drive' ? low : 4.4, top], brick, {
+    holes: [
+      ...entries.flatMap((x) => [
+        { x, w: 2.04, sill: low, head: 4.48, depth: 0.246 },
+        { x, w: 2.9, sill: spring, head: spring + 1.46, depth: 0.246 },
+      ]),
+      ...sashes,
+    ],
+    lining: '#b6a284',
+    trim: (l) => {
+      for (const [i, x] of entries.entries()) {
+        hotelDoor(k, x, i ? '#e1ae36' : '#52998c')
+        if (i) doric(k, (entries[i - 1] + x) / 2, true)
+      }
+      for (const { x, sill, head } of sashes) hotelSash(k, x, sill, head)
+      const roundels = side === 'drive' ? [0.85, 5.81, 10.35, 14.89] : side === 'north' ? [3.3, 6.6] : []
+      for (const x of roundels) {
+        k.cyl(x, 12.73, 0.025, 0.27, 0.27, 0.074, ashlar, 16, Math.PI / 2)
+        k.cyl(x, 12.73, 0.068, 0.168, 0.168, 0.023, bed, 16, Math.PI / 2)
+        k.cyl(x, 12.73, 0.087, 0.089, 0.089, 0.028, ashlar, 12, Math.PI / 2)
+      }
+      if (side === 'drive') {
+        for (const x of [6.86, 15.32]) downpipe(k, x, 8.65, top - 0.48)
+      } else {
+        band(k, l, 4.4, 0.26, 0.1, ashlar)
+        downpipe(k, side === 'north' ? 7.14 : 0.3, 0.3, top - 0.48)
+      }
+      if (side === 'south') {
+        band(k, l, top - 0.39, 0.48, 0.18, ashlar)
+        regentDormer(k)
+      } else {
+        for (const x of spread(Math.round(l / 0.43), 0, l))
+          k.box(x, top - 0.27, 0.13, 0.208, 0.235, 0.26, ashlar)
+      }
+      band(k, l, top - 0.089, 0.122, 0.35, bed)
+      band(k, l, top + 0.044, 0.144, 0.43, ashlar)
+      band(k, l, top + 0.163, 0.094, 0.5, ashlar)
+    },
+  })
+}
+
 /** Pale brick wings of 2018 along the Piece, Regent Street and Park Terrace. */
 function newWings(k: Kit, r: Vec2[]) {
   const thin = true,
@@ -554,7 +852,6 @@ function newWings(k: Kit, r: Vec2[]) {
       gablet(k, 4.3, high + 0.4, 0.3, 6, 1.9, 6, pale, lime)
     },
   })
-  const pair = (l: number) => (l > 6 ? [l * 0.27, l * 0.7] : [l / 2])
   const stack4 = (at: number[]): Floor[] => [
     { at, w: 1.35, sill: base + 0.8, head: base + 3.2, look: [3, 4], over: 'arch', stone: lime, thin },
     { at, w: 1.25, sill: base + 4.5, head: base + 6.8, look: 2, thin },
@@ -571,28 +868,12 @@ function newWings(k: Kit, r: Vec2[]) {
       },
     })
   plain(r[4], p5, [], high + 0.3)
-  plain(r[3], r[4], pair(7.5), high + 0.3)
   plain(p9, r[10], [1.5], high + 0.3)
   // Regent Street, over and beside the porch
-  const corner = r[39],
-    porch: Vec2[] = [corner, r[0], r[3]]
-  plain(porch[0], porch[1], spread(3, 0, 9.9), street)
-  front(k, porch[1], porch[2], [low, street], pale, {
-    floors: [
-      { at: spread(5, 0, 18), w: 1.2, sill: 11.4, head: 12.9, look: 2, thin },
-      {
-        at: spread(3, 1.4, 16.5),
-        w: 2.4,
-        sill: 0.9,
-        head: 4.8,
-        look: [4, 5],
-        over: 'round',
-        stone: lime,
-        thin,
-      },
-    ],
-    trim: (l) => band(k, l, street, 0.42, 0.5, lime),
-  })
+  const corner = r[39]
+  regentFace(k, corner, r[0], street, 'north')
+  regentFace(k, r[0], r[3], street, 'drive')
+  regentFace(k, r[3], r[4], high + 0.3, 'south')
   // Park Terrace
   const end: Vec2 = [-2, 0]
   plain(end, corner, spread(14, 0.5, 55.5), street)

@@ -22,7 +22,7 @@ import {
 } from '../howardParts'
 import type { Place } from '../placePainters'
 import { pave, sheet, type P3 } from '../placeParts'
-import { phone, phoneTurn } from './plans/hotelRow'
+import { before, phone, phoneTurn } from './plans/hotelRow'
 
 // Nos. 20 to 22 Trumpington Street, between the hotel and the former outpatients'
 // hall, and the telephone box beside the hall. The railings of the hotel are drawn
@@ -641,8 +641,6 @@ function telephoneBox(k: Kit) {
 }
 
 const forecourt: Vec2[] = [
-  [290, 558.2],
-  [287.7, 559.3],
   [269.3, 521.8],
   [267.6, 520.2],
   [261.6, 507.6],
@@ -651,10 +649,30 @@ const forecourt: Vec2[] = [
   [270.1, 519.2],
   [271.6, 520.6],
 ]
+
+// The flags by Nos. 15–19 turn with the two east verges of w3993100.
+// Match SouthPaving's 3.19 m rear edge and 0.87 UV scale. The first
+// run ends at the mitre just north of the hotel door. Let the apron
+// finish 5 cm under the raised flags, clear of Hobson's Conduit.
+function hotelApron(k: Kit) {
+  const bend: Vec2 = [278.39, 539.113]
+  const under = before(19.613, 2.09)
+  const wall = before(19.613, 0)
+  const strip = (ring: Vec2[], c: number, s: number, along: number) =>
+    pave(k, ring, 0.001, 'flags:#d6c9b7', ([x, z]) => {
+      const u = x - bend[0],
+        v = z - bend[1]
+      return [(3.19 + u * c - v * s) * 0.87, (along - u * s - v * c) * 0.87]
+    })
+  strip([[290, 558.2], before(41.86, 3.33), under, wall], 0.9213, 0.3888, 27.24)
+  strip([wall, under, [269.3, 521.8], [271.6, 520.6]], 0.8955, 0.4445, 0)
+}
+
 const place: Place = {
   paint(k) {
-    // Stone between the walls and the mapped pavement, which starts up to 2.5 m away
+    // Keep the older paving from No. 20 northwards.
     pave(k, forecourt, -0.03, 'pavement:#d2ccbf')
+    hotelApron(k)
     rigid(k, k.ground(...phone), () => k.at(phone[0], 0, phone[1], phoneTurn, () => telephoneBox(k)))
   },
   homes: { w166254836: no20, w134053930: no21, w166254835: no22 },

@@ -1,4 +1,6 @@
 import type { Kit } from '../kit'
+import { panel } from '../wallPanel'
+import { foldedPane } from './collegeGlazing'
 import type { BuildingDetail } from './types'
 
 // St Andrew’s House, 56–64 St Andrew’s Street. 18 windows above nine
@@ -6,6 +8,9 @@ import type { BuildingDetail } from './types'
 // the window rhythm belong to the whole building, independent of tenants.
 // https://m.search-prop.com/part-second-floor-st-andrews-house-59-st-andrews-street-cambridge
 // https://www.geograph.org.uk/photo/7414775
+// https://www.geograph.org.uk/photo/3854591
+// https://www.geograph.org.uk/photo/6499372
+// https://www.geograph.org.uk/photo/6815499
 // https://www.geograph.org.uk/photo/4243229
 // https://www.postoffice.co.uk/branch-finder/0081132/Cambridge
 // https://uklocations.wendys.com/cambridge/56-saint-andrews-st
@@ -17,7 +22,7 @@ const dark = '#29272b'
 const rail = 'metal:#474548'
 const steel = 'metal:#b1b2ad'
 const cream = 'portland:#d5c8af'
-const brick = 'stock:#d89673'
+const brick = 'stock:#ffdfbd:#c6ae91:0.56'
 const footing = 'stone:#665a51'
 const red = '#d41721'
 const light = '!#fff5db'
@@ -30,39 +35,55 @@ function opening(
   bottom: number,
   width: number,
   height: number,
-  arch: boolean,
+  rise: number,
   index: number
 ) {
   const middle = bottom + height / 2
   const high = bottom + height
   const grey = index % 3 === 1 ? 'glass:#6c7072' : index % 3 === 2 ? 'glass:#5a6364' : 'glass:#424d54'
+  const bars = rise ? 'metal:#b6b09f' : frame
+  const spring = high - 0.021
+  const glassZ = 0.201
   k.box(x, middle, 0.097, width + 0.187, height + 0.09, 0.116, 'stock:#77594d')
-  k.box(x, middle, 0.144, width + 0.057, height, 0.057, frame)
-  k.box(x, middle, 0.18, width - 0.084, height - 0.073, 0.041, grey)
+  k.box(x, middle, 0.144, width + 0.057, height, 0.057, rise ? 'metal:#72695c' : frame)
+  if (rise) {
+    // Three pale, vertically screened openings over No. 59 and the Post Office
+    // in April 2021. Keep the darker transom and the clear lights to the right.
+    const sill = bottom + 0.036
+    const span = width - 0.084
+    if (index >= 10 && index <= 12) {
+      const top = high - 0.21
+      const tint = index === 11 ? 'glass:#e1eee6' : 'glass:#fff5d4'
+      foldedPane(k, x - span / 2, (sill + top) / 2, glassZ, span, top - sill, tint)
+      panel(k, x, (top + spring) / 2, glassZ, span, spring - top, grey)
+    } else panel(k, x, (sill + spring) / 2, glassZ, span, spring - sill, grey)
+  } else k.box(x, middle, 0.18, width - 0.084, height - 0.073, 0.041, grey)
+  const jamb = width / 2 + 0.046
+  const archAt = (u: number) => high + rise * (1 - u * u)
+  const extension = archAt(width / 6 / jamb) - high
   for (const s of [-1, 1]) {
-    k.box(x + (s * width) / 6, middle, 0.217, 0.025, height, 0.039, frame)
-    k.box(x + s * (width / 2 + 0.046), middle, 0.173, 0.053, height, 0.189, arch ? cream : brick)
+    k.box(x + (s * width) / 6, middle + extension / 2, 0.217, 0.025, height + extension, 0.039, bars)
+    k.box(x + s * jamb, middle, 0.173, 0.053, height, 0.189, rise ? cream : brick)
   }
-  k.box(x, middle - 0.037, 0.232, width, 0.052, 0.064, frame)
-  k.box(x, bottom - 0.033, 0.213, width + 0.204, 0.064, 0.261, arch ? cream : 'metal:#7a7370')
-  if (!arch) return
-  // A shallow segmental head with a narrow stone surround.
-  const archAt = (u: number) => high + 0.137 - 0.137 * u * u
+  k.box(x, middle - 0.037, 0.232, width, 0.052, 0.064, bars)
+  k.box(x, bottom - 0.033, 0.213, width + 0.204, 0.064, 0.261, rise ? cream : 'metal:#7a7370')
+  if (!rise) return
+  // The narrow stone head springs from the jambs, just outside the glass.
   for (let i = 0; i < 8; i++) {
     const a = (i - 4) / 4,
       b = a + 0.25
-    const x1 = x + (a * width) / 2,
-      x2 = x + (b * width) / 2,
+    const x1 = x + a * jamb,
+      x2 = x + b * jamb,
       y1 = archAt(a),
       y2 = archAt(b)
-    k.tri([x1, high - 0.021, 0.21], [x2, high - 0.021, 0.21], [x2, y2, 0.21], grey)
-    k.tri([x1, high - 0.021, 0.21], [x2, y2, 0.21], [x1, y1, 0.21], grey)
+    k.tri([x1, spring, glassZ], [x2, spring, glassZ], [x2, y2, glassZ], grey)
+    k.tri([x1, spring, glassZ], [x2, y2, glassZ], [x1, y1, glassZ], grey)
     k.box(
       (x1 + x2) / 2,
-      (y1 + y2) / 2 + 0.027,
+      (y1 + y2) / 2 + 0.022,
       0.208,
       Math.hypot(x2 - x1, y2 - y1) + 0.005,
-      0.074,
+      0.056,
       0.142,
       cream,
       0,
@@ -70,24 +91,19 @@ function opening(
       Math.atan2(y2 - y1, x2 - x1)
     )
   }
-  for (const s of [-1, 1]) k.box(x + (s * width) / 6, high + 0.05, 0.227, 0.025, 0.132, 0.033, frame)
-  // Slender diamond-pattern guards in front of the tall first-floor glazing.
-  for (const y of [bottom + 0.042, bottom + 0.863]) k.box(x, y, 0.338, width + 0.147, 0.029, 0.046, frame)
-  for (let j = 0; j <= 6; j++) {
-    const u = x + (width + 0.11) * (j / 6 - 0.5)
-    k.rod(u, bottom, 0.342, u, bottom + 0.86, 0.342, 0.013, frame, 5)
-    if (j < 6)
-      k.rod(
-        u,
-        bottom + (j % 2 ? 0.046 : 0.85),
-        0.344,
-        u + (width + 0.11) / 6,
-        bottom + (j % 2 ? 0.85 : 0.046),
-        0.344,
-        0.014,
-        frame,
-        5
-      )
+  // The white guards have a pair of crossed bars between each upright.
+  const guard = 'enamel:#ecebe2'
+  const top = bottom + (width > 2 ? 0.863 : 0.667)
+  const step = (width + 0.11) / 6
+  for (const y of [bottom + 0.042, top]) k.box(x, y, 0.338, width + 0.147, 0.029, 0.046, guard)
+  for (let j = -3; j <= 3; j++) {
+    const u = x + j * step
+    k.rod(u, bottom, 0.342, u, top, 0.342, 0.012, guard, 5)
+    if (j === 3) break
+    for (const s of [-1, 1]) {
+      const mid = u + step / 2
+      k.rod(mid - s * step * 0.39, bottom + 0.046, 0.338, mid + s * step * 0.39, top, 0.338, 0.012, guard, 5)
+    }
   }
 }
 
@@ -115,8 +131,8 @@ function house(k: Kit, w: number, h: number, corner: boolean) {
   k.box(0, h + 1.179, -0.128, w, 2.682, 0.131, 'slate:#8d8d78', -0.413)
   for (let i = 0; i < n; i++) {
     const x = pitch * (i - (n - 1) / 2)
-    opening(k, x, 4.734, corner ? 2.97 : 1.274, 3.338, true, i)
-    opening(k, x, 9.089, corner ? 2.75 : 1.057, 2.221, false, i + 2)
+    opening(k, x, 4.734, corner ? 2.97 : 1.274, 3.338, corner ? 0.137 : 0.082, i)
+    opening(k, x, 9.089, corner ? 2.75 : 1.057, 2.221, 0, i + 2)
     const dormer = corner ? 2.844 : 1.379
     k.box(x, h + 0.857, 0.129, dormer + 0.15, 1.616, 0.64, 'slate:#77766c')
     k.box(x, h + 0.873, 0.464, dormer, 1.454, 0.069, frame)
@@ -135,7 +151,11 @@ function house(k: Kit, w: number, h: number, corner: boolean) {
       k.ball(x, 10.032, 1.705, 0.221, 0.073, 0.393, rail)
       k.ball(x, 9.992, 1.737, 0.173, 0.038, 0.329, light)
     }
-    k.ball(-2 * pitch, 6.843, 0.159, 0.129, 0.129, 0.063, red)
+    // Both oblique bank photographs put the alarm between lights 6 and 7.
+    const alarm = -3 * pitch
+    k.cyl(alarm, 6.843, 0.119, 0.146, 0.146, 0.103, rail, 12, Math.PI / 2)
+    k.ball(alarm, 6.843, 0.166, 0.139, 0.139, 0.083, red)
+    panel(k, alarm, 6.83, 0.25, 0.075, 0.079, '#42384b')
   }
 }
 
@@ -177,7 +197,7 @@ function atm(k: Kit, x: number, trim: string) {
   k.box(x, 2.176, 0.261, 0.484, 0.059, 0.021, white)
 }
 function hsbc(k: Kit, w: number, entrance: boolean) {
-  bay(k, w, white, 'cafeWindow:#635b53', entrance ? 0.085 : 0.055)
+  bay(k, w, white, '#615f57', entrance ? 0.085 : 0.055)
   // Full-width reflective doors beside the recessed pair of cash machines.
   k.box(0, 1.536, 0.139, w - 0.51, 2.893, 0.008, 'plateGlass:#838b84')
   if (entrance) {
@@ -218,7 +238,7 @@ function projecting(k: Kit, x: number, colour: string, text: string) {
     })
 }
 function milano(k: Kit, w: number) {
-  bay(k, w, '#202326', 'cafeWindow:#a79882')
+  bay(k, w, '#202326', 'glass:#5c5043')
   doors(k, -1.244, 1.734, dark)
   k.sign(0, 3.521, 0.254, 3.519, 0.814, 'milano', 'transparent', white, 0, { height: 0.967, weight: 600 })
   k.box(0, 2.844, 0.734, w - 0.406, 0.07, 1.302, '#202326', 0.226)
@@ -235,8 +255,20 @@ function milano(k: Kit, w: number) {
   }
   projecting(k, -w / 2 + 0.065, dark, 'milano')
 }
+// The 2023 shop has two suspended portrait panels. Leave their changing
+// content dark and fit one in each side light of the existing entrance.
+function bankDisplay(k: Kit, x: number, span: number) {
+  k.box(x, 0.251, 0.188, span, 0.384, 0.198, white)
+  panel(k, x, 0.251, 0.289, span - 0.151, 0.232, '#cacbc5')
+  k.box(x, 0.443, 0.21, span, 0.055, 0.214, steel)
+  for (const s of [-1, 1]) k.box(x + s * 0.229, 1.718, 0.168, 0.021, 2.527, 0.024, frame)
+  k.box(x, 1.596, 0.172, 0.815, 1.322, 0.049, frame)
+  panel(k, x, 1.596, 0.199, 0.732, 1.236, '#181929')
+  panel(k, x, 1.718, 0.227, span, 2.496, 'plateGlass:#929ca2')
+}
+
 function santander(k: Kit, w: number, entrance: boolean) {
-  bay(k, w, '#d20b15', 'cafeWindow:#655e5a', 0.089)
+  bay(k, w, '#d20b15', 'glass:#343c41', 0.089)
   k.sign(0.296, 3.534, 0.254, 3.508, 0.583, 'Santander', 'transparent', white, 0, {
     height: 0.931,
     weight: 400,
@@ -245,38 +277,88 @@ function santander(k: Kit, w: number, entrance: boolean) {
   for (let j = -1; j <= 1; j++)
     k.box(-1.581 + j * 0.091, 3.597, 0.285, 0.074, j === 0 ? 0.394 : 0.26, 0.025, white, 0, 0, 0.43)
   if (entrance) {
-    doors(k, 0.104, 2.25, steel)
-    k.box(-1.586, 1.652, 0.175, 0.582, 1.249, 0.062, white)
-    k.box(-1.586, 1.68, 0.22, 0.496, 1.054, 0.046, '#28466a')
+    const door = 0.104
+    doors(k, door, 2.25, steel)
+    for (const s of [-1, 1]) {
+      const span = w / 2 - 0.286 - 1.154 - s * door
+      bankDisplay(k, door + s * (1.154 + span / 2), span)
+    }
   } else {
-    atm(k, -1.548, red)
-    k.box(0.437, 0.294, 0.207, 2.831, 0.465, 0.207, white)
-    k.box(0.437, 0.476, 0.24, 2.878, 0.073, 0.245, steel)
-    k.box(0.213, 1.454, 0.213, 0.049, 2.964, 0.125, steel)
+    const machine = -1.548
+    const grey = 'enamel:#586162'
+    atm(k, machine, red)
+    // A low grey enclosure wraps the cash machine beside the clear glass.
+    // Keep the card slot, screen and keypad forward of the surround.
+    const edge = w / 2 - 0.279
+    k.box(0, 0.251, 0.229, 2 * edge, 0.384, 0.177, white)
+    k.box(0, 0.443, 0.24, 2 * edge, 0.067, 0.209, steel)
+    k.box(machine, 0.632, 0.239, 0.999, 0.31, 0.083, grey)
+    k.box(machine, 1.927, 0.239, 0.999, 0.134, 0.083, grey)
+    for (const [a, b] of [
+      [-edge, machine - 0.499],
+      [machine + 0.499, 0.806],
+    ])
+      k.box((a + b) / 2, 1.235, 0.209, b - a, 1.518, 0.143, grey)
+    k.box(0.806, 1.235, 0.209, 0.053, 1.518, 0.147, rail)
+    for (const x of [machine - 0.655, machine + 0.655, 0.806])
+      k.box(x, 2.478, 0.184, 0.035, 0.968, 0.087, steel)
     projecting(k, -w / 2 + 0.051, red, 'Santander')
   }
 }
 
+// Chadwick's 2013 front elevation and both later obliques show matching
+// No. 59 plaques on the piers. Neither plaque is the doorway centre.
 function office(k: Kit, w: number) {
-  const black = 'stone:#302e33'
-  k.box(0, 2.121, 0.116, w - 0.344, 4.233, 0.241, black)
-  k.box(0, 1.84, 0.252, 2.883, 3.684, 0.058, 'glass:#2a2e35')
-  k.at(0, 0, 0.167, 0, () => doors(k, 0, 2.291, rail))
-  k.ball(0, 2.899, 0.297, 0.519, 0.519, 0.065, dark)
-  k.sign(0, 2.902, 0.368, 0.85, 0.356, '59', 'transparent', white, 0, sans)
-  for (const s of [-1, 1])
-    k.sign(s * 1.82, 2.2, 0.246, 2.641, 0.198, 'ST ANDREW’S HOUSE', 'transparent', white, 0, {
-      ...sans,
+  const stone = 'honedStone:#505862'
+  const bronze = 'metal:#655042'
+  const black = 'enamel:#14141c'
+  const gold = '#f5e7c1'
+  const lettering = { ...sans, border: false, pixelsPerMetre: 550 }
+  const half = 0.889
+  const edge = w / 2 - 0.214
+  // Recess the bronze pair between stone cheeks. The threshold and
+  // centre of the entrance stay on the registered approach to bay six.
+  k.box(0, 1.334, 0.037, 2 * half, 2.656, 0.064, 'glass:#322f31')
+  k.box(0, 0.035, 0.196, 2 * half, 0.077, 0.386, 'honedStone:#847871')
+  k.box(0, 2.718, 0.156, 2 * half, 0.145, 0.275, bronze)
+  k.box(0, 3.553, 0.081, 2 * half, 1.529, 0.101, 'glass:#303339')
+  k.box(0, 3.341, 0.155, 1.505, 0.727, 0.039, black)
+  k.sign(0, 3.455, 0.181, 1.316, 0.236, 'ST ANDREW’S', 'transparent', gold, 0, lettering)
+  k.sign(0, 3.222, 0.181, 0.787, 0.236, 'HOUSE', 'transparent', gold, 0, lettering)
+  for (const s of [-1, 1]) {
+    for (const u of [0.037, half - 0.041]) k.box(s * u, 1.361, 0.111, 0.074, 2.568, 0.091, bronze)
+    for (const y of [0.222, 1.164, 2.568]) k.box((s * half) / 2, y, 0.109, half - 0.137, 0.098, 0.081, bronze)
+    k.rod(s * 0.154, 0.979, 0.203, s * 0.154, 1.469, 0.203, 0.019, bronze)
+    for (const y of [1.007, 1.442]) k.box(s * 0.154, y, 0.131, 0.055, 0.033, 0.147, bronze)
+    const x = s * 1.453
+    k.box((s * (edge + half)) / 2, 2.154, 0.134, edge - half, 4.337, 0.281, stone)
+    k.box(s * (half + 0.046), 1.362, 0.232, 0.096, 2.731, 0.154, bronze)
+    k.cyl(x, 2.198, 0.309, 0.292, 0.292, 0.071, black, 24, Math.PI / 2)
+    k.sign(x, 2.274, 0.35, 0.268, 0.168, '59', 'transparent', white, 0, lettering)
+    k.sign(x, 2.153, 0.35, 0.486, 0.075, 'ST ANDREW’S', 'transparent', white, 0, lettering)
+    k.sign(x, 2.079, 0.35, 0.297, 0.075, 'STREET', 'transparent', white, 0, lettering)
+    // Bronze intercom under each disc, with an offset call button.
+    k.box(x, 1.312, 0.301, 0.565, 0.539, 0.059, '#352c2a')
+    k.box(x, 1.315, 0.345, 0.319, 0.411, 0.046, 'metal:#a28361')
+    for (let j = -2; j <= 2; j++) panel(k, x, 1.33 + 0.043 * j, 0.371, 0.193, 0.011, dark)
+    k.cyl(x - s * 0.222, 1.453, 0.341, 0.032, 0.032, 0.037, steel, 8, Math.PI / 2)
+    const side = s * (edge - 0.219)
+    k.box(side, 1.876, 0.296, 0.293, 1.864, 0.056, black)
+    k.sign(side, 1.876, 0.33, 1.686, 0.16, 'ST ANDREW’S HOUSE', 'transparent', white, 0, {
+      ...lettering,
       vertical: true,
       tracking: 0.095,
     })
+  }
 }
 function postOffice(k: Kit, w: number, entrance: boolean) {
-  // The rear counter panorama is keyed to the panel centre. Keep the
-  // entrance looking down the aisle, away from the unrelated shop sign.
-  bay(k, w, white, 'phoneWindow:#615f5a', entrance ? 0.033 : 0.054)
+  // The display arches have their own outer pane. Only the doorway
+  // looks straight into the darker shop beyond the shallow counter.
+  const span = (w - 0.466) / 4
+  bay(k, w, white, '#625c53', 0.033)
   k.box(0, 3.209, 0.265, w - 0.823, 0.104, 0.063, red)
   if (entrance) {
+    k.box(-span, 1.508, 0.103, 2 * span - 0.062, 2.909, 0.031, 'glass:#4c5556')
     doors(k, -0.951, 1.727, frame)
     k.ball(0, 3.691, 0.258, 0.452, 0.291, 0.022, red)
     k.sign(0, 3.688, 0.287, 0.766, 0.216, 'POST OFFICE', 'transparent', white, 0, sans)
@@ -285,7 +367,6 @@ function postOffice(k: Kit, w: number, entrance: boolean) {
     k.sign(0, 3.649, 0.258, 2.288, 0.392, 'post office', 'transparent', '#716e64', 0, { ...sans, weight: 400 })
   // Counter, parcel stacks and service panels behind the white arched
   // lights. The clips and front pane sit forward of the displays.
-  const span = (w - 0.466) / 4
   const x0 = entrance ? span : 0
   const run = (entrance ? 2 : 4) * span - 0.032
   k.box(x0, 0.91, 0.128, run, 0.315, 0.047, '#b9afa2')
@@ -313,7 +394,7 @@ function postOffice(k: Kit, w: number, entrance: boolean) {
       }
     }
     k.box(x - span / 2, 1.429, 0.238, 0.061, 2.904, 0.133, frame)
-    k.box(x, 0.43, 0.214, span, 0.68, 0.135, white)
+    k.box(x, 0.43, 0.214, span, 0.68, 0.135, '#bbb9ae')
     for (let i = 0; i < 8; i++) {
       const a = (i * tau) / 16,
         b = ((i + 1) * tau) / 16
@@ -335,7 +416,7 @@ function postOffice(k: Kit, w: number, entrance: boolean) {
 function cornerShop(k: Kit, w: number, corner: boolean) {
   plinth(k, 0, w)
   const span = corner ? 4.729 : w - 0.707
-  k.box(0, 1.946, 0.271, span, 3.586, 0.056, 'restaurantWindow:#69493b')
+  k.box(0, 1.946, 0.271, span, 3.586, 0.056, '#58453b')
   k.box(0, 1.943, 0.468, span, 3.562, 0.008, 'plateGlass:#767b7b')
   for (let i = -2; i <= 2; i++) k.box((i * span) / 4, 1.93, 0.396, 0.077, 3.664, 0.225, frame)
   k.box(0, 3.187, 0.417, span, 0.082, 0.149, white)

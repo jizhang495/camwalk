@@ -1,10 +1,11 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { coat, soldiers } from '../regional/homeFinish'
 import { pitch, plate, rect, type Point } from '../regional/magdaleneRiver'
 import { outline, pierced, type Hole } from '../regional/quaysideParts'
 import { along, strip } from '../regional/wallFrame'
-import { panel } from '../wallPanel'
-import { boarded, iron, lintel, pipe, pots, sash, stone, tile, white } from './corfieldCourt'
+import { panel, windowGlass } from '../wallPanel'
+import { boarded, iron, pipe, pots, sash, stone, tile, white } from './corfieldCourt'
 import type { BuildingDetail } from './types'
 
 // Nos 68–69, Bridge Street. Photos of both fronts, 14 August 2022.
@@ -17,72 +18,251 @@ const fired = 'brick:#b59d92',
 const soot = 'brick:#a58d80'
 const pair = [-1, 1]
 
-function entrance(k: Kit, door: Hole, top: number) {
+// No. 69 has long panels at the top and foot, with a short pair above
+// the silver letter plate. The neighbouring black door keeps its brass.
+function salonDoor(k: Kit, { x, w, sill }: Hole, top: number) {
+  const black = 'enamel:#25272c',
+    nickel = 'metal:#e1e0d9'
+  k.box(x, (sill + top) / 2, -0.128, w, top - sill, 0.048, black)
+  for (const s of pair) {
+    for (const [y, h] of [
+      [0.657, 0.665],
+      [1.316, 0.254],
+      [1.934, 0.759],
+    ]) {
+      const u = x + s * 0.216
+      panel(k, u, y, -0.097, 0.367, h, '#101114')
+      panel(k, u, y, -0.084, 0.303, h - 0.062, 'enamel:#36383b')
+      panel(k, u, y - h / 2 + 0.019, -0.081, 0.348, 0.012, 'enamel:#606166')
+    }
+    k.box(x + s * (w / 2 - 0.012), top / 2, -0.026, 0.047, top, 0.144, white)
+  }
+  k.box(x, 1.085, -0.082, 0.354, 0.118, 0.048, nickel)
+  panel(k, x, 1.094, -0.05, 0.287, 0.071, 'metal:#b4afa3')
+  panel(k, x, 1.048, -0.048, 0.291, 0.012, iron)
+  k.cyl(x - 0.417, 1.075, -0.083, 0.065, 0.065, 0.047, nickel, 10, Math.PI / 2)
+  k.cyl(x - 0.417, 1.075, -0.037, 0.026, 0.026, 0.058, iron, 8, Math.PI / 2)
+  k.ball(x - 0.417, 1.075, -0.007, 0.04, 0.04, 0.035, nickel)
+  k.cyl(x - 0.419, 1.448, -0.077, 0.027, 0.027, 0.039, nickel, 8, Math.PI / 2)
+  k.sign(x, 1.97, -0.071, 0.125, 0.087, '69', 'transparent', '#f6f3e9', 0, { height: 1, weight: 400 })
+}
+
+function entrance(k: Kit, door: Hole, top: number, salon = false) {
   const { x, sill, w, h } = door
-  boarded(k, { ...door, h: top - sill }, 'enamel:#333337', '#171619')
-  panel(k, x, (top + sill + h) / 2, -0.107, w, sill + h - top, 'glass:#273038')
+  if (salon) salonDoor(k, door, top)
+  else boarded(k, { ...door, h: top - sill }, 'enamel:#333337', '#171619')
+  if (salon) {
+    for (const i of [-1, 0, 1])
+      windowGlass(
+        k,
+        x + (i * w) / 3,
+        (top + sill + h) / 2,
+        -0.107,
+        w / 3,
+        sill + h - top,
+        0,
+        false,
+        i < 0 ? 'glass:#9f947a' : 'glass:#415b5d'
+      )
+  } else panel(k, x, (top + sill + h) / 2, -0.107, w, sill + h - top, 'glass:#273038')
   k.box(x, top, -0.035, w, 0.08, 0.17, white)
   for (const s of pair) {
     k.box(x + s * (w / 2 + 0.086), (sill + h) / 2, 0.026, 0.19, sill + h, 0.104, white)
     k.box(x + s * (w / 2 + 0.168), (sill + h) / 2, 0.062, 0.042, sill + h, 0.088, white)
-    k.box(x + s * (w / 2 + 0.088), sill + 0.13, 0.065, 0.23, 0.28, 0.15, stone)
+    k.box(x + s * (w / 2 + 0.088), sill + 0.13, 0.065, 0.23, 0.28, 0.15, salon ? white : stone)
     panel(k, x + s * w * 0.173, (top + sill + h) / 2, -0.075, 0.038, sill + h - top, white)
   }
   k.box(x, sill + h + 0.08, 0.04, w + 0.39, 0.16, 0.1, white)
   k.box(x, sill + h + 0.17, 0.087, w + 0.5, 0.05, 0.19, white)
-  k.box(x, sill - 0.07, 0.02, w + 0.14, 0.145, 0.4, stone)
+  if (salon) {
+    // The footway falls below the door. Bed both jambs into the lower stone.
+    k.box(x, -0.114, 0.114, w + 0.43, 0.228, 0.316, stone)
+    k.box(x, 0.065, 0.008, w + 0.43, 0.13, 0.299, 'portland:#ffedce')
+    k.box(x, sill + h - 0.034, -0.042, w, 0.071, 0.145, white)
+  } else k.box(x, sill - 0.07, 0.02, w + 0.14, 0.145, 0.4, stone)
+}
+
+// The white sash boxes sit almost flush. The three rows above and below
+// the rail on the first floor are especially clear over the door.
+function bridgeSash(k: Kit, { x, w, h, sill }: Hole, bay: number) {
+  const attic = sill > 7,
+    shop = sill < 1,
+    mid = sill + h / 2,
+    head = sill + h,
+    l = x - w / 2,
+    r = x + w / 2
+  // Two raised lower sashes reveal a strip of lining on the first floor.
+  const lift = !shop && !attic && (bay === 1 || bay === 4) ? 0.51 : 0
+  const paint = 'enamel:#fffdf5'
+  if (lift) {
+    panel(k, x, sill + lift / 2, -0.119, w, lift, '#393934')
+    panel(k, x - 0.059, sill + lift / 2, -0.109, w * 0.6, lift, '#cdc6ad')
+    k.box(x, mid + lift, -0.041, w - 0.17, 0.046, 0.059, paint)
+  }
+  const pane = (a: number, b: number, low: number, high: number, tint: string, lower = false) =>
+    windowGlass(
+      k,
+      (a + b) / 2,
+      (low + high) / 2,
+      lower ? -0.094 : -0.106,
+      b - a,
+      high - low,
+      0,
+      lower,
+      'glass:' + tint
+    )
+  if (shop) {
+    // Only the upper two rows of the right-hand lights pick up red.
+    // Beside the entrance a pale strip shows through just above the sill.
+    const row = (h - 0.17) / 6,
+      divide = mid + row,
+      mullion = x - (w - 0.17) / 6
+    if (bay === 4) {
+      pane(l, mullion, divide, head, '#333339')
+      pane(mullion, r, divide, head, '#792e25')
+    } else pane(l, r, divide, head, bay === 5 ? '#762924' : '#394849')
+    const base = bay === 3 ? mid - 2 * row : sill
+    pane(l, r, base, divide, bay === 3 ? '#4d5650' : '#27282e', true)
+    if (base > sill) pane(l, r, sill, base, '#cfcabb', true)
+  } else {
+    const warm = bay === 1 || bay > 3
+    pane(l, r, mid + lift, head, attic ? '#b3c9d9' : warm ? '#c9c5ab' : '#939e9c')
+    pane(l, r, sill + lift, mid + lift, attic ? '#8e9eb1' : warm ? '#b3ad94' : '#c5c7c1', true)
+  }
+  for (const s of pair) {
+    k.box(x + s * (w / 2 - 0.049), mid, -0.039, 0.102, h, 0.108, paint)
+    const rail = s < 0 ? sill + lift + 0.048 : head - 0.048
+    panel(k, x, rail, -0.022, w - 0.17, 0.096, paint)
+    panel(k, x, rail + s * 0.032, 0.005, w - 0.17, 0.018, '#dad8d0')
+    panel(k, x + s * (w / 2 - 0.088), mid, 0.021, 0.025, h - 0.09, '#e2dfd6')
+    panel(k, x + (s * (w - 0.17)) / 6, mid + lift / 2, -0.055, 0.024, h - 0.156 - lift, paint)
+    for (let j = 1; j < (attic ? 2 : 3); j++) {
+      const y = mid + (s * (h - 0.17) * j) / (attic ? 4 : 6)
+      if (s < 0 || y > mid + lift) panel(k, x, s < 0 ? y + lift : y, -0.048, w - 0.17, 0.024, paint)
+    }
+  }
+  k.box(x, mid, -0.041, w - 0.17, 0.052, 0.059, paint)
+  k.box(x, sill - 0.037, -0.009, w + 0.15, 0.094, 0.27, 'portland:#ffefd4')
+  // Stand the rubbed bricks on end, splaying the joints out to each side.
+  soldiers(
+    k,
+    [
+      [l, head, 0.009],
+      [r, head, 0.009],
+      [r + 0.13, head + 0.21, 0.009],
+      [l - 0.13, head + 0.21, 0.009],
+    ],
+    coat('brick:#98674f:#a08b7e:1'),
+    0.21,
+    l,
+    r
+  )
 }
 
 function number69(k: Kit, width: number, bays: number[], pipeX: number, door?: number) {
-  const cuts: Hole[] = []
-  for (const x of bays) {
+  const ground: Hole[] = [],
+    upper: Hole[] = [],
+    grilles: Hole[] = []
+  for (const [i, x] of bays.entries()) {
+    const bay = i + (door === undefined ? 4 : 0)
     const lower = { x, w: 1.116, h: 2.04, sill: 0.83 }
     if (x === door) {
       const d = { x, w: 1.02, h: 2.74, sill: 0.13 }
-      cuts.push(d)
-      entrance(k, d, 2.42)
-      k.box(x, 3.31, 0.116, 1.674, 0.503, 0.171, 'enamel:#1f2024')
-      k.sign(x, 3.343, 0.208, 1.252, 0.29, 'Scruffs', 'transparent', '#ebe8e3', 0, {
+      ground.push(d)
+      entrance(k, d, 2.42, true)
+      k.box(x, 3.31, 0.116, 1.674, 0.503, 0.171, 'enamel:#323338')
+      k.sign(x, 3.352, 0.208, 1.127, 0.344, 'SCRUFFS', 'transparent', '#faf8f1', 0, {
         font: 'Georgia',
         weight: 400,
+        height: 1.17,
         border: false,
       })
+      k.sign(x + 0.257, 3.13, 0.208, 0.569, 0.077, 'HAIRDRESSING', 'transparent', '#f3efe2', 0, {
+        font: 'Arial',
+        height: 0.99,
+        tracking: 0.056,
+        pixelsPerMetre: 550,
+      })
       k.box(x + 0.89, 1.42, 0.04, 0.21, 0.36, 0.07, iron)
-      panel(k, x + 0.89, 1.43, 0.08, 0.154, 0.282, 'metal:#b7b1a5')
+      panel(k, x + 0.89, 1.43, 0.08, 0.154, 0.282, '#dad9c8')
+      for (const y of [1.51, 1.467, 1.446, 1.362]) panel(k, x + 0.89, y, 0.085, 0.11, 0.01, '#666862')
     } else {
-      cuts.push(lower)
-      sash(k, lower, 3, 6)
-      lintel(k, lower, soot)
-      const right = door === undefined || x > 9.7
-      if (right) {
-        panel(k, x, 0.217, 0.015, 0.93, 0.52, '#191916')
-        for (let i = -3; i <= 3; i++) k.box(x + i * 0.129, 0.217, 0.054, 0.026, 0.53, 0.035, 'metal:#545250')
-        k.box(x, 0.481, 0.047, 1.04, 0.056, 0.11, iron)
-      } else panel(k, x, 0.228, 0.014, 0.29, 0.178, iron)
+      ground.push(lower)
+      bridgeSash(k, lower, bay)
+      // Full grilles only below the last two sashes. Keep the head
+      // level and let the pavement cut across the bottom as it falls.
+      if (bay > 3) {
+        grilles.push({ x, sill: -0.45, h: 0.79, w: 0.93 })
+        panel(k, x, -0.055, -0.107, 0.93, 0.79, '#191916')
+        for (let i = -2; i <= 2; i++) k.box(x + i * 0.169, -0.055, -0.024, 0.027, 0.79, 0.039, 'metal:#545250')
+        for (let j = 0; j < 10; j++) panel(k, x, 0.283 - j * 0.059, -0.055, 0.93, 0.014, '#484746')
+        k.box(x, 0.347, 0.017, 1.04, 0.056, 0.11, iron)
+      } else if (bay < 2) {
+        panel(k, x, 0.136, 0.011, 0.208, 0.219, iron)
+        for (let j = 0; j < 5; j++) panel(k, x, 0.065 + j * 0.036, 0.02, 0.182, 0.012, '#666259')
+      }
     }
     const first = { x, w: 1.14, h: 2.065, sill: 3.93 },
       attic = { x, w: 1.13, h: 1.47, sill: 7.18 }
     for (const opening of [first, attic]) {
-      cuts.push(opening)
-      sash(k, opening, 3, opening === first ? 5 : 4)
-      lintel(k, opening, soot)
+      upper.push(opening)
+      bridgeSash(k, opening, bay)
     }
     if (door === undefined) {
-      for (let j = 0; j <= 3; j++) k.box(x, 3.96 + j * 0.112, 0.146, 1.2, 0.025, 0.02, white)
-      for (const s of pair) k.box(x + s * 0.55, 4.1, 0.144, 0.024, 0.4, 0.024, white)
+      for (let j = 0; j < 6; j++) k.box(x, 3.97 + j * 0.106, 0.113, 1.112, 0.017, 0.02, white)
+      for (const s of pair) k.box(x + s * 0.49, 4.22, 0.105, 0.021, 0.582, 0.024, white)
     }
-    // Six shallow panels in the parapet, one per bay.
-    panel(k, x, 9.638, 0.008, 2.13, 0.56, 'brick:#ad8b78')
-    panel(k, x, 9.636, 0.016, 2.07, 0.49, fired)
   }
-  pierced(k, rect(0, -0.65, width, 10.07), cuts, fired)
+  // Use the stock bond's own face variation. The old wall reads as a
+  // muted brown field with much less contrast than the courses above.
+  const weathered = 'stock:#b7aca2:#917f71:0.75',
+    brown = 'stock:#cbbbaf:#a5917c:0.75',
+    crown = 'brick:#f6ebf0:#dfceaf:0.95'
+  if (grilles.length) pierced(k, rect(0, -0.65, width, 0.56), grilles, weathered)
+  pierced(k, rect(0, grilles.length ? 0.56 : -0.65, width, 3.34), ground, weathered, 0.12, white)
+  pierced(k, rect(0, 3.34, width, 9.22), upper, brown, 0.12, white)
+  // Brighter brick and lime pointing above the last string course.
+  const recesses = bays.map((x) => ({
+    x,
+    sill: 9.408,
+    h: 0.47,
+    w: Math.min(2.07, 2 * Math.min(x, width - x) - 0.16),
+  }))
+  pierced(k, rect(0, 9.22, width, 10.07), recesses, crown, 0.041)
+  for (const { x, w, h, sill } of recesses) panel(k, x, sill + h / 2, -0.041, w, h, crown)
   for (const y of [3.34, 6.63, 9.22]) {
-    k.box(width / 2, y, 0.018, width, 0.164, 0.084, fired)
-    k.box(width / 2, y + 0.106, 0.034, width, 0.06, 0.114, soot)
+    k.box(width / 2, y, 0.018, width, 0.164, 0.084, 'brick:#a3bbd1:#b39d83:0.94')
+    k.box(width / 2, y + 0.106, 0.034, width, 0.06, 0.114, 'brick:#93abbf:#8c8073:0.9')
   }
   k.box(width / 2, 10.072, -0.056, width + 0.035, 0.077, 0.28, 'stone:#b7a08c')
-  pipe(k, pipeX, 9.69)
+  // The cast hopper and square collars straddle the projecting bands.
+  const cast = 'enamel:#343439'
+  k.box(pipeX, 4.53, 0.102, 0.108, 9.82, 0.111, cast)
+  k.box(pipeX, 9.414, 0.114, 0.224, 0.107, 0.174, cast)
+  k.box(pipeX, 9.57, 0.1, 0.319, 0.207, 0.202, 'enamel:#404046')
+  k.box(pipeX, 9.68, 0.103, 0.39, 0.062, 0.251, iron)
+  for (const y of [0.61, 2.34, 3.87, 5.43, 6.91, 8.36]) {
+    k.box(pipeX, y, 0.018, 0.211, 0.17, 0.053, cast)
+    k.box(pipeX, y, 0.106, 0.141, 0.149, 0.135, iron)
+    panel(k, pipeX, y + 0.061, 0.18, 0.142, 0.014, 'enamel:#676667')
+  }
   if (door === undefined) {
+    // Small dark shield between the last sill and the lower string course.
+    const u = bays[1]
+    plate(
+      k,
+      [
+        [u, 3.51],
+        [u + 0.093, 3.56],
+        [u + 0.107, 3.73],
+        [u - 0.107, 3.73],
+        [u - 0.093, 3.56],
+      ],
+      [],
+      cast,
+      0.018
+    )
+    k.box(u, 3.73, 0.016, 0.249, 0.024, 0.055, iron)
     // The small projecting board hangs over the return to No. 68.
     const x = width - 0.134
     k.box(x, 3.771, 0.52, 0.042, 0.047, 1.061, iron)

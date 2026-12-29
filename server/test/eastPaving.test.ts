@@ -136,13 +136,14 @@ test('Core pavements cover regional junctions and meet the grass at the back of 
     for (const side of [-1, 1]) assert.deepEqual(at(x + side * 3.12, z), ['flags'])
   }
   assert.ok(at(310.42, -474.66).includes('marking'), 'southbound cycle line')
-  // Both northern spans of w3993126 and the first span south of the old cut.
-  for (const [x, z] of [
-    [194.9, -478.94],
-    [178.21, -464.27],
-    [161.09, -448.04],
-  ]) {
-    assert.deepEqual(at(x - 2.65, z - 2.88), ['pavers'])
+  // On the north walk the flags at 8–10 Jesus Lane interrupt the pavers.
+  // Keep a single surface on each side and the same fall to the walls.
+  for (const [x, z, north] of [
+    [194.9, -478.94, 'pavers'],
+    [178.21, -464.27, 'flags'],
+    [161.09, -448.04, 'pavers'],
+  ] as const) {
+    assert.deepEqual(at(x - 2.65, z - 2.88), [north])
     assert.deepEqual(at(x + 2.65, z + 2.88), ['flags'])
     assert.equal(pavementLift(x, z), 0)
     for (const side of [-1, 1]) {

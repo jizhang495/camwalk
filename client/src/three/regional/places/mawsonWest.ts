@@ -1,8 +1,10 @@
 import type { Vec2 } from '../../../geo'
 import { rigid, terrain, type Kit } from '../../kit'
 import { length, yawOf } from '../../streetPlan'
+import { coat, panel } from '../homeFinish'
 import type { Place } from '../placePainters'
-import { along, boardFence, garageDoor, gardenWall, pave, shrub } from '../placeParts'
+import { along, boardFence, gardenWall, pave, shrub } from '../placeParts'
+import { stripe } from '../yardParts'
 import {
   churchWalls,
   court,
@@ -25,7 +27,8 @@ import {
 // pale strip, the clipped bush and the handrail, October 2025.
 // https://commons.wikimedia.org/wiki/File:Kings_Church,_Tenison_Road,_Cambridge_(October_2025)_(3).jpg
 // https://commons.wikimedia.org/wiki/File:Kings_Church,_Tenison_Road,_Cambridge_(October_2025)_(4).jpg
-// The yellow garage with its white door, the gate and the long yard wall, May 2024.
+// John Sutton, 28 May 2024. White roller door, barred gate, north pavement
+// and yard wall. The skips, cones and rows of bins are passing obstructions.
 // https://www.geograph.org.uk/photo/7784268
 // Estimated: every distance from the buildings, the side boundaries, the size
 // of the garage and the paving in Tenison Court.
@@ -51,6 +54,70 @@ function forecourtWall(k: Kit, [a, b]: Vec2[]) {
         k.box(0, 1.08, 0, 0.54, 0.1, 0.54, coping)
       })
     )
+}
+
+// The white door starts close to the gate pier. Keep the old footprint and
+// flat cap. The EA returns behind this corner reach about 2.5 m.
+function wilkinGarage(k: Kit) {
+  const half = (garage.to - garage.from) / 2,
+    deep = garage.back - garage.front,
+    left = -half + 0.64,
+    right = left + 3.6,
+    x = (left + right) / 2,
+    brick = coat('gault:#ceba92:#89796a:0.79'),
+    worn = coat('gault:#a08f74:#796b5e:0.88')
+  panel(k, -half, left, -0.3, 1.98, 0, brick)
+  panel(k, right, half, -0.3, 1.98, 0, brick)
+  panel(k, -half, half, 1.98, 2.22, 0, worn)
+  panel(k, -half, half, 2.22, 2.62, 0, brick)
+  for (const side of [-1, 1]) {
+    k.at(side * half, 0, -deep / 2, (side * Math.PI) / 2, () =>
+      panel(k, -deep / 2, deep / 2, -0.3, 2.62, 0, brick)
+    )
+    k.box(x + side * 1.78, 0.88, -0.061, 0.053, 2.19, 0.132, 'enamel:#3b2a25')
+  }
+  k.at(0, 0, -deep, Math.PI, () => panel(k, -half, half, -0.3, 2.62, 0, brick))
+  k.box(x, 2.012, -0.046, 3.94, 0.088, 0.238, 'honedStone:#a39b89')
+  k.box(x, 0.903, -0.122, 3.53, 2.14, 0.04, 'enamel:#e1e4e4')
+  for (let i = 1; i <= 20; i++) k.box(x, 0.095 * i, -0.1, 3.515, 0.012, 0.012, 'enamel:#a6aaad')
+  k.box(0, 2.65, -deep / 2, 2 * half + 0.1, 0.075, deep + 0.1, 'enamel:#302f30')
+}
+
+function wilkinGate(k: Kit, w: number) {
+  const iron = 'enamel:#232327'
+  k.box(w / 2 - 0.113, 1.23, 0, 0.222, 2.84, 0.182, 'stock:#f0e3c6')
+  for (const x of [-w / 2 + 0.047, w / 2 - 0.246]) k.box(x, 1.34, 0, 0.068, 2.64, 0.07, iron)
+  for (const y of [0.16, 1.1, 2.05, 2.58]) k.box(-0.1, y, 0, w - 0.2, 0.045, 0.062, iron)
+  for (let j = 1; j < 17; j++) {
+    const x = -w / 2 + 0.047 + (j * (w - 0.293)) / 17
+    k.box(x, 1.335, 0, 0.023, 2.57, 0.026, iron)
+    k.cyl(x, 2.64, 0, 0.003, 0.019, 0.08, iron, 4)
+  }
+  // Only the ochre disc is legible from Wilkin Street.
+  k.cyl(-0.57, 1.56, -0.028, 0.223, 0.223, 0.032, 'enamel:#bd9a4f', 20, Math.PI / 2)
+}
+
+function wilkinStreet(k: Kit) {
+  const axis = [lane(0, 0), lane(69.33, 0)]
+  // An old reddish strip of asphalt ends short of Tenison Road. Keep the
+  // yellow strokes separate from the pale kerb and the white parking dashes.
+  stripe(k, axis, [22, 42.4], -2.29, { wide: 1.4, y: -0.004, finish: 'asphalt:#b29584' })
+  for (const r of [-2.85, -2.69])
+    stripe(k, axis, [21.4, 65.5], r, { wide: 0.061, y: 0.002, finish: 'marking:#d8be69' })
+  stripe(k, axis, [25.3, 32.4], 1.08, { wide: 0.044, dash: 0.55, gap: 0.82, finish: 'marking:#c6c0ae' })
+  const cover = (radius: number) =>
+    Array.from({ length: 18 }, (_, i) => {
+      const a = (i * Math.PI) / 9
+      return lane(32.65 + radius * Math.sin(a), -1.22 + radius * Math.cos(a))
+    })
+  pave(k, cover(0.34), -0.003, 'metal:#565656')
+  pave(k, cover(0.303), 0.001, 'aggregate:#a4a092')
+
+  gardenWall(k, yards, 1.945, 'stock:#bcb3a2:#89796a:0.7', 'brick:#976459', 0.24)
+  along(k, yards, 4.48, (w, i) => {
+    k.box(0, 1.823, 0, w, 0.173, 0.251, 'stock:#877667:#75675a:0.78')
+    if (i) k.box(-w / 2, 0.912, 0, 0.227, 2.064, 0.3, 'stock:#b69e83')
+  })
 }
 
 const place: Place = {
@@ -85,20 +152,12 @@ const place: Place = {
     yield
     // Paving between the end of Tenison Court and its doors.
     pave(k, court, -0.03, 'pavers:#b98f80')
-    gardenWall(k, yards, 1.95, gault, 'stone:#a9a294', 0.24)
-    along(k, gate, 3, (size) => {
-      k.box(0, 0.98, 0, size, 1.9, 0.05, black)
-      for (const s of [-1, 1]) k.box(s * (size / 2 - 0.05), 1.05, 0, 0.12, 2.2, 0.12, black)
-    })
-    const middle = lane((garage.from + garage.to) / 2, garage.front),
-      wide = garage.to - garage.from,
-      deep = garage.back - garage.front
+    wilkinStreet(k)
+    yield
+    along(k, gate, 3, (size) => wilkinGate(k, size))
+    const middle = lane((garage.from + garage.to) / 2, garage.front)
     rigid(k, k.ground(...middle), () =>
-      k.at(middle[0], 0, middle[1], yawOf(lane(1, 0), lane(0, 0)), () => {
-        k.box(0, 1.15, -deep / 2, wide, 2.9, deep, gault)
-        k.box(0, 2.64, -deep / 2, wide + 0.12, 0.1, deep + 0.12, 'stone:#a9a294')
-        garageDoor(k, 0.6, 0, 3.6, '#e7e8e6')
-      })
+      k.at(middle[0], 0, middle[1], yawOf(lane(1, 0), lane(0, 0)), () => wilkinGarage(k))
     )
   },
 }

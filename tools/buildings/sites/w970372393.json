@@ -10,11 +10,18 @@
       "name": "Porte-cochere to Regent Street, 2018",
       "source": "https://www.geograph.org.uk/photo/5737474",
       "windows": "Three arches on paired Doric columns below the name of the hotel"
+    },
+    {
+      "name": "University Arms Hotel entrance and drive",
+      "address": "Regent Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:University_Arms_Hotel_-_geograph.org.uk_-_7494898.jpg",
+      "windows": "Mark Percy, 23 May 2023. The sunlit arcade has fluted shafts, stepped capitals, radial stone joints and two bronze wall lights. Behind it are green double doors with crossed glazing bars and semicircular fanlights. Spaced letters, closely set dentils and a copper crest run above the arches. Pale curtains show through the upper sashes below a stepped cornice. An arched dormer rises behind the south return."
     }
   ],
   "issues": [
     "Sizes of windows and mouldings are estimated from photographs.",
+    "The arch springing, shaft profiles, lamp positions, door reveals, upper sash spacing, dormer setback and shaded joinery colour are estimates. The street view obscures parts of the rear columns and small plaques.",
     "Most of the Park Terrace front, the north-east end and the roofs behind the parapets are estimated. Two light wells are covered."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-29"
 }

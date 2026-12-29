@@ -2,8 +2,9 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { face, masonry, slope, strip } from '../regional/barnabasChurch'
 import { fill, lining, outline, type Arch } from '../regional/mawsonWestParts'
-import { threshold } from '../regional/placeParts'
+import { threshold, type P3 } from '../regional/placeParts'
 import { yawOf } from '../streetPlan'
+import { westBoard, wilkinSign } from './salisburySigns'
 import type { BuildingDetail } from './types'
 
 // The Salisbury Arms, 76 Tenison Road, a corner public house of the 1880s with
@@ -22,7 +23,9 @@ import type { BuildingDetail } from './types'
 // Estimated: openings of the Wilkin Street range on the ground floor, all sizes
 // scaled from oblique photographs, the colour of the Tenison Road front since
 // 2024, and the plain back.
-const blue = 'paintedStock:#6189ad',
+const blue = 'paintedStock:#4982ac',
+  wilkin = 'paintedStock:#408ab5',
+  hood = '#377aa1',
   white = 'paintedStock:#efede6',
   gault = 'stock:#cfcbb7',
   slate = 'slate:#aeabae',
@@ -59,10 +62,9 @@ const flat = (x: number, sill: number, w: number, h: number): Arch => ({
 })
 
 /** Recess, sash and painted surround of one window. */
-function sash(k: Kit, o: Arch, paint: string, wall: string, surround = '') {
+function sash(k: Kit, o: Arch, paint: string, wall: string, surround = '', back = -0.13) {
   const { x, sill, spring, w, rise } = o,
-    top = spring + rise,
-    back = -0.13
+    top = spring + rise
   if (rise) {
     lining(k, o, o, 0, back, wall)
     fill(k, o, back, 'glass:#46525a')
@@ -114,6 +116,30 @@ function lantern(k: Kit, x: number, y: number) {
   k.cyl(x, y - 0.22, 0.55, 0.15, 0.09, 0.36, '#cfc8ae', 6)
   k.cyl(x, y + 0.02, 0.55, 0.03, 0.18, 0.14, black, 6)
 }
+
+/** Curved black swan neck with a warm reflector in a tapering cage. */
+function wilkinLantern(k: Kit, x: number) {
+  k.at(x, 2.792, 0, Math.PI / 2, () => {
+    const metal = 'enamel:#24262a'
+    k.box(-0.044, 0.179, 0, 0.092, 0.39, 0.089, metal)
+    const bracket: Vec2[] = [
+      [-0.088, 0.215],
+      [-0.135, 0.439],
+      [-0.26, 0.571],
+      [-0.45, 0.628],
+      [-0.61, 0.598],
+      [-0.74, 0.47],
+      [-0.774, 0.252],
+    ]
+    strip(k, bracket, 0.018, -0.019, 0.038, metal)
+    k.cyl(-0.774, 0.193, 0, 0.035, 0.246, 0.187, metal, 6)
+    k.cyl(-0.774, 0.083, 0, 0.226, 0.164, 0.051, '#f4cc74', 6)
+    k.cyl(-0.774, -0.048, 0, 0.132, 0.057, 0.221, '#dfc991', 6)
+    for (const s of [-1, 1]) k.rod(-0.774 + s * 0.209, 0.089, 0, -0.774, -0.283, 0, 0.016, metal, 5)
+    k.cyl(-0.774, -0.286, 0, 0.052, 0.029, 0.086, metal, 6)
+  })
+}
+
 /** Sign seen from both ends of the street. */
 function hanging(k: Kit, x: number, y: number) {
   k.rod(x, y + 0.72, 0, x, y + 0.72, 1.2, 0.025, black, 6)
@@ -164,7 +190,7 @@ function flank(k: Kit, step: number) {
   // Coping of the clipped gable, and the pipe down its middle.
   strip(k, gable, 0.07, -0.06, 0.12, trim)
   k.cyl(5.75, 5.8, 0.08, 0.05, 0.05, 5.8, blue, 7)
-  lantern(k, 4.4, 3.1)
+  wilkinLantern(k, 4.4)
 }
 
 /** The range beside it: white above, blue below, with dormers through the eaves. */
@@ -173,7 +199,7 @@ function range(k: Kit, step: (x: number) => number) {
   const half = 0.68,
     wall = 6.35,
     peak = 6.98
-  const lights = dormers.map((x) => flat(x, 5, 0.82, 1.3))
+  const lights = dormers.map((x) => flat(x, 4.589, 0.874, 1.492))
   masonry(
     k,
     [
@@ -193,9 +219,21 @@ function range(k: Kit, step: (x: number) => number) {
       [house, eaves],
     ],
     lights.map(ring),
-    white
+    'paintedStock:#fcfcfb'
   )
-  for (const o of lights) sash(k, o, trim, white)
+  for (const o of lights) {
+    // The jambs are shallow enough to see the sashes along the lane.
+    sash(k, o, trim, white, '', -0.052)
+    for (const s of [-1, 1]) {
+      const x = o.x + s * 0.524
+      k.box(x, 5.33, 0.027, 0.164, 1.498, 0.077, '#faf9f2')
+      k.box(x, 5.999, 0.068, 0.219, 0.103, 0.148, '#f9f8f6')
+    }
+    k.box(o.x, 6.173, 0.092, 1.306, 0.174, 0.208, '#e1ded7')
+    k.box(o.x, 6.311, 0.126, 1.38, 0.102, 0.258, '#faf9f2')
+    k.box(o.x, 6.069, 0.123, 1.33, 0.048, 0.231, '#f7f3eb')
+    k.box(o.x, 4.51, 0.062, 1.326, 0.114, 0.258, '#f5f2e9')
+  }
   const windows = [10.8, 15, 17.6, 22].map((x): Arch => ({ x, sill: 1.1, spring: 2.3, w: 1.15, rise: 0.22 }))
   const doors = [13, 19.8, 24.6].map((x): Arch => ({ x, sill: foot, spring: 2.3, w: 0.98, rise: 0.22 }))
   masonry(
@@ -207,10 +245,19 @@ function range(k: Kit, step: (x: number) => number) {
       [house, split],
     ],
     [...windows, ...doors].map(ring),
-    blue
+    wilkin
   )
-  for (const o of windows) sash(k, o, navy, blue, blue)
-  for (const o of doors) door(k, o, navy, step(o.x), blue)
+  for (const o of windows) sash(k, o, navy, wilkin)
+  for (const o of doors) door(k, o, navy, step(o.x), wilkin)
+  for (const o of [...windows, ...doors]) {
+    const arch = { ...o, w: o.w + 0.218, rise: o.rise + 0.103 }
+    const low = Math.max(o.sill, 0.193)
+    for (const s of [-1, 1])
+      k.box(o.x + (s * arch.w) / 2, (low + o.spring) / 2, 0.038, 0.209, o.spring - low, 0.094, hood)
+    strip(k, outline(arch).slice(2), 0.107, 0, 0.101, hood)
+    const cap = { ...arch, w: arch.w + 0.229, rise: arch.rise + 0.123 }
+    strip(k, outline(cap).slice(2), 0.042, 0.016, 0.124, hood)
+  }
   k.box((house + long) / 2, split, 0.02, long - house, 0.12, 0.07, white)
   for (const x of dormers) {
     const at = (y: number) => -(y - eaves) / slant
@@ -255,11 +302,131 @@ function range(k: Kit, step: (x: number) => number) {
   }
   // Gutters stop at each dormer.
   const stops = [house, ...dormers.flatMap((x) => [x - half, x + half]), long]
-  for (let i = 0; i < stops.length; i += 2)
-    k.box((stops[i] + stops[i + 1]) / 2, eaves - 0.05, 0.12, stops[i + 1] - stops[i], 0.1, 0.13, black)
-  lantern(k, 14.05, 3.2)
-  lantern(k, 20.8, 3.2)
-  hanging(k, 25.7, 4.2)
+  for (let i = 0; i < stops.length; i += 2) {
+    const x = (stops[i] + stops[i + 1]) / 2,
+      w = stops[i + 1] - stops[i]
+    k.box(x, eaves - 0.05, 0.12, w, 0.1, 0.13, black)
+    k.box(x, eaves - 0.15, 0.056, w, 0.103, 0.132, '#f6f5f0')
+  }
+  // The downpipe at the kitchen corner changes colour at the paint line.
+  const pipe = long - 0.052
+  k.cyl(pipe, (split + eaves) / 2, 0.101, 0.044, 0.044, eaves - split, trim, 7)
+  k.cyl(pipe, (split - 0.18) / 2, 0.101, 0.044, 0.044, split + 0.18, hood, 7)
+  for (const y of [1.29, 3.19]) k.box(pipe, y, 0.072, 0.127, 0.052, 0.163, navy)
+  wilkinLantern(k, 19.8)
+  wilkinSign(k)
+}
+
+/** Single panes with drawn curtains, above individual dark projecting sills. */
+function kitchenLight(k: Kit, { x, sill, spring, w }: Arch, glass: string) {
+  const y = (sill + spring) / 2,
+    h = spring - sill
+  // Fold the tint behind a continuous plane of reflective glass.
+  const z = -0.076
+  for (let i = 0; i < 12; i++) {
+    const a = x - w / 2 + (w * i) / 12,
+      b = a + w / 12
+    const left = i % 2 ? 0.54 : 1,
+      right = i % 2 ? 1 : 0.54
+    k.tri([a, sill, z], [b, sill, z], [b, spring, z], glass, undefined, [left, right, right])
+    k.tri([a, sill, z], [b, spring, z], [a, spring, z], glass, undefined, [left, right, left])
+  }
+  for (const s of [-1, 1]) {
+    k.box(x + s * (w / 2 + 0.037), y, -0.019, 0.134, h, 0.127, hood)
+    k.box(x, y + s * (h / 2 + 0.035), -0.021, w + 0.208, 0.129, 0.124, hood)
+  }
+  k.box(x, sill - 0.084, 0.078, w + 0.245, 0.091, 0.194, navy)
+  k.box(x, sill - 0.025, 0.041, w + 0.199, 0.036, 0.243, '#87b0c6')
+}
+
+// Low roof beyond the west gable. The 2019 returns level out around
+// 3.6–3.7 m before dropping at the gate. The two pitches and eight
+// exposed courses are estimates. Keep the gate ironwork clear below.
+function kitchen(k: Kit) {
+  const end = 30.4,
+    drip = end + 0.15,
+    change = 29.05
+  const fall = (3.63 - 2.95) / (drip - change)
+  const level = (x: number) => 2.95 + (drip - x) * fall
+  const parapet = 2.323,
+    shoulder = drip - long - (split - 2.95) / fall
+  face(k, [long, 0], [end, 0], (w) => {
+    const small = [1.126, 2.539].map((x) => flat(x, 1.221, 0.988, 0.798))
+    masonry(
+      k,
+      [
+        [0, foot],
+        [w, foot],
+        [w, level(end)],
+        [shoulder, split],
+        [0, split],
+      ],
+      small.map(ring),
+      'paintedStock:#66a7cc'
+    )
+    // The white band rises to a short parapet, then dies into the verge.
+    k.box(parapet / 2, (split + 3.95) / 2, -0.074, parapet, 3.95 - split, 0.148, white)
+    k.box(parapet / 2, 3.974, -0.061, parapet + 0.035, 0.067, 0.233, trim)
+    const top = level(long + parapet)
+    k.tri([parapet, split, 0], [shoulder, split, 0], [parapet, top, 0], white)
+    strip(
+      k,
+      [
+        [parapet, top],
+        [w - 0.026, level(end - 0.026)],
+      ],
+      0.057,
+      -0.085,
+      0.129,
+      hood
+    )
+    kitchenLight(k, small[0], 'glass:#d6cbb5')
+    kitchenLight(k, small[1], 'glass:#afa898')
+  })
+  face(k, [end, 0], [end, -5.8], (w) =>
+    k.box(w / 2 + 0.005, (level(end) + foot) / 2, -0.1, w - 0.01, level(end) - foot, 0.2, gault)
+  )
+  const front = -0.014,
+    rear = -5.9,
+    width = front - rear
+  slope(
+    k,
+    [
+      [change, 3.63, front],
+      [change, 3.63, rear],
+      [long, 3.74, rear],
+      [long, 3.74, front],
+    ],
+    'slate:#99979b'
+  )
+  k.box(long + 0.043, 3.777, -2.977, 0.089, 0.091, 5.83, 'metal:#858786')
+  // Continuous metre UVs up the pitch. Each slate lip shades the head below it.
+  const run = (drip - change) / 8,
+    gauge = Math.hypot(run, run * fall)
+  for (let i = 0; i < 8; i++) {
+    const x = drip - i * run,
+      y = level(x)
+    const a: P3 = [x, y + 0.014, front],
+      b: P3 = [x, y + 0.014, rear]
+    const c: P3 = [x - run, level(x - run), rear],
+      d: P3 = [x - run, level(x - run), front]
+    const lo = gauge * i,
+      hi = lo + gauge
+    const tint = 'slate:#84848b'
+    k.tri(a, b, c, tint, [
+      [0, lo],
+      [width, lo],
+      [width, hi],
+    ])
+    k.tri(a, c, d, tint, [
+      [0, lo],
+      [width, hi],
+      [0, hi],
+    ])
+    k.tri([x, y, front], [x, y, rear], b, black)
+    k.tri([x, y, front], b, a, black)
+  }
+  k.box(end + 0.075, 2.914, -2.955, 0.149, 0.085, 5.873, black)
 }
 
 /** Canted bay through both floors on Tenison Road, with the pub doors in it. */
@@ -371,7 +538,7 @@ const model: BuildingDetail = {
       })
       // West gable over the low kitchen.
       face(k, [long, 0], [long, -deep], (w) => {
-        const small = [1.75, 4.45].map((x) => flat(x, 4.35, 0.42, 0.75))
+        const small = [1.785, 4.285].map((x) => flat(x, 4.668, 0.412, 0.775))
         masonry(
           k,
           [
@@ -384,49 +551,31 @@ const model: BuildingDetail = {
           small.map(ring),
           blue
         )
-        for (const o of small) sash(k, o, navy, blue)
-        k.box(w / 2, 4.75, 0.05, 1.9, 1.15, 0.1, navy)
-        k.sign(w / 2, 5.0, 0.102, 1.75, 0.42, 'SALISBURY', navy, gold, 0, {
-          border: false,
-          height: 0.62,
-          weight: 700,
-        })
-        k.sign(w / 2, 4.58, 0.102, 1.75, 0.42, 'ARMS', navy, gold, 0, {
-          border: false,
-          height: 0.62,
-          weight: 700,
-        })
-      })
-      // The low end lies outside the outline of the map. A place keeps feet off it.
-      const end = 30.4
-      face(k, [long, 0], [end, 0], (w) => {
-        const small = [1, 2.3].map((x) => flat(x, 1.2, 0.72, 0.85))
-        masonry(
+        for (const { x, w, sill, spring } of small) {
+          const y = (spring + sill) / 2
+          k.box(x, y, -0.092, w, spring - sill, 0.033, 'glass:#96948b')
+          for (const s of [-1, 1]) {
+            k.box(x + (s * w) / 2, y, -0.022, 0.074, 0.868, 0.152, hood)
+            k.box(x, y + (s * (spring - sill)) / 2, -0.022, w, 0.063, 0.158, hood)
+          }
+          k.box(x, sill - 0.056, 0.033, w + 0.128, 0.052, 0.179, navy)
+        }
+        strip(
           k,
           [
-            [0, foot],
-            [w, foot],
-            [w, 2.95],
-            [0, 3.95],
+            [0, eaves],
+            [w / 2, ridge],
+            [w, eaves],
           ],
-          small.map(ring),
-          blue
+          0.046,
+          0.013,
+          0.103,
+          '#544b44'
         )
-        for (const o of small) sash(k, o, navy, blue)
+        k.at(w / 2 - 0.053, 0, 0, 0, () => westBoard(k))
       })
-      face(k, [end, 0], [end, -5.8], (w) =>
-        k.box(w / 2 + 0.005, (2.95 + foot) / 2, -0.1, w - 0.01, 2.95 - foot, 0.2, gault)
-      )
-      slope(
-        k,
-        [
-          [end + 0.15, 2.95, 0.12],
-          [end + 0.15, 2.95, -5.9],
-          [long, 3.98, -5.9],
-          [long, 3.98, 0.12],
-        ],
-        slate
-      )
+      // The low end lies outside the outline of the map. A place keeps feet off it.
+      kitchen(k)
       // Back wall, and the part of it above the roof of the next house.
       face(k, [long, -deep], [0, -deep], (w) =>
         masonry(

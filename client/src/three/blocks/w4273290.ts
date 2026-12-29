@@ -1,7 +1,9 @@
 import { streetThreshold } from '../coreFrontage'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
+import { panel, windowGlass } from '../wallPanel'
 import { dressForm } from './displayForms'
+import { mannequin } from './shopDisplays'
 import type { BuildingDetail, Elevation } from './types'
 
 // Christ’s Lane, St Andrew’s Street elevation. The three steps in the mapped
@@ -14,6 +16,9 @@ import type { BuildingDetail, Elevation } from './types'
 const id = 'w4273290'
 type Unit = 'Metro Bank' | 'H&M' | 'Zara'
 const cream = 'portland:#f2e4ce'
+const limestone = 'honedStone:#dbd5ca'
+const surround = 'honedStone:#b9b0a3'
+const joint = 'honedStone:#b1aa9e'
 const stone = 'stone:#bcb198'
 const bronze = 'metal:#a18459'
 const dark = 'metal:#2b2b2f'
@@ -24,54 +29,107 @@ const navy = '#14427b'
 const light = '!#fff3d0'
 const sans = { font: 'Arial', height: 0.94, weight: 700 }
 
-// Recessed full-height windows sit behind the continuous projecting lip.
-// The leading light wraps the corner and projects beyond the bronze fins.
-function upper(k: Kit, face: Elevation, count: number) {
+// A corner display and wall rails seen through the H&M upper windows.
+// The daylight fit-out is representative. The warmth comes from the
+// materials. The photograph was taken under electric lighting at dusk.
+function garments(k: Kit, pitch: number) {
+  k.box(pitch * 0.53, 0.145, 0.86, pitch * 0.81, 0.29, 0.84, '#c4b5a4')
+  k.at(pitch * 0.53, 0.29, 0.68, -0.38, () => mannequin(k, 0, '#953732', true, 0))
+  const cloth = ['#48413b', '#d4c4ae', '#733335', '#354055', '#a0764f']
+  for (let i = 1; i < 5; i++) {
+    const x = (i + 0.58) * pitch
+    const rail = i % 2 ? 1.91 : 2.18
+    k.box(x, rail, 0.45, pitch * 0.83, 0.038, 0.043, satin)
+    for (const s of [-1, 1]) k.box(x + s * pitch * 0.39, rail, 0.282, 0.042, 0.039, 0.352, satin)
+    for (let j = -1; j <= 1; j++) {
+      const y = rail - 0.084
+      const drop = j === 0 ? 0.94 : 0.76
+      const tint = cloth[(i + j) % cloth.length]
+      k.at(x + j * 0.49, y, 0.45, j * 0.29, () => {
+        k.box(0, 0.04, 0, 0.026, 0.096, 0.026, satin)
+        k.box(0, -drop / 2, 0, 0.352, drop, 0.128, tint)
+        for (const s of [-1, 1]) k.box(0.18 * s, -0.285, 0, 0.108, 0.538, 0.116, tint, 0, 0, s * 0.143)
+      })
+    }
+  }
+}
+
+// Basher Eyre, 9 December 2018, https://www.geograph.org.uk/photo/6011918.
+// The leading light has a full glass return. On St Andrew’s Street count
+// the front panes separately, four at Metro and five at H&M. The stone
+// fins start after the first pane. H&M has a broader right jamb.
+function upper(k: Kit, face: Elevation, unit: Unit) {
   const { w, h } = face
   const half = w / 2
-  k.box(0, (h + 4.17) / 2, 0.63, w, h - 4.17, 1.29, cream)
-  k.box(0, 3.958, 0.71, w, 0.458, 1.46, cream)
-  k.box(0, 4.204, 1.416, w, 0.168, 0.229, bronze)
-  k.box(0, 4.347, 1.279, w, 0.11, 0.246, stone)
-  k.box(0, h - 0.072, 0.78, w, 0.169, 1.732, stone)
-  const span = w * 0.827
-  const pitch = span / count
-  const first = -half + 0.063
-  // Pale stone around the openings is brought forward of the glazing
-  // so that the shadow line changes as the sun crosses the street.
+  const bank = unit === 'Metro Bank'
+  const fashion = unit === 'H&M'
+  const count = bank ? 4 : 5
+  const span = w * (bank ? 0.79 : fashion ? 0.72 : 0.827)
+  const pitch = span / (count + 0.08)
+  const end = w - span
   const sill = 4.473
   const top = Math.min(8.522, h - 1.814)
   const centre = (sill + top) / 2
   const tall = top - sill
-  k.box(first + span / 2, (top + h) / 2, 1.364, span, h - top, 0.188, cream)
-  for (let i = 0; i < count; i++) {
-    const x = first + (i + 0.5) * pitch
-    const d = i === 0 ? 1.58 : 1.322
-    k.box(x, centre, d - 0.036, pitch - 0.048, tall, 0.152, dark)
-    k.box(x, centre, d + 0.055, pitch - 0.175, tall - 0.147, 0.046, i === 0 ? 'glass:#60787b' : 'glass:#49585e')
-    k.box(x, sill + 0.11, d + 0.064, pitch - 0.113, 0.221, 0.073, 'metal:#5b5a50')
-    k.box(x, top - 0.089, d + 0.072, pitch - 0.101, 0.11, 0.144, dark)
-    for (const s of [-1, 1]) {
-      k.box(x + s * (pitch / 2 - 0.057), centre, d + 0.062, 0.068, tall, 0.098, dark)
-      if (i === 0)
-        k.box(x + s * (pitch / 2 - 0.074), centre, 1.423, 0.047, tall - 0.129, 0.313, 'glass:#516570')
-    }
-    if (i > 0) {
-      k.box(x + pitch / 2, centre, 1.458, 0.168, tall + 0.064, 0.42, cream)
-      k.box(x + pitch / 2 - 0.078, centre, 1.46, 0.028, tall, 0.358, bronze)
-    }
-    if (i === 0) k.box(x, centre, 1.667, 0.047, tall, 0.062, dark)
-    k.cyl(x, top - 0.091, d + 0.135, 0.057, 0.057, 0.035, light, 8)
+
+  // Leave the corner open between the slab and the lintel. The broad
+  // limestone panels have faint straight joints across the apron.
+  k.box(0, (h + top) / 2, 0.72, w, h - top, 1.48, limestone)
+  k.box(half - end / 2, centre, 0.72, end, tall, 1.48, limestone)
+  k.box(0, 3.958, 0.71, w, 0.458, 1.46, limestone)
+  k.box(0, 4.204, 0.75, w, 0.168, 1.561, bronze)
+  k.box(0, 4.38, 0.71, w, 0.186, 1.466, limestone)
+  k.box(0, h - 0.072, 0.78, w, 0.169, 1.732, stone)
+  const panels = Math.round(w / 1.52)
+  for (let i = 1; i < panels; i++) {
+    const x = -half + (i * w) / panels
+    panel(k, x, (h + top) / 2, 1.464, 0.012, h - top, joint)
+    if (x > span - half) panel(k, x, centre, 1.464, 0.012, tall, joint)
   }
-  k.box(first + span / 2, sill - 0.055, 1.456, span + 0.232, 0.112, 0.396, bronze)
-  const end = w - span - 0.063
-  k.box(half - end / 2, h / 2 + 2.182, 1.371, end, h - 4.364, 0.213, cream)
+  // The slightly darker head runs across the fins and turns the corner
+  // above the metal frame. A fine joint continues into the end panel.
+  k.box(span / 2 - half + 0.049, top + 0.16, 0.818, span + 0.148, 0.32, 1.672, surround)
+  panel(k, half - end / 2, top + 0.32, 1.464, end, 0.013, joint)
+  k.box(span / 2 - half, centre, 0.046, span, tall, 0.124, fashion ? '#b69978' : dark)
+  if (fashion) k.at(-half, sill, 0, 0, () => garments(k, pitch))
+
+  // One sheet per opening, transparent only in front of the physical
+  // display. The bank has a low navy graphic band below reflective glass.
+  function pane(x: number, z: number, width: number, tint: string) {
+    if (fashion) panel(k, x, centre, z, width, tall, 'plateGlass:#b5c2c3')
+    else {
+      const band = bank ? 1.03 : 0
+      if (band) panel(k, x, sill + band / 2, z, width, band, 'glass:#253957')
+      windowGlass(k, x, centre + band / 2, z, width, tall - band, 0, false, tint)
+    }
+  }
+  k.at(-half + 0.031, 0, 0, -Math.PI / 2, () => {
+    pane(0.847, 0, 1.51, 'glass:#546779')
+    k.box(0.846, sill + 0.084, 0, 1.552, 0.168, 0.067, dark)
+    k.box(0.846, top - 0.051, 0, 1.552, 0.102, 0.067, dark)
+    k.box(0.098, centre, 0, 0.093, tall, 0.067, dark)
+  })
+  for (let i = 0; i < count; i++) {
+    const left = -half + (i === 0 ? 0 : (i + 0.08) * pitch)
+    const right = -half + (i + 1.08) * pitch
+    const x = (left + right) / 2
+    const d = i === 0 ? 1.603 : 1.356
+    const width = right - left
+    pane(x, d, width, bank ? 'glass:#8296ab' : 'glass:#5a686c')
+    k.box(x, sill + 0.084, d - 0.047, width, 0.168, 0.228, dark)
+    k.box(x, top - 0.051, d - 0.047, width, 0.102, 0.228, dark)
+    k.box(left + (i === 0 ? 0.04 : 0.149), centre, d, 0.08, tall, 0.102, dark)
+    k.box(right - 0.149, centre, d, 0.08, tall, 0.102, dark)
+    k.box(right, centre, 1.397, 0.246, tall, 0.514, surround)
+    k.box(right - 0.124, centre, 1.46, 0.027, tall, 0.358, bronze)
+  }
+  k.box(span / 2 - half, sill - 0.055, 1.463, span + 0.221, 0.112, 0.417, 'metal:#625946')
   // The beam rests on paired round columns. Positions also used by AndrewStops.
   for (const s of [-1, 1]) {
     const x = s * (half - 1.16)
     const foot = streetThreshold(k, id, face, x, 0.746)
     const bury = k.scope === 'district' ? 0.08 : 0
-    k.cyl(x, 1.89 + foot / 2, 0.746, 0.265, 0.265, 3.716 - foot, cream, 20)
+    k.cyl(x, 1.89 + foot / 2, 0.746, 0.265, 0.265, 3.716 - foot, limestone, 20)
     k.cyl(x, 0.147 + foot - bury / 2, 0.746, 0.276, 0.276, 0.243 + bury, stone, 20)
     k.cyl(x, 3.693, 0.746, 0.275, 0.275, 0.066, bronze, 20)
   }
@@ -414,14 +472,14 @@ export default {
     if (w < 3 && Math.cos(yaw) < -0.8) {
       const step = streetThreshold(k, id, face, 0, 0.14)
       const foot = step - (k.scope === 'district' ? 0.1 : 0)
-      k.box(0, (h + foot) / 2, 0.026, w, h - foot, 0.088, cream)
+      k.box(0, (h + foot) / 2, 0.026, w, h - foot, 0.088, limestone)
       k.box(0, 1.884 + step / 2, 0.089, w - 0.081, 3.679 - step, 0.102, 'glass:#536062')
-      k.box(0, 3.959, 0.108, w, 0.429, 0.188, cream)
+      k.box(0, 3.959, 0.108, w, 0.429, 0.188, limestone)
       return true
     }
     if (Math.sin(yaw) > -0.84 || w < 9) return false
     const unit = z < -97 ? 'Metro Bank' : z < -82 ? 'H&M' : 'Zara'
-    upper(k, face, unit === 'Metro Bank' ? 4 : 5)
+    upper(k, face, unit)
     const step = streetThreshold(k, id, face, 0, 0.35)
     k.at(0, step, 0, 0, () => frontage(k, w, unit, -step))
     return true

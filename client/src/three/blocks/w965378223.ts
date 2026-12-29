@@ -1,12 +1,12 @@
 import type { Vec2 } from '../../geo'
 import { foundationLevel, roofProfiles } from '../foundations'
 import type { Kit } from '../kit'
+import { clump } from '../plants'
 import {
   archRing,
   flatArch,
   houseSash,
   brass,
-  fanlight,
   panelledDoor,
   pots,
   roundHead,
@@ -23,12 +23,15 @@ import type { BuildingDetail } from './types'
 // floor. Historic England 1126201.
 // https://capturingcambridge.org/centre/jesus-lane/9-jesus-lane/ (5 June 2026)
 // https://capturingcambridge.org/centre/jesus-lane/10-jesus-lane/ (5 June 2026)
+// https://www.geograph.org.uk/photo/8224266 (26 December 2025, doors and passage)
 // https://www.geograph.org.uk/photo/8224272 (26 December 2025, west flank)
 // https://www.geograph.org.uk/photo/5903017 (22 April 2018, front and west flank)
 // https://www.geograph.org.uk/photo/4336099 (7 December 2014, west flank)
 // The openings are read from the two frontal views of 2026 and the west flank
 // from the three others. The rear is an estimate over the 2019 survey heights.
 const gault = 'stock:#dee0d5',
+  streetBrick = 'stock:#e5fbff:#716f60:0.46',
+  streetHead = 'stock:#bfd2db:#6f6a60:0.39',
   rubbed = 'stock:#b9ad99',
   coping = 'stone:#77716a',
   sill = 'stone:#8f8778',
@@ -39,6 +42,7 @@ const gault = 'stock:#dee0d5',
   slates = 'slate:#6b6b75',
   pot = '#a9673f'
 const both = [-1, 1]
+const doorDepth = 0.31
 // Metres along the front from the west corner, and heights above the pavement.
 const joint = 9.4
 const tall = 12.9,
@@ -85,9 +89,29 @@ function areaGrille(k: Kit, x: number, w: number, y: number, h: number) {
   const n = Math.round(w / 0.085)
   for (let i = 0; i <= n; i++) k.box(x + (i / n - 0.5) * w, y + h / 2, 0.026, 0.018, h, 0.018, iron)
 }
-function window(k: Kit, o: Opening, high = 0.31, ledge = sill) {
-  houseSash(k, o, { sill: ledge, trim: white })
-  flatArch(k, o, high, 0.17, rubbed, 0.005)
+function window(k: Kit, o: Opening, high = 0.31, ledge = sill, blinds = false) {
+  houseSash(k, o, {
+    sill: ledge,
+    trim: blinds ? '#d4dadf' : white,
+    glass: blinds ? 'glass:#476071' : 'glass:#39434b',
+  })
+  flatArch(k, o, high, 0.17, blinds ? streetHead : rubbed, 0.005)
+  if (!blinds) return
+  // The narrow vanes show through both sashes. Keep each strip behind
+  // its own glazing bars as the upper sash steps out over the lower one.
+  const w = o.w - 0.16
+  const h = (o.head - o.sill) / 2 - 0.05
+  const n = Math.round(w / 0.096)
+  for (const s of both) {
+    const mid = (o.head + o.sill + s * h) / 2
+    const face = (s > 0 ? 0.04 : 0.018) - o.depth
+    for (let j = 0; j < n; j++) {
+      const u = o.x + w * ((j + 0.5) / n - 0.5)
+      const shade = j % 3 ? 'glass:#7e9eb3' : 'glass:#6b8b9e'
+      const light = j === 0 || j === n - 1 ? 0.71 : 1
+      panel(k, u, mid, face, (0.8 * w) / n, h - 0.06, shade, light, light * (s > 0 ? 0.47 : 0.92))
+    }
+  }
 }
 function pipe(k: Kit, x: number, top: number, foot: number, z = 0.09) {
   k.cyl(x, (top + foot) / 2, z, 0.05, 0.05, top - foot, iron, 8)
@@ -96,12 +120,12 @@ function pipe(k: Kit, x: number, top: number, foot: number, z = 0.09) {
 
 /** Six panels in fine mouldings of the same paint. Only No. 9 has a letter plate. */
 function leaf(k: Kit, x: number, y: number, w: number, h: number, tint: string, groove: string, post: boolean) {
-  const z = -0.12
+  const z = -doorDepth
   k.box(x, y + h / 2, z, w, h, 0.06, tint)
   for (const s of both)
     for (const [a, b] of [
-      [0.05, 0.31],
-      [0.43, 0.78],
+      [0.05, 0.36],
+      [0.48, 0.79],
       [0.83, 0.94],
     ]) {
       const at = x + s * w * 0.225,
@@ -114,39 +138,67 @@ function leaf(k: Kit, x: number, y: number, w: number, h: number, tint: string, 
       k.box(at, mid, z + 0.04, wide - 0.048, high - 0.048, 0.012, tint)
     }
   if (post) {
-    k.box(x - 0.01, y + h * 0.37, z + 0.04, 0.26, 0.08, 0.02, brass)
-    k.box(x - 0.01, y + h * 0.37, z + 0.051, 0.19, 0.036, 0.004, 'metal:#8a7446')
-    k.cyl(x + w * 0.42, y + h * 0.375, z + 0.04, 0.022, 0.022, 0.03, brass, 10, Math.PI / 2)
+    const rail = y + h * 0.42
+    k.box(x, rail, z + 0.04, 0.26, 0.08, 0.02, brass)
+    k.box(x, rail, z + 0.051, 0.19, 0.036, 0.004, 'metal:#8a7446')
+    k.cyl(x + w * 0.39, rail, z + 0.04, 0.022, 0.022, 0.03, brass, 10, Math.PI / 2)
     // A steel plate covers the lock.
-    k.box(x + w * 0.46, y + h * 0.56, z + 0.06, 0.1, 0.36, 0.05, '#76716b')
-  } else k.box(x - w * 0.42, y + h * 0.42, z + 0.04, 0.045, 0.1, 0.03, '#1c2023')
+    k.box(x + w * 0.405, y + h * 0.606, z + 0.06, 0.071, 0.32, 0.05, 'metal:#938d83')
+  } else k.box(x - w * 0.42, y + h * 0.65, z + 0.04, 0.045, 0.072, 0.03, '#1c2023')
 }
 
 /** Round-headed doorway with a fan light over a fluted transom. */
 function door(k: Kit, x: number, floor: number, [tint, groove]: string[], post: boolean) {
   const w = 0.92,
     spring = 2.93,
-    foot = floor + 0.24
-  roundHead(k, x, spring, w / 2, w / 2, 0.16, gault, white)
-  archRing(k, x, spring, w / 2, w / 2, 0.25, 0.006, rubbed)
+    foot = floor + 0.267
+  roundHead(k, x, spring, w / 2, w / 2, doorDepth, streetBrick, '#b6b4af')
+  archRing(k, x, spring, w / 2, w / 2, 0.238, 0.006, streetHead)
   for (const s of both) {
-    k.box(x + s * (w / 2 - 0.025), (foot + spring) / 2, -0.1, 0.05, spring - foot, 0.1, white)
+    k.box(x + s * (w / 2 - 0.025), (foot + spring) / 2, 0.02 - doorDepth, 0.05, spring - foot, 0.1, white)
     // Stone imposts carry the arch.
-    k.box(x + s * (w / 2 + 0.125), spring - 0.06, -0.02, 0.26, 0.13, 0.08, 'stone:#b5a08c')
+    k.box(x + s * (w / 2 + 0.12), spring - 0.06, -0.02, 0.24, 0.13, 0.08, 'stone:#adb7c2')
   }
-  k.box(x, spring - 0.1, -0.09, w, 0.17, 0.12, white)
-  for (let i = 0; i < 4; i++) k.box(x, spring - 0.16 + i * 0.038, -0.024, w - 0.1, 0.012, 0.012, '#c9c4b8')
-  // Two bars rise from a half round, so the light has three panes about it.
-  const light = w / 2 - 0.02,
-    y = spring - 0.02
-  fanlight(k, x, y, light, light, -0.12, 0)
-  const on = (r: number, t: number): Vec2 => [x + r * Math.cos(t), y + r * Math.sin(t)]
-  for (let i = 0; i < 8; i++)
-    stroke(k, ...on(0.15, (i * Math.PI) / 8), ...on(0.15, ((i + 1) * Math.PI) / 8), -0.098, 0.034, white)
-  for (const t of [1.08, Math.PI - 1.08]) stroke(k, ...on(0.15, t), ...on(light, t), -0.1, 0.028, white)
-  leaf(k, x, foot, w - 0.09, spring - 0.19 - foot, tint, groove, post)
-  k.box(x, (foot + floor) / 2 - 0.05, -0.02, w + 0.02, foot - floor + 0.1, 0.26, 'stone:#b3a795')
-  k.box(x, floor + 0.01, 0.06, w + 0.2, 0.12, 0.3, 'stone:#a39786')
+  k.box(x, spring - 0.09, 0.026 - doorDepth, w, 0.18, 0.111, '#bbc6cf')
+  for (let i = 0; i < 4; i++)
+    k.box(x, spring - 0.149 + i * 0.039, 0.084 - doorDepth, w - 0.1, 0.011, 0.013, '#acb7c1')
+  // Seat the fanlight against the same 18 divisions as the curved reveal.
+  const on = (r: number, t: number): Vec2 => [x + r * Math.cos(t), spring + r * Math.sin(t)]
+  const rim = (i: number): Point => [...on(w / 2, (i * Math.PI) / 18), -doorDepth]
+  for (let i = 0; i < 18; i++)
+    k.tri([x, spring, -doorDepth], rim(i), rim(i + 1), post ? 'glass:#484742' : 'glass:#435360')
+  const paint = '#bac3cb'
+  archRing(k, x, spring, 0.412, 0.412, 0.048, 0.02 - doorDepth, paint)
+  // Two fine concentric beads at the foot of the fan.
+  for (const r of [0.114, 0.144])
+    for (let i = 0; i < 8; i++)
+      stroke(k, ...on(r, (i * Math.PI) / 8), ...on(r, ((i + 1) * Math.PI) / 8), 0.023 - doorDepth, 0.015, paint)
+  for (const t of [1.08, Math.PI - 1.08])
+    stroke(k, ...on(0.144, t), ...on(0.412, t), 0.024 - doorDepth, 0.017, paint)
+  leaf(k, x, foot, w - 0.09, spring - 0.177 - foot, tint, groove, post)
+  // The stone tread sits inside the brick jambs, flush with the walk.
+  k.box(x, (foot + floor) / 2 - 0.05, -0.21, w, foot - floor + 0.1, 0.28, 'stone:#bbc1c7')
+  k.box(x, floor, -0.017, w, 0.096, 0.32, 'stone:#c6cbd1')
+}
+
+/** Recessed cellar lights have a slim pale frame and three divisions.
+ * The grating turns out above the pavement at the foot of the frame. */
+function cellar(k: Kit, o: Opening) {
+  const { x, w, sill: y, head, depth } = o
+  const rim = 'metal:#a3a7a7'
+  const h = head - y
+  const mid = (y + head) / 2
+  flatArch(k, o, 0.267, 0.18, 'stock:#a8b6bf:#615e54:0.43')
+  panel(k, x, mid, -depth, w, h, '#222221', 0.96, 0.48)
+  for (let i = 1; i < 7; i++) panel(k, x, y + (h * i) / 7, 0.009 - depth, w, 0.008, 'metal:#3f4142')
+  for (const s of both) {
+    k.box(x + (s * w) / 2, mid, 0, 0.025, h, 0.04, rim)
+    k.box(x + s * (w / 2 + 0.035), head - 0.048, 0.014, 0.05, 0.022, 0.021, rim)
+    k.box(x, mid + (s * h) / 2, 0.008, w + 0.058, 0.024, 0.042, rim)
+  }
+  for (const s of [-1, 0, 1]) k.box(x + (s * w) / 4, mid, -0.018, 0.017, h, 0.021, rim)
+  k.box(x, y - 0.023, 0.096, w, 0.02, 0.199, '#252420')
+  for (let j = 0; j < 22; j++) k.box(x + ((j + 0.5) / 22 - 0.5) * w, y - 0.007, 0.096, 0.019, 0.018, 0.2, iron)
 }
 
 function eightAndNine(k: Kit, w: number, base: number, grade: (x: number) => number) {
@@ -156,27 +208,36 @@ function eightAndNine(k: Kit, w: number, base: number, grade: (x: number) => num
     hole(u(x), 1.05, 7.8, 9.5),
     hole(u(x), 0.98, 10.45, 11.82),
   ])
-  const lower = [hole(u(1.9), 1.2, 1.3, 3.3), hole(u(7.6), 1.24, 1.3, 3.3)]
+  const lower = [hole(u(1.9), 1.2, 1.21, 3.22), hole(u(7.6), 1.24, 1.21, 3.22)]
+  const grilles = [1.7, 7.48].map((x) => {
+    const y = grade(u(x)) + 0.044
+    return opening(u(x), 1.28, y, y + 0.225, 0.116)
+  })
+  const lowVent = grade(u(6.13))
+  const vent = opening(u(6.13), 0.249, lowVent, lowVent + 0.413, 0.138)
   const doors = [
-    [u(3.95), ['#354a57', '#273841'], false],
-    [u(5.35), ['#20284a', '#141a33'], true],
+    [u(3.95), ['#2d5680', '#233e65'], false],
+    [u(5.35), ['#121b65', '#0e1345'], true],
   ] as const
   masonry(
     k,
     w,
     base,
     tall - 0.09,
-    gault,
-    [...upper, ...lower, ...doors.map(([x]) => opening(x, 0.92, base, 3.39, 0.16))],
-    white
+    streetBrick,
+    [...upper, ...lower, ...grilles, vent, ...doors.map(([x]) => opening(x, 0.92, base, 3.39, doorDepth))],
+    '#b6b4af'
   )
   for (const o of upper) {
-    window(k, o, o.sill > 10 ? 0.25 : 0.31)
+    window(k, o, o.sill > 10 ? 0.25 : 0.31, o.sill < 5 ? 'stone:#b4bbc2' : sill, o.sill < 5)
     if (o.sill < 10) sillGuard(k, o)
   }
-  for (const o of lower) window(k, o, 0.29, 'stone:#b3a58d')
+  for (const o of lower) window(k, o, 0.33, 'stone:#bbc3cc', true)
   for (const [x, tint, post] of doors) door(k, x, grade(x), [...tint], post)
-  for (const x of [1.7, 7.6]) areaGrille(k, u(x), 1.25, grade(u(x)) + 0.04, 0.27)
+  for (const o of grilles) cellar(k, o)
+  roundHead(k, vent.x, vent.head - 0.052, vent.w / 2, 0.052, vent.depth, streetBrick, '#857d71')
+  panel(k, vent.x, lowVent + 0.206, -vent.depth, vent.w, 0.414, '#242521', 0.91, 0.48)
+  for (const s of both) k.box(vent.x + s * 0.043, lowVent + 0.129, -0.066, 0.018, 0.254, 0.018, iron)
   // Narrow course below the first floor and another under the coping.
   k.box(0, 4.3, 0.008, w, 0.05, 0.05, 'brick:#5d5348')
   k.box(0, tall - 0.55, 0.008, w, 0.06, 0.05, rubbed)
@@ -191,22 +252,81 @@ function eightAndNine(k: Kit, w: number, base: number, grade: (x: number) => num
     [3.0, 12.12],
   ])
     k.cyl(u(x), y, 0.012, 0.1, 0.1, 0.024, '#dedbd0', 14, Math.PI / 2)
-  k.box(u(6.28), 1.92, 0.012, 0.56, 0.17, 0.024, '#1c1d1e')
+  k.box(u(6.18), 1.765, 0.012, 0.47, 0.146, 0.024, '#1c1d1e')
   const plate = { font: 'Georgia,serif', weight: 500, border: false, pixelsPerMetre: 900 }
-  k.sign(u(6.28), 1.955, 0.026, 0.53, 0.07, 'SIDNEY SUSSEX COLLEGE', '#1c1d1e', '#e4e2da', 0, {
+  k.sign(u(6.18), 1.795, 0.026, 0.45, 0.061, 'SIDNEY SUSSEX COLLEGE', '#1c1d1e', '#e4e2da', 0, {
     ...plate,
     height: 0.6,
   })
-  k.sign(u(6.28), 1.895, 0.026, 0.3, 0.05, '8 - 9 Jesus Lane', '#1c1d1e', '#e4e2da', 0, {
+  k.sign(u(6.18), 1.74, 0.026, 0.26, 0.047, '8 - 9 Jesus Lane', '#1c1d1e', '#e4e2da', 0, {
     ...plate,
     height: 0.72,
   })
-  k.box(u(6.25), grade(u(6.25)) + 0.36, 0.006, 0.24, 0.24, 0.02, '#1b1a19')
   k.box(u(4.72), 4.72, 0.05, 0.2, 0.3, 0.1, '#dcd8cc')
-  pipe(k, w / 2 - 0.34, tall - 0.5, grade(w / 2 - 0.3) + 0.02)
+  k.box(u(4.76), 4.54, 0.045, 0.101, 0.055, 0.089, iron)
+  const foot = grade(u(4.79))
+  k.cyl(u(4.79), (4.54 + foot) / 2, 0.043, 0.012, 0.012, 4.54 - foot, 'metal:#918f83', 5)
+  pipe(k, w / 2 - 0.15, tall - 0.5, grade(w / 2 - 0.15) + 0.02)
+  // Small service cover, short standpipe and tufts in the wall joint.
+  const low = grade(u(8.95))
+  k.box(u(8.82), low + 0.35, 0.014, 0.14, 0.136, 0.032, 'metal:#c5c6c0')
+  k.cyl(u(8.96), low + 0.19, 0.044, 0.025, 0.025, 0.39, 'metal:#b4b7b7', 6)
+  k.cyl(u(8.96), low + 0.4, 0.044, 0.031, 0.031, 0.075, iron, 6)
+  if (k.scope === 'district')
+    for (const [x, h] of [
+      [6.39, 0.076],
+      [8.16, 0.085],
+      [8.94, 0.12],
+      [9.08, 0.19],
+      [9.2, 0.115],
+    ])
+      clump(k, [u(x), grade(u(x)) - 0.012, 0.11], h, 0.15, '#628351', { seed: x, cards: 7 })
   // A grey street post leans on the west corner in every view since 2014.
   k.rod(u(0.06), grade(u(0.06)), 0.16, u(0.36), 3.9, 0.07, 0.042, '#7b868d', 10)
   k.box(u(0.25), 2.62, 0.15, 0.36, 0.24, 0.012, '#eceae3', 0, 0, -0.08)
+}
+
+// The narrow outer panes and low horizontal lights set this borrowed
+// sash apart from the six-over-six windows on the brick front.
+function passage(k: Kit, gate: Opening, floor: number) {
+  const { x, w, head, depth } = gate
+  const rail = 2.392
+  const h = rail - floor
+  const mid = floor + h / 2
+  const paint = '#d0ced0'
+  const dark = 'metal:#222629'
+  panel(k, x, mid, -depth, w, h, '#283035', 0.52, 1.09)
+  // The fan of ironwork at the far end is visible above the mesh.
+  k.box(x, rail - 0.163, -0.484, 0.45, 0.283, 0.022, 'glass:#8d9593')
+  for (const s of both) {
+    stroke(k, x + s * 0.228, rail - 0.215, x + s * 0.132, rail - 0.045, -0.463, 0.025, iron)
+  }
+  for (let i = -2; i <= 2; i++) panel(k, x + i * 0.08, rail - 0.166, -0.455, 0.016, 0.269, iron)
+  panel(k, x, rail - 0.159, -0.45, 0.45, 0.025, iron)
+  const span = w - 0.078
+  const high = head - rail
+  panel(k, x, rail + high / 2, -0.115, w, high, 'glass:#42464a', 1, 0.58)
+  for (const s of both) {
+    k.box(x + s * (w / 2 - 0.02), (floor + head) / 2, -0.018, 0.049, head - floor, 0.1, paint)
+    k.box(x + s * 0.295, rail + high / 2, -0.076, 0.024, high, 0.04, paint)
+  }
+  k.box(x, rail + high / 2, -0.072, 0.028, high, 0.046, paint)
+  for (const y of [0.106, 0.439]) k.box(x, rail + y, -0.069, span, 0.026, 0.05, paint)
+  k.box(x, head - 0.018, -0.01, w + 0.035, 0.065, 0.13, white)
+  k.box(x, rail, -0.037, w, 0.073, 0.1, paint)
+  for (const v of [0.075, 1.019, h - 0.249]) k.box(x, floor + v, -0.062, span, 0.026, 0.033, iron)
+  for (let i = 0; i <= 10; i++) k.box(x + (i / 10 - 0.5) * span, mid, -0.055, 0.017, h - 0.059, 0.018, dark)
+  for (let i = 1; i < 28; i++) panel(k, x, floor + 0.07 + ((h - 0.319) * i) / 28, -0.081, span, 0.011, iron)
+  for (const s of both) {
+    const point = (i: number): Vec2 => {
+      const a = (Math.PI * i) / 6
+      const radius = 0.077 - i * 0.003
+      return [x + s * (0.301 + Math.cos(a) * radius), rail - 0.149 + Math.sin(a) * radius]
+    }
+    for (let i = 0; i < 14; i++) stroke(k, ...point(i), ...point(i + 1), -0.04, 0.015, dark)
+  }
+  k.box(x + span / 2 - 0.027, floor + 1.144, -0.038, 0.07, 0.173, 0.038, dark)
+  k.cyl(x + span / 2 - 0.024, floor + 1.144, -0.016, 0.016, 0.016, 0.015, brass, 6, Math.PI / 2)
 }
 
 function ten(k: Kit, w: number, base: number, grade: (x: number) => number) {
@@ -237,15 +357,8 @@ function ten(k: Kit, w: number, base: number, grade: (x: number) => number) {
   houseSash(k, sash, { sill: stucco, trim: white, glass: 'glass:#7e7a69' })
   k.box(0, head - 0.05, 0.05, w, 0.09, 0.12, stucco)
   k.box(0, head + 0.02, 0.075, w, 0.06, 0.17, stucco)
-  // Passage behind a barred gate, with an old sash as its top light.
-  const floor = grade(gate.x)
-  panel(k, gate.x, (floor + 3.1) / 2, -0.5, 0.86, 3.1 - floor, '#1d1c1a')
-  houseSash(k, { ...gate, w: 0.72, sill: 2.3, head: 3.1, depth: 0.1 }, { sill: white, trim: white, rows: 2 })
-  for (const s of both) k.box(gate.x + s * 0.4, (floor + 3.16) / 2, -0.02, 0.09, 3.16 - floor, 0.12, white)
-  k.box(gate.x, 3.16, 0, 0.92, 0.09, 0.14, white)
-  for (const v of [0.14, 1.1, 2.02]) k.box(gate.x, floor + v, -0.05, 0.72, 0.035, 0.03, iron)
-  for (let i = 0; i <= 9; i++)
-    k.box(gate.x + (i / 9 - 0.5) * 0.68, floor + 1.13, -0.05, 0.018, 2.16, 0.018, iron)
+  passage(k, gate, grade(gate.x))
+  k.box(u(1.237), 1.704, 0.014, 0.138, 0.272, 0.036, 'metal:#a8a9a6')
   // White six-panel door under a dark light.
   const sillAt = grade(entry.x) + 0.04
   panelledDoor(

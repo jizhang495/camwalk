@@ -3,8 +3,19 @@
     {
       "name": "King Street Brew House",
       "address": "1 King Street",
-      "source": "https://camra.org.uk/pubs/king-street-brew-house-cambridge-131202"
+      "source": "https://camra.org.uk/pubs/king-street-brew-house-cambridge-131202",
+      "windows": "CAMRA records the current name and March 2026 repaint. The name was already in use by 30 November 2025. https://cambridgefoodies.me.uk/2025/11/30/a-new-menu-the-king-street-brew-house/"
+    },
+    {
+      "name": "Malcolm Street return",
+      "address": "1 King Street",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_the_spire_of_All_Saints_Church_on_Jesus_Lane_from_King_Street_-_geograph.org.uk_-_7017908.jpg",
+      "windows": "Robert Lamb, 13 November 2021, CC BY-SA 2.0. A high white strip with a pale middle panel sits over plain brick, a projecting sign and a wall board. Glazing with a planted ledge starts about 5.3 m south of the northwest corner."
     }
   ],
-  "issues": ["Older views show The Cambridge Brew House. Check the corner signage against the photograph date."]
+  "issues": [
+    "The 2021 view predates the rename and cuts off the corner. The fittings and lettering are estimates. Advert application 25/04114/ADV supports a pair of projecting signs but their current artwork is unverified.",
+    "The side door position and window dimensions are estimates. Shallow fittings suggest the seating and lighting described in April 2026. https://micropubadventures.co.uk/2026/04/04/03-04-26-04-04-26-cambridge/"
+  ],
+  "lastVerified": "2026-12-29"
 }

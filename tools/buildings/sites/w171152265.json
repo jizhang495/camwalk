@@ -1,14 +1,20 @@
 {
   "frontages": [
     {
-      "name": "17–20 Burleigh Street",
-      "address": "17–20 Burleigh Street, Cambridge",
-      "source": "https://www.geograph.org.uk/photo/919198",
-      "windows": "One ribbon of windows over upright panels, photographed on 12 August 2008 and, painted lilac grey, on 21 August 2024. https://www.geograph.org.uk/photo/7928875"
+      "name": "Signorelli’s Deli",
+      "address": "17 Burleigh Street, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/g4809/Public%20reports%20pack%2016th-Feb-2026%2010.00%20Licensing%20Hearing%20Panel%20Licensing%202003%20Act%20Sub%20Committee.pdf?T=10#page=32",
+      "windows": "The Cambridge City Council Licensing Hearing Panel papers for 16 February 2026 list the deli at No. 17 on page 32. The dark board, lettering, lamps, awning and recessed lobby follow Mr Ignavy’s photograph of 29 October 2021 (CC BY-SA 2.0), https://www.geograph.org.uk/photo/7036343"
+    },
+    {
+      "name": "Oxfam Shop Burleigh Street",
+      "address": "20 Burleigh Street, Cambridge",
+      "source": "https://www.oxfam.org.uk/shops/oxfam-shop-burleigh-street/",
+      "windows": "Oxfam’s shop directory listed No. 20 on 29 December 2026. Mr Ignavy’s 29 October 2021 view (CC BY-SA 2.0) shows the green projecting sign, five coloured lines on a pale fascia, small display, double doors with a clear transom, garments and open shelves. https://www.geograph.org.uk/photo/7036343"
     }
   ],
   "issues": [
-    "The boards are blank, because both tenants of 2008 have gone.",
-    "The shop doors and the rear are estimates."
+    "The photograph of 12 August 2008 shows earlier occupants and the original ribbon of windows, https://www.geograph.org.uk/photo/919198. The lilac-grey panel finish follows the view of 21 August 2024, https://www.geograph.org.uk/photo/7928875.",
+    "The sign designs date from 2021. Later sources confirm the names and addresses only. The shop depths, fittings behind the glass, lobby and rear elevation are estimates."
   ]
 }

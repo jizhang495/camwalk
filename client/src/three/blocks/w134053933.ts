@@ -2,12 +2,10 @@ import type { Vec2 } from '../../geo'
 import { panel } from './botolphMasonry'
 import type { Kit } from '../kit'
 import { flatArch, georgian, type Hole } from '../regional/downingEast'
+import { coachPassage, hotelDoor, hotelSteps, hotelTub, reveal, sillBox } from './hotelEntrance'
+import { bistroLetters, hotelFittings, lantern, sillGuard, wallTie } from './hotelSigns'
 import {
-  archRing,
-  archTop,
-  black,
   boxTub,
-  curve,
   deck,
   downpipe,
   felt,
@@ -24,7 +22,7 @@ import {
   wall as shell,
   white,
 } from '../regional/howardParts'
-import { sheet } from '../regional/placeParts'
+import { sheet, type P3 } from '../regional/placeParts'
 import { railings, steps, tubs } from '../regional/places/plans/hotelRow'
 import type { BuildingDetail } from './types'
 
@@ -40,15 +38,16 @@ import type { BuildingDetail } from './types'
 // Party walls and heights: Environment Agency 1 m lidar.
 // Estimated: every back wall, the yard buildings and the depth of the coach arch.
 const grey = 'stock:#b3b3a6',
-  warm = 'stock:#c2bca8',
-  rubbed = 'stock:#cbbf9f',
+  warm = 'stock:#effaff:#afa18b:0.51',
+  coachBrick = 'stock:#cad5df:#958670:0.65',
+  rubbed = 'stock:#d8d8ca:#a39582:0.45',
   coping = 'stone:#8f8674',
   green = '#1c3a30',
   letters = '#cfd8d0',
   shopBlue = 'matte:#8fa3ad'
 const party: Vec2 = [14.2, 26.9]
 
-// Plain reveals. Brick would stretch along the deep sides of the coach arch.
+// The coach passage adds its own painted returns beyond the short reveal.
 const wall = (...[k, p, q, band, finish, holes, paint]: Parameters<typeof shell>) =>
   shell(k, p, q, band, finish, holes, paint, 'matte:#6f6452')
 
@@ -62,9 +61,7 @@ function sashes(k: Kit, holes: Hole[], guards = true) {
     flatArch(k, o, rubbed, 0.3)
     k.box(o.x, o.sill - 0.06, 0.04, o.w + 0.22, 0.12, 0.2, joinery)
     if (!guards) continue
-    const y = o.sill + 0.22
-    for (const v of [y, y - 0.13]) panel(k, o.x, v, 0.1, o.w + 0.06, 0.018, black)
-    for (let i = 0; i <= 4; i++) panel(k, o.x + (i / 4 - 0.5) * o.w, o.sill + 0.11, 0.1, 0.018, 0.24, black)
+    sillGuard(k, o.x, o.sill, o.w)
   }
 }
 
@@ -220,62 +217,7 @@ function lowBay(k: Kit) {
   deck(k, { x: [x - half - 0.08, x + half + 0.08], z: [0, out + 0.1] }, 4.112, lead)
 }
 
-function lantern(k: Kit, x: number, y: number) {
-  k.rod(x, y + 0.42, 0, x, y + 0.42, 0.34, 0.016, black, 5)
-  k.cyl(x, y + 0.3, 0.34, 0.03, 0.13, 0.12, black, 4, 0, Math.PI / 4)
-  k.cyl(x, y + 0.1, 0.34, 0.12, 0.08, 0.28, 'plateGlass:#d9cfae', 4, 0, Math.PI / 4)
-  for (const [u, v] of [
-    [-1, -1],
-    [-1, 1],
-    [1, -1],
-    [1, 1],
-  ])
-    k.rod(x + u * 0.06, y - 0.04, 0.34 + v * 0.06, x + u * 0.087, y + 0.24, 0.34 + v * 0.087, 0.009, black, 4)
-  k.box(x, y - 0.06, 0.34, 0.13, 0.04, 0.13, black)
-}
-
 const serif = { font: 'Georgia,serif', weight: 700, border: false }
-const board = (
-  k: Kit,
-  x: number,
-  y: number,
-  z: number,
-  w: number,
-  high: number,
-  sizes: Vec2,
-  clear = 'transparent'
-) =>
-  ['Hotel du Vin', '& Bistro'].forEach((text, i) =>
-    k.sign(x, y - i * high * 1.12, z, w * sizes[i], high, text, clear, letters, 0, {
-      ...serif,
-      height: 0.78,
-      pixelsPerMetre: 420,
-    })
-  )
-
-/** White pole at 45 degrees with a green flag hanging below it, read from both sides. */
-function flag(k: Kit, x: number, y: number) {
-  const long = 4.6,
-    lean = Math.SQRT1_2
-  k.at(x, y, 0.08, -Math.PI / 2, () => {
-    k.box(0.02, 0.02, 0, 0.2, 0.2, 0.09, black)
-    k.rod(0, 0, 0, long * lean, long * lean, 0, 0.035, '#efeee8', 8)
-    k.ball(long * lean, long * lean, 0, 0.055, 0.055, 0.055, '#efeee8')
-    const at = (t: number): Vec2 => [t * lean, t * lean - 0.05],
-      [a, b] = [at(1.75), at(3.55)]
-    const drape: Vec2[] = [
-      [a[0], a[1] - 1.18],
-      [b[0] + 0.03, b[1] - 1.95],
-      [b[0], b[1]],
-      [a[0], a[1]],
-    ]
-    for (const turn of [0, 1])
-      k.at(0, 0, 0, turn * Math.PI, () => {
-        plate(k, turn ? [...drape].reverse().map(([u, v]): Vec2 => [-u, v]) : drape, 0.008, 'matte:' + green)
-        board(k, (turn ? -1 : 1) * (a[0] + b[0]) * 0.5, a[1] - 0.32, 0.014, 1.05, 0.24, [1, 0.7])
-      })
-  })
-}
 
 /** Nos. 18 and 19. */
 function north(k: Kit) {
@@ -323,69 +265,23 @@ function centre(k: Kit) {
     high = 10.9,
     at = (o: Hole): Hole => ({ ...o, x: o.x - from })
   const glazed = [
-      ...row([16.1, 18.8, 21.9, 25.3], 1.1, 8.3, 1.3),
-      ...row([16.1, 18.8, 21.9, 25.3], 1.1, 5.05, 2.05),
+      ...row([16.1, 18.8, 21.9, 25.3], 1.1, 8.56, 1.45),
+      ...row([16.1, 18.8, 21.9, 25.3], 1.1, 4.93, 2.36),
       ...row([15.8, 18.5, 25.5], 1.15, 1.7, 2.2),
     ].map(at),
-    entry = at({ x: 22, w: 2.7, sill: 0.9, head: 4.1, depth: 0.42 }),
+    entry = at({ x: 22, w: 2.7, sill: 0.9, head: 4.1, depth: 0.16 }),
     cellar = [15.8, 18.5, 25.5].map((x) => at({ x, w: 1, sill: 0.02, head: 0.42, depth: 0.1 }))
   wall(k, [from, 0], [to, 0], [foot, high], warm, [...glazed, entry, ...cellar], (w) => {
     sashes(k, glazed)
     for (const o of cellar)
       light(k, o, { across: 4, up: 1, kind: 'fixed', frame: joinery, tint: 'glass:#1f2428' })
-    // Window boxes with young conifers
-    for (const { x, sill } of glazed.slice(8)) {
-      k.box(x, sill + 0.14, 0.16, 1.05, 0.24, 0.22, joinery)
-      for (let i = 0; i < 5; i++)
-        k.cyl(x + (i - 2) * 0.2, sill + 0.42, 0.16, 0, 0.09, 0.36, 'foliage:#8db53f', 6)
-    }
-    // Elliptical fanlight over double doors and two side lights
-    const spring = 3.35,
-      { x, depth = 0 } = entry
-    archTop(k, entry, entry.head - spring, warm, joinery)
-    archRing(k, x, 1.35, spring, entry.head - spring, 0.3, rubbed)
-    k.at(x, 0, -depth, 0, () => {
-      panel(k, 0, 2.5, 0, 2.7, 3.2, 'matte:#17191a')
-      const outer = curve(0, 1.22, spring + 0.06, 0.58, 8)
-      plate(k, [...outer].reverse(), 0.02, 'glass:#5b6a72')
-      outer.forEach(([u, v], i) => {
-        if (i % 8) k.rod(u * 0.24, spring + 0.08, 0.035, u, v, 0.035, 0.013, white, 4)
-        if (i) k.rod(...outer[i - 1], 0.035, u, v, 0.035, 0.018, white, 4)
-      })
-      k.box(0, spring, 0.06, 2.7, 0.14, 0.14, joinery)
-      for (const s of [-1, 1]) {
-        light(
-          k,
-          { x: s * 0.95, w: 0.58, sill: 1.95, head: 3.22, depth: -0.03 },
-          { across: 2, up: 3, kind: 'fixed', tint: 'glass:#8ea0a8' }
-        )
-        k.box(s * 0.6, 2.1, 0.07, 0.1, 2.4, 0.12, joinery)
-        k.box(s * 0.95, 1.4, 0.03, 0.55, 0.8, 0.05, joinery)
-        // Leaves stand open inside the lobby.
-        k.box(s * 0.3, 2.08, 0.03, 0.5, 2.3, 0.05, 'matte:#24272a')
-        panel(k, s * 0.3, 2.35, 0.06, 0.34, 1.4, 'glass:#5a5548')
-      }
-      k.box(0, 0.87, 0.2, 2.7, 0.08, 0.44, 'stone:#b9ad95')
-    })
-    for (const u of [19.7, 23.96]) {
-      const s = u - from
-      k.box(s, 2.42, 0.05, 1.12, 1.22, 0.07, 'matte:' + green)
-      for (const v of [-1, 1]) k.box(s, 2.42 + v * 0.61, 0.06, 1.18, 0.03, 0.09, 'metal:#b9a673')
-      board(k, s, 2.62, 0.09, 1, 0.24, [0.94, 0.66])
-      lantern(k, s + (u < 22 ? 0.12 : -0.12), 3.18)
-    }
-    for (const u of [20.05, 23.62]) flag(k, u - from, 4.75)
+    for (const o of glazed.slice(8)) sillBox(k, o)
+    hotelDoor(k, entry, warm, rubbed)
+    hotelFittings(k, from)
     k.box(w / 2, high - 0.12, 0.08, w + 0.1, 0.12, 0.24, coping)
     k.box(w / 2, high, 0.03, w + 0.16, 0.14, 0.42, coping)
   })
-  const [[x, half, out]] = steps,
-    pale = ['stone:#dccfba', 'stone:#cfc4b0']
-  for (let i = 0; i < 5; i++) {
-    const reach = out - i * 0.3,
-      top = (i + 1) * 0.18
-    k.box(x, (top + foot) / 2, reach / 2, 2 * (half - i * 0.14), top - foot, reach, pale[i % 2])
-  }
-  for (const s of [-1, 1]) boxTub(k, x + s * 1.02, 0.86, 0.36, 0.7)
+  hotelSteps(k)
 }
 
 /** Nos. 15 and 16: coach arch and two shopfronts. */
@@ -393,33 +289,19 @@ function southFront(k: Kit, end: number) {
   const from = party[1],
     high = 10.2,
     at = (o: Hole): Hole => ({ ...o, x: o.x - from })
-  const glazed = [...row([30, 34.4, 38.3], 1.1, 6.9, 1.55), ...row([30, 34.4, 38.3], 1.1, 3.95, 1.75)].map(at),
-    arch = at({ x: 29.6, w: 2.5, sill: 0, head: 2.95, depth: 2.6 }),
+  const glazed = [...row([29.6, 34.4, 38.3], 1.1, 7.64, 1.55), ...row([29.6, 34.4, 38.3], 1.1, 4.8, 2.04)].map(
+      at
+    ),
+    arch = at({ x: 29.6, w: 2.5, sill: 0, head: 3.52, depth: 2.6 }),
     shops = [
       { x: 33.6, w: 3.9, sill: 0.12, head: 2.75, depth: 0.32 },
       { x: 38.9, w: 4.3, sill: 0.12, head: 2.75, depth: 0.32 },
     ].map(at)
-  wall(k, [from, 0], [end, 0], [foot, high], grey, [...glazed, arch, ...shops], (w) => {
+  const openings = [...glazed, { ...arch, depth: reveal }, ...shops]
+  wall(k, [from, 0], [end, 0], [foot, high], coachBrick, openings, (w) => {
     sashes(k, glazed)
-    archTop(k, arch, 0.62, grey, 'matte:#4a463d')
-    archRing(k, arch.x, 1.25, arch.head - 0.62, 0.62, 0.34, rubbed)
-    // Passage with painted brick sides, the open gate and a dark lobby behind
-    const back = -2.58
-    panel(k, arch.x, 1.5, back, 2.5, 3, 'matte:#23211f')
-    panel(k, arch.x, 1.25, back + 0.02, 1.5, 2.3, 'glass:#2c2a26')
-    for (const s of [-0.5, 0, 0.5]) k.box(arch.x + s * 1.5, 1.25, back + 0.05, 0.08, 2.4, 0.06, 'matte:#4a3423')
-    k.box(arch.x, 2.42, back + 0.05, 1.6, 0.12, 0.06, 'matte:#4a3423')
-    deck(k, { x: [arch.x - 1.25, arch.x + 1.25], z: [back, 0] }, 0.02, 'flags:#a69c8c')
-    for (const s of [-1, 1]) {
-      k.box(arch.x + s * 1.21, 1.18, -1.1, 0.06, 2.3, 1.15, 'matte:#7c8f99')
-      k.box(arch.x + s * 1.17, 1.18, -1.1, 0.02, 0.1, 1.1, 'matte:#64757e')
-    }
-    k.sign(arch.x - 0.45, 3.33, 0.05, 1.35, 0.42, 'Bistro', 'transparent', '#d9d9d4', 0, {
-      ...serif,
-      height: 0.86,
-      pixelsPerMetre: 300,
-      raised: true,
-    })
+    coachPassage(k, arch, coachBrick, rubbed)
+    bistroLetters(k, arch.x - 0.11, 4.08)
     lantern(k, arch.x - 1.75, 2.45)
 
     shops.forEach((o, i) => {
@@ -471,7 +353,10 @@ function southFront(k: Kit, end: number) {
     })
     k.box(w / 2, high - 0.3, 0.02, w, 0.08, 0.1, rubbed)
     k.box(w / 2, high + 0.03, -0.09, w, 0.14, 0.42, coping)
-    k.sign(1.0, 1.75, 0.02, 0.5, 0.13, '17', green, letters, 0, serif)
+    k.sign(0.16, 1.66, 0.02, 0.47, 0.14, '17', green, letters, 0, serif)
+    wallTie(k, 0.18, 3.83)
+    wallTie(k, 0.18, 7.63)
+    wallTie(k, arch.x - 1.06, 3.91)
   })
 }
 
@@ -590,7 +475,6 @@ const model: BuildingDetail = {
       for (const [x, high] of [
         [0.14, 9.8],
         [party[0] - 0.2, 9.8],
-        [party[1] + 0.12, 10.1],
       ])
         downpipe(k, x, [0, high])
       if (k.scope !== 'district') return
@@ -599,10 +483,18 @@ const model: BuildingDetail = {
           mid = (l + r) / 2
         k.at(0, grade(mid, 1), 0, 0, () => {
           railing(k, line)
-          k.box(mid, 0, 0.5, r - l - 0.1, 0.06, 0.94, 'matte:#35332f')
+          // The light wells turn back to the wall beside the steps.
+          sheet(
+            k,
+            line.map(([x, z]): P3 => [x, 0.03, z]),
+            'matte:#35332f'
+          )
         })
       }
-      for (const u of tubs) boxTub(k, u, 0.36, grade(u, 0.36))
+      for (const u of tubs) {
+        if (u === 27.85) hotelTub(k, u, 0.35, grade(u, 0.35))
+        else boxTub(k, u, 0.36, grade(u, 0.36))
+      }
     })
     return true
   },

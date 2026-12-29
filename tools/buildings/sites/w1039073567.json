@@ -14,12 +14,14 @@
     {
       "name": "Santander",
       "address": "60 St Andrew’s Street",
-      "source": "https://www.openstreetmap.org/node/301281531"
+      "source": "https://www.openstreetmap.org/node/301281531",
+      "windows": "Hugh Venables, 17 February 2023, CC BY-SA 2.0, https://www.geograph.org.uk/photo/7414775. Twin suspended portrait panels above a white base, grey enclosure around the separate northern ATM and white crossed guards overhead. The alarm is between lights six and seven from the north."
     },
     {
       "name": "St Andrew’s House",
       "address": "59 St Andrew’s Street",
-      "source": "https://m.search-prop.com/part-second-floor-st-andrews-house-59-st-andrews-street-cambridge"
+      "source": "https://m.search-prop.com/part-second-floor-st-andrews-house-59-st-andrews-street-cambridge",
+      "windows": "N Chadwick, 27 October 2013, https://www.geograph.org.uk/photo/3854591 and Mr Ignavy, 20 August 2017, https://www.geograph.org.uk/photo/6499372, both CC BY-SA 2.0. The dark stone piers carry two No. 59 discs above bronze panels. The door sits between them under the eleventh and twelfth lights. The earlier views show the lettering above the opening."
     },
     {
       "name": "Cambridge Central Post Office",
@@ -30,9 +32,18 @@
       "name": "Wendy’s",
       "address": "56 St Andrew’s Street",
       "source": "https://uklocations.wendys.com/cambridge/56-saint-andrews-st"
+    },
+    {
+      "name": "St Andrew’s House upper frontage",
+      "address": "56–64 St Andrew’s Street",
+      "source": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Street_-_geograph.org.uk_-_6815499.jpg",
+      "windows": "Mr Ignavy, 12 April 2021, CC BY-SA 2.0. Warm buff brick and pale mortar surround shallow stone heads over three-light windows. Pale vertical blinds above No. 59 and the Post Office contrast with darker panes towards Emmanuel Street."
     }
   ],
   "issues": [
-    "Verify the unit divisions and the depth of the canopy on site. The references show different years."
-  ]
+    "Verify the unit divisions and the depth of the canopy on site. The references show different years.",
+    "Scaffolding hides the sills, much of the ground floor and the roof in the 2021 photograph. The arch rise, blind lengths, pointing colour and shallow shop interiors are estimates. The entrance tagged n1618950680 is about 4 m north of the modelled No. 59 door along the frontage.",
+    "The 2023 view only shows the north pier of No. 59. The current overdoor lettering, intercom fittings, stone finish and recess depth are uncertain. The two bank panels flank the existing doorway as an estimate. The bank fit changed between 2017 and 2023."
+  ],
+  "lastVerified": "2026-12-29"
 }
