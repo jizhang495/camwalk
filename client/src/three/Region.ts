@@ -25,6 +25,7 @@ import {
 import { boardwalkApron, bridgeRibbon, lammasDeck } from './regional/bridges'
 import { roadFinish } from './regional/roadFinish'
 import { histonRoad } from './regional/histonRoad'
+import { hobsonWater } from './regional/places/plans/hobsonVerge'
 import { saxonSetts } from './regional/saxonStreet'
 import { expandDeckBounds, regionalDeck } from './regional/bridgeDecks'
 import { railFenceJoins } from './regional/railBoundary'
@@ -460,7 +461,11 @@ function chunks() {
         yield
       }
       for (const f of c.water) {
-        const paint = () => plane(k, f, -0.025, 'water:#365854')
+        const paint = () => {
+          if (f.id !== 'w784275647') return plane(k, f, -0.025, 'water:#365854')
+          for (const part of hobsonWater(f))
+            plane(k, part, -0.025, part.id === f.id ? 'water:#365854' : 'water:#3f4b38')
+        }
         if (camWater(f)) absolute(k, paint)
         else terrain(k, paint)
         if (f.id === lammasSpan) terrain(k, () => lammasDeck(k, f))

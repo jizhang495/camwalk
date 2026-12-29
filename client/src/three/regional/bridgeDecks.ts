@@ -10,6 +10,7 @@ import { economicsFloors } from './economicsPlan'
 import type { Floor } from './placeFloors'
 import { typewriterFloors } from '../typewriterPlan'
 import { hillsRoadSoffit } from './places/plans/hillsRoadBridge'
+import { hobsonFloors } from './places/plans/hobsonMainWalk'
 import { shellyFloors } from './places/plans/shellyTerrace'
 import { polarFloors } from './places/plans/unionRoad'
 import { arcadeFloors } from './johnsThirdPlan'
@@ -681,6 +682,7 @@ export const placedFloors = [
   ...polarFloors,
   ...typewriterFloors,
   ...shellyFloors,
+  ...hobsonFloors,
 ]
 export const placedWays: ReadonlySet<string> = new Set(placedFloors.map((floor) => floor.way))
 
