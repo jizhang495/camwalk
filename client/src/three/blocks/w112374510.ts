@@ -13,7 +13,8 @@ import type { BuildingDetail } from './types'
 // (21 March 2008), Cambridge 2000 (24 May 2004) and the photographic survey of
 // 6 April 2016. Piers and garden walk: the architects' ground plan. Parapets:
 // 1 m lidar, December 2019. The lidar misses the lantern, so its height comes
-// from the photographs. The rear wing repeats the bays seen on the front.
+// from the photographs. The return across the garden continues the detail
+// of the visible bays, partly obscured by two large trees.
 // Estimates: openings on its north and west sides, and the depth of the boxes.
 // https://www.alliesandmorrison.com/projects/gatehouse-court-and-auditorium-fitzwilliam-college
 // https://www.geograph.org.uk/photo/732987
@@ -35,21 +36,79 @@ const bands = [2.88, 5.66],
 const front = 8.8,
   rear = 8.25
 
-type Box = { wide?: number; board?: number; plate?: number; flip?: boolean; head: number }
+// Garden elevation, Chris, 6 August 2023. https://www.geograph.org.uk/photo/7565860
+// A lighter bay with timber mullions stands next to the room with objects
+// on the upper sill. Depths, room finishes and the shutters behind the
+// beeches are estimates. Keep these separate from the Storey’s Way boxes.
+const gardenBrick = 'stock:#b3a3a3:#a59590:0.62',
+  gardenZinc = 'metal:#bac2c8',
+  gardenFir = ['wood:#d7895d', 'wood:#cb7c53', 'wood:#c4764d', 'wood:#d18359'],
+  beamTop = 2.64
+type Garden = 'transom' | 'sill' | 'room'
+type Box = { wide?: number; board?: number; plate?: number; flip?: boolean; head: number; garden?: Garden }
+
+/** Inside a zinc reveal. The glass is at z = 0, in front of the curtains. */
+function gardenLight(k: Kit, w: number, h: number, seed: number, kind: Garden, upper: boolean) {
+  const back = -0.54,
+    timber = 'wood:#a46340',
+    pale = '#dadcc6'
+  const bright = kind === 'transom'
+  const finish = bright && upper ? pale : ['#414c47', '#485354', '#343e40'][seed % 3]
+  pane(k, 0, w, 0, h, back, finish)
+  cheek(k, 0, 0, h, 0, back, 1, lining)
+  cheek(k, w, 0, h, 0, back, -1, lining)
+  shelf(k, 0, w, h, 0, back, -1, lining)
+  shelf(k, 0, w, 0, 0, back, 1, lining)
+  if (bright) {
+    for (const x of [0.11, 0.29]) k.box(x, h / 2, 0.015, 0.054, h, 0.094, timber)
+    if (upper) cheek(k, 0.36, 0, h, -0.14, back, -1, pale)
+    else {
+      k.box(w / 2, 1.16, -0.185, w, 0.17, 0.35, pale)
+      k.box(w / 2, 1.28, 0.018, w, 0.045, 0.066, timber)
+    }
+  } else if (kind === 'sill') {
+    // Use only the observed colours and outlines on this sill.
+    if (upper) {
+      k.box(w * 0.6, 0.21, -0.17, 0.32, 0.42, 0.24, '#266b57')
+      k.box(w * 0.25, 0.085, -0.16, 0.28, 0.17, 0.18, '#d4dcd8')
+    } else {
+      k.box(w * 0.43, 0.042, -0.21, 0.44, 0.084, 0.25, '#9baeb1')
+      k.box(w * 0.46, 0.102, -0.2, 0.37, 0.036, 0.24, '#43384c')
+    }
+  } else if (seed % 4 !== 0) {
+    const span = w * [0.21, 0.89, 0.36, 0.27][seed % 4]
+    const start = seed % 3 ? w - span : 0
+    const folds = Math.max(4, Math.round(span / 0.09))
+    for (let i = 0; i < folds; i++)
+      pane(
+        k,
+        start + (span * i) / folds,
+        start + (span * (i + 1)) / folds,
+        0.04,
+        h,
+        -0.11,
+        i % 2 ? '#b3bcb5' : '#d4d9cf'
+      )
+  }
+  pane(k, 0, w, 0, h, 0, 'plateGlass:#b4c7ca')
+}
+
 /** Zinc window box and fir shutter over a stone sill, in the recess that starts at `l`. */
 function bay(
   k: Kit,
   l: number,
   y: number,
   seed: number,
-  { wide = 1.85, board = 0.77, plate = 0.6, flip, head }: Box
+  { wide = 1.85, board = 0.77, plate = 0.6, flip, head, garden }: Box
 ) {
   const x = flip ? l + board : l,
     X = x + wide,
     f = flip ? l : X,
     Y = y + 2,
     z = -0.05,
-    back = -deep
+    back = -deep,
+    frame = garden ? gardenZinc : zinc,
+    boards = garden ? gardenFir : fir
   pane(k, x, X, Y, head, back, cream)
   for (let i = 0; i < 8; i++)
     pane(
@@ -58,27 +117,38 @@ function bay(
       f + board,
       y + ((head - y) * i) / 8,
       y + ((head - y) * (i + 1)) / 8,
-      back,
-      fir[(i * 3 + seed) % 4]
+      garden ? back + 0.096 : back,
+      boards[(i * 3 + seed) % 4]
     )
+  if (garden && flip) {
+    // The narrow inset light is within the fir shutter, beside the fixed glass.
+    pane(k, f + 0.075, f + 0.396, y + 0.05, Y - 0.032, back + 0.113, 'wood:#82492c')
+    pane(k, f + 0.101, f + 0.37, y + 0.08, Y - 0.066, back + 0.127, panes[2])
+    pane(k, f + 0.095, f + 0.378, y + 0.48, y + 0.511, back + 0.14, warm)
+  }
   // A deep frame, with the glass at its back
   const [a, b, c, d] = [flip ? x + 0.07 : x + plate, flip ? X - plate : X - 0.07, y + 0.08, Y - 0.15]
-  pane(k, x, a, y, Y, z, zinc)
-  pane(k, b, X, y, Y, z, zinc)
-  pane(k, a, b, y, c, z, zinc)
-  pane(k, a, b, d, Y, z, zinc)
+  pane(k, x, a, y, Y, z, frame)
+  pane(k, b, X, y, Y, z, frame)
+  pane(k, a, b, y, c, z, frame)
+  pane(k, a, b, d, Y, z, frame)
   const inner = back + 0.06
   cheek(k, a, c, d, z, inner, 1, lining)
   cheek(k, b, c, d, z, inner, -1, lining)
   shelf(k, a, b, c, z, inner, 1, lining)
   shelf(k, a, b, d, z, inner, -1, lining)
-  pane(k, a, b, c, d, inner, panes[seed % 3])
-  if (seed % 5 < 2) {
-    const w = (b - a) * (seed % 2 ? 0.3 : 0.45)
-    pane(k, seed % 2 ? b - w : a, seed % 2 ? b : a + w, c, d, inner + 0.02, 'glass:#c4c2b6')
+  if (garden) {
+    k.at(a, c, inner, 0, () => gardenLight(k, b - a, d - c, seed, garden, y > bands[1]))
+    k.box((x + X) / 2, y + 0.026, z, wide + 0.038, 0.052, 0.13, frame)
+  } else {
+    pane(k, a, b, c, d, inner, panes[seed % 3])
+    if (seed % 5 < 2) {
+      const w = (b - a) * (seed % 2 ? 0.3 : 0.45)
+      pane(k, seed % 2 ? b - w : a, seed % 2 ? b : a + w, c, d, inner + 0.02, 'glass:#c4c2b6')
+    }
   }
-  cheek(k, flip ? x : X, y, Y, z, back, flip ? -1 : 1, zinc)
-  shelf(k, x, X, Y, z, back, 1, zinc)
+  cheek(k, flip ? x : X, y, Y, z, back, flip ? -1 : 1, frame)
+  shelf(k, x, X, Y, z, back, 1, frame)
 }
 
 /** Openings from the lower sill to the beam, for bays that start at each `l`. */
@@ -87,7 +157,8 @@ const recess = (l: number, w: number, head: number): Hole => ({ l, r: l + w, y: 
 /** Everything within one recess: stone below the sill, then two floors. */
 function stack(k: Kit, l: number, seed: number, box: Box) {
   const w = (box.wide ?? 1.85) + (box.board ?? 0.77)
-  pane(k, l, l + w, 2.42, bands[0], -deep, cream)
+  if (box.garden) pane(k, l, l + w, beamTop, beamTop + 0.052, -deep, coping)
+  pane(k, l, l + w, box.garden ? beamTop + 0.052 : 2.42, bands[0], -deep, cream)
   bay(k, l, bands[0] + band, seed, { ...box, head: bands[1] })
   bay(k, l, bands[1] + band, seed + 3, box)
 }
@@ -333,7 +404,7 @@ const model: BuildingDetail = {
       parapet(k, w, top, top - 0.5)
       k.at(-w / 2, 0, 0, 0, () => {
         const wall = (l: number, r: number, holes: Hole[] = []) => {
-          pierced(k, [l, r], [base, top], holes, brick)
+          pierced(k, [l, r], [base, top], holes, i === 1 || i === 2 ? gardenBrick : brick)
           courses(k, l, r)
         }
         if (i === 7) {
@@ -394,29 +465,37 @@ const model: BuildingDetail = {
           stack(k, 10.3, 5, { wide: 1.9, board: 0.9, plate: 0.07, head })
           slit(k, 6.5, 1, head, 0.22)
         } else if (i === 1 || i === 2) {
-          // Garden sides stand over a walk behind brick columns.
+          // The brick beam below the sill panels is deeper on the garden.
+          // Keep the 2.2 m soffit and the path behind the piers unchanged.
           const count = i === 1 ? 8 : 6,
             from = i === 1 ? 0.35 : 1.6,
             starts = Array.from({ length: count }, (_, j) => from + j * 3)
           const hall = i === 1 ? [{ l: 24.6, r: w - 0.1, y: base, Y: 2.3, deep: 0.3 }] : []
           wall(0, w, [
-            ...starts.map((l) => recess(l, 2.62, head)),
+            ...starts.map((l) => ({ ...recess(l, 2.62, head), y: beamTop })),
             ...starts.map((l) => ({ l, r: l + 2.55, y: base, Y: 2.2, deep: 0.36 })),
             ...hall,
           ])
-          starts.forEach((l, j) => stack(k, l, j * 2 + i, { head }))
+          starts.forEach((l, j) => {
+            const garden = i === 1 && j === 1 ? 'transom' : i === 1 && j === 2 ? 'sill' : 'room'
+            stack(k, l, j * 5 + i, { head, plate: 0.102, flip: garden !== 'transom', garden })
+          })
           const [l, r] = [from - 0.05, from + count * 3 - 0.4],
             back = -2.1
           pane(k, l, r, base, 2.2, back, brick)
-          shelf(k, l, r, 2.2, -0.36, back, -1, 'matte:#a39d92')
+          shelf(k, l, r, 2.2, -0.36, back, -1, 'matte:#676661')
           cheek(k, l, base, 2.2, -0.36, back, 1, brick)
           cheek(k, r, base, 2.2, -0.36, back, -1, brick)
           k.tri([l, foot(l, 0), 0.02], [r, foot(r, 0), 0.02], [r, foot(r, 0), back], 'flags:#c4bba6')
           k.tri([l, foot(l, 0), 0.02], [r, foot(r, 0), back], [l, foot(l, 0), back], 'flags:#c4bba6')
           starts.forEach((l, j) => {
-            const y = foot(l, 0) + 0.45
-            pane(k, l + 0.5, l + 2, y, 2.05, back + 0.015, j % 3 === 1 ? warm : dark)
-            if (j % 3 !== 1) pane(k, l + 0.56, l + 1.94, y + 0.06, 1.99, back + 0.03, panes[2])
+            const y = foot(l, 0) + 0.26
+            const post = l + (j % 3 === 1 ? 1.37 : 0.84)
+            pane(k, l + 0.16, l + 2.41, y, 2.06, back + 0.016, dark)
+            pane(k, l + 0.22, post, y + 0.066, 2, back + 0.031, 'wood:#644436')
+            pane(k, post, l + 2.35, y + 0.066, 2, back + 0.031, 'glass:#35413f')
+            k.box(post, (y + 2.06) / 2, back + 0.06, 0.07, 2.06 - y, 0.09, 'wood:#4d352a')
+            pane(k, post, l + 2.35, 1.75, 1.79, back + 0.056, dark)
           })
           for (const { l, r } of hall) {
             pane(k, l, r, base, 2.3, -0.3, warm)

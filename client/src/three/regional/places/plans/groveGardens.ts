@@ -14,6 +14,17 @@ type Frame = ReturnType<typeof frame>
 export const villa = frame(-761.6, -1207.7, 2.38)
 /** Along the south-west side of the garden house from its west end, then out from it. */
 export const shed = frame(-753.2, -1181.2, -0.4877)
+// Shed and back walk at Murray Edwards. The plan stops short of the
+// lean-to below the tree. Step its corner back from footway w155165989.
+export const store = {
+  left: 14.55,
+  return: -5.76,
+  end: -8.29,
+  jamb: -9.08,
+  tower: 10.4,
+  front: -10.35,
+  bollard: shed(12.62, -11.89),
+}
 /** Along the car park lane from Storey's Way, then to its east. */
 export const park = frame(-793.1, -1082, 1.1095)
 const line = (at: Frame, ...flat: number[]) =>
@@ -117,7 +128,7 @@ export const cars: [number, number, number][] = [
 ]
 
 export default {
-  bounds: [-822, -1226, -734, -1074],
+  bounds: [-822, -1226, -731.5, -1074],
   ways: ['w107105708', 'w112374504', 'w155187236'],
   homes: ['w155165983'],
   // Heights and crowns: first returns of the 1 m lidar, December 2019. The first
@@ -163,6 +174,22 @@ export default {
     ...seats.map(([[x, z], yaw], i): Solid => ['seat-' + i, block(frame(x, z, yaw), 0, 0, 2.4, 0.5), 0.45]),
     ['pyramid', block(frame(...pyramid, 1.075), 0, 0, 1.5, 1.5), 1.2],
     ['dial', square(dial, 0.2), 1.1],
+    ['shed-lamp', square(store.bollard, 0.123), 0.83],
+    [
+      'shed-return',
+      [shed(9.91, -9), shed(9.91, store.front), shed(store.tower, store.front), shed(store.tower, store.jamb)],
+      5.35,
+    ],
+    [
+      'shed-wing',
+      [
+        shed(13.04, store.return),
+        shed(store.left, store.return),
+        shed(store.left, store.end),
+        shed(13.04, -8.58),
+      ],
+      3.4,
+    ],
     ...lamps.map((p, i): Solid => ['lamp-' + i, square(p, 0.08), 3]),
     ...tables.map((p, i): Solid => ['table-' + i, block(frame(...p, 2.4), 0.3, 0, 2.6, 1), 0.8]),
     ...benches.map(([[x, z], yaw], i): Solid => ['bench-' + i, block(frame(x, z, yaw), 0, 0, 1.5, 0.6), 0.9]),

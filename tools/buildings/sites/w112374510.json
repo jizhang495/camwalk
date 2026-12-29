@@ -7,14 +7,20 @@
       "windows": "Seven bays of projecting zinc boxes with fir panels on two floors, and small louvred windows below. Read from photographs of 2007 to 2022."
     },
     {
+      "name": "Gatehouse Court, garden elevation and return",
+      "address": "Fitzwilliam College, Storey’s Way, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7565860",
+      "windows": "Chris, 6 August 2023. Seen across the gravel garden, broad zinc boxes and narrow red fir shutters stand above a recessed walk. A light timber-framed bay has a transom below and a pale upper room. Adjacent windows have curtains and objects on the upper sill. Thin cream courses run above the brick beam."
+    },
+    {
       "name": "Gatehouse Court, Fitzwilliam College",
       "source": "https://www.fitz.cam.ac.uk/sites/default/files/2019-04/BuildingFitzwilliamCollege1963-2013-AnArchitecturalJourney.pdf#page=10",
       "windows": "The college records completion in 2003 and identifies zinc and Douglas fir on the window bays."
     }
   ],
   "issues": [
-    "The garden side and the rear wing are estimated from the ground plan and the pattern of the front.",
+    "The garden-side shutter openings, room depth, objects and back wall of the walk are estimates. The beeches obscure much of the return, where the pattern of the exposed garden windows continues. The north and west sides remain estimates from the plan and other elevations.",
     "Bay sizes, the depth of the entrance slot and the lantern height were read from photographs."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-29"
 }

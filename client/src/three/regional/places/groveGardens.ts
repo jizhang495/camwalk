@@ -1,9 +1,10 @@
 import { rng } from '../../../art/pixel'
 import type { Feature, Vec2 } from '../../../geo'
+import { radialStock } from '../../blocks/radialStock'
 import { absolute, rigid, terrain, type Kit } from '../../kit'
-import { clump, leafCard } from '../../plants'
+import { clump, foliage, leafCard, leafyShrub, leafSprays } from '../../plants'
 import { bench } from '../girtonGarden'
-import { hipped, leafDrift, on, pane, pierced, sash, type Hole, type Rect } from '../groveParts'
+import { cheek, hipped, leafDrift, on, pane, pierced, sash, shelf, type Hole, type Rect } from '../groveParts'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
 import { along, hedge, pave, sheet, shrub, type P3 } from '../placeParts'
@@ -26,6 +27,7 @@ import plan, {
   pyramid,
   seats,
   shed,
+  store,
   tables,
   villa,
   yew,
@@ -37,11 +39,13 @@ import plan, {
 // photographs by Chris, 6 August 2023, geograph.org.uk/photo/7565757, 7565767,
 // 7565770 and 7565777. Parterre, sundial and red brick of the garden house:
 // 7565813, same day. Its painted sundial and greenhouse: 3694817, 2013.
+// North-east side at Murray Edwards, doors, flags, bollard and planting:
+// Chris, 24 August 2026, https://www.geograph.org.uk/photo/8393370 (CC BY-SA 2.0).
 // Court paving, white benches, pyramid and pierced walls: photographs of the new
 // building, about 1994, https://vhh.co.uk/project/wilson-court-fitzwilliam-college/
 // Trees and roof levels: Environment Agency 1 m lidar.
-// Estimated: positions of the benches, lamps and planting, rear and side windows
-// of the garden house, bays and cars.
+// Estimated: positions of the benches, lamps and planting, side windows and
+// the return under the tree at the shed, bays and cars.
 
 const gravel = 'aggregate:#c9ae89',
   edging = 'stone:#cbc0ab',
@@ -188,7 +192,187 @@ function parterre(k: Kit) {
   })
 }
 
-/** Garden house of brick with a slated upper storey set inside a lower roof. */
+const yardBrick = 'brick:#ffead9:#d3bfa5:1',
+  plinth = 'plaster:#c8c1b5',
+  cobalt = 'matte:#3391e9',
+  azure = 'matte:#49a5e9',
+  steel = 'metal:#424243'
+
+/** Patches of splash at the foot of the render and differently weathered
+ * repairs on the brick piers. Keep the brick courses continuous over the head. */
+function shedPier(k: Kit, l: number, r: number, top: number, seed: number) {
+  const n = Math.ceil((r - l) / 0.24)
+  const point = (i: number, row: number): P3 => {
+    const u = l + (i * (r - l)) / n
+    const damp = 0.19 + 0.09 * Math.sin(seed + 5 * i) + 0.05 * Math.sin(seed + 1.3 * i)
+    const y =
+      row === 0
+        ? -0.4
+        : row === 1
+          ? 0.035
+          : row === 2
+            ? damp
+            : row < 6
+              ? 0.45 + (row - 3) * 0.42
+              : 1.29 + ((top - 1.29) * (row - 6)) / 10
+    return [u, y, row < 6 ? 0.018 : 0]
+  }
+  const wear = (i: number, row: number) => {
+    const grain = Math.sin(seed + i * 1.78 + row * 0.64) * Math.cos(i * 0.77 - row * 1.36)
+    if (row < 6) return [0.48, 0.53, 0.78, 0.99, 1.02, 0.92][row] + grain * 0.19
+    if (!i || i === n) return 1
+    return (row === 16 ? 0.76 : 1.03) + 0.23 * grain
+  }
+  for (let j = 0; j < 16; j++) {
+    if (j === 5 || (j > 5 && top <= 1.29)) continue
+    const finish = j < 5 ? plinth : yardBrick
+    for (let i = 0; i < n; i++) {
+      const a = point(i, j),
+        b = point(i + 1, j),
+        c = point(i + 1, j + 1),
+        d = point(i, j + 1)
+      k.tri(a, b, c, finish, undefined, [wear(i, j), wear(i + 1, j), wear(i + 1, j + 1)])
+      k.tri(a, c, d, finish, undefined, [wear(i, j), wear(i + 1, j + 1), wear(i, j + 1)])
+    }
+  }
+  shelf(k, l, r, 1.29, 0, 0.018, plinth)
+  cheek(k, l, -0.4, 1.29, 0, 0.018, plinth, -1)
+  cheek(k, r, -0.4, 1.29, 0, 0.018, plinth)
+}
+
+/** The low doors have three inspection lights. The arched pair has two taller ones. */
+function shedDoors(k: Kit, door: Hole) {
+  const { x, y, w, h, rise = 0 } = door
+  const l = x - w / 2,
+    r = x + w / 2,
+    spring = y + h
+  const blue = rise ? azure : cobalt
+  const radius = rise ? ((w * w) / 4 + rise * rise) / (2 * rise) : 0
+  const head = (u: number) =>
+    rise ? spring + rise - radius + Math.sqrt(radius * radius - (u - x) ** 2) : spring
+  const lights: Hole[] = (rise ? [-0.62, 0.62] : [-0.76, -0.12, 0.77]).map((offset) => ({
+    x: x + offset,
+    y: rise ? 1.96 : 1.52,
+    w: rise ? 0.39 : 0.16,
+    h: rise ? 0.63 : 0.23,
+    deep: 0.045,
+    lining: 'matte:#193b5e',
+    back: rise ? 'glass:#83978c' : 'glass:#3a495a',
+  }))
+  // Split the planks at inspection-light jambs. The foot of each plank
+  // has taken up more moisture than the protected section under the straps.
+  const cuts = [
+    ...Array.from({ length: 15 }, (_, i) => l + (w * i) / 14),
+    ...lights.flatMap((o) => [o.x - o.w / 2, o.x + o.w / 2]),
+  ].sort((a, b) => a - b)
+  for (let i = 1; i < cuts.length; i++) {
+    const a = cuts[i - 1],
+      b = cuts[i],
+      u = (a + b) / 2
+    const board = Math.floor(((u - l) * 14) / w)
+    const gain = 1 + 0.09 * Math.sin(board * 4.7 + 2)
+    const light = lights.find((o) => Math.abs(u - o.x) < o.w / 2)
+    const lay = (low: number, high: number, foot: number, top: number) => {
+      const z = -0.066
+      k.tri([a, low, z], [b, low, z], [b, high, z], blue, undefined, [foot, foot, top])
+      k.tri([a, low, z], [b, high, z], [a, high, z], blue, undefined, [foot, top, top])
+    }
+    lay(y, y + 0.235, gain * 0.64, gain)
+    lay(y + 0.235, light?.y ?? spring, gain, light ? gain : 1)
+    if (light) lay(light.y + light.h, spring, gain, 1)
+  }
+  for (const light of lights) {
+    const { x, w, y, h } = light
+    pierced(k, [x - w / 2, x + w / 2], [y, y + h], blue, [light], -0.066)
+    shelf(k, x - w / 2, x + w / 2, y, -0.111, -0.066, '#285991')
+    for (const s of [-1, 1]) {
+      pane(k, x + (s * w) / 2 - 0.013, x + (s * w) / 2 + 0.013, y, y + h, -0.063, '#245688')
+      const b = s > 0 ? y + h : y
+      k.box(x, b, -0.055, w + 0.025, 0.025, 0.037, '#285991')
+    }
+  }
+  if (rise) {
+    // Use the same eight cuts as the masonry opening. Set each brick
+    // across the curve with its joint turning into the soffit.
+    const arc = Array.from({ length: 9 }, (_, i): Vec2 => {
+      const u = x - (w / 2) * Math.cos((Math.PI * i) / 8)
+      return [u, head(u)]
+    })
+    const centre = spring + rise - radius
+    const outer = arc.map(
+      ([u, v]): Vec2 => [u + ((u - x) * 0.195) / radius, v + ((v - centre) * 0.195) / radius]
+    )
+    radialStock(k, arc, outer, 'brick:#ffefd7:#c5b7a6:0.84', { front: 0.043, back: 0, rim: 0 })
+    for (let i = 1; i < arc.length; i++) {
+      const [a, b] = arc[i - 1],
+        [c, d] = arc[i]
+      sheet(
+        k,
+        [
+          [a, spring, -0.066],
+          [c, spring, -0.066],
+          [c, d, -0.066],
+          [a, b, -0.066],
+        ],
+        blue
+      )
+    }
+    for (const s of [-1, 1])
+      k.box(x + s * (w / 2 + 0.21), spring - 0.27, 0.018, 0.32, 0.35, 0.048, 'honedStone:#bfa786')
+  } else {
+    k.box(x, spring + 0.101, 0.016, w + 0.67, 0.202, 0.106, cobalt)
+  }
+  // The meeting stile of the three-light door is off centre.
+  const seam = rise ? x : x + 0.37
+  for (let i = 1; i < 14; i++) {
+    const u = l + (w * i) / 14
+    const light = lights.find((o) => Math.abs(u - o.x) < o.w / 2)
+    const joint = (a: number, b: number) => pane(k, u - 0.004, u + 0.004, a, b, -0.057, '#266198')
+    joint(y, light ? light.y : head(u) - 0.015)
+    if (light) joint(light.y + light.h, head(u) - 0.015)
+  }
+  pane(k, seam - 0.012, seam + 0.012, y, head(seam) - 0.015, -0.054, '#123365')
+  for (const [a, b, s] of [
+    [l, seam, 1],
+    [seam, r, -1],
+  ]) {
+    k.box((a + b) / 2, y + 0.215, -0.045, b - a - 0.02, 0.058, 0.064, blue)
+    const len = (b - a) * 0.78
+    k.box((s > 0 ? a : b) + (s * len) / 2, spring - 0.245, -0.04, len, 0.043, 0.08, '#205296')
+    k.box(s > 0 ? a : b, spring - 0.245, 0, 0.05, 0.12, 0.07, steel)
+  }
+  const latch = rise ? 1.08 : 1.44
+  k.box(seam - 0.04, latch, -0.022, 0.35, 0.047, 0.071, steel)
+  k.box(seam + 0.057, latch - 0.035, 0.015, 0.054, 0.107, 0.038, 'metal:#807254')
+}
+
+/** White sash with a blue shutter hinged to the right-hand jamb. */
+function upperLight(k: Kit, { x, y, w, h }: Hole) {
+  sash(k, x, y, w, h, -0.135, {
+    cols: 1,
+    rows: 2,
+    fine: true,
+    paint: '#f6f2e6',
+    glass: 'glass:#abbfc8',
+    frame: 0.075,
+  })
+  // The lower sash is forward of the upper, with darker glass looking down into the store.
+  pane(k, x - w / 2 + 0.068, x + w / 2 - 0.068, y + 0.083, y + h / 2, -0.109, 'glass:#6b8089')
+  for (const s of [-1, 1]) {
+    k.box(x + (s * w) / 2, y + h / 2, -0.026, 0.057, h, 0.137, '#154b83')
+    k.box(x, s > 0 ? y + h : y, -0.012, w + 0.085, 0.064, 0.18, '#154b83')
+  }
+  k.at(x + w / 2, y, 0.056, -0.87, () => {
+    k.box(w / 2, h / 2, 0, w, h, 0.044, azure)
+    for (let i = 1; i < 5; i++) pane(k, (i * w) / 5 - 0.006, (i * w) / 5 + 0.006, 0, h, 0.026, '#225888')
+    for (const v of [0.095, h / 2, h - 0.095]) {
+      k.box(w / 2, v, 0.043, w, 0.116, 0.048, '#418fd3')
+      k.box(0.066, v, 0.078, 0.132, 0.04, 0.03, '#235583')
+    }
+  })
+}
+
+/** Garden house of brick with a high hipped centre and two lower wings. */
 function gardenHouse(k: Kit, site: Feature) {
   if (site.points.length !== 8) return
   const red = 'brick:#f7ead8',
@@ -197,8 +381,8 @@ function gardenHouse(k: Kit, site: Feature) {
     timber = 'matte:#4b3a2d',
     gutter = 'metal:#26282a',
     foot = -0.4,
-    low = 3.86,
-    eaves = 5
+    low = 3.46,
+    eaves = 5.63
   const small = (x: number, y = 1.5): Hole => ({ x, y, w: 0.85, h: 1.05, deep: 0.1 })
   const wall = (
     a: Vec2,
@@ -223,94 +407,107 @@ function gardenHouse(k: Kit, site: Feature) {
       }
     })
   k.at(-753.2, 0, -1181.2, -0.4877, () => {
-    const [l, b, r, f] = [-0.1, -9, 13.05, -3.02],
-      upper: Rect = [1.05, -7.9, 12, f]
-    // Lower storey: north-west, rear and south-east, then the sunny side.
-    wall([l, b], [l, f], foot, low, red, [small(2.35), small(3.85)])
-    wall([r, b], [l, b], foot, low, red, [small(1.7), small(11.7)])
-    wall([r, f], [r, b], foot, low, red, [small(4.3)], [{ x: 1.7, y: 0.08, w: 1, h: 2.1, deep: 0.12 }])
+    const [l, b, r, f] = [-0.1, -8.54, 13.05, -3.02]
+    const { left, tower, front, end, jamb } = store
+    const west = 4.84
+    // The old sundial stays on the south-west wall above the glasshouse.
+    // First and last returns in the centre place the ridge at 6.8–6.9 m.
     wall([l, f], [r, f], foot, low, buff)
-    wall([upper[0], f], [upper[2], f], low, eaves, buff)
-    wall([upper[0], upper[1]], [upper[0], f], low, eaves, red)
-    wall([upper[2], f], [upper[2], upper[1]], low, eaves, red, [
-      { x: 2.4, y: 4.15, w: 0.8, h: 0.65, deep: 0.1 },
-    ])
-    wall([upper[2], upper[1]], [upper[0], upper[1]], low, eaves, red)
-    k.box(l + 0.2, 0.7, b + 0.02, 0.42, 1.5, 0.1, 'stone:#c5b9a2')
-
-    // The lower roof runs round three sides of the upper storey.
-    const o = 0.32,
-      [y, Y] = [low - 0.05, 4.4]
-    const out: P3[] = [
-        [l - o, y, f + 0.05],
-        [l - o, y, b - o],
-        [r + o, y, b - o],
-        [r + o, y, f + 0.05],
-      ],
-      inner: P3[] = [
-        [upper[0], Y, f + 0.05],
-        [upper[0], Y, upper[1]],
-        [upper[2], Y, upper[1]],
-        [upper[2], Y, f + 0.05],
-      ]
-    for (let i = 0; i < 3; i++) {
-      sheet(k, [out[i + 1], out[i], inner[i], inner[i + 1]], slate)
-      on(k, [out[i + 1][0], out[i + 1][2]], [out[i][0], out[i][2]], (w) => {
-        k.box(w / 2, y - 0.04, 0.04, w + 0.1, 0.12, 0.1, gutter)
-        k.box(w / 2, y - 0.12, -o / 2, w, 0.03, o, '#5b5a57')
-      })
-    }
-    for (const [x, u] of [
-      [l - o, upper[0]],
-      [upper[2], r + o],
-    ])
-      on(k, [x, f], [u, f], (w) =>
-        sheet(
-          k,
-          x < 0
-            ? [
-                [0, y - 0.1, 0],
-                [w, y - 0.1, 0],
-                [w, Y, 0],
-              ]
-            : [
-                [0, y - 0.1, 0],
-                [w, y - 0.1, 0],
-                [0, Y, 0],
-              ],
-          buff
-        )
-      )
-    hipped(k, upper, [eaves, 6.56], slate, { over: 0.42, trim: '#4d4b48', gutter })
+    wall([west, f], [tower, f], low, eaves, buff)
+    wall([west, front], [west, f], foot, eaves, yardBrick)
+    wall([tower, f], [tower, front], foot, eaves, yardBrick)
+    const over = 0.42,
+      ridge = 6.82
+    hipped(k, [west, front, tower, f], [eaves, ridge], slate, { over, trim: '#bfb6a3', gutter })
+    // A mitred outlet covers the pale end of the soffit at each roof return.
+    const lip = eaves - (over * (ridge - eaves) * 2) / (tower - west)
+    for (const u of [west - over - 0.05, tower + over + 0.05])
+      k.box(u, lip - 0.018, front - over - 0.05, 0.116, 0.125, 0.116, gutter)
     k.box(9.4, 6.5, -5.4, 0.9, 1.5, 0.6, red)
 
-    // Low range at the back.
-    wall([9.91, -10.35], [2.61, -10.44], foot, 2.5, red, [small(1.8, 1.05), small(5.4, 1.05)])
-    for (const [u, side] of [
-      [9.91, 1],
-      [2.61, -1],
-    ])
-      on(k, side > 0 ? [u, b] : [u, -10.4], side > 0 ? [u, -10.4] : [u, b], (w) =>
-        sheet(
-          k,
-          [
-            [0, foot, 0],
-            [w, foot, 0],
-            [w, side > 0 ? 2.5 : 3.3, 0],
-            [0, side > 0 ? 3.3 : 2.5, 0],
-          ],
-          red
-        )
+    // Side entrances and lights at the ends of the wings.
+    wall([l, b], [l, f], foot, low, red, [small(2.35), small(3.85)])
+    wall([r, f], [r, store.return], foot, low, red, [], [{ x: 1.7, y: 0.08, w: 1, h: 2.1, deep: 0.12 }])
+    wall([r, store.return], [left, store.return], foot, low, red)
+    wall([left, store.return], [left, end], foot, low, red, [small(1.37)])
+    wall([2.61, b], [l, b], foot, low, red, [small(1.32)])
+    wall([2.61, -10.44], [2.61, b], foot, low, red)
+    on(k, [west, front], [2.61, -10.44], (w) => {
+      const light: Hole = { x: w / 2, y: 1.27, w: 1.71, h: 1.33, rise: 0.32 }
+      pierced(k, [0, w], [foot, low], yardBrick, [{ ...light, back: 'glass:#667c78' }])
+      shedPier(k, 0, w, 1.29, 2)
+      k.box(light.x, light.y + light.h / 2, -0.05, 0.064, light.h + 0.64, 0.073, '#e2ded1')
+      k.box(light.x, light.y + light.h, -0.045, light.w, 0.078, 0.077, '#e2ded1')
+    })
+
+    // Weathered cement render stops at both sets of leaves.
+    const entrance = (w: number, door: Hole, window?: Hole) => {
+      const l = door.x - door.w / 2,
+        r = door.x + door.w / 2
+      const height = window ? eaves : low
+      pierced(k, [l, r], [foot, height], yardBrick, window ? [door, window] : [door])
+      shedPier(k, 0, l, height, w)
+      shedPier(k, r, w, height, w + 2)
+      shedDoors(k, door)
+      if (window) upperLight(k, window)
+    }
+    on(k, [left, end], [tower, jamb], (w) => {
+      entrance(w, { x: w - 1.94, w: 2.69, y: 0.056, h: 2.96 })
+      k.box(w - 0.39, 2.79, 0.058, 0.138, 0.18, 0.125, '#a79e8c')
+      k.box(w - 0.39, 2.8, 0.126, 0.06, 0.035, 0.013, steel)
+      k.box(w - 0.22, 1.48, 0.032, 0.024, 2.96, 0.024, steel)
+    })
+    on(k, [tower, jamb], [tower, front], (w) => shedPier(k, 0, w, 1.29, 3))
+    on(k, [tower, front], [west, front], (w) => {
+      entrance(
+        w,
+        { x: 2.72, w: 2.62, y: 0.045, h: 2.91, rise: 0.423 },
+        { x: 2.77, y: 3.69, w: 0.93, h: 1.41, deep: 0.145 }
       )
-    sheet(
-      k,
+      k.box(w / 2, 5.32, 0.037, w, 0.105, 0.1, '#4e4030')
+      // Shallow service box, cable and lamps beside the doors.
+      k.box(w - 0.44, 0.81, 0.13, 0.56, 0.7, 0.23, '#bbbcb7')
+      k.box(w - 0.44, 0.81, 0.249, 0.014, 0.7, 0.017, steel)
+      k.box(1.09, 2.28, 0.032, 0.017, 4.56, 0.022, steel)
+      k.box(1.16, 4.48, 0.075, 0.15, 0.188, 0.135, '#c0afa1')
+      k.box(0.18, 3.32, 0.088, 0.174, 0.086, 0.18, steel)
+      k.box(0.18, 3.222, 0.114, 0.089, 0.114, 0.093, '#a2b3ac')
+    })
+
+    // Each wing rises against the tall wall. Follow its returns to clear the corner path.
+    const roof = (edge: Vec2[], apex: P3) => {
+      for (let i = 1; i < edge.length; i++) {
+        const a = edge[i - 1],
+          b = edge[i]
+        sheet(k, [[a[0], low, a[1]], [b[0], low, b[1]], apex], slate)
+        on(k, a, b, (w) => {
+          k.box(w / 2, low - 0.06, -0.02, w, 0.12, 0.04, '#524b43')
+          k.box(w / 2, low - 0.035, 0.05, w + 0.066, 0.095, 0.1, gutter)
+          shelf(k, 0, w, low - 0.118, -0.02, -0.35, '#b6ad9e', -1)
+        })
+      }
+    }
+    roof(
       [
-        [10.1, 2.42, -10.65],
-        [2.4, 2.42, -10.65],
-        [2.4, 3.3, b],
-        [10.1, 3.3, b],
+        [tower, f + 0.28],
+        [r + 0.28, f + 0.28],
+        [r + 0.28, store.return + 0.28],
+        [left + 0.28, store.return + 0.28],
+        [left + 0.28, end - 0.23],
+        [tower, jamb - 0.29],
       ],
-      slate
+      [tower, 4.79, -5.9]
+    )
+    roof(
+      [
+        [west, front - 0.29],
+        [2.33, -10.72],
+        [2.33, b - 0.28],
+        [l - 0.28, b - 0.28],
+        [l - 0.28, f + 0.28],
+        [west, f + 0.28],
+      ],
+      [west, 4.67, -6.84]
     )
 
     // Painted sundial with its gnomon, over the greenhouse.
@@ -424,6 +621,153 @@ function gardenHouse(k: Kit, site: Feature) {
     pane(k, cu - wide + 0.12, cu + wide - 0.12, 0.05, 1.85, out_ - 0.02, light)
     k.box(cu, peak + 0.1, out_ + 0.03, 0.09, 0.62, 0.09, timber)
   })
+}
+
+/** Windblown leaves collect on grit in the sheltered strip at the wall.
+ * Keep the irregular edge narrow and let a few leaves escape onto the walk. */
+function leafBank(k: Kit, from: Vec2, to: Vec2, depth: number) {
+  const rand = rng(Math.round(1900 + from[0] * 119 + from[1] * 17))
+  const x = to[0] - from[0],
+    z = to[1] - from[1]
+  const length = Math.hypot(x, z)
+  const at = (run: number, out: number): Vec2 => [
+    from[0] + (x * run - z * out) / length,
+    from[1] + (z * run + x * out) / length,
+  ]
+  const n = Math.ceil(length / 0.18)
+  let end = at(0, 0)
+  for (let i = 1; i <= n; i++) {
+    const run = (length * i) / n
+    const tip = at(run, i === n ? 0 : depth * (0.38 + rand(0.59)))
+    const edge = [at((length * (i - 1)) / n, 0)]
+    if (i > 1) edge.push(end)
+    if (i < n) edge.push(tip)
+    edge.push(at(run, 0))
+    k.convexGround(edge, 0.023, rand() < 0.4 ? 'aggregate:#755539' : 'aggregate:#69472f')
+    end = tip
+  }
+  for (let i = 0; i < 3; i++) {
+    const width = depth * (2.6 - i * 0.59)
+    leafDrift(
+      k,
+      [at(i * 0.14, i * 0.032), at(length, i * 0.051)],
+      width,
+      0.027 + i * 0.003,
+      i === 1 ? '#edc78f' : '#c69b66'
+    )
+  }
+}
+
+/** Courses of square flags carry across the fork and turn with the side path.
+ * The rougher stone beside the shrubs and thresholds keeps the colour of the grit. */
+function shedApproach(k: Kit) {
+  const rand = rng(8393370)
+  const flags = (u: number, v: number, across: number, deep: number, fall = 0) => {
+    const at = (x: number, z: number) => shed(x, z - fall * (x - u))
+    const face = (l: number, b: number, r: number, f: number, y: number, tint: string) =>
+      k.convexGround([at(l, b), at(l, f), at(r, f), at(r, b)], y, 'aggregate:' + tint)
+    face(u, v, u + 0.6 * across, v + 0.6 * deep, 0.011, '#635b4c')
+    const middle = ['#9e998e', '#a2a09a', '#b2aba3', '#aea99e', '#aaa6a0']
+    const edge = ['#898272', '#988f81', '#a1988d', '#978c7e']
+    for (let i = 0; i < across; i++)
+      for (let j = 0; j < deep; j++) {
+        const x = u + i * 0.6,
+          z = v + j * 0.6
+        const tones = x < 7.4 || z > -9.8 || (x < 10.3 && z > -11.1) || (x < 9.1 && z < -13) ? edge : middle
+        const lip = 0.004 + rand(0.003)
+        face(x + lip, z + lip, x + 0.6 - lip, z + 0.6 - lip, 0.017, tones[Math.floor(rand(tones.length))])
+      }
+  }
+  terrain(k, () => {
+    flags(6.4, -12.75, 9, 4)
+    flags(7.6, -13.35, 7, 1)
+    flags(8.8, -13.95, 5, 1)
+    flags(10, -10.35, 3, 3)
+    flags(11.8, -11.55, 5, 5)
+    flags(11.8, -13.35, 5, 2, 0.117)
+    // Fill the short taper where the two grids leave a narrow strip of bed.
+    k.convexGround(
+      [shed(11.8, -12.15), shed(11.8, -11.55), shed(14.8, -11.55), shed(14.8, -12.501)],
+      0.013,
+      'aggregate:#71634d'
+    )
+    leafBank(k, shed(14.66, -8.32), shed(10.39, -9.11), 0.45)
+    leafBank(k, shed(10.43, -10.37), shed(6.4, -10.37), 0.29)
+    leafBank(k, shed(10.42, -9.12), shed(10.42, -10.36), 0.34)
+    leafBank(k, shed(11.52, -11.55), shed(11.53, -13.59), 0.19)
+    leafBank(k, shed(6.53, -12.19), shed(9.35, -13.94), 0.26)
+    leafBank(k, shed(14.8, -11.97), shed(11.8, -11.62), 0.33)
+  })
+  const [x, z] = store.bollard
+  rigid(k, k.ground(x, z), () => {
+    k.cyl(x, 0.19, z, 0.119, 0.124, 0.5, 'enamel:#1c2128', 10)
+    k.cyl(x, 0.55, z, 0.117, 0.117, 0.22, '#e0c878', 10)
+    k.cyl(x, 0.745, z, 0.122, 0.124, 0.17, 'enamel:#252b37', 10)
+  })
+  bedding(k, shed, [12.13, -11.99, 14.56, -11.57], 86, '#658f49')
+  bedding(k, shed, [5.14, -11.14, 5.57, -10.51], 20, '#4a783e')
+  bedding(k, shed, [8.2, -14.14, 9.52, -13.83], 44, '#57774a')
+  // The hedge slopes down to the approach, outside the wide arched doors.
+  const line = [
+    [4.12, -11.57, 1.92, 3.04],
+    [4.91, -11.48, 1.57, 2.48],
+    [5.49, -12.18, 1.41, 2.17],
+    [6.16, -12.47, 1.43, 1.73],
+    [6.84, -13.04, 1.4, 1.41],
+    [7.59, -13.36, 1.22, 0.86],
+    [8.24, -13.65, 0.91, 0.41],
+  ]
+  for (const [u, v, w, h] of line) {
+    const [px, pz] = shed(u, v)
+    rigid(k, k.ground(px, pz), () =>
+      leafyShrub(k, [px, -0.04, pz], w, h, foliage(h > 2 ? '#527039' : '#628945'), {
+        seed: rand(6),
+        cards: Math.round(68 * h),
+        size: 0.33 + 0.083 * h,
+      })
+    )
+  }
+}
+
+/** Lower boughs of the two existing surveyed trees beside the walk. */
+function shedBranches(k: Kit) {
+  const rand = rng(8393371)
+  const bough = (root: Vec2, joint: P3, tips: P3[], finish: string) => {
+    const at = ([u, h, v]: P3): P3 => {
+      const [x, z] = shed(u, v)
+      return [x, h, z]
+    }
+    const fork = at(joint)
+    rigid(k, k.ground(...root), () => {
+      k.rod(root[0], 4.91, root[1], ...fork, 0.062, 'bark:#695340', 6)
+      for (const point of tips) {
+        const tip = at(point)
+        k.rod(...fork, ...tip, 0.025, 'bark:#5d513f', 5)
+        leafSprays(k, tip, 0.69, foliage(finish), rand, 132)
+      }
+    })
+  }
+  bough(
+    [-732, -1181.5],
+    [14.52, 4.66, -11.98],
+    [
+      [13.76, 3.68, -12.04],
+      [13.29, 4.32, -12.44],
+      [12.73, 4.18, -12.25],
+      [12.36, 4.57, -12.48],
+    ],
+    '#70914a'
+  )
+  bough(
+    [-739, -1195],
+    [7.9, 4.36, -15.97],
+    [
+      [7.68, 3.21, -13.59],
+      [8.42, 3.83, -13.94],
+      [8.95, 4.06, -14.16],
+    ],
+    '#4d7842'
+  )
 }
 
 const place: Place = {
@@ -542,6 +886,10 @@ const place: Place = {
     hedge(k, boundary, 1.7, 0.9, '#a3b878')
     yield
     parterre(k)
+    yield
+    shedApproach(k)
+    yield
+    shedBranches(k)
     yield
     // A blue-green gate beside the house, then plain boards.
     for (const [i, line] of boards.entries())
