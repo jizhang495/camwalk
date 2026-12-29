@@ -1,4 +1,5 @@
 import type { Kit } from './kit'
+import { corinthianCapital } from './corinthian'
 import { limestone } from './limestone'
 import { panel, windowGlass } from './wallPanel'
 
@@ -13,26 +14,11 @@ const rebate = limestone('#685d51', 0.62)
 const coping = limestone('#958f86', 0.46)
 const urn = limestone('#777570', 0.48)
 const paint = '#faf9f5'
+const capital = 'honedStone:#cfcbc1'
+// The George Rex south view supplies only the main pediment relief.
 const photograph = 'senate:#ffffff'
 const uv = (x: number, y: number): [number, number] => [x / 1600, 1 - y / 1060]
-// Retain the George Rex south view only for the fine carving on the
-// capitals and the relief in the main pediment. Axes are in image pixels.
-const axes = [246, 344, 446, 549, 664, 787, 921, 1063, 1211, 1373]
 type V = [number, number, number]
-function capital(k: Kit, x: number, z: number, u: number, span: number) {
-  const top = 452 - u * 0.078
-  const l = x - 0.64,
-    r = x + 0.64,
-    face = z + 0.147
-  const a: V = [l, 9.671, face],
-    c: V = [r, 10.963, face]
-  const p = uv(u - span, top + 41),
-    q = uv(u + span, top - 2)
-  k.box(x, 10.307, z - 0.024, 1.248, 1.26, 0.327, ashlar)
-  k.box(x, 9.665, z + 0.022, 1.121, 0.082, 0.258, reveal)
-  k.tri(a, [r, 9.671, face], c, photograph, [p, uv(u + span, top + 41), q])
-  k.tri(a, c, [l, 10.963, face], photograph, [p, q, uv(u - span, top - 2)])
-}
 
 // The cylinders previously swallowed most of the rods on the shafts.
 // Sweep the visible two thirds of a tapered, 24-flute column instead.
@@ -309,21 +295,19 @@ function front(k: Kit, wide: boolean, entry: boolean) {
   for (const s of [-1, 1]) {
     k.box(s * (end - 0.44), 6, 0.116, 0.84, 11.94, 0.24, ashlar)
     k.box(s * (end - 0.44), 0.596, 0.16, 1.08, 1.18, 0.46, plinth)
-    capital(k, s * (end - 0.44), 0.165, s < 0 ? 205 : 1463, s < 0 ? 19 : 32)
+    // The narrower end pilasters meet at right angles at the corner.
+    corinthianCapital(k, s * (end - 0.44), 9.641, 0.236, false, capital, 1.052)
   }
   for (let i = 0; i <= count; i++) {
     const x = start + i * bay,
       center = Math.abs(x) < bay * 2
-    const j = wide ? i : i + 3
-    const u = axes[j],
-      span = (axes[Math.min(j + 1, 9)] - axes[Math.max(j - 1, 0)]) * (j === 0 || j === 9 ? 0.213 : 0.106)
     const z = center ? 0.42 : 0.165
     if (center) shaft(k, x)
     else k.box(x, 5.59, 0.115, 1.01, 8.81, 0.167, ashlar)
     k.box(x, 0.53, 0.15, 1.193, 1.06, z + 0.32, plinth)
     k.box(x, 1.103, 0.144, 1.31, 0.144, z + 0.43, carved)
     k.box(x, 1.236, 0.136, 1.14, 0.132, z + 0.4, ashlar)
-    capital(k, x, z, u, span)
+    corinthianCapital(k, x, 9.641, center ? 0.148 : 0.199, center, capital)
   }
   // The portico stands forward over the central three arches.
   if (entry) k.box(0, 11.481, 0.235, 2 * ped - 0.59, 1.29, 0.518, ashlar)
