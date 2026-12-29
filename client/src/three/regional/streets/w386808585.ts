@@ -26,7 +26,7 @@ import type { StreetStudy } from '../streetStudies'
 //
 // Estimates: 149, 151, 157, 201, 211, 219 to 221, 229, 231, 158 to 170, 174 and 196 where the
 // photographs show only part or none, the party lines from 189 to 201, all backs and garden
-// fences, the shop windows of 175 to 179, the flats behind 220 apart from their heights and brick.
+// fences and the flats behind 220 apart from their heights and brick.
 const grey = 'gault:#9f9070',
   dark = 'gault:#8f8268',
   pale = 'gault:#c4b48a',
@@ -177,48 +177,6 @@ export default {
           },
         ],
       ],
-    },
-    // The takeaway at 175 and the shop at 177 to 179, which is cut to a point by Searle Street.
-    {
-      type: 'shopRow',
-      edge: 2,
-      eaves: 5.5,
-      ridge: 6.8,
-      depth: 6,
-      wall: buff,
-      stack: 'none',
-      frame: '#6a2f26',
-      doorStyle: 'none',
-      doorLintel: false,
-      shop: { paint: scarlet, fascia: '#e0b92c', door: 'right', stall: 0.55 },
-      upperWindows: [
-        [0.28, 1.2, 2],
-        [0.75, 1.2, 2],
-      ],
-      rear: 5.4,
-      outrigger: false,
-      homes: [['w136625338', 'R']],
-    },
-    {
-      type: 'shopRow',
-      edge: 2,
-      eaves: 5.5,
-      ridge: 6.9,
-      depth: 6.4,
-      wall: grey,
-      stackWall: grey,
-      doorStyle: 'none',
-      doorLintel: false,
-      shop: { paint: '#4b5056', door: 'middle' },
-      upperWindows: [
-        [0.18, 0.98, 1],
-        [0.5, 0.98, 1],
-        [0.82, 0.98, 1],
-      ],
-      stack: 'far',
-      rear: 3,
-      outrigger: false,
-      homes: [['w136625345', 'L']],
     },
     // 181 to 187 and 189 to 201, on the pavement. Their doors stand in pairs under round heads.
     {
@@ -691,6 +649,52 @@ export default {
     },
   ],
   blocks: [
+    // 175, Golden Dragon. The 2019 survey steps from a low deck to ~5.8 m behind it.
+    // The pitched returns on the west side of the outline belong to the next gable
+    // in Stephen Craven's 2024 photograph. Frontage and forecourt in blocks/w136625338.ts.
+    [
+      'w136625338',
+      'store',
+      {
+        front: 2,
+        floors: 2,
+        eaves: 5.8,
+        ridge: 5.8,
+        overhang: 0,
+        cover: 'felt:#595858',
+        trim: '#433b32',
+        wall: buff,
+        frame: '#6a2f26',
+        bars: [
+          { at: [-0.6, 6, 0, 5.4], eaves: 3.35, ridge: 3.35, parapet: 0.69 },
+          { at: [-0.6, 6, 5.2, 12.1] },
+        ],
+        walls: { 0: ['ww', 'wd'], 2: ['.'] },
+      },
+    ],
+    // 177–179, art-K and Nutters in Stephen Craven's April 2024 photograph.
+    // Clip one gable roof to the corner with Searle Street. EA returns
+    // fall to about 4.8 m at the back. Shopfronts and stacks in blocks/w136625345.ts.
+    [
+      'w136625345',
+      'store',
+      {
+        front: 2,
+        floors: 2,
+        roof: 'gable',
+        ridges: 'along',
+        eaves: 5.5,
+        ridge: 7,
+        ridgeAt: 3.1,
+        rearEaves: 4.8,
+        bars: [{ at: [0, 11.5, 0, 8.11] }],
+        overhang: 0.075,
+        trim: '#c7c6bb',
+        gutter: '#cecfc6',
+        wall: white,
+        walls: { 0: ['www', 'wdw'], 2: ['.'] },
+      },
+    ],
     // Flats at 188 with a steep slate storey. The outline runs to a point in the east.
     [
       'w136647988',
@@ -796,9 +800,9 @@ export default {
         storey: 2.75,
         eaves: 5.5,
         ridge: 8,
-        wall: yellow,
-        cover: 'slate:#66686c',
-        trim: '#1f5a46',
+        wall: 'gault:#a89268:#95836a:0.72',
+        cover: 'slate:#535555',
+        trim: '#153e37',
         gutter: ink,
         lintel: stone,
         sill: '#1f5a46',
@@ -806,11 +810,12 @@ export default {
         glazing: 'top',
         door: '#54202a',
         canopy: 'none',
-        stacks: [[5, 3.6, 2]],
-        stackWall: yellow,
+        // The gable rises farther back along French's Road. Retain the
+        // 8 m ridge. The lower eaves reach about 5.1 m at the setback.
+        // The four street faces and flues are detailed in the pub model.
         bars: [
-          { at: [-1.2, 5.4, 0, 8.6], ridges: 'along' },
-          { at: [5.3, 15, 2.2, 9], ridges: 'along', ridge: 6.5 },
+          { at: [-1.2, 5.4, 0, 8.6], ridges: 'along', ridgeAt: 6.1 },
+          { at: [5.3, 15, 2.2, 9], ridges: 'along', eaves: 4.8, ridge: 6.5 },
           { at: [1.2, 6.5, 8.4, 14.8], ridges: 'across', eaves: 4.7, ridge: 5.4 },
           { at: [6.4, 19, 8.8, 15], roof: 'flat', eaves: 2.9, ridge: 2.9 },
           { at: [1.2, 19, 14.6, 21.5], roof: 'flat', eaves: 2.9, ridge: 2.9 },
@@ -831,8 +836,8 @@ export default {
             at: [5.5, 6.85, 1.1, 2.9],
             eaves: 2.45,
             ridge: 2.45,
-            wall: yellow,
-            trim: '#1f5a46',
+            wall: 'gault:#a39070:#9d8468:0.7',
+            trim: '#153e37',
             door: '#54202a',
             walls: { 0: ['d'], 1: ['.'], 2: ['.'], 3: ['.'] },
           },

@@ -42,12 +42,18 @@ export default {
   // cars are estimates. See places/windsorVerges for the marked bays.
   parking: [
     [0, 21.2, -1.96, 4],
-    [0, 53.5, -1.94, 6],
-    [0, 73.4, -1.98, 2],
+    [0, 53.5, -1.94, 2],
+    [0, 73.4, -1.98, 4],
     [0, 113.3, -1.93, 7],
     [0, 149.7, -1.98, 0],
   ],
   posts: [
+    // Slender lamps on opposite verges and a timber pole near the
+    // north-east houses, estimated between the drops in windsorVerges.
+    // Hugh Venables, 11 March 2013, https://www.geograph.org.uk/photo/3378980
+    [0, -1, 7.8, 'lamp', 0.37],
+    [0, -1, 51.55, 'pole', 0.38],
+    [0, 1, 61.3, 'lamp', 0.38],
     [0, -1, 93, 'lamp'],
     [0, -1, 129, 'lamp'],
     [0, 1, 154, 'lamp'],

@@ -35,6 +35,8 @@ export default {
       {
         ...works,
         front: 2,
+        // Quieter buff stocks with dark pointing on the flat-roofed range.
+        wall: 'gault:#95866e:#544a41:0.78',
         cover: 'felt:#66645e',
         eaves: 5.2,
         parapet: 0.15,

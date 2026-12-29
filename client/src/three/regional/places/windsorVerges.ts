@@ -1,8 +1,12 @@
 import type { Vec2 } from '../../../geo'
+import { rigid, type Kit } from '../../kit'
+import { homePlans, toWorld } from '../homePlan'
 import { kerbside, road, walk, type Kerbside } from '../kerbside'
 import { streetParking } from '../parking'
 import type { Place } from '../placePainters'
-import { strip } from '../ruralParts'
+import type { P3 } from '../placeParts'
+import { strip, thicket } from '../ruralParts'
+import { walkTrees } from './plans/windsorVerges'
 
 // Windsor Road towards Oxford Road, April 2026. Both asphalt walks
 // run behind grass and trees. Marked parking bays on the left.
@@ -151,6 +155,73 @@ const easternBays: Vec2[] = [
   [139.2, 144.55],
 ]
 
+// Hugh Venables, 11 March 2013, https://www.geograph.org.uk/photo/3378980
+// Both grey trunks broaden at the roots. Follow the existing seeded
+// stems to the first boughs. Their crowns and walking guards stay put.
+function bole(k: Kit, [x, z]: Vec2, dx: number, dz: number, width: number) {
+  const ring = (y: number, r: number) =>
+    Array.from({ length: 11 }, (_, i): P3 => {
+      const a = (i * Math.PI) / 5 + 0.08 * y
+      const radius = width * r * (1 + 0.09 * Math.sin(3 * a + y))
+      return [x + dx * (y + 0.13) + radius * Math.cos(a), y, z + dz * (y + 0.13) + radius * Math.sin(a)]
+    })
+  rigid(k, k.ground(x, z), () => {
+    let foot = ring(-0.08, 1.48)
+    for (const [y, r] of [
+      [0.23, 1.19],
+      [1.18, 1],
+      [1.97, 0.83],
+      [2.62, 0.57],
+      [2.96, 0.2],
+    ]) {
+      const top = ring(y, r)
+      for (let i = 0; i < 10; i++) {
+        const [a, b, c, d] = [foot[i], top[i], top[i + 1], foot[i + 1]]
+        const bark = y < 0.3 ? 'bark:#514e41' : 'bark:#898680'
+        const s = i / 10,
+          t = (i + 1) / 10,
+          v = a[1] * 0.84,
+          u = y * 0.84
+        k.tri(a, b, c, bark, [
+          [s, v],
+          [s, u],
+          [t, u],
+        ])
+        k.tri(a, c, d, bark, [
+          [s, v],
+          [t, u],
+          [t, v],
+        ])
+      }
+      foot = top
+    }
+  })
+}
+
+// The street study already clips the hedges at every gate. Keep the
+// sprays on those runs and give the near returns a softer, stepped top.
+function* westHedges(k: Kit) {
+  for (const id of ['w161887769', 'w886042250', 'w161887797', 'w886042249']) {
+    for (const { frame, garden } of homePlans.get(id) ?? []) {
+      for (const { kind, a, b, height } of garden?.items ?? []) {
+        if (kind !== 'hedge') continue
+        const length = Math.hypot(b[0] - a[0], b[1] - a[1])
+        const along = (s: number) =>
+          toWorld(frame, [a[0] + ((b[0] - a[0]) * s) / length, a[1] + ((b[1] - a[1]) * s) / length])
+        const end = Math.abs(b[0] - a[0]) > 0.45 ? length : Math.min(length, 1.8)
+        thicket(k, [along(0.18), along(end - 0.18)], 0.61, height + 0.11, {
+          core: ['#415735', '#354c31', '#485835'],
+          tints: ['#849370', '#687e58', '#98a084'],
+          rough: 0.095,
+          sprays: 17,
+          size: 0.37,
+        })
+      }
+    }
+    yield
+  }
+}
+
 export default {
   ribbon(k, f, index, section) {
     const { half, d } = section
@@ -196,6 +267,19 @@ export default {
     if (!first) strip(k, section, -3.13, -3, walk, -0.001, 148.65 / d, 150.3 / d)
     streetParking(k, f.id, index)
     if (index) return
+
+    // A slotted gully just before the south-west drive, looking west.
+    // https://www.geograph.org.uk/photo/3378980 (11 March 2013)
+    if (first) {
+      strip(k, section, 2.57, 2.99, 'metal:#706e6a', -0.003, 78.75 / d, 79.29 / d)
+      strip(k, section, 2.61, 2.95, 'grate:#514f4e', 0, 78.79 / d, 79.25 / d)
+      k.later?.(function* () {
+        bole(k, walkTrees[0], -0.067, 0.055, 0.107)
+        bole(k, walkTrees[1], 0.054, -0.027, 0.096)
+        yield
+        yield* westHedges(k)
+      })
+    }
 
     // Break the white line at every drive. Two short returns face the
     // kerb at each end of a bay, leaving the road centre unmarked.

@@ -1,3 +1,4 @@
+import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 
 // Windsor Road. Environment Agency 1 m first and last returns above
@@ -9,13 +10,20 @@ import type { PlacePlan } from '../../places'
 // estimated in the clear grass between drives. Allow 0.6–1.2 m of growth
 // since 2019 for four small trees beside the walks. Spread and survival of
 // individual trees are uncertain. April 2026 views in ../windsorVerges.ts.
+export const walkTrees: Vec2[] = [
+  [-832.8, -2092.32],
+  [-819.78, -2078.54],
+]
 export default {
   ways: ['w4076085', 'w1113776313', 'w1204501395', 'w136841242'],
   trees: [
     // Western end to the cycle link
     [-848.05, -2121.13, 9.8, 6.4],
-    [-831.63, -2093.42, 7.1, 6.1],
-    [-818.57, -2079.69, 5.2, 3.5],
+    // Two stems on the walk side of the grass, looking north-west in
+    // https://www.geograph.org.uk/photo/3378980 (11 March 2013).
+    // Keep the survey stations and crowns. The offsets are estimates.
+    [...walkTrees[0], 7.1, 6.1],
+    [...walkTrees[1], 5.2, 3.5],
     [-811.88, -2083.01, 4.8, 3.6],
     [-806.04, -2066.42, 6.3, 4.6],
     [-793.54, -2053.33, 6.4, 4.6],

@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "art-K",
+      "address": "177–179 Victoria Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Golden_Dragon_and_Nutters,_Victoria_Road,_Cambridge_-_geograph.org.uk_-_7785743.jpg",
+      "windows": "Stephen Craven, Geograph, 27 April 2024 (CC BY-SA 2.0). Left beside Golden Dragon, the studio has a glazed door with a transom, a white sign with colourful ends, a single display pane and a blue painted brick plinth."
+    },
+    {
+      "name": "Nutters Hairdressing",
+      "address": "177–179 Victoria Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Golden_Dragon_and_Nutters,_Victoria_Road,_Cambridge_-_geograph.org.uk_-_7785743.jpg",
+      "windows": "The same photograph shows a grey fascia, a recessed door under a round fanlight and a broad window screened at the bottom. Three narrow two-over-two sashes cross the white painted brickwork above both shops."
+    }
+  ],
+  "issues": [
+    "The Victoria Road street study groups 177–179 on the footprint mapped as Nutters. The photograph establishes the signs in April 2024. Individual unit numbers and current occupancy are unconfirmed.",
+    "The December 2019 Environment Agency height survey suggests a ridge near 7 m and a rear slope falling to 4.8 m. The flues, rear windows and extent of the forecourt are estimates. The far stack is only partly visible.",
+    "Doorway depths, window displays, artwork and typefaces are approximations."
+  ],
+  "lastVerified": "2026-12-29"
+}

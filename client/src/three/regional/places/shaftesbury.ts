@@ -1,6 +1,8 @@
 import type { Vec2 } from '../../../geo'
+import { rigid, type Kit } from '../../kit'
+import { clump, foliage, leafyShrub } from '../../plants'
 import type { Place } from '../placePainters'
-import { alongParts, gardenWall, hedge, pave, shrub } from '../placeParts'
+import { alongParts, gardenWall, hedge, pave, sheet, shrub, type P3 } from '../placeParts'
 import { doubleYellows } from '../residentialLines'
 import { villas } from '../shaftesburyVillas'
 import plan from './plans/shaftesbury'
@@ -134,6 +136,68 @@ const planting: Vec2[] = [
   [899.66, 1461.7],
   [900.03, 1463.2],
 ]
+// No. 4, looking southeast in May 2021. The northern gate pier is taller
+// and carries a small dark plate. Its lettering is too small to resolve.
+// https://www.geograph.org.uk/photo/6855784
+function churchPier(k: Kit, x: number, gate: boolean) {
+  const h = gate ? 1.938 : 1.632
+  k.box(x, h / 2 - 0.079, 0, 0.417, h + 0.158, 0.417, 'stock:#e6dec7:#aa9f87:0.56')
+  k.box(x, h - 0.029, 0, 0.472, 0.091, 0.472, 'honedStone:#ad9e85')
+  const cap = 'honedStone:#c5b59a'
+  const corner = (angle: number, z: number): P3 => [x + 0.236 * Math.cos(angle), h + 0.161 * Math.sin(angle), z]
+  for (let j = 0; j < 6; j++) {
+    const a = (j * Math.PI) / 6,
+      b = ((j + 1) * Math.PI) / 6
+    sheet(k, [corner(a, 0.231), corner(a, -0.231), corner(b, -0.231), corner(b, 0.231)], cap)
+    k.tri([x, h, 0.231], corner(a, 0.231), corner(b, 0.231), cap)
+    k.tri([x, h, -0.231], corner(b, -0.231), corner(a, -0.231), cap)
+  }
+  if (gate) {
+    k.box(x, 1.591, 0.213, 0.351, 0.265, 0.029, 'metal:#baa684')
+    k.box(x, 1.591, 0.229, 0.332, 0.246, 0.01, 'enamel:#2b3034')
+  }
+}
+
+// The photograph shows a narrow raised strip beside the northern bay,
+// pots at its ends and low planting behind the ironwork. Keep both drives
+// and the flagged approach free of stems. Shrub extents are estimates.
+function* churchApproach(k: Kit, drive: Vec2[]) {
+  pave(k, drive, -0.029, 'asphalt:#ab9f96')
+  const kerb: Vec2[] = [
+    [907.82, 1486.77],
+    [908.81, 1492.89],
+  ]
+  pave(k, [[909.34, 1486.53], ...kerb, [910.33, 1492.64]], -0.013, 'flags:#b0a794')
+  yield* alongParts(k, kerb, 1.05, (d) => k.box(0, 0.004, 0, d - 0.008, 0.074, 0.123, 'honedStone:#837b6b'))
+  const pots: Vec2[] = [
+    [908.94, 1487.07],
+    [909.73, 1492.51],
+  ]
+  for (const [x, z] of pots) {
+    rigid(k, k.ground(x, z), () => {
+      k.cyl(x, 0.137, z, 0.231, 0.173, 0.31, '#865039', 8)
+      k.cyl(x, 0.294, z, 0.243, 0.243, 0.074, '#ac7450', 8)
+      leafyShrub(k, [x, 0.316, z], 0.48, 0.436, foliage('#557336'))
+    })
+  }
+  yield
+  for (let i = 0; i < 11; i++) {
+    const x = 902.69 + 0.059 * i,
+      z = 1489.52 + 0.355 * i
+    rigid(k, k.ground(x, z), () =>
+      clump(k, [x, 0, z], 0.75 + (i % 3) * 0.092, 0.64, '#a4bd72', { seed: i, cards: 7 })
+    )
+  }
+  yield
+  // Under the crown in the south bed, then beyond the turning drive.
+  shrub(k, 904.74, 1498.57, 1.57, '#475e30')
+  shrub(k, 905.66, 1499.48, 1.26, '#63773c')
+  shrub(k, 906.35, 1498.25, 1.38, '#40562f')
+  yield
+  shrub(k, 905.82, 1505.86, 2.41, '#667940')
+  shrub(k, 908.36, 1505.39, 2.64, '#495e30')
+}
+
 const place: Place = {
   homes: villas,
   *paint(k) {
@@ -142,6 +206,10 @@ const place: Place = {
     doubleYellows(k, 'w4040827', [0, 65], [0, 174.43])
     yield
     for (const [i, line] of drives.entries()) {
+      if (i === 7) {
+        yield* churchApproach(k, line)
+        continue
+      }
       pave(
         k,
         line,
@@ -188,6 +256,10 @@ const place: Place = {
             k.box((n / count - 0.5) * d, (foot + top) / 2, 0, 0.022, top - foot, 0.022, iron)
           for (const x of last ? [-d / 2, d / 2] : [-d / 2]) {
             const pier = !school && (x === d / 2 || j === 0)
+            if (pier && (id === 'rail-four' || id === 'rail-four-south')) {
+              churchPier(k, x, id === 'rail-four' && j === 0 && x < 0)
+              continue
+            }
             k.box(x, top / 2 - 0.06, 0, pier ? 0.39 : 0.06, top + 0.21, pier ? 0.39 : 0.06, pier ? stock : iron)
             if (pier) k.box(x, top + 0.09, 0, 0.49, 0.135, 0.49, 'stone:#d9ceba')
           }

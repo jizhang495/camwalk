@@ -6,6 +6,7 @@ import { panel } from '../wallPanel'
 import { deck, opening } from './accordiaParts'
 import { pierced, type Opening } from './ironworksParts'
 import { sheet, stack, threshold, walls, type P3 } from './placeParts'
+import { wallIvy } from './wallIvy'
 
 // Brooklands Avenue Conservation Area Appraisal, 2013, pp.18–19, 43–44.
 // https://www.greatercambridgeplanning.org/media/1614/brooklands-avenue-conservation-area-appraisal-2013.pdf
@@ -52,7 +53,7 @@ export function hip(
   if (r) for (const start of [q, m]) k.rod(...start, ...v, 0.063, finish, 5)
 }
 
-function fan(k: Kit, x: number, y: number, r: number, paint = stone) {
+function fan(k: Kit, x: number, y: number, r: number, paint = stone, spokes = true) {
   const cut = (angle: number, rad: number, z: number): P3 => [
     x + Math.cos(angle) * rad,
     y + Math.sin(angle) * rad,
@@ -64,9 +65,10 @@ function fan(k: Kit, x: number, y: number, r: number, paint = stone) {
       b = ((i + 1) * Math.PI) / count
     k.tri([x, y, 0.046], cut(a, r, 0.046), cut(b, r, 0.046), 'glass:#475760')
     sheet(k, [cut(a, r, 0.072), cut(a, r + 0.152, 0.072), cut(b, r + 0.152, 0.072), cut(b, r, 0.072)], paint)
-    if (i > 0 && i % 2 === 0) k.tri([x, y, 0.052], cut(a - 0.014, r, 0.052), cut(a + 0.014, r, 0.052), white)
+    if (spokes && i > 0 && i % 2 === 0)
+      k.tri([x, y, 0.052], cut(a - 0.014, r, 0.052), cut(a + 0.014, r, 0.052), white)
   }
-  k.box(x, y + r + 0.069, 0.077, 0.17, 0.23, 0.091, stone)
+  k.box(x, y + r + 0.069, 0.077, 0.17, 0.23, 0.091, paint)
 }
 
 export function sash(
@@ -76,13 +78,14 @@ export function sash(
   w: number,
   h: number,
   ornate = false,
-  lights: 1 | 2 | 3 = 1
+  lights: 1 | 2 | 3 = 1,
+  trim = stone
 ): Opening {
-  k.box(x, y - 0.065, 0.035, w + 0.29, 0.13, 0.28, stone)
+  k.box(x, y - 0.065, 0.035, w + 0.29, 0.13, 0.28, trim)
   if (ornate) {
-    for (const s of [-1, 1]) k.box(x + s * (w / 2 + 0.061), y + h / 2, 0.03, 0.122, h, 0.147, stone)
-    k.box(x, y + h + 0.075, 0.042, w + 0.33, 0.15, 0.18, stone)
-  } else panel(k, x, y + h + 0.065, 0.012, w + 0.17, 0.13, stone)
+    for (const s of [-1, 1]) k.box(x + s * (w / 2 + 0.061), y + h / 2, 0.03, 0.122, h, 0.147, trim)
+    k.box(x, y + h + 0.075, 0.042, w + 0.33, 0.15, 0.18, trim)
+  } else panel(k, x, y + h + 0.065, 0.012, w + 0.17, 0.13, trim)
   return opening(
     x,
     y,
@@ -93,33 +96,45 @@ export function sash(
       else plainSash(k, 0, h / 2, 0.012, w, h)
     },
     0.155,
-    stone
+    trim
   )
 }
 
-export function doorway(k: Kit, x: number, base: number, step: number, paint: string, columns = false) {
+export function doorway(
+  k: Kit,
+  x: number,
+  base: number,
+  step: number,
+  paint: string,
+  columns: boolean | 'church' = false
+) {
   const h = 2.21
   const w = 1.32
+  const church = columns === 'church',
+    trim = church ? porchStone : stone
   for (const s of [-1, 1]) {
-    k.box(x + s * 0.764, step + h / 2, 0.057, 0.21, h, 0.2, stone)
-    k.box(x + s * 0.765, step + h, 0.074, 0.3, 0.13, 0.24, stone)
+    k.box(x + s * 0.764, step + h / 2, 0.057, 0.21, h, 0.2, trim)
+    k.box(x + s * 0.765, step + h, 0.074, 0.3, 0.13, 0.24, trim)
   }
-  fan(k, x, step + h, w / 2)
-  for (let j = 0; j < 3; j++)
-    k.box(
-      x,
-      (step + base - j * 0.145) / 2,
-      0.19 + j * 0.245,
-      1.93 + j * 0.18,
-      Math.max(0.08, step - j * 0.145 - base),
-      0.42,
-      stone
-    )
+  fan(k, x, step + h, w / 2, trim, !church)
+  if (church) k.at(x, 0, 0, 0, () => churchSteps(k, base, step))
+  else {
+    for (let j = 0; j < 3; j++)
+      k.box(
+        x,
+        (step + base - j * 0.145) / 2,
+        0.19 + j * 0.245,
+        1.93 + j * 0.18,
+        Math.max(0.08, step - j * 0.145 - base),
+        0.42,
+        stone
+      )
+  }
   if (columns) {
     for (const s of [-1, 1]) {
-      k.cyl(x + s * 1.15, step + 1.62, 1.06, 0.129, 0.18, 3.22, stone, 10)
-      for (const y of [step + 0.16, step + 3.11]) k.box(x + s * 1.15, y, 1.06, 0.43, 0.23, 0.43, stone)
-      k.box(x + s * 1.15, step + 1.58, 0.08, 0.36, 3.16, 0.21, stone)
+      k.cyl(x + s * 1.15, step + 1.62, 1.06, 0.129, 0.18, 3.22, trim, 10)
+      for (const y of [step + 0.16, step + 3.11]) k.box(x + s * 1.15, y, 1.06, 0.43, 0.23, 0.43, trim)
+      k.box(x + s * 1.15, step + 1.58, 0.08, 0.36, 3.16, 0.21, trim)
     }
     k.box(x, step + 0.006, 0.64, 2.91, 0.115, 1.42, stone)
     k.box(x, step + 3.26, 0.69, 3.08, 0.21, 1.55, stone)
@@ -133,6 +148,10 @@ export function doorway(k: Kit, x: number, base: number, step: number, paint: st
     (k, w, h, d) => {
       k.box(0, h / 2, 0.021, w, h, 0.06, paint)
       for (const s of [-1, 1]) {
+        if (church) {
+          churchPanels(k, s * 0.299, paint)
+          continue
+        }
         k.box(s * 0.337, h / 2, 0.079, 0.054, h, 0.073, paint)
         for (let j = 0; j < 2; j++) {
           panel(k, s * 0.299, 0.508 + 0.996 * j, 0.063, 0.43, 0.76, j ? 'glass:#3c4952' : '#303734')
@@ -143,7 +162,7 @@ export function doorway(k: Kit, x: number, base: number, step: number, paint: st
       k.box(0, 0.011, d / 2, w, 0.05, d + 0.04, stone)
     },
     0.31,
-    stone
+    trim
   )
 }
 
@@ -156,7 +175,8 @@ function bay(
   levels: 1 | 2,
   finish: string,
   foot: number,
-  arched = false
+  arched = false,
+  paint?: (width: number, side: number) => void
 ) {
   const top = storey * levels
   const ring: Vec2[] = [
@@ -172,6 +192,7 @@ function bay(
         d = length(a, b),
         u = mix(a, b, 0.5)
       k.at(u[0], 0, u[1], yawOf(a, b), () => {
+        if (paint) return paint(d, i)
         panel(k, 0, (top + foot) / 2, 0, d, top - foot, finish)
         for (let f = 0; f < levels; f++) {
           const sill = storey * f + storey * 0.25,
@@ -211,29 +232,203 @@ function frontGable(k: Kit, x: number, y: number, half: number, h: number, wall:
   k.at(0, 0, 0.16, 0, () => fan(k, x, y + h * 0.37, 0.33))
 }
 
+// No. 4, Mr Ignavy, 31 May 2021, looking southeast across Shaftesbury Road.
+// https://www.geograph.org.uk/photo/6855784
+// The southern bay is largely behind trees. Repeat the northern joinery
+// there and estimate the climber, plinth, stair rise and ironwork.
+const churchBrick = 'mixedStock:#d9e7ee:#afa99b:0.54'
+const churchBase = 'stock:#fff1cd:#c5b9a0:0.55'
+const dressing = 'honedStone:#dbd3c1'
+const bayStone = 'honedStone:#ac987a'
+const porchStone = 'honedStone:#cbbca3'
+
+// Brooklands appraisal, Appendix 2, p. 44. The two upper door lights
+// have round heads beneath a single plain semicircular fanlight.
+function churchPanels(k: Kit, x: number, paint: string) {
+  const glass = 'glass:#45535a',
+    head = 1.835,
+    radius = 0.212
+  panel(k, x, 0.538, 0.059, 0.452, 0.774, '#182726')
+  panel(k, x, 0.538, 0.065, 0.374, 0.69, paint)
+  k.box(x, 0.994, 0.071, 0.484, 0.065, 0.044, paint)
+  panel(k, x, head - 0.394, 0.063, 2 * radius, 0.788, glass)
+  const rim = (a: number): P3 => [x + radius * Math.cos(a), head + radius * Math.sin(a), 0.063]
+  for (let i = 0; i < 8; i++)
+    k.tri([x, head, 0.063], rim((i * Math.PI) / 8), rim(((i + 1) * Math.PI) / 8), glass)
+}
+
+function churchSteps(k: Kit, base: number, step: number) {
+  // The landing projects 1.35 m. Start the flight beyond its front edge.
+  const rise = 0.174,
+    run = 0.274,
+    rail = 'enamel:#302e2e'
+  k.box(0, (step + base) / 2, 0.65, 2.77, step - base, 1.3, churchBase)
+  for (let j = 1; j <= 4; j++) {
+    const y = step + 0.064 - rise * j
+    k.box(0, (base + y) / 2, 1.35 + run * (j - 0.5), 1.98, y - base, run, dressing)
+  }
+  for (const s of [-1, 1]) {
+    const x = s * 0.904
+    k.rod(x, step + 0.97, 1.35, x, step + 0.97 - 4 * rise, 1.35 + 4 * run, 0.026, rail, 6)
+    for (let j = 0; j <= 8; j++) {
+      const top = step + 0.97 - (rise * j) / 2
+      const bottom = step + 0.05 - Math.ceil(j / 2) * rise
+      const w = j % 8 ? 0.024 : 0.048
+      k.box(x, (top + bottom) / 2, 1.33 + (run * j) / 2, w, top - bottom, w, rail)
+    }
+    k.box(s * 1.15, step + 2.949, 1.06, 0.347, 0.084, 0.347, dressing)
+    k.box(s * 1.15, step + 3.213, 1.06, 0.512, 0.076, 0.512, dressing)
+  }
+  k.box(0, step + 3.64, 0.69, 3.44, 0.135, 1.78, dressing)
+  k.box(0, step + 3.721, 0.773, 3.39, 0.269, 1.695, 'foliage:#748435')
+  wallIvy(
+    k,
+    446,
+    [
+      [-1.7, step + 3.38],
+      [1.7, step + 3.5],
+      [1.64, step + 3.95],
+      [-1.74, step + 4.04],
+    ],
+    '#899d3c',
+    { out: () => 1.604, size: 0.46, each: 5 }
+  )
+}
+
+function churchBay(k: Kit, d: number, side: number, base: number, top: number, seed: number) {
+  const front = side === 1,
+    width = d - (front ? 0.684 : 0.372)
+  const openings = [1.68, 5.57].map((sill) => {
+    const h = sill < 3 ? 2.38 : 2.29
+    for (const s of [-1, 1]) {
+      const jamb = (d - width) / 2
+      k.box((s * (width + jamb)) / 2, sill + h / 2, 0.023, jamb, h, 0.081, bayStone)
+    }
+    for (const y of [sill - 0.076, sill + h + 0.076]) k.box(0, y, 0.05, d + 0.043, 0.152, 0.2, bayStone)
+    return opening(
+      0,
+      sill,
+      width,
+      h,
+      (k, w, h) => {
+        if (front) sashWindow(k, 0, h / 2, 0, w, h, 1, white)
+        else plainSash(k, 0, h / 2, 0, w, h)
+      },
+      0.11,
+      bayStone
+    )
+  })
+  pierced(k, [-d / 2, d / 2], [base, top], churchBrick, openings, [[base, 0.91, churchBase]])
+  k.box(0, 0.91, 0.038, d + 0.045, 0.097, 0.147, dressing)
+  k.box(0, top - 0.145, 0.07, d + 0.09, 0.231, 0.23, stone)
+  k.box(0, top + 0.005, 0.142, d + 0.159, 0.083, 0.214, iron)
+  if (front) {
+    panel(k, 0, 0.483, 0.01, 0.463, 0.159, '#292924')
+    for (let j = -3; j <= 3; j++) panel(k, j * 0.056, 0.483, 0.016, 0.009, 0.159, '#938576')
+  }
+  const edge = d / 2
+  const belt: Vec2[] = [
+    [-edge, 4.23],
+    [0, 4.1],
+    [edge, 4.27],
+    [edge, 5.35],
+    [-edge, 5.28],
+  ]
+  // Carry the clipped green band around both splays. Narrow shoots climb
+  // the stone jambs upstairs without hanging across the clear sash.
+  k.box(0, 4.774, 0.043, d + 0.082, 0.811, 0.157, 'foliage:#647537')
+  wallIvy(k, seed + side, belt, '#799337', { out: () => 0.101, each: 3 })
+  if (front) {
+    for (const s of [-1, 1]) {
+      const strip: Vec2[] = [
+        [s * (edge - 0.28), 5.062],
+        [s * edge, 5.11],
+        [s * edge, 7.68 + 0.31 * s],
+        [s * (edge - 0.153), 7.43],
+      ]
+      wallIvy(k, seed + 9 * s, strip, '#7a913c', { out: () => 0.068, size: 0.325 })
+    }
+  }
+}
+
+function churchClimber(k: Kit, w: number) {
+  for (const s of [-1, 1]) {
+    const bay = w * 0.279,
+      inner = s * (bay - 1.83),
+      outer = s * (bay + 1.83)
+    const besidePorch: Vec2[] = [
+      [inner, 3.3],
+      [s * 1.19, 4.19],
+      [s * 0.89, 5.48],
+      [s * 0.99, 8.03],
+      [s * 1.76, 8.5],
+      [inner, 8.45],
+    ]
+    const corner: Vec2[] = [
+      [outer, 3.8],
+      [s * 7.93, 3.22],
+      [s * 8.04, 7.91],
+      [s * 7.45, 7.15],
+      [outer, 8.39],
+    ]
+    wallIvy(k, 441 + s, besidePorch, '#69863d', { size: 0.45, each: 3 })
+    wallIvy(k, 454 + s, corner, '#758e40', { size: 0.47, each: 2 })
+  }
+}
+
+function churchGable(k: Kit, h: number) {
+  frontGable(k, 0, h - 0.14, 2.16, 2.1, churchBrick)
+  const apex: P3 = [0, h + 2.116, 0.386],
+    join: P3 = [0, h + 2.116, -5.43]
+  for (const s of [-1, 1]) {
+    const corner: P3 = [s * 2.361, h - 0.157, 0.386]
+    sheet(k, s < 0 ? [corner, apex, join] : [corner, join, apex], slate)
+    const pitch = -s * Math.atan2(2.273, 2.361)
+    k.box(s * 1.18, h + 0.949, 0.297, 3.293, 0.179, 0.261, white, 0, 0, pitch)
+    k.box(s * 1.18, h + 1.088, 0.364, 3.371, 0.074, 0.168, iron, 0, 0, pitch)
+    k.box(s * 0.369, h + 0.247, 0.192, 0.099, 0.806, 0.123, white)
+  }
+  for (const y of [0.102, 0.342, 0.608]) k.box(0, h + y, 0.231, 0.682, 0.045, 0.043, white)
+  k.box(0, h - 0.102, 0.222, 0.979, 0.134, 0.214, dressing)
+}
+
 // Nos. 2, 3 and 4, in order from Brooklands Avenue. Only No. 4 has
 // projecting bays to both floors and the porch on two columns.
 function italianate(no: 2 | 3 | 4) {
   return (k: Kit, site: Feature) => {
     const front = no === 2 ? 5 : 3,
       h = no === 2 ? 6.52 : no === 3 ? 7.8 : 8.98
-    const brick = no === 4 ? grey : gault
+    const four = no === 4
+    const brick = four ? churchBrick : gault
     const cut = h / 2
     walls(k, site, h, (face, base, i) => {
       const { w } = face
       const cuts: Opening[] = []
       if (i === front) {
-        const step = threshold(k, site, face, 0) + 0.44
-        cuts.push(doorway(k, 0, base, step, no === 3 ? '#563a32' : '#293c39', no === 4))
-        cuts.push(sash(k, 0, cut + 0.62, 1.49, cut - 0.98, true))
+        const step = threshold(k, site, face, 0) + (four ? 0.806 : 0.44)
+        cuts.push(doorway(k, 0, base, step, no === 3 ? '#563a32' : '#293c39', four ? 'church' : false))
+        cuts.push(
+          four
+            ? sash(k, 0, 5.489, 1.148, 2.266, true, 1, dressing)
+            : sash(k, 0, cut + 0.62, 1.49, cut - 0.98, true)
+        )
         for (const s of [-1, 1]) {
           const x = w * 0.279 * s
-          bay(k, x, 3.73, cut, no === 4 ? 2 : 1, brick, base)
-          if (no !== 4) cuts.push(sash(k, x, cut + 0.62, 1.62, cut - 0.98, true))
+          if (four)
+            bay(k, x, 3.73, cut, 2, brick, base, false, (d, i) => churchBay(k, d, i, base, h, 46 + 5 * s))
+          else {
+            bay(k, x, 3.73, cut, 1, brick, base)
+            cuts.push(sash(k, x, cut + 0.62, 1.62, cut - 0.98, true))
+          }
           if (no === 2) cuts.push(sash(k, s * (w / 2 - 1.46), cut + 0.83, 1.23, 1.88))
         }
-        if (no !== 3) frontGable(k, 0, h - 0.14, 2.16, no === 4 ? 2.1 : 1.84, brick)
-        for (const s of [-1, 1]) k.box(s * (w / 2 - 0.19), h / 2, 0.075, 0.28, h, 0.16, stone)
+        if (four) {
+          churchClimber(k, w)
+          churchGable(k, h)
+        } else {
+          if (no === 2) frontGable(k, 0, h - 0.14, 2.16, 1.84, brick)
+          for (const s of [-1, 1]) k.box(s * (w / 2 - 0.19), h / 2, 0.075, 0.28, h, 0.16, stone)
+        }
       } else if (w > 3) {
         const n = w > 14 ? 4 : w > 8 ? 3 : 1
         for (let j = 0; j < n; j++) {
@@ -241,9 +436,17 @@ function italianate(no: 2 | 3 | 4) {
           for (let f = 0; f < 2; f++) cuts.push(sash(k, x, cut * f + 0.91, 1.25, Math.min(2.03, cut - 1.32)))
         }
       }
-      pierced(k, [-w / 2, w / 2], [base, h], brick, cuts)
-      k.box(0, 0.24, 0.056, w, 0.33, 0.126, gault)
-      k.box(0, cut, 0.034, w, 0.126, 0.117, stone)
+      pierced(k, [-w / 2, w / 2], [base, h], brick, cuts, four ? [[base, 0.91, churchBase]] : undefined)
+      if (four) {
+        if (i === front) {
+          const run = w / 2 - 1.41
+          for (const s of [-1, 1]) k.box(s * (1.41 + run / 2), 0.91, 0.034, run, 0.097, 0.147, dressing)
+        }
+        k.box(0, h, 0.123, w + 0.37, 0.086, 0.232, iron)
+      } else {
+        k.box(0, 0.24, 0.056, w, 0.33, 0.126, gault)
+        k.box(0, cut, 0.034, w, 0.126, 0.117, stone)
+      }
       k.box(0, h - 0.09, 0.07, w + 0.12, 0.21, 0.186, stone)
       if (i !== front && w > 6) k.box(w / 2 - 0.18, h / 2, 0.124, 0.088, h + 0.23, 0.088, iron)
     })

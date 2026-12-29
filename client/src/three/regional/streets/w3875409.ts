@@ -8,8 +8,12 @@ import type { StreetStudy } from '../streetStudies'
 // No assumption of public access from the private service road.
 export default {
   blocks: [
-    // The high hall and its lower, flat-roofed neighbour face the service
-    // spurs. The opposing ends line up beside the back of the museum.
+    // Cambridge Sea Scouts beyond the Pye roof. In the EA TL4555
+    // cross sections the south hall rises from 8.3 m to a hip near 9.6 m.
+    // To the north the roof drops to 3.4–4.7 m. Estimate the break from
+    // edge 3 and retain the service doors. Allen's 23 October 2022 yard
+    // view shows the pale upper wall, dark high lights and projecting eaves.
+    // https://commons.wikimedia.org/wiki/File:Cambridge_Museum_of_Technology_-_Pye_Building_-_geograph.org.uk_-_7330149.jpg
     [
       'w136004552',
       'store',
@@ -17,42 +21,55 @@ export default {
         front: 3,
         floors: 2,
         eaves: 8.3,
-        ridge: 9.4,
-        roof: 'gable',
+        ridge: 9.58,
+        roof: 'hip',
         ridges: 'across',
+        bars: [
+          { at: [-0.08, 13.86, -0.03, 12.86] },
+          { at: [-0.08, 13.86, 12.82, 23.5], roof: 'gable', eaves: 3.42, ridge: 4.64 },
+        ],
+        overhang: 0.47,
         wall: 'brick:#9b694e',
-        upper: 'plank:#7d6f53',
-        cover: 'zinc:#616e71',
-        trim: '#505654',
+        upper: 'render:#aba89e',
+        cover: 'zinc:#8a9799',
+        trim: '#38454b',
+        gutter: '#283439',
         door: '#26495a',
         garageDoor: '#324f59',
-        frame: '#e0e0d9',
-        glazing: 'top',
-        walls: { 3: ['WwW', 'GGD'], 2: ['.ww.ww.', '.ss..s.'], 1: ['wWWw', 'GLL.'], 0: ['wWw.Www', 's.s..sL'] },
+        frame: '#344041',
+        glazing: 'plain',
+        walls: { 3: ['WwW', 'GGD'], 2: ['...ww..', '.ss..s.'], 1: ['....', 'GLL.'], 0: ['wWw....', 's.s..sL'] },
         widths: { 3: [1.3, 1.3, 0.76] },
         bands: [
           [0.33, 0.25, 'brick:#6c483b'],
           [4.06, 0.22, 'board:#495658'],
         ],
-        head: 3.14,
-        sizes: { G: [4.12, 3.17, 0], W: [2.36, 1.52, 3], s: [1.38, 0.71, 2] },
+        ground: 4.34,
+        head: 3.22,
+        sizes: { G: [4.12, 3.17, 0], W: [2.36, 1.52, 3], w: [1.35, 1.61, 1], s: [1.38, 0.71, 2] },
       },
     ],
+    // Pye Building. The EA cross section rises a metre to a long ridge.
+    // Edge 2 faces the museum yard. Its boarding and entrance are in blocks/w115607112.
     [
       'w115607112',
       'store',
       {
-        front: 0,
-        eaves: 3.9,
-        parapet: 0.22,
-        wall: 'brick:#a16c4e',
-        cover: 'felt:#706e68',
-        trim: '#5b5e58',
+        front: 2,
+        eaves: 3.23,
+        ridge: 4.32,
+        roof: 'gable',
+        ridges: 'along',
+        overhang: 0.18,
+        wall: 'board:#13171c',
+        cover: 'zinc:#73777e',
+        trim: '#24282e',
+        gutter: '#191c22',
         glazing: 'top',
-        frame: '#cfcec4',
-        garageDoor: '#5e6255',
-        head: 3.05,
-        walls: { 0: ['GG.Ld'], 1: ['.ss.'], 2: ['s.s.s.'], 3: ['wwL'] },
+        frame: '#373c3d',
+        garageDoor: '#464d4b',
+        head: 2.52,
+        walls: { 0: ['GG.Ld'], 1: ['.ss.'], 2: ['.'], 3: ['wwL'] },
         sizes: { G: [3.42, 2.96, 0] },
       },
     ],

@@ -43,7 +43,17 @@ export default {
     [
       'w131311016',
       'councilFlats',
-      { ...court, front: 1, eaves: 6, ridge: 7.2, walls: { 1: ['WsW', 'WDW'], 0: ['ws'], 3: ['WwW'] } },
+      {
+        ...court,
+        // Dark gable trim above the garden, Geograph 7898922. The near
+        // stepped block w131311042 is drawn in places/chestertonGable.
+        trim: '#403633',
+        wall: 'gault:#b68c50:#ad916a:0.73',
+        front: 1,
+        eaves: 6,
+        ridge: 7.2,
+        walls: { 1: ['WsW', 'WDW'], 0: ['ws'], 3: ['WwW'] },
+      },
     ],
     [
       'w131311019',
@@ -60,17 +70,6 @@ export default {
           ],
         ],
         walls: { 1: ['WwswW', 'WwDwW'], 3: ['WwWwW'], 0: ['wsw'] },
-      },
-    ],
-    [
-      'w131311042',
-      'councilFlats',
-      {
-        ...court,
-        front: 5,
-        eaves: 6.3,
-        ridge: 7.2,
-        walls: { 1: ['WwW'], 2: ['Ws'], 3: ['WwWWwW'], 5: ['WgW', 'WDW'] },
       },
     ],
     [

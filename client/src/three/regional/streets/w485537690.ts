@@ -14,6 +14,10 @@ import type { StreetStudy } from '../streetStudies'
 // OSM party edges, rear additions and frontages. Heights paired from the
 // EA 2022 regional composite. Details, porch colours and garden treatments
 // are street-based estimates. The two end houses on each side stand free.
+// Looking towards the western end in https://www.geograph.org.uk/photo/3378980
+// (Hugh Venables, 11 March 2013). Red flank behind the nearer pair,
+// pale first-floor front with a tiled skirt, low palings and clipped
+// hedges across the road. The division between gardens is approximate.
 const brick = 'brick:#975d48'
 const cream = 'render:#e6dfd2'
 const tiles = 'tile:#82483a'
@@ -76,6 +80,7 @@ export default {
       eaves: 5.5,
       ridge: 7.7,
       depth: 9.8,
+      upper: brick,
       rear: [2.55, 3.4, 'lean'],
       gables: [{ wide: 3.65, top: 7.45, out: 0.27, wall: cream, timber: '#473830' }],
       homes: [
@@ -91,9 +96,15 @@ export default {
       edge: 3,
       eaves: 6.1,
       ridge: 8.1,
+      upper: 'dash:#d3c9b6',
+      sides: brick,
+      bay: { ...windsor.bay, skirt: true },
+      divider: 'hedge',
+      dividerHigh: 1.65,
+      leaves: '#425435',
       homes: [
-        ['w161887780', 'L', { garden: 'privet', drive: 'side', bay: { apron: tiles }, paint: '#724238' }],
-        ['w886042276', 'R', { garden: 'wall', drive: 'side', porch: 'glazed', paint: '#e3dfd6' }],
+        ['w161887780', 'L', { garden: 'hedge', drive: 'side', bay: { apron: tiles }, paint: '#724238' }],
+        ['w886042276', 'R', { garden: 'picket', drive: 'side', porch: 'glazed', paint: '#e3dfd6' }],
       ],
     },
     {
@@ -103,7 +114,7 @@ export default {
       ridge: 8.25,
       upper: cream,
       homes: [
-        ['w161887777', 'L', { garden: 'wall', drive: 'front', bay: { apron: tiles }, paint: '#314a4d' }],
+        ['w161887777', 'L', { garden: 'picket', drive: 'front', bay: { apron: tiles }, paint: '#314a4d' }],
         ['w886042277', 'R', { garden: 'hedge', drive: 'side', bay: { top: 'flat' }, paint: '#344034' }],
       ],
     },
@@ -186,6 +197,9 @@ export default {
         [0.15, 1.55, 2],
         [0.4, 0.95, 1],
       ],
+      divider: 'hedge',
+      dividerHigh: 1.72,
+      leaves: '#405432',
       homes: [
         [
           'w886042249',
@@ -195,7 +209,13 @@ export default {
         [
           'w161887797',
           'R',
-          { garden: 'wall', drive: 'front', porch: 'glazed', paint: '#e2ded3', bay: { wide: 3, apron: cream } },
+          {
+            garden: 'hedge',
+            drive: 'front',
+            porch: 'glazed',
+            paint: '#e2ded3',
+            bay: { wide: 3, apron: cream },
+          },
         ],
       ],
     },
@@ -204,11 +224,15 @@ export default {
       edge: 1,
       eaves: 5.9,
       ridge: 8.2,
+      divider: 'hedge',
+      dividerHigh: 1.85,
+      flank: 'hedge',
+      leaves: '#394e32',
       homes: [
         [
           'w886042250',
           'L',
-          { garden: 'privet', drive: 'side', upper: cream, paint: '#4c3b30', loft: ['light'] },
+          { garden: 'hedge', drive: 'side', upper: cream, paint: '#4c3b30', loft: ['light'] },
         ],
         ['w161887769', 'R', { garden: 'hedge', drive: 'side', bay: { apron: tiles }, paint: '#365149' }],
       ],
