@@ -179,7 +179,7 @@ export const houseHedges: { a: Vec2; b: Vec2; h: number; depth: number }[] = [
 // returns reach 3.07 and 3.16 m near (−247, −766), falling towards the House.
 export const houseShrubs: [at: Vec2, width: number, height: number][] = [
   [[-247.95, -765.85], 3.48, 3.18],
-  [[-246.13, -765.25], 2.62, 2.68],
+  [[-246.4, -765.15], 2.62, 2.68],
 ]
 
 // The yard between the wing and the old inn keeps a tall wall of worn gault

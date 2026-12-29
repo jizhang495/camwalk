@@ -72,9 +72,9 @@ export function reduceTree(tree: Marker, error: number, emit: TriangleSink) {
     point = new Vector3()
   let girth = 0
   let wood = bark
-  // The thinnest trunks are the first limb in the branch buffer.
-  g.trunks.add = g.wood.add = (matrix, colour) => {
-    if (girth) return
+  // Use the rooted limb at either thickness. Side branches start above ground.
+  g.wood.add = () => {}
+  g.trunks.add = g.stems.add = (matrix, colour) => {
     girth = point.setFromMatrixColumn(matrix, 0).length()
     foot.set(0, -0.5, 0).applyMatrix4(matrix)
     tip.set(0, 0.5, 0).applyMatrix4(matrix)
