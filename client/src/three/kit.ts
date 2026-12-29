@@ -160,6 +160,7 @@ const receiverOnly = new Set([
   'asphalt',
   'cobble',
   'aggregate',
+  'looseGravel',
   'pavement',
   'marking',
   'litter',

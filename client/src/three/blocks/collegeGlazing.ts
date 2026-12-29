@@ -3,7 +3,7 @@ import { panel, windowGlass } from '../wallPanel'
 
 export type Curtain = 'none' | 'open' | 'parted' | 'drawn'
 type Glazing =
-  | { style: 'sash'; seed: number; curtain?: Curtain; rail?: number }
+  | { style: 'sash'; seed: number; curtain?: Curtain; curtainTint?: string; rail?: number }
   | { style: 'leaded'; seed: number; cols: number; rows: number; skyRows?: number }
 
 const sky = ['glass:#a9bfcf', 'glass:#c1cfd5', 'glass:#acc1cb', 'glass:#97b1c8']
@@ -60,21 +60,34 @@ export function collegeGlazing(k: Kit, x: number, y: number, z: number, w: numbe
   const drawn = curtain === 'drawn'
   const warm = drawn ? 'glass:#e5e1ce' : 'glass:#a99e8e'
   const cool = drawn ? 'glass:#d3e5f6' : 'glass:#98a6ac'
-  const tint = seed % 2 ? cool : warm
+  const tint = o.curtainTint ?? (seed % 2 ? cool : warm)
   const span = w * (drawn ? 0.5 : curtain === 'parted' ? 0.22 : 0.075)
+  for (const edge of [left, left + w - span]) foldedPane(k, edge, y, z, span, h, tint)
+}
+
+/** One curtain in wall metres, from the left edge and vertical centre.
+ * The default glass tint includes reflections. Behind an existing plateGlass
+ * pane, pass a matte tint for the backing and keep it behind the bars. */
+export function foldedPane(
+  k: Kit,
+  left: number,
+  y: number,
+  z: number,
+  span: number,
+  h: number,
+  tint = 'glass:#e5e1ce'
+) {
+  if (span <= 0 || h <= 0) return
+  if (k.scope === 'building') return panel(k, left + span / 2, y, z, span, h, tint)
+
+  const sill = y - h / 2
   const count = Math.max(2, Math.round(span / 0.065))
-  for (const edge of [left, left + w - span]) {
-    if (k.scope === 'building') {
-      panel(k, edge + span / 2, y, z, span, h, tint)
-      continue
-    }
-    for (let i = 0; i < count; i++) {
-      const a = edge + (i * span) / count,
-        b = edge + ((i + 1) * span) / count
-      const l = i % 2 ? 0.64 : 1,
-        r = i % 2 ? 1 : 0.64
-      k.tri([a, sill, z], [b, sill, z], [b, sill + h, z], tint, undefined, [l * 0.82, r * 0.82, r])
-      k.tri([a, sill, z], [b, sill + h, z], [a, sill + h, z], tint, undefined, [l * 0.82, r, l])
-    }
+  for (let i = 0; i < count; i++) {
+    const a = left + (i * span) / count,
+      b = left + ((i + 1) * span) / count
+    const l = i % 2 ? 0.64 : 1,
+      r = i % 2 ? 1 : 0.64
+    k.tri([a, sill, z], [b, sill, z], [b, sill + h, z], tint, undefined, [l * 0.82, r * 0.82, r])
+    k.tri([a, sill, z], [b, sill + h, z], [a, sill + h, z], tint, undefined, [l * 0.82, r, l])
   }
 }

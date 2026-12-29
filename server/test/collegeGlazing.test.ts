@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { collegeGlazing } from '../../client/src/three/blocks/collegeGlazing'
+import { collegeGlazing, foldedPane } from '../../client/src/three/blocks/collegeGlazing'
 import type { Kit } from '../../client/src/three/kit'
 
 test('College glazing fills the reveal in the walk and the building export', () => {
@@ -30,5 +30,29 @@ test('College glazing fills the reveal in the walk and the building export', () 
         Math.abs(Math.max(...glazing.values()) - 2) < 1e-6,
         'one complete pane even behind parted curtains'
       )
+    }
+})
+
+test('A single curtain fits its pane with reflective glass or a matte display backing', () => {
+  for (const scope of ['district', 'building'] as const)
+    for (const finish of [undefined, 'matte:#cac6b8']) {
+      let triangles = 0,
+        area = 0
+      const k: Pick<Kit, 'scope' | 'tri'> = {
+        scope,
+        tri(a, b, c, tint, _uv, shade) {
+          assert.equal(tint, finish ?? 'glass:#e5e1ce')
+          assert.equal(!!shade, scope === 'district')
+          for (const [x, y, z] of [a, b, c]) {
+            assert.ok(x >= 0.25 - 1e-6 && x <= 0.9 + 1e-6 && Math.abs(y - 2) <= 0.5)
+            assert.equal(z, -0.1)
+          }
+          triangles++
+          area += ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2
+        },
+      }
+      foldedPane(k as Kit, 0.25, 2, -0.1, 0.65, 1, finish)
+      assert.equal(triangles, scope === 'district' ? 20 : 2)
+      assert.ok(Math.abs(area - 0.65) < 1e-6)
     }
 })
