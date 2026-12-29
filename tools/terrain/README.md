@@ -93,6 +93,7 @@ We make two local compromises for the single water surface.
 | Ridgeway mound | −1888, −1520 | −1840, −1472 | 2 m | 25 × 25 |
 | Hauser Forum pond | −1920, −528 | −1840, −480 | 1 m | 81 × 49 |
 | Castle Mound | −224, −928 | −160, −864 | 2 m | 33 × 33 |
+| Churchill College lawn | −1120, −896 | −976, −832 | 2 m | 73 × 33 |
 
 1. Extend land levels into the channel using the nearest dry survey cells
    outside a 1.25 m buffer. This avoids pulling the banks down towards
@@ -113,11 +114,11 @@ We make two local compromises for the single water surface.
    Parent vertices along an inner seam use whole multiples of that seam's
    subdivision count so every new edge sample is exactly representable.
 
-The two mounds and the pond are small insets in the 16 m grid. They take the
+The mounds, pond and college bank are small insets in the 16 m grid. They take the
 survey without street smoothing and leave every height outside unchanged.
 `parent` in the output is the index of the grid that each one refines. The
 decoder takes the perimeter from the parent, so the seams stay closed. The
-three add about 2.6 kB to the compressed file.
+four add about 3.6 kB to the compressed file.
 
 - The mound beside Storey’s Field stands about 2.2 m above the 16 m ground.
   The laser survey flown on 11 December 2019 shows it, as do photographs
@@ -132,6 +133,11 @@ three add about 2.6 kB to the compressed file.
   spread excess grade across neighbouring triangles before quantisation.
   Check both diagonally opposed triangles of every cell against the 0.70
   grade limit and walk the approach from footway `w32243391`.
+- On Churchill College lawn `w148248124`, the bank rises from about 13 m
+  ODN by East Court to 15.65 m at (−1008, −848) and 16.1 m further west.
+  Keep the nearest 4 m of lawn on the old ground and blend over the next
+  6 m. This leaves the supports of both courts and the roadside paths in
+  place. The western end of the survey blends back over 12 m.
 - At the pond the inset lowers only the cells wholly inside the mapped pond
   `w164021979` and wetland `w437731468`. It keeps the 16 m ground below the
   ramp, the boards and the ground outside to 1.3 cm, so floors and paths stay

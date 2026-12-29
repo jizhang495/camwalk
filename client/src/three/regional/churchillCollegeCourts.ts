@@ -8,9 +8,15 @@ type Plan = CourtPlan & {
   /** Stair heads and tanks on the roofs. */
   heads: Block['at'][]
   seed: number
+  /** Let a surveyed elevation keep the same openings and seed as the other ranges. */
+  paintRooms?: typeof rooms
 }
 
-export function residence(k: Kit, site: Feature, { grid, ranges, towers, heads, ways, seed }: Plan) {
+export function residence(
+  k: Kit,
+  site: Feature,
+  { grid, ranges, towers, heads, ways, seed, paintRooms = rooms }: Plan
+) {
   const blocks: Block[] = [
     ...ranges.map(([at, top]): Block => ({ at, top, look: 'rooms' })),
     ...towers.map((at): Block => ({ at, top: 9.85, look: 'tower' })),
@@ -28,7 +34,7 @@ export function residence(k: Kit, site: Feature, { grid, ranges, towers, heads, 
   shell(k, site, grid, blocks, (wall, base) => {
     if (wall.look !== 'rooms') return blank(k, wall, base, 0.1)
     if (wall.w < 1.2) return blank(k, wall, base, 0.1)
-    rooms(k, wall, base, { seed: seed + 5 * i++, open: crossed(wall) })
+    paintRooms(k, wall, base, { seed: seed + 5 * i++, open: crossed(wall) })
   })
   k.at(grid.at[0], 0, grid.at[1], grid.yaw, () => {
     for (const [at, along] of ways) {

@@ -9,12 +9,17 @@
       "name": "Courts",
       "source": "https://commons.wikimedia.org/wiki/File:3_Linked_Residential_Courts_Due_West_Of_Central_Buildings_Churchill_College.jpg",
       "windows": "Undated photographs of the courts: the same panels, narrow lights, doors at ground level and open ways between brick piers."
+    },
+    {
+      "name": "South lawn towards South Court",
+      "source": "https://commons.wikimedia.org/wiki/File:Churchill_College_on_a_December_morning_-_geograph.org.uk_-_6706912.jpg",
+      "windows": "John Sutton, 17 December 2020. A long blind ground panel with a low vent lies under two projecting studies near the corner. Short brick aprons sit on pale concrete slabs. Timber frames turn the ends beneath green copper hoods, with pale curtains beside clear glass. A strip of gravel meets the plinth."
     }
   ],
   "issues": [
-    "The order of the panels is a pattern in the manner of the photographs, not a survey of each window.",
+    "The south lawn photo fixes the near group of studies. Their offsets, reveal depths, the vent and gravel width are estimates. Curtain positions vary. Elsewhere the sequence of panels follows the other court photographs by analogy.",
     "The four modelled links have estimated widths. The covered paths at the outer corners stop at the range. The 2025 assessment records a room in part of the undercroft.",
     "Environment Agency 1 m lidar of December 2019 gives heights and set-backs. The stair towers are placed from it."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-29"
 }
