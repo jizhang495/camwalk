@@ -3,8 +3,16 @@
     {
       "name": "Senate House · south elevation",
       "source": "https://commons.wikimedia.org/wiki/File:Senate_House,_Cambridge_facade.jpg",
-      "windows": "The model uses the south elevation to position the window bays and pilasters."
+      "windows": "Images George Rex, 16 April 2014. Two ranks of folded leaves, paired scrolls and a central flower above the fluted columns and flat pilasters. The photograph also sets the window rhythm and supplies the main pediment relief."
+    },
+    {
+      "name": "Senate House · north return of the capitals",
+      "source": "https://commons.wikimedia.org/?curid=71351217",
+      "windows": "Txllxt TxllxT, 12 September 2010. The view along Senate House Passage shows the projecting leaf tips under the cornice in profile."
     }
   ],
-  "issues": ["Other elevations reuse parts of the south façade. Check them separately."]
+  "issues": [
+    "Other elevations reuse parts of the south façade. Check them separately.",
+    "Leaf outlines, projection and wear are estimates. The paired corner pilasters use the narrower profile of their shafts."
+  ]
 }
