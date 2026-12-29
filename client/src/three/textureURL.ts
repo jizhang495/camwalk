@@ -100,8 +100,6 @@ export const photoCrops: Record<string, PhotoCrop> = {
   '/sidney-north/posters.jpg': trim(960, 720, 192, 192, 320, 192),
   '/sidney-north/stationer.jpg': trim(960, 641, 256, 256, 512, 128),
   '/sidney-north/tea.jpg': trim(960, 720, 0, 64, 448, 128),
-  '/trinity/10.jpg': trim(960, 1283, 448, 192, 64, 384),
-  '/trinity/14.jpg': trim(960, 1440, 64, 192, 0, 448),
   '/trinity/gate.jpg': trim(1920, 2261, 320, 320, 384, 192),
   '/trinity/pier.jpg': trim(960, 757, 256, 0, 256, 64),
 }

@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Modish",
+      "address": "3 Green Street",
+      "source": "https://www.geograph.org.uk/photo/7023920",
+      "windows": "Mr Ignavy, 25 October 2021. The white brick below the first-floor sashes surrounds a moulded elliptical display arch and a narrower round-headed entrance. Two brick steps, an iron fanlight, an air brick, a small projecting sign and stacks of shoeboxes behind the upper sashes distinguish this shop. The operator also shows it at https://www.modishonline.co.uk/img/modish-cambridge.webp."
+    },
+    {
+      "name": "Laird Hatters",
+      "address": "4 Green Street",
+      "source": "https://lairdlondon.co.uk/cdn/shop/files/1771599587_0_2048x.png?v=7609830589082788454",
+      "windows": "Two shallow display arches flank a central door beneath a full-width sign. Each floor above has two sashes in grey buff brick."
+    },
+    {
+      "name": "Oliver Brown",
+      "address": "5 Green Street",
+      "source": "https://www.oliverbrownlondon.com/pages/stores/cambridge",
+      "windows": "The older shopfront has an elliptical display alongside a narrower round-headed entrance. The operator confirms the address. The sage finish and position of the suits are estimates."
+    }
+  ],
+  "issues": [
+    "Historic England records the upper sash pairs and surviving shop arches at Nos. 3 and 5 at https://historicengland.org.uk/listing/the-list/list-entry/1099221.",
+    "Kim Fyson, 2 September 2002 and 28 April 2006, https://www.geograph.org.uk/photo/4002176 and https://www.geograph.org.uk/photo/3989644 show the older shopfronts. The model retains later tenants. Fanlight tracery, sign projections and reveal depths are approximate. No. 3 retains ordinary bunting in place of the temporary Halloween decorations."
+  ],
+  "lastVerified": "2026-12-29"
+}

@@ -2,10 +2,12 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Vector3 } from 'three'
 import { city, type Vec2 } from '../../client/src/geo'
+import { surveyHeight } from '../../client/src/geo/heights'
 import chambers from '../../client/src/three/blocks/w1099847936'
 import { courtWindow } from '../../client/src/three/blocks/laneWindows'
 import angel from '../../client/src/three/blocks/w680923107'
-import { shopFacades, shopWall } from '../../client/src/three/trinityShops'
+import { trinity38 } from '../../client/src/three/trinity38'
+import { shopWall } from '../../client/src/three/trinityShops'
 import { Kit } from '../../client/src/three/kit'
 import { length, yawOf } from '../../client/src/three/streetPlan'
 import { shopReveal } from '../../client/src/three/trinityReveal'
@@ -62,6 +64,34 @@ test('The side of No. 38 belongs to Angel Court and has a single street plate', 
   assert.deepEqual(plates, ['TRINITY LANE'])
 })
 
+test('Each modelled Trinity Street elevation owns the corresponding street wall', () => {
+  for (const [id, from, to] of [
+    ['w1288730364', 0, 1],
+    ['w1288730364', 1, 2],
+    ['w1288730364', 2, 3],
+    ['w1288644220', 3, 4],
+    ['w1288648583', 0, -1],
+    ['w1288648571', 11, 10],
+    ['w1288648571', 10, 9],
+    ['w1288648582', 0, -1],
+    ['w1288648581', 1, 0],
+    ['w1288648574', 0, -1],
+    ['w1288648573', 0, -1],
+    ['w1288648573', -1, -2],
+    ['w1288738587', 3, 2],
+    ['w1288738591', -1, -2],
+    ['w1288738585', 3, 2],
+    ['w1288738589', 3, 2],
+    ['w1288738586', 3, 2],
+    ['w1288738595', 3, 2],
+  ] as const) {
+    const { points } = city.buildings.find((site) => site.id === id)!
+    const a = points.at(from)!,
+      b = points.at(to)!
+    assert.ok(shopWall(id, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, yawOf(a, b)), id)
+  }
+})
+
 test('Splayed shop reveals face into the opening and the soffit faces down', () => {
   const k = new Kit()
   const counts = { left: 0, right: 0, lintel: 0 }
@@ -109,35 +139,33 @@ test('The 4–6 Trinity Street elevation has six casements per floor and three a
   assert.deepEqual(rows, [6, 6, 3])
 })
 
-test('The display at 38 sweeps round Trinity Lane and its recessed door stays clear of the panes', () => {
-  const g = shopFacades.find((s) => s.file === '38')!.create()
-  const pos = g.getAttribute('position')
-  const a: Vec2 = [41.42, -253.42],
-    b: Vec2 = [42.92, -259.35]
-  const w = length(a, b),
-    dx = (b[0] - a[0]) / w,
-    dz = (b[1] - a[1]) / w
-  const highlights: number[][] = []
-  const entry: number[] = []
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i) - a[0],
-      z = pos.getZ(i) - a[1],
-      y = pos.getY(i)
-    const t = (dx * x + dz * z) / w,
-      depth = dx * z - dz * x
-    if (Math.abs(y - 0.708) < 0.001 && t < 0.45) highlights.push([t, depth])
-    if (y >= 2.31 || y < 0.07) continue
-    if (t > 0.475 && t < 0.66) entry.push(depth)
-    else if (t > 0.118) assert.ok(depth > 0.19)
-  }
-  g.dispose()
-  assert.ok(entry.length > 5 && entry.every((d) => d > 0.04 && d < 0.06))
-  const start = highlights[0][1]
-  assert.ok(start > 0.02 && start < 0.08)
-  assert.ok(highlights.at(-1)![1] - start > 0.14)
-  for (const [i, [u, z]] of highlights.entries()) {
-    if (i) assert.ok(u >= highlights[i - 1][0] - 1e-5 && z >= highlights[i - 1][1] - 1e-5)
-  }
+test('The display at 38 sweeps round Trinity Lane and leaves the recessed door clear', () => {
+  const k = new Kit('building')
+  k.sign = () => {}
+  const w = length([41.42, -253.42], [42.92, -259.35])
+  trinity38(k, w, surveyHeight('w1288738587')!.eaves)
+  const corner = new Map<number, number>()
+  const door: number[] = []
+  let north = false
+  k.visitGeometry({
+    instance() {},
+    triangle(p, q, r, finish) {
+      for (const [x, y, z] of [p, q, r]) {
+        const t = x / w
+        if (finish === 'glass' && t > 0.48 && t < 0.66 && y > 0 && y < 2) door.push(z)
+        if (finish !== 'plateGlass' || y < 0.6 || y > 2.4) continue
+        assert.ok(t < 0.47 || t > 0.67)
+        if (t < 0.47) corner.set(t, z)
+        else north = true
+      }
+    },
+  })
+  assert.ok(north && door.length >= 6)
+  assert.ok(door.every((z) => z > 0.04 && z < 0.06))
+  const run = [...corner].sort(([a], [b]) => a - b)
+  assert.ok(run.length >= 4)
+  assert.ok(run[0][1] < 0.08 && run.at(-1)![1] - run[0][1] > 0.14)
+  for (let i = 1; i < run.length; i++) assert.ok(run[i][1] >= run[i - 1][1] - 1e-5)
 })
 
 test('The curved display at 35 Trinity Street sweeps continuously onto a flat main window', () => {
@@ -148,7 +176,6 @@ test('The curved display at 35 Trinity Street sweeps continuously onto a flat ma
   }
   west.extra(k)
   assert.deepEqual(numbers.sort(), ['35', '36', '37'])
-  assert.ok(!shopFacades.some((shop) => shop.id === 'w1288738592'))
   const a: Vec2 = [42.92, -259.35],
     b: Vec2 = [46.88, -275.33]
   const dx = (b[0] - a[0]) / length(a, b),

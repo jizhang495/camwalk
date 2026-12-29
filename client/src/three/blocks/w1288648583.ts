@@ -1,15 +1,50 @@
 import type { BuildingDetail } from './types'
-import { marketSash } from './marketJoinery'
+import { marketBlind, marketSash } from './marketJoinery'
+import { panel, sheet } from './botolphMasonry'
 import type { Kit } from '../kit'
 
 // The flank of 13 Trinity Street has a pale arched entrance and a second
-// display facing the passage. Retain the original projection above the shop.
+// display facing the passage. trinity13.ts supplies the Trinity Street upper floors.
 // https://www.geograph.org.uk/photo/5484200
 // https://greatercambridgeplanning.org/media/iqkh5sid/green-street.pdf#page=1
 // https://capturingcambridge.org/centre/trinity-street/13-trinity-street/
 const cream = '#e3dcd0',
   iron = 'metal:#242625',
   sill = 'portland:#b6a791'
+
+// Behind the two rows of bottles, the back of each case is set in from
+// the pane. The Green Street run has less depth than the main windows.
+function casework(k: Kit, x: number, cell: number, depth: number, bay: number) {
+  const back = depth * 0.26
+  const pane = depth + 0.087
+  const left = x - cell / 2 + 0.058
+  const right = x + cell / 2 - 0.058
+  const low = 0.502
+  const top = 3.601
+  const paint = ['#85726a', '#5f5653', '#756459', '#514345', '#8b7c6b'][bay]
+  marketBlind(k, x, low, top, cell, back, paint)
+  for (const [u, a, b] of [
+    [left, pane, back],
+    [right, back, pane],
+  ])
+    sheet(k, [u, top, a], [u, low, a], [u, low, b], [u, top, b], '#b8a88e', 1, 0.48)
+  sheet(k, [left, top, back], [right, top, back], [right, top, pane], [left, top, pane], '#ceb796')
+  const run = cell * 0.526
+  const centre = x + (bay % 2 ? 0.109 : -0.098) * cell
+  const y = 1.97 + 0.145 * (bay % 3)
+  panel(k, centre, y + 0.245, back + 0.008, run, 0.507, '#b9a385', 0.78, 0.42)
+  panel(k, centre, y, back + 0.043, run + 0.034, 0.031, '#705240')
+  for (let j = 0; j < 6; j++) {
+    const u = centre + ((j - 2.5) * run) / 6.41
+    const h = 0.126 + ((bay * 2 + j * 3) % 5) * 0.036
+    const tint = ['#f0e3cf', '#44373a', '#b46c4d', '#dac2b9'][(bay + j) % 4]
+    panel(k, u, y + 0.015 + h / 2, back + 0.021, 0.092, h, tint, 0.61, 1.04)
+    panel(k, u, y + h + 0.032, back + 0.022, 0.069, 0.036, '#c19f66')
+  }
+  panel(k, centre, y + 0.482, back + 0.031, run, 0.016, '!#e4bf84')
+  panel(k, x, 3.373, depth + 0.023, cell * 0.721, 0.034, '!#ecd6ae')
+  panel(k, x, (top + low) / 2, pane, cell, top - low, 'plateGlass:#afbdc4')
+}
 
 function shop(k: Kit, w: number, n: number, depth: number) {
   const cell = w / n
@@ -18,7 +53,8 @@ function shop(k: Kit, w: number, n: number, depth: number) {
     const door = i === 1 && n === 5
     const base = door ? 0.035 : 0.481
     const height = 3.63 - base
-    k.box(x, base + height * 0.5, depth, cell, height, 0.105, door ? 'glass:#504a45' : 'shopWindow:#b7a995')
+    if (door) k.box(x, base + height * 0.5, depth, cell, height, 0.105, 'glass:#504a45')
+    else casework(k, x, cell, depth, i)
     k.box(x, base * 0.5, depth + 0.087, cell, base, 0.266, sill)
     k.box(x, base + 0.065, depth + 0.149, cell, 0.111, 0.206, cream)
     for (const t of [-1, 1]) {
@@ -32,19 +68,22 @@ function shop(k: Kit, w: number, n: number, depth: number) {
     if (!door) {
       for (let row = 0; row < 2; row++) {
         const y = 0.721 + row * 0.637
-        k.box(x, y, depth + 0.084, cell - 0.25, 0.045, 0.116, 'metal:#b39966')
+        k.box(x, y, depth + 0.024, cell - 0.25, 0.045, 0.104, 'metal:#b39966')
         for (let j = 0; j < 7; j++) {
           const u = x + ((j - 3) * (cell - 0.39)) / 7
+          const tall = 0.287 - (j % 3) * 0.044
+          const centre = y + 0.0225 + tall / 2
           k.box(
             u,
-            y + 0.164,
-            depth + 0.082,
+            centre,
+            depth + 0.028,
             0.129,
-            0.287 - (j % 3) * 0.044,
+            tall,
             0.066,
             ['#f7e7cb', '#cdbbaf', '#a68260', '#faf5eb'][(i + j + row) % 4]
           )
-          k.box(u, y + 0.142, depth + 0.116, 0.093, 0.069, 0.006, j % 2 ? '#eadcce' : '#51443a')
+          panel(k, u, centre, depth + 0.064, 0.093, 0.069, j % 2 ? '#eadcce' : '#51443a')
+          if (j % 3) k.box(u, y + tall + 0.042, depth + 0.028, 0.067, 0.039, 0.038, 'metal:#b39966')
         }
       }
     }

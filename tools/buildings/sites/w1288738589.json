@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Seasalt",
+      "address": "30 Trinity Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7569985",
+      "windows": "Julian Paren, 1983. A separate six-panel door stands between No. 31 and the two displays of No. 30. Intersecting bars in the fanlights, two low arched vents, three guarded first-floor sashes and red brick dressings are visible. Michael Garlick’s 4 July 2023 photograph of the adjoining shop shows blue panelling and an anchor at this door. The 17 December 2026 arrival study identifies Seasalt at Nos. 29–30 with https://www.seasaltcornwall.com/locations/cambridge."
+    },
+    {
+      "name": "SageBrown",
+      "address": "31 Trinity Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7532934",
+      "windows": "Michael Garlick, 4 July 2023. The recessed entrance, angled display, purple joinery, fascia and hanging sign occupy the southern part of the same footprint. No. 31 and the separate arrival n2379150435 remain on the left when facing the shops."
+    }
+  ],
+  "issues": [
+    "The 1983 photo predates both present shop names. It shows only the lowest upper storey. The first-floor ironwork and wall colours follow that view. The uppermost openings below the 13.9 m roof, door widths, heights and division at 37.5 percent of the wall are estimates.",
+    "The model retains the separate approach to the Seasalt shop at No. 29, w1288738585. No. 30’s displays, stock and current internal arrangement are illustrative. The 2023 image confirms dark bars on the blue private door. The paler tracery and divisions across the two shop displays follow the 1983 view and may have changed."
+  ],
+  "lastVerified": "2026-12-29"
+}

@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "Hobbsons",
+      "address": "15 Trinity Street",
+      "source": "https://www.hobbsons.co.uk/hobbsonscambridge",
+      "windows": "The east-side restaurant matches map node n302359381 and the address check in docs/places/core-shop-approaches.md. Three arched transoms sit above one pane with a shallow dining and pie display. The shop and entrance reflect the opposite building line. Crossed basement grilles sit between stained stone piers. The separate left entrance has a glazed fanlight beneath a shallow pediment. Two tiers of three six-over-six sashes have splayed red heads, projecting sills and thin glazing over shaded interiors."
+    }
+  ],
+  "issues": [
+    "The architectural reference is Magnus Manske's photograph of 27 August 2016 at https://commons.wikimedia.org/wiki/File:15,_Trinity_Street.jpg. The adjoining pipe also appears in https://commons.wikimedia.org/wiki/File:16_And_16A,_Trinity_Street.jpg from the same date.",
+    "The 2016 photograph shows Coast. The undated Hobbsons Cambridge page checked on 29 December 2026 confirms the later name, address, pies and afternoon tea. The fascia layout, exact wording and interior are estimates. The current menu case and survival of the original joinery need a newer photograph.",
+    "Opening dimensions, brick and mortar colours, flashing, sill and threshold depths are estimates constrained by the mapped frontage and surveyed eaves. The shared pipe is modelled once at the No. 16 boundary.",
+    "Colin Smith's 6 June 2021 oblique view at https://www.geograph.org.uk/photo/6888542 distinguishes four pots on the right stack. The stack position and height, the pale roof rim and the arrangement behind the parapet are estimated from both views. The 1 m survey does not resolve the front roof details."
+  ],
+  "lastVerified": "2026-12-29"
+}

@@ -1,16 +1,73 @@
 import type { BuildingDetail } from './types'
+import type { Kit } from '../kit'
+import { shopReveal } from '../trinityReveal'
+import { panel } from './botolphMasonry'
+import { foldedPane } from './collegeGlazing'
 import { marketSash } from './marketJoinery'
 import { dressForm } from './displayForms'
 
-// The gabled Trinity Street elevation is projected in trinityShops. The
+// The gabled Trinity Street elevation is modelled in trinity14. The
 // shop wraps behind Space NK and becomes a long display at the bend.
 // https://www.freepeople.com/stores/Cambridge/
 // https://greatercambridgeplanning.org/media/iqkh5sid/green-street.pdf#page=1
 // https://www.cambridgebid.co.uk/news/2025/4/30/brand-new-sky-garden-has-arrived-on-green-street-for-the-summer
 const frame = '#50301e',
+  wood = '#482719',
   dark = '#251b17',
   iron = 'metal:#292628',
   trim = '#e4d4b6'
+
+// The wub, 7 September 2013. Retain the distinct basement door at the
+// south end and the narrower window beside No. 15. The stock is estimated.
+// https://commons.wikimedia.org/wiki/File:14_Trinity_Street,_Cambridge.JPG
+function display(k: Kit, left: number, right: number, north: boolean) {
+  const w = right - left,
+    half = w / 2,
+    unit = w / 3
+  k.at((left + right) / 2, 0, 0, 0, () => {
+    k.box(0, 0.238, 0.349, w, 0.594, 0.586, dark)
+    k.box(0, 0.57, 0.444, w, 0.107, 0.676, frame)
+    panel(k, 0, 1.816, 0.135, w, 2.452, north ? '#a68261' : '#c9b896', 0.45, 1.04)
+    for (const s of [-1, 1]) {
+      foldedPane(k, s < 0 ? -half : half - 0.311, 1.816, 0.143, 0.311, 2.45, north ? '#82725b' : '#c4b099')
+      k.box(s * half, 1.514, 0.431, 0.09, 3.071, 0.696, frame)
+      k.box(s * half, 1.61, 0.772, 0.039, 2.817, 0.041, '#6b4130')
+    }
+    for (let i = -1; i <= 1; i++) {
+      const x = i * unit
+      k.box(x, 0.349, 0.648, unit - 0.127, 0.301, 0.079, frame)
+      k.box(x, 0.349, 0.686, unit - 0.232, 0.188, 0.069, wood)
+      k.box(x, 2.962, 0.608, 0.493, 0.038, 0.04, '!#ffdb9c')
+      // The display helper adds 0.22 m in front of its own origin. Keep
+      // the feet on the timber base and the skirts inside the plate glass.
+      const u = north ? [-1.094, 0.07, 0.934][i + 1] : i * 0.887
+      k.at(0, 0.629, 0.235, 0, () =>
+        dressForm(k, u, 0, ['#e3d6b1', '#905c3c', '#a37444'][i + 1], i ? 'skirt' : 'jacket')
+      )
+    }
+    k.box(0, 3.022, 0.427, w, 0.087, 0.671, wood)
+    panel(k, 0, 1.801, 0.746, w, 2.401, 'plateGlass:#929da2')
+    if (north) {
+      k.box(-half + 1.05, 1.579, 0.752, 0.085, 2.996, 0.086, frame)
+      k.box(-half + 0.525, 2.456, 0.751, 1.048, 0.062, 0.074, wood)
+    }
+  })
+}
+
+function entrance(k: Kit) {
+  // Centre the closed, recessed leaf on the existing join. The door at
+  // 3.823 m serves 14A independently and retains its own gridded lights.
+  const x = -0.545
+  shopReveal(k, x, [0.494, 0.146], [0.579, 0.736], 3.052, wood, 0.39)
+  k.box(x, 1.527, 0.122, 0.996, 3.038, 0.068, 'glass:#52453d')
+  for (const s of [-1, 1]) k.box(x + s * 0.455, 1.525, 0.173, 0.072, 2.967, 0.066, frame)
+  for (const y of [0.215, 2.239, 2.971]) k.box(x, y, 0.181, 0.923, 0.103, 0.074, frame)
+  for (const dx of [-0.151, 0.151]) k.box(x + dx, 2.607, 0.185, 0.03, 0.658, 0.044, frame)
+  k.box(x, 2.607, 0.188, 0.87, 0.033, 0.046, frame)
+  k.cyl(x + 0.33, 1.14, 0.239, 0.017, 0.017, 0.517, 'metal:#a47a46', 8)
+  for (const y of [0.938, 1.342]) k.box(x + 0.33, y, 0.194, 0.028, 0.036, 0.111, 'metal:#a47a46')
+}
+
 export default {
   id: 'w1288648571',
   name: 'Free People',
@@ -20,33 +77,26 @@ export default {
   extra(k) {
     // Use one continuous window line across the two short OSM segments.
     k.at(54.39, 0, -290.755, -1.6547, () => {
-      const wood = '#482719'
-      k.box(0, 1.92, 0.319, 9.52, 3.841, 0.578, wood)
+      k.box(0, 3.443, 0.319, 9.52, 0.796, 0.578, wood)
+      k.box(0, 1.479, 0.048, 9.52, 3.142, 0.081, wood)
+      k.box(-4.593, 1.485, 0.344, 0.33, 3.139, 0.659, wood)
+      k.box(3.907, 1.481, 0.323, 1.7, 3.142, 0.57, wood)
       k.box(0, 3.512, 0.648, 9.41, 0.77, 0.167, frame)
       k.sign(0, 3.51, 0.74, 4.284, 0.512, 'FREE PEOPLE', frame, trim, 0, {
         weight: 400,
         font: 'Arial',
         tracking: 0.21,
       })
-      for (const y of [0.126, 3.071, 3.137, 3.894]) k.box(0, y, 0.674, 9.542, 0.081, 0.265, dark)
-      for (const u of [-2.35, 1.26]) {
-        k.box(u, 1.796, 0.601, 3.393, 2.43, 0.083, 'shopWindow:#ceac89')
-        for (let i = -1; i <= 1; i++) {
-          k.box(u + i * 1.066, 0.349, 0.648, 0.923, 0.301, 0.079, frame)
-          k.box(u + i * 1.066, 0.349, 0.686, 0.805, 0.188, 0.069, wood)
-          k.at(u + i * 0.859, 0.643, 0.508, 0, () =>
-            dressForm(k, 0, 0, ['#e3d6b1', '#905c3c', '#a37444'][i + 1], i ? 'skirt' : 'jacket')
-          )
-          k.box(u + i * 1.062, 2.915, 0.688, 0.493, 0.038, 0.04, '!#ffdb9c')
-        }
-        k.box(u, 0.57, 0.673, 3.47, 0.107, 0.22, frame)
-      }
+      for (const y of [3.071, 3.137, 3.894]) k.box(0, y, 0.674, 9.542, 0.081, 0.265, dark)
+      k.box(-2.946, 0.126, 0.674, 3.65, 0.081, 0.265, dark)
+      k.box(2.404, 0.126, 0.674, 4.734, 0.081, 0.265, dark)
+      display(k, -4.44, -1.144, true)
+      display(k, 0.054, 3.077, false)
+      entrance(k)
       k.box(3.823, 1.586, 0.622, 1.248, 2.921, 0.068, 'glass:#382f2e')
       for (const s of [-1, 0, 1]) k.box(3.823 + s * 0.33, 1.531, 0.678, 0.048, 2.762, 0.065, wood)
       for (let i = 0; i < 6; i++) k.box(3.823, 0.46 + 0.463 * i, 0.696, 1.256, 0.056, 0.069, wood)
       k.sign(3.823, 2.68, 0.751, 0.651, 0.281, '14A', '#e8e2d3', '#242421')
-      k.box(0.141, 5.28, 0.633, 1.015, 0.961, 0.102, '#ede5d9')
-      k.box(0.141, 5.28, 0.728, 0.144, 1.113, 0.142, iron)
     })
   },
   facade(k, { x, z, w, h, yaw }) {
