@@ -204,7 +204,14 @@ export async function loadCatalogue({ includeRegion = false } = {}) {
   }
   for (const id of [...surveys.keys(), ...views.map((v) => v.id)])
     assert(buildingFootprints.has(id), 'Unmapped ID ' + id)
-  const blocks = new Map(await Promise.all(views.map(async (v) => [v.id, await readModel(v)] as const)))
+  // Bound peak memory when importing thousands of models and reading their source.
+  const blocks = new Map<string, Awaited<ReturnType<typeof readModel>>>()
+  const batchSize = 64
+  for (let i = 0; i < views.length; i += batchSize) {
+    const batch = views.slice(i, i + batchSize)
+    const models = await Promise.all(batch.map(readModel))
+    batch.forEach(({ id }, index) => blocks.set(id, models[index]))
+  }
   // Keep the offline review small. A new model or evidence file automatically
   // promotes a regional building into the default catalogue.
   const outer = region.buildings.filter(({ id }) => includeRegion || blocks.has(id) || notes.has(id))
