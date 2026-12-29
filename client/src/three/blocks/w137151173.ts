@@ -16,8 +16,9 @@ import {
   stone,
   volume,
 } from '../regional/regentTerraceParts'
-import { opening, panel, sheet as quad, type Opening } from './botolphMasonry'
+import { mix, opening, panel, sheet as quad, type Opening } from './botolphMasonry'
 import { foldedPane } from './collegeGlazing'
+import { radialStock } from './radialStock'
 import type { BuildingDetail } from './types'
 
 // N Chadwick, 24 December 2021, https://www.geograph.org.uk/photo/7199990.
@@ -29,28 +30,35 @@ const straw = 'stock:#fffbc9:#827766:0.83',
   blue = 'painted:#172f56',
   brass = 'metal:#ba9657'
 const both = [-1, 1]
+const headerFace = 0.014
 
-/** The bricks fan out above the opening. The narrow gaps expose the wall behind. */
-function headers(k: Kit, inner: Vec2[], outer: Vec2[], key: boolean) {
-  const stocks = ['#bfa674', '#af966d', '#b59a6f', '#bda579', '#aa9063']
-  for (let i = 1; i < inner.length; i++) {
-    const keystone = key && i === inner.length / 2
-    const z = keystone ? 0.052 : 0.018
-    const edge = (row: Vec2[], t: number): P3 => {
-      const [a, b] = row[i - 1],
-        [c, d] = row[i]
-      return [a + t * (c - a), b + t * (d - b), z]
-    }
-    quad(
-      k,
-      edge(inner, 0.048),
-      edge(inner, 0.952),
-      edge(outer, 0.952),
-      edge(outer, 0.048),
-      keystone ? stone : stocks[i % stocks.length],
-      0.8,
-      1
-    )
+// The lower two floors have deeper, two-course heads and a projecting
+// stone key. Above the first-floor windows it meets the stringcourse.
+function headers(k: Kit, inner: Vec2[], outer: Vec2[], keyTop?: number) {
+  const buff = 'stock:#f8eacb:#766346:0.78'
+  const front = headerFace
+  if (keyTop === undefined) {
+    radialStock(k, inner, outer, buff, { front, back: 0, rim: 0 })
+    return
+  }
+  const middle = inner.map((p, i) => mix(p, outer[i], 0.5))
+  radialStock(k, inner, middle, buff, { front, back: 0 })
+  radialStock(k, middle, outer, buff, { front, back: front, rim: 0 })
+
+  const i = (inner.length - 1) / 2
+  const [x, foot] = mix(inner[Math.floor(i)], inner[Math.ceil(i)], 0.5)
+  const face: P3[] = [
+    [x - 0.082, foot - 0.008, 0.072],
+    [x + 0.082, foot - 0.008, 0.072],
+    [x + 0.142, keyTop, 0.072],
+    [x - 0.142, keyTop, 0.072],
+  ]
+  const key = 'honedStone:#d7c39e'
+  sheet(k, face, key)
+  for (let j = 0; j < face.length; j++) {
+    const a = face[j],
+      b = face[(j + 1) % face.length]
+    quad(k, b, a, [a[0], a[1], 0], [b[0], b[1], 0], key, 0.94, 0.65)
   }
 }
 
@@ -60,9 +68,10 @@ function windowBay(k: Kit, o: Opening, storey: number) {
   const z = -depth,
     h = head - sill,
     mid = sill + h / 2
-  const inner = w - 0.102
+  const stile = storey ? 0.072 : 0.051
+  const inner = w - 2 * stile
   for (const s of both) {
-    k.box(x + s * (w / 2 - 0.0255), mid, z + 0.032, 0.051, h, 0.064, paint)
+    k.box(x + s * ((w - stile) / 2), mid, z + 0.032, stile, h, 0.064, paint)
     k.box(x, mid + s * (h / 2 - 0.022), z + 0.027, inner, 0.044, 0.055, paint)
   }
   if (!storey) {
@@ -78,7 +87,7 @@ function windowBay(k: Kit, o: Opening, storey: number) {
     const height = h / 2 - 0.044
     if (blind) foldedPane(k, x - inner / 2, y, face, inner, height, 'glass:#d9d3cd')
     else {
-      const tint = pale ? 'glass:#d5d5d1' : s > 0 ? 'glass:#8b9092' : 'glass:#373a42'
+      const tint = pale ? 'glass:#d5d5d1' : storey === 3 || s > 0 ? 'glass:#a1a6ab' : 'glass:#373a42'
       panel(k, x, y, face, inner, height, tint, 0.99, pale ? 0.72 : 0.52)
     }
     if (storey > 1) k.box(x, y, face + 0.012, 0.028, height, 0.026, paint)
@@ -95,7 +104,8 @@ function windowBay(k: Kit, o: Opening, storey: number) {
   const curve = arch(x, head - rise, w, rise, segment, 13)
   const outer = arch(x, head - rise + course * 0.74, w + 1.5 * course, rise + course * 0.26, segment, 13)
   spandrel(k, curve, head, 0, straw)
-  headers(k, curve, outer, storey !== 3)
+  const keyTop = storey === 1 ? head + course + 0.06 : storey === 2 ? 7.91 - 0.157 / 2 : undefined
+  headers(k, curve, outer, keyTop)
   ribbon(k, curve, 0.034, (z + 0.046) / 2, depth - 0.038, paint)
 }
 
@@ -109,10 +119,15 @@ function entrance(k: Kit, door: Opening) {
   const fan = arc(door.w / 2)
   spandrel(k, fan, door.head, 0, straw)
   panel(k, centre, spring + 0.34, -door.depth, door.w, 0.68, 'glass:#24262a')
-  ribbon(k, fan, 0.066, -0.105, 0.31, 'portland:#b7986e')
-  ribbon(k, arc(0.745), 0.102, 0.033, 0.078, 'portland:#997950')
-  ribbon(k, arc(0.846), 0.18, 0.06, 0.125, 'portland:#c4a678')
-  headers(k, arc(1.028), arc(1.38), true)
+  // Recessed courses above the fanlight. Keep the step between them
+  // and the projecting outer lip in front of the keyed header course.
+  const inner = arc(0.745),
+    middle = arc(0.846),
+    rim = arc(1.028)
+  ribbon(k, fan, 0.065, -0.105, 0.31, 'portland:#b7986e')
+  radialStock(k, inner, middle, 'stock:#ddcebb:#64533e:0.39', { front: 0.072, back: 0.05 })
+  radialStock(k, middle, rim, 'stock:#fff1d6:#7b6548:0.46', { front: 0.1225, back: 0.072, rim: headerFace })
+  headers(k, rim, arc(1.38), 4.76 - 0.246 / 2)
   k.box(centre, spring, -0.17, door.w, 0.07, 0.13, paint)
   k.sign(centre, spring + 0.35, -door.depth + 0.015, 0.29, 0.17, '89', '#1a1b1d', '#e2c587', 0, {
     font: 'Georgia,serif',
