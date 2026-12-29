@@ -35,7 +35,7 @@ export default {
         door: '#394452',
         cover: 'slate:#54565b',
         // The short pots and oversailing courses use the estate profile
-        // in places/eastRoadSnug.ts.
+        // in blocks/w886348849.ts.
         bars: [{ edge: 19, more: [0.18, 12.38], deep: 9.53 }],
         walls: {
           0: ['.FWnW', 'w.WnW', '.FWnW', 'w.WnW'],

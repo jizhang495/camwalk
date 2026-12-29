@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Shenstone House",
+      "address": "Shenstone House, East Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1162664",
+      "windows": "Sebastian Ballard, 23 December 2008. The four-storey buff brick range faces west across the green towards East Road. Dark projecting windows alternate with pairs of tall white frames divided by a transom. Mr Ignavy, 27 October 2025, https://www.geograph.org.uk/photo/8220140 shows the glazing and pale bands at closer range. The open deck on the right belongs to Fazeley House."
+    }
+  ],
+  "issues": [
+    "The Environment Agency roof samples give heights of 10.2 and 11.3 m. The model keeps the ridge at 11.31 m and estimates the eaves at 9.62 m from the visible roof slope and the adjoining Fazeley profile. The chimney spacing and pot heights are approximate.",
+    "Seven projecting bays at roughly 4.62 m centres fit the frontage. The last bay turns the corner towards Fazeley, where the birch partly hides the windows. The rear openings, curtain colours and ground level below East Road are estimates."
+  ],
+  "lastVerified": "2026-12-29"
+}

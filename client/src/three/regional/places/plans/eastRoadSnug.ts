@@ -161,7 +161,6 @@ export const apron: Vec2[] = [
 
 export default {
   bounds: [1093, -216, 1220, -117],
-  homes: ['w886348849'],
   // The railing and birch opposite Shenstone in Geograph 1162664
   // (December 2008) and 8220140 (October 2025). The position and crown
   // are estimated. Stop the railing before the path at station 85.5.
