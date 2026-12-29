@@ -110,38 +110,7 @@ export default {
         ],
       ],
     },
-    // Mawson Road, west side at the Cross Street corner.
-    {
-      type: 'redArchRow',
-      road: 'w143954794',
-      wall: gault,
-      stackWall: gault,
-      cover: slate,
-      eaves: 5.8,
-      ridge: 7.5,
-      lintel: red,
-      heads: [2.4, 5],
-      outrigger: false,
-      depth: 6.4,
-      rear: 2.6,
-      homes: [
-        [
-          'w134819184',
-          'RLR',
-          {
-            edge: [0, 1],
-            each: {
-              0: { paint: '#33493d' },
-              1: { paint: '#7b2d28' },
-              2: {
-                paint: '#31455c',
-                walls: { right: { lower: [[0.6, 0.9, 1]], upper: [[0.6, 0.8, 1]] } },
-              },
-            },
-          },
-        ],
-      ],
-    },
+    // The Live & Let Live and its two Mawson Road neighbours share blocks/w134819184.ts.
   ],
   blocks: [
     // Two-storey store behind black gates, with a flat wing along its yard.

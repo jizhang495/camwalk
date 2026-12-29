@@ -4,6 +4,7 @@ import { missesEntrance } from './closedApproaches'
 import { besideWall, crossesWall, nearest, streetClear } from '../three/streetPlan'
 import { streetObstacles } from '../three/fixtures'
 import { placedFloors } from '../three/regional/bridgeDecks'
+import { placeGuards } from '../three/regional/places'
 import { bridgeRoutes, deck, directions, guard, raised, tracks, underneath, slender } from './bridgeRoutes'
 import { regionalFloor, walkHeight } from '../three/walkHeight'
 import { axisHeight, clearance, radius } from '../three/motor'
@@ -39,17 +40,16 @@ const east = directions.map(([dx]) => dx),
   south = directions.map(([, dz]) => dz)
 // Each diagonal needs two of the preceding cardinal steps to be open.
 const diagonalMasks = [0b0101, 0b0110, 0b1001, 0b1010]
-// Racks stand below the raised squares and seats on top of them, so the two
-// levels of these few tiles need separate costs. Below a road bridge they agree.
-const stacked = new Set(
-  placedFloors.flatMap(({ corners }) => {
-    const [xs, zs] = [0, 2].map((axis) => corners.map((p) => Math.floor(cell(p[axis]) / side)))
-    const ids: number[] = []
-    for (let z = Math.min(...zs); z <= Math.max(...zs); z++)
-      for (let x = Math.min(...xs); x <= Math.max(...xs); x++) ids.push(z * cols + x)
-    return ids
-  })
-)
+// Cache separate costs where a fixture blocks only one level. As well as the
+// raised squares this includes piers under ordinary bridges such as Jesus Lock.
+const stacked = new Set<number>()
+function markLevels(points: Vec2[]) {
+  const [xs, zs] = [0, 1].map((axis) => points.map((p) => Math.floor(cell(p[axis]) / side)))
+  for (let z = Math.min(...zs); z <= Math.max(...zs); z++)
+    for (let x = Math.min(...xs); x <= Math.max(...xs); x++) stacked.add(z * cols + x)
+}
+for (const { corners } of placedFloors) markLevels(corners.map(([x, , z]) => [x, z]))
+for (const { points, level } of placeGuards) if (level) markLevels(points)
 const rails = placedFloors.flatMap(({ corners: [a, b, c, d], rails }) =>
   [
     [a, d],

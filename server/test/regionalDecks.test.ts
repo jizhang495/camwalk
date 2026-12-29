@@ -63,6 +63,14 @@ test('Regional bridge surfaces and soffits use the same triangle diagonal for la
     assert.ok(ids.has(id), id)
 })
 
+test('The Jesus Lock island plinth blocks the lower level and leaves the footbridge clear', () => {
+  const [a, b] = way('w30335817').points
+  const x = (a[0] + b[0]) / 2,
+    z = (a[1] + b[1]) / 2
+  assert.equal(streetClear(x, z, 0, false, terrainHeight(x, z)), false)
+  assert.equal(streetClear(x, z, 0, false, walkHeight(x, z)), true)
+})
+
 test('The three staggered ways on western Fen Causeway share a level deck and clear both banks', () => {
   for (const id of ['w1430230234', 'w37779165', 'w87285858']) {
     const f = way(id)
