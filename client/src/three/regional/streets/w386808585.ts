@@ -18,6 +18,11 @@ import type { StreetStudy } from '../streetStudies'
 //   188 to 194: list of buildings of local interest, "hipped slate roof", sashes with
 //   glazing bars, round heads at 190 and 192.
 //   Numbers: https://capturingcambridge.org/ on Victoria Road.
+//   Seen eastwards on 19 April 2021 by John Sutton: white cottages at 204
+//   and 206, blue pickets, the porch of 202, the white front beyond Clare
+//   Street and the yellow restaurant on the corner.
+//   https://commons.wikimedia.org/wiki/File:-2021-04-19_Victoria_Road,_Cambridge.jpg
+//   The picket lengths, window widths and the smaller chimney pots are estimates.
 // Measured: eaves, ridges, depths, rear wings and loft boxes, Environment Agency 1 m
 //   height survey flown on 11 December 2019.
 //
@@ -62,7 +67,23 @@ const flats: BlockOptions = {
   sizes: { W: [1.7, 1.25, 2], w: [1.05, 1.2, 1] },
 }
 
+// Between the service lane and Searle Street, w1429813523 and w1429814408
+// both record asphalt. See John Sutton, 19 April 2021, and the columns
+// and kerb paint in places/victoriaRoadBend.ts. Dry tint estimated in sun.
+const tar = 'asphalt:#c9b6a0'
 export default {
+  walks: [
+    [3, -1, tar],
+    [3, 1, tar],
+    [4, -1, tar],
+    [4, 1, tar],
+    [5, -1, tar],
+    [5, 1, tar],
+    [6, -1, tar],
+    [6, 1, tar],
+    [7, -1, tar],
+    [7, 1, tar],
+  ],
   homes: [
     // South side from the east. 145 and 147 are a pair, 149 to 165 stand a little taller and
     // 167 and 169 have a storey in the roof.
@@ -246,9 +267,26 @@ export default {
               1: { setBack: 0.1, coat: cream, keys: false, paint: '#4b5056', upperWindows: [[0.7, 1.1, 1]] },
               2: { setBack: 0.1, arch: 'segment', lintel: red, keys: false, paint: ink },
               3: { paint: brown, panes: [3, 2], lower: [[0.6, 1.4, 1]], upperWindows: [[0.6, 1.4, 1]] },
-              4: { paint: '#2f869a' },
-              5: { ...box, paint: navy },
-              6: { paint: scarlet },
+              4: { paint: '#2f869a', keys: false, lintel: dark, ring: stone },
+              5: { ...box, paint: navy, keys: false, lintel: dark, ring: stone, pots: 3, stackRows: 1 },
+              // White to Victoria Road, exposed gault on the Clare Street return.
+              6: {
+                coat: 'render:#e4e4de',
+                sides: 'gault:#8a7b5c:#a08f71:1',
+                paint: '#e9e7dd',
+                keys: false,
+                sill: '#413e39',
+                glazing: 'top',
+                lower: [[0.72, 1.09, 1, 2.38, 1.62]],
+                upperWindows: [
+                  [0.16, 1, 1, 5, 1.48],
+                  [0.72, 1.08, 1, 5, 1.48],
+                ],
+                pots: 2,
+                stackRows: 1,
+                stackHigh: 0.93,
+                potColour: '#773f2d',
+              },
             },
           },
         ],
@@ -550,7 +588,9 @@ export default {
                 wall: buff,
                 lintel: buff,
                 arch: 'gauged',
-                garden: 'paved',
+                garden: 'open',
+                drive: 'full',
+                paving: 'concrete',
                 porch: 'recess',
                 paint: '#7d8286',
                 stack: 'none',
@@ -561,19 +601,57 @@ export default {
                 ],
               },
               2: {
-                coat: white,
+                coat: 'render:#f0eee6',
                 lintel: white,
-                garden: 'paved',
+                thrift: false,
+                garden: 'open',
+                drive: 'full',
+                paving: 'concrete',
+                pipe: '#e4e2dc',
+                gutter: '#d4d2ca',
+                glazing: 'top',
+                stack: 'none',
                 paint: '#2f869a',
+                lower: [[0.66, 1.32, 2, 2.42, 1.71]],
                 upperWindows: [
                   [0.2, 0.92, 1],
-                  [0.72, 0.92, 1],
+                  [0.68, 1.22, 2],
                 ],
               },
-              3: { coat: white, lintel: white, paint: '#2a5a9c', frame: '#2a5a9c' },
+              3: {
+                coat: 'render:#efeee7',
+                lintel: white,
+                thrift: false,
+                paint: '#193e79',
+                frame: '#1c4882',
+                reveals: '#214778',
+                sill: '#254773',
+                glazing: 'top',
+                lower: [[0.66, 1.14, 1, 2.42, 1.67]],
+                upperWindows: [[0.66, 1.04, 1, 5, 1.57]],
+                gutter: '#cdcac1',
+                stack: 'none',
+                garden: 'open',
+                paving: 'concrete',
+                // Turn the pickets in beside the path, leaving a metre
+                // clear at the door. The planting is in victoriaCottages.
+                fences: [
+                  ['picket', [1.53, -0.03], [1.53, -1.25], 0.8, '#526576'],
+                  ['picket', [1.53, -1.25], [4.41, -1.12], 0.8, '#526576'],
+                ],
+              },
               4: {
                 paint: '#eeece4',
                 porch: 'hood',
+                porchSize: [1.58, 0.95],
+                porchPaint: '#f0eee7',
+                paving: 'concrete',
+                glazing: 'top',
+                gardenWall: 'gault:#b19869:#a68d6c:1',
+                stackHigh: 0.94,
+                stackRows: 1,
+                pots: 2,
+                bins: false,
                 lower: [[0.62, 1.2, 1]],
                 upperWindows: [[0.5, 1.9, 3]],
               },
@@ -871,8 +949,11 @@ export default {
           { at: [-4.2, 7, 7.2, 16.2], roof: 'flat', eaves: 5.2, ridge: 5.2, parapet: 0.12 },
           { at: [-4.6, 7, 16, 25.4], roof: 'flat', eaves: 2.8, ridge: 2.8 },
         ],
-        walls: { 9: ['w.w', 'wDw'], 8: ['..w..w.w..', '.w..w..d..'] },
-        sizes: { w: [1.15, 1.25, 1] },
+        // Left window boards and sign are in the block. The brick above is
+        // blank in John Sutton's view from the north pavement, 19 April 2021.
+        walls: { 9: ['..w', 'nDw'], 8: ['..w..w.w..', '.w..w..d..'] },
+        widths: { 9: [3.05, 1.82, 1.89] },
+        sizes: { w: [1.15, 1.25, 1], n: [1.73, 1.14, 1] },
       },
     ],
   ],
