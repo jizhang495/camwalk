@@ -19,6 +19,7 @@ import { nightGlow } from './materials'
 import { sidneyPhotos } from './sidneyPhotos'
 import { bicycle } from './furniture'
 import { dressForm } from './blocks/displayForms'
+import { chancelButtress, holyTrinityChancel } from './holyTrinityChancel'
 
 // Street-facing OSM way segments in walking order. Keep the measured turns
 // at Foster's Bank and around the chancel: the photos end at these corners.
@@ -301,7 +302,8 @@ const images = [
   }),
   photo(41, 960, 640, 1.24, nave[0], (p) => {
     for (const [i, edge] of nave.entries()) {
-      const count = w(edge) > 12 ? 3 : w(edge) > 9 && i !== 3 ? 2 : 1
+      if (i === 3) continue
+      const count = w(edge) > 12 ? 3 : w(edge) > 9 ? 2 : 1
       for (let j = 0; j < count; j++) {
         p.patch(edge, j / count, (j + 1) / count, 1.472, 10.47, [458, 119, 773, 168, 841, 455, 446, 466], 0.132)
         p.patch(edge, j / count, (j + 1) / count, 0.018, 1.496, [466, 135, 547, 143, 545, 173, 471, 169], 0.129)
@@ -457,6 +459,7 @@ function fosters(k: Kit) {
 function church(k: Kit) {
   for (const [i, edge] of nave.entries())
     local(k, edge, (W) => {
+      if (i === 3) return k.at(W / 2, 0, 0, 0, () => holyTrinityChancel(k, W / 2, base(edge)))
       k.box(W / 2, 10.363, 0.084, W, 0.233, 0.469, limestone)
       k.box(W / 2, 0.292, 0.091, W, 0.483, 0.375, shadow)
       const n = Math.ceil(W / 1.245)
@@ -464,10 +467,13 @@ function church(k: Kit) {
         k.box(((j + 0.5) * W) / n, 10.701, 0.054, (W / n) * 0.527, 0.589, 0.496, limestone)
       if (W > 4)
         for (const x of [0.2, W - 0.2]) {
+          if ((i === 2 && x < 1) || (i === 4 && x > W - 1)) {
+            chancelButtress(k, x, true)
+            continue
+          }
           k.box(x, 4.316, 0.128, 0.256, 8.48, 0.468, limestone)
           for (const y of [1.45, 4.511, 8.473]) k.box(x, y, 0.161, 0.372, 0.246, 0.555, shadow)
         }
-      if (i === 3) k.box(W / 2, 1.736, 0.123, W * 0.539, 0.183, 0.361, coping)
     })
   const x = 180.65,
     z = -208.537

@@ -11,7 +11,7 @@ import { nightGlow } from './materials'
 import { sidneyPhotos } from './sidneyPhotos'
 import { length, yawOf } from './streetPlan'
 import { bicycle } from './furniture'
-import { waterstonesFront } from './WaterstonesFront'
+import { waterstonesFront, waterstonesThreshold } from './WaterstonesFront'
 import { grocerEnd, grocerRow } from './sidneyGrocerPlan'
 
 // OSM outlines in street-facing order. Split walls at the actual changes
@@ -144,14 +144,10 @@ export const northSidneyPlates: Plate[] = [
     paint(p) {
       p.patch(books, 0, 1, 4.27, 7.94, [64, 98, 781, -18, 815, 230, 53, 319])
       p.patch(books, 0, 1, 2.79, 4.27, [53, 319, 815, 230, 825, 344, 46, 394])
-      p.patch(books, 0, 0.763, 2.1, 2.79, [46, 394, 640, 360, 643, 405, 42, 430])
+      // Keep the neighbouring shop to the north. The bookshop's displays,
+      // recessed doors and lettered transom now stand in front of the wall.
+      p.patch(books, 0, 0.231, 2.1, 2.79, [46, 394, 198, 385, 196, 424, 42, 430])
       p.patch(books, 0, 0.231, 0, 2.1, [54, 430, 171, 424, 164, 486, 51, 480])
-      // Register the unobstructed bookshelves to the projecting oak
-      // bays. Stop at the door stiles and keep people out of the panes.
-      p.patch(books, 0.233, 0.405, 0.393, 2.324, [209, 416, 292, 415, 291, 505, 206, 507], 0.091)
-      p.patch(books, 0.405, 0.571, 0.106, 2.324, [333, 415, 403, 412, 403, 529, 332, 529], 0.091)
-      p.patch(books, 0.571, 0.722, 0.393, 2.324, [221, 417, 306, 415, 304, 505, 217, 507], 0.091)
-      // Hobsons Passage runs below the right-hand Waterstones sign.
     },
   },
   {
@@ -620,8 +616,10 @@ function details(k: Kit) {
     waterstonesFront(k, w)
     cap(w, 7.94, limestone)
     for (const u of [0.191, 0.372, 0.59]) balcony(w * u, 4.32, 1.55)
-    sign(w * 0.805, 5.36, 'W', '#28272a', '#f9eee3')
+    // Register the projecting blade to its fixing on the photographed pier.
+    sign(w * 0.834, 4.87, 'W', '#28272a', '#f9eee3')
   })
+  at(books, (w) => waterstonesThreshold(k, w), 0)
   at(entrance, (w) => {
     cap(w, 4.6, limestone, 0.39)
     posts(w, [0.1, 0.89], 4.53, limestone, 0.23)
