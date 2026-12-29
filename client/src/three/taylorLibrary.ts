@@ -2,7 +2,7 @@ import type { Kit } from './kit'
 import { collegeGlazing } from './blocks/collegeGlazing'
 import { limestone } from './limestone'
 import { archRing, block, foil, light, plate, reveal, ribbon, type Pt } from './regional/bodleyMasonry'
-import { panel, windowGlass } from './wallPanel'
+import { panel } from './wallPanel'
 
 type Point = [number, number, number]
 
@@ -10,8 +10,10 @@ type Point = [number, number, number]
 // Txllxt TxllxT, 12 September 2010, https://commons.wikimedia.org/?curid=71347645
 // N Chadwick, 9 January 2016, https://www.geograph.org.uk/photo/4935544
 // White brick and carved stone, https://historicengland.org.uk/listing/the-list/list-entry/1122620
-const stock = 'stock:#f9edd9:#706350:0.92'
-const stained = 'stock:#ffe6b4:#4a3825:0.96'
+const stock = 'stock:#fff7df:#75634b:1'
+const stained = 'stock:#ffe8bb:#4a3825:0.96'
+const washedPier = 'stock:#ffe6b4:#594328:0.74'
+const darkBeds = 'stock:#ffe6b4:#3b291b:0.78'
 const dress = limestone('#c49762')
 const worn = limestone('#88613e', 0.29)
 const edge = limestone('#daa86f')
@@ -39,15 +41,20 @@ function segment(x: number, r: number): Pt[] {
   return [[x - side, sill - r], [x + side, sill - r], ...arc]
 }
 
-// Keep the same metre UVs across both surveyed planes. Pale, washed
-// faces under the oriel contrast with the dark beds and soot on the
-// pier to its right. Vary the deposit over broad areas between openings.
+// The projecting bay sits over a wider pier. In the matched view the
+// adjacent opening ends about 20 cm farther east than equal spacing gives.
+const extraPierWidth = 0.2
+const orielCentre = (pitch: number) => 2 * pitch - extraPierWidth / 2
+
+// Pale, washed faces under the oriel contrast with the dark beds and soot
+// on the pier to its right. Keep the same UVs across the bend.
 function lowerBrick(k: Kit, w: number, arches: Pt[][], east: boolean) {
   const course = east ? 0 : Math.hypot(9.69, 3.75)
+  const centre = orielCentre((east ? w : course) / 3)
   const tint = (x: number, y: number) => {
     const u = x + course
     const stain = Math.sin(4.15 * u + 1.5 * y) * 0.29 + Math.cos(u * 2.52 - y) * 0.25
-    const washed = Math.max(0, 1 - Math.abs(u - 6.93) * 0.6)
+    const washed = Math.max(0, 1 - Math.abs(u - centre) * 0.6)
     const corner = Math.max(0, 1 - Math.abs(u - 10.39))
     const runoff = 0.53 * Math.sin(19.416 * u + 2.56 * y) + 0.42 * Math.cos(y * 11.755 + u * 6.786)
     const drip = Math.max(0, 1 - Math.abs(y - 3.9) * 1.82)
@@ -59,18 +66,28 @@ function lowerBrick(k: Kit, w: number, arches: Pt[][], east: boolean) {
     // between the runoff and the deposit at the two neighbouring hoods.
     const bend = corner * Math.max(0, 1 - Math.abs(y - 3.88) * 0.788)
     const underStops = corner * Math.max(0, Math.min(1, (3.43 - y) / 0.61))
-    return (deposit + Math.max(0, 1 - deposit) * 0.787 * bend) * (1 - 0.19 * underStops)
+    // Broken deposits under the projecting string course, most visible
+    // between the corbel and the two hoods at the change of plane.
+    const field = Math.max(0, Math.min(1, (y - 3.9) * 1.93))
+    const soot = field * (0.21 + 0.18 * Math.cos(u * 6.2 + y) + 0.37 * runoff)
+    return Math.max(0.17, (deposit + Math.max(0, 1 - deposit) * 0.787 * bend) * (1 - 0.19 * underStops) - soot)
   }
   const p = ([x, y]: Pt): Point => [x, y, 0.144]
-  const uv = ([x, y]: Pt): Pt => [x + course, y]
-  const face = (a: Pt, b: Pt, c: Pt) =>
-    k.tri(p(a), p(b), p(c), stained, [uv(a), uv(b), uv(c)], [tint(...a), tint(...b), tint(...c)])
+  const base = arches[0][0][1]
+  const face = (a: Pt, b: Pt, c: Pt) => {
+    const washed = east && a[0] >= arches[1][1][0] && a[0] < arches[2][0][0] && c[1] <= 3.158
+    const deep = c[1] < 1.86 && Math.abs((a[0] + b[0]) / 2 - centre) > 0.315
+    const finish = washed ? (deep ? darkBeds : washedPier) : stained
+    // The photograph shows about 18 courses below the lowest roll.
+    // Fit the taller beds between the sill and the corbel only.
+    const uv = ([x, y]: Pt): Pt => [x + course, washed ? base + 0.72 * (y - base) : y]
+    k.tri(p(a), p(b), p(c), finish, [uv(a), uv(b), uv(c)], [tint(...a), tint(...b), tint(...c)])
+  }
   const band = (a: Pt, b: Pt, top: number) => {
     const c: Pt = [b[0], top]
     face(a, b, c)
     face(a, c, [a[0], top])
   }
-  const base = arches[0][0][1]
   const top = 5.155
   band([0, 0.51], [w, 0.51], base)
   for (let i = 0; i <= arches.length; i++) {
@@ -101,7 +118,13 @@ function lowerBrick(k: Kit, w: number, arches: Pt[][], east: boolean) {
     }
     if (i === arches.length) break
     const arc = arches[i]
-    for (let j = 3; j < arc.length; j++) band(arc[j], arc[j - 1], top)
+    for (let j = 3; j < arc.length; j++) {
+      const a = arc[j],
+        b = arc[j - 1]
+      band(a, b, 4.42)
+      band([a[0], 4.42], [b[0], 4.42], 4.82)
+      band([a[0], 4.82], [b[0], 4.82], top)
+    }
   }
 }
 
@@ -123,8 +146,8 @@ function headStop(k: Kit, x: number, yaw: number) {
       ring(-0.135, 0.056, 0.111),
       ring(-0.025, 0.105, 0.133),
       ring(0.074, 0.104, 0.132),
-      ring(0.099, 0.146, 0.156),
-      ring(0.166, 0.115, 0.101),
+      ring(0.099, 0.119, 0.134),
+      ring(0.156, 0.089, 0.095),
     ]
     for (let i = 1; i < bands.length; i++) {
       const a = bands[i - 1],
@@ -153,8 +176,8 @@ function headStop(k: Kit, x: number, yaw: number) {
         k.tri(knot(i + 1), knot(i), [x - 0.008, y + 0.005, z + 0.029], i < 3 || i > 6 ? dress : worn)
     }
     for (let j = -2; j <= 2; j++)
-      curl(j * 0.045, 0.111 + 0.014 * Math.cos(j * 2.87), 0.126 - 0.008 * Math.abs(j), 0.033, 0.036)
-    const nose: Point = [0, -0.022, 0.189]
+      curl(j * 0.045, 0.104 + 0.014 * Math.cos(j * 2.87), 0.142 - 0.009 * Math.abs(j), 0.037, 0.044)
+    const nose: Point = [0, -0.022, 0.197]
     for (const s of [-1, 1]) {
       for (let j = 0; j < 3; j++)
         curl(s * (0.101 + j * 0.006), 0.058 - j * 0.054, 0.089 - 0.006 * j, 0.029, 0.043)
@@ -194,54 +217,76 @@ function headStop(k: Kit, x: number, yaw: number) {
   })
 }
 
-// The dark casements across Bene’t Street interrupt the light falling
-// into the middle panes. Shade the pane itself so the probe can move
-// across one continuous piece of glass. The fine glints start at a
-// glazing bar or transom, with a different height in each bay.
-function pane(k: Kit, a: number, b: number, index: number, j: number, tint: string) {
-  const tilt = 0.012 * Math.sin(index * 5.36 + j * 1.439)
-  const drift = 0.052 * Math.cos(index * 2.513 + j * 0.633)
-  const z = (x: number, y: number) => 0.035 + tilt * (x - a - 0.5 * (b - a)) + 0.003 * (y - 2.36)
-  const u = a + (b - a) * (0.38 + drift)
-  // A narrow line of shade on the brighter stone reflected across
-  // the street. Keep it continuous with the broader gradients above.
-  const rows = [
-    [1.802, 0.17, 0.24, 0.47],
-    [1.946 + drift, 0.946, 0.13, 0.19],
-    [2.167 + drift, 0.785, 1.173, 0.841],
-    [2.498 + drift, 0.92, 1.389, 0.697],
-    [2.522 + drift, 0.23, 0.345, 0.089],
-    [2.569 + drift, 0.73, 1.109, 0.139],
-    [2.819 + drift, 1.061, 0.37, 0.113],
-    [2.96, 0.51, 0.43, 0.22],
-  ]
-  const sample = (i: number, col: number) => {
-    const x = [a, u, b][col],
-      y = rows[i][0]
-    const p: Point = [x, y, z(x, y)]
-    const f = rows[i][(index + j) % 2 ? 3 - col : col + 1]
-    return { p, f }
-  }
-  for (let i = 1; i < rows.length; i++) {
-    for (let col = 0; col < 2; col++) {
-      const l = sample(i - 1, col),
-        r = sample(i - 1, col + 1),
-        q = sample(i, col + 1),
-        p = sample(i, col)
-      k.tri(l.p, r.p, q.p, tint, undefined, [l.f, r.f, q.f])
-      k.tri(l.p, q.p, p.p, tint, undefined, [l.f, q.f, p.f])
+// Cool plaster at the left, the warmer stone opposite the third bay and
+// a grey return in the bend. The panes keep their moving probe. The
+// differences in the light they catch from the street are approximate.
+const streetGlass = [
+  ['#665742', '#887557', '#707272'],
+  ['#9a9991', '#b9bdc2', '#9ea4a8'],
+  ['#8d7456', '#9e825e', '#8c9394'],
+  ['#767875', '#858988', '#646964'],
+  ['#826953', '#78654c', '#666157'],
+]
+
+function pane(k: Kit, x: number, a: number, b: number, bay: number, j: number) {
+  const glass = 'streetWindow:' + streetGlass[bay][j]
+  const tilt = 0.005 * Math.cos(5.36 * bay + 1.439 * j)
+  // U follows the two wall planes, with the opposite sash centred from
+  // the close photograph. V is the perpendicular distance in metres from
+  // each bay to No. 9 or the Chop House, including the turn at the corner.
+  const origin = (bay < 3 ? 0 : Math.hypot(9.69, 3.75)) - 9.31
+  const across = [8.67, 8.75, 8.93, 9.29, 9.9][bay]
+  const steps = j === 1 ? 4 : 2
+  const line = (y: number, strength: number) =>
+    Array.from({ length: steps + 1 }, (_, i) => {
+      const t = i / steps
+      const u = a + (b - a) * t
+      // The short chords tuck into the timber rebate under the arch.
+      const h = y || crown(0, u) + 0.008
+      const p: Point = [x + u, h, 0.041 + tilt * (u - (a + b) / 2) + (h - 2.36) * 0.001]
+      const uv: Pt = [x + u + origin, across]
+      const variation = j === 1 ? 0.18 : 0.49
+      const shade = 1 - 0.24 * (2 * t - 1) ** 2 + variation * mottling(i + bay, j + y)
+      return { p, uv, light: strength * shade }
+    })
+  let low = line(sill, 0.35)
+  for (const [y, strength] of [
+    [1.8, 0.7],
+    [2.35, 0.89],
+    [3.25, 1.17],
+    [0, 0.69],
+  ]) {
+    const high = line(y, strength)
+    for (let i = 1; i <= steps; i++) {
+      const l = low[i - 1],
+        r = low[i],
+        p = high[i - 1],
+        q = high[i]
+      k.tri(l.p, r.p, q.p, glass, [l.uv, r.uv, q.uv], [l.light, r.light, q.light])
+      k.tri(l.p, q.p, p.p, glass, [l.uv, q.uv, p.uv], [l.light, q.light, p.light])
     }
+    low = high
   }
-  const edge = (index + j) % 2 ? a + 0.062 : b - 0.062
-  const sliver = index === 1 || index === 3 ? 'glass:#f1f3f5' : 'glass:#d3d8da'
-  const length = 0.291 + 0.127 * Math.sin(index + j * 5.12)
-  if ((index + j) % 3 !== 0) panel(k, edge, 2.96 - length * 0.5, 0.053, 0.019, length, sliver)
-  if (j === 1) {
-    const left = a + (b - a) * (0.415 + drift * 4)
-    panel(k, left, 1.938 + drift, 0.053, 0.021, 0.275 + drift * 2, sliver)
-    if (index % 2 === 0) {
-      panel(k, left + 0.012, 1.8 - length / 2, 0.05, 0.023, length, sliver)
-      panel(k, left + 0.049, 1.737, 0.047, 0.46, 0.016, 'glass:#e3c691')
+}
+
+// Pale arched stones are washed where they face the street. The long
+// jambs retain darker runs below the stops. Keep the same ashlar courses
+// across these changes and grade the actual face up to the splay.
+function archFace(k: Kit, outside: Pt[], mouth: Pt[], bay: number) {
+  for (let i = 0; i < outside.length; i++) {
+    const j = (i + 1) % outside.length
+    const jamb = i === 1 || j === 0
+    const steps = jamb ? 11 : 1
+    const gain = i === 0 ? 1.02 : jamb ? 0.88 : 1.35
+    const stone = (ring: Pt[], n: number): StoneSample => {
+      const t = n / steps
+      const x = ring[i][0] + (ring[j][0] - ring[i][0]) * t
+      const y = ring[i][1] + (ring[j][1] - ring[i][1]) * t
+      const patch = mottling(x + bay, y)
+      return { p: [x, y, 0.158], uv: [2 * x, 2 * y], value: gain + (jamb ? 0.88 : 0.6) * patch }
+    }
+    for (let n = 0; n < steps; n++) {
+      cut(k, stone(outside, n), stone(outside, n + 1), stone(mouth, n + 1), stone(mouth, n), edge)
     }
   }
 }
@@ -251,7 +296,7 @@ function hall(k: Kit, x: number, i: number) {
   const frame = segment(x, 0.055)
   const mouth = segment(x, 0.153)
   const outside = segment(x, 0.325)
-  plate(k, outside, [mouth], 0.158, dress)
+  archFace(k, outside, mouth, i)
   // Narrow water marks directly below the carved stops. Vary the
   // affected courses and retain some clean, recently washed jambs.
   for (const s of [-1, 1]) {
@@ -268,36 +313,24 @@ function hall(k: Kit, x: number, i: number) {
     )
     panel(k, u, 1.739 + 0.148 * Math.sin(i * 3.44 + s), 0.164, 0.148, 0.009, worn)
   }
-  reveal(k, mouth, frame, 0.158, 0.082, edge)
+  reveal(k, mouth, frame, 0.158, 0.082, dress, 0.53)
   plate(k, frame, [glass], 0.076, oak)
   reveal(k, glass, glass, 0.076, 0.04, oak)
 
   // Two dark transoms and unequal lights, with the central pane much
   // wider than either side. Vary the reflected light across the street.
-  const sky = ['glass:#97826b', 'glass:#b9bdc2', 'glass:#886e47', 'glass:#77766f', 'glass:#8a7758']
-  const room = ['glass:#856b49', 'glass:#a9a69c', 'glass:#a38052', 'glass:#746a58', 'glass:#89674a']
   const rail = 1.8,
     head = 2.96
   const columns = [-0.97, -0.551, 0.551, 0.97]
   for (let j = 0; j < 3; j++) {
     const a = columns[j],
       b = columns[j + 1]
-    const u = x + (a + b) / 2
-    const side = i === 2 && j === 2 ? 'glass:#98a0a3' : room[(i + j + 1) % room.length]
-    const tint = j === 1 ? room[i] : side
-    windowGlass(k, u, (sill + rail) / 2, 0.036, b - a, rail - sill, 0, true, room[(i + 3) % room.length])
-    pane(k, x + a, x + b, i, j, tint)
-    if ((j + i) % 3 === 0) {
-      const u = x + a + 0.079
-      panel(k, u, 3.14, 0.044, 0.022, 0.36, 'glass:#d3dcdf')
-      panel(k, u + 0.078, 3.234, 0.042, 0.16, 0.013, 'glass:#9d9b95')
-    }
+    pane(k, x, a, b, i, j)
     for (const edge of [a + 0.078, b - 0.078]) {
       panel(k, x + edge, rail - 0.029, 0.112, 0.061, 0.036, '#221e1b')
       panel(k, x + edge, head + 0.027, 0.112, 0.061, 0.031, '#221e1b')
     }
   }
-  plate(k, [[x - 0.97, head], [x + 0.97, head], ...glass.slice(2)], [], 0.036, sky[i])
   // A fine step of light on the raised wood, separated from the glass
   // by the nearly black rebate. The stiles run across both transoms.
   const rebate = '#211915'
@@ -315,9 +348,12 @@ function hall(k: Kit, x: number, i: number) {
   }
   block(k, x, 0.81, 0.943, 2.625, 0.14, 0.204, edge, true)
 
-  const hood = segment(x, 0.361).slice(2)
+  // The narrow projecting bead is lighter than the dirt on the
+  // underside of the hood. Return it vertically into the carved stops.
   const stop = 1.331
-  ribbon(k, [[x + stop, 3.462], ...hood, [x - stop, 3.462]], 0.07, 0.131, 0.224, worn)
+  const hood: Pt[] = [[x + stop, 3.462], ...segment(x, 0.361).slice(2), [x - stop, 3.462]]
+  ribbon(k, hood, 0.07, 0.131, 0.224, worn)
+  ribbon(k, hood, 0.036, 0.219, 0.245, dress)
   for (const s of [-1, 1]) {
     if ((i === 1 && s === 1) || (i === 2 && s === -1)) continue
     headStop(k, x + s * stop, i === 3 && s === -1 ? 0.76 : -0.17 * s)
@@ -385,18 +421,18 @@ function soffit(k: Kit, x: number) {
     const v = (j + (j === 0 || j === rows ? 0 : 0.23 * Math.sin(i * 4.613 + j * 3.11))) / rows
     const t = (i + (i === 0 || i === cols ? 0 : 0.205 * Math.cos(i * 1.784 - j * 6.04))) / cols
     const u = (2 * t - 1) * (1.222 + 0.455 * v)
-    const patch = 0.695 * mottling(i, j)
+    const patch = 0.85 * mottling(i, j)
     const lip = 0.289 * v ** 6 + 0.19 * (2 * t - 1) ** 8
     return {
       p: [x + u, 4.35 + 0.675 * v, 0.517 + 0.333 * v],
       uv: [u + 0.73, 0.75 * v + 0.25],
-      value: 1.168 + patch - lip,
+      value: 1.262 + patch - lip,
     }
   }
   let line = Array.from({ length: cols + 1 }, (_, i) => point(i, 0))
   for (let j = 1; j <= rows; j++) {
     const next = line.map((_, i) => point(i, j))
-    const finish = 'portland:#edb881'
+    const finish = 'portland:#f7b36f'
     for (let i = 0; i < cols; i++) {
       if ((i + j) % 2) cut(k, line[i], line[i + 1], next[i + 1], next[i], finish)
       else cut(k, line[i + 1], next[i + 1], next[i], line[i], finish)
@@ -406,7 +442,7 @@ function soffit(k: Kit, x: number) {
 }
 
 function boss(k: Kit, x: number, flower: Pt[]) {
-  const corners = rectangle(x, 1.024, 3.209, 4.23)
+  const corners = rectangle(x, 1.024, 3.209, 4.253)
   const ring = (level: number) =>
     flower.map(([u, v], i): StoneSample => {
       const t = (i * 4) / flower.length
@@ -414,11 +450,11 @@ function boss(k: Kit, x: number, flower: Pt[]) {
         b = corners[(Math.floor(t) + 2) % 4]
       const p = u + (a[0] + (b[0] - a[0]) * (t % 1) - u) * level
       const q = v + (a[1] + (b[1] - a[1]) * (t % 1) - v) * level
-      const wear = 0.426 * mottling(i, level * 10.582)
+      const wear = 0.64 * mottling(i, level * 10.582)
       return {
         p: [p, q, 0.462],
         uv: [p - x + 0.76, q - 3.1],
-        value: 1.221 + wear - 0.189 * level ** 4,
+        value: 1.453 + wear - 0.268 * level ** 4,
       }
     })
   let inside = ring(0)
@@ -446,10 +482,11 @@ function oriel(k: Kit, x: number) {
   const flower = foil(x, 3.774, 0.302, 4, 0, 6)
   k.box(x, 3.71, 0.238, 1.024, 1.028, 0.321, dress)
   boss(k, x, flower)
-  reveal(k, flower, flower, 0.462, 0.057, dress)
-  plate(k, flower, [], 0.405, worn)
+  reveal(k, flower, flower, 0.462, 0.037, dress)
+  plate(k, flower, [], 0.425, worn)
   ribbon(k, [...flower, flower[0]], 0.018, 0.452, 0.476, dress)
-  // Small folded leaves in the four open lobes behind the plain shield.
+  // Paired curled leaves sit inside the recessed quatrefoil. Fold each
+  // scroll over a bright ridge, leaving the dark stone visible at its eye.
   for (let i = 0; i < 4; i++) {
     const a = (i * Math.PI) / 2
     const point = (u: number, v: number, depth: number): Point => [
@@ -457,49 +494,86 @@ function oriel(k: Kit, x: number) {
       3.774 + u * Math.sin(a) + v * Math.cos(a),
       depth,
     ]
-    for (const sign of [-1, 1]) {
-      const start = point(0.108, sign * 0.012, 0.407),
-        tip = point(0.229, sign * 0.084, 0.415),
-        fold = point(0.203, sign * 0.045, 0.452)
-      const side = point(0.153, sign * 0.099, 0.433)
-      k.tri(start, sign > 0 ? fold : tip, sign > 0 ? tip : fold, dress)
-      k.tri(start, sign > 0 ? tip : side, sign > 0 ? side : tip, edge)
-      const nub = point(0.227, sign * 0.017, 0.435)
-      const outer = point(0.256, sign * 0.054, 0.42)
-      k.tri(nub, sign > 0 ? outer : fold, sign > 0 ? fold : outer, edge)
-      k.tri(fold, sign > 0 ? outer : tip, sign > 0 ? tip : outer, dress)
+    for (const side of [-1, 1]) {
+      const strip = (j: number) => {
+        const angle = (j - 2) * 0.87
+        const radius = 0.074 - j * 0.007
+        const p = (r: number, z: number) =>
+          point(0.202 + r * Math.sin(angle), side * (0.054 + r * Math.cos(angle)), z)
+        return [p(radius + 0.02, 0.424), p(radius, 0.469 - 0.001 * j), p(radius - 0.019, 0.453)]
+      }
+      let start = strip(0)
+      for (let j = 1; j <= 6; j++) {
+        const end = strip(j)
+        for (let n = 0; n < 2; n++) {
+          const left = side > 0 ? end : start,
+            right = side > 0 ? start : end
+          const foot = n ? 1.65 : 0.74,
+            tip = n ? 1.06 : 1.65
+          k.tri(left[n], right[n], right[n + 1], edge, undefined, [foot, foot, tip])
+          k.tri(left[n], right[n + 1], left[n + 1], edge, undefined, [foot, tip, tip])
+        }
+        start = end
+      }
     }
   }
   // The small, pale rectangular inset in the pier has no legible text.
   k.box(x + 0.187, 2.015, 0.151, 0.186, 0.119, 0.032, recess)
   panel(k, x + 0.187, 2.015, 0.171, 0.146, 0.086, edge)
-  plate(k, shield, [], 0.47, edge)
+  // A small bevel catches the sky on the otherwise plain shield.
+  const bevel = shield.map(([u, y]): Pt => [x + (u - x) * 0.91, 3.77 + (y - 3.77) * 0.9])
   reveal(k, shield, shield, 0.405, -0.065, dress)
+  reveal(k, shield, bevel, 0.47, -0.015, edge, 0.92)
+  plate(k, bevel, [], 0.485, edge)
   for (const s of [-1, 1]) {
     k.box(x + 0.512 * s, 3.708, 0.394, 0.013, 1.041, 0.136, dress)
     const u = x + s * 0.689
     k.cyl(u, 3.403, 0.286, 0.167, 0.092, 0.347, worn, 7)
     for (let j = 0; j < 3; j++) {
-      const h = 3.518 - j * 0.103
-      ribbon(
-        k,
-        [
-          [u - s * 0.093, h + 0.091],
-          [u, h - 0.015],
-          [u + s * 0.095, h - 0.046],
-          [u + s * 0.119, h + 0.051],
-        ],
-        0.038,
-        0.345,
-        0.458,
-        dress
-      )
+      // Folded curls flank the shield. Let each tip turn out of the
+      // carved block towards the light before it tucks back underneath.
+      const h = 3.512 - j * 0.105
+      const curl = [
+        [-0.122, 0.093, 0.392],
+        [-0.071, -0.012, 0.404],
+        [0.035, -0.066, 0.36],
+        [0.122, -0.019, 0.375],
+        [0.103, 0.068, 0.433],
+        [0.054, 0.052, 0.482],
+        [0.029, 0.005, 0.409],
+      ].map(([dx, dy, z]): Point => [u + s * (dx - 0.017 * j), h + dy, z])
+      const ridge: Point = [u + s * (0.036 - 0.017 * j), h - 0.018, 0.507 - 0.021 * j]
+      const root: Point = [u, h, 0.286]
+      for (let n = 0; n < curl.length; n++) {
+        const p = curl[n],
+          q = curl[(n + 1) % curl.length]
+        k.tri(s > 0 ? p : q, s > 0 ? q : p, ridge, n < 3 ? worn : n === 5 ? edge : dress)
+        k.tri(s > 0 ? q : p, s > 0 ? p : q, root, worn)
+      }
     }
     k.cyl(u - s * 0.053, 3.294, 0.395, 0.083, 0.054, 0.145, edge, 6, -0.31)
   }
   for (let i = 0; i < 3; i++) {
-    k.box(x, 3.004 + i * 0.086, 0.268, 0.666 + 0.137 * i, 0.103, 0.287 + 0.068 * i, i === 1 ? worn : dress)
-    k.box(x, 4.096 + i * 0.106, 0.246, 2.072 + 0.195 * i, 0.125, 0.427 + 0.059 * i, i === 1 ? dress : edge)
+    const low = 3.004 + i * 0.086,
+      high = 4.096 + i * 0.106
+    const foot = 0.333 + 0.0685 * i,
+      cornice = 1.036 + 0.0975 * i
+    k.box(x, low, 0.268, 2 * foot, 0.103, 0.287 + 0.068 * i, worn)
+    const zFoot = 0.411 + 0.034 * i
+    k.rod(x - foot - 0.004, low, zFoot, x + foot + 0.004, low, zFoot, 0.041, edge)
+    const z = 0.46 + 0.0295 * i
+    // The lowest two mouldings die into the plain face of the boss.
+    const end = cornice + 0.004
+    if (i === 2) {
+      k.box(x, high, 0.246, 2 * cornice, 0.125, 0.545, dress)
+      k.rod(x - end, high, z, x + end, high, z, 0.043, edge)
+    } else {
+      for (const s of [-1, 1]) {
+        const u = x + (s * (cornice + 0.512)) / 2
+        k.box(u, high, 0.246, cornice - 0.512, 0.125, 0.427 + 0.059 * i, dress)
+        k.rod(x + 0.514 * s, high, z, x + end * s, high, z, 0.043, edge)
+      }
+    }
   }
   const a: [number, number, number] = [x - 1.222, 4.35, 0.517],
     b: [number, number, number] = [x + 1.222, 4.35, 0.517],
@@ -526,9 +600,10 @@ function oriel(k: Kit, x: number) {
       y === 5.035 ? worn : edge
     )
   // Worn roll mouldings cast narrow, broken lines of shade beneath the drip.
-  k.box(x, 5.081, 0.874, 3.54, 0.052, 0.182, worn)
-  k.box(x, 5.241, 0.925, 3.631, 0.041, 0.113, dress)
+  k.rod(x - 1.77, 5.081, 0.926, x + 1.77, 5.081, 0.926, 0.046, dress)
+  k.rod(x - 1.815, 5.241, 0.954, x + 1.815, 5.241, 0.954, 0.03, edge)
   k.box(x, 5.566, 0.849, 3.439, 0.046, 0.099, worn)
+  k.rod(x - 1.716, 5.612, 0.913, x + 1.716, 5.612, 0.913, 0.035, dress)
   // Fine joints on the sloping underside continue the line of the
   // stepped masonry across the corbel.
   const joint = (u: number, v: number): Point => [x + u, 4.35 + v * 0.675, 0.521 + 0.333 * v]
@@ -537,8 +612,8 @@ function oriel(k: Kit, x: number) {
       q = joint(u + w, v),
       r = joint(u + w, v + h),
       s = joint(u, v + h)
-    k.tri(p, q, r, worn)
-    k.tri(p, r, s, worn)
+    k.tri(p, q, r, dress)
+    k.tri(p, r, s, dress)
   }
   seam(-1.416, 0.467, 2.832, 0.016)
   for (const side of [-1, 1]) {
@@ -551,20 +626,46 @@ function oriel(k: Kit, x: number) {
   k.box(x, 9.268, 0.485, 3.407, 0.055, 0.821, drain)
 }
 
+// A paler expanse of stock brick runs round the bend beside the oriel.
+// The change is confined to the storey between the two string courses.
+function upperCorner(k: Kit, left: number, right: number, east: boolean) {
+  const n = Math.ceil((right - left) / 0.28)
+  const point = (i: number, y: number): StoneSample => {
+    const x = left + (right - left) * (i / n)
+    const bend = x - (east ? right : left)
+    const width = east ? x - left : right - x
+    const wash = Math.min(1, width * 2.25, 2.5 * (y - 5.155), 1.3 * (9.22 - y))
+    const stain = 0.32 * Math.cos(7 * bend - y) + 0.55 * mottling(bend, y)
+    return { p: [x, y, 0.144], uv: [x, y], value: 1 + wash * (1.02 + stain) }
+  }
+  let low = 5.155
+  for (const high of [5.47, 5.93, 6.55, 7.21, 8.62, 9.22]) {
+    for (let i = 0; i < n; i++) {
+      cut(k, point(i, low), point(i + 1, low), point(i + 1, high), point(i, high), stock)
+    }
+    low = high
+  }
+}
+
 export function taylorLibrary(k: Kit, w: number, face: 'library' | 'inner') {
   const east = face === 'library'
   const n = east ? 3 : 2
   const pitch = w / n
-  const holes: Pt[][] = []
-  const arches = Array.from({ length: n }, (_, j) => hall(k, (j + 0.5) * pitch, j + (east ? 0 : 3)))
+  const arches = Array.from({ length: n }, (_, j) => {
+    const x = (j + 0.5) * pitch - (east && j === 1 ? extraPierWidth : 0)
+    return hall(k, x, j + (east ? 0 : 3))
+  })
   lowerBrick(k, w, arches, east)
   // The projecting bay has a brick back at the upper floor. The pair
   // to its west is set into the turn towards the Corpus Clock.
-  for (const y of [5.354, 9.47]) {
-    holes.push(upper(k, pitch / 2, y, 0.144, 2, (east ? 2 : 5) + Math.round(y)))
-    if (east && y > 9) holes.push(upper(k, 2 * pitch, y, 0.144, 2, 14))
-  }
-  plate(k, rectangle(w / 2, w, 5.155, 13.2), holes, 0.144, stock)
+  const first = upper(k, pitch / 2, 5.354, 0.144, 2, east ? 7 : 10)
+  const left = east ? 0 : 0.76
+  const right = east ? orielCentre(pitch) + 1.43 : w
+  plate(k, rectangle((left + right) / 2, right - left, 5.155, 9.22), [first], 0.144, stock)
+  upperCorner(k, east ? right : 0, east ? w : left, east)
+  const high = [upper(k, pitch / 2, 9.47, 0.144, 2, east ? 11 : 14)]
+  if (east) high.push(upper(k, orielCentre(pitch), 9.47, 0.144, 2, 14))
+  plate(k, rectangle(w / 2, w, 9.22, 13.2), high, 0.144, stock)
   // Close the thin returns to the shell at the street ends and the bend.
   for (const u of [0.009, w - 0.009]) block(k, u, 0.55, 13.2, 0.018, -0.021, 0.141, stock)
   k.box(w / 2, -0.145, 0.069, w, 1.47, 0.187, worn)
@@ -573,7 +674,7 @@ export function taylorLibrary(k: Kit, w: number, face: 'library' | 'inner') {
     k.box(w / 2, y - 0.069, 0.151, w, 0.047, 0.14, worn)
     k.box(w / 2, y, 0.126, w, 0.094, 0.251, edge)
   }
-  if (east) oriel(k, 2 * pitch)
+  if (east) oriel(k, orielCentre(pitch))
   const x = east ? 0.154 : w - 0.184
   k.cyl(x, 6.59, 0.207, 0.048, 0.053, 13.217, drain, 8)
   for (let i = 0; i < 5; i++) k.cyl(x, 1.19 + 2.65 * i, 0.21, 0.068, 0.066, 0.068, drain, 8)

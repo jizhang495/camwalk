@@ -119,16 +119,17 @@ const profile = [
 ] as const
 
 function orders(k: Kit, width: number) {
+  // The stops are cut from a single inclined plane on each jamb. Let the
+  // rolls die into it at different heights, keeping the foot free of facets.
+  const toe = (x: number): Point => [x, 0.321, 0.244]
+  const heel = (x: number, z: number): Point => [x, 0.321 + (0.244 - Math.max(z, 0.035)) * 1.08, z]
   for (let j = 1; j < profile.length; j++) {
     const [from, z, tint] = profile[j - 1],
       [to, v] = profile[j]
     const a = radius + from,
       b = radius + to
-    // The rolls taper into a sloped stop. The inner shadow is continuous
-    // down to the worn paving instead of sitting on a projecting cuboid.
-    const heel = (x: number, d: number): Point => [x, 0.407 + (x - radius) * 0.275, d]
     pair(k, [a, spring, z], heel(a, z), heel(b, v), [b, spring, v], tint)
-    if (j > 1) pair(k, heel(a, z), [a, 0.321, 0.207], [b, 0.321, 0.207], heel(b, v), honey)
+    if (j > 1) pair(k, heel(a, z), toe(a), toe(b), heel(b, v), 'portland:#e6d7c2')
     for (let i = 0; i < 16; i++) {
       const t = i / 16,
         u = (i + 1) / 16
@@ -137,6 +138,7 @@ function orders(k: Kit, width: number) {
   }
   const outer = profile.at(-1)![0],
     start = radius + outer
+  pair(k, heel(radius, -0.49), [radius, 0.321, -0.49], toe(radius), heel(radius, 0.035), shade)
   for (let i = 0; i < 16; i++) {
     const p = arch(i / 16, outer, 0.155),
       q = arch((i + 1) / 16, outer, 0.155)
@@ -144,9 +146,20 @@ function orders(k: Kit, width: number) {
   }
   for (const s of sides) {
     k.box((s * (width / 2 + start)) / 2, 3.055, -0.024, width / 2 - start, 6.39, 0.358, ashlar)
-    k.box(s * (radius + 0.318), 0.084, -0.146, 0.636, 0.474, 0.706, honey)
-    k.box(s * (radius + 0.318), 0.423, -0.228, 0.636, 0.243, 0.502, shade)
-    panel(k, s * (radius + 0.318), 0.126, 0.21, 0.631, 0.389, honey, 0.49, 1.17)
+    const x = s * start
+    const corner: Point = [x, 0.321, 0.155]
+    const cap = heel(x, 0.155)
+    const ends: Point[] = s > 0 ? [toe(x), corner] : [corner, toe(x)]
+    k.tri(
+      cap,
+      ends[0],
+      ends[1],
+      shade,
+      [cap, ...ends].map(([, y, z]) => [z, y])
+    )
+    const mid = s * (radius + outer / 2)
+    k.box(mid, 0.084, -0.126, outer, 0.474, 0.734, honey)
+    panel(k, mid, 0.126, 0.244, outer, 0.39, honey, 0.49, 1.17)
   }
 }
 
@@ -167,8 +180,8 @@ function mould(k: Kit) {
     [-0.044, 0.285, honey],
     [-0.018, 0.288, shade],
     [-0.01, 0.329, honey],
-    [0.012, 0.349, pale],
-    [0.041, 0.346, pale],
+    [0.006, 0.343, 'portland:#e9dfcf'],
+    [0.058, 0.346, pale],
     [0.066, 0.322, ashlar],
     [0.106, 0.161, ashlar],
   ] as const
@@ -181,13 +194,29 @@ function mould(k: Kit) {
       pair(k, hood(t, a, z), hood(v, a, z), hood(v, b, u), hood(t, b, u), tint)
     }
   }
+  // A shallow running leaf pattern is visible on the front arris in the
+  // oblique view of the east wing. Each pair stays within one stone facet.
+  for (let i = 1; i < 19; i++) {
+    const t = i / 20
+    for (const a of [t, t + 0.025])
+      pair(
+        k,
+        hood(a, 0.008, 0.343),
+        hood(a + 0.016, 0.015, 0.354),
+        hood(a + 0.024, 0.055, 0.346),
+        hood(a + 0.009, 0.049, 0.361),
+        pale
+      )
+  }
   for (const s of sides) {
-    for (const t of [0.105, 0.37, 0.641, 0.84]) {
+    // In both frontal photographs the second crocket sits clear of the
+    // shield. The lowest one is still well above the arch spring.
+    for (const t of [0.105, 0.308, 0.504, 0.712]) {
       const [x, y] = hood(t, 0.131, 0.238)
-      leaf(k, s * x, y + 0.024, 0.242, t < 0.3 ? 0.152 : 0.132, s)
+      leaf(k, s * x, y, 0.242, t < 0.3 ? 0.152 : 0.132, s)
     }
     k.cyl(s * 2.168, 3.06, 0.25, 0.174, 0.081, 0.235, honey, 10)
-    leaf(k, s * 2.168, 3.16, 0.317, 0.187, s)
+    leaf(k, s * 2.168, 3.16, 0.317, 0.187, s, 'foot')
   }
 }
 
@@ -226,7 +255,7 @@ function paving(k: Kit, step: number) {
       k.tri(left, end, start, tint, [uv(left), uv(end), uv(start)], [nearLight, farLight, farLight])
     }
   }
-  strip(-0.714, 0.714, 'setts:#b3aaa0', 3.2)
+  strip(-0.714, 0.714, 'setts:#b3aaa0', 1)
   for (const s of sides) {
     const x = s * 0.731
     strip(x - 0.017, x + 0.017, 'stone:#70675c', 1)
@@ -252,15 +281,19 @@ function passage(k: Kit) {
     k.box(s * 1.316, 1.566, -0.763, 0.101, 2.993, 1.432, timber)
     for (const y of [0.372, 1.365, 2.811]) k.box(s * 1.251, y, -0.763, 0.067, 0.104, 1.403, '#524537')
     for (const z of [-0.147, -1.395]) k.box(s * 1.249, 1.555, z, 0.066, 2.985, 0.084, '#574a3b')
-    for (const z of [-2.076, -4.188]) {
+    // The north fittings recede further than the pair on the south wall.
+    // Keep the first light clear of the edge of the folded door.
+    for (const z of s < 0 ? [-2.79, -4.65] : [-2.076, -4.188]) {
       k.cyl(s * 1.364, 3.156, z, 0.166, 0.166, 0.066, lead, 14, 0, 0, Math.PI / 2)
       k.ball(s * 1.334, 3.156, z, 0.034, 0.132, 0.132, 'light:#fff2d4')
       k.box(s * 1.344, 1.727, z, 0.103, 1.21, 0.844, '#2c2825')
       // Narrow highlights on the sides of the passage, darker below the rail.
-      const daylight = s < 0 ? '#a29d91' : '#84756e'
+      const daylight = s < 0 ? '#969396' : '#84756e'
       k.at(s * 1.262, 1.727, z, (-s * Math.PI) / 2, () => {
-        panel(k, 0, 0, 0, 0.712, 1.056, 'glass:' + daylight, 0.16, z < -3 ? 0.92 : 0.64)
-        panel(k, s * 0.242, 0.348, 0.005, 0.092, 0.328, 'glass:#fde9cf', 0.45, 1.41)
+        panel(k, 0, 0, 0, 0.712, 1.056, 'glass:' + daylight, 0.07, z < -3 ? 0.92 : 0.54)
+        panel(k, s * 0.237, 0.174, 0.005, 0.096, 0.683, 'glass:#fde9cf', 0.16, 1.72)
+        panel(k, s * 0.135, 0.111, 0.005, 0.036, 0.806, 'glass:#c7c1c2', 0.13, 1.3)
+        panel(k, -s * 0.195, 0.372, 0.005, 0.287, 0.279, 'glass:#fff4db', 0.42, 1.78)
       })
       k.box(s * 1.257, 1.926, z, 0.036, 0.048, 0.713, timber)
       k.box(s * 1.285, 1.101, z, 0.173, 0.096, 0.921, '#594637')
@@ -279,12 +312,15 @@ function passage(k: Kit) {
     pair(k, a, b, [b[0], 4.147, b[2]], [a[0], 4.147, a[2]], 'stone:#796653')
     pair(k, a, edge(i, -7.03), edge(i + 1, -7.03), b, 'stone:#ad946e')
   }
-  const back = 'portland:#fff4d4'
+  // In the 2005 view the right window sits above the low string course,
+  // with the top of the opening just below the crown of the return arch.
+  const back = 'portland:#fff9ed'
   panel(k, 0, 2.056, -8.556, 2.83, 4.168, back, 1.33, 2.56)
-  for (const y of [0.317, 1.889, 3.513]) k.box(0, y, -8.45, 2.831, 0.116, 0.179, ashlar)
-  k.box(1.075, 1.115, -8.424, 0.644, 1.375, 0.118, 'glass:#959b99')
-  for (const x of [0.751, 1.081, 1.378]) k.box(x, 1.109, -8.341, 0.062, 1.485, 0.084, pale)
-  k.box(1.075, 1.357, -8.341, 0.692, 0.063, 0.083, pale)
+  for (const y of [0.317, 1.285, 2.928]) k.box(0, y, -8.45, 2.831, 0.116, 0.179, ashlar)
+  panel(k, 0.973, 2.105, -8.529, 0.868, 1.54, 'glass:#5d6664', 0.42, 1.69)
+  for (const x of [0.533, 1.395]) k.box(x, 2.105, -8.445, 0.062, 1.533, 0.206, ashlar)
+  for (const x of [0.755, 0.967, 1.18]) panel(k, x, 2.105, -8.49, 0.027, 1.531, lead)
+  panel(k, 0.968, 2.332, -8.48, 0.826, 0.041, lead)
   for (const s of sides) {
     k.cyl(s * 0.728, 0.566, -7.131, 0.039, 0.046, 1.091, lead, 8)
     k.box(s * 0.95, 1.087, -7.131, 0.545, 0.063, 0.068, lead)
@@ -297,10 +333,11 @@ export function cavendishGate(k: Kit, w: number) {
   mould(k)
   for (const s of sides) arms(k, s)
   rose(k)
-  k.cyl(0, 6.207, 0.237, 0.041, 0.086, 0.367, pale, 8)
+  // Continue the narrow carved stem into the blind arcade above the hood.
+  k.cyl(0, 6.284, 0.252, 0.042, 0.083, 0.52, pale, 8)
   for (const side of sides) {
-    leaf(k, 0.056 * side, 6.117, 0.282, 0.159, side)
-    leaf(k, 0.033 * side, 6.274, 0.257, 0.102, side)
+    leaf(k, 0.029 * side, 6.122, 0.29, 0.11, side, 'stem')
+    leaf(k, 0.033 * side, 6.35, 0.274, 0.115, side, 'stem')
   }
 }
 

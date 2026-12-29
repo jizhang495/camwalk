@@ -338,7 +338,15 @@ function churchBuilding(k: Kit, stoneFaces: boolean) {
       k.box(0, y / 2 - 0.375, recess / 2, w, y + 0.75, d - recess, stone)
       if (recess)
         for (const s of [-1, 1])
-          k.box((s * (w - 0.12)) / 2, y / 2 - 0.375, (recess - d) / 2 + 0.005, 0.12, y + 0.75, recess - 0.01, stone)
+          k.box(
+            (s * (w - 0.12)) / 2,
+            y / 2 - 0.375,
+            (recess - d) / 2 + 0.005,
+            0.12,
+            y + 0.75,
+            recess - 0.01,
+            stone
+          )
       for (const s of [-1, 1]) {
         const f = (d * s) / 2
         const facing = recess && stoneFaces ? porchStone : stone
@@ -365,7 +373,9 @@ function churchBuilding(k: Kit, stoneFaces: boolean) {
       k.rod(0, y + r + 0.13, -d / 2 - 0.19, 0, y + r + 0.13, d / 2 + 0.19, 0.094, grey)
     })
   }
-  ridge(53.03, 25.1, 5.84, 19.38, 6.23, 2.04, Math.PI / 2)
+  // The 1 m survey at z 23–26 rises 6.5, 7.0, 7.5, 7.5 m along
+  // the north aisle. Allow half a cell to the crest under the roll.
+  ridge(53.03, 25.1, 5.84, 19.38, 6.23, 1.47, Math.PI / 2)
   ridge(56.8, 31.64, 7.16, 13.15, 9.38, 1.87, Math.PI / 2)
   ridge(53.03, 37.79, 5.59, 19.38, 6.25, 1.71, Math.PI / 2)
   ridge(65.13, 33.87, 7.01, 13.53, 6.13, 3.16)
@@ -582,7 +592,7 @@ function chopFront(k: Kit) {
 // The two shopfronts replace the south wall. Load them with the shell so
 // the recesses also have a back when the photographic layer is absent.
 export function paintEagle(k: Kit) {
-  const base = (wall: Wall) => k.scope === 'building' ? 0 : wallFooting(...wall, wallLevel(wall), -0.16)
+  const base = (wall: Wall) => (k.scope === 'building' ? 0 : wallFooting(...wall, wallLevel(wall), -0.16))
   along(k, gelato, (w) => gelatoFront(k, w, base(gelato)))
   // The panel below each hanging sign is visible from both approaches.
   along(k, eagle, (w) => {

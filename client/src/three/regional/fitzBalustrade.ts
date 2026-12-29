@@ -13,9 +13,11 @@ const iron = 'enamel:#31433b',
 const stone = limestone('#b9b7ae', 0.12),
   plinth = limestone('#a3a197', 0.36),
   cap = limestone('#aba99e', 0.42)
+const punched = ['tooledStone:#838174', 'tooledStone:#908f81', 'tooledStone:#8c887f', 'tooledStone:#838577']
 
 function pier(k: Kit, w: number, wreath: boolean) {
   k.box(0, 0.265, 0, w, 0.818, w, plinth)
+  if (wreath) k.box(0, 0.495, w / 2, w - 0.035, 0.311, 0.019, 'honedStone:#77786e')
   k.box(0, 0.694, 0, w + 0.04, 0.105, w + 0.04, cap)
   k.box(0, 1.486, 0, w - 0.23, 1.494, w - 0.23, stone)
   k.box(0, 2.24, 0, w - 0.072, 0.102, w - 0.072, cap)
@@ -48,20 +50,47 @@ function turnedStone() {
 }
 
 function balustrade(k: Kit, w: number) {
-  k.box(0, 0.421, 0, w, 1.135, 0.558, plinth)
+  // Andrew Dunn's sunlit 2004 frontage shows deep punches only on the
+  // bottom row of blocks. The recessed bed also closes the joints on slopes.
+  // https://commons.wikimedia.org/wiki/File:FitzwilliamMuseum.jpg
+  k.box(0, 0.186, 0, w, 0.662, 0.518, 'honedStone:#5b5a52')
+  const blocks = Math.round(w / 1.08)
+  const span = w / blocks
+  for (let i = 0; i < blocks; i++) {
+    const x = (i + 0.5) * span - w / 2
+    k.box(x, 0.178, 0, span - 0.019, 0.655, 0.568, punched[(i + Math.floor(i / 3)) % punched.length])
+  }
+  k.box(0, 0.74, 0, w, 0.484, 0.558, 'honedStone:#898880')
+  k.box(0, 0.562, 0, w, 0.026, 0.572, 'honedStone:#656356')
   k.box(0, 0.514, 0, w, 0.082, 0.617, cap)
+  k.box(0, 0.894, 0, w, 0.057, 0.57, 'honedStone:#67685f')
   k.box(0, 0.989, 0, w, 0.153, 0.606, cap)
-  k.box(0, 1.889, 0, w, 0.135, 0.476, stone)
+  k.box(0, 1.889, 0, w, 0.135, 0.476, 'honedStone:#89887e')
   k.box(0, 2.003, 0, w, 0.102, 0.584, cap)
   // Shallow S-shaped cast brackets turn back under the protective rail.
   // https://historicengland.org.uk/listing/the-list/list-entry/1126276
-  k.box(0, 0.952, 0.325, w, 0.046, 0.068, iron)
+  k.box(0, 0.952, 0.333, w, 0.046, 0.068, iron)
+  const spikes = Math.round(w / 0.205)
+  for (let i = 0; i < spikes; i++) {
+    const x = w * ((i + 0.5) / spikes - 0.5)
+    k.tri([x - 0.019, 0.945, 0.358], [x, 0.776, 0.334], [x + 0.019, 0.945, 0.358], iron)
+  }
   const posts = Math.round(w / 2.02)
   for (let i = 0; i < posts; i++) {
     const x = w * ((i + 0.5) / posts - 0.5)
-    k.box(x, 0.874, 0.333, 0.073, 0.199, 0.078, iron, 0, 0, -0.57)
-    k.box(x - 0.032, 0.708, 0.327, 0.061, 0.206, 0.071, iron, 0.12, 0, 0.268)
-    k.box(x + 0.038, 0.578, 0.3, 0.083, 0.148, 0.099, iron, 0, 0, 0.726)
+    k.box(x, 0.943, 0.346, 0.102, 0.102, 0.096, iron)
+    k.box(x, 0.837, 0.331, 0.054, 0.258, 0.068, iron)
+    for (const side of [-1, 1]) {
+      const bow = x + side * 0.073
+      k.rod(x, 0.882, 0.356, bow, 0.72, 0.384, 0.023, iron, 5)
+      k.rod(bow, 0.72, 0.384, bow, 0.65, 0.38, 0.023, iron, 5)
+      k.rod(bow, 0.65, 0.38, x + side * 0.028, 0.605, 0.358, 0.023, iron, 5)
+    }
+    k.box(x, 0.6, 0.321, 0.089, 0.061, 0.12, iron)
+    if (i === 0 || i === posts - 1) {
+      k.cyl(x, 1.024, 0.347, 0.009, 0.043, 0.086, gold, 5)
+      for (const side of [-1, 1]) k.rod(x, 0.983, 0.354, x + side * 0.073, 1.029, 0.362, 0.018, gold, 4)
+    }
   }
   const count = Math.round(w / 0.477)
   const place = new Matrix4()
