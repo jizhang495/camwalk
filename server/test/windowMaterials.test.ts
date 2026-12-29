@@ -4,6 +4,28 @@ import * as T from 'three'
 import { finish } from '../../client/src/export/materials/finish'
 import { nightGlow, surface } from '../../client/src/three/materials'
 
+test('street reflections share the plain glass program and retain glass on export', () => {
+  const programs = new Set<string>()
+  for (const name of ['glass', 'streetWindow', 'lamplitGlass']) {
+    const pane = surface(name)
+    assert.ok(pane instanceof T.MeshStandardMaterial)
+    assert.equal(pane.map, null)
+    const shader = { ...T.ShaderLib.standard, uniforms: {} } as T.WebGLProgramParametersWithUniforms
+    pane.onBeforeCompile(shader, {} as T.WebGLRenderer)
+    assert.equal(shader.uniforms.streetWindow.value, name === 'streetWindow')
+    programs.add(pane.customProgramCacheKey())
+    if (name === 'streetWindow') {
+      pane.name = name
+      const { material } = finish(pane, false, new Map(), new Set())
+      assert.equal(material.name, 'camwalk:streetWindow:glass')
+      assert.equal(material.roughness, pane.roughness)
+      material.dispose()
+    }
+    pane.dispose()
+  }
+  assert.equal(programs.size, 1)
+})
+
 test('Sashes and casements use one photo-free program and retain their portable glass tint', () => {
   const programs = new Set<string>()
   for (const name of ['sash', 'lattice']) {

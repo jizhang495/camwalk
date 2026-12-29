@@ -84,12 +84,14 @@ export function useStreetLevel(shader: T.WebGLProgramParametersWithUniforms, dra
 // Soft patches of splash and staining extend across adjoining wall panels.
 // Use the real ground level even where the UV origin is a sill or a gable.
 // The ordinary Kit instances already have broad shading below a metre.
-export function wallWear(mat: T.MeshStandardMaterial, instanced: boolean) {
+export function wallWear(mat: T.MeshStandardMaterial, instanced: boolean, tooled = false) {
   const compile = mat.onBeforeCompile
   mat.customProgramCacheKey = () => (instanced ? 'wall-instances' : 'wall-faces')
   mat.onBeforeCompile = function (shader, renderer) {
     compile.call(this, shader, renderer)
     if (!instanced) useStreetLevel(shader)
+    shader.uniforms.tooledStone = { value: tooled }
+    shader.fragmentShader = 'uniform bool tooledStone;\n' + shader.fragmentShader
     shader.fragmentShader = shader.fragmentShader.replace(
       'mapN.xy *= normalScale;',
       `
@@ -112,7 +114,30 @@ export function wallWear(mat: T.MeshStandardMaterial, instanced: boolean) {
       diffuseColor.rgb *= 1. - vec3(.91, .98, 1.07) * (dirt * visible);
       roughnessFactor = min(.99, roughnessFactor + visible * (.113 * patina + .04 * foot));
       mapN.xy *= 1. + visible * (.37 * porous - .1 * foot);
-      mapN.xy *= normalScale;`
+      mapN.xy *= normalScale;
+      #ifndef USE_MAP
+        if (tooledStone) {
+          // Rows of short chisel blows. Keep the grain of the stone
+          // in each broken edge and fade the facets below two pixels.
+          vec2 cut = vNormalMapUv * vec2(21., 17.);
+          cut.x += .43 * cut.y + patina;
+          float detail = visible * (1. - smoothstep(.16, .52, length(fwidth(cut))));
+          vec2 cell = floor(cut);
+          vec2 h = fract(cell * vec2(.317, .527) + cell.yx * vec2(.75488, .56984));
+          vec3 blow = fract(vec3(h, h.x + h.y) * (11.31 + dot(h, h.yx + 7.13)));
+          vec2 cellUV = fract(cut) - .5;
+          vec2 delta = cellUV + .39 * (blow.xy - .5) + clamp(mapN.xy * 1.8, -.13, .13);
+          float skew = .25 + .74 * blow.z;
+          float ridge = delta.y - skew * delta.x;
+          float extent = max(abs(cellUV.x), abs(cellUV.y));
+          float chisel = detail * (1. - smoothstep(.33, .5, extent)) * (.52 + .48 * blow.y);
+          float pit = 1. - smoothstep(.02, .24, abs(ridge) + .34 * abs(delta.x));
+          float lip = 1. - smoothstep(.02, .22, abs(ridge + .24));
+          mapN.xy += chisel * vec2(-skew, 1.) * (.6 * lip - .31 * pit);
+          diffuseColor.rgb *= 1. + chisel * (.39 * lip - .62 * pit);
+          roughnessFactor = min(.99, roughnessFactor + chisel * (.09 * pit - .085 * lip));
+        }
+      #endif`
     )
   }
 }

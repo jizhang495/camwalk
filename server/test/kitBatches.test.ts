@@ -147,6 +147,19 @@ test('A scaled instance stays visible when its centre falls outside the frustum'
   disposeGroup(model)
 })
 
+test('Shop glazing admits light to the display for both boxes and fitted panels', () => {
+  const model = build((k) => {
+    k.box(0, 1, 0, 1, 2, 0.01, 'plateGlass:#fff')
+    k.tri([0, 2, 0], [1, 2, 0], [0, 3, 0], 'plateGlass:#fff')
+  })
+  assert.equal(model.children.length, 2)
+  for (const pane of model.children) {
+    assert.equal(pane.castShadow, false)
+    assert.equal(pane.receiveShadow, true)
+  }
+  disposeGroup(model)
+})
+
 test('Sparse, compact and transparent batches retain a single draw and the original pane order', () => {
   const model = build((k) => {
     for (const x of [-240, 240]) k.box(x, 1, 0, 1, 1, 1, 'metal:#fff')
