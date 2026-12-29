@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "King’s Lane gate and oriel",
+      "address": "Webb’s Building, north side of King’s Lane, King’s College",
+      "source": "https://www.geograph.org.uk/photo/1824481",
+      "windows": "Andrew Abbott, 24 April 2010. Paired rectangular leaded casements west of the double gate, with a white-framed dormer and a brick stack above. The three-light stone oriel has canted returns, a deep band below the upper lights, three carved brackets and a crowned shield. The right gate leaf contains a panelled wicket. The dark notice is on the wall below the white lane plate."
+    },
+    {
+      "name": "East return of the gate and bow window",
+      "address": "King’s Lane, looking west towards Queens’ Lane",
+      "source": "https://www.geograph.org.uk/photo/6052218",
+      "windows": "John Sutton, 6 February 2019. The side view shows long buff ashlar courses, darker and paler patches near ground level, successive mouldings around the arch, the projection of the window brackets and a shallow glazed bow east of the gateway."
+    }
+  ],
+  "issues": [
+    "The arch profile, corbel figures and heraldic relief are approximations from street level. The notice’s smaller lines are illegible. The gate is modelled closed at the mapped wall.",
+    "The extent of the slate behind the west dormers, roof junctions, windows beyond the visible bays and the stone colour in shade are estimates. The main roof uses the existing height survey."
+  ],
+  "lastVerified": "2026-12-28"
+}

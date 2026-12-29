@@ -11,11 +11,18 @@
       "address": "King’s Parade, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:1125532_I_KING%27S_COLLEGE%2C_SCREENS_AND_ENTRANCE_GATEWAY_ON_KING%27S_PARADE_Cambridge_20260523_0005-Pano.jpg",
       "windows": "The 23 May 2026 panorama shows the crowned emblems on the four piers, recessed lights on either side of the entrance, lamps, clock and stone bands framing the walk."
+    },
+    {
+      "name": "King’s College · Gatehouse from Front Court",
+      "address": "Front Court, King’s College, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:20130808_Kings_College_Entrance_Hi-res.jpg",
+      "windows": "Dmitry Tonkonog’s photograph of 8 August 2013 shows a two-light window over clipped climbing plants in each gabled wing. Taller transomed lights separate the four square piers. Small open arches join the paired pinnacles above the carved band."
     }
   ],
   "issues": [
     "Moulding profiles, relief depths, planting, paving widths and masonry joints are estimates from the photographs. The same screen details repeat on both sides.",
+    "The roof survey resolves the low wing ridges but misses the narrow spires. The court parapet, cupola seat, dial and finial heights are estimates. The west clock hands are fixed. The carved arms above the arch retain the existing photographic inlay.",
     "The gate stays open for walkers. Temporary queue barriers and the freestanding sign in the central walk are omitted."
   ],
-  "lastVerified": "2026-12-19"
+  "lastVerified": "2026-12-28"
 }

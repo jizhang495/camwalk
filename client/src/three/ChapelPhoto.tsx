@@ -4,6 +4,7 @@ import * as T from 'three'
 import {
   chapelPlan,
   crown,
+  cupolaNeck,
   cupolaProfile,
   eastGable,
   eastStairs,
@@ -230,29 +231,9 @@ function gate() {
   const panel = new Panels(1280, 1280 / 1.5)
   panel.at(lodgePlan.origin, () => {
     panel.at([0, 0, -lodgePlan.depth * 0.5, Math.PI], () => {
-      panel.stone(0, 6.794, 0.207, 3.875, 2.739, [692, 595, 810, 646], 0.024)
-      for (let j = -5; j <= 5; j++) panel.stone(j * 1.102, 10.728, 0.233, 1.094, 0.471, [677, 556, 730, 581])
-      for (const s of [-1, 1]) {
-        const a = s < 0 ? 611 : 891
-        panel.light(
-          s * 4.603,
-          4.084,
-          0.113,
-          1.439,
-          5.99,
-          0.46,
-          [
-            [a - 13, 694, a + 13, 694],
-            [a - 13, 643, a + 13, 643],
-            [a - 13, 601, a + 13, 601],
-          ],
-          [595, 595]
-        )
-        panel.stone(s * 4.603, 1.006, 0.065, 2.994, 2.937, [626, 706, 666, 754], 0.51)
-        panel.stone(s * 2.542, 1.413, 0.659, 0.327, 1.795, [577, 718, 594, 780])
-        panel.stone(s * 2.542, 3.572, 0.659, 0.327, 2.117, [578, 594, 593, 689])
-        panel.stone(s * 2.542, 5.984, 0.659, 0.327, 4.356, [578, 595, 593, 776])
-      }
+      // Just the three carved emblems above the arch. The leaded lights,
+      // piers and quatrefoil band now have their own stone and glass.
+      panel.stone(0, 5.569, 0.207, 3.875, 2.042, [692, 595, 810, 646], 0.024)
     })
   })
   return panel.geometry()
@@ -378,7 +359,9 @@ function porters() {
     ]
     for (let i = 0; i < 8; i++)
       p.at([0, 0, 0, (i * Math.PI) / 4], () => {
-        p.stone(0, 12.217, 1.811, 1.27, 2.766, i === 0 ? [841, 874, 1015, 1296] : [855, 996, 998, 1281], 0)
+        // The three court faces have taller openings and their own tracery.
+        if (i < 3 || i > 5)
+          p.stone(0, 12.217, 1.811, 1.27, 2.766, i === 0 ? [841, 874, 1015, 1296] : [855, 996, 998, 1281], 0)
         p.grid(0, 1, cap.length - 1, -0.065, (u, v) => {
           const j = Math.round(v * (cap.length - 1)),
             [y, radius] = cupolaProfile[j],
@@ -391,7 +374,7 @@ function porters() {
             radius * Math.cos(Math.PI / 8) + 0.015,
           ]
         })
-        p.stone(0, 18.294, 0.481, 0.367, 1.918, [899, 371, 944, 512], 0.061)
+        p.stone(0, cupolaNeck + 0.184, 0.481, 0.367, 1.918, [899, 371, 944, 512], 0.061)
       })
   })
   return p.geometry()

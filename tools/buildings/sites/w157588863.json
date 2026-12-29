@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "St Catharine’s College, Principal Court West Range",
+      "address": "St Catharine’s College, Queens’ Lane, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:A_winter_morning_on_Queens%27_Lane_-_geograph.org.uk_-_7362975.jpg",
+      "windows": "John Sutton’s view south on 16 December 2022 shows paired rectangular lights, projecting first-floor hoods and seven bays south of the gate. The first bay is partly hidden by the pier. Four dormers with alternating triangular and curved heads rise behind the cornice on this side."
+    },
+    {
+      "name": "West Gate on Queens’ Lane",
+      "source": "https://greatercambridgeplanning.org/media/1535/historic-core-appraisal-2016-queens-lane-and-kings-lane.pdf#page=2",
+      "windows": "The council appraisal locates the college frontage. Sutton’s 2022 photograph shows rusticated piers, a rounded arch, a curved hood over the first-floor window and a moulded pediment above the upper window."
+    }
+  ],
+  "issues": [
+    "The view cuts off the north end. Its bay count and dormer placement, the setback of the dormer cheeks, the pane divisions, the outlines of the capitals and the door boards in shadow are estimates.",
+    "Some ground-floor lights look curtained. Their pale colour and the extent of the sky reflected in the upper lights vary with the room and viewpoint.",
+    "The gate is closed in the model. The mapped wall continues behind it. Colours are approximate in the low winter light."
+  ]
+}

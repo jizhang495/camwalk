@@ -56,20 +56,39 @@ test('The south-east stair clears the Silver Street photograph and its last dorm
   assert.ok(found)
 })
 
-test('The library stair and parapet face the lane, and the three measured stacks stay on the east range', () => {
+test('The library faces the lane and the Walnut Tree Court stacks rise from the pavement to the surveyed skyline', () => {
   const end = facade(library, 9, 8, 'district', 8.58)
   const stair = facade(library, 7, 6, 'district', 8.58)
   end.paint()
   stair.paint()
   const { k, above, paint } = facade(walnut, 5, 4, 'district', walnut.eaves)
-  const flues: number[] = []
+  const width = elevation(walnut.id, 5, 4).face.w
+  const breasts: number[] = []
+  const tops: [number, number][] = []
   k.box = (x, y, z, w, h, d) => {
-    if (h < 12) return
-    flues.push(x)
+    if (h < walnut.eaves || d < 0.8) return
+    breasts.push(x + width / 2)
     for (const u of [x - w / 2, x + w / 2]) assert.ok(above(u, y - h / 2, z + d / 2) < 0)
   }
+  k.cyl = (x, y, _z, _top, _bottom, h) => {
+    if (y > walnut.eaves) tops.push([x + width / 2, y + h / 2])
+  }
   paint()
-  assert.equal(flues.length, 3)
-  assert.ok(flues[0] < -11 && flues[1] < -3 && flues[2] > 2)
+  // Distances from the south stair. The last group is visible behind
+  // the vestry in John Sutton’s photographs, outside the three returns.
+  assert.equal(breasts.length, 4)
+  for (const [x, height, tolerance] of [
+    [4.24, 13.69, 0.15],
+    [12.4, 13.66, 0.15],
+    [19.61, 12.87, 0.15],
+    [27.86, 12.84, 0.7],
+  ]) {
+    assert.ok(
+      breasts.some((centre) => Math.abs(centre - x) < tolerance),
+      `missing breast at ${x}`
+    )
+    const peak = Math.max(...tops.filter(([u]) => Math.abs(u - x) < 1).map(([, y]) => y))
+    assert.ok(Math.abs(peak - height) < tolerance, `stack at ${x} reaches ${peak}`)
+  }
   assert.equal(walnut.facade(k, elevation(walnut.id, 3, 0).face), false)
 })
