@@ -1,14 +1,16 @@
-import { useEffect, useMemo } from 'react'
-import * as T from 'three'
 import type { Vec2 } from '../geo'
-import { build, disposeGroup, type Kit } from './kit'
-import { nightGlow } from './materials'
-import { sidneyPhotos } from './sidneyPhotos'
-import { Panels } from './MarketPhoto'
+import type { Kit } from './kit'
+import { Model } from './Model'
+import { panel, stroke, type Point } from './blocks/botolphMasonry'
+import { limestone } from './limestone'
 import { length, yawOf } from './streetPlan'
+import { windowGlass } from './wallPanel'
+import { wasabiDisplay } from './wasabiDisplay'
 
 type Face = [Vec2, Vec2]
-// w1211951052. The glass door follows the ground-floor chamfer while
+// 23–23A Petty Cury, w1211951052. Hugh Venables, 19 August 2015.
+// https://www.geograph.org.uk/photo/4630959
+// The glass door follows the ground-floor chamfer while
 // the bays above the cornice project out on three separate planes.
 const street: Face = [
   [251.5, -155.37],
@@ -16,8 +18,10 @@ const street: Face = [
 ]
 const corner: Face = [[250.94, -153.47], street[0]]
 const cury: Face = [[243.18, -150], corner[0]]
-const stone = 'portland:#ffeac6',
-  coping = 'portland:#c2af96',
+const stone = limestone('#c3ad86'),
+  ashlar = limestone('#c6b79b'),
+  coping = limestone('#a39982', 0.3),
+  drip = limestone('#796e59', 0.54),
   bronze = 'metal:#484844'
 function point([a, b]: Face, u: number, d = 0): Vec2 {
   const r = d / length(a, b)
@@ -41,24 +45,90 @@ const upper = [
   [0.553, 0.698, 3],
   [0.802, 0.891, 2],
 ]
-function reveals(k: Kit, width: number, windows: number[][], transom: boolean) {
+// The lead grid stays planar while the narrow white opening lights
+// project on hinges. Use a darker, unglazed reveal behind an open light.
+function casement(
+  k: Kit,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  seed: number,
+  open = false,
+  strip?: number
+) {
+  const low = y < 6.8
+  const shades = low ? ['#44473d', '#434349', '#383d33'] : ['#87827e', '#7e8082', '#7b7770']
+  const cols = Math.max(3, Math.round(w / 0.147))
+  const rows = Math.round(h / 0.189)
+  const metal = '#eeeae1'
+  const oriel = w > 0.94
+  function light() {
+    const shade = shades[seed % shades.length]
+    if (y > 9 || oriel) {
+      // The canted lights face the open sky above the junction. Keep
+      // the reflection on a clear pane in front of the darker room.
+      const sill = oriel && y > 9 ? 0.37 : 0.14
+      const split = h * (sill - 0.5)
+      panel(k, 0, (split - h / 2) / 2, -0.015, w, h * sill, '#373e37', 0.41, 0.81)
+      panel(k, 0, (split + h / 2) / 2, -0.015, w, h * (1 - sill), shade, 0.79, 1.07)
+      panel(k, 0, 0, 0, w, h, 'plateGlass:#8a9fa6')
+    } else {
+      windowGlass(k, 0, 0, 0, w, h, 0, low, 'glass:' + shade)
+    }
+    for (let i = 1; i < cols; i++) panel(k, (i / cols - 0.5) * w, 0, 0.006, 0.012, h, '#464744')
+    for (let j = 1; j < rows; j++) panel(k, 0, (j / rows - 0.5) * h, 0.008, w, 0.012, '#585955')
+    for (const s of [-1, 1]) {
+      if (open) {
+        k.box(s * (w / 2 - 0.014), 0, 0.007, 0.028, h, 0.037, metal)
+        k.box(0, s * (h / 2 - 0.014), 0.007, w - 0.056, 0.028, 0.037, metal)
+      } else {
+        panel(k, s * (w / 2 - 0.029), 0, 0.022, 0.036, h, metal)
+        panel(k, 0, s * (h / 2 - 0.029), 0.022, w - 0.092, 0.036, metal)
+      }
+    }
+    if (open) stroke(k, -w * 0.4, -0.146, w * 0.4, -0.119, 0.015, 0.029, '!#eedfbf')
+    if (strip !== undefined)
+      stroke(k, -w * 0.4, strip - 0.056, w * 0.4, strip + 0.056, 0.013, 0.019, '!#dcdabc')
+  }
+  if (open) {
+    panel(k, x, y, 0.103, w, h, '#343632', 0.39, 0.92)
+    panel(k, x - w * 0.399, y, 0.114, 0.033, h, '#645745')
+    k.at(x + w / 2, y, 0.191, y > 10 ? 0.82 : 0.731, () => k.at(-w / 2, 0, 0, 0, light))
+  } else k.at(x, y, 0.116, 0, light)
+}
+
+function reveals(k: Kit, width: number, windows: number[][], transom: boolean, sidney: boolean) {
   const y = transom ? 5.69 : 9.29,
     h = transom ? 2.14 : 1.27
-  for (const [start, end, n] of windows) {
+  for (const [index, [start, end, n]] of windows.entries()) {
     const x0 = start * width,
       x1 = end * width,
       mid = (x0 + x1) * 0.5,
       w = x1 - x0
+    for (let i = 0; i < n; i++) {
+      const x = x0 + (w * (i + 0.5)) / n
+      const span = w / n - 0.067
+      const seed = index * 5 + i
+      if (transom) {
+        const strip = sidney && index === 2 ? 0.116 + (i - 1.5) * 0.138 : undefined
+        casement(k, x, y + h * 0.26, span, h * 0.52 - 0.074, seed, false, strip)
+        casement(k, x, y + h * 0.76, span, h * 0.48 - 0.078, seed + 1)
+      } else casement(k, x, y + h / 2, span, h - 0.072, seed, sidney && index === 0 && i === 1)
+    }
     k.box(mid, y, 0.15, w + 0.194, 0.078, 0.249, stone)
     k.box(mid, y + h, 0.122, w + 0.146, 0.094, 0.177, coping)
     for (let j = 0; j <= n; j++) {
       const x = x0 + (w * j) / n
       k.box(x, y + h * 0.5, 0.122, 0.078, h, 0.16, stone)
-      k.box(x, y + h * 0.5, 0.212, 0.051, h, 0.028, '#d4b98c')
+      k.box(x, y + h * 0.5, 0.212, 0.051, h, 0.028, '#c7ad7d')
+      if (!j || j === n) k.box(x + (j ? 1 : -1) * 0.061, y + h * 0.5, 0.116, 0.063, h, 0.119, stone)
     }
-    if (transom) k.box(mid, y + h * 0.52, 0.148, w, 0.084, 0.16, stone)
-    else {
-      k.box(mid, y + h + 0.11, 0.127, w + 0.359, 0.084, 0.237, coping)
+    if (transom) {
+      k.box(mid, y + h * 0.52, 0.148, w, 0.084, 0.16, stone)
+      k.box(mid, y + h + 0.05, 0.169, w + 0.219, 0.058, 0.201, drip)
+    } else {
+      k.box(mid, y + h + 0.11, 0.127, w + 0.359, 0.084, 0.237, drip)
       for (const dx of [-1, 1])
         k.box(mid + dx * (w * 0.5 + 0.135), y + h + 0.016, 0.139, 0.079, 0.178, 0.206, coping)
     }
@@ -66,7 +136,7 @@ function reveals(k: Kit, width: number, windows: number[][], transom: boolean) {
 }
 
 function pitch(k: Kit, x: number, r: number, base: number, high: number, depth: number) {
-  k.tri([x - r, base, 0.079], [x + r, base, 0.079], [x, base + high, 0.079], stone)
+  k.tri([x - r, base, 0.087], [x + r, base, 0.087], [x, base + high, 0.087], ashlar, undefined, [1, 1, 0.73])
   for (const dir of [-1, 1]) {
     const left = x + dir * r,
       top = base + high
@@ -91,19 +161,87 @@ function pitch(k: Kit, x: number, r: number, base: number, high: number, depth: 
   k.ball(x, base + high + 0.612, 0.083, 0.061, 0.07, 0.061, coping)
 }
 
-function upperWalls(k: Kit, p: Panels) {
-  p.patch(street, 0, 1, 4.76, 11.61, [1350, 212, 2387, 429, 2417, 934, 1340, 846], 0.078)
-  // Continue the two end bays on Petty Cury without copying the lamp
-  // or cutting a window in the middle of its reveal.
-  const left: [number, number, number, number, number, number, number, number] = [
-    1367, 217, 1628, 271, 1634, 869, 1362, 848,
+// The five broad lobes of the relief sit above the oriel's stone band.
+// Keep both its rim and the recessed centre visible at an oblique angle.
+function rose(k: Kit) {
+  const petal = (i: number, r: number, depth: number, wave: number): Point => {
+    const a = (Math.PI * i) / 20
+    const radius = r + wave * Math.cos(5 * a)
+    return [Math.sin(a) * radius, Math.cos(a) * radius, depth]
+  }
+  const rings: [number, number, number][] = [
+    [0.333, 0.12, 0],
+    [0.302, 0.154, 0],
+    [0.269, 0.127, 0],
+    [0.213, 0.208, 0.047],
+    [0.134, 0.152, 0.026],
+    [0.086, 0.213, -0.031],
+    [0.034, 0.183, 0],
   ]
-  p.patch(cury, 0, 0.34, 4.76, 11.61, left, 0.075)
-  p.patch(cury, 0.34, 0.67, 4.76, 11.61, [2196, 393, 2390, 427, 2417, 934, 2211, 916], 0.075)
-  p.patch(cury, 0.67, 1, 4.76, 11.61, left, 0.075)
+  for (let j = 1; j < rings.length; j++) {
+    const tint = j % 2 ? stone : coping
+    for (let i = 0; i < 40; i++) {
+      const a = petal(i, ...rings[j - 1]),
+        b = petal(i + 1, ...rings[j - 1]),
+        c = petal(i + 1, ...rings[j]),
+        d = petal(i, ...rings[j])
+      k.tri(a, d, c, tint)
+      k.tri(a, c, b, tint)
+    }
+  }
+  k.ball(0, 0, 0.191, 0.051, 0.051, 0.055, stone)
+}
+
+// Dressed stone, darker in the corner, under the eaves and below the
+// hood moulds. Preserve the common, metre-scaled UVs across every block.
+function courses(k: Kit, width: number, first: boolean) {
+  const bottom = first ? 4.778 : 8.146
+  const h = ((first ? 8.146 : 11.6) - bottom) / 11
+  const step = first ? 0.917 : 1.049
+  for (let row = 0; row < 11; row++) {
+    const y = bottom + (row + 0.5) * h
+    for (let u = row % 2 ? -step / 2 : 0; u < width; u += step) {
+      const a = Math.max(u, 0),
+        b = Math.min(u + step, width),
+        x = (a + b) / 2
+      const variation = Math.sin(u * 16.78 + row * 12.41 + u * row)
+      const eaves = !first && row > 8
+      const edge = x < 0.69 || width - x < 0.45
+      const shadow = 1 + (first ? 0.12 : 0.08) * variation - (edge ? 0.17 : 0)
+      const face = first ? stone : eaves && variation < -0.27 ? coping : ashlar
+      panel(k, x, y, 0.074, b - a, h, face, shadow, shadow * (eaves ? 0.87 : 1))
+    }
+  }
+}
+
+function roofEdge(k: Kit, w: number) {
+  // Continue the short slate pitch visible between the two gables.
+  // Its front starts at the survey eave, the back stops below the ridge.
+  k.box(w / 2, 12.524, -0.957, w - 0.104, 2.692, 0.079, 'slate:#90826d', -0.816)
+  for (let i = 1; i < 12; i++) {
+    const t = i / 12
+    k.box(w / 2, 11.63 + 1.843 * t, 0.071 - 1.96 * t, w - 0.113, 0.031, 0.062, '#50493d', -0.816)
+  }
+  // The rainwater head on the break in the wall marks the turn into Boots.
+  const x = w - 0.103
+  k.cyl(x, 7.202, 0.334, 0.061, 0.061, 5.629, bronze, 10)
+  k.box(x, 10.16, 0.288, 0.306, 0.247, 0.314, bronze)
+  k.box(x, 10.318, 0.288, 0.384, 0.078, 0.362, bronze)
+  k.rod(x, 10.349, 0.28, x, 10.529, 0.128, 0.057, bronze, 10)
+  for (const y of [5.094, 7.891, 9.813]) {
+    k.box(x, y, 0.197, 0.157, 0.061, 0.23, bronze)
+    k.cyl(x, y, 0.334, 0.079, 0.079, 0.063, bronze, 10)
+  }
+  k.rod(x, 4.393, 0.334, x, 4.259, 0.079, 0.059, bronze, 10)
+}
+
+function upperWalls(k: Kit) {
   for (const wall of [street, cury])
     along(k, wall, (w) => {
       const main = wall === street
+      // Return bay counts are estimates.
+      courses(k, w, true)
+      courses(k, w, false)
       reveals(
         k,
         w,
@@ -114,7 +252,8 @@ function upperWalls(k: Kit, p: Panels) {
               [0.37, 0.58, 3],
               [0.751, 0.964, 3],
             ],
-        true
+        true,
+        main
       )
       reveals(
         k,
@@ -126,43 +265,31 @@ function upperWalls(k: Kit, p: Panels) {
               [0.381, 0.525, 2],
               [0.765, 0.949, 2],
             ],
-        false
+        false,
+        main
       )
-      for (const y of [4.78, 8.145, 11.6]) k.box(w / 2, y, 0.11, w + 0.085, 0.076, 0.231, coping)
-      if (!main) {
-        const x = w * 0.34
-        k.cyl(x, 8.303, 0.473, 0.211, 0.205, 0.071, bronze, 16)
-        k.rod(x, 8.245, 0.116, x, 8.303, 0.49, 0.043, bronze)
-        k.ball(x, 8.302, 0.472, 0.197, 0.17, 0.197, '#55514c')
-        k.ball(x, 8.328, 0.472, 0.193, 0.183, 0.193, '#f4f2ea')
-        k.cyl(x, 8.308, 0.472, 0.217, 0.217, 0.063, bronze, 20)
-      } else {
+      for (const y of [4.78, 8.145, 11.6]) k.box(w / 2, y, 0.11, w + 0.085, 0.076, 0.231, drip)
+      const x = w * (main ? 0.238 : 0.34)
+      const y = main ? 8.91 : 8.303
+      const r = main ? 0.327 : 0.199
+      k.box(x, y - 0.32, 0.119, 0.139, 0.322, 0.127, bronze)
+      k.rod(x, y - 0.33, 0.128, x, y - 0.185, 0.552, 0.042, bronze)
+      k.ball(x, y, 0.562, r, r * 0.91, r, '#55514c')
+      k.ball(x, y + r * 0.19, 0.562, r * 0.97, r * 0.82, r * 0.97, '#f4f2ea')
+      k.cyl(x, y + 0.023, 0.562, r * 1.053, r * 1.053, 0.066, bronze, 20)
+      if (main) {
+        roofEdge(k, w)
         pitch(k, w * 0.361, w * 0.104, 11.56, 1.507, 1.88)
         pitch(k, w * 0.624, w * 0.098, 11.56, 1.496, 1.88)
-        p.gable(
-          [point(street, 0.258), point(street, 0.464)],
-          11.56,
-          13.067,
-          [
-            [1670, 277],
-            [1774, 146],
-            [1886, 315],
-          ],
-          0.099
-        )
-        p.gable(
-          [point(street, 0.527), point(street, 0.721)],
-          11.56,
-          13.056,
-          [
-            [1960, 341],
-            [2035, 218],
-            [2137, 371],
-          ],
-          0.099
-        )
         k.box(w * 0.38, 12.962, -1.54, 0.637, 1.8, 0.727, stone)
         k.box(w * 0.38, 13.832, -1.54, 0.74, 0.166, 0.852, coping)
+        k.box(w * 0.16, 5.117, 0.157, 0.234, 0.192, 0.106, '#313f57')
+        k.tri(
+          [w * 0.16 - 0.109, 5.154, 0.216],
+          [w * 0.16, 5.018, 0.216],
+          [w * 0.16 + 0.109, 5.154, 0.216],
+          '#ebecdf'
+        )
       }
     })
   // The carved crest, hood mouldings and lead lights are separate from
@@ -176,17 +303,20 @@ function upperWalls(k: Kit, p: Panels) {
   ]
   for (const [j, wall] of facets.entries()) {
     const mid = j === 1
-    p.patch(
-      wall,
-      0,
-      1,
-      4.766,
-      11.587,
-      mid ? [1146, 304, 1238, 280, 1236, 842, 1143, 853] : [1243, 277, 1334, 277, 1334, 841, 1241, 840],
-      0.099
-    )
     along(k, wall, (w) => {
       k.box(w / 2, 8.167, -0.207, w + 0.04, 6.896, 0.581, stone)
+      const width = w - 0.066
+      casement(k, w / 2, 6.154, width, 0.955, j)
+      casement(k, w / 2, 7.293, width, 1.191, j + 1)
+      casement(k, w / 2, 10.538, width, 1.292, j + 2, j === 2)
+      for (const [y, h] of [
+        [5.203, 0.364],
+        [8.953, 0.799],
+      ]) {
+        k.box(w / 2, y, 0.084, w - 0.133, h, 0.043, coping)
+        k.box(w / 2, y, 0.101, w - 0.191, h - 0.059, 0.036, ashlar)
+      }
+      if (mid) k.at(w / 2, 8.953, 0, 0, () => rose(k))
       for (const [y, d] of [
         [4.46, 0.22],
         [4.597, 0.307],
@@ -194,9 +324,9 @@ function upperWalls(k: Kit, p: Panels) {
         [8.17, 0.272],
         [11.602, 0.315],
       ])
-        k.box(w / 2, y, 0.103, w + 0.083, 0.102, d, coping)
+        k.box(w / 2, y, 0.103, w + 0.083, 0.102, d, y === 8.17 || y === 4.783 ? drip : coping)
       for (const x of [0, w]) k.box(x, 8.355, 0.116, 0.078, 6.68, 0.148, stone)
-      for (const y of [5.644, 6.665, 7.92, 9.242, 11.42]) k.box(w / 2, y, 0.112, w, 0.072, 0.177, stone)
+      for (const y of [5.644, 6.665, 7.92, 9.858, 11.219]) k.box(w / 2, y, 0.112, w, 0.072, 0.177, stone)
     })
   }
   along(k, corner, (w) => {
@@ -211,29 +341,32 @@ function upperWalls(k: Kit, p: Panels) {
   })
 }
 
-// The high street photo has bins and passers-by below the light strip.
-// Use the clear region above it, with real counters and stools below.
-function storefront(k: Kit, shop: Panels, glass: Panels) {
+function storefront(k: Kit) {
+  // Run the three planes to a mitre on both sides of the corner doors.
+  // The upper bay projects independently of the glazing.
+  const z = 0.313
+  const west = z * Math.tan((yawOf(...corner) - yawOf(...cury)) / 2)
+  const east = z * Math.tan((yawOf(...street) - yawOf(...corner)) / 2)
   for (const wall of [cury, corner, street]) {
     const entry = wall === corner
     const end = wall === street ? 0.79 : 1
-    shop.patch(wall, 0, 1, 4.193, 4.742, [1342, 862, 2417, 947, 2417, 980, 1342, 914], 0.074)
-    if (entry) {
-      shop.patch(wall, 0, 1, 2.396, 3.94, [1123, 1031, 1339, 1001, 1337, 1143, 1126, 1163], 0.158)
-    } else {
-      shop.patch(wall, 0, end, 1.665, 3.932, [1354, 1007, 2227, 1047, 2240, 1220, 1351, 1228], 0.132)
-    }
-    glass.patch(wall, 0, end, 0.158, 3.928, [1, 1, 2559, 1, 2559, 1919, 1, 1919], 0.33)
     along(k, wall, (w) => {
+      const L = w * end
+      const left = entry ? -west : wall === street ? -east : 0
+      const right = entry ? L + east : wall === cury ? L + west : L
+      const span = right - left,
+        mid = (left + right) / 2
+      panel(k, w / 2, 4.465, 0.074, w, 0.565, stone, 1.02, 0.67)
       for (const [y, h, d] of [
         [4.202, 0.09, 0.321],
         [4.472, 0.064, 0.246],
         [4.735, 0.085, 0.35],
       ])
-        k.box(w / 2, y, 0.09, w + 0.136, h, d, coping)
-      const L = w * end
-      k.box(L / 2, 4.055, 0.102, L, 0.26, 0.316, '#b7ada1')
-      k.box(L / 2, 3.84, 0.125, L, 0.198, 0.281, '#bdcbc7')
+        k.box((left + right + w - L) / 2, y, 0.09, span + w - L, h, d, y === 4.202 ? drip : coping)
+      k.box(mid, 4.055, 0.137, span, 0.26, 0.348, '#c9b6a5')
+      k.box(mid, 3.84, 0.154, span, 0.198, 0.292, '#c6d6d1')
+      panel(k, mid, 1.937, z, span, 3.685, 'plateGlass:#a1b7be')
+      wasabiDisplay(k, L, entry, wall === street)
       const n = entry ? 2 : wall === street ? 5 : 4
       for (let i = 0; i < n; i++) {
         const x = ((i + 0.5) * L) / n
@@ -251,8 +384,9 @@ function storefront(k: Kit, shop: Panels, glass: Panels) {
           }
         }
         if (entry) {
-          k.box(x, 1.205, 0.038, L / n, 2.414, 0.11, 'cafeWindow:#615242')
-          k.cyl(x + (i === 0 ? 0.345 : -0.345), 1.15, 0.385, 0.019, 0.019, 0.692, 'metal:#e6e0ce', 10)
+          const pull = x + (i === 0 ? 0.345 : -0.345)
+          k.cyl(pull, 1.15, 0.385, 0.019, 0.019, 0.692, 'metal:#e6e0ce', 10)
+          for (const y of [0.867, 1.433]) k.box(pull, y, 0.346, 0.043, 0.039, 0.088, bronze)
           k.box(x, 0.093, 0.209, L / n, 0.171, 0.173, bronze)
           continue
         }
@@ -261,17 +395,19 @@ function storefront(k: Kit, shop: Panels, glass: Panels) {
         k.box(x, 1.039, 0.214, L / n, 0.023, 0.183, '#4e483b')
         for (const dir of [-1, 1]) {
           const seat = x + ((dir * L) / n) * 0.249
-          k.cyl(seat, 0.718, 0.207, 0.163, 0.163, 0.079, '#826843', 12)
-          k.cyl(seat, 0.441, 0.195, 0.032, 0.032, 0.562, bronze, 12)
-          k.cyl(seat, 0.136, 0.194, 0.139, 0.144, 0.061, bronze, 12)
+          k.cyl(seat, 0.718, 0.163, 0.143, 0.143, 0.079, '#ac926d', 12)
+          k.cyl(seat, 0.441, 0.163, 0.032, 0.032, 0.562, bronze, 12)
+          k.cyl(seat, 0.136, 0.163, 0.139, 0.144, 0.061, bronze, 12)
         }
       }
       for (let i = 0; i <= n; i++) {
         const x = (L * i) / n
         k.box(x, 1.932, 0.288, i === 0 || i === n ? 0.054 : 0.016, 3.819, 0.082, 'metal:#93a6a2')
       }
-      if (entry) k.box(w / 2, 2.391, 0.239, w, 0.059, 0.178, bronze)
-      else {
+      if (entry) {
+        for (const x of [left, right]) k.box(x, 1.904, z, 0.047, 3.782, 0.048, 'metal:#818d89')
+        k.box(w / 2, 2.391, 0.239, w, 0.059, 0.178, bronze)
+      } else {
         k.box(L * 0.407, 1.927, 0.214, 0.16, 3.817, 0.136, '#adaea3')
       }
     })
@@ -289,8 +425,12 @@ function storefront(k: Kit, shop: Panels, glass: Panels) {
       k.box(x + dx * 0.747, 1.176, 0.238, 0.067, 2.34, 0.125, bronze)
     }
     k.box(x, 3.34, 0.179, 2.43, 0.117, 0.374, coping)
+    k.box(x, 3.795, 0.133, 1.233, 0.473, 0.114, coping)
+    k.box(x, 3.795, 0.195, 1.124, 0.361, 0.056, stone)
     k.box(x, 2.299, 0.189, 1.683, 0.098, 0.152, '#281c1a')
     k.box(x, 1.058, 0.213, 0.088, 2.116, 0.054, '#35271d')
+    for (const dx of [-0.352, 0, 0.352])
+      k.box(x + dx, 2.541, 0.208, 0.047, dx ? 0.446 : 0.488, 0.048, '#342721')
     for (let i = 0; i < 18; i++) {
       const a = (Math.PI * i) / 18,
         b = (Math.PI * (i + 1)) / 18
@@ -298,6 +438,7 @@ function storefront(k: Kit, shop: Panels, glass: Panels) {
         v = 0.789 * Math.cos(b),
         A = 0.548 * Math.sin(a),
         B = 0.548 * Math.sin(b)
+      k.tri([x, 2.29, 0.172], [x + u, 2.29 + A, 0.172], [x + v, 2.29 + B, 0.172], 'glass:#363934')
       k.box(
         x + (u + v) / 2,
         2.29 + (A + B) / 2,
@@ -312,49 +453,13 @@ function storefront(k: Kit, shop: Panels, glass: Panels) {
       )
     }
   })
-  shop.patch(street, 0.791, 0.999, 2.195, 4.166, [2234, 989, 2438, 997, 2449, 1243, 2243, 1240], 0.125)
 }
 
-function block() {
-  const facade = new Panels(2560, 1920),
-    shop = new Panels(2560, 1920),
-    glass = new Panels(2560, 1920)
-  const group = build((k) => {
-    upperWalls(k, facade)
-    storefront(k, shop, glass)
-  })
-  const map = sidneyPhotos.get('/sidney-south/wasabi-sidney.jpg')
-  const upperStone = new T.MeshStandardMaterial({ map, color: new T.Color().setScalar(1.43), roughness: 0.81 })
-  const upstairs = new T.Mesh(facade.geometry(), upperStone)
-  upstairs.receiveShadow = true
-  const signs = new T.MeshStandardMaterial({ map, roughness: 0.38, emissiveMap: map, emissive: 0x999285 })
-  signs.onBeforeCompile = (shader) => {
-    shader.uniforms.nightGlow = nightGlow
-    shader.fragmentShader =
-      'uniform float nightGlow;\n' +
-      shader.fragmentShader.replace(
-        '#include <emissivemap_fragment>',
-        `
-      #include <emissivemap_fragment>
-      totalEmissiveRadiance*=1.+nightGlow*vec3(2.6,2.04,1.23);
-    `
-      )
-  }
-  const glazing = new T.MeshStandardMaterial({
-    color: '#6a7b7c',
-    roughness: 0.13,
-    metalness: 0.43,
-    envMapIntensity: 1.5,
-    transparent: true,
-    opacity: 0.113,
-    depthWrite: false,
-  })
-  group.add(upstairs, new T.Mesh(shop.geometry(), signs), new T.Mesh(glass.geometry(), glazing))
-  return group
+function paint(k: Kit) {
+  upperWalls(k)
+  storefront(k)
 }
 
 export function WasabiCorner() {
-  const model = useMemo(block, [])
-  useEffect(() => () => disposeGroup(model), [model])
-  return <primitive object={model} />
+  return <Model paint={paint} />
 }

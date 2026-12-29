@@ -39,7 +39,6 @@ export const openingPhotos = new Set([
   '/chapel/screen.jpg',
   '/parade-photo/4.jpg',
   '/parade-photo/6.jpg',
-  '/parade-photo/7.jpg',
 ])
 // Permanent projections with matching previews. Only the opening subset
 // has startup priority. The rest first need an actual close view.

@@ -228,8 +228,8 @@ export function sceneTextures(): Plugin {
         // Across the Cam these elevations can enter a reflection long
         // before the player turns towards them or gets close to the bank.
         ...['lodge', 'essex', 'bridge', 'range'].map((name) => '/queens/' + name + '.jpg'),
-        // No. 5 already has a narrow crop. Nos. 4, 6 and 7 are in foreground.
-        ...[2, 3].map((n) => '/parade-photo/' + n + '.jpg'),
+        // No. 5 already has a narrow crop. Nos. 4 and 6 are in foreground.
+        '/parade-photo/2.jpg',
       ]
       // Retain the source photographs as references for the modelled frontages.
       // They no longer need runtime textures or a generated low-resolution copy.
@@ -250,6 +250,7 @@ export function sceneTextures(): Plugin {
         '/sidney-north/grocer.jpg',
         '/sidney-north/grocer-entrance.jpg',
         '/sidney-north/whewell.jpg',
+        '/sidney-south/wasabi-sidney.jpg',
         '/trinity/20.jpg',
         '/trinity/35.jpg',
         '/trinity/aesop.jpg',
@@ -258,6 +259,7 @@ export function sceneTextures(): Plugin {
         '/trinity/books.jpg',
         '/trinity/reiss.jpg',
         '/trinity/rohan.jpg',
+        '/trinity/sage.jpg',
       ])
       for (const folder of [
         'benet',
