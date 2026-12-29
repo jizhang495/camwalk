@@ -317,6 +317,14 @@ test('Equiano lookouts and the Elizabeth stair stay attached through the outer r
   near(regionalDeckHeight(1682.48, -1130.54), 2.95, 0.01)
 })
 
+test('The Hills Road walk reaches the upper door of Academy House and leaves the ground below clear', () => {
+  // Sample the turn, the upper entrance and the same path from below.
+  near(walkHeight(1170.9, 1468.9), 14.21, 0.05)
+  near(walkHeight(1173.25, 1489.48), 14.34, 0.05)
+  const ground = terrainHeight(1170.9, 1468.9)
+  near(walkHeight(1170.9, 1468.9, ground), ground, 0.05)
+})
+
 test('The riverside and Hills Road stairs follow their treads through each turn', () => {
   for (const id of ['w1131980869', 'w127722320', 'w127722319', 'w1131980868', 'w108856416', 'w272542830']) {
     const f = way(id)
