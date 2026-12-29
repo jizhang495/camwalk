@@ -1,16 +1,19 @@
 import type { Vec2 } from '../../../geo'
 import { rigid, terrain, type Kit } from '../../kit'
 import { yawOf } from '../../streetPlan'
+import { on } from '../groveParts'
 import { pier, railings } from '../hillsVillas'
 import { black, gault, stone } from '../pantonSouthParts'
 import type { Place } from '../placePainters'
 import { boardFence, gardenWall, pave, shrub } from '../placeParts'
-import { alma, church, gates, leaves, tables, tableYaw, yard } from './plans/pantonSouth'
+import { alma, church, gates, ironwork, tables, tableYaw, yard } from './plans/pantonSouth'
 
 // Yard of the Panton Arms, forecourt of the church on Panton Street and the board
 // and sign of The Alma, whose building is described with the houses of Russell Court.
 // Yard with its iron gates, dark paving, red bench tables and lime tree, spring
 // 2022: https://www.thepantonarms.co.uk/
+// Braced ironwork along Panton Street and the asphalt apron, Mr Ignavy, 1 September 2020:
+// https://commons.wikimedia.org/wiki/File:Panton_Arms_-_geograph.org.uk_-_6689923.jpg
 // Church wall, gate and planting, October 2025:
 // https://www.myprimitivemethodists.org.uk/content/chapels/cambridgeshire/a-g-cambridgeshire/cambridge-panton-street-primitive-methodist-chapel
 // The Alma, 2017: https://pintsandpubs.wordpress.com/2017/02/20/cambridge-pubs-alma/
@@ -21,11 +24,57 @@ const wood = 'matte:#8f4a34'
 /** Tall iron post with a ball. */
 function post(k: Kit, [x, z]: Vec2) {
   terrain(k, () => {
-    k.box(x, 1.12, z, 0.15, 2.5, 0.15, black)
-    k.cyl(x, 2.44, z, 0.13, 0.13, 0.08, black, 8)
-    k.ball(x, 2.58, z, 0.09, 0.11, 0.09, black)
+    k.box(x, 1.05, z, gates.width, 2.35, gates.width, black)
+    k.box(x, 2.23, z, 0.2, 0.055, 0.2, black)
+    k.cyl(x, 2.29, z, 0.065, 0.11, 0.07, black, 8)
+    k.ball(x, 2.4, z, 0.09, 0.095, 0.09, black)
   })
 }
+
+/** Lower crosses and a pair of curled ends over the top rail. */
+function bracing(k: Kit, width: number) {
+  k.box(0, 0.94, 0, width, 0.04, 0.05, black)
+  for (const s of [-1, 1]) {
+    const end = s * (width / 2 - 0.04)
+    k.rod(end, 0.12, 0, -end, 0.94, 0, 0.025, black, 4)
+    let x = end,
+      y = 2
+    for (let i = 0; i <= 8; i++) {
+      const a = (i * Math.PI * 1.65) / 8
+      const u = end - s * (0.2 - 0.093 * Math.cos(a)),
+        v = 2.11 + 0.093 * Math.sin(a)
+      k.rod(x, y, 0, u, v, 0, 0.014, black, 4)
+      x = u
+      y = v
+    }
+  }
+}
+
+/** The photographed leaves are closed. Swing both into the yard for access. */
+function yardGate(k: Kit) {
+  for (const [name, [a, b]] of ironwork) {
+    railings(k, a, b, gates.height - 0.15, { pitch: 0.11, posts: 2.4 })
+    terrain(k, () =>
+      on(k, a, b, (w) => {
+        const bays = name === 'yard-street' ? 2 : 1
+        for (let i = 0; i < bays; i++) k.at(((i + 0.5) * w) / bays, 0, 0, 0, () => bracing(k, w / bays))
+        if (name !== 'yard-street') return
+        // The chalked hours are specific to 2020.
+        const x = w / 2 + 0.66
+        k.box(x, 1.43, 0.044, 0.76, 0.72, 0.032, black)
+        k.sign(x, 1.49, 0.066, 0.66, 0.25, 'OPEN', 'transparent', '#eeeae4', 0, {
+          font: 'Trebuchet MS,sans-serif',
+          weight: 400,
+          border: false,
+          tracking: 0.08,
+        })
+        k.box(x, 1.36, 0.063, 0.48, 0.012, 0.006, '#ddd9d6')
+      })
+    )
+  }
+  for (const at of [gates.post, ...gates.hinges, gates.corner]) post(k, at)
+}
+
 function table(k: Kit, [x, z]: Vec2) {
   rigid(k, k.ground(x, z), () =>
     k.at(x, 0.02, z, tableYaw, () => {
@@ -87,6 +136,8 @@ const mews: Vec2[] = [
 const place: Place = {
   *paint(k) {
     pave(k, yard, -0.016, 'setts:#8b8a86')
+    // Follow the bend at 32 m on w148699122, under the edge of the raised flags.
+    pave(k, [yard[0], yard[8], [508.75, 857.18], [508.4, 855.62], [505.25, 847.85]], -0.025, 'asphalt:#c6bbb3')
     pave(k, mews, -0.03, 'asphalt:#c6c1b7')
     // Tarmac and flags beside the short cycle path into Coronation Street
     for (const side of [-1, 1]) {
@@ -94,15 +145,9 @@ const place: Place = {
       pave(k, link(side, 3, 4.45), -0.03, 'flags:#cfc6b5')
     }
     yield
-    for (const [a, b] of [
-      [gates.post, gates.hinges[0]],
-      [gates.hinges[0], leaves[0]],
-      [gates.hinges[1], leaves[1]],
-    ])
-      railings(k, a, b, 2, { pitch: 0.14, posts: 3 })
-    for (const at of [gates.post, ...gates.hinges]) post(k, at)
+    yardGate(k)
     yield
-    gardenWall(k, [gates.hinges[1], gates.corner, [512.1, 856.4]], 1.85, gault)
+    gardenWall(k, [gates.corner, [512.1, 856.4]], 1.85, gault)
     boardFence(k, [yard[4], yard[5], yard[6]], 1.8)
     for (const at of tables) table(k, at)
     yield

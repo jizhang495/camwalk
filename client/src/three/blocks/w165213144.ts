@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { board as lettering, onEdge, pipe, slope, type Opening, type Site } from '../regional/gwydirParts'
-import { dim, panel, shaded, sheet, type Point } from '../regional/homeFinish'
+import { board as lettering, onEdge, pipe, type Opening, type Site } from '../regional/gwydirParts'
+import { dim, face, panel, shaded, sheet, type Point } from '../regional/homeFinish'
 import { courtGround, courtThings, gardenThings } from '../regional/stMartinCourt'
 import {
   barge,
@@ -51,7 +51,7 @@ import type { BuildingDetail } from './types'
 // their bays repeat the front ones. The solar panels in the case study are left
 // out, because no source says where on the roof they lie.
 const pale = '#d9d8d0',
-  blind = 'glass:#5672b4',
+  blind = 'glass:#364f7c',
   cream = 'glass:#c9bb8e'
 const wallTop = 2.86,
   /** Lights under the boards of the flat roof. */
@@ -182,7 +182,7 @@ function courtWall(k: Kit, s: Site) {
       windowed(0.98, piers[0] - gap, ...strip, topLights('glass:#8c98ae'), { frame: stain, deep: 0.07 }),
       sideDoor,
       ...bay(piers[0] + gap, piers[1] - gap, [blind, cream]),
-      ...bay(piers[1] + gap, piers[2] - gap, ['glass:#2a9a48', 'glass:#2a9a48']),
+      ...bay(piers[1] + gap, piers[2] - gap, ['glass:#256835', 'glass:#236030']),
     ],
   })
   for (const u of piers) pier(k, s, u, v)
@@ -380,23 +380,47 @@ function aisleWalls(k: Kit, s: Site) {
 /** Half width of the steep roof at a height. */
 const wideAt = (y: number) => (nave.ridge - y) / nave.fall
 
-function steepRoof(k: Kit, s: Site) {
+function steepRoof(k: Kit) {
   const { u, mid, ridge, foot, fall } = nave,
     lean = Math.atan(1 / fall)
   for (const t of [-1, 1]) {
-    const half = wideAt(foot)
-    slope(
-      k,
-      s,
-      [
-        [u[0], foot, mid + t * half],
-        [u[1], foot, mid + t * half],
-        [u[1], ridge, mid],
-        [u[0], ridge, mid],
-      ],
-      slates,
-      foot
-    )
+    // The Suez Road view shows narrow raised seams running down the
+    // steep roof. Estimate 28 cm centres and a 16 mm roll. Keep the
+    // shared slate courses continuous across the folds on both slopes.
+    const half = wideAt(foot),
+      eave = mid + t * half,
+      left = t > 0 ? u[0] : u[1],
+      width = u[1] - u[0],
+      depth = Math.hypot(half, ridge - foot),
+      count = Math.round(width / 0.28),
+      pitch = width / count
+    const fold = (a: number, b: number, lowEdge: number, highEdge: number, light: number) => {
+      const x = left + t * a,
+        end = left + t * b
+      face(
+        k,
+        [
+          [x, foot, eave + t * lowEdge],
+          [end, foot, eave + t * highEdge],
+          [end, ridge, mid + t * highEdge],
+          [x, ridge, mid + t * lowEdge],
+        ],
+        slates,
+        [
+          [a, 0],
+          [b, 0],
+          [b, depth],
+          [a, depth],
+        ],
+        [light, light, light, light]
+      )
+    }
+    for (let i = 0; i < count; i++) {
+      const a = i * pitch
+      fold(a, a + 0.043, 0, 0.016, 0.86)
+      fold(a + 0.043, a + 0.095, 0.016, 0, 0.68)
+      fold(a + 0.095, a + pitch, 0, 0, 1)
+    }
     // Boards under the slates close the roof from below.
     const [p, q]: [Vec2, Vec2] =
       t > 0
@@ -417,13 +441,13 @@ function steepRoof(k: Kit, s: Site) {
         to = t > 0 ? 45.2 - u[0] : u[1] - 17.05,
         n = 9,
         step = (to - from) / n
-      k.box(w / 2, y, z - 0.09, w - 0.7, high, 0.04, 'glass:#b9c4c2', -lean)
+      k.box(w / 2, y, z - 0.026, w - 0.7, high, 0.04, 'glass:#eef5f1', -lean)
       k.box(w / 2, low + 0.05, 0.02, w - 0.7, 0.16, 0.08, copper, -lean)
-      k.box(w / 2, foot - 0.01, -rise / fall - 0.02, w, 0.06, 0.12, stain, -lean)
+      k.box(w / 2, foot - 0.004, -rise / fall - 0.02, w, 0.034, 0.12, stain, -lean)
       for (let i = 0; i <= n; i++) {
-        k.box(from + i * step, y, z - 0.04, 0.2, high, 0.12, stain, -lean)
-        for (let j = 1; i < n && j < 3; j++)
-          k.box(from + (i + j / 3) * step, y, z - 0.055, 0.06, high, 0.07, white, -lean)
+        k.box(from + i * step, y, z - 0.025, 0.12, high, 0.12, stain, -lean)
+        for (let j = 1; i < n && j < 4; j++)
+          k.box(from + (i + j / 4) * step, y, z, 0.052, high, 0.06, '#423c36', -lean)
       }
     })
   }
@@ -463,19 +487,16 @@ function steepRoof(k: Kit, s: Site) {
       upright(k, [...tri(low - 0.1, 0.05), ...tri(sill, 0.05).reverse()], 0, hungTile)
       upright(k, [...tri(sill, 0.05), [0, ridge - 0.14]], 0, { tint: '#2a1c1b', gain: 1, scale: 1 })
       const b = wideAt(sill) - 0.52
-      glassGable(k, { half: b, low: sill + 0.14, high: b * fall, z: 0.02, bar: '#3a2725' }, [
-        ['glass:#2b3f9e'],
-        ['glass:#28419f', 'glass:#22348a', 'glass:#2d49a8'],
-        ['glass:#2b4aa6', 'glass:#2f8f57', 'glass:#22348a', 'glass:#2f8f57', 'glass:#28419f'],
-        [
-          'glass:#2f7f8f',
-          'glass:#25418f',
-          'glass:#22348a',
-          'glass:#2b4aa6',
-          'glass:#263a96',
-          'glass:#22348a',
-          'glass:#1f2f7c',
-        ],
+      // Deep cobalt panes around two inverted greens. Retain the sky
+      // reflection on the glass even where the nave behind it is dark.
+      const blue = 'glass:#202d63',
+        indigo = 'glass:#1b2554',
+        green = 'glass:#235432'
+      glassGable(k, { half: b, low: sill + 0.14, high: b * fall, z: 0.02, bar: '#3a3029' }, [
+        [blue],
+        [blue, indigo, 'glass:#23366c'],
+        [blue, green, indigo, green, blue],
+        ['glass:#224254', blue, indigo, blue, 'glass:#1f2a5f', indigo, 'glass:#192047'],
       ])
       k.box(0, sill + 0.03, 0.05, 2 * wideAt(sill) - 0.3, 0.09, 0.16, '#a7a29a')
     })
@@ -840,7 +861,7 @@ export default {
       bellTurret(k, s)
       hallWalls(k, s)
       aisleWalls(k, s)
-      steepRoof(k, s)
+      steepRoof(k)
       gardenEnd(k, s)
       if (k.scope === 'district') {
         courtThings(k, s)

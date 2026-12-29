@@ -18,8 +18,10 @@ const about = ([x, z]: Vec2, w: number, d: number): Quad => {
   return [at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)]
 }
 
-// The yard gates stand 4.85 m from the middle of Panton Street, at the back of the footway.
+// The yard gates stand about 4.85 m from the middle of Panton Street, behind the asphalt apron.
 export const gates = {
+  width: 0.12,
+  height: 2.15,
   post: [507.15, 847.55] as Vec2,
   hinges: [
     [507.48, 849.02],
@@ -31,6 +33,13 @@ export const gates = {
 export const leaves: [Vec2, Vec2] = [
   [509.24, 848.95],
   [510.02, 852.47],
+]
+/** The painter and the contact plan use the same open spans. */
+export const ironwork: [string, [Vec2, Vec2]][] = [
+  ['railings', [gates.post, gates.hinges[0]]],
+  ['leaf-north', [gates.hinges[0], leaves[0]]],
+  ['leaf-south', [gates.hinges[1], leaves[1]]],
+  ['yard-street', [gates.hinges[1], gates.corner]],
 ]
 
 export const yard: Vec2[] = [
@@ -77,10 +86,12 @@ export default {
   bounds: [488, 833, 549, 933],
   trees: [[512.4, 854.6, 8, 5.5]],
   walls: [
-    ['railings', [gates.post, gates.hinges[0]], 0.12, 2.1],
-    ['leaf-north', [gates.hinges[0], leaves[0]], 0.12, 2.1],
-    ['leaf-south', [gates.hinges[1], leaves[1]], 0.12, 2.1],
-    ['yard-street', [gates.hinges[1], gates.corner], 0.24, 1.9],
+    ...ironwork.map(([name, line]): [string, Vec2[], number, number] => [
+      name,
+      line,
+      gates.width,
+      gates.height,
+    ]),
     ['yard-south', [gates.corner, [512.1, 856.4]], 0.24, 1.9],
     ['yard-east', [yard[4], yard[5], yard[6]], 0.12, 1.9],
     ['church-south', church.wall[0], 0.24, 0.95],

@@ -18,14 +18,16 @@ import { corner, court, floor, turn, type Box } from './stMartinPlan'
 // https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2019-ccsi-reachely-casestudy-st-martin-cambridge.pdf
 // the court on 9 October 2005 at https://camchurch.druidic.org/churches/cammart.htm
 // and the west gable in 1986 at https://capturingcambridge.org/coleridge/st-martin/
-export const brick = coat('gault:#b88f66'),
+// West front, roof, garage and paving in overcast light, Verbcatcher, 26 November 2021
+// https://commons.wikimedia.org/wiki/File:St_Martin%27s_Church_Cambridge.jpg (CC BY-SA 4.0).
+export const brick = coat('gault:#ab825d:#b49d81:0.76'),
   redBrick = coat('brick:#9d6e59'),
-  slates = coat('plain:#625a52'),
+  slates = coat('slate:#28231f'),
   hungTile = coat('plain:#453e3b'),
   felt = coat('felt:#5d5e5c')
 export const stain = '#452a28',
   rust = '#7a3322',
-  copper = '#86ad9a',
+  copper = '#719d90',
   black = '#26282a',
   white = '#eceeec',
   steel = '#b9bfc1'
