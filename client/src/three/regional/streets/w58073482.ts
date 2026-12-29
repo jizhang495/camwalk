@@ -105,6 +105,10 @@ export default {
       ],
     },
     {
+      // John Sutton, 25 May 2021, looking north past the library.
+      // https://www.geograph.org.uk/photo/6848087
+      // The three white bays have red aprons. No. 67 at the south end
+      // has cream panels and a toothed red return into the gault gable.
       type: 'stoneBayRow',
       edge: 11,
       eaves: 6.3,
@@ -112,10 +116,29 @@ export default {
       depth: 8.2,
       wall: red,
       sides: stock,
-      stackWall: stock,
-      heads: [2.58, 5.36],
-      bay: { wide: 2.51, lights: 2 },
-      garden: 'rail',
+      cover: 'slate:#57585b',
+      trim: '#444440',
+      stackWall: 'brick:#875444',
+      stackBand: 'brick:#705147',
+      stackHigh: 1.06,
+      potColour: '#9c5039',
+      heads: [2.58, 5.68],
+      tall: [1.72, 1.76],
+      upperWindows: [[0.22, 0.78, 1]],
+      panes: [1, 1],
+      // The hips meet at one low point over each canted bay.
+      bay: {
+        storeys: 2,
+        wide: 2.51,
+        lights: 1,
+        pier: 0.205,
+        paint: '#f0efeb',
+        apron: red,
+        top: 'turret',
+        rise: 0.43,
+      },
+      garden: 'privet',
+      gardenWall: red,
       paving: 'tiles',
       rear: [
         [4.5, [5.23, 6.35, 'gable']],
@@ -127,10 +150,22 @@ export default {
           'RLRL',
           {
             each: {
-              0: { paint: '#273e42', garden: 'wall' },
-              1: { garden: 'privet' },
-              2: { paint: '#693938' },
-              3: { paint: '#29485a', doorStyle: 'stained', plaque: [0.31, 3.24], piers: 'cap' },
+              0: { paint: '#273e42', stackRows: 1, pots: 4 },
+              1: { loft: ['lights'] },
+              2: { paint: '#693938', loft: ['light'] },
+              3: {
+                paint: '#29485a',
+                doorStyle: 'stained',
+                plaque: [0.31, 3.24],
+                piers: 'cap',
+                quoins: red,
+                bay: { paint: '#d0bd90', apron: 'render:#c8b78e', moulded: true },
+                upperLintel: 'render:#d0bd90',
+                stackRows: 1,
+                stackLong: 1.54,
+                pots: 1,
+                loft: ['lights'],
+              },
             },
           },
         ],
@@ -154,7 +189,13 @@ export default {
       porch: 'arch',
       panes: [2, 1],
       homes: [
-        ['w172167186', 'L', { paint: '#533c31', garden: 'wall' }],
+        // Gravel forecourt beside the library railings, photographed 25 May 2021.
+        // https://www.geograph.org.uk/photo/6848087
+        [
+          'w172167186',
+          'L',
+          { paint: '#533c31', garden: 'open', drive: 'full', paving: 'gravel', flank: 'rail' },
+        ],
         ['w176963026', 'R', { paint: '#2e5354', paving: 'tiles' }],
       ],
     },
