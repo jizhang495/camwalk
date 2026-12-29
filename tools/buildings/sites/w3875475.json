@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Aldi, Newmarket Road",
+      "address": "Newmarket Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8383167",
+      "windows": "Mr Ignavy, 12 August 2026. The view across Newmarket Road shows tall dark shop glazing below the canopy, banded buff piers with round reliefs, cream infill and a deep charcoal roof trim. The canopy turns into the parking court. The roadside directory identifies Aldi. The lower panels are indistinct."
+    }
+  ],
+  "issues": [
+    "The camera faces the street elevation of the commercial hall mapped as w3875475. Its parking-side entrance is hidden. Retain the two estimated side entrances, the rear loading bays and the measured 7.5 m eaves and 9 m ridge. The shallow hip is inferred from EA surface heights rising behind the street edge.",
+    "The left end is behind trees. The exact bay spacings, canopy projection and return, sign depths, paving, planting, shelter and cycle positions are estimates. The photograph does not confirm the other tenants or how the units divide the hall."
+  ]
+}

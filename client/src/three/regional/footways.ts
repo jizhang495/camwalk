@@ -1,7 +1,9 @@
 import type { Feature } from '../../geo'
 import gaps from '../../geo/footwayGaps.json'
 import { carterWalk } from './carterWalk'
+import { chestertonWalk } from './chestertonWalk'
 import { parkMouth } from './parkStreet'
+import { oldFieldPaint } from './places/plans/grangeRefuge'
 import type { Kit } from '../kit'
 import { gateAxis, gatePavement } from '../streetPlan'
 import { pavementEdge } from '../pavementEdge'
@@ -28,6 +30,7 @@ const extra: Record<string, number[][]> = gaps
 // Both footways stay low up to the end of each curve, or the square corner would stand above the road.
 // In decimetres too, on the left and right of the way.
 const rounded: Record<string, [number[], number[]] | undefined> = {
+  w501347172: [[2801, 2924], []], // Turing Way across the Burkitt Lane cycle crossing
   w513368397: [
     [678, 799, 1714, 1828, 2765, 2886],
     [683, 808, 2765, 2886],
@@ -50,6 +53,15 @@ const rounded: Record<string, [number[], number[]] | undefined> = {
   ],
   // Signal crossing w3986795 at Donkey's Common. Estimate a 3.2 m drop around n9812656938.
   w52614856: [[], [2012, 2044]],
+  // Brooklands Avenue. The foot and cycle crossing w1353366205 crosses
+  // both sides of the northern arm. w1353366204 meets the south walk.
+  // Keep the 4.6 m drops only on the inside of the fork at 38.81 m.
+  w3997799: [
+    [120, 155],
+    [120, 154, 342, 389],
+  ],
+  w434890578: [[], [0, 46]],
+  w87281293: [[], [99, 134]],
 }
 function stationsAt(cuts: number[], extra: number[] = []) {
   const openings = cuts.map((s) => [s - clearance, s + clearance])
@@ -87,6 +99,10 @@ const aprons: Record<string, [side: number, first: number, last: number] | undef
   // same forecourt on both sides of the join in places/gwydirShops.ts.
   w1426189118: [-1, 1, 2],
   w1113762764: [-1, 0, 1], // Gwydir Street, up to the shops by Dale's Brewery
+  // The back of the north walk on Brooklands Avenue drains into the
+  // same asphalt as the parallel shared path w87281292.
+  w3997799: [-1, 1, 3],
+  w434890578: [-1, 0, 1],
 }
 
 // Feet stand on the terrain at a crossing. Keep the dropped strip 6 mm
@@ -127,8 +143,11 @@ export function raisedFootway(
   // These two returns end at the adjoining kerb, instead of crossing
   // the third arm and dropping the overlapping portion below its road.
   const turn = side === 1 ? parkMouth(f, index) : undefined
+  const cam = f.id === 'w49062879' && side === -1 && (index === 1 || index === 2)
   const carter = f.id === 'w3217814' && side === -1 && (index === 8 || index === 9)
+  const widening = cam ? chestertonWalk : carter ? carterWalk : undefined
   const knots = turn ? [] : bands.get(f)![side < 0 ? 0 : 1]
+  const field = f.id === oldFieldPaint.road && side === 1 ? oldFieldPaint : undefined
   const { point, d, half, gate } = section
   if (d < 0.01) return false
   const start = stations[index],
@@ -183,11 +202,13 @@ export function raisedFootway(
     }
     const frontA = pos(u, 0, l),
       frontB = pos(v, 0, r)
-    const backA = pos(u, width, l),
-      backB = pos(v, width, r)
+    // Old Field, Grange Road. Continue the same crossfall to the hedge
+    // and taper back to the ordinary footway at each end of the approach.
+    const backA = pos(u, field && a > field.from && a < field.to ? width + 0.54 : width, l),
+      backB = pos(v, field && b > field.from && b < field.to ? width + 0.54 : width, r)
     // At a widening the two textures no longer share one plane. Split
     // the support there too, without doubling the ordinary footway mesh.
-    const split = carter || (gate && a === start) || (turn && (turn.end ? b === stop : a === start))
+    const split = !!widening || (gate && a === start) || (turn && (turn.end ? b === stop : a === start))
     if (!split) {
       emit?.(frontA, backA, backB, frontB)
       if (!k) return
@@ -197,7 +218,7 @@ export function raisedFootway(
     const finish = walkFinish(f.id, index, side, b <= flags[0] + 0.01 || a >= flags[1] - 0.01)
     if (split) {
       emit?.(frontA, capA, capB, frontB)
-      if (carter) carterWalk(index, capA, backA, backB, capB, finish, k, emit)
+      if (widening) widening(index, capA, backA, backB, capB, finish, k, emit)
       else emit?.(capA, backA, backB, capB)
     }
     if (!k) return
@@ -211,18 +232,36 @@ export function raisedFootway(
     const course = side < 0 ? 0.8 : 0.2
     const lipA = course + frontA[1],
       lipB = course + frontB[1]
-    k.tri(frontA, capA, capB, 'stone:#b2ada3', [
+    const meadow = side === -1 && ((f.id === 'w3997799' && index > 0) || (f.id === 'w434890578' && !index))
+    const stone = cam ? 'stone:#697886' : meadow ? 'stone:#a59f95' : 'stone:#b2ada3'
+    k.tri(frontA, capA, capB, stone, [
       [a, lipA],
       [a, lipA + 0.17],
       [b, lipB + 0.17],
     ])
-    k.tri(frontA, capB, frontB, 'stone:#b2ada3', [
+    k.tri(frontA, capB, frontB, stone, [
       [a, lipA],
       [b, lipB + 0.17],
       [b, lipB],
     ])
-    if (finish.startsWith('asphalt:')) {
-      if (!carter) quad(capA, backA, backB, capB, finish)
+    if (meadow) {
+      // The worn edge of the asphalt follows the back of the stones.
+      const seamA = pos(u, 0.23, l),
+        seamB = pos(v, 0.23, r)
+      quad(capA, seamA, seamB, capB, 'asphalt:#ab9b86')
+      quad(seamA, backA, backB, seamB, finish)
+    } else if (field && a >= field.from && b <= field.to) {
+      // The thin verge stops before the drop to the Old Field drive.
+      // Stephen Craven, 25 August 2025, https://www.geograph.org.uk/photo/8138657
+      const asphalt = 'asphalt:#c6b8a1'
+      if (l && r) {
+        const vergeA = pos(u, a === field.from ? 0.25 : 0.52, l),
+          vergeB = pos(v, b === field.to ? 0.25 : 0.52, r)
+        quad(capA, vergeA, vergeB, capB, 'grass:#c5ab68')
+        quad(vergeA, backA, backB, vergeB, asphalt)
+      } else quad(capA, backA, backB, capB, asphalt)
+    } else if (widening || finish.startsWith('asphalt:') || finish.startsWith('grass:')) {
+      if (!widening) quad(capA, backA, backB, capB, finish)
     } else if (finish.startsWith('flags:')) {
       // Transverse concrete blocks. The procedural 450 mm courses become
       // 100 mm courses with 150–247 mm lengths across the pavement.
@@ -277,7 +316,7 @@ export function raisedFootway(
         'asphalt:#c6c1b7'
       )
     }
-    if (!carter) pavementEdge(k, backA, backB)
+    if (!widening) pavementEdge(k, backA, backB)
   }
   if (turn) {
     // Reach standard width within twelve metres of the wide return.
@@ -298,7 +337,10 @@ export function raisedFootway(
   const bends = section.bends
     ? [...knots, ...section.bends.map((t) => start + t * d)].sort((a, b) => a - b)
     : knots
-  for (const s of bends)
+  const breaks = field
+    ? [...bends, field.from, field.from + 2, field.to - 2, field.to].sort((a, b) => a - b)
+    : bends
+  for (const s of breaks)
     if (s > prev && s < stop) {
       band(prev, s)
       prev = s

@@ -3,11 +3,13 @@ import type { Feature, Vec2 } from '../../../geo'
 import { rigid, terrain, type Kit } from '../../kit'
 import { length, yawOf } from '../../streetPlan'
 import { face as upward } from '../eddingtonGround'
+import { coat, face, panel } from '../homeFinish'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
 import { boardFence, gardenWall, lampColumn, pave, shrub, type P3 } from '../placeParts'
 import { thicket } from '../ruralParts'
 import {
+  band,
   black,
   buff,
   chimney,
@@ -23,6 +25,7 @@ import {
   pale,
   pane,
   part,
+  poly,
   red,
   rim,
   roof,
@@ -40,6 +43,8 @@ import {
   type Row,
 } from '../stockwellParts'
 import plan, {
+  argyleBays,
+  argyleEast,
   bins,
   bollards,
   camp,
@@ -47,6 +52,7 @@ import plan, {
   church,
   last,
   oneWay,
+  parkingSign,
   permits,
   planters,
   poles,
@@ -211,8 +217,8 @@ function rosaHouse(k: Kit, site: Feature) {
 function newHouse(k: Kit, site: Feature, first: boolean) {
   const eaves = 5.6,
     ridge = 8,
-    brick = 'stock:#f0f1e8',
-    proud = 'stock:#e2e2d6',
+    brick = 'stock:#eaebe2:#b7ab93:0.73',
+    proud = 'stock:#dbded1:#ad9f87:0.76',
     grey: Look = { frame: dark, rows: 1, sill: '', deep: 0.16 }
   fronted(k, site, 3, (ring) => {
     const w = span(ring),
@@ -220,27 +226,50 @@ function newHouse(k: Kit, site: Feature, first: boolean) {
       back = part(ring, [0, w], [8, 16])
     // The two houses mirror each other about their doors.
     const at = (x: number) => (first ? x : w - x)
+    // Full-height single panes with brick returns and folded metal sills.
+    // Only the dormer has a central upright. No meeting rail on these lights.
+    const light = (x: number, y: number, width: number, h: number, glass: string, loft = false): Opening => ({
+      x,
+      y,
+      w: width,
+      h,
+      deep: loft ? 0.075 : 0.16,
+      lining: loft ? dark : brick,
+      fill(z) {
+        const l = x - width / 2,
+          r = x + width / 2
+        pane(k, [l, r], [y, y + h], z, glass)
+        rim(k, [l, r], [y, y + h], 0.062, z + 0.022, dark)
+        if (loft) pane(k, [x - 0.023, x + 0.023], [y + 0.06, y + h - 0.06], z + 0.028, dark)
+        k.box(x, y - 0.025, (z + 0.036) / 2, width + 0.04, 0.05, 0.036 - z, 'metal:#424039')
+      },
+    })
+    const foot = grade(k, site, at(4.05))
     masonry(k, [0, w], [footing, eaves], brick, [
-      sash(k, at(1.3), 0.75, 1.15, 1.7, grey),
-      sash(k, at(1.3), 3.5, 1.1, 1.5, grey),
-      sash(k, at(3.95), 3.5, 0.7, 1.5, grey),
-      door(k, at(4.05), grade(k, site, at(4.05)) + 0.03, 2.5, 0.86, first ? '#5e8a6c' : '#55806a', {
+      light(at(1.3), 0.88, 1.15, 1.57, first ? 'glass:#888983' : 'glass:#555954'),
+      light(at(1.3), 3.34, 1.1, 1.5, first ? 'glass:#a4aaa1' : 'glass:#777d74'),
+      light(at(3.95), 3.34, 0.7, 1.5, first ? 'glass:#98a09f' : 'glass:#707775'),
+      door(k, at(4.05), foot + 0.03, 2.5, 0.86, first ? '#557158' : '#4d6d5a', {
         frame: dark,
         surround: '',
         fan: 0.34,
       }),
     ])
-    // Headers stand out from the wall in the same brick at the first floor and the eaves.
-    for (const [y, rows] of [
-      [2.72, 4],
-      [eaves - 0.42, 3],
-    ])
-      for (let j = 0; j < rows; j++)
-        for (let i = 0; i < 20; i++) {
-          if ((i + j) % 2) continue
-          const u = ((i + 0.5) * w) / 20
-          k.box(u, y + j * 0.085, 0.014, w / 22, 0.066, 0.028, proud)
-        }
+    // Narrow dentils and the projecting course beneath, as seen in July 2023.
+    for (const y of [2.68, eaves - 0.35]) {
+      k.box(w / 2, y - 0.062, 0.009, w, 0.059, 0.031, proud)
+      for (let i = 0; i < 20; i++) k.box(((i + 0.5) * w) / 20, y, 0.016, 0.108, 0.068, 0.046, proud)
+    }
+    const drain = at(0.32),
+      low = grade(k, site, drain),
+      top = eaves - 0.45
+    k.cyl(drain, (top + low) / 2, 0.049, 0.039, 0.039, top - low + 0.08, 'metal:#302f30', 7)
+    k.rod(drain, top, 0.049, at(0.66), eaves - 0.108, 0.108, 0.039, 'metal:#302f30', 7)
+    const u = at(1.3),
+      base = grade(k, site, u)
+    pane(k, [u - 0.55, u + 0.55], [base, base + 0.18], 0.008, black)
+    pane(k, [u - 0.53, u + 0.53], [base + 0.11, base + 0.13], 0.014, dark)
+    k.box(at(3.43), foot + 1.39, 0.012, 0.089, 0.165, 0.044, black)
     side(k, main, first ? 3 : 1, (w) => masonry(k, [0, w], [first ? footing : 4.6, eaves], brick))
     side(k, main, 2, (w) =>
       masonry(k, [0, w], [2.6, eaves], brick, [sash(k, w / 2, 3.6, 1.5, 1.3, { ...grey, cols: 2 })])
@@ -253,12 +282,20 @@ function newHouse(k: Kit, site: Feature, first: boolean) {
       over: 0.1,
     })
     if (first) {
-      dormer(k, 1.75, [2.6, 1.75], 0.3, { eaves, ridge }, 4, 'metal:#4a4e52', (y) => [
-        sash(k, 1.75, y + 0.3, 1.35, 1.2, { frame: '#2f3437', cols: 2, rows: 1, sill: '', deep: 0.05 }),
+      // The oblique view only shows the right end. Setback and width
+      // are estimates. Keep the cap clear of the stack and below the ridge.
+      const centre = 1.8,
+        width = 2.12,
+        height = 1.67,
+        set = 0.98
+      dormer(k, centre, [width, height], set, { eaves, ridge }, 4, 'metal:#35383a', (y) => [
+        light(1.16, y + 0.2, 1.49, 1.29, 'glass:#adb2af', true),
       ])
-      k.at(0.45, 0, -0.3, 0, () => {
-        const y = eaves + 0.3 * 0.6
-        for (const u of [0.02, 0.35, 0.68, 2.58]) k.box(u, y + 0.87, 0.02, 0.03, 1.75, 0.04, '#383c40')
+      k.at(centre - width / 2, 0, -set, 0, () => {
+        const y = eaves + (set * (ridge - eaves)) / 4
+        for (const u of [0.02, 0.36, width - 0.02])
+          k.box(u, y + height / 2, 0.013, 0.03, height, 0.034, '#292c30')
+        k.box(width / 2, y + 0.046, 0.016, width, 0.088, 0.077, 'metal:#272b2e')
       })
       // The stack has two openings under a flat cap.
       const z = -3.4
@@ -338,21 +375,181 @@ const argyle = (front: 1 | 3, doors: 0 | 1, paint: string, rest: Partial<Row> = 
   ...rest,
 })
 
-/** The house at the corner of Charles Street, with roughcast on its gable. */
-function charlesCorner(k: Kit, site: Feature) {
-  const rough = 'matte:#c4bba4'
-  terrace(k, site, argyle(1, 0, '#a9c0cc', { ends: [undefined, rough] }))
-  fronted(k, site, 1, (ring) =>
-    side(k, ring, 1, (w) => {
-      k.box(w / 2, 0, 0.02, w, 0.6, 0.05, '#2f2d2a')
-      k.box(1.15, 3.6, 0.02, 1.45, 0.24, 0.03, '#efeee8')
-      k.sign(1.15, 3.6, 0.04, 1.4, 0.2, 'CHARLES STREET', '#f0efe9', '#22231f', 0, {
-        weight: 600,
-        height: 0.6,
-        border: true,
-      })
+/** Older north fronts beyond the green doors. Match the softer pointing
+ * and the iron downpipes between the pairs in Geograph 7836135. */
+function northArgyle(doors: 0 | 1, paint: string, stock: string, options: Partial<Row> = {}) {
+  const row = argyle(3, doors, paint, {
+    brick: 'stock:' + stock + ':#978a70:0.79',
+    frames: { 0: '#d5d1c7' },
+    ...options,
+  })
+  return (k: Kit, site: Feature) => {
+    terrace(k, site, row)
+    if (doors) return
+    fronted(k, site, row.front, (ring) => {
+      const x = span(ring) - 0.085,
+        foot = grade(k, site, x)
+      k.cyl(x, (foot + 5.12) / 2, 0.063, 0.036, 0.036, 5.16 - foot, 'metal:#373435', 6)
+      k.rod(x, 5.12, 0.063, x, 5.3, 0.18, 0.036, 'metal:#373435', 6)
     })
-  )
+  }
+}
+
+/** The paired street plates, pale heads and patched roughcast return.
+ * N Chadwick, https://www.geograph.org.uk/photo/7836135, 16 July 2023. */
+function charlesCorner(k: Kit, site: Feature) {
+  function plate(x: number, width: number, text: string) {
+    k.box(x, 3.31, 0.02, width, 0.18, 0.04, 'enamel:#4d4942')
+    k.sign(x, 3.31, 0.043, width - 0.012, 0.168, text, '#f0efe9', '#22231f', 0, {
+      weight: 600,
+      height: 0.69,
+      border: true,
+    })
+  }
+  // The upper sash slides ahead of the lower one. The glass reads pale
+  // behind the narrow glazing bars even in the shade of the lintels.
+  const window = (x: number, y: number, w: number, h: number, paired = true): Opening => ({
+    x,
+    y,
+    w,
+    h,
+    deep: 0.15,
+    fill(z) {
+      const l = x - w / 2,
+        r = x + w / 2
+      for (const upper of [false, true]) {
+        const back = z + (upper ? 0.046 : 0)
+        const a = upper ? y + h / 2 : y,
+          b = a + h / 2
+        const light = !paired ? '#869397' : y < 1 ? '#a6a8a0' : '#939c9c'
+        pane(k, [l, r], [a, b], back, 'glass:' + (upper ? light : shade(light, 0.86)))
+        rim(k, [l, r], [a, b], 0.05, back + 0.024, '#edece4')
+        if (paired) k.box(x, (a + b) / 2, back + 0.016, 0.03, b - a - 0.1, 0.032, joinery)
+      }
+      for (const u of [l + 0.026, r - 0.026]) k.box(u, y + h / 2, -0.04, 0.052, h, 0.08, joinery)
+      k.box(x, y + h / 2, -0.098, w - 0.104, 0.06, 0.105, '#d6d3c9')
+      k.box(x, y - 0.05, -0.025, w + 0.17, 0.1, 0.25, 'render:#d9d7cb')
+    },
+  })
+  // Shallow segmental heads stand proud of the projecting header courses.
+  function head({ x, y, h, w }: Opening) {
+    const arc = (t: number, up: number): Vec2 => [x + t * (w / 2 + 0.09), y + h + up + 0.06 * (1 - t * t)]
+    // The painted timber head fills the shallow arch above the frame.
+    poly(k, [arc(-1, 0), arc(1, 0), ...[0.6, 0.2, -0.2, -0.6].map((t) => arc(t, 0))], 0.006, '#c6bfb1')
+    for (let i = 0; i < 5; i++) {
+      const a = (i - 2.5) / 2.5,
+        b = (i - 1.5) / 2.5
+      poly(k, [arc(a, 0), arc(b, 0), arc(b, 0.203), arc(a, 0.203)], 0.071, joinery)
+      const [l, p] = arc(a, 0),
+        [r, q] = arc(b, 0)
+      k.tri([l, p, 0], [r, q, 0], [r, q, 0.071], '#c6bfb1')
+      k.tri([l, p, 0], [r, q, 0.071], [l, p, 0.071], '#c6bfb1')
+      const u = p + 0.203,
+        v = q + 0.203
+      k.tri([l, u, 0.071], [r, v, 0.071], [r, v, 0], joinery)
+      k.tri([l, u, 0.071], [r, v, 0], [l, u, 0], joinery)
+    }
+    for (const s of [-1, 1]) {
+      const [u, v] = arc(s, 0)
+      const a = s < 0 ? 0 : 0.071,
+        b = 0.071 - a
+      k.tri([u, v, a], [u, v, b], [u, v + 0.203, b], joinery)
+      k.tri([u, v, a], [u, v + 0.203, b], [u, v + 0.203, a], joinery)
+    }
+  }
+  fronted(k, site, 1, (ring) => {
+    const w = span(ring),
+      room = w - 1.51,
+      entry = 0.62,
+      step = Math.min(0.1, grade(k, site, entry) + 0.06),
+      wall = 'stock:#f3efd9:#afa28c:0.83'
+    const openings = [
+      window(room, 0.8, 1.05, 1.74),
+      door(k, entry, step, 2.52, 0.82, '#a9c0cc', { fan: 0.38, surround: '' }),
+      window(room, 3.24, 0.95, 1.5),
+      window(entry, 3.3, 0.6, 1.44, false),
+    ]
+    masonry(k, [0, w], [footing, 5.4], wall, openings, 'stock:#ada994')
+    for (const s of [-1, 1]) k.box(entry + s * 0.46, (step + 2.52) / 2, 0.02, 0.1, 2.52 - step, 0.05, joinery)
+    band(k, [0, w], [2.6, 2.8])
+    band(k, [0, w], [4.78, 4.96])
+    band(k, [0, w], [5.12, 5.28], red, 0.26)
+    openings.forEach(head)
+    k.box(w / 2, 5.33, 0.03, w, 0.1, 0.09, wall)
+    plate(w - 0.51, 0.94, 'ARGYLE STREET')
+    side(k, ring, 1, (width) => {
+      // Use the plaster relief alone. The old repair below the sign and
+      // the damp foot give this wall most of its colour variation.
+      const rough = coat('render:#b1a07d')
+      panel(k, 0, width, footing, 0.18, 0, coat('gault:#938165'), 0, 0.63, 0.91)
+      // Metres along the wall, height, then local brightness. All the
+      // repair edges share the wall plane and its continuous grain.
+      const patch = (...points: [x: number, y: number, brightness: number][]) =>
+        face(
+          k,
+          points.map(([x, y]): P3 => [x, y, 0]),
+          rough,
+          points.map(([x, y]): Vec2 => [x, y]),
+          points.map((p) => p[2])
+        )
+      patch([0, 0.18, 0.05], [1.25, 0.18, 0.75], [1.25, 0.21, 0.83], [0, 0.34, 0.21])
+      patch([0, 0.34, 0.78], [1.25, 0.21, 0.93], [1.25, 0.78, 1.02], [0, 0.78, 0.97])
+      // The short, worn L-shaped mark below the plate. Its origin is unclear.
+      patch([1.25, 0.18, 0.75], [1.72, 0.47, 0.98], [1.79, 0.7, 1], [1.25, 0.78, 1.02])
+      patch(
+        [width, 0.18, 0.9],
+        [2.12, 0.59, 0.99],
+        [1.86, 0.56, 0.97],
+        [1.79, 0.47, 0.94],
+        [1.72, 0.47, 0.98],
+        [1.25, 0.18, 0.75]
+      )
+      patch([width, 0.18, 0.9], [width, 0.78, 0.96], [2.13, 0.65, 0.98], [2.12, 0.59, 0.99])
+      patch([1.79, 0.7, 1], [2.13, 0.65, 0.98], [width, 0.78, 0.96], [1.25, 0.78, 1.02])
+      patch([1.72, 0.47, 0.71], [1.79, 0.47, 0.76], [1.86, 0.56, 0.43], [1.79, 0.7, 0.32])
+      patch([1.79, 0.7, 0.32], [1.86, 0.56, 0.43], [2.12, 0.59, 0.72], [2.13, 0.65, 0.54])
+      panel(k, 0, width, 0.78, 2.2, 0, rough, 0, 1, 0.98)
+      // The old repair narrows towards the rear. Fade both worn edges
+      // across the same plaster, varying the spread along the wall.
+      let left: P3[] | undefined
+      for (const [x, low, high, fade] of [
+        [0, 2.39, 3.13, 0.08],
+        [0.53, 2.43, 3.12, 0.12],
+        [1.16, 2.38, 3.08, 0.065],
+        [1.89, 2.4, 3.01, 0.1],
+        [2.74, 2.36, 3.03, 0.075],
+        [3.45, 2.41, 2.94, 0.115],
+        [4.12, 2.38, 2.96, 0.07],
+        [5.58, 2.42, 2.86, 0.105],
+        [width, 2.39, 2.82, 0.08],
+      ]) {
+        const t = x / width
+        const right: P3[] = [
+          [x, 2.2, 0.98],
+          [x, low - fade, 0.96],
+          [x, low + fade, 0.61 + 0.15 * t],
+          [x, high - fade, 0.67 + 0.13 * t],
+          [x, high + fade, 0.9 + 0.13 * t],
+          [x, 3.28 - 0.31 * t, 0.91 + 0.13 * t],
+        ]
+        if (left) for (let j = 1; j < right.length; j++) patch(left[j - 1], right[j - 1], right[j], left[j])
+        left = right
+      }
+      patch([0, 3.28, 0.91], [width, 2.97, 1.04], [1.04, 4.68, 1])
+      patch([0, 3.28, 0.91], [1.04, 4.68, 1], [0.965, 5.4, 0.95], [0, 5.4, 0.91])
+      patch([width, 2.97, 1.04], [width, 5.4, 1], [1.065, 5.4, 0.96], [1.04, 4.68, 1])
+      // Only a dark stub and a fading pale run beneath it are visible.
+      patch([1.04, 4.68, 1], [1.065, 5.4, 1.5], [0.965, 5.4, 1.37])
+      k.cyl(1.015, 5.424, 0.018, 0.035, 0.03, 0.058, 'metal:#494438', 7)
+      patch([0, 5.4, 0.91], [width, 5.4, 1], [width / 2, 7.5, 0.82])
+      plate(0.8, 1.24, 'CHARLES STREET')
+    })
+    side(k, ring, 2, (width) => masonry(k, [0, width], [footing, 5.4], sooty))
+    roof(k, ring, { eaves: 5.4, ridge: 7.5, finish: slates[0] })
+    // The stack breaks the gable outline. The survey catches its flank
+    // near 8 m, while the head lies above the photograph.
+    chimney(k, w - 0.24, ring[2][1] / 2 - 0.13, [0.46, 1.12], 6.3, 8.37, sooty, [1, 2])
+  })
 }
 
 /** Dove House: flats in red and buff brick with box dormers. */
@@ -732,8 +929,8 @@ function kerbs(k: Kit, line: Vec2[], top = path + 0.003) {
     )
   })
 }
-const doubleYellow = (k: Kit, line: Vec2[], y = tar + 0.006) => {
-  for (const r of [-0.24, -0.4]) between(k, shifted(line, r), shifted(line, r - 0.06), y, y, yellow)
+const doubleYellow = (k: Kit, line: Vec2[], y = tar + 0.006, paint = yellow) => {
+  for (const r of [-0.24, -0.4]) between(k, shifted(line, r), shifted(line, r - 0.06), y, y, paint)
 }
 const ring = (at: Street, points: Vec2[]) => points.map(([s, r]) => at(s, r))
 /** Any outline in one level piece. Points along a straight edge would leave empty triangles. */
@@ -855,14 +1052,19 @@ const west = eased([
     [-2.56, 14.77],
     [-4.98, 14.89],
   ],
-  // Joins the same two kerbs where they reach their full height
-  corner = eased([
+  // Longer sweep round the gable, tangent to Charles Street and Argyle
+  // Street where the two existing kerbs reach their full height.
+  corner: Vec2[] = [
     [-4.8, 20.78],
-    [-3.7, 20.73],
-    [-2.88, 20.75],
-    [-2.79, 21.4],
+    [-4.4, 20.79],
+    [-4.03, 20.86],
+    [-3.69, 20.97],
+    [-3.39, 21.13],
+    [-3.14, 21.33],
+    [-2.94, 21.55],
+    [-2.81, 21.8],
     [-2.76, 22.07],
-  ])
+  ]
 
 function* stockwell(k: Kit) {
   const S = stations(7.5, 114.9, westKerb, eastKerb)
@@ -1002,8 +1204,23 @@ function* closure(k: Kit) {
     between(k, drop, shifted(drop, -0.22), 0.031, -0.004, walk)
     kerbs(k, ring(stock, south))
     kerbs(k, ring(stock, corner), 0.03)
-    doubleYellow(k, ring(stock, arc), 0.002)
-    doubleYellow(k, ring(stock, [[-7.2, 20.89], ...corner, [-2.65, 24.2]]), 0.002)
+    // Follow the same mitres through the two turns. End the lines
+    // just before the staggered parking on Argyle Street.
+    const faded = 'marking:#b09958'
+    doubleYellow(k, [argyleEast(4.54, -2.95), argyleEast(0, -2.95), ...ring(stock, arc)], 0.002, faded)
+    doubleYellow(
+      k,
+      [...ring(stock, [[-7.2, 20.89], ...corner, [-2.65, 24.2]]), argyleEast(0, 2.95), argyleEast(1.53, 2.95)],
+      0.002,
+      faded
+    )
+    const worn = 'marking:#b4ac99'
+    for (const s of [0.35, 4.55, 8.75]) mark(k, argyleEast, [s, 0], [s + 1.52, 0], 0.074, worn, 0.001)
+    for (const r of [-1, 1]) {
+      const start = r < 0 ? 4.65 : 1.65
+      for (let s = start; s < 16.6; s += 1.36) mark(k, argyleEast, [s, r], [s + 0.54, r], 0.048, worn, 0.001)
+      mark(k, argyleEast, [start, 1.05 * r], [start, 1.53 * r], 0.052, worn, 0.001)
+    }
     // The white box in front of the gap
     for (const [a, b] of [
       [
@@ -1111,6 +1328,25 @@ function* closure(k: Kit) {
     })
   }
   const facing = yawOf(stock(1, 0), stock(0, 0))
+  // The small crossed parking plate faces cyclists leaving the gap.
+  // No restriction wording is legible in the July 2023 photograph.
+  const [px, pz] = argyleEast(...parkingSign)
+  terrain(k, () =>
+    k.at(px, 0, pz, facing, () => {
+      const blue = '#1d4794'
+      k.cyl(0, 1.39, 0, 0.034, 0.039, 2.86, 'metal:#72777a', 8)
+      k.box(0, 2.61, 0.047, 0.29, 0.405, 0.022, 'enamel:#d7d8d2')
+      k.box(0, 2.61, 0.061, 0.266, 0.38, 0.012, blue)
+      k.sign(0, 2.686, 0.071, 0.19, 0.21, 'P', blue, '#ffffff', 0, {
+        font: 'Arial,sans-serif',
+        height: 0.84,
+        border: false,
+      })
+      k.box(0, 2.493, 0.07, 0.139, 0.041, 0.009, '#e7e7df')
+      k.box(0, 2.535, 0.07, 0.094, 0.029, 0.009, '#e7e7df')
+      k.box(0, 2.61, 0.08, 0.025, 0.446, 0.008, '#292932', 0, 0, -0.6)
+    })
+  )
   permits.forEach((at, i) => {
     const [x, z] = stock(...at)
     terrain(k, () =>
@@ -1363,6 +1599,17 @@ function* furniture(k: Kit) {
     park(stock(s, r), north + Math.PI / 2, paint, 1)
     yield
   }
+  const towardsGap = yawOf(argyleEast(0, -1), argyleEast(0, 0))
+  for (const [s, r, paint, scale, height, away] of argyleBays) {
+    parkedCar(k, {
+      centre: argyleEast(s, r),
+      yaw: away ? towardsGap + Math.PI : towardsGap,
+      paint,
+      scale,
+      height,
+    })
+    yield
+  }
   for (const [s, r] of wheeled) {
     const [x, z] = stock(s, r)
     terrain(k, () =>
@@ -1553,11 +1800,11 @@ const place: Place = {
     w1446978986: (k, site) => terrace(k, site, argyle(1, 0, '#8fa3ad')),
     w1446978987: (k, site) => terrace(k, site, argyle(1, 1, '#25282a', { stacks: [0], ends: [sooty] })),
     // One stack stands on every second party wall, from the houses of 2021 eastwards.
-    w1447352087: (k, site) => terrace(k, site, argyle(3, 1, '#7a2f2a', { stacks: [0] })),
-    w1447352086: (k, site) => terrace(k, site, argyle(3, 0, '#e0ddd2', { stacks: [1], slate: 1 })),
-    w1447352085: (k, site) => terrace(k, site, argyle(3, 1, '#2f4a3a')),
-    w1447352084: (k, site) => terrace(k, site, argyle(3, 0, '#22305c', { stacks: [1], slate: 1 })),
-    w1447352083: (k, site) => terrace(k, site, argyle(3, 1, '#8d5a34', { ends: [undefined, sooty] })),
+    w1447352087: northArgyle(1, '#7a2f2a', '#b2b5aa', { stacks: [0] }),
+    w1447352086: northArgyle(0, '#e0ddd2', '#bdbaad', { stacks: [1], slate: 1 }),
+    w1447352085: northArgyle(1, '#2f4a3a', '#abaca3'),
+    w1447352084: northArgyle(0, '#22305c', '#c0c1bc', { stacks: [1], slate: 1 }),
+    w1447352083: northArgyle(1, '#8d5a34', '#b6b7ac', { ends: [undefined, sooty] }),
     w133175137: campbellFlats,
     w133175142: (k, site) =>
       plain(k, site, {

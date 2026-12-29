@@ -139,7 +139,9 @@ export const sportsHedges: Vec2[][] = [
   [sports(20, 11.6), sports(31, 11.4)],
   [sports(20.5, 1.7), sports(38.5, 1.7)],
 ]
-/** Clipped beech in front of the flats. */
+/** Clipped beech in front of the flats. The second opening at the
+ * parking machine is estimated from John Sutton's April 2022 view,
+ * https://www.geograph.org.uk/photo/7145992. See fennersLawn.ts. */
 export const lawnHedges: Vec2[][] = [
   [
     [873.2, 487.3],
@@ -147,6 +149,10 @@ export const lawnHedges: Vec2[][] = [
   ],
   [
     [886.1, 503.1],
+    [891.78, 510.09],
+  ],
+  [
+    [892.72, 511.25],
     [898.8, 518.7],
   ],
 ]

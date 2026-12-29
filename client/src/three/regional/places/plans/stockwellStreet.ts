@@ -11,6 +11,12 @@ export const camp = (s: number, r: number): Vec2 => [
   1725.6 - 0.4186 * s - 0.9081 * r,
   667.6 + 0.9081 * s - 0.4186 * r,
 ]
+/** East from the start of segment 3 of Argyle Street, then south towards the corner house. */
+const arm = Math.hypot(110.3, 45.3)
+export const argyleEast = (s: number, r: number): Vec2 => [
+  1726.1 + (110.3 * s - 45.3 * r) / arm,
+  797.2 + (45.3 * s + 110.3 * r) / arm,
+]
 type Street = typeof stock
 type Solid = NonNullable<PlacePlan['solids']>[number]
 const block = (name: string, at: Street, [s, S]: Vec2, [r, R]: Vec2, height: number): Solid => [
@@ -50,6 +56,26 @@ export const last: [s: number, r: number, paint: number][] = [
   [-2, 4.1, 2],
   [1.8, 4.6, 6],
 ]
+// Geograph 7836135, 16 July 2023. Estimate the occupancy on both sides
+// beyond the yellow lines. The taller car faces us on the north side.
+// Leave the turn, cycle gap and south lane clear.
+export const argyleBays: [
+  s: number,
+  r: number,
+  paint: number,
+  scale: number,
+  height: number,
+  away?: boolean,
+][] = [
+  [3.84, 1.99, 3, 0.92, 0.96],
+  [10.24, 1.96, 4, 1, 1.04, true],
+  [15.32, 1.94, 6, 0.94, 1.01],
+  [6.98, -1.95, 6, 1.02, 1.09],
+  [11.91, -1.99, 1, 0.89, 0.98, true],
+  [17.41, -1.94, 2, 0.96, 1.03],
+  [26.36, -1.98, 4, 0.93, 1, true],
+]
+export const parkingSign: Vec2 = [-2.72, 4.27]
 /** No entry signs, turned in radians from east. */
 export const oneWay: [s: number, r: number, turn: number][] = [
   [3.5, -2.1, 0],
@@ -160,6 +186,16 @@ export default {
       block('parked-' + i, camp, [s - 2.1, s + 2.1], [r - 0.87, r + 0.87], 1.45)
     ),
     ...last.map(([s, r], i) => block('last-' + i, stock, [s - 0.87, s + 0.87], [r - 2.1, r + 2.1], 1.45)),
+    ...argyleBays.map(([s, r, , scale, height], i) =>
+      block(
+        'argyle-' + i,
+        argyleEast,
+        [s - 2.2 * scale, s + 2.2 * scale],
+        [r - 0.905, r + 0.905],
+        1.47 * height
+      )
+    ),
+    post('argyle-sign', argyleEast, parkingSign, 0.04, 2.8),
     ...oneWay.map(([s, r], i) => post('entry-' + i, stock, [s, r], 0.05, 2.7)),
     ...wheeled.map((at, i) => post('wheeled-' + i, stock, at, 0.3, 1.05)),
     ...bins.map(([s, r], i) => block('bin-' + i, camp, [s - 0.7, s + 0.7], [r - 0.55, r + 0.55], 1.35)),

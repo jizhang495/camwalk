@@ -1,3 +1,4 @@
+import type { HomeChange } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Devonshire Road, west side, from Mill Road to the curve beside the mews.
@@ -22,6 +23,40 @@ const navy = '#233b51'
 const iron = '#383d42'
 const pine = '#305044'
 const wine = '#793b36'
+
+// N Chadwick, 17 July 2023, looking south past Angus Close.
+// https://www.geograph.org.uk/photo/7845198
+// The near run has plain white heads over paired doors, buff cogged
+// eaves and short slate hips. Keep the existing canted bay footprints.
+// Four pots are visible along the length of each broad shared stack.
+// A second bank, the colours behind the glass and the exact house
+// numbers along this oblique view are estimates.
+// The hips rise about a quarter of the height of an upstairs sash.
+// The stone between the front and splay is wider than the sash frames.
+const hip = { top: 'hip', hipRise: 0.36, fascia: '#e7e6de', pier: 0.19, lights: 1 } satisfies HomeChange['bay']
+const partyStack = {
+  stackWall: 'gault:#94846c',
+  stackBand: 'gault:#b9a681',
+  stackLong: 1.72,
+  pots: 8,
+  potColour: '#bda17b',
+} satisfies HomeChange
+const angus = {
+  ...partyStack,
+  porch: 'none',
+  lintel: 'render:#f3f1e8',
+  dentil: 'gault:#cbb995',
+  wall: 'gault:#beac8d',
+  cover: 'slate:#403e3c',
+  hood: 'slate:#514f4b',
+  sill: '#edece4',
+  upperWindows: [
+    [0.22, 0.9, 1],
+    [0.7, 0.98, 1],
+  ],
+  panes: [1, 1],
+  bay: hip,
+} satisfies HomeChange
 
 export default {
   // Grey tarmac beside the lower Carter Bridge ramp. Estimate the tint in
@@ -242,15 +277,24 @@ export default {
               8: { paint: iron, bay: { top: 'hip' } },
               9: { paint: wine, garden: 'open' },
               10: { paint: navy, wall: light },
-              11: { paint: pine, coat: 'painted:#c8c8ba' },
-              12: { paint: iron, loft: ['box'] },
-              13: { paint: wine, garden: 'privet' },
-              14: { paint: '#476467', coat: 'painted:#eee3d3' },
-              15: { paint: iron, loft: ['light'] },
-              16: { paint: navy, garden: 'privet' },
-              17: { paint: pine, wall: light },
-              18: { paint: iron, coat: 'painted:#ddd5c0' },
-              19: { paint: wine, garden: 'rail' },
+              // The pale break and dark front dormer line up near the change
+              // in the 1 m survey. Its date and precise span are uncertain.
+              // Keep the party wall and fit the box below the existing ridge.
+              11: {
+                ...partyStack,
+                paint: pine,
+                coat: 'painted:#efeee7',
+                dormers: [[0.5, 3.36, 3, 7.89, 1.46]],
+                dormerWall: 'board:#3e4044',
+              },
+              12: { ...angus, paint: iron, loft: ['box'] },
+              13: { ...angus, paint: wine, garden: 'privet' },
+              14: { ...angus, paint: '#476467', bay: { ...hip, lowerGlass: '#a2a9aa' } },
+              15: { ...angus, paint: iron },
+              16: { ...angus, paint: navy, garden: 'privet' },
+              17: { ...angus, paint: pine, wall: light, bay: { ...hip, lowerGlass: '#c7c5ba' } },
+              18: { ...angus, paint: '#a13539', bay: { ...hip, hipRise: 0.4, lowerGlass: '#d0cdc3' } },
+              19: { ...angus, paint: '#932c31', garden: 'rail', bay: { ...hip, lowerGlass: '#b1b5b2' } },
             },
           },
         ],

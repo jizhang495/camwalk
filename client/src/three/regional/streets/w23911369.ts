@@ -10,7 +10,6 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.bowerfuller.co.uk/project/morley-memorial-school-cambridge/
 // Roof splits, masonry, window rhythm, paving and fence lengths estimated
 // from the stepped outline and EA ranges. Keep the school drive clear.
-const brick = 'gault:#bcaa7e'
 const green = '#315543'
 export default {
   blocks: [
@@ -33,8 +32,26 @@ export default {
           { at: [-0.32, 25.04, -0.21, 11.91], roof: 'hip', ridge: 6.12 },
           { at: [24.54, 32.9, -5.91, 11.89], ridges: 'across', ridge: 6.79 },
           { at: [32.84, 40.92, -5.91, 11.89], ridges: 'across', ridge: 6.79 },
-          { at: [40.37, 58.83, -4.12, 11.96], roof: 'hip', ridge: 6.52 },
-          { at: [58.36, 65.86, -5.65, 11.96], ridges: 'across', ridge: 6.58 },
+          // John Sutton, 23 January 2025, east end of Blinco Grove.
+          // https://www.geograph.org.uk/photo/7962942
+          // Three parallel EA crests at u=43.9, 50.4 and 57 m. The
+          // last continues behind the projecting, much lower hipped room.
+          { at: [40.61, 60.25, -4.04, 11.96], roof: 'zigzag', gables: 3, ridge: 7.55, cover: 'slate:#666a6f' },
+          // The front falls much faster than the sides. The roof
+          // measurements at v=4 (4.61 m) and v=6 (3.3–3.8 m) include
+          // the overhang beyond the mapped wall. Keep the hip crest
+          // and drop the short fascia to meet the heads of the lights.
+          {
+            at: [58.49, 65.77, -5.47, -1.96],
+            roof: 'hip',
+            ridges: 'across',
+            eaves: 2.62,
+            ridge: 4.69,
+            // Narrow weathered grey-brown courses in Sutton's view.
+            // Only isolated patches have the yellow cast of moss.
+            cover: 'plain:#504b42',
+          },
+          { at: [60.18, 65.8, -2.06, 11.96], roof: 'flat', eaves: 2.94, ridge: 2.94 },
           // Clad rear extension and the hall.
           {
             at: [39.45, 66.61, 10.15, 31.79],
@@ -46,7 +63,7 @@ export default {
           },
           { at: [39.45, 65.83, 31.16, 39.83], eaves: 4.35, ridge: 5.08, roof: 'mono', cover: 'zinc:#878d8d' },
         ],
-        wall: brick,
+        wall: 'gault:#af9c76:#a39578:0.88',
         bands: [
           [0.39, 0.19, 'brick:#93634c'],
           [3.49, 0.15, 'brick:#a16349'],
@@ -69,9 +86,11 @@ export default {
           6: ['wWWnDnWWw'],
           7: ['wn'],
           8: ['WWwwWW'],
-          10: ['WWwdwWW'],
-          12: ['WDW'],
-          13: ['ww'],
+          // Tall stepped lights, the low room and its doorway are
+          // in blocks/w172265143. Keep the gate axis at u=62.1.
+          10: ['.'],
+          12: ['.'],
+          13: ['.'],
           15: ['n'],
           17: ['wWWW'],
           19: ['WWW'],
@@ -90,9 +109,9 @@ export default {
         clad: { 19: ['aya'], 21: ['aaya'], 23: ['aaa'], 24: ['ayaayaaay'], 25: ['ayaaay'] },
         fences: [
           ['rail', [-3.24, -10.68], [10.86, -10.68], 1.38, green],
-          ['rail', [13.94, -10.68], [60.91, -10.68], 1.38, green],
-          ['rail', [63.41, -10.68], [66.5, -10.68], 1.38, green],
-          ['rail', [66.5, -10.68], [66.5, 0.74], 1.38, green],
+          // Beyond the hedge, places/morleyGarden supplies the open
+          // ironwork, with the same gate ends and eastern return.
+          ['rail', [13.94, -10.68], [53.22, -10.68], 1.38, green],
         ],
         paths: [
           [

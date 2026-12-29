@@ -20,7 +20,14 @@ const court = {
   slab: '#54595d',
   door: '#54595d',
 } as const
+export const pavement = 'asphalt:#c9b8a4'
 export default {
+  // Both footways past Fenner's Lawn. John Sutton, 13 April 2022,
+  // https://www.geograph.org.uk/photo/7145992. Keep the kerbs and drops.
+  walks: [
+    [3, -1, pavement],
+    [3, 1, 'asphalt:#b6a58f'],
+  ],
   blocks: [
     [
       'w1044451727',

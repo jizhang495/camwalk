@@ -5,7 +5,6 @@ import { casement, leanRoof, onFacet, paintWall, paintWindow, room, type Hole } 
 import { curvedFront } from './homeGableProfile'
 import { clip, courseHigh, frontBays, roofHeight, type HomePlan, type PlacedBay, type Plane } from './homePlan'
 import { alongEdge, creases, tiles, type Slope } from './homeRoof'
-import type { Finish } from './homeTypes'
 import { homeGables, openPorch, placeDormer, porchPosts, postThick, type CrossRoof } from './homeVillaPlan'
 
 // Front gables, dormers, turrets, balconies and the white joinery of the
@@ -412,12 +411,14 @@ export function turretOver(k: Kit, plan: HomePlan, bay: PlacedBay, line: Vec2[],
 export function brickSide(
   k: Kit,
   plan: HomePlan,
-  walls: Finish,
+  bay: PlacedBay,
   { l, from, top, lights, phase }: { l: number; from: number; top: number; lights: number; phase: number },
   bands: Vec2[]
 ) {
   const { band, bandAt = [], plinth } = plan.options
-  const paint = coat(walls)
+  if (!bay.walls) return
+  const paint = coat(bay.walls)
+  const brick = bay.brick && coat(bay.brick)
   const holes: Hole[] = []
   const n = l > 1.5 ? Math.max(1, Math.min(2, lights)) : 1
   const each = l / n
@@ -434,10 +435,15 @@ export function brickSide(
       [l, top],
     ],
     holes,
-    paint: () => paint,
+    // Carry the top piers up to the parapet. Stop the lower ones just above the lintel.
+    paint: (y) => {
+      if (!brick || y < bands[0][0]) return paint
+      if (bands[1] && y > bands[0][1] + 0.22 && y < bands[1][0]) return paint
+      return brick
+    },
     phase,
   })
-  for (const o of holes) paintWindow(k, plan, o, l)
+  for (const o of holes) paintWindow(k, plan, o, l, o.low === bands[0][0] ? bay.lowerGlass : undefined)
   if (plinth) panel(k, 0, l, from, 0.38, 0.014, coat(plinth), phase)
   if (band)
     for (const [i, y] of bandAt.entries()) {

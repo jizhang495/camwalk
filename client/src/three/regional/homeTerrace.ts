@@ -46,7 +46,8 @@ function sash(
   z: number,
   panes: Panes,
   frame: string,
-  seed: number
+  seed: number,
+  lowerGlass?: PlacedBay['lowerGlass']
 ) {
   const f = Math.min(0.055, w * 0.09),
     [l, r, mid, top] = [x - w / 2, x + w / 2, low + h * 0.5, low + h]
@@ -58,7 +59,8 @@ function sash(
     // The room behind the lower sash runs on behind the upper one, and the leaf of a door behind its
     // frame. A slit between two sheets shows the sky from below or along the wall.
     const height = t - b + (upper ? 0 : 0.08)
-    windowGlass(k, x, b + height / 2, at - 0.016, w, height, seed, !upper, room(seed))
+    const tint = !upper && lowerGlass ? 'glass:' + lowerGlass : room(seed)
+    windowGlass(k, x, b + height / 2, at - 0.016, w, height, seed, !upper, tint)
     sheet(k, l, l + f, b, t, at, frame)
     sheet(k, r - f, r, b, t, at, frame)
     if (upper) sheet(k, l + f, r - f, t - f, t, at, frame)
@@ -458,7 +460,8 @@ export function terraceBay(
             -deep,
             w < 0.75 ? [1, 1] : panesOf(plan),
             frame,
-            seed + i + j + floor * 3
+            seed + i + j + floor * 3,
+            floor ? undefined : bay.lowerGlass
           )
         }
         k.box(l / 2, sill - 0.035, 0.01, l + 0.06, 0.07, 0.16, stone)

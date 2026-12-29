@@ -2,6 +2,7 @@ import type { Feature, Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
 import { foundationLevel } from '../../foundations'
 import { rigid, terrain, type Kit } from '../../kit'
+import { clippedHedge } from '../clippedHedge'
 import { face, grow, onSide } from '../judgeParts'
 import { coat } from '../homeFinish'
 import { gardenWall, hedge, pave, shrub, walls, type P3 } from '../placeParts'
@@ -289,7 +290,12 @@ const place: Place = {
     for (const line of ymcaHedges) hedge(k, line, 1.2, 0.7)
     yield
     for (const line of sportsHedges) hedge(k, line, 1.1, 0.8, '#5a7440')
-    for (const line of lawnHedges) hedge(k, line, 1, 0.6, '#7a5a38')
+    // Keep the beech on its original lines above the brick bed in
+    // fennersLawn. The copper leaves are concentrated beside the meter.
+    clippedHedge(k, lawnHedges[0], 1, 0.59, '#597338', 2.3)
+    yield
+    clippedHedge(k, lawnHedges[1], 1, 0.59, '#ab6561', 2.4)
+    clippedHedge(k, lawnHedges[2], 0.98, 0.59, '#678449', 2.4)
     yield
     for (const [u, v] of [
       [9.6, 9.9],

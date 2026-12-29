@@ -9,11 +9,13 @@ import { crestTiles, navy, plastic, red, sillStone, white } from './schoolCourtP
 // Parts shared by the two courts of council homes between Catharine Street, Thoday Street
 // and Ross Street: canted bays under slate hoods, sashes, doors and plain windows.
 
-/** Bill Briggs Court: buff brick, blue-black slates, white sashes and navy doors. */
-export const buffBrick = coat('gault:#bdac91'),
-  arches = coat('gault:#96836a'),
+/** Bill Briggs Court. The muted grey-buff joints show in both the
+ * sheltered court (Geograph 5643827) and the Ross Street arch (5231450). */
+export const buffBrick = coat('gault:#b49e7e:#827560:0.54'),
+  arches = coat('gault:#9d896b:#81705e:0.49'),
   blueBrick = coat('brick:#4a4648'),
-  blueSlate = coat('slate:#484e5a'),
+  blueSlate = coat('slate:#343a44'),
+  courtPaving = 'herringbone:#617078',
   doorBlue = '#1f3566'
 const lead = '#8d9399'
 
@@ -22,8 +24,8 @@ const quad = (k: Kit, tint: string, a: Point, b: Point, c: Point, d: Point) => {
   k.tri(a, c, d, tint)
 }
 /** Sash over a stout sill of shaped bricks. */
-export const sashOf = (mid: number, w: number, low: number, top: number, rise = 0.09): Item => {
-  const item = brickSash(mid, w, low, top, { brick: arches, rise })
+export const sashOf = (mid: number, w: number, low: number, top: number, rise = 0.09, glass?: string): Item => {
+  const item = brickSash(mid, w, low, top, { brick: arches, rise, glass })
   return {
     ...item,
     paint: (k, o, head) => {

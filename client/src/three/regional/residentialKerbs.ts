@@ -13,6 +13,19 @@ export type KerbFit = {
 }
 
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // Shelly Row, at the bank and rail of w1587154165. Leave 2.75–2.93 m
+  // in front of the cottages, then return before the bend at Nos 8–10.
+  w141699666: {
+    kerbs: [undefined, [0, 0], [1.88, 0], [0, 0]],
+    bends: {
+      1: [
+        [8.8, 0, 0],
+        [16.05, 1.88, 0],
+      ],
+      2: [[23.05, 0.48, 0]],
+    },
+  },
+
   // Fitzwilliam Street runs west. Follow the north fronts of No 25 and
   // the pharmacy, leaving about 1.4 m to the walls at their two corners.
   // The dropped return to Trumpington Street is in fitzStreetCorner.ts.
@@ -28,6 +41,25 @@ export const residentialKerbs: Record<string, KerbFit | undefined> = {
         [120.66, 0, -1.2],
       ],
     },
+  },
+
+  // Brooklands Avenue widens into the two arms of the junction. Follow
+  // the mapped bends of w87281292 about a metre from the shared path's
+  // axis on its road side (Roy Hughes, Geograph 7179848, 21 May 2022).
+  w3997799: {
+    kerbs: [undefined, [1.46, 0], [0.54, 0], [-2.28, 0]],
+    bends: {
+      1: [[3.39, 1.52, 0]],
+      2: [[4.45, 0.52, 0]],
+    },
+  },
+  w434890578: {
+    kerbs: [
+      [-2.28, 0],
+      [-1.62, 0],
+    ],
+    bends: { 0: [[7.72, -1.35, 0]] },
+    fade: 13,
   },
 
   // Gonville Place. The lowered kerb n9812656938 lies 4.90 m from the

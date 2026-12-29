@@ -1,5 +1,6 @@
 import type { Kit } from '../../kit'
 import { raisedFootway } from '../footways'
+import { crossingArm } from '../hartingtonPaving'
 import { streetParking } from '../parking'
 import type { Place } from '../placePainters'
 import { shrub } from '../placeParts'
@@ -50,7 +51,8 @@ function markings(k: Kit, section: Section, start: number) {
 export default {
   ribbon(k, f, i, section) {
     streetParking(k, f.id, i)
-    strip(k, section, -section.half, section.half, 'asphalt:#c6c1b7', -0.009)
+    if (i === 2) crossingArm(k, f.id, section, 'asphalt:#c6c1b7')
+    else strip(k, section, -section.half, section.half, 'asphalt:#c6c1b7', -0.009)
     markings(k, section, profiles.get(f)!.stations[i])
 
     // The end by Rock Road leaves the study. Split only the rendering

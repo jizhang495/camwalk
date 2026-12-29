@@ -181,6 +181,10 @@ export default {
     // https://www.cambridge2000.com/cambridge2000/html/2013/P70618918.html
     // https://www.travelodge.co.uk/hotels/577/Cambridge-Newmarket-Road-hotel
     // https://www.geograph.org.uk/photo/5219958
+    // N Chadwick, 15 March 2014. Silvered upright boards on the upper
+    // street faces. Between the paired brick fins, warmer horizontal
+    // cedar runs up three floors to the underside of the top room.
+    // https://www.geograph.org.uk/photo/3964237
     [
       'w238100179',
       'cityFlats',
@@ -196,17 +200,51 @@ export default {
         usual: ['F'],
         pitch: 3.15,
         sizes: { F: [1.05, 1.98, 1] },
-        finishes: { c: 'board:#976e52', m: 'board:#454749' },
+        finishes: {
+          c: 'board:#976e52',
+          m: 'board:#454749',
+          p: 'plank:#e1d5cf',
+          h: 'board:#ad795a',
+          f: 'board:#647489',
+        },
         usualClad: ['c', 'c', '.', '.', '.'],
         streetClad: ['c', 'c', '.', '.', '.'],
-        // Leave the backing for the two unequal screens in places/newmarketHotel.ts.
-        clad: { 18: ['m'] },
-        widths: { 18: [0.22, 5.74, 0.22] },
+        // Each of the four inset rooms per wing has its light on the
+        // right. The extra cells on the left give the timber its width.
+        clad: {
+          16: [
+            'pppppppppppppppppp.',
+            'pppppppphhhhhhhhpp.',
+            '........hhhhhhhh...',
+            '........hhhhhhhh...',
+            '.......mmmmmmmmmmm.',
+          ],
+          18: ['f'],
+          20: ['pppppppppppcccc', 'ppphhhhhhhhcccc', '...hhhhhhhh....', '...hhhhhhhh....', '.mmmmmmmmmm....'],
+        },
+        widths: {
+          16: [
+            3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 1.35, 1.82, 1.35, 1.82, 1.35, 1.82, 1.35, 1.82, 3.25, 3.25,
+            2.42,
+          ],
+          18: [0.22, 5.74, 0.22],
+          20: [3.19, 3.19, 3.19, 1.4, 1.81, 1.4, 1.81, 1.4, 1.81, 1.4, 1.81, 3.29, 3.29, 3.29, 3.29],
+        },
         recesses: {
+          16: {
+            deep: 0.13,
+            sill: 0.04,
+            screen: { deep: 0.25, frame: 'enamel:#545f6b', glass: 'glass:#829eae' },
+          },
           18: {
             deep: 0.1,
             sill: 0,
-            screen: { deep: 2.2, frame: '#41464b', glass: 'lamplitGlass:#87908d', fullHeight: true },
+            screen: { deep: 2.2, frame: '#41464b', glass: 'lamplitGlass:#a2acaf', fullHeight: true },
+          },
+          20: {
+            deep: 0.13,
+            sill: 0.04,
+            screen: { deep: 0.25, frame: 'enamel:#5b6469', glass: 'glass:#b9c5c6' },
           },
         },
         bands: [[9.4, 0.17, 'zinc:#6e6f70']],
@@ -216,9 +254,9 @@ export default {
           6: ['FFgF', 'XXDX'],
           8: ['FFF', 'XXX'],
           10: ['FFFFFFFFFFFFF', 'XXFFFFFFFFFFF'],
-          16: ['FFFFFFFFFFFFFFF', 'FFFXXXFFFFXXFFF'],
+          16: ['FFFFFFFF.F.F.F.FFF.', 'FFFXXXFXXXXXXXXXXX.'],
           18: ['...', '.X.'],
-          20: ['FFFFFFFgFFF', 'FFFFFFFgFFF'],
+          20: ['FFF.F.F.F.FgFFF', 'FXXXXXXXXXXgFFF'],
         },
         plant: [
           [17, 6.2, 12, 5, 2.3],

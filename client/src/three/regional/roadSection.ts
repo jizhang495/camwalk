@@ -179,8 +179,15 @@ const node = ([x, z]: Vec2) => Math.round(x * 10) * 131072 + Math.round(z * 10)
 export const clearance = 4.6,
   ramp = 1.5
 
-// Crispin Place leaves East Road on the side without a pavement, so the kerb opposite runs on past it.
-const passing: Record<string, string | undefined> = { w54624712: 'w1115334660', w1115334660: 'w54624712' }
+const passing: Record<string, string | undefined> = {
+  // Crispin Place leaves East Road on the side without a pavement.
+  w54624712: 'w1115334660',
+  w1115334660: 'w54624712',
+  // The north pavement continues through the Brooklands fork. The
+  // south kerbs still drop by the turning lane in footways.ts.
+  w3997799: 'w434890578',
+  w434890578: 'w3997799',
+}
 
 // A mapped way can end at an ordinary bend. Continue a matching pair of
 // pavements around it, sharing the mitre across separately loaded cells.
@@ -222,17 +229,26 @@ function streetProfiles() {
         continue
       }
       const past = neighbours?.find((g) => g.id === passing[f.id])
-      const other = past ?? (neighbours?.length === 2 && !interior.has(key) && neighbours.find((g) => g !== f))
+      const other =
+        past ?? (neighbours?.length === 2 && !interior.has(key) ? neighbours.find((g) => g !== f) : undefined)
+      // At the Brooklands track w26816320 only the north pavement ends.
+      // Share the mitre across the south walk but keep the dropped kerbs.
+      const track = i
+        ? f.id === 'w87281293' && other?.id === 'w826483301'
+        : f.id === 'w826483301' && other?.id === 'w87281293'
       if (
         other &&
         profiles.has(other) &&
         roadWidth(other) === roadWidth(f) &&
         footWidth(other) === footWidth(f) &&
-        (past || (!/^(left|right)$/.test(f.tags.sidewalk) && !/^(left|right)$/.test(other.tags.sidewalk)))
+        (past ||
+          track ||
+          (!/^(left|right)$/.test(f.tags.sidewalk) && !/^(left|right)$/.test(other.tags.sidewalk)))
       ) {
         const next = node(other.points[0]) === key ? other.points[1] : other.points.at(-2)!
         if (i) profile.after = next
         else profile.before = next
+        if (track) cuts.push(stations[i])
       } else cuts.push(stations[i])
     }
   }

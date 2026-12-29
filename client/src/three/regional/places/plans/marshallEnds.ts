@@ -18,7 +18,16 @@ export const southLamp = hills(17.72, 4.669)
 export const low = [hills(24.493, 7.9), hills(27.52, 7.74)]
 export const high = [low[1], hills(30.62, 7.6)]
 export const stepped = [high[1], hills(45.26, 7.51), hills(45.26, 11.12)]
-export const northBed = [hills(16.2, -4.46), hills(19.13, -3.74)]
+// Mr Ignavy, 17 April 2022, https://www.geograph.org.uk/photo/7172266
+// The north pavement sweeps towards w172152135. Keep behind its fitted
+// edge and leave the path to the end house between the last two spans.
+export const rearPanel = [hills(19.63, -3.27), hills(15.5, -3.76), hills(11.72, -4.47)]
+export const tallPanel = [hills(21.43, -3.27), rearPanel[0]]
+export const endPanel = [hills(23.52, -1.6), hills(21.7, -1.91)]
+export const northBed = [hills(14.89, -5.13), hills(17.1, -4.72), hills(19.18, -4.21)]
+export const streetName = hills(12.91, -4.135)
+export const northZone = hills(11.93, -4.1)
+export const northTree = hills(13.35, -6.1)
 export const southBed = [hills(14.78, 9.87), hills(17.96, 9.45)]
 
 // Stop against the returns of the two Rock Road terraces. Leave the
@@ -43,17 +52,22 @@ function post(name: string, [x, z]: Vec2, half: number, height: number): Solid {
 }
 
 export default {
-  bounds: [1408, 1945, 1650, 2018],
+  bounds: [1405, 1945, 1650, 2018],
   walls: [
     ['low', low, 0.23, 1.14],
     ['high', high, 0.23, 1.36],
     ['timber', stepped, 0.13, 1.87],
-    ['north-bed', northBed, 0.82, 1.15],
+    ['north-bed', northBed, 0.94, 1.74],
+    ['north-boards', rearPanel, 0.14, 1.07],
+    ['north-step', tallPanel, 0.14, 1.34],
+    ['north-end', endPanel, 0.14, 1.34],
     ['south-bed', southBed, 1.04, 1.47],
     ['panels', rockFence, 0.13, 1.84],
     ['hedge', rockHedge, 0.68, 1.76],
   ],
   solids: [
+    post('north-zone', northZone, 0.055, 4.06),
+    post('north-tree', northTree, 0.155, 3.1),
     post('column', column, 0.12, 5.15),
     post('steel', southLamp, 0.087, 5.68),
     post('low-pier', low[1], 0.148, 1.45),

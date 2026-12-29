@@ -7,6 +7,11 @@
       "windows": "N Chadwick, 3 June 2016, looking south across the dual carriageway. The projecting entrance on edge 18 has two unequal glazed screens with more crossbars on the left and landing rails on the right. Steps lead to recessed glass doors on the left under the canopy."
     },
     {
+      "name": "Newmarket Road hotel wings",
+      "source": "https://commons.wikimedia.org/wiki/File:Newmarket_Road_Travelodge_-_geograph.org.uk_-_3964237.jpg",
+      "windows": "N Chadwick, 15 March 2014. Edges 16 and 20 show pale vertical boards above the brick, dark bands between floors, lower transoms and long glazed screens at street level. Projecting brick fins shelter warmer horizontal infill with a tall light to its right."
+    },
+    {
       "name": "Newmarket Road pedestrian entrance",
       "source": "https://www.travelodge.co.uk/hotels/577/Cambridge-Newmarket-Road-hotel",
       "windows": "The hotel distinguishes the steps on Newmarket Road from its accessible ramp on Harvest Way."
@@ -14,8 +19,9 @@
   ],
   "issues": [
     "The stepped parapet identifies the 6.18 m projecting bay. The original P042 comparison faced edge 20 of the west wing. The photograph's precise camera position is uncertain.",
-    "Screen proportions, frame colours, the 2.2 m recess, five rises and extent of the flagged apron are estimates. The night exposure does not establish daylight colours or paving bond. The name is set in plain lettering.",
+    "Screen proportions, frame colours, the 2.2 m recess and five rises are estimates. The daytime view suggests cool reflections, a brighter right screen and a sign above the canopy. The fixing rails, plain lettering and extent and bond of the paving are estimates.",
+    "Wing bay spacing, board colour, fin projection and canopy depth are estimates from the shaded 2014 view and 1 m EA profiles. The western screen continues beyond the frame. Changes to the timber since 2014 are unknown.",
     "The steps stay inside the existing footprint. No public interior or new walking route is modelled. The other elevations, parapet, roof and plant retain the street study's estimates."
   ],
-  "lastVerified": "2026-12-28"
+  "lastVerified": "2026-12-29"
 }

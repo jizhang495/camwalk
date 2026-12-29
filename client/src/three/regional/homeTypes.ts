@@ -94,6 +94,8 @@ export type Bay = {
   top: 'flat' | 'hip' | 'gable' | 'parapet' | 'battlement' | 'hood' | 'roof' | 'turret'
   /** Height of a turret over the eaves. 1.7 m by default. */
   rise?: number
+  /** Hipped roof rise in metres from the tile edge to the wall. Defaults to a rise based on bay depth. */
+  hipRise?: number
   /** Cornice over the lower windows and panels in the stone between the floors. */
   moulded?: boolean
   /** Small roof over the lower windows of a tall bay, in the tiles of the house. */
@@ -106,6 +108,8 @@ export type Bay = {
   base?: Finish
   /** Lights across the front. */
   lights?: number
+  /** Tint behind the lower sliding sash on the ground floor, e.g. pale net curtains. */
+  lowerGlass?: Hex
   /** Width of the stone piers at the corners and between two narrow sashes in front. For `sash` glazing. */
   pier?: number
   /** Gently curved heads over its sashes. For a bay with a `pier`, or one with `thrift`. */
@@ -118,7 +122,7 @@ export type Bay = {
   fascia?: Hex
   /** Colour of a parapet and the plain parts of a stone bay. */
   paint?: Hex
-  /** Piers and heads in brick instead of stone. For the terraces with `thrift`. */
+  /** Contrasting piers and heads on a solid bay (`walls`) or a terrace with `thrift`. */
   brick?: Finish
   /**
    * `door` is a canted bay with a splay at the door side only. It stands square against the far wall,

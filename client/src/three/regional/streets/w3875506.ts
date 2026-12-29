@@ -49,7 +49,9 @@ export default {
     [0, 1, 38.3, 'pole'],
     [2, -1, 12.75, 'lamp'],
     [3, 1, 10.7, 'pole'],
-    [3, -1, 28.9, 'lamp'],
+    // John Sutton, 24 September 2017, https://www.geograph.org.uk/photo/5548395.
+    // Eastern pavement at the Beche Road return. Estimate the kerb setback.
+    [3, -1, 43.66, 'lamp'],
   ],
   homes: [
     // 23 to 17. The tall bay looks down Saxon Road past the shared drive.
@@ -121,7 +123,9 @@ export default {
       ridge: 8.14,
       depth: 8.35,
       wall: 'gault:#b8a88a',
-      band: 'brick:#965946',
+      // Subdued stock string course above the door in the 2016 close-up
+      // and along the row in https://www.geograph.org.uk/photo/6583605.
+      band: 'gault:#8c806f',
       bandAt: [2.98],
       bandHigh: 0.15,
       bandOn: 'front',
@@ -164,17 +168,17 @@ export default {
           'w67562888',
           'L',
           {
-            paint: '#753d31',
+            // The end marked Spring Terrace. N Chadwick, 8 April 2016,
+            // https://www.geograph.org.uk/photo/5099896. A plain hip
+            // with a small leaded dormer, painted by saxonEntrance.
+            paint: '#325333',
             flank: 'wall',
-            walls: {
-              left: {
-                upper: [
-                  [0.23, 0.85, 1],
-                  [0.67, 0.96, 1],
-                ],
-                gable: [[0.5, 0.66, 1]],
-              },
-            },
+            sides: 'gault:#a39880',
+            walls: { left: {} },
+            roof: ['hip', 'gable'],
+            trim: '#423f3a',
+            lintel: 'gault:#bca16f',
+            cover: 'slate:#5b5859',
           },
         ],
       ],
@@ -251,6 +255,16 @@ export default {
           'R',
           {
             paint: '#2e3d50',
+            // The opposite end keeps its gable and a separate stack.
+            // John Sutton, 29 August 2020, https://www.geograph.org.uk/photo/6583605.
+            walls: { right: {} },
+            sides: 'gault:#c1b38c',
+            stack: 'both',
+            stackIn: 0.48,
+            stackHigh: 0.94,
+            pots: 6,
+            potColour: '#c19771',
+            trim: '#635e56',
             bay: false,
             porch: 'none',
             lower: [[0.65, 1.98, 2]],
