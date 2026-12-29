@@ -18,6 +18,7 @@ import { aggregateGain, asphaltMean, binder } from './asphalt'
 import { applyPointing, bonds, type Bond } from './masonry'
 import { blockFinish, mineralFinish } from './mineralFinish'
 import { roughRubble } from './roughRubble'
+import { streetReflection } from './streetReflection'
 import { isTiledRoof, tileMaterial, type TiledRoof } from './regional/roofFinish'
 import { firstUpload } from './firstUpload'
 import { clearDormantPhotos, progressiveTextures, setPhotoActive, startPreview } from './textureDetail'
@@ -432,9 +433,10 @@ const windowReflection = `
   #ifdef ENVMAP_TYPE_CUBE_UV
     // The probe was shot in a wide court. Remap its skyline to the taller
     // elevation angle of the opposite terraces in the narrow shopping lanes.
-    vec3 glassRay=inverseTransformDirection(reflect(-normalize(vViewPosition), normal),viewMatrix);
+    vec3 trueRay=inverseTransformDirection(reflect(-normalize(vViewPosition), normal),viewMatrix);
     vec3 glassPos=cameraPosition-vViewPosition*mat3(viewMatrix);
     float lane=1.-smoothstep(5.,11.,aboveStreet);
+    vec3 glassRay=trueRay;
     glassRay.y*=mix(.86,.49,lane);
     vec3 reflected=textureCubeUV(envMap,envMapRotation*normalize(glassRay),.045).rgb*envMapIntensity;
     vec3 skyReflection=.275*reflected/(1.+.57*reflected);
@@ -442,18 +444,19 @@ const windowReflection = `
     vec3 skyReflection=vec3(0.);
   #endif
 `
-function exteriorGlass() {
+function exteriorGlass(street = false) {
   const mat = new T.MeshStandardMaterial({ metalness: 0.24, roughness: 0.155, envMapIntensity: 1.13 })
   mat.onBeforeCompile = (shader) => {
     useStreetLevel(shader)
     // Choose the blind once per pane. A world-space cell edge must
     // never cut a blind in half when looking through a window at zoom.
-    const choice = 'varying float blind;\n'
+    const choice = 'varying float blind;\nvarying vec2 vStreetWindow;\n'
     shader.vertexShader =
       choice +
       shader.vertexShader.replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
+      vStreetWindow=uv;
       #ifdef USE_INSTANCING
         vec3 paneOrigin=(modelMatrix*instanceMatrix[3]).xyz;
         blind=step(.48,fract(floor(paneOrigin.y*.302)*.723+
@@ -463,12 +466,18 @@ function exteriorGlass() {
       #endif`
       )
     shader.uniforms.probeScale = probeScale
-    shader.fragmentShader = choice + 'uniform float probeScale;\n' + shader.fragmentShader
+    // The same program serves ordinary glass and lights with a measured facing wall.
+    shader.uniforms.streetWindow = { value: street }
+    shader.fragmentShader =
+      choice + 'uniform float probeScale;\nuniform bool streetWindow;\n' + shader.fragmentShader
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <emissivemap_fragment>',
       `#include <emissivemap_fragment>
       ${windowReflection}
       #ifdef ENVMAP_TYPE_CUBE_UV
+        if (streetWindow) {
+          ${streetReflection}
+        }
         float edge=pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);
         float wall=1.-smoothstep(.1,.42,abs(inverseTransformDirection(normal,viewMatrix).y));
         float lintel=fract(glassPos.y*.302);
@@ -887,7 +896,7 @@ export function surface(name: string, instanced = false): T.Material {
     return m
   }
   if (name === 'light') return new T.MeshBasicMaterial({ toneMapped: false })
-  if (name === 'glass') return exteriorGlass()
+  if (name === 'glass' || name === 'streetWindow') return exteriorGlass(name === 'streetWindow')
   if (name === 'lamplitGlass') return lamplitGlass()
   if (name === 'metal') return new T.MeshStandardMaterial({ metalness: 0.66, roughness: 0.46 })
   if (name === 'enamel') {
@@ -1010,6 +1019,7 @@ const reliefOnly: Record<string, { family: string; strength: number }> = {
   paintedStock: { family: 'stock', strength: 0.64 },
   render: { family: 'plaster', strength: 0.32 },
   honedStone: { family: 'plaster', strength: 0.19 },
+  tooledStone: { family: 'plaster', strength: 0.5 },
   castConcrete: { family: 'asphalt', strength: 0.45 },
   concreteBlock: { family: 'asphalt', strength: 0.45 },
   ribbedMetal: { family: 'asphalt', strength: 0.074 },
@@ -1216,7 +1226,8 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
     mat.userData.metreUV = true
     mat.customProgramCacheKey = () => 'cambridge-metre-uv'
   }
-  if (Object.hasOwn(bonds, name) || relief || name === 'plaster' || name === 'rubble') wallWear(mat, instanced)
+  if (Object.hasOwn(bonds, name) || relief || name === 'plaster' || name === 'rubble')
+    wallWear(mat, instanced, name === 'tooledStone')
   if (broken) roughRubble(mat, instanced)
   if (name === 'concreteBlock') blockFinish(mat, instanced, spans[family])
   if (name === 'ribbedMetal') {

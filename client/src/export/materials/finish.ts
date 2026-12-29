@@ -176,7 +176,7 @@ export function finish(source: Paint, sign: boolean, textures: Map<string, T.Tex
   // Preserve the authored finish for Blender. Earth Online's building
   // materials can also recognise glass and metal by these name suffixes.
   const name = source.name || label
-  const suffix = name === 'leaded' || name === 'plateGlass' ? ':glass' : ''
+  const suffix = name === 'leaded' || name === 'plateGlass' || name === 'streetWindow' ? ':glass' : ''
   material.name = 'camwalk:' + name + suffix
   return { material, metres, tint, uvTransform, room: !!room, pointing }
 }

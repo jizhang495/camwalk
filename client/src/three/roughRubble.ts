@@ -35,30 +35,36 @@ export function roughRubble(mat: MeshStandardMaterial, instanced: boolean) {
           // after the shorter upright joints have begun to blur.
           float resolved = 1. - smoothstep(.012, .062, max(.55 * pixel.x, pixel.y));
           if (resolved > 0.) {
-            // The long beds drift over the wall and kink at the clefts
-            // of the same filtered scan. A short run of packing stones
-            // can taper away as its neighbour takes up more of the lift.
+            // Borrow the smooth world-space drift from wallWear. Keep the
+            // clefts of the filtered scan, without tracing its folded grid.
             wall += vec2(.072, .055) * mapN.xy;
-            wall.y += .084 * abs(fract(dot(wall, vec2(1.43, .33))) - .5) + .04 * abs(fold.y);
+            wall.y += .058 * patina;
             float lift = floor(wall.y / .23);
-            float split = .061 + .216 * abs(fract(.71 * wall.x + .61803 * lift) - .5);
+            // The two courses share a bed. Vary its height gradually between
+            // neighbouring stones, with different breaks in each lift.
+            float run = wall.x * 1.43 + .61803 * lift;
+            vec2 knots = fract((floor(run) + vec2(0., 1.)) * .75487767 + lift * .56984);
+            knots = fract(knots * (knots + .33) * 31.87);
+            float split = .053 + .124 * mix(knots.x, knots.y, smoothstep(0., 1., fract(run)));
             float y = wall.y - .23 * lift;
             float high = step(split, y);
             float row = lift * 2. + high;
             float h = mix(split, .23 - split, high);
             y -= high * split + .5 * h;
-            // Narrow pieces set on edge lean in either direction.
-            float tipped = step(.69, fract(.6823 * row));
-            float span = (.405 + .322 * fract(.75231 * row)) * (1. - .55 * tipped);
-            float lean = fract(.4362 * row) - .5;
-            lean += 1.24 * tipped * sign(lean);
+            // Trinity Lane has short runs of stones laid on edge, with
+            // upright joints between the broader, flatter pieces.
+            vec3 course = fract((row + .37) * vec3(.6823, .75231, .4362));
+            course = fract(course * (course + .33) * 31.87);
+            float tipped = step(.69, course.x);
+            float span = (.405 + .322 * course.y) * (1. - .55 * tipped);
+            float lean = (course.z - .5) * (.48 + .64 * tipped);
             float u = (wall.x + y * lean) / span + fract(.3883 * row);
             float index = floor(u);
-            float cut = .155 + .69 * fract(index * .67613 + row * .8912);
+            float cut = .155 + .69 * fract(index * .61803 + row * .8912);
             float side = step(cut, fract(u));
             float w = span * mix(cut, 1. - cut, side);
             vec2 centre = vec2((fract(u) - .5 * (cut + side)) * span, y);
-            float pick = fract(index * .3254 + row * .7711 + side * .573);
+            float pick = fract(index * .41421 + row * .7711 + side * .573);
             vec2 gap = .5 * vec2(w, h) - abs(centre);
             float chip = fract(7.13 * pick);
             gap -= vec2(.003 * (1. - chip), .012 * chip)
@@ -77,7 +83,7 @@ export function roughRubble(mat: MeshStandardMaterial, instanced: boolean) {
             // Balance the scan mean at 64% exposed face coverage.
             float grain = clamp(13. * (sampledDiffuseColor.g - .0562), -.34, .43);
             vec3 tint = mix(vec3(.35, .42, .52), vec3(1.39, 1.35, 1.295), face);
-            tint *= (1. + grain + .58 * (pick - .5) * face) * (1. + .56 * bevel.y - .35 * bevel.x);
+            tint *= (1. + grain + .58 * (pick - .5) * face) * (1. + .21 * bevel.y);
             diffuseColor.rgb *= mix(vec3(1.), tint, resolved);
             mapN.xy += .49 * resolved * bevel;
             roughnessFactor = mix(roughnessFactor, .97, resolved * (1. - face));

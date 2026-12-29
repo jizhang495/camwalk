@@ -47,11 +47,22 @@ const white = [1, 1, 1] as const
 
 // Match scanSurface's instanced walls. Home-plan triangle colours already
 // include the painter's shading under projecting sills and near the ground.
-const masonry = new Set(['stone', 'portland', 'slate', 'pantile', 'plaster', 'rubble', 'roughRubble', 'flint', 'foliage'])
+const masonry = new Set([
+  'stone',
+  'portland',
+  'slate',
+  'pantile',
+  'plaster',
+  'rubble',
+  'roughRubble',
+  'flint',
+  'foliage',
+])
 const painted = new Set([
   'paintedStock',
   'render',
   'honedStone',
+  'tooledStone',
   'castConcrete',
   'concreteBlock',
   'ribbedMetal',

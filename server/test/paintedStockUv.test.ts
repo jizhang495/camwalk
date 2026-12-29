@@ -14,11 +14,12 @@ function compile(material: T.Material) {
   return shader
 }
 
-test('smooth mineral finishes keep the chosen colour and share metre-scale relief', (t) => {
+test('mineral finishes keep the chosen colour and share metre-scale relief', (t) => {
   t.mock.method(T.TextureLoader.prototype, 'load', () => new T.Texture())
   for (const [finish, source, period] of [
     ['render', 'plaster', 1],
     ['honedStone', 'plaster', 1],
+    ['tooledStone', 'plaster', 1],
     ['castConcrete', 'asphalt', 4.04],
     ['concreteBlock', 'asphalt', 4.04],
   ] as const) {
@@ -32,6 +33,7 @@ test('smooth mineral finishes keep the chosen colour and share metre-scale relie
       assert.equal(painted.roughnessMap, original.roughnessMap)
       assert.equal(painted.normalMap?.repeat.x, 1 / period)
       const shader = compile(painted)
+      assert.equal(shader.uniforms.tooledStone.value, finish === 'tooledStone')
       assert.equal(shader.vertexShader.includes('uvMetres'), instanced)
       assert.doesNotMatch(shader.fragmentShader, /wetness|stoneUV/)
       painted.dispose()

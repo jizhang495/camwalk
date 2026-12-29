@@ -46,6 +46,8 @@ For dressed limestone, [`limestone('#bcb9ad', 0.46)`](../../client/src/three/lim
 
 Use `honedStone:#dbdad4` for smooth shafts, steps and carved details without block joints. The tint sets the colour. Shared fine relief, roughness and local weathering keep the stone from looking flat.
 
+Choose `tooledStone:#8c887f` for visibly punched stone, as on the [Fitzwilliam plinth](../../client/src/three/regional/fitzBalustrade.ts). It reuses the same maps. Model the individual blocks and joints and use metre UVs for the tool marks. Keep upper courses smooth where the photograph shows a change of finish.
+
 ## Match a road and its pavements
 
 Start with the mapped surface and the [regional finish rules](../../client/src/three/regional/roadFinish.ts). Keep the road and each pavement distinct. For example, [Saxon Street](../../client/src/three/regional/streets/w4040788.ts) has stone setts between the kerbs. Asphalt shares its grain with other finishes, but the darker binder belongs only to exposed tarmac. Keep nearby and distant colours consistent through the [representative colour calculation](../materials/representative.ts).
@@ -70,6 +72,8 @@ The home painter models pantile rolls on small, low roofs up close. For bespoke 
 ## Keep a physical scale
 
 Keep white-painted sashes, reveals, sills and shop displays in geometry. For repeated recessed windows, [windowGlass](../../client/src/three/wallPanel.ts) grades the panes from head to sill and adds occasional blinds. Use one stable seed per room so a blind stays on the upper sash across rebuilds.
+
+Where a narrow lane reflects a facing row of sash windows, [Taylor Library](../../client/src/three/taylorLibrary.ts) uses `streetWindow` on upright, opaque panes. Supply U as metres to the right from the opposite sash centre and V as metres across the lane. Check the reflection from both ends of the street. For other surroundings use ordinary `glass`.
 
 For sash curtains or leaded lights inside existing joinery, [collegeGlazing](../../client/src/three/blocks/collegeGlazing.ts) takes the clear opening and a stable room seed. Match the rail height or lead grid to the photograph. Keep larger mullions and surrounding stonework in the building model.
 

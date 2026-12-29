@@ -165,6 +165,8 @@ const receiverOnly = new Set([
   'litter',
   'water',
   'light',
+  'plateGlass', // A triangulated shop pane must still admit sunlight to the display.
+  'streetWindow', // Backed by a solid wall like the ordinary glass instances.
 ])
 
 function paint(tint: string): Paint {
@@ -996,7 +998,7 @@ export class Kit {
           batch.setColorAt(i, color)
           if (data && pointing) writePointing(data, i * 4, pointing)
         })
-        batch.castShadow = !['light', 'glass', 'leaded', 'plateGlass'].includes(finish)
+        batch.castShadow = !['light', 'glass', 'leaded', 'plateGlass', 'streetWindow'].includes(finish)
         batch.receiveShadow = finish !== 'light'
         // Cutouts still need the depth variant for their own alpha test.
         if (batch.castShadow && !material.transparent && !material.alphaTest)
