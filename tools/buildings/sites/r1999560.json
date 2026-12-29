@@ -22,6 +22,16 @@
       "windows": "Environment Agency 2022 composite, TL4055, 1 m last-return DSM minus DTM. Two level patches inside the octagon give median heights of 13.51 and 13.62 m above ground. An outer return reaches 18.84 m at British National Grid (543489.5, 259402.5). Four returns near the centre reach 20.15–21.79 m, highest at (543487.5, 259395.5)."
     },
     {
+      "name": "Playing-field wings and raised bank",
+      "source": "https://commons.wikimedia.org/wiki/File:The_M%C3%B8ller_Centre,_Churchill_College_-_geograph.org.uk_-_7819016.jpg",
+      "windows": "Jim Barton, 6 July 2024, Geograph 7819016, CC BY-SA 2.0. Both wings have paired pale-framed lights, narrow continuous bands in brown brick and a dark ribbed barrel roof. The west end shows the curved profile. The raised grass hides much of the bottom storey."
+    },
+    {
+      "name": "Accommodation roof and western bank",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 2022 composite, TL4055, 1 m last-return DSM. Median crest levels 5–6 m in from the lawn are 30.05 m OD on the west wing and 30.03 m on the east. Cross sections 3–4 and 7–8 m in give 29.62 and 29.73 m on the west. The curve continues behind the tower to the diagonal east end. The west DTM is about 21.4 m OD for the first 15 m along the lawn face, falling to about 18.6 m at the tower."
+    },
+    {
       "name": "Recess beside the playing field",
       "source": "https://www.openstreetmap.org/way/148315453",
       "windows": "The mapped paved apron and steps w148315417 place the recess about 58 to 69 m along the lawn wing from the tower end. The diagonal wall and soffit follow the apron outline."
@@ -38,9 +48,10 @@
     }
   ],
   "issues": [
-    "The tower terrace is set at 13.55 m from the level patches. In Barton's field view, the stone parapet and finial rise roughly 1.47 and 1.78 times the height from the lawn to the terrace. The 20 m parapet and 24.5 m tip are estimates allowing for the setback of the pyramid. The narrow edges are poorly sampled. The two glazed tiers, from 0.14 to 5.35 m and 6.9 to 12.1 m, and the taper, drum and rail spacing are estimated from the photograph.",
-    "The opening beneath the bridge looks into the triangular light well. The setback of the upper passage, inner rail, court-side glazing and brick return are estimates. The other link, diagonal entrance at w148315412 and service returns are approximate.",
-    "Bedroom bay counts, stair treads and the pair of windows on the diagonal wall are estimated. The recess is exterior detail within the existing building collision outline. The long range retains the 9.7 m regional eaves. Its shallow roofs are simplified as flat."
+    "The tower terrace is set at 13.55 m from the level patches. In Barton's field view, the stone parapet and finial rise roughly 1.47 and 1.78 times the height from the lawn to the terrace. The 20 m parapet and 24.5 m tip are estimates allowing for the setback of the pyramid. The narrow edges are poorly sampled. The two glazed tiers, from 0.14 to 5.35 m and 6.9 to 12.1 m, and the taper, drum and rail spacing are estimated from the photograph. Lower sills rise just clear of the bank towards the west.",
+    "The opening beneath the bridge looks into the triangular light well. Seven glazed bays behind the pale lobby piers and an 18 cm recess are estimated from the winter view. The setback of the upper passage, inner rail, court-side glazing and brick return are estimates. The other link, diagonal entrance at w148315412 and service returns are approximate.",
+    "Bedroom bay counts, stair treads and the pair of windows on the diagonal wall are estimated. The recess is exterior detail within the existing building collision outline. The first five western ground-floor bays and the end wall are solid against the bank. The walking terrain smooths its edge.",
+    "The barrel rises 1.73 m above the 9.7 m eaves. Its 8.4 m chord, ribs, brick end treatment and roof margins are estimated. The rear returns retain their simple level roofs. The July field view lights the tower from the opposite side to the in-game daylight, so the masonry colour is approximate."
   ],
   "lastVerified": "2026-12-29"
 }

@@ -1,6 +1,7 @@
 import type { Feature, Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
 import { later, rigid, terrain, type Kit } from '../../kit'
+import { foliage, leafyShrub } from '../../plants'
 import { length, nearest, yawOf } from '../../streetPlan'
 import { broadTree } from '../castleEndTrees'
 import { face } from '../eddingtonGround'
@@ -13,6 +14,7 @@ import { strip, thicket } from '../ruralParts'
 import plan, {
   benchBed,
   benches,
+  bendPollards,
   board,
   bushes,
   camera,
@@ -477,8 +479,8 @@ function carriageway(k: Kit, index: number) {
   if (here(near(...camera))) watch(k)
 }
 
-// The freshly cut heads in the February photograph are scarcely higher
-// than a door. Keep the sawn ends small and irregular across the row.
+// The 2017 winter view shows the cut heads. Short leafy shoots rise from
+// each one in summer (Jim Barton, https://www.geograph.org.uk/photo/7819016).
 function fieldPollard(k: Kit, [x, z]: Vec2, i: number) {
   const bark = i % 3 ? '#514338' : '#5b4e40'
   const h = 1.79 + 0.09 * Math.sin(i * 4.1),
@@ -497,6 +499,12 @@ function fieldPollard(k: Kit, [x, z]: Vec2, i: number) {
         k.cyl(u, y + 0.026, v, 0.047, 0.054, 0.065, bark, 6)
         k.cyl(u, y + 0.059, v, 0.042, 0.043, 0.008, '#b49168', 6)
       }
+      const leaves = foliage(i % 3 ? '#6e8039' : '#859542')
+      leafyShrub(k, [lean, h - 0.13, 0], 1.03 + 0.12 * Math.cos(i), 1.16 + lean, leaves, {
+        seed: i + x,
+        size: 0.36,
+        cards: 20,
+      })
     })
   )
 }
@@ -546,6 +554,7 @@ const footpath: NonNullable<Place['ribbon']> = (k, _f, index, s) => {
       for (const [d, r] of lawnTables) tableSet(k, ...field(d, r), -0.411)
     })
     towerTrees.forEach((p, i) => fieldSapling(k, p, i))
+    bendPollards.forEach((p, i) => later(k, () => fieldPollard(k, p, i)))
   }
   // Place each part on the same streamed segment as its footway.
   pollards[index - 11]?.forEach((p, i) => later(k, () => fieldPollard(k, p, i)))

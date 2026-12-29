@@ -5,10 +5,17 @@
       "address": "7a J J Thomson Avenue, Cambridge CB3 0FA",
       "source": "https://grimshaw.global/sustainability/civilengbuildingcs/",
       "windows": "The 2019 engineering newsletter shows three rows of glazing with pale vertical fins and dark horizontal fascia. Grimshaw identifies the courtyard, the taller laboratories below and the solar shading. AccessAble describes three doors including the revolving entrance. The Division assigns CB3 0FA to this building and CB3 0RB to Roger Needham next door. The latter postcode also appears on this OSM relation. https://civileng.eng.cam.ac.uk/contact-us"
+    },
+    {
+      "name": "Civil Engineering Building, south elevation",
+      "address": "7a J J Thomson Avenue, Cambridge CB3 0FA",
+      "source": "https://www.geograph.org.uk/photo/7723378",
+      "windows": "Hugh Venables, 4 March 2024, CC BY-SA 2.0, looking across Car Park 2. Smooth grey panels wrap the projecting bays below a dark return and pale coping. Three narrow strips of blue glazing have dark panels above the lights and fine silver sills. Square posts stand in front of the recessed ground floor at the west corner. Two groups of bright pipes rise above the parapet."
     }
   ],
   "issues": [
-    "The OSM footprint and courtyard follow the 16 December 2026 regional extract. The EA 11 December 2019 roof level is 13.3 m. Fin pitch, panel colours, positions of the four cowls and the exact entrance bay facing the approach from the west are estimates. The top floor terrace is simplified."
+    "The OSM footprint and courtyard follow the 16 December 2026 regional extract. The EA 11 December 2019 roof level is 13.3 m. Fin pitch, panel colours, the south window widths and the exact entrance bay on the west approach are estimates. Parked cars obscure most of the base. The top floor terrace is simplified.",
+    "Four roof clusters reach 16.5–17.2 m in the 1 m EA survey. The southern pair is set about 2.5 m towards the parapet to clear the mapped courtyard. The cowl profiles and the two groups of three slim pipes with tips around 20 m are estimated from the March 2024 photograph. The survey does not resolve the individual tips."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-29"
 }

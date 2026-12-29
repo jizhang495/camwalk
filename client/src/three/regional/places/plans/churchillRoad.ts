@@ -109,6 +109,15 @@ export const pollards = [
   [-23.5, -15.6, -5.7].map((s) => field(s, 1.72 + s * (0.71 / 34.9))),
   [...[2.8, 9, 15, 21, 27.3, 33.3, 40].map((s) => field(s, 1.72)), field(32.6, -1.79), field(38.4, -1.79)],
 ]
+// Short summer crowns at the bend, Jim Barton, 6 July 2024, Geograph
+// 7819016. EA first returns 4.0, 2.4, 2.5 and 3.4 m. The second hangs
+// over the gravel, so estimate its stem 1.5 m towards the building.
+export const bendPollards: Vec2[] = [
+  [-1269.79, -1116.73],
+  [-1260.55, -1114.78],
+  [-1257.97, -1110.38],
+  [-1245.8, -1116.04],
+]
 // The young trees continue the rows beyond the old pollards. The
 // crossing w148247945 joins from the north at station 56.33 m.
 export const youngTrees = [
@@ -277,7 +286,10 @@ export default {
     ]),
     ...bushes.map(([x, z, size], i): [string, Four, number] => ['bush-' + i, post([x, z], size * 0.42), size]),
     ['board', box(mouth, [5.98, 6.22], [-5.8, -4.6]), 1.6],
-    ...pollards.flat().map((p, i): [string, Four, number] => ['pollard-' + i, post(p, 0.15), 2]),
+    ...pollards
+      .flat()
+      .concat(bendPollards)
+      .map((p, i): [string, Four, number] => ['pollard-' + i, post(p, 0.15), 2]),
     ...[...youngTrees, ...towerTrees].map((p, i): [string, Four, number] => [
       'sapling-' + i,
       post(p, 0.084),
