@@ -340,6 +340,7 @@ function porters() {
           })
           p.stone(s * u, 10.032, 0.319, 1.575, 1.306, [441, 1329, 607, 1435], 0.02)
           p.stone(s * u, 0, 0.439, 1.598, 1.399, [1385, 2114, 1526, 2229], 0.024)
+          // Keep the weathered recesses behind the raised lancet mouldings.
           for (let i = 0; i < 8; i++)
             p.at([s * u, 0, 0, (i * Math.PI) / 4], () => {
               p.stone(0, 11.474, 0.738, 0.584, 3.107, [491, 913, 561, 1285], 0.023)

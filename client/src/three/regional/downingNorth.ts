@@ -2,6 +2,7 @@ import { ShapeUtils, Vector2 } from 'three'
 import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { limestone } from '../limestone'
 import { length } from '../streetPlan'
 import { sheet, type P3 } from './placeParts'
 
@@ -29,10 +30,26 @@ const flashing = 'portland:#79766f',
   oak = 'matte:#5d4636'
 const glass = ['glass:#354153', 'glass:#2e3643', 'glass:#3d4958', 'glass:#354153', 'glass:#7f898b']
 
+// Scott's court fronts have buff ashlar with ochre and pink stones between
+// the windows. Keep the older ranges and the drive elevations separate.
+export const chapelStone = limestone('#c5a97d')
+const chapelTints = [limestone('#c29763'), limestone('#c6a18d'), limestone('#ceb796')]
+const reveal = 'honedStone:#9b8262'
+
 const area = ([a, b, c]: Vec2[]) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
 
+type LightAt = (height: number) => number
+
 /** Fill an outline and its holes in the plane at z, facing +Z. */
-export function fill(k: Kit, outline: Vec2[], z: number, finish: string, holes: Vec2[][] = []) {
+export function fill(
+  k: Kit,
+  outline: Vec2[],
+  z: number,
+  finish: string,
+  holes: Vec2[][] = [],
+  scaleY = 1,
+  light?: LightAt
+) {
   const [ring, ...cuts] = [outline, ...holes].map((r) => r.map(([x, y]) => new Vector2(x, y)))
   const points = [outline, ...holes].flat()
   for (const face of ShapeUtils.triangulateShape(ring, cuts)) {
@@ -40,7 +57,8 @@ export function fill(k: Kit, outline: Vec2[], z: number, finish: string, holes: 
       size = area(t)
     if (Math.abs(size) < 1e-6) continue
     const [a, b, c] = (size > 0 ? t : [t[0], t[2], t[1]]).map(([x, y]): P3 => [x, y, z])
-    k.tri(a, b, c, finish)
+    const uv = scaleY === 1 ? undefined : [a, b, c].map(([x, y]): Vec2 => [x, y * scaleY])
+    k.tri(a, b, c, finish, uv, light && [light(a[1]), light(b[1]), light(c[1])])
   }
 }
 
@@ -98,7 +116,35 @@ function outlineOf({ x, y, w, h, arch }: Hole, n = 10): Vec2[] {
   ]
 }
 
-type Masonry = { depth?: number; seed?: number; blocks?: number; tints?: string[] }
+// Upright joints on the shared 3 m stone scan, read from bottom to top.
+// Snap each coloured face to the existing relief. Five courses here
+// measure about 1.7 m against the chapel sashes in the March view.
+const joints = [
+  [0, 0.88, 1.77, 2.66],
+  [0.34, 1.04, 1.4, 2.3],
+  [0.51, 0.8, 1.69, 2.59],
+  [0.13, 1.02, 1.9, 2.77],
+  [0.59, 1.48, 2.36],
+]
+function chapelBlock(x: number, y: number): Hole {
+  const row = Math.floor(y / 0.34),
+    seams = joints[row % joints.length],
+    tile = Math.floor((x - seams[0]) / 3) * 3
+  let i = 0
+  while (i + 1 < seams.length && tile + seams[i + 1] <= x) i++
+  const left = tile + seams[i],
+    right = tile + (seams[i + 1] ?? seams[0] + 3)
+  return { x: (left + right) / 2, y: row * 0.34, w: right - left, h: 0.34 }
+}
+
+type Masonry = {
+  depth?: number
+  seed?: number
+  blocks?: number
+  tints?: string[]
+  chapel?: boolean
+  light?: LightAt
+}
 /** Ashlar in the plane z = 0 with openings, their reveals and some blocks of another colour. */
 export function pierced(
   k: Kit,
@@ -106,7 +152,14 @@ export function pierced(
   [base, top]: Vec2,
   finish: string,
   holes: Hole[] = [],
-  { depth = 0.14, seed = 1, blocks = 0, tints = [warm, pink, pink] }: Masonry = {}
+  {
+    depth = 0.14,
+    seed = 1,
+    blocks = 0,
+    chapel = false,
+    light,
+    tints = chapel ? chapelTints : [warm, pink, pink],
+  }: Masonry = {}
 ) {
   const rand = rng(seed * 7919 + 13),
     single: Hole[] = []
@@ -116,12 +169,16 @@ export function pierced(
       h = 0.34
     const x = left + 0.1 + w / 2 + rand(right - left - w - 0.2),
       y = Math.floor((base + 0.9 + rand(top - base - 1.4)) / h) * h + 0.02
-    const block = { x, y, w, h: h - 0.01 }
+    const block = chapel ? chapelBlock(x, y) : { x, y, w, h: h - 0.01 }
+    if (block.x - block.w / 2 <= left || block.x + block.w / 2 >= right) continue
     const meets = (b: Hole) =>
-      Math.abs(b.x - x) < (b.w + w) / 2 + 0.06 && y < b.y + b.h + 0.05 && b.y < y + h + 0.05
+      Math.abs(b.x - block.x) < (b.w + block.w) / 2 + 0.06 &&
+      block.y < b.y + b.h + 0.05 &&
+      b.y < block.y + h + 0.05
     if (![...holes, ...single].some(meets)) single.push(block)
   }
   const cuts = holes.map((hole) => outlineOf(hole))
+  const scaleY = chapel ? 3 / 1.7 : 1
   fill(
     k,
     [
@@ -132,10 +189,12 @@ export function pierced(
     ],
     0,
     finish,
-    [...cuts, ...single.map((b) => outlineOf(b))]
+    [...cuts, ...single.map((b) => outlineOf(b))],
+    scaleY,
+    light
   )
-  for (const ring of cuts) edges(k, ring, -depth, 0, finish, true)
-  for (const b of single) fill(k, outlineOf(b), 0, tints[Math.floor(rand(tints.length))])
+  for (const ring of cuts) edges(k, ring, -depth, 0, chapel ? reveal : finish, true)
+  for (const b of single) fill(k, outlineOf(b), 0, tints[Math.floor(rand(tints.length))], [], scaleY, light)
 }
 
 /** A level moulding across a wall. `ends` lengthens it round outer corners, by the share of `out`. */
@@ -177,7 +236,8 @@ export function panes(
   rows: number,
   kind: 'sash' | 'casement' | 'fixed' = 'sash',
   seed = Math.floor(Math.abs(x * 13 + y * 7)),
-  back = -0.13
+  back = -0.13,
+  meeting = rows / 2
 ) {
   const edge = 0.055,
     wide = w - 2 * edge,
@@ -188,13 +248,13 @@ export function panes(
     k.box(x, mid + (s * (h - edge)) / 2, back + 0.035, wide, edge, 0.07, joinery)
   }
   fill(k, rect(x, y + edge, wide, high), back + 0.02, glass[seed % glass.length])
-  if (kind === 'sash') k.box(x, mid, back + 0.036, wide, 0.055, 0.06, joinery)
+  if (kind === 'sash') k.box(x, y + edge + (meeting / rows) * high, back + 0.036, wide, 0.055, 0.06, joinery)
   if (kind === 'casement') k.box(x, mid, back + 0.036, 0.08, high, 0.06, joinery)
   for (let i = 1; i < cols; i++)
     if (kind !== 'casement' || i * 2 !== cols)
       fill(k, rect(x + (i / cols - 0.5) * wide, y + edge, 0.026, high), back + 0.034, joinery)
   for (let i = 1; i < rows; i++)
-    if (kind !== 'sash' || i * 2 !== rows)
+    if (kind !== 'sash' || i !== meeting)
       fill(k, rect(x, y + edge + (i / rows) * high - 0.013, wide, 0.026), back + 0.034, joinery)
 }
 
@@ -291,6 +351,8 @@ type Front = {
   pipes?: number[]
   /** A back wall has the same storeys with plain openings. */
   rear?: boolean
+  /** Scott's court front adjoining the chapel. */
+  chapel?: boolean
   /** A bay with a blank wall on the top floor. */
   blank?: number
   /** Leaves out the ground floor, above a lower building. */
@@ -301,6 +363,8 @@ type Front = {
 /** One front of the three-storey ranges, up to the top of the blocking course. */
 export function range(k: Kit, front: Front) {
   const { w, base, bays = [], door, pipes = [], rear, blank, above, ends = [0, 0], seed = 1 } = front
+  const chapel = front.chapel && !rear
+  const stone = chapel ? chapelStone : ashlar
   const at = (u: number) => u - w / 2
   const low: Hole[] =
       above === undefined
@@ -315,60 +379,86 @@ export function range(k: Kit, front: Front) {
     k,
     [-w / 2, w / 2],
     [above ?? base, 9.02],
-    ashlar,
+    stone,
     [...low, ...first, ...attic, ...(entry ? [entry] : [])],
-    { depth: 0.24, seed, blocks: Math.round(w * (rear ? 0.8 : 2.2)) }
+    { depth: 0.24, seed, chapel, blocks: Math.round(w * (rear ? 0.8 : chapel ? 4 : 2.2)) }
   )
-  for (const hole of low) panes(k, hole, 5, 5, 'sash')
-  for (const hole of first) panes(k, hole, 4, 6, 'sash')
-  for (const hole of attic) panes(k, hole, 4, 3, 'casement')
+  rangeWindows(k, low, first, attic, { chapel, rear })
 
   if (above === undefined) {
     // The plinth stops at the stone frame of the door.
     const gap: Vec2 = entry ? [entry.x - 0.95, entry.x + 0.95] : [w / 2, w / 2]
-    plinth(k, w, [base, 0.28], 0.1, ashlar, gap, ends)
-    plinth(k, w, [0.28, 0.8], 0.06, ashlar, gap, ends)
+    plinth(k, w, [base, 0.28], 0.1, chapel ? limestone('#ae916f', 0.24) : ashlar, gap, ends)
+    plinth(k, w, [0.28, 0.8], 0.06, stone, gap, ends)
     plinth(k, w, [0.8, 0.88], 0.09, weathered, gap, ends)
-    course(k, w, [3.66, 3.86], 0.08, ashlar, ends)
+    course(k, w, [3.66, 3.86], 0.08, stone, ends)
     course(k, w, [3.86, 3.9], 0.1, weathered, ends)
   }
-  course(k, w, [7.42, 7.53], 0.06, ashlar, ends)
-  course(k, w, [8.9, 9.02], 0.14, ashlar, ends)
-  course(k, w, [9.02, 9.2], 0.36, ashlar, ends)
+  course(k, w, [7.42, 7.53], 0.06, stone, ends)
+  course(k, w, [8.9, 9.02], 0.14, stone, ends)
+  course(k, w, [9.02, 9.2], 0.36, stone, ends)
   course(k, w, [9.2, 9.235], 0.39, flashing, ends)
   course(k, w, [9.235, 9.6], 0.02, pale, ends, 0.32)
   course(k, w, [9.6, 9.96], -0.02, pale, ends, 0.32)
   course(k, w, [9.96, 10.04], 0.05, weathered, ends, 0.37)
 
-  const grille = (x: number, y: number, wide: number) => fill(k, rect(x, y, wide, 0.13), 0.004, vent)
-  for (const { x } of first) {
-    if (!rear) {
-      // A flat architrave with small ears, a lip along its head and a sill.
-      for (const s of [-1, 1]) {
-        k.box(x + s * 0.65, 5.47, 0.02, 0.2, 2.26, 0.07, ashlar)
-        k.box(x + s * 0.79, 6.6, 0.02, 0.09, 0.34, 0.07, ashlar)
-      }
-      k.box(x, 6.69, 0.02, 1.5, 0.18, 0.07, ashlar)
-      k.box(x, 6.8, 0.04, 1.74, 0.05, 0.14, weathered)
-      grille(x, 7.18, 0.42)
-    }
-    k.box(x, 4.33, 0.05, rear ? 1.34 : 1.68, 0.12, 0.22, weathered)
-    grille(x, 4.02, 0.5)
-  }
-  for (const { x } of low) {
-    k.box(x, 1.268, 0, 1.33, 0.08, 0.16, weathered)
-    k.at(x, 0, 0.06, 0, () => grille(0, 0.42, 0.5))
-  }
   for (const u of pipes) downpipe(k, at(u))
   if (!entry) return
   doubleDoor(k, entry, oak)
   for (const s of [-1, 1]) {
-    k.box(entry.x + s * 0.8, 1.57, 0.03, 0.3, 3.2, 0.1, ashlar)
-    k.box(entry.x + s * 0.8, 3.24, 0.09, 0.22, 0.18, 0.2, ashlar)
+    k.box(entry.x + s * 0.8, 1.57, 0.03, 0.3, 3.2, 0.1, stone)
+    k.box(entry.x + s * 0.8, 3.24, 0.09, 0.22, 0.18, 0.2, stone)
   }
-  k.box(entry.x, 3.03, 0.03, 1.3, 0.28, 0.1, ashlar)
+  k.box(entry.x, 3.03, 0.03, 1.3, 0.28, 0.1, stone)
   k.box(entry.x, 3.4, 0.14, 2.3, 0.14, 0.34, weathered)
   flight(k, entry.x, 2.1, 2, grey)
+}
+
+/** Matching sashes and eared stone frames on both sides of the portico. */
+export function rangeWindows(
+  k: Kit,
+  low: Hole[],
+  first: Hole[],
+  attic: Hole[],
+  { chapel, rear }: Pick<Front, 'chapel' | 'rear'>
+) {
+  const stone = chapel ? chapelStone : ashlar
+  const inset = chapel ? -0.2 : -0.13
+  // Five lights high, with the meeting rail above the third row from the sill.
+  for (const hole of low) panes(k, hole, 5, 5, 'sash', undefined, inset, chapel ? 3 : undefined)
+  for (const hole of first) panes(k, hole, 4, 6, 'sash', undefined, inset)
+  for (const hole of attic) panes(k, hole, 4, 3, 'casement', undefined, inset)
+  const grille = (x: number, y: number, wide: number) => {
+    if (!chapel) return fill(k, rect(x, y, wide, 0.13), 0.004, vent)
+    for (let i = -3; i <= 3; i++) fill(k, rect(x + (i * wide) / 7, y, 0.027, 0.13), 0.008, vent)
+  }
+  for (const { x } of first) {
+    if (!rear) {
+      // A flat architrave with small ears, a lip along its head and a sill.
+      for (const s of [-1, 1]) {
+        k.box(x + s * 0.65, 5.47, 0.02, 0.2, 2.26, 0.07, stone)
+        k.box(x + s * 0.79, 6.6, 0.02, 0.09, 0.34, 0.07, stone)
+        if (chapel) k.box(x + s * 0.705, 5.5, 0.073, 0.045, 2.22, 0.053, warm)
+      }
+      k.box(x, 6.69, 0.02, 1.5, 0.18, 0.07, stone)
+      k.box(x, 6.8, 0.04, 1.74, 0.05, 0.14, weathered)
+      grille(x, 7.18, 0.42)
+    }
+    k.box(
+      x,
+      chapel ? 4.35 : 4.33,
+      chapel ? -0.025 : 0.05,
+      rear ? 1.34 : 1.68,
+      0.12,
+      chapel ? 0.37 : 0.22,
+      weathered
+    )
+    grille(x, 4.02, 0.5)
+  }
+  for (const { x } of low) {
+    k.box(x, 1.268, chapel ? -0.065 : 0, 1.33, 0.08, chapel ? 0.29 : 0.16, weathered)
+    k.at(x, 0, 0.06, 0, () => grille(0, 0.42, 0.5))
+  }
 }
 
 /** Fluted shaft between two heights, with sharp edges as on a Doric column. */

@@ -13,7 +13,7 @@
     {
       "name": "Quadrangle and chapel, 14 March 2024",
       "source": "https://commons.wikimedia.org/wiki/File:Downing_College_-_quadrangle_and_chapel.jpg",
-      "windows": "Small white sashes flank the portico on two levels."
+      "windows": "The wub, CC BY-SA 4.0. Small white sashes flank the dark double doors and the arched light. The oblique view shows the opening between the smooth shafts, the moulded door surround, worn column bases and projecting step edges."
     },
     {
       "name": "Chapel portico, 29 July 2026",
@@ -23,8 +23,9 @@
   ],
   "issues": [
     "The surveyed portico is about 14 m wide and the mapped front 10.75 m. The columns are set closer together at their full height, and the porch windows move with them.",
+    "The 2.77 m setback from the column centres to the porch wall and the shaft taper are estimates from the east walk. The sheltered stone is warmer in the March sun than in diffuse light.",
     "The mapped outlines lie 6 to 8 m north of the surveyed roofs here. The model keeps the outline.",
     "The sides of the nave and the apse are estimated. No photograph of them was found."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-29"
 }

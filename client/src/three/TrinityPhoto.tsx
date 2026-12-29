@@ -10,7 +10,7 @@ import { usePrepareShader } from './Optics'
 import { Panels } from './MarketPhoto'
 import type { Kit } from './kit'
 import { nightGlow } from './materials'
-import { gateCurve, gateLights, gateOak, gateTowerFace } from './trinityGateMasonry'
+import { gateCanopies, gateCurve, gateLights, gateOak, gateTowerFace } from './trinityGateMasonry'
 import { shopTrim, shopWall, shopHeights } from './trinityShops'
 
 // The eastern elevation and its two octagonal towers on w151179441.
@@ -60,16 +60,15 @@ export function eastGate() {
   relief(622, 697, 1297, 817, 0.184)
   relief(622, 1455, 1297, 1685, 0.184)
   relief(887, 1133, 1037, 1455, 0.186)
-  // Follow the curved underside of the carved spandrel down to the two
-  // jambs. The lower vertices tuck just inside the projecting stone hood.
+  // Keep the existing spandrel's fine carving in the hollows behind
+  // the raised ribs. Follow the rounded wicket down to each jamb.
   for (let j = -12; j <= 12; j++) {
-    const t = j / 12,
-      u = gateCurve(t),
-      x = 2.16 + 1.2 * u,
-      tex = (1155 + 100 * u) / 1920
+    const [u, v] = gateCurve(j / 12, 1.064)
+    const x = 2.16 + 1.224 * u
+    const tex = (1155 + 100 * u) / 1920
     const n = p.positions.length / 3
-    p.positions.push(x, 1.757 + 1.11 * (1 - Math.abs(t)), 0.185, x, (2100 - 1685) / 90, 0.185)
-    p.uv.push(tex, 1 - (1846 + 78 * Math.abs(t)) / 2261, tex, 1 - 1685 / 2261)
+    p.positions.push(x, 1.757 + 1.119 * v, 0.185, x, (2100 - 1685) / 90, 0.185)
+    p.uv.push(tex, 1 - (1846 + 78 * (1 - v)) / 2261, tex, 1 - 1685 / 2261)
     if (j > -12) p.faces.push(n - 2, n, n + 1, n - 2, n + 1, n - 1)
   }
   relief(916, 874, 1004, 962, 0.267)
@@ -107,6 +106,7 @@ function gateDetails(k: Kit) {
       }
   }
   gateLights(k)
+  gateCanopies(k)
   // Segmental mouldings over the two portals, with a narrower wicket.
   for (const [x, start, rise, r] of [
     [-1.43, 2.815, 1.55, 1.914],
@@ -122,9 +122,9 @@ function gateDetails(k: Kit) {
         let u = x + s * w,
           v = start
         for (let i = 1; i <= 12; i++) {
-          const t = i / 12,
-            a = x + s * w * (Math.sqrt(4 - 3 * t * t) - 1),
-            b = start + (rise - offset) * t
+          const [u0, v0] = gateCurve(1 - i / 12, r)
+          const a = x + s * w * u0,
+            b = start + (rise - offset) * v0
           k.rod(u, v, depth, a, b, depth, radius, shaded)
           u = a
           v = b

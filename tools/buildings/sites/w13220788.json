@@ -11,11 +11,16 @@
       "address": "Downing College, Regent Street, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:Downing_College,_Cambridge_-_Chapel_(1).JPG",
       "windows": "The wub, 7 September 2013, and the chapel view of 17 March 2008. The chapel range steps forward at the rusticated corner. Its taller upper sashes have eared stone frames, paired casements above and a solid blocking course."
+    },
+    {
+      "name": "K Staircase from the east walk, 14 March 2024",
+      "source": "https://commons.wikimedia.org/wiki/File:Downing_College_-_quadrangle_and_chapel.jpg",
+      "windows": "The wub, CC BY-SA 4.0. The visible bays west of the chapel carry the same warm ashlar and white sashes as the east range. Branches and shafts obscure much of this end. The fine window details and coursing are inferred from the clearer east bays."
     }
   ],
   "issues": [
     "The 2012 visitor plan places J after I at the north-west corner and K between J and the chapel. The college timeline dates the corner buildings to the early 1930s and the chapel to the 1950s.",
     "Bay spacing is adjusted to the existing two flights of steps in the Quadrangle. The north elevations, concealed roof pitches, stack positions and finish inside the narrow passage are estimates. The chapel ridge and cornice heights follow the neighbouring model."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-29"
 }
