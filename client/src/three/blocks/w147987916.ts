@@ -4,7 +4,9 @@ import type { BuildingDetail } from './types'
 
 // Squash and badminton courts of Trinity College at the Old Field, by Lyster and Grillet, 1967 to
 // 1968. The source is in burrellsSports.ts. The 1 m lidar of December 2019 gives the high middle
-// block and the roofs. Estimated: the sides towards Grange Road, and the doors.
+// block and the roofs. The corner lights and sparse posts towards Grange
+// Road follow https://www.geograph.org.uk/photo/8138657 (25 August 2025).
+// The hedge obscures the lower doors. Keep their earlier estimated locations.
 const model: BuildingDetail = {
   id: 'w147987916',
   name: 'Squash and Badminton Courts, Old Field',
@@ -17,21 +19,27 @@ const model: BuildingDetail = {
     const posts = (w: number) => ({ posts: [w / 4, w / 2, (w * 3) / 4] })
     k.at(-808, 0, -383, -0.14, () => {
       k.at(10.3, 0, -0.1, 0, () =>
-        framedBlock(k, 11.7, 14.2, low, [3.3, 6.6], 8.3, (i, w) =>
-          i === 0 ? { glass: [[w / 2, 1.9]], posts: [w / 4, w / 2 - 1.1, w / 2 + 1.1, (w * 3) / 4] } : posts(w)
-        )
+        framedBlock(k, 11.7, 14.2, low, [3.3, 6.6], 8.3, (i, w) => {
+          if (i === 0)
+            return {
+              rows: [[[0.88, 1.11, 'door']], [[0.88, 1.11, 'awning']]],
+              posts: [1.56, 4.66, 6.03, 10.65],
+              plaque: 8.42,
+            }
+          if (i === 1) return { posts: [0.72, 6.1, w / 2] }
+          return posts(w)
+        })
       )
+      // Narrow downpipe in the deep bay between the paired uprights and the road corner.
+      k.box(11.55, 3.33, 7.045, 0.079, 5.98, 0.092, 'enamel:#46433a')
       k.at(-10.3, 0, -0.1, 0, () => framedBlock(k, 11.7, 14, low, [3.3, 6.6], 8.2, (_, w) => posts(w)))
       k.at(0, 0, -0.1, 0, () =>
-        framedBlock(k, 9.1, 16.8, low, [3.3, 6.6, 9.2], 10.5, (i, w) =>
-          i % 2 ? posts(w) : { posts: [w / 3, (w * 2) / 3] }
-        )
+        framedBlock(k, 9.1, 16.8, low, [3.3, 6.6, 9.2], 10.5, (i, w) => {
+          if (i === 1) return { ...posts(w), rows: [[], [], [[1.13, 1.58, 'awning']]] }
+          if (i === 0) return { posts: [1.3, 4.25], rows: [[[6.15, 2, 'pair']]] }
+          return i % 2 ? posts(w) : { posts: [w / 3, (w * 2) / 3] }
+        })
       )
-      // Double door towards the drive
-      k.at(1.6, 0, 8.32, 0, () => {
-        k.box(0, 1.15, 0.05, 2, 2.3, 0.1, '#33393d')
-        for (const s of [-1, 1]) k.box(s * 0.48, 1.35, 0.11, 0.8, 1.5, 0.02, 'glass:#5b6970')
-      })
     })
     return true
   },

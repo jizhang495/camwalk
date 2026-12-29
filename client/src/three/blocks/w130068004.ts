@@ -4,13 +4,13 @@ import { beam, plane, slope } from '../regional/conduitShell'
 import { band, corner, lid, side } from '../regional/forumFrame'
 import { pitched, sheet, threshold, walls, type P3 } from '../regional/placeParts'
 import { dormer } from '../regional/storeysWayParts'
-import { panel } from './botolphMasonry'
+import { masonry, opening, panel } from './botolphMasonry'
 import { cream, frontage, oak, upper, type Light } from './lucyCavendish'
 import type { BuildingDetail } from './types'
 
 // Lucy Cavendish, west of Lady Margaret Road. The Oldham Hall roof comes down to
 // one storey on the street. The low, curved Porters’ Lodge was added in 2005.
-// Geograph 703753 and 8138637, the college's 2024 map and the EA 1 m surface.
+// Geograph 703753, 6999923 and 8138637, the college's 2024 map and the EA 1 m surface.
 // See tools/buildings/sites/w130068004.json for the less certain elevations.
 const brick = 'brick:#e6c5b5',
   roof = 'slate:#aa9386',
@@ -26,7 +26,7 @@ function rooms(x: number, width = 1.43): Light[] {
 
 // The three stair bays stand proud of the brick, their heads following the
 // pitch of the gables. The white perimeter is particularly clear at the lodge.
-function stair(k: Kit, x: number, side: number, base: number, top: number, w: number) {
+function stair(k: Kit, x: number, side: number, base: number, top: number, w: number, entrance = false) {
   const a = x - (side * w) / 2,
     b = x + (side * w) / 2
   const at = (i: number) => a + (side * w * i) / 3
@@ -38,13 +38,15 @@ function stair(k: Kit, x: number, side: number, base: number, top: number, w: nu
       [at(i + 1), y(i + 1), 0.08],
       [at(i), y(i), 0.08],
     ]
-    sheet(k, side > 0 ? ring : ring.reverse(), 'glass:#23343f')
+    const pane = entrance ? (i === 1 ? 'glass:#516164' : 'glass:#627477') : 'glass:#23343f'
+    sheet(k, side > 0 ? ring : ring.reverse(), pane)
     if (i) k.box(at(i), (base + y(i)) / 2, 0.106, 0.07, y(i) - base, 0.09, dark)
   }
   for (const i of [0, 3]) k.box(at(i), (base + y(i)) / 2, 0.12, 0.19, y(i) - base, 0.23, cream)
   beam(k, [a, top, 0.12], [b, y(3), 0.12], 0.2, 0.23, cream)
   k.box(x, base, 0.12, w + 0.24, 0.2, 0.24, cream)
   k.box(x, base + (y(3) - base) * 0.55, 0.1, w - 0.18, 0.08, 0.07, dark)
+  if (entrance) k.box(x, 7.02, 0.107, w - 0.18, 0.078, 0.076, dark)
 }
 
 function street(k: Kit, w: number, low: number) {
@@ -84,6 +86,38 @@ function street(k: Kit, w: number, low: number) {
   for (const x of [-5.53, 5.52]) k.box(x, 1.52, 0.061, 0.09, 3.75, 0.11, dark)
 }
 
+// The four facets in front of the desk share one room. The clear panes take
+// their reflections from the scene, including at dusk (Geograph 6999923).
+function receptionScreen(k: Kit, w: number, low: number) {
+  const light = opening(0, w - 0.18, 0.62, 2.79, 0.1)
+  masonry(k, w, low, lodge, brick, [light], oak)
+  const { sill, head, depth } = light,
+    mid = (sill + head) / 2
+  panel(k, 0, mid, -depth, light.w, head - sill, 'plateGlass:#adc1c3')
+  for (const s of [-1, 0, 1]) k.box(s * (light.w / 2 - 0.032), mid, -0.06, 0.064, head - sill, 0.08, oak)
+  for (const y of [sill + 0.034, 2.47, head - 0.034]) k.box(0, y, -0.048, light.w, 0.068, 0.08, oak)
+  k.box(0, sill - 0.052, -0.01, light.w + 0.1, 0.095, 0.26, 'portland:#c8bbae')
+}
+
+function receptionDesk(k: Kit, p: Vec2[]) {
+  // Inset the joints together so the worktop follows the bend of the window.
+  const line = (d: number) => p.slice(12, 17).map((point, i) => corner(p[i + 11], point, p[i + 13], -d, -d))
+  const rear = line(1.47),
+    room = [...rear, ...line(0.1).reverse()],
+    top = [...line(0.43), ...line(0.96).reverse()]
+  lid(k, room, 2.79, '#b7a590', true)
+  lid(k, room, 0.62, '#60524a')
+  band(k, room, 0.62, 2.79, '#bca78a', [5, 6, 7, 8])
+  band(k, top, 0.62, 1.16, '#86603f', [4, 9])
+  band(k, top, 1.16, 1.22, '#d2ad79', [4, 9])
+  lid(k, top, 1.22, '#d3b180')
+  side(k, rear[1], rear[2], (w) => {
+    k.box(0, 2.23, 0.13, w, 0.055, 0.26, oak)
+    k.box(0.15, 1.35, 0.7, 0.065, 0.26, 0.075, dark)
+    k.box(0.15, 1.56, 0.69, 0.48, 0.29, 0.057, '#43494a')
+  })
+}
+
 function elevations(k: Kit, site: Feature) {
   walls(k, site, eaves, (face, low, i) => {
     const { w } = face
@@ -113,7 +147,8 @@ function elevations(k: Kit, site: Feature) {
     }
     if (i >= 9 && i <= 18) {
       // The short mapped footway w151911615 ends at the right-hand pair.
-      if (i === 16) facework([[-1.11, 2.29, 0.67, 2.83, 2, 'oak'], door(1.15, 2.04)], lodge)
+      if (i >= 12 && i <= 15) receptionScreen(k, w, low)
+      else if (i === 16) facework([[-1.11, 2.29, 0.67, 2.83, 2, 'oak'], door(1.15, 2.04)], lodge)
       else if (i === 18)
         facework(
           [
@@ -167,9 +202,23 @@ function elevations(k: Kit, site: Feature) {
   })
 }
 
+// The long grille faces the street. The broad brick cheeks continue above
+// the adjacent flashing. First returns reach about 23.2 m AOD here.
+function ventilator(k: Kit) {
+  k.at(11.75, 0, 10.76, Math.PI / 2, () => {
+    k.box(0, 10.9, 0, 2.3, 2.04, 1.04, brick)
+    k.box(0, 12.12, -0.075, 2.3, 0.4, 0.89, brick)
+    for (const s of [-1, 1]) k.box(s * 1.08, 12.12, 0.445, 0.14, 0.4, 0.15, brick)
+    panel(k, 0, 12.12, 0.375, 2.02, 0.4, '#262727')
+    for (let i = 0; i < 4; i++) k.box(0, 11.97 + 0.1 * i, 0.465, 2.02, 0.039, 0.12, 'metal:#babcb8', -0.22)
+    k.box(0, 12.36, 0, 2.35, 0.08, 1.09, lead)
+  })
+}
+
 // Local plan in metres from vertex 19. The long ridge climbs a little above
 // the two transverse ones. A brick upstand splits the pitches at the crest.
 function upperStoreys(k: Kit, p: Vec2[]) {
+  receptionDesk(k, p)
   const north = 6.31,
     south = 38.87,
     left = 7.35,
@@ -192,7 +241,7 @@ function upperStoreys(k: Kit, p: Vec2[]) {
         beam(k, [x, eaves, 0.075], [0, y, 0.075], 0.22, 0.18, cream)
       }
       k.box(0, 10.55, 0.075, 0.22, 1, 0.18, cream)
-      if (sign < 0) stair(k, 1.82, 1, 3.93, 9.8, 2.78)
+      if (sign < 0) stair(k, 1.82, 1, 3.93, 9.26, 2.78, true)
     })
   }
   end(north, -1)
@@ -203,8 +252,8 @@ function upperStoreys(k: Kit, p: Vec2[]) {
     [right, north],
     [left, north],
     [
-      [-2.2, 1.42, 6.04, 7.31, 2],
-      [-2.2, 1.44, 3.94, 5.18, 2],
+      [-1.59, 1.28, 6.25, 7.53, 2],
+      [-1.59, 1.3, 3.94, 5.18, 2],
       [-0.52, 0.52, 3.96, 5.23],
     ]
   )
@@ -253,7 +302,12 @@ function upperStoreys(k: Kit, p: Vec2[]) {
   }
   roofPlane(7.03, 7.36, axis, 10.26, 6.13, 39.1)
   roofPlane(16.21, 7.39, axis, ridge, 6.13, 39.1)
-  roofPlane(20.48, 3.16, 15.92, 7.65, 6.14, 21.69)
+  // The lean-to stops at the rainwater pipe, leaving a short brick return
+  // below the high eaves. Keep the end trim clear of the first dormer.
+  const stop = 8.2
+  roofPlane(20.48, 3.16, 15.92, 7.65, stop - 0.14, 21.69)
+  wing([right, stop], [right, north])
+  k.box(right + 0.08, 5.41, stop - 0.24, 0.11, 4.25, 0.12, 'metal:#484646')
   sheet(
     k,
     [
@@ -265,16 +319,13 @@ function upperStoreys(k: Kit, p: Vec2[]) {
     brick
   )
   k.box(axis, ridge, 22.62, 0.17, 0.125, 33.04, lead)
-  for (const v of [north, 21.49]) {
-    sheet(
-      k,
-      [
-        [right, 3.29, v],
-        [20.26, 3.29, v],
-        [right, 7.63, v],
-      ],
-      brick
-    )
+  for (const v of [stop, 21.49]) {
+    const cheek: P3[] = [
+      [right, 3.29, v],
+      [20.26, 3.29, v],
+      [right, 7.63, v],
+    ]
+    sheet(k, v === stop ? cheek.reverse() : cheek, brick)
     beam(k, [right, 7.58, v], [20.46, 3.17, v], 0.21, 0.24, cream)
   }
   k.at(5.36, 0, 12.37, 0, () =>
@@ -283,8 +334,7 @@ function upperStoreys(k: Kit, p: Vec2[]) {
   k.at(10.36, 0, 27.37, 0, () =>
     pitched(k, { w: 7.94, d: 4.18, eaves, ridge: 10.62, finish: roof, wall: brick, trim: cream })
   )
-  k.box(11.26, 11.17, 11.4, 1.18, 2.23, 0.92, brick)
-  k.box(11.26, 12.29, 11.4, 1.29, 0.12, 1.02, lead)
+  ventilator(k)
   // Close the small offsets between the measured wall corners and the ridges.
   lid(
     k,
@@ -304,7 +354,15 @@ function upperStoreys(k: Kit, p: Vec2[]) {
     dark
   )
   // Low lodge, curved fan and the glazed garden room.
-  const lodgeRoof: Vec2[] = [...p.slice(9, 20), [p[20][0] / 2, p[20][1] / 2], [left, 8.24], [left, north]]
+  const lodgeRoof: Vec2[] = [
+    ...p.slice(9, 20),
+    [p[20][0] / 2, p[20][1] / 2],
+    [left, 8.24],
+    [left, north],
+    [right, north],
+    [right, stop],
+    [p[9][0], stop],
+  ]
   lid(k, lodgeRoof, lodge, lead)
   // Fold the eaves round the bend in one continuous strip.
   const rim = p.slice(9, 20).map((v, i) => corner(p[i + 8], v, p[i + 10], 0.91, 0.91))
@@ -319,10 +377,12 @@ function upperStoreys(k: Kit, p: Vec2[]) {
     lead,
     rim.slice(1).map((_, i) => rim.length + i)
   )
-  // A ring of small high lights under the upper cap.
-  const hub: P3 = [15.5, 4.6, 5.69]
-  const fan = p.slice(9, 18)
-  const inner = fan.map(([x, z]): Vec2 => [(x + hub[0]) / 2, (z + hub[2]) / 2])
+  // The upper cap ends before the entrance, clear of the tall stair lights.
+  const hub: P3 = [15.5, 4.62, 5.69]
+  const fan = p.slice(9, 17)
+  const towardsHub = (t: number) => fan.map(([x, z]): Vec2 => [x + t * (hub[0] - x), z + t * (hub[2] - z)])
+  const inner = towardsHub(0.37),
+    cap = towardsHub(0.3)
   for (let i = 0; i < fan.length - 1; i++) {
     const a: P3 = [fan[i][0], lodge, fan[i][1]],
       b: P3 = [fan[i + 1][0], lodge, fan[i + 1][1]]
@@ -331,17 +391,24 @@ function upperStoreys(k: Kit, p: Vec2[]) {
     plane(k, [a, b, d, c], lead)
     beam(k, a, c, 0.056, 0.054, 'metal:#555d60')
     side(k, inner[i], inner[i + 1], (w) => {
-      panel(k, 0, 3.95, 0, w, 0.62, dark)
-      panel(k, 0, 3.96, 0.025, w - 0.13, 0.43, 'glass:#26333c')
+      const pair = w > 1,
+        light = opening(0, w - (pair ? 0.32 : 0.22), 3.74, 4.12, 0.052)
+      masonry(k, w, 3.64, 4.36, oak, [light], '#463b31')
+      panel(k, 0, 3.93, -light.depth, light.w, 0.38, 'glass:#657371')
+      if (pair) k.box(0, 3.93, -0.018, 0.052, 0.38, 0.068, oak)
     })
-    c[1] = d[1] = 4.26
-    plane(k, [c, d, hub], lead)
-    beam(k, c, d, 0.12, 0.17, dark)
+    c[1] = d[1] = 4.36
+    const e: P3 = [cap[i][0], 4.36, cap[i][1]],
+      f: P3 = [cap[i + 1][0], 4.36, cap[i + 1][1]]
+    plane(k, [c, d, f, e], dark, true)
+    e[1] = f[1] = 4.51
+    plane(k, [e, f, hub], lead)
   }
-  for (const i of [0, 8]) {
+  band(k, cap, 4.36, 4.51, lead, [cap.length - 1])
+  for (const i of [0, fan.length - 1]) {
     const [x, z] = inner[i]
-    sheet(
-      k,
+    const close = (ring: P3[], finish: string) => sheet(k, i === 0 ? ring.reverse() : ring, finish)
+    close(
       [
         [fan[i][0], lodge, fan[i][1]],
         [x, lodge, z],
@@ -349,7 +416,16 @@ function upperStoreys(k: Kit, p: Vec2[]) {
       ],
       dark
     )
-    sheet(k, [[x, lodge, z], [hub[0], lodge, hub[2]], hub, [x, 4.26, z]], dark)
+    close(
+      [
+        [x, lodge, z],
+        [hub[0], lodge, hub[2]],
+        [hub[0], 4.36, hub[2]],
+        [x, 4.36, z],
+      ],
+      dark
+    )
+    close([[cap[i][0], 4.36, cap[i][1]], [hub[0], 4.36, hub[2]], hub, [cap[i][0], 4.51, cap[i][1]]], lead)
   }
   const court: Vec2[] = [...p.slice(20, 26), [left, 23.36], [left, 16.5]]
   lid(k, court, 3.05, lead)

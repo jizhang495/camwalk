@@ -22,6 +22,7 @@ import {
   band,
   boxDormer,
   brick,
+  brickHead,
   bronze,
   chimney,
   clock,
@@ -69,17 +70,19 @@ function west(k: Kit, level: number) {
       gap: Gap = { x: at(3.55), w: 1.7 },
       door = light(at(1), 1.05, base, 2.25, 0, 0.35, brick),
       foot = stepAt(k, w0, w1, door.x, level)
-    pierced(k, -w / 2, w / 2, base, top, brick, [door, ...gapLights([gap])])
+    pierced(k, -w / 2, w / 2, base, top, brick, [door, brickHead(k, door), ...gapLights([gap])])
     k.box(door.x, (foot + 2.25) / 2, -0.32, 1.05, 2.25 - foot, 0.07, bronze)
     k.box(door.x, foot - 0.05, -0.1, 1.1, 0.12, 0.6, dress)
-    k.box(door.x, 2.31, 0.02, 1.3, 0.12, 0.14, dress)
     k.rod(door.x + 0.38, 0.95, -0.24, door.x + 0.38, 1.35, -0.24, 0.014, 'metal:#a5a49b', 6)
     eaves(k, -w / 2, w / 2, [gap], [0, 1])
     plinth(k, -w / 2, w / 2 + 0.06, base, 1.3, [door])
     downpipe(k, at(5.75), 11.1, base, [1.3])
     wallLantern(k, at(2.55), 2.95)
     // Small camera under the parapet of the photograph of 2026.
-    k.box(at(4.5), 3.35, 0.12, 0.1, 0.1, 0.3, 'enamel:#d8dad8')
+    const white = 'enamel:#d8dad8'
+    k.box(at(4.5), 3.32, 0.055, 0.1, 0.14, 0.13, white)
+    k.box(at(4.5), 3.38, 0.19, 0.1, 0.1, 0.23, white, 0.35)
+    k.box(at(4.5), 3.34, 0.3, 0.075, 0.075, 0.02, bronze, 0.35)
     boxDormer(k, at(2.6), at(4.5), [at(3.55)])
     k.at(0, 0, 0.04, 0, () => volute(k, -w / 2, 1))
   })

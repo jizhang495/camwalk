@@ -1,5 +1,6 @@
 import { Color } from 'three'
 import { terrain, type Kit } from '../kit'
+import { pantiles } from './memorialCourt'
 
 // The Pfeiffer gatehouse of Newnham College, with the parts it shares with
 // Old Hall and the Coach House behind it. Basil Champneys, 1892–93.
@@ -18,7 +19,7 @@ export const red = 'brick:#ffc8aa',
   sooty = 'plaster:#9c6551',
   later = 'brick:#d3b1a0',
   tile = 'slate:#d9a48c',
-  pantile = 'slate:#e98a68',
+  pantile = 'pantile:#ef9f70',
   darkTile = 'slate:#8d8785',
   lead = 'metal:#a8afb0',
   // Weathered lead on the flats, which should not mirror the sky.
@@ -37,7 +38,8 @@ const sheets = new Map<string, string>()
 export function sheet(finish: string) {
   const known = sheets.get(finish)
   if (known) return known
-  if (!finish.startsWith('brick:')) return finish
+  // Separately pointed brick uses the same face and joint colours on both.
+  if (!finish.startsWith('brick:') || finish.includes(':', 6)) return finish
   const { r, g, b } = new Color(finish.slice(6))
   const [x, y, z] = [r, g, b].map((v, i) => Math.min(1, v * greyed[i]))
   const matched = 'brick:#' + new Color(x, y, z).getHexString()
@@ -948,6 +950,14 @@ const reach = 2.8 // half the centre bay, between the turrets
 const bay = 4 // across the flats of each turret
 const end = 7.4 // half the length of the block
 
+// Ballard's sunlit east front, 14 April 2008. Warm close pointing on the
+// gatehouse, with cooler weathered edges to its projecting stringcourses.
+// https://commons.wikimedia.org/wiki/File:Pfeiffer_Arch_-_Newnham_College_-_geograph.org.uk_-_783145.jpg
+const gateBrick = 'brick:#ffe1c2:#d59368:0.84',
+  terracotta = 'plaster:#f49b69',
+  ledge = 'plaster:#ab9a89',
+  upperGlass = 'glass:#8798a7'
+
 export function octagon(x: number, z: number, flats: number): P2[] {
   const r = flats / 2 / Math.cos(Math.PI / 8)
   return Array.from({ length: 8 }, (_, i): P2 => {
@@ -957,8 +967,8 @@ export function octagon(x: number, z: number, flats: number): P2[] {
 }
 
 function moulding(k: Kit, points: P2[], y: number, h: number, out: number) {
-  ring(k, points, y - h, y - h * 0.45, out * 0.62, rubbed, out * 0.3)
-  ring(k, points, y - h * 0.45, y, out, sooty, out * 0.72)
+  ring(k, points, y - h, y - h * 0.45, out * 0.62, terracotta, out * 0.3)
+  ring(k, points, y - h * 0.45, y, out, ledge, out * 0.72)
 }
 
 // Eight lead facets in one even grey, on a drum that spreads a little at the
@@ -1022,16 +1032,19 @@ function dome(k: Kit, x: number, z: number, flats: number, y: number, tall: bool
 type Storey = { sill: number; h: number; rise?: number }
 function turret(k: Kit, x: number, z: number, storeys: Storey[], cornices: number[], top: number) {
   const points = octagon(x, z, bay)
+  // Worn foot of the two turrets facing Newnham Walk.
+  if (x > 0) ring(k, points.slice(0, 6), footing(k), 0.24, 0.02, 'plaster:#c29b79', 0.05, false)
   for (let i = 0; i < 8; i++) {
     const a = points[i],
       b = points[(i + 1) % 8]
     side(k, a, b, (w) => {
-      wall(k, w, footing(k), top, red)
+      wall(k, w, footing(k), top, gateBrick)
       // Photographs show windows on the outer face and the two canted ones.
       // The returns are plain, and the back is inside the block.
       if (x > 0 ? i < 1 || i > 3 : i < 5) return
       for (const { sill, h, rise } of storeys) {
-        light(k, 0, sill, { w: 1.02, h, rise, cols: 3, rows: 6, head: rubbed })
+        const glass = sill > 9 ? upperGlass : sill > 5 ? 'glass:#657381' : pane
+        light(k, 0, sill, { w: 1.02, h, rise, cols: 3, rows: 6, head: terracotta, glass })
         // The carved keystone on the centre line of each window.
         k.box(0, sill + h + (rise ?? 0) + 0.16, 0.05, 0.2, 0.24, 0.09, rubbed)
       }
@@ -1117,7 +1130,7 @@ function tallTurret(k: Kit, x: number, z: number) {
               [r, s, d],
               [p, q, d],
             ],
-            red
+            gateBrick
           )
         plane(
           k,
@@ -1159,8 +1172,9 @@ function centre(k: Kit) {
   const w = reach * 2 + 0.7
   const half = arch.w / 2
   const jamb = w / 2 - half
+  const base = footing(k)
   for (const s of both)
-    k.box(s * (half + jamb / 2), (arch.spring + footing(k)) / 2, -0.2, jamb, arch.spring - footing(k), 0.4, red)
+    k.box(s * (half + jamb / 2), (arch.spring + base) / 2, -0.2, jamb, arch.spring - base, 0.4, gateBrick)
   for (const s of both)
     plane(
       k,
@@ -1170,9 +1184,9 @@ function centre(k: Kit) {
         [(s * w) / 2, 4.62, 0],
         [s * half, 4.62, 0],
       ],
-      red
+      gateBrick
     )
-  spandrel(k, arch.w, arch.spring, arch.rise, 4.62, 0, red)
+  spandrel(k, arch.w, arch.spring, arch.rise, 4.62, 0, gateBrick)
   // Rubbed voussoirs with five raised blocks and a shield on the crown.
   const inner = arc(arch.w, arch.rise, 15),
     outer = arc(arch.w, arch.rise, 15, 0.56)
@@ -1191,7 +1205,7 @@ function centre(k: Kit) {
         [e, y + f, z],
         [g, y + h, z],
       ],
-      rubbed
+      i % 3 === 0 ? rubbed : terracotta
     )
     plane(
       k,
@@ -1221,14 +1235,15 @@ function centre(k: Kit) {
   k.box(0, crown + 0.32, 0.12, 0.44, 0.56, 0.16, rubbed)
   k.ball(0, crown + 0.36, 0.2, 0.2, 0.27, 0.1, rubbed)
   for (const s of both) k.ball(s * 0.2, crown + 0.58, 0.18, 0.09, 0.09, 0.07, rubbed)
-  wall(k, w, 4.6, 11.7, red)
+  wall(k, w, 4.6, 11.7, gateBrick)
   const orders = [-2.36, -0.77, 0.77, 2.36]
   const breakout = (y: number, h: number, out: number) => {
-    k.box(0, y - h * 0.72, out * 0.3, w, h * 0.56, out * 0.6 + 0.04, rubbed)
-    k.box(0, y - h * 0.22, out * 0.46, w, h * 0.44, out + 0.04, sooty)
+    const lip = h > 0.2 ? ledge : sooty
+    k.box(0, y - h * 0.72, out * 0.3, w, h * 0.56, out * 0.6 + 0.04, terracotta)
+    k.box(0, y - h * 0.22, out * 0.46, w, h * 0.44, out + 0.04, lip)
     for (const x of orders) {
-      k.box(x, y - h * 0.72, out * 0.3 + 0.1, 0.44, h * 0.56, out * 0.6 + 0.1, rubbed)
-      k.box(x, y - h * 0.22, out * 0.46 + 0.1, 0.54, h * 0.44, out + 0.1, sooty)
+      k.box(x, y - h * 0.72, out * 0.3 + 0.1, 0.44, h * 0.56, out * 0.6 + 0.1, terracotta)
+      k.box(x, y - h * 0.22, out * 0.46 + 0.1, 0.54, h * 0.44, out + 0.1, lip)
     }
   }
   breakout(4.86, 0.28, 0.17)
@@ -1245,7 +1260,7 @@ function centre(k: Kit) {
       const foot = sill - 0.04,
         head = spring + 0.72
       k.cyl(x, foot + 0.06, 0.13, 0.19, 0.21, 0.13, rubbed, 12)
-      k.cyl(x, (foot + head) / 2, 0.13, 0.135, 0.155, head - foot - 0.2, rubbed, 12)
+      k.cyl(x, (foot + head) / 2, 0.13, 0.135, 0.155, head - foot - 0.2, terracotta, 12)
       k.box(x, head - 0.05, 0.12, 0.4, 0.12, 0.28, rubbed)
       for (const s of both) k.cyl(x + s * 0.17, head - 0.14, 0.18, 0.075, 0.075, 0.12, rubbed, 8, Math.PI / 2)
     }
@@ -1258,13 +1273,14 @@ function centre(k: Kit) {
         cols: 4,
         rows: 4,
         pair: true,
-        head: rubbed,
+        head: terracotta,
+        glass: low > 8 ? upperGlass : 'glass:#717c81',
       })
       k.box(x, spring + 0.72, 0.06, 0.2, 0.26, 0.1, rubbed)
       // Raised tablet with scrolled ends, under each window.
       const y = (low + sill - 0.17) / 2 + 0.02
       k.box(x, y, 0.02, 0.98, 0.4, 0.06, rubbed)
-      k.box(x, y, 0.05, 0.78, 0.22, 0.06, rubbed)
+      k.box(x, y, 0.05, 0.78, 0.22, 0.06, terracotta)
       for (const s of both) {
         for (const v of both)
           k.box(x + s * 0.48, y + v * 0.14, 0.05, 0.12, 0.13, 0.07, rubbed, 0, 0, Math.PI / 4)
@@ -1278,7 +1294,7 @@ function centre(k: Kit) {
 
 function aedicule(k: Kit) {
   const foot = 11.76
-  k.box(0, foot + 0.28, -0.12, 4.3, 0.56, 0.36, red)
+  k.box(0, foot + 0.28, -0.12, 4.3, 0.56, 0.36, gateBrick)
   k.box(0, foot + 0.6, -0.08, 4.4, 0.08, 0.5, sooty)
   k.box(0, foot + 0.3, 0.07, 0.96, 0.32, 0.06, rubbed)
   for (const s of both) {
@@ -1288,7 +1304,7 @@ function aedicule(k: Kit) {
   }
   const sill = foot + 0.66,
     top = 14.42
-  k.box(0, (sill + top) / 2, -0.2, 1.92, top - sill, 0.3, red)
+  k.box(0, (sill + top) / 2, -0.2, 1.92, top - sill, 0.3, gateBrick)
   k.at(0, 0, -0.05, 0, () =>
     light(k, 0, sill + 0.04, {
       w: 0.98,
@@ -1298,7 +1314,8 @@ function aedicule(k: Kit) {
       cols: 4,
       rows: 4,
       pair: true,
-      head: rubbed,
+      head: terracotta,
+      glass: upperGlass,
     })
   )
   k.box(0, sill + 1.86, 0.02, 0.2, 0.28, 0.14, rubbed)
@@ -1783,7 +1800,8 @@ function passage(k: Kit, west: number, east: number) {
 function roofs(k: Kit, west: number, east: number, w: number, e: number) {
   const foot = 11.62,
     kick = 12.12,
-    high = 14.24
+    high = 14.24,
+    hung = 'agedClay:#855141'
   const [x0, x1] = [-6.1, 4.65],
     z = 6.45,
     inner = 4.7
@@ -1798,7 +1816,7 @@ function roofs(k: Kit, west: number, east: number, w: number, e: number) {
         [knee, kick, b - Math.sign(b) * (Math.abs(b) > inner ? 0.42 : 0)],
         [knee, kick, a - Math.sign(a) * (Math.abs(a) > inner ? 0.42 : 0)],
       ],
-      tile
+      hung
     )
     plane(
       k,
@@ -1808,7 +1826,7 @@ function roofs(k: Kit, west: number, east: number, w: number, e: number) {
         [top, high, d],
         [top, high, c],
       ],
-      tile
+      hung
     )
   }
   const long = end + 0.26
@@ -1828,7 +1846,7 @@ function roofs(k: Kit, west: number, east: number, w: number, e: number) {
         [top, high, inner],
         [top, high, -inner],
       ],
-      tile
+      hung
     )
   }
   for (const s of both) {
@@ -1842,7 +1860,7 @@ function roofs(k: Kit, west: number, east: number, w: number, e: number) {
         [e - 0.16, kick, n],
         [w + 0.16, kick, n],
       ],
-      tile
+      hung
     )
     plane(
       k,
@@ -1852,7 +1870,7 @@ function roofs(k: Kit, west: number, east: number, w: number, e: number) {
         [x1, high, s * z],
         [x0, high, s * z],
       ],
-      tile
+      hung
     )
     k.box((w + e) / 2, foot - 0.12, s * (end + 0.08), e - w + 0.36, 0.24, 0.24, rubbed)
   }
@@ -1866,60 +1884,18 @@ function roofs(k: Kit, west: number, east: number, w: number, e: number) {
     low = high + 0.36,
     top = 17.6,
     ridge = 2.3
-  plane(
-    k,
-    [
-      [a, low, -c],
-      [a, low, c],
-      [cx, top, ridge],
-      [cx, top, -ridge],
-    ],
-    pantile
-  )
-  plane(
-    k,
-    [
-      [b, low, c],
-      [b, low, -c],
-      [cx, top, -ridge],
-      [cx, top, ridge],
-    ],
-    pantile
-  )
-  plane(
-    k,
-    [
-      [a, low, c],
-      [b, low, c],
-      [cx, top, ridge],
-    ],
-    pantile
-  )
-  plane(
-    k,
-    [
-      [b, low, -c],
-      [a, low, -c],
-      [cx, top, -ridge],
-    ],
-    pantile
-  )
-  // Rolls of the pantiles, and half-round tiles on the hips and ridge.
+  // Close clay rolls above the break. Keep the half-round hips and ridge.
+  const A: P3 = [a, low, -c],
+    B: P3 = [a, low, c],
+    C: P3 = [b, low, c],
+    D: P3 = [b, low, -c],
+    north: P3 = [cx, top, -ridge],
+    south: P3 = [cx, top, ridge]
+  pantiles(k, [A, B, south, north], pantile)
+  pantiles(k, [C, D, north, south], pantile)
+  pantiles(k, [B, C, south], pantile)
+  pantiles(k, [D, A, north], pantile)
   const roll = '#b4553b'
-  for (let i = -16; i <= 16; i++) {
-    const v = (i * c) / 16.4,
-      over = Math.max(0, Math.abs(v) - ridge) / (c - ridge),
-      t = 1 - over
-    for (const u of [a, b])
-      if (t > 0.05) k.rod(u, low, v, u + (cx - u) * t, low + (top - low) * t, v, 0.05, roll, 4)
-  }
-  for (let i = -13; i <= 13; i++) {
-    const u = (i * (b - a)) / 2 / 13.4,
-      t = 1 - Math.abs(u) / ((b - a) / 2)
-    for (const s of both)
-      if (t > 0.05)
-        k.rod(cx + u, low, s * c, cx + u, low + (top - low) * t, s * (c + (ridge - c) * t), 0.05, roll, 4)
-  }
   k.rod(cx, top, -ridge, cx, top, ridge, 0.13, roll, 6)
   for (const s of both) for (const u of [a, b]) k.rod(u, low, s * c, cx, top, s * ridge, 0.12, roll, 6)
   return cx

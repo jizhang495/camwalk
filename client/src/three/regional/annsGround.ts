@@ -15,9 +15,11 @@ import {
   streetHedge,
 } from './annsLibraryPlan'
 import { bars, brick } from './annsLibrary'
+import { clippedHedge } from './clippedHedge'
 import { clump, foliage } from '../plants'
 import { along, boardFence, hedge } from './placeParts'
 import { bush, featherGrass, leaves } from './rayDolbyPlants'
+import { thicket } from './ruralParts'
 
 // Ground of Ann's Court: the gate and railings on Grange Road, the hedges, the
 // paving round the library, the beds and the clipped shrubs. The gate follows
@@ -46,8 +48,11 @@ function gate(k: Kit) {
       k.box(x, 2.55, z, s + 0.04, 0.09, s + 0.04, stone)
       // Glazed notice case on the north pier. Its text is too small to read.
       if (!i) {
-        k.box(x - s / 2 - 0.03, 1.5, z, 0.06, 0.62, 0.5, iron)
-        k.box(x - s / 2 - 0.063, 1.5, z, 0.008, 0.52, 0.4, 'matte:#c9d2c4')
+        const face = x - s / 2
+        k.box(face - 0.03, 1.5, z, 0.06, 0.62, 0.5, iron)
+        k.box(face - 0.063, 1.5, z, 0.008, 0.5, 0.38, 'matte:#e5eddd')
+        k.box(face - 0.07, 1.635, z, 0.008, 0.145, 0.327, 'matte:#637663')
+        for (const y of [1.39, 1.46, 1.49]) k.box(face - 0.07, y, z, 0.008, 0.014, 0.285, 'matte:#778176')
       }
     })
   )
@@ -69,7 +74,15 @@ function railings(k: Kit) {
       k.ball(x, railHigh + 0.11, 0, 0.04, 0.045, 0.04, iron)
     }
   })
-  hedge(k, streetHedge, 1.5, 0.8, '#6f8f52')
+  // The June view shows leafy sprays between the bars along the library,
+  // with a low patch beside the gate. Run north to south so the shoots face
+  // the street. Allow for the rounded ends before the pier and the tall cut.
+  const [a, b, c, ...rest] = streetHedge
+  const nearPier = (t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+  const trim = { core: ['#a7b479', '#97a76c', '#a9b580'], rough: 0.06, sprays: 8, size: 0.39 }
+  thicket(k, [nearPier(0.25), nearPier(0.06)], 0.68, 0.49, trim)
+  thicket(k, [c, b, nearPier(0.27)], 0.72, 1.42, trim)
+  clippedHedge(k, [c, ...rest], 1.45, 0.8, '#91a970', 1.35)
   hedge(k, carHedge, 1.3, 0.7, '#6a8a4c')
   boardFence(k, carFence, 1.2, '#6a5344')
 }

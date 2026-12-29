@@ -17,6 +17,14 @@ export const asphalt: Vec2[][] = [
     [-591.4, 100],
     [-592.3, 60],
     [-593.3, 30.5],
+    [-598.4, 30.5],
+    [-597.3, 34],
+    [-596.75, 60],
+    [-595.75, 100],
+  ],
+  // From the car park turn north to the front of the library.
+  [
+    [-593.3, 30.5],
     [-593.7, 9],
     [-592.6, 0],
     [-592.45, -9.6],
@@ -57,9 +65,6 @@ export const asphalt: Vec2[][] = [
     [-599.9, 3.2],
     [-598.9, 22],
     [-598.4, 30.5],
-    [-597.3, 34],
-    [-596.75, 60],
-    [-595.75, 100],
   ],
   // The car park between the two lawns, with the way round the lodge.
   [
@@ -349,9 +354,9 @@ export const yellow: Vec2[][] = [
     [-600.1, -13],
   ],
 ]
-/** Paler bands across the drive, where it is raised a little. */
+/** The West Road repair is located by the tree row in Sutton’s 2024 view. Keep the surveyed grade. */
 export const tables: Vec2[] = [
-  [101.5, 106.5],
+  [107.7, 111.9],
   [-27.5, -23.5],
 ]
 
@@ -449,7 +454,7 @@ export const hedges: Hedge[] = [
       [-597.3, 100],
       [-596.75, 126.4],
     ],
-    height: 2.5,
+    height: 2.84,
     depth: 1.6,
     kind: 'hornbeam',
   },
@@ -462,7 +467,7 @@ export const hedges: Hedge[] = [
       [-585.2, 104],
       [-584.7, 126.8],
     ],
-    height: 2.25,
+    height: 2.64,
     depth: 1.5,
     kind: 'hornbeam',
   },
@@ -536,9 +541,17 @@ export const lamps: Vec2[] = [
   [-585.3, -109.2],
   [-585.6, -52.4],
 ]
-/** Timber posts in the verge near West Road. */
-export const posts: Vec2[] = Array.from({ length: 9 }, (_, i) => {
-  const z = 36 + i * 11.4
+// The two slender lamps visible above the west hedge have short eastward arms.
+// Positions estimated from the head heights and perspective of the August photograph.
+export const vergeLamps: Vec2[] = [
+  [-596.54, 84.8],
+  [-597.35, 46.8],
+]
+
+/** Approximately two posts per tree interval in the foreground. Stay on the grass. */
+export const postHeight = 0.69
+export const posts: Vec2[] = Array.from({ length: 17 }, (_, i) => {
+  const z = 36 + i * 5.7
   return [-592.95 + (z - 30) * 0.0275, z]
 })
 
@@ -547,6 +560,17 @@ export const stands = [
   { from: [-614.6, -95.4], to: [-613.85, -73.2], n: 20 },
   { from: [-617.2, -169.8], to: [-616.7, -147.6], n: 20 },
 ] as { from: Vec2; to: Vec2; n: number }[]
+
+// The December 2019 first returns form a broad dome below the tower.
+export const lodgeTree: [number, number, number, number, string] = [-605, 15.2, 16.1, 18, 'Taxus']
+export const vergeTrees = [33, 44, 55, 67, 78, 90, 101, 113, 123].map(
+  (z, i): [number, number, number, number] => [
+    -592.15 + (z - 36) * 0.0268,
+    z,
+    z === 113 ? 5.2 : 5.2 + ((i * 7) % 5) * 0.32,
+    2.6 + ((i * 3) % 4) * 0.21,
+  ]
+)
 
 const carBox = ({ centre, yaw, scale }: ParkedCar): [Vec2, Vec2, Vec2, Vec2] => {
   const at = frameAt(centre, yaw),
@@ -575,7 +599,7 @@ export default {
     // Evergreen oaks and the pine south of them. They hide the drive from Garden Hostel.
     [-583.8, -31.8, 15.6, 14.6, 'Taxus'],
     [-583.4, -17, 13.7, 9.4, 'Pinus'],
-    [-605, 15.2, 15.8, 16.4, 'Taxus'],
+    lodgeTree,
     [-583, 9.6, 12.1, 13, 'Taxus'],
     [-582.6, 24.9, 9.1, 4.6],
     // Four upright evergreens on the lawns below the library, where the map has plain trees.
@@ -601,18 +625,22 @@ export default {
     [-638.1, 38.9, 6.1, 4.4],
     // Young trees between the drive and the path from West Road, with the path in view from 2024.
     [-592.55, 8.4, 6.5, 3.4],
-    ...[33, 44, 55, 67, 78, 90, 101, 113, 123].map((z, i): [number, number, number, number] => [
-      -592.15 + (z - 36) * 0.0268,
-      z,
-      5.4 + ((i * 7) % 5) * 0.4,
-      2.7 + ((i * 3) % 4) * 0.25,
-    ]),
+    ...vergeTrees,
   ],
   walls: hedges.map(({ name, line, height, depth }) => [name + '-hedge', line, depth, height]),
   solids: [
     ...cars.map((car, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['car-' + i, carBox(car), 1.4]),
     ...lamps.map((at, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['lamp-' + i, square(at, 0.2), 3]),
-    ...posts.map((at, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['post-' + i, square(at, 0.07), 0.9]),
+    ...vergeLamps.map((at, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
+      'verge-lamp-' + i,
+      square(at, 0.07),
+      4.7,
+    ]),
+    ...posts.map((at, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
+      'post-' + i,
+      square(at, 0.065),
+      postHeight,
+    ]),
     [
       'yew',
       [

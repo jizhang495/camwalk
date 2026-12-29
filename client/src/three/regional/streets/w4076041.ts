@@ -460,30 +460,8 @@ export default {
       rear: [2.5, 3.3, 'lean'],
       homes: [['w172912774', 'C', { garden: 'open', drive: 'front', paving: 'gravel', paint: '#354346' }]],
     },
-    {
-      type: 'tallBaySemi',
-      road: south,
-      edge: 4,
-      eaves: 5.95,
-      ridge: 7.75,
-      depth: 8.7,
-      wall: cream,
-      quoins: false,
-      cover: clay,
-      stack: 'door',
-      bay: { wide: 2.8, at: 0.72, top: 'hip', base: red },
-      side: { eaves: 2.5, roof: 'flat', garage: true, paint: '#5a584d' },
-      rear: [2.6, 3.45, 'lean'],
-      // The garages meet at the centre of the pair. Leave both approaches clear.
-      drive: 'side',
-      screen: false,
-      bins: false,
-      paving: 'block',
-      homes: [
-        ['w925168462', 'R', { crossing: 4.75, door: 1.9, footway: 5.38, garden: 'hedge', paint: green }],
-        ['w925168460', 'L', { door: 1.6, garden: 'beds', paint: '#844437', paving: 'gravel' }],
-      ],
-    },
+    // The two recessed homes opposite the college are in girtonPair.ts
+    // and places/girtonGables.ts, including the gravel court and hedge.
     {
       type: 'detached',
       road: south,

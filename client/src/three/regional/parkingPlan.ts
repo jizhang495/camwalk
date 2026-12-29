@@ -26,11 +26,11 @@ function bay(id: string, i: number, along: number, offset: number) {
 }
 
 export const parkedCars = parking.flatMap(([way, bays]) =>
-  bays.map(([segment, s, r, paint], i) => {
+  bays.map(([segment, s, r, paint, reverse], i) => {
     const { at, centre, yaw } = bay(way, segment, s, r)
     const scale = 1 - (paint % 3) * 0.058
     const height = paint % 2 ? 1.05 : 0.982
-    const direction = r > 0 ? -1 : 1
+    const direction = (r > 0 ? -1 : 1) * (reverse ? -1 : 1)
     function part(name: string, a: number, b: number, h: number) {
       const left = direction > 0 ? a : -b,
         right = direction > 0 ? b : -a

@@ -8,32 +8,32 @@ import { soldiers } from '../regional/magdaleneBrick'
 import { gardenWall, groundOver } from '../regional/magdaleneGrounds'
 import { chimneys, flues } from '../regional/magdalenePlan'
 import { gardenTree } from '../regional/magdaleneRiverside'
-import { masonry, opening, panel, type Opening } from './botolphMasonry'
+import { masonry, opening, panel, sheet, type Opening } from './botolphMasonry'
 import type { BuildingDetail } from './types'
 
 // The New Library, Magdalene College, by Níall McLaughlin Architects (2021).
 // Twelve square bays carry a zinc lantern each. Tall brick chimneys stand
 // between them. The plan follows the published drawings, drawn in at about
 // 0.91 along the garden front and 0.88 across it to fit the mapped outline.
-// Heights are true. The terrain climbs past the north corner, where the real
-// garden is level, so the doors there are shorter than they should be.
+// Heights are true. The game terrain rises faster than the surveyed ground
+// towards the north corner, so the doors there are shorter than they should be.
 // https://www.archdaily.com/986471/new-library-magdalene-college-niall-mclaughlin-architects
 // https://commons.wikimedia.org/wiki/File:New_Library,_Magdalene_College_2024-03-14_(1).jpg
 // https://commons.wikimedia.org/wiki/File:New_Library,_Magdalene_College_2024-03-14_(2).jpg
 // https://commons.wikimedia.org/wiki/File:Magdalene_College_New_Library_-_geograph.org.uk_-_8239004.jpg
-// The shared scan is orange. A cool tint brings it back to the plum and
-// pink mix of the real bricks.
-const brick = 'brick:#d2d9ea',
-  soldier = 'brick:#c4cbdc'
-const zinc = 'metal:#8f999f',
-  seam = 'metal:#7f8990',
-  flashing = 'metal:#6f7a82'
-const oak = '#a87c4b',
-  fin = '#b78d58',
-  shade = '#76552f'
-const boards = ['#a87c4b', '#a07445', '#b08551', '#986d3f']
-const glass = 'glass:#2f3b46',
-  blind = 'glass:#527673'
+// Pale pointing between pink and plum stretchers. The soldier bands use the
+// same joints with a slightly darker firing, turned across the openings.
+const brick = 'brick:#bc8e97:#d9c8ba',
+  soldier = 'brick:#aa838b:#d7c9bd'
+const zinc = 'metal:#576e8b',
+  seam = 'metal:#40546b',
+  flashing = 'metal:#48535f'
+const oak = '#95683f',
+  fin = '#ae8455',
+  shade = '#513824'
+const boards = ['#a6794c', '#996d42', '#b58f63', '#91603a']
+const glass = 'glass:#23303b',
+  deepGlass = 'glass:#10151a'
 const both = [-1, 1]
 
 // Ground floor, wall head, ridge and chimney top over the foundation.
@@ -129,13 +129,23 @@ export const outline: Wall[] = (() => {
   return w
 })()
 
+// The blue-green roller blind ends in a narrow weighted bar. Stop the
+// reflective pane there so the two surfaces cannot fight at garden distance.
+function pane(k: Kit, x: number, w: number, lo: number, hi: number, z: number, tint: string, drawn = 0) {
+  const rail = hi - drawn
+  panel(k, x, (lo + rail) / 2, z, w, rail - lo, tint, 1, 0.57)
+  if (!drawn) return
+  panel(k, x, (rail + hi) / 2, z, w, drawn, 'matte:#456570', 0.96, 0.64)
+  k.box(x, rail, z + 0.015, w, 0.034, 0.028, 'enamel:#85a5a6')
+}
+
 /** Glazed oak doors standing on a stone sill, under a plain oak head. */
-function doors(k: Kit, x: number, w: number, foot: number, top: number, tint: string, leaves = 2) {
+function doors(k: Kit, x: number, w: number, foot: number, top: number, leaves = 2, drawn = 0) {
   const z = -0.15,
-    transom = Math.min(top - 0.12, Math.max(foot + 2.05, top - 0.42))
-  k.box(x, (foot + top) / 2, z - 0.05, w, top - foot, 0.05, tint)
+    transom = Math.min(top - 0.12, Math.max(foot + 2.05, top - 0.36))
+  pane(k, x, w, foot, transom, z - 0.025, deepGlass, drawn ? drawn + 0.14 : 0)
   k.box(x, (transom + top) / 2, z, w, top - transom, 0.1, oak)
-  k.box(x, foot - 0.082, 0.04, w + 0.06, 0.18, 0.46, 'stone:#c9c2b4')
+  k.box(x, foot - 0.112, 0.04, w + 0.06, 0.24, 0.46, 'stone:#c9c2b4')
   for (const s of both)
     k.box(x + s * (w / 2 - 0.05), (foot + transom) / 2, z + 0.01, 0.1, transom - foot, 0.12, fin)
   const leaf = (w - 0.2) / leaves
@@ -143,7 +153,7 @@ function doors(k: Kit, x: number, w: number, foot: number, top: number, tint: st
     const c = x + (i - (leaves - 1) / 2) * leaf
     for (const s of both)
       k.box(c + s * (leaf / 2 - 0.075), (foot + transom) / 2, z, 0.14, transom - foot, 0.07, i % 2 ? oak : fin)
-    k.box(c, foot + 0.19, z, leaf - 0.28, 0.38, 0.07, boards[i])
+    k.box(c, foot + 0.105, z, leaf - 0.28, 0.21, 0.07, boards[i])
     k.box(c, transom - 0.07, z, leaf - 0.28, 0.14, 0.07, oak)
     const s = leaves === 1 || i ? -1 : 1
     k.box(c + s * (leaf / 2 - 0.075), foot + 1.02, z + 0.08, 0.13, 0.026, 0.03, 'metal:#5b4a38')
@@ -151,26 +161,49 @@ function doors(k: Kit, x: number, w: number, foot: number, top: number, tint: st
   }
 }
 
-/** A fixed light in an oak frame, with boards under its sill. */
+/** A fixed light in an oak frame, with horizontal boards under its sill. */
 function light(k: Kit, x: number, w: number, lo: number, sill: number, top: number, z: number, drawn = 0) {
   k.box(x, (lo + top) / 2, z - 0.03, w, top - lo, 0.05, shade)
-  k.box(x, (sill + top) / 2, z + 0.004, w - 0.12, top - sill - 0.1, 0.03, glass)
-  if (drawn) k.box(x, top - 0.05 - drawn / 2, z + 0.008, w - 0.12, drawn, 0.03, blind)
+  pane(k, x, w - 0.12, sill + 0.02, top - 0.06, z + 0.019, drawn ? deepGlass : glass, drawn)
   for (const s of both) k.box(x + s * (w / 2 - 0.04), (sill + top) / 2, z + 0.02, 0.08, top - sill, 0.07, oak)
   k.box(x, top - 0.035, z + 0.02, w, 0.07, 0.07, oak)
   k.box(x, sill, z + 0.035, w, 0.06, 0.11, fin)
   const n = Math.max(1, Math.round((sill - lo) / 0.3)),
     h = (sill - 0.03 - lo) / n
-  for (let i = 0; i < n; i++)
-    k.box(
-      x,
-      lo + (i + 0.5) * h,
-      z + 0.014,
-      w - 0.03,
-      h - 0.014,
-      0.04,
-      boards[(i + Math.round(Math.abs(x) * 3)) % 4]
+  const l = x - w / 2 + 0.015,
+    r = x + w / 2 - 0.015,
+    face = z + 0.034
+  // V follows the horizontal grain. Leave the shade of the backing visible
+  // between the boards and beneath each sill.
+  for (let i = 0; i < n; i++) {
+    const a = lo + i * h + 0.008,
+      b = lo + (i + 1) * h - 0.008
+    const tint = 'weatheredOak:' + boards[(i + Math.round(Math.abs(x) * 3)) % 4]
+    k.tri(
+      [l, a, face],
+      [r, a, face],
+      [r, b, face],
+      tint,
+      [
+        [a, l],
+        [a, r],
+        [b, r],
+      ],
+      [1, 1, 0.73]
     )
+    k.tri(
+      [l, a, face],
+      [r, b, face],
+      [l, b, face],
+      tint,
+      [
+        [a, l],
+        [b, r],
+        [b, l],
+      ],
+      [1, 0.73, 0.73]
+    )
+  }
 }
 
 /** Two storeys of projecting oak. Four lights ride over one broad window. */
@@ -178,20 +211,34 @@ function oriel(k: Kit, w: number, glazed: boolean) {
   const mid = 5.47,
     top = 8.55,
     out = 0.33
-  const box = (x: number, y: number, bw: number, h: number, tint = fin) =>
-    k.box(x, y, out / 2 - 0.02, bw, h, out + 0.04, tint)
-  // Second floor.
-  for (const y of [mid + 0.035, top - 0.035]) box(0, y, w, 0.07, oak)
+  // The projecting fins read mostly in profile from the garden. Their
+  // weathered cheeks darken towards the frame, leaving a pale leading edge.
+  const blade = (x: number, width: number, lo: number, hi: number) => {
+    panel(k, x, (lo + hi) / 2, out, width, hi - lo, 'weatheredOak:' + fin)
+    for (const s of both) {
+      const back = s * 0.04,
+        nose = -s * out,
+        a = s > 0 ? lo : hi,
+        b = s > 0 ? hi : lo
+      k.at(x + (s * width) / 2, 0, 0, (s * Math.PI) / 2, () =>
+        sheet(k, [back, a, 0], [back, b, 0], [nose, b, 0], [nose, a, 0], 'weatheredOak:' + oak, 0.3, 0.96)
+      )
+    }
+  }
+  const rail = (y: number, width: number) => k.box(0, y, out / 2 - 0.02, width, 0.07, out + 0.04, oak)
+  // Second floor. Keep the projection, but bring the glazing forward within
+  // the fins so all four lights are visible from the corner.
+  for (const y of [mid + 0.035, top - 0.035]) rail(y, w)
   k.box(0, mid - 0.012, out / 2, w + 0.05, 0.03, out + 0.06, flashing)
   k.box(0, top + 0.035, out / 2 + 0.01, w + 0.07, 0.075, out + 0.1, zinc)
   const pitch = (w - 0.075) / 4
-  for (let i = 0; i <= 4; i++) box((i - 2) * pitch, (mid + top) / 2, 0.075, top - mid)
-  for (let i = 0; i < 4; i++) light(k, (i - 1.5) * pitch, pitch - 0.075, mid + 0.07, 6.55, top - 0.07, 0.02)
+  for (let i = 0; i <= 4; i++) blade((i - 2) * pitch, 0.075, mid + 0.07, top - 0.07)
+  for (let i = 0; i < 4; i++) light(k, (i - 1.5) * pitch, pitch - 0.075, mid + 0.07, 6.55, top - 0.07, 0.09)
   // First floor.
   const low = 2.5,
     c = 2.28
-  for (const s of both) box(s * (c / 2 - 0.04), (low + mid) / 2, 0.08, mid - low)
-  box(0, low + 0.035, c, 0.07, oak)
+  for (const s of both) blade(s * (c / 2 - 0.04), 0.08, low + 0.07, mid)
+  rail(low + 0.035, c)
   k.box(0, low - 0.014, out / 2, c + 0.05, 0.03, out + 0.06, flashing)
   light(k, 0, c - 0.16, low + 0.07, 3.62, mid - 0.03, 0.03)
   const span = 2.1 - c / 2
@@ -231,7 +278,14 @@ function lantern(k: Kit) {
   for (let j = 0; j < 4; j++)
     k.at(0, 0, 0, (j * Math.PI) / 2, () => {
       const pane = arm - 0.5
-      k.tri([-half + 0.3, eave, pane], [half - 0.3, eave, pane], [0, ridge - 0.35, pane], 'glass:#3d4c5a')
+      k.tri(
+        [-half + 0.3, eave, pane],
+        [half - 0.3, eave, pane],
+        [0, ridge - 0.35, pane],
+        'glass:#45586a',
+        undefined,
+        [1, 1, 0.46]
+      )
       k.box(0, (eave + ridge - 0.4) / 2, pane + 0.02, 0.06, ridge - 0.4 - eave, 0.07, flashing)
       k.box(0, eave + 0.03, pane + 0.22, 2 * half - 0.1, 0.07, 0.5, zinc)
       k.rod(0, ridge, 0, 0, ridge, arm, 0.055, zinc, 6)
@@ -256,7 +310,7 @@ function lantern(k: Kit) {
         const [x, y] = along((eave + ridge) / 2, 0.058, -0.04)
         k.box(x, y, arm - 0.035, slope - 0.04, 0.1, 0.09, flashing, 0, 0, -s * angle)
         const [u, v] = along((eave + ridge) / 2, 0.21, 0.2)
-        k.box(u, v, arm - 0.28, slope - 0.46, 0.2, 0.44, s > 0 ? oak : fin, 0, 0, -s * angle)
+        k.box(u, v, arm - 0.28, slope - 0.46, 0.2, 0.44, s > 0 ? '#7d512e' : '#8d5e36', 0, 0, -s * angle)
         k.box(s * (half + 0.02), eave + 0.03, (half + arm) / 2, 0.12, 0.1, arm - half + 0.08, flashing)
         for (let t = 0.27; t < arm - 0.1; t += 0.5) {
           const run = Math.min(t, half)
@@ -392,11 +446,14 @@ const model: BuildingDetail = {
           }
           for (const o of holes) {
             if (o.head > 5.3) {
-              if (paint === 'study') light(k, 0, 2.12, 2.62, 3.3, 5.36, -0.15, 1.05)
+              if (paint === 'study') light(k, 0, 2.12, 2.62, 3.3, 5.36, -0.15, 0.94)
               else oriel(k, 4.55, paint === 'porch')
             } else if (paint === 'window') light(k, 0, 2.2, 0.15, 0.55, 2.3, -0.16)
-            else if (paint !== 'porch')
-              doors(k, o.x, o.w, o.sill, o.head, (Math.round(x * 7) & 3) === 1 ? blind : glass)
+            else if (paint !== 'porch') {
+              // A short blind behind the first garden doors, beside the study.
+              const drawn = paint === 'door' && x < 9 && z > -1 ? 0.46 : 0
+              doors(k, o.x, o.w, o.sill, o.head, 2, drawn)
+            }
           }
           if (paint !== 'porch') return
           // The porch runs back under the oriel to the glazed screen.
@@ -407,8 +464,8 @@ const model: BuildingDetail = {
           k.box(0, 2.48, -deep / 2, 4.05, 0.05, deep, oak)
           k.box(0, step - 0.1, -deep / 2 + 0.1, 4.05, 0.2, deep + 0.2, 'flags:#cfc8ba')
           k.at(0, 0, -deep, 0, () => {
-            doors(k, 0, 2.0, step, 2.46, glass)
-            for (const t of both) doors(k, t * 1.51, 1.0, step, 2.46, glass, 1)
+            doors(k, 0, 2.0, step, 2.46)
+            for (const t of both) doors(k, t * 1.51, 1.0, step, 2.46, 1)
           })
         })
       }

@@ -11,7 +11,7 @@ test('Places count every wheel and glazing bar in repeated cars and windows', ()
     parkedCar(k, { centre: [1400 + 7 * i, -300], yaw: 1.5, scale: 0.9, height: 1.05, paint: i })
     casement(k, 1 + 7 * i, 0.6, 1.5, 1.3, 0, 2, 'top')
     // Shell, trim, four wheels, the glass and six frame members.
-    assert.equal(k.triangles, (i + 1) * (132 + 118 + 4 * 160 + 2 + 6 * 6))
+    assert.equal(k.triangles, (i + 1) * (102 + 148 + 4 * 160 + 2 + 6 * 6))
   }
 })
 

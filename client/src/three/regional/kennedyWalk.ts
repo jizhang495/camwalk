@@ -1,15 +1,112 @@
+import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { panel, pipe, roof } from './cloughHall'
+import { panel, pipe } from './cloughHall'
 import { spokes } from './kennedyRange'
-import { iron, red, rubbed, side, sides, wall, white } from './newnhamLibrary'
+import { iron, red, rubbed, side, sides, wall, white, type Point } from './newnhamLibrary'
 
 // The covered walk between Clough Hall and the Kennedy Building, and the
 // summer house in the garden. See blocks/w176038889.ts and w160959029.ts.
 const eave = 2.36,
   ridge = 3.32,
-  moss = 'slate:#a89b78',
-  brown = 'brick:#cfa694'
+  brown = 'brick:#956f5a:#74533f:0.9'
+
+// Bikeboy, 11 August 2024, Geograph 7848835. Moss covers much of the
+// north slope. Keep the survey line and lift just the lower edge of each lap.
+function tiledWalk(k: Kit, w: number, back: number) {
+  const mid = back / 2
+  const low = eave + 0.02
+  const span = 0.24 - mid
+  const slope = Math.hypot(span, ridge - low)
+  const count = Math.round(slope / 0.1)
+  const random = rng(176038889)
+  const moss = ['mossyClay:#4d5027', 'mossyClay:#4a5925', 'mossyClay:#53602e', 'mossyClay:#5e5731']
+  for (let i = 0; i < count; i++) {
+    const y = low + ((ridge - low) * i) / count
+    const z = 0.24 - (span * i) / count
+    const top = low + ((ridge - low) * (i + 1)) / count
+    const end = 0.24 - (span * (i + 1)) / count
+    // The shared finish already shades each lap. Keep its physical edge shallow
+    // and vary the exposed thickness slightly so the roof reads as small tiles.
+    const lip = 0.006 + random(0.003)
+    k.tri([0, y, z], [w, y, z], [w, y + lip, z], '#4a4c32')
+    k.tri([0, y, z], [w, y + lip, z], [0, y + lip, z], '#4a4c32')
+    const v = i * 0.1
+    for (let x = 0; x < w; ) {
+      const half = x === 0 && i % 2 ? 0.5 : 0
+      const r = Math.min(w, x + 0.165 * (5 + half + Math.floor(random(12))))
+      const tile = moss[Math.floor(random(moss.length))]
+      const a: Point = [x, y + lip, z],
+        b: Point = [r, y + lip, z]
+      const c: Point = [r, top, end],
+        d: Point = [x, top, end]
+      k.tri(a, b, c, tile, [
+        [x, v],
+        [r, v],
+        [r, v + 0.1],
+      ])
+      k.tri(a, c, d, tile, [
+        [x, v],
+        [r, v + 0.1],
+        [x, v + 0.1],
+      ])
+      x = r
+    }
+  }
+  // Garden slope and the two end caps retain the original cross-section.
+  const south = back - 0.24
+  const a: Point = [w, low, south],
+    b: Point = [0, low, south]
+  const c: Point = [0, ridge, mid],
+    d: Point = [w, ridge, mid]
+  const clay = 'agedClay:#67503f'
+  k.tri(a, b, c, clay, [
+    [0, 0],
+    [w, 0],
+    [w, slope],
+  ])
+  k.tri(a, c, d, clay, [
+    [0, 0],
+    [w, slope],
+    [0, slope],
+  ])
+  for (const x of [0, w]) {
+    const foot = eave - 0.1
+    for (const z of [south, 0.24])
+      panel(
+        k,
+        [
+          [x, foot, z],
+          [x, foot, mid],
+          [x, ridge, mid],
+          [x, low, z],
+        ],
+        red,
+        [x ? 1 : -1, 0, 0]
+      )
+  }
+}
+
+// The rear wall of the plant room (w160958911) meets the walk below
+// the eaves. Distances run west from the Clough end of the avenue face.
+const roomStart = 6.52,
+  roomEnd = 13.72
+
+function gutter(k: Kit, w: number, base: number) {
+  k.box(0, eave + 0.025, 0.23, w, 0.075, 0.135, iron)
+  k.rod(-w / 2, eave + 0.066, 0.299, w / 2, eave + 0.066, 0.299, 0.021, iron, 6)
+  for (let u = 0.28; u < w; u += 0.56) {
+    if (u + 0.027 > roomStart && u - 0.027 < roomEnd) continue
+    k.box(u - w / 2, eave - 0.068, 0.18, 0.054, 0.045, 0.28, 'enamel:#c6beaa', -0.51)
+  }
+  const from = 14.01 - w / 2
+  const to = from + 0.38
+  k.box(from, 2.2, 0.16, 0.3, 0.29, 0.25, iron)
+  k.box(from, 2.32, 0.17, 0.39, 0.068, 0.3, iron)
+  k.rod(from, 2.08, 0.14, to, 1.77, 0.096, 0.056, iron, 7)
+  k.cyl(to, (base + 1.8) / 2, 0.096, 0.056, 0.056, 1.8 - base, iron, 7)
+  for (const y of [0.24, 1.04, 1.76]) k.box(to, y, 0.079, 0.18, 0.058, 0.17, iron)
+}
 
 // U runs west from the Clough end, V north. The avenue side is blank.
 export function coveredWalk(k: Kit, p: Vec2[], base: number) {
@@ -17,9 +114,13 @@ export function coveredWalk(k: Kit, p: Vec2[], base: number) {
     k.box(0, 0.2, 0.01, w, 0.12, 0.06, brown)
     k.box(0, eave - 0.12, 0.04, w, 0.09, 0.12, brown)
     const n = Math.round(w / 0.24)
-    for (let i = 0; i < n; i++) k.box(w * ((i + 0.5) / n - 0.5), eave - 0.03, 0.06, 0.11, 0.09, 0.16, brown)
-    k.box(0, eave + 0.05, 0.22, w, 0.1, 0.1, iron)
-    pipe(k, w / 2 - 0.2, base, eave - 0.35)
+    for (let i = 0; i < n; i++) {
+      const u = (w * (i + 0.5)) / n
+      // Keep the bond across the join and omit only fully buried dentils.
+      if (u - 0.055 > roomStart && u + 0.055 < roomEnd) continue
+      k.box(u - w / 2, eave - 0.03, 0.06, 0.11, 0.09, 0.16, brown)
+    }
+    gutter(k, w, base)
   })
   const w = p[2][0]
   wall(k, p[0], p[1], base, eave, red)
@@ -67,18 +168,7 @@ export function coveredWalk(k: Kit, p: Vec2[], base: number) {
     }
   })
   const mid = p[3][1] / 2
-  roof(
-    k,
-    'x',
-    0,
-    w,
-    [
-      [p[3][1] - 0.24, eave + 0.02],
-      [mid, ridge],
-      [0.24, eave + 0.02],
-    ],
-    { finish: moss, floor: eave - 0.1, caps: [red, red] }
-  )
+  tiledWalk(k, w, p[3][1])
   // Boards under both eaves and round tiles on the ridge.
   for (const [a, b] of [
     [0, 0.24],
@@ -95,7 +185,7 @@ export function coveredWalk(k: Kit, p: Vec2[], base: number) {
       white,
       [0, -1, 0]
     )
-  k.rod(0, ridge, mid, w, ridge, mid, 0.085, 'brick:#c98673', 6)
+  k.rod(0, ridge, mid, w, ridge, mid, 0.085, 'brick:#937958', 6)
 }
 
 /** Boarded shelter with eight sides, open above a rail towards the path. */

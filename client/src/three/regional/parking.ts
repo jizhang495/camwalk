@@ -33,17 +33,20 @@ import { parkRoad } from './vineryParkPlan'
 type Car = (typeof parkedCars)[number]
 const hex = (paint: number) => '#' + paint.toString(16).padStart(6, '0')
 
-// Store the panels once, without a running fleet, moving wheels, driver
-// artwork or lamps. Every parked car stands on these three shapes.
-type Panel = [Point, Point, Point, Point, string]
+// Three shapes for the whole street. Vertex colours let the trim carry
+// a sky gradient and unlit reflector lenses without a separate material.
+type Corners = [string, string, string, string]
+type Panel = [Point, Point, Point, Point, string | Corners]
 function shape(panels: Panel[]) {
   const at: number[] = [],
     tint: number[] = [],
     color = new Color()
   for (const [a, b, c, d, paint] of panels) {
-    color.set(paint || '#ffffff')
-    for (const p of c === d ? [a, b, c] : [a, b, c, a, c, d]) {
-      at.push(...p)
+    const points = [a, b, c, d]
+    if (typeof paint === 'string') color.set(paint || '#ffffff')
+    for (const i of c === d ? [0, 1, 2] : [0, 1, 2, 0, 2, 3]) {
+      if (typeof paint !== 'string') color.set(paint[i])
+      at.push(...points[i])
       tint.push(color.r, color.g, color.b)
     }
   }
@@ -74,28 +77,98 @@ function plainWheel(): Panel[] {
     ]
   }).flat()
 }
+// Follow the rake of each pane. A low, slightly oblique change in tone
+// separates the darker cabin from the sky. Keep the side lights darker.
+function glazing(body: Panel[], a: Point, b: Point, c: Point, d: Point) {
+  const at = (p: Point, q: Point, t: number): Point => [
+    p[0] + (q[0] - p[0]) * t,
+    p[1] + (q[1] - p[1]) * t,
+    p[2] + (q[2] - p[2]) * t,
+  ]
+  const side = a[0] === b[0]
+  const left = at(a, d, side ? 0.44 : 0.26)
+  const right = at(b, c, side ? 0.26 : 0.14)
+  body.push([a, b, right, left, ['#141f24', '#1c292b', '#293b40', '#1a282a']])
+  if (side) {
+    body.push([left, right, c, d, ['#25373a', '#344648', '#4c5b62', '#2a363d']])
+  } else {
+    const l = at(a, d, 0.88)
+    const r = at(b, c, 0.88)
+    body.push([left, right, r, l, ['#263a40', '#42545a', '#5c7080', '#344b58']])
+    body.push([l, r, c, d, ['#344b58', '#5c7080', '#2c3942', '#1b2932']])
+  }
+}
+
+// One pair of swept, split headlamps and red lenses wrapping around
+// the rear corners. Mirror the winding and its tints together.
+function lenses(body: Panel[], side: number) {
+  const lens = (a: Point, b: Point, c: Point, d: Point, tint: Corners) => {
+    for (const p of [a, b, c, d]) p[0] *= side
+    if (side > 0) body.push([a, b, c, d, tint])
+    else body.push([b, a, d, c, [tint[1], tint[0], tint[3], tint[2]]])
+  }
+  lens(
+    [0.47, 0.546, 2.198],
+    [0.75, 0.533, 2.198],
+    [0.75, 0.623, 2.198],
+    [0.47, 0.585, 2.198],
+    ['#4e5b64', '#76818a', '#dce1da', '#a6b0b5']
+  )
+  lens(
+    [0.47, 0.585, 2.198],
+    [0.75, 0.623, 2.198],
+    [0.75, 0.685, 2.198],
+    [0.47, 0.642, 2.198],
+    ['#687579', '#91a3a9', '#e1dec9', '#d9e2e3']
+  )
+  lens(
+    [0.75, 0.533, 2.198],
+    [0.88, 0.568, 2.078],
+    [0.88, 0.69, 2.078],
+    [0.75, 0.685, 2.198],
+    ['#76818a', '#905f32', '#e3c693', '#e1dec9']
+  )
+  lens(
+    [0.75, 0.514, -2.198],
+    [0.456, 0.544, -2.198],
+    [0.456, 0.644, -2.198],
+    [0.75, 0.665, -2.198],
+    ['#802228', '#5e161a', '#b33b2e', '#d44836']
+  )
+  lens(
+    [0.898, 0.548, -2.048],
+    [0.75, 0.514, -2.198],
+    [0.75, 0.665, -2.198],
+    [0.898, 0.653, -2.048],
+    ['#75171a', '#802228', '#d44836', '#ad3026']
+  )
+}
+
 function templates() {
   const body: Panel[] = [],
     tyre: Panel[] = []
   const detail: Face = (a, b, c, d, color, patch) => {
-    const tint =
-      patch === driver || patch === glass
-        ? '#435462'
-        : patch === front
-          ? '#e9e8dc'
-          : patch === rear
-            ? '#dfb22d'
-            : hex(color)
-    body.push([a, b, c, d, tint])
+    if (patch === driver || patch === glass) glazing(body, a, b, c, d)
+    else if (patch === front) body.push([a, b, c, d, ['#989d97', '#b5b9ae', '#dbdccc', '#bec0b8']])
+    else if (patch === rear) body.push([a, b, c, d, ['#997525', '#a6791e', '#d6a62a', '#d0a333']])
+    else body.push([a, b, c, d, hex(color)])
   }
-  const shell = panelTools((a, b, c, d, color) =>
+  const shell = panelTools((a, b, c, d, color) => {
+    // Each band in carPanels is capped. Between the floor and roof
+    // the 19 hidden caps can instead pay for the visible fittings.
+    if (a[1] === c[1] && a[1] > 0.16 && a[1] < 1.465) return
     body.push([a, b, c, d, color === 0xffffff || color === 0xe4e4e4 ? '' : hex(color)])
-  )
+  })
   const trim = panelTools(detail)
   carPanels(shell, trim)
+  // The registration panels are unlettered. Dark mounts and a thin
+  // strip below the screen pick them out against pale bodywork.
+  trim.end(2.193, 0, 0.568, 0.403, 0.143, 0x222529)
+  trim.end(-2.19, 0, 0.568, 0.403, 0.143, 0x222529)
+  trim.end(1.2, 0, 1.32, 0.917, 0.017, 0x121b1f, undefined, 1.174)
   for (const s of [-1, 1]) {
-    trim.end(2.198, s * 0.6, 0.287, 0.485, 0.102, 0xbac5cc)
-    trim.end(-2.198, s * 0.6, 0.278, 0.47, 0.127, 0x8d2926)
+    trim.side(s * 0.853, -0.443, 0.123, 0.907, 0.431, 0x172026, undefined, s * 0.724)
+    lenses(body, s)
   }
   wheelPanels((a, b, c, d, color) => tyre.push([a, b, c, d, hex(color)]))
   const wheel = shape(tyre)

@@ -14,7 +14,12 @@
     {
       "name": "Lady Margaret Road entrance",
       "source": "https://www.geograph.org.uk/photo/8138637",
-      "windows": "25 August 2025. The low wraparound canopy with two distinct roof levels, timber framing and glazed screens sits below a taller gable with white-edged stair glass and a rectangular chimney."
+      "windows": "Stephen Craven, 25 August 2025. The lower street roof ends behind the brick return at a dark pipe. A broad louvred chimney rises behind the white verge. The stair glass has three tall lights with dark rails. Paired small windows in timber sit under the projecting upper cap, which stops short of the stairs."
+    },
+    {
+      "name": "Porters’ Lodge reception from Lady Margaret Road",
+      "source": "https://www.geograph.org.uk/photo/6999923",
+      "windows": "David Howard, 24 October 2021. At dusk the timber screen reveals the reception counter, an upright monitor and a shelf behind. The paired high windows, white-edged gable and horizontal chimney louvres identify the same corner as the 2025 daylight view."
     },
     {
       "name": "Oldham Hall extension",
@@ -35,7 +40,8 @@
   "issues": [
     "The regional estimate of 7.9 m to eaves and 10.5 m to ridge combines several wings. The separate roof planes use about 7.6 m and 11.05 m for the main range, 3.3 m for the lodge and about 3 m for the garden room.",
     "The entrance aligns with the mapped path on edge 16. Door widths, the roundel finish, exact glazing divisions, the recessed garden side, lantern and dormer sizes are estimates. Trees and the boundary wall obscure parts of the fronts in the photographs.",
+    "The street roof setback, vent width and clerestory divisions are estimated from the two views. First returns reach roughly 23.2 m AOD near the stack. The reception is a shallow model of the visible fittings. The dusk lighting and temporary notices are omitted.",
     "The public view stays on Lady Margaret Road. College House and the small court feature share this approach."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-29"
 }

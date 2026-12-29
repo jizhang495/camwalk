@@ -46,18 +46,45 @@ const place: Place = {
       )
       level(k, site.points, top + 0.12, lead)
     },
-    // House at the Old Field: a square of brick panels in a white frame
+    // Grange Road elevation on 25 August 2025. The low projecting
+    // beam ends at the corner. The next white roof belongs to the pavilion.
+    // https://www.geograph.org.uk/photo/8138657
     w147987918(k, site) {
       k.at(-806.4, 0, -342.5, -0.14, () =>
-        framedBlock(k, 13.2, 13.6, foot(k, site), [3.3, 6.3], 8.5, (_, w) => ({
-          glass: [
-            [0.85, 1],
-            [w / 2 - 0.65, 1.1],
-            [w / 2 + 0.65, 1.1],
-            [w - 0.85, 1],
-          ],
-          posts: [w / 2],
-        }))
+        framedBlock(k, 13.2, 13.6, foot(k, site), [3.3, 6.3], 8.5, (i, w) => {
+          if (i === 1)
+            return {
+              rows: [
+                [
+                  [0.85, 1],
+                  [3.62, 3.28, 'shutter'],
+                  [6.04, 1.06],
+                  [7.57, 1.08, 'door'],
+                  [12.6, 1.16, 'slot'],
+                ],
+                [
+                  [0.85, 1],
+                  [6.04, 1.14, 'blind'],
+                  [7.57, 1.14, 'blind'],
+                  [12.6, 1.16, 'slot'],
+                ],
+              ],
+              posts: [6.8],
+              canopy: 0.54,
+              plaque: 10.04,
+              paleStock: true,
+            }
+          return {
+            paleStock: true,
+            glass: [
+              [0.85, 1],
+              [w / 2 - 0.65, 1.1],
+              [w / 2 + 0.65, 1.1],
+              [w - 0.85, 1],
+            ],
+            posts: [w / 2],
+          }
+        })
       )
     },
     // Long cycle shelter, open to the path

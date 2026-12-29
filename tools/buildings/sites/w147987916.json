@@ -4,10 +4,15 @@
       "name": "Side towards the field",
       "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9062439.html",
       "windows": "6 September 2000: white concrete frame, buff brick panels and metal pyramid roofs."
+    },
+    {
+      "name": "Court corner and centre block from Grange Road, 25 August 2025",
+      "source": "https://www.geograph.org.uk/photo/8138657",
+      "windows": "Narrow opening lights at the near corner and in the higher return above it. Broad brick bays separated by white concrete posts and beams."
     }
   ],
   "issues": [
-    "The sides away from the field are estimates.",
+    "The hedge obscures the door sills. Ground-level openings and the far sides remain estimates.",
     "Heights come from the Environment Agency 1 m lidar of December 2019."
   ],
   "lastVerified": "2026-12-25"

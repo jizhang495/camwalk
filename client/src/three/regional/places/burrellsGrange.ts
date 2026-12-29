@@ -1,11 +1,14 @@
+import { rng } from '../../../art/pixel'
 import type { Vec2 } from '../../../geo'
 import { rigid, terrain, type Kit } from '../../kit'
+import { foliage, leafCard } from '../../plants'
 import { lodge } from '../burrellsLodge'
 import { brick, dark, stone } from '../burrellsParts'
+import { clippedHedge } from '../clippedHedge'
 import type { Place } from '../placePainters'
 import { along, boardFence, gardenWall, hedge, pave, shrub } from '../placeParts'
 import { red } from '../burrellsVillas'
-import { front, lanterns, piers, walls } from './plans/burrellsGrange'
+import { field, front, lanterns, piers, walls } from './plans/burrellsGrange'
 
 // Grange Road along Burrell's Field: boundaries, forecourts, and the main gate with its lodges.
 //   Hedge and fence of Whewell House, 24 April 2000:
@@ -49,10 +52,90 @@ function railing(k: Kit, a: Vec2, b: Vec2) {
   })
 }
 
+// Rough summer clip at Old Field. The top is uneven, with small sprays
+// catching the light across the pavement face. Keep the drive ends square.
+// Stephen Craven, 25 August 2025, https://www.geograph.org.uk/photo/8138657
+function fieldHedge(k: Kit, line: Vec2[], height: number) {
+  const random = rng(Math.round(line[0][1] * 100))
+  const { tints, light = 1 } = foliage('#89a342')
+  const [x0, start] = line[0],
+    [x1, end] = line[line.length - 1]
+  hedge(k, line, height, 0.71, '#98ad59', {
+    profile: [
+      [-0.35, 0, 0.4],
+      [-0.49, 0.25, 0.86],
+      [-0.5, 0.82, 1],
+      [-0.42, 0.96, 1.12],
+      [-0.18, 1, 1.08],
+      [0.28, 1, 1.05],
+      [0.48, 0.9, 0.98],
+      [0.5, 0.23, 0.8],
+      [0.38, 0, 0.48],
+    ],
+    repeat: 2.45,
+    variation: 0.87,
+    tips(a, b) {
+      const span = b[0][2] - a[0][2]
+      const n = Math.round(span * 17)
+      for (let i = 0; i < n; i++) {
+        const t = (i + random(1)) / n
+        const at = (j: number, axis: number) => a[j][axis] * (1 - t) + b[j][axis] * t
+        const top = i % 3 === 0
+        const h = top ? 0.16 + random(0.2) : 0.26 + random(0.24)
+        const x = at(2, 0) - (top ? random(0.24) : 0.007)
+        const y = top ? at(4, 1) - 0.16 : at(0, 1) + 0.18 + random(Math.max(0, height - h))
+        const z = at(2, 2),
+          lean = random(0.28) - 0.14
+        if (z <= start || z >= end) continue
+        const taper = Math.min(1, (z - start) * 2, (end - z) * 2)
+        const gain = light * (0.63 + random(0.74))
+        leafCard(
+          k,
+          (u, v) => [x + v * 0.031, y + v * h, z + (lean * v - u * h * 0.51) * taper],
+          tints[i % tints.length],
+          [0.54 * gain, 1.23 * gain]
+        )
+      }
+    },
+  })
+  // The walk abuts a thin bed of leaf litter below the tapered base.
+  pave(
+    k,
+    [
+      [x0 - 0.38, start],
+      [x0 + 0.35, start],
+      [x1 + 0.35, end],
+      [x1 - 0.38, end],
+    ],
+    -0.022,
+    'aggregate:#635239'
+  )
+}
+
+// The vegetation dips in front of the house, exposing the wire behind
+// it. The screen stays inside the continuous mapped hedge footprint.
+function fieldScreen(k: Kit, a: Vec2, b: Vec2) {
+  fieldHedge(k, [a, b], 0.83)
+  const wire = 'enamel:#393e31'
+  along(k, [a, b], 1.7, (w, _, last) => {
+    for (const x of last ? [-w / 2, w / 2] : [-w / 2]) k.box(x, 0.77, 0, 0.047, 1.74, 0.047, wire)
+    for (let i = 0; i < 6; i++) k.box(0, 0.78 + i * 0.165, 0, w, 0.012, 0.012, wire)
+    const count = Math.round(w / 0.094)
+    for (let i = 1; i < count; i++) k.box(w * (i / count - 0.5), 1.15, 0, 0.012, 0.94, 0.012, wire)
+  })
+}
+
 const place: Place = {
   *paint(k) {
     for (const [name, line, , height] of walls) {
-      if (name.startsWith('hedge')) hedge(k, line, height, 0.8, green)
+      if (name === 'hedge-f1') fieldHedge(k, line, height)
+      // Follow the change of plan segment at -341 without breaking the crown.
+      else if (name === 'hedge-f2') fieldHedge(k, [...line, field(-331.1)], height)
+      else if (name === 'hedge-f3') {
+        fieldScreen(k, field(-331.1), field(-327.8))
+        clippedHedge(k, [field(-327.8), line[1]], height, 0.8, '#a9be74', 1.8)
+      } else if (name === 'hedge-f4') clippedHedge(k, line, height, 0.8, '#a9be74', 1.8)
+      else if (name.startsWith('hedge')) hedge(k, line, height, 0.8, green)
       if (name.startsWith('wall')) gardenWall(k, line, height, red, cap, 0.24)
       if (name.startsWith('fence')) boardFence(k, line, height, '#94866f')
       if (name === 'rail') railing(k, line[0], line[1])

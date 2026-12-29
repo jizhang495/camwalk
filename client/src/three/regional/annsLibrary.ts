@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { yawOf } from '../streetPlan'
+import { windowGlass } from '../wallPanel'
 import {
   both,
   casement,
@@ -21,7 +22,7 @@ import {
   zinc,
 } from './annsCourt'
 import { northGable, streetFront } from './annsLibraryPlan'
-import { eachSide, pitch, sweep } from './selwynStone'
+import { bar, eachSide, pitch, sweep } from './selwynStone'
 
 // Masonry, gables, roof and lantern of the Bartlam Library and the Quarry
 // Whitehouse Auditorium, Selwyn College. Porphyrios Associates, on site from
@@ -32,7 +33,8 @@ import { eachSide, pitch, sweep } from './selwynStone'
 // (court side with the tower, June 2021)
 // https://www.sel.cam.ac.uk/node/5626 (north gable, roof and lantern from the air, undated)
 // https://www.sel.cam.ac.uk/alumni/anns-court-north (from the south-east, 2025)
-export const brick = 'brick:#ded0c8',
+// The Grange Road elevation shows fairly even red stretchers and very pale pointing.
+export const brick = 'brick:#edcdb7:#f6ebd4:0.84',
   ashlar = 'portland:#ded7c8',
   shadow = 'stone:#a39b8b',
   bronze = 'enamel:#3a3230',
@@ -147,11 +149,14 @@ export function endGable(
   ground: Light[] = [],
   sides = 11
 ) {
-  const w = gableHalf
+  // The entrance gable has the same separate stone surrounds as Grange Road.
+  const w = gableHalf,
+    entrance = doors.length > 0
   for (const x of [-1.95, 0, 1.95]) {
-    const first = light(x, 1.3, 5.45, 8.75, 0, 0.3),
+    const first = light(x, 1.3, 5.45, 8.75, 0, 0.3, entrance ? returnStone : undefined),
       second = light(x, 1.2, 11.1, 13.5, 0, 0.26, brick)
-    tall(k, first)
+    if (entrance) readingLight(k, first, true)
+    else tall(k, first)
     plain(k, second)
     lights.push(first, second)
   }
@@ -260,6 +265,117 @@ export function volute(k: Kit, x: number, s: number) {
   k.box(x + s * eye[0], eye[1], 0.02, 0.16, 0.16, 0.09, dress, 0, 0, 0.6)
 }
 
+const cutStone = 'honedStone:#fff0d7',
+  returnStone = 'honedStone:#d9c5a8'
+
+/** A soldier course over the Grange Road lights and service door. Return
+ * its cutout so the upright bricks sit flush with the surrounding wall. */
+export function brickHead(k: Kit, { x, w, spring }: Light): Light {
+  const l = x - w / 2,
+    r = x + w / 2,
+    high = spring + 0.225
+  quad(k, [l, spring, 0], [r, spring, 0], [r, high, 0], [l, high, 0], brick, [
+    [0, 0],
+    [0, -w],
+    [0.225, -w],
+    [0.225, 0],
+  ])
+  return light(x, w, spring, high, 0, 0)
+}
+
+/** The reading room has a light backing behind the bronze bars. */
+function readingLight(k: Kit, o: Light, framed: boolean) {
+  const { x, w, sill, spring, depth } = o,
+    height = spring - sill,
+    centre = (sill + spring) / 2,
+    transom = sill + height * (framed ? 0.74 : 0.66),
+    z = -depth
+  if (framed) {
+    // Each surround stands alone. Leave a strip of brick between the raised outer fillets.
+    for (const s of both) {
+      k.box(x + s * (w / 2 + 0.103), centre, 0.02, 0.206, height, 0.1, cutStone)
+      k.box(x + s * (w / 2 + 0.174), centre, 0.075, 0.052, height, 0.07, returnStone)
+    }
+    k.box(x, spring + 0.103, 0.02, w + 0.412, 0.206, 0.1, cutStone)
+    k.box(x, spring + 0.174, 0.075, w + 0.4, 0.052, 0.07, returnStone)
+  } else k.box(x, sill - 0.05, 0.03, w + 0.22, 0.11, 0.24, cutStone)
+  // The light above the transom looks darker in the June view. Both panes
+  // still use the moving sky reflection, with one gradient across each pair.
+  const lower = framed ? 'glass:#d9ecfb' : 'glass:#9baec7',
+    upper = framed ? 'glass:#92a1b5' : 'glass:#697d94'
+  windowGlass(k, x, (sill + transom) / 2, z, w, transom - sill, 0, false, lower)
+  windowGlass(k, x, (transom + spring) / 2, z, w, spring - transom, 0, false, upper)
+  for (const s of both) {
+    k.box(x + s * (w / 2 - 0.04), centre, z + 0.034, 0.08, height, 0.078, bronze)
+    k.box(x, centre + s * (height / 2 - 0.04), z + 0.034, w - 0.16, 0.08, 0.078, bronze)
+  }
+  k.box(x, centre, z + 0.035, 0.085, height - 0.16, 0.08, bronze)
+  k.box(x, transom, z + 0.045, w - 0.16, 0.1, 0.1, bronze)
+}
+
+/** Carved stone above the upper lights. The tiny charges and inscription are indistinct. */
+function streetShield(k: Kit) {
+  const recessed = 'honedStone:#a19a8b',
+    field = 'honedStone:#e4d2b7'
+  k.box(0, 14.93, 0.02, 1.63, 1.55, 0.14, field)
+  k.box(0, 14.02, 0.02, 1.63, 0.26, 0.16, cutStone)
+  k.box(0, 14.16, 0.095, 1.64, 0.035, 0.035, recessed)
+  const outline: Vec2[] = [
+    [-0.55, 16.06],
+    [-0.55, 15.18],
+    [-0.5, 14.88],
+    [-0.34, 14.57],
+    [0, 14.29],
+    [0.34, 14.57],
+    [0.5, 14.88],
+    [0.55, 15.18],
+    [0.55, 16.06],
+    [-0.55, 16.06],
+  ]
+  for (let i = 1; i < outline.length; i++) {
+    const a = outline[i - 1],
+      b = outline[i]
+    k.tri([0, 15.2, 0.18], [...a, 0.18], [...b, 0.18], field)
+    quad(k, [...b, 0.18], [...a, 0.18], [...a, 0], [...b, 0], recessed)
+  }
+  bar(k, outline, 0.225, 0.05, 0.05, cutStone)
+  bar(
+    k,
+    [
+      [0, 14.36],
+      [0, 16.01],
+    ],
+    0.205,
+    0.034,
+    0.03,
+    recessed
+  )
+  // Suggest the paired groups on the left and the slanting band on the right.
+  for (const x of [-0.385, -0.15])
+    for (const y of [15.18, 15.68]) {
+      const mark: Vec2[] = [
+        [x - 0.07, y],
+        [x, y - 0.11],
+        [x + 0.07, y],
+        [x, y + 0.11],
+        [x - 0.07, y],
+      ]
+      bar(k, mark, 0.214, 0.038, 0.036, returnStone)
+    }
+  for (const y of [15.48, 15.8])
+    bar(
+      k,
+      [
+        [0.03, y],
+        [0.485, y - 0.66],
+      ],
+      0.215,
+      0.045,
+      0.04,
+      returnStone
+    )
+}
+
 /** Shaped gable to Grange Road, four bays over a rusticated stone front. */
 export function streetGable(k: Kit, w: number, base: number, deep: number) {
   const h = w / 2,
@@ -278,11 +394,11 @@ export function streetGable(k: Kit, w: number, base: number, deep: number) {
   const line: Vec2[] = [[-h, shoulder], ...quarter, ...crown, ...mirror(quarter), [h, shoulder]]
   const lights: Light[] = []
   for (const x of [-2.925, -0.975, 0.975, 2.925]) {
-    const first = light(x, 1.25, 5.85, 9.1, 0, 0.3),
+    const first = light(x, 1.25, 5.85, 9.1, 0, 0.3, returnStone),
       second = light(x, 1.15, 11.15, 13.6, 0, 0.26, brick)
-    tall(k, first, 0.33)
-    plain(k, second)
-    lights.push(first, second)
+    readingLight(k, first, true)
+    readingLight(k, second, false)
+    lights.push(first, second, brickHead(k, second))
   }
   // The stone front below covers the wall round its own openings.
   const rooms = [-2.925, -0.975, 0.975, 2.925].map((x) => light(x, 1.02, 0.62, 3.2, 0, 0))
@@ -299,53 +415,30 @@ export function streetGable(k: Kit, w: number, base: number, deep: number) {
     [0.29, 0.16, 0.38],
     [0.4, 0.08, 0.3],
   ])
-  // College shield in a square stone. The charges are only hinted at.
-  k.box(0, 14.95, 0, 1.5, 1.72, 0.16, dress)
-  k.box(0, 14.06, 0.03, 1.62, 0.12, 0.22, dress)
-  const shield: Vec2[] = [
-    [-0.5, 15.58],
-    [-0.5, 14.95],
-    [-0.38, 14.58],
-    [0, 14.24],
-    [0.38, 14.58],
-    [0.5, 14.95],
-    [0.5, 15.58],
-  ]
-  for (let i = 1; i < shield.length; i++) {
-    const [a, y] = shield[i - 1],
-      [b, v] = shield[i]
-    k.tri([0, 15.2, 0.14], [a, y, 0.14], [b, v, 0.14], dress)
-    quad(k, [b, v, 0.14], [a, y, 0.14], [a, y, 0.08], [b, v, 0.08], shadow)
-  }
-  k.tri([0, 15.2, 0.14], [0.5, 15.58, 0.14], [-0.5, 15.58, 0.14], dress)
-  k.box(0, 14.95, 0.145, 0.03, 1.2, 0.03, shadow)
-  k.box(-0.25, 15.1, 0.145, 0.06, 0.7, 0.03, shadow)
-  k.box(-0.25, 15.22, 0.145, 0.38, 0.06, 0.03, shadow)
-  for (const y of [15.4, 15.08]) {
-    k.box(0.18, y, 0.145, 0.22, 0.05, 0.03, shadow, 0, 0, 0.6)
-    k.box(0.33, y, 0.145, 0.22, 0.05, 0.03, shadow, 0, 0, -0.6)
-  }
+  streetShield(k)
 
   // Stone front of the auditorium with four deep square openings.
   const { out } = streetFront,
-    r = h - 0.02
-  const doors = [-2.925, -0.975, 0.975, 2.925].map((x) => light(x, 1.02, 0.62, 3.2, 0, 0.72, ashlar))
+    r = h - 0.02,
+    front = 'honedStone:#e5d9bd',
+    joint = 'honedStone:#716c61'
+  const doors = [-2.925, -0.975, 0.975, 2.925].map((x) => light(x, 1.02, 0.62, 3.2, 0, 0.72, front))
   k.at(0, 0, out, 0, () => {
-    pierced(k, -r, r, base, 4.6, ashlar, doors)
+    pierced(k, -r, r, base, 4.6, front, doors)
     for (const o of doors) casement(k, o, 1, [], bronze)
     const piers = [-r, ...doors.flatMap((o) => [o.x - 0.51, o.x + 0.51]), r]
     for (const y of [0.98, 1.72, 2.46])
       for (let i = 0; i < piers.length; i += 2)
-        k.box((piers[i] + piers[i + 1]) / 2, y, 0, piers[i + 1] - piers[i], 0.035, 0.012, shadow)
-    for (const y of [3.22, 3.92]) k.box(0, y, 0, 2 * r, 0.035, 0.012, shadow)
+        k.box((piers[i] + piers[i + 1]) / 2, y, 0, piers[i + 1] - piers[i], 0.035, 0.012, joint)
+    for (const y of [3.22, 3.92]) k.box(0, y, 0, 2 * r, 0.035, 0.012, joint)
     k.box(0, (base + 0.5) / 2, 0.01, 2 * r + 0.08, 0.5 - base, 0.12, ashlar)
     band(k, -r, r, 4.5, 4.74, 0.2, [1, 1])
     band(k, -r, r, 4.74, 5.12, 0.4, [1, 1])
     k.box(0, 5.42, -0.14, 2 * r + 0.16, 0.6, 0.5, ashlar)
-    k.box(0, 5.77, -0.16, 2 * r + 0.24, 0.12, 0.56, dress)
+    k.box(0, 5.77, -0.16, 2 * r + 0.24, 0.12, 0.56, cutStone)
   })
   for (const s of both)
-    k.at(s * r, 0, out / 2, (s * Math.PI) / 2, () => panel(k, -out / 2, out / 2, base, 4.6, 0, ashlar))
+    k.at(s * r, 0, out / 2, (s * Math.PI) / 2, () => panel(k, -out / 2, out / 2, base, 4.6, 0, front))
 }
 
 /** Box dormer in dark metal with a flat roof, set back behind the parapet. */

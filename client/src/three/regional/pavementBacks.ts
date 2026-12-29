@@ -1,7 +1,7 @@
 import { region } from '../../geo/region'
 import { terrain, type Kit } from '../kit'
 import { raisedFootway, roadSection } from './footways'
-import { studies } from './streetStudies'
+import { walkFinish } from './roadFinish'
 
 type Point = [number, number, number]
 /**
@@ -22,7 +22,7 @@ export function backPavement(
   if (k.scope !== 'district') return
   const road = region.roads.find((r) => r.id === way)
   if (!road?.points[index + 1]) return
-  const finish = studies.get(way)?.tarmac ? 'asphalt:#aaa6a0' : 'pavement:#cbc5b9'
+  const finish = walkFinish(way, index, side)
   const [p, q] = [road.points[index], road.points[index + 1]]
   const axis = Math.abs(q[0] - p[0]) > Math.abs(q[1] - p[1]) ? 0 : 2
   const [first, last] = typeof deep === 'number' ? [deep, deep] : deep

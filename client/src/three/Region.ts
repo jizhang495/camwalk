@@ -35,6 +35,7 @@ import { homePlans } from './regional/homePlan'
 import { footWidth } from './regional/roadSection'
 import { packsFor, painters } from './regional/placePainters'
 import { placeHomes, places, placeTrees, placeWays } from './regional/places'
+import { oldFieldPaint } from './regional/places/plans/grangeRefuge'
 import { collegeGrounds, collegeSpan, collegeTile, collegeWays } from './regional/stEdmundsGrounds'
 import { collegeTrees } from './regional/stEdmundsPlan'
 import { absolute, inSections, rigid, terrain, type Kit } from './kit'
@@ -166,7 +167,12 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
         band(r - 0.025, r + 0.025, 0.001, 'marking:#d7b653', 0, limit)
       }
   } else if (dashed) {
-    repeat(6, 1.985, 1.86, (s, t) => band(-0.055, 0.055, y + 0.006, 'marking:#d9d7c7', s, t))
+    repeat(6, 1.985, 1.86, (s, t) => {
+      // The kerb island at Old Field has tapered lines instead of centre dashes.
+      const at = start + s * d
+      if (f.id === oldFieldPaint.road && at >= oldFieldPaint.from && at < oldFieldPaint.to) return
+      band(-0.055, 0.055, y + 0.006, 'marking:#d9d7c7', s, t)
+    })
   }
   // Drop the pavement at junctions. Keep separately modelled approaches
   // flush so their own crossings and apron surfaces take priority.
@@ -443,8 +449,10 @@ function chunks() {
       for (const f of c.grass) {
         terrain(k, () => {
           const field = ['meadow', 'farmland', 'grassland'].includes(f.tags.landuse)
-          for (const part of dryGrass(f))
-            plane(k, part, field ? -0.054 : -0.046, field ? 'grass:#9cac59' : 'grass:#78a556')
+          // The rough grass east of Horse Chestnut Avenue is paler than
+          // the lawns. Its tall margins are in places/chestnutMeadow.ts.
+          const finish = f.id === 'w1178636690' ? 'grass:#9cb774' : field ? 'grass:#9cac59' : 'grass:#78a556'
+          for (const part of dryGrass(f)) plane(k, part, field ? -0.054 : -0.046, finish)
         })
         yield
       }

@@ -5,6 +5,8 @@ import { studies } from './streetStudies'
 
 /** Retain the unsurveyed pavement on the other side and beyond the junction. */
 export function walkFinish(id: string, segment: number, side: number, corner = false) {
+  // Chesterton Road by the Cam. The rear path meets this same asphalt.
+  if (id === 'w49062879' && side === -1 && (segment === 1 || segment === 2)) return 'asphalt:#948e84'
   const study = studies.get(id)
   const local = study?.walks?.find(([i, s]) => i === segment && s === side)
   return local?.[2] ?? (study?.tarmac || corner ? 'asphalt:#aaa6a0' : 'pavement:#cbc5b9')
@@ -14,6 +16,9 @@ export function walkFinish(id: string, segment: number, side: number, corner = f
 // may still supply a surveyed cross section, forecourt or bridge surface.
 export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = false, index = 0): string {
   if (rail) return stationTracks.has(id) ? 'aggregate:#816854' : 'asphalt:#a79584'
+  if (id === 'w1416242908' && (index === 3 || index === 4)) return walkFinish('w49062879', 1, -1)
+  // Brooklands Avenue. One asphalt path along the meadow past the fork.
+  if (id === 'w87281292' && index <= 3) return walkFinish('w3997799', 2, -1)
   // The dark carriageways on either side of the island at Mitcham’s Corner.
   if (id === 'w3994613' || id === 'w3994614') return 'asphalt:#8e9093'
   // Warm exposed aggregate past Whittle, fading to the default beyond the bend.
@@ -27,6 +32,11 @@ export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = fa
     return walkFinish('w52614856', 4, 1)
   // Staff path on ballast between Mill Road and Coldham's Lane.
   if (id === 'w1183464763') return 'aggregate:#a89f92'
+  // Keep the distant surface continuous with the gravel lane at Clare Road.
+  if (id === 'w3997876') return 'aggregate:#969288'
+  // Horse Chestnut Avenue. Estimate the same trodden grass on the short
+  // link from the Ridgeway as on the field path. Geograph 7395660, May 2022.
+  if (id === 'w1234933084' || id === 'w1234933086') return 'grass:#96ad67'
   if (id === 'w43407810' || id === 'w947874751') return 'asphalt:#94928e'
   if (id === 'w53580498' || id === 'w3992990' || id === 'w3992971') return 'asphalt:#9c9e9f'
   const { highway, surface } = tags
