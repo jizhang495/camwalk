@@ -2,6 +2,7 @@ import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel, wallProfile } from '../foundations'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
+import { windowGlass } from '../wallPanel'
 import { sheet } from './placeParts'
 
 // The kit of parts of the Triangle flats, 2003 to 2006: galvanised balcony
@@ -27,6 +28,13 @@ const rail = 'metal:#a9adad',
     clad: 'perforated:#d9dbd8',
   }
 export type Tint = keyof typeof louvre
+const parkLouvre = {
+  blue: 'ribbedMetal:#1e5490',
+  grey: 'ribbedMetal:#4b748b',
+  green: 'ribbedMetal:#206f34',
+  pale: 'ribbedMetal:#84aa91',
+  clad: 'ribbedMetal:#a4a9a6',
+}
 /** Centre from the left end of the elevation, colour and width. */
 export type Louvre = [x: number, tint: Tint, width?: number]
 
@@ -163,9 +171,83 @@ export type Frame = {
   open?: [left: boolean, right: boolean]
   /** Where the wall behind begins, if the balconies run on past it. */
   from?: number
+  /** Open railings, shaded doorways and sliding screens facing Mill Park. */
+  parkFront?: boolean
 }
 export const roofLevel = (f: Pick<Frame, 'plinth' | 'storey'>, storeys: number) =>
   f.plinth + storeys * f.storey + 0.3
+
+// A ruled sheet is opaque. Leave air between the balusters so the doors are
+// visible down to the sill. Each upright is one two-sided strip of steel.
+function parkRail(k: Kit, x: number, X: number, y: number, h: number, z: number) {
+  const n = Math.round((X - x) / 0.15)
+  for (let i = 0; i < n; i++) {
+    const u = x + ((i + 0.5) * (X - x)) / n
+    if (i % 8 === 0) plane(k, u - 0.02, u + 0.02, y - 0.08, y + h, z + 0.01, steel)
+    else plane(k, u - 0.011, u + 0.011, y, y + h, z, 'metal:#878c8b')
+  }
+  k.box((x + X) / 2, y + h, z, X - x, 0.05, 0.06, rail)
+  plane(k, x, X, y - 0.03, y, z, steel)
+}
+
+/** The top storey sits under an open steel frame. Shade the heads of the
+ * other bays under the projecting decks, keeping the brick courses aligned. */
+function parkWall(k: Kit, x: number, X: number, n: number, frame: Frame) {
+  const { plinth, storey, depth, brick = 3 } = frame
+  const z = -depth
+  for (let f = 0; f < n; f++) {
+    const y = plinth + f * storey,
+      Y = f === n - 1 ? roofLevel(frame, n) : y + storey,
+      finish = f < brick ? 'stock:#aa988d:#84796e:0.76' : 'matte:#b7bfbe',
+      shade = f === n - 1 ? 0.85 : 0.18
+    k.tri([x, y, z], [X, y, z], [X, Y, z], finish, undefined, [1, 1, shade])
+    k.tri([x, y, z], [X, Y, z], [x, Y, z], finish, undefined, [1, shade, shade])
+    if (f >= brick)
+      for (let h = y + 0.38; h < Y - 0.22; h += 0.38) plane(k, x, X, h, h + 0.018, z + 0.012, 'matte:#878982')
+  }
+}
+
+// The round, unlit bulkhead between the doors, clearest across Mill Park.
+function bulkhead(k: Kit, x: number, y: number, z: number) {
+  k.box(x, y, z + 0.04, 0.28, 0.19, 0.08, 'metal:#454847')
+  const lens = '#c5c4b8'
+  plane(k, x - 0.07, x + 0.07, y - 0.073, y + 0.073, z + 0.1, lens)
+  for (const s of [-1, 1])
+    k.tri(
+      [x + s * 0.07, y - s * 0.073, z + 0.1],
+      [x + s * 0.12, y, z + 0.1],
+      [x + s * 0.07, y + s * 0.073, z + 0.1],
+      lens
+    )
+}
+
+// Run the folds across the shutter at an estimated 80 mm pitch. The shared
+// ribbed finish filters out the folds at distance instead of forming bands.
+function parkScreen(k: Kit, a: number, b: number, y: number, head: number, tint: Tint) {
+  const z = -0.03,
+    u = ((head - y) * 0.2) / 0.08,
+    v = b - a
+  k.tri([a, y, z], [b, y, z], [b, head, z], parkLouvre[tint], [
+    [0, v],
+    [0, 0],
+    [u, 0],
+  ])
+  k.tri([a, y, z], [b, head, z], [a, head, z], parkLouvre[tint], [
+    [0, v],
+    [u, 0],
+    [u, v],
+  ])
+  for (const x of [a, b]) plane(k, x - 0.019, x + 0.019, y, head, -0.017, steel)
+}
+
+// Slim frames stand proud of the glazing. The glass is behind the jambs but
+// just clear of the weatherboards, at the back of the balcony.
+function parkDoor(k: Kit, x: number, y: number, z: number, seed: number) {
+  const trim = '#c8c9c0'
+  for (const s of [-1, 1]) k.box(x + s * 0.49, y + 1.1, z + 0.05, 0.065, 2.2, 0.1, trim)
+  for (const v of [0, 2.13]) plane(k, x - 0.46, x + 0.46, y + v, y + v + 0.07, z + 0.095, trim)
+  windowGlass(k, x, y + 1.1, z + 0.032, 0.92, 2.06, seed, false, seed % 3 ? undefined : 'glass:#79807d')
+}
 
 /** A whole balcony front with the wall behind it. */
 export function balconies(k: Kit, base: number, frame: Frame) {
@@ -180,8 +262,11 @@ export function balconies(k: Kit, base: number, frame: Frame) {
     brick = 3,
     open = [true, true],
     from = -Infinity,
+    parkFront,
   } = frame
-  const last = lines.length - 1
+  const last = lines.length - 1,
+    posts = parkFront ? 'metal:#383c3f' : steel,
+    guard = parkFront ? parkRail : bars
   for (let i = 0; i < last; ) {
     let j = i
     while (j < last && storeys[j] === storeys[i]) j++
@@ -194,26 +279,34 @@ export function balconies(k: Kit, base: number, frame: Frame) {
     // Dark louvres to the half-sunk car park
     ruled(k, [x, X, base, plinth - 0.24, -0.2], 'perforated:#5d6367', (plinth - base) / 0.12, 0.1)
     const change = plinth + Math.min(n, brick) * storey
-    plane(k, left, X, plinth, change, -depth, buff)
-    if (top - change > 0.4) boards(k, left, X, change, top, -depth)
-    k.box((left + X) / 2, top - 0.13, -depth + 0.06, X - left, 0.34, 0.14, frameWhite)
+    if (parkFront) parkWall(k, left, X, n, frame)
+    else {
+      plane(k, left, X, plinth, change, -depth, buff)
+      if (top - change > 0.4) boards(k, left, X, change, top, -depth)
+    }
+    // The white parapet on the park elevation rises above the frame.
+    k.box((left + X) / 2, top + (parkFront ? 0.1 : -0.13), -depth + 0.06, X - left, 0.34, 0.14, frameWhite)
     for (let f = 0; f < n; f++) {
       const y = plinth + f * storey
-      k.box(mid, y - 0.125, -depth / 2, w, 0.25, depth, 'matte:#74787a')
-      bars(k, x, X, y + 0.08, 1.04, -0.11)
+      if (parkFront) {
+        // Recess the dark soffit behind the posts and the lips of the steel beam.
+        k.box(mid, y - 0.14, -(depth + 0.06) / 2, w, 0.28, depth - 0.06, 'matte:#333436')
+        for (const v of [-0.26, -0.02]) k.box(mid, y + v, -0.04, w, 0.04, 0.04, posts)
+      } else k.box(mid, y - 0.125, -depth / 2, w, 0.25, depth, 'matte:#74787a')
+      guard(k, x, X, y + 0.08, 1.04, -0.11)
     }
     // The frame stands open above the roof.
-    for (const z of [-0.075, -depth]) k.box(mid, top + crown - 0.07, z, w, 0.14, 0.14, steel)
+    for (const z of [-0.075, -depth]) k.box(mid, top + crown - 0.07, z, w, 0.14, 0.14, posts)
     const rafters = Math.round(w / 5)
     for (let r = 0.5; r < rafters; r++)
-      k.box(x + (r / rafters) * w, top + crown - 0.07, -depth / 2, 0.08, 0.1, depth, steel)
+      k.box(x + (r / rafters) * w, top + crown - 0.07, -depth / 2, 0.08, 0.1, depth, posts)
     i = j
   }
   // Side of an end balcony or of a taller part, seen from the lower roof
   const side = (i: number, s: number, from: number, to: number) =>
     k.at(lines[i], 0, 0, (s * Math.PI) / 2, () => {
       const [a, b] = s < 0 ? [-depth, 0] : [0, depth]
-      for (let f = from; f < to; f++) bars(k, a, b, plinth + f * storey + 0.08, 1.04, -0.05)
+      for (let f = from; f < to; f++) guard(k, a, b, plinth + f * storey + 0.08, 1.04, -0.05)
       if (!from) ruled(k, [a, b, base, plinth - 0.24, -0.06], 'perforated:#5d6367', (plinth - base) / 0.12, 0.1)
     })
   lines.forEach((x, i) => {
@@ -221,10 +314,10 @@ export function balconies(k: Kit, base: number, frame: Frame) {
       r = storeys[i] ?? 0,
       top = roofLevel(frame, Math.max(l, r)) + crown
     const u = Math.min(lines[last] - 0.075, Math.max(lines[0] + 0.075, x))
-    k.box(u, (base + top) / 2, -0.075, 0.15, top - base, 0.15, steel)
+    k.box(u, (base + top) / 2, -0.075, 0.15, top - base, 0.15, posts)
     const stub = roofLevel(frame, Math.min(l || r, r || l)) - 0.1
-    k.box(u, (stub + top) / 2, -depth, 0.12, top - stub, 0.12, steel)
-    k.box(u, top - 0.07, -depth / 2, 0.12, 0.14, depth, steel)
+    k.box(u, (stub + top) / 2, -depth, 0.12, top - stub, 0.12, posts)
+    k.box(u, top - 0.07, -depth / 2, 0.12, 0.14, depth, posts)
     if (l !== r && (l < r ? i || open[0] : i < last || open[1]))
       side(i, l < r ? -1 : 1, Math.min(l, r), Math.max(l, r))
     // Coloured screens part the balconies of neighbouring flats.
@@ -247,14 +340,25 @@ export function balconies(k: Kit, base: number, frame: Frame) {
       mid = (lines[b] + lines[b + 1]) / 2
     for (let f = 0; f < storeys[b]; f++) {
       const y = plinth + f * storey
+      if (parkFront && w > 3) bulkhead(k, mid, y + 2.1, -depth)
       if (w > 3)
         for (const s of [-1, 1]) {
           const u = mid + s * w * 0.21
+          if (parkFront) {
+            parkDoor(k, u, y, -depth, b * 23 + f * 5 + s)
+            continue
+          }
           plane(k, u - 0.6, u + 0.6, y, y + 2.2, -depth + 0.02, frameWhite)
           plane(k, u - 0.44, u + 0.44, y + 0.12, y + 2.06, -depth + 0.034, glass)
         }
-      for (const [u, tint, wide = 0.95] of panels(b, f))
-        ruled(k, [u - wide / 2, u + wide / 2, y, y + storey - 0.25, -0.03], louvre[tint], 19, 0.19)
+      for (const [u, tint, wide = 0.95] of panels(b, f)) {
+        const a = u - wide / 2,
+          c = u + wide / 2
+        if (parkFront) {
+          const head = f === storeys[b] - 1 ? roofLevel(frame, storeys[b]) + crown - 0.14 : y + storey - 0.28
+          parkScreen(k, a, c, y, head, tint)
+        } else ruled(k, [a, c, y, y + storey - 0.25, -0.03], louvre[tint], 19, 0.19)
+      }
     }
   }
 }

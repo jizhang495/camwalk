@@ -1,7 +1,8 @@
 import type { BuildingDetail } from './types'
-import { deck } from '../regional/accordiaParts'
+import { panel as masonry } from '../regional/homeFinish'
 import { glazed, walls } from '../regional/placeParts'
 import { panel } from '../wallPanel'
+import { teachingBrick, teachingHeight, teachingRoof, teachingWall } from './mcIntyreTeaching'
 
 // Donald McIntyre Building. The map gives the actual sweep of the library,
 // including the little drum above the east approach. The teaching wing on
@@ -9,25 +10,28 @@ import { panel } from '../wallPanel'
 const metal = 'metal:#424e50'
 const wood = '#a47550'
 const pale = '#c69b68'
-const brick = 'brick:#bf805d'
 const h = 12.14
 const model: BuildingDetail = {
   id: 'w43210211',
   name: 'Faculty of Education',
   aliases: ['Donald McIntyre Building'],
   view: [1338.2, 1931.3, 1321, 1931.6, 5.3],
-  wall: brick,
-  eaves: h,
+  wall: teachingBrick.tint,
+  eaves: teachingHeight,
   roofRise: 0,
   mass(k, site) {
     walls(k, site, h, ({ w }, base, i) => {
+      if (i <= 3 || i >= 25) {
+        k.at(-w / 2, 0, 0, 0, () => teachingWall(k, i, w, base))
+        return
+      }
       const library = i >= 5 && i <= 22
       const door = i === 4 || i === 24
       const count = Math.max(1, Math.round(w / (library ? 1.83 : 3.03)))
       const pitch = w / count
       const left = -w / 2
-      k.box(0, (h + base) / 2, -0.09, w + 0.025, h - base, 0.18, library ? 'glass:#4c656e' : brick)
       if (library) {
+        k.box(0, (h + base) / 2, -0.09, w + 0.025, h - base, 0.18, 'glass:#4c656e')
         // Three banks of tall glazing behind glulam fins and boarded spandrels.
         const drum = i >= 6 && i <= 13
         for (let j = 0; j < count; j++) {
@@ -48,7 +52,8 @@ const model: BuildingDetail = {
         k.box(0, h, 0.34, w + (drum ? 0.41 : 0.17), 0.24, drum ? 1.05 : 1.97, metal)
         return
       }
-      k.box(0, h, 0.03, w + 0.12, 0.22, 0.56, metal)
+      masonry(k, left, w / 2, base, h, 0, teachingBrick)
+      if (i !== 24) k.box(0, h, 0.03, w + 0.12, 0.22, 0.56, metal)
       for (let j = 0; j < count; j++) {
         const x = left + (j + 0.5) * pitch
         for (let floor = 0; floor < 3; floor++) {
@@ -71,7 +76,7 @@ const model: BuildingDetail = {
         }
       }
     })
-    deck(k, site.points, h, 'metal:#777e7e')
+    teachingRoof(k, site.points, h)
     // Raised glazed ridge following the central circulation street.
     k.at(1298.6, h, 1929, Math.atan2(11.2, 36.1), () => {
       k.box(0, 0.62, 0, 41.3, 1.24, 3.41, 'glass:#58737c')

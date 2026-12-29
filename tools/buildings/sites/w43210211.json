@@ -7,6 +7,12 @@
       "windows": "University account of the 2005 opening places brick teaching rooms facing the college to the south, with a central circulation street and timber to the north."
     },
     {
+      "name": "Donald McIntyre Building · Harrison Drive teaching wing",
+      "address": "Faculty of Education, Hills Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Faculty_of_Education_-_geograph.org.uk_-_7172057.jpg",
+      "windows": "Mr Ignavy, 17 April 2022, CC BY-SA 2.0. From the southwest, four levels of broad transomed lights turn the west corner above dark boarded spandrels. Warm pale brick separates the west windows from a projecting glazed bay over a tall narrow light. The long return has two-storey bays between brick piers, an upper ribbon of glazing and a second projection. A slender aerial rises behind the west parapet."
+    },
+    {
       "name": "Library and entrance",
       "source": "https://www.cambridge2000.com/cambridge2000/html/2005/P31317282.html",
       "windows": "2005 view records curved glulam and the undulating north library glazing. On the imported map the east entrance lies at the end of w1214790637."
@@ -18,6 +24,8 @@
     }
   ],
   "issues": [
-    "No regional EA range. Height, roof steps, head detail, fin spacing, rear door and internal floor levels are estimates."
-  ]
+    "No regional EA range. The teaching parapet at 14 m and 3.47 m floor spacing are estimated from the 2022 photograph and mapped wall turns. The lower library roof, step in plan, rooftop screen, fin spacing, rear door and internal levels are estimates.",
+    "Bright sun affects the apparent peach brick and reflected glass. The oriel plans, 1.58 m projections, dark recesses below them, partly screened ground floor and distant bay counts are inferred from one oblique view."
+  ],
+  "lastVerified": "2026-12-28"
 }

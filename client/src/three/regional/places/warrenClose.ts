@@ -53,8 +53,11 @@ import plan, {
 } from './plans/warrenClose'
 
 // Warren Close, Vinter Terrace and the Triangle flats, built about 2003 to 2006.
-// Geograph photographs, CC BY-SA 2.0. Block B from the park: 8046034, John
-// Sutton, 14 May 2025. Block C from the park: 7354650, Mr Ignavy, 30 May 2022,
+// Geograph photographs, CC BY-SA 2.0. Block B from the park, John Sutton:
+// https://www.geograph.org.uk/photo/1778009 (30 March 2010, clear view of the
+// railings before CB1) and https://www.geograph.org.uk/photo/8046034 (14 May
+// 2025, sliding screens). Block C across Mill Park, John Sutton, 26 May 2018:
+// https://www.geograph.org.uk/photo/5790597 and 7354650, Mr Ignavy, 30 May 2022,
 // and its north end: 1041328, Sebastian Ballard, 31 July 2008. Courtyard: 994328
 // and 1083156, 2008. South ends and gate: 7094931, 15 January 2022. Vinter
 // Terrace: 1084626, 2008. Warren Close: 7563754 and 7563756, 30 July 2023, and
@@ -66,11 +69,12 @@ import plan, {
 
 const groundAt = (k: Kit, site: Feature, x: number) => k.ground(x, 0.4) - foundationLevel(site)
 
-/** Panels of Block B as left edge, colour, from the ground up. The first two rows are partly hidden by trees. */
+/** Panels of Block B from the ground up, as colour and left edge. Use the
+ * 2010 view for the two rows partly hidden by trees in 2025. */
 const blockB = (
   [
-    'B1.4 G5 N9 B13.1 P20.1 G23',
-    'B1.4 G5 N9 B13.1 P20.1 G23',
+    'P1.3 G2.25 N9.2 N13.1 B14.4 G21.1',
+    'B1.3 P5.3 N6.4 G13.1 B20 G21.1 B22.1 N25.7',
     'G2.8 G4.8 N6.4 G13.1 P20.1 G21.1',
     'B1.4 N2.3 G7.6 N11.9 B13.1 P20.1 N21.1 P24.7',
     'G3 N5.3 P6.6 G7.8 B13.1 P20.1 P24.7',
@@ -287,6 +291,8 @@ const homes: Place['homes'] = {
       balconies(k, base, {
         ...common,
         lines: park,
+        parkFront: true,
+        crown: 0.04,
         storeys: [5, 5, 5, 5, 6, 6, 6, 6, 6, 6],
         panels: rhythm(park, 0, [1, 6]),
       })
@@ -453,7 +459,8 @@ const homes: Place['homes'] = {
         lines,
         storeys: lines.slice(1).map(() => 6),
         depth: 1.45,
-        crown: 0.4,
+        parkFront: true,
+        crown: 0.04,
         from: 1.66,
         panels: (b, f) => blockB[f].filter(([x]) => x > lines[b] && x < lines[b + 1]),
       }

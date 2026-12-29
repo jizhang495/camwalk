@@ -5,7 +5,7 @@ import { along } from '../regional/places/plans/brookgate'
 import { courses, deck, glaze, inside, pane, pierced } from '../regional/stationOffices'
 import { length, yawOf } from '../streetPlan'
 import { spray } from './planting'
-import { plainSash, sashWindow } from './sashWindow'
+import { sashWindow } from './sashWindow'
 import type { BuildingDetail } from './types'
 
 // The Earl of Derby, a public house of the late 19th century.
@@ -28,18 +28,25 @@ const brick = 'stock:#d2c8ad',
   white = '#eceae3',
   lead = 'metal:#8d9397'
 const eaves = 5.8,
-  ridge = 8.2
+  ridge = 8.2,
+  lobby = 3
 
-/** Hipped roof over four walls. The slopes stop `run` metres in, at a small lead flat. */
-function hipped(k: Kit, ring: Vec2[], low: number, high: number, run: number) {
-  const over = 0.45,
-    drop = low - ((high - low) / run) * over,
+/** Hipped roof. The house has shorter end hips either side of the long lead flat. */
+function hipped(
+  k: Kit,
+  ring: Vec2[],
+  low: number,
+  high: number,
+  run: number,
+  { end = run, over = 0.45, tiles = slate } = {}
+) {
+  const drop = low - ((high - low) / run) * over,
     foot = inside(ring, -over),
-    top = inside(ring, run),
+    top = inside(ring, [end, run, end, run]),
     up = ([x, z]: Vec2, y: number): P3 => [x, y, z]
   ring.forEach((a, i) => {
     const j = (i + 1) % ring.length
-    sheet(k, [up(foot[i], drop), up(foot[j], drop), up(top[j], high), up(top[i], high)], slate)
+    sheet(k, [up(foot[i], drop), up(foot[j], drop), up(top[j], high), up(top[i], high)], tiles)
     sheet(
       k,
       [up(ring[j], drop - 0.03), up(foot[j], drop - 0.03), up(foot[i], drop - 0.03), up(a, drop - 0.03)],
@@ -68,8 +75,8 @@ function upper(k: Kit, whole: Span, [low, high]: Span, list: number[], tint = br
   }
 }
 /** Grey ground floor with grooves and a dark plinth. */
-function rendered(k: Kit, [l, r]: Span, base: number, holes: Span[], [sill, head]: Span) {
-  pierced(k, [l, r], [base, 3.12], [sill, head], holes, 0.12, render)
+function rendered(k: Kit, [l, r]: Span, base: number, holes: Span[], [sill, head]: Span, top = 3.12) {
+  pierced(k, [l, r], [base, top], [sill, head], holes, 0.12, render)
   courses(k, [l, r], [0.92, 1.35, 1.78, 2.21, 2.64], 0.02, groove, holes, [sill, head])
   k.box((l + r) / 2, (base + 0.5) / 2, 0.012, r - l, 0.5 - base, 0.05, dark)
 }
@@ -83,16 +90,24 @@ const flowers = (k: Kit, x: number, y: number, w: number) => {
     spray(k, x + (i - 1) * w * 0.31, y + 0.06, 0.15, 0.34, i % 2 ? '#c94a78' : '#d8786a')
 }
 function chimney(k: Kit, [x, z]: Vec2, yaw: number, [low, high]: Span, [w, d]: Span, pots: number) {
+  const north = pots === 2
   k.at(x, 0, z, yaw, () => {
-    k.box(0, (low + high) / 2, 0, w, high - low, d, brick)
+    k.box(0, (low + high) / 2, 0, w, high - low, d, north ? 'mixedStock:#acb3b8:#73706d:0.56' : brick)
+    if (north) k.box(0, 5.96, 0, w + 0.08, 0.28, d + 0.1, lead)
     for (const [y, out] of [
       [high - 0.5, 0.1],
       [high - 0.34, 0.2],
       [high - 0.02, 0.1],
     ])
-      k.box(0, y, 0, w + out, 0.14, d + out, 'stock:#a89d86')
-    for (let i = 0; i < pots; i++)
-      k.cyl((i - (pots - 1) / 2) * 0.33, high + 0.3, 0, 0.1, 0.13, 0.6, i % 3 ? '#c08a4e' : '#b5714a', 10)
+      k.box(0, y, 0, w + out, 0.14, d + out, north ? 'stock:#77706b:#6a6059' : 'stock:#a89d86')
+    for (let i = 0; i < pots; i++) {
+      if (north) {
+        const u = (i - 0.5) * 0.45
+        k.cyl(u, high + 0.35, 0, 0.12, 0.15, 0.7, i ? '#64554c' : '#998165', 10)
+        k.cyl(u, high + 0.67, 0, 0.13, 0.16, 0.08, '#474142', 10)
+      } else
+        k.cyl((i - (pots - 1) / 2) * 0.33, high + 0.3, 0, 0.1, 0.13, 0.6, i % 3 ? '#c08a4e' : '#b5714a', 10)
+    }
   })
 }
 
@@ -174,20 +189,117 @@ function side(k: Kit, w: number, base: number, foot: number) {
   })
 }
 
+/** From the yard towards Hills Road. The low flat roof sits below all four sills. */
+function northUpper(k: Kit, w: number) {
+  const stock = 'mixedStock:#eee6d6:#93887a:0.64',
+    sill = 3.52,
+    head = 5.25,
+    mid = (sill + head) / 2,
+    centres = [-w / 2 + 0.77, -w / 2 + 3.03, -w / 2 + 5.75, w / 2 - 1.22],
+    holes = centres.map((x, i): Span => [x - (i ? 0.53 : 0.28), x + (i ? 0.53 : 0.28)])
+  pierced(k, [-w / 2, w / 2], [lobby - 0.08, eaves], [sill, head], holes, 0.13, stock)
+  centres.forEach((x, i) => {
+    const [l, r] = holes[i]
+    sashWindow(k, x, mid, -0.13, r - l, head - sill, i ? 3 : 2, white)
+    // Blinds in the wider bays sit inside the two sliding frames.
+    if (i) {
+      const tint = ['glass:#b5a997', 'glass:#b3ad97', 'glass:#96aacc'][i - 1],
+        edge = i === 1 ? 0.36 : 0.055
+      pane(k, [l + edge, r - 0.055], [sill + 0.055, mid], -0.107, tint)
+      pane(k, [l + edge, r - 0.055], [mid, head - 0.055], -0.085, tint)
+    }
+    k.box(x, sill - 0.05, 0.02, r - l + 0.17, 0.1, 0.32, 'honedStone:#d0c8b7')
+    k.box(x, sill - 0.12, 0.03, r - l + 0.1, 0.045, 0.2, 'honedStone:#837b72')
+    pane(k, [l - 0.06, r + 0.06], [head, head + 0.18], 0.006, 'stock:#cabda6:#867766')
+  })
+  // Two shallow cases. The permanent address stands in for seasonal lettering.
+  const x = w / 2 - 3.35
+  k.box(x, 4.81, 0.03, 1.91, 0.61, 0.06, '#e4d7be')
+  for (const h of [4.63, 4.95]) pane(k, [x - 0.74, x + 0.74], [h, h + 0.025], 0.066, '#b28262')
+  k.sign(x, 4.8, 0.067, 0.74, 0.29, '129', 'transparent', '#7b4227', 0, serif)
+  k.box(x, 3.93, 0.04, 1.66, 1.06, 0.08, dark)
+  pane(k, [x - 0.78, x + 0.78], [3.45, 4.41], 0.085, '#e0dccf')
+  k.sign(x, 3.93, 0.092, 1.35, 0.29, 'HILLS ROAD', 'transparent', green, 0, { ...serif, pixelsPerMetre: 128 })
+  for (const h of [3.66, 4.17]) pane(k, [x - 0.54, x + 0.54], [h, h + 0.022], 0.092, '#997953')
+  const pipe = 1.32
+  k.rod(-w / 2 - 0.28, 5.62, 0.38, w / 2 + 0.28, 5.62, 0.38, 0.062, dark, 8)
+  k.rod(pipe, 5.62, 0.38, pipe, 5.23, 0.08, 0.063, dark, 8)
+  k.cyl(pipe, 4.09, 0.08, 0.058, 0.058, 2.29, dark, 8)
+  k.cyl(pipe, 5.82, 0.4, 0.055, 0.072, 0.48, 'metal:#656872', 8)
+  k.cyl(0.41, 4.3, 0.07, 0.04, 0.04, 2.7, dark, 8)
+  for (const y of [3.32, 4.96]) k.cyl(pipe, y, 0.08, 0.08, 0.08, 0.064, dark, 8)
+}
+
+/** Yard doors and asymmetric casement in the darker brick of the extension. */
+function northLobby(k: Kit, w: number, base: number, foot: (x: number) => number) {
+  const stock = 'mixedStock:#cec5bd:#81756a:0.49',
+    yard = -1.56,
+    door = w / 2 - 1.37,
+    win = door - 3.22,
+    y = foot(yard),
+    d = foot(door)
+  pierced(k, [-w / 2, 0], [base, lobby], [y, y + 2.18], holesAt([yard], 1.32), 0.16, stock)
+  k.at(yard, y, 0, 0, () => {
+    k.box(0, 1.09, -0.15, 1.32, 2.18, 0.07, '#532b25')
+    for (const x of [-0.3, 0.3]) {
+      pane(k, [x - 0.23, x + 0.23], [1.04, 1.98], -0.109, 'glass:#27262a')
+      k.box(x, 0.53, -0.105, 0.44, 0.72, 0.045, '#3d2120')
+    }
+    k.box(0, 1.09, -0.09, 0.045, 2.18, 0.05, '#3d2120')
+    k.box(0, 2.24, 0.12, 1.48, 0.11, 0.32, dark)
+    k.cyl(1.08, 2.56, 0.13, 0.06, 0.17, 0.24, dark, 8)
+    k.box(1.08, 2.4, 0.13, 0.17, 0.1, 0.16, '#d7caab')
+  })
+  pierced(k, [0, door - 0.77], [base, lobby], [0.94, 2.02], holesAt([win], 1.43), 0.11, stock)
+  const glass = 'glass:#35353b'
+  glaze(k, [win - 0.715, win], [0.94, 2.02], -0.11, { frame: white, glass, bars: [0.5], rails: [1 / 3, 2 / 3] })
+  glaze(k, [win, win + 0.715], [0.94, 1.65], -0.11, { frame: white, glass, bars: [0.5], rails: [0.5] })
+  glaze(k, [win, win + 0.715], [1.65, 2.02], -0.045, { frame: white, glass, bars: [0.5] })
+  k.box(win, 0.905, 0, 1.56, 0.07, 0.24, 'stone:#dfd6c1')
+  pierced(k, [door - 0.77, w / 2], [base, lobby], [d, d + 2.06], holesAt([door], 0.96), 0.15, stock)
+  k.at(door, d, 0, 0, () => {
+    k.box(0, 1.03, -0.14, 0.96, 2.06, 0.06, white)
+    pane(k, [-0.34, 0.34], [0.3, 1.89], -0.105, 'glass:#444851')
+    for (const x of [-0.113, 0.113]) k.box(x, 1.1, -0.09, 0.025, 1.59, 0.04, white)
+    for (const h of [0.7, 1.1, 1.5]) k.box(0, h, -0.085, 0.68, 0.025, 0.04, white)
+    k.box(-0.39, 1, -0.07, 0.07, 0.16, 0.09, 'metal:#84775d')
+  })
+  // The photo shows temporary advertising. Use the pub name and a menu case.
+  const sign = win - 0.1
+  k.box(sign, 2.44, 0.03, 3.25, 0.66, 0.06, 'enamel:' + green)
+  k.sign(sign, 2.44, 0.065, 3.16, 0.57, 'EARL OF DERBY', '#e1dbcb', green, 0, {
+    ...serif,
+    border: true,
+    height: 0.48,
+    tracking: 0.06,
+    pixelsPerMetre: 128,
+  })
+  board(k, win + 1.52, 1.49, 1.46, 1.04)
+  // Reuse the two faces already painted for the hanging sign.
+  k.sign(win + 1.52, 1.75, 0.067, 0.7, 0.2, 'EARL OF', green, cream, 0, serif)
+  k.sign(win + 1.52, 1.55, 0.067, 0.7, 0.2, 'DERBY', green, cream, 0, serif)
+  for (const h of [1.16, 1.25, 1.34]) {
+    pane(k, [win + 1, win + 1.42], [h, h + 0.021], 0.067, '#c6bfa2')
+    pane(k, [win + 1.62, win + 2.04], [h, h + 0.021], 0.067, '#c6bfa2')
+  }
+  k.box(w / 2 + 0.34, lobby, 0.05, 1.06, 0.07, 0.07, dark)
+  k.box(w / 2 + 0.87, lobby, 0.05, 0.15, 0.32, 0.11, dark)
+}
+
 /** Low strip along the north side, with the main door at the road. */
 function strip(k: Kit, site: Feature, ring: Vec2[]) {
   walls(
     k,
     site,
-    3.35,
+    lobby,
     (wall, base, i) => {
       if (i === 1) return
       const { w } = wall,
         whole: Span = [-w / 2, w / 2]
-      k.box(0, 3.4, -0.1, w + 0.06, 0.12, 0.34, i ? 'stone:#9d9484' : dark)
+      k.box(0, lobby + 0.05, -0.1, w + 0.06, 0.12, 0.34, i ? 'stone:#bfb39c' : dark)
       if (!i) {
-        rendered(k, whole, base, [], [1, 2])
-        pane(k, whole, [3.12, 3.35], 0, dark)
+        rendered(k, whole, base, [], [1, 2], lobby - 0.14)
+        pane(k, whole, [lobby - 0.14, lobby], 0, dark)
         k.at(0.1, threshold(k, site, wall, 0.1), 0, 0, () => {
           for (const s of [-1, 1]) k.box(s * 0.68, 1.25, 0.08, 0.2, 2.5, 0.16, white)
           k.box(0, 2.62, 0.1, 1.72, 0.26, 0.2, white)
@@ -203,27 +315,12 @@ function strip(k: Kit, site: Feature, ring: Vec2[]) {
         })
         return
       }
-      pane(k, whole, [base, 3.35], 0, brick)
-      if (i !== 3) return
-      const foot = threshold(k, site, wall, 0)
-      k.at(0, foot, 0, 0, () => {
-        k.box(-w / 2 + 2, 1.12, 0.02, 1.5, 2.24, 0.05, '#3b1d1b')
-        for (let j = 0; j < 6; j++) k.box(-w / 2 + 1.4 + j * 0.24, 1.12, 0.06, 0.03, 2.2, 0.03, dark)
-        glaze(k, [w / 2 - 6.7, w / 2 - 5], [1.35, 2.35], 0.02, {
-          frame: white,
-          glass: 'glass:#59676d',
-          bars: [0.5],
-          rails: [0.66],
-        })
-        k.box(w / 2 - 1.6, 1.05, 0.03, 1, 2.1, 0.06, white)
-        for (const u of [-0.2, 0.2])
-          for (const y of [0.98, 1.5])
-            pane(k, [w / 2 - 1.6 + u - 0.17, w / 2 - 1.6 + u + 0.17], [y, y + 0.46], 0.065, 'glass:#5b666c')
-      })
+      if (i !== 3) return pane(k, whole, [base, lobby], 0, brick)
+      northLobby(k, w, base, (x) => threshold(k, site, wall, x))
     },
     ring
   )
-  deck(k, ring, 3.3, lead)
+  deck(k, ring, lobby - 0.05, lead)
 }
 
 const model: BuildingDetail = {
@@ -250,18 +347,15 @@ const model: BuildingDetail = {
         if (!n) return front(k, w, base)
         if (n === 1) return side(k, w, base, threshold(k, site, wall, 2))
         if (n === 2) return pane(k, [-w / 2, w / 2], [3.3, eaves], 0, brick)
-        upper(k, [-w / 2, w / 2], [3.3, eaves], [-w / 2 + 3.2, -w / 2 + 6.4, w / 2 - 1.3])
-        plainSash(k, -w / 2 + 0.95, 4.35, 0.02, 0.6, 1.5)
-        k.cyl(0.9, 4.6, 0.07, 0.05, 0.05, 2.4, dark, 8)
-        k.box(w / 2 - 3.8, 4.55, 0.02, 1.5, 0.95, 0.04, '#dcdcd3')
+        northUpper(k, w)
       },
       house
     )
     strip(k, site, [j, a, rear, i])
-    hipped(k, house, eaves, ridge, 4)
+    hipped(k, house, eaves, ridge, 4, { end: 2.9, over: 0.28, tiles: 'slate:#ad9f92' })
     const north = along(rear, a),
       n = length(rear, a)
-    chimney(k, north(n - 4.6, -0.5), yawOf(rear, a), [4.9, 10.2], [1.05, 0.8], 2)
+    chimney(k, north(n - 3, -0.5), yawOf(rear, a), [4.9, 9], [1.14, 0.8], 2)
     const south = along(p[0], b)
     chimney(k, south(4.9, -4.6), yawOf(p[0], b), [7.4, 9.3], [1.5, 0.75], 4)
 
