@@ -9,7 +9,12 @@
     {
       "name": "Castle Building, delivery bays",
       "source": "https://commons.wikimedia.org/wiki/File:Cambridge_University_Delivery_Office_-_geograph.org.uk_-_1837891.jpg",
-      "windows": "M J Richardson, 23 April 2010, looking southwest from Tennis Court Road. Radially laid buff brick surrounds single panes with a blue rim and dark inner bead. The leaning blue-grey brick base has visible lighter joints. A high, deep delivery recess below the boards stands beside a shallower three-panel door with opposing white triangles and circular grilles."
+      "windows": "M J Richardson, 23 April 2010, looking southwest from Tennis Court Road. Radial buff brick, blue rims and dark inner beads surround single panes. Beneath the two central roundels the left square light sits higher than the right, between short white piers with brick insets. Diagonal brick bands and pale rolls with metal ends cross the bays above. The pier next to the stacked roundels has two dark louvres."
+    },
+    {
+      "name": "Castle Building, lane plinth",
+      "source": "https://www.geograph.org.uk/photo/1837891",
+      "windows": "The same 2010 view shows a leaning blue-grey brick base with lighter joints. The left window pairs have separate white cheeks, dark sills and projecting caps on the lower pair. A high, deep delivery recess below the boards stands beside a shallower three-panel door with opposing white triangles and circular grilles. To its right are a low round outlet and two recessed square grilles."
     },
     {
       "name": "Castle Building, south side",
@@ -19,8 +24,8 @@
   ],
   "issues": [
     "The map names it the Central Delivery Building and gives only its eastern two thirds. The survey shows a square tower of 21 by 19 m, which is drawn whole.",
-    "The radial joint count, reflected glass colour, lintel levels and recess depths are estimates from the lane photograph. Only part of the door at the back of the deep bay is visible. Its pattern follows the adjacent door. The plinth colour on other sides follows the lane.",
+    "The radial joint count, reflected glass colour, lintel levels, recess depths, vent spacing and heights of the offset lights are estimates from the lane photograph. Only part of the door at the back of the deep bay is visible. Its pattern follows the adjacent door. The plinth colour on other sides follows the lane.",
     "The north side, the escape stair, the bins and the bollards by the wall are estimates."
   ],
-  "lastVerified": "2026-12-28"
+  "lastVerified": "2026-12-29"
 }

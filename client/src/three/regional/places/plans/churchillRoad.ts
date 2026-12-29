@@ -96,13 +96,31 @@ export const field = (s: number, r: number): Vec2 => [
   -1216.1 + 0.9166 * s - 0.3998 * r,
   -1104.3 + 0.3998 * s + 0.9166 * r,
 ]
-/** Globe lamps along the path. */
-export const globes = Array.from({ length: 11 }, (_, i) => field(4 + 9 * i, -1.75))
+/** The lamps nearest the accommodation wing have dark heads in the 2017 view. */
+export const fieldLights = Array.from({ length: 11 }, (_, i) => field(4 + 9 * i, -1.75))
 export const benches: Vec2[] = [
   [85, -2.4],
   [80, -2.4],
   [52, -2.4],
 ]
+// Jim Barton, Geograph 5274037, 2 February 2017. Positions inferred
+// from the field view. Segment 11 turns 0.71 m north over 34.9 m.
+export const pollards = [
+  [-23.5, -15.6, -5.7].map((s) => field(s, 1.72 + s * (0.71 / 34.9))),
+  [...[2.8, 9, 15, 21, 27.3, 33.3, 40].map((s) => field(s, 1.72)), field(32.6, -1.79), field(38.4, -1.79)],
+]
+// The young trees continue the rows beyond the old pollards. The
+// crossing w148247945 joins from the north at station 56.33 m.
+export const youngTrees = [
+  ...[46, 51.5, 56.3].map((s) => field(s, 1.72)),
+  ...[43.7, 48, 54.25].map((s) => field(s, -1.79)),
+]
+export const towerTrees = [field(-49, 11), field(-46, 4)]
+export const lawnTables: Vec2[] = [
+  [-54, 6.8],
+  [-52, 2],
+]
+export const benchBed = [field(42.9, -4.62), field(53.8, -4.62)]
 /** Shrubs at the foot of the fence. */
 export const bushes: [x: number, z: number, size: number, tint: string][] = [
   [-1090, -1123.6, 1, '#6f8a4b'],
@@ -251,7 +269,7 @@ export default {
     ]),
     ...posts.map((p, i): [string, Four, number] => ['post-' + i, post(p), 0.9]),
     ...[...lamps, camera].map((p, i): [string, Four, number] => ['lamp-' + i, post(p, 0.09), 3]),
-    ...globes.map((p, i): [string, Four, number] => ['globe-' + i, post(p, 0.05), 0.9]),
+    ...fieldLights.map((p, i): [string, Four, number] => ['globe-' + i, post(p, 0.05), 0.9]),
     ...benches.map(([s, r], i): [string, Four, number] => [
       'bench-' + i,
       box(field, [s - 0.8, s + 0.8], [r - 0.28, r + 0.3]),
@@ -259,5 +277,17 @@ export default {
     ]),
     ...bushes.map(([x, z, size], i): [string, Four, number] => ['bush-' + i, post([x, z], size * 0.42), size]),
     ['board', box(mouth, [5.98, 6.22], [-5.8, -4.6]), 1.6],
+    ...pollards.flat().map((p, i): [string, Four, number] => ['pollard-' + i, post(p, 0.15), 2]),
+    ...[...youngTrees, ...towerTrees].map((p, i): [string, Four, number] => [
+      'sapling-' + i,
+      post(p, 0.084),
+      2.5,
+    ]),
+    ...lawnTables.map(([s, r], i): [string, Four, number] => [
+      'lawn-table-' + i,
+      box(field, [s - 1.02, s + 1.02], [r - 1.02, r + 1.02]),
+      0.87,
+    ]),
+    ['bench-shrubs', box(field, [42.9, 53.8], [-5.68, -3.56]), 1.84],
   ],
 } satisfies PlacePlan

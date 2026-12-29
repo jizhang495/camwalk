@@ -4,26 +4,33 @@ import type { Kit } from '../kit'
 import { quad } from '../regional/churchillGlass'
 import { lights } from '../regional/churchillCollegeParts'
 import { band, lining, pierced, wall, type Hole } from '../regional/libraryParts'
+import { lantern, towerLights } from '../regional/mollerTower'
 import { sheet, threshold, walls, type P3 } from '../regional/placeParts'
 import { glazedEntrance } from './shopDisplays'
 import type { BuildingDetail, Elevation } from './types'
 
 // Henning Larsen's Møller Centre, 1992, including the later additions in
 // the mapped footprint. The octagon sits off the long elevation, connected
-// by two glazed links round a triangular light well. Sources and estimates
-// in tools/buildings/sites/r1999560.json. EA heights 9.7 / 13.4 m exclude
-// the tip of the slender pyramid in this reconstruction.
+// by two glazed links round a triangular light well. The broad level surface
+// on the EA survey is the terrace below the open stone frame. See the local
+// samples and photographic estimates in tools/buildings/sites/r1999560.json.
 const top = 9.7,
+  terraceFloor = 13.55,
+  parapet = 20,
   stone = 'portland:#e4dfd1',
+  towerStone = 'portland:#bdbabc',
   brick = 'stock:#b59d80',
+  lawnBrick = 'stock:#c9ac86:#a38869:0.68',
   frame = 'metal:#e2e4de',
   glass = 'glass:#38525d',
   zinc = 'metal:#566268'
+const bedroom = ['glass:#343735', 'glass:#555556', 'glass:#5c6768', 'glass:#788491']
 
 // Paired lights on the lawn line up with the pale courses in the brick.
 function rooms(k: Kit, w: number, base: number, count: number, seed: number, lawn = false) {
   const pitch = w / count,
     half = w / 2,
+    face = lawn ? lawnBrick : brick,
     holes: Hole[] = []
   for (let j = 0; j < 3; j++) {
     const sill = 0.68 + j * 3.12,
@@ -34,11 +41,23 @@ function rooms(k: Kit, w: number, base: number, count: number, seed: number, law
         r = lawn ? 0.85 : Math.min(1.04, 0.33 * pitch)
       const hole: Hole = [x - r, x + r, sill, head]
       holes.push(hole)
-      lining(k, hole, 0, -0.12, brick)
-      quad(k, x - r, x + r, sill, head, -0.12, glass)
-      if ((i * 3 + j * 5 + seed) % 7 < 2)
+      lining(k, hole, 0, -0.12, face)
+      if (lawn) {
+        // Most lower lights reflect the tree belt. Paler panes catch the
+        // open sky beside the stair, with the occasional drawn blind.
+        const room = (i * 3 + j * 5 + seed) % 11
+        for (const side of [-1, 1]) {
+          const mid = x + (side * r) / 2
+          const pane = Math.min(3, j + Number((room + side) % 4 === 0))
+          quad(k, mid - r / 2, mid + r / 2, sill, head, -0.12, bedroom[pane])
+          if (room < 2)
+            quad(k, mid - r / 2, mid + r / 2, sill + (side > 0 ? 0.24 : 0), head, -0.109, 'matte:#8a857a')
+        }
+        for (const s of [-1, 1]) k.box(x + s * (r - 0.036), rail, -0.04, 0.069, head - sill, 0.138, frame)
+      } else quad(k, x - r, x + r, sill, head, -0.12, glass)
+      if (!lawn && (i * 3 + j * 5 + seed) % 7 < 2)
         quad(k, x - r, x + r, sill + (i % 3) * 0.56, head, -0.11, 'matte:#aaa99e')
-      for (const u of [-r + 0.035, lawn ? 0 : -r * 0.33, r - 0.035])
+      for (const u of lawn ? [0] : [-r + 0.035, -r * 0.33, r - 0.035])
         quad(k, x + u - 0.035, x + u + 0.035, sill, head, -0.065, frame)
       for (const y of [sill + 0.034, rail, head - 0.034])
         quad(k, x - r, x + r, y - 0.034, y + 0.034, -0.052, frame)
@@ -53,11 +72,11 @@ function rooms(k: Kit, w: number, base: number, count: number, seed: number, law
       quad(k, -half, half, head, head + 0.093, 0.016, stone)
     } else band(k, -half, half, head + 0.23, head + 0.41, 0.036, stone)
   }
-  pierced(k, [-half, half], [base, top], holes, brick)
+  pierced(k, [-half, half], [base, top], holes, face)
 }
 
 // The broad piers run up both glazed storeys and frame the open terrace.
-const openingHalfWidth = (w: number) => w * 0.26
+const openingHalfWidth = (w: number) => w * 0.27
 
 // The top storey of the octagon is a terrace. A narrow handrail crosses
 // each open bay and the facets of the glass roof rise independently inside.
@@ -66,51 +85,48 @@ function terrace(k: Kit, site: Feature) {
   walls(
     k,
     site,
-    13.4,
-    ({ w }) => {
+    parapet,
+    ({ w }, _, i) => {
+      // The two connecting ranges stop below the terrace. Close both
+      // exposed sides of the octagon above their roofs.
+      if (i >= 6) quad(k, -w / 2, w / 2, top, terraceFloor, 0, towerStone)
       const r = openingHalfWidth(w),
-        pier = w / 2 - r
-      k.box(0, 13.04, -0.22, w, 0.72, 0.44, stone)
-      for (const s of [-1, 1]) k.box(s * (r + pier / 2), 11.19, -0.22, pier, 2.98, 0.44, stone)
-      for (const y of [9.81, 10.76]) k.box(0, y, -0.16, 2 * r, 0.05, 0.053, frame)
-      for (let i = 0; i <= 4; i++) k.box((i / 2 - 1) * r, 10.23, -0.18, 0.04, 1.08, 0.04, frame)
+        pier = w / 2 - r,
+        head = parapet - 1.2
+      k.box(0, (head + parapet) / 2, -0.22, w, parapet - head, 0.44, towerStone)
+      for (const s of [-1, 1])
+        k.box(s * (r + pier / 2), (terraceFloor + head) / 2, -0.22, pier, head - terraceFloor, 0.44, towerStone)
+      const rail = 'metal:#a0a4a1'
+      for (const y of [0.11, 1.06]) k.box(0, terraceFloor + y, -0.16, 2 * r, 0.05, 0.053, rail)
+      for (let i = 0; i <= 4; i++) {
+        const x = (i / 2 - 1) * r
+        k.box(x, terraceFloor + 0.54, -0.18, 0.04, 1.08, 0.04, rail)
+        if (i === 4) break
+        for (const s of [-1, 1]) {
+          const angle = s * Math.atan2(r / 2, 0.95)
+          const length = Math.hypot(r / 2, 0.95)
+          k.box(x + r / 4, terraceFloor + 0.585, -0.18 + s * 0.008, 0.018, length, 0.015, rail, 0, 0, angle)
+        }
+      }
     },
     ring
   )
-  const centre: Vec2 = [-1278.4, -1124.55],
-    tip: P3 = [centre[0], 17.6, centre[1]]
-  const point = (i: number, t: number): P3 => {
-    const [x, z] = ring[i % 8],
-      factor = 0.77 * (1 - t)
-    return [
-      centre[0] + factor * (x - centre[0]),
-      top + t * (tip[1] - top),
-      centre[1] + factor * (z - centre[1]),
-    ]
-  }
-  for (let i = 0; i < 8; i++) {
-    const a = point(i, 0),
-      b = point(i + 1, 0)
-    sheet(k, [a, b, tip], i % 2 ? glass : 'glass:#506b74')
-    k.rod(...a, ...tip, 0.056, frame, 6)
-    for (const t of [0.24, 0.48, 0.72]) k.rod(...point(i, t), ...point(i + 1, t), 0.035, frame, 5)
-  }
-  k.rod(...tip, centre[0], 18.9, centre[1], 0.046, frame, 6)
+  cover(k, [ring], terraceFloor)
+  lantern(k, ring, terraceFloor)
 }
 
-function tower(k: Kit, w: number, base: number) {
+function tower(k: Kit, w: number, base: number, side: number) {
   const r = openingHalfWidth(w),
     holes: Hole[] = [
-      [-r, r, 0.14, 3.99],
-      [-r, r, 4.96, 8.81],
+      [-r, r, 0.14, 5.35],
+      [-r, r, 6.9, 12.1],
     ]
-  pierced(k, [-w / 2, w / 2], [base, top], holes, stone)
+  pierced(k, [-w / 2, w / 2], [base, terraceFloor], holes, towerStone)
   for (const hole of holes) {
     const [, , sill, head] = hole
-    lining(k, hole, 0, -0.17, stone)
-    lights(k, -r, r, sill, head, { pitch: r / 2, z: -0.17, glass: 'glass:#718183', frame })
-    for (let j = 1; j < 7; j++) k.box(0, sill + ((head - sill) * j) / 7, -0.094, 2 * r, 0.058, 0.09, frame)
-    band(k, -r - 0.06, r + 0.06, sill - 0.074, sill, 0.078, stone)
+    lining(k, hole, 0, -0.17, towerStone)
+    towerLights(k, r, sill, head, side)
+    band(k, -r - 0.06, r + 0.06, sill - 0.074, sill, 0.078, towerStone)
   }
 }
 
@@ -118,17 +134,62 @@ function tower(k: Kit, w: number, base: number) {
 // above is separated by a view right through into the triangular court.
 const deck = 3.24,
   bridge = 6.17
-function link(k: Kit, w: number, base: number) {
+function lobby(k: Kit, w: number, base: number) {
   const half = w / 2,
     bays = Math.round(w / 2.15)
-  quad(k, -half, half, base, 0.12, 0, stone)
-  lights(k, -half, half, 0.12, 2.69, { pitch: half / bays, frame: zinc, glass })
-  for (let i = 0; i <= bays; i++) k.box((i / bays - 0.5) * (w - 0.21), 1.405, 0.089, 0.21, 2.57, 0.26, stone)
-  k.box(0, (2.69 + deck) / 2, 0.12, w, deck - 2.69, 0.24, stone)
-  k.box(0, (bridge + 6.66) / 2, 0.05, w, 6.66 - bridge, 0.1, zinc)
-  lights(k, -half, half, 6.66, 9.27, { pitch: 0.8, frame, glass: 'glass:#657677' })
-  for (const y of [7.31, 7.96, 8.61]) k.box(0, y, 0.084, w, 0.06, 0.07, frame)
-  band(k, -half, half, 9.27, top, 0.095, zinc)
+  const fascia = 'honedStone:#d3d1ca'
+  quad(k, -half, half, base, 0.12, 0, fascia)
+  for (let i = 0; i <= bays; i++) {
+    const x = (i / bays - 0.5) * (w - 0.24)
+    k.box(x, 1.405, 0.063, 0.24, 2.57, 0.31, fascia)
+    if (i === bays) break
+    const end = x + (w - 0.24) / bays
+    lights(k, x + 0.12, end - 0.12, 0.12, 2.69, {
+      pitch: 0.95,
+      frame: 'metal:#726f6c',
+      glass: i % 3 ? 'glass:#3d3935' : 'glass:#212423',
+    })
+  }
+  k.box(0, (2.69 + deck) / 2, 0.12, w, deck - 2.69, 0.24, fascia)
+  k.box(0, 2.718, 0.178, w, 0.052, 0.148, zinc)
+}
+
+// Fine metal grid over the shadowed passage. Keep a single transparent
+// outer skin with the far glazing and the inside handrail behind it.
+function upperLink(k: Kit, w: number, front: boolean) {
+  const half = w / 2
+  const trim = 'metal:#939083',
+    dark = 'metal:#333237'
+  band(k, -half, half, bridge, 6.66, 0.083, dark)
+  band(k, -half, half, 9.27, top, 0.096, dark)
+  const bays = Math.round(w / 0.87)
+  for (let i = 0; i < bays; i++) {
+    const x = (w * i) / bays - half
+    const pane = i % 4 < 2 ? 'glass:#645c4e' : 'glass:#787d6c'
+    quad(k, x, x + w / bays, 6.66, 9.27, 0, front ? 'plateGlass:#93a7aa' : pane)
+  }
+  for (let i = 0; i <= bays; i++) k.box((w * i) / bays - half, 7.965, 0.046, 0.044, 2.61, 0.116, trim)
+  for (let j = 0; j <= 4; j++) k.box(0, 6.66 + j * 0.6525, 0.055, w, 0.042, 0.111, trim)
+  if (front) {
+    k.box(0, 7.61, -0.229, w - 0.59, 0.081, 0.072, dark)
+    for (let i = 0; i <= 6; i++) k.box((w - 0.67) * (i / 6 - 0.5), 6.9, -0.229, 0.037, 1.44, 0.047, dark)
+  }
+}
+
+// The brick return and dark windows are visible beneath the upper link.
+// The depth of the reveal and layout within the light well are estimates.
+function courtReturn(k: Kit, w: number, base: number) {
+  const half = w / 2
+  for (let i = 0; i < 3; i++) {
+    const sill = i * 3.24 + 0.59
+    const head = sill + 1.83
+    const end = i === 2 ? top : (i + 1) * 3.24
+    const opening: Hole = [-half + 0.47, half - 0.47, sill, head]
+    pierced(k, [-half, half], [i ? i * 3.24 : base, end], [opening], 'stock:#88715f')
+    lining(k, opening, 0, -0.19, brick)
+    lights(k, opening[0], opening[1], sill, head, { frame: zinc, z: -0.19, glass: 'glass:#73766e' })
+    band(k, -half, half, end - 0.133, end, 0.118, zinc)
+  }
 }
 
 function lawnWing(k: Kit, w: number, base: number) {
@@ -236,10 +297,10 @@ const model: BuildingDetail = {
     }
     walls(k, site, top, (face, base, i) => {
       const { w } = face
-      if (i >= 2 && i <= 7) return tower(k, w, base)
+      if (i >= 2 && i <= 7) return tower(k, w, base, i)
       if (i >= 36 && i <= 38) return glazing(k, site, face, base, i === 37, 3.42)
-      if (i === 8) quad(k, -w / 2, w / 2, base, top, 0, stone)
-      else if (i === 9) return link(k, w, base)
+      if (i === 8) quad(k, -w / 2, w / 2, base, top, 0, towerStone)
+      else if (i === 9) return lobby(k, w, base)
       else if (i === 10) lawnWing(k, w, base)
       else if (windows[i]) rooms(k, w, base, windows[i], i)
       else if ([0, 13, 19, 21, 34, 40, 53].includes(i)) glazing(k, site, face, base, false)
@@ -254,20 +315,37 @@ const model: BuildingDetail = {
       site,
       top,
       (face, base, i) => {
-        if (i === 1) link(k, face.w, base)
+        if (i === 1) {
+          lobby(k, face.w, base)
+          upperLink(k, face.w, false)
+        } else if (i === 4) courtReturn(k, face.w, base)
         else glazing(k, site, face, base, false)
       },
       court
     )
-    // Close the two ends, deck and soffit of the opening under the bridge.
+    // The dark bridge sits further back than the pale lobby in Barton's
+    // field view. Keep both mapped boundaries of the lower deck intact.
+    const inset = ([x, z]: Vec2, [u, v]: Vec2): Vec2 => [x + (u - x) * 0.52, z + (v - z) * 0.52]
+    const left = inset(p[9], court[2])
+    const right = inset(p[10], court[1])
+    wall(k, left, right, (w) => upperLink(k, w, true))
     for (const [a, b] of [
-      [court[1], p[10]],
-      [p[9], court[2]],
+      [court[1], right],
+      [left, court[2]],
     ])
-      wall(k, a, b, (w) => quad(k, -w / 2, w / 2, deck, bridge, 0, stone))
-    const span = (y: number) => [p[9], p[10], court[1], court[2]].map(([x, z]): P3 => [x, y, z])
-    sheet(k, span(deck), zinc)
-    sheet(k, span(bridge).reverse(), zinc)
+      wall(k, a, b, (w) => quad(k, -w / 2, w / 2, deck, top, 0, towerStone))
+    wall(k, p[9], left, (w) => quad(k, -w / 2, w / 2, deck, top, 0, towerStone))
+    wall(k, right, p[10], (w) => quad(k, -w / 2, w / 2, deck, top, 0, lawnBrick))
+    sheet(
+      k,
+      [p[9], p[10], court[1], court[2]].map(([x, z]): P3 => [x, deck, z]),
+      zinc
+    )
+    sheet(
+      k,
+      [court[2], court[1], right, left].map(([x, z]): P3 => [x, bridge, z]),
+      zinc
+    )
     // Close the exposed upper wall behind the low diagonal entrance.
     walls(
       k,
@@ -278,7 +356,9 @@ const model: BuildingDetail = {
       },
       [p[36], p[39]]
     )
-    cover(k, [[...p.slice(0, 37), ...p.slice(39)], court], top)
+    // Stop the lower roof behind the piers so it cannot cross the upper lights.
+    const roof = [...p.slice(0, 3), p[8], p[9], left, right, ...p.slice(10, 37), ...p.slice(39)]
+    cover(k, [roof, court], top)
     cover(k, [p.slice(36, 40)], 3.42)
     terrace(k, site)
     return true

@@ -14,7 +14,12 @@
     {
       "name": "Tower, glazed bridge and lawn wing",
       "source": "https://commons.wikimedia.org/wiki/File:The_Moller_Centre,_Churchill_College_Cambridge_-_geograph.org.uk_-_5274037.jpg",
-      "windows": "Jim Barton, 2 February 2017, Geograph 5274037. Each visible tower face has two tall four-by-seven grids between broad pale piers. A dark-edged glazed bridge stands clear of a lower glazed range with pale posts. Paired bedroom lights, pale courses and dark downpipes flank the deep stair recess."
+      "windows": "Jim Barton, 2 February 2017, Geograph 5274037. A narrow blue-green glass pyramid with darker ribs stands behind the central opening of the terrace. Crossed rails show through the side openings above two four-by-seven grids. The recessed dark-edged glazed bridge stands clear of a lower glazed range with pale posts. Paired bedroom lights, pale courses and dark downpipes flank the deep stair recess."
+    },
+    {
+      "name": "Møller tower terrace and lantern",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 2022 composite, TL4055, 1 m last-return DSM minus DTM. Two level patches inside the octagon give median heights of 13.51 and 13.62 m above ground. An outer return reaches 18.84 m at British National Grid (543489.5, 259402.5). Four returns near the centre reach 20.15–21.79 m, highest at (543487.5, 259395.5)."
     },
     {
       "name": "Recess beside the playing field",
@@ -33,9 +38,9 @@
     }
   ],
   "issues": [
-    "The tower parapet and long range use the 13.4 and 9.7 m regional height estimates. Pyramid pitch and rail spacing are estimates.",
-    "The gap under the bridge opens to the triangular light well. Its height, the court-side glazing and the lower link depth are estimates. The other link, diagonal entrance at w148315412 and service returns are approximate.",
-    "Bedroom bay counts, stair treads and the pair of windows on the diagonal wall are estimated. The recess is exterior detail within the existing building collision outline. The shallow roofs are simplified as flat."
+    "The tower terrace is set at 13.55 m from the level patches. In Barton's field view, the stone parapet and finial rise roughly 1.47 and 1.78 times the height from the lawn to the terrace. The 20 m parapet and 24.5 m tip are estimates allowing for the setback of the pyramid. The narrow edges are poorly sampled. The two glazed tiers, from 0.14 to 5.35 m and 6.9 to 12.1 m, and the taper, drum and rail spacing are estimated from the photograph.",
+    "The opening beneath the bridge looks into the triangular light well. The setback of the upper passage, inner rail, court-side glazing and brick return are estimates. The other link, diagonal entrance at w148315412 and service returns are approximate.",
+    "Bedroom bay counts, stair treads and the pair of windows on the diagonal wall are estimated. The recess is exterior detail within the existing building collision outline. The long range retains the 9.7 m regional eaves. Its shallow roofs are simplified as flat."
   ],
-  "lastVerified": "2026-12-28"
+  "lastVerified": "2026-12-29"
 }
