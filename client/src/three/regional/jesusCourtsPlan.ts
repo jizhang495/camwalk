@@ -24,23 +24,24 @@ export const yews: { at: Vec2; w: number; h: number; lean: Vec2 }[] = [
   { at: [394.4, -639.4], w: 2.7, h: 3.35, lean: [0.45, -0.1] },
   { at: [395.5, -643], w: 2.3, h: 3.1, lean: [0.5, 0.1] },
 ]
-/** Blue spruces before the tower, with branches down to the grass. */
+/** The 1 m survey returns 11.06 and 6.26 m at the spruces. Allow for the
+ * first tree's narrow tip, just below the flues in Geograph 7254897. */
 export const spruces: { at: Vec2; h: number; reach: number }[] = [
-  { at: [415, -658.3], h: 9.6, reach: 2.1 },
-  { at: [420.6, -658.9], h: 4.6, reach: 0.95 },
+  { at: [415, -658.3], h: 12.2, reach: 2.65 },
+  { at: [420.6, -658.9], h: 6.75, reach: 1.1 },
 ]
 /** Place in the bed along the court front, in metres from its west end and out from the wall. */
 export const courtBed = (x: number, out: number): Vec2 => [
-  396.2 + 0.966 * x + 0.259 * out,
+  396.2 + 0.966 * x - 0.259 * out,
   -667.8 + 0.259 * x + 0.966 * out,
 ]
 /** Golden conifer in that bed and the shrubs beside it: place, height or width and height. */
-export const goldConifer = { at: courtBed(9.9, 1.5), h: 3.9, reach: 0.7 }
+export const goldConifer = { at: courtBed(9.9, 1.5), h: 4.85, reach: 1.05 }
 export const bedShrubs = [
-  [8.6, 1.2, 0.8],
-  [11.6, 1.9, 1.2],
-  [13.4, 1.7, 1.05],
-  [15.2, 1.6, 1.3],
+  [8.6, 1.45, 1.1],
+  [11.6, 2.2, 1.75],
+  [13.4, 2, 1.35],
+  [15.2, 1.8, 1.65],
 ].map(([x, w, h]) => ({ at: courtBed(x, 1.25), w, h }))
 /** Bay on the gable from a to b: its ends along the wall, reach and height. */
 export const westBay = { from: 0.5, to: 3.5, out: 1.05, high: 6.25 }

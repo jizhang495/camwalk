@@ -48,8 +48,10 @@ const figures: Vec2[] = [
   [-1064.4, 620.4],
 ]
 
-// The maple in the right bed and the round evergreen on the lawn of Lee Court are seen in
-// photographs. Their sizes are estimates.
+// Maple in the right bed, size estimated. The library lawn is open in Stephen Craven's
+// 25 August 2025 view (https://www.geograph.org.uk/photo/8138687). Estimate the north
+// tree's stem 1.3 m south of the 5.76 m EA crown peak at [-1062.35, 598.22], allowing
+// the same 2 m west registration as the other Wolfson trees.
 export default {
   bounds: [-1079, 554, -1039, 612],
   walls: [['ivy', ivy, 0.8, 0.8]],
@@ -69,6 +71,6 @@ export default {
   ],
   trees: [
     [...front(11.2, 6.5), 3.4, 2.6, 'Acer'],
-    [-1073.2, 601.2, 4.8, 4.4],
+    [-1064.4, 599.5, 5.7, 5],
   ],
 } satisfies PlacePlan

@@ -3,8 +3,14 @@
     {
       "name": "University Arms, Parker's Piece front",
       "source": "https://www.geograph.org.uk/photo/6414067",
-      "windows": "Arched ground floor windows and three to four floors of sashes, two bows, three copper turrets and an iron veranda",
+      "windows": "Arched ground floor windows and three to four floors of sashes, two bows, three visible copper turrets and an iron veranda",
       "address": "Regent Street"
+    },
+    {
+      "name": "University Arms, roof terrace and north-east return",
+      "address": "Regent Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:University_Arms_-_geograph.org.uk_-_7873697.jpg",
+      "windows": "N Chadwick, 28 July 2023, CC BY-SA 2.0. The view across Parker's Piece shows a fourth copper cap behind the return, also visible as a separate peak in the 2019 Environment Agency survey. The square skirts curve into round collars below ball finials. Two groups of three divided sashes sit between single outer lights above the bow. A low parapet, pale rail and planting run in front of the recessed attic windows under a shallow metal roof."
     },
     {
       "name": "Porte-cochere to Regent Street, 2018",
@@ -21,7 +27,8 @@
   "issues": [
     "Sizes of windows and mouldings are estimated from photographs.",
     "The arch springing, shaft profiles, lamp positions, door reveals, upper sash spacing, dormer setback and shaded joinery colour are estimates. The street view obscures parts of the rear columns and small plaques.",
-    "Most of the Park Terrace front, the north-east end and the roofs behind the parapets are estimated. Two light wells are covered."
+    "The copper profiles, finial heights, roof folds, glazing bars and planter spacing are estimates. Backlighting limits colour comparison. The cap positions allow for the offset between the survey and the mapped walls.",
+    "Most of the Park Terrace front, the north-east windows behind Hobbs Pavilion and the roofs behind the parapets are estimated. Two light wells are covered."
   ],
   "lastVerified": "2026-12-29"
 }
