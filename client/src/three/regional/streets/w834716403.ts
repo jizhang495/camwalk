@@ -151,7 +151,10 @@ export default {
           {
             road: 'w43666134',
             each: {
-              0: { paint: '#34515a' },
+              // Garlic Row end, Alan Murray-Rust, 8 June 2021.
+              // https://www.geograph.org.uk/photo/6870719
+              // The gault return and its cast plate are in places/garlicRowPlate.
+              0: { paint: '#34515a', trim: '#37322a', gutter: '#1d2229' },
               1: { paint: '#723d35' },
               3: { paint: '#355343', coat: 'painted:#e2dbcc' },
               5: { paint: '#363835', panes: [2, 1] },

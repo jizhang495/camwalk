@@ -1,6 +1,7 @@
 import type { Kit } from '../kit'
 import { threshold, walls } from '../regional/placeParts'
-import { cladding, deliveries, display, frame, retailRoof, showWall, slidingDoors } from './henleyPark'
+import { panel, windowGlass } from '../wallPanel'
+import { deliveries, display, frame, retailRoof, showWall, slidingDoors } from './henleyPark'
 import type { BuildingDetail, Elevation } from './types'
 
 const eaves = 8.3
@@ -26,32 +27,60 @@ function seating(k: Kit, w: number, index: number) {
   }
 }
 
+// Fourteen pale coated panels across the full width in the view past
+// Halfords. Leave narrow recessed joints between the individual faces.
+function cassettes(k: Kit, w: number, base: number, top: number, columns: number, rows: number) {
+  const width = w / columns,
+    height = (top - base) / rows
+  k.box(0, (base + top) / 2, -0.09, w, top - base, 0.18, 'metal:#737f85')
+  for (let i = 0; i < columns; i++)
+    for (let j = 0; j < rows; j++)
+      panel(
+        k,
+        (i + 0.5) * width - w / 2,
+        base + (j + 0.5) * height,
+        0.016,
+        width - 0.031,
+        height - 0.028,
+        'enamel:#eef2f3'
+      )
+  k.box(0, top, 0.005, w, 0.082, 0.23, 'metal:#51595e')
+}
+
 // Unit 7 has a straight lower awning and a panelled parapet, just before
 // the turn into the two taller, curved shop fronts.
 function showroom(k: Kit, { w, h }: Elevation, base: number, y: number) {
   showWall(k, w, h, base)
-  const top = 5.83
+  const top = 5.83,
+    rail = 4.12
   const pitch = (w - 3.68) / 12
-  k.at(0, 0, 0.013, 0, () => cladding(k, w, 9.48, top))
+  k.at(0, 0, 0.013, 0, () => cassettes(k, w, top, 9.48, 14, 3))
   for (const s of [-1, 1]) {
-    k.at(s * (w / 2 - 0.92), 0, 0, 0, () => cladding(k, 1.84, top - 0.04, base))
+    k.at(s * (w / 2 - 0.92), 0, 0, 0, () => cassettes(k, 1.84, base, top - 0.04, 1, 5))
   }
-  k.box(0, (top + 2.52) / 2, -0.02, 12 * pitch, top - 2.52, 0.101, 'glass:#445562')
+  // Sky in the upper lights, shaded mezzanine below. Use the ordinary
+  // outdoor reflection here as the car park opens out in front of the shop.
+  windowGlass(k, 0, (rail + 2.52) / 2, -0.315, 12 * pitch, rail - 2.52, 0, true, 'glass:#334441')
+  k.box(0, 2.666, -0.152, 12 * pitch, 0.138, 0.211, '#81928d')
+  for (const i of [-4, 3]) k.box(i * pitch, (rail + 2.52) / 2, -0.156, 0.62, rail - 2.52, 0.222, '#7c9391')
+  k.box(0, (rail + 2.52) / 2, 0.029, 12 * pitch, rail - 2.52, 0.013, 'plateGlass:#a5bcc3')
   for (let i = 0; i <= 12; i++) {
     const x = (i - 6) * pitch
     const low = i === 6 ? 2.52 : base
     k.box(x, (top + low) / 2, 0.071, 0.089, top - low, 0.172, frame)
+    if (i < 12)
+      windowGlass(k, x + pitch / 2, (top + rail) / 2, 0.031, pitch, top - rail, 0, false, 'glass:#81939c')
     if (i === 6) slidingDoors(k, 0, pitch * 2 - 0.083, y)
     if (i < 12 && i !== 5 && i !== 6) {
       display(k, x + pitch / 2, pitch, () => seating(k, pitch, i))
     }
   }
   // Set both rails behind the mullions and the sliding-door motor cover.
-  for (const level of [2.525, 4.98]) k.box(0, level, 0.07, pitch * 12, 0.082, 0.102, frame)
+  for (const level of [2.525, rail]) k.box(0, level, 0.07, pitch * 12, 0.082, 0.102, frame)
   k.box(0, top + 0.044, 0.621, w + 0.113, 0.19, 1.5, frame)
   k.box(0, top - 0.052, 0.614, w - 0.076, 0.039, 1.371, '#ae6c42')
   k.box(0, top + 0.12, 1.359, w + 0.15, 0.127, 0.093, 'metal:#929fa2')
-  k.box(0, 4.16, 0.196, 5.31, 3.104, 0.155, 'enamel:#1476a4')
+  k.box(0, 4.16, 0.196, 5.31, 3.104, 0.155, 'enamel:#188fc0')
   k.sign(0, 4.897, 0.292, 4.62, 1.205, 'Furniture', 'transparent', '#f3f5eb', 0, {
     font: 'Arial,sans-serif',
     weight: 400,

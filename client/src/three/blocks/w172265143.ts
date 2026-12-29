@@ -1,9 +1,10 @@
 import type { BuildingDetail } from './types'
+import { morleyClassrooms } from '../regional/morleyClassrooms'
 import { yawOf } from '../streetPlan'
 
-// Morley Memorial Primary School, north side of Blinco Grove. The shell,
-// class windows and grounds are in regional/streets/w23911369. The roof
-// forms and entrance canopy are estimates from street views. Keep the
+// Morley Memorial Primary School, north side of Blinco Grove. The shell
+// and office windows are in regional/streets/w23911369. The east end
+// follows the EA cross sections and Sutton's 2025 photograph. Keep the
 // pale rear walkway separate from the older yellow brick classroom fronts.
 // https://www.geograph.org.uk/photo/4928481  (30 April 2016)
 // https://www.geograph.org.uk/photo/6033377  (26 January 2019)
@@ -16,7 +17,9 @@ const school: BuildingDetail = {
   id: 'w172265143',
   name: 'Morley Memorial Primary School',
   view: [1833.9, 1982.49, 1835, 1961.7, 3.21],
-  extra(k, { points }) {
+  extra(k, site) {
+    const { points } = site
+    morleyClassrooms(k, site)
     k.at(points[6][0], 0, points[6][1], yawOf(points[6], points[7]), () => {
       // Leaded hood over the recessed office entry, bracketed clear of
       // the walk to the gate.
@@ -34,12 +37,11 @@ const school: BuildingDetail = {
         weight: 600,
       })
 
-      // Small louvres in the high gable walls. The coloured courses
+      // Small louvres in the western gable walls. The coloured courses
       // beneath continue round the office and classroom windows.
       for (const [x, z, run, rise] of [
         [28.72, 5.736, 4.18, 3.09],
         [36.88, 5.736, 4.04, 3.09],
-        [62.11, 5.487, 3.75, 2.88],
       ]) {
         k.box(x, 4.54, z, 1.13, 0.997, 0.163, 'stone:#d6ccb2')
         k.box(x, 4.54, z + 0.084, 0.951, 0.825, 0.086, 'metal:#39444a')

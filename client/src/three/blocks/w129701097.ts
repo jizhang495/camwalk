@@ -1,14 +1,16 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { archBricks, downpipe, side, type Item } from '../regional/catharineParts'
-import { onFront, passage, type Site } from '../regional/gwydirParts'
-import { flat, type Point } from '../regional/homeFinish'
+import { door, onFront, passage, type Site } from '../regional/gwydirParts'
+import { flat, shaded, type Point } from '../regional/homeFinish'
 import { at, dormer, P, saddle, slates, stack, vergeLine } from '../regional/rossParts'
 import { crestTiles, black } from '../regional/schoolCourtParts'
 import {
   arches,
   blueSlate,
   buffBrick,
+  courtPaving,
+  doorBlue,
   doorOf,
   fitting,
   rafterFeet,
@@ -33,6 +35,20 @@ const eaves = 3.4,
 const bands: [number, typeof buffBrick][] = [[99, buffBrick]]
 const [l, r] = [plan.passage.at - plan.passage.wide / 2, plan.passage.at + plan.passage.wide / 2]
 
+// The navy door beside the garden passage has tall paired lights and
+// a small square flap in the lower right panel.
+const gardenDoor: Item = {
+  ...doorOf(6.72),
+  paint(k, o) {
+    const z = -o.deep
+    door(k, { ...o, low: o.low + 0.01 }, { paint: doorBlue, kind: 'glazed' })
+    archBricks(k, o, 0.08, arches)
+    k.box(o.x, o.low + 0.94, z + 0.058, 0.28, 0.055, 0.018, '#b4afa3')
+    k.box(o.x + 0.2, o.low + 0.34, z + 0.056, 0.205, 0.215, 0.025, '#d0d0c5')
+    k.box(o.x + 0.2, o.low + 0.34, z + 0.071, 0.153, 0.165, 0.009, '#262728')
+  },
+}
+
 function walls(k: Kit, s: Site) {
   const low = s.grade(plan.passage.at, 0.3) - 0.02
   const way = (from: number, to: number): Item => ({
@@ -55,8 +71,9 @@ function walls(k: Kit, s: Site) {
       items: [
         doorOf(4.12, 2.14, '#e4e6e6'),
         way(l, r),
-        doorOf(6.72),
-        ...[8.3, 9.45, 16.2, 17.6].map((x) => sashOf(x, 0.76, 0.8, 2.34, 0.06)),
+        gardenDoor,
+        ...[8.3, 9.45].map((x) => sashOf(x, 0.76, 0.71, 2.16, 0.06, 'glass:#bdb6a3')),
+        ...[16.2, 17.6].map((x) => sashOf(x, 0.76, 0.8, 2.34, 0.06)),
         doorOf(14.95),
       ],
     },
@@ -68,12 +85,14 @@ function walls(k: Kit, s: Site) {
       fitting(k, 7.55, 1.88, 0.13, 0.24, '#b5a273')
     }
   )
+  // Across the court the sightline meets the right reveal, about 2 m
+  // inside the passage. Shade the existing returns and keep both ends open.
   passage(
     k,
     s,
     { x: plan.passage.at, w: plan.passage.wide, low: low + 0.02, top: 2.34, deep },
-    buffBrick,
-    flat('flags:#8d8880')
+    shaded(buffBrick, 0.36),
+    flat(courtPaving, 0.5)
   )
   const gable = (p: Vec2, q: Vec2, items: Item[] = []) =>
     side(
@@ -149,8 +168,16 @@ export default {
       walls(k, s)
       lobby(k, s)
       saddle(k, s, { u: [0, wide], v: [0, deep], eaves, ridge, out: 0.24, paint: blueSlate, crest: true })
-      for (const u of [1.95, 8.9, 12.6, 15.1])
-        dormer(k, u, { front: 0.62, low: 4.12, top: 5.3, run: (5.4 - eaves) / rise, w: 0.92, lead: '#969ca2' })
+      // A narrow strip of slate below each dormer, just clear of the gutter.
+      for (const u of [1.95, 8.75, 12.6, 14.95])
+        dormer(k, u, {
+          front: 0.08,
+          low: 3.54,
+          top: 4.64,
+          run: (4.74 - eaves) / rise,
+          w: 0.92,
+          lead: '#747d84',
+        })
       stack(k, {
         x: 10.3,
         z: -mid,

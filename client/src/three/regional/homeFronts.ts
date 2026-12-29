@@ -416,6 +416,7 @@ function sashes(
   lights: 1 | 2,
   frame: string,
   seed: number,
+  lowerGlass?: PlacedBay['lowerGlass'],
   tint?: string
 ) {
   const f = 0.053,
@@ -426,7 +427,8 @@ function sashes(
     // The upper sash slides in front of the lower one.
     const [low, high] = s < 0 ? [y - h / 2 + f, y] : [y, y + h / 2 - f]
     const face = z + (s < 0 ? 0.004 : 0.026)
-    windowGlass(k, x, (low + high) / 2, face, inner, high - low, seed + x * 7 + y * 3, s < 0, tint)
+    const colour = s < 0 && lowerGlass ? 'glass:' + lowerGlass : tint
+    windowGlass(k, x, (low + high) / 2, face, inner, high - low, seed + x * 7 + y * 3, s < 0, colour)
     if (lights > 1) sheet(k, x - 0.012, x + 0.012, low, high, face + 0.012, frame)
   }
   bar(k, x, y, z + 0.034, inner, 0.062, 0.062, frame)
@@ -437,7 +439,13 @@ export const headOf = ({ lintel, arch, upperLintel, upperArch }: HomePlan['optio
   low > 2.2 ? { lintel: upperLintel ?? lintel, arch: upperArch ?? arch } : { lintel, arch }
 
 /** Window in a wall of the given width. */
-export function paintWindow(k: Kit, plan: HomePlan, o: Hole, wall: number) {
+export function paintWindow(
+  k: Kit,
+  plan: HomePlan,
+  o: Hole,
+  wall: number,
+  lowerGlass?: PlacedBay['lowerGlass']
+) {
   const { options, far, seed } = plan
   const { glazing = 'mixed', frame = white, sill, jambs, camber } = options
   const { x, w, low, top, deep, lights } = o
@@ -476,7 +484,7 @@ export function paintWindow(k: Kit, plan: HomePlan, o: Hole, wall: number) {
       const at = x + (i - (pairs - 1) / 2) * (each + 0.1)
       const tint = lightRoom(plan, o, i)
       if (o.plain) casement(k, at, low, each, h, -deep, 1, 'top', frame, seed, undefined, tint)
-      else sashes(k, at, low + h / 2, -deep, each, h, seed % 3 ? 1 : 2, frame, seed, tint)
+      else sashes(k, at, low + h / 2, -deep, each, h, seed % 3 ? 1 : 2, frame, seed, lowerGlass, tint)
       if (i) bar(k, at - each / 2 - 0.05, low + h / 2, -deep / 2 - 0.005, 0.12, h, deep + 0.01, sill ?? frame)
       if (options.panes && !o.plain)
         smallPanes(
@@ -1269,12 +1277,13 @@ export function paintBay(
     onFacet(k, line[i - 1], line[i], (l) => {
       if (bay.walls && !far) {
         const about = { l, from: ground - 0.25, top, lights: lights(i), phase: line[i - 1][0] }
-        return brickSide(k, plan, bay.walls, about, bands)
+        return brickSide(k, plan, bay, about, bands)
       }
       let y = ground - 0.25
       if (options.plinth) panel(k, 0, l, y, plinthHigh, 0.014, coat(options.plinth))
       bands.forEach(([sill, topOf], n) => {
         const paint = n ? apron : foot
+        const lowerGlass = n ? undefined : bay.lowerGlass
         panel(k, 0, l, y, sill, 0, paint, line[i - 1][0], n ? 1 : 0.84, 1)
         if (l < 0.12) {
           panel(k, 0, l, sill, topOf + 0.06, 0, flat(frame))
@@ -1305,7 +1314,8 @@ export function paintBay(
               const [a, b] = [Math.max(0, x - pier / 2), Math.min(l, x + pier / 2)]
               if (bay.moulded) bayPier(k, a, b, sill, topOf, l, stone)
               else k.box((a + b) / 2, mid, -0.04, b - a, topOf - sill, 0.09, stone)
-              if (b < l) sashes(k, x + each / 2, mid, -0.07, each - pier, topOf - sill, 1, frame, seed)
+              if (b < l)
+                sashes(k, x + each / 2, mid, -0.07, each - pier, topOf - sill, 1, frame, seed, lowerGlass)
               if (b < l && bay.camber) curvedHead(k, x + each / 2, each - pier, topOf, 0.07, flat(stone))
               if (b < l && options.panes)
                 smallPanes(
@@ -1317,7 +1327,7 @@ export function paintBay(
             }
           } else if (sash && n > 1)
             // Broad sash in front, narrow ones in the splays.
-            sashes(k, l / 2, mid, -0.07, l - 0.08, topOf - sill, n > 2 ? 2 : 1, frame, seed)
+            sashes(k, l / 2, mid, -0.07, l - 0.08, topOf - sill, n > 2 ? 2 : 1, frame, seed, lowerGlass)
           else {
             const square = bay.shape === 'square' ? 0.077 : 0.055
             casement(k, l / 2, sill, l, topOf - sill, -0.075, n, sash ? 'top' : glazing, frame, seed, square)
@@ -1455,7 +1465,8 @@ export function hipOver(k: Kit, plan: HomePlan, bay: PlacedBay, line: Vec2[], y:
   const ring = grown(line, 0.13)
   const cover = !options.hood || options.hood.startsWith('#') ? (options.cover ?? 'plain') : options.hood
   const paint = coat(cover)
-  const rise = Math.min(0.72, bay.out * 0.95)
+  const edge = 0.05
+  const rise = bay.hipRise === undefined ? Math.min(0.72, bay.out * 0.95) : edge + bay.hipRise
   const c = bay.centre
   // The top of the roof lies on the wall, set in from both ends.
   const inset = Math.min(bay.wide * 0.24, 0.5)
@@ -1465,8 +1476,8 @@ export function hipOver(k: Kit, plan: HomePlan, bay: PlacedBay, line: Vec2[], y:
     return end ? [c + Math.sign(u - c) * (bay.wide / 2 - inset), y + rise, 0.01] : [x, y + rise, 0.01]
   })
   for (let i = 1; i < ring.length; i++) {
-    const a: Point = [ring[i - 1][0], y + 0.05, ring[i - 1][1]],
-      b: Point = [ring[i][0], y + 0.05, ring[i][1]]
+    const a: Point = [ring[i - 1][0], y + edge, ring[i - 1][1]],
+      b: Point = [ring[i][0], y + edge, ring[i][1]]
     const [s, t] = [tops[i - 1], tops[i]]
     const l = Math.hypot(b[0] - a[0], b[2] - a[2])
     const up = Math.hypot(rise, bay.out)

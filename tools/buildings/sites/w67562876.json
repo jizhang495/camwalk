@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Gabled terrace end opposite Spring Terrace",
+      "address": "Saxon Road, Abbey",
+      "source": "https://www.geograph.org.uk/photo/6583605",
+      "windows": "John Sutton, 29 August 2020. Pale stock brick flank and prominent chimney over the garage on the right of the view from Beche Road. Bay windows continue along the row beyond the end house."
+    }
+  ],
+  "lastVerified": "2026-12-29",
+  "issues": [
+    "John Sutton, 24 September 2017, https://www.geograph.org.uk/photo/5548395 shows a darker structure in front of the end wall. Both views show a low pitched roof. The model uses the pale brick and grey glazed garage doors shown in 2020. The survey does not resolve this roof, so the footprint, pitch and ridge height are estimates. The side drive remains open.",
+    "The lower flank is partly obscured. Chimney details, number of pots, position of the lamp and gate stations are estimated. The front openings, ridge and eaves are retained."
+  ]
+}

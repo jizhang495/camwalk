@@ -1,12 +1,13 @@
 import type { Feature, Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
-import { rigid, terrain, type Kit } from '../../kit'
+import { terrain, type Kit } from '../../kit'
 import { length, yawOf } from '../../streetPlan'
 import { spot } from '../eddingtonGround'
 import { black, facade, joinery, leanTo, patch, tile, type Door, type Light } from '../geldartParts'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
 import { along, hedge, pave, pitched, sheet, shrub, threshold, walls, type P3 } from '../placeParts'
+import { panelVan } from '../panelVan'
 import {
   bayEnds,
   cars,
@@ -303,34 +304,6 @@ function hut(k: Kit, site: Feature) {
   })
 }
 
-/** Plain white van. Its length runs along local X. */
-function whiteVan(k: Kit) {
-  const body = '#dededa',
-    tyre = '#222426'
-  k.box(-0.55, 1.18, 0, 3.6, 1.62, 1.86, body)
-  k.box(1.78, 0.82, 0, 1.2, 0.86, 1.82, body)
-  k.box(-0.1, 0.34, 0, 4.7, 0.2, 1.78, '#34373a')
-  // Raked screen between the bonnet and the roof
-  sheet(
-    k,
-    [
-      [1.8, 1.24, 0.88],
-      [1.8, 1.24, -0.88],
-      [1.2, 1.96, -0.82],
-      [1.2, 1.96, 0.82],
-    ],
-    'glass:#435462'
-  )
-  for (const s of [-1, 1]) {
-    k.box(1, 1.5, s * 0.925, 0.75, 0.55, 0.03, 'glass:#435462')
-    for (const x of [-1.6, 1.55]) k.cyl(x, 0.33, s * 0.84, 0.33, 0.33, 0.22, tyre, 12, Math.PI / 2)
-    for (const x of [-1.6, 1.55]) k.cyl(x, 0.33, s * 0.955, 0.19, 0.19, 0.02, '#b7bfc3', 10, Math.PI / 2)
-    k.box(2.38, 0.86, s * 0.68, 0.03, 0.2, 0.3, '#e9e8dc')
-    k.box(-2.36, 1, s * 0.8, 0.03, 0.4, 0.14, '#8d2926')
-    k.box(-2.36, 1.55, s * 0.43, 0.02, 0.5, 0.62, 'glass:#435462')
-  }
-}
-
 const loop = 'w4196773',
   ramp = 'w819481581'
 const place: Place = {
@@ -424,8 +397,8 @@ const place: Place = {
       })
       yield
     }
-    const [[x, z], [u, v]] = van
-    rigid(k, k.ground(x, z), () => k.at(x, 0, z, Math.atan2(-v, u), () => whiteVan(k)))
+    const [centre, [u, v]] = van
+    panelVan(k, centre, Math.atan2(-v, u), -0.006)
     yield
     // Boards on low posts along the street
     along(k, fence, 1.9, (size, _, last) => {

@@ -80,6 +80,9 @@ const two: [number, number, number][] = [
   [0.72, 1.2, 1],
 ]
 const pairs = { lower: two, upper: two }
+// Nos. 5–6. The backs are estimated. Keep the garden and courtyard
+// windows, with plain outer returns towards the neighbouring plots.
+const rearWing = { eaves: 6.8, ridge: 8.8, roof: 'gable' } as const
 
 /** Tall house of the 1880s: gable, door above its steps, gable, with low tiled bays. */
 const tall = {
@@ -296,10 +299,12 @@ export default {
       depth: 8,
       band: 'gault:#776d58',
       bandAt: [3.7],
+      lintel: 'gault:#776d58',
       heads: [3.05, 6.35],
       tall: [1.95, 1.75],
       raise: 0.32,
       trim: white,
+      hood: 'concrete:#474642',
       paint: '#26282a',
       homes: [
         [
@@ -317,6 +322,7 @@ export default {
               at: 0.23,
               twin: true,
               ...coat(white),
+              lowerGlass: '#d4d3cd',
               base: dark,
             },
             gables: [
@@ -333,13 +339,26 @@ export default {
               [0.84, 0.95, 1],
             ],
             rear: [7.2, 9.6, 'gable'],
-            walls: { left: ends, right: ends },
+            // Sutton 7145992. Two sashes line up near the white verge, with
+            // a short attic light farther back. Estimate the offsets from the corner.
+            walls: {
+              left: {
+                lower: [...ends.lower, [0.83, 0.95, 1]],
+                upper: [
+                  [0.3, 0.95, 1],
+                  [0.83, 0.95, 1],
+                ],
+                gable: [[0.66, 0.96, 1, 8.85, 1.05]],
+              },
+              right: ends,
+            },
             stackHigh: 1.5,
           },
         ],
       ],
     },
-    // Numbers 5 and 6: a gable over each house and tall red brick bays with a parapet.
+    // Nos. 5–6 in the same view. The narrow sash turns the corner beside two front
+    // sashes. Pale brick between the red piers and pale curtains below the meeting rails.
     {
       ...tall,
       ridges: 'each',
@@ -352,12 +371,14 @@ export default {
       quoins: red,
       lintel: red,
       band: red,
-      bandAt: [4.2, 7.9],
+      bandAt: [3.69, 7.9],
       dentil: undefined,
       heads: [3.45, 7.1],
       tall: [2.2, 2],
       raise: 0.5,
       trim: '#6b4a3c',
+      garden: 'rail',
+      railFoot: 0.16,
       bay: {
         shape: 'square',
         storeys: 2,
@@ -365,17 +386,21 @@ export default {
         out: 0.9,
         at: 0.66,
         top: 'parapet',
-        walls: red,
-        lights: 3,
+        walls: yellow,
+        brick: red,
+        lights: 2,
+        lowerGlass: '#dedcd6',
         moulded: true,
         paint: '#7d4b3c',
-        base: red,
-        apron: red,
+        base: yellow,
+        apron: yellow,
       },
       upperWindows: [[0.17, 0.85, 1]],
-      gableWindows: [[0.5, 1.4, 1]],
+      gableWindows: [
+        [0.41, 0.64, 1, 10.25, 1.2],
+        [0.59, 0.64, 1, 10.25, 1.2],
+      ],
       stackWall: red,
-      rear: [6.8, 8.8, 'gable'],
       side: {
         eaves: 7.6,
         ridge: 8.8,
@@ -383,7 +408,24 @@ export default {
         walls: { left: { upper: [[0.5, 0.9, 1]] }, rear: {}, front: {} },
       },
       pots: 2,
-      homes: [['w171236161', 'LR', { edge: 7, each: { 0: { paint: '#26282a' }, 1: { paint: '#33453f' } } }]],
+      homes: [
+        [
+          'w171236161',
+          'LR',
+          {
+            edge: 7,
+            each: {
+              // Narrow red-headed sash over the garden wall, before the side wing.
+              0: {
+                paint: '#26282a',
+                walls: { left: { upper: [[0.66, 0.74, 1]] } },
+                rear: { ...rearWing, walls: { left: {} } },
+              },
+              1: { paint: '#33453f', rear: { ...rearWing, walls: { right: {} } } },
+            },
+          },
+        ],
+      ],
     },
     // The corner of Harvey Road: two houses, each with a door between its gables.
     {

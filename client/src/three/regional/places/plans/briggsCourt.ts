@@ -43,9 +43,12 @@ export const planters: { s: Vec2; r: Vec2 }[] = [
   { s: [-1.4, 1.7], r: [2, 3.6] },
 ]
 export const planterHigh = 0.72
+// Geograph 5643827 places the stems beside the clipped hedge and in
+// front of the white door. Keep the latter clear of the split planter's
+// coping and the path, with 0.44 m to each of the two nearest edges.
 export const birches: [at: Vec2, high: number][] = [
-  [front(8.6, 8.1), 8.6],
-  [front(4.1, 2.8), 8],
+  [front(7.75, 7.2), 8.6],
+  [front(3.94, 2.44), 8],
 ]
 export const lamp = front(9.35, 8.5)
 export const rail: Vec2[] = [front(-1.4, 4.1), front(1.25, 4.1)]

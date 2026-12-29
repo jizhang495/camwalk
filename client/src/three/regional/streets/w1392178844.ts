@@ -1,3 +1,4 @@
+import type { HomeChange } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // East side of Hills Road from the Homerton crossing to Marshall Road.
@@ -14,13 +15,50 @@ import type { StreetStudy } from '../streetStudies'
 // April 2026 street view along Marshall Road towards Hills Road. The
 // north return is red with two short white lights at different heights.
 // The south one is pale with a pair of red courses over a buff wall.
-// Keep the gault fronts on Hills Road. See p. 22 of the appraisal for
-// the local mix of materials. Positions, shades and the rear ranges
-// are estimates.
+// See p. 22 of the appraisal for the local mix of materials. Positions,
+// shades and the rear ranges are estimates.
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=u6iAi8pmvKayBu3NwQ68ng&heading=250.68
 const road = 'w566807933'
 const red = 'brick:#9d5644'
 const tile = 'plain:#854939'
+
+// Only the last two houses are clear in Mr Ignavy’s 17 April 2022 view
+// across Marshall Road. The square bays have red spandrels below stone
+// battlements. Keep the common 9 m ridge behind the small attic gables.
+// EA 1 m returns near 9.1 m on the roof and 10.55 m by the shared stack.
+// The gables, door offsets, pots and masonry colours are estimates.
+// https://www.geograph.org.uk/photo/7172266
+const marshallPair = {
+  wall: 'brick:#824533:#997863:0.92',
+  sides: 'gault:#baa782',
+  bandAt: [],
+  heads: [2.74, 5.75],
+  tall: [1.86, 1.86],
+  door: 1.02,
+  porchSize: [1.06, 0.18],
+  lintel: 'render:#c7b697',
+  keystone: '#deccb1',
+  upperWindows: [[0.165, 0.9, 1, 5.65, 1.67]],
+  panes: [1, 1],
+  trim: '#3a3029',
+  crest: '#a04e38',
+  crested: true,
+  gables: [{ wide: 2.96, top: 8.76, out: 0.09, window: [0.79, 2, 0.88, 0.22] }],
+  stackHigh: 1.56,
+  potColour: '#a75239',
+} satisfies HomeChange
+const marshallBay = {
+  shape: 'square',
+  storeys: 2,
+  wide: 2.84,
+  out: 0.9,
+  top: 'battlement',
+  pier: 0.225,
+  paint: '#dac9ac',
+  base: 'brick:#864a37',
+  apron: 'brick:#893f2e:#a17b62:0.88',
+} satisfies HomeChange['bay']
+
 export default {
   homes: [
     {
@@ -133,7 +171,7 @@ export default {
       homes: [
         [
           'w172152135',
-          'RLRLRLRLL',
+          'RLRLRLRLR',
           {
             at: [6.11, 11.98, 17.88, 23.48, 29.32, 34.82, 40.18, 46.34],
             each: {
@@ -144,28 +182,35 @@ export default {
               4: { garden: 'rail', paint: '#444946', drive: 'none', paving: 'tiles' },
               5: { paint: '#6a3831' },
               6: { garden: 'privet', paint: '#2e4943' },
-              7: { loft: ['lights'], paint: '#433b32' },
+              7: {
+                ...marshallPair,
+                paint: '#433b32',
+                bay: { ...marshallBay, at: 0.657, lowerGlass: '#aaa395' },
+              },
               8: {
+                ...marshallPair,
                 garden: 'open',
                 drive: 'none',
-                paint: '#3c4456',
-                bay: false,
-                sides: 'brick:#a0604c',
+                // The path now meets the tapered Marshall walk before
+                // Hills Road. Stop there, clear of the carriageway.
+                plot: 6.82,
+                crossing: 8.31,
+                paint: '#26262a',
+                bay: { ...marshallBay, at: 0.585, lowerGlass: '#383e39' },
+                loft: ['light'],
+                roofLights: [0.65],
+                // Pale lime joints in the red Marshall Road return.
+                sides: 'brick:#9a4e34:#b59072:0.9',
                 bandOn: 'front',
                 walls: {
                   right: {
-                    lower: [[0.34, 0.73, 1, 2.53, 0.46]],
+                    lower: [[0.266, 1.12, 1, 2.61, 0.43]],
                     upper: [[0.72, 1.01, 1, 5.42, 0.61]],
                   },
                 },
                 rear: [
                   [5.69, { eaves: 5.38, ridge: 6.72, roof: 'shed', walls: { right: {} } }],
                   [3.51, { eaves: 2.72, roof: 'flat', wall: 'brick:#995c49', walls: { right: {} } }],
-                ],
-                lower: [[0.58, 1.65, 2]],
-                upperWindows: [
-                  [0.177, 0.95, 1],
-                  [0.58, 1.65, 2],
                 ],
               },
             },

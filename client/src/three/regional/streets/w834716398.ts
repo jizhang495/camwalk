@@ -92,8 +92,11 @@ export default {
         stacks: [[2.1, 4.2, 4]],
       },
     ],
-    // Large brick retail shed. Two lots of shop glazing turn towards
-    // the side parking court. Full-height single-volume shed (7.5 m). The opposite wall and rear are service bays.
+    // Aldi, Mr Ignavy 12 August 2026, https://www.geograph.org.uk/photo/8383167
+    // The central street pier replaces the inferred front door. Keep both
+    // parking-side doors and the rear service bays. Six glazed openings
+    // below the fascia, one storey of glass in a taller single-volume hall.
+    // The EA profile rises from ~7.5 m at the front to 9 m behind it.
     [
       'w3875475',
       'store',
@@ -101,28 +104,31 @@ export default {
         front: 0,
         eaves: 7.5,
         ridge: 9,
-        roof: 'gable',
+        roof: 'hip',
         ridges: 'across',
+        ground: 3.95,
         wall: 'brick:#a36145',
         cover: 'zinc:#7e8382',
         piers: 0.11,
-        frame: '#355668',
+        trim: '#333b40',
+        gutter: '#282e30',
+        frame: '#292d2f',
         head: 3.7,
         sizes: { G: [3.15, 3.25, 0] },
         garageDoor: '#485b65',
         door: '#365462',
         walls: {
-          0: ['.XXXXXDXXXXX.'],
+          0: ['.X.X.X.X.X.X.'],
           1: ['XXDX.XXXXDXX..s..Ls.'],
           2: ['.GGL..sGGL.'],
           3: ['.s...ss....L....s.'],
         },
-        widths: { 0: [0.65, 1, 1, 1, 1, 1, 1.42, 1, 1, 1, 1, 1, 0.65] },
-        bands: [
-          [4.19, 0.95, 'zinc:#e0e0d8'],
-          [4.84, 0.23, 'zinc:#355465'],
-          [7.12, 0.28, 'brick:#864835'],
-        ],
+        widths: { 0: [0.75, 5.78, 0.62, 5.78, 0.62, 5.78, 0.62, 6.03, 0.62, 6.03, 0.62, 6.03, 0.75] },
+        recesses: {
+          0: { deep: 0.24, sill: 0.075, screen: { deep: 0.24, frame: '#232524', glass: 'plateGlass:#889995' } },
+        },
+        clad: { 0: ['r'] },
+        finishes: { r: 'render:#ddd8c9' },
         roofLights: 6,
         canopy: 'slab',
         paths: undefined,

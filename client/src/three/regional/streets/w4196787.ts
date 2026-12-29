@@ -44,6 +44,16 @@ const lowEaves = {
 } satisfies HomeChange
 
 export default {
+  // Asphalt round the Charles Street corner and up to the paired
+  // 2021 houses. N Chadwick, 16 July 2023, Geograph 7836135.
+  walks: [
+    [0, -1, 'asphalt:#aaa6a0'],
+    [0, 1, 'asphalt:#aaa6a0'],
+    [1, -1, 'asphalt:#aaa6a0'],
+    [1, 1, 'asphalt:#aaa6a0'],
+    [2, -1, 'asphalt:#aaa6a0'],
+    [2, 1, 'asphalt:#aaa6a0'],
+  ],
   homes: [
     // Four opposite the mouth of Cockburn Street, then two slightly
     // higher fours with alleys between the plain brick gables.

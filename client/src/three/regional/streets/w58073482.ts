@@ -57,6 +57,11 @@ export default {
         paths: false,
       },
     ],
+    // Blinco Grove side from the east, John Sutton, 12 January 2026.
+    // https://www.geograph.org.uk/photo/8233034
+    // The west end of edge 1 is blank honey brick with one red course.
+    // Estimate the length of the blind return before the first wide
+    // window. Keep both window stacks beyond it and the cut corner.
     [
       'w172167170',
       'councilFlats',
@@ -66,9 +71,18 @@ export default {
         eaves: 5.6,
         ridge: 6.9,
         roof: 'hip',
-        wall: 'brick:#a37358',
+        wall: 'brick:#d39835:#9b753e:0.74',
+        bands: [[2.29, 0.15, 'brick:#944829']],
+        trim: '#a6957c',
+        gutter: '#353230',
         cover: 'concrete:#68584d',
-        walls: { 0: ['n'], 1: ['wWw'], 2: ['w'], 3: ['WnW', 'WDW'], 4: ['ww.W'], 5: ['w.w'] },
+        walls: { 0: ['n'], 1: ['.Ww'], 2: ['w'], 3: ['WnW', 'WDW'], 4: ['ww.W'], 5: ['w.w'] },
+        widths: { 1: [3.48, 2.28, 1.71] },
+        // The narrow bed tapers out where the house meets the footway.
+        fences: [
+          ['hedge', [-2.15, 8.98], [-2.207, 6.5], 1.41],
+          ['picket', [-2.395, 8.98], [-2.412, 6.23], 1.04],
+        ],
         door: '#495760',
         glazing: 'top',
       },
@@ -232,7 +246,45 @@ export default {
               5: { paint: '#7f4d34' },
               6: { loft: ['lights'], paint: '#2e4a3b' },
               7: { garden: 'privet', paint: '#43444c' },
-              8: { flank: 'hedge', garden: 'wall', piers: 'cap' },
+              // John Sutton, 26 May 2024, looking up Hartington Grove.
+              // https://www.geograph.org.uk/photo/7782442
+              // One red front with a pale return. The bay is clear of the
+              // party wall. Its centre and the rooflight are estimates.
+              // Keep the tile path. The corner wall is in hartingtonCrossing.
+              8: {
+                garden: 'open',
+                wall: 'brick:#904939:#ad8975:0.82',
+                sides: 'gault:#b8a784:#938166:0.61',
+                bandAt: [],
+                cover: 'slate:#58595e',
+                trim: '#4a3c38',
+                loft: ['light'],
+                roofLights: [0.55],
+                heads: [2.71, 5.56],
+                tall: [1.73, 1.51],
+                upperWindows: [[0.154, 0.865, 1, 5.48, 1.47]],
+                panes: [1, 1],
+                arch: 'flat',
+                lintel: 'render:#cebc9d',
+                porch: 'round',
+                porchSize: [0.96, 0.15],
+                imposts: '#c9b898',
+                keystone: '#d4c3a5',
+                doorStyle: 'tall',
+                paint: '#7891a3',
+                bay: {
+                  at: 0.615,
+                  storeys: 2,
+                  hipRise: 0.89,
+                  pier: 0.248,
+                  paint: '#d8c9ac',
+                  brick: 'render:#cab995',
+                  apron: 'render:#c8b999',
+                  base: 'brick:#884636:#977c66:0.85',
+                  fascia: '#764636',
+                  lowerGlass: '#9ea5a9',
+                },
+              },
             },
           },
         ],

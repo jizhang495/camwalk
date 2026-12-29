@@ -136,7 +136,47 @@ export default {
       rear: [5.05, 6.01, 'gable'],
       homes: [
         ['w176979181', 'L', { edge: 1, paint: '#434848', garden: 'rail' }],
-        ['w176979193', 'R', { edge: 3, paint: '#61392f', garden: 'beds', doorStyle: 'stained' }],
+        // John Sutton, 26 May 2024. https://www.geograph.org.uk/photo/7782442
+        // The little white gable over the tall bay faces Rock Road. EA
+        // returns of 7.8–7.9 m on the shoulder, 8.6 m at the main ridge.
+        // Width and lower joinery behind the corner hedge are estimates.
+        [
+          'w176979193',
+          'R',
+          {
+            edge: 3,
+            paint: '#61392f',
+            doorStyle: 'stained',
+            garden: 'open', // hedge and boundary in hartingtonCrossing
+            wall: 'gault:#bca985:#897b61:0.53',
+            sides: 'gault:#bba984:#8b795d:0.49',
+            bandAt: [5.86, 6.085],
+            bandHigh: 0.076,
+            band: 'brick:#97523e:#aa8064:0.8',
+            crest: '#8e513c',
+            crested: true,
+            stackRows: 1,
+            stackLong: 1.82,
+            stackHigh: 1.22,
+            stackWall: 'gault:#9d8b67:#85785c:0.68',
+            pots: 6,
+            potColour: '#874b39',
+            heads: [2.64, 5.62],
+            tall: [1.68, 1.58],
+            upperWindows: [[0.2, 0.89, 1]],
+            panes: [1, 1],
+            bay: {
+              storeys: 2,
+              hipRise: 0.44,
+              pier: 0.234,
+              brick: 'render:#c7b690',
+              apron: 'render:#c1b18d',
+              paint: '#d3c29f',
+              fascia: '#734331',
+            },
+            dormers: [{ at: 0.745, up: 0.28, wide: 1.18, high: 1.04, lights: 2, wall: 'render:#dedbce' }],
+          },
+        ],
       ],
     },
 

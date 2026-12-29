@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Live & Let Live",
+      "address": "40 Mawson Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Live_and_Let_Live_-_geograph.org.uk_-_7873409.jpg",
+      "windows": "N Chadwick, 28 July 2023, CC BY-SA 2.0. From Felton Street the pale painted corner has a black plinth, a dark recessed door below a transom, a blind wall above it and a hipped roof. A scrolled iron bracket carries a projecting black board with five lines of gilt lettering. The view along Cross Street is very oblique."
+    },
+    {
+      "name": "Live & Let Live, trading record",
+      "address": "40 Mawson Road, Cambridge",
+      "source": "https://camra.org.uk/pubs/live-let-live-cambridge-131213"
+    }
+  ],
+  "issues": [
+    "The map groups the pub and two estimated houses. The split at the bend in the Mawson frontage, windows out of view, door hardware, rear openings, colours and depths are estimates. The red arches and green and red doors of the houses follow the earlier street study.",
+    "The Environment Agency 1 m survey of December 2019 supports a lower Cross Street roof near 6.6 m and a longer ridge near 7.6 m. The returns are set back from the mapped corner. The hip, roof junction, interpretation of an 8.3 m return as a stack and pot counts are estimates."
+  ],
+  "lastVerified": "2026-12-29"
+}

@@ -86,11 +86,14 @@ for (const [f, { stations, cuts, before, after }] of profiles) {
     // section. Pair the actual road edges so reversed ways swap sides.
     for (const t of [0, 1]) {
       if (!(t ? after : before)) continue
+      // A shared road mitre can still end a pavement, as at the Brooklands
+      // cycle track. An explicit junction cut already lowers the whole end.
+      const s = t ? stations.at(-1)! : 0
+      if (cuts.includes(s)) continue
       const { point, half } = roadSection(f, t ? stations.length - 2 : 0)
       const [x, , z] = point(t, side * half, 0)
       const id = Math.round(x * 100) + ',' + Math.round(z * 100)
       const pair = joins.get(id) ?? []
-      const s = t ? stations.at(-1)! : 0
       const low =
         cuts.some((c) => Math.abs(c - s) <= clearance + ramp) ||
         gaps.some((a, i) => i % 2 === 0 && a < (s + ramp) * 10 && gaps[i + 1] > (s - ramp) * 10)

@@ -214,6 +214,46 @@ test('A terrace bay has its battlements and roundels', () => {
   assert.ok(count({ storeys: 1, top: 'parapet', roundels: true }).count > plain.count + 60)
 })
 
+test('Bay glazing changes only the bottom sash and brick piers leave a gault apron', () => {
+  const [net, walls, brick] = ['#c7c5ba', 'gault:#a2946f', 'brick:#84503f'] as const
+  for (const kind of ['terrace', 'pier', 'solid']) {
+    const [plan] = terrace('stoneBayRow', {
+      thrift: kind === 'terrace',
+      bay: { storeys: 2, top: 'flat', pier: 0.12, walls: kind === 'solid' ? walls : undefined },
+    })
+    const [bay] = frontBays(plan)
+    const heads = bayHeads(plan, bay)
+    const draw = (changed: boolean) => {
+      const k = new Kit()
+      const glass: { y: number; tint: string }[] = []
+      // Sample the foot, lower piers, apron and upper piers across the existing wall faces.
+      const levels = [0.25, 1.5, 3, 4.25].map((y) => ({ y, finishes: new Set<string>() }))
+      k.tri = (a, b, c, tint) => {
+        if (tint.startsWith('glass:')) glass.push({ y: (a[1] + b[1] + c[1]) / 3, tint })
+        if (a[2] || b[2] || c[2]) return
+        const ys = [a[1], b[1], c[1]]
+        for (const { y, finishes } of levels) if (Math.min(...ys) < y && y < Math.max(...ys)) finishes.add(tint)
+      }
+      const b: typeof bay = changed ? { ...bay, lowerGlass: net, brick: bay.walls ? brick : undefined } : bay
+      if (!terraceBay(k, plan, b, 0, heads)) paintBay(k, plan, b, 0, heads)
+      return { glass, wall: levels.map(({ finishes }) => [...finishes]) }
+    }
+    const [before, after] = [draw(false), draw(true)]
+    const rail = heads.lower - plan.options.tall![0] / 2
+    assert.ok(before.glass.some(({ y }) => y < rail) && before.glass.some(({ y }) => y > heads.lower))
+    assert.ok(before.glass.every(({ tint }) => tint !== 'glass:' + net))
+    assert.deepEqual(
+      after.glass,
+      before.glass.map((g) => (g.y < rail ? { ...g, tint: 'glass:' + net } : g))
+    )
+    if (kind === 'solid') {
+      const [buff, red] = [walls, brick].map((finish) => [coat(finish).tint])
+      assert.deepEqual(before.wall, [buff, buff, buff, buff])
+      assert.deepEqual(after.wall, [buff, red, buff, red])
+    }
+  }
+})
+
 test('Rooms behind a house stand beside party walls which run a few degrees askew', () => {
   const rooms = (lean: number, clear = 0.05) =>
     outriggerParts(

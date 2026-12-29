@@ -13,6 +13,11 @@ import type { StreetStudy } from '../streetStudies'
 // Each row was fitted to its roof first, so that rooms and hedges belong to the
 // right house. The mapped place is kept.
 //
+// John Sutton, 11 October 2017, looking north from about 81:
+// https://www.geograph.org.uk/photo/5566334
+// The three stacks fix the row 67–77. Its dark eaves, red pots, pale pointing,
+// white porches and the fences by the numbered bins are visible in this view.
+//
 // Seen, not in this stretch but in the same rows round the corner:
 // - brick, tiles, stacks with a red cap and four or five red pots, doors in pairs with a
 //   light over them, bays in pairs under one dark hood, the black pipe between them,
@@ -28,8 +33,8 @@ import type { StreetStudy } from '../streetStudies'
 // boarded fences 1.6 m high with a gate to the lane is an estimate.
 //
 // Estimated: door colours, what the drives are paved with, whether a low edge is a
-// fence, a paling or a wall, and the places of poles, lamps and cars at the kerb. No photograph
-// shows these fronts.
+// fence, a paling or a wall away from the photographed fronts, the porch sizes
+// and the places of poles, lamps and cars at the kerb.
 
 // The same build as in w4196808.ts. Homes run L, R, L, R from the left end, which puts
 // a stack and a pair of bays on every other party wall.
@@ -110,6 +115,8 @@ export default {
   // carriageway is 2 m narrower than the real one, so the footways take the rest.
   footway: 3,
   tarmac: true,
+  // Patched, warm grey tarmac on the east side. The small blocks are on the drive.
+  walks: [[3, 1, 'asphalt:#b5a47d']],
   // The survey has a car at the kerb by every second or third house. These stand between
   // the drives, and none opposite another, so that routes find a way between them.
   parking: [
@@ -333,6 +340,11 @@ export default {
     {
       type: 'councilRow',
       ...council,
+      wall: 'gault:#c6b48e:#dfd2b8:0.78',
+      cover: 'concrete:#503b2e',
+      gutter: '#312e29',
+      trim: '#494139',
+      potColour: '#ac4e33',
       yard: back(34, 'right'),
       edge: 2,
       homes: [
@@ -348,11 +360,29 @@ export default {
         ],
         ['w430376564', 'R', { garden: 'open', drive: 'front', add: [room(0.7, 5.3, 8.2, 10.9, 2.8)] }],
         ['w430376575', 'L', { garden: 'hedge', drive: 'front' }],
-        ['w430376582', 'R', { garden: 'fence', drive: 'front' }],
+        [
+          'w430376582',
+          'R',
+          {
+            garden: 'fence',
+            drive: 'front',
+            // Centre the porch under the upper light, clear of the boards at 75.
+            door: 1.08,
+            porch: 'glazed',
+            porchPaint: '#f2f1ea',
+            paint: '#e9e8e1',
+          },
+        ],
         [
           'w430376588',
           'L',
           {
+            porch: 'gable',
+            porchSize: [1.7, 1.35],
+            porchFoot: 'near',
+            porchBase: 'gault:#c8a374:#d9c6a8:0.8',
+            porchPaint: '#f2f1ea',
+            paint: '#e9e8e1',
             garden: 'open',
             drive: 'front',
             fences: [boards(0.05, 8.5, 1)],
@@ -362,7 +392,14 @@ export default {
         [
           'w430376594',
           'R',
-          { garden: 'open', drive: 'front', fences: [hedge(0.3, 8.5, 1.05)], walls: flank.right },
+          {
+            paint: '#eeeae1',
+            garden: 'open',
+            drive: 'front',
+            leaves: '#57763b',
+            fences: [hedge(0.3, 8.5, 0.92), ['hedge', [0.54, -8.5], [3.32, -8.5], 1.03]],
+            walls: flank.right,
+          },
         ],
       ],
     },
@@ -373,8 +410,26 @@ export default {
       yard: back(34, 'right'),
       edge: 2,
       homes: [
-        ['w172639993', 'L', { garden: 'open', drive: 'front', walls: flank.left }],
-        ['w430376604', 'R', { garden: 'open', drive: 'front' }],
+        [
+          'w172639993',
+          'L',
+          { garden: 'beds', drive: 'front', divider: 'picket', dividerHigh: 0.76, walls: flank.left },
+        ],
+        [
+          'w430376604',
+          'R',
+          {
+            // The 3 m drive starts at 2.58 m. The bins have their own pad behind the boards.
+            garden: 'open',
+            drive: 'front',
+            paving: 'block',
+            bins: false,
+            fences: [
+              ['picket', [0.08, -8.61], [0.08, -4.1], 0.81],
+              ['fence', [0.04, -8.66], [2.49, -8.66], 0.86, '#d2c5a9'],
+            ],
+          },
+        ],
         ['w430376609', 'L', { garden: 'open', drive: 'front', fences: [boards(0.05, 8.5, 0.95)] }],
         ['w430376613', 'R', { garden: 'open', drive: 'front', fences: [hedge(0.3, 8.5, 1.5)] }],
         ['w430376617', 'L', { garden: 'hedge', drive: 'none', add: [room(0, 4.8, 8.2, 10.7, 2.7)] }],
