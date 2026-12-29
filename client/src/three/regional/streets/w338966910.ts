@@ -8,7 +8,9 @@ import type { StreetStudy } from '../streetStudies'
 // with the separate approach to Friends from Hartington Grove itself.
 export default {
   blocks: [
-    // St Athanasios. Nave, cross range and the lower northern porch.
+    // St Athanasios. The high nave runs right to Cherry Hinton Road.
+    // A long tiled slope drops to the east aisle beside Hartington Grove.
+    // EA 1 m returns and N Chadwick, 26 June 2021, Geograph 7163664.
     [
       'w143733426',
       'store',
@@ -19,21 +21,32 @@ export default {
         ridge: 9.14,
         roof: 'gable',
         bars: [
-          { at: [-3.15, 11.1, 2.58, 28.05], ridges: 'across' },
-          { at: [-4.17, 12.52, 11.38, 19.24], eaves: 5.76, ridge: 8.45, ridges: 'along' },
-          { at: [-0.01, 8.48, -0.05, 5.2], eaves: 4.32, ridge: 6.57, ridges: 'across' },
+          {
+            at: [-3.15, 11.1, -0.05, 28.05],
+            eaves: 2.92,
+            rearEaves: 5.38,
+            ridgeAt: 7.35,
+            ridge: 9.14,
+            ridges: 'across',
+          },
+          {
+            at: [-4.17, 12.52, 11.45, 19.24],
+            eaves: 6.21,
+            ridge: 8.94,
+            ridges: 'along',
+            cover: 'agedClay:#49362b',
+          },
         ],
-        wall: 'brick:#a35841',
-        cover: 'plain:#714536',
-        trim: '#b49b7b',
-        overhang: 0.18,
+        wall: 'brick:#714d40',
+        // The nave has a dark brown cast even beside the exposed clay.
+        // Keep the staggered joints and firing variation in the shared finish.
+        cover: 'agedClay:#423327',
+        trim: '#494037',
+        overhang: 0.13,
         street: ['.'],
         usual: ['.'],
-        walls: { 7: ['D'] },
-        canopy: 'none',
-        door: '#523728',
-        frame: '#46352b',
-        sizes: { D: [2.06, 2.5, 2] },
+        // The side doorway and step are modelled on edge 6. Keep the
+        // existing north footway between the two visible buttresses.
         paths: [
           [
             [4.2, 0],

@@ -14,10 +14,17 @@
     {
       "name": "Church exterior",
       "source": "https://www.geograph.org.uk/photo/7142729",
-      "windows": "N Chadwick, 25 June 2021. Red brick church, buttresses, arched glazing and tiled roofs. The smaller front gable faces the road."
+      "windows": "N Chadwick, 25 June 2021. Red brick church, buttresses, arched glazing and tiled roofs."
+    },
+    {
+      "name": "St Athanasios from Hartington Grove",
+      "source": "https://www.geograph.org.uk/photo/7163664",
+      "windows": "N Chadwick, 26 June 2021, CC BY-SA 2.0. Two tall pointed windows have pale stone tracery, narrow slits above and capped brick piers at the gable corners. Patches of orange clay show through grey-brown weathering on the tiled slope. A bowed dormer sits above three banks of smaller lights. A small gabled stone and a downpipe flank the entrance. Paired glazed doors face Hartington Grove within a pale keyed surround and a shallow arched hood. The blue church notice stands in the garden."
     }
   ],
   "issues": [
-    "The Environment Agency 1 m range is 6.4–9.1 m for the whole outline. Cross-range and porch heights, return windows, entrance details and blue notice board are estimates. The view is from the pavement."
-  ]
+    "The Environment Agency 1 m samples give the nave a continuous ridge near 9.1 m, with a high cross range and lower east eaves near 3 m. The mapped outline and individual roof returns differ slightly. Aisle depths, west and rear openings, the dormer curve, tracery and corner stones are estimates.",
+    "The June 2021 view places the east door on edge 6, beside the tall north gable on edge 7. The traffic lights, hedge and flowers obscure part of the approach. The threshold, porch and board details are estimates. The north footway is retained."
+  ],
+  "lastVerified": "2026-12-29"
 }
