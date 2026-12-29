@@ -29,10 +29,10 @@ const rail = 'metal:#a9adad',
   }
 export type Tint = keyof typeof louvre
 const parkLouvre = {
-  blue: 'ribbedMetal:#1e5490',
-  grey: 'ribbedMetal:#4b748b',
-  green: 'ribbedMetal:#206f34',
-  pale: 'ribbedMetal:#84aa91',
+  blue: 'ribbedMetal:#164d8b',
+  grey: 'ribbedMetal:#416d88',
+  green: 'ribbedMetal:#17662d',
+  pale: 'ribbedMetal:#76a382',
   clad: 'ribbedMetal:#a4a9a6',
 }
 /** Centre from the left end of the elevation, colour and width. */
@@ -198,12 +198,12 @@ function parkWall(k: Kit, x: number, X: number, n: number, frame: Frame) {
   for (let f = 0; f < n; f++) {
     const y = plinth + f * storey,
       Y = f === n - 1 ? roofLevel(frame, n) : y + storey,
-      finish = f < brick ? 'stock:#aa988d:#84796e:0.76' : 'matte:#b7bfbe',
-      shade = f === n - 1 ? 0.85 : 0.18
+      finish = f < brick ? 'stock:#aa988d:#84796e:0.76' : 'matte:#939b9b',
+      shade = f === n - 1 ? 0.64 : 0.16
     k.tri([x, y, z], [X, y, z], [X, Y, z], finish, undefined, [1, 1, shade])
     k.tri([x, y, z], [X, Y, z], [x, Y, z], finish, undefined, [1, shade, shade])
     if (f >= brick)
-      for (let h = y + 0.38; h < Y - 0.22; h += 0.38) plane(k, x, X, h, h + 0.018, z + 0.012, 'matte:#878982')
+      for (let h = y + 0.38; h < Y - 0.22; h += 0.38) plane(k, x, X, h, h + 0.022, z + 0.012, 'matte:#707776')
   }
 }
 
@@ -221,11 +221,11 @@ function bulkhead(k: Kit, x: number, y: number, z: number) {
     )
 }
 
-// Run the folds across the shutter at an estimated 80 mm pitch. The shared
-// ribbed finish filters out the folds at distance instead of forming bands.
+// Group the horizontal slats into broader ribs so they read across the
+// park. The shared finish fades the relief when the ribs become subpixel.
 function parkScreen(k: Kit, a: number, b: number, y: number, head: number, tint: Tint) {
   const z = -0.03,
-    u = ((head - y) * 0.2) / 0.08,
+    u = 0.2 * Math.round((head - y) / (tint === 'clad' ? 0.12 : 0.225)),
     v = b - a
   k.tri([a, y, z], [b, y, z], [b, head, z], parkLouvre[tint], [
     [0, v],
@@ -240,13 +240,23 @@ function parkScreen(k: Kit, a: number, b: number, y: number, head: number, tint:
   for (const x of [a, b]) plane(k, x - 0.019, x + 0.019, y, head, -0.017, steel)
 }
 
-// Slim frames stand proud of the glazing. The glass is behind the jambs but
-// just clear of the weatherboards, at the back of the balcony.
-function parkDoor(k: Kit, x: number, y: number, z: number, seed: number) {
-  const trim = '#c8c9c0'
-  for (const s of [-1, 1]) k.box(x + s * 0.49, y + 1.1, z + 0.05, 0.065, 2.2, 0.1, trim)
-  for (const v of [0, 2.13]) plane(k, x - 0.46, x + 0.46, y + v, y + v + 0.07, z + 0.095, trim)
-  windowGlass(k, x, y + 1.1, z + 0.032, 0.92, 2.06, seed, false, seed % 3 ? undefined : 'glass:#79807d')
+// Both centre bays of B and the long runs of C have three tall lights.
+// Keep a pair of openings on the shorter bays at the ends of B.
+function parkLights(k: Kit, mid: number, y: number, z: number, w: number, seed: number) {
+  const count = w > 5.5 ? 3 : 2,
+    pitch = w / count,
+    half = Math.min(0.56, pitch * 0.27),
+    trim = '#c8c9c0'
+  for (let i = 0; i < count; i++) {
+    const x = mid + (i - (count - 1) / 2) * pitch
+    if (i) bulkhead(k, x - pitch / 2, y + 2.1, z)
+    // Slim pale jambs project in front of the glass. Leave the weatherboards
+    // visible on each side of the opening, even in the narrowest bays.
+    for (const s of [-1, 1]) k.box(x + s * (half + 0.03), y + 1.1, z + 0.05, 0.065, 2.2, 0.1, trim)
+    for (const v of [0, 2.13]) plane(k, x - half, x + half, y + v, y + v + 0.07, z + 0.095, trim)
+    const tint = (seed + i) % 4 === 0 ? 'glass:#818480' : undefined
+    windowGlass(k, x, y + 1.1, z + 0.032, 2 * half, 2.06, seed + i, false, tint)
+  }
 }
 
 /** A whole balcony front with the wall behind it. */
@@ -285,7 +295,8 @@ export function balconies(k: Kit, base: number, frame: Frame) {
       if (top - change > 0.4) boards(k, left, X, change, top, -depth)
     }
     // The white parapet on the park elevation rises above the frame.
-    k.box((left + X) / 2, top + (parkFront ? 0.1 : -0.13), -depth + 0.06, X - left, 0.34, 0.14, frameWhite)
+    const coping = parkFront ? '#c7cecd' : frameWhite
+    k.box((left + X) / 2, top + (parkFront ? 0.1 : -0.13), -depth + 0.06, X - left, 0.34, 0.14, coping)
     for (let f = 0; f < n; f++) {
       const y = plinth + f * storey
       if (parkFront) {
@@ -340,14 +351,10 @@ export function balconies(k: Kit, base: number, frame: Frame) {
       mid = (lines[b] + lines[b + 1]) / 2
     for (let f = 0; f < storeys[b]; f++) {
       const y = plinth + f * storey
-      if (parkFront && w > 3) bulkhead(k, mid, y + 2.1, -depth)
-      if (w > 3)
+      if (parkFront && w > 3) parkLights(k, mid, y, -depth, w, b * 23 + f * 5)
+      else if (w > 3)
         for (const s of [-1, 1]) {
           const u = mid + s * w * 0.21
-          if (parkFront) {
-            parkDoor(k, u, y, -depth, b * 23 + f * 5 + s)
-            continue
-          }
           plane(k, u - 0.6, u + 0.6, y, y + 2.2, -depth + 0.02, frameWhite)
           plane(k, u - 0.44, u + 0.44, y + 0.12, y + 2.06, -depth + 0.034, glass)
         }

@@ -187,8 +187,10 @@ export default {
         stacks: [[5.42, 2.84, 2]],
       },
     ],
-    // The L on Hills Road has a short southern front and a much longer
-    // cross range looking back towards the private entrance.
+    // No. 151 Hills Road. Mr Ignavy, 14 March 2026.
+    // https://www.geograph.org.uk/photo/8271460
+    // The white frontage at edge 9 has one low eave. EA returns rise
+    // from about 3 m to the high range behind the two dormers.
     [
       'w172139893',
       'store',
@@ -197,20 +199,33 @@ export default {
         front: 9,
         eaves: 6.1,
         ridge: 8.5,
-        wall: 'gault:#b3a17e',
+        wall: 'painted:#f1efe7',
         cover: 'slate:#67666c',
         stackWall: 'gault:#a79371',
-        door: '#34504e',
-        glazing: 'bars',
-        lintel: 'render:#daccb1',
-        bands: [[2.97, 0.12, 'brick:#944f3c']],
+        frame: '#472523',
+        trim: '#3d302b',
+        door: '#552725',
+        glazing: 'plain',
+        lintel: 'painted:#efece2',
+        canopy: 'none',
+        bands: [],
+        sizes: { ...close.sizes, W: [2.31, 1.23, 4], D: [2.23, 2.24, 2] },
         bars: [
-          { at: [-0.41, 6.3, 0, 27.52], ridges: 'across' },
-          { at: [5.9, 20, 0, 13.68], ridges: 'along', roof: 'hip' },
+          { at: [-0.41, 6.3, 7.8, 27.52], ridges: 'across' },
+          { at: [8.5, 20, 0, 13.68], ridges: 'along', roof: 'hip', ridge: 8.5 },
           { at: [19.78, 22.98, 5.13, 13.68], roof: 'lean', eaves: 2.9, ridge: 3.51 },
+          {
+            at: [-0.41, 8.54, 0, 13.68],
+            ridges: 'along',
+            eaves: 2.94,
+            rearEaves: 6.1,
+            ridgeAt: 7.8,
+            ridge: 8.5,
+            cover: 'plain:#594033',
+          },
         ],
         walls: {
-          9: ['wnw', 'wDw'],
+          9: ['...', 'WD.'],
           1: ['wwnW', 'wWdw'],
           4: ['wds'],
           5: ['Wwnsw', 'Wwdww'],
@@ -219,7 +234,6 @@ export default {
           8: ['.wwsw.ww', 'swdsw.wd'],
         },
         stacks: [
-          [3.08, 3.43, 3],
           [3.08, 21.9, 4],
           [15.67, 7.76, 4],
         ],

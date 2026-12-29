@@ -10,9 +10,17 @@
       "name": "Hills Road frontage",
       "source": "https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf#page=24",
       "windows": "March 2012 City Council Hills Road survey, p.20, red brick, stone dressings and open lawn at the north-east side of the road. Paths w1095709045 and w1095709046 locate the entrances."
+    },
+    {
+      "name": "West porch, nave and adjoining hall",
+      "address": "Hills Road at Blinco Grove, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_of_St_John_the_Evangelist,_Hills_Road,_Cambridge_-_geograph.org.uk_-_7650524.jpg",
+      "windows": "Tim Heaton, 22 October 2023, Geograph 7650524, CC BY-SA 2.0. Five tall lights, paired curving roundels, pierced gable head and ringed cross above a projecting porch. Flanking pairs of windows sit under sloping aisle roofs. A narrow clerestory and shallow canopy lead to a separate gable with tall pointed glazing."
     }
   ],
   "issues": [
-    "EA regional fit 6.6–12.5 m blends high nave and low additions. Eaves, tracery, window counts, low roof junctions and rear elevations are estimates."
-  ]
+    "The EA 2022 regional fit of 6.6–12.5 m blends the nave and low additions. Local 1 m samples give the front ridge about 13–14 m above ground, a transverse rise around 8 m and a side gable close to 9 m. The ridge axis follows the approach and the surveyed rear gable. Eaves, roof junctions, clerestory and unseen elevations are estimates.",
+    "The west porch depth, tracery, small carved figure, timberwork and steps are estimated from one oblique view. The canopy is separate from the tall glazing. The use of each door and the concealed lower portion of the glazed bay are uncertain. Retain access along both mapped footways."
+  ],
+  "lastVerified": "2026-12-29"
 }

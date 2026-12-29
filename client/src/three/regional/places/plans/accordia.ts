@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
+import { offset, type Quad } from '../../yardPlan'
 
 // The mews are flush courts between the garage doors. The wider access
 // roads keep their normal raised kerbs. See the 2011 Interpave study.
@@ -37,6 +38,19 @@ const pots: Vec2[] = [
   [722.85, 1466.28],
 ]
 type Solid = NonNullable<PlacePlan['solids']>[number]
+// Copse Way, Mr Ignavy, 17 April 2022. https://www.geograph.org.uk/photo/7162311
+// The 1 m EA last returns show a low roof between the two houses. Fit it
+// between the mapped corners and stop at the back of the southern villa.
+export const copseLink: Quad = [
+  [849.6, 1560.7],
+  [860.5, 1558.5],
+  [859.6, 1552.5],
+  [848.775, 1554.7],
+]
+// Clipped trees between entrances, estimated from the same photograph.
+const copseWall: Vec2[] = [[795.5, 1568.4], copseLink[0]]
+const copseTrees = [0, 2, 4, 6].map((i) => offset(copseWall, i * 7.81 + 6.96, 0.52))
+
 function square(name: string, [x, z]: Vec2, r: number, h: number): Solid {
   return [
     name,
@@ -144,6 +158,9 @@ const plan: PlacePlan = {
   solids: [
     ...posts.map((p, i) => square('post-' + i, p, 0.078, 0.86)),
     ...pots.map((p, i) => square('pot-' + i, p, 0.223, 0.43)),
+    ['copse-link', copseLink, 4.03],
+    ...copseTrees.map((p, i) => square('copse-tree-' + i, p, 0.14, 2.93)),
+    square('copse-pot', offset(copseLink, 10.66, 0.37), 0.26, 0.38),
   ],
   trees: [
     // North gardens behind the cycle path
@@ -191,6 +208,7 @@ const plan: PlacePlan = {
   // The green fronts remain open. Short hedges and side screens divide
   // private courts without interrupting the shared paths.
   walls: [
+    ['copse-bed', [offset(copseLink, 6.16, 0.28), offset(copseLink, 10.2, 0.28)], 0.46, 0.29],
     [
       'north-west',
       [

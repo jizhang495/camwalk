@@ -182,9 +182,14 @@ export const tables: Vec2[] = [
 export const hoops = Array.from({ length: 6 }, (_, i): Vec2 => [1138.4 + i * 0.86, 1264 - i * 0.41])
 /** The grey yard wall of the pub, and the boarded gate beyond it. */
 export const pubWall: Vec2[] = [
-  [1130.75, 1312.15],
-  [1138.2, 1308.55],
+  [1129.42, 1311.82],
+  [1136.11, 1308.59],
 ]
+export const pubReturn: Vec2[] = [pubWall[0], along(pubWall[0], pubWall[1])(0, 1)]
+// Only the last half-pier stands above the guard. Split the existing span
+// at its inner face without extending the wall into the yard entrance.
+export const pubPierHeight = 2.8
+const pubPierStart = along(pubWall[1], pubWall[0])(0.18, 0)
 export const yardGate: Vec2[] = [
   [1140.9, 1307.4],
   [1139.8, 1304.9],
@@ -311,7 +316,9 @@ export default {
       const at = along(a, b)
       return ['office-bed-' + i, [at(0, 0.9), at(Math.hypot(b[0] - a[0], b[1] - a[1]), 0.9)], 1.8, 0.8]
     }),
-    ['pub-wall', pubWall, 0.25, 1.4],
+    ['pub-wall', [pubWall[0], pubPierStart], 0.25, 1.4],
+    ['pub-pier', [pubPierStart, pubWall[1]], 0.25, pubPierHeight],
+    ['pub-return', pubReturn, 0.25, 1.4],
     ['yard-gate', yardGate, 0.12, 2.2],
     ...fences.map((line, i): [string, Vec2[], number, number] => ['fence-' + i, line, 0.12, 1.7]),
   ],

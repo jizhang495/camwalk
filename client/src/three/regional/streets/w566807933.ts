@@ -1,5 +1,11 @@
 import type { StreetStudy } from '../streetStudies'
 
+// Hills Road at Harrison Drive. John Sutton, 23 April 2024,
+// https://www.geograph.org.uk/photo/7756539. The red asphalt abuts
+// both kerbs. Retain the falls and the drop at the drive, and leave
+// the independent cycleways w566807934 and w566807935 in place.
+const red = 'asphalt:#d3937f'
+
 // Either side of Hills Road by Homerton. OSM 16 Dec 2026, EA composite
 // roof ranges and the March 2012 Hills Road appraisal, pp. 19–21.
 // https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf
@@ -7,6 +13,10 @@ import type { StreetStudy } from '../streetStudies'
 // Pairing, colour, bays, rear wings, openings and garden edges are estimates.
 // Keep drives back from both cycle strips and the turn into Blinco Grove.
 export default {
+  walks: [
+    [2, -1, red],
+    [2, 1, red],
+  ],
   homes: [
     {
       type: 'tiledSemi',

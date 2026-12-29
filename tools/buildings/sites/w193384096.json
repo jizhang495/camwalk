@@ -3,13 +3,19 @@
     {
       "name": "Abbey College Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:New_Abbey_College_building_-_geograph.org.uk_-_5163570.jpg",
-      "windows": "Hugh Venables, 5 June 2016, looking east across the Cambridgeshire Guided Busway. Two projecting white surrounds each have seven narrow upper lights above two panels of three by three windows. Crimson, orange and yellow infill separates the panes. A buff link and timber screens contrast with the white faces."
+      "windows": "Hugh Venables, 5 June 2016, looking east across the Cambridgeshire Guided Busway. A square Abbey College Cambridge sign sits beside the broad windows on the low northern wing. Both projecting white surrounds have seven narrow upper lights above two panels of three by three windows with crimson, orange and yellow infill. A buff pier separates two window stacks with timber spandrels. The southern projection shelters a dark recess with a grey post."
+    },
+    {
+      "name": "Abbey College Cambridge from Scholar’s Walk Park",
+      "source": "https://commons.wikimedia.org/wiki/File:Abbey_College_%5E_Scholar%27s_Walk_Park_-_geograph.org.uk_-_7172044.jpg",
+      "windows": "Mr Ignavy, 17 April 2022, looking northwest across the park. Buff brick returns from the long park front to a broad window group on the short east wall. Light grey panels divide the paired windows. Horizontal timber bands separate the upper rows. A darker boarded storey stands back behind both parapets, with a narrow light near the corner."
     }
   ],
   "issues": [
     "The photo identifies the school on the east side of w457227627. The outline carries no street address. The review camera is on the public path across the guideway and does not indicate an entrance.",
     "The white front on edge 12 spans 15.72 m. Its width on the longer edge 16 is estimated from the first front. The position of the southern frame, panel seams, return windows, finishes and screens behind the fence are estimates.",
-    "The existing study keeps the 2022 height range and mapped roof parts. The lower stepped silhouette of the north wing in the 2016 photo, the rooftop plant, rear and east courtyard are unverified."
+    "The Environment Agency 1 m surface and terrain models show north roof steps near 7, 10.4 and 13.6 m, a link near 17 m and two raised roofs near 20 m. The measured edges differ from the mapped outline. The model keeps the outline and estimates the setbacks, upper openings and post position. The courtyard remains unverified.",
+    "The same survey puts the southeast perimeter near 10.1 m and the inset roof near 13.4 m. The projection at the west of the park front, middle window pattern and depth of the roof room are estimates. Planting obscures the ground floor. The door stays on its existing axis. The photograph does not locate the blue sign securely."
   ],
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-29"
 }

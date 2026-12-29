@@ -87,6 +87,34 @@ const garage: WallPlan = {
   ],
   upper: [[0.69, 3.4, 3]],
 }
+// Completed houses between Huxley Row and Stickfast Place. The street sees
+// alternate low decks and shared party walls. The gable windows and the
+// widths of the recessed porches are estimates. See places/milneCourt.ts.
+// https://www.geograph.org.uk/photo/7642592 (2 June 2023)
+// https://www.geograph.org.uk/photo/8247206 (4 February 2026)
+const courtBrick = 'brick:#ac9f99:#b8b1aa:0.88'
+const byDeck = (right: boolean): WallPlan => ({
+  upper: [
+    [right ? 0.22 : 0.78, 1.74, 2, 5.93, 2.56],
+    [right ? 0.67 : 0.33, 1.06, 1, 5.93, 1.84],
+  ],
+  gable: [[right ? 0.42 : 0.58, 0.86, 1, 8.84, 1.97]],
+})
+const courtEnd: WallPlan = {
+  lower: [
+    [0.19, 0.9, 1, 2.63, 1.72],
+    [0.42, 0.9, 1, 2.63, 1.72],
+    [0.81, 2.15, 2, 2.57, 2.44],
+  ],
+  upper: [
+    [0.37, 0.87, 1, 5.9, 1.9],
+    [0.8, 1.81, 2, 5.9, 1.9],
+  ],
+  gable: [
+    [0.255, 0.96, 1, 9.14, 1.92],
+    [0.55, 0.91, 1, 8.4, 1.87],
+  ],
+}
 export default {
   homes: [
     // Lot 4 has a narrower lane at the back and fuller glazing to the avenue.
@@ -158,11 +186,43 @@ export default {
       depth: 11.28,
       eaves: 6.78,
       ridge: 10.39,
+      knee: [3.42, 1.6],
+      dormers: [],
+      pipes: 'stack',
+      // The felt and zinc bases both use matte. Use the unseamed one here
+      // because the exposed metal on this slope is folded horizontally.
+      cover: 'felt:#596466',
+      trim: '#666b69',
+      gutter: '#5a605e',
+      wall: courtBrick,
+      upper: courtBrick,
+      frame: '#202326',
+      glazing: 'top',
+      paint: '#27282a',
+      stepColour: '#908e86',
+      // The dark entrance lining runs on to the lower glass under the deck.
+      porchSize: [2.94, 0.58],
+      door: 4.02,
+      patches: [[0.55, 3.18, 0, 2.57, 'board:#23292b']],
+      lower: [[0.155, 1.07, 1, 2.61, 1.72]],
+      upperWindows: [
+        [0.27, 1.73, 2, 6.18, 2.68],
+        [0.595, 0.92, 1, 5.84, 1.84],
+      ],
+      juliet: '#232528',
+      side: {
+        eaves: 3.2,
+        roof: 'flat',
+        wall: courtBrick,
+        cover: 'felt:#776e67',
+        // A fixed light on a 47 cm sill beneath the entrance fascia.
+        walls: { front: { lower: [[0.5, 1.52, 1, 2.27, 1.8]] } },
+      },
       homes: [
-        ['w1127507073', 'C', { walls: { rear, left: flank } }],
-        ['w1127507074', 'C'],
-        ['w1127507075', 'C', { paint: '#4c4742' }],
-        ['w993665359', 'C', { walls: { rear, right: flank } }],
+        ['w1127507073', 'L', { main: [-0.4, 5.62], walls: { rear, left: flank, right: byDeck(true) } }],
+        ['w1127507074', 'R', { main: [1.8, 8], walls: { rear, left: byDeck(false) } }],
+        ['w1127507075', 'L', { main: [-0.4, 5.62], walls: { rear, right: byDeck(true) } }],
+        ['w993665359', 'R', { main: [1.8, 8], walls: { rear, left: byDeck(false), right: courtEnd } }],
       ],
     },
     {

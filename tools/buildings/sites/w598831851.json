@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Homerton Gardens, long Harrison Drive terrace",
+      "address": "Harrison Drive, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:New_homes_along_Harrison_Drive_-_geograph.org.uk_-_7172071.jpg",
+      "windows": "Mr Ignavy, 17 April 2022, CC BY-SA 2.0, from the southwest. Tall brick frames enclose upper terraces above sheltered parking. Window pairs with thin bronze rails turn the west corner beside the path."
+    },
+    {
+      "name": "Magna townhouses",
+      "source": "https://architecturetoday.co.uk/right-track/",
+      "windows": "The BPTW description of 8 June 2018 identifies red brick, covered entrances, garages and first-floor terraces."
+    }
+  ],
+  "issues": [
+    "The 9.2 m surveyed roof and separate footprint are retained. Six homes here and two across the gap are estimated from the layout. The west return recess, slender support spacing and depth of the covered parking are approximate. The existing walking boundary is retained."
+  ],
+  "lastVerified": "2026-12-29"
+}

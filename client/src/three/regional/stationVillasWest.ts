@@ -1,7 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { sheet, type P3 } from './placeParts'
-import { corners, pairs, turn } from './places/plans/stationVillas'
+import { corners, pairs, schoolWing, turn } from './places/plans/stationVillas'
 import {
   bay,
   chimney,
@@ -65,11 +65,135 @@ function zigzag(k: Kit, x: number, y: number, w: number, lines: number) {
     }
 }
 
-// Nos 9 and 11: a pair with white stucco bays and red quoins.
+// Nos 9 and 11. N Chadwick, 10 February 2018, Geograph 5781383.
+const schoolRed = 'brick:#a88375:#987f6c:0.78'
+
+/** Broad sash and basement light under the hip at the west end of No. 9. */
+function westWing(k: Kit) {
+  const { left, back, front, eaves } = schoolWing
+  const sash: Opening = { x: -left / 2, y: 1.46, w: 1.73, h: 2.3, blind: 0.49, sill: white }
+  const low: Opening = { ...sash, y: -0.12, h: 0.91, lights: 2, blind: 0.9 }
+  face(k, [left, front], [0, front], { top: eaves, holes: [sash, low] }, () => {
+    quoins(k, 0, 1, 4.1, schoolRed)
+    quoins(k, -left, -1, 4.1, schoolRed)
+    k.box(sash.x, 3.86, 0.028, 2, 0.2, 0.085, 'honedStone:#b49f81')
+    k.box(sash.x, sash.y + sash.h / 2, -0.09, 0.065, sash.h - 0.08, 0.075, white)
+    k.box(sash.x, sash.y + 0.2, -0.075, sash.w - 0.08, 0.325, 0.07, '#dcd9d2')
+    teeth(k, 0, -left, eaves - 0.29, 0.21, [0.1, 0.12, 0.13], white)
+    pipe(k, -left - 0.17, eaves)
+  })
+  const run = front - back
+  face(
+    k,
+    [left, back],
+    [left, front],
+    {
+      top: eaves,
+      finish: 'stock:#c1bba6:#988c7b:0.8',
+      holes: [{ ...sash, x: run - 1.04, w: 0.86, blind: 0.26 }],
+    },
+    () => {
+      quoins(k, run, -1, 4.1, schoolRed)
+      pipe(k, 0.22, eaves)
+    }
+  )
+  const corner: Vec2[] = [
+    [left, back],
+    [left, front],
+    [0, front],
+  ]
+  course(k, corner, eaves - 0.37, 0.16, 0.044, schoolRed)
+  course(k, corner, eaves - 0.18, 0.055, 0.12, '#beb7a5')
+  // The front hip is visible. Estimate the run of the low roof behind it from the 1 m surface.
+  const peak = -1.52,
+    ridge = 5.39,
+    hip = (y: number) => front - (y - eaves) * 2
+  face(k, [0, back], [left, back], { top: gable(-left, eaves, ridge, -peak) })
+  roof(k, {
+    axis: 'v',
+    across: [left, 0],
+    peak,
+    eaves,
+    ridge,
+    ends: [back, hip],
+    out: [0, 0],
+    gutter: [true, false],
+    crest: '#535557',
+  })
+  upward(
+    k,
+    [
+      [left, eaves, front],
+      [0, eaves, front],
+      [peak, ridge, hip(ridge)],
+    ],
+    slate
+  )
+  for (const x of [left, 0]) k.rod(x, eaves, front, peak, ridge, hip(ridge), 0.067, '#858583', 5)
+  k.box(left / 2, eaves - 0.067, front + 0.046, -left + 0.15, 0.14, 0.18, iron)
+}
+
+/** Single panes across the principal bays, with a prominent meeting rail below each blind. */
+function bayTrim(k: Kit, x: number, front: boolean) {
+  const rail = front ? 0.93 : 0.44
+  for (const y of [2.375, 5.975]) {
+    k.box(x, y, -0.082, rail, 0.074, 0.06, '#d7d4cc')
+    for (const s of [-1, 1]) k.box(x + s * (rail / 2 - 0.017), y - 0.063, -0.08, 0.034, 0.074, 0.045, white)
+  }
+  // The stucco panels read as small groups of pierced lights above a shallow ledge.
+  const count = front ? 3 : 2,
+    pitch = (2 * x - 0.18) / count
+  k.box(x, 7.34, 0.017, 2 * x - 0.1, 0.045, 0.08, '#d7d3c7')
+  for (let i = 0; i < count; i++) {
+    const c = x + (i - (count - 1) / 2) * pitch
+    tile(k, c, 7.54, 0.013, pitch - 0.032, 0.324, '#c5c0b4')
+    for (const s of [-1, 1])
+      for (const t of [-1, 1]) {
+        const u = c + 0.077 * s,
+          y = 7.54 + 0.077 * t
+        k.tri([u - 0.055, y, 0.021], [u, y - 0.066, 0.021], [u + 0.055, y, 0.021], '#85847e')
+        k.tri([u + 0.055, y, 0.021], [u, y + 0.066, 0.021], [u - 0.055, y, 0.021], '#a29f94')
+      }
+    k.box(c, 7.54, 0.025, 0.071, 0.071, 0.064, white)
+  }
+}
+
+/** Arched top lights above the sashes. The blind is down on the west side. */
+function archLights(k: Kit) {
+  for (const x of [1.25, 3.15]) k.box(x, 6.66, -0.095, 0.765, 0.059, 0.07, white)
+  tile(k, 1.25, 5.92, -0.131, 0.728, 1.43, '#c8c7bf')
+  k.box(2.2, 4.13, 0.112, 0.204, 0.26, 0.16, iron)
+  k.box(2.2, 4.255, 0.112, 0.275, 0.053, 0.204, iron)
+  k.box(3.27, 4.48, 0.091, 0.285, 0.275, 0.19, '#dcdad0')
+}
+
+/** In the frame of the recessed central wall, with the door leaves at z = -0.16. */
+function doorTrim(k: Kit, x: number, side: number) {
+  const navy = '#2a3c58'
+  for (const s of [-1, 1]) {
+    k.box(x + s * 0.485, 2.19, -0.12, 0.07, 2.58, 0.094, navy)
+    for (const [y, h] of [
+      [1.4, 0.6],
+      [2.35, 0.95],
+    ]) {
+      const u = x + s * 0.191
+      tile(k, u, y, -0.144, 0.215, h - 0.045, '#13243e')
+      k.box(u, y - h / 2 + 0.01, -0.14, 0.255, 0.02, 0.024, navy)
+    }
+  }
+  k.box(x, 3.09, -0.12, 0.92, 0.062, 0.042, '#ad996b')
+  k.box(x, 1.78, -0.137, 0.242, 0.05, 0.043, 'metal:#b99d68')
+  // Match the small paired wall plates. The text in the photograph is indistinct.
+  const plaque = x + side * 0.88
+  k.box(plaque, 2.37, 0.037, 0.344, 0.49, 0.054, '#e6e6e1')
+  for (const y of [2.38, 2.45]) tile(k, plaque, y, 0.068, 0.215, 0.018, '#6c7582')
+}
+
 function nine(k: Kit) {
   const eaves = 8.3,
     top = 11.35,
-    back = -8.6,
+    back = schoolWing.back,
+    red = schoolRed,
     set = -0.3
   const bands: [number, number][] = [
     [4.45, 0.15],
@@ -77,7 +201,7 @@ function nine(k: Kit) {
   ]
   const main = (y: number) => Math.min(0, -(y - eaves) / 0.744)
   for (const u of [0, 8.7]) {
-    const attic: Opening = { x: 2.15, y: 8.05, w: 0.95, h: 1.42, lintel: stone }
+    const attic: Opening = { x: 2.15, y: 8.05, w: 0.95, h: 1.42, lintel: stone, blind: u ? 0.65 : 0.46 }
     face(
       k,
       [u, 0],
@@ -87,8 +211,8 @@ function nine(k: Kit) {
         holes: [attic],
       },
       () => {
-        quoins(k, 0, 1, 7.8)
-        quoins(k, 4.3, -1, 7.8)
+        quoins(k, 0, 1, 7.8, red)
+        quoins(k, 4.3, -1, 7.8, red)
         const line: P3 = [-0.06, 2.15, 4.36]
         rake(k, line, [eaves, top], [0, 0.16], 0.17, stone)
         rake(k, line, [eaves, top], [0.16, 0.42], 0.12, red)
@@ -96,11 +220,12 @@ function nine(k: Kit) {
         for (const x of [0.26, 4.04]) k.box(x, 7.98, 0.06, 0.52, 0.42, 0.14, red)
       }
     )
-    const arched = (x: number, y: number, w: number, h: number): Opening => ({
-      x,
+    const arched = (y: number, w: number, h: number, blind: number): Opening => ({
+      x: 0,
       y,
       w,
       h,
+      blind,
       head: 'segment',
       rise: 0.13,
       sill: '#e4dfd2',
@@ -109,8 +234,13 @@ function nine(k: Kit) {
     const line = bay(k, c, 0, 2.7, 0.65, {
       top: 7.9,
       finish: white,
-      front: [arched(0, 1.35, 1.02, 2.05), arched(0, 5, 1.02, 1.95)],
-      side: [arched(0, 1.35, 0.48, 2.05), arched(0, 5, 0.48, 1.95)],
+      front: [
+        { x: 0, y: 0.05, w: 1.02, h: 0.77, blind: 0.91 },
+        arched(1.35, 1.02, 2.05, u ? 0.86 : 0.89),
+        arched(5, 1.02, 1.95, u ? 0.38 : 0.55),
+      ],
+      side: [arched(1.35, 0.53, 2.05, u ? 0.84 : 0.9), arched(5, 0.53, 1.95, u ? 0.41 : 0.16)],
+      trim: (x, i) => bayTrim(k, x, i === 1),
       strings: [
         [1.02, 0.1, 0.09],
         [3.75, 0.12, 0.06],
@@ -119,7 +249,6 @@ function nine(k: Kit) {
         [7.82, 0.12, 0.09],
       ],
     })
-    pierced(k, line, 7.32, 0.44, 'rings')
     lid(k, line, 7.92, 0, 'matte:#8b8e8e', 0.02)
     roof(k, {
       axis: 'v',
@@ -140,7 +269,7 @@ function nine(k: Kit) {
     w: 1.05,
     h: 2.75,
     head: 'shoulder',
-    door: '#1f3f8f',
+    door: '#182d50',
     lintel: stone,
   })
   const arch = (x: number): Opening => ({
@@ -149,6 +278,7 @@ function nine(k: Kit) {
     w: 0.86,
     h: 2.05,
     head: 'round',
+    blind: 0,
     sill: white,
     arch: [0.3, red, 'brick:#a87764'],
   })
@@ -158,6 +288,9 @@ function nine(k: Kit) {
     [8.7, set],
     { top: eaves, holes: [door(1.25), door(3.15), arch(1.25), arch(3.15)], bands: [[6.3, 0.14, stone]] },
     () => {
+      doorTrim(k, 1.25, -1)
+      doorTrim(k, 3.15, 1)
+      archLights(k)
       teeth(k, 0, 4.4, 7.86, 0.27, [0.13, 0.14, 0.1], red)
       k.box(2.2, 8.06, 0.06, 4.4, 0.12, 0.12, red)
       pipe(k, 2.2, 8)
@@ -176,7 +309,16 @@ function nine(k: Kit) {
   )
   const flank: Vec2[] = gable(8.6, eaves, 11.5)
   face(k, [13, 0], [13, back], { top: flank, holes: side, bands })
-  face(k, [0, back], [0, 0], { top: flank, holes: side, bands })
+  // Only the front upper light is clear of the low wing and the second west stack.
+  const west = side.filter((o) => o.y > schoolWing.eaves && o.x > 3)
+  face(k, [0, back], [0, 0], { top: flank, holes: west, bands })
+  westWing(k)
+  chimney(k, 0.02, -7.42, [0.76, 1.28], 4.2, 12.47, {
+    brick: 'stock:#b6b2a4',
+    band: dark,
+    pots: 3,
+    shoulder: 8.1,
+  })
   const doors = [3.4, 9.6].map((x): Opening => ({ x, y: 0.3, w: 1, h: 2.5, door: '#39434b' }))
   face(
     k,

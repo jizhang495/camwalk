@@ -33,4 +33,8 @@ export const homertonRails = [
   }
 })
 
-export const homertonLimes = [-43, -32, -21, -10.8, 10, 21, 33, 45].map((u) => at(u, -2.8))
+// The EA 1 m surface has a cluster of high returns around the centre
+// of the entrance island. A trunk is visible there behind the sign in
+// John Sutton's 20 January 2025 view, geograph.org.uk/photo/7961395.
+// Keep the previous order and height. The other spacings are estimates.
+export const homertonLimes = [-43, -32, -21, -0.65, 10, 21, 33, 45].map((u) => at(u, -2.8))
