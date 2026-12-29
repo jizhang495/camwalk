@@ -134,6 +134,7 @@ export type Unit = {
   trim: string
   /** Middle and width of the door, and whether it has two leaves. */
   door?: [x: number, w: number]
+  clearDoor?: boolean
 }
 /** Shop window and door set back between the piers, standing on the pavement. */
 export function shop(k: Kit, u: Unit, grade: (x: number) => number, head: number, i: number, z = -0.44) {
@@ -157,7 +158,11 @@ export function shop(k: Kit, u: Unit, grade: (x: number) => number, head: number
       foot = door ? grade(x) : Math.min(grade(l), grade(r))
     k.at(x, foot, door ? z - 0.12 : z, 0, () => {
       if (door) {
-        glazedEntrance(k, r - l - 0.02, head - foot, u.trim, r - l > 1.3)
+        glazedEntrance(k, r - l - 0.02, head - foot, u.trim, r - l > 1.3, u.clearDoor)
+        if (u.clearDoor) {
+          // Return the jambs to the recessed leaves, including the fanlight.
+          for (const s of sides) k.box(s * ((r - l) / 2 - 0.012), (head - foot) / 2, 0.238, 0.049, head - foot, 0.369, u.trim)
+        }
         k.box(0, -0.12, 0.22, r - l, 0.24, 0.72, 'stone:#aaa396')
       } else {
         displayCase(k, r - l, head - foot, u.trim, u.goods, i * 2 + j)

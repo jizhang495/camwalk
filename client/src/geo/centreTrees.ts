@@ -63,10 +63,12 @@ export function regionalTreePoint(point: Vec2): Vec2 {
   return streetTree(x, z) ?? point
 }
 
-// These five mapped stems grow beside raised paths. Their generated
-// crowns met the walking surface at bridge height. Keep the full height
-// and trunk lean. The closest stem can still spread east over the bank.
+// Limit individual branches where a crown reaches a bridge or façade.
+// Keep the full height and trunk lean.
 export function regionalBranchRadius(x: number, z: number, angle: number, radius: number) {
+  // Fitzroy Street. Leave the pavement side of the crown intact and
+  // keep the north branches outside the first-floor windows of No. 9.
+  if (x === 852.2 && z === -303.4 && Math.cos(angle) < -0.5) return Math.min(radius, 3.4)
   if (x === 1332.8 && z === -771.5 && Math.sin(angle) <= 0.1) return Math.min(radius, 1.45) // Elizabeth Way
   if (x === 1335.8 && z === -776.4) return Math.min(radius, 3.6)
   if (x === 1311.4 && z === -737.9) return Math.min(radius, 3.5)

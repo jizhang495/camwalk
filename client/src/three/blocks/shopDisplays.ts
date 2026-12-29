@@ -136,7 +136,10 @@ export function shallowDisplay(k: Kit, w: number, h: number, index: number) {
   k.box(0, h / 2, 0.099, w, h, 0.008, pane)
 }
 
-export type Display = 'fashion' | 'shelves' | 'home' | 'folds' | 'prints'
+// 'clear' and bespoke fittings leave the view into the room open.
+// They use the same sills, glazing and mullions as the shallow cases.
+export type WindowDisplay = (k: Kit, w: number, top: number, panes: number) => void
+export type Display = 'fashion' | 'shelves' | 'home' | 'folds' | 'prints' | 'clear' | WindowDisplay
 
 // Physical stock behind a single sheet. Keep the nearest glass within
 // a walker's clearance from the mapped wall and the cases shallow enough
@@ -146,7 +149,8 @@ export function displayCase(k: Kit, w: number, top: number, trim: string, stock:
   const shade = (i: number) => cover[(index + i) % cover.length]
   const n = Math.max(1, Math.round(w / 1.66))
   const cloth = stock === 'fashion' || stock === 'folds'
-  k.box(0, top / 2, 0.021, w, top, 0.052, cloth ? '#635856' : '#403936')
+  if (typeof stock === 'function') stock(k, w, top, n)
+  else if (stock !== 'clear') k.box(0, top / 2, 0.021, w, top, 0.052, cloth ? '#635856' : '#403936')
   k.box(0, sill / 2, 0.148, w, sill, 0.302, trim)
   k.box(0, sill + 0.022, 0.164, w, 0.047, 0.308, pale)
   k.box(0, top - 0.064, 0.166, w, 0.132, 0.33, trim)
@@ -221,7 +225,7 @@ export function displayCase(k: Kit, w: number, top: number, trim: string, stock:
       k.cyl(x, 0.968, 0.16, 0.044, 0.11, 0.235, shade(i), 8)
       k.cyl(x, 1.132, 0.16, 0.044, 0.044, 0.138, shade(i), 8)
     }
-  } else {
+  } else if (stock === 'shelves') {
     // Alternating small runs of bindings and larger upright covers.
     const n = Math.max(3, Math.min(12, Math.floor(w / 0.134)))
     for (let j = 0; j < 3; j++) {
@@ -250,8 +254,9 @@ export function displayCase(k: Kit, w: number, top: number, trim: string, stock:
 
 // A real recess relative to the display cases on either side. Leave the
 // handle, rails and threshold proud of the glass, under the transom.
-export function glazedEntrance(k: Kit, w: number, head: number, trim: string, double: boolean) {
-  k.box(0, head / 2, 0.034, w, head, 0.084, 'glass:#475259')
+export function glazedEntrance(k: Kit, w: number, head: number, trim: string, double: boolean, clear = false) {
+  if (clear) k.box(0, head / 2, 0.08, w, head, 0.008, pane)
+  else k.box(0, head / 2, 0.034, w, head, 0.084, 'glass:#475259')
   const top = Math.min(head - 0.024, 2.38)
   const count = double ? 2 : 1
   for (let i = 0; i < count; i++) {
@@ -259,7 +264,12 @@ export function glazedEntrance(k: Kit, w: number, head: number, trim: string, do
     for (const side of sides) k.box(x + side * (w / count / 2 - 0.033), top / 2, 0.111, 0.064, top, 0.092, trim)
     k.box(x, 0.155, 0.114, w / count, 0.296, 0.087, trim)
     k.box(x, 0.973, 0.111, w / count, 0.061, 0.074, trim)
-    k.box(x + (i === 0 ? 1 : -1) * (w / count / 2 - 0.148), 1.22, 0.187, 0.038, 0.48, 0.051, brass)
+    const pull = x + (i === 0 ? 1 : -1) * (w / count / 2 - 0.148)
+    k.box(pull, 1.22, 0.187, 0.038, 0.48, 0.051, brass)
+    if (clear) {
+      k.box(pull, 1.22, -0.027, 0.038, 0.48, 0.051, brass)
+      for (const y of [1.034, 1.407]) k.box(pull, y, 0.08, 0.025, 0.025, 0.205, brass)
+    }
   }
   k.box(0, top, 0.114, w, 0.098, 0.092, trim)
   k.box(0, 0.024, 0.19, w, 0.067, 0.32, 'stone:#ac9d83')

@@ -12,8 +12,8 @@ const stock = 'stock:#d0d7e2:#aaa297:0.81',
   lime = 'paintedStock:#f7f4ea',
   iron = 'enamel:#25252a',
   face = 0.171,
-  division = 5.76,
-  shopStart = 10.79
+  division = 5.76
+export const shopStart = 10.79
 
 // The downpipes on the return are narrower than the drain between shops.
 // Two jog past the projecting blind and the supermarket fascia.
@@ -220,45 +220,37 @@ export function greenStreetReturn(k: Kit, w: number, h: number) {
   returnPipe(k, division, h)
   returnPipe(k, shopStart - 0.078, h, 0.16)
   k.at(division, 0, 0, 0, () => upper(k, w - division, h, [1.638, 3.95, 6.29, 8.54, 11.86, 14.47], 'corner'))
+  k.box(w - 0.074, (h + 4) / 2, 0.072, 0.148, h - 4, 0.182, lime)
+}
+
+// The ground floor belongs to the same district model as the shop room.
+export function greenGrocer(k: Kit, w: number) {
   const span = w - shopStart
   k.at(shopStart, 0, 0, 0, () => {
-    const frame = '#4a5253',
+    const frame = 'enamel:#545954',
       mid = span / 2
     k.box(mid, 3.586, 0.106, span, 0.839, 0.245, '#f3f1e9')
     k.box(mid, 3.995, 0.175, span, 0.103, 0.322, 'metal:#a1a19e')
     k.box(mid, 3.152, 0.168, span, 0.084, 0.193, white)
-    k.sign(span - 2.29, 3.516, 0.243, 2.334, 0.486, 'Sainsbury’s', 'transparent', '#b04319', 0, letters)
-    k.sign(span - 2.671, 4.395, 0.184, 1.31, 0.173, 'GREEN STREET', '#292d30', white, 0, { height: 0.81 })
+    k.sign(span - 1.626, 3.516, 0.243, 2.334, 0.486, 'Sainsbury’s', 'transparent', '#b04319', 0, letters)
+    k.sign(span - 1.371, 4.395, 0.184, 1.31, 0.173, 'GREEN STREET', '#292d30', white, 0, { height: 0.81 })
     const piers = [0, 3.345, 6.89, span]
     for (let i = 1; i < piers.length; i++) {
       const a = piers[i - 1],
         b = piers[i],
         x = (a + b) / 2,
         width = b - a
-      k.box(x, 0.059, 0.094, width, 0.741, 0.192, frame)
+      k.box(x, 0.059, 0.024, width, 0.741, 0.332, frame)
       k.box(x, 0.427, 0.125, width, 0.057, 0.209, frame)
       panel(k, x, 2.825, 0.117, width, 0.636, 'glass:#313538')
-      marketBlind(k, x, 0.443, 2.553, width, 0.031, i < 3 ? '#a4b1ac' : '#9e9380')
+      // The last bay wraps round the column beside the gate.
+      const drop = [0, 0.64, 0.51, 0.13][i]
+      marketBlind(k, x, 2.553 - drop, 2.553, width, 0.031, i < 3 ? '#a4b1ac' : '#9e9380')
       panel(k, x, 1.49, 0.116, width, 2.127, 'plateGlass:#91a4ab')
       k.box(x, 2.542, 0.154, width, 0.095, 0.101, frame)
-      for (const s of [-1, 1]) k.box(x + (s * width) / 6, 1.791, 0.144, 0.055, 2.712, 0.065, frame)
+      for (const s of [-1, 1]) k.box(x + (s * width) / 6, 2.82, 0.144, 0.055, 0.565, 0.065, frame)
       k.box(a + 0.193, 1.438, 0.084, 0.386, 3.404, 0.233, lime)
-      if (i === 1) continue
-      for (const y of [0.903, 1.41, 1.917]) {
-        k.box(x, y, 0.072, width - 0.66, 0.033, 0.08, white)
-        for (let j = 0; j < 6; j++)
-          panel(
-            k,
-            x + (j - 2.5) * 0.43,
-            y + 0.153,
-            0.092,
-            0.329,
-            0.264,
-            ['#808355', '#b47949', '#a39575', '#934533'][(j + i) % 4]
-          )
-      }
+      k.box(a + 0.193, 0.049, 0.095, 0.398, 0.754, 0.241, frame)
     }
-    k.box(span - 0.073, 1.784, 0.097, 0.146, 2.691, 0.188, frame)
-    k.box(span - 0.074, (h + 4) / 2, 0.072, 0.148, h - 4, 0.182, lime)
   })
 }

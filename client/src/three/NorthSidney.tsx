@@ -16,7 +16,7 @@ import { rymanFront } from './rymanFront'
 import { woollenMill } from './woollenMill'
 import { greenStreetReturn } from './greenStreetReturn'
 import { sidneyCafe, sidneyCafeBlade, sidneyCafeMenu } from './sidneyCafe'
-import { grocerEnd, grocerRow } from './sidneyGrocerPlan'
+import { greenStreetStart, grocerCorner, grocerEnd, grocerRow } from './sidneyGrocerPlan'
 
 // OSM outlines in street-facing order. Split walls at the actual changes
 // of plane, including the two chamfers at the ends of Market Passage.
@@ -72,8 +72,8 @@ const green: Wall = [
   [171.65, -328.45],
   [159.34, -320.77],
 ]
-const corner: Wall = [[168.88, -333.98], grocerRow[0]]
-const greenReturn: Wall = [[150.32, -322.98], corner[0]]
+const corner: Wall = [grocerCorner, grocerRow[0]]
+const greenReturn: Wall = [greenStreetStart, corner[0]]
 const travel = span(grocerRow, 0.81, 1)
 const shoe: Wall = [grocerEnd, travel[0]]
 const northern: Wall = [grocerRow[1], [137.67, -388.07]]
@@ -324,7 +324,6 @@ export const northSidneyPlates: Plate[] = [
     gain: 1.03,
     paint(p) {
       p.patch(corner, 0, 1, 4, 11.65, [202, 1, 426, 1, 425, 255, 202, 217])
-      p.patch(corner, 0, 1, 0, 4, [197, 219, 425, 257, 418, 409, 191, 409])
       p.level = base(shoe)
       p.patch(shoe, 0, 1, 4, 12.3, [434, 4, 529, 54, 533, 276, 436, 263])
     },
@@ -472,9 +471,9 @@ function details(k: Kit) {
     }
     for (const h of [0.18, 0.76]) k.rod(x - w * 0.51, y + h, 0.45, x + w * 0.51, y + h, 0.45, 0.023, iron)
   }
-  function pipes(w: number, h: number) {
-    k.cyl(0.066, h / 2, 0.16, 0.047, 0.047, h, iron, 9)
-    for (let i = 0.43; i < h; i += 2.7) k.cyl(0.066, i, 0.16, 0.066, 0.066, 0.09, iron, 10)
+  function pipes(w: number, h: number, low = 0) {
+    k.cyl(0.066, (h + low) / 2, 0.16, 0.047, 0.047, h - low, iron, 9)
+    for (let i = low + 0.43; i < h; i += 2.7) k.cyl(0.066, i, 0.16, 0.066, 0.066, 0.09, iron, 10)
     cap(w, h, iron, 0.29)
   }
   function posts(w: number, positions: number[], height: number, color: string, size = 0.123) {
@@ -666,14 +665,17 @@ function details(k: Kit) {
   woollenMill(k, mill, green, (base(mill) + base(green)) / 2)
   at(mill, (w) => sign(w * 0.216, 4.88, 'WOOLLEN MILL', '#692523', '#fff6df', 1.05))
   at(greenReturn, (w) => greenStreetReturn(k, w, northSidneyHeight.w166139209))
-  for (const wall of [corner, shoe, travel, fopp, hobbs, barclays])
+  at(corner, (w) => {
+    pipes(w, 11.65, 4)
+    bikes(corner, w, 5)
+  })
+  for (const wall of [shoe, travel, fopp, hobbs, barclays])
     at(wall, (w) => {
-      const fascia = [corner, travel, barclays].includes(wall) ? ivory : iron
-      pipes(w, wall === corner ? 11.65 : 12.3)
+      const fascia = [travel, barclays].includes(wall) ? ivory : iron
+      pipes(w, 12.3)
       cap(w, 4, fascia, 0.344)
       cap(w, 3.149, fascia)
       posts(w, [0.016, 0.986], 3.2, fascia)
-      if (wall === corner) bikes(wall, w, 5)
       if (wall === travel) bikes(wall, w, 6)
       if (wall === hobbs || wall === barclays || wall === fopp)
         for (let i = 0; i < 3; i++) for (const y of [4.105, 8.43]) sill((w * (i + 0.5)) / 3, y, 1.36)

@@ -23,6 +23,7 @@ import {
   stack,
   wallTo,
 } from './romseyShopParts'
+import { cafe, cafeLedge, salon } from './romseyRooms'
 import { cornerShop, cut, gaultRange } from './romseyShopsPlan'
 
 // 258 to 270 Mill Road, on both sides of the mouth of Romsey Terrace.
@@ -604,10 +605,11 @@ function fronts(k: Kit) {
   const f = foot(k)
   supermarket(k, base(1) + 0.024)
 
+  // A shallow step clears the slight rise under the front of each room.
   const black = '#1e2023'
   shopfront(k, {
     span: [at(3), at(4)],
-    floor: base(3),
+    floor: base(3) + 0.075,
     foot: f,
     head: 2.82,
     top: 3.62,
@@ -616,12 +618,11 @@ function fronts(k: Kit) {
     riser: 'stock:#c3a77b',
     sill: 0.55,
     transom: 2.3,
-    room: '#8b8b86',
-    stock: 'seats',
+    room: salon,
     units: [
       { w: 0.26, kind: 'solid' },
       { w: 0.95, kind: 'door', back: 0.15 },
-      { w: 3.4, kind: 'glass', lights: 3, frosted: 0.62 },
+      { w: 3.4, kind: 'glass', lights: 2, frosted: 0.62 },
       { w: 0.42, kind: 'solid' },
     ],
   })
@@ -635,7 +636,7 @@ function fronts(k: Kit) {
     clean = '#eeeeea'
   shopfront(k, {
     span: [at(4), at(5)],
-    floor: base(4),
+    floor: base(4) + 0.075,
     foot: f,
     head: 2.72,
     top: 3.6,
@@ -643,14 +644,13 @@ function fronts(k: Kit) {
     fascia: navy,
     sill: 0.3,
     transom: 2.2,
-    room: '#8a6a4b',
-    stock: 'seats',
+    room: cafe,
     units: [
       { w: 0.14, kind: 'solid' },
       { w: 1.75, kind: 'door', double: true, back: 0.12 },
-      { w: 2, kind: 'glass', lights: 1 },
+      { w: 2, kind: 'glass', ledge: cafeLedge },
       { w: 0.14, kind: 'solid' },
-      { w: 0.9, kind: 'glass', lights: 1 },
+      { w: 0.9, kind: 'glass', ledge: cafeLedge },
     ],
   })
   letters(k, 'Relevant', [at(4) + 1.25, 3.2, 0.152], [1.8, 0.5], ['transparent', '#eceae6'], {
@@ -658,7 +658,10 @@ function fronts(k: Kit) {
     weight: 500,
     height: 0.78,
   })
-  k.ball(at(4) + 0.3, 3.02, 0.15, 0.13, 0.13, 0.02, '#c0303a')
+  // Small record and stylus below the first letter.
+  k.cyl(at(4) + 0.3, 3.02, 0.15, 0.133, 0.133, 0.025, '#c0303a', 16, Math.PI / 2)
+  k.cyl(at(4) + 0.3, 3.02, 0.166, 0.057, 0.057, 0.012, '#eceae6', 10, Math.PI / 2)
+  k.rod(at(4) + 0.195, 3.202, 0.18, at(4) + 0.277, 3.062, 0.18, 0.011, '#eceae6', 5)
   shopfront(k, {
     span: [at(5), at(6) - 0.015],
     floor: base(5),

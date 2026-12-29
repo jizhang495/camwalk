@@ -4,7 +4,7 @@ import { blueBoarShells } from './BlueBoar'
 import { gibbsId, wallSegments } from './blocks/gibbsPassage'
 import { arcadeWallSegments } from './grandArcade/portals'
 import { cavendishWallSegments } from './cavendishGate'
-import { paintSidneyGrocer } from './sidneyGrocer'
+import { paintGrocerWall, paintSidneyGrocer } from './sidneyGrocer'
 import { grocerEnd } from './sidneyGrocerPlan'
 import { paintHeffers } from './heffers'
 import { heffersStart } from './heffersPlan'
@@ -518,7 +518,8 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
       const v = outline[(i + 1) % outline.length]
       // The grocer replaces the first part of the closing wall with a recessed entrance.
       // Keep the full backing behind the two neighbouring shops.
-      const a = b.id === 'w13864475' && outline[i] === b.points[0] && v === b.points[16] ? grocerEnd : outline[i]
+      const a =
+        b.id === 'w13864475' && outline[i] === b.points[0] && v === b.points[16] ? grocerEnd : outline[i]
       if (ref === 'SID010' && a[0] < 172.6 && v[0] < 172.6) continue
       // paintEagle spans all three mapped edges along the recessed south wall.
       if (b.id === 'w149032866' && Math.min(a[1], v[1]) > 3) continue
@@ -536,6 +537,11 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
             if (guild && a[0] >= 114 && v[0] >= 114 && a[0] <= 122 && v[0] <= 122 && a[1] < -111 && v[1] < -111)
               return
             if (guild && guildBacking(a, v)) return
+            if (
+              (b.id === 'w166139209' || b.id === 'w13864475') &&
+              paintGrocerWall(k, b.id, a, v, base, top, wall)
+            )
+              return
             k.box(
               0,
               (top + base) / 2 - 0.04,
@@ -555,6 +561,10 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
         v = ring[(i + 1) % ring.length],
         w = length(a, v)
       if (w < 1.7) continue
+      // On the return the façade simplifier absorbs the party corner
+      // into the next edge. That makes these two shared edges unequal.
+      if (b.id === 'w13864475' && a[0] === 153.95 && v[0] === 166.24) continue
+      if (b.id === 'w166139209' && a[0] === 166.24 && v[0] === 151.35) continue
       const x = (a[0] + v[0]) / 2,
         z = (a[1] + v[1]) / 2,
         yaw = yawOf(a, v)

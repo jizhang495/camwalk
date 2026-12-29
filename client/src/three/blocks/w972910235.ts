@@ -2,14 +2,16 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { backFront, black, over, plot, profile, rect, shop, side, sides } from '../regional/fitzroyParts'
 import { pitch, plate } from '../regional/magdaleneRiver'
+import { devices, exchange } from './fitzroyDisplays'
 import type { BuildingDetail } from './types'
 
 // 9 to 15 Fitzroy Street: two storeys of shops in a pale concrete frame.
 // https://www.geograph.org.uk/photo/8159979 (25 August 2020, whole row)
 // https://www.geograph.org.uk/photo/4825722 (8 December 2015, eastern bays)
 // https://www.geograph.org.uk/photo/4512671 (6 June 2015, western bay)
-// The date is unknown to us. Colours of the boards follow the 2020 photograph,
-// and they are blank because tenants may have changed. The back is an estimate.
+// The board at No. 9 appears in both 2015 and 2020. The other boards
+// keep the 2020 colours without lettering. The back is an estimate.
+// https://towncentre.app/cambridge/cex
 const frame = 'plaster:#d6d1c6',
   shade = 'plaster:#c3bdb1',
   steel = 'metal:#596670'
@@ -22,14 +24,16 @@ function curtain(k: Kit, l: number, r: number, seed: number) {
   const [low, high, n] = [band[1], coping, 7],
     each = (r - l) / n,
     rows = [low, low + 0.86, low + 1.84, high]
-  k.box((l + r) / 2, (low + high) / 2, -0.2, r - l, high - low, 0.04, 'glass:#5a7078')
+  if (seed === 0) k.box((l + r) / 2, (low + high) / 2, -0.19, r - l, high - low, 0.008, 'plateGlass:#a1b7be')
+  else k.box((l + r) / 2, (low + high) / 2, -0.2, r - l, high - low, 0.04, 'glass:#5a7078')
   for (let i = 0; i <= n; i++)
     k.box(l + i * each, (low + high) / 2, -0.13, i % n ? 0.055 : 0.09, high - low, 0.12, steel)
   for (const y of rows) k.box((l + r) / 2, y, -0.13, r - l, 0.075, 0.13, steel)
   for (let i = 0; i < n; i++) {
     const x = l + (i + 0.5) * each
     // Blinds behind a few of the upper panes.
-    if ((i * 3 + seed) % 5 === 0) k.box(x, (rows[2] + high) / 2, -0.172, each - 0.06, high - rows[2] - 0.08, 0.02, 'glass:#a9b5b6')
+    if ((i * 3 + seed) % 5 === 0)
+      k.box(x, (rows[2] + high) / 2, seed === 0 ? -0.245 : -0.172, each - 0.06, high - rows[2] - 0.08, 0.02, 'glass:#a9b5b6')
     if (i < 1 || i > 4) continue
     const [a, b] = [rows[1], rows[2]]
     for (const s of sides) {
@@ -62,16 +66,27 @@ const model: BuildingDetail = {
       k.box(w / 2, (coping + top) / 2, -0.25, w - 0.1, top - coping, 0.5, frame)
       k.box(w / 2, top + 0.03, -0.2, w, 0.08, 0.56, shade)
       const boards = ['enamel:#b1282c', 'enamel:#26292d', 'enamel:#2c8a5b', 'enamel:#2a3036'],
-        goods = ['prints', 'shelves', 'home', 'home'] as const
+        goods = [devices, 'shelves', 'home', 'home'] as const
       for (let i = 0; i < n; i++) {
         const [l, r] = [i * u + (i ? pier : pier * 2), (i + 1) * u - (i === n - 1 ? pier * 2 : pier)]
         curtain(k, l, r, i)
         const door = i === 3 ? l + 2.9 : i === 0 ? r - 1.2 : (l + r) / 2 + 0.6
-        shop(k, { l, r, goods: goods[i], trim: i === 3 ? black : boards[i], door: [door, 1.9] }, grade, 3.12, i * 3)
+        shop(
+          k,
+          { l, r, goods: goods[i], trim: i === 3 ? black : boards[i], door: [door, 1.9], clearDoor: i === 0 },
+          grade,
+          3.12,
+          i * 3
+        )
+        if (i === 0) exchange(k, l, r, grade(door), 3.12, coping)
         k.box((l + r) / 2, 3.52, -0.12, r - l, 0.8, 0.22, boards[i])
         k.box((l + r) / 2, 3.14, 0, r - l, 0.05, 0.05, 'metal:#c3c7c6')
         for (const s of sides) k.rod((l + r) / 2 + s * 1.6, 3.95, 0.02, (l + r) / 2 + s * 1.6, 3.92, 0.34, 0.018, black, 5)
       }
+      const lettering = { font: 'Arial, sans-serif', border: false, weight: 800, height: 0.84 }
+      k.sign(2.56, 3.52, 0.002, 3.42, 0.369, 'ENTERTAINMENT', 'transparent', '#fff6ed', 0, lettering)
+      k.sign(4.85, 3.52, 0.002, 0.88, 0.55, 'CeX', 'transparent', '#fff6ed', 0, lettering)
+      k.sign(6.246, 3.52, 0.002, 1.69, 0.369, 'EXCHANGE', 'transparent', '#fff6ed', 0, lettering)
       pitch(k, ring.map((q) => over(q, top - 0.18)), 'metal:#8d8f8d')
       for (const [x, d, a, b, h] of [
         [7, 9, 3.4, 2.2, 1.3],
