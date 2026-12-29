@@ -50,6 +50,10 @@ import type { StreetStudy } from '../streetStudies'
 //   https://capturingcambridge.org/?p=2953
 // - the red-brown fence of 317 along Perne Road (John Sutton, 17 December 2024)
 //   https://www.geograph.org.uk/photo/7941722
+// - Looking south between the corners, John Sutton, 28 August 2025. Dark fascia
+//   over the buff garage of 295. Opposite it, brown brick on both floors, one
+//   small side light and a hipped roof stepping down to a single-storey room.
+//   https://www.geograph.org.uk/photo/8136031
 //
 // Eaves, ridges and extensions are measured in the height survey flown on 11
 // December 2019. The council's site plan of 2023 has the extensions, garages
@@ -117,6 +121,7 @@ type Gabled = {
 }
 const roughcast = 'render:#eceae3'
 const umber = 'brick:#70574b'
+const lichfieldReturn = 'brick:#745e53:#ad9b88:0.81'
 const gabled = (
   door: 'L' | 'R',
   { edge = [5, 1], wide, wing, beyond = 0, step, change = {} }: Gabled
@@ -227,6 +232,7 @@ export default {
               0: {
                 ...end,
                 doorStyle: 'none',
+                sides: 'brick:#805747:#957666:0.7',
                 door: -0.75,
                 porch: 'none',
                 lower: [[0.15, 0.6, 1]],
@@ -258,7 +264,7 @@ export default {
                   // bungalow.
                   {
                     at: [-2.4, 0.5, 13.5, 20.2],
-                    wing: { eaves: 2.2, wall: 'gault:#b79c78', walls: blank },
+                    wing: { eaves: 2.2, wall: 'gault:#c3a677:#a48b6f:0.55', trim: '#4e4740', walls: blank },
                   },
                 ],
               },
@@ -603,8 +609,36 @@ export default {
             change: {
               setBack: 0.1,
               rear: false,
+              sides: lichfieldReturn,
+              walls: { right: {} },
+              pipe: '#e2e1db',
+              gutter: '#dadad4',
               add: [
-                { at: [6, 9.95, 7.8, 14.1], wing: 6 },
+                // The 2019 roof returns drop from 6 m to about 3 m over
+                // the last two metres. The exact break and sill are estimates.
+                {
+                  at: [6, 9.95, 7.8, 12.35],
+                  wing: {
+                    eaves: 5.4,
+                    ridge: 6.35,
+                    roof: 'hip',
+                    cover: 'plain:#554940',
+                    wall: lichfieldReturn,
+                    trim: '#e5e3d8',
+                    walls: { right: { lower: [[0.79, 0.72, 1, 2.34, 0.8]] }, rear: {} },
+                  },
+                },
+                {
+                  at: [6, 9.95, 12.35, 14.1],
+                  wing: {
+                    eaves: 3,
+                    ridge: 3.83,
+                    roof: 'lean',
+                    wall: lichfieldReturn,
+                    trim: '#524842',
+                    walls: { right: {} },
+                  },
+                },
                 { at: [0.2, 6, 7.8, 11], wing: 3.35 },
               ],
               // Low wall round the corner into Lichfield Road.

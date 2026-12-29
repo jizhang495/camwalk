@@ -6,6 +6,7 @@ import { gardenStores } from './gardenStores'
 import { sidneyMarquee } from './gardenMarquee'
 import { johnsGlasshouse } from './johnsGlasshouse'
 import { libraryDrive } from './libraryDrive'
+import { lichfieldEnd } from './lichfieldEnd'
 import { gables } from './perneGables'
 import { terrace } from './perneTerrace'
 import { villas } from './perneVillas'
@@ -25,6 +26,7 @@ export const scenery = new Map(
     gables,
     gateBorder,
     johnsGlasshouse,
+    lichfieldEnd,
     sidgwickRailings,
     sidneyMarquee,
     terrace,

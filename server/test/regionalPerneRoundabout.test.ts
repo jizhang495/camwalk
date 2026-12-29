@@ -17,6 +17,7 @@ import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import regionalBlockViews from '../../client/src/geo/regionalBlockViews.json'
 import { Kit } from '../../client/src/three/kit'
+import { lichfieldEnd } from '../../client/src/three/regional/lichfieldEnd'
 import { gables } from '../../client/src/three/regional/perneGables'
 import { house } from '../../client/src/three/regional/perneHouses'
 import {
@@ -31,11 +32,13 @@ import { villas } from '../../client/src/three/regional/perneVillas'
 import { scenery, type Scenery } from '../../client/src/three/regional/scenery'
 
 const site = (id: string) => region.buildings.find((b) => b.id === id)!
-// Each model with the ends of its street front.
-const models: [Scenery, number, number][] = [
-  [terrace, 13, 14],
-  [gables, 1, 2],
-  [villas, 1, 2],
+// Street-front endpoints and surveyed ridge height. These houses also
+// close views down the side roads that meet the edge of the walk.
+const models: [Scenery, number, number, number][] = [
+  [terrace, 13, 14, 8.25],
+  [gables, 1, 2, 8.25],
+  [villas, 1, 2, 8.25],
+  [lichfieldEnd, 3, 4, 8.7],
 ]
 const inside = ([x, z]: Vec2, ring: Vec2[]) =>
   ring.reduce((odd, [x0, z0], i) => {
@@ -104,7 +107,7 @@ const runs = (from: number, to: number, on: (u: number) => boolean) => {
   return count
 }
 
-test('The three buildings by the roundabout are drawn whole, light and without unverified names', () => {
+test('Cherry Hinton Road scenery is drawn whole, light and without unverified names', () => {
   for (const [model] of models) {
     const b = site(model.id)
     for (const scope of ['building', 'district'] as const) {
@@ -140,7 +143,7 @@ test('The three buildings by the roundabout are drawn whole, light and without u
 })
 
 test('Every roof is closed over its outline and keeps the surveyed ridge', () => {
-  for (const [model, left, right] of models) {
+  for (const [model, left, right, ridge] of models) {
     const { b, toMap, down } = raised(model, left, right)
     let top = 0,
       count = 0
@@ -151,10 +154,10 @@ test('Every roof is closed over its outline and keeps the surveyed ridge', () =>
         const y = down([u, v])
         count++
         assert.ok(y > 1.9, `${model.id} open at ${u.toFixed(2)}, ${v.toFixed(2)}: ${y}`)
-        if (y < 8.6) top = Math.max(top, y)
+        if (y < ridge + 0.35) top = Math.max(top, y)
       }
     assert.ok(count > 150, `${model.id} ${count}`)
-    assert.ok(Math.abs(top - 8.25) < 0.35, `${model.id} ${top}`)
+    assert.ok(Math.abs(top - ridge) < 0.35, `${model.id} ${top}`)
   }
 })
 
