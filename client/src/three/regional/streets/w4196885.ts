@@ -20,12 +20,16 @@ import type { StreetStudy } from '../streetStudies'
 // `common` below are in none of the views and keep the usual finish. The map
 // has the outlines 2.5 to 3 m too far north for the road, so the front gardens
 // come out deeper on the north side and shallower on the south side than the
-// 5 m of the real ones. Cars on the drives are left out.
+// 5 m of the real ones. The parked car and evergreen behind the low wall
+// in the March 2017 photograph are in places/langhamDrive.ts.
 const white = 'render:#e9e7de'
 const cream = 'render:#d6d3bd'
 const greyTiles = 'plain:#5f5a57'
 const mossy = 'plain:#484133'
 const darkGutter = '#2b2c2c'
+// Warm buff stretcher faces with grey-beige pointing in the March view.
+const buff = 'gault:#c4ab7f:#ac9a82:0.48'
+const endWall = 'gault:#c5b387:#b1a38b:0.6'
 // Walls of a dormer or a hidden wing without windows.
 const blank = { front: {}, left: {}, right: {}, rear: {} }
 // Rear wings of two storeys.
@@ -91,8 +95,10 @@ export default {
     [1, -1, 22.8, 26.3],
     [1, -1, 30.6, 35.6, 8.8],
     [1, -1, 39.8, 43, 9],
-    [1, -1, 45.2, 51.6],
-    [1, -1, 61, 67.5, 8.4],
+    // The nearest trunk stands beyond the double crossing, opposite the
+    // low wall. The grass in front of the evergreen is uninterrupted.
+    [1, -1, 45.2, 51.6, 8.9, 50.9],
+    [1, -1, 61, 67.5],
     [1, 1, 0.6, 4.5, 8.8],
     [1, 1, 13.5, 19, 9.2],
     [1, 1, 28, 33.8, 8.4],
@@ -124,7 +130,7 @@ export default {
     [0, 97, 1.9, 1],
     [1, 16.7, -1.9, 4],
     [1, 31.3, 1.9, 5],
-    [1, 48.3, -1.9, 0],
+    [1, 49.7, -1.9, 6],
     [1, 58.1, 1.9, 6],
   ],
   homes: [
@@ -261,10 +267,15 @@ export default {
             trim: '#5f8266',
             gutter: '#35443a',
             porch: 'lean',
-            hood: 'plain:#5b463c',
+            porchPaint: '#55372c',
+            hood: 'plain:#4a372f',
+            sides: endWall,
+            potColour: '#8b4535',
             paint: '#5a2e26',
             garden: 'wall',
-            gardenWall: 'gault:#ab9e7a',
+            gardenWall: buff,
+            divider: 'wall',
+            dividerHigh: 0.72,
             drive: 'none',
             add: [{ at: [2.6, 5.8, 8.05, 10.2], wing: 2.6 }],
           },
@@ -276,9 +287,14 @@ export default {
             depth: 8.05,
             cover: mossy,
             upper: white,
+            sides: endWall,
+            potColour: '#8b4535',
             garden: 'wall',
-            gardenWall: 'gault:#ab9e7a',
-            drive: 'front',
+            gardenWall: buff,
+            divider: 'wall',
+            dividerHigh: 0.72,
+            // A car stands beside the path to the recessed door.
+            drive: 'side',
             paving: 'concrete',
             add: [
               { at: [3.4, 5.95, 8.05, 10], wing: [5.1, 5.8, 'hip'] },
@@ -286,9 +302,32 @@ export default {
             ],
           },
         ],
-        // Common fronts from here to the east end. Their hedges are in the 2015 view.
-        ['w172788360', 'L', { rear: [2.2, 2.8, 'lean'], garden: 'hedge' }],
-        ['w172927406', 'R', { rear: 2.8, garden: 'hedge', add: [{ at: [0.3, 5.6, 8.15, 10.2], wing: 2.8 }] }],
+        // Common fronts from here to the east end. The short wall backed
+        // by evergreens in the March 2017 view is in places/langhamDrive.
+        [
+          'w172788360',
+          'L',
+          {
+            rear: [2.2, 2.8, 'lean'],
+            garden: 'open',
+            drive: 'side',
+            paving: 'tarmac',
+            bins: false,
+          },
+        ],
+        [
+          'w172927406',
+          'R',
+          {
+            rear: 2.8,
+            garden: 'wall',
+            gardenWall: buff,
+            divider: 'wall',
+            dividerHigh: 0.5,
+            bins: false,
+            add: [{ at: [0.3, 5.6, 8.15, 10.2], wing: 2.8 }],
+          },
+        ],
         ['w172927399', 'R', { rear: 2.7, garden: 'hedge', add: [{ at: [0.3, 6.3, 7.85, 9.2], wing: 2.7 }] }],
         [
           'w172788339',

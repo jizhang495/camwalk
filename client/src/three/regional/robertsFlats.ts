@@ -66,22 +66,55 @@ export function paintBlock(k: Kit, s: Site, b: Block) {
           [x, -b.front],
           [x, -b.recess],
         ]
-    const line: Vec2[] = [b.front, ridgeAt, b.recess].map((d): Vec2 => [left ? b.recess - d : d - b.front, at(d)])
+    const line: Vec2[] = [b.front, ridgeAt, b.recess].map(
+      (d): Vec2 => [left ? b.recess - d : d - b.front, at(d)]
+    )
     line.sort((m, n) => m[0] - n[0])
     wall(k, s, p, q, { tops: line, bands: brick, base }, () => {
       for (let i = 1; i < 3; i++) {
         const [a, c] = [line[i - 1], line[i]]
-        k.box((a[0] + c[0]) / 2, (a[1] + c[1]) / 2 + 0.02, 0.03, Math.hypot(c[0] - a[0], c[1] - a[1]), 0.1, 0.09, black, 0, 0, Math.atan2(c[1] - a[1], c[0] - a[0]))
+        k.box(
+          (a[0] + c[0]) / 2,
+          (a[1] + c[1]) / 2 + 0.02,
+          0.03,
+          Math.hypot(c[0] - a[0], c[1] - a[1]),
+          0.1,
+          0.09,
+          black,
+          0,
+          0,
+          Math.atan2(c[1] - a[1], c[0] - a[0])
+        )
       }
     })
   }
   roofs(k, s, b, bays, at, end, ridgeAt, top)
 }
 
-function roofs(k: Kit, s: Site, b: Block, bays: number[], at: (d: number) => number, end: number, ridgeAt: number, top: number) {
+function roofs(
+  k: Kit,
+  s: Site,
+  b: Block,
+  bays: number[],
+  at: (d: number) => number,
+  end: number,
+  ridgeAt: number,
+  top: number
+) {
   const [l, r] = [b.start - 0.06, end + 0.06]
   const quad = (x0: number, x1: number, d0: number, d1: number) =>
-    slope(k, s, [[x0, at(d0), -d0], [x1, at(d0), -d0], [x1, at(d1), -d1], [x0, at(d1), -d1]], slates, at(d0))
+    slope(
+      k,
+      s,
+      [
+        [x0, at(d0), -d0],
+        [x1, at(d0), -d0],
+        [x1, at(d1), -d1],
+        [x0, at(d1), -d1],
+      ],
+      slates,
+      at(d0)
+    )
   quad(l, r, b.front - 0.26, ridgeAt)
   quad(l, r, b.recess + 0.22, ridgeAt)
   k.rod(l, top + 0.02, -ridgeAt, r, top + 0.02, -ridgeAt, 0.07, '#4b4d50', 6)
@@ -106,12 +139,32 @@ function roofs(k: Kit, s: Site, b: Block, bays: number[], at: (d: number) => num
     const run = b.bay + 0.24 - b.recess,
       long = Math.hypot(run, run * slopeOf)
     for (const t of [-1, 1])
-      k.box(c + t * (half + 0.11), (low + at(b.recess)) / 2 - 0.06, -(b.recess + b.bay + 0.24) / 2, 0.035, 0.15, long, white, -Math.atan(slopeOf))
+      k.box(
+        c + t * (half + 0.11),
+        (low + at(b.recess)) / 2 - 0.06,
+        -(b.recess + b.bay + 0.24) / 2,
+        0.035,
+        0.15,
+        long,
+        white,
+        -Math.atan(slopeOf)
+      )
   }
   // A stack on each wall between two pairs of flats, and one in each end wall.
   for (let i = 0; i <= b.flats; i += 2) {
     const u = b.start + i * b.unit + (i ? (i === b.flats ? -0.36 : 0) : 0.36)
-    stack(k, { x: u, z: -ridgeAt, wide: 0.82, long: 1.2, low: top - 0.5, top: 12.5, pots: 2, brick: bricks, clay: '#8d7a5c', tall: 0.09 })
+    stack(k, {
+      x: u,
+      z: -ridgeAt,
+      wide: 0.82,
+      long: 1.2,
+      low: top - 0.5,
+      top: 12.5,
+      pots: 2,
+      brick: bricks,
+      clay: '#8d7a5c',
+      tall: 0.09,
+    })
   }
 }
 
@@ -134,25 +187,43 @@ function windows(k: Kit, s: Site, b: Block, eaves: number, base: number) {
     const low = Math.max(0.05, b.ground(b.start + c, 'windows') + 0.05)
     return opening(c, 1.86, low, first - 0.26, 0.08)
   })
-  wall(k, s, [b.start, -b.front], [b.start + width, -b.front], { tops: eaves, bands: brick, ops: [...ops, ...boxes, ...french], base }, () => {
-    k.box(width / 2, third - 0.13, 0.012, width, 0.24, 0.04, white)
-    k.box(width / 2, deck - 0.07, 0.012, width, 0.1, 0.04, white)
-    k.box(width / 2, first - 0.13, 0.012, width, 0.25, 0.04, white)
-    for (const [i, o] of ops.entries()) pairLight(k, o, i)
-    for (const [i, o] of french.entries()) {
-      sheet(k, o.x - o.w / 2, o.x + o.w / 2, o.low, o.top, -0.075, bare)
-      const h = o.top - o.low
-      for (const t of [-1, 0, 1]) k.box(o.x + (t * (o.w - 0.1)) / 2, o.low + h / 2, -0.04, t ? 0.1 : 0.16, h, 0.08, white)
-      for (const y of [o.low + 0.07, o.top - 0.05]) k.box(o.x, y, -0.04, o.w - 0.1, y > 1 ? 0.1 : 0.16, 0.07, white)
-      if (i % 3) sheet(k, o.x - o.w / 2 + 0.1, o.x - 0.12, o.low + 0.15, o.top - 0.1, -0.068, i % 2 ? '#8b7a5e' : '#a7a69d')
+  wall(
+    k,
+    s,
+    [b.start, -b.front],
+    [b.start + width, -b.front],
+    { tops: eaves, bands: brick, ops: [...ops, ...boxes, ...french], base },
+    () => {
+      k.box(width / 2, third - 0.13, 0.012, width, 0.24, 0.04, white)
+      k.box(width / 2, deck - 0.07, 0.012, width, 0.1, 0.04, white)
+      k.box(width / 2, first - 0.13, 0.012, width, 0.25, 0.04, white)
+      for (const [i, o] of ops.entries()) pairLight(k, o, i)
+      for (const [i, o] of french.entries()) {
+        sheet(k, o.x - o.w / 2, o.x + o.w / 2, o.low, o.top, -0.075, bare)
+        const h = o.top - o.low
+        for (const t of [-1, 0, 1])
+          k.box(o.x + (t * (o.w - 0.1)) / 2, o.low + h / 2, -0.04, t ? 0.1 : 0.16, h, 0.08, white)
+        for (const y of [o.low + 0.07, o.top - 0.05])
+          k.box(o.x, y, -0.04, o.w - 0.1, y > 1 ? 0.1 : 0.16, 0.07, white)
+        if (i % 3)
+          sheet(
+            k,
+            o.x - o.w / 2 + 0.1,
+            o.x - 0.12,
+            o.low + 0.15,
+            o.top - 0.1,
+            -0.068,
+            i % 2 ? '#8b7a5e' : '#a7a69d'
+          )
+      }
+      for (const [i, c] of middles.entries()) glassBox(k, c, i)
+      for (let i = 0; i <= b.flats; i += 2) {
+        const x = Math.min(width - 0.16, Math.max(0.16, i * b.unit))
+        pipe(k, x, base, eaves - 0.05, 0.075, black, 0.04)
+        k.box(x, eaves - 0.1, 0.16, 0.05, 0.05, 0.2, black)
+      }
     }
-    for (const [i, c] of middles.entries()) glassBox(k, c, i)
-    for (let i = 0; i <= b.flats; i += 2) {
-      const x = Math.min(width - 0.16, Math.max(0.16, i * b.unit))
-      pipe(k, x, base, eaves - 0.05, 0.075, black, 0.04)
-      k.box(x, eaves - 0.1, 0.16, 0.05, 0.05, 0.2, black)
-    }
-  })
+  )
 }
 
 /** Tall white window: a light over a lower light with a heavy middle rail. */
@@ -165,7 +236,9 @@ function pairLight(k: Kit, o: Opening, i: number) {
   if (i % 7) sheet(k, x - w / 2 + f, x + w / 2 - f, y, top - f, z + 0.012, i % 3 ? '#aab2b2' : '#9a9f99')
   if (i % 4 === 1) sheet(k, x - w / 2 + f, x + w / 2 - f, low + f, y, z + 0.012, '#a3abaa')
   // Folds of a net curtain.
-  if (i % 7) for (const u of [-0.24, -0.05, 0.17]) sheet(k, x + u * w - 0.03, x + u * w + 0.03, y, top - f, z + 0.014, i % 3 ? '#969fa1' : '#878c86')
+  if (i % 7)
+    for (const u of [-0.24, -0.05, 0.17])
+      sheet(k, x + u * w - 0.03, x + u * w + 0.03, y, top - f, z + 0.014, i % 3 ? '#969fa1' : '#878c86')
   for (const t of [-1, 1]) k.box(x + t * (w / 2 - f / 2), (low + top) / 2, z + 0.045, f, top - low, 0.09, white)
   k.box(x, top - f / 2, z + 0.045, w - 2 * f, f, 0.09, white)
   k.box(x, low + f / 2, z + 0.055, w + 0.04, f, 0.12, white)
@@ -173,7 +246,7 @@ function pairLight(k: Kit, o: Opening, i: number) {
 }
 
 /** Glazed box in dark timber with a sloping glass top and a lead flashing. */
-function glassBox(k: Kit, x: number, i: number) {
+export function glassBox(k: Kit, x: number, i: number, blind?: string) {
   const { deck, third } = storeys
   const w = 2.12,
     out = 0.62,
@@ -183,10 +256,19 @@ function glassBox(k: Kit, x: number, i: number) {
     [l, r] = [x - w / 2, x + w / 2]
   const f = 0.075
   k.box(x, low - 0.02, out / 2, w, 0.09, out + 0.05, brown)
-  const curtain = i % 2 ? '#c3c8c6' : '#a9b3b6'
-  if (i % 3 !== 2) sheet(k, l + 0.1, r - 0.1, low + 0.06, high - 0.05, out - 0.05, curtain)
+  const curtain = blind ?? (i % 2 ? '#c3c8c6' : '#a9b3b6')
+  if (blind || i % 3 !== 2) sheet(k, l + 0.1, r - 0.1, low + 0.06, high - 0.05, out - 0.05, curtain)
   else {
-    for (let j = 0; j < 7; j++) k.box(l + 0.25 + j * 0.27, low + 0.2 + (j % 3) * 0.06, out - 0.18, 0.16, 0.3 + (j % 3) * 0.12, 0.16, ['#8a5a44', '#5c7352', '#b7a68a'][j % 3])
+    for (let j = 0; j < 7; j++)
+      k.box(
+        l + 0.25 + j * 0.27,
+        low + 0.2 + (j % 3) * 0.06,
+        out - 0.18,
+        0.16,
+        0.3 + (j % 3) * 0.12,
+        0.16,
+        ['#8a5a44', '#5c7352', '#b7a68a'][j % 3]
+      )
   }
   sheet(k, l, r, low, high, out - 0.012, curtain === '#c3c8c6' ? 'plateGlass:#8d9da4' : 'plateGlass:#7d8d96')
   for (const t of [-1, 0, 1]) k.box(x + (t * (w - f)) / 2, (low + high) / 2, out, f, high - low, f, brown)
@@ -211,7 +293,16 @@ function glassBox(k: Kit, x: number, i: number) {
 }
 
 /** Side of a brick bay: panel and window, the way through on the deck, and a front door. */
-function flank(k: Kit, s: Site, b: Block, c: number, side: 1 | -1, i: number, at: (d: number) => number, base: number) {
+function flank(
+  k: Kit,
+  s: Site,
+  b: Block,
+  c: number,
+  side: 1 | -1,
+  i: number,
+  at: (d: number) => number,
+  base: number
+) {
   const x = c + side * half,
     deep = b.bay - b.recess,
     { first, deck, third } = storeys
@@ -255,7 +346,8 @@ function flank(k: Kit, s: Site, b: Block, c: number, side: 1 | -1, i: number, at
       const mid = o.low + (o.top - o.low) * 0.5
       sheet(k, o.x - wide / 2, o.x + wide / 2, o.low, mid, -0.03, colour)
       sheet(k, o.x - wide / 2, o.x + wide / 2, mid, o.top, -0.05, bare)
-      for (const t of [-1, 1]) k.box(o.x + t * (wide / 2 - 0.035), (o.low + o.top) / 2, -0.01, 0.07, o.top - o.low, 0.08, white)
+      for (const t of [-1, 1])
+        k.box(o.x + t * (wide / 2 - 0.035), (o.low + o.top) / 2, -0.01, 0.07, o.top - o.low, 0.08, white)
       for (const y of [o.low + 0.035, mid, o.top - 0.035]) k.box(o.x, y, -0.01, wide - 0.14, 0.07, 0.08, white)
       k.box(o.x + 0.16, (mid + o.top) / 2, -0.015, 0.07, o.top - mid - 0.1, 0.07, white)
       if (n % 2) sheet(k, o.x + 0.2, o.x + wide / 2 - 0.07, mid + 0.05, o.top - 0.06, -0.044, '#aeb5b2')
@@ -265,15 +357,36 @@ function flank(k: Kit, s: Site, b: Block, c: number, side: 1 | -1, i: number, at
     k.box(m, first - 0.12, 0.014, wide + 0.12, 0.25, 0.05, white)
     sheet(k, way.x - wide / 2, way.x + wide / 2, way.low, way.top, -0.085, '#17181a')
     k.box(way.x - inner(0) / 9 + 0.1, (way.low + way.top) / 2, -0.03, 0.08, way.top - way.low, 0.08, white)
-    k.box(way.x + (side > 0 ? -1 : 1) * (wide / 4 + 0.05), way.low + 1.02, -0.06, wide / 2 - 0.16, 2.02, 0.04, doors[(n + 3) % doors.length])
+    k.box(
+      way.x + (side > 0 ? -1 : 1) * (wide / 4 + 0.05),
+      way.low + 1.02,
+      -0.06,
+      wide / 2 - 0.16,
+      2.02,
+      0.04,
+      doors[(n + 3) % doors.length]
+    )
     // Front door of the flat below, with a glazed panel and a side light.
     sheet(k, door.x - wide / 2, door.x + wide / 2, door.low, door.top, -0.08, bare)
     const leaf = 0.84,
       u = door.x + (side > 0 ? -1 : 1) * (wide / 2 - leaf / 2 - 0.04)
     k.box(u, door.low + 0.45, -0.05, leaf, 0.9, 0.05, doors[n % doors.length])
-    for (const t of [-1, 1]) k.box(u + t * (leaf / 2 - 0.05), (door.low + door.top) / 2, -0.05, 0.1, door.top - door.low, 0.05, doors[n % doors.length])
+    for (const t of [-1, 1])
+      k.box(
+        u + t * (leaf / 2 - 0.05),
+        (door.low + door.top) / 2,
+        -0.05,
+        0.1,
+        door.top - door.low,
+        0.05,
+        doors[n % doors.length]
+      )
     k.box(u, door.top - 0.08, -0.05, leaf, 0.12, 0.05, doors[n % doors.length])
-    for (const t of [door.x - wide / 2 + 0.03, u + (side > 0 ? 1 : -1) * (leaf / 2 + 0.03), door.x + wide / 2 - 0.03])
+    for (const t of [
+      door.x - wide / 2 + 0.03,
+      u + (side > 0 ? 1 : -1) * (leaf / 2 + 0.03),
+      door.x + wide / 2 - 0.03,
+    ])
       k.box(t, (door.low + door.top) / 2, -0.03, 0.06, door.top - door.low, 0.1, white)
     k.box(u + (side > 0 ? 1 : -1) * 0.33, door.low + 1, -0.01, 0.03, 0.12, 0.04, 'metal:#b9b5a8')
     k.box(door.x, door.low - 0.1, 0.12, wide, 0.2, 0.5, '#99958a')
@@ -281,7 +394,16 @@ function flank(k: Kit, s: Site, b: Block, c: number, side: 1 | -1, i: number, at
 }
 
 /** Back wall of a recess with the access deck and its railing. Its first and last are half as wide. */
-function recess(k: Kit, s: Site, b: Block, [l, r]: Vec2, i: number, at: (d: number) => number, base: number, end: number) {
+function recess(
+  k: Kit,
+  s: Site,
+  b: Block,
+  [l, r]: Vec2,
+  i: number,
+  at: (d: number) => number,
+  base: number,
+  end: number
+) {
   const { first, deck, third } = storeys,
     w = r - l
   // Where a bay stands beside the recess, the windows are next to it.
@@ -301,32 +423,58 @@ function recess(k: Kit, s: Site, b: Block, [l, r]: Vec2, i: number, at: (d: numb
     const low = Math.max(0.95, b.ground(l + w / 2, 'deck') + 0.5)
     ground.push(opening(spot(n, 0.12 + wide / 2), wide, low, first - 0.25, 0.07))
   }
-  wall(k, s, [r, -b.recess], [l, -b.recess], { tops: at(b.recess), bands: brick, ops: [...strips, ...rows, ...ground], base }, () => {
-    for (const [j, o] of strips.entries()) {
-      const mid = o.low + (o.top - o.low) * 0.48
-      sheet(k, o.x - o.w / 2, o.x + o.w / 2, o.low, mid, -0.045, milk)
-      sheet(k, o.x - o.w / 2, o.x + o.w / 2, mid, o.top, -0.05, bare)
-      for (const t of [-1, 1]) k.box(o.x + t * (o.w / 2 - 0.035), (o.low + o.top) / 2, -0.01, 0.07, o.top - o.low, 0.08, white)
-      for (const y of [o.low + 0.035, mid, o.top - 0.035]) k.box(o.x, y, -0.01, o.w - 0.14, 0.07, 0.08, white)
-      k.box(o.x - 0.12, (mid + o.top) / 2, -0.015, 0.06, o.top - mid - 0.1, 0.07, white)
-      if (j % 3 === 0) sheet(k, o.x - 0.07, o.x + o.w / 2 - 0.07, mid + 0.05, o.top - 0.06, -0.044, '#a9b1af')
+  wall(
+    k,
+    s,
+    [r, -b.recess],
+    [l, -b.recess],
+    { tops: at(b.recess), bands: brick, ops: [...strips, ...rows, ...ground], base },
+    () => {
+      for (const [j, o] of strips.entries()) {
+        const mid = o.low + (o.top - o.low) * 0.48
+        sheet(k, o.x - o.w / 2, o.x + o.w / 2, o.low, mid, -0.045, milk)
+        sheet(k, o.x - o.w / 2, o.x + o.w / 2, mid, o.top, -0.05, bare)
+        for (const t of [-1, 1])
+          k.box(o.x + t * (o.w / 2 - 0.035), (o.low + o.top) / 2, -0.01, 0.07, o.top - o.low, 0.08, white)
+        for (const y of [o.low + 0.035, mid, o.top - 0.035]) k.box(o.x, y, -0.01, o.w - 0.14, 0.07, 0.08, white)
+        k.box(o.x - 0.12, (mid + o.top) / 2, -0.015, 0.06, o.top - mid - 0.1, 0.07, white)
+        if (j % 3 === 0) sheet(k, o.x - 0.07, o.x + o.w / 2 - 0.07, mid + 0.05, o.top - 0.06, -0.044, '#a9b1af')
+      }
+      for (const [j, o] of [...rows, ...ground].entries()) {
+        sheet(k, o.x - o.w / 2, o.x + o.w / 2, o.low, o.top, -0.065, bare)
+        const lights = 4,
+          each = (o.w - 0.08) / lights
+        for (let n = 0; n <= lights; n++)
+          k.box(o.x - o.w / 2 + 0.04 + n * each, (o.low + o.top) / 2, -0.03, 0.08, o.top - o.low, 0.08, white)
+        for (const y of [o.low + 0.035, o.top - 0.035]) k.box(o.x, y, -0.03, o.w - 0.08, 0.07, 0.08, white)
+        // One pane is a white panel, as beside most doors.
+        const blank = j % 2 ? lights - 1 : 0
+        k.box(
+          o.x - o.w / 2 + 0.04 + (blank + 0.5) * each,
+          (o.low + o.top) / 2,
+          -0.035,
+          each - 0.08,
+          o.top - o.low - 0.12,
+          0.05,
+          '#d4d6d1'
+        )
+        if (j % 3)
+          sheet(
+            k,
+            o.x - o.w / 2 + 0.08 + each,
+            o.x - o.w / 2 + 2 * each,
+            o.low + 0.08,
+            o.top - 0.08,
+            -0.058,
+            '#a4aca9'
+          )
+        k.box(o.x, o.low - 0.03, 0.03, o.w + 0.06, 0.05, 0.12, white)
+      }
+      k.box(w / 2, third - 0.13, 0.013, w, 0.24, 0.045, white)
+      k.box(w / 2, first - 0.12, 0.013, w, 0.24, 0.045, white)
+      if (w > 4) pipe(k, w / 2, base, deck - 0.3, 0.06, black, 0.04)
     }
-    for (const [j, o] of [...rows, ...ground].entries()) {
-      sheet(k, o.x - o.w / 2, o.x + o.w / 2, o.low, o.top, -0.065, bare)
-      const lights = 4,
-        each = (o.w - 0.08) / lights
-      for (let n = 0; n <= lights; n++) k.box(o.x - o.w / 2 + 0.04 + n * each, (o.low + o.top) / 2, -0.03, 0.08, o.top - o.low, 0.08, white)
-      for (const y of [o.low + 0.035, o.top - 0.035]) k.box(o.x, y, -0.03, o.w - 0.08, 0.07, 0.08, white)
-      // One pane is a white panel, as beside most doors.
-      const blank = j % 2 ? lights - 1 : 0
-      k.box(o.x - o.w / 2 + 0.04 + (blank + 0.5) * each, (o.low + o.top) / 2, -0.035, each - 0.08, o.top - o.low - 0.12, 0.05, '#d4d6d1')
-      if (j % 3) sheet(k, o.x - o.w / 2 + 0.08 + each, o.x - o.w / 2 + 2 * each, o.low + 0.08, o.top - 0.08, -0.058, '#a4aca9')
-      k.box(o.x, o.low - 0.03, 0.03, o.w + 0.06, 0.05, 0.12, white)
-    }
-    k.box(w / 2, third - 0.13, 0.013, w, 0.24, 0.045, white)
-    k.box(w / 2, first - 0.12, 0.013, w, 0.24, 0.045, white)
-    if (w > 4) pipe(k, w / 2, base, deck - 0.3, 0.06, black, 0.04)
-  })
+  )
   // Deck of concrete with a white edge and an iron railing.
   const deep = b.bay - b.recess - 0.06,
     x = (l + r) / 2
@@ -361,7 +509,9 @@ export function railing(k: Kit, long: number, deck: number, high = 1.06) {
     if (long > 2) k.box(x, deck - 0.12, 0.07, 0.14, 0.24, 0.06, black)
   }
   const bars = Math.max(1, Math.round(long / 0.17))
-  for (let i = 1; i < bars; i++) k.box((long * i) / bars, deck + (high - 0.03) / 2, 0, 0.014, high - 0.23, 0.014, black)
+  for (let i = 1; i < bars; i++)
+    k.box((long * i) / bars, deck + (high - 0.03) / 2, 0, 0.014, high - 0.23, 0.014, black)
   const rings = Math.max(1, Math.round(long / 0.23))
-  for (let i = 0; i < rings; i++) k.cyl((long * (i + 0.5)) / rings, deck + high - 0.066, 0, 0.06, 0.06, 0.016, black, 6, Math.PI / 2)
+  for (let i = 0; i < rings; i++)
+    k.cyl((long * (i + 0.5)) / rings, deck + high - 0.066, 0, 0.06, 0.06, 0.016, black, 6, Math.PI / 2)
 }

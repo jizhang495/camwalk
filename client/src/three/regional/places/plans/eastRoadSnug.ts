@@ -34,7 +34,7 @@ export const road = (t: number, o: number): Vec2 => [
 /** Low wall with a railing round the grass, then the high wall on both sides of the steps. */
 export const rails: Vec2[][] = [
   [[1173.4, -118.6], [1156.1, -124.4], [1161.1, -147], road(7.5, 3.95)],
-  [road(35, 3.2), road(56, 3.2)],
+  [road(35, 3.2), road(56, 3.2), road(79, 3.2)],
 ]
 export const walls: Vec2[][] = [
   [road(7.5, 3.95), road(14.75, 4.84), road(18.5, 4.8)],
@@ -161,6 +161,11 @@ export const apron: Vec2[] = [
 
 export default {
   bounds: [1093, -216, 1220, -117],
+  homes: ['w886348849'],
+  // The railing and birch opposite Shenstone in Geograph 1162664
+  // (December 2008) and 8220140 (October 2025). The position and crown
+  // are estimated. Stop the railing before the path at station 85.5.
+  trees: [[1202.9, -186, 11.3, 8.1, 'Betula']],
   // The south arm of Burleigh Place lies on the brick yard. At its mouth
   // leave the asphalt of w54624707 visible without a second ribbon of flags.
   ways: ['w135053161', 'w135070409', 'w3986872'],

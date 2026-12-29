@@ -6,8 +6,11 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.greatercambridgeplanning.org/media/zexlm0tk/suburbs-and-approaches-newmarket-road.pdf
 // Dec 2026 mapped footprints and uses, EA 2022 heights except the
 // corner return (interpolated). Splits, colours, openings and gardens
-// estimated. Omit workshop names as occupation isn't confirmed.
+// estimated. For the paired workshops see places/stanleyWorks.ts.
 export default {
+  // The workshop-side pavement is tarred across the drive, visible
+  // looking north from the opposite verge. https://www.geograph.org.uk/photo/7607482
+  walks: [[2, 1, 'asphalt:#988f86']],
   homes: [
     {
       type: 'bandedRow',
@@ -124,51 +127,6 @@ export default {
         walls: { 1: ['.sssXDXsss.'], 2: ['s.s..d.'], 3: ['..ss...ss.'], 0: ['.s.s.Ld'] },
         canopy: 'slab',
         paths: undefined,
-      },
-    ],
-    // Mirrored light-industrial bays reached from the short access road.
-    [
-      'w137339607',
-      'store',
-      {
-        front: 0,
-        eaves: 4.5,
-        ridge: 5.8,
-        roof: 'gable',
-        ridges: 'across',
-        wall: 'brick:#98644a',
-        cover: 'zinc:#777876',
-        frame: '#d2d4cb',
-        garageDoor: '#47616d',
-        door: '#335364',
-        bands: [[3.86, 0.38, 'zinc:#4a616d']],
-        walls: { 0: ['WWdGG'], 2: ['.ss.ss.'], 3: ['.ss.WW'] },
-        sizes: { G: [3.5, 3.25, 0] },
-        widths: { 0: [1, 1, 0.7, 1.5, 1.5] },
-        roofLights: 5,
-        paths: undefined,
-      },
-    ],
-    [
-      'w137340961',
-      'store',
-      {
-        front: 0,
-        eaves: 4.5,
-        ridge: 5.8,
-        roof: 'gable',
-        ridges: 'across',
-        wall: 'brick:#a06d53',
-        cover: 'zinc:#777876',
-        frame: '#4d555a',
-        garageDoor: '#bbbcb6',
-        door: '#713b3b',
-        bands: [[3.65, 0.62, 'zinc:#933d3e']],
-        walls: { 0: ['G.XDXW'], 1: ['WW.s.s'], 2: ['Ls..ss'] },
-        sizes: { G: [3.5, 3.25, 0] },
-        widths: { 0: [1.8, 0.4, 1.1, 0.9, 1.1, 1] },
-        paths: undefined,
-        canopy: 'slab',
       },
     ],
   ],
