@@ -40,7 +40,7 @@ const model: BuildingDetail = {
     walls(k, site, 10.04, ({ w }, base, i) => {
       const ends = corners(site.points, i)
       const plain = { w, base, ends, seed: i + 11 }
-      if (i === 0) range(k, { ...plain, bays: near, door: 8.8, pipes: [3.4, 14.2] })
+      if (i === 0) range(k, { ...plain, chapel: true, bays: near, door: 8.8, pipes: [3.4, 14.2] })
       else if (i === 2) range(k, { ...plain, bays: far, door: 13.5, pipes: [4.25, 15.35] })
       else if (i === 4) range(k, { ...plain, bays: far.map((u) => w - u), pipes: [6.6], rear: true })
       else if (i === 6) range(k, { ...plain, bays: near.map((u) => w - u), pipes: [5.6], rear: true })

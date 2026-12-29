@@ -955,6 +955,54 @@ function courtDrum(k: Kit, clock: boolean) {
   }
 }
 
+// The Parade dial in Tilman2007's May 2026 view has twelve scallops
+// and gilt numerals. Seat the hands clear of the recessed stone face.
+function paradeClock(k: Kit) {
+  const gold = '#ffda82'
+  k.cyl(0, 0, 0, 0.566, 0.59, 0.047, carved, 24, half)
+  k.cyl(0, 0, 0.026, 0.541, 0.541, 0.016, groove, 24, half)
+  k.cyl(0, 0, 0.036, 0.49, 0.515, 0.014, 'honedStone:#b69a76', 24, half)
+  const numerals = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI']
+  for (const [i, label] of numerals.entries()) {
+    const a = (i * pi) / 6
+    const point = (x: number, y: number, z: number): V => [
+      x * Math.cos(a) + y * Math.sin(a),
+      y * Math.cos(a) - x * Math.sin(a),
+      z,
+    ]
+    for (let j = 0; j < 4; j++) {
+      const edge = (t: number, d: number) => {
+        const u = ((t - 2) * pi) / 24
+        const r = 0.431 + 0.061 * Math.sin((t * pi) / 4) + d
+        return point(r * Math.sin(u), r * Math.cos(u), 0.055 + d * 0.46)
+      }
+      quad(k, edge(j, 0), edge(j + 1, 0), edge(j + 1, 0.043), edge(j, 0.043), pale)
+    }
+    // Fine lettering shares the stonework batch rather than twelve signs.
+    for (let j = 0; j < label.length; j++) {
+      const x = (j - (label.length - 1) / 2) * 0.043
+      const stroke = (l: number, h: number) =>
+        quad(
+          k,
+          point(x + l - 0.009, 0.333, 0.062),
+          point(x + l + 0.009, 0.333, 0.062),
+          point(x + h + 0.009, 0.426, 0.062),
+          point(x + h - 0.009, 0.426, 0.062),
+          gold
+        )
+      if (label[j] === 'I') stroke(0, 0)
+      else {
+        const foot = label[j] === 'X' ? 0.019 : 0
+        stroke(-foot, 0.019)
+        stroke(foot, -0.019)
+      }
+    }
+  }
+  k.rod(0, 0, 0.079, -0.079, 0.376, 0.079, 0.022, gold, 6)
+  k.rod(0, 0, 0.079, 0, -0.265, 0.079, 0.027, gold, 6)
+  k.cyl(0, 0, 0.091, 0.041, 0.054, 0.061, gold, 8, half)
+}
+
 function cupolaDrum(k: Kit) {
   // Stepped base behind the lower parapet towards Front Court.
   k.cyl(0, 9.428, 0, 2.278, 2.278, 0.754, rain, 8, 0, pi / 8)
@@ -967,6 +1015,7 @@ function cupolaDrum(k: Kit) {
       if (i >= 3 && i <= 5) courtDrum(k, i === 4)
       else k.at(0, 12.454, 1.577, 0, () => tracery(k, 0.716, 2.155, 2))
     })
+  k.at(0, 14.324, 1.827, 0, () => paradeClock(k))
   k.cyl(0, 15.13, 0, 2.054, 2.054, 0.252, pale, 8, 0, pi / 8)
 }
 
@@ -992,16 +1041,16 @@ function cupolaCap(k: Kit) {
 
 // The two views in /chapel/gate.jpg and /chapel/porters.jpg both show
 // a long crocketed point and cross above the collar of each pinnacle.
-function lodgeSpire(k: Kit, y: number, r: number, h: number) {
+function lodgeSpire(k: Kit, y: number, r: number, h: number, parade = false) {
   const rise = h * 0.741
-  k.cyl(0, y + rise / 2, 0, r * 0.125, r, rise, rain, 8)
+  k.cyl(0, y + rise / 2, 0, r * 0.125, r, rise, parade ? 'portland:#eee1ca' : rain, 8)
   for (let i = 0; i < 8; i++)
     k.at(0, y, 0, (i * pi) / 4, () => {
       for (const t of [0.13, 0.33, 0.53, 0.73, 0.93]) {
         const z = r * (1 - t * 0.875),
           u = rise * t,
-          a = 0.204 * r
-        const tip: V = [0, u + a, z + a]
+          a = (parade ? 0.145 - t * 0.046 : 0.204) * r
+        const tip: V = [0, u + (parade ? 1.45 : 1) * a, z + a]
         const root: V = [0, u - a, z]
         const left: V = [-a, u, z - a * 0.48],
           right: V = [a, u, z - a * 0.48]
@@ -1010,6 +1059,19 @@ function lodgeSpire(k: Kit, y: number, r: number, h: number) {
         k.tri(left, tip, right, pale)
       }
     })
+  if (parade) {
+    // The side crosses have a tapered shaft, worn, upturned arms and a
+    // small diamond at the head. Keep the high central cross unchanged.
+    k.cyl(0, y + rise, 0, 0.138, 0.164, 0.079, cut, 8)
+    k.cyl(0, y + 2.211, 0, 0.074, 0.103, 0.55, carved, 8)
+    for (const s of [-1, 1]) {
+      k.rod(0, y + 2.144, 0, s * 0.216, y + 2.246, 0, 0.058, carved, 6)
+      k.cyl(s * 0.183, y + 2.268, 0, 0.021, 0.083, 0.119, cut, 6)
+    }
+    k.cyl(0, y + 2.454, 0, 0.109, 0.068, 0.084, carved, 6)
+    k.cyl(0, y + 2.56, 0, 0, 0.109, 0.128, carved, 6)
+    return
+  }
   k.cyl(0, y + rise, 0, r * 0.319, r * 0.319, h * 0.039, pale, 8)
   k.box(0, y + h * 0.864, 0, r * 0.26, h * 0.251, r * 0.26, cut)
   k.box(0, y + h * 0.867, 0, r * 0.852, h * 0.058, r * 0.286, pale)
@@ -1215,6 +1277,45 @@ function lodgeFront(k: Kit) {
   arc(k, 0, 3.257, 0.103, 2.341, 2.236, 0.127, rain, 12)
 }
 
+// Double blind lancets on the eight facets, a low crenellated collar
+// and a crocketed cross. Keep the existing Parade shaft and tip heights.
+function paradePinnacle(k: Kit) {
+  k.cyl(0, 12.992, 0, 0.766, 0.766, 3.199, 'honedStone:#b7aa94', 8, 0, pi / 8)
+  k.cyl(0, 11.506, 0, 0.779, 0.859, 0.161, cut, 8, 0, pi / 8)
+  k.cyl(0, 14.59, 0, 0.841, 0.794, 0.087, cut, 8, 0, pi / 8)
+  k.cyl(0, 14.667, 0, 0.802, 0.802, 0.078, groove, 8, 0, pi / 8)
+  k.cyl(0, 14.739, 0, 0.851, 0.851, 0.091, carved, 8, 0, pi / 8)
+  k.cyl(0, 14.969, 0, 0.79, 0.79, 0.386, 'portland:#fff5e4', 8, 0, pi / 8)
+  for (let i = 0; i < 8; i++)
+    k.at(0, 0, 0, (i * pi) / 4, () => {
+      k.cyl(0.292, 13.04, 0.713, 0.048, 0.048, 3.084, cut, 6)
+      k.box(0, 12.961, 0.727, 0.034, 2.832, 0.056, cut)
+      for (const s of [-1, 1]) arc(k, s * 0.14, 14.346, 0.75, 0.115, 0.171, 0.025, cut, 4)
+      k.cyl(0.313, 14.707, 0.755, 0.079, 0.057, 0.139, cut, 6)
+      k.box(0, 15.209, 0.649, 0.317, 0.236, 0.184, 'portland:#f8ebd9')
+      k.box(0, 15.328, 0.654, 0.362, 0.054, 0.229, cut)
+    })
+  lodgeSpire(k, 15.126, 0.539, 2.567, true)
+}
+
+function paradeBridge(k: Kit) {
+  arcade(k, 0.491, 0.067, 0.451, 0.338, 0.644, 0.086, 6)
+  k.box(0, 0.698, -0.169, 1.404, 0.119, 0.41, carved)
+  k.box(0, 0.79, -0.169, 1.416, 0.075, 0.486, pale)
+  // Leave daylight between the two rows of inward-facing cusps.
+  for (const s of [-1, 1]) {
+    for (const t of [0.48, 0.86]) {
+      const root = (u: number): V => [s * u * 0.52, 0.067 + 0.48 * crown(u), 0.031]
+      const a = root(t - 0.138),
+        b = root(t + 0.138)
+      const tip: V = [s * t * 0.355, 0.067 + 0.343 * crown(t), 0.018]
+      k.tri(a, b, tip, carved)
+      k.tri(a, tip, [a[0], a[1], -0.267], cut)
+      k.tri(b, [b[0], b[1], -0.267], tip, cut)
+    }
+  }
+}
+
 // Parade elevation. A recessed split sash and a pair of broad piers
 // frame each side of the open passage. Its court side is a different design.
 function streetLodge(k: Kit) {
@@ -1222,16 +1323,12 @@ function streetLodge(k: Kit) {
     for (const x of [3.638, 6.174]) {
       k.box(s * x, 5.714, 0.135, 1.57, 11.428, 0.339, rain)
       plinth(k, s * x, 1.372, 0.197, 1.592, 0.461)
-      k.cyl(s * x, 12.992, 0, 0.766, 0.766, 3.199, rain, 8, 0, pi / 8)
-      k.cyl(s * x, 14.654, 0, 0.847, 0.847, 0.163, cut, 8, 0, pi / 8)
-      pinnacle(k, s * x, 14.693, 0, 0.708, 2.988, true)
-      for (const d of [-1, 1]) k.cyl(s * x + 0.289 * d, 13.031, 0.706, 0.061, 0.061, 3.088, pale, 6)
+      k.at(s * x, 0, 0, 0, () => paradePinnacle(k))
     }
     k.box(4.905 * s, 6.417, 0.056, 1.05, 0.108, 0.253, cut)
     k.box(4.905 * s, 1.755, 0.093, 1.013, 0.172, 0.331, rain)
     k.box(4.905 * s, 1.637, 0.069, 0.967, 0.065, 0.218, groove)
-    k.box(4.905 * s, 13.571, 0, 1.406, 0.18, 0.37, ashlar)
-    arc(k, 4.905 * s, 12.877, 0.11, 0.488, 0.536, 0.119, rain)
+    k.at(s * 4.905, 12.841, 0.169, 0, () => paradeBridge(k))
     k.at(s * 9.748, 0, -1.641, 0, () => {
       plinth(k, s * 2.378, 9.532, 0.159, 0.803, 0.569, ashlar)
       k.box(0, 1.365, 0.113, 5.586, 0.134, 0.443, rain)

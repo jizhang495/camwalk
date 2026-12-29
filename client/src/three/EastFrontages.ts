@@ -1,3 +1,5 @@
+import { city } from '../geo'
+import { length, yawOf } from './roadPlan'
 import { streetThreshold } from './coreFrontage'
 import type { Kit } from './kit'
 import { gatePanels, gateRelief } from './ChristsGate'
@@ -439,6 +441,68 @@ export function xStaircaseFront(k: Kit, w: number, h: number, base: number, bric
   k.box(0, h + 0.009, 0.212, w + 0.067, 0.096, 0.103, 'enamel:#343235')
 }
 
+// Blundell Court from King Street, Robert Lamb, 13 November 2021.
+// https://www.geograph.org.uk/photo/7017908
+// The outer eaves follow the survey. Estimate the depth of the brick
+// piers and the folded metal cladding from the single lights below them.
+const blundell = city.buildings.find((b) => b.id === 'w147456496')!.points
+function blundellFace(k: Kit, w: number, h: number, bay?: number) {
+  const facing = 'brick:#866963:#5d514e:0.76',
+    cladding = 'metal:#596474',
+    lip = 'metal:#a2aab1',
+    frame = 'metal:#bcbfbe',
+    head = h - 2.02
+  k.box(0, head / 2, 0.018, w + 0.084, head, 0.079, facing)
+  k.box(0, head + 0.998, 0.015, w + 0.086, 2.004, 0.086, cladding)
+  k.box(0, head, 0.041, w + 0.148, 0.071, 0.149, lip)
+  k.box(0, h - 0.178, 0.052, w + 0.192, 0.094, 0.192, 'metal:#343a43')
+  k.box(0, h - 0.068, 0.078, w + 0.235, 0.136, 0.249, 'metal:#788596')
+  if (bay === undefined) return
+
+  const pier = (w - 1.14) / 2
+  for (const s of [-1, 1]) {
+    const u = (s * (w - pier)) / 2
+    k.box(u, head / 2, 0.138, pier, head, 0.213, facing)
+    k.box(u, head - 0.109, 0.176, pier + 0.037, 0.073, 0.192, 'metal:#383c40')
+    k.box(u, head, 0.198, pier + 0.072, 0.078, 0.183, lip)
+    for (const x of [0.56, w / 2 - 0.124]) k.box(s * x, head + 0.922, 0.087, 0.072, 1.831, 0.093, cladding)
+  }
+  k.box(0, head + 0.674, 0.067, 0.407, 1.293, 0.035, 'glass:#2c343e')
+  k.box(0, head + 1.338, 0.091, 0.439, 0.056, 0.111, cladding)
+
+  // The top-hung lights on two adjacent bays stand open in the photograph.
+  for (const [i, y] of [4.865, 7.697, 10.54, 13.379].entries()) {
+    const open = (bay === 34 && i === 3) || (bay === 32 && i >= 2)
+    const tilt = open ? 0.144 : 0
+    const depth = 0.122 + 0.77 * Math.sin(tilt)
+    const glass = open ? 'glass:#34404a' : bay === 38 ? 'glass:#85919c' : 'glass:#52606c'
+    k.box(0, y, 0.076, 1.146, 1.613, 0.047, '#302d30')
+    k.box(0, y, depth, 1.048, 1.54, 0.049, frame, -tilt)
+    k.box(0, y, depth + 0.031, 0.959, 1.451, 0.018, glass, -tilt)
+    k.box(0, y - 0.806, 0.119, 1.144, 0.065, 0.169, frame)
+  }
+}
+
+function blundellCourt(k: Kit, w: number, h: number, x: number, z: number, yaw: number) {
+  // The short returns are below the 1.7 m façade threshold, so their
+  // backing would show as pale stone. Wrap each from its adjoining bay.
+  const leftX = x - (w / 2) * Math.cos(yaw),
+    leftZ = z + (w / 2) * Math.sin(yaw)
+  const bay = blundell.findIndex(([u, v]) => Math.hypot(u - leftX, v - leftZ) < 0.01)
+  blundellFace(k, w, h, bay)
+  // The narrow bay at 46 owns its west cheek. The final bay ends at 48.
+  if (bay < 0 || bay === 48) return
+  // Include the east cheek at 25 and all three faces of the central recess.
+  const returns = bay === 28 ? [25, 28] : bay === 34 ? [34, 35, 36] : [bay]
+  k.at(0, 0, 0, -yaw, () => {
+    for (const i of returns) {
+      const a = blundell[i + 1],
+        b = blundell[i]
+      k.at((a[0] + b[0]) / 2 - x, 0, (a[1] + b[1]) / 2 - z, yawOf(a, b), () => blundellFace(k, length(a, b), h))
+    }
+  })
+}
+
 // Continue shopfronts through the returns at the junctions, while leaving
 // shared party walls, service yards and existing photo-mapped walls alone.
 export function eastFacade(
@@ -476,13 +540,8 @@ export function eastFacade(
   else if (id === 'w147456536' && nx > 0.95 && w > 15) sussexHouse(k, w, h)
   else if (id === 'w1047150810' && nx > 0.96 && w > 15) centralCinema(k, w, Math.max(7.6, h))
   else if (id === 'w147487996' && nx < -0.94 && w > 23) plainWall(k, w, h, false)
-  else if (id === 'w147456496' && nz > 0.74 && z > -395 && w > 2.24) {
-    // Vertical piers and folded metal parapet of Blundell Court.
-    cover(k, w, h, 'brick:#a67a67')
-    k.box(0, h - 0.845, 0.113, w, 1.69, 0.136, 'metal:#807e79')
-    for (const s of [-1, 1]) k.box(w * 0.413 * s, h * 0.493, 0.163, 0.178, h * 0.977, 0.291, cut)
-    for (const y of [4.865, 7.697, 10.54, 13.379]) sash(k, 0, y, w * 0.438, 1.691, trim)
-  } else if (id === 'w1476229095' && nz < -0.96 && z < -365 && w > 14) yusufHamied(k, w, x < 316)
+  else if (id === 'w147456496' && nz > 0.74 && z > -395 && w >= 2) blundellCourt(k, w, h, x, z, yaw)
+  else if (id === 'w1476229095' && nz < -0.96 && z < -365 && w > 14) yusufHamied(k, w, x < 316)
   else if ((id === 'w1038002874' || id === 'w1037990957') && nz < -0.81 && w > 5) {
     cover(k, w, h, buff)
     row(k, w, 4.654, 2, 1.415)

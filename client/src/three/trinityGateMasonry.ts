@@ -146,9 +146,140 @@ export function gateLights(k: Kit) {
   }
 }
 
-// Traverse an arch from the left impost (-1) to the right one (+1).
-// The same subdivision is used for the fitted carving over the wicket.
-export const gateCurve = (p: number) => Math.sign(p) * (Math.sqrt(4 - 3 * (1 - Math.abs(p)) ** 2) - 1)
+// In gate.jpg the little wicket is round beneath a separate pointed hood.
+// Sample both mouldings and the oak on the same curve, from impost to impost.
+export function gateCurve(p: number, r: number): [number, number] {
+  if (r < 1.5) return [Math.sin((p * Math.PI) / 2), Math.cos((p * Math.PI) / 2)]
+  const h = 1 - Math.abs(p)
+  return [Math.sign(p) * (Math.sqrt(4 - 3 * h * h) - 1), h]
+}
+
+const carving = 'honedStone:#b6ada0'
+
+// A rolled outer ring and four trefoils, with the weathered stone still
+// visible in each recess. Each lobe follows a circular arc up to the cusp.
+function stoneRing(k: Kit, x: number, y: number, r: number, turn?: number) {
+  const count = turn === undefined ? 24 : 18
+  const edge = (i: number, t: number): Point => {
+    const a = (i * 2 * Math.PI) / count + (turn ?? 0)
+    const h = Math.cos((((i % 6) - 3) * Math.PI) / 9)
+    const u = turn === undefined ? 1 : 0.44 * h + Math.sqrt(0.12 + (0.44 * h) ** 2)
+    const d = r * u + t * Math.min(0.038, r * 0.185)
+    return [x + d * Math.sin(a), y + d * Math.cos(a), 0.19 + (1 - Math.abs(t)) * Math.min(0.061, r * 0.224)]
+  }
+  for (let i = 0; i < count; i++)
+    for (const s of [-1, 1]) {
+      const a = edge(i, s),
+        b = edge(i + 1, s),
+        c = edge(i + 1, 0),
+        d = edge(i, 0)
+      const tint = s < 0 ? 'honedStone:#837b73' : 'honedStone:#a9a296'
+      k.tri(a, b, c, tint, undefined, [0.26, 0.26, 0.76])
+      k.tri(a, c, d, tint, undefined, [0.26, 0.76, 0.76])
+    }
+}
+
+function wheel(k: Kit, x: number, y: number) {
+  stoneRing(k, x, y, 0.43)
+  for (let j = 0; j < 4; j++) {
+    const a = (j * Math.PI) / 2
+    stoneRing(k, x + 0.222 * Math.sin(a), y + 0.222 * Math.cos(a), 0.174, a)
+    k.cyl(x + 0.054 * Math.sin(a), y + 0.054 * Math.cos(a), 0.223, 0.042, 0.059, 0.063, worn, 6, Math.PI / 2)
+  }
+  k.cyl(x, y, 0.245, 0.028, 0.054, 0.043, 'honedStone:#92887c', 6, Math.PI / 2)
+}
+
+// A pair of bevelled ribs, mirrored across the centre of an opening.
+function ribs(k: Kit, x: number, w: number, points: [number, number][]) {
+  for (const s of [-1, 1]) {
+    const point = (j: number, t: number): Point => {
+      const [u, v] = points[j]
+      const [a, b] = points[Math.max(j - 1, 0)]
+      const [c, d] = points[Math.min(j + 1, points.length - 1)]
+      const h = (w * t) / Math.hypot(d - b, c - a)
+      return [x + s * (u + h * (d - b)), v - h * (c - a), 0.19 + (1 - Math.abs(t)) * 0.82 * w]
+    }
+    for (let j = 1; j < points.length; j++)
+      for (const side of [-1, 1]) {
+        const a = point(j - 1, side),
+          b = point(j, side),
+          c = point(j, 0),
+          d = point(j - 1, 0)
+        k.tri(a, b, c, carving, undefined, [0.39, 0.39, 0.73])
+        k.tri(a, c, d, carving, undefined, [0.39, 0.73, 0.73])
+      }
+  }
+}
+
+// Trace the paired wheel lights, the small corner cusps and the two
+// curved stems dividing them, from Praefcke's 2011 east elevation.
+function wicketTracery(k: Kit, x: number) {
+  for (const s of [-1, 1]) {
+    wheel(k, x + s * 0.548, 3.527)
+    stoneRing(k, x + s * 0.876, 2.983, 0.212, s * 0.62)
+  }
+  // Pairs of leaves turn out from the stem between the wheels, below
+  // the pointed hood. Keep their bases in shadow against the recess.
+  ribs(k, x, 0.043, [
+    [0, 4.19],
+    [0.058, 4.299],
+    [0.122, 4.33],
+  ])
+  ribs(k, x, 0.042, [
+    [0, 3.91],
+    [0.095, 4.018],
+    [0.19, 4.047],
+    [0.246, 4.015],
+  ])
+  ribs(k, x, 0.03, [
+    [0.095, 3.97],
+    [0.139, 4.102],
+    [0.216, 4.143],
+  ])
+  ribs(k, x, 0.086, [
+    [1.176, 2.48],
+    [1.158, 2.987],
+    [1.093, 3.415],
+    [0.966, 3.788],
+    [0.743, 4.084],
+    [0.425, 4.334],
+    [0, 4.548],
+  ])
+  ribs(k, x, 0.069, [
+    [1.132, 2.534],
+    [0.711, 2.846],
+    [0.372, 3.054],
+    [0.157, 3.318],
+    [0.06, 3.561],
+    [0.031, 3.912],
+    [0.03, 4.504],
+  ])
+  stoneRing(k, x, 3.078, 0.13, Math.PI / 3)
+}
+
+// Six little canopies flank the central arms in pier.jpg. Keep the
+// existing shields and their crowns visible between the raised mullions.
+export function gateCanopies(k: Kit) {
+  k.box(0, 5.173, 0.237, 7.48, 0.077, 0.165, carving)
+  for (const side of [-1, 1])
+    for (const x of [1.65, 2.47, 3.29]) {
+      const u = side * (x - 0.41)
+      k.box(u, 6.17, 0.205, 0.064, 1.925, 0.073, carving)
+      k.box(u, 6.024, 0.229, 0.105, 0.044, 0.078, pale)
+      ribs(k, x * side, 0.037, [
+        [0.394, 6.011],
+        [0.314, 6.145],
+        [0.142, 6.282],
+        [0, 6.492],
+      ])
+      ribs(k, x * side, 0.032, [
+        [0.394, 6.693],
+        [0.326, 6.905],
+        [0.19, 7.043],
+        [0, 7.124],
+      ])
+    }
+}
 
 // The pale outer bead frames a deeply shadowed channel between the two
 // round mouldings. The large arch has carved roses in the spandrels.
@@ -157,16 +288,32 @@ function hood(k: Kit, x: number, spring: number, rise: number, r: number) {
   const span = wide ? 0.176 : 0.212
   const peak = wide ? 0.191 : 0.265
   const curve = (j: number, t: number, depth: number): Point => {
-    const p = j / 12
-    return [x + (r + span * t) * gateCurve(p), spring + (rise + peak * t) * (1 - Math.abs(p)), depth]
+    const [u, v] = gateCurve(j / 12, r)
+    return [x + (r + span * t) * u, spring + (rise + peak * t) * v, depth]
   }
+  if (wide) {
+    ribs(k, x, 0.044, [
+      [2.046, 3.286],
+      [2.046, 4.372],
+      [1.991, 4.493],
+      [1.859, 4.534],
+      [1.119, 4.534],
+    ])
+    ribs(k, x, 0.039, [
+      [1.99, 3.736],
+      [1.928, 3.969],
+      [1.631, 4.145],
+      [1.508, 4.374],
+      [1.282, 4.53],
+    ])
+  } else wicketTracery(k, x)
+  k.box(x, 4.581, 0.222, (r + span) * 2, 0.051, 0.13, carving)
   for (const s of [-1, 1]) {
     k.box(x + s * (r + span / 2), spring / 2, 0.205, span, spring, 0.094, worn)
     k.box(x + s * (r + span * 0.862), spring / 2, 0.244, span * 0.276, spring, 0.046, limestone)
     panel(k, x + s * (r - 0.067), spring / 2, 0.188, 0.134, spring, 'portland:#66646a')
     if (wide) {
-      // Deep lobes within a small carved ring. Expose the surrounding
-      // ashlar all the way to the outer bead of the arch.
+      // Deep lobes within a small carved ring.
       const u = x + s * (r - 0.123),
         y = spring + rise - 0.024
       k.cyl(u, y, 0.181, 0.211, 0.23, 0.042, worn, 12, Math.PI / 2)
@@ -180,7 +327,7 @@ function hood(k: Kit, x: number, spring: number, rise: number, r: number) {
       }
       k.cyl(u, y, 0.244, 0.047, 0.071, 0.043, worn, 7, Math.PI / 2)
     } else {
-      k.box(x + s * (r + 0.135), 3.06, 0.207, 0.099, 3.018, 0.102, worn)
+      k.box(x + s * (r + 0.184), 3.06, 0.207, 0.082, 3.018, 0.102, carving)
     }
   }
   for (let i = -12; i < 12; i++) {
@@ -198,6 +345,12 @@ function hood(k: Kit, x: number, spring: number, rise: number, r: number) {
       f = curve(i, 1.055, 0.17)
     k.tri(d, c, e, worn)
     k.tri(d, e, f, worn)
+    // Recess the spandrels under the inscription. Keep the pale hood
+    // proud of the stone and the carved wheels clear of the join.
+    const g: Point = [e[0], 4.583, 0.17],
+      h0: Point = [f[0], 4.583, 0.17]
+    k.tri(f, e, g, carving, undefined, [0.56, 0.56, 0.78])
+    k.tri(f, g, h0, carving, undefined, [0.56, 0.78, 0.78])
   }
 }
 
@@ -232,11 +385,13 @@ export function gateOak(k: Kit, x: number, spring: number, rise: number, r: numb
     height = rise - 0.241
   const count = big ? 20 : 10
   const oak = big ? ['#66646d', '#52535d', '#5f5e67', '#706c76', '#5b5963'] : ['#484550', '#33343a', '#4f4a53']
-  const fraction = (u: number) => Math.sqrt(Math.max(0, (4 - (1 + Math.abs(u)) ** 2) / 3))
+  const fraction = (u: number) => Math.sqrt(Math.max(0, big ? (4 - (1 + Math.abs(u)) ** 2) / 3 : 1 - u * u))
   // Include the moulding's vertices as well as the board edges. Otherwise
   // the outer boards slice off the steep shoulders of the stone reveal.
   const boards = Array.from({ length: count + 1 }, (_, i) => (2 * i) / count - 1)
-  const cuts = boards.concat(Array.from({ length: 25 }, (_, j) => gateCurve(j / 12 - 1))).sort((a, b) => a - b)
+  const cuts = boards
+    .concat(Array.from({ length: 25 }, (_, j) => gateCurve(j / 12 - 1, r)[0]))
+    .sort((a, b) => a - b)
   const edge = (u: number): Point => [x + radius * u, spring + height * fraction(u), 0.179]
   const reveal = (u: number): Point => [x + (r - 0.134) * u, spring + (rise - 0.134) * fraction(u), 0.223]
   const outer = (u: number): Point => [x + r * u, spring + rise * fraction(u), 0.219]

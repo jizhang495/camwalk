@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import {
   ashlar,
+  chapelStone,
   circle,
   course,
   doubleDoor,
@@ -14,6 +15,7 @@ import {
   pierced,
   plinth,
   prism,
+  rangeWindows,
   warm,
   weathered,
   type Hole,
@@ -177,6 +179,8 @@ type Face = {
 }
 
 export function frontage(k: Kit, { w, base, ends, bays, pipes, door, rear, chapel, endGate, seed }: Face) {
+  const court = chapel && !rear
+  const stone = court ? chapelStone : ashlar
   const at = (u: number) => u - w / 2
   const entry: Hole | undefined = door && {
     x: at(door[0]),
@@ -198,43 +202,38 @@ export function frontage(k: Kit, { w, base, ends, bays, pipes, door, rear, chape
   if (arch) holes.push(arch)
   if (entry) holes.push(entry)
   if (stair) holes.push(stair)
-  pierced(k, [-w / 2, w / 2], [base, 9.02], ashlar, holes, {
+  pierced(k, [-w / 2, w / 2], [base, 9.02], stone, holes, {
     depth: 0.21,
     seed,
-    blocks: Math.round(w * (rear ? 1 : 2.2)),
+    chapel: court,
+    blocks: Math.round(w * (rear ? 1 : court ? 4 : 2.2)),
   })
-  // Lift each sill 15 mm into the rebate, clear of the stone reveal.
-  for (const hole of low) {
-    sash(k, hole, chapel ? 5 : 4, chapel ? 5 : 6)
-    k.box(hole.x, hole.y - 0.03, -0.03, hole.w + 0.12, 0.09, 0.28, weathered)
-  }
-  for (const hole of high) {
-    sash(k, hole, 4, 6)
-    const { x } = hole
-    k.box(x, hole.y - 0.045, -0.015, chapel ? 1.68 : 1.26, 0.12, 0.32, weathered)
-    if (!chapel || rear) continue
-    for (const s of [-1, 1]) {
-      k.box(x + s * 0.65, 5.47, 0.02, 0.2, 2.26, 0.07, ashlar)
-      k.box(x + s * 0.79, 6.6, 0.02, 0.09, 0.34, 0.07, ashlar)
+  if (court) rangeWindows(k, low, high, attic, { chapel: true })
+  else {
+    // Lift each sill 15 mm into the rebate, clear of the stone reveal.
+    for (const hole of low) {
+      sash(k, hole, chapel ? 5 : 4, chapel ? 5 : 6)
+      k.box(hole.x, hole.y - 0.03, -0.03, hole.w + 0.12, 0.09, 0.28, weathered)
     }
-    k.box(x, 6.69, 0.02, 1.5, 0.18, 0.07, ashlar)
-    k.box(x, 6.8, 0.04, 1.74, 0.05, 0.14, weathered)
-    for (const y of [4.08, 7.24]) k.box(x, y, 0.003, 0.42, 0.12, 0.012, '#624f3f')
+    for (const hole of high) {
+      sash(k, hole, 4, 6)
+      k.box(hole.x, hole.y - 0.045, -0.015, chapel ? 1.68 : 1.26, 0.12, 0.32, weathered)
+    }
+    for (const hole of attic) sash(k, hole, 4, chapel ? 3 : 4, chapel)
   }
-  for (const hole of attic) sash(k, hole, 4, chapel ? 3 : 4, chapel)
   const cut = arch ? 1.7 : 0
   const gap: Vec2 = entry
     ? [entry.x - entry.w / 2 - 0.22 + cut / 2, entry.x + entry.w / 2 + 0.22 + cut / 2]
     : [w / 2, w / 2]
   k.at(-cut / 2, 0, 0, 0, () => {
     plinth(k, w - cut, [base, 0.28], 0.1, pale, gap, ends)
-    plinth(k, w - cut, [0.28, 0.8], 0.06, ashlar, gap, ends)
+    plinth(k, w - cut, [0.28, 0.8], 0.06, stone, gap, ends)
     plinth(k, w - cut, [0.8, 0.88], 0.09, weathered, gap, ends)
   })
   if (arch) gate(k, arch)
-  course(k, w, [3.66, 3.86], 0.08, ashlar, ends)
+  course(k, w, [3.66, 3.86], 0.08, stone, ends)
   course(k, w, [3.86, 3.9], 0.1, weathered, ends)
-  course(k, w, [7.42, 7.53], 0.06, ashlar, ends)
+  course(k, w, [7.42, 7.53], 0.06, stone, ends)
   parapet(k, w, ends, chapel ? [] : bays.map(at))
   if (entry) entrance(k, entry, stair)
   for (const u of pipes ?? []) downpipe(k, at(u))
