@@ -1,4 +1,5 @@
 import type { Kit } from '../kit'
+import { limestone as ashlar } from '../limestone'
 import type { BuildingDetail } from './types'
 
 // Poynter's St Andrew the Great, facing Christ's College across St Andrew's Street.
@@ -6,11 +7,12 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7712261
 // https://www.geograph.org.uk/photo/2952540
 // https://www.stag.org/wp-content/uploads/2023/08/StAG-Cambridge-a-history.pdf#page=11
-const limestone = 'portland:#d7c7ab'
-const dress = 'portland:#f0e2c6'
-const plinth = 'portland:#a89983'
-const moulding = '#cebea5'
-const shade = '#847660'
+const limestone = ashlar('#bbaf97')
+const dress = ashlar('#c9c1ae')
+const plinth = ashlar('#ac9f8a', 0.42)
+const coping = ashlar('#a8a291', 0.52)
+const moulding = 'honedStone:#c2b49d'
+const shade = 'honedStone:#796e5e'
 const iron = 'metal:#3e403e'
 const pair = [-1, 1]
 type Point = [number, number, number]
@@ -109,7 +111,8 @@ function windowBay(k: Kit, width: number, sill: number, top: number, lights: num
   const rise = width * (lights === 1 ? 0.78 : 0.465)
   const spring = top - rise
   const height = spring - sill
-  const glazing = lights === 5 ? 'leaded:#4e5d74' : 'leaded:#697777'
+  const east = lights === 5
+  const glazing = east ? 'leaded:#afb9c2' : 'leaded:#818784'
   opening(k, r, sill, spring, rise, bells ? '#1d1e20' : glazing)
   k.box(0, sill - 0.105, 0.078, width + 0.564, 0.18, 0.376, limestone)
   k.box(0, sill - 0.024, 0.127, width + 0.622, 0.092, 0.341, dress, 0.13)
@@ -121,18 +124,23 @@ function windowBay(k: Kit, width: number, sill: number, top: number, lights: num
   if (lights === 1) return
   const crown = (x: number) => spring + rise * head(x / r)
   const shoulder = spring - 0.43 * pitch
-  const transom = sill + height * 0.55
-  if (lights === 5) k.box(0, transom, 0.127, width, 0.148, 0.146, dress)
+  // The east glass has a straight transom, with the cusps confined to the head.
+  // The full-height aisle windows have the same division in three lights.
+  const transom = sill + height * (east ? 0.51 : 0.49)
+  const bead = east ? 'honedStone:#c39c69' : moulding
+  if (east || (lights === 3 && height > 4)) {
+    k.box(0, transom, 0.13, width, 0.115, 0.14, shade)
+    k.box(0, transom + 0.022, 0.205, width, 0.073, 0.042, bead)
+  }
   for (let i = 0; i < lights; i++) {
     const edge = i * pitch - r,
       x = edge + pitch / 2
     if (i) {
       const end = crown(edge)
       k.box(edge, (end + sill) / 2, 0.114, 0.12, end - sill, 0.147, limestone)
-      k.box(edge, (end + sill) / 2, 0.18, 0.055, end - sill, 0.056, moulding)
+      k.box(edge, (end + sill) / 2, 0.18, east ? 0.086 : 0.055, end - sill, 0.056, bead)
     }
     cusps(k, x, shoulder, pitch - 0.065, pitch * 0.56)
-    if (lights === 5) cusps(k, x, transom - 0.51 * pitch, pitch - 0.082, pitch * 0.51)
     const start = shoulder + pitch * 0.52
     k.box(x, (start + crown(x)) / 2, 0.116, 0.057, crown(x) - start, 0.088, moulding)
     for (const s of pair) {
@@ -143,19 +151,22 @@ function windowBay(k: Kit, width: number, sill: number, top: number, lights: num
   }
 }
 
-function door(k: Kit) {
+function door(k: Kit, porch = false) {
   const oak = '#4b3628'
-  k.box(0, 1.777, -0.128, 2.747, 3.554, 0.281, limestone)
-  opening(k, 1, 0.06, 2.36, 0.85, '#39291e')
+  const spring = porch ? 1.925 : 2.36
+  const rise = porch ? 0.513 : 0.85
+  const top = spring + rise + 0.344
+  k.box(0, top / 2, -0.128, 2.747, top, 0.281, limestone)
+  opening(k, 1, 0.06, spring, rise, '#39291e')
   for (let i = -6; i < 6; i++) {
     const x = (i + 0.5) / 6
-    const y = 2.36 + 0.85 * head(Math.abs(x) + 1 / 12)
+    const y = spring + rise * head(Math.abs(x) + 1 / 12)
     k.box(x, y / 2, 0.084, 0.156, y, 0.047, i % 2 ? oak : '#553a29')
   }
   for (const s of pair) {
-    k.box(s * 1.33, 1.204, 0.105, 0.155, 2.408, 0.343, limestone)
+    k.box(s * 1.33, spring / 2 + 0.024, 0.105, 0.155, spring + 0.048, 0.343, limestone)
     k.box(s * 1.34, 0.343, 0.137, 0.231, 0.686, 0.374, plinth)
-    for (const y of [0.534, 1.963]) {
+    for (const y of [0.534, spring - 0.397]) {
       k.box(s * 0.672, y, 0.129, 0.646, 0.059, 0.038, iron)
       k.box(s * 0.336, y, 0.13, 0.107, 0.107, 0.04, iron, 0, 0, Math.PI / 4)
     }
@@ -163,8 +174,26 @@ function door(k: Kit) {
     k.rod(s * 0.13, 1.029, 0.169, s * 0.13, 1.233, 0.169, 0.028, 'metal:#b39255')
     for (const y of [1.029, 1.233]) k.ball(s * 0.13, y, 0.146, 0.038, 0.038, 0.064, 'metal:#b39255')
   }
-  k.box(0, 3.524, 0.123, 2.872, 0.156, 0.361, dress)
+  k.box(0, top - 0.03, 0.123, 2.872, 0.156, 0.361, dress)
   k.box(0, 0.078, 0.285, 2.98, 0.156, 0.853, plinth)
+}
+
+// The low entrance canopy is under the window nearest St Andrew's Street.
+// Keep the feet within the existing offsets along Church Walk.
+// https://historicengland.org.uk/listing/the-list/list-entry/1331889
+function southPorch(k: Kit) {
+  k.at(0, 0, 0.208, 0, () => door(k, true))
+  const stone = 'honedStone:#d3c9b9'
+  for (const s of pair) {
+    k.box(s * 1.55, 1.37, 0.257, 0.393, 2.74, 0.56, dress)
+    k.box(s * 1.55, 0.289, 0.325, 0.455, 0.578, 0.703, plinth)
+    k.box(s * 1.55, 2.466, 0.389, 0.46, 0.318, 0.78, limestone)
+    k.box(s * 1.55, 2.625, 0.454, 0.56, 0.137, 1.004, coping)
+    k.box(s * 0.899, 3.078, 0.492, 1.979, 0.153, 1.058, stone, 0, 0, -s * 0.39)
+  }
+  k.box(0, 2.729, 0.459, 3.658, 0.184, 1.098, stone)
+  k.tri([-1.68, 2.82, 0.916], [1.68, 2.82, 0.916], [0, 3.45, 0.916], dress)
+  windowBay(k, 2.644, 3.775, 7.54, 3)
 }
 
 function buttress(k: Kit, x: number, tower = false) {
@@ -176,7 +205,13 @@ function buttress(k: Kit, x: number, tower = false) {
     const d = tower ? 1.48 - i * 0.169 : 1.04 - i * 0.164
     k.box(x, (y + bottom) / 2, d / 2 - 0.121, width, y - bottom, d + 0.242, i === 1 ? plinth : limestone)
     k.box(x, y - 0.066, d - 0.003, width + 0.041, 0.068, 0.094, shade)
-    k.box(x, y + 0.196 * d, d * 0.5, width + 0.073, 0.136, d * 1.1 + 0.105, dress, 0.39)
+    k.box(x, y + 0.196 * d, d * 0.5, width + 0.073, 0.136, d * 1.1 + 0.105, tower ? dress : coping, 0.39)
+    // Pale repairs interrupt the older, stained faces, especially on the churchyard side.
+    if (!tower && (i === 2 || i === 3)) {
+      const j = Math.abs(Math.round(x * 3) + i) % 3
+      k.box(x, bottom + 0.78 + j * 0.316, d - 0.052, width + 0.012, 0.315, 0.144, dress)
+      k.box(x, y - 0.247, d - 0.056, width + 0.009, 0.287, 0.141, j ? plinth : coping)
+    }
   }
 }
 
@@ -238,18 +273,17 @@ function aisle(k: Kit, w: number, h: number, south: boolean) {
   const pitch = (w - extension - 0.708) / 5
   const start = extension - w / 2 + 0.354
   const span = 2.644
-  const spring = 7.852 - span * 0.465
+  const spring = 7.54 - span * 0.465
   for (let i = 0; i <= 5; i++) {
     const x = start + i * pitch
     buttress(k, x)
     if (i === 5) break
     if (i % 2 === 0) pipe(k, x + 0.569, h - 0.23)
     k.at(x + pitch / 2, 0, 0, 0, () => {
-      if (south && i === 0) {
-        k.at(0, 0, 0.208, 0, () => door(k))
-        windowBay(k, 1.966, 4.54, 7.852, 2)
-      } else {
-        windowBay(k, span, 1.837, 7.852, 3)
+      if (south && i === 4) southPorch(k)
+      else {
+        sillCourse(k, pitch)
+        windowBay(k, span, 2.31, 7.54, 3)
         for (const s of pair) {
           const gap = (pitch - span) / 2 - 0.224
           k.box((s * (pitch - gap)) / 2, spring, 0.074, gap + 0.072, 0.124, 0.236, dress)
@@ -264,21 +298,137 @@ function vestry(k: Kit) {
   for (const sill of [1.334, 5.271]) windowBay(k, 2.151, sill, sill + 2.777, 3)
 }
 
+// Behind the church, between the railings and the west door's north buttress.
+// Mr Ignavy, 25 October 2021. Depth estimated within the existing offsets.
+// https://www.geograph.org.uk/photo/7023928
+function westBay(k: Kit) {
+  // EA roof returns above [278, -113] continue behind the low bay. The
+  // upper light is obscured by leaves, so follow the other west vestry.
+  windowBay(k, 2.151, 5.271, 8.048, 3)
+  k.box(0, 0.4, 0.2, 4.69, 0.86, 0.442, plinth)
+  // Dark deposits are strongest along the pavement and beneath the mullion.
+  // Keep the UVs continuous across the face of the wet stone.
+  const foot = ashlar('#beb5a1')
+  const stains = [0.41, 0.2, 0.33, 0.16, 0.31, 0.22, 0.38]
+  for (let i = 1; i < stains.length; i++) {
+    const x = (i - 4) * 0.78
+    const a: Point = [x, -0.024, 0.432],
+      b: Point = [x + 0.78, -0.024, 0.432]
+    const c: Point = [x + 0.78, 0.813, 0.432],
+      d: Point = [x, 0.813, 0.432]
+    // Material-colour exports keep one tint per stone face.
+    k.tri(a, b, c, foot, undefined, k.scope === 'district' ? [stains[i - 1], stains[i], 1] : undefined)
+    k.tri(a, c, d, foot, undefined, k.scope === 'district' ? [stains[i - 1], 1, 1] : undefined)
+  }
+  k.box(0, 0.85, 0.326, 4.72, 0.095, 0.25, coping, 0.34)
+  k.box(0, 1.044, 0.16, 4.62, 0.424, 0.36, limestone)
+  // The pair spans about half the exposed wall from the Ballare branch.
+  const frame = 'honedStone:#dbd4c6'
+  k.box(0, 1.254, 0.19, 1.695, 0.123, 0.356, frame)
+  k.box(0, 1.966, 0.246, 0.121, 1.318, 0.208, dress)
+  const blocks = ['honedStone:#c6b692', 'honedStone:#b6a685', 'honedStone:#c9ba9a']
+  for (const s of pair) {
+    k.box(s * 1.57, 2.012, 0.15, 1.48, 1.512, 0.35, dress)
+    k.box(s * 0.763, 1.966, 0.177, 0.147, 1.316, 0.361, frame)
+    k.box(s * 0.375, 1.966, 0.176, 0.642, 1.332, 0.065, 'leaded:#85847e')
+    k.box(s * 0.375, 1.894, 0.254, 0.641, 0.029, 0.043, iron)
+    for (const y of [1.597, 2.249]) k.box(s * 0.375, y, 0.239, 0.641, 0.013, 0.029, iron)
+    for (const x of [0.074, 0.676]) k.box(s * x, 1.966, 0.234, 0.028, 1.316, 0.039, iron)
+  }
+  // Short pale quoins alternate with longer buff stones up to the flashing.
+  for (let i = 0; i < 10; i++) {
+    const y = 0.974 + i * 0.189
+    const left = i % 3 === 1 ? -2.206 : -2.032
+    const right = i < 2 ? -0.856 : i % 2 ? -0.938 : -0.836
+    const joint = i % 2 ? -1.32 : -1.625
+    k.box((-2.31 + left) / 2, y, 0.311, left + 2.31, 0.185, 0.084, frame)
+    k.box((left + joint) / 2, y, 0.312, joint - left - 0.005, 0.185, 0.082, blocks[i % 3])
+    k.box((joint + right) / 2, y, 0.312, right - joint - 0.005, 0.185, 0.082, blocks[(i + 1) % 3])
+  }
+  k.box(0, 2.721, 0.177, 1.72, 0.204, 0.36, frame)
+  k.box(0, 3.041, 0.153, 4.62, 0.56, 0.374, dress)
+  k.box(0, 2.86, 0.356, 4.7, 0.108, 0.233, 'metal:#b1c6d4', 0.81)
+  k.box(0, 2.768, 0.432, 4.71, 0.029, 0.125, 'metal:#64717a')
+  // A shallow pediment with level coping either side, below the west light.
+  k.tri([-1.39, 3.321, 0.34], [1.39, 3.321, 0.34], [0, 3.979, 0.34], dress)
+  for (const s of pair) {
+    k.box(s * 0.88, 2.863, 0.358, 0.022, 0.128, 0.25, 'metal:#c3cfd4', 0.81)
+    k.box(s * 1.865, 3.325, 0.157, 0.997, 0.137, 0.492, coping)
+    k.box(s * 0.695, 3.65, 0.157, 1.625, 0.139, 0.493, coping, 0, 0, -s * 0.442)
+  }
+  // At the tower end a sloping pier abuts the little gable. Its opposite
+  // corner is flush with the rail, without a second west-facing buttress.
+  k.box(1.746, 1.445, 0.265, 1.377, 2.89, 0.554, limestone)
+  k.box(1.746, 0.293, 0.289, 1.435, 0.636, 0.622, plinth)
+  k.box(1.746, 0.624, 0.439, 1.475, 0.097, 0.339, coping, 0.32)
+  for (const s of pair) {
+    const x = 1.746 + (s * 1.377) / 2
+    const a: Point = [x, 2.89, 0.542],
+      b: Point = [x, 2.89, 0],
+      c: Point = [x, 3.236, 0]
+    k.tri(s < 0 ? b : a, s < 0 ? a : b, c, limestone, [
+      [0, 0],
+      [0.542, 0],
+      [s < 0 ? 0 : 0.542, 0.346],
+    ])
+  }
+  k.box(1.746, 3.063, 0.271, 1.451, 0.112, 0.796, dress, 0.57)
+}
+
+// The dark sill course runs past the edges of the windows across the aisle ends.
+function sillCourse(k: Kit, w: number) {
+  k.box(0, 2.108, 0.069, w, 0.135, 0.202, plinth)
+  k.box(0, 2.173, 0.123, w, 0.085, 0.197, coping, 0.21)
+}
+
+// The narrow pointed vent above the five lights, with a deep shadow behind
+// the jambs. N Chadwick, 20 February 2016, and Basher Eyre, 9 December 2018.
+// https://www.geograph.org.uk/photo/5030238
+// https://www.geograph.org.uk/photo/6011912
+function gableLight(k: Kit, sill: number) {
+  const recess = '#282829'
+  k.box(0, sill + 0.458, 0.026, 0.314, 0.916, 0.052, recess)
+  k.tri([-0.157, sill + 0.916, 0.052], [0.157, sill + 0.916, 0.052], [0, sill + 1.139, 0.052], recess)
+  k.box(0, sill - 0.039, 0.071, 0.637, 0.093, 0.245, dress)
+  for (const s of pair) {
+    k.box(s * 0.217, sill + 0.462, 0.07, 0.127, 0.923, 0.171, dress)
+    k.box(s * 0.108, sill + 1.054, 0.069, 0.391, 0.114, 0.174, dress, 0, 0, -s * 0.946)
+  }
+}
+
 function sanctuary(k: Kit, w: number, h: number) {
-  const rise = 3.231
-  k.tri([-w / 2, h, 0], [w / 2, h, 0], [0, h + rise, 0], limestone)
+  const rise = 3.34
+  const apex = h + rise
+  k.tri([-w / 2, h, 0], [w / 2, h, 0], [0, apex, 0], limestone)
+  gableLight(k, h + 1.26)
   for (const s of pair) {
     const slope = Math.hypot(w / 2, rise),
       angle = -s * Math.atan2(rise, w / 2)
     k.box((s * w) / 4, h + rise / 2, -1.589, slope + 0.127, 0.131, 3.183, 'slate:#aba9a5', 0, 0, angle)
-    k.box((s * w) / 4, h + rise / 2, 0, slope + 0.236, 0.193, 0.449, dress, 0, 0, angle)
-    buttress(k, s * (w / 2 - 0.323))
+    k.box((s * w) / 4, h + rise / 2, 0, slope + 0.236, 0.193, 0.449, coping, 0, 0, angle)
+    const x = s * (w / 2 - 0.323)
+    buttress(k, x)
+    // Narrow pinnacles continue the two corner piers above the raking coping.
+    k.box(x, h - 0.155, 0.002, 0.528, 1.104, 0.582, limestone)
+    k.box(x, h + 0.922, 0.004, 0.375, 1.06, 0.438, plinth)
+    k.box(x, h + 1.393, 0.004, 0.452, 0.116, 0.502, shade)
+    k.box(x, h + 1.499, 0.004, 0.49, 0.119, 0.54, coping)
+    k.box(s * 0.236, apex + 0.65, 0, 0.159, 0.159, 0.178, shade, 0, 0, Math.PI / 4)
   }
-  k.box(0, h + rise + 0.39, 0, 0.135, 0.904, 0.154, moulding)
-  k.box(0, h + rise + 0.595, 0, 0.52, 0.135, 0.154, moulding)
-  windowBay(k, 4.379, 2.365, 9.733, 5)
-  k.box(0, 1.336, 0.102, 4.628, 1.212, 0.154, iron)
-  k.sign(0, 1.339, 0.192, 4.538, 1.146, 'Welcome to St Andrew the Great', '#18537a', '#f9f5e7')
+  k.cyl(0, apex + 0.163, 0, 0.107, 0.216, 0.392, coping, 8)
+  k.box(0, apex + 0.591, 0, 0.159, 0.62, 0.154, shade)
+  k.box(0, apex + 0.65, 0, 0.509, 0.137, 0.16, shade)
+  k.box(0, apex + 0.881, 0, 0.18, 0.18, 0.178, shade, 0, 0, Math.PI / 4)
+  sillCourse(k, w)
+  windowBay(k, 4.192, 2.365, 9.32, 5)
+  // Keep the welcome, pale field and blue foot of the photographed board.
+  // Opening hours and service details are liable to change.
+  const paper = '#e6ecee'
+  const sans = { font: 'Arial,sans-serif', border: false }
+  k.box(0, 1.365, 0.1, 3.85, 1.393, 0.172, paper)
+  k.box(0, 0.797, 0.183, 3.85, 0.252, 0.038, '#4286af')
+  k.sign(-0.675, 1.818, 0.199, 2.21, 0.356, 'WELCOME TO', paper, '#4c9bc4', 0, sans)
+  k.sign(0, 1.45, 0.199, 3.597, 0.335, 'ST ANDREW THE GREAT', paper, '#273c53', 0, sans)
 }
 
 export default {
@@ -302,14 +452,15 @@ export default {
     if (w > 20) aisle(k, w, h, Math.cos(yaw) > 0)
     else if (chancel) sanctuary(k, w, h)
     else if (east) {
-      windowBay(k, 2.644, 1.837, 7.852, 3)
+      sillCourse(k, w)
+      windowBay(k, 2.644, 2.31, 7.54, 3)
       buttress(k, (w > 5 ? -1 : 1) * (w / 2 - 0.346))
     } else if (west && w > 10) {
       // Entrance node n11451935571 is 3.16 m from the vestry corner.
       k.at(w / 2 - 3.16, 0, 0, 0, () => tower(k, h))
-      k.at(-w / 2 + 2.985, 0, 0, 0, () => windowBay(k, 2.644, 1.837, 7.852, 3))
-      buttress(k, -w / 2 + 0.374)
+      k.at(-w / 2 + 2.985, 0, 0, 0, () => westBay(k))
     } else if (x < 280) vestry(k)
+    else sillCourse(k, w)
     return true
   },
 } satisfies BuildingDetail

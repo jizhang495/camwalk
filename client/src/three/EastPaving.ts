@@ -11,6 +11,7 @@ import { roadStencil } from './roadStencil'
 import { kingArtwork, kingPosts } from './KingStreetArt'
 import { sussexCourt, sussexFurniture } from './SussexCourt'
 import { passage, sussex } from './sidneySurface'
+import { andrewWalk, walkFurniture } from './andrewWalk'
 import {
   andrewAxis,
   andrewHalf,
@@ -26,6 +27,9 @@ import { length, yawOf } from './streetPlan'
 // The vehicular route is a single strip through St Andrew's, Hobson and King
 // streets. The turn at Malcolm Street has a separately profiled approach.
 export const eastWays = new Set([
+  'w137152218', // Along the west side of St Andrew the Great
+  'w139888688',
+  'w1455814630',
   'w3993026',
   'w3993029',
   'w3986778',
@@ -1329,6 +1333,7 @@ function terracesAt(k: Kit) {
 
 export const eastFurniture = [
   ...andrewFurniture,
+  ...walkFurniture,
   ...kingPosts.map((pos) => ({ pos, r: 0.131, h: 0.973 })),
   ...sussexFurniture,
   ...christBins.map((pos) => ({ pos, r: 0.392, h: 1.215 })),
@@ -1535,6 +1540,7 @@ function sussexStreet(k: Kit, hobson: ReturnType<typeof kerbRun>) {
 }
 
 export function eastPaving(k: Kit) {
+  andrewWalk(k)
   terracesAt(k)
   andrewStops(k)
   for (const [x, z] of christBins)

@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "St Andrew the Great",
+      "address": "St Andrew’s Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5030238",
+      "windows": "N Chadwick’s 20 February 2016 east view shows the five lights, straight transom, cusped heads, narrow opening in the gable and pinnacles at the shoulders. His 28 May 2014 north view shows the three-light aisle windows, weathered sill course and patches of paler ashlar on the buttresses. https://www.geograph.org.uk/photo/4040558"
+    },
+    {
+      "name": "St Andrew the Great",
+      "address": "West end, footway from Church Walk to Petty Cury",
+      "source": "https://www.geograph.org.uk/photo/7023928",
+      "windows": "Mr Ignavy’s 25 October 2021 photograph shows two square-headed leaded lights beneath a low gable beside the churchyard railings. The Church Heritage Record identifies west vestries added in 1897. The use and exact date of this particular bay are uncertain. https://heritage.churchofengland.org/buildings/4521"
+    }
+  ],
+  "issues": [
+    "The west bay’s depth, width and junction with the tower are estimates. The low gable ends flush by fence w137152221. Foliage conceals the upper window, so its size and height follow the other west vestry. The model retains the mapped footprint and the west entrance at n11451935571.",
+    "The aisle sills, ashlar repairs, stone colours and carved cross are approximate. The east welcome board follows the pale 2016 design without time-sensitive details.",
+    "The position of the south porch under the easternmost aisle window is inferred from the 2016 view down Church Walk. Its projection and arch height are estimates. Historic England dates the porch to 1850. https://historicengland.org.uk/listing/the-list/list-entry/1331889"
+  ]
+}
