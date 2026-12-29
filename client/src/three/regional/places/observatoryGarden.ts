@@ -1,5 +1,5 @@
 import { absolute, type Kit } from '../../kit'
-import { foliage, leafCard } from '../../plants'
+import { foliage, leafCard, leafyShrub } from '../../plants'
 import type { Place } from '../placePainters'
 import { hedge, type P3 } from '../placeParts'
 import plan, { palms } from './plans/observatoryGarden'
@@ -45,23 +45,28 @@ function palm(k: Kit, x: number, z: number, crown: number) {
   }
 }
 
-// A narrow clipped evergreen below the north return window. Keep the rounded
-// ends and visible tips inside the strip left by the service lane.
+// Hurn, 21 March 2007, https://www.geograph.org.uk/photo/372511.
+// The clipped return has straight sides with rounded shoulders. Only
+// this recess leaves room for the shrub beside service lane w23428781.
 function clipped(k: Kit, x: number, z: number, depth: number, width: number, height: number) {
   const y = k.ground(x, z) + height * 0.5,
-    { core, tints, light = 1 } = foliage('#a5b86c')
-  k.ball(x, y, z, depth * 0.47, height * 0.54, width * 0.49, core)
-  for (let i = 0; i < 100; i++) {
-    const v = (i / 100 - 0.5) * 1.78,
+    { core, tints, light = 1 } = foliage('#a5ba65')
+  // The branches spread along the recess beyond the clipped body.
+  // Keep the trunk and the centre of the crown inside the hedge guard.
+  const spread = width + 0.57
+  for (const rise of [-0.203, 0, 0.195])
+    k.ball(x, y + height * rise, z, depth * 0.44, height * 0.302, spread * 0.47, core)
+  for (let i = 0; i < 144; i++) {
+    const v = (i / 144 - 0.5) * 1.86,
       u = ((1 + i * 0.618 + 0.06 * Math.sin(i * 8.17)) % 1) * 2 - 1,
-      lean = 0.22 * Math.sin(i * 1.77),
-      radius = Math.sqrt(1 - v * v)
+      lean = 0.123 * Math.sin(i * 1.77),
+      radius = Math.sqrt(1 - (Math.max(0, Math.abs(v) - 0.34) / 0.68) ** 2)
     leafCard(
       k,
       (side, up) => [
-        x + depth * 0.48 * radius * Math.sqrt(1 - u * u) + 0.05 * up,
-        y + v * height * 0.48 + (up - 0.3) * 0.43,
-        z + u * radius * width * 0.49 + side * 0.16 + (up - 0.3) * lean,
+        x + depth * (0.49 * radius * Math.sqrt(1 - u * u) + 0.072 * up),
+        y + v * height * 0.45 + (up - 0.4) * 0.335,
+        z + spread * (u * radius * 0.48 + (1 - Math.abs(u)) * (side * 0.103 + (up - 0.3) * lean)),
       ],
       tints[i % tints.length],
       [0.78 * light, 1.19 * light]
@@ -69,7 +74,42 @@ function clipped(k: Kit, x: number, z: number, depth: number, width: number, hei
   }
 }
 
+// The two drives meet at the south corner. Fit the small round bush
+// between the return and w137226491. Along the service lane keep just
+// sprays against the plinth within the projection of the stone jambs.
+function eastBorder(k: Kit) {
+  const look = foliage('#b8bd78')
+  leafyShrub(k, [-1491.45, k.ground(-1491.45, -1172.98), -1172.98], 0.57, 0.94, look, { cards: 34 })
+  for (const [z, width, height] of [
+    [-1174.7, 1.55, 0.92],
+    [-1178.76, 0.55, 1.09],
+    [-1182.29, 0.73, 0.86],
+    [-1186.31, 1.62, 0.56],
+  ]) {
+    const x = -1491 + (-1173.3 - z) / 142
+    const y = k.ground(x, z)
+    const { tints, light = 1 } = z > -1176 ? look : foliage('#95a65d')
+    const count = Math.ceil(width * 18)
+    for (let i = 0; i < count; i++) {
+      const u = (i + 0.5) / count - 0.5
+      const h = height * (0.78 + 0.21 * Math.cos(i * 2.4) - u * u)
+      leafCard(
+        k,
+        (side, up) => [
+          x + 0.117 + (0.092 + 0.053 * Math.sin(i * 3.8)) * up,
+          y - 0.034 + h * up,
+          z + width * u * (0.68 + 0.32 * up) + 0.17 * side,
+        ],
+        tints[i % tints.length],
+        [0.68 * light, 1.18 * light]
+      )
+    }
+  }
+}
+
 function* paint(k: Kit) {
+  absolute(k, () => eastBorder(k))
+  yield
   for (const at of palms) {
     absolute(k, () => palm(k, ...at))
     yield
