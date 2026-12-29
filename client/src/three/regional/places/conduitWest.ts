@@ -1,11 +1,15 @@
+import { rng } from '../../../art/pixel'
 import type { Feature, Vec2 } from '../../../geo'
 import { rigid, terrain, type Kit } from '../../kit'
 import { clump, foliage, leafyShrub } from '../../plants'
 import { yawOf } from '../../streetPlan'
+import { panel } from '../../wallPanel'
 import { broadTree } from '../castleEndTrees'
-import { side, type Plan } from '../conduitShell'
+import { side, type Plan, type Side } from '../conduitShell'
 import type { Place } from '../placePainters'
-import { garageDoor, glazed, hedge, houseDoor, pave, pitched, sheet } from '../placeParts'
+import { garageDoor, glazed, hedge, houseDoor, pave, pitched, sheet, type P3 } from '../placeParts'
+import { thicket } from '../ruralParts'
+import plan from './plans/conduitWest'
 
 // The three listed houses on the west side, identified by their footprints
 // and the listed positions. No map pins or way through the Wilderness.
@@ -356,38 +360,186 @@ function willow(k: Kit, b: Feature) {
   })
 }
 
-// Shawms, 1938. The roof room is bowed on the south side. Project the
-// timber courses at the sills and between floors, leaving the sliders flush.
+// Shawms, 1938. East end and return along the drive, Smb1001, 12 March 2022, CC BY-SA 4.0.
+// https://commons.wikimedia.org/wiki/File:Shawms,_Conduit_Head_Road,_Cambridge.jpg
 // https://historicengland.org.uk/listing/the-list/list-entry/1268363
+// About 36 laps up the 5.7 m wall. V follows the grain along each board.
+// Leave the dark backing visible at the staggered joints and under each lip.
+function weatherboards(k: Kit, width: number) {
+  const random = rng(Math.round(width * 100))
+  const shades = ['#716a60', '#5c5855', '#837d73', '#69655f', '#77726b', '#514f4d']
+  const half = width / 2
+  for (let row = -1; row < 36; row++) {
+    const bottom = row * 0.158,
+      top = bottom + 0.148
+    let left = -half
+    while (left < half) {
+      const joint = left + (left === -half ? 1.2 : 3.75) + random(3.95)
+      const end = joint > half - 1 ? half : joint
+      const right = end - 0.008
+      const lip = 0.032 + random(0.013),
+        shade = 0.16 + random(0.27)
+      const a: P3 = [left, bottom, lip],
+        b: P3 = [right, bottom, lip],
+        c: P3 = [right, top, 0.019],
+        d: P3 = [left, top, 0.019]
+      const finish = 'weatheredOak:' + shades[Math.floor(random(shades.length))]
+      const u = random(1.28),
+        v = random(1.92),
+        v1 = v + right - left
+      k.tri(
+        a,
+        b,
+        c,
+        finish,
+        [
+          [u, v],
+          [u, v1],
+          [u + 0.15, v1],
+        ],
+        [1.12, 1.18, shade]
+      )
+      k.tri(
+        a,
+        c,
+        d,
+        finish,
+        [
+          [u, v],
+          [u + 0.15, v1],
+          [u + 0.15, v],
+        ],
+        [1.12, shade, shade * 0.83]
+      )
+      // On looking up, the lower edge projects beyond the head of the
+      // preceding board. Close the underside so that each lap casts a line.
+      const under: P3 = [left, bottom - 0.01, 0.019]
+      k.tri(a, under, b, '#33302f')
+      k.tri(b, under, [right, bottom - 0.01, 0.019], '#33302f')
+      left = end
+    }
+  }
+  k.box(0, 5.718, 0.016, width + 0.1, 0.074, 0.106, '#a39c8f')
+  for (const s of [-1, 1]) k.box(s * (half - 0.064), 2.77, 0.036, 0.15, 5.82, 0.052, '#908477')
+}
+
+// The two sliding lights and their narrow Venetian blinds sit close to the
+// north corner. Width and sill height scaled from the short end of the house.
+function shawmsSlider(k: Kit, paint: string) {
+  const x = 2.375
+  k.box(x, 3.46, 0.016, 1.86, 1.08, 0.032, '#343d40')
+  for (let i = 0; i < 32; i++) panel(k, x, 3.006 + i * 0.029, 0.04, 1.77, 0.012, '#9ea7a1')
+  panel(k, x, 3.46, 0.048, 1.77, 0.96, 'plateGlass:#92a8b0')
+  for (const u of [-0.895, 0, 0.895]) k.box(x + u, 3.46, 0.05, 0.074, 1.08, 0.1, paint)
+  for (const y of [2.95, 3.97]) k.box(x, y, 0.052, 1.86, 0.07, 0.112, paint)
+  k.box(x - 0.45, 3.01, 0.08, 0.86, 0.044, 0.057, paint)
+  k.box(x, 4.02, 0.056, 1.93, 0.028, 0.136, '#cdcac2')
+}
+
+// Upright fans at the crown give way to lower fronds bending down at the
+// split tips. The sizes and spread are estimates from the drive photograph.
+function fanPalm(k: Kit, x: number, z: number, height: number) {
+  const random = rng(Math.round(-x * 100))
+  k.cyl(x, height / 2 - 0.05, z, 0.083, 0.124, height + 0.12, '#766046', 7)
+  for (let i = 0; i < 22; i++) {
+    const turn = x + i * 2.4,
+      c = Math.cos(turn),
+      s = Math.sin(turn),
+      lift = 1.31 - i * 0.088 + random(0.12),
+      reach = Math.cos(lift),
+      rise = Math.sin(lift)
+    const at = (out: number, up: number, across: number): P3 => [
+      x + c * out - s * across,
+      height + up - i * 0.012,
+      z + s * out + c * across,
+    ]
+    const stem = 0.49 + random(0.23),
+      root = at(stem * reach, stem * rise, 0)
+    k.tri(at(0, 0, -0.022), at(0, 0, 0.022), root, '#788351')
+    const size = 0.56 + random(0.19)
+    const ray = (angle: number, length: number, droop: number) => {
+      const forward = stem + length * Math.cos(angle)
+      return at(forward * reach, forward * rise - droop, length * Math.sin(angle))
+    }
+    for (let j = -5; j <= 5; j++) {
+      const a = j * 0.2,
+        l = ray(a - 0.095, size * 0.48, 0.014),
+        r = ray(a + 0.095, size * 0.48, 0.014)
+      const tip = ray(a, size * (0.94 + random(0.12)), 0.05 + random(0.1) + i * 0.008)
+      const tint = j % 2 ? '#647d47' : '#7b9457'
+      k.tri(root, r, l, tint, undefined, [0.48, 0.94, 0.79])
+      k.tri(l, r, tip, tint, undefined, [0.79, 0.94, 1.19])
+    }
+  }
+}
+
+// The hedge hides much of the lower window. Its line is set back from the
+// mapped drive. Use the garden's summer foliage in place of the dry March leaves.
+function* shawmsGarden(k: Kit) {
+  const [, line, depth, h] = plan.walls[0]
+  thicket(k, line, depth, h, {
+    core: ['#ad9f68', '#9eaa65', '#b5a864'],
+    tints: ['#e8bf89', '#d0d595', '#a4b478', '#eacb93'],
+    rough: 0.038,
+    sprays: 46,
+    size: 0.35,
+  })
+  yield
+  for (const [x, z, height] of [
+    [-1951.1, -1314.99, 2.03],
+    [-1953.3, -1316.8, 2.4],
+  ]) {
+    rigid(k, k.ground(x, z), () => {
+      fanPalm(k, x, z, height)
+      leafyShrub(k, [x, -0.04, z], 1.51, 1.65, foliage('#748751'), { seed: x, cards: 84 })
+    })
+    yield
+  }
+  rigid(k, k.ground(-1952.2, -1315.8), () =>
+    leafyShrub(k, [-1952.2, -0.04, -1315.8], 1.83, 2.28, foliage('#62784d'), { seed: 3, cards: 123 })
+  )
+}
+
 function shawms(k: Kit, b: Feature) {
   frame(k, b, 3, () => {
-    const timber = 'matte:#785443',
-      frame = '#efe5cf'
+    const timber = 'matte:#393636',
+      frame = '#f2f3ed'
     const p: Plan = [0, 18.3, -7.35, 0]
     range(k, p, 5.57, timber)
-    for (const edge of ['front', 'back', 'left', 'right'] as const)
+    function wall(edge: Side, openings: () => void) {
       side(k, p, edge, (w) => {
-        for (const y of [0.17, 0.38, 2.39, 2.6, 2.81, 3.02, 5.09, 5.3, 5.51])
-          k.box(0, y, 0.012, w, 0.024, 0.025, '#45382d')
+        weatherboards(k, w)
+        k.at(0, 0, 0.026, 0, openings)
       })
-    side(k, p, 'front', () => {
+    }
+    wall('front', () => {
       for (let i = -2; i <= 2; i++) {
         lights(k, i * 3.56, 3.18, 3.54, 1.78, 4, frame)
         lights(k, i * 3.56, 0.56, i < 0 ? 2.85 : 3.52, 1.7, i < 0 ? 3 : 4, frame)
       }
     })
-    side(k, p, 'back', () => {
-      for (const x of [-5.86, -0.4, 5.06]) lights(k, x, 3.19, 4.96, 1.77, 4, frame)
+    wall('back', () => {
+      for (const x of [-5.04, -0.08, 4.88])
+        glazed(k, x, 2.57, 4.94, 1.22, { frame, lights: 5, glass: 'glass:#92a5a7', sill: '' })
       for (const x of [-6.7, -2.3, 5.77]) lights(k, x, 0.68, 4.35, 1.54, 4, frame)
       lights(k, 1.73, 0.04, 2.09, 2.15, 2, frame)
       k.box(1.73, 2.43, 0.82, 3.1, 0.13, 1.71, frame)
       for (const x of [0.38, 3.08]) k.box(x, 1, 1.44, 0.07, 2.81, 0.07, steel)
     })
-    side(k, p, 'left', () => lights(k, 1.4, 3.19, 2.17, 1.75, 2, frame))
-    side(k, p, 'right', () => lights(k, 0.8, 0.64, 3.31, 1.72, 3, frame))
+    wall('left', () => lights(k, 1.4, 3.19, 2.17, 1.75, 2, frame))
+    wall('right', () => {
+      lights(k, 0.8, 0.64, 3.31, 1.72, 3, frame)
+      shawmsSlider(k, frame)
+    })
     const top: Plan = [6.46, 12.14, -5.35, -2.14]
     range(k, top, 8.02, timber, 5.6)
     k.box(6, 6.69, -4.11, 0.93, 3.93, 0.86, 'stone:#959283')
+    // At the east end of the bowed roof room, first returns reach 8.2 m
+    // over a 5.8 m last return. Estimate the open frame from its silhouette.
+    for (const z of [-5.86, -4.4]) k.box(13.8, 6.89, z, 0.074, 2.62, 0.082, frame)
+    k.box(12.17, 7.88, -5.13, 0.1, 0.1, 1.52, frame)
+    for (const y of [7.82, 8.03]) k.box(13.8, y, -5.13, 0.08, 0.14, 1.46, frame)
+    for (const z of [-5.86, -5.37, -4.88, -4.4]) k.box(12.98, 7.88, z, 1.68, 0.078, 0.062, frame)
     side(k, top, 'front', () => {
       for (let i = -2; i <= 2; i++) {
         const z = 0.56 - 0.097 * i * i
@@ -456,5 +608,6 @@ function lane(k: Kit, b: Feature) {
   })
 }
 export default {
+  paint: shawmsGarden,
   homes: { w176206691: salix, w334571165: willow, w176206717: shawms, w176206707: drive, w176206721: lane },
 } satisfies Place
