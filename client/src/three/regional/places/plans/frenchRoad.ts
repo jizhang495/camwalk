@@ -1,5 +1,24 @@
 import type { PlacePlan } from '../../places'
 
+// The east edge of Histon Road Cemetery w148815872 seen past the
+// Carpenters Arms. Stephen Craven, 27 April 2024.
+// https://www.geograph.org.uk/photo/7785740
+// Estimate the hedge and broad crown from the photograph. Keep the
+// west footway of w4076027 and the track w92226209 inside the cemetery
+// clear. End the hedge where the strip narrows towards Victoria Road.
+const verge: NonNullable<PlacePlan['walls']> = [
+  [
+    'cemetery',
+    [
+      [-233.69, -1318.23],
+      [-232.81, -1322.56],
+      [-231.56, -1328.81],
+    ],
+    0.4,
+    1.12,
+  ],
+]
+
 // The taller trees in the gardens behind French's Road, Bermuda Road and the west
 // side of Harvey Goodwin Avenue, and on the green south of Bermuda Terrace.
 //
@@ -8,6 +27,8 @@ import type { PlacePlan } from '../../places'
 // near. The tree at the corner of Bermuda Road overhangs the carriageway in the
 // survey and its trunk is set in the garden beside it. The kinds are not known.
 export default {
+  bounds: [-234, -1329, -231, -1318],
+  walls: verge,
   trees: [
     [-217.2, -1404, 14.5, 7.5],
     [-260.5, -1434.5, 18.1, 9],
@@ -27,5 +48,7 @@ export default {
     [-246, -1351.5, 11.8, 10],
     [-255, -1358, 7.5, 7],
     [-267, -1358, 7.7, 6],
+    // Photographic estimate, separate from the surveyed trees above.
+    [-231.32, -1330.36, 15.3, 15],
   ],
 } satisfies PlacePlan

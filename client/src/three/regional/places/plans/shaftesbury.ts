@@ -213,7 +213,9 @@ const plan: PlacePlan = {
     [893.1, 1403.3, 6.6, 4.9],
     [895.2, 1439.2, 5.2, 3.3],
     [917.9, 1472, 12.6, 9.5, 'Fagus'],
-    [906.4, 1491.3, 7.3, 4.9],
+    // No. 4, estimated stem in the grass south of the entrance path.
+    // Mr Ignavy, 31 May 2021, https://www.geograph.org.uk/photo/6855784
+    [905.87, 1498.6, 7.3, 4.9],
     [916.2, 1552.9, 9.8, 6.7],
     [928.9, 1557.1, 11.2, 8.2],
     [922.6, 1585.1, 8.7, 6.5],

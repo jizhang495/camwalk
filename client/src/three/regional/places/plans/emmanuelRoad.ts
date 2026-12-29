@@ -98,10 +98,7 @@ export default {
     [544, -114, 14, 8],
     [529, -112, 12, 7],
     [534, -108.6, 8, 7],
-    [547, -265, 19, 9],
-    [544, -258, 15, 8],
-    [532, -243, 18, 9],
-    [529, -236, 22, 11],
+    // The four peaks north of this tree are surveyed in dianaGarden.
     [531, -227, 9, 6],
   ],
   walls: [

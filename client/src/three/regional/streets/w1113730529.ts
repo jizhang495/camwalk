@@ -8,7 +8,10 @@ import type { StreetStudy } from '../streetStudies'
 // right, with bays at 9–7 and painted brick at 6–4. No. 3 turns back onto
 // the short eastern run. EA 2022 roof heights, OSM line against the lane.
 // Door handing, chimney groups and window divisions are estimated.
-// Bays on the narrow strip are shallow to retain the path along the row.
+// Sebastian Ballard, 14 Apr 2008, https://www.geograph.org.uk/photo/783100
+// shows the wide splayed bay of No. 2 and the lower slate eaves of the
+// east return of No. 3. The paired house is largely outside the frame.
+// Keep the short bays at 9–7 shallow beside the path along the row.
 export default {
   blocks: [
     [
@@ -18,25 +21,24 @@ export default {
         front: 7,
         eaves: 6.9,
         ridge: 9.7,
-        glazing: 'bars',
-        sill: '#eee5d5',
+        glazing: 'top',
+        ground: 3.15,
+        frame: '#ece8da',
+        trim: '#674d3e',
+        sill: '#c7b691',
         lintel: 'render:#e1d8c2',
         sizes: { w: [1.19, 1.59, 2], W: [1.83, 1.62, 3] },
         head: 2.47,
-        wall: 'brick:#ae523c',
+        wall: 'brick:#985941:#ada087:0.9',
         roof: 'gable',
         ridges: 'across',
         cover: 'plain:#a04d3c',
         floors: 2,
-        bay: [2.28, 0.145],
+        bay: [3.13, 0.59],
         usual: ['wn', 'ww'],
         pitch: 3.56,
         door: '#673839',
         canopy: 'hood',
-        bands: [
-          [3.34, 0.16, 'render:#e4dac6'],
-          [6.58, 0.14, 'render:#e4dac6'],
-        ],
         paths: false,
         walls: { 1: ['n', 'd'], 2: ['wwwn', 'wwnw'], 7: ['w', 'C', 'C'] },
         stacks: [[2.01, 8.2, 4]],
@@ -49,25 +51,24 @@ export default {
         front: 1,
         eaves: 6.9,
         ridge: 9.8,
-        glazing: 'bars',
-        sill: '#eee5d5',
+        glazing: 'top',
+        ground: 3.15,
+        frame: '#ece8da',
+        trim: '#674d3e',
+        sill: '#c7b691',
         lintel: 'render:#e1d8c2',
         sizes: { w: [1.19, 1.59, 2], W: [1.83, 1.62, 3] },
         head: 2.47,
-        wall: 'brick:#ae523c',
+        wall: 'brick:#965641:#ad9d85:0.9',
         roof: 'gable',
         ridges: 'across',
         cover: 'plain:#a04d3c',
         floors: 2,
-        bay: [2.28, 0.145],
+        bay: [3.13, 0.59],
         usual: ['wn', 'ww'],
         pitch: 3.56,
         door: '#355047',
         canopy: 'hood',
-        bands: [
-          [3.34, 0.16, 'render:#e4dac6'],
-          [6.58, 0.14, 'render:#e4dac6'],
-        ],
         paths: false,
         walls: { 1: ['w', 'C', 'C'], 6: ['nwww', 'wnww'], 7: ['n', 'd'] },
         stacks: [[1.91, 8.3, 4]],
@@ -93,13 +94,16 @@ export default {
         bay: [2.18, 0.23],
         bars: [
           { edge: 7, deep: 8.12, more: [0.38, 3.34] },
-          { edge: 1, deep: 9.58, more: [0.33, 1.53], ridge: 7.9 },
+          // EA 11 Dec 2019, 1 m last returns. About 6.5 m on the
+          // short return at X −433 Z 630.5. The long range is higher.
+          { edge: 1, deep: 9.58, more: [0.33, 1.53], ridges: 'across', ridge: 6.55 },
         ],
         bands: [[5.3, 0.12, 'gault:#bfb9a4']],
         canopy: 'none',
         overhang: 0.16,
         walls: { 1: ['wnw', 'wdw'], 2: ['nwn', 'sww'], 7: ['wwwwwwCwwCCwwwwwww', 'wddwwdCddCCdwddwwd'] },
         widths: {
+          2: [1, 1, 0.78],
           7: [
             1.21, 0.79, 0.79, 1.21, 1.21, 0.79, 1.24, 0.76, 0.76, 1.24, 1.24, 0.76, 1.21, 0.79, 0.79, 1.21,
             1.21, 0.79,
@@ -114,7 +118,7 @@ export default {
           [20.25, 3.76, 4],
           [30.2, 3.76, 3],
           [40.42, 3.76, 4],
-          [51.91, 4.5, 2],
+          [50.4, 4.1, 2],
         ],
         stackWall: 'gault:#c7b899',
         paths: false,

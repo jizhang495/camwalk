@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Museum of Technology Pye Building",
+      "address": "Cambridge Museum of Technology, Cheddars Lane, Cambridge CB5 8LD",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Museum_of_Technology_-_Pye_Building_-_geograph.org.uk_-_7330149.jpg",
+      "windows": "Chris Allen's 23 October 2022 view from the museum yard shows black horizontal boarding, a broad dark entrance with glazed leaves, a shielded light to the left and a nameplate and pale notice case to the right. A long bright strip and a smaller dark light are visible on the ribbed roof."
+    }
+  ],
+  "issues": [
+    "The EA 2022 composite over TL4555 rises from about 3.2–3.4 m to 4.2–4.4 m across the yard pitch. The scanned roof edge is offset from the mapped edge. The model keeps the mapped footprint and uses the relative cross section.",
+    "Entrance width, leaf split, fittings, rooflight divisions and rear and side openings are estimates. Yard banners and people are temporary. This view does not establish public access from the service road."
+  ],
+  "lastVerified": "2026-12-29"
+}

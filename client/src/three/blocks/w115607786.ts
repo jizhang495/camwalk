@@ -10,8 +10,11 @@ import type { BuildingDetail } from './types'
 // https://www.greatercambridgeplanning.org/media/ovqnizjj/cd240b-heritage-assessment-part-2.pdf#page=1
 // https://historicengland.org.uk/listing/the-list/list-entry/1006896
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqjbv9TA&heading=322&pitch=45&fov=15
-const brick = 'stock:#ebe5d8',
+// The upper red courses are much sootier than the intermediate bands
+// from Riverside. Tim Heaton, August 2024, https://www.geograph.org.uk/photo/7851565
+const brick = 'stock:#e1e3e0',
   fired = 'brick:#e7ae87',
+  burnt = 'brick:#675b61:#3f3735:0.58',
   soot = 'stock:#958a82',
   iron = 'metal:#493e38',
   edge = 'metal:#28272a'
@@ -54,15 +57,15 @@ function profile(h: number) {
     [h - 2.642, 0.649, 'stock:#d6cbb4'],
     [h - 2.543, 0.682, soot],
     [h - 2.423, 0.706, iron],
-    [h - 1.696, 0.737, fired],
-    [h - 1.597, 0.783, 'brick:#a66b56'],
+    [h - 1.696, 0.737, burnt],
+    [h - 1.597, 0.783, 'brick:#675454'],
     [h - 1.444, 0.783, iron],
-    [h - 1.306, 0.798, fired],
-    [h - 0.959, 0.808, 'brick:#d69b7e'],
-    [h - 0.855, 0.829, 'brick:#855442'],
+    [h - 1.306, 0.798, burnt],
+    [h - 0.959, 0.808, 'brick:#79696c:#47403b:0.62'],
+    [h - 0.855, 0.829, 'brick:#564747'],
     [h - 0.721, 0.829, edge],
     [h - 0.648, 0.681, soot],
-    [h - 0.223, 0.681, 'brick:#926753'],
+    [h - 0.223, 0.681, burnt],
     [h - 0.17, 0.713, iron],
     [h, 0.713, edge],
     [h, 0.488, soot],

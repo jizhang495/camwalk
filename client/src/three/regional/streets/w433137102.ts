@@ -10,6 +10,10 @@ import type { StreetStudy } from '../streetStudies'
 // and parts of its neighbour w176193813 with the garage across the drive.
 // https://www.rightmove.co.uk/properties/158819777
 //
+// The white garage pair and canopy from the footpath across Penarth Place,
+// Sebastian Ballard, 30 October 2008, https://www.geograph.org.uk/photo/1049391
+// The canopy projects to the garage line. Its depth and the light widths are estimates.
+//
 // Estimates: the windows and door of w176193813, whose front is behind its garage.
 const hung: Finish = 'tile:#4f3f39'
 const white = '#ecebe5'
@@ -57,18 +61,20 @@ export default {
             door: 8.5,
             paint: white,
             porch: 'canopy',
+            porchSize: [1.56, 2.3],
             hood: white,
+            sill: white,
             lower: [
               [0.69, 1.7, 3],
               [0.89, 2.4, 3, 2.15, 1.85],
             ],
             upperWindows: [
-              [0.12, 1.9, 3],
-              [0.4, 2.4, 3],
+              [0.155, 1.9, 2, 5, 1.28],
+              [0.43, 2.4, 3, 5, 1.28],
               [0.68, 1.7, 3],
               [0.89, 2.4, 3],
             ],
-            patches: [[0.285, 8.89, 2.6, 5.15, hung]],
+            patches: [[0.298, 9.28, 2.56, 5.2, 'tile:#644e42']],
             front: { eaves: 2.5, trim: white, walls: { front: {} } },
             add: [garage(0.45), garage(3.45)],
             rear: { eaves: 5.3, ridge: 6.1, roof: 'gable', wall: hung },

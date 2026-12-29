@@ -8,8 +8,11 @@ import type { StreetStudy } from '../streetStudies'
 // The 2020 brochure for a corner house here shows a light projecting
 // entrance, a red tile-hung upper floor and paired white garage doors.
 // https://media.onthemarket.com/properties/8699585/1310168341/document-0.pdf
-// Its exact plot is uncertain. Colours, windows, garden edges and the
-// single-storey parts of the stepped plans are estimates.
+// Its exact plot is uncertain. For the north row see Sebastian Ballard,
+// 30 October 2008, https://www.geograph.org.uk/photo/1049391
+// The house with green doors has a red front and darker hanging over
+// the garage. Trees partly hide the division. Paint may have changed.
+// Windows, garden edges and the low parts of the stepped plans are estimates.
 const red = 'brick:#84584a'
 const hung = 'tile:#4f3f39'
 const white = '#ecebe5'
@@ -35,8 +38,12 @@ const estate: HomeChange = {
   doorStyle: 'half',
 }
 // Door leaves sit just ahead of the brick wing. Give each its own drive.
-function garages(left: number, front: number): NonNullable<HomeOptions['add']> {
-  const wing: Wing = { eaves: 2.38, garage: true, trim: white, paint: white }
+function garages(
+  left: number,
+  front: number,
+  paint: HomeOptions['paint'] = white
+): NonNullable<HomeOptions['add']> {
+  const wing: Wing = { eaves: 2.38, garage: true, trim: white, paint }
   return [
     { at: [left, left + 2.72, front - 0.16, front], wing },
     { at: [left + 2.72, left + 5.44, front - 0.16, front], wing },
@@ -182,17 +189,21 @@ export default {
             depth: 9.34,
             eaves: 5.7,
             door: 6.83,
+            wall: 'gault:#bc986e',
+            sides: red,
+            heads: [2.15, 5.34],
+            tall: [1.3, 1.32],
             lower: [
               [0.63, 1.92, 3],
-              [0.85, 2.64, 4],
+              [0.81, 2.42, 4],
             ],
             upperWindows: [
-              [0.29, 1.92, 3],
-              [0.47, 1.45, 2],
-              [0.65, 1.4, 2],
-              [0.85, 2.42, 4],
+              [0.295, 2.2, 3],
+              [0.555, 1.53, 2],
+              [0.81, 2.6, 4],
             ],
-            patches: [[0.74, 7.95, 2.62, 5.5, 'tile:#69483b']],
+            // The buff end is on the right as seen from the street.
+            patches: [[0.41, 7.25, 2.62, 5.54, 'tile:#5e493d']],
             front: {
               eaves: 2.58,
               trim: white,
@@ -210,19 +221,23 @@ export default {
             depth: 9.1,
             eaves: 5.9,
             door: 7.82,
-            wall: 'brick:#76564a',
-            upper: hung,
-            split: 2.75,
+            wall: 'brick:#935944',
+            upper: 'tile:#654f43',
+            split: 2.62,
+            patches: [[0.255, 7.76, 2.62, 5.76, 'tile:#aa6046']],
+            heads: [2.15, 5.5],
+            tall: [1.3, 1.34],
+            sill: white,
             lower: [
               [0.12, 2.28, 3],
               [0.31, 1.86, 3],
             ],
             upperWindows: [
-              [0.12, 2.42, 4],
-              [0.31, 1.8, 3],
+              [0.11, 2.6, 4],
+              [0.34, 1.86, 2],
               [0.5, 1.12, 2],
               [0.68, 1.84, 3],
-              [0.88, 2.12, 3],
+              [0.895, 1.94, 2],
             ],
             front: {
               eaves: 2.61,
@@ -230,7 +245,7 @@ export default {
               paint: '#425449',
               walls: { front: { door: 0.15, lower: [[0.29, 0.78, 1]] } },
             },
-            add: garages(9.54, -2.87),
+            add: garages(9.54, -2.87, '#407b6d'),
             rear: { eaves: 5.32, ridge: 6.05, roof: 'gable' },
             fences: [['hedge', [0.25, -5], [4.86, -5.1], 0.86]],
           },

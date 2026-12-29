@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Museum of Technology workshop beside the Pye Building",
+      "address": "Cambridge Museum of Technology, Cheddars Lane, Cambridge CB5 8LD",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Museum_of_Technology_-_Pye_Building_-_geograph.org.uk_-_7330149.jpg",
+      "windows": "The left edge of Chris Allen's 23 October 2022 view shows the low workshop gable. A green two-light casement under a pale lintel breaks the weathered buff brickwork. Brown boarding, a small pale fixture and a diagonal pipe sit beneath the slate verges."
+    }
+  ],
+  "issues": [
+    "The EA 2022 composite over TL4555 puts the eaves near 2.3 m and ridge near 3.8 m. The roof returns are displaced relative to the map. The model retains the mapped position and infers the slope from the cross section.",
+    "The west doors remain aligned with the existing landing. Joinery sizes, the concealed ends and the function of the high fittings are uncertain. The workshop name is descriptive."
+  ],
+  "lastVerified": "2026-12-29"
+}

@@ -176,6 +176,8 @@ export const benches: [at: Vec2, yaw: number][] = [
 
 const post = (name: string, list: Vec2[], size: number, height: number) =>
   solids.posts(name, list, size, height)
+// The dark crown beside the tennis courts is drawn by the local painter.
+export const copper: Vec2 = [530, -306.4]
 export default {
   bounds: [438, -365, 559, -270],
   // The trees stand in the survey. Their trunks are moved off the mapped paths by up to 2 m.
@@ -197,7 +199,6 @@ export default {
     [552.6, -289, 11, 6],
     [543.6, -277.2, 14, 8],
     [536.5, -304.8, 17, 9, 'Tilia'],
-    [530, -306.4, 15, 8, 'Tilia'],
     [603, -312.5, 14.8, 8],
     [591.5, -308, 12.7, 7],
     [576, -274.4, 12.6, 7],
@@ -223,6 +224,7 @@ export default {
     ...nets.map((line, i): [string, Vec2[], number, number] => ['net-' + i, line, 0.1, 1]),
   ],
   solids: [
+    ['copper', boxAt(copper, 0, 0.7, 0.7), 4.6],
     ...post('lamp', lamps, 0.2, 5),
     ...bins.map(({ at, yaw }, i): [string, Corners, number] => ['bin-' + i, boxAt(at, yaw, 1.3, 1), 1.35]),
     ...benches.map(([at, yaw], i): [string, Corners, number] => ['bench-' + i, boxAt(at, yaw, 1.8, 0.7), 0.9]),

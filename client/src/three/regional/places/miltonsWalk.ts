@@ -4,6 +4,7 @@ import { stripe } from '../madingleyRoad'
 import { slatBench } from '../matthewsGroundParts'
 import { meshFence } from '../newStreetWorksParts'
 import { ironFence, stand } from '../parkerFurniture'
+import { piecesTree } from '../piecesTrees'
 import type { Place } from '../placePainters'
 import { along, pave, shrub } from '../placeParts'
 import { tiled } from '../stationRoadParts'
@@ -12,6 +13,7 @@ import {
   benches,
   bins,
   collegeWall,
+  copper,
   courts,
   gate,
   lamps,
@@ -167,6 +169,18 @@ const place: Place = {
     for (const [at, yaw] of swings) swingFrame(k, at, yaw)
     slideTower(k, ...slide)
     for (const [at, yaw] of benches) slatBench(k, at, yaw)
+    yield
+    // N Chadwick, 28 July 2023, https://www.geograph.org.uk/photo/7866473
+    // The burgundy crown lines up with the west tree of the pair beside
+    // the fence. The EA peak is 18.9 m. Summer spread and species uncertain.
+    piecesTree(k, {
+      at: copper,
+      height: 19.4,
+      clear: 4.6,
+      radius: 9.1,
+      girth: 0.35,
+      colours: ['#603840', '#573542', '#693c46', '#533542'],
+    })
   },
 }
 export default place

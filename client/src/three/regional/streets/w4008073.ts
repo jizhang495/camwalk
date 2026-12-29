@@ -66,14 +66,39 @@ export default {
       'councilFlats',
       {
         ...court,
+        // The New Court return across the lawn. John Sutton, 13 October
+        // 2024, https://www.geograph.org.uk/photo/7898922. Glazed garden
+        // entry and small light to its right. The tree hides the west bays.
         front: 4,
         eaves: 6.2,
         ridge: 7.2,
         ridges: 'along',
+        wall: 'gault:#b68c50:#ad916a:0.73',
+        trim: '#403633',
         door: '#485052',
+        sizes: { W: [2.1, 1.25, 3], s: [1, 1.02, 1] },
         bars: [{ at: [-0.12, 25.67, 0, 8.34] }, { at: [-0.13, 16.52, 0, 9.93] }],
-        walls: { 4: ['WgnWWwgW', 'WDnWWwDW'], 3: ['wnW'], 2: ['WwWwW'], 1: ['.'], 0: ['wWW'], 5: ['.w.'] },
-        widths: { 4: [3.5, 2.63, 2.2, 3.9, 3.54, 3.22, 2.8, 3.61] },
+        walls: {
+          4: ['WgnWWwgW', 'WDnWWwDW'],
+          3: ['wnW'],
+          2: ['Wwww..', 'WwwDs.'],
+          1: ['.'],
+          0: ['wWW'],
+          5: ['.w.'],
+        },
+        widths: { 4: [3.5, 2.63, 2.2, 3.9, 3.54, 3.22, 2.8, 3.61], 2: [3.54, 3.2, 3.7, 1.66, 2.48, 1.77] },
+        // Retain both original links to New Court and Cannon Court.
+        // The garden door meets the garden walk rather than the road.
+        paths: [
+          [
+            [4.824, -0.35],
+            [4.824, -3.9],
+          ],
+          [
+            [20.428, -0.35],
+            [20.428, -3.15],
+          ],
+        ],
       },
     ],
   ],
