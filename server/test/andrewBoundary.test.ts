@@ -7,8 +7,18 @@ import { inCity } from '../../client/src/geo/walkingRoute'
 import { andrewShelters } from '../../client/src/three/AndrewStops'
 import { cityCollision } from '../../client/src/three/CitySurface'
 import { walkHeight } from '../../client/src/three/walkHeight'
-import { safeLanding } from '../../client/src/three/navigation'
+import { clearLanding, safeLanding } from '../../client/src/three/navigation'
 import { perimeter } from '../../client/src/three/Perimeter'
+
+test('St Andrew the Great excludes the three projecting piers from landings and keeps both doors clear', () => {
+  // Inside the new stonework but 43 cm outside the mapped church wall.
+  assert.ok(!clearLanding([303.817, -104.78]))
+  assert.ok(!clearLanding([306.784, -105.678]))
+  assert.ok(!clearLanding([277.97, -111.037]))
+  assert.ok(clearLanding([305.464, -104.688])) // between the south posts
+  assert.ok(clearLanding([305.725, -103.827])) // Church Walk
+  assert.ok(clearLanding([278.65, -106.69])) // west door
+})
 
 test('The former St Andrew’s Street boundary is open and Rapier follows the entire regional outline', async () => {
   await R.init()

@@ -1,5 +1,6 @@
 import type { Kit } from '../kit'
 import { limestone as ashlar } from '../limestone'
+import { aisleBays, porchFoot, westBayOffset, westFoot } from './andrewPorchPlan'
 import type { BuildingDetail } from './types'
 
 // Poynter's St Andrew the Great, facing Christ's College across St Andrew's Street.
@@ -185,10 +186,11 @@ function southPorch(k: Kit) {
   k.at(0, 0, 0.208, 0, () => door(k, true))
   const stone = 'honedStone:#d3c9b9'
   for (const s of pair) {
-    k.box(s * 1.55, 1.37, 0.257, 0.393, 2.74, 0.56, dress)
-    k.box(s * 1.55, 0.289, 0.325, 0.455, 0.578, 0.703, plinth)
-    k.box(s * 1.55, 2.466, 0.389, 0.46, 0.318, 0.78, limestone)
-    k.box(s * 1.55, 2.625, 0.454, 0.56, 0.137, 1.004, coping)
+    const x = s * porchFoot.x
+    k.box(x, 1.37, 0.257, 0.393, 2.74, 0.56, dress)
+    k.box(x, 0.289, porchFoot.z, porchFoot.w, 0.578, porchFoot.d, plinth)
+    k.box(x, 2.466, 0.389, 0.46, 0.318, 0.78, limestone)
+    k.box(x, 2.625, 0.454, 0.56, 0.137, 1.004, coping)
     k.box(s * 0.899, 3.078, 0.492, 1.979, 0.153, 1.058, stone, 0, 0, -s * 0.39)
   }
   k.box(0, 2.729, 0.459, 3.658, 0.184, 1.098, stone)
@@ -269,9 +271,7 @@ function tower(k: Kit, h: number) {
 
 function aisle(k: Kit, w: number, h: number, south: boolean) {
   // South includes the 4.5 m return of the west vestry.
-  const extension = south ? 4.505 : 0
-  const pitch = (w - extension - 0.708) / 5
-  const start = extension - w / 2 + 0.354
+  const { extension, pitch, start } = aisleBays(w, south)
   const span = 2.644
   const spring = 7.54 - span * 0.465
   for (let i = 0; i <= 5; i++) {
@@ -358,11 +358,11 @@ function westBay(k: Kit) {
   }
   // At the tower end a sloping pier abuts the little gable. Its opposite
   // corner is flush with the rail, without a second west-facing buttress.
-  k.box(1.746, 1.445, 0.265, 1.377, 2.89, 0.554, limestone)
-  k.box(1.746, 0.293, 0.289, 1.435, 0.636, 0.622, plinth)
-  k.box(1.746, 0.624, 0.439, 1.475, 0.097, 0.339, coping, 0.32)
+  k.box(westFoot.x, 1.445, 0.265, 1.377, 2.89, 0.554, limestone)
+  k.box(westFoot.x, 0.293, westFoot.z, westFoot.w, 0.636, westFoot.d, plinth)
+  k.box(westFoot.x, 0.624, 0.439, 1.475, 0.097, 0.339, coping, 0.32)
   for (const s of pair) {
-    const x = 1.746 + (s * 1.377) / 2
+    const x = westFoot.x + (s * 1.377) / 2
     const a: Point = [x, 2.89, 0.542],
       b: Point = [x, 2.89, 0],
       c: Point = [x, 3.236, 0]
@@ -372,7 +372,7 @@ function westBay(k: Kit) {
       [s < 0 ? 0 : 0.542, 0.346],
     ])
   }
-  k.box(1.746, 3.063, 0.271, 1.451, 0.112, 0.796, dress, 0.57)
+  k.box(westFoot.x, 3.063, 0.271, 1.451, 0.112, 0.796, dress, 0.57)
 }
 
 // The dark sill course runs past the edges of the windows across the aisle ends.
@@ -458,7 +458,7 @@ export default {
     } else if (west && w > 10) {
       // Entrance node n11451935571 is 3.16 m from the vestry corner.
       k.at(w / 2 - 3.16, 0, 0, 0, () => tower(k, h))
-      k.at(-w / 2 + 2.985, 0, 0, 0, () => westBay(k))
+      k.at(-w / 2 + westBayOffset, 0, 0, 0, () => westBay(k))
     } else if (x < 280) vestry(k)
     else sillCourse(k, w)
     return true

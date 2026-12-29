@@ -14,6 +14,7 @@ import { channels, hostelSlip, rails } from './causeway'
 import { bankReturn, clareBank } from './clareBankPlan'
 import { pembrokeIds, pembrokeClear } from './pembrokePlan'
 import { gibbsId, gateRadius, offset } from './blocks/gibbsPassage'
+import { andrewPiers } from './blocks/andrewPorchPlan'
 import { pathologyColumns } from './blocks/pathologyPorchPlan'
 import { walks } from './coveredWalks'
 import { streetTrees } from '../geo/streetTrees'
@@ -531,6 +532,7 @@ export const regionalFurniture = [
     points: points.map(([x, s]) => hallPoint(x, s)),
   })),
   ...pathologyColumns,
+  ...andrewPiers,
 ]
 // The return encloses a room with no exit. Its four wall faces alone
 // would leave the centre clear for a Blink or a map arrival.
