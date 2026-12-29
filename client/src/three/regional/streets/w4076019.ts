@@ -24,6 +24,14 @@ import type { StreetStudy } from '../streetStudies'
 // Stretten Avenue 9, 15, 20 and 26 have weathered wood pickets. The pickets of the
 // kit are white or grey, so boards of the right colour stand there. The brick arches
 // in the gables of 25 and 31 and the brick diamonds on 20 and 22 are left out.
+//
+// John Sutton, 19 April 2021, https://www.geograph.org.uk/photo/6811496.
+// Looking south, the narrow gable has a painted flank and dark weathered
+// rolls. The hip next door has a gault return, quoins and white fronts.
+// Opposite stand the boarded flats behind a clipped hedge. Their roofs
+// and the low hip at the bend read grey-brown even in the morning sun.
+// The two clay slopes beyond the flats also look muted. The exact
+// colour is uncertain because the plain tiles catch different light.
 
 const gault = 'gault:#bda982',
   red = 'brick:#9c6750',
@@ -389,6 +397,8 @@ const homes: HomeRow[] = [
         'w175578503',
         'L',
         {
+          cover: 'plain:#5b5049',
+          crest: '#534941',
           edge: [2, 4],
           setBack: 2.4,
           main: [0, 8.35],
@@ -446,7 +456,8 @@ const homes: HomeRow[] = [
     ridges: 'across',
     roof: 'gable',
     depth: 9,
-    cover: rust,
+    cover: 'plain:#574c43',
+    crest: '#493e36',
     wall: gault,
     upper: gault,
     band: red,
@@ -465,14 +476,16 @@ const homes: HomeRow[] = [
     eaves: 5.7,
     ridge: 7.8,
     depth: 6.5,
-    wall: 'brick:#6d4a3c',
+    wall: 'brick:#79503f:#876f5d:0.78',
+    cover: 'concrete:#464649',
     quoins: false,
     porch: 'none',
     doorStyle: 'tall',
     paint: '#e4e2da',
-    gutter: '#e4e2da',
-    crest: '#57443b',
-    patches: [[0.5, 6.1, 2.6, 3.95, 'board:#ecebe6']],
+    gutter: '#3e3936',
+    trim: '#524237',
+    crest: '#414042',
+    patches: [[0.5, 6.1, 2.7, 3.83, 'board:#e4e4dd']],
     lower: [
       [0.22, 1.2, 2],
       [0.8, 1.9, 2],
@@ -485,9 +498,11 @@ const homes: HomeRow[] = [
     ],
     rear: 5.5,
     stack: 'none',
-    garden: 'fence',
+    garden: 'hedge',
+    divider: 'fence',
+    leaves: '#8ea04d',
     homes: [
-      ['w175578500', 'C', { patches: [[0.5, 7.2, 2.6, 3.95, 'board:#ecebe6']] }],
+      ['w175578500', 'C', { leaves: '#788c47', patches: [[0.5, 7.2, 2.7, 3.83, 'board:#e4e4dd']] }],
       ['w169347581', 'C'],
     ],
   },
@@ -622,13 +637,16 @@ const homes: HomeRow[] = [
     ridges: 'across',
     roof: 'gable',
     depth: 11.8,
-    cover: orange,
-    crest: '#8f4c3a',
-    wall: gault,
-    upper: gault,
+    cover: 'pantile:#685644',
+    crest: '#493d35',
+    trim: '#514339',
+    wall: 'gault:#b09e79:#9e917b:0.74',
+    upper: 'gault:#b09e79:#9e917b:0.74',
+    sides: white,
     quoins: false,
     band: red,
     bandAt: [2.95, 3.6, 5.6],
+    bandOn: 'front',
     lintel: red,
     hood: brown,
     bay: { ...low, shape: 'square', wide: 2.5, lights: 3, base: gault, at: 0.6 },
@@ -648,7 +666,7 @@ const homes: HomeRow[] = [
         },
       },
     },
-    upperWindows: [[0.56, 1.5, 3]],
+    upperWindows: [[0.56, 1.64, 3, 5.12, 1.42]],
     rear: 2.8,
     garden: 'fence',
     homes: [['w169444717', 'R']],
@@ -663,15 +681,20 @@ const homes: HomeRow[] = [
     depth: 12,
     crown: 3.4,
     stack: 'door',
-    cover: orange,
-    crest: '#8f4c3a',
+    stackWall: 'gault:#927d5c',
+    stackBand: 'brick:#774c3c',
+    potColour: '#623e30',
+    cover: 'pantile:#5d5042',
+    crest: '#4d4037',
+    trim: '#55463c',
     wall: white,
+    sides: 'gault:#b7a27c:#a59780:0.8',
     bay: false,
     porch: 'hood',
-    lower: [[0.68, 1.5, 3]],
+    lower: [[0.68, 1.72, 3]],
     upperWindows: [
       [0.18, 0.7, 1],
-      [0.68, 1.4, 3],
+      [0.68, 1.74, 3, 5.28, 1.46],
     ],
     rear: 3,
     homes: [
@@ -812,10 +835,14 @@ const homes: HomeRow[] = [
     eaves: 5.5,
     ridge: 7.6,
     roof: 'gable',
-    wall: gault,
+    cover: 'plain:#524741',
+    crest: '#473b34',
+    trim: '#584c42',
+    wall: 'gault:#ab906f:#988772:0.7',
     lintel: red,
     bay: false,
-    front: [2.6, 4.2, 'hip'],
+    // The low projection facing the length of the road has blind walls.
+    front: { eaves: 2.6, ridge: 4.2, roof: 'hip', walls: { front: {}, left: {} } },
     side: [3, 4.6, 'gable'],
     porch: 'hood',
     lower: [

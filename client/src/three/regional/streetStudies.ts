@@ -40,8 +40,16 @@ export type StreetStudy = {
   verges?: [segment: number, side: -1 | 1, from: number, to: number, birch?: number, at?: number][]
   // Behind the kerb: a timber telegraph pole with a wire to each home near it,
   // or a street lamp, which can carry the round sign of a 20 mph zone. It stands 0.25 m behind
-  // the kerb if no other distance is given.
-  posts?: [segment: number, side: -1 | 1, along: number, kind: 'pole' | 'lamp' | 'limit', behind?: number][]
+  // the kerb if no other distance is given. The timber or lamp head is
+  // 8 m or 5.7 m above ground unless the survey shows otherwise.
+  posts?: [
+    segment: number,
+    side: -1 | 1,
+    along: number,
+    kind: 'pole' | 'lamp' | 'limit',
+    behind?: number,
+    height?: number,
+  ][]
   // Suburban houses, bungalows and small flats by type. See homeTypes.ts.
   // The way can be a footpath. Any building ID may be listed once.
   homes?: HomeRow[]

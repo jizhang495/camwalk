@@ -1,4 +1,3 @@
-import type { Vec2 } from '../../../../geo'
 import { bushes, type Fittings, fittingSolids, leafEnds, row, shrubSolids } from '../../graftonFittings'
 import type { PlacePlan } from '../../places'
 import { guards, parked, type Yard } from '../../yardPlan'
@@ -8,8 +7,10 @@ import { guards, parked, type Yard } from '../../yardPlan'
 //
 // Seen, on https://www.geograph.org.uk/photo/ : 7009284 round field of setts in the square; 5941849 (12 October 2018)
 // steel litter bins and benches; 5941953 (12 October 2018) the lane with ivy on its walls and the words CAR PARK.
-// Estimates: outlines of the paving in the lanes, places of cars, bins and single plants.
-export const circle: { at: Vec2; r: number } = { at: [966.4, -303.4], r: 4.6 }
+// 8392589 (21 August 2026), dish lamp on City Road and clear paving to the shop corner.
+// The fan paving meets the brick aisle in burleighStreet.ts. Estimate the lamp position from
+// the shop return and put the square's loose bin by the bench, clear of the five approaches.
+// The lane outlines, cars and single plants are estimates.
 const slabs = 'flags:#d6d2c8',
   tarmac = 'asphalt:#b1aba1'
 
@@ -77,9 +78,9 @@ export const yard: Yard = {
   ],
 }
 export const fittings: Fittings = {
-  lamps: [[979.6, -294.6, 5.4], [988.6, -286, 5.4], [964.2, -310, 5.4], [971.4, -350.6 - 4.6, 4.4], [1026.8, -339.2, 4.4], [964.6, -399.4, 4.4]], // prettier-ignore
+  lamps: [[979.6, -294.6, 5.4], [988.6, -286, 5.4], [964.2, -310, 5.4], [971.4, -350.6 - 4.6, 4.4], [1026.8, -339.2, 4.4], [964.6, -399.4, 4.4], [956.3, -290.9, 5]], // prettier-ignore
   posts: [...row([1030.4, -340.8], [1041.4, -342], 6)],
-  litter: [[975.4, -297.4, 0.8], [961.4, -299, 0.8], [994.25, -275.85, 0.75]], // prettier-ignore
+  litter: [[975.4, -297.4, 0.8], [967.15, -310.15, 0], [994.25, -275.85, 0.75]], // prettier-ignore
   benches: [[972, -299.4, 0.75], [968.6, -309.8, 0], [990.6, -283.8, 0.75]], // prettier-ignore
   skips: [
     [1026.4, -334.6, 1.6, '#3d5a45'],
