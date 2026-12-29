@@ -750,6 +750,7 @@
   {"id":"w136211507","name":"Inglis A Building","pos":[108,626],"view":[124,641.6],"pitch":0.2337,"aliases":[],"connected":true},
   {"id":"w136211509","name":"Royal Cambridge Hotel","pos":[326,690],"view":[300,678],"pitch":0.1497,"aliases":[],"connected":true},
   {"id":"w136211520","name":"Scroope Terrace","pos":[304.5,620.5],"view":[285.6,626.6],"pitch":0.2142,"aliases":["Department of Architecture","Department of Architecture, University of Cambridge"],"connected":true},
+  {"id":"w136275688","name":"Histon Road office beside 171–173","pos":[-403.6,-1760.2],"view":[-415.7,-1762.3],"pitch":0.1071,"aliases":[],"connected":true,"partOf":"w136275689"},
   {"id":"w136275689","name":"171–173 Histon Road","pos":[-400.4,-1777.7],"view":[-413.2,-1779],"pitch":0.1022,"aliases":[],"connected":true},
   {"id":"w136293790","name":"Centre for Molecular Informatics","pos":[547.2,741.7],"view":[541,737.5],"pitch":0.5719,"aliases":[],"connected":true,"partOf":"w127718988"},
   {"id":"w136293817","name":"14 Union Road","pos":[654,701.2],"view":[650.6,694.8],"pitch":0.3711,"aliases":[],"connected":true},

@@ -472,13 +472,6 @@ export const landmarks = [
     aliases: ['copper kettle', 'agora at the copper kettle', '3 kings parade', '4 kings parade'],
   },
   {
-    name: 'Indelibly Cambridge',
-    pos: [6, -29.6],
-    view: [15.8, -30.6],
-    pitch: 0.253,
-    aliases: ['indelibly', 'the lawson gallery', '7 kings parade', '8 kings parade'],
-  },
-  {
     name: 'Fudge Kitchen',
     pos: [8.4, -48.9],
     view: [17.3, -48.8],

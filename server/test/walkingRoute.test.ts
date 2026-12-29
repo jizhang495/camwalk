@@ -137,6 +137,13 @@ test('A street number cannot match the last digit of a different address', () =>
   assert.equal(resolveWaypoint('52 Sydney St')?.name, 'Lakeland')
 })
 
+test('Both street numbers and the former gallery lead to a single Indelibly frontage', () => {
+  for (const query of ['7 King’s Parade', '8 Kings Parade', 'the lawson gallery', 'indelibly']) {
+    assert.equal(resolveWaypoint(query)?.name, 'Indelibly Cambridge', query)
+  }
+  assert.equal(searchWaypoints('indelibly').filter((v) => v.name === 'Indelibly Cambridge').length, 1)
+})
+
 test('Pins inside restored King’s Parade shops snap to walkable ground', () => {
   const footprints = new Set(['w134519859', 'w134519864', 'w134519861', 'w134519860', 'w134519862'])
   const shops = city.buildings.filter((b) => footprints.has(b.id))
