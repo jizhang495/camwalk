@@ -167,5 +167,6 @@ const fenced = [
   'brooksideLawn',
   'haddonGarden',
   'histonFillingStation',
+  'drummerStation',
 ]
 export const placeFences = placeGuards.filter(({ id }) => fenced.some((name) => id.startsWith(name + '-')))
