@@ -160,5 +160,11 @@ const fenced = [
   'chestnutAvenue',
   'marshallEnds',
   'purbeckGarden',
+  'kitchenBridge',
+  'pressApproach',
+  'civilParking',
+  'brookside-school-rail',
+  'brooksideLawn',
+  'haddonGarden',
 ]
 export const placeFences = placeGuards.filter(({ id }) => fenced.some((name) => id.startsWith(name + '-')))

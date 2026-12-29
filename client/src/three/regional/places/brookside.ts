@@ -1,14 +1,17 @@
 import type { Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
+import { panel, stroke } from '../../blocks/botolphMasonry'
+import { collegeGlazing, foldedPane } from '../../blocks/collegeGlazing'
 import { rigid, type Kit } from '../../kit'
 import { dress, gault, red, white } from '../brooksideParts'
-import { archRing, gabled, handrails, rubbed, street, town, type Town } from '../brooksideFronts'
+import { archRing, gabled, handrails, pediment, rubbed, street, town, type Town } from '../brooksideFronts'
 import { fringe, stream } from '../brooksideGrounds'
 import * as plans from '../brooksideWalls'
 import type { Place } from '../placePainters'
 import { footWidth, roadSection } from '../roadSection'
 import { pave, sheet, shrub, type P3 } from '../placeParts'
 import {
+  architrave,
   band,
   canted,
   chimney,
@@ -18,8 +21,10 @@ import {
   facing,
   flatArch,
   flight,
+  guard,
   iron,
   lead,
+  pipe,
   plain,
   railings,
   range,
@@ -30,7 +35,7 @@ import {
   wall,
   type Hole,
 } from '../trumpingtonFronts'
-import { beside, brook, east, gate, outlet, west } from './plans/brookside'
+import { beside, brook, east, gate, outlet, schoolRail, west } from './plans/brookside'
 
 // Brookside from Bateman Street to Pemberton Terrace: Nos 2 to 19, the strip
 // with the brook, and the front areas.
@@ -48,7 +53,7 @@ const paving = 'flags:#cfc6b5',
   blue = '#24467a',
   green = '#2c463c',
   wine = '#6b2a2c',
-  turquoise = '#2f8f98'
+  turquoise = 'enamel:#55bbc1'
 
 type Row = (typeof plans.higher)[number]
 
@@ -204,103 +209,358 @@ const seven: Town = {
   rear: [2.4, 6.2, 9.8],
 }
 
-// No. 6: the tallest house, its bay at the south end, and a low link beside it.
+// Nos 5–6, N Chadwick, 16 July 2023, Geograph 7780757 (CC BY-SA 2.0).
+// The EA 2019 section gives two high southern stacks over the exposed stair,
+// a low wing reaching nearly to No. 5 and a second pitch behind its mansard.
+const greyStock = 'mixedStock:#e3e5dd:#aba791:0.85',
+  yellowStock = 'mixedStock:#ffffd9:#b7ad90:1',
+  paleStock = 'stock:#ffffea:#d6c3a2:0.66',
+  weathered = 'stock:#c3c4b8:#8d8879:0.97',
+  coping = 'portland:#c7bfa6',
+  moulding = 'honedStone:#e9d6b6',
+  rails = 'enamel:#292b2c'
+const bayFloors: Vec2[] = [
+  [0.55, 1.7],
+  [3, 2.7],
+  [6.38, 3.35],
+]
+const escapeRise = 2.2,
+  escapeDepth = 5
 const six: Town = {
-  line: [0, 12.7],
-  size: [10.2, 14.2, 17.9],
+  line: [0, plans.fronts.six.w],
+  size: [plans.school.depth, 15.1, 18.6],
+  brick: greyStock,
   floor: plans.six.floor,
   door: { ...plans.six.door, high: 3.1, paint: black, arch: true, head: 'ring' },
   bays: [
     {
       ...plans.six.bays[0],
-      top: 9.7,
-      floors: [
-        [0.2, 1],
-        [2.5, 2.3],
-        [6.5, 2.2],
-      ],
+      top: 10.4,
+      floors: bayFloors,
     },
   ],
   open: [
-    { at: [6], y: 2.5, w: 1.25, h: 2.3 },
-    { at: [2, 6], y: 6.5, w: 1.2, h: 2.2 },
-    { at: [2, 6, 10.2], y: 10.5, w: 1.2, h: 2 },
+    { at: [5.5], y: 3, w: 1.25, h: 2.7 },
+    { at: [2, 5.5], y: 6.45, w: 1.2, h: 3 },
+    { at: [2, 5.5, 9], y: 11.1, w: 1.3, h: 2.05 },
   ],
   bands: [
-    [5.6, dress],
-    [13.2, rubbed],
+    [5.95, coping],
+    [13.85, rubbed],
   ],
-  dormers: { at: [2.3, 6.3, 10.3], wide: 1.4, high: 1.4, kind: 'gable' },
-  stacks: [
-    [0.45, 5, 0.8, 2.6, 20],
-    [12.25, 2.6, 0.8, 1.7, 20],
-    [12.25, 6.6, 0.8, 1.7, 20],
-  ],
+  arches: dress,
+  dormers: { at: [2, 5.5, 9], wide: 1.25, high: 1.24, kind: 'gable' },
+  stacks: [[0.45, 5, 0.8, 2.6, 20]],
   ends: rubbed,
-  rear: [2.6, 6.6, 10.5],
+  rear: [2.6, 6.6, 11.1],
 }
+
+// The escape turns through three visible flights. The treads meet the
+// landings at the inner edge of each turn. Rises and handrail radii estimated.
+function escapeStair(k: Kit, w: number) {
+  const x = w + 3.55,
+    z = -escapeDepth,
+    radius = 0.82,
+    foot = plans.school.link.high,
+    rise = escapeRise,
+    count = 13
+  const point = (i: number): P3 => {
+    const t = Math.PI + (2 * Math.PI * i) / count
+    return [x + radius * Math.cos(t), foot + (rise * i) / count + 1, z - radius * Math.sin(t)]
+  }
+  k.rod(x, foot, z, x, foot + 3 * rise + 1, z, 0.055, rails, 6)
+  for (let i = 1; i <= 3 * count; i++) {
+    const angle = Math.PI + (2 * Math.PI * i) / count
+    const [u, h, v] = point(i)
+    k.at(x, h - 1, z, angle, () => k.box(0.42, 0, 0, 0.84, 0.042, 0.31, rails))
+    k.rod(u, h - 1, v, u, h, v, 0.012, rails, 4)
+    k.rod(...point(i - 1), u, h, v, 0.022, rails, 4)
+  }
+  // Projecting landings return along the gable between the chimney breasts.
+  for (let i = 1; i <= 3; i++) {
+    const y = foot + i * rise,
+      run = x - w - radius + 0.13
+    k.box(w + run / 2, y - 0.065, z, run, 0.13, 1.1, iron)
+    for (const a of [z - 0.53, z + 0.53]) {
+      k.box(w + run / 2, y + 1, a, run, 0.034, 0.034, 'metal:#666760')
+      k.rod(w, y - 0.85, a, w + run * 0.55, y - 0.06, a, 0.035, rails, 4)
+      k.box(w + 0.035, y - 0.48, a, 0.085, 0.95, 0.085, rails)
+      for (let j = 1; j <= 5; j++) k.box(w + (run * j) / 5, y + 0.5, a, 0.024, 1, 0.024, rails)
+    }
+  }
+  // Short guard along the exposed edge of the roof access.
+  const end = x - radius
+  k.box((w + end) / 2, foot + 1, z + 0.7, end - w, 0.035, 0.035, rails)
+  for (let i = 1; i <= 7; i++) k.box(w + ((end - w) * i) / 7, foot + 0.5, z + 0.7, 0.022, 1, 0.022, rails)
+}
+
 function sixth(k: Kit) {
   facing(k, ...plans.fronts.six.line, (w) => {
+    const { depth, link } = plans.school
     town(k, six)
-    range(k, [0, w], [0, -10.2], [deep, 14.2], rubbed, 'lr', '')
-    k.at(0, 0, -0.9, 0, () => {
-      const holes = row([w + 1, w + 2.45], 2.4, 1, 1.7)
-      wall(k, [w, w + 3.4], [deep, 5.4], gault, holes)
-      for (const o of holes) sash(k, o, { cols: 1, rows: 1, sill: dress })
-      band(k, [w, w + 3.4], [5.3, 5.46], 0.06, dress)
-      range(k, [w, w + 3.4], [0, -9], [deep, 5.4], gault, 'b')
+    range(k, [0, w], [0, -depth], [deep, 15.1], rubbed, 'l', '')
+    pipe(k, w - 0.46, 14.75)
+    for (const y of [10.52, 13.72, 14.56]) band(k, [0, w], [y, y + 0.08], 0.12, greyStock)
+    // The stone bay has narrow mouldings above its lights and short sill guards.
+    const bay = plans.six.bays[0]
+    k.at(bay.x, 0, bay.size[2], 0, () => {
+      for (const [y, h] of bayFloors) {
+        const o = { x: 0, y, w: 1.2, h }
+        architrave(k, o, 0.09, coping)
+        if (y > 2) guard(k, o, 0.12, 0.34)
+      }
     })
-    // Black spiral stair from the roof of the link
-    const [x, z, foot, top] = [w + 1.3, -5, 5.4, 13]
-    k.rod(x, foot, z, x, top + 1, z, 0.07, iron, 6)
-    for (let i = 0; i < 30; i++) {
-      const t = i * 0.42,
-        y = foot + 0.25 * (i + 1)
-      k.at(x, y, z, t, () => k.box(0.45, 0, 0, 0.9, 0.04, 0.26, iron))
-      k.box(x + 0.88 * Math.cos(t), y + 0.5, z - 0.88 * Math.sin(t), 0.025, 1, 0.025, iron)
+    for (const [at, top] of [
+      [3.45, 19.6],
+      [8.9, 19.4],
+    ]) {
+      chimney(k, [w - 0.15, -at], [0.81, 2.05], [link.high, top], rubbed, 0)
+      k.box(w - 0.15, top - 0.65, -at, 0.94, 0.13, 2.16, weathered)
+      k.box(w - 0.15, top - 0.29, -at, 0.9, 0.18, 2.12, greyStock)
+      k.box(w + 0.23, 10.27, -at, 0.16, 0.12, 2.13, coping)
     }
-    k.box(w + 0.7, top, z, 1.5, 0.06, 1.2, iron)
+    facing(k, [w, 0], [w, -depth], () => {
+      const doors = [1, 2, 3].map((i) => ({ x: escapeDepth, y: link.high + i * escapeRise, w: 0.9, h: 2 }))
+      wall(k, [0, depth], [deep, 15.1], rubbed, doors)
+      // The escape doors are edge-on from the street. Keep the brick
+      // reveals, panelled leaves and projecting handles, omitting the
+      // buried backs and sides of the timber mouldings.
+      for (const { x, y, w, h } of doors) {
+        panel(k, x, y + h / 2, -0.12, w, h, white)
+        panel(k, x, y + (h - 0.07) / 2, -0.11, w - 0.14, h - 0.07, '#505553')
+        for (const s of [-1, 1])
+          for (let j = 0; j < 3; j++) panel(k, x + s * 0.175, y + 0.4 + j * 0.6, -0.098, 0.26, 0.46, '#595d5a')
+        k.box(x + 0.3, y + 1.02, -0.073, 0.05, 0.07, 0.05, 'metal:#b99a55')
+      }
+      band(k, [0, 4.4], [10.22, 10.34], 0.08, coping)
+    })
+    k.at(w, 0, link.out, 0, () => {
+      const pair = [1.38, 4.18],
+        span: Vec2 = [0, link.wide]
+      const upper = row(pair, 2.88, 1.18, 2.05)
+      const lower = row(pair, 0.36, 0.97, 1.45)
+      wall(k, span, [deep, 2.43], weathered, lower)
+      wall(k, span, [2.43, link.high], paleStock, upper)
+      for (const o of lower) {
+        sash(k, o, { cols: 2, rows: 1, sill: dress })
+        flatArch(k, o, greyStock)
+      }
+      for (const [i, o] of upper.entries()) schoolLight(k, o, i, true)
+      band(k, span, [2.36, 2.46], 0.08, coping)
+      band(k, span, [link.high, link.high + 0.16], 0.07, coping)
+      pipe(k, 0.18, 5.25)
+      range(k, span, [0, -link.back - link.out], [deep, link.high], weathered, 'rb')
+      k.box(link.wide - 0.07, link.high + 0.08, -link.back / 2, 0.24, 0.16, link.back, coping)
+      range(k, [0, 0.12], [0, -link.out], [deep, link.high], greyStock, 'l', '')
+    })
+    escapeStair(k, w)
   })
 }
 
-// No. 5: three bays under a slated mansard.
-const five: Town = {
-  line: [0, 10.9],
-  size: [8.2, 11.6, 14.3],
-  floor: plans.five.floor,
-  door: { ...plans.five.door, high: 2.9, paint: turquoise, arch: true, head: 'ring' },
-  open: [
-    { at: [5.45, 8.9], y: 1.9, w: 1.35, h: 1.9 },
-    { at: [1.8, 5.45, 8.9], y: 4.95, w: 1.35, h: 2.35, hood: true },
-    { at: [1.8, 5.45, 8.9], y: 8.7, w: 1.25, h: 1.65 },
-  ],
-  panes: [2, 1],
-  arches: dress,
-  bands: [
-    [4.35, dress],
-    [8.2, dress],
-  ],
-  roof: 'none',
+// The link's sashes have two meeting rails. Those below No. 5's pediments
+// have one high transom and a central stile.
+function schoolLight(k: Kit, { x, y, w, h }: Hole, i: number, link = false) {
+  const mid = y + h / 2
+  const rail = link ? 0.77 : 0.68
+  collegeGlazing(k, x, mid, -0.106, w, h, {
+    style: 'sash',
+    seed: (link ? 5 : 11) + i,
+    curtain: 'none',
+    rail,
+  })
+  // A narrow folded curtain in the left link window and a pale pane in
+  // the middle room of No. 5. Keep the reflection behind the glazing bars.
+  if (link && !i) foldedPane(k, x - w / 2 + 0.08, mid, -0.1, 0.24, h - 0.12, 'glass:#afbbb4')
+  if (!link && i === 1) foldedPane(k, x - w / 2 + 0.08, y + 0.34 * h, -0.1, w / 2 - 0.1, h * 0.64)
+  for (const s of [-1, 1]) {
+    k.box(x + s * (w / 2 - 0.04), mid, -0.075, 0.08, h, 0.09, white)
+    panel(k, x, mid + s * (h / 2 - 0.035), -0.04, w - 0.12, 0.07, white)
+  }
+  if (link) {
+    for (const f of [0.23, rail]) k.box(x, y + h * f, -0.068, w - 0.12, 0.052, 0.07, white)
+  } else {
+    k.box(x, mid, -0.066, 0.093, h - 0.12, 0.075, white)
+    k.box(x, y + h * rail, -0.052, w - 0.12, 0.132, 0.09, white)
+    panel(k, x, y + h * 0.35, -0.044, w - 0.13, 0.032, white)
+  }
+  k.box(x, y - 0.05, 0, w + 0.2, 0.1, 0.3, dress)
 }
+
+// Iron uprights stand against the white-painted, pierced foot of each guard.
+function sillGuard(k: Kit, o: Hole) {
+  guard(k, o, 0.22, 0.43, 0.16)
+  const { x, y, w } = o
+  const pitch = w / 10
+  for (let i = 0; i < 10; i++) {
+    const a = x - w / 2 + i * pitch
+    stroke(k, a, y + 0.013, a + pitch, y + 0.12, 0.235, 0.02, white)
+    stroke(k, a, y + 0.12, a + pitch, y + 0.013, 0.239, 0.02, white)
+  }
+  k.box(x, y + 0.12, 0.22, w + 0.06, 0.023, 0.035, white)
+  k.box(x, y - 0.03, 0.14, w + 0.23, 0.09, 0.24, moulding)
+}
+
+// Lead flashing over a stepped stone cornice, leaving the triangle inset.
+function sashHood(k: Kit, o: Hole) {
+  const { x, y, w, h } = o
+  const base = y + h + 0.17
+  architrave(k, o, 0.15, moulding)
+  pediment(k, x, base, 0.92, 0.36, 0.26, coping)
+  k.box(x, base + 0.01, 0.16, 1.74, 0.052, 0.31, moulding)
+  for (const s of [-1, 1]) {
+    const end = x + s * 0.92
+    k.rod(end, base + 0.097, 0.255, x, base + 0.36, 0.255, 0.04, moulding, 4)
+    k.rod(end, base + 0.142, 0.255, x, base + 0.405, 0.255, 0.025, 'metal:#655e53', 4)
+    k.box(x + s * (w / 2 + 0.035), y + h / 2, 0.07, 0.04, h + 0.09, 0.055, dress)
+  }
+}
+
+function schoolDoor(k: Kit, hall: Hole) {
+  const { x, y, w, h } = hall
+  door(k, hall, turquoise, { over: w / 2, panels: 2 })
+  archRing(k, hall, 0.25, dress)
+  const spring = y + h - w / 2
+  const bead = (i: number): P3 => {
+    const angle = (i * Math.PI) / 12,
+      r = w / 2 + 0.17
+    return [x + r * Math.cos(angle), spring + r * Math.sin(angle), 0.08]
+  }
+  for (let i = 0; i < 12; i++) k.rod(...bead(i), ...bead(i + 1), 0.055, moulding, 5)
+  for (const s of [-1, 1]) {
+    const u = x + s * (w / 2 + 0.12)
+    k.box(u, spring, 0.11, 0.34, 0.1, 0.24, coping)
+    k.box(u, spring - 0.21, 0.06, 0.15, 0.32, 0.16, dress)
+  }
+  k.box(x, y + 0.83, -0.16, 0.32, 0.08, 0.035, rails)
+  k.sign(x, y + 1.42, -0.135, 0.16, 0.16, '5', '#f3f1e6', '#42413f', 0, { border: false })
+  k.at(0, street, 0, 0, () => {
+    const reach = plans.five.door.reach
+    // On the lower side of the entrance, carry the front riser into the
+    // area beneath the flight. The pavement stands higher than the gravel.
+    k.box(x, -0.22, reach / 2, w + 0.48, 0.39, reach - 0.02, coping)
+    flight(k, x, w + 0.5, reach, plans.five.floor, 6)
+    handrails(k, x, w / 2 + 0.22, plans.five.floor, reach)
+  })
+  // Permanent wall sign. The event banner on the garden fence was temporary.
+  const enamel = 'enamel:#63c7c9'
+  k.box(3.04, 3.34, 0.04, 1.25, 1.2, 0.08, enamel)
+  for (const [i, text] of ['stephen perse', 'sixth form'].entries())
+    k.sign(3.04, 3.56 - 0.35 * i, 0.09, 1.1, 0.23, text, 'transparent', white, 0, { border: false })
+  k.box(2.28, 2.35, 0.04, 0.5, 0.28, 0.08, enamel)
+}
+
+// Damp marks below the projecting sills are strongest at their ends.
+// Carry the stock courses across this strip with no overlay or baked sun.
+function sillRunoff(k: Kit, span: Vec2, row: Hole[], bottom: number) {
+  const top = row[0].y
+  const stains: Vec2[] = [[span[0], 0.85]]
+  for (const { x, w } of row) {
+    stains.push([x - w, 1], [x - w / 2, 0.52], [x, 0.74], [x + w / 2, 0.49], [x + w, 1])
+  }
+  stains.push([span[1], 0.86])
+  for (let i = 1; i < stains.length; i++) {
+    const [x, a] = stains[i - 1],
+      [u, b] = stains[i]
+    k.tri([x, bottom, 0], [u, bottom, 0], [u, top, 0], yellowStock, undefined, [1, 1, b])
+    k.tri([x, bottom, 0], [u, top, 0], [x, top, 0], yellowStock, undefined, [1, b, a])
+  }
+}
+
+// No. 5. The third row is close under a deep stone cornice. The slate
+// mansard breaks behind three small flat-topped dormers, below a higher ridge.
 function fifth(k: Kit) {
   facing(k, ...plans.fronts.five.line, (w) => {
-    town(k, five)
-    const back = -8.2
-    band(k, [0, w], [11.35, 11.65], 0.32, dress)
-    range(k, [0, w], [0, back], [deep, 11.6], gault, 'rbl', '')
-    range(k, [0, w], [-0.9, back], [11.6, 14.3], gault, 'rl', '')
-    sheet(k, [[0, 11.65, -0.05], [w, 11.65, -0.05], [w, 14.2, -0.95], [0, 14.2, -0.95]], slates) // prettier-ignore
-    sheet(k, [[0, 14.2, -0.95], [w, 14.2, -0.95], [w, 14.3, back], [0, 14.3, back]], lead) // prettier-ignore
-    range(k, [0, w], [back + 0.05, back], [11.6, 14.3], slates, 'b', '')
-    for (const x of [1.8, 5.45, 8.9]) dormer(k, [x, 12.2, -0.2], 1.7, 1.4, 1.1, slates)
-    chimney(k, [w - 0.4, -3.9], [0.75, 2.4], [14, 17], gault, 5)
-    for (const x of [2.2, 5.5, 8.8])
-      facing(k, [w, back], [0, back], () => [2.4, 5.4, 8.7].forEach((y) => plain(k, x, y, 1, 1.6)))
-  })
-  // Lower rooms along the north side
-  facing(k, ...plans.fifthLine, () => {
-    range(k, [0, 4.9], [-9.7, -16.3], [deep, 6.6], gault, 'rbl')
-    range(k, [0, 3], [-16.3, -23.5], [deep, 6.6], gault, 'rbl')
+    const bays = [2.1, 4.8, 7.53]
+    const { x, wide } = plans.five.door
+    const hall: Hole = { x, y: street + plans.five.floor, w: wide, h: 3, d: 0.24, arch: true }
+    const low = row(bays.slice(1), 1.84, 1.34, 2.13)
+    const middle = row(bays, 5.12, 1.33, 2.54)
+    const upper = row(bays, 9.22, 1.29, 1.8)
+    const cellar = row(bays.slice(1), 0.24, 1.17, 0.62)
+    const face: Vec2 = [0.22, w - 0.23]
+    wall(k, [0, face[0]], [deep, 12.24], weathered)
+    wall(k, [face[1], w], [deep, 12.24], weathered)
+    wall(k, face, [deep, 4.75], yellowStock, [hall, ...cellar, ...low])
+    sillRunoff(k, face, middle, 4.75)
+    wall(k, face, [middle[0].y, 8.25], yellowStock, middle)
+    sillRunoff(k, face, upper, 8.25)
+    wall(k, face, [upper[0].y, 12.24], yellowStock, upper)
+    schoolDoor(k, hall)
+    for (const o of cellar) sash(k, o, { cols: 2, rows: 1, sill: dress })
+    for (const [i, o] of [...low, ...upper].entries()) {
+      sash(k, o, { cols: 2, rows: 1, blind: [0.48, 0.52, 0.98, 0.33, 0][i], sill: '' })
+      architrave(k, o, 0.105, moulding)
+      k.box(o.x, o.y - 0.06, 0.03, o.w + 0.25, 0.12, 0.31, moulding)
+      band(k, [o.x - 0.82, o.x + 0.82], [o.y + o.h + 0.1, o.y + o.h + 0.18], 0.14, coping)
+    }
+    for (const [i, o] of middle.entries()) {
+      schoolLight(k, o, i)
+      sashHood(k, o)
+      sillGuard(k, o)
+    }
+    for (const y of [4.72, 11.43, 11.88]) band(k, [0, w], [y, y + 0.12], 0.15, coping)
+    for (const o of upper) band(k, [o.x - 0.81, o.x + 0.81], [8.9, 9.05], 0.15, dress)
+    for (let i = 0; i < 48; i++) k.box(((i + 0.5) * w) / 48, 11.62, 0.11, 0.095, 0.13, 0.16, dress)
+    band(k, [-0.12, w + 0.12], [11.68, 11.87], 0.32, dress)
+    for (const u of [0.22, w - 0.23]) pipe(k, u, 11.39)
+    const back = -plans.fifthBack,
+      bend = -1.28,
+      ridge = -5.05
+    const roof = 'slate:#afb0b4'
+    range(k, [0, w], [0, back], [deep, 12.24], greyStock, 'rbl', '')
+    sheet(
+      k,
+      [
+        [0, 12.24, 0],
+        [w, 12.24, 0],
+        [w, 13.82, bend],
+        [0, 13.82, bend],
+      ],
+      roof
+    )
+    sheet(
+      k,
+      [
+        [0, 13.82, bend],
+        [w, 13.82, bend],
+        [w, 15.55, ridge],
+        [0, 15.55, ridge],
+      ],
+      roof
+    )
+    sheet(
+      k,
+      [
+        [w, 12.24, back],
+        [0, 12.24, back],
+        [0, 15.55, ridge],
+        [w, 15.55, ridge],
+      ],
+      roof
+    )
+    for (const u of [0, w]) {
+      const end: P3[] = [
+        [u, 12.24, 0],
+        [u, 12.24, back],
+        [u, 15.55, ridge],
+        [u, 13.82, bend],
+      ]
+      sheet(k, u ? end : [end[1], end[0], end[3], end[2]], greyStock)
+    }
+    k.box(w / 2, 12.25, -0.1, w + 0.08, 0.1, 0.34, coping)
+    k.box(w / 2, 13.85, bend, w, 0.08, 0.1, lead)
+    for (const u of bays) dormer(k, [u, 12.27, -0.1], 1.31, 1.12, 1.01, roof)
+    for (const s of [-1, 1]) panel(k, bays[0] + s * 0.3025, 12.83, -0.08, 0.52, 0.94, '#c0c2bd')
+    for (const [z, high] of [
+      [-2.95, 16.12],
+      [-7.5, 15.9],
+    ])
+      chimney(k, [w - 0.38, z], [0.65, 1.2], [13.2, high], greyStock, 0)
+    facing(k, [w, back], [0, back], () => {
+      for (const u of bays) for (const y of [2.4, 5.4, 9.2]) plain(k, u, y, 1, 1.6)
+    })
+    for (const [left, right, near, far] of plans.rearRooms)
+      range(k, [left, right], [-near, -far], [deep, 6.6], greyStock, 'rbl')
   })
 }
 
@@ -543,13 +803,17 @@ function pavementEdge() {
 function* grounds(k: Kit) {
   const edge = pavementEdge()
   // Front areas from the back of the pavement to the walls, in short pieces
-  const areas: [from: number, to: number, wall: Vec2][] = [
+  type Area = [from: number, to: number, wall: Vec2]
+  const strip = ([x, z]: Vec2, [X, Z]: Vec2): Area => [z, Z, [x + 0.08, X + 0.08]]
+  const { at, w } = plans.fronts.six
+  const { wide, out } = plans.school.link
+  const areas: Area[] = [
     [795.2, 808.7, [358.9, 360.8]],
     [808.7, 887.35, [361, 369]],
     [887.35, 902, [371.9, 373]],
-    [908, 920.7, [368.6, 369.9]],
-    [920.7, 923.96, [370.8, 371.2]],
-    [923.96, 934.87, [370.8, 371.8]],
+    strip(...plans.fronts.six.line),
+    strip(at(w, out), at(w + wide, out)),
+    strip(...plans.fronts.five.line),
     [935.4, 957.5, [374.3, 376.4]],
     [961.3, 977.9, [374.7, 376.3]],
   ]
@@ -571,6 +835,7 @@ function* grounds(k: Kit) {
       }
     }
   }
+  railings(k, schoolRail, { high: 1.35, gap: 0.14 })
   for (const [a, b] of east) {
     railings(k, [beside(a, gate), beside(b, gate)], { high: 1.05, gap: 0.2 })
     yield
