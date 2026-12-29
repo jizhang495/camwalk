@@ -38,6 +38,8 @@ GRIDS = (
 MOUND = (-1888, -1520, -1840, -1472, 2)  # Ridgeway, beside Storey's Field
 POND = (-1920, -528, -1840, -480, 1)  # Hauser Forum
 CASTLE = (-224, -928, -160, -864, 2)  # Castle Mound, n314662327
+CHURCHILL = (-1120, -896, -976, -832, 2)  # East and South Court lawn
+INSETS = (MOUND, POND, CASTLE, CHURCHILL)
 WEST, SOUTH, EAST, NORTH = 541250, 255350, 548350, 262200
 NORTH_TILES = {
     'dtm-TL4060.zip': 'f9d45670e93eef604c09cbb25cd2a0abbb44ecd6bec65094e773b34a12ba25f9',
@@ -385,6 +387,18 @@ def castle_mound(x, z, y, ground):
     return level
 
 
+def churchill_lawn(x, z, y, ground):
+    # The long bank on the Madingley Road side of Churchill College is
+    # narrower than a cell of the outer mesh. Keep the supporting triangles
+    # of both court fronts, the covered way and the cycleway unchanged.
+    lawn = mapped('grass', 'w148248124')
+    clear = shapely.distance(lawn.exterior, shapely.points(x, z)) - 4
+    west, north, east, south, _ = CHURCHILL
+    edge = np.minimum.reduce((x-west, east-x, z-north, south-z))
+    weight = ramp(clear / 6) * ramp(edge / 12) * shapely.contains_xy(lawn, x, z)
+    return ground + weight * (y - ground)
+
+
 def inset(dtm, project, coarse, parent, rect):
     # Leave the outer grid exactly as it is. The decoder takes the perimeter
     # from its triangles, so nothing changes outside and the seam stays shut.
@@ -395,6 +409,8 @@ def inset(dtm, project, coarse, parent, rect):
         y = hollow(x, z, y, ground)
     elif rect == CASTLE:
         y = castle_mound(x, z, y, ground)
+    elif rect == CHURCHILL:
+        y = churchill_lawn(x, z, y, ground)
     y[[0, -1]], y[:, [0, -1]] = ground[[0, -1]], ground[:, [0, -1]]
     return y
 
@@ -426,7 +442,7 @@ def generate():
             fit_edge(heights[-1], GRIDS[i-1], rect, data)
         heights.append(data)
     layout = [(rect, i-1) for i, rect in enumerate(GRIDS)]
-    for rect in (MOUND, POND, CASTLE):
+    for rect in INSETS:
         heights.append(np.rint(inset(dtm, project, heights[0], GRIDS[0], rect) * SCALE).astype('<i2'))
         layout.append((rect, 0))
     grids = []

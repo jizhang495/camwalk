@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from generate import (CASTLE, DATUM, DOWNSTREAM, GRIDS, MOUND, POND, ROOT, encode,
+from generate import (CASTLE, DATUM, DOWNSTREAM, GRIDS, INSETS, POND, ROOT, encode,
                       fit_edge, parent_plane, parent_region, relative_height)
 from hydro import deltas
 
@@ -64,10 +64,10 @@ class TerrainTests(unittest.TestCase):
         self.assertEqual(plane[3, 1], .25*0 + .5*4 + .25*20)
         # All insets sit on cell corners of the outer grid.
         west, north, _, _, step = GRIDS[0]
-        for x0, z0, x1, z1, _ in (MOUND, POND, CASTLE):
+        for x0, z0, x1, z1, _ in INSETS:
             self.assertFalse(any((x-west) % step for x in (x0, x1)) or any((z-north) % step for z in (z0, z1)))
         survey = json.loads((ROOT / 'shared/terrainData.json').read_text(encoding='ascii'))
-        self.assertEqual([g['parent'] for g in survey['grids']], [-1, 0, 1, 2, 0, 0, 0])
+        self.assertEqual([g['parent'] for g in survey['grids']], [-1, 0, 1, 2] + [0] * len(INSETS))
 
     def test_castle_mound(self):
         survey = json.loads((ROOT / 'shared/terrainData.json').read_text(encoding='ascii'))

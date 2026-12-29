@@ -100,6 +100,14 @@ test('The Ridgeway mound and the Hauser pond have their surveyed relief', () => 
     assert.ok(terrainHeight(x, z) > 8.9, `ground under the boards and ramp at ${x},${z}`)
 })
 
+test('Churchill College lawn rises behind East Court and falls back towards the cycleway', () => {
+  // The EA bare-earth survey resolves two crests along this narrow bank.
+  near(terrainHeight(-1008, -848) + riverDatum, 15.65, 0.1)
+  near(terrainHeight(-1044, -852) + riverDatum, 16.11, 0.1)
+  near(terrainHeight(-986, -846) + riverDatum, 12.63, 0.12)
+  near(terrainHeight(-1010, -838) + riverDatum, 13.3, 0.15)
+})
+
 test('The Castle Mound steps climb to a walkable plateau above Castle Court', () => {
   const steps = region.roads.find((way) => way.id === 'w32243383')!.points
   const summit = region.pois.find((p) => p.id === 'n314662327')!.point
