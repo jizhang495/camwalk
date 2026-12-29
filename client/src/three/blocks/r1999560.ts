@@ -6,6 +6,7 @@ import { lights } from '../regional/churchillCollegeParts'
 import { band, lining, pierced, wall, type Hole } from '../regional/libraryParts'
 import { lantern, towerLights } from '../regional/mollerTower'
 import { sheet, threshold, walls, type P3 } from '../regional/placeParts'
+import { length } from '../roadPlan'
 import { glazedEntrance } from './shopDisplays'
 import type { BuildingDetail, Elevation } from './types'
 
@@ -80,16 +81,21 @@ const openingHalfWidth = (w: number) => w * 0.27
 
 // The top storey of the octagon is a terrace. A narrow handrail crosses
 // each open bay and the facets of the glass roof rise independently inside.
-function terrace(k: Kit, site: Feature) {
+function terrace(k: Kit, site: Feature, bridgeStart: Vec2) {
   const ring = [...site.points.slice(2, 9), site.holes![0][3]]
   walls(
     k,
     site,
     parapet,
-    ({ w }, _, i) => {
-      // The two connecting ranges stop below the terrace. Close both
-      // exposed sides of the octagon above their roofs.
-      if (i >= 6) quad(k, -w / 2, w / 2, top, terraceFloor, 0, towerStone)
+    ({ w, a }, base, i) => {
+      // One continuous bay wraps behind the two links. Stop the lower
+      // rows at each projecting fascia and leave a stone kerb above the roof.
+      if (i === 6)
+        tower(k, w, base, 8, [
+          [length(a, site.points[9]) - w / 2 - 0.24, deck + 0.06],
+          [length(a, bridgeStart) - w / 2 - 0.11, top + 0.06],
+        ])
+      else if (i === 7) quad(k, -w / 2, w / 2, top, terraceFloor, 0, towerStone)
       const r = openingHalfWidth(w),
         pier = w / 2 - r,
         head = parapet - 1.2
@@ -104,8 +110,8 @@ function terrace(k: Kit, site: Feature) {
         if (i === 4) break
         for (const s of [-1, 1]) {
           const angle = s * Math.atan2(r / 2, 0.95)
-          const length = Math.hypot(r / 2, 0.95)
-          k.box(x + r / 4, terraceFloor + 0.585, -0.18 + s * 0.008, 0.018, length, 0.015, rail, 0, 0, angle)
+          const diagonal = Math.hypot(r / 2, 0.95)
+          k.box(x + r / 4, terraceFloor + 0.585, -0.18 + s * 0.008, 0.018, diagonal, 0.015, rail, 0, 0, angle)
         }
       }
     },
@@ -115,19 +121,49 @@ function terrace(k: Kit, site: Feature) {
   lantern(k, ring, terraceFloor)
 }
 
-function tower(k: Kit, w: number, base: number, side: number) {
-  const r = openingHalfWidth(w),
-    holes: Hole[] = [
-      [-r, r, 0.14, 5.35],
-      [-r, r, 6.9, 12.1],
-    ]
-  pierced(k, [-w / 2, w / 2], [base, terraceFloor], holes, towerStone)
-  for (const hole of holes) {
-    const [, , sill, head] = hole
-    lining(k, hole, 0, -0.17, towerStone)
-    towerLights(k, r, sill, head, side)
-    band(k, -r - 0.06, r + 0.06, sill - 0.074, sill, 0.078, towerStone)
+const tiers: Vec2[] = [
+  [0.14, 5.35],
+  [6.9, 12.1],
+]
+function tower(k: Kit, w: number, base: number, side: number, links: Vec2[] = []) {
+  const r = openingHalfWidth(w)
+  const holes: Hole[] = []
+  for (const [i, [sill, head]] of tiers.entries()) {
+    const link = links[i]
+    if (link) {
+      const [x, y] = link
+      holes.push([-r, x, sill, head], [x, r, y, head])
+      // Line the outside of the stepped opening without an internal jamb.
+      const edge: Vec2[] = [
+        [-r, sill],
+        [x, sill],
+        [x, y],
+        [r, y],
+        [r, head],
+        [-r, head],
+      ]
+      for (const [j, [u, v]] of edge.entries()) {
+        const [a, b] = edge[(j + 1) % edge.length]
+        sheet(
+          k,
+          [
+            [u, v, 0],
+            [a, b, 0],
+            [a, b, -0.17],
+            [u, v, -0.17],
+          ],
+          towerStone
+        )
+      }
+    } else {
+      const hole: Hole = [-r, r, sill, head]
+      holes.push(hole)
+      lining(k, hole, 0, -0.17, towerStone)
+    }
+    towerLights(k, r, sill, head, side, link)
+    band(k, -r - 0.06, link ? link[0] : r + 0.06, sill - 0.074, sill, 0.078, towerStone)
   }
+  pierced(k, [-w / 2, w / 2], [base, terraceFloor], holes, towerStone)
 }
 
 // The lower glazed range has a pale fascia and piers. The darker bridge
@@ -299,8 +335,8 @@ const model: BuildingDetail = {
       const { w } = face
       if (i >= 2 && i <= 7) return tower(k, w, base, i)
       if (i >= 36 && i <= 38) return glazing(k, site, face, base, i === 37, 3.42)
-      if (i === 8) quad(k, -w / 2, w / 2, base, top, 0, towerStone)
-      else if (i === 9) return lobby(k, w, base)
+      if (i === 8) return // Part of the complete tower bay at the links.
+      if (i === 9) return lobby(k, w, base)
       else if (i === 10) lawnWing(k, w, base)
       else if (windows[i]) rooms(k, w, base, windows[i], i)
       else if ([0, 13, 19, 21, 34, 40, 53].includes(i)) glazing(k, site, face, base, false)
@@ -315,6 +351,7 @@ const model: BuildingDetail = {
       site,
       top,
       (face, base, i) => {
+        if (i === 2) return // Far end of the same tower bay.
         if (i === 1) {
           lobby(k, face.w, base)
           upperLink(k, face.w, false)
@@ -329,12 +366,7 @@ const model: BuildingDetail = {
     const left = inset(p[9], court[2])
     const right = inset(p[10], court[1])
     wall(k, left, right, (w) => upperLink(k, w, true))
-    for (const [a, b] of [
-      [court[1], right],
-      [left, court[2]],
-    ])
-      wall(k, a, b, (w) => quad(k, -w / 2, w / 2, deck, top, 0, towerStone))
-    wall(k, p[9], left, (w) => quad(k, -w / 2, w / 2, deck, top, 0, towerStone))
+    wall(k, court[1], right, (w) => quad(k, -w / 2, w / 2, deck, top, 0, towerStone))
     wall(k, right, p[10], (w) => quad(k, -w / 2, w / 2, deck, top, 0, lawnBrick))
     sheet(
       k,
@@ -357,10 +389,10 @@ const model: BuildingDetail = {
       [p[36], p[39]]
     )
     // Stop the lower roof behind the piers so it cannot cross the upper lights.
-    const roof = [...p.slice(0, 3), p[8], p[9], left, right, ...p.slice(10, 37), ...p.slice(39)]
+    const roof = [...p.slice(0, 3), left, right, ...p.slice(10, 37), ...p.slice(39)]
     cover(k, [roof, court], top)
     cover(k, [p.slice(36, 40)], 3.42)
-    terrace(k, site)
+    terrace(k, site, left)
     return true
   },
 }

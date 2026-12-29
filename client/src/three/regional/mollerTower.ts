@@ -10,24 +10,37 @@ const screens = ['glass:#959c96', 'glass:#8e9d97', 'glass:#a2a79f', 'glass:#899b
 const clear = ['glass:#666d68', 'glass:#758381', 'glass:#818c85', 'glass:#727e79']
 const panes = ['glass:#828882', 'glass:#919989', 'glass:#939897', 'glass:#86938a']
 const trim = 'metal:#b7bbb1'
-export function towerLights(k: Kit, r: number, sill: number, head: number, side: number) {
+export function towerLights(k: Kit, r: number, sill: number, head: number, side: number, link?: Vec2) {
   const h = (head - sill) / 7
+  // On the return the attached roof cuts into the bottom right corner.
+  // Keep the original grid pitch through the cut panes.
+  const [end, roof] = link ?? [r, sill]
   for (let i = 0; i < 4; i++) {
     const left = r * (i / 2 - 1)
+    const right = left + r / 2
     for (let j = 0; j < 7; j++) {
       const low = sill + j * h
       const drawn = sill < 1 && (j > 0 || i === 0)
       const tints = drawn ? screens : side === 6 || side === 7 ? panes : clear
       const tint = tints[(side + i * 3 + j * (i + 1)) % tints.length]
-      quad(k, left, left + r / 2, low, low + h, -0.17, tint)
+      if (low < roof) quad(k, left, Math.min(right, end), low, Math.min(low + h, roof), -0.17, tint)
+      if (low + h > roof) quad(k, left, right, Math.max(low, roof), low + h, -0.17, tint)
     }
   }
   for (let i = -2; i <= 2; i++) {
     const x = i * (r / 2 - 0.014)
-    k.box(x, (sill + head) / 2, -0.115, 0.061, head - sill, 0.111, trim)
+    const bottom = x > end ? roof : sill
+    k.box(x, (bottom + head) / 2, -0.115, 0.061, head - bottom, 0.111, trim)
   }
-  for (let j = 0; j <= 7; j++)
-    k.box(0, sill + 0.03 + ((head - sill - 0.06) * j) / 7, -0.111, 2 * r, 0.058, 0.09, trim)
+  for (let j = 0; j <= 7; j++) {
+    const y = sill + 0.03 + ((head - sill - 0.06) * j) / 7
+    const right = y < roof ? end : r
+    k.box((right - r) / 2, y, -0.111, r + right, 0.058, 0.09, trim)
+  }
+  if (link) {
+    k.box(end - 0.03, (sill + roof) / 2, -0.115, 0.06, roof - sill, 0.111, trim)
+    k.box((end + r) / 2, roof + 0.03, -0.111, r - end, 0.058, 0.09, trim)
+  }
 }
 
 // In the field photograph the exposed pyramid is about a fifth of the
