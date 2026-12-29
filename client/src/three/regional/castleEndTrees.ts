@@ -60,10 +60,14 @@ export const gilesTrees: Tree[] = [
 // https://www.geograph.org.uk/photo/6958080 (5 October 2020)
 // https://www.geograph.org.uk/photo/7797445 (28 April 2024)
 // https://www.geograph.org.uk/photo/5342374 (10 December 2016, bare)
+// Keep those bearings. EA TL4055 first returns within 3 m of the three
+// stems reach 14.55, 15.75 and 19.80 m above the ground. The crowns show
+// above the nave in John Sutton's view from the green, 29 October 2019.
+// https://www.geograph.org.uk/photo/6308667
 export const peterTrees: Tree[] = [
   {
     ...stems.beech,
-    h: 11.5,
+    h: 14.5,
     clear: 2.3,
     r: 4.6,
     tints: copper,
@@ -75,32 +79,34 @@ export const peterTrees: Tree[] = [
   },
   {
     ...stems.maple,
-    h: 9,
+    h: 15.7,
     clear: 2.4,
-    r: 3.8,
+    r: 4.6,
     tints: ['#a3a457', '#8b9a51', '#b3a95a', '#76884a'],
     bark: '#5a5044',
-    limbs: 11,
-    sprays: 66,
-    size: 0.66,
+    limbs: 14,
+    sprays: 76,
+    size: 0.78,
     lean: [-0.9, -0.5],
     stems: 2,
   },
   {
     ...stems.sycamore,
-    h: 16,
+    h: 19.8,
     clear: 3,
-    r: 6.2,
+    r: 6.8,
     tints: green,
     bark: '#75604f',
     limbs: 21,
     sprays: 100,
-    size: 0.95,
-    lean: [0.4, -0.3],
+    size: 1.06,
+    lean: [1.3, -0.95],
     stems: 3,
   },
 ]
-// A white-stemmed birch and a weeping cherry, which is in summer leaf here.
+// The birch and two smaller garden crowns in summer leaf. The 2015 view
+// identifies a flowering cherry, but its identity with the one at the east
+// end of the rail in the 2019 view is uncertain. Keep the fork above the walk.
 // https://www.geograph.org.uk/photo/783920 (14 April 2008)
 // https://www.geograph.org.uk/photo/4434676 (18 April 2015, cherry in flower)
 export const greenTrees: Tree[] = [
@@ -118,15 +124,32 @@ export const greenTrees: Tree[] = [
   },
   {
     ...stems.cherry,
-    h: 4.6,
-    clear: 1.7,
-    r: 2.4,
-    tints: bronze,
+    h: 4.23,
+    clear: 2.1,
+    r: 1.95,
+    tints: green,
     bark: '#4c423b',
     limbs: 14,
     sprays: 60,
-    size: 0.5,
-    weep: 1.2,
+    size: 0.38,
+    tight: 0.89,
+    lean: [-0.87, -0.38],
+    weep: 0.29,
+  },
+  {
+    ...stems.house,
+    // The rounded head screens most of the west bow, leaving the upper
+    // window and the second bow clear in Sutton's October 2019 view.
+    h: 2.53,
+    clear: 0.85,
+    r: 1.21,
+    tints: bronze,
+    bark: '#625343',
+    limbs: 10,
+    sprays: 30,
+    size: 0.31,
+    tight: 0.92,
+    lean: [-0.09, -0.12],
   },
 ]
 // Glossy red-stemmed tree on the lawn. It is absent from the 2010 view. The

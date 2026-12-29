@@ -1,12 +1,13 @@
 import { bicycle } from '../furniture'
 import { honeyGreen } from '../regional/castleEndGround'
-import { brick, front, roof, tile } from '../regional/honeyHill'
+import { brick, front, greenTile, roof } from '../regional/honeyHill'
 import type { BuildingDetail } from './types'
 
 // This home stands across the end of its neighbour. Three white lights
 // over a painted panel fill the gable beside Kettle's Yard.
 // https://www.geograph.org.uk/photo/2210783
 // https://www.geograph.org.uk/photo/4434676
+// https://www.geograph.org.uk/photo/6308667 (John Sutton, 29 October 2019)
 export const eaves = 2.45,
   ridge = 5.3
 
@@ -16,7 +17,7 @@ const model: BuildingDetail = {
   partOf: 'w146626436',
   view: [-254.5, -747.5, -256.3, -761, 2.6],
   wall: brick,
-  roof: tile,
+  roof: greenTile,
   eaves,
   roofRise: ridge - eaves,
   mass(k, site) {
@@ -25,7 +26,7 @@ const model: BuildingDetail = {
     front(k, site, p[1], p[2], eaves)
     front(k, site, p[2], p[3], eaves, { windows: [5.4] })
     front(k, site, p[3], p[0], eaves, { windows: [1.5, 3.7, 5.7], doors: [7.4] })
-    roof(k, [p[3], p[0], p[1], p[2]], eaves, ridge, [6.2])
+    roof(k, [p[3], p[0], p[1], p[2]], eaves, ridge, [6.5], greenTile)
     if (k.scope !== 'building') honeyGreen(k, bicycle)
     return true
   },

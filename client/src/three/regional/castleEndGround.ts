@@ -2,7 +2,8 @@ import { ShapeUtils, Vector2 } from 'three'
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { rng } from '../../art/pixel'
-import { terrain, type Kit } from '../kit'
+import { rigid, terrain, type Kit } from '../kit'
+import { foliage, leafyShrub, leafSprays } from '../plants'
 import { length, nearest, roadWidth, yawOf } from '../streetPlan'
 import { localFootway } from './roadSection'
 import {
@@ -12,6 +13,7 @@ import {
   greenWalls,
   honeyBench,
   honeyPosts,
+  houseShrubs,
   peterCheek,
   peterHeight,
   peterWall,
@@ -384,9 +386,24 @@ export function honeyGreen(k: Kit, bicycle: (k: Kit, tint: string, basket: boole
   bush(k, -263.4, -741.4, 2, 2.6, 24)
   bush(k, -266.6, -740.6, 1.7, 2.2, 25)
   bush(k, -265.2, -744.2, 1.9, 2.5, 26)
-  // Evergreens beside the garden of the House
-  bush(k, -250.7, -763.2, 1.25, 2.1, 27)
-  bush(k, -248.8, -762.4, 0.9, 1.4, 28, ['#b7ad4a', '#8d9a49', '#a3a24b', '#7c8f45'])
+  // Sutton, 29 October 2019, https://www.geograph.org.uk/photo/6308667
+  // Clipped evergreens, broad at shoulder height and joined at the skirt.
+  // Short sprays turn out over the lower growth, breaking up the outline.
+  houseShrubs.forEach(([[x, z], width, height], i) => {
+    const leaves = foliage(i ? '#719444' : '#88ad44'),
+      rand = rng(6308667 + i),
+      cards = Math.round(width * height * 22)
+    rigid(k, k.ground(x, z), () => {
+      leafyShrub(k, [x, -0.07, z], width, height * 0.78, leaves, { seed: 27 + i, size: 0.43, cards })
+      leafyShrub(k, [x, height * 0.4, z], width * 0.95, height * 0.66, leaves, {
+        seed: 11 + i,
+        sides: 9,
+        size: 0.37,
+        cards: Math.round(cards * 0.73),
+      })
+      leafSprays(k, [x, height * 0.67, z], width * 0.34, leaves, rand, Math.round(cards * 0.44))
+    })
+  })
   for (const t of greenTrees) broadTree(k, t)
 }
 

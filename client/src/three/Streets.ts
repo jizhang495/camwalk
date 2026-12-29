@@ -33,6 +33,7 @@ import { corpusCoping, corpusGardenWall } from './corpusGardenWall'
 import { lowWalkRail, stairWall } from './typewriterPlan'
 import { darwinHedge, lobbyRail, typewriterStair } from './typewriterStair'
 import { fisherRailings } from './fisherRailings'
+import { littleMaryYard } from './littleMaryYard'
 import { clareBank, clareBankWall } from './clareBankWall'
 import { johnsBoundary } from './regional/johnsIronwork'
 import { paradeForecourt, paradeWall } from './ParadeWall'
@@ -156,6 +157,7 @@ export function ground(k: Kit) {
       if (f.id === 'w134521031' && Math.max(a[0], b[0]) > 82) return
       if (f.id === 'w166139327') return
       if (f.id === 'w158932507') return johnsBoundary(k, a, b, w, yaw)
+      if (f.id === 'w157558420') return littleMaryYard(k, a, w, yaw)
       if (f.id === 'w147488060') {
         // The last two spans face New Court. Join them at the bend.
         if (a === f.points.at(-3)) return darwinHedge(k, f.points.slice(-3))
@@ -171,8 +173,7 @@ export function ground(k: Kit) {
           return boundaryBoards(k, w, Math.min(a[1], b[1]) > 115 && a[1] - b[1] > 50 && a[1] < 190)
         // St Botolph's west boundary is open ironwork. The brick return
         // belongs to the same survey way. Historic England 1126050.
-        const churchyard = f.id === 'w157558420' || f.id === 'w1193313883'
-        if (churchyard || (f.id === 'w133550242' && Math.abs(a[0] - b[0]) < 4)) {
+        if (f.id === 'w1193313883' || (f.id === 'w133550242' && Math.abs(a[0] - b[0]) < 4)) {
           const iron = 'metal:#303535'
           k.box(0, 0.106, 0, w, 0.212, 0.362, 'portland:#b6ab9a')
           k.box(0, 0.244, 0, w, 0.075, 0.414, 'portland:#d2c6b0')

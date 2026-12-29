@@ -87,6 +87,14 @@ const inferred = canopy.missing.map<Marker>(({ id, point: [x, z], tags }) => ({
   point: [id === 'l1664093' ? -355.84 : x, z],
   tags,
 }))
+// Little St Mary's east churchyard, w136333079. EA 1 m canopy peaks
+// [70.83,300.01] and [65.04,292.84]. Stems and spreads estimated from
+// N Chadwick, 16 July 2023, https://www.geograph.org.uk/photo/7780818
+export const littleMaryTree: Marker = {
+  id: 't77808181',
+  point: [69.52, 297.3],
+  tags: { height: '17.65', diameter_crown: '9.4' },
+}
 // New trunks participate in the existing route and capsule queries.
 // The churchyard is enclosed. The yew, trees along Free School Lane and
 // the crown west of the tower are positioned from the street photos.
@@ -102,6 +110,8 @@ const churchyard: Marker[] = [
   { id: 't59136', point: [57, 295.9], tags: { height: '10.4', diameter_crown: '6.1' } },
   { id: 't59137', point: [44, 301], tags: { height: '12.4', diameter_crown: '7.5' } },
   { id: 't59138', point: [30, 307.7], tags: { height: '11.7', diameter_crown: '7.9' } },
+  littleMaryTree,
+  { id: 't77808182', point: [65.55, 292.11], tags: { height: '13.23', diameter_crown: '5.7' } },
 ]
 const sidney: Marker[] = [
   { id: 't59133', point: [144.5, -403], tags: { height: '14.3', diameter_crown: '8.4' } },
@@ -110,6 +120,9 @@ const sidney: Marker[] = [
 ]
 // Local height and spread estimates in metres. Keep the source points and IDs.
 const bankCrowns: Record<string, Marker['tags'] | undefined> = {
+  // Downing Site sundial lawn, https://www.geograph.org.uk/photo/6885212
+  // EA first returns reach 11.46 m. Spread and eastward lean are estimates.
+  n1448453403: { height: '11.46', diameter_crown: '13', crown_lean_x: '2.25' },
   // Christ's New Court magnolia. EA first returns reach 8.74 m west of
   // the mapped stem beside the stair, https://www.geograph.org.uk/photo/7018193
   n14157627933: { height: '8.7', diameter_crown: '6.8', crown_lean_x: '-1.15' },
