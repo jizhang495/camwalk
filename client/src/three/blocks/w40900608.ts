@@ -1,6 +1,7 @@
 import type { BuildingDetail } from './types'
 import { sedgwickCourt } from '../Sedgwick'
 import { sedgwickNorth } from './sedgwickNorthRange'
+import { corner, courtEnd, sedgwickReturn } from './haddonCourt'
 
 // The laboratory return, viewed from Downing Place.
 // https://www.greatercambridgeplanning.org/media/ambp0xt2/downing-place.pdf#page=1
@@ -11,8 +12,16 @@ export default {
   wall: 'stock:#be907d',
   extra(k, _, h) {
     sedgwickCourt(k, h)
+    courtEnd(k, 1)
   },
   facade(k, { x, z, w, h, yaw }) {
+    // Court-facing end of the Haddon Library and short stepped return.
+    if (Math.hypot(x - 277.785, z - 119.765) < 0.15) return true
+    if (Math.hypot(x - 281.275, z - 119.46) < 0.15) {
+      corner(k, w, h)
+      return true
+    }
+    if (Math.hypot(x - 291.16, z - 116.275) < 0.15) sedgwickReturn(k, w, h)
     // The Downing Street wall runs uninterrupted from p27 to p25.
     if (w > 55 && Math.cos(yaw) < -0.9) {
       sedgwickNorth(k, w, h)

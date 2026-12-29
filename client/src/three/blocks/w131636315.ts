@@ -1,4 +1,6 @@
 import type { Kit } from '../kit'
+import { sheet, type Point } from './botolphMasonry'
+import { courtFront, courtPitch, courtRadius, courtSpring, courtLintel } from './haddonCourt'
 import type { BuildingDetail } from './types'
 
 // Downing Street, looking south across n311289669. See the site record for
@@ -13,12 +15,17 @@ const bays = [-3.04, 0.47, 3.98]
 const spring = 2.02
 const radius = 1.45
 const depth = 7.98
+const centre = bays[1]
 
 // Continuous reveals and mouldings. The short radial joints belong to the
 // outer stone ring, leaving the inside of the arch smooth.
 function arch(k: Kit, x: number) {
-  function point(i: number, r: number, z: number): [number, number, number] {
+  // The court mouths flare out behind the narrower iron gates. Keep the
+  // old street section and its keystones at z = 0.
+  const rearX = centre + ((x - centre) * courtPitch) / 3.51
+  function point(i: number, r: number, z: number): Point {
     const a = (i * Math.PI) / 26
+    if (z === -depth) return [rearX + courtRadius * Math.cos(a), courtSpring + courtRadius * Math.sin(a), z]
     return [x + r * Math.cos(a), spring + r * Math.sin(a), z]
   }
   for (let i = 0; i < 26; i++) {
@@ -26,18 +33,26 @@ function arch(k: Kit, x: number) {
     const b = point(i + 1, radius, 0)
     const c = point(i, radius, -depth)
     const d = point(i + 1, radius, -depth)
-    k.tri(a, b, c, shade)
-    k.tri(b, d, c, shade)
-    for (const z of [0, -depth]) {
-      const p = point(i, radius, z)
-      const q = point(i + 1, radius, z)
-      k.tri(p, q, [p[0], 3.94, z], worn)
-      k.tri(q, [q[0], 3.94, z], [p[0], 3.94, z], worn)
-      for (const r of [radius, radius + 0.22]) k.rod(...point(i, r, z), ...point(i + 1, r, z), 0.052, stone, 6)
-    }
+    const soffit = 'honedStone:#746150'
+    sheet(k, a, b, d, c, soffit, 0.65, 0.87)
+    sheet(k, b, a, [a[0], 3.94, 0], [b[0], 3.94, 0], worn)
+    sheet(k, c, d, [d[0], courtLintel, -depth], [c[0], courtLintel, -depth], worn)
+    for (const r of [radius, radius + 0.22]) k.rod(...point(i, r, 0), ...point(i + 1, r, 0), 0.052, stone, 6)
     k.tri(a, b, point(i, radius + 0.22, 0.025), stone)
     k.tri(b, point(i + 1, radius + 0.22, 0.025), point(i, radius + 0.22, 0.025), stone)
     if (i % 2 === 1) k.rod(...point(i, radius, 0.031), ...point(i, radius + 0.22, 0.031), 0.009, shade, 4)
+  }
+  // The two visible ribs follow the changing vault section.
+  for (const t of [0.38, 0.74]) {
+    const u = x + t * (rearX - x),
+      y = spring + t * (courtSpring - spring),
+      r = radius + t * (courtRadius - radius)
+    const rib = (i: number): Point => [
+      u + r * Math.cos((i * Math.PI) / 13),
+      y + r * Math.sin((i * Math.PI) / 13),
+      -t * depth,
+    ]
+    for (let i = 0; i < 13; i++) k.rod(...rib(i), ...rib(i + 1), 0.059, shade, 5)
   }
   k.box(x, 3.59, 0.057, 0.216, 0.297, 0.16, stone)
   for (const side of [-1, 1]) {
@@ -70,15 +85,22 @@ function gate(k: Kit, x: number) {
 }
 
 function pier(k: Kit, x: number) {
-  k.box(x, 1.97, -depth / 2, 0.61, 3.94, depth, shade)
-  for (const z of [0, -depth]) {
-    const face = z === 0 ? 0.176 : z - 0.176
-    for (let j = 0; j < 10; j++) k.box(x, 0.195 + j * 0.39, z, 0.608, 0.383, 0.27, j < 2 ? worn : stone)
-    for (const y of [0.19, 0.67, spring]) k.box(x, y, z, 0.747, y < 0.3 ? 0.38 : 0.11, 0.48, worn)
-    k.cyl(x, 2.23, face, 0.103, 0.146, 2.89, stone)
-    for (const y of [0.79, 3.62, 3.72]) k.cyl(x, y, face, 0.194, 0.172, 0.108, worn)
-    k.box(x, 3.864, face, 0.448, 0.156, 0.478, stone)
+  const rearX = centre + ((x - centre) * courtPitch) / 3.51
+  for (const s of [-1, 1]) {
+    const a = x + s * 0.305,
+      b = rearX + s * (courtPitch / 2 - courtRadius)
+    const front: Point = [a, 0, 0],
+      back: Point = [b, 0, -depth]
+    const high: Point = [a, 3.94, 0],
+      end: Point = [b, courtLintel, -depth]
+    if (s < 0) sheet(k, front, high, end, back, 'honedStone:#766455')
+    else sheet(k, back, end, high, front, 'honedStone:#766455')
   }
+  for (let j = 0; j < 10; j++) k.box(x, 0.195 + j * 0.39, 0, 0.608, 0.383, 0.27, j < 2 ? worn : stone)
+  for (const y of [0.19, 0.67, spring]) k.box(x, y, 0, 0.747, y < 0.3 ? 0.38 : 0.11, 0.48, worn)
+  k.cyl(x, 2.23, 0.176, 0.103, 0.146, 2.89, stone)
+  for (const y of [0.79, 3.62, 3.72]) k.cyl(x, y, 0.176, 0.194, 0.172, 0.108, worn)
+  k.box(x, 3.864, 0.176, 0.448, 0.156, 0.478, stone)
 }
 
 function libraryBay(k: Kit, x: number, h: number) {
@@ -112,27 +134,6 @@ function dormer(k: Kit, x: number, h: number) {
   })
 }
 
-function clock(k: Kit, h: number) {
-  const copper = 'metal:#75a79c'
-  const gilt = 'metal:#deb469'
-  k.at(bays[1], h + 3.22, -2.91, 0, () => {
-    k.box(0, 0.08, 0, 1.58, 2.58, 1.47, copper)
-    k.cyl(0, 0, 0.76, 0.688, 0.688, 0.094, iron, 32, Math.PI / 2)
-    for (let i = 0; i < 12; i++) {
-      const a = (i * Math.PI) / 6
-      k.box(0.566 * Math.sin(a), 0.566 * Math.cos(a), 0.82, 0.053, 0.143, 0.038, gilt, 0, 0, -a)
-    }
-    k.rod(0, 0, 0.85, -0.323, 0.332, 0.85, 0.032, gilt)
-    k.rod(0, 0, 0.85, 0.184, 0.143, 0.85, 0.043, gilt)
-    k.box(0, 1.36, 0, 1.51, 1.13, 1.49, lead)
-    for (let i = 0; i < 6; i++) k.box(0, 0.83 + i * 0.197, 0, 1.585, 0.068, 1.562, stone)
-    for (const x of [-0.76, 0, 0.76]) k.box(x, 1.34, 0.77, 0.082, 1.14, 0.093, stone)
-    k.box(0, 1.98, 0, 1.815, 0.17, 1.79, stone)
-    k.cyl(0, 2.4, 0, 0.138, 1.261, 0.751, copper, 4, 0, Math.PI / 4)
-    k.cyl(0, 2.96, 0, 0.02, 0.089, 0.47, lead)
-  })
-}
-
 export default {
   id: 'w131636315',
   name: 'Downing Site',
@@ -150,27 +151,25 @@ export default {
   },
   extra(k, _, h) {
     k.at(266.76, 0, 115.74, Math.PI + Math.atan2(4.54, 10.57), () => {
-      k.box(0.69, (h + 3.93) / 2, -3.99, 11.49, h - 3.93, depth, brick)
+      k.box(0.69, (h + courtLintel) / 2, -3.99, 11.49, h - courtLintel, depth, brick)
+      k.box(0.69, (courtLintel + 3.93) / 2, -0.25, 11.49, courtLintel - 3.93, 0.5, brick)
       k.box(0.69, 0.021, -3.99, 11.49, 0.08, depth, 'flags:#978d80')
-      k.box(6.21, 1.97, -3.99, 0.426, 3.94, depth, worn)
+      k.box(6.21, 1.97, -0.25, 0.426, 3.94, 0.5, worn)
       for (const x of [-4.795, -1.285, 2.225, 5.735]) pier(k, x)
       for (const x of bays) {
         arch(k, x)
         gate(k, x)
         libraryBay(k, x, h)
-        k.at(x, 0, -depth, Math.PI, () => libraryBay(k, 0, h))
       }
-      for (const z of [0, -depth]) {
-        for (const y of [3.965, 4.319, h - 1.55, h - 0.24]) k.box(0.69, y, z, 11.53, 0.124, 0.426, stone)
-        k.box(0.69, 4.142, z, 11.53, 0.231, 0.311, worn)
-        k.box(0.69, 4.434, z, 11.53, 0.076, 0.51, lead)
-        for (const y of [7.61, 10.37]) k.box(0.69, y, z, 11.51, 0.148, 0.072, stone)
-        k.box(0.69, h - 1.152, z, 11.53, 0.612, 0.239, worn)
-        k.box(0.69, h - 0.757, z, 11.53, 0.134, 0.516, stone)
-        k.box(0.69, h - 0.1, z, 11.53, 0.098, 0.526, lead)
-      }
+      k.at(centre, 0, -depth, Math.PI, () => courtFront(k, h))
+      for (const y of [3.965, 4.319, h - 1.55, h - 0.24]) k.box(0.69, y, 0, 11.53, 0.124, 0.426, stone)
+      k.box(0.69, 4.142, 0, 11.53, 0.231, 0.311, worn)
+      k.box(0.69, 4.434, 0, 11.53, 0.076, 0.51, lead)
+      for (const y of [7.61, 10.37]) k.box(0.69, y, 0, 11.51, 0.148, 0.072, stone)
+      k.box(0.69, h - 1.152, 0, 11.53, 0.612, 0.239, worn)
+      k.box(0.69, h - 0.757, 0, 11.53, 0.134, 0.516, stone)
+      k.box(0.69, h - 0.1, 0, 11.53, 0.098, 0.526, lead)
       // Cartouche above the middle arch, with a traffic sign on its left jamb.
-      const centre = bays[1]
       k.box(centre, 4.207, 0.32, 0.643, 0.69, 0.217, shade)
       k.box(centre, 4.142, 0.44, 0.398, 0.398, 0.083, worn, 0, 0, Math.PI / 4)
       k.box(centre, 4.239, 0.465, 0.477, 0.101, 0.094, stone)
@@ -180,11 +179,9 @@ export default {
       k.cyl(-1.285, 1.762, 0.341, 0.288, 0.288, 0.058, '#e4decf', 28, Math.PI / 2)
       k.cyl(-1.285, 1.762, 0.377, 0.262, 0.262, 0.024, '#b43328', 28, Math.PI / 2)
       k.box(-1.285, 1.762, 0.394, 0.397, 0.088, 0.016, '#fbf8eb')
-      for (const side of [-1, 1])
-        k.box(0.69, h + 1.974, -3.99 + side * 2, 11.61, 0.157, 5.772, 'slate:#dc9b83', (side * Math.PI) / 4)
+      k.box(0.69, h + 1.974, -1.99, 11.61, 0.157, 5.772, 'slate:#dc9b83', Math.PI / 4)
       for (const x of [-5.046, 6.426]) k.tri([x, h, 0], [x, h, -depth], [x, h + 3.98, -3.99], brick)
       for (const x of [bays[0], bays[2]]) dormer(k, x, h)
-      clock(k, h)
     })
   },
 } satisfies BuildingDetail
