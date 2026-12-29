@@ -2,13 +2,51 @@ import { rng } from '../../../art/pixel'
 import { city, type Vec2 } from '../../../geo'
 import { clareBank } from '../../clareBankPlan'
 import { absolute, rigid, type Kit } from '../../kit'
-import { foliage, leafCard, leafyShrub } from '../../plants'
+import { foliage, leafCard, leafyShrub, type Foliage } from '../../plants'
 import { length } from '../../roadPlan'
 import { broadTree } from '../castleEndTrees'
 import type { Place } from '../placePainters'
 import { hedge } from '../placeParts'
-import { ivy, onWall } from '../tennisCourtWall'
+import { onWall } from '../tennisCourtWall'
 import garden, { bench, lawnTree, shrubs } from './plans/clareBankGarden'
+
+// The Cam is at a fixed level. Drape a tapered leafy core beneath the
+// crest, with individual sprays following it down to the scattered tips.
+// The local origin is at the lip of the coping, facing the river.
+function trailingIvy(k: Kit, width: number, drop: number, seed: number, { core, tints, light = 1 }: Foliage) {
+  const rand = rng(Math.round(seed * 100))
+  const n = Math.ceil(width / 0.25)
+  let fall = 0
+  for (let i = 0; i < n; i++) {
+    const x = (i / n - 0.5) * width
+    const end = ((i + 1) / n - 0.5) * width
+    const next = Math.sin((Math.PI * (i + 1)) / n) * drop * (0.42 + rand(0.38))
+    const a: [number, number, number] = [x, -fall, 0.032]
+    const b: [number, number, number] = [end, -next, 0.032]
+    const c: [number, number, number] = [end, 0.08, 0]
+    const d: [number, number, number] = [x, 0.08, 0]
+    const ua: Vec2 = [x, -fall],
+      ub: Vec2 = [end, -next],
+      uc: Vec2 = [end, 0.08],
+      ud: Vec2 = [x, 0.08]
+    k.tri(a, b, c, core, [ua, ub, uc], [0.92, 0.92, 1.48])
+    k.tri(a, c, d, core, [ua, uc, ud], [0.92, 1.48, 1.48])
+    for (let j = 0; j < 7; j++) {
+      const t = rand()
+      const along = x + t * (end - x)
+      const y = 0.09 - (j === 0 ? 1 : rand()) * (fall + (next - fall) * t)
+      const lean = rand(0.4) - 0.2
+      const reach = 0.25 + rand(0.23)
+      leafCard(
+        k,
+        (u, v) => [along + 0.13 * u + lean * v, y - reach * v, 0.043 + 0.08 * v],
+        tints[(i + j) % tints.length],
+        [0.8 * light, 1.45 * light]
+      )
+    }
+    fall = next
+  }
+}
 
 // The winter and March views show bare stretches of coping between trailing
 // plants. In July 2023 the leaves spill over the wall in much broader mounds.
@@ -21,11 +59,11 @@ function* riverPlants(k: Kit) {
     .map(([x, z]) => [x - 0.18, z])
   const corner = length(line[0], line[1]) + length(line[1], line[2])
   const groups: [fromCorner: number, wide: number, drop: number, rise: number, tint: string][] = [
-    [-1.19, 1.74, 1.45, 0.83, '#668742'],
-    [0.24, 2.05, 2.18, 0.98, '#4e7637'],
-    [2.39, 1.48, 0.81, 0.67, '#719044'],
-    [4.08, 2.27, 1.32, 0.93, '#788d54'],
-    [5.74, 1.92, 1.78, 0.77, '#637f40'],
+    [-1.19, 1.74, 1.45, 0.83, '#78964c'],
+    [0.24, 2.05, 2.18, 0.98, '#668840'],
+    [2.39, 1.48, 0.81, 0.67, '#84a155'],
+    [4.08, 2.27, 1.32, 0.93, '#8da25e'],
+    [5.74, 1.92, 1.78, 0.77, '#759144'],
     [7.31, 2.3, 1.02, 0.89, '#97a856'],
     [9.07, 1.65, 0.71, 0.72, '#87994c'],
     [12.49, 1.43, 0.65, 0.48, '#799448'],
@@ -36,15 +74,16 @@ function* riverPlants(k: Kit) {
   ]
   for (const [d, wide, drop, rise, tint] of groups) {
     const run = corner - d
-    const { x, z } = onWall(line, run)
-    ivy(k, line, run, wide, clareBank.low - k.ground(x, z), drop, tint)
-    absolute(k, () =>
-      leafyShrub(k, [x + 0.27, clareBank.low - 0.17, z], wide * 0.69, rise, foliage(tint), {
+    const { x, z, yaw } = onWall(line, run)
+    const leaves = foliage(tint)
+    absolute(k, () => {
+      k.at(x, clareBank.low, z, yaw, () => trailingIvy(k, wide, drop, run, leaves))
+      leafyShrub(k, [x + 0.27, clareBank.low - 0.17, z], wide * 0.69, rise, leaves, {
         seed: run,
-        size: 0.26,
+        size: 0.31,
         cards: 39,
       })
-    )
+    })
     yield
   }
 }
