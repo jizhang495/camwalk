@@ -42,6 +42,25 @@ export default {
       {
         ...front,
         front: 8,
+        // John Sutton, 29 May 2024, https://www.geograph.org.uk/photo/7784875
+        // The exposed frame fixes the bend and the two intermediate slab
+        // lines. Carry the existing brick detail round at those levels.
+        // The photograph predates the cladding and glazing.
+        bands: [front.bands[0], [5.98, 0.145, 'brick:#d1c3a9'], [9.04, 0.145, 'brick:#d1c3a9'], front.bands[1]],
+        // Estimate the wider spans between columns on Appleton Way.
+        // Each run totals 900 shares. The doors and service panels stay
+        // centred at 350 and 750, as on the original nine-bay grid.
+        widths: {
+          7: [106, 94, 104, 92, 133, 108, 65, 96, 102],
+          8: [104, 99, 99, 96, 103, 110, 92, 94, 103],
+        },
+        recesses: {
+          7: { deep: 0.24, sill: 0.035 },
+          8: { deep: 0.28, sill: 0.035 },
+        },
+        // Two wider lights share the open span next to the Ridgeway
+        // corner. Keep the existing inset balconies and stair screen.
+        sizes: { ...front.sizes, W: [2.55, 2.27, 3] },
         walls: {
           0: ['.FBwFJF', '...wFFF'],
           1: ['FwBFJ', 'FwFFF'],
@@ -49,7 +68,7 @@ export default {
           5: ['FJwBF', 'FFwFF'],
           6: ['F.w'],
           7: ['JFPFRFFwF', 'FFPLFFFDw'],
-          8: ['wFJgFRFPF', 'wFFDFFFLF'],
+          8: ['wFJgFRPWW', 'wFFDFFFLF'],
           9: ['FJwFR', 'FFwFF'],
         },
         solar: 10,

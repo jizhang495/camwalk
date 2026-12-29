@@ -49,7 +49,8 @@ export default {
     [2, -1, 34, 'lamp'],
     [2, -1, 62, 'pole'],
     [2, -1, 74, 'lamp'],
-    [2, -1, 101, 'lamp'],
+    // Beyond the paired signs, looking north in https://www.geograph.org.uk/photo/8297976.
+    [2, -1, 89.3, 'lamp'],
   ],
   // Marked bays along the hedges, 2015 to 2019.
   parking: [

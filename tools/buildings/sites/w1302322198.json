@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "S2, southern frontage",
+      "address": "Dobb Way, Eddington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Eddington,_newly_built_-_geograph.org.uk_-_8247619.jpg",
+      "windows": "John Sutton, 4 February 2026, CC BY-SA 2.0. Eight stacks of deep openings continue through the bronze top floor. Narrow vertical lights in buff brick are paired towards the east end, followed by a pale grid."
+    },
+    {
+      "name": "S2 seen north from the Ridgeway",
+      "source": "https://commons.wikimedia.org/wiki/File:Ridgeway_cyclepath,_Eddington_-_geograph.org.uk_-_8286196.jpg",
+      "windows": "Hugh Venables, 17 March 2026, CC BY-SA 2.0. Confirms the eight stacks, broad blank west pier, contrasting upper band and pale end. The construction fence and containers obscure part of the ground floor."
+    }
+  ],
+  "issues": [
+    "Front bay centres were estimated by projecting both views onto the mapped 85.67 m wall. The positions, widths, recess depths, rails and cladding finishes are approximate. The exact material of the pale frame is uncertain.",
+    "Retained the existing five-storey estimate, ground openings, podium and garden setback. No direct measurement of the completed roof or rear elevations is available from these views."
+  ],
+  "lastVerified": "2026-12-29"
+}

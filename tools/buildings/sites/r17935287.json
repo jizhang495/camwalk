@@ -7,6 +7,12 @@
       "windows": "The 2025 frontal photograph shows full height glass between white fins, each pane skewed behind its fin. It also shows the white bands, the diagonal at the inside stair, the open corner terrace and the bronze lecture theatre. The Architects’ Journal stair detail gives the fin size, spacing and skew."
     },
     {
+      "name": "Public wing · ramp approach to the south entrance",
+      "address": "J J Thomson Avenue, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7820129",
+      "windows": "Jim Barton, 7 July 2024, CC BY-SA 2.0. From the turn of ramp w1302278425 the pale terrace joints continue across its soffit. Glazed doors and a dark panel sit below the named canopy at the north end of piazza w1302270332. Two grey service doors face the passage underneath. The eastern bay beside the pier has closely spaced louvres above a pale glazed band, with an indoor stair visible below."
+    },
+    {
       "name": "Public wing · north end",
       "address": "J J Thomson Avenue, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:The_Ray_Dolby_Centre,_J_J_Thomson_Avenue_-_geograph.org.uk_-_8100915.jpg",
@@ -34,11 +40,12 @@
     }
   ],
   "issues": [
+    "The south entrance lettering spans about two thirds of the pale fascia in the 2024 photograph. The blue and green reflections, door frames, service wall divisions, terrace joint spacing and visible stair tread count are estimates. The later 2025 photographs and sections govern the lobby, shield, lecture theatre, storey levels and stair landings.",
     "The public wing’s north glazing widths, recesses, low frames obscured by shrubs and reflective colours are scaled or inferred from one oblique view. The separate north wing’s far elevation, north plant block and covered yard remain estimates.",
     "The north link parapet follows the 2025 section at 13.8 m. The 2018 report states 16.6 m.",
     "The first, third and fourth plant blocks repeat the photographed second block at their mapped widths. Stair heights of 17.6, 18, 21 and 18 m scale from the sections.",
     "Roof finish, rooflights and roof plant positions are estimates. The green roof areas are not shown.",
     "The mapped terrain is from December 2019, during excavation. The ground floor stands at 13.35 m above the Cam datum, so exposed plinths along the avenue are taller than they should be."
   ],
-  "lastVerified": "2026-12-28"
+  "lastVerified": "2026-12-29"
 }

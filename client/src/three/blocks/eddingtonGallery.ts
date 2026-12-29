@@ -1,10 +1,11 @@
 import type { Kit } from '../kit'
 import { panel, reveal, shelf, wall } from '../regional/eddingtonElevations'
+import { windowGlass } from '../wallPanel'
 
 // Lot M3. The terrace widths, alternating pier positions and window
 // groupings follow Hill's January 2026 plans and illustrated elevations.
 // https://theicon-eddington.co.uk/wp-content/uploads/The-Icon-Brochure-LR-2-2-26.pdf
-export const buff = 'stock:#ecd5b3',
+export const buff = 'stock:#f1ffff:#d7dddf:0.23',
   chalk = 'paintedStock:#ede9de',
   frame = 'metal:#463d36'
 export const floor = 3.17,
@@ -16,11 +17,22 @@ const glass = ['glass:#455260', 'glass:#52606a', 'glass:#3d4954', 'glass:#756c62
 // Slim opening light beside a fixed pane, three leaves to a terrace or
 // a single stair light with its transom below centre. The liner wraps
 // continuously around all four edges.
-export function light(k: Kit, x: number, b: number, w: number, h: number, panes: number, z = 0, depth = 0.122) {
+export function light(
+  k: Kit,
+  x: number,
+  b: number,
+  w: number,
+  h: number,
+  panes: number,
+  z = 0,
+  depth = 0.122,
+  sky?: string
+) {
   const y = b + h / 2,
     seed = Math.round(7 * Math.abs(x) + 3 * y)
   panel(k, x, y, z + 0.019, w, h, frame)
-  panel(k, x, y, z + 0.039, w - 0.118, h - 0.11, glass[seed % glass.length])
+  if (sky) windowGlass(k, x, y, z + 0.039, w - 0.118, h - 0.11, 0, false, sky)
+  else panel(k, x, y, z + 0.039, w - 0.118, h - 0.11, glass[seed % glass.length])
   reveal(k, x, y, w, h, z + 0.016, z + depth, '#786756')
   shelf(k, x, b + 0.016, w + 0.052, z + 0.021, z + depth + 0.031, frame)
   if (panes === 1) {
@@ -33,6 +45,32 @@ export function light(k: Kit, x: number, b: number, w: number, h: number, panes:
     for (const side of [-1, 1]) panel(k, x + (side * w) / 6, y, z + 0.063, 0.064, h - 0.104, frame)
     if (seed % 3 === 1) panel(k, x, b + 0.795, z + 0.074, w - 0.112, 0.056, frame)
   }
+}
+
+// The narrow opening lights face the notch on both stacks. Only these
+// casements have a transom. The fixed pane reflects the sky in one piece.
+export function southLight(k: Kit, x: number, b: number, side: -1 | 1) {
+  const w = 2.68,
+    h = 2.36,
+    y = b + h / 2
+  const high = b > ground + 2 * floor
+  const opening = side > 0 ? 'glass:#8bc8fc' : 'glass:#accfdf'
+  const fixed = side > 0 ? 'glass:#7bc6ff' : 'glass:#a2cff0'
+  const head = side > 0 && b > deck + floor ? 'glass:#e5dbcf' : opening
+  const outside = x + side * 0.85
+  panel(k, x, y, 0.016, w, h, 'metal:#252830')
+  windowGlass(k, x - side * 0.45, y, 0.031, 1.65, h - 0.14, 0, !high, high ? fixed : 'glass:#365663')
+  windowGlass(k, outside, b + 0.46, 0.031, 0.84, 0.78, 0, !high, high ? opening : 'glass:#3f6170')
+  windowGlass(k, outside, b + 1.61, 0.031, 0.84, 1.36, 0, !high, high ? head : 'glass:#506972')
+  reveal(k, x, y, w, h, 0.014, 0.143, 'metal:#373634')
+  // The bright inner bead stops short of the dark outer reveal.
+  for (const s of [-1, 1]) {
+    panel(k, x + s * (w / 2 - 0.072), y, 0.047, 0.034, h - 0.108, 'metal:#e5e7e6')
+    panel(k, x, y + s * (h / 2 - 0.072), 0.047, w - 0.178, 0.036, 'metal:#e5e7e6')
+  }
+  k.box(x + side * 0.4, y, 0.065, 0.071, h, 0.071, frame)
+  k.box(outside, b + 0.89, 0.066, 0.86, 0.078, 0.073, frame)
+  k.box(x, b - 0.012, 0.084, w + 0.072, 0.065, 0.19, 'metal:#a6a8a3')
 }
 
 export function rail(k: Kit, x: number, b: number, w: number, z: number) {
@@ -48,7 +86,7 @@ function loggia(k: Kit, x: number, b: number, w: number, half: boolean) {
     bottom = b + 2.53 - h,
     front = half ? 0.51 : 0.92
   light(k, x, bottom, w, h, 3, 0, 0.13)
-  reveal(k, x, bottom + h / 2, w + 0.025, h + 0.03, 0.129, front, 'stock:#b59b7c')
+  reveal(k, x, bottom + h / 2, w + 0.025, h + 0.03, 0.129, front, 'stock:#c8cfd7:#b9b7b4:0.32')
   k.box(x, bottom - 0.049, front / 2, w + 0.29, 0.119, front + 0.06, half ? buff : frame)
   k.box(x, b + 2.61, front / 2, w + 0.29, 0.14, front + 0.06, buff)
   for (const side of [-1, 1])
@@ -128,11 +166,45 @@ export function cricketFront(k: Kit, w: number, grade: (x: number) => number) {
 const north = ['WBbNSBbNSB', 'WbBSNbBSNb', 'WBbNSBBWWb', 'WBBWWBBWWB']
 const south = ['bWWBBWWBBWWbbNSBN', 'bWWBBWWBbNWbBSNbb', 'bWWBBWWBBWWbbNSBN', '...........bBWWBW']
 
-function run(k: Kit, x: number, b: number, type: string, w: number) {
+// Most of the avenue railings are flush with the masonry. The projecting
+// metal pair near the corner and one lower platform stand clear of it.
+function avenueBay(k: Kit, x: number, pitch: number, level: number, type: string, projects = false) {
+  const b = ground + level * floor
+  const bottom = level ? b : -2.04
+  const head = level === 4 ? top : b + floor
+  const width = pitch - 0.88
+  if (projects) {
+    panel(k, x, (head + bottom) / 2, 0, pitch, head - bottom, buff)
+    light(k, x, b + 0.11, width, 2.42, 3, 0, 0.122, 'glass:#758b99')
+    k.box(x, b - 0.076, 0.728, width + 0.16, 0.162, 1.5, frame)
+    k.box(x, b - 0.17, 0.728, width + 0.093, 0.046, 1.442, 'matte:#a49b8b')
+    rail(k, x, b, width + 0.1, 1.426)
+    for (const side of [-1, 1]) {
+      const end = x + side * (width / 2 + 0.05)
+      k.box(end, b + 0.521, 1.426, 0.056, 1.052, 0.056, frame)
+      k.at(end, 0, 0.725, (side * Math.PI) / 2, () => rail(k, 0, b, 1.402, 0))
+    }
+  } else if (type === 'B' || type === 'b') {
+    const half = type === 'b'
+    const sill = b + (half ? 0.71 : 0.06)
+    const lintel = b + 2.53
+    for (const side of [-1, 1])
+      panel(k, x + side * (width / 2 + 0.22), (head + bottom) / 2, 0, 0.44, head - bottom, buff)
+    panel(k, x, (bottom + sill) / 2, 0, width, sill - bottom, buff)
+    panel(k, x, (head + lintel) / 2, 0, width, head - lintel, buff)
+    k.at(0, 0, half ? -0.51 : -0.92, 0, () => loggia(k, x, b, width, half))
+  } else {
+    panel(k, x, (head + bottom) / 2, 0, pitch, head - bottom, buff)
+    run(k, x, b, type, pitch, level >= 3)
+  }
+}
+
+function run(k: Kit, x: number, b: number, type: string, w: number, upper = false) {
   if (type === 'B' || type === 'b') loggia(k, x, b, w - 0.88, type === 'b')
   else if (type === 'S') light(k, x, b + 1.31, 1.14, 1.2, 1)
   else if (type === 'N') light(k, x, b + 0.21, 1.13, 2.3, 1)
-  else if (type === 'W') light(k, x, b + 0.234, w - 0.91, 2.29, 2)
+  else if (type === 'W')
+    light(k, x, b + 0.234, w - 0.91, 2.29, 2, 0, 0.122, upper ? 'glass:#98cae8' : undefined)
 }
 
 export function avenue(k: Kit, w: number, edge: number, grade: (x: number) => number) {
@@ -155,17 +227,19 @@ export function avenue(k: Kit, w: number, edge: number, grade: (x: number) => nu
       }
       panel(k, x, base + h - 0.64, 0.073, pitch, 0.058, frame)
       k.box(x, base - 0.25, 0.051, pitch, 0.5, 0.131, 'stone:#aba18c')
-    } else if (j === 0 || j === 7) {
-      entrance(k, x, step + 0.03, pitch - 0.32, j === 7 ? 2.71 : 3.49, true)
-    } else if (j < 7) {
-      run(k, x, ground, ['', 'N', 'S', 'b', 'B', 'N', 'W'][j], pitch)
     } else {
-      light(k, x, ground + 0.2, 1.14, 2.3, 1)
-      light(k, x, step + 0.125, j === 16 ? 1.1 : 2.38, ground - step - 0.34, j === 16 ? 1 : 3)
-      rail(k, x, step + 0.014, pitch - 0.02, 0.154)
+      avenueBay(k, x, pitch, 0, '.NSbBNW'[j] ?? '')
+      if (j === 0 || j === 7) entrance(k, x, step + 0.03, pitch - 0.32, j === 7 ? 2.71 : 3.49, true)
+      else if (j > 7) {
+        light(k, x, ground + 0.2, 1.14, 2.3, 1)
+        light(k, x, step + 0.125, j === 16 ? 1.1 : 2.38, ground - step - 0.34, j === 16 ? 1 : 3)
+        rail(k, x, step + 0.014, pitch - 0.02, 0.154)
+      }
     }
     for (const [level, row] of (straight ? south : north).entries()) {
-      run(k, x, ground + (level + 1) * floor, row[j + offset], pitch)
+      if (straight)
+        avenueBay(k, x, pitch, level + 1, row[j], (j === 15 && level >= 2) || (j === 12 && level === 1))
+      else run(k, x, ground + (level + 1) * floor, row[j + offset], pitch)
     }
   }
   if (straight) {

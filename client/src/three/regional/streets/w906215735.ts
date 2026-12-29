@@ -68,8 +68,15 @@ export default {
       {
         ...court,
         front: 0,
-        // Five storeys on the map, the last set back in bronze.
-        top: { back: 1.15, high: 2.96, wall: 'zinc:#85725c', usual: ['FwF'] },
+        wall: 'brick:#b28f69:#c5b59d:0.82',
+        frame: '#4b4742',
+        panel: 'zinc:#5a5042',
+        rail: '#52483a',
+        sheetFrames: true,
+        // The bronze top continues the Dobb Way balcony stacks. Retain
+        // the setback facing the garden. See places/dobbGarden for the
+        // street openings in Geograph 8247619 and 8286196 (2026).
+        top: { back: 1.15, keep: [0, 1, 2, 5], high: 2.96, wall: 'zinc:#705f32', usual: ['FwF'] },
         walls: {
           0: ['FRFPwFFgFFJFRFFJFRFPgFFRFPFF', 'FLFPFFFDFFLFFFFFFFPLDFFFPLFF'],
           3: ['FFPwRFF', 'FLPwLFF'],

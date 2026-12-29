@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Lot 3A, projecting head",
+      "address": "Turing Way, Eddington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Turing_Way,_Eddington_-_geograph.org.uk_-_7729275.jpg",
+      "windows": "Hugh Venables, 16 March 2024, CC BY-SA 2.0. A tall shaded recess and pale piers are visible below the projecting street end. A small square light with a white lining sits high on the sunlit return."
+    },
+    {
+      "name": "Northwest corner of Lot 3A",
+      "source": "https://commons.wikimedia.org/wiki/File:Eddington%2C_nearer_completion_on_Turing_Way_-_geograph.org.uk_-_7479293.jpg",
+      "windows": "John Sutton, 10 May 2023, CC BY-SA 2.0. The right edge of the image shows tall white reveals on the upper floors at the northwest corner and recessed brickwork below."
+    }
+  ],
+  "issues": [
+    "The EA 1 m samples include 16.6–17 m at the street head and 15.3–15.9 m further in. Horizontal registration differs from the mapped outline. The existing 15.52 m model roof is retained pending a verified stepped profile.",
+    "The depth of the shaded bay, its supports and door glazing are estimates. Both views partly obscure the ground floor. The planned doorway axis, approach and solid outline are retained."
+  ],
+  "lastVerified": "2026-12-29"
+}

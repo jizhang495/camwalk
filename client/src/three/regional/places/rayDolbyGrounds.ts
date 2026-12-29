@@ -2,6 +2,7 @@ import { ShapeUtils, Vector2 } from 'three'
 import { rng } from '../../../art/pixel'
 import { foundationLevel } from '../../foundations'
 import { rigid, terrain, type Kit } from '../../kit'
+import { clump, leafCard } from '../../plants'
 import { cycleStand, sheet, type P3 } from '../placeParts'
 import type { Place } from '../placePainters'
 import {
@@ -16,13 +17,15 @@ import {
   riser,
   stair,
   stairFoot,
+  toMap,
   upperRamp,
   type UV,
 } from '../rayDolbyDecks'
 import { dolbySite, grid, tint } from '../rayDolbyPlan'
-import { columns, meadowEdge, meadowPosts } from './plans/rayDolbyGrounds'
-import { soffit } from '../rayDolbyParts'
+import { columns, gardenStands, gardenTrees, meadowEdge, meadowPosts } from './plans/rayDolbyGrounds'
+import { joints, soffit } from '../rayDolbyParts'
 import { bush, featherGrass, lavender, leaves } from '../rayDolbyPlants'
+import { hoops } from '../sidgwickFurniture'
 
 // Raised piazza, stair, ramp and gardens of the Ray Dolby Centre.
 //
@@ -30,6 +33,8 @@ import { bush, featherGrass, lavender, leaves } from '../rayDolbyPlants'
 // Architects' Journal (September 2025). The stair, glass, benches, planter and bank
 // follow photographs on the Jestico + Whiles and Concrete Centre pages (2025) and
 // Geograph 7706197 (Hugh Venables, 7 February 2024).
+// Jim Barton, 7 July 2024, https://www.geograph.org.uk/photo/7820129
+// shows the east fascia joints, four hoops and the low garden from the ramp.
 //
 // Estimates: wall and step heights, ramp gradient, plant species, rack
 // positions, seats beside the rooflights, walls below the deck steps, the north-east
@@ -60,7 +65,7 @@ const buff = 'plaster:#e3d8c2',
 type P = [u: number, v: number, y: number]
 
 /** A face looking up, with paving squared to the building. */
-function top(k: Kit, ring: P[], finish: string) {
+function top(k: Kit, ring: P[], finish: string, uv?: (u: number, v: number) => UV) {
   const [a, b, c] = ring
   const up = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0
   const points = up ? ring : [...ring].reverse()
@@ -72,7 +77,7 @@ function top(k: Kit, ring: P[], finish: string) {
       q,
       r,
       finish,
-      face.map(([u, v]): UV => [u, v])
+      face.map(([u, v]): UV => (uv ? uv(u, v) : [u, v]))
     )
   }
 }
@@ -95,7 +100,7 @@ const block = (
 ) => k.box((u0 + u1) / 2, (low + high) / 2, -(v0 + v1) / 2, u1 - u0, high - low, v1 - v0, finish)
 
 /** Paving or grass that follows the ground, given by U and V. */
-function drape(k: Kit, outline: UV[], y: number, finish: string) {
+function drape(k: Kit, outline: UV[], y: number, finish: string, uv?: (u: number, v: number) => UV) {
   terrain(k, () =>
     grid(k, () => {
       const ring = outline.map(([u, v]) => new Vector2(u, v))
@@ -103,7 +108,8 @@ function drape(k: Kit, outline: UV[], y: number, finish: string) {
         top(
           k,
           face.map((i): P => [...outline[i], y]),
-          finish
+          finish,
+          uv
         )
     })
   )
@@ -201,6 +207,8 @@ function piazzaDeck(k: Kit) {
     for (const u of lines(s, a, b)) line(rect(u - 0.012, u + 0.012, c, d))
     for (const v of lines(e, c, d)) line(rect(a, b, v - 0.012, v + 0.012))
   }
+  // About three metres between the seams facing the garden.
+  joints(k, [gap.n, n], [under, deck - 0.03], [-11.65, -8.65, -5.65, -2.65], [], -e + 0.008)
   glazedRail(k, [n, w - 0.1, deck], [s, w - 0.1, deck])
   glazedRail(k, [-42.5, e + 0.1, deck], [gap.s, e + 0.1, deck])
   glazedRail(k, [gap.n, e + 0.1, deck], [n, e + 0.1, deck])
@@ -378,7 +386,8 @@ const outerTop = (u: number) => Math.max(kerb, lower(u) + 0.12)
 const innerTop = (u: number) => lower(u) + 0.72
 const backTop = (u: number) =>
   u < -45 ? mix(1.05, deck - 0.06, (u - bank.south) / 9.6) : Math.max(upper(u) + 0.12, innerTop(u))
-const outerBed = (u: number, v: number) => mix(kerb, outerTop(u), (v + 3.7) / (u > bank.end ? 5.4 : 2.3)) - 0.06
+const outerBed = (u: number, v: number) =>
+  u > bank.end ? mix(kerb - 0.06, 2.04, (v + 3.75) / 5.45) : mix(kerb, outerTop(u), (v + 3.7) / 2.3) - 0.06
 const innerBed = (u: number, v: number) =>
   mix(innerTop(u), backTop(u), (v - 0.85) / (u < -45 ? 4.8 : 2.85)) - 0.06
 
@@ -431,6 +440,12 @@ function plant(k: Kit, u: number, v: number, y: number, seed: number) {
   if (kind > 4) bush(k, u, y, -v, size, seed, leaves[seed % 2 ? 'green' : 'dark'])
   else if (kind === 3) lavender(k, u, y, -v, size, seed)
   else featherGrass(k, u, y, -v, size * 1.1, seed)
+}
+
+// Lower, greener tufts by the garden steps than on the long dry bank.
+function sedge(k: Kit, u: number, v: number, y: number, seed: number) {
+  const tint = ['#829441', '#65753a', '#9b9a4c'][seed % 3]
+  clump(k, [u, y, -v], 0.31 + (seed % 5) * 0.032, 0.88 + (seed % 4) * 0.046, tint, { seed, cards: 7 })
 }
 
 function plantedBank(k: Kit) {
@@ -600,11 +615,22 @@ function* planting(k: Kit) {
       for (let v = -3.4; v < (u > bank.end + 0.3 ? 1.4 : -1.5); v += 0.7) {
         seed = (seed * 37 + 11) % 997
         if (seed % 9 === 0 || (u > bank.end - 0.4 && u < bank.end + 0.5)) continue
-        plant(k, u + ((seed % 5) - 2) * 0.07, v + ((seed % 7) - 3) * 0.05, outerBed(u, v), seed)
+        const x = u + ((seed % 5) - 2) * 0.07,
+          west = v + ((seed % 7) - 3) * 0.05
+        if (u > bank.end) sedge(k, x, west, outerBed(x, west), seed)
+        else plant(k, x, west, outerBed(u, v), seed)
       }
     })
     if (++row % 15 === 0) yield
   }
+  // The bed widens at the turn. Follow the top edge behind the pale coping.
+  onDeck(k, () => {
+    for (let i = 0; i < 6; i++) {
+      const u = bank.end + 0.62 + i * 0.52,
+        v = 1.25 - (i % 2) * 0.09
+      bush(k, u, outerBed(u, v), -v, 0.71 + (i % 3) * 0.08, i + 12, i % 2 ? leaves.green : leaves.dark)
+    }
+  })
   for (let u = -55.8; u < bank.turn - 0.2; u += 0.74) {
     onDeck(k, () => {
       for (let v = 1.15; v < (u < -45.3 ? 5.5 : 3.5); v += 0.72) {
@@ -695,6 +721,7 @@ function cycleStore(k: Kit) {
       for (let u = -30.2; u < -17.6; u += 1.2) cycleStand(k, u, -16.2)
     })
   )
+  hoops(k, toMap(gardenStands[0]), toMap(gardenStands.at(-1)!), gardenStands.length, [0])
   const paints = ['metal:#35516b', 'metal:#7b2f33', 'metal:#3b3d40', 'metal:#58705a']
   for (const [i, [u, v]] of [
     [-44.7, 16.2],
@@ -728,6 +755,43 @@ function evergreens(k: Kit, u0: number, u1: number, v0: number, v1: number, step
   })
 }
 
+// The young trees branch low, with several upright stems inside each
+// planting bed. The ordinary regional trees supply the crowns above.
+function gardenStems(k: Kit) {
+  const rand = rng(431)
+  for (const [u, v, height, spread] of gardenTrees)
+    rigid(k, k.ground(u, -v), () => {
+      for (let i = 0; i < 5; i++) {
+        const angle = i * 2.4 + rand(0.42)
+        const reach = spread * (0.15 + rand(0.11)),
+          rise = height * (0.57 + rand(0.23))
+        const dx = Math.cos(angle) * reach,
+          dz = Math.sin(angle) * reach
+        k.rod(u + dx * 0.13, -0.04, -v + dz * 0.13, u + dx, rise, -v + dz, 0.015, 'bark:#674938', 5)
+        for (let j = 0; j < 13; j++) {
+          const t = 0.21 + j * 0.062,
+            a = angle + j * 2.4
+          const x = u + dx * (0.13 + 0.87 * t),
+            z = -v + dz * (0.13 + 0.87 * t)
+          const c = Math.cos(a),
+            s = Math.sin(a),
+            length = 0.32 + rand(0.23)
+          const look = j % 3 ? leaves.green : leaves.dark
+          leafCard(
+            k,
+            (w, h) => [
+              x + length * (c * 0.55 * h - s * 0.3 * w),
+              rise * t + length * h,
+              z + length * (s * 0.55 * h + c * 0.3 * w),
+            ],
+            look.tints[(i + j) % look.tints.length],
+            [0.52, 1.03]
+          )
+        }
+      }
+    })
+}
+
 function gardens(k: Kit) {
   // Pocket garden, running under the deck and the open corner to the glass link.
   // It tucks under the first step.
@@ -748,7 +812,9 @@ function gardens(k: Kit) {
       [-12.75, 5.9],
     ],
     -0.033,
-    'flags:#c9c3b6'
+    'flags:#e4dabf',
+    // Long axes run across the walk in roughly 340 mm courses.
+    (u, v) => [v, -1.32 * u]
   )
   // The gravel of The Green runs up to the ramp and the first step.
   drape(k, rect(-58.2, -55.3, -4.2, 18.6), -0.034, 'aggregate:#fbe0b4')
@@ -759,28 +825,37 @@ function gardens(k: Kit) {
     [-10.7, -7.2, 1.2, 4.4],
     [-4.2, -1.4, -3.2, 4],
   ]) {
-    drape(k, rect(u0, u1, v0, v1), 0.01, bark)
-    evergreens(k, u0, u1, v0, v1)
+    drape(k, rect(u0, u1, v0, v1), 0.01, 'grass:#746f42')
+    grid(k, () => {
+      let seed = Math.round(-100 * u0)
+      for (let u = u0 + 0.31; u < u1 - 0.16; u += 0.55)
+        for (let v = v0 + 0.31; v < v1 - 0.16; v += 0.55) {
+          seed = (seed * 41 + 7) % 991
+          const x = u + ((seed % 5) - 2) * 0.055,
+            west = v + ((seed % 7) - 3) * 0.04
+          rigid(k, k.ground(x, -west), () => {
+            if (seed % 12 === 0) bush(k, x, 0, -west, 0.83, seed, leaves.dark)
+            else sedge(k, x, west, 0, seed)
+          })
+        }
+    })
   }
-  grid(k, () => {
-    for (const [u, v, size] of [
-      [-4.9, 5.3, 1.9],
-      [-4.2, 4.7, 1.3],
-      [-5.4, 4.7, 1.2],
-    ])
-      rigid(k, k.ground(u, -v), () => bush(k, u, -0.03, -v, size, u, leaves.dark))
-  })
+  grid(k, () => gardenStems(k))
   terrain(k, () =>
     grid(k, () => {
-      k.box(-6.6, 0.42, -4.5, 0.55, 0.1, 2.2, oak)
+      // Five weathered seat boards on the original pair of steel supports.
+      for (let i = 0; i < 5; i++)
+        k.box(-6.824 + i * 0.112, 0.42, -4.5, 0.102, 0.1, 2.2, i % 2 ? 'matte:#897866' : 'matte:#7c7162')
       for (const v of [3.7, 5.3]) k.box(-6.6, 0.18, -v, 0.45, 0.4, 0.14, iron)
-      // Lines of light set in the paving.
+      // Daylight on the narrow diffusers and their dark channels.
       for (const [u, v] of [
         [-5.6, -1.8],
         [-5.6, 9],
         [-12, 9],
-      ])
-        k.box(u, 0.002, -v, 0.07, 0.02, 2.4, '!#fff0cf')
+      ]) {
+        k.box(u, -0.023, -v, 0.07, 0.042, 2.4, 'metal:#635e54')
+        k.box(u, -0.002, -v, 0.032, 0.012, 2.38, 'light:#b2a993')
+      }
     })
   )
   rigid(k, level + ground(-0.9, -3.4), () => grid(k, () => twinBin(k, -0.75, -3.6, 0)))
