@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Blank Street",
+      "address": "54 Sidney Street",
+      "source": "https://www.blankstreet.com/en-GB/en-US/locations",
+      "windows": "At the Market Passage corner, the entrance sits diagonally between two wide shop windows. The low sills, stepped green fascia, hanging sign and divided windows down the lane follow the earlier café. The operator lists Blank Street here. The lettering, fittings and stock are estimates."
+    },
+    {
+      "name": "Ryman",
+      "address": "53 Sidney Street",
+      "source": "https://www.ryman.co.uk/storefinder/ryman-cambridge/stationery/arts-crafts/art-materials",
+      "windows": "The neighbouring red fascia and stationery shop glazing continue along Sidney Street towards Lakeland."
+    }
+  ],
+  "issues": [
+    "Hugh Venables, 25 January 2023, https://www.geograph.org.uk/photo/7393569 and https://www.geograph.org.uk/photo/7393572 (CC BY-SA 2.0) show Real Eating Co. before the change of tenant. They establish the corner joinery, Market Passage plaque, counter lighting and pendant above the seating.",
+    "The post-refit colours and layout need a current street photograph. The shallow displays and threshold fit outside the solid wall. The upper storeys and neighbouring Ryman retain existing photographic detail."
+  ],
+  "lastVerified": "2026-12-29"
+}

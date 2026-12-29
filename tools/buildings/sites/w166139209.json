@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Green Street return",
+      "address": "1–2 Green Street",
+      "source": "https://commons.wikimedia.org/wiki/File:1_And_2,_Green_Street.jpg",
+      "windows": "Magnus Manske, undated, uploaded in 2016. A blue door and a six-by-four window stand under a projecting blind. Above, curled iron guards run across both pairs of sashes in grey buff brick. A dark plinth continues below the next white-painted bay with a sash and narrow service door. The supermarket fascia starts beyond the second drainpipe."
+    },
+    {
+      "name": "Sainsbury’s corner",
+      "address": "Green Street and Sidney Street",
+      "source": "https://www.geograph.org.uk/photo/3363338",
+      "windows": "Hugh Venables shows the dark plinth, high transom, white fascia, street sign and white-painted upper brick towards Sidney Street. Ian Rob, 5 August 2007, shows the return looking west at https://www.geograph.org.uk/photo/519036."
+    }
+  ],
+  "issues": [
+    "Historic England groups Nos. 1 and 2 with 46 Sidney Street at https://historicengland.org.uk/listing/the-list/list-entry/1126221. The main supermarket entrance is on w13864475. The OSM footprint extends beyond this return.",
+    "Kim Fyson shows the pale grid on 2 September 2002 at https://www.geograph.org.uk/photo/4002176 and 28 April 2006 at https://www.geograph.org.uk/photo/3989644. Mr Ignavy, 25 October 2021, shows the blue door, lead hood and near guard beside Modish at https://www.geograph.org.uk/photo/7023920.",
+    "Manske shows a darker interior behind the same grid. The current screening, door recesses, upper window spacing and stock behind the supermarket displays are uncertain. The Sidney Street corner retains its earlier projection."
+  ],
+  "lastVerified": "2026-12-29"
+}

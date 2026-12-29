@@ -12,6 +12,9 @@ import { sidneyPhotos } from './sidneyPhotos'
 import { length, yawOf } from './streetPlan'
 import { bicycle } from './furniture'
 import { waterstonesFront, waterstonesThreshold } from './WaterstonesFront'
+import { woollenMill } from './woollenMill'
+import { greenStreetReturn } from './greenStreetReturn'
+import { sidneyCafe, sidneyCafeBlade, sidneyCafeMenu } from './sidneyCafe'
 import { grocerEnd, grocerRow } from './sidneyGrocerPlan'
 
 // OSM outlines in street-facing order. Split walls at the actual changes
@@ -217,12 +220,7 @@ export const northSidneyPlates: Plate[] = [
     height: 640,
     gain: 2.15,
     paint(p) {
-      // Hugh Venables' 1920px corner view, expressed in the shared 960px grid.
-      // The door sits behind the two projecting pilasters. The menu board and
-      // the double-sided blade each use their own patch in the same draw call.
-      p.patch(coffee, 0, 1, 0.045, 2.36, [345, 320, 454, 324, 453, 513, 344, 513], 0.064)
-      p.patch(coffee, 0, 1, 2.36, 3.08, [344, 257, 457, 264, 457, 320, 344, 317], 0.223)
-      p.patch(turn, 0, 1, 0.055, 2.36, [472, 304, 502, 314, 499, 460, 472, 462], 0.181)
+      // The café below now uses modelled glass, lettering and displays.
       // Fit separately photographed glass within the frames. Vary roller
       // blind heights and leave a single reflection of the ceiling lights.
       for (const [wall, count] of upperBays) {
@@ -258,52 +256,8 @@ export const northSidneyPlates: Plate[] = [
           }
         }
       }
-      for (const wall of [sideWindow, cafe]) {
-        p.patch(
-          wall,
-          0.025,
-          wall === sideWindow ? 0.79 : 0.975,
-          2.36,
-          3.08,
-          [3, 266, 236, 259, 237, 313, 3, 319],
-          0.222
-        )
-        p.patch(wall, 0.065, 0.795, 0.24, 2.36, [15, 324, 189, 321, 189, 458, 14, 458], 0.069)
-        const pier = span(wall, 0.795, 1)
-        p.patch(pier, 0.015, 0.986, 0.068, 2.36, [265, 315, 337, 315, 337, 534, 265, 531], 0.221)
-      }
-      p.patch(sideWindow, 0.805, 0.974, 2.426, 2.784, [266, 292, 323, 292, 323, 312, 266, 313], 0.24)
       // Pub and theatre direction board around the corner above the fascia.
       p.patch(sideWindow, 0.616, 0.753, 4.01, 6.78, [214, 0, 256, 0, 256, 164, 211, 166], 0.121)
-      for (const s of [-1, 1]) {
-        p.level = base(cafe)
-        const point = (z: number) => level(cafe, blade.x + s * 0.054, z)
-        const face: Wall =
-          s === 1 ? [point(blade.far), point(blade.near)] : [point(blade.near), point(blade.far)]
-        p.patch(face, 0, 1, blade.base, blade.top, [545, 250, 594, 247, 594, 307, 545, 308], 0)
-        p.level = menuLevel()
-        const side = (x: number) => level(cafe, menu.x + x, menu.z + s * 0.035)
-        const h = menu.width * 0.5
-        p.patch(
-          [side(-h * 0.72 * s), side(h * 0.72 * s)],
-          0,
-          1,
-          0.926,
-          1.111,
-          [532, 434, 572, 435, 572, 451, 532, 451],
-          0
-        )
-        p.patch([side(-h * s), side(h * s)], 0, 1, 0.173, 0.919, [527, 454, 573, 455, 568, 525, 520, 521], 0)
-      }
-      p.patch(
-        [level(cafe, -0.127, 0.527), level(cafe, 0.161, 0.527)],
-        0,
-        1,
-        0.113,
-        0.524,
-        [479, 489, 515, 487, 515, 537, 479, 539],
-        0
-      )
       p.level = base(ryman)
       p.patch(ryman, 0, 1, 0, 3.78, [601, 286, 675, 320, 672, 450, 600, 460])
       // Use the actual shop's window stock behind the rails. Split the
@@ -401,33 +355,6 @@ export const northSidneyPlates: Plate[] = [
     },
   },
   {
-    file: 'wool',
-    wall: mill,
-    height: 1280,
-    gain: 0.94,
-    paint(p) {
-      p.patch(mill, 0, 1, 4.01, 10.35, [118, 282, 821, 331, 902, 783, 54, 783], 0.102)
-      p.patch(mill, 0, 1, 2.46, 4.01, [54, 783, 902, 783, 924, 965, 40, 959], 0.102)
-      p.patch(mill, 0, 0.202, 0, 2.46, [40, 959, 197, 959, 176, 1235, 20, 1246], 0.102)
-      p.patch(mill, 0.202, 0.421, 0, 2.46, [222, 963, 397, 962, 387, 1141, 208, 1153], 0.102)
-      p.patch(mill, 0.421, 0.66, 0, 2.46, [397, 961, 494, 960, 495, 1196, 390, 1213], 0.102)
-      p.patch(mill, 0.66, 1, 0, 2.46, [611, 959, 904, 960, 913, 1197, 617, 1207], 0.102)
-    },
-  },
-  {
-    file: 'green',
-    wall: green,
-    height: 1200,
-    gain: 0.97,
-    paint(p) {
-      p.patch(green, 0, 1, 4, 10.35, [566, 235, 851, 307, 843, 590, 574, 571])
-      p.patch(green, 0, 1, 2.79, 4, [573, 571, 766, 583, 766, 629, 582, 621])
-      for (let i = 0; i < 3; i++)
-        p.patch(green, i / 3, (i + 1) / 3, 0, 2.79, [609, 633, 695, 635, 699, 765, 623, 765])
-    },
-  },
-
-  {
     file: 'grocer-corner',
     wall: corner,
     height: 720,
@@ -435,9 +362,6 @@ export const northSidneyPlates: Plate[] = [
     paint(p) {
       p.patch(corner, 0, 1, 4, 11.65, [202, 1, 426, 1, 425, 255, 202, 217])
       p.patch(corner, 0, 1, 0, 4, [197, 219, 425, 257, 418, 409, 191, 409])
-      p.patch(greenReturn, 0, 1, 4, 11.65, [4, 1, 199, 1, 199, 215, 4, 246])
-      for (let i = 0; i < 3; i++)
-        p.patch(greenReturn, i / 3, (i + 1) / 3, 0, 4, [0, 249, 156, 220, 151, 469, 0, 452])
       p.level = base(shoe)
       p.patch(shoe, 0, 1, 4, 12.3, [434, 4, 529, 54, 533, 276, 436, 263])
     },
@@ -726,7 +650,6 @@ function details(k: Kit) {
       k.box(w * 0.5, 3.424, 0.106, w + 0.08, 0.709, 0.252, greenPaint)
       for (const y of [3.767, 3.088]) k.box(w / 2, y, 0.19, w + 0.084, 0.052, 0.137, castIron)
       k.box(w * 0.5, 2.718, 0.111, w + 0.035, 0.735, 0.208, greenPaint)
-      k.box(w * 0.5, 1.206, 0.013, w + 0.02, 2.412, 0.055, greenPaint)
       if (wall === turn) k.box(w * 0.5, 1.219, 0.084, w, 2.361, 0.171, greenPaint)
       for (const x of [0, w]) {
         k.box(x, 7.05, 0.055, 0.047, 6.43, 0.062, 'stone:#c6ad8b')
@@ -735,31 +658,15 @@ function details(k: Kit) {
         k.box(x, 0.176, 0.164, 0.168, 0.283, 0.261, greenPaint)
       }
     })
-  for (const wall of [sideWindow, cafe, ...displayWindows])
-    at(wall, (w) => {
-      const display = displayWindows.includes(wall)
-      const left = 0.065 * w,
-        right = (display ? 0.93 : 0.795) * w
-      k.box((left + right) * 0.5, 0.149, 0.127, right - left, 0.22, 0.226, greenPaint)
-      k.box((left + right) * 0.5, 0.264, 0.178, right - left + 0.092, 0.055, 0.221, castIron)
-      k.box(left * 0.5, 1.202, 0.123, left, 2.38, 0.196, greenPaint)
-      k.box((w + right) * 0.5, 1.202, 0.12, w - right, 2.38, 0.192, greenPaint)
-      if (display) {
-        k.box((left + right) * 0.5, 1.314, 0.066, right - left, 2.096, 0.029, 'cafeWindow:#cf9768')
-        k.box(w / 2, 1.32, 0.144, 0.058, 2.123, 0.106, castIron)
-      }
-      for (const x of [left, right]) k.box(x, 1.301, 0.153, 0.055, 2.122, 0.17, castIron)
-    })
-  at(coffee, (w) => {
-    k.box(w / 2, 0.061, 0.205, w, 0.085, 0.411, 'stone:#837867')
-    k.box(w / 2, 0.156, 0.128, w - 0.2, 0.1, 0.125, castIron)
-    for (const x of [0.153, w - 0.153]) k.box(x, 1.211, 0.137, 0.087, 2.401, 0.18, greenPaint)
-    k.rod(0.223, 0.831, 0.277, 0.223, 1.248, 0.277, 0.016, 'metal:#b5996c')
-    for (const y of [0.831, 1.248]) k.rod(0.223, y, 0.168, 0.223, y, 0.277, 0.014, 'metal:#b5996c')
-  })
+  at(coffee, (w) => sidneyCafe(k, w, 'entry'))
+  at(turn, (w) => sidneyCafe(k, w, 'turn'))
+  at(cafe, (w) => sidneyCafe(k, w, 'street'))
+  at(sideWindow, (w) => sidneyCafe(k, w, 'lane'))
+  displayWindows.forEach((wall, i) => at(wall, (w) => sidneyCafe(k, w, i)))
   at(cafe, () => {
     const { x, base, top, near, far } = blade
     k.box(x, (base + top) / 2, (near + far) / 2, 0.098, top - base, far - near, greenPaint)
+    sidneyCafeBlade(k, x, (base + top) / 2, (near + far) / 2)
     k.box(x, top + 0.075, 0.691, 0.062, 0.042, 1.025, castIron)
     for (const z of [near + 0.18, far - 0.18]) k.rod(x, top - 0.02, z, x, top + 0.087, z, 0.012, castIron)
   })
@@ -767,6 +674,7 @@ function details(k: Kit) {
     cafe,
     () => {
       k.box(menu.x, 0.548, menu.z, menu.width, 0.76, 0.062, castIron)
+      sidneyCafeMenu(k, menu.x, menu.z)
       k.cyl(menu.x, 0.918, menu.z, menu.width * 0.5, menu.width * 0.5, 0.062, castIron, 24, Math.PI / 2)
       for (const side of [-1, 1]) {
         const u = menu.x + side * (menu.width / 2 + 0.008)
@@ -824,33 +732,16 @@ function details(k: Kit) {
     for (const u of [0.236, 0.5, 0.767]) for (const y of [4.07, 7.56]) sill(w * u, y, 1.31)
     sign(w - 0.24, 3.48, 'Santander', '#b81824', '#fffefa')
   })
-  for (const wall of [mill, green])
+  woollenMill(k, mill, green, (base(mill) + base(green)) / 2)
+  at(mill, (w) => sign(w * 0.216, 4.88, 'WOOLLEN MILL', '#692523', '#fff6df', 1.05))
+  at(greenReturn, (w) => greenStreetReturn(k, w, northSidneyHeight.w166139209))
+  for (const wall of [corner, shoe, travel, fopp, hobbs, barclays])
     at(wall, (w) => {
-      pipes(w, 10.35)
-      cap(w, 4.02, iron, 0.434)
-      cap(w, 9.96, ivory, 0.4)
-      cap(w, 3.055, walnut, 0.308)
-      if (wall === mill) {
-        posts(w, [0.017, 0.208, 0.945], 3.95, '#25231f', 0.19)
-        sign(w * 0.216, 4.88, 'WOOLLEN MILL', '#692523', '#fff6df', 1.05)
-        sill(w * 0.308, 6.92, 2)
-        sill(w * 0.732, 7.04, 1.39)
-      } else {
-        posts(w, [0, 0.333, 0.667, 0.996], 3.05, iron)
-        k.sign(0.97, 4.61, 0.073, 1.49, 0.212, 'GREEN STREET', '#272526', '#fff7d2')
-      }
-    })
-  for (const wall of [corner, greenReturn, shoe, travel, fopp, hobbs, barclays])
-    at(wall, (w) => {
-      const fascia = [greenReturn, corner, travel, barclays].includes(wall) ? ivory : iron
-      pipes(w, wall === corner || wall === greenReturn ? 11.65 : 12.3)
+      const fascia = [corner, travel, barclays].includes(wall) ? ivory : iron
+      pipes(w, wall === corner ? 11.65 : 12.3)
       cap(w, 4, fascia, 0.344)
       cap(w, 3.149, fascia)
-      if (wall === greenReturn) {
-        posts(w, [0, 0.333, 0.667, 0.995], 3.28, iron)
-      } else {
-        posts(w, [0.016, 0.986], 3.2, fascia)
-      }
+      posts(w, [0.016, 0.986], 3.2, fascia)
       if (wall === corner) bikes(wall, w, 5)
       if (wall === travel) bikes(wall, w, 6)
       if (wall === hobbs || wall === barclays || wall === fopp)

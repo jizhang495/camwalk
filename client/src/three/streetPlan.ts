@@ -8,6 +8,7 @@ import { lionFixtures } from './grandArcade/lionFixtures'
 import { hiltonDoors, hiltonPorch } from './hiltonPlan'
 import { eagleRing, gelatoRing } from './eaglePlan'
 import { grocerRing } from './sidneyGrocerPlan'
+import { marksRing, nextRing } from './sidneyShopPlan'
 import { heffersRing, heffersStart } from './heffersPlan'
 import { apronRun, bankOpening } from './bridgeProfile'
 import { channels, hostelSlip, rails } from './causeway'
@@ -169,6 +170,8 @@ for (const b of buildings) {
   if (b.id === 'w149032866') entranceRings.set(b, eagleRing(p))
   if (b.id === 'w134519866') entranceRings.set(b, gelatoRing(p))
   if (b.id === 'w13864475') entranceRings.set(b, grocerRing(p))
+  if (b.id === 'w1047150807') entranceRings.set(b, nextRing(p))
+  if (b.id === 'w229676052') entranceRings.set(b, marksRing(p))
   const bookshop = heffersStart(b.id)
   if (bookshop !== undefined) entranceRings.set(b, heffersRing(p, bookshop))
   if (b.id === 'w1288648592')

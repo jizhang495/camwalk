@@ -2,10 +2,13 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { type Vec2 } from '../../client/src/geo'
 import { resolveWaypoint, viewpoints } from '../../client/src/geo/walkingRoute'
+import { cameraRadius } from '../../client/src/three/cameraArm'
+import { radius } from '../../client/src/three/motor'
 import { streetClear } from '../../client/src/three/streetPlan'
 import { projectsOnGround, type Kit } from '../../client/src/three/kit'
 import { shoppingStreets } from '../../client/src/three/ShoppingStreets'
 import { northPaving } from '../../client/src/three/NorthPaving'
+import { elevation } from './frontageSurvey'
 
 test('A trading name leads to the same clear shop entrance as its address or street preview', () => {
   const shops = [
@@ -31,6 +34,55 @@ test('A trading name leads to the same clear shop entrance as its address or str
   }
   assert.equal(resolveWaypoint('Cenu Cacao'), undefined)
   assert.equal(resolveWaypoint('Crabtree & Evelyn'), undefined)
+})
+
+test('Sidney Street display glass stops the walker and camera without closing the door recesses', () => {
+  // Measure from the surveyed walls, independently of the collision outlines.
+  // Each fraction is a bay centre. Depth is the distance out towards the street.
+  function shop(id: string, start: number, cases: [number, number][], doors: number[]) {
+    const { face, at } = elevation(id, start, 6)
+    for (const [camera, r] of [
+      [false, radius],
+      [true, cameraRadius],
+    ] as const) {
+      const probe = (fraction: number, depth: number, clear: boolean) => {
+        const [x, z] = at((fraction - 0.5) * face.w, depth + r)
+        const where = [id, camera ? 'camera' : 'walker', fraction, depth].join(' ')
+        assert.equal(streetClear(x, z, r, camera), clear, where)
+      }
+      for (const [f, glass] of cases) {
+        probe(f, glass - 0.025, false)
+        probe(f, glass + 0.1, true) // allow for the projecting mullions
+      }
+      for (const f of doors) {
+        probe(f, 0.1, false) // the doors themselves are closed
+        probe(f, 0.44, true) // 0.60 m to the camera centre, 0.76 m to the walker
+      }
+      for (let i = 0; i <= 10; i++) probe(i / 10, 1.2 - r, true)
+    }
+  }
+  shop(
+    'w1047150807',
+    5,
+    [
+      [0.2085, 0.565],
+      [0.6645, 0.565],
+      [0.8965, 0.565],
+    ],
+    [0.426]
+  )
+  // Include the small northern case and the cash machine at M&S.
+  shop(
+    'w229676052',
+    0,
+    [
+      [0.0445, 0.414],
+      [0.327, 0.54],
+      [0.4505, 0.56],
+      [0.7645, 0.56],
+    ],
+    [0.136, 0.2385, 0.6155]
+  )
 })
 
 test('Paving stays in plan across a crossfall, a rotated bend and a rising bridge', () => {
