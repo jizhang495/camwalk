@@ -12,6 +12,9 @@ import { shoppingStreets } from './ShoppingStreets'
 import { senateCourt, senateLawn } from './senateLawn'
 import { senatePassage } from './SenatePassage'
 import { eastPaving } from './EastPaving'
+import { andrewFittings, andrewRail, birch, churchTree } from './andrewWalk'
+import { paintBirch } from './regional/birchVerges'
+import { broadTree } from './regional/castleEndTrees'
 import { northPaving } from './NorthPaving'
 import { westPaving, boundaryBoards } from './WestPaving'
 import { southPaving } from './SouthPaving'
@@ -118,6 +121,9 @@ export function ground(k: Kit) {
     if (f.id === 'w147458665' || f.id === 'w147458667') continue
     if (f.id === 'w137017535') continue // Gate of Honour and flanking walls, w137017447
     if (f.id === 'w137017531') continue // Caius bicycle store w137017437 already faces this collision line.
+    // The church wall closes the turf behind the iron fence. N Chadwick,
+    // 28 May 2014, https://www.geograph.org.uk/photo/4040558
+    if (f.id === 'w137152221') plane(k, f, -0.04, 'grass:#758e55')
     const low = f.id === 'w95406723' || f.id === 'w95406726'
     const fence = f.tags.barrier === 'fence'
     const edward = f.id === 'w134521039' || f.id === 'w134521031'
@@ -129,6 +135,10 @@ export function ground(k: Kit) {
       if (f.id === 'w158932507') return johnsBoundary(k, a, b, w, yaw)
       if (collegeGateSpan(k, f, a, b, w, yaw)) return
       k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yaw, () => {
+        if (f.id === 'w137152221' && b[0] < 280) {
+          fenceRails(k, a, b, h, 'enamel:#252a27', 'honedStone:#827d70')
+          return andrewRail(k, w)
+        }
         if (f.id === 'w137041095')
           return boundaryBoards(k, w, Math.min(a[1], b[1]) > 115 && a[1] - b[1] > 50 && a[1] < 190)
         // St Botolph's west boundary is open ironwork. The brick return
@@ -248,6 +258,9 @@ function pillar(k: Kit) {
 export function details(k: Kit) {
   wayfinding(k)
   fixtures(k, pillar)
+  andrewFittings(k)
+  paintBirch(k, birch, 8.7)
+  broadTree(k, churchTree)
   const at = (x: number, z: number, yaw: number, paint: () => void) =>
     rigid(k, walkHeight(x, z), () => k.at(x, 0, z, yaw, paint))
   for (const [x, z] of lamps) at(x, z, 0, () => (x < 30 && z < 0 ? candle(k) : post(k)))

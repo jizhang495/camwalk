@@ -4,6 +4,7 @@ import type { Vec2 } from '../../geo'
 import { length, yawOf } from '../streetPlan'
 import { terraceShop, terraceUpper } from '../EastFrontages'
 import { streetThreshold } from '../coreFrontage'
+import { panel, windowGlass } from '../wallPanel'
 import { lionPortals } from '../grandArcade/lionEntrances'
 import { portalFace } from '../grandArcade/portals'
 import type { BuildingDetail, Elevation } from './types'
@@ -49,9 +50,8 @@ const east: Tenancy[] = [
 // Cover the crossfall at the ends of a bay, as on the shell footing.
 const footing = (k: Kit) => (k.scope === 'district' ? 0.16 : 0)
 
-function pier(k: Kit, face: Elevation, x: number) {
+function pier(k: Kit, face: Elevation, x: number, step = streetThreshold(k, id, face, x, 0.83)) {
   const h = face.h,
-    step = streetThreshold(k, id, face, x, 0.83),
     skirt = footing(k)
   // Cruciform posts continue the upper fins down to a brown tile plinth.
   // MarketLanes accounts for the projecting posts on both runs.
@@ -70,13 +70,14 @@ function pier(k: Kit, face: Elevation, x: number) {
 }
 
 // A pair of tall narrow lights flank each projecting brick panel.
-function upper(k: Kit, w: number, h: number, corner: boolean) {
+function upper(k: Kit, w: number, h: number, corner: boolean, sheltered = false) {
   const pane = w * 0.72
   k.box(0, 3.95, 0.49, w, 1.21, 1.04, white)
   k.box(0, 5.59, 0.48, w, 2.08, 1, corner ? brick : white)
   k.box(0, 5.59, 0.96, pane, 2.08, 0.4, frame)
   for (const s of sides) {
-    k.box((s * pane) / 4, 5.6, 1.165, pane / 2 - 0.115, 1.92, 0.042, 'glass:#697986')
+    if (sheltered) windowGlass(k, (s * pane) / 4, 5.6, 1.186, pane / 2 - 0.115, 1.92, s, true, 'glass:#283039')
+    else k.box((s * pane) / 4, 5.6, 1.165, pane / 2 - 0.115, 1.92, 0.042, 'glass:#697986')
     k.cyl((s * w) / 4, 3.334, 0.656, 0.095, 0.095, 0.032, lamp)
   }
   k.box(0, 6.707, 0.497, w, 0.172, 1.126, white)
@@ -265,6 +266,113 @@ function run(k: Kit, face: Elevation, units: Tenancy[]) {
   pier(k, face, edge)
 }
 
+// Looking north from St Andrew the Great, 25 October 2021.
+// https://www.geograph.org.uk/photo/7023928
+// At Lion House the survey follows the upper storeys. Return the solid
+// backing inside vertices 30–32, about 1.29 m behind the original piers.
+// The low wall and fixed glazing stay on the original street boundary.
+const shelter = 1.29
+const lionBack: Vec2[] = [
+  [275.965, -135.485],
+  [272.356, -128.369],
+  [266.356, -126.099],
+]
+
+function lowWall(k: Kit, w: number) {
+  const left = 0.28 - w / 2,
+    end = w / 2 - 0.73,
+    iron = 'metal:#27282a',
+    buff = 'stock:#c0a577'
+  // The taller brick stop receives the end of the pipe. Keep it on
+  // the building side of the birch, clear of the side path w139888688.
+  k.box((left + end) / 2, 0.254, 0.042, end - left, 0.938, 0.231, buff)
+  k.box(end - 0.678, 0.948, 0.042, 1.356, 0.461, 0.231, buff)
+  k.box(end - 0.678, 1.192, 0.042, 1.394, 0.043, 0.265, 'stone:#a89d80')
+  k.box(end - 0.603, 0.522, 0.163, 0.588, 0.425, 0.019, '#d26457')
+  k.rod(left, 0.516, 0.247, end - 0.61, 0.516, 0.247, 0.068, 'metal:#656a68')
+  k.cyl(end - 0.61, 0.516, 0.234, 0.108, 0.108, 0.147, iron, 10, Math.PI / 2)
+  const railEnd = -0.15
+  k.box((left + railEnd) / 2, 1.638, 0.127, railEnd - left, 0.034, 0.038, iron)
+  k.box((left + railEnd) / 2, 0.748, 0.127, railEnd - left, 0.053, 0.055, iron)
+  for (let i = 0; i <= 15; i++)
+    k.box(left + (i * (railEnd - left)) / 15, 1.185, 0.127, 0.023, 0.921, 0.026, iron)
+}
+
+function churchColonnade(k: Kit, face: Elevation, recess = 0) {
+  const { w, h, a, b } = face
+  const front = b[0] === 273.28,
+    bays = Math.max(1, Math.round(w / 4.6))
+  const back = recess ? 'render:#a5a5a1' : 'render:#cfcec7',
+    paint = 'render:#f5f4ef'
+  const threshold = (u: number) => streetThreshold(k, id, face, u, 0.15)
+  const base = Math.min(threshold(-w / 2), threshold(0), threshold(w / 2)) - footing(k)
+  k.box(0, (3.38 + base) / 2, 0.027 - recess, w, 3.38 - base, 0.069, back)
+  if (recess) {
+    // Close the floor, slab edge and roof above both sheltered bays.
+    // Stagger the soffits slightly at the mitre.
+    k.box(0, threshold(0) - 0.076, -recess / 2, w, 0.173, recess + 0.035, 'stone:#8b827a')
+    k.box(0, (h + 3.34) / 2, -0.975, w, h - 3.35, 0.796, white)
+  }
+  k.box(0, front ? 3.322 : 3.332, 0.185 - recess / 2, w, 0.081, 0.407 + recess, '#aaa9a4')
+  k.box(0, 3.935, 0.224, w, 1.176, 0.315, paint)
+  k.box(0, 3.354, 0.377, w, 0.054, 0.048, 'metal:#989893')
+  const edge = (i: number) => (front && i === 1 ? -1.12 : w * (i / bays - 0.5))
+  function post(x: number) {
+    const step = threshold(x)
+    // The middle post stands behind the ironwork and the low wall.
+    const behindWall = front && x === edge(1)
+    k.at(0, 0, behindWall ? -1.13 : -0.844, 0, () => pier(k, face, x, step))
+    if (!recess) return
+    k.box(x, 3.236, behindWall ? -0.286 : 0, 0.595, 0.128, 0.765, paint)
+    if (behindWall) return
+    k.box(x, step + 0.358, -0.014, 0.598, 0.038, 0.435, '#715449')
+    k.box(x, step + 0.358, -0.014, 0.323, 0.039, 0.773, '#715449')
+    for (const s of sides) k.box(x + s * 0.102, step + 0.17, 0.364, 0.009, 0.339, 0.009, '#937b70')
+  }
+  for (let i = 0; i < bays; i++) {
+    const pitch = edge(i + 1) - edge(i)
+    const x = edge(i) + pitch / 2
+    // The paired upper lights and brick fins are visible through the
+    // trees. Continue the proportions of the existing Petty Cury bays.
+    k.at(x, 0, -0.73, 0, () => upper(k, pitch, h, true, true))
+    // The display at Church Walk already occupies the end of this face.
+    if (i > 0 || a[0] !== 269.39) post(edge(i))
+    if (recess && !front) {
+      // Fixed side lights behind the posts. The skirting and outer
+      // pane close the recess at the existing collision line.
+      const step = threshold(x),
+        height = 3.18 - step
+      k.box(x, step + 0.056, 0, pitch, 0.353, 0.164, '#584941')
+      windowGlass(k, x, step + height / 2, 0.09 - recess, pitch - 0.38, height, 6, true, 'glass:#323639')
+      panel(k, x, step + height / 2, 0.012, pitch - 0.23, height, 'plateGlass:#879496')
+      for (const s of sides) k.box(x + s * pitch * 0.166, step + height / 2, 0.036, 0.044, height, 0.086, steel)
+      k.box(x, 3.216, 0.038, pitch, 0.12, 0.102, frame)
+    }
+  }
+  if (recess && !front) post(w / 2)
+  // A plain service door and a dark, metal-framed glazed panel face
+  // the churchyard footway on the short return at vertices 32 and 31.
+  // The mapped entrance to Lion House is farther back inside the site.
+  if (!front) return
+  const door = -0.85,
+    light = w / 2 - 1.35
+  k.at(0, threshold(0), 0, 0, () => lowWall(k, w))
+  k.at(door, threshold(door), -recess, 0, () => {
+    k.box(0, 1.085, 0.079, 1.31, 2.225, 0.092, '#797973')
+    k.box(0, 1.08, 0.118, 1.211, 2.151, 0.042, back)
+    k.box(0.466, 1.04, 0.153, 0.144, 0.038, 0.059, steel)
+  })
+  k.at(light, threshold(light), -recess, 0, () => {
+    k.box(0, 1.396, 0.079, 1.383, 2.845, 0.084, frame)
+    windowGlass(k, 0, 1.395, 0.128, 1.277, 2.695, 6, false, 'glass:#282843')
+    for (let i = 0; i < 9; i++) k.box(0.1, 1.31 + 0.111 * i, 0.143, 0.984, 0.024, 0.012, '#60617e')
+    panel(k, 0, 1.395, 0.173, 1.33, 2.702, 'plateGlass:#9faab2')
+    for (const s of sides) k.box(s * 0.688, 1.399, 0.134, 0.042, 2.842, 0.098, steel)
+    k.box(0, 2.805, 0.139, 1.41, 0.054, 0.093, steel)
+    k.box(0, 0.053, 0.139, 1.41, 0.126, 0.089, steel)
+  })
+}
+
 // The 11.4 m eaves calculated across the whole shopping centre obscure
 // the single-storey extension at Post Office Terrace. The 1 m EA TL4555
 // DSM minus terrain (tools/heights) reads about 4–5 m over the shop and
@@ -407,17 +515,29 @@ export default {
   // eastern return, preserving the original entrance angle and pitch.
   view: [191, -130.33, 200.312, -126.138, 4.64],
   shell(b) {
-    return { ...b, points: [...b.points.slice(0, 40), ...b.points.slice(54)] }
+    const p = b.points
+    return { ...b, points: [...p.slice(0, 31), ...lionBack, ...p.slice(32, 40), ...p.slice(54)] }
   },
   extra(k, b, h) {
     terraceWing(k, b.points)
     lionPortals(k, h)
+    for (const i of [32, 31]) {
+      const a = b.points[i],
+        end = b.points[i - 1],
+        x = (a[0] + end[0]) / 2,
+        z = (a[1] + end[1]) / 2,
+        yaw = yawOf(a, end)
+      k.at(x, 0, z, yaw, () => churchColonnade(k, { a, b: end, w: length(a, end), x, z, yaw, h }, shelter))
+    }
   },
   facade(k, face) {
     const { w, h, x, z } = face
     if (z < -132 && w > 60) run(k, face, east)
     else if (z < -119 && x < 180 && w > 40) run(k, face, west)
     else if (portalFace(face.a, face.b)) return true
+    else if (lionBack.includes(face.a) || lionBack.includes(face.b)) return true
+    // Vertices 36–30 face w137152218. The mall portal stops at 36.
+    else if (x > 266 && x < 277 && z > -135.66 && z < -101.69) churchColonnade(k, face)
     else if (x < 151 && z < -110) {
       upper(k, w, h, true)
       shop(k, west[0], w, true, streetThreshold(k, id, face, 0))

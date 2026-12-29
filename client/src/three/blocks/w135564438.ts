@@ -2,13 +2,13 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { crown, hip, lights } from './christsThirdCourt'
+import { northDoor, northFront, northSlate } from './hobsonNorth'
 import type { BuildingDetail } from './types'
 
 // https://historicengland.org.uk/listing/the-list/list-entry/1115720
 // https://www.geograph.org.uk/photo/5945382
 
 const gault = 'stock:#aa9b7e'
-const pale = 'stock:#c2ae8f'
 const slate = 'slate:#6a7283'
 const paint = '#eeece3'
 const iron = 'enamel:#242425'
@@ -42,21 +42,23 @@ function mansard(k: Kit, a: Vec2, b: Vec2, c: Vec2, d: Vec2, tall: boolean) {
         [1, y],
       ]
   const at = ([x, z]: Vec2, [u, v]: Vec2, [t, h]: number[]): Point => [x + (u - x) * t, h, z + (v - z) * t]
+  const cover = tall ? slate : northSlate
   for (let i = 1; i < slope.length; i++) {
     const p = at(a, d, slope[i - 1]),
       q = at(b, c, slope[i - 1]),
       r = at(b, c, slope[i]),
       s = at(a, d, slope[i])
-    k.tri(p, q, r, slate, [
+    k.tri(p, q, r, cover, [
       [0, 0],
       [Math.hypot(q[0] - p[0], q[2] - p[2]), 0],
       [Math.hypot(r[0] - s[0], r[2] - s[2]), Math.hypot(r[0] - q[0], r[2] - q[2], r[1] - q[1])],
     ])
-    k.tri(p, r, s, slate, [
+    k.tri(p, r, s, cover, [
       [0, 0],
       [Math.hypot(r[0] - s[0], r[2] - s[2]), Math.hypot(r[0] - q[0], r[2] - q[2], r[1] - q[1])],
       [0, Math.hypot(s[0] - p[0], s[2] - p[2], s[1] - p[1])],
     ])
+    if (!tall && i === 1) k.rod(s[0], s[1], s[2], r[0], r[1], r[2], 0.03, 'metal:#c0bfc1', 6)
   }
   for (const back of [false, true]) {
     span(k, back ? b : d, back ? c : a, (w) => {
@@ -93,13 +95,13 @@ function mansard(k: Kit, a: Vec2, b: Vec2, c: Vec2, d: Vec2, tall: boolean) {
   }
 }
 
-function dormer(k: Kit, x: number, tall: boolean) {
-  const w = tall ? 1.29 : 1.134,
-    y = tall ? 8.956 : 7.623,
-    h = tall ? 1.253 : 1.13
+function tutorDormer(k: Kit, x: number) {
+  const w = 1.29,
+    y = 8.956,
+    h = 1.253
   k.box(x, y, -0.855, w + 0.114, h + 0.09, 1.411, slate)
   k.box(x, y + h / 2 + 0.083, -0.726, w + 0.18, 0.087, 1.436, metal)
-  lights(k, x, y, -0.125, w, h, tall ? 3 : 2, tall ? 3 : 1, tall ? 'glass:#5b6871' : 'glass:#727876')
+  lights(k, x, y, -0.125, w, h, 3, 3, 'glass:#5b6871')
   k.box(x, y - h / 2 - 0.031, -0.127, w + 0.09, 0.078, 0.157, paint)
 }
 
@@ -185,37 +187,10 @@ function pipe(k: Kit, x: number, top: number, bottom = 0) {
   for (let j = bottom + 0.29; j < top; j += 1.347) k.cyl(x, j, 0.122, 0.068, 0.068, 0.066, iron, 8)
 }
 
-// The northern house abuts the wall beside the cycle court. The small
-// lights immediately left and right of the stop-ended downpipe are distinct.
-function north(k: Kit, w: number) {
-  k.box(0, 0.21, 0.018, w, 0.411, 0.061, 'stock:#726953')
-  windowBay(k, -3.251, 1.913, 1.479, 2.018, false, true)
-  windowBay(k, 3.817, 1.746, 1.366, 1.911, false, true)
-  windowBay(k, 0.676, 2.029, 0.563, 1.116, false, true)
-  windowBay(k, -0.696, 2.616, 0.56, 0.426)
-  windowBay(k, 0.734, 4.907, 0.445, 0.424)
-  blackDoor(k, 1.832, false)
-  panel(k, -3.25, 0.366, 0.077, 1.491, 0.57, '#362d26')
-  for (const x of [-3.497, -1.298, 2.064, 3.968]) {
-    windowBay(k, x, 4.993, 1.03, 1.594)
-    dormer(k, x, false)
-  }
-  for (const x of [-4.382, -0.126]) {
-    for (let j = 0; j < 6; j++) {
-      const u = (i: number) => x + 0.067 * Math.sin(((i - 3) * Math.PI) / 3)
-      k.rod(u(j), 6.109 + j * 0.062, 0.049, u(j + 1), 6.109 + (j + 1) * 0.062, 0.049, 0.017, iron)
-    }
-  }
-  for (let j = 0; j < 36; j++) k.box(w * ((j + 0.5) / 36 - 0.5), 6.465, 0.02, 0.151, 0.118, 0.117, pale)
-  k.box(0, 6.546, 0.036, w, 0.092, 0.132, pale)
-  k.box(0, eave, 0.067, w + 0.117, 0.132, 0.196, iron)
-  pipe(k, 0.094, 6.659, 3.115)
-  k.rod(0.094, 3.665, 0.122, 1.032, 3.665, 0.122, 0.05, iron)
-  k.rod(0.094, 6.659, 0.122, 0.094, 8.63, -0.873, 0.055, metal)
-}
-
 function tutors(k: Kit, w: number) {
   const door = 0.281
+  // The recessed No. 18 is slightly paler than its neighbour on the same street.
+  panel(k, 0, parapet / 2, 0.01, w, parapet, 'stock:#dad7ca:#b8a993:0.73')
   blackDoor(k, door, true)
   k.box(0, 4.531, 0.044, w, 0.148, 0.139, paint)
   k.box(0, 7.766, 0.041, w, 0.134, 0.113, 'stock:#908265')
@@ -223,7 +198,7 @@ function tutors(k: Kit, w: number) {
   for (const x of [-4.489, -2.186, 3.172]) windowBay(k, x, 2.449, x < -4 ? 0.945 : 1.19, 2.143, true, true)
   for (const x of [-2.186, 0.246, 1.914, 3.315])
     windowBay(k, x, 5.646, x === 1.914 ? 0.825 : 1.147, 1.967, true)
-  for (const x of [-2.196, 0.289, 3.104]) dormer(k, x, true)
+  for (const x of [-2.196, 0.289, 3.104]) tutorDormer(k, x)
   pipe(k, -3.566, 8.131)
   pipe(k, 1.294, 8.131, 4.246)
   k.rod(1.294, 4.246, 0.122, 1.604, 4.058, 0.122, 0.051, iron)
@@ -289,8 +264,14 @@ export default {
       )
   },
   facade(k, { w, x, z }) {
-    if (x < 287) north(k, w)
-    else if (x < 289 && z > -262) tutors(k, w)
+    if (x < 287) {
+      northFront(k, w, eave)
+      blackDoor(k, northDoor, false)
+      k.at(0, 0, 0.113, 0, () => {
+        pipe(k, 0.094, eave, 2.91)
+        pipe(k, 0.054 - w / 2, eave)
+      })
+    } else if (x < 289 && z > -262) tutors(k, w)
     else if (x < 289 && z < -272) k.box(0, eave / 2, 0.007, w, eave, 0.057, 'brick:#995b45')
     else {
       const count = w > 6 ? 3 : w > 4 ? 2 : 1
