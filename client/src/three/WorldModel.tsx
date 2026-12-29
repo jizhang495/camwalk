@@ -20,7 +20,6 @@ import { supportsCitySpawns } from './navigation'
 import { MarketLife } from './MarketLife'
 import { preloadTrees, useTreeTextures } from './Trees'
 import { chapelSurvey } from './ChapelPhoto'
-import { paradePhotos } from './ParadePhoto'
 import { preloadPhoto } from './usePhoto'
 import { startupMark } from './startup'
 import { beginUploads, endUploads } from './firstUpload'
@@ -186,17 +185,13 @@ export function WorldModel({ night, rain, children }: { night: boolean; rain: bo
     }
   }, [gl])
   const [prepare, setPrepare] = useState(false)
-  // These two frontages are always mounted in the procedural city. Start
-  // decoding them while the ground and districts are built. A slow photo
-  // still suspends only its own elevation, and a GLB needs none of them.
+  // Start decoding the chapel while the ground and districts are built.
+  // A slow photo still suspends only its own elevation.
   useEffect(() => {
     if (custom !== false) return
     startupMark('procedural-city')
     // Do not wait for the sky to finish before fetching the tree maps.
     preloadTrees()
-    // Small projections cover the whole parade, including the shopfront
-    // right beside the player, before the large scans finish arriving.
-    for (const { no } of paradePhotos) preloadPhoto('/parade-photo/' + no + '.jpg')
     for (const [name] of chapelSurvey) preloadPhoto('/chapel/' + name + '.jpg')
     preloadSurfaceColours()
     // Let the browser dispatch the image requests before assembling the ground.

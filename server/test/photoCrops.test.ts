@@ -9,7 +9,6 @@ import { Kit } from '../../client/src/three/kit'
 import { configurePhoto } from '../../client/src/three/materials'
 import { hitchamTablet, memorialModels } from '../../client/src/three/Memorials'
 import { northSidneyGeometry, northSidneyPlates } from '../../client/src/three/NorthSidney'
-import { paradeGeometry, paradePhotos } from '../../client/src/three/ParadePhoto'
 import { queensElevations } from '../../client/src/three/QueensPhoto'
 import { sidneyCollegeImages } from '../../client/src/three/SidneyCollege'
 import { applyPhotoCrop, photoCrops, textureURL } from '../../client/src/three/textureURL'
@@ -56,7 +55,6 @@ test('Projected photographs keep every source texel and a gutter at each trimmed
   }
   for (const [name, make] of chapelSurvey) mesh('/chapel/' + name + '.jpg', make())
   for (const [name, make] of queensElevations) mesh('/queens/' + name + '.jpg', make())
-  for (const photo of paradePhotos) mesh('/parade-photo/' + photo.no + '.jpg', paradeGeometry(photo))
   for (const plate of northSidneyPlates)
     mesh('/sidney-north/' + plate.file + '.jpg', northSidneyGeometry(plate))
   for (const shop of shopFacades) mesh('/trinity/' + shop.file + '.jpg', shop.create())

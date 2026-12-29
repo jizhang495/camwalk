@@ -28,7 +28,7 @@ const bitmapOptions: ImageBitmapOptions = {
 }
 
 // A browser can discard the decoded pixels before a preview is needed
-// again. Retain the compressed bytes of just the seven opening previews
+// again. Retain the compressed bytes of just the opening photo previews
 // so we can decode one in the existing worker without a second request.
 const thumbnails = new WeakMap<HTMLImageElement, Blob>()
 export function prepareThumbnail(image: HTMLImageElement) {

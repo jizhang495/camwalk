@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Inner Space",
+      "address": "6 King’s Parade",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_6_And_6A,_King%27s_Parade_-_20230930072736.jpg",
+      "windows": "Whn64, 30 September 2023. A narrow pane, large display and right-hand door marked 6 sit beneath a closed roller and red lettering on yellow joinery. A pale card stands on the divided display shelf. Two tall sashes have curved brick heads and iron guards with flower boxes. A second pair has pale splayed heads. A band of slate and two white dormers rise behind the mottled parapet."
+    },
+    {
+      "name": "Nomads",
+      "address": "5 King’s Parade",
+      "source": "https://commons.wikimedia.org/wiki/File:4,_4A_And_5,_King%27s_Parade.jpg",
+      "windows": "The wub, 14 March 2024. A blue fascia with a crescent and three peaks spans the left door numbered 5 and a display hung with a fringed textile. The tall sash above the shop has a black iron guard. The two windows above it, the stone band and the parapet continue the range over the café."
+    }
+  ],
+  "lastVerified": "2026-12-29",
+  "issues": [
+    "The map assigns Nos. 4–5 to w134519868 and No. 6 to w134519870. No. 5 occupies the final 33.5% of the latter wall in the model. This split, the short roof return over No. 5 and the continuation of No. 4’s 12.5 m parapet across the bend are estimates. The shops reflect the dates of the photographs.",
+    "Display stock is illustrative. The photograph includes temporary scaffolding in reflection. Pane tints, shelf depth, curtains and the distribution of dark bricks are estimates.",
+    "The existing 10.4 m shell puts the parapet of No. 6 lower in the street view than in the photograph. The short visible pitch and dormer setbacks are estimates. The shared two-flue chimney is modelled on w134519861."
+  ]
+}

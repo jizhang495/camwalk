@@ -11,6 +11,7 @@ import { buildingLevel, wallFooting } from './foundations'
 import { courtEave, riverDrop } from './queensLevels'
 import { riverBanks } from './riverBanks'
 import { silverStreetTurret } from './silverStreetTurret'
+import { essexStreet } from './essexStreet'
 
 // Photo control points in pixels, left to right across the upper edge,
 // then the lower edge. The stepped stonework is real geometry and the
@@ -517,23 +518,6 @@ function essexWalls() {
       const count = i ? 2 : 4
       for (let j = 0; j < count; j++) p.sashBay(((j + 0.5) * w) / count, w / count, bays[i * 4 + j])
     })
-  p.on(essex[2], (w) => {
-    p.sheet(-0.027, w + 0.027, essexString, 11.26, 0.061, [214, 657, 1360, 436, 213, 1025, 1388, 960])
-    for (let j = 0; j < 6; j++)
-      p.sheet((w * j) / 6, (w * (j + 1)) / 6, 0.365, essexString, 0.067, [860, 712, 1025, 979])
-    // The parapet hides the lowest courses. Reuse clear runs of brick
-    // between the windows, correcting their slope in the same photograph.
-    const bond = [
-      [1033, 544, 1120, 530],
-      [1267, 663, 1356, 651],
-      [1028, 841, 1120, 833],
-      [1267, 808, 1356, 800],
-    ]
-    for (let j = 0; j < 18; j++) {
-      const [a, b, c, d] = bond[j % bond.length]
-      p.sheet((w * j) / 18, (w * (j + 1)) / 18, -0.195, 0.344, 0.2, [a, b, c, d, a, b + 35, c, d + 35])
-    }
-  })
   return p.geometry()
 }
 function southRange() {
@@ -638,16 +622,7 @@ function essexGeometry(k: Kit) {
   essex.forEach((wall, i) =>
     facade(k, wall, (w, level) => {
       if (i < 2) k.at(0, -level, -0.09, 0, () => essexPlinth(k, w, i ? 2 : 4, level))
-      else {
-        const foot = wallFooting(...wall, level, 0)
-        k.box(w / 2, 0.2 + foot / 2, 0.028, w + 0.078, 0.4 - foot, 0.322, 'brick:#b6b2ab')
-        const cap = ['portland:#d2c8b6', 'portland:#bfb7a8', 'portland:#c9bdab', 'portland:#c2b9ab']
-        const step = (w + 0.126) / 24
-        for (let i = 0; i < 24; i++)
-          k.box((i + 0.5) * step - 0.063, 0.375, 0.078, step - 0.006, 0.092, 0.302, cap[i % cap.length])
-        k.box(w / 2, essexString, 0.038, w + 0.174, 0.204, 0.312, trim)
-        // The shared downpipe sits at the joint, on the stair turret.
-      }
+      else essexStreet(k, w, wallFooting(...wall, level, 0), essexString)
       for (const [y, h, d] of [
         [11.165, 0.233, 0.449],
         [11.408, 0.126, 0.528],

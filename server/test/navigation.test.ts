@@ -106,11 +106,14 @@ test('Every arrival slot fits the standing capsule and can receive a map pin in 
       assert.equal(onPembrokeLawn(x, z), false, message)
       const y = initialHeight(p)
       const centre = { x, y: y + axisHeight, z }
-      assert.equal(
-        world.intersectionWithShape(centre, player.rotation(), capsule.shape, R.QueryFilterFlags.ONLY_FIXED),
-        null,
-        message
+      // Printing a Rapier collider on failure expands the entire city mesh.
+      const hit = world.intersectionWithShape(
+        centre,
+        player.rotation(),
+        capsule.shape,
+        R.QueryFilterFlags.ONLY_FIXED
       )
+      if (hit) assert.fail(`${message} overlaps fixed collider ${hit.handle}`)
       const to = safeLanding(world, R, player, [x, z], p.y)
       assert.ok(to && !to.snapped && Math.abs(to.y - y) < 0.045, message)
     }

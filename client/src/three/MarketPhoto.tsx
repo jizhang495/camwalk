@@ -4,6 +4,8 @@ import type { Vec2 } from '../geo'
 import { counterLevel, display } from './Stalls'
 import { terrainHeight } from '@camwalk/shared'
 import { buildingLevel } from './foundations'
+import { marketHillDisplays } from './marketHillDisplays'
+import { marketHillStore } from './marketHillStore'
 import { length, yawOf } from './streetPlan'
 import { Model } from './Model'
 import { useProjectionRange } from './usePhoto'
@@ -158,16 +160,6 @@ const marketLevel = frontageLevels({
   w1288730360: [pizza],
 })
 
-function marks() {
-  const p = new Panels(640, 426)
-  const [a, b, c] = department
-  p.level = marketLevel(department[0])
-  for (let i = 0; i < 3; i++) p.patch(a, i / 3, (i + 1) / 3, 3.78, 13.2, [16, 0, 231, 0, 231, 162, 16, 165])
-  p.patch(b, 0, 1, 3.78, 13.2, [245, 6, 396, 16, 395, 158, 245, 155])
-  p.patch(c, 0, 1, 3.78, 13.2, [396, 8, 445, 9, 443, 154, 396, 154])
-  p.patch(c, 0.5, 1, 3.78, 13.2, [445, 9, 396, 8, 396, 154, 443, 154])
-  return p.geometry()
-}
 function crescent() {
   const p = new Panels(640, 640)
   p.level = marketLevel(pizza)
@@ -188,14 +180,15 @@ function shopDetails(k: Kit) {
   // The north arcade is built into the St Michael’s Court model (w13864148).
   for (const [i, line] of [...department, pizza].entries()) {
     const [a, b] = line,
-      w = length(a, b),
-      store = line !== pizza,
-      high = store ? 13.17 : 12.79,
-      trim = store ? 3.74 : 2.39
+      w = length(a, b)
     k.at(a[0], marketLevel(line), a[1], yawOf(a, b), () => {
-      k.box(w * 0.5, high, 0.118, w + 0.084, 0.129, 0.347, limestone)
-      if (i === 0) for (const j of [0, 1, 2, 3]) k.box((j * w) / 3, 8.43, 0.077, 0.215, 9.22, 0.142, limestone)
-      k.box(w * 0.5, trim, 0.109, w + 0.077, 0.105, 0.379, limestone)
+      if (line !== pizza) {
+        marketHillStore(k, i, w)
+        marketHillDisplays(k, i, w)
+        return
+      }
+      k.box(w * 0.5, 12.79, 0.118, w + 0.084, 0.129, 0.347, limestone)
+      k.box(w * 0.5, 2.39, 0.109, w + 0.077, 0.105, 0.379, limestone)
       const n = Math.max(1, Math.round(w / 3.34))
       for (let j = 0; j < n; j++) {
         const x = ((j + 0.5) * w) / n
@@ -204,13 +197,8 @@ function shopDetails(k: Kit) {
         k.box(x, 0.124, 0.1, w / n, 0.244, 0.2, 'stone:#776354')
         k.box(x, 2.331, 0.092, w / n, 0.078, 0.125, iron)
       }
-      if (!store) {
-        k.box(w * 0.5, 2.813, 0.23, w, 0.778, 0.047, '#302c28')
-        k.sign(w * 0.5, 2.815, 0.262, 4.24, 0.57, 'FRANCO MANCA', '#302c28', '#f4efde')
-      } else {
-        k.box(w * 0.5, 2.98, 0.124, w, 1.048, 0.209, '#212623')
-        if (i < 2) k.sign(w * 0.5, 2.968, 0.246, 1.8, 0.792, 'M&S', '#212623', '#f3efdc')
-      }
+      k.box(w * 0.5, 2.813, 0.23, w, 0.778, 0.047, '#302c28')
+      k.sign(w * 0.5, 2.815, 0.262, 4.24, 0.57, 'FRANCO MANCA', '#302c28', '#f4efde')
     })
   }
 }
@@ -258,25 +246,11 @@ function sweets() {
   return p.geometry()
 }
 
-// Fill obscured display windows with the Sidney Street M&S.
-function sales() {
-  const p = new Panels(960, 640)
-  p.level = marketLevel(department[0])
-  for (const wall of department) {
-    const n = Math.round(length(...wall) / 5.12)
-    for (let j = 0; j < n; j++)
-      p.patch(wall, j / n, (j + 1) / n, 0.22, 2.39, [604, 303, 848, 286, 850, 393, 601, 353], 0.127)
-  }
-  return p.geometry()
-}
-
 const sources = [
-  { url: '/sidney-south/1020.jpg', surface: sales, exposure: 1.27 },
   { url: '/market-hill/43.jpg', surface: fabrics, exposure: 1.57 },
   { url: '/market-hill/119.jpg', surface: dimSum, exposure: 1.31 },
   { url: '/market-hill/124.jpg', surface: seafood, exposure: 0.97 },
   { url: '/market-hill/146.jpg', surface: sweets, exposure: 1.53 },
-  { url: '/market-hill/53.jpg', surface: marks, exposure: 0.88 },
   { url: '/market-hill/82.jpg', surface: crescent, exposure: 0.83 },
   { url: '/market-hill/42.jpg', surface: upperStore, exposure: 0.91 },
 ]

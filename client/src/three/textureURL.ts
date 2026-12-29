@@ -37,13 +37,11 @@ export const openingPhotos = new Set([
   '/chapel/east-wall.jpg',
   '/chapel/east.jpg',
   '/chapel/screen.jpg',
-  '/parade-photo/4.jpg',
-  '/parade-photo/6.jpg',
 ])
 // Permanent projections with matching previews. Only the opening subset
 // has startup priority. The rest first need an actual close view.
 export function replayablePhoto(file: string) {
-  return openingPhotos.has(file) || file.startsWith('/parade-photo/') || file.startsWith('/market-hill/')
+  return openingPhotos.has(file) || file.startsWith('/market-hill/')
 }
 
 export const foreground = new Set([
@@ -91,9 +89,6 @@ export const photoCrops: Record<string, PhotoCrop> = {
   '/market-photo/clock.jpg': trim(2048, 917, 512, 64, 832, 0),
   '/memorials/pitt.jpg': trim(2112, 2816, 384, 0, 448, 448),
   '/memorials/hitcham.jpg': trim(2816, 2112, 320, 0, 320, 384),
-  '/parade-photo/4.jpg': trim(1996, 3000, 64, 256, 64, 448),
-  '/parade-photo/5.jpg': trim(960, 1276, 0, 192, 576, 192),
-  '/parade-photo/6.jpg': trim(1996, 3000, 192, 320, 128, 64),
   '/queens/lodge.jpg': trim(1920, 1440, 832, 0, 0, 704),
   '/queens/essex.jpg': trim(1920, 1469, 128, 320, 448, 320),
   '/queens/bridge.jpg': trim(1920, 1440, 0, 192, 192, 512),
@@ -101,7 +96,6 @@ export const photoCrops: Record<string, PhotoCrop> = {
   '/sidney-north/blue-boar.jpg': trim(1920, 1440, 0, 0, 64, 384),
   '/sidney-north/book-upper.jpg': trim(960, 1446, 0, 320, 576, 512),
   '/sidney-north/fopp.jpg': trim(960, 720, 0, 64, 384, 192),
-  '/sidney-north/green.jpg': trim(960, 1200, 448, 128, 0, 320),
   '/sidney-north/hobbs.jpg': trim(960, 720, 320, 192, 128, 192),
   '/sidney-north/posters.jpg': trim(960, 720, 192, 192, 320, 192),
   '/sidney-north/stationer.jpg': trim(960, 641, 256, 256, 512, 128),

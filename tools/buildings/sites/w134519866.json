@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Bread and Meat",
+      "address": "4 Bene’t Street",
+      "source": "https://commons.wikimedia.org/wiki/File:4_Bene%27t_Street,_Cambridge.jpg",
+      "windows": "Smb1001, 17 September 2022. Two pairs of white sashes under gauged heads, with scrolled iron guards. The dark shopfront has a broad window, shaded pendants, lights below the cornice and a recessed doorway on the right. A radial grille marks the east end."
+    },
+    {
+      "name": "Cambridge Contemporary Crafts",
+      "address": "5 Bene’t Street",
+      "source": "https://commons.wikimedia.org/wiki/File:5_Bene%27t_Street,_Cambridge.jpg",
+      "windows": "Smb1001, 17 September 2022. The photograph shows a pale blue gallery with a recessed door between angled displays. Above the fascia are two pairs of two-over-two sashes in pale render, a bracketed cornice and two dormers in a tiled slope."
+    }
+  ],
+  "issues": [
+    "The mapped restaurant point n301281577 lies inside w134519863. Its shopfront and public arrival remain on the existing hostel wall to the west. The fixed grille beside the door is decorative. The private Corpus Christi gate n1620675011 remains on w134519863. No. 6 and the upper hostel share the footprint.",
+    "Both portraits also supplied the previous photographic surfaces. Present occupancy and display contents are unconfirmed. Lighting, reveal depths, glazing divisions, ironwork, the short roof slope and shop fittings are estimates."
+  ]
+}

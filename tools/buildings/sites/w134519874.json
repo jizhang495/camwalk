@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "The Cambridge Chop House",
+      "address": "1 King’s Parade",
+      "source": "https://commons.wikimedia.org/wiki/File:1126171_II_1%2C_KING%27S_PARADE_Cambridge_20260523_0002.jpg",
+      "windows": "Tilman2007, 23 May 2026. Painted white brick, three bays of small-pane sashes on each floor, another pair on the corner and three slate-backed dormers. Two striped blinds on the west side and one over the gilded corner window."
+    },
+    {
+      "name": "The Cambridge Chop House entrance",
+      "address": "1 King’s Parade",
+      "source": "https://commons.wikimedia.org/wiki/File:1126171_II_1%2C_KING%27S_PARADE_Cambridge_20260523_0001.jpg",
+      "windows": "Tilman2007, 23 May 2026. The Bene’t Street entrance has three upper sashes and one lower sash above the fascia. Hanging cleaver, glazed fanlight, dark joinery and a second pale door next to No. 9."
+    }
+  ],
+  "issues": [
+    "Restaurant n298290447 occupies w134519874. The sign and stepped entrance face Bene’t Street. BenetStreet.tsx and chopHouse.ts share the frontage with the existing building shell.",
+    "The setback of the door, glazing depth, curtains, dining display, dormer cheeks and blind reach are estimates. The three mapped street planes and existing 10.65 m parapet are preserved. The photographer’s corrected verticals differ from the walking camera."
+  ],
+  "lastVerified": "2026-12-29"
+}
