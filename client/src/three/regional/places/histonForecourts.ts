@@ -379,22 +379,25 @@ function* supermarkets(k: Kit) {
     -0.036,
     service
   )
-  // Kiosk and the three short lanes through the filling station. They
-  // remain continuous over the apron. No pumps or barriers are inferred.
+  // Continue the asphalt under the three concrete lanes and the edge of
+  // footway w969940790. The islands and the gravel at the south entrance
+  // are in histonFillingStation. Keep both crossings and w991563245 open.
   pave(
     k,
     [
       [-427.33, -1737.69],
       [-409.4, -1736.1],
-      [-417.3, -1692.6],
-      [-419.6, -1690.8],
-      [-423.6, -1690.5],
-      [-429.34, -1692.54],
+      [-408.98, -1734.86],
+      [-416.44, -1691.3],
+      [-418.32, -1689.93],
+      [-420.77, -1689.16],
+      [-424.22, -1689.67],
+      [-429.43, -1692.5],
       [-436.08, -1696.49],
       [-436.72, -1699.53],
     ],
     -0.037,
-    service
+    'asphalt:#99938b'
   )
   // The separate lengths of flags end square at the bends beside the
   // two service crossings. Continue the paving below each open joint.
@@ -432,6 +435,12 @@ function* supermarkets(k: Kit) {
 // https://democracy.cambridge.gov.uk/documents/g2776/Public%20reports%20pack%2005th-Aug-2015%2010.00%20Planning.pdf?T=10#page=164
 function workshop(k: Kit) {
   const face = along([-394.9, -1697.5], [-402.7, -1657.7])
+  // David Howard, 24 October 2021, https://www.geograph.org.uk/photo/7000149.
+  // The buff aggregate in front of the six bays stops at the dark public
+  // walk. Split the backing along the drain and keep the white bay ends.
+  const corner: Vec2 = [-404, -1697.8]
+  const apron = [corner, face(0.31, 4.9), face(27.64, 4.9), along(corner, [-412.3, -1651.5])(26.18, 0)]
+  pave(k, apron, base, 'aggregate:#c9b18e')
   pave(
     k,
     [
@@ -442,7 +451,7 @@ function workshop(k: Kit) {
       [-408.3, -1658.8],
       [-409.4, -1653.1],
       [-412.3, -1651.5],
-      [-404, -1697.8],
+      ...apron.slice().reverse(),
       [-401.43, -1711.96],
     ],
     base,
