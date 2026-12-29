@@ -1,5 +1,7 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
+import { frameAt } from '../../solidSpans'
+import { plot, type Quad } from '../../yardPlan'
 
 // A terrace overhangs each of the glazed halls. These are the two short
 // returns and the front of glazedHall in mathsCentreParts, including 0.1 m
@@ -159,10 +161,36 @@ export const belt: Vec2[] = [
   [-1112, -641.6],
   [-1075, -627.4],
   [-1038, -613.2],
-  [-1019, -605.6],
+  [-1023.1, -607.24],
 ]
-/** Stainless triangle on a plinth in front of the Newton Institute. */
-export const sculpture: Vec2 = [-1000.5, -602.6]
+
+// Newton Institute w12861842. John Sutton, 2 January 2022, CC BY-SA 2.0.
+// https://www.geograph.org.uk/photo/7058758
+// Metres along the south wall and out towards the road in the building's frame.
+// EA last returns at (-1012.4,-606) and (-1011.4,-605.98) below the canopy
+// support the plinth position. Estimate its size and the screen from the photo.
+export const newtonYaw = -0.3424
+export const institute = frameAt([-996, -625.2], newtonYaw)
+export const sculpture = institute(-8.65, 23.7)
+export const screen: Vec2[] = [
+  [-14.3, 14.4],
+  [-14.3, 16.7],
+  [-7.86, 16.7],
+  [-7.86, 14.4],
+]
+export const stands = [-15.73, -14.84, -12.8, -11.71, -10.88, -9.96, -9.07]
+// EA ground dips either side of the crossing at 26–27 m. The west parapet
+// starts beyond w37611022. Keep the posts off the axis of w37617246.
+export const parapets: Vec2[] = [
+  [-5.42, 22.24],
+  [-1.68, 19.46],
+  [0.06, 19.46],
+]
+export const bridgeEnd = 27.76
+export const posts = [
+  ...[-4.96, -2.55, -1.28].map((u) => institute(u, bridgeEnd + 0.06)),
+  institute(-13.05, 22.94),
+]
 /**
  * Outside stairs to the terraces of Pavilions E and F, from the foot to the top, then
  * the edge of the terrace. They stand clear of the walk in front of each hall.
@@ -200,7 +228,7 @@ const box = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
 // Trees stand where the Environment Agency 1 m survey of December 2019 shows
 // their tops. Their kinds are not known, and crowns are estimated.
 export default {
-  bounds: [-1136, -745, -965, -600],
+  bounds: [-1136, -745, -965, -594],
   homes: ['w135773999', 'w135774098', 'w157567650'],
   ways: [
     'w135774062',
@@ -216,10 +244,23 @@ export default {
     ['pit-rail', pitRail, 0.1, 1.1],
     ['palisade', palisade, 0.12, 2],
     ['belt', belt, 2.6, 1.6],
+    ['newton-screen', screen.map(([u, v]) => institute(u, v)), 0.24, 1.94],
+    ...parapets.map(([u, from], i): [string, Vec2[], number, number] => [
+      'newton-bridge-' + i,
+      [institute(u, from), institute(u, bridgeEnd)],
+      0.23,
+      0.78,
+    ]),
   ],
   solids: [
     ...lights.map((p, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['light-' + i, box(p, 0.09), 0.98]),
-    ['sculpture', box(sculpture, 0.9), 2],
+    ['sculpture', plot(sculpture, newtonYaw, 1.24, 1.02), 1.12],
+    ...posts.map((p, i): [string, Quad, number] => ['newton-post-' + i, box(p, 0.08), 0.83]),
+    ...stands.map((u, i): [string, Quad, number] => [
+      'newton-stand-' + i,
+      plot(institute(u, 19.5), newtonYaw, 0.06, 0.75),
+      0.74,
+    ]),
     ...drums.map((p, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['drum-' + i, box(p, 2.1), 3]),
     [
       'stair-e',

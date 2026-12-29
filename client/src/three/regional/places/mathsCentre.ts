@@ -1,21 +1,31 @@
+import { rng } from '../../../art/pixel'
 import type { Feature, Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
 import { foundationLevel, wallProfile } from '../../foundations'
 import { absolute, rigid, terrain, type Kit } from '../../kit'
+import { clump } from '../../plants'
 import { brick, dark, edge, quad, rail, steel, stone } from '../mathsCentreParts'
 import type { Place } from '../placePainters'
-import { along, gardenWall, hedge, pave, sheet, shrub, walls } from '../placeParts'
+import { along, gardenWall, hedge, pave, sheet, shrub, walls, type P3 } from '../placeParts'
 import { roadSection } from '../roadSection'
+import { noWaiting } from '../yardParts'
 import {
   belt,
   benches,
+  bridgeEnd,
   hallWalks,
+  institute,
   lawnWalls,
   lights,
+  newtonYaw,
   palisade,
+  parapets,
   pitRail,
+  posts,
+  screen,
   sculpture,
   seatAngles,
+  stands,
   stairs,
 } from './plans/mathsCentre'
 
@@ -214,6 +224,365 @@ function store(k: Kit, site: Feature) {
 
 const greens = ['#5d7f45', '#6b8450', '#4f7040', '#7c8a4a']
 
+// Newton Institute forecourt. John Sutton's photograph, Geograph 7058758
+// (see plan), shows Robinson's Intuition on three courses of buff brick.
+// Estimate the returns of the interlocking bands and leave the plaque blank.
+function intuition(k: Kit) {
+  const [x, z] = sculpture
+  rigid(k, k.ground(x, z), () =>
+    k.at(x, 0, z, newtonYaw, () => {
+      k.box(0, 0.04, 0, 1.22, 0.26, 1, 'stock:#f4d4a6')
+      // The top course turns the brick ends towards the lawn.
+      k.box(0, 0.219, 0, 1.23, 0.102, 1.01, 'honedStone:#d7ccb3')
+      const clay = ['#c18761', '#cc986a', '#c48158', '#bb805d']
+      for (let i = 0; i < 4; i++)
+        k.at(0, 0, 0, (i * Math.PI) / 2, () => {
+          const width = i % 2 ? 0.995 : 1.24,
+            depth = i % 2 ? 0.615 : 0.505
+          const n = Math.round(width / 0.078)
+          for (let j = 0; j < n; j++)
+            k.box(
+              width * ((j + 0.5) / n - 0.5),
+              0.227,
+              depth,
+              width / n - 0.007,
+              0.102,
+              0.012,
+              'castConcrete:' + clay[(i + 3 * j + Math.floor(j / 3)) % 4]
+            )
+        })
+      k.box(0, 0.273, 0, 1.219, 0.014, 0.999, 'plaster:#d0a687')
+      k.box(0, 0.096, 0.506, 0.21, 0.099, 0.015, 'metal:#d0bea1')
+      k.box(0, 0.096, 0.515, 0.186, 0.079, 0.006, 'metal:#809790')
+      for (let i = 0; i < 3; i++)
+        k.at(0, 0, 0, (i * 2 * Math.PI) / 3, () => {
+          const corner: Vec2[] = [
+            [-0.41, 1.12],
+            [0.35, 0.98],
+            [0.11, 0.275],
+          ]
+          const ring = (size: number, depth: number) =>
+            corner.map(([x, y]): P3 => {
+              const h = 0.8 + (y - 0.8) * size
+              return [x * size, h, 0.25 - (h - 0.28) * 0.52 + depth]
+            })
+          const front = ring(1, 0.023),
+            opening = ring(0.69, 0.023)
+          const back = ring(1, -0.023),
+            inner = ring(0.69, -0.023)
+          for (let j = 0; j < 3; j++) {
+            const n = (j + 1) % 3
+            sheet(k, [front[j], front[n], opening[n], opening[j]], 'metal:#d7e1e8')
+            sheet(k, [back[n], back[j], inner[j], inner[n]], 'metal:#b0bcc8')
+            sheet(k, [front[n], front[j], back[j], back[n]], edge)
+            sheet(k, [opening[j], opening[n], inner[n], inner[j]], steel)
+          }
+        })
+    })
+  )
+}
+
+// First returns fall from 3.1 m beside the stair bay to 2 m at the eaves.
+// The open side of the lattice faces the building. Its western hip and
+// the positions of the ribs are estimated from the visible glazing bars.
+function cycleShelter(k: Kit) {
+  const iron = 'metal:#49504c',
+    pane = 'glass:#838361'
+  const a: P3 = [-14.7, 1.98, 13.4],
+    b: P3 = [-12.1, 3.13, 13.4]
+  const c: P3 = [-7.55, 3.13, 13.4],
+    d: P3 = [-7.55, 1.98, 17]
+  const e: P3 = [-14.7, 1.98, 17]
+  const bar = (p: P3, q: P3) => k.rod(...p, ...q, 0.032, iron, 5)
+  const mid = (p: P3, q: P3): P3 => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2]
+  sheet(k, [a, b, e], pane)
+  sheet(k, [b, c, d, e], pane)
+  bar(a, b)
+  bar(a, e)
+  bar(b, c)
+  bar(b, e)
+  bar(c, d)
+  bar(d, e)
+  bar(mid(a, b), mid(b, e))
+  bar(mid(b, e), mid(c, d))
+  for (let i = 1; i < 12; i++) {
+    const x = e[0] + ((d[0] - e[0]) * i) / 12
+    const t = Math.min(1, (x - e[0]) / (b[0] - e[0]))
+    bar([x, e[1], e[2]], [x, e[1] + t * (b[1] - e[1]), e[2] - t * (e[2] - b[2])])
+  }
+  for (let i = 1; i < screen.length; i++) {
+    const [x, z] = screen[i - 1],
+      [X, Z] = screen[i]
+    const w = Math.hypot(X - x, Z - z)
+    k.at(x, 0, z, Math.atan2(z - Z, X - x), () => {
+      k.box(w / 2, 0.17, 0, w, 0.76, 0.24, 'stock:#eace9e')
+      k.box(w / 2, 0.56, 0, w, 0.055, 0.26, stone)
+      k.box(w / 2, 1.87, 0, w, 0.09, 0.1, iron)
+      const n = Math.ceil(w / 1.7)
+      for (let j = 0; j <= n; j++) {
+        if (i > 1 && !j) continue
+        // Limit the west posts by the steeper hip at the end.
+        const inset = i === 1 ? Math.min(0.22, w * (1 - j / n)) : i === 3 ? (w * j) / n : 0
+        const h = 2.055 + 0.32 * inset
+        k.box((w * j) / n, (h + 0.55) / 2, 0, 0.095, h - 0.55, 0.095, iron)
+      }
+      // Cut both diagonal runs flush with the jambs and sill.
+      for (let x = -1.12; x < w - 0.02; x += 0.28) {
+        const l = Math.max(x, 0),
+          r = Math.min(w, x + 1.28)
+        for (const sign of [-1, 1]) {
+          const y = (u: number) => 1.22 + sign * (u - x - 0.64)
+          k.rod(l, y(l), 0.014 * sign, r, y(r), 0.014 * sign, 0.018, iron, 4)
+        }
+      }
+    })
+  }
+}
+
+/** Flank the existing 1.64 m ribbon of w37617246 and meet the two
+ * transverse walks. The slabs end at the back of the raised pavement. */
+function approach(k: Kit) {
+  const slabs = (points: Vec2[]) => pave(k, points, -0.031, 'pavement:#c7beb0')
+  slabs([
+    [-4.7, 12.4],
+    [2.21, 12.4],
+    [2.21, 14.17],
+    [-4.7, 14.17],
+  ])
+  slabs([
+    [-4.7, 14.17],
+    [-4.39, 14.17],
+    [-4.13, 21.05],
+    [-5.31, 21.05],
+    [-5.31, 16.88],
+  ])
+  slabs([
+    [-5.33, 21.84],
+    [-4.15, 21.84],
+    [-4.39, 30.84],
+    [-5.32, 30.84],
+  ])
+  slabs([
+    [-2.76, 15.73],
+    [-0.05, 15.73],
+    [-0.05, 30.83],
+    [-2.8, 30.83],
+    [-2.54, 21.04],
+  ])
+  slabs([
+    [-14.42, 12.45],
+    [-7.73, 12.45],
+    [-7.73, 16.77],
+    [-14.42, 16.77],
+  ])
+  pave(
+    k,
+    [
+      [-16.5, 19],
+      [-8.5, 19],
+      [-8.5, 20.4],
+      [-16.5, 20.4],
+    ],
+    -0.033,
+    'aggregate:#ada18b'
+  )
+}
+
+// The 1 m DTM shows a drain at 26–27 m. The walking terrain here is on
+// a 16 m grid. Give the cut banks a little relief above a dark grass bed,
+// fading into the lawn and stopping against the outside parapets.
+function drain(k: Kit, west: number, east: number) {
+  const count = Math.ceil((east - west) / 0.56)
+  const rand = rng(west < 0 ? 7058758 : 7058759)
+  const section = (i: number): P3[] => {
+    const u = west + ((east - west) * i) / count,
+      shift = 0.13 * Math.sin(1.42 * u) + rand(0.11)
+    const end = (i === 0 && west < 0) || (i === count && east > 0)
+    const bank = end ? -0.08 : 0.123 + rand(0.048)
+    const bed = end ? -0.08 : -0.031
+    return [
+      [u, -0.066, 24.68 + shift],
+      [u, bank, 25.74 + shift],
+      [u, bank * 0.54, 25.92 + shift + rand(0.16)],
+      [u, bed, 26.21 + shift],
+      [u, bed, 26.86 + shift],
+      [u, bank * 0.34, 27.35 + shift],
+      [u, -0.066, 28.56 + shift],
+    ]
+  }
+  const finish = [
+    'grass:#92a64e',
+    'grass:#ad9c55',
+    'looseGravel:#6f633b',
+    'grass:#496138',
+    'grass:#65813d',
+    'grass:#749245',
+  ]
+  let a = section(0)
+  for (let i = 1; i <= count; i++) {
+    const b = section(i)
+    terrain(k, () => {
+      for (let j = 0; j < finish.length; j++) {
+        k.tri(a[j], a[j + 1], b[j + 1], finish[j])
+        k.tri(a[j], b[j + 1], b[j], finish[j])
+      }
+    })
+    // Short rough tufts break up the cut face, with taller growth at
+    // the shaded foot of the parapet. Roots start inside the bank.
+    for (const j of [1, 2, 3, 5]) {
+      const t = 0.12 + rand(0.76)
+      const [u, h, v] = a[j].map((x, n) => x + (b[j][n] - x) * t)
+      const nearWall = Math.abs(u - (west < 0 ? east : west)) < 1.2
+      const tint = j === 2 ? '#a49350' : j === 3 ? '#53652f' : '#7d943d'
+      rigid(k, k.ground(u, v), () =>
+        clump(k, [u, h - 0.065, v], (nearWall ? 0.23 : 0.115) + rand(0.08), 0.4 + rand(0.26), tint, {
+          seed: u * j,
+          cards: 4,
+        })
+      )
+    }
+    a = b
+  }
+}
+
+function stand(k: Kit) {
+  // Rounded elbows either side of the Sheffield stand's straight crown.
+  const tube = 'metal:#b7bcb8'
+  k.rod(0, 0.716, -0.22, 0, 0.716, 0.22, 0.021, tube, 6)
+  for (const sign of [-1, 1]) {
+    k.rod(0, -0.085, 0.35 * sign, 0, 0.586, 0.35 * sign, 0.021, tube, 6)
+    const bend = (i: number): P3 => [
+      0,
+      0.586 + 0.13 * Math.sin((i * Math.PI) / 6),
+      sign * (0.22 + 0.13 * Math.cos((i * Math.PI) / 6)),
+    ]
+    for (let i = 0; i < 3; i++) k.rod(...bend(i), ...bend(i + 1), 0.021, tube, 6)
+  }
+}
+
+function parapet(k: Kit, u: number, start: number) {
+  // Large weathered panels over a dark masonry foot. The two eastern
+  // ends have small pale boards, unreadable in the winter photograph.
+  const facing = ['castConcrete:#8f8873', 'castConcrete:#88836f', 'castConcrete:#928b74']
+  along(k, [institute(u, start), institute(u, bridgeEnd)], 2.22, (size, i, last) => {
+    k.box(0, -0.018, 0, size, 0.389, 0.23, 'stock:#827962')
+    k.box(0, 0.46, 0, size, 0.58, 0.211, 'castConcrete:#6b6858')
+    k.box(0, 0.46, 0, size - 0.012, 0.566, 0.23, facing[i % 3])
+    k.box(0, 0.756, 0, size - 0.006, 0.028, 0.236, 'honedStone:#b4a98d')
+    if (last) {
+      k.box(size / 2 - 0.012, 0.435, 0, 0.026, 0.658, 0.233, 'castConcrete:#c5b696')
+      if (u > -2) k.box(size / 2 + 0.006, 0.543, 0, 0.012, 0.196, 0.181, 'enamel:#cfcfc4')
+    }
+  })
+}
+
+function lawn(k: Kit) {
+  // Keep the turf out of the transverse path and carry the damp edge
+  // up to the foot of the plinth and west parapet.
+  pave(
+    k,
+    [
+      [-19.5, 22.03],
+      [-5.34, 22.03],
+      [-5.34, 26.02],
+      [-19.5, 26.02],
+    ],
+    -0.046,
+    'grass:#97b554'
+  )
+  pave(
+    k,
+    [
+      [-19.5, 26.95],
+      [-5.34, 26.95],
+      [-5.34, 30.7],
+      [-19.5, 30.42],
+    ],
+    -0.047,
+    'grass:#729747'
+  )
+  pave(
+    k,
+    [
+      [-9.36, 23.12],
+      [-7.94, 23.14],
+      [-7.93, 24.21],
+      [-8.12, 24.31],
+      [-9.29, 24.33],
+      [-9.37, 24.1],
+    ],
+    -0.036,
+    'grass:#566b31'
+  )
+  drain(k, -19.5, -5.45)
+  drain(k, 0.1, 8.7)
+}
+
+// The kerb and crossfall stay in place. Carry the turf from the edge of
+// the stone lip down to the lawn only on the photographed frontage.
+function clarksonVerge(k: Kit) {
+  const road = region.roads.find((f) => f.id === 'w3997929')!
+  const { point, half, d } = roadSection(road, 0)
+  noWaiting(k, road.points, [d - 19, d - 1.9], -half)
+  terrain(k, () => {
+    const rim = (s: number, low = false) => [
+      point(1 - s / d, -half - 0.17, 0.042),
+      point(1 - s / d, -half - 1.48, 0.074),
+      point(1 - s / d, -half - (low ? 1.52 : 2.13), -0.063),
+    ]
+    let l = rim(19, true)
+    for (const r of [rim(18.6), rim(2.1), rim(1.78, true)]) {
+      for (let i = 0; i < 2; i++) {
+        k.tri(l[i], r[i], r[i + 1], 'grass:#90ac5b')
+        k.tri(l[i], r[i + 1], l[i + 1], 'grass:#90ac5b')
+      }
+      l = r
+    }
+  })
+}
+
+function* newtonGarden(k: Kit) {
+  intuition(k)
+  const [x, z] = institute(0, 0)
+  k.at(x, 0, z, newtonYaw, () => {
+    approach(k)
+    lawn(k)
+  })
+  clarksonVerge(k)
+  yield
+  for (const [u, start] of parapets) parapet(k, u, start)
+  for (const [x, z] of posts)
+    rigid(k, k.ground(x, z), () => {
+      k.cyl(x, 0.34, z, 0.073, 0.076, 0.84, edge, 12)
+      k.cyl(x, 0.786, z, 0.055, 0.073, 0.055, edge, 12)
+      k.cyl(x, 0.82, z, 0.021, 0.055, 0.019, edge, 12)
+      for (const y of [0.69, 0.717, 0.744]) k.cyl(x, y, z, 0.075, 0.075, 0.01, steel, 12)
+    })
+  yield
+  rigid(k, k.ground(...institute(-11, 15)), () => k.at(x, 0, z, newtonYaw, () => cycleShelter(k)))
+  for (const u of stands) {
+    const [a, b] = institute(u, 19.5)
+    rigid(k, k.ground(a, b), () => k.at(a, 0, b, newtonYaw, () => stand(k)))
+  }
+  yield
+  // Low mixed border between the trellis and the stands. Keep w37611022
+  // open to the bridge and leave both sides of the secondary walk clear.
+  for (const [from, to, v, size] of [
+    [-15, -7.2, 17.68, 0.79],
+    [1.3, 6.6, 22.86, 1.5],
+  ]) {
+    for (let u = from; u < to; u += 1.02) {
+      shrub(
+        k,
+        ...institute(u, v + 0.2 * Math.cos(3 * u)),
+        size + 0.16 * Math.sin(2 * u),
+        greens[Math.floor((u + 16) * 3) % 4]
+      )
+      yield
+    }
+  }
+}
+
 const place: Place = {
   homes: { w135773999: well, w135774098: kiosk, w157567650: store },
   *paint(k) {
@@ -337,32 +706,7 @@ const place: Place = {
       stair(k, each)
       yield
     }
-    // Robinson's Intuition: three triangles of polished steel, each leaning on the next
-    const [sx, sz] = sculpture
-    rigid(k, k.ground(sx, sz), () =>
-      k.at(sx, 0, sz, 0.35, () => {
-        k.box(0, 0.2, 0, 1.7, 0.6, 1.1, brick)
-        k.box(0, 0.53, 0, 1.8, 0.07, 1.2, stone)
-        const big = [
-          [-0.8, 0.6],
-          [0.8, 0.6],
-          [0, 1.98],
-        ]
-        const mirror = 'metal:#d7dadb'
-        for (const [size, turn, z] of [
-          [1, 0, 0.12],
-          [0.62, 0.35, 0],
-          [0.62, -0.35, -0.12],
-        ])
-          k.at(0, 0, z, turn, () =>
-            big.forEach(([x, y], i) => {
-              const [X, Y] = big[(i + 1) % 3],
-                f = (v: number) => 1.06 + (v - 1.06) * size
-              k.rod(x * size, f(y), 0, X * size, f(Y), 0, 0.07, mirror, 4)
-            })
-          )
-      })
-    )
+    yield* newtonGarden(k)
     yield
     // Loose shrubs along Clarkson Road
     for (const [j, b] of belt.slice(1).entries()) {
@@ -393,8 +737,8 @@ const place: Place = {
     ])
       shrub(k, x, z, size, greens[tint])
     yield
-    // Border before the institute, beyond the walk along its wall
-    for (let i = 0; i < 10; i++) {
+    // Border before the institute, east of the walk across the drain.
+    for (let i = 2; i < 10; i++) {
       const s = 13.4 + i * 1.5,
         out = 3.6 + (i % 2) * 0.7
       shrub(

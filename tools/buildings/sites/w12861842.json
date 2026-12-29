@@ -1,14 +1,16 @@
 {
   "frontages": [
     {
-      "name": "South front to Clarkson Road",
-      "source": "https://commons.wikimedia.org/wiki/File:Isaac_Newton_Institute_building.jpg"
+      "name": "South entrance and stair bay on Clarkson Road",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Isaac_Newton_Institute_for_Mathematical_Sciences_-_geograph.org.uk_-_7058758.jpg"
     }
   ],
   "issues": [
     "Heights, roof slopes and the raised storeys are measured from the Environment Agency 1 m lidar flown on 11 December 2019.",
-    "The photograph is dated 13 March 2008.",
+    "John Sutton’s photograph of 2 January 2022 shows the recessed lobby, four half dormers, stepped slate apron and canted stair. Earlier view from 13 March 2008 at https://commons.wikimedia.org/wiki/File:Isaac_Newton_Institute_building.jpg",
+    "The lobby depth and stagger of the door leaves and side lights are estimated. Only the exterior is modelled.",
+    "Blind positions, gable trim, rainwater fittings and exact apron junctions are estimates. Winter sun and bare trees affect the apparent brightness of the glass and brick.",
     "Ground-floor windows on the north, east and west sides are estimated."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-29"
 }

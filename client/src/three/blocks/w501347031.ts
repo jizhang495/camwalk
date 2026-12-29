@@ -1,6 +1,7 @@
 import { foundationLevel, wallFooting } from '../foundations'
 import { terrain, type Kit } from '../kit'
 import { flatRoof } from '../regional/bandedWall'
+import { flat, rect, wall } from '../regional/hillsVillas'
 import { length, yawOf } from '../roadPlan'
 import { walkHeight } from '../walkHeight'
 import { glazedEntrance } from './shopDisplays'
@@ -11,7 +12,7 @@ import type { BuildingDetail } from './types'
 // and notes on the inferred divisions in tools/buildings/sites/w501347031.json.
 // https://marksbarfield.com/projects/cambridge-primary-school/
 // https://www.geograph.org.uk/photo/5537870
-const brick = 'stock:#f8e6cb'
+const brick = 'stock:#fff4e6:#c5a982:0.32'
 const coping = 'metal:#a39e93'
 const bronze = 'metal:#494440'
 const height = 7.9
@@ -37,7 +38,9 @@ function glazing(k: Kit, width: number, sill: number, head: number, lights: numb
   }
 }
 
-function entrance(k: Kit, threshold: number) {
+// The small west lobby is separate from the named entrance on the south
+// side, where the hall joins the teaching ring (r5507184).
+function westLobby(k: Kit, threshold: number) {
   const w = 5.05
   k.at(0, threshold, 0, 0, () => glazedEntrance(k, 2.46, 2.95 - threshold, bronze, true))
   for (const sign of [-1, 1]) {
@@ -47,14 +50,7 @@ function entrance(k: Kit, threshold: number) {
     k.box(2.43 * sign, threshold + 0.065, 0.52, 0.194, 0.17, 0.196, bronze)
   }
   k.box(0, 3.128, 0.182, w + 0.38, 0.155, 1.41, bronze)
-  k.box(0, 3.357, 0.81, w + 0.38, 0.352, 0.126, 'metal:#d2c7b3')
-  k.sign(0, 3.37, 0.891, 5.28, 0.284, 'UNIVERSITY OF CAMBRIDGE PRIMARY SCHOOL', 'transparent', '#332f2d', 0, {
-    font: 'Arial,sans-serif',
-    height: 0.84,
-    weight: 600,
-    tracking: 0.047,
-    raised: true,
-  })
+  k.box(0, 3.22, 0.81, w + 0.38, 0.184, 0.126, bronze)
   glazing(k, 4.52, 4.32, 6.95, 4)
   if (k.scope === 'building') return
   // A fan of herringbone pavers trimmed to the diagonal cycle path w430429945.
@@ -94,6 +90,35 @@ function entrance(k: Kit, threshold: number) {
   })
 }
 
+// From the entrance apron, looking along the south wall. Smb1001,
+// 15 March 2017, CC BY-SA 4.0, reference only.
+// https://commons.wikimedia.org/wiki/File:University_of_Cambridge_Primary_School.jpg
+function hallReturn(k: Kit, w: number, low: number) {
+  const frame = 'enamel:#343c40'
+  const light = { frame, deep: 0.14, rim: 0.066, glass: 'glass:#57748b' }
+  wall(k, [0, w, low, height], brick, [
+    { ...light, ring: rect(0.72, 4.37, 1.28, 1.34) },
+    { ...light, ring: rect(6.41, 4.37, 2.52, 1.34), cols: [0.5], bar: 0.056, glass: 'glass:#91afc1' },
+    // Stop short of the return glazing in the adjoining lobby.
+    { ...light, ring: rect(4.29, 0.72, 1.46, 1.59), cols: [0.59], bar: 0.07, glass: 'glass:#36494d' },
+    { frame, ring: rect(2.55, -0.05, 1.71, 2.36), deep: 0.14, glass: frame, cols: [0.5], rows: [0.85] },
+  ])
+  for (const x of [2.15, 2.95]) k.box(x, 1.01, -0.112, 0.76, 1.8, 0.042, 'enamel:#454d50')
+}
+
+/** Recessed slots below the soldier course. Two faces per pier and a
+ * continuous dark backing keep the narrow openings legible at a glancing angle. */
+function ventilation(k: Kit, w: number) {
+  const n = Math.round(w / 0.098)
+  flat(k, -w / 2, w / 2, 7.02, 7.22, 0.004, '#493429')
+  for (let i = 0; i < n; i++) {
+    const x = w * ((i + 0.5) / n - 0.5) - 0.024
+    flat(k, x, x + 0.048, 7.02, 7.22, 0.019, '#c59f74')
+    k.tri([x, 7.02, 0.004], [x, 7.02, 0.019], [x, 7.22, 0.019], '#926a48')
+    k.tri([x, 7.02, 0.004], [x, 7.22, 0.019], [x, 7.22, 0.004], '#926a48')
+  }
+}
+
 const model: BuildingDetail = {
   id: 'w501347031',
   name: 'University of Cambridge Primary School',
@@ -114,10 +139,11 @@ const model: BuildingDetail = {
         z = (a[1] + b[1]) / 2
       const low = k.scope === 'building' ? -0.12 : wallFooting(a, b, level, -0.12)
       k.at(x, 0, z, yawOf(a, b), () => {
-        k.box(0, (height + low) / 2, -0.12, w + 0.038, height - low, 0.24, brick)
+        if (i === 5) k.at(-w / 2, 0, 0, 0, () => hallReturn(k, w, low))
+        else k.box(0, (height + low) / 2, -0.12, w + 0.038, height - low, 0.24, brick)
         k.box(0, height - 0.057, -0.09, w + 0.092, 0.133, 0.352, coping)
-        // The curved seam with the classroom roof has no openings.
-        if (i === 17) entrance(k, k.scope === 'building' ? 0 : walkHeight(x - 0.32, z) - level)
+        if (i === 4 || i === 5) ventilation(k, w)
+        if (i === 17) westLobby(k, k.scope === 'building' ? 0 : walkHeight(x - 0.32, z) - level)
         if (i === 3) {
           k.at(0.7, 0, 0, 0, () => glazing(k, 7.46, 0.86, 6.86, 6, true))
           // Hit-and-miss brick ventilation at the west end of the hall.
@@ -138,15 +164,15 @@ const model: BuildingDetail = {
           glazing(k, w - 1.23, 0.77, 3.02, 5)
           glazing(k, w - 1.23, 4.41, 6.88, 5)
         }
-        if (i === 4 || i === 5 || i === 12) {
-          const count = i === 4 ? 3 : i === 5 ? 5 : 7
+        if (i === 4 || i === 12) {
+          const count = i === 4 ? 3 : 7
           const step = (w - 0.54) / count
           for (let j = 0; j < count; j++) {
             // Where the two volumes meet the roof obscures the ground floor.
-            const open = i === 4 || (i === 12 ? j >= 2 : j === 0)
+            const open = i === 4 || j >= 2
             k.at((j + 0.5 - count / 2) * step, 0, 0, 0, () => {
               if (open) glazing(k, step - 0.71, 0.76, 3.02, 3)
-              if (open || i === 12) glazing(k, step - 0.71, 4.42, 6.86, 3)
+              glazing(k, step - 0.71, 4.42, 6.86, 3)
             })
           }
         }

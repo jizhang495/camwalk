@@ -27,6 +27,21 @@ export const stands: [u: number, occupied?: boolean][] = [
   [8.75],
 ]
 export const rackDepth = -1.05
+
+// South of the hall, across the two entrance chords of r5507184.
+// EA last returns give the canopy edge. Four post centres estimated
+// from Smb1001's 15 March 2017 view (Wikimedia Commons 57111401).
+export const canopy: [Vec2, Vec2] = [
+  [-1981.8, -1764.02],
+  [-1979.3, -1752.3],
+]
+export const columns = [0.066, 0.337, 0.665, 0.946].map(
+  (t): Vec2 => [
+    canopy[0][0] + t * (canopy[1][0] - canopy[0][0]) + 0.36,
+    canopy[0][1] + t * (canopy[1][1] - canopy[0][1]),
+  ]
+)
+type Solid = NonNullable<PlacePlan['solids']>[number]
 export default {
   bounds: [-2004, -1816, -1957, -1763],
   trees: [
@@ -43,11 +58,25 @@ export default {
     [...lane(1.9, 8.5), 5.42, 4.1, 'Prunus'],
     [...door(13.42, 1.02), 5.94, 4.65, 'Betula'],
   ],
-  solids: stands.map(([x, occupied], i): NonNullable<PlacePlan['solids']>[number] => {
-    const l = x - 0.085,
-      r = x + (occupied ? 0.42 : 0.085),
-      a = rackDepth - (occupied ? 0.93 : 0.414),
-      b = 2 * rackDepth - a
-    return ['stand-' + i, [door(l, a), door(l, b), door(r, b), door(r, a)], occupied ? 1.1 : 0.8]
-  }),
+  solids: [
+    ...stands.map(([x, occupied], i): Solid => {
+      const l = x - 0.085,
+        r = x + (occupied ? 0.42 : 0.085),
+        a = rackDepth - (occupied ? 0.93 : 0.414),
+        b = 2 * rackDepth - a
+      return ['stand-' + i, [door(l, a), door(l, b), door(r, b), door(r, a)], occupied ? 1.1 : 0.8]
+    }),
+    ...columns.map(
+      ([x, z], i): Solid => [
+        'entrance-' + i,
+        [
+          [x - 0.1, z - 0.1],
+          [x - 0.1, z + 0.1],
+          [x + 0.1, z + 0.1],
+          [x + 0.1, z - 0.1],
+        ],
+        3.6,
+      ]
+    ),
+  ],
 } satisfies PlacePlan

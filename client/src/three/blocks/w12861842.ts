@@ -2,6 +2,7 @@ import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import { foot, quad } from '../regional/mathsCentreParts'
 import { glazed, sheet, type P3 } from '../regional/placeParts'
+import { windowGlass } from '../wallPanel'
 import type { BuildingDetail } from './types'
 
 // Isaac Newton Institute for Mathematical Sciences, opened in July 1992, by Duncan
@@ -9,46 +10,66 @@ import type { BuildingDetail } from './types'
 // slate pyramid with a glazed cap, and a lower ground floor under its own slate skirt.
 // Measured: eaves, slopes, cap and skirts, Environment Agency 1 m lidar, December 2019.
 // South front, corner bay, dormers and cap: Isaac_Newton_Institute_building.jpg on
-// Wikimedia Commons, 13 March 2008. Clerestory of the court sides and roof gablets:
+// Wikimedia Commons, 13 March 2008. Entrance, lights, flashings and roof breaks:
+// John Sutton, 2 January 2022, https://www.geograph.org.uk/photo/7058758.
+// Clerestory of the court sides and roof gablets:
 // aerial view on cullinanstudio.com/project-cms.
 // Estimated: the windows of the ground floor on the north, east and west.
 const middle: [number, number] = [-996, -625.2],
   yaw = -0.3424,
-  brick = 'stock:#f4dcc2',
-  slate = 'slate:#6b6d73',
+  brick = 'stock:#ffdda9:#b89f7d:0.67',
+  slate = 'slate:#736d6a',
+  gutter = 'enamel:#51483f',
+  lead = 'metal:#98938d',
   white = '#eceae3',
+  trim = 'enamel:#c6c1b4',
   frame = '#3b4043',
   low = 4.8,
   // Upper floors stand a little north and east of the middle
   shift: [number, number] = [0.2, -0.6],
   upper = 11.8,
-  lower = 13.5
+  lower = 13.5,
+  // Local to the upper storeys. Four half dormers at the same pitch as the lights below.
+  dormers = [-6, -2.7, 0.6, 3.9]
 
 /** Pyramid slopes from a square eaves line to a smaller square, or to a point. */
-function hip(k: Kit, out: number, y: number, within: number, Y: number, finish = slate) {
+function hip(k: Kit, out: number, y: number, within: number, Y: number, breaks: number[] = []) {
   for (let s = 0; s < 4; s++)
     k.at(0, 0, 0, (s * Math.PI) / 2, () => {
+      // On the south face, stop the gutter and overhang at each pair of jambs.
+      const open = s === 0 ? breaks : []
+      const edge = open.length ? upper : out
+      const high = y + ((out - edge) * (Y - y)) / (out - within)
       sheet(
         k,
         [
-          [-out, y, out],
-          [out, y, out],
+          [-edge, high, edge],
+          [edge, high, edge],
           [within, Y, within],
           [-within, Y, within],
         ],
-        finish
+        slate
       )
-      sheet(
-        k,
-        [
-          [-out, y - 0.05, out - 0.7],
-          [out, y - 0.05, out - 0.7],
-          [out, y - 0.05, out],
-          [-out, y - 0.05, out],
-        ],
-        white
-      )
-      k.box(0, y - 0.03, out + 0.03, 2 * out + 0.12, 0.13, 0.1, 'metal:#3a3d3f')
+      let l = -out
+      for (const r of [...open.map((x) => x - 0.67), out]) {
+        if (open.length)
+          sheet(
+            k,
+            [
+              [l, y, out],
+              [r, y, out],
+              [Math.min(r, edge), high, edge],
+              [Math.max(l, -edge), high, edge],
+            ],
+            slate
+          )
+        k.box((l + r) / 2, y - 0.03, out - 0.35, r - l, 0.06, 0.7, '#ad9f8d')
+        // Short stop ends beside the half dormers. The gutter should not wrap across the lights.
+        const a = l + (l === -out ? 0 : 0.12)
+        const b = r - (r === out ? 0 : 0.12)
+        k.box((a + b) / 2, y - 0.03, out + 0.03, b - a, 0.085, 0.08, gutter)
+        l = r + 1.34
+      }
     })
 }
 
@@ -114,46 +135,246 @@ function groundFloor(k: Kit) {
   run(lower, 0, Math.PI / 2, 2 * lower, lower - e, [lower - s + 0.55, lower - n + 0.55], () =>
     row([-11.3, -8.4, -5.5, -2.6, 0.3, 3.2, 6.1, 9, 11.6])
   )
-  run(-lower, -0.55, -Math.PI / 2, 25.9, lower - q, [lower - n + 0.55, 0.9], () =>
+  run(-lower, -0.55, -Math.PI / 2, 25.9, lower - q, [lower - n + 0.55, 1.75], () =>
     row([-11, -8, -5, -2, 4, 7, 10])
   )
-  // South: the projecting east part, then the set-back half with the main entrance
-  const split = 3.4,
-    back = 12.4
-  run((split + lower) / 2, lower, 0, lower - split, lower - s, [0.55, lower - e + 0.55], () => {
-    for (const [x, y, w, h] of [
-      [-3.6, 6.4, 1.15, 1.5],
-      [3.6, 5.95, 1.3, 2.4],
-    ]) {
-      glazed(k, x, y, w, h, { ...win, frame: white })
-      quad(k, x - w / 2 + 0.1, x + w / 2 - 0.1, y + 0.1, y + h * 0.7, 0.05, 'matte:#d9d8d2')
-    }
-    k.box(0.2, 6.6, 0.03, 2.3, 3.2, 0.08, `metal:${frame}`)
-    for (let i = 0; i < 7; i++) k.box(0.2, 7.35 + i * 0.12, 0.09, 2.1, 0.05, 0.06, `metal:${frame}`)
-    for (const x of [-0.35, 0.75]) quad(k, x - 0.5, x + 0.5, 5.1, 7.2, 0.08, 'matte:#a08d74')
-  })
-  k.at(split, 0, (back + lower) / 2, -Math.PI / 2, () => quad(k, -0.55, 0.55, low, 10.2, 0, brick))
-  run((split - lower) / 2, back, 0, lower + split, back - s, [0.6, 0.55], () => {
-    row([-7.1, 1.6, 3.1, 6.2], 6.2, 1.5, 0.85)
-    const y = k.ground(-3, 0.5)
-    k.box(-3, y + 1.6, 0.03, 6.4, 3.2, 0.08, white)
-    for (let i = 0; i < 6; i++) quad(k, -6 + i, -5.06 + i, y + 0.12, y + 2.55, 0.08, 'glass:#4d5c63')
-    k.box(-3, y + 2.62, 0.08, 6, 0.1, 0.1, white)
+  southFloor(k)
+}
+
+type Light = [centre: number, width: number, sill: number, head: number, blind?: number]
+
+// A pale blind seen through glass, with a narrow band of clear pane below.
+// Carry the reflection over both parts. The exterior rails sit proud of the glass.
+function blindLight(k: Kit, x: number, y: number, w: number, h: number, drop: number, rail: number) {
+  const edge = y + h - drop
+  windowGlass(k, x, edge + drop / 2, 0.02, w, drop, 0, false, 'glass:#cccbbe')
+  windowGlass(k, x, (edge + y) / 2, 0.02, w, edge - y, 0, true, 'glass:#51606b')
+  for (const m of [-1, 1]) k.box(x + (m * (w - 0.05)) / 2, y + h / 2, 0.04, 0.05, h, 0.06, frame)
+  for (const v of [0.027, rail * h, h - 0.027]) k.box(x, y + v, 0.042, w, 0.054, 0.065, frame)
+  k.box(x, edge, 0.026, w - 0.09, 0.024, 0.012, '#938e80')
+}
+
+/** Clear openings with dark frames set back a brick course and a pale roller blind where visible. */
+function lights(k: Kit, l: number, r: number, y: number, Y: number, openings: Light[]) {
+  for (const [x, w, foot, head, blind] of openings) {
+    const a = x - w / 2,
+      b = x + w / 2
+    quad(k, l, a, y, Y, 0, brick)
+    quad(k, a, b, y, foot, 0, brick)
+    quad(k, a, b, head, Y, 0, brick)
+    l = b
+    for (const side of [a, b])
+      k.box(side, (head + foot) / 2, -0.081, 0.025, head - foot, 0.154, 'stock:#cfa673')
+    k.box(x, head, -0.079, w, 0.035, 0.15, '#785c41')
+    k.box(x, foot, -0.05, w + 0.07, 0.065, 0.25, lead)
+    k.at(0, 0, -0.15, 0, () => {
+      if (blind) blindLight(k, x, foot, w, head - foot, blind, 0.47)
+      else glazed(k, x, foot, w, head - foot, { ...win, glass: 'glass:#465761', transom: 0.66, sill: '' })
+    })
+  }
+  quad(k, l, r, y, Y, 0, brick)
+}
+
+// The threshold stays on the existing wall line. The glazed lobby and the
+// sheltered brick jambs return into the building behind the pale sign beam.
+function entrance(k: Kit) {
+  const floor = k.ground(0, 0),
+    width = 6.55,
+    deep = 0.82,
+    head = 2.78,
+    paint = 'enamel:#d3cfc3',
+    returnBrick = 'stock:#d3ac81:#a08d73:0.67'
+  k.at(0, floor, 0, 0, () => {
+    k.box(0, 0, -deep / 2, width, 0.09, deep, 'honedStone:#aca28f')
+    k.box(0, head + 0.14, -deep / 2, width, 0.3, deep + 0.05, 'honedStone:#caba9f')
+    k.box(0, head + 0.304, 0.042, width + 0.09, 0.048, 0.115, lead)
+    k.box(0, head - 0.018, -0.085, width, 0.05, 0.17, '#806951')
     k.sign(
-      -3,
-      y + 2.92,
-      0.1,
-      5.6,
-      0.3,
-      'Isaac Newton Institute for Mathematical Sciences',
-      '#eceae3',
-      '#33383b',
       0,
-      {
-        border: false,
-      }
+      head + 0.14,
+      0.034,
+      6.33,
+      0.25,
+      'Isaac Newton Institute for Mathematical Sciences',
+      '#d0c3ab',
+      '#4d4038',
+      0,
+      { border: false, weight: 600 }
     )
+    for (const m of [-1, 1]) {
+      k.box(m * (width / 2 - 0.58), head / 2, -deep, 1.16, head, 0.11, returnBrick)
+      k.box(m * (width / 2 - 0.055), head / 2, -deep / 2, 0.11, head, deep, returnBrick)
+      k.box(m * (width / 2 - 0.11), head / 2, -0.08, 0.11, head, 0.17, brick)
+    }
+    // The paired leaves sit forward of the fixed side panes, with a small
+    // lock stile, kick plates and a second transom above the door heads.
+    k.at(0, 0, -deep, 0, () => {
+      for (const m of [-1, 1]) {
+        const door = m * 0.53,
+          side = m * 1.59
+        windowGlass(k, side, 1.4, 0, 1.06, 2.74, 0, false, 'glass:#424843')
+        windowGlass(k, door, 1.08, 0.17, 1.06, 1.98, 0, false, 'glass:#394343')
+        windowGlass(k, door, 2.405, 0.16, 1.06, 0.75, 0, true, 'glass:#434746')
+        k.box(m * 2.12, 1.4, 0.058, 0.078, 2.76, 0.12, paint)
+        k.box(m * 1.06, 1.4, 0.124, 0.088, 2.76, 0.26, paint)
+        k.box(m * 0.034, 1.06, 0.205, 0.06, 2.04, 0.076, paint)
+        k.box(door, 0.145, 0.209, 1, 0.12, 0.08, 'metal:#acaba4')
+        k.box(side, 1.37, 0.028, 0.26, 0.37, 0.035, '#c4bea7')
+        k.box(side, 1.45, 0.05, 0.21, 0.055, 0.012, '#8a988f')
+        for (const h of [0.11, 0.78, 2.05, 2.29, 2.74]) {
+          const bar = h < 1 ? 0.105 : 0.058
+          k.box(side, h, 0.055, 1.06, bar, 0.12, paint)
+          k.box(door, h, 0.218, 1.06, bar, 0.086, paint)
+        }
+        const x = m * 0.125
+        k.rod(x, 0.98, 0.32, x, 1.42, 0.32, 0.021, 'metal:#b7b8ad')
+        for (const h of [1.01, 1.39]) k.box(x, h, 0.25, 0.043, 0.038, 0.15, 'metal:#a1a097')
+      }
+      k.box(0, 2.405, 0.196, 0.053, 0.74, 0.079, paint)
+      k.box(2.75, 1.47, 0.077, 0.46, 0.32, 0.05, 'metal:#aa9d7b')
+    })
   })
+}
+
+function pipe(k: Kit, x: number, y: number, Y: number) {
+  k.rod(x, y, 0.08, x, Y - 0.22, 0.08, 0.057, gutter)
+  k.rod(x, Y - 0.22, 0.08, x, Y, 0.5, 0.057, gutter)
+  for (const h of [y + 0.22, Y - 0.36]) k.box(x, h, 0.077, 0.135, 0.054, 0.15, gutter)
+}
+
+function southFloor(k: Kit) {
+  // Clarkson Road. Keep the footprint step and the opening onto the approach from w37617246.
+  k.at(0, 0, 12.4, 0, () => {
+    lights(k, -lower, -4.34, low, 8.9, [
+      [-11.85, 0.9, 6.1, 7.8],
+      [-8.53, 0.9, 6.1, 7.8],
+      [-5.48, 0.94, 5.88, 7.88],
+    ])
+    k.at(-1.065, 0, 0, 0, () => entrance(k))
+    quad(k, -4.34, 2.21, 8.23, 8.9, 0, brick)
+    lights(k, 2.21, 3.4, low, 8.9, [[2.91, 0.65, 6.58, 7.7]])
+    pipe(k, 2.47, k.ground(2.47, 0), 8.9)
+  })
+  k.at(3.4, 0, 12.95, -Math.PI / 2, () => quad(k, -0.55, 0.55, low, 8.9, 0, brick))
+  k.at(0, 0, lower, 0, () => {
+    lights(k, 3.4, lower, low, 9.45, [
+      [3.94, 0.65, 6.59, 7.7],
+      [6.51, 1.06, 5.87, 8.27],
+      [9.79, 1.99, 5.78, 8.55],
+      [12.68, 1.05, 5.87, 8.27],
+    ])
+    for (const x of [4.92, 8.35, 11.15, 13.33]) pipe(k, x, k.ground(x, 0), 9.45)
+  })
+  frontSkirt(k)
+}
+
+/** South apron. EA first returns at 12.2–12.3 m out from the centre give
+ * 9.2–9.3 m above Cam over the doors but 10.3 m on the projecting wing.
+ * The lower roof turns up beside the stair and meets a flashed step on the east. */
+function frontSkirt(k: Kit) {
+  const west: P3 = [-14.05, 9.45, 12.95],
+    corner: P3 = [-11.6, 10.75, 11.2],
+    left: P3 = [-8.8, 8.9, 12.95],
+    right: P3 = [3.4, 8.9, 12.95],
+    start: P3 = [-8.8, 9.78, 11.2],
+    end: P3 = [5.1, 9.78, 11.2],
+    step: P3 = [3.4, 9.95, 12.95],
+    high: P3 = [5.1, 10.75, 11.2],
+    outer: P3 = [3.4, 9.45, 14.05],
+    east: P3 = [14.05, 9.45, 14.05],
+    shoulder: P3 = [3.4, 9.45, 13.5]
+  sheet(k, [west, left, corner], slate)
+  sheet(k, [left, start, corner], slate)
+  sheet(k, [left, right, end, start], slate)
+  sheet(k, [outer, east, [12, 10.75, 11.2], high, step], slate)
+  sheet(k, [right, step, high, end], lead)
+  sheet(k, [right, [3.4, 8.9, 13.5], shoulder, step], lead)
+  sheet(k, [step, shoulder, outer], lead)
+  // A shallow folded gutter clear of the soffit, with a rolled outer lip.
+  k.rod(...west, ...left, 0.052, gutter)
+  for (const [a, b] of [
+    [left, right],
+    [outer, east],
+  ]) {
+    const x = (a[0] + b[0]) / 2,
+      width = b[0] - a[0]
+    k.box(x, a[1] - 0.04, a[2] + 0.05, width, 0.096, 0.086, gutter)
+    k.box(x, a[1] + 0.008, a[2] + 0.083, width, 0.026, 0.049, 'metal:#746b62')
+  }
+  // Close the soffits at the same intersections, including the step in the west wall.
+  k.box(-2.7, 8.87, 12.67, 12.2, 0.06, 0.58, '#736654')
+  k.box(8.73, 9.42, 13.77, 10.65, 0.06, 0.58, '#736654')
+  sheet(
+    k,
+    [
+      [-14.05, 9.41, 12.38],
+      [-8.8, 8.86, 12.38],
+      [-8.8, 8.86, 12.95],
+      [-14.05, 9.41, 12.95],
+    ],
+    '#736654'
+  )
+  k.tri([-13.5, 8.9, 12.4], [-8.8, 8.9, 12.4], [-13.5, 9.4, 12.4], brick)
+  k.box(-1.85, 9.82, 11.23, 13.9, 0.13, 0.08, lead)
+  k.box(8.55, 10.79, 11.23, 6.9, 0.13, 0.08, lead)
+  k.rod(...step, ...high, 0.05, lead)
+}
+
+/** An uninterrupted light under each gable. The slate pitches meet the surveyed main slope. */
+function dormer(k: Kit, blind: number) {
+  const y = 14,
+    peak = 14.72,
+    cheek = y + (peak - y) * (1 - 0.67 / 0.8),
+    depth = (h: number) => 0.5 - (h - 13.45) / 0.4625,
+    crown: P3 = [0, peak, 0.41],
+    ridge: P3 = [0, peak, depth(peak)]
+  quad(k, -0.67, 0.67, 12.57, y, 0.08, brick)
+  k.at(0, 0, 0.09, 0, () => blindLight(k, 0, 12.65, 1.06, 1.33, blind, 0.57))
+  k.box(0, 12.63, 0.14, 1.23, 0.07, 0.36, lead)
+  sheet(
+    k,
+    [
+      [-0.8, y, 0.24],
+      [0.8, y, 0.24],
+      [0, peak, 0.24],
+    ],
+    trim
+  )
+  sheet(
+    k,
+    [
+      [-0.59, y + 0.015, 0.25],
+      [0.59, y + 0.015, 0.25],
+      [0, peak - 0.14, 0.25],
+    ],
+    'glass:#d4d2c7'
+  )
+  for (const m of [-1, 1]) {
+    // End the brick jamb at the roof line so its end face cannot show through the cheek.
+    k.box(m * 0.6, 12.995, 0.12, 0.14, 0.91, 0.24, brick)
+    k.box(m * 0.6, 13.725, 0.166, 0.134, 0.55, 0.148, trim)
+    const edge: P3 = [m * 0.8, y, 0.41],
+      rear: P3 = [m * 0.8, y, depth(y)]
+    const side: P3[] = [
+      [m * 0.67, 13.45, 0.24],
+      [m * 0.67, 13.45, depth(cheek)],
+      [m * 0.67, cheek, depth(cheek)],
+      [m * 0.67, cheek, 0.24],
+    ]
+    sheet(k, m > 0 ? side : side.reverse(), 'metal:#a9a9a4')
+    sheet(k, m > 0 ? [edge, rear, ridge, crown] : [rear, edge, crown, ridge], slate)
+    k.rod(...edge, ...crown, 0.033, trim)
+    k.rod(m * 0.62, y, 0.26, 0, peak - 0.14, 0.26, 0.023, frame)
+    k.rod(...edge, ...rear, 0.034, gutter)
+  }
+  k.rod(...crown, ...ridge, 0.044, lead)
+}
+
+function southUpper(k: Kit) {
+  const bays = dormers.map<Light>((x, i) => [x + 0.17, 1.1, 9.94, 11.46, [1.35, 1.4, 1.34, 1.25][i]])
+  lights(k, -upper, upper, 9.6, 13.68, [[-8.22, 0.52, 10.49, 11.39], ...bays, [7.42, 0.94, 11.03, 12.78, 1.59]])
+  for (const [i, x] of dormers.entries()) k.at(x, 0, 0, 0, () => dormer(k, [1.17, 1.03, 1.16, 1.18][i]))
+  for (const x of [-7.55, -4.38, -1.05, 2.24, 5.54, 9.5]) pipe(k, x, x > 5 ? 10.71 : 9.73, 13.44)
 }
 
 /** Two upper floors, the great slate roof and its glazed cap. */
@@ -164,51 +385,20 @@ function above(k: Kit) {
   for (let s = 0; s < 4; s++)
     k.at(0, 0, 0, (s * Math.PI) / 2, () =>
       k.at(0, 0, upper, 0, () => {
-        quad(k, -upper, upper, 9.6, eaves + 0.15, 0, brick)
-        k.box(0, eaves - 0.3, 0.03, 2 * upper, 0.16, 0.07, brick)
-        if (s) {
-          // Pairs of small lights between the two roofs
-          for (let i = 0; i < 6; i++) {
-            const x = (i - 2.5) * 3.7
-            for (const d of [-0.52, 0.52])
-              glazed(k, x + d, 11.35, 0.95, 1.15, { ...win, frame: white, sill: '' })
-          }
+        if (!s) {
+          southUpper(k)
           return
         }
-        const places = [-8.6, -5.4, -2.2, 1]
-        // White sash with a pale blind in its lower half
-        const sash = (x: number, y: number, w: number, h: number) => {
-          glazed(k, x, y, w, h, { ...win, frame: white, transom: 0.5 })
-          quad(k, x - w / 2 + 0.09, x + w / 2 - 0.09, y + 0.09, y + h * 0.47, 0.05, 'matte:#d9d8d2')
+        quad(k, -upper, upper, 9.6, eaves + 0.15, 0, brick)
+        k.box(0, eaves - 0.3, 0.03, 2 * upper, 0.16, 0.07, brick)
+        // Pairs of small lights between the two roofs
+        for (let i = 0; i < 6; i++) {
+          const x = (i - 2.5) * 3.7
+          for (const d of [-0.52, 0.52]) glazed(k, x + d, 11.35, 0.95, 1.15, { ...win, frame: white, sill: '' })
         }
-        for (const x of places) {
-          sash(x, 10.55, 1.15, 1.55)
-          // Half dormer: the wall runs on up through the eaves under a gablet
-          k.box(x, 13.45, 0.03, 1.75, 1.9, 0.12, brick)
-          k.at(0, 0, 0.1, 0, () => sash(x, 12.65, 1.1, 1.65))
-          const a: P3 = [x - 1, 14.35, 0.25],
-            b: P3 = [x + 1, 14.35, 0.25],
-            c: P3 = [x, 15.15, 0.25],
-            deep = -1.9
-          sheet(
-            k,
-            [
-              [x - 0.85, 14.35, 0.1],
-              [x + 0.85, 14.35, 0.1],
-              [x, 15.05, 0.1],
-            ],
-            white
-          )
-          sheet(k, [b, [x + 1, 14.35, deep], [x, 15.15, deep - 1.6], c], slate)
-          sheet(k, [[x - 1, 14.35, deep], a, c, [x, 15.15, deep - 1.6]], slate)
-          for (const m of [-1, 1])
-            k.at(x + m * 0.875, 0, -0.7, (m * Math.PI) / 2, () => quad(k, -0.75, 0.75, 13.2, 14.38, 0, brick))
-        }
-        sash(6.6, 11.5, 1.2, 1.8)
-        for (const x of [-10.2, -0.6, 3.4, 7.6]) k.box(x, 11.9, 0.06, 0.09, 3, 0.09, 'metal:#2f3234')
       })
     )
-  hip(k, out, eaves, 4.3, 17.15)
+  hip(k, out, eaves, 4.3, 17.15, dormers)
   // Glazed gablets on the slopes
   for (let s = 0; s < 4; s++)
     k.at(0, 0, 0, (s * Math.PI) / 2, () => {
@@ -223,14 +413,14 @@ function above(k: Kit) {
             [x + 1.1, y, z],
             [x, y + 1.15, z],
           ],
-          'matte:' + white
+          'metal:#aaa69f'
         )
         sheet(
           k,
           [
-            [x - 0.6, y + 0.18, z + 0.02],
-            [x + 0.6, y + 0.18, z + 0.02],
-            [x, y + 0.8, z + 0.02],
+            [x - 0.83, y + 0.14, z + 0.02],
+            [x + 0.83, y + 0.14, z + 0.02],
+            [x, y + 1, z + 0.02],
           ],
           'glass:#51616a'
         )
@@ -255,9 +445,9 @@ function above(k: Kit) {
       }
       // Cap with a row of lights on each side
       k.at(0, 0, 4.25, 0, () => {
-        quad(k, -4.25, 4.25, 17, 18.6, 0, white)
+        quad(k, -4.25, 4.25, 17, 18.6, 0, trim)
         for (let i = 0; i < 6; i++)
-          quad(k, (i - 3) * 1.38 + 0.12, (i - 2) * 1.38 - 0.12, 17.4, 18.35, 0.02, 'glass:#64767e')
+          windowGlass(k, (i - 2.5) * 1.38, 17.86, 0.02, 1.25, 1.06, 0, false, 'glass:#899394')
       })
     })
   hip(k, 4.95, 18.55, 0.05, 20.35)
@@ -281,11 +471,14 @@ function bay(k: Kit) {
       const a = ring[i],
         w = Math.hypot(b[0] - a[0], b[1] - a[1])
       k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, Math.atan2(a[1] - b[1], b[0] - a[0]), () => {
-        quad(k, -w / 2, w / 2, 9.6, eaves, 0, brick)
-        if (i % 2) glazed(k, 0, 10.6, 0.7, 2.2, { ...win, transom: 0.7 })
+        lights(k, -w / 2, w / 2, 9.55, eaves, i % 2 ? [[0, 0.71, 10.1, 12.83]] : [])
+        k.box(0, 9.56, 0.015, w + 0.04, 0.16, 0.1, lead)
       })
+      // Close the cantilever under the stair where it projects beyond the skirt.
+      k.tri([0, 9.54, 0], [b[0], 9.54, b[1]], [a[0], 9.54, a[1]], '#867766')
       const o = (p: [number, number]): P3 => [p[0] * 1.2, eaves - 0.05, p[1] * 1.2]
       sheet(k, [o(a), o(b), [0, 15, -0.6]], slate)
+      k.rod(...o(a), ...o(b), 0.064, gutter)
     })
     // Its back stands out past the corner of the upper floors
     k.at(0, 0, -0.6, Math.PI, () => {
