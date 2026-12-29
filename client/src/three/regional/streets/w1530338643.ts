@@ -7,7 +7,7 @@ import type { StreetStudy } from '../streetStudies'
 // https://capturingcambridge.org/projects/mill-road-area/mill-road/
 // https://docs.planning.org.uk/20250801/179/SZYQLNDXHUG00/87ugxlu6agm27s6v.pdf
 // EA 1 m heights. Party lines, door handing, changes of finish and all
-// shop uses except the two separately recorded restaurants are estimates.
+// shop uses outside the individually recorded frontages are estimates.
 export default {
   homes: [
     {
@@ -89,13 +89,8 @@ export default {
       'w135032821',
       { edge: 3, wall: 'brick:#be7e66', heights: [9.4, 13], floors: 3, shops: ['black', 'pearl'] },
     ],
-    ['w135032825', { edge: 4, wall: 'stock:#d8c39c', heights: [5.6, 7.3], floors: 2, shops: ['ochre'] }],
-    [
-      'w135032823',
-      { edge: 1, wall: 'stock:#d6c8aa', heights: [5.7, 7.5], floors: 2, casements: true, shops: ['gallery'] },
-    ],
-    ['w135032818', { edge: 3, wall: 'brick:#b68064', heights: [5.6, 7.4], floors: 2, shops: ['berry'] }],
   ],
+  // Nos. 64–68 share the setback oriels and slate roof in millSpring.
   // Restaurant shopfronts at 60 and 62 are modelled in their own blocks.
   // Shared side walls have no glazing. The setback at the back of no. 62
   // leaves a narrow service return under the lower part of the roof.
