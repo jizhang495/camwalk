@@ -278,6 +278,12 @@ export default {
     },
     // West side to the green. The garages now stand forward of the
     // house. The first two also have rear rooms.
+    // Sebastian Ballard, 30 October 2008, looking north-west and north
+    // https://www.geograph.org.uk/photo/1049319
+    // https://www.geograph.org.uk/photo/1049318
+    // The nearer pair of shallow gables in those views suggest buff brick,
+    // unequal windows and a pale belt on the second house. The exact plots
+    // are uncertain. Retain the surveyed roofs and mapped extensions.
     {
       type: 'lowSemi',
       ...estate,
@@ -299,10 +305,16 @@ export default {
             eaves: 5.32,
             ridge: 6.48,
             heads: [2.15, 4.94],
-            wall: 'brick:#986448',
+            wall: 'gault:#bba383:#ad9b81:0.72',
             paint: white,
-            upper: boards,
-            split: 2.7,
+            band: 'board:#eee9dd',
+            bandAt: [2.56],
+            bandHigh: 0.55,
+            upperWindows: [
+              [0.21, 1.94, 3],
+              [0.75, 1.31, 2, 4.78, 0.86],
+            ],
+            walls: { left: { upper: [[0.55, 1.49, 2, 4.9, 1.16]] } },
             rear: { eaves: 2.64, ridge: 3.32, roof: 'lean', glazed: true },
             paving: 'gravel',
             fences: [
@@ -321,11 +333,32 @@ export default {
             eaves: 5.1,
             ridge: 6.4,
             heads: [2.14, 4.82],
-            paint: '#423932',
-            patches: [[0.65, 5.34, 2.67, 5, hung]],
+            wall: 'gault:#a99478:#a4957f:0.76',
+            // Deep white casements and a glazed panel beside the entrance.
+            thrift: false,
+            frame: '#f5f4ec',
+            sill: '#ebe7d7',
+            door: 3.58,
+            doorStyle: 'panel',
+            sideLight: true,
+            paint: '#79402a',
+            porchAt: 0.535,
+            porchSize: [3.15, 1.04],
+            hood: '#787266',
+            lower: [[0.705, 0.82, 1, 1.95, 0.86]],
+            upperWindows: [
+              [0.176, 2.24, 3, 4.85, 1.36],
+              [0.618, 1.33, 2, 4.68, 0.82],
+            ],
+            stack: 'both',
+            stackIn: 2.7,
+            stackHigh: 0.65,
+            stackLong: 0.68,
+            pots: 0,
             rear: { eaves: 2.6, ridge: 3.27, roof: 'lean' },
+            // Leave the route from the separate footway to the door open.
             fences: [
-              ['hedge', [2.85, -10.64], [7.21, -10.56], 0.82],
+              ['hedge', [4.66, -10.64], [7.21, -10.56], 0.82],
               ['hedge', [7.16, -10.39], [7.28, -5.53], 1.07],
             ],
           },
