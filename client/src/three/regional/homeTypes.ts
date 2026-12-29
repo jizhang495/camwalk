@@ -24,7 +24,7 @@ type Walling =
   | 'plank'
   | 'zinc'
   | 'painted'
-type Roofing = 'plain' | 'concrete' | 'pantile' | 'slate' | 'felt' | 'zinc'
+type Roofing = 'plain' | 'agedClay' | 'concrete' | 'pantile' | 'slate' | 'felt' | 'zinc'
 /** A wall finish with an optional colour: `dash:#b9a98c`. */
 export type Finish = Walling | `${Walling}:${Hex}`
 /** A roof covering with an optional colour: `plain:#69554d`. */
