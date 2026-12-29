@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Botolph Court, western range",
+      "address": "Pembroke Street, Corpus Christi College",
+      "source": "https://www.geograph.org.uk/photo/7818439",
+      "windows": "N Chadwick, 16 July 2023. The white painted brick range starts beside the buff brick of No. 5A. A small red plaque sits beside the display under two upper sashes. Shallow segmental heads, a dark plinth, red eaves, flat-capped dormers and steep dark tiles lead around the bend."
+    },
+    {
+      "name": "Botolph Court, eastern range",
+      "address": "Pembroke Street, west of No. 13",
+      "source": "https://www.geograph.org.uk/photo/5897643",
+      "windows": "N Chadwick, 22 April 2018. The near left sash has a central vertical bar and a shallow arch. The recessed doors, another sash and a reddish fascia above a long display follow. The single-storey café at No. 13 belongs to the next footprint."
+    }
+  ],
+  "issues": [
+    "The oblique photographs constrain the sequence more reliably than the widths, door count or exact bay positions. The display contents are illustrative. The fascias are left unnamed.",
+    "The steep apron between the dormers is estimated from the street view. It meets the 8.2–8.5 m survey shoulder. Tile colour, dormer profiles, pots and stack heights are estimates. The court and Botolph Lane elevations have no new photographic evidence.",
+    "The street doors are exterior details. Access directions for Botolph Court still use the Corpus Christi Porters’ Lodge."
+  ],
+  "lastVerified": "2026-12-29"
+}

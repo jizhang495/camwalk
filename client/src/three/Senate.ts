@@ -1,4 +1,5 @@
 import type { Kit } from './kit'
+import { ashlarCourse } from './ashlarCourse'
 import { corinthianCapital } from './corinthian'
 import { limestone } from './limestone'
 import { panel, windowGlass } from './wallPanel'
@@ -272,13 +273,86 @@ function passageGuard(k: Kit) {
   }
 }
 
+// In George Rex's south view the outer pilasters stand on two continuous
+// courses. Warm replacements near the steps and a few grey patches cross
+// the rhythm of the bays. Keep the central projection behind the steps.
+function southPlinth(k: Kit, bay: number) {
+  const inner = 1.5 * bay + 1.193 / 2,
+    outer = 17.48,
+    z = 0.3925
+  const grey = 'honedStone:#817f7c',
+    buff = 'honedStone:#9e917f',
+    pale = 'honedStone:#9e9a94',
+    bed = 'honedStone:#8e8981'
+  const shade = (x: number, y: number) => {
+    const damp = Math.max(0, 1 - y / 0.48)
+    const streak = Math.max(0, 1 - Math.abs(x - 9.64 - 0.56 * y), 1 - Math.abs(x + 11.98 + 0.29 * y))
+    const splash = Math.max(0, 1 - Math.abs(x - 13.3) / 1.48, 1 - Math.abs(x - 16.65))
+    return 1 - 0.19 * damp - 0.27 * streak - 0.18 * splash * (1.1 - y)
+  }
+  k.box(0, 0.449, 0.024, 2 * inner, 0.923, 0.122, plinth)
+  // Estimate the main breaks from the 3.28 m bays and space the smaller
+  // joints evenly between them. The lower buff repair sits under a pier.
+  function course(left: number, low: number, high: number, spans: [number, string, ...string[]][]) {
+    const blocks: [number, string][] = []
+    let start = left
+    for (const [end, ...stones] of spans) {
+      const length = (end - start) / stones.length
+      stones.forEach((tint, i) => blocks.push([start + length * (i + 1), tint]))
+      start = end
+    }
+    ashlarCourse(k, left, low, high, z, blocks, shade)
+  }
+  course(-outer, -0.06, 0.48, [
+    [-14.04, bed, pale, buff],
+    [-11.76, bed, grey],
+    [-inner, bed, pale, bed, grey, bed, grey],
+  ])
+  course(-outer, 0.48, 0.91, [
+    [-12.17, pale, bed, buff, bed],
+    [-8.97, pale, bed, grey],
+    [-inner, bed, pale, bed],
+  ])
+  course(inner, -0.06, 0.48, [
+    [8.95, bed, grey, bed, pale],
+    [10.69, bed, grey],
+    [11.95, buff],
+    [outer, bed, grey, bed, grey, bed],
+  ])
+  course(inner, 0.48, 0.91, [
+    [8.1, bed, buff, grey],
+    [10.74, pale, bed, grey],
+    [13.26, pale, bed, grey],
+    [outer, bed, pale, bed, grey],
+  ])
+  for (const s of [-1, 1]) {
+    k.at(s * outer, 0, 0, (s * Math.PI) / 2, () => {
+      const l = s > 0 ? -z : -0.07,
+        r = s > 0 ? 0.07 : z
+      ashlarCourse(k, l, -0.06, 0.48, 0, [[r, bed]], shade)
+      ashlarCourse(k, l, 0.48, 0.91, 0, [[r, s > 0 ? grey : pale]], shade)
+    })
+    // Only the exposed ledges between the pier bases need a top.
+    for (let i = 0; i < 4; i++) {
+      const l = s * ((1.5 + i) * bay + 1.193 / 2),
+        r = s * (i === 3 ? 16.4 : (2.5 + i) * bay - 1.193 / 2)
+      const a: V = [Math.min(l, r), 0.91, z],
+        c: V = [Math.max(l, r), 0.91, -0.026]
+      k.tri(a, [c[0], 0.91, z], c, bed)
+      k.tri(a, c, [a[0], 0.91, c[2]], bed)
+    }
+  }
+}
+
 function front(k: Kit, wide: boolean, entry: boolean) {
   const count = wide ? 9 : 3,
     bay = wide ? 3.28 : 3.43
   const end = wide ? 17.38 : 6.92
   const start = (-count * bay) / 2
   const ped = wide ? 6.05 : 6.35
-  k.box(0, 0.449, 0.024, 2 * end, 0.923, 0.122, plinth)
+  const south = wide && entry
+  if (south) southPlinth(k, bay)
+  else k.box(0, 0.449, 0.024, 2 * end, 0.923, 0.122, plinth)
   for (let i = 0; i < count; i++) {
     const offset = i - (count - 1) / 2
     k.at(offset * bay, 0, 0, 0, () => {
@@ -294,7 +368,8 @@ function front(k: Kit, wide: boolean, entry: boolean) {
   }
   for (const s of [-1, 1]) {
     k.box(s * (end - 0.44), 6, 0.116, 0.84, 11.94, 0.24, ashlar)
-    k.box(s * (end - 0.44), 0.596, 0.16, 1.08, 1.18, 0.46, plinth)
+    const foot = south ? 0.91 : 0.006
+    k.box(s * (end - 0.44), (1.186 + foot) / 2, 0.16, 1.08, 1.186 - foot, 0.46, plinth)
     // The narrower end pilasters meet at right angles at the corner.
     corinthianCapital(k, s * (end - 0.44), 9.641, 0.236, false, capital, 1.052)
   }
@@ -304,7 +379,8 @@ function front(k: Kit, wide: boolean, entry: boolean) {
     const z = center ? 0.42 : 0.165
     if (center) shaft(k, x)
     else k.box(x, 5.59, 0.115, 1.01, 8.81, 0.167, ashlar)
-    k.box(x, 0.53, 0.15, 1.193, 1.06, z + 0.32, plinth)
+    const foot = south && !center ? 0.91 : 0
+    k.box(x, (1.06 + foot) / 2, 0.15, 1.193, 1.06 - foot, z + 0.32, plinth)
     k.box(x, 1.103, 0.144, 1.31, 0.144, z + 0.43, carved)
     k.box(x, 1.236, 0.136, 1.14, 0.132, z + 0.4, ashlar)
     corinthianCapital(k, x, 9.641, center ? 0.148 : 0.199, center, capital)

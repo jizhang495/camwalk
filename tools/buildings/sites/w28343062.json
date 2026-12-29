@@ -10,12 +10,38 @@
       "name": "MAA public entrance",
       "address": "Downing Street, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:A_round_the_colleges_route_to_Downing_Street_(138)_-_geograph.org.uk_-_6011936.jpg",
-      "windows": "Basher Eyre, 9 December 2018. Museum lettering is visible inside the glazed lobby behind open panelled timber doors. The stone jambs have wider feet and projecting heads. OSM entrance n1958632378 is on this frontage. The original court door is on a different elevation."
+      "windows": "Basher Eyre, 9 December 2018. Folded four-panel timber leaves and a panelled soffit frame a narrower glazed lobby screen. A dark transom separates the museum lettering above from a lit cabinet on the right below. The stone jambs have wider feet and projecting heads. OSM entrance n1958632378 is on this frontage. The original court door is on a different elevation."
+    },
+    {
+      "name": "Haddon Library, west end of the arcade",
+      "address": "Downing Street, east end of the MAA frontage, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Sedgwick_Museum_of_Earth_Sciences,_Downing_Street_-_geograph.org.uk_-_699009.jpg",
+      "windows": "Keith Edkins, 21 February 2008. An infilled arch with a short mullioned light and a tall canted library bay intervene between the three gates on w131636315 and the near brick turret. Stone bands encircle the turret above and below a narrow slit. This frontage begins at p3."
+    },
+    {
+      "name": "Haddon Library, western turret",
+      "address": "Downing Street, south side, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Downing_Street_-_geograph.org.uk_-_4838143.jpg",
+      "windows": "N Chadwick, 21 June 2015. The western turret projects beyond the window row. A glazed neck rises above its upper cornice. The dome and vane in the distance belong to the opposite turret on w40900608."
+    },
+    {
+      "name": "MAA west return and south bays",
+      "address": "Tennis Court Road, east side, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Tennis_Court_Rd_-_geograph.org.uk_-_7818462.jpg",
+      "windows": "N Chadwick, 16 July 2023. The recessed lower arches between projecting brick piers have stone imposts and garlanded oculi above. A brick pier with a narrow slit separates the arcade from three hooded lights above alternating brick and stone courses. A low coping ends at two ball finials beside railings."
+    },
+    {
+      "name": "MAA west arcade",
+      "address": "Tennis Court Road, east side, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Tennis_Court_Rd_-_geograph.org.uk_-_3781011.jpg",
+      "windows": "N Chadwick, 6 October 2013. The shaded view shows the three round windows above three arches, including the northern light obscured by a road sign in the 2023 photograph. Scaffold covers the adjoining work to the south."
     }
   ],
-  "lastVerified": "2026-12-28",
+  "lastVerified": "2026-12-29",
   "issues": [
-    "Doors are shown closed as in the 2014 view. Recess depths, mortar colour, pipe offsets, vent spacing and bays beyond the photograph are estimates.",
-    "The directory has an original decorative panel. Its position and the current exhibition display are uncertain. The two photographs have different lighting."
+    "The timber doors follow the open 2018 view. The glazed screen stays closed at the mapped boundary. The lobby is shallow, with indicative lettering and display objects. The daytime model does not reproduce the night lighting.",
+    "The western turret crown is cropped in both views. Its cap is schematic. Dimensions follow the opposite end and the adjoining library. Traffic lights obscure part of the arch window. The positions of the turret slits, recess depths, mortar colour, pipe offsets, vent spacing and bays beyond the photographs are estimates.",
+    "The directory has an original decorative panel. Its position and the current exhibition display are uncertain. The two photographs have different lighting.",
+    "On Tennis Court Road, bay spacing, arch infill, masonry depth, iron patterns and boundary offsets are estimates from oblique views. The northern end and upper storey are mostly outside the photographs."
   ]
 }

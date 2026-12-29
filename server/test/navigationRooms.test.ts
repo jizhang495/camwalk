@@ -87,6 +87,17 @@ test('Indoor destinations keep their pins and face the shared gate without inher
   assert.deepEqual(resolveWaypoint('Corpus Christi'), resolveWaypoint('Corpus Christi College'))
 })
 
+test('Between the Lines opens on clear paving from either the map pin or the modelled plinth', () => {
+  const site = landmarkSites.find((s) => s.name === 'Between the Lines')!
+  const pin = city.pois.find((p) => p.id === site.id)!.point
+  assert.deepEqual(resolveWaypoint(site.name)?.pos, site.pos)
+  for (const point of [pin, site.view, site.pos]) {
+    const to = safeLanding(world, R, player, point)!
+    assert.deepEqual([to.x, to.z], site.pos)
+    assert.equal(to.yaw, Math.atan2(to.x - site.view[0], to.z - site.view[1]))
+  }
+})
+
 test('Every named memorial leads to its own safe approach and points the camera at its subject', () => {
   const memorials = city.pois.filter(
     ({ tags }) => tags.name && ['memorial', 'monument'].includes(tags.historic)

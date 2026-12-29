@@ -68,16 +68,27 @@ function pediment(k: Kit, y: number, z: number, w: number, rise: number, paint: 
   fold(0.067, 0.072, 0.135, -0.025, z + 0.18, iron)
 }
 
-function timberPair(k: Kit, h: number, glazed: number) {
+function timberPair(k: Kit, h: number, glazed: number, entrance = false) {
   k.box(0, h / 2, 0.025, 1.88, h, 0.087, shadow)
   for (const s of [-1, 1]) {
     const x = s * 0.379
     panel(k, x, h / 2, 0.08, 0.724, h - 0.2, walnut)
     panel(k, x, 0.375, 0.092, 0.56, 0.39, shadow)
-    panel(k, x, 0.375, 0.107, 0.509, 0.339, '#644439')
-    lights(k, x, 0.715 + glazed / 2, 0.087, 0.65, glazed, 2, 4, walnut, 'glass:#252c33')
+    panel(k, x, 0.375, 0.107, 0.509, 0.339, entrance ? '#373732' : '#644439')
+    lights(
+      k,
+      x,
+      0.715 + glazed / 2,
+      0.087,
+      0.65,
+      glazed,
+      2,
+      4,
+      walnut,
+      entrance ? 'glass:#485451' : 'glass:#252c33'
+    )
   }
-  k.box(0.066, 1.145, 0.171, 0.046, 0.241, 0.048, 'metal:#b89a61')
+  if (!entrance) k.box(0.066, 1.145, 0.171, 0.046, 0.241, 0.048, 'metal:#b89a61')
   k.box(0, -0.078, 0.076, 2.14, 0.488, 0.228, 'stone:#a8957c')
 }
 
@@ -139,7 +150,13 @@ function column(k: Kit, side: number) {
 }
 
 function porch(k: Kit) {
-  timberPair(k, 3.56, 1.79)
+  timberPair(k, 3.56, 1.79, true)
+  // The March 2022 view shows a bright pull on the right leaf and a pair
+  // of horizontal brass plates across the rails below the glazed panels.
+  const brass = 'metal:#f0d394'
+  k.box(0.066, 1.2, 0.184, 0.061, 0.297, 0.023, 'metal:#b1925e')
+  for (const y of [1.086, 1.314]) k.cyl(0.066, y, 0.218, 0.019, 0.019, 0.06, brass, 6, Math.PI / 2)
+  k.cyl(0.066, 1.2, 0.247, 0.02, 0.02, 0.264, brass, 8)
   // A deep timber lining with narrow stops, paired meeting stiles and
   // a moulded transom. Keep the brass pull clear of the meeting edge.
   const edge = '#865d42'
@@ -154,10 +171,12 @@ function porch(k: Kit) {
     k.box(s * 0.752, 1.74, 0.185, 0.032, 3.173, 0.052, edge)
     k.box(s * 0.023, 1.343, 0.124, 0.036, 2.359, 0.113, '#68402e')
     k.box(s * 0.379, 0.643, 0.124, 0.666, 0.135, 0.081, walnut)
+    k.box(s * 0.379, 0.643, 0.172, 0.365, 0.089, 0.018, brass)
+    panel(k, s * 0.379, 0.649, 0.183, 0.309, 0.022, '#7b5a36')
     k.box(s * 0.379, 2.927, 0.117, 0.719, 0.453, 0.091, walnut)
     panel(k, s * 0.379, 2.927, 0.166, 0.566, 0.313, edge)
     panel(k, s * 0.379, 2.927, 0.17, 0.525, 0.272, shadow)
-    k.box(s * 0.379, 2.927, 0.167, 0.475, 0.222, 0.038, '#694632')
+    k.box(s * 0.379, 2.927, 0.167, 0.475, 0.222, 0.038, '#48372f')
     k.box(s * 0.955, 1.719, 0.052, 0.244, 3.44, 0.149, sandstone)
     k.box(s * 0.84, 1.719, 0.116, 0.052, 3.45, 0.104, carved)
     k.box(s * porchPost.x, 1.68, 0.071, 0.324, 3.38, 0.209, limestone)
@@ -238,7 +257,7 @@ function stairLight(k: Kit) {
     spring = 10.05,
     row = (spring - sill) / 9
   for (const [z, finish] of [
-    [0.136, '#1b2431'],
+    [0.136, '#455765'],
     [0.192, 'plateGlass:#8a9ea8'],
   ] as const) {
     panel(k, 0, (sill + spring) / 2, z, 1.86, spring - sill, finish)
@@ -248,6 +267,13 @@ function stairLight(k: Kit) {
       k.tri([a, spring, z], [b, spring, z], [b, crown(b), z], finish)
       k.tri([a, spring, z], [b, crown(b), z], [a, crown(a), z], finish)
     }
+  }
+  // From across the road a pale band behind the lower gallery stops one
+  // row above the sill. Leave the upper tiers dark behind the reflections
+  // seen on the oblique view. Keep one continuous outer pane.
+  for (const x of [-0.62, 0, 0.62]) {
+    panel(k, x, sill + 2.5 * row, 0.159, 0.612, 3 * row, '#a7b5bd')
+    panel(k, x, sill + row + 0.031, 0.169, 0.612, 0.061, '#8c989e')
   }
   for (const s of [-1, 1]) {
     k.box(s * 0.94, 7.84, 0.19, 0.074, 4.501, 0.145, frame)
@@ -379,11 +405,14 @@ export default {
     if (x < 290) {
       // The northern recess is short on the map. Continue the laboratory
       // lights around both returns, including the facing wall on D038.
-      labRange(k, w, w > 7 ? 3 : 2)
+      // Smb1001, 19 March 2022, across Tennis Court Road. Approximate the
+      // varied drops of the blinds on the two ranges facing the street.
+      if (w > 7) labRange(k, w, 3, [], 0, [0.36, 0.92, 0])
+      else labRange(k, w, 2)
       if (w > 7) pipe(k, -w / 2 + 0.222, 11.56)
     } else if (x < 300) {
       const end = 13.89
-      k.at(-end / 2, 0, 0, 0, () => labRange(k, w - end, 7))
+      k.at(-end / 2, 0, 0, 0, () => labRange(k, w - end, 7, [], 0, [0.53, 0.17, 0.62, 0.48, 0, 0.32, 0]))
       k.at((w - end) / 2, 0, 0, 0, () => labRange(k, end, 5, [], 3))
       for (const p of [-w / 2 + 2.655, w / 2 - end, w / 2 - 0.31]) pipe(k, p, 11.62)
     } else if (z > 330) {

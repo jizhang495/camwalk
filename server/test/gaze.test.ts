@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Euler, Ray, Vector3 } from 'three'
 import { cityStops, type Pose } from '@camwalk/shared'
+import { fisherPlinth } from '../../client/src/geo/fisherPlinth'
 import { region } from '../../client/src/geo/region'
 import terrace from '../../client/src/three/blocks/w162153182'
 import { Kit } from '../../client/src/three/kit'
@@ -69,6 +70,14 @@ test('fixtures and the gate above the open passage are visible outside interacti
   assert.equal(look(street(3, 2, 16), street(12.8, 1.5, 26.8)), 'The Corpus Clock')
   assert.equal(look(street(3, 2, 16), street(12.8, 1.5, 26.8), 3), undefined)
   assert.equal(look(street(0, 2, -38), street(-18, 10, -39)), 'King’s College Gate')
+})
+
+test('Pip recognises Between the Lines at its near face and respects a nearer obstruction', () => {
+  const [x, z] = fisherPlinth.centre
+  const eye = street(x, standingEyeHeight, z - 5)
+  const stone = street(x, 1.08, z)
+  assert.equal(look(eye, stone, 4.3), 'Between the Lines')
+  assert.equal(look(eye, stone, 3), undefined)
 })
 
 test('Pip sees the Market Square fountain above the raised street', () => {

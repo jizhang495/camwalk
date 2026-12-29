@@ -24,11 +24,11 @@ let sights: Place[] | undefined
 function sightTargets() {
   const [gateX, gateY, gateZ] = lodgePlan.origin
   return [
-    ...landmarkSites.map(({ id, name, view: [x, z], y }) => {
+    ...landmarkSites.map(({ id, name, view: [x, z], y, sightSize = 0.7 }) => {
       // Pembroke’s tablet is attached to the rigid arcade. The remaining
       // memorials follow the terrain at their mapped display positions.
       const base = id === 'n4648698354' ? collegeBase : terrainHeight(x, z)
-      return target('lore', name, x, base + y, z, 0.7, 0.7, 0.7)
+      return target('lore', name, x, base + y, z, sightSize, sightSize, sightSize)
     }),
     target(
       'lore',

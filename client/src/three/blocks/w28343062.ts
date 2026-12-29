@@ -1,8 +1,12 @@
+import { streetThreshold } from '../coreFrontage'
+import { buildingLevel } from '../foundations'
 import type { Kit } from '../kit'
+import { limestone } from '../limestone'
 import { coat, soldiers, type Point } from '../regional/homeFinish'
 import { panel, windowGlass } from '../wallPanel'
-import { masonry, opening } from './botolphMasonry'
-import type { BuildingDetail } from './types'
+import { masonry, opening, sheet, stroke } from './botolphMasonry'
+import { haddonWest } from './sedgwickNorthRange'
+import type { BuildingDetail, Elevation } from './types'
 
 // T. G. Jackson's Downing Street range, Tennis Court Road corner and old court entrance.
 // https://maa.cam.ac.uk/files/media/maa_photo_a_lorey_3.jpg
@@ -72,6 +76,220 @@ function roundWindow(k: Kit, x: number, y: number, r: number) {
     k.rod(x, y, 0.295, x + r * c, y + r * s, 0.295, 0.024, iron)
     k.ball(x + r * 1.19 * c, y + r * 1.19 * s, 0.24, 0.094, 0.094, 0.081, trim)
   }
+}
+
+// Tennis Court Road. Chadwick's 2013 view shows the third oculus behind
+// the sign in 2023. Measure south from the Downing Street corner.
+const plum = 'mixedStock:#a8a8ac:#847d6d:0.69'
+const worn = limestone('#a7977b', 0.28)
+const band = limestone('#baac8f', 0.11)
+const soffit = limestone('#846d56', 0.56)
+const coping = limestone('#6f6b58', 0.47)
+const archSpacing = 2.35
+
+function oculus(k: Kit, x: number) {
+  const y = 5.36
+  const point = (i: number, r: number, z: number): Point => {
+    const a = (i * Math.PI) / 12
+    return [x + r * Math.cos(a), y + r * Math.sin(a), z]
+  }
+  // Recess the dark light into the splayed limestone ring. The iron
+  // cross and the inner rim are visible against the sky reflection.
+  for (let i = 0; i < 24; i++) {
+    const a = point(i, 0.583, 0.044)
+    const b = point(i + 1, 0.583, 0.044)
+    const c = point(i, 0.633, 0.143)
+    const d = point(i + 1, 0.633, 0.143)
+    const e = point(i, 0.765, 0.157)
+    const f = point(i + 1, 0.765, 0.157)
+    k.tri([x, y, 0.044], a, b, 'glass:#263133')
+    sheet(k, a, c, d, b, soffit)
+    sheet(k, c, e, f, d, band)
+    sheet(k, e, point(i, 0.794, 0.016), point(i + 1, 0.794, 0.016), f, worn)
+    for (const r of [0.309, 0.548]) {
+      const [u, v] = point(i, r, 0)
+      const [p, q] = point(i + 1, r, 0)
+      stroke(k, u, v, p, q, 0.069, 0.042, '#282826')
+    }
+    if (i % 3 === 0) stroke(k, x, y, a[0], a[1], 0.076, i % 6 === 0 ? 0.044 : 0.026, '#282826')
+  }
+
+  // Paired short swags below the light. A coarse leaf profile suffices
+  // here, as only the silhouette is clear in the oblique views.
+  for (const s of sides) {
+    for (let i = 0; i < 6; i++) {
+      const t = (i + 0.5) / 6
+      const u = x + s * (0.128 + t * 0.819)
+      const v = y - 0.89 - 0.175 * Math.sin(t * Math.PI) + t * 0.329
+      k.box(u, v, 0.125, 0.174, i % 2 ? 0.162 : 0.116, 0.201, i % 2 ? worn : band, 0, 0, s * (t - 0.3) * 1.5)
+    }
+    k.box(x + s * 0.91, y - 0.295, 0.099, 0.115, 0.541, 0.176, worn)
+    k.cyl(x + s * 0.91, y, 0.13, 0.124, 0.088, 0.135, band, 6)
+  }
+  k.box(x, y - 0.91, 0.125, 0.197, 0.273, 0.207, band, 0, 0, Math.PI / 4)
+  k.box(x, y + 0.809, 0.116, 0.185, 0.243, 0.228, band)
+  k.box(x, y + 0.956, 0.087, 1.837, 0.091, 0.232, worn)
+}
+
+function arcadeArch(k: Kit, x: number, backing: string) {
+  const spring = 2.103
+  const radius = 0.861
+  const point = (i: number, dr: number, z: number): Point => {
+    const a = (i * Math.PI) / 12
+    return [x + (radius + dr) * Math.cos(a), spring + (radius + dr) * Math.sin(a), z]
+  }
+  panel(k, x, spring / 2, 0.032, 2 * radius, spring, backing)
+  for (let i = 0; i < 12; i++) {
+    const a = point(i, 0, 0.032)
+    const b = point(i + 1, 0, 0.032)
+    const c = point(i, 0, 0.251)
+    const d = point(i + 1, 0, 0.251)
+    const e = point(i, 0.163, 0.251)
+    const f = point(i + 1, 0.163, 0.251)
+    k.tri([x, spring, 0.032], a, b, backing)
+    sheet(k, a, c, d, b, soffit)
+    sheet(k, c, e, f, d, i % 3 === 1 ? band : worn)
+    sheet(k, e, point(i, 0.195, 0.016), point(i + 1, 0.195, 0.016), f, soffit)
+    if (i > 0 && i % 3 === 0) {
+      // The keystone rises to the string without narrowing the opening.
+      const crown = i === 6
+      const [u, v] = point(i, crown ? 0.128 : 0.091, 0)
+      k.box(u, v, 0.246, crown ? 0.273 : 0.193, 0.136, 0.077, band, 0, 0, (i * Math.PI) / 12)
+    }
+  }
+  for (const s of sides) k.box(x + s * 0.918, spring / 2, 0.122, 0.116, spring, 0.201, soffit)
+  k.box(x, 1.91, 0.049, 1.721, 0.096, 0.048, soffit)
+}
+
+function arcade(k: Kit, h: number) {
+  const middle = 16.88
+  const flank = archSpacing * 1.5
+  const ironwork = 'metal:#332f2d'
+  for (let i = 0; i < 3; i++) {
+    const x = middle + (i - 1) * archSpacing
+    oculus(k, x)
+    arcadeArch(k, x, ['glass:#665c4b', limestone('#c9a97a', 0.19), '#6a4c32'][i])
+    if (i === 0) {
+      for (let j = -3; j <= 3; j++) panel(k, x + 0.23 * j, 1.339, 0.049, 0.032, 1.111, ironwork)
+      for (let j = 0; j < 4; j++) panel(k, x, 0.791 + 0.349 * j, 0.053, 1.72, 0.038, ironwork)
+    }
+    if (i < 2) {
+      k.box(x, 0.342, 0.087, 1.72, 0.802, 0.161, plum)
+      k.box(x, 0.745, 0.103, 1.721, 0.082, 0.197, worn)
+    } else {
+      for (const s of sides) k.box(x + 0.766 * s, 0.942, 0.08, 0.142, 1.914, 0.071, '#37261c')
+      for (let j = -4; j <= 4; j++) panel(k, x + j * 0.15, 0.929, 0.045, 0.012, 1.861, '#38261d')
+      k.ball(x + 0.46, 1.021, 0.109, 0.054, 0.054, 0.064, 'metal:#ad8e59')
+    }
+  }
+  for (let i = 0; i <= 3; i++) {
+    const u = middle - flank + i * archSpacing
+    k.box(u, 0.921, 0.117, 0.56, 2.074, 0.264, plum)
+    k.box(u, 0.309, 0.152, 0.663, 0.817, 0.352, plum)
+    for (const y of [0.716, 1.994, 2.132]) k.box(u, y, 0.161, 0.708, 0.087, 0.377, worn)
+    k.box(u, 2.066, 0.139, 0.621, 0.137, 0.304, band)
+  }
+  for (const s of sides) {
+    const x = middle + s * flank
+    k.cyl(x, h / 2, 0.383, 0.045, 0.045, h, ironwork, 8)
+    for (const y of [0.82, 2.51, 4.26, 6.01, 7.76]) k.box(x, y, 0.278, 0.129, 0.043, 0.286, ironwork)
+  }
+}
+
+function projectingPier(k: Kit, x: number, width: number, south: boolean) {
+  k.box(x, 3.625, 0.143, width, 7.59, 0.333, plum)
+  for (const s of sides) {
+    const u = x + s * (width / 2 - 0.079)
+    k.box(u, 3.734, 0.241, 0.159, 7.46, 0.154, 'brick:#cb9777')
+    for (const y of [0.835, 3.39, 4.71, 6.81]) k.box(u, y, 0.254, 0.235, 0.194, 0.191, band)
+  }
+  k.box(x, 0.834, 0.225, width + 0.101, 0.106, 0.357, worn)
+  k.box(x, 3.271, 0.225, width + 0.101, 0.11, 0.357, coping)
+  // The near pier is blind. Only the broader pier has the slit and
+  // small round-headed light visible beyond the rainwater pipe.
+  if (!south) return
+  for (const y of [4.201, 6.657, 7.482]) k.box(x, y, 0.225, width + 0.101, 0.139, 0.357, band)
+  k.box(x, 3.775, 0.333, 0.611, 0.534, 0.081, band)
+  panel(k, x, 3.739, 0.383, 0.355, 0.412, '#322e29')
+  k.box(x, 3.959, 0.357, 0.934, 0.117, 0.172, band)
+  k.box(x, 6.995, 0.326, 1.522, 0.706, 0.078, band)
+  panel(k, x, 6.919, 0.383, 0.746, 0.548, 'glass:#373737')
+  k.cyl(x, 7.187, 0.377, 0.371, 0.371, 0.032, 'glass:#373737', 16, Math.PI / 2)
+  for (const s of sides) k.box(x + s * 0.156, 7.02, 0.399, 0.035, 0.793, 0.045, iron)
+}
+
+function southBays(k: Kit, start: number, end: number) {
+  const w = end - start
+  const bay = w / 3
+  const centres = [-bay, 0, bay]
+  const holes = centres.map((x) => opening(x, 1.947, 3.467, 6.194, 0.146))
+  k.at((start + end) / 2, 0, 0.176, 0, () => {
+    masonry(k, w, 3.22, 7.529, plum, holes, '#6d5c4a')
+    k.box(w / 2 - 0.034, 5.384, -0.092, 0.068, 4.318, 0.177, plum)
+    k.box(0, 7.522, -0.046, w, 0.124, 0.251, 'brick:#ba886b')
+    for (const { x, w, sill, head, depth } of holes) {
+      const y = (sill + head) / 2
+      windowGlass(k, x, y, -depth, w, head - sill, 2, true, 'glass:#594e45')
+      for (let i = -3; i <= 3; i++) panel(k, x + i * 0.241, y, -0.127, 0.038, head - sill, iron)
+      for (let j = 1; j < 6; j++) panel(k, x, sill + ((head - sill) * j) / 6, -0.119, w, 0.038, iron)
+      for (const s of sides) k.box(x + s * 1.034, y, -0.039, 0.149, 2.889, 0.221, worn)
+      k.box(x, 4.987, -0.061, 1.936, 0.138, 0.197, band)
+      k.box(x, 3.441, 0.019, 2.362, 0.142, 0.288, band)
+      k.box(x, 6.255, 0.017, 2.363, 0.175, 0.239, worn)
+      k.box(x, 6.396, 0.058, 2.565, 0.136, 0.509, band)
+      k.box(x, 6.543, 0.096, 2.654, 0.081, 0.607, 'metal:#686863', 0.49)
+    }
+  })
+  k.box((start + end) / 2, 9.126, 0.139, w, 0.166, 0.324, 'metal:#504a42')
+  for (const x of centres) arcadeArch(k, (start + end) / 2 + x, '#513527')
+  for (let i = 0; i < 4; i++) {
+    const width = bay - 1.923
+    const edge = i === 0 || i === 3
+    const x = start + i * bay + (edge ? ((i ? -1 : 1) * width) / 4 : 0)
+    k.box(x, 1.566, 0.089, edge ? width / 2 : width, 3.328, 0.207, plum)
+    for (const y of [0.49, 1.56, 2.119, 2.907])
+      k.box(x, y, 0.126, (edge ? width / 2 : width) + 0.044, 0.207, 0.251, band)
+  }
+}
+
+function tennisCourt(k: Kit, w: number, h: number) {
+  // Leave the north return and the upper storey in the rhythm of the
+  // Downing Street frontage. The south joint belongs to West Building.
+  for (let i = 0; i < 10; i++) {
+    const x = (w * (i + 0.5)) / 10
+    light(k, x, 10.69, 13.761, 1.865)
+    if (i < 3) {
+      light(k, x, 1.04, 3.985, 1.884)
+      light(k, x, 5.82, 8.891, 1.865)
+    }
+  }
+  for (const y of [9.852, h - 0.179]) k.box(w / 2, y, 0.052, w, 0.162, 0.265, trim)
+  k.box(5.539, 4.43, 0.052, 11.078, 0.162, 0.265, trim)
+  panel(k, 23.649, 4.894, 0.012, 25.045, 9.829, plum)
+  k.box(23.649, 3.263, 0.102, 25.045, 0.092, 0.293, coping)
+  arcade(k, h)
+  projectingPier(k, 12.225, 2.26, false)
+  projectingPier(k, 22.38, 3.95, true)
+  southBays(k, 24.355, w - 0.069)
+
+  // Keep the low coping and its short return inside the museum side
+  // of the footway. Leave the opening between the two ball finials.
+  k.box(10.613, 0.109, 0.88, 20.053, 0.606, 0.235, plum)
+  k.box(10.613, 0.454, 0.88, 20.123, 0.099, 0.313, coping)
+  k.box(15.5, 0.139, 0.39, 10.28, 0.412, 0.771, 'stone:#847967')
+  for (const x of [20.65, 23.27]) {
+    k.box(x, 0.276, 0.88, 0.389, 0.872, 0.408, plum)
+    k.box(x, 0.719, 0.88, 0.548, 0.098, 0.533, worn)
+    k.cyl(x, 0.856, 0.88, 0.123, 0.278, 0.224, worn, 4, 0, Math.PI / 4)
+    k.ball(x, 1.097, 0.88, 0.149, 0.149, 0.149, worn)
+  }
+  const span = w - 23.54
+  const centre = 23.48 + span / 2
+  k.box(centre, 0.097, 0.88, span, 0.548, 0.251, plum)
+  k.box(centre, 0.061, 0.389, span, 0.391, 0.769, 'stone:#847967')
+  const railing = 'enamel:#4b4b3e'
+  for (const y of [0.388, 1.145]) k.box(centre, y, 0.88, span, 0.044, 0.061, railing)
+  for (let i = 0; i <= 44; i++) k.box(23.48 + (i * span) / 44, 0.781, 0.88, 0.024, 0.859, 0.024, railing)
 }
 
 function gable(k: Kit, x: number, h: number, w: number) {
@@ -178,8 +396,8 @@ function relievingArch(k: Kit, x: number, w: number) {
 
 // Jewell, Downing Street, May 2014. The opening next to the public
 // entrance has two lights. A separate small window sits beyond its drain.
-function gallery(k: Kit, door: number, w: number) {
-  const left = -w / 2 + 0.04,
+function gallery(k: Kit, door: number, end: number) {
+  const left = end - 1.396,
     right = door - 1.29,
     mid = (left + right) / 2,
     span = right - left
@@ -188,7 +406,8 @@ function gallery(k: Kit, door: number, w: number) {
     { x: door - 2.91, n: 2 },
     { x: door - 4.93, n: 1 },
   ]
-  for (let i = 1; i <= 3; i++) for (const s of sides) bays.push({ x: door - i * 7.59 + (s - 1) * 1.944, n: 3 })
+  for (let i = 1; i <= 2; i++) for (const s of sides) bays.push({ x: door - i * 7.59 + (s - 1) * 1.944, n: 3 })
+  bays.push({ x: end, n: 2 })
 
   const holes = bays.map(({ x, n }) =>
     opening(x - mid, 0.718 * n - 0.103, n === 1 ? 1.98 : 1.25, n === 1 ? 2.98 : 3.945, 0.163)
@@ -320,12 +539,109 @@ function directory(k: Kit) {
   panel(k, -0.19, 1.356, 0.129, 0.305, 0.028, '#efd598')
 }
 
-function street(k: Kit, w: number, h: number) {
+// The bright cabinet on the right of Eyre's view has a row of small
+// objects above the labelled drawers. Keep it behind the single pane.
+function displayCase(k: Kit) {
+  const frame = 'metal:#b6b6a9'
+  panel(k, 0.36, 1.743, 0.014, 0.624, 1.266, 'light:#b0c9c2')
+  for (const x of [0.062, 0.658]) k.box(x, 1.743, 0.043, 0.028, 1.286, 0.067, frame)
+  for (const y of [1.103, 1.54, 2.336]) k.box(0.36, y, 0.046, 0.621, 0.046, 0.073, frame)
+  k.box(0.36, 2.289, 0.061, 0.566, 0.037, 0.021, 'light:#fff9e9')
+  for (const [x, size, colour] of [
+    [0.161, 0.052, '#54473f'],
+    [0.313, 0.066, '#ae8065'],
+    [0.508, 0.045, '#635946'],
+  ] as const) {
+    k.ball(x, 1.563 + size * 0.787, 0.051, size, size, 0.029, colour)
+    k.cyl(x, 1.563 + size * 1.834, 0.051, 0.027, 0.022, size * 0.628, colour, 6)
+  }
+  for (const y of [1.211, 1.407])
+    for (const x of [0.172, 0.359, 0.546]) {
+      k.box(x, y, 0.043, 0.177, 0.155, 0.045, 'enamel:#758091')
+      panel(k, x, y, 0.071, 0.117, 0.042, '#f5efdb')
+    }
+}
+
+// n1958632378 in Eyre's 2018 view. Fold the four-panel outer doors
+// inside the jambs. A closed glazed screen still marks the boundary.
+function entrance(k: Kit, base: number) {
+  const oak = 'weatheredOak:#ab7650',
+    rail = 'weatheredOak:#67462f',
+    bronze = 'metal:#493d32'
+  const sill = base + 0.025,
+    head = 3.464,
+    height = head - sill,
+    mid = sill + height / 2
+  k.box(0, sill - 0.042, 0.226, 2.085, 0.084, 0.441, 'portland:#c9baa1')
+  k.box(0, 3.772, 0.193, 2.063, 0.24, 0.418, rail)
+  // Splay the soffit back to the head of the narrower glazed frame.
+  k.box(0, 3.586, 0.254, 1.997, 0.082, 0.37, rail, -0.537)
+  for (const s of sides) {
+    k.box(s * 0.421, 3.553, 0.269, 0.735, 0.049, 0.269, 'weatheredOak:#bb9169', -0.537)
+    k.at(s * 0.857, mid, 0.254, -s * 0.79, () => {
+      k.box(0, 0.098, -0.03, 0.436, height + 0.196, 0.056, rail)
+      for (const edge of sides) k.box(edge * 0.183, 0.098, 0.019, 0.067, height + 0.196, 0.052, oak)
+      for (let j = 0; j <= 4; j++) {
+        const y = (j / 4 - 0.5) * (height - 0.119)
+        k.box(0, y, 0.018, 0.304, 0.119, 0.051, oak)
+        if (j < 4) k.box(0, y + (height - 0.119) / 8, 0.009, 0.248, height / 4 - 0.221, 0.024, oak)
+      }
+    })
+  }
+
+  // Pale return, dark mat and a lit strip over the case. The back wall
+  // lies within the jamb depth, so leave the letter field transparent.
+  const ink = '#393943',
+    style = { font: 'Georgia, serif', border: false, weight: 500, pixelsPerMetre: 650 }
+  const mat = sill + 0.484
+  panel(k, 0, sill + 0.242, 0.014, 1.368, 0.484, '#454043')
+  sheet(
+    k,
+    [-0.684, mat, 0.014],
+    [0.048, mat, 0.014],
+    [0.048, 2.612, 0.014],
+    [-0.684, 2.612, 0.014],
+    '#eff0eb',
+    0.68,
+    1.6
+  )
+  sheet(
+    k,
+    [0.048, mat, 0.014],
+    [0.684, mat, 0.014],
+    [0.684, 1.11, 0.014],
+    [0.048, 1.11, 0.014],
+    '#c4c7ba',
+    0.8,
+    1.23
+  )
+  panel(k, 0.361, 2.49, 0.014, 0.626, 0.26, '#c4ccc9')
+  panel(k, 0, 3.037, 0.014, 1.368, 0.861, '#f2f3ef')
+  k.box(-0.588, (mat + 3.31) / 2, 0.044, 0.188, 3.31 - mat, 0.056, '#d6d8db')
+  k.box(-0.489, 1.936, 0.041, 0.018, 2.728, 0.066, 'light:#e0e8f3')
+  displayCase(k)
+  k.sign(0.171, 3.205, 0.042, 0.399, 0.19, 'maa', 'transparent', ink, 0, style)
+  k.sign(0.089, 3.067, 0.042, 0.822, 0.103, 'Museum of Archaeology', 'transparent', ink, 0, style)
+  k.sign(0.162, 2.966, 0.042, 0.675, 0.103, 'and Anthropology', 'transparent', ink, 0, style)
+
+  panel(k, 0, mid, 0.099, 1.354, height, 'plateGlass:#c5d4d8')
+  for (const s of sides) k.box(s * 0.687, mid, 0.111, 0.076, height, 0.059, bronze)
+  for (const y of [sill + 0.037, 2.648, head - 0.052])
+    k.box(0, y, 0.128, 1.367, y === 2.648 ? 0.153 : 0.084, 0.081, bronze)
+  for (const x of [-0.249, 0.046]) k.box(x, (sill + 2.63) / 2, 0.119, 0.026, 2.63 - sill, 0.039, bronze)
+  panel(k, -0.453, 1.516, 0.108, 0.393, 0.579, '#b5bdc4')
+  panel(k, -0.104, 2.138, 0.108, 0.151, 0.211, bronze)
+  panel(k, -0.104, 2.138, 0.115, 0.126, 0.184, '#fbf9f4')
+  k.box(-0.104, 1.912, 0.113, 0.092, 0.092, 0.012, '#c6b637', 0, 0, Math.PI / 4)
+}
+
+function street(k: Kit, face: Elevation) {
+  const { w, h } = face
   const door = w / 2 - 14.2
   k.at(w / 2 - 6.355, 0, 0, 0, () => corner(k, h))
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 3; i++) {
     const x = door - 1.944 - 7.59 * i
-    if (i < 3) gable(k, x, h, 7.4)
+    gable(k, x, h, 7.4)
     for (const s of sides) {
       const u = x + s * 1.944
       light(k, x + s * 1.001, 11.041, 14.1, 1.768)
@@ -334,9 +650,19 @@ function street(k: Kit, w: number, h: number) {
     rainwaterPipe(k, i === 0 ? door - 4.125 : x - 3.651, x - 3.651)
     for (const y of [9.906, 14.492]) k.box(x, y, 0.061, 7.589, 0.124, 0.243, trim)
   }
-  gallery(k, door, w)
-  // n1958632378, main Downing Street doors, shown closed.
-  k.box(door, 1.952, 0.049, 2.194, 3.904, 0.071, '#734527')
+  // Only a narrow stack of lights remains between the last drain and
+  // the banded stair turret. Stop the gallery courses against its facet.
+  const end = -w / 2 + 6.58
+  const span = door - 1.944 - 2.5 * 7.59 - (end - 1.396)
+  light(k, end, 11.041, 14.1, 1.475)
+  light(k, end, 5.845, 9.13, 1.508)
+  for (const y of [9.906, 14.492]) k.box(end - 1.396 + span / 2, y, 0.061, span, 0.124, 0.243, trim)
+  gallery(k, door, end)
+  // The end oriel continues the three bays across the party wall.
+  const rise = k.scope === 'district' ? buildingLevel('w131636315') - buildingLevel('w28343062') : 0
+  k.at(-w / 2, rise, 0, 0, () => haddonWest(k))
+  const base = streetThreshold(k, 'w28343062', face, door, 0.305)
+  k.at(door, 0, 0, 0, () => entrance(k, base))
   for (const s of sides) {
     const u = door + s * 1.245
     k.box(u, 2.034, 0.174, 0.346, 4.068, 0.459, '#f5dfb8')
@@ -346,13 +672,6 @@ function street(k: Kit, w: number, h: number) {
     k.box(u, 3.787, 0.4, 0.344, 0.251, 0.126, '#ebdab9', 0.446)
     k.box(u, 3.915, 0.376, 0.383, 0.099, 0.293, '#f5dfb8')
     k.box(door + s * 1.074, 1.931, 0.133, 0.095, 3.862, 0.2, '#bfaa8c')
-    for (let j = 0; j < 4; j++) {
-      const x = door + s * 0.525,
-        y = 0.531 + j * 0.947
-      k.box(x, y, 0.096, 0.879, 0.812, 0.043, '#ab6941')
-      panel(k, x, y, 0.126, 0.79, 0.729, '#9d5c2a')
-    }
-    k.box(door + s * 0.087, 1.15, 0.141, 0.047, 0.238, 0.059, 'metal:#c9ac71')
   }
   k.box(door, 4.094, 0.183, 2.868, 0.413, 0.465, '#f5dfb8')
   k.box(door, 4.377, 0.221, 3.156, 0.163, 0.578, '#d8c8ae')
@@ -388,8 +707,10 @@ export default {
   view: [208.8, 125.7, 229.6, 131.7, 10.45],
   wall: brick,
   roof: 'slate:#d7b7ad',
-  facade(k, { w, h, x, z }) {
-    if (w > 40) street(k, w, h)
+  facade(k, face) {
+    const { w, h, x, z } = face
+    if (w > 40) street(k, face)
+    else if (w > 35 && x < 230) k.at(-w / 2, 0, 0, 0, () => tennisCourt(k, w, h))
     else if (x < 241 && w < 2) {
       courtDoor(k)
       for (const lo of [7.264, 11.038]) light(k, 0, lo, lo + 2.781, 1.463)
@@ -406,15 +727,8 @@ export default {
       const n = Math.floor(w / 3.56)
       for (let i = 0; i < n; i++) {
         const u = w * ((i + 0.5) / n - 0.5)
-        if (w > 35 && i > 0 && i < 4) {
-          k.box(u, 1.644, 0.056, 2.274, 2.751, 0.092, '#544438')
-          arch(k, u, 3.018, 1.137, '#544438')
-          roundWindow(k, u, 8.112, 1.23)
-          k.box(u, 10.071, 0.169, 2.996, 0.172, 0.379, stone)
-        } else {
-          light(k, u, 1.04, 3.985, 1.884)
-          for (const lo of [5.82, 10.69]) light(k, u, lo, lo + 3.071, 1.865)
-        }
+        light(k, u, 1.04, 3.985, 1.884)
+        for (const lo of [5.82, 10.69]) light(k, u, lo, lo + 3.071, 1.865)
       }
       for (const y of [4.43, 9.852, h - 0.179]) k.box(0, y, 0.052, w, 0.162, 0.265, trim)
     }

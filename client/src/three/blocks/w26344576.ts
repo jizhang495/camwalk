@@ -1,4 +1,15 @@
 import type { Kit } from '../kit'
+import { limestone } from '../limestone'
+import {
+  foil as quatrefoil,
+  light,
+  plate,
+  pointedWindow,
+  ribbon,
+  windowHole,
+  type Pt,
+} from '../regional/bodleyMasonry'
+import { sheet } from '../regional/placeParts'
 import type { BuildingDetail } from './types'
 
 // St Edward's Passage and Peas Hill. The west end includes a lower projection
@@ -18,6 +29,126 @@ const dark = '#272523'
 const glass = 'leaded:#50606b'
 const sides = [-1, 1]
 type V = [number, number, number]
+
+// Peas Hill, looking south in April 2017 and November 2024.
+// https://www.geograph.org.uk/photo/5367980
+// https://www.geograph.org.uk/photo/7939435
+// The small gable faces north, at right angles to the five-light window.
+const field = 'roughRubble:#fffcf5'
+const dress = limestone('#c9bba1')
+const mould = 'honedStone:#c6b695'
+const rake = limestone('#ab9d86', 0.46)
+const tiles = 'agedClay:#62594d'
+const northGain = 3.1
+
+// Carry the same irregular stone beds around the north-east corner.
+function rubble(k: Kit, left: number, right: number, h: number, gain: number) {
+  const edge = (x: number, y: number): V => [x, y, 0.014]
+  const piece = (a: V, b: V, c: V) => {
+    const shade = (p: V) => gain * (p[1] < 1 ? 0.63 : 1)
+    k.tri(a, b, c, field, undefined, [shade(a), shade(b), shade(c)])
+  }
+  for (const [b, t] of [
+    [0.72, 1.46],
+    [1.46, h],
+  ]) {
+    piece(edge(left, b), edge(right, b), edge(right, t))
+    piece(edge(left, b), edge(right, t), edge(left, t))
+  }
+}
+
+// The lower east ridge reaches about 10 m, stepping up to 11.6 m over
+// the nave. The rest of the measured roof continues west to the tower.
+function pitched(k: Kit, half: number, eaves: number, peak: number, front: number, rear: number, roof = tiles) {
+  for (const s of sides) {
+    const x = s * half
+    const [a, b] = s > 0 ? [front, rear] : [rear, front]
+    sheet(
+      k,
+      [
+        [x, eaves, a],
+        [x, eaves, b],
+        [0, peak, b],
+        [0, peak, a],
+      ],
+      roof
+    )
+    const slope = -s * Math.atan2(peak - eaves, half)
+    const length = Math.hypot(half, peak - eaves) + 0.1
+    k.box(x / 2, (eaves + peak) / 2, front, length, 0.17, 0.26, rake, 0, 0, slope)
+    const revealX = x / 2 + 0.116 * Math.sin(slope)
+    const revealY = (eaves + peak) / 2 - 0.116 * Math.cos(slope)
+    k.box(revealX, revealY, front - 0.01, length, 0.079, 0.18, reveal, 0, 0, slope)
+  }
+  k.rod(0, peak, front, 0, peak, rear, 0.085, rake, 6)
+}
+
+function eastLight(k: Kit, h: number, half: number) {
+  const a = { x: 0, w: 4.375, sill: 1.637, spring: 5.73, apex: 8.43 }
+  const peak = 10.08
+  const face = 0.31
+  const ring: Pt[] = [
+    [-half, 0.6],
+    [half, 0.6],
+    [half, h],
+    [0, peak],
+    [-half, h],
+  ]
+  plate(k, ring, [windowHole(a)], face, field)
+  pitched(k, half, h, peak, face, -5.26)
+  for (const s of sides) k.box(s * half, (h + 0.6) / 2, 0.15, 0.16, h - 0.6, 0.34, dress)
+  k.box(0, 0.7, 0.25, 2 * half, 0.16, 0.36, rake)
+  k.box(0, 10.48, face, 0.13, 0.94, 0.14, mould)
+  k.box(0, 10.64, face, 0.54, 0.12, 0.14, mould)
+
+  // Cusped heads over five continuous lights with a second tier of foils.
+  const holes: Pt[][] = []
+  for (let i = -2; i <= 2; i++) {
+    const x = i * 0.875
+    const top = 6.28 - Math.abs(i) * 0.21
+    holes.push(light(x, 0.749, a.sill + 0.045, top - 0.61, top))
+    holes.push(quatrefoil(x * 0.86, top + 0.45, 0.295))
+  }
+  for (const s of sides) holes.push(quatrefoil(s * 0.43, 7.18, 0.31))
+  holes.push(quatrefoil(0, 7.78, 0.32))
+  k.at(0, 0, face, 0, () =>
+    pointedWindow(k, a, holes, { stone: dress, mould, glass: 'leaded:#3c3835' }, { depth: 0.155, thick: 0.127 })
+  )
+  for (let y = 2.01; y < 5.36; y += 0.49) k.box(0, y, 0.043, 4.3, 0.018, 0.021, iron)
+  for (const x of [-1.3125, -0.4375, 0.4375, 1.3125]) k.box(x, 3.52, 0.157, 0.055, 3.74, 0.06, mould)
+}
+
+function northGable(k: Kit) {
+  const half = 1.52
+  const surround = limestone('#d2b788', 0.14)
+  // A relieving arch over a straight lintel. The dark paired lights are
+  // clear of the separate vestry and its door to St Edward's Passage.
+  const edge = (x: number, y: number): V => [x, y, 0.084]
+  k.tri(edge(-half, 4.8), edge(half, 4.8), edge(0, 7.98), field, undefined, [northGain, northGain, northGain])
+  // A darker roof runs into the chancel slope.
+  pitched(k, half, 4.8, 7.98, 0.13, -9.34, 'mossyClay:#51473f')
+  k.box(0, 2.72, 0.043, 1.02, 2.68, 0.044, 'leaded:#635046')
+  for (const s of sides) {
+    k.box(s * 0.59, 2.72, 0.096, 0.187, 2.69, 0.229, surround)
+    k.box(s * 0.48, 2.72, 0.119, 0.04, 2.69, 0.176, reveal)
+    for (let j = 0; j < 6; j++) {
+      const y = 0.93 + j * 0.72
+      k.box(s * (half - 0.13), y, 0.056, j % 2 ? 0.31 : 0.42, 0.71, 0.129, j % 2 ? dress : stone)
+    }
+    k.box(s * half, 4.84, 0.09, 0.39, 0.2, 0.34, rake)
+  }
+  k.box(0, 2.72, 0.092, 0.055, 2.68, 0.089, '#634e42')
+  for (const y of [2.03, 2.68, 3.33]) k.box(0, y, 0.088, 1, 0.024, 0.031, iron)
+  k.box(0, 1.336, 0.12, 1.46, 0.16, 0.299, surround, 0.16)
+  k.box(0, 4.08, 0.094, 1.37, 0.23, 0.226, surround)
+  k.box(0, 3.94, 0.13, 0.98, 0.053, 0.141, reveal)
+  const arch: Pt[] = []
+  for (let i = -6; i <= 6; i++) {
+    const t = (i * Math.PI) / 12
+    arch.push([0.626 * Math.sin(t), 4.16 + 0.536 * Math.cos(t)])
+  }
+  ribbon(k, arch, 0.236, 0.063, 0.174, surround)
+}
 
 // Construct the two halves of a pointed arch. The inset glass sits behind
 // the moulded stone ribs, which can also be used on their own for tracery.
@@ -91,10 +222,6 @@ function windowBay(k: Kit, x: number, sill: number, w: number, top: number, coun
       const peak = y + rise * Math.sqrt((4 - (1 + Math.abs(u - x) / r) ** 2) / 3)
       k.box(u, (sill + spring) / 2, 0.106, 0.114, spring - sill, 0.167, stone)
       k.box(u, (spring + peak) / 2, 0.084, 0.067, peak - spring, 0.104, lime)
-    }
-    if (count === 5) {
-      foil(k, mid, y + p * (i === 2 ? 1.95 : i === 1 || i === 3 ? 1.29 : 0.57), p * 0.39)
-      if (i > 0 && i < 4) arch(k, mid, y + p * 0.36, p / 2 - 0.034, p * 0.51, 0.132, 0.057)
     }
   }
   if (count === 3) foil(k, x, y + rise * 0.57, p * 0.49)
@@ -170,7 +297,7 @@ export default {
   name: 'St Edward King and Martyr',
   view: [99.1, -69.73, 83.37, -75.83, 4.96],
   wall: 'rubble:#d7cbb5',
-  roof: 'slate:#aaa9a5',
+  roof: tiles,
   extra(k, _, h) {
     k.at(63.28, 0, -73.02, 0.0377, () => tower(k, h))
   },
@@ -189,29 +316,10 @@ export default {
       // Scott's east window is set beneath the chancel gable, between
       // the two lower college chapels. Local right here is north.
       const mid = -1.59,
-        half = 3.509,
-        rise = 4.182
-      k.tri([mid - half, h, 0], [mid + half, h, 0], [mid, h + rise, 0], 'rubble:#d7cbb5')
-      for (const s of sides) {
-        const angle = -s * Math.atan2(rise, half)
-        const length = Math.hypot(rise, half)
-        k.box(
-          mid + (s * half) / 2,
-          h + rise / 2,
-          -2.48,
-          length + 0.08,
-          0.113,
-          5.04,
-          'slate:#aaa9a5',
-          0,
-          0,
-          angle
-        )
-        k.box(mid + (s * half) / 2, h + rise / 2, 0.038, length + 0.224, 0.202, 0.35, stone, 0, 0, angle)
-      }
-      k.box(mid, 10.28, 0, 0.148, 0.991, 0.146, lime)
-      k.box(mid, 10.499, 0, 0.587, 0.141, 0.146, lime)
-      windowBay(k, mid, 1.637, 4.375, 8.372, 5)
+        half = 3.509
+      rubble(k, -w / 2, mid - half, h, 1.17)
+      rubble(k, mid + half, w / 2, h, 1.17)
+      k.at(mid, 0, 0, 0, () => eastLight(k, h, half))
       windowBay(k, -7.09, 1.29, 2.37, 5.272, 3)
       windowBay(k, 4.923, 1.29, 2.733, 5.272, 3)
       for (const u of [-8.69, mid - half, mid + half, 8.69]) buttress(k, u)
@@ -222,6 +330,18 @@ export default {
         k.box(u, h + 0.159, 0, b, 0.367, 0.344, stone)
         k.box(u, h + 0.378, 0, b + 0.11, 0.124, 0.463, lime)
       }
+      // Gutter and offset downpipe beside the corner buttress.
+      k.rod(mid + half, h + 0.08, 0.19, w / 2, h + 0.08, 0.19, 0.079, iron, 7)
+      k.rod(8.17, h + 0.08, 0.19, 8.17, 5.04, 0.14, 0.055, iron, 7)
+      k.rod(8.17, 5.04, 0.14, 7.64, 4.49, 0.13, 0.055, iron, 7)
+      k.rod(7.64, 4.49, 0.13, 7.64, 0.16, 0.13, 0.055, iron, 7)
+    } else if (z < -84 && w > 8) {
+      rubble(k, -w / 2, w / 2, h, northGain)
+      k.at(-w / 2 + 1.52, 0, 0, 0, () => northGable(k))
+      windowBay(k, w / 4, 1.413, 2.5, 5.122, 3)
+      buttress(k, 0)
+      k.rod(-w / 2 + 3, h, 0.09, w / 2, h, 0.09, 0.068, iron, 7)
+      for (const u of [-w / 2 + 3.26, w / 2 - 0.32]) k.rod(u, 0.106, 0.15, u, h, 0.15, 0.057, iron, 7)
     } else {
       k.box(0, h - 0.12, 0.035, w + 0.082, 0.182, 0.248, stone)
       const n = south ? 5 : Math.round(w / 4.45)

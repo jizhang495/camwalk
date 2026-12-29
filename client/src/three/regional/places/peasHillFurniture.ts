@@ -1,3 +1,4 @@
+import { cambridgeBin } from '../../cambridgeBin'
 import type { Kit } from '../../kit'
 import { foliage, leafCard, leafyShrub } from '../../plants'
 import { stand } from '../parkerFurniture'
@@ -25,88 +26,6 @@ function bench(k: Kit, w: number) {
     k.cyl(u, 0.543, -s * 0.144, 0.012, 0.012, 0.18, dark, 8)
     k.cyl(u, 0.63, -s * 0.144, 0.166, 0.166, 0.019, silver, 16)
   }
-}
-
-// A moulded, round-shouldered shell. In the photograph two white labels face
-// the walk alongside a green recycling aperture. The dark cabinet is separate.
-function bin(k: Kit, green: boolean) {
-  const black = '#343535'
-  const accent = green ? '#88c52c' : '#f1ede2'
-  k.box(0, 0.04, 0, 0.68, 0.11, 0.53, '#131416')
-  k.box(0, 0.645, 0, 0.728, 1.18, 0.55, black)
-  k.box(0, 1.313, 0, 0.38, 0.19, 0.55, black)
-  for (const s of [-1, 1]) {
-    k.cyl(0.187 * s, 1.232, 0, 0.178, 0.178, 0.548, black, 16, Math.PI / 2)
-    k.box(0.323 * s, 0.58, 0.277, 0.046, 1.024, 0.018, '#414241')
-    k.box(0.347 * s, 0.628, 0.258, 0.043, 1.114, 0.039, '#494946', 0, -s * 0.61)
-  }
-  // Extrude the chamfered rim around a recessed opening. Its broader top
-  // curves up under the lid and carries the narrow white or lime label.
-  const side = [
-    [0, 0.074],
-    [0.18, 0.074],
-    [0.228, 0.062],
-    [0.213, -0.01],
-    [0.17, -0.051],
-    [0.11, -0.064],
-  ]
-  const edge = [
-    ...side,
-    [0, -0.065],
-    ...side
-      .slice(1)
-      .reverse()
-      .map(([u, v]) => [-u, v]),
-  ]
-  const profile = (w: number, h: number, z: number) => edge.map(([x, y]): P3 => [w * x, 1.145 + h * y, z])
-  const lip = profile(1, 1, 0.332)
-  const rim = profile(1.2, 1.55, 0.332)
-  const shell = profile(1.31, 1.76, 0.274)
-  const inside = profile(0.95, 0.93, 0.281)
-  const join = (a: P3[], b: P3[], tint: string) => {
-    for (let i = 0; i < a.length; i++) {
-      const j = (i + 1) % a.length
-      k.tri(a[i], b[j], a[j], tint)
-      k.tri(a[i], b[i], b[j], tint)
-    }
-  }
-  join(shell, rim, '#545450')
-  join(rim, lip, green ? accent : '#484844')
-  join(lip, inside, '#1b1a19')
-  for (let i = 0; i < inside.length; i++)
-    k.tri(inside[i], [0, 1.145, 0.278], inside[(i + 1) % inside.length], '#101111')
-  k.box(0, 1.244, 0.334, 0.444, 0.052, 0.019, accent)
-  k.sign(
-    0,
-    1.244,
-    0.345,
-    0.38,
-    0.049,
-    green ? 'recycling' : 'general waste',
-    'transparent',
-    green ? '#fcfcf3' : '#1c1d1d',
-    0,
-    { border: false, pixelsPerMetre: 640 }
-  )
-  // Nested pressed arches on the front panel.
-  for (const r of [0.166, 0.218, 0.27]) {
-    for (const s of [-1, 1]) k.box(s * r, 0.41, 0.278, 0.017, 0.64, 0.019, '#51514e')
-    const arc = (i: number, d: number): P3 => [
-      (r + d) * Math.cos((i * Math.PI) / 12),
-      0.73 + (r + d) * Math.sin((i * Math.PI) / 12),
-      0.287,
-    ]
-    for (let i = 0; i < 12; i++) {
-      k.tri(arc(i, -0.009), arc(i, 0.009), arc(i + 1, 0.009), '#51514e')
-      k.tri(arc(i, -0.009), arc(i + 1, 0.009), arc(i + 1, -0.009), '#51514e')
-    }
-  }
-  k.box(0, 0.405, 0.279, 0.222, 0.35, 0.013, accent)
-  const ink = green ? '#ebece3' : black
-  k.box(0, 0.504, 0.29, 0.128, 0.016, 0.008, ink)
-  for (const x of [-0.044, 0, 0.044]) k.box(x, 0.426, 0.29, 0.009, 0.136, 0.008, ink)
-  k.box(0, 0.357, 0.29, 0.096, 0.012, 0.008, ink)
-  k.box(0, 0.524, 0.29, 0.048, 0.014, 0.008, ink)
 }
 
 function cabinet(k: Kit, w: number, d: number, h: number) {
@@ -190,7 +109,7 @@ export default {
           if (kind === 'seat') bench(k, w)
           else if (kind === 'bed') bed(k, w, d)
           else if (kind === 'cabinet') cabinet(k, w, d, h)
-          else bin(k, kind === 'recycling')
+          else cambridgeBin(k, kind === 'recycling', w, d, h)
         })
       yield
     }

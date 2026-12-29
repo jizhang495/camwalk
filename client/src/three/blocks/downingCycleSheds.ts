@@ -9,10 +9,30 @@ import { at, mix, panel, sheet, stroke, type Point } from './botolphMasonry'
 export const iron = 'enamel:#28272a'
 const rim = 'metal:#979891'
 type Corners = [Vec2, Vec2, Vec2, Vec2]
+type Caps = readonly [string, string, string]
+
+// The eastern stands show the joints and weathered edges of the half
+// rounds at eye level. Keep the single roll on the other roofs.
+function crest(k: Kit, a: Point, b: Point, radius: number, caps?: Caps) {
+  if (!caps) {
+    k.rod(...a, ...b, radius, '#bc8063', 8)
+    return
+  }
+  const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 0.392)
+  const point = (t: number): Point => [
+    a[0] + (b[0] - a[0]) * t,
+    a[1] + (b[1] - a[1]) * t,
+    a[2] + (b[2] - a[2]) * t,
+  ]
+  for (let i = 0; i < n; i++) {
+    const tint = caps[(i + Math.floor(i / 3)) % 3]
+    k.rod(...point(i / n), ...point((i + 0.983) / n), radius * (i % 2 ? 0.85 : 0.91), tint, 6)
+  }
+}
 
 // The low shelters and D029 all have hipped pantiles. Take each roll
 // from the true eaves to the hip instead of extruding a straight ridge.
-export function tiled(k: Kit, corners: Corners, eaves: number, rise: number, tint: string) {
+export function tiled(k: Kit, corners: Corners, eaves: number, rise: number, tint: string, caps?: Caps) {
   const [a, b, c, d] = corners
   const l = mix(a, d, 0.5),
     r = mix(b, c, 0.5)
@@ -25,10 +45,9 @@ export function tiled(k: Kit, corners: Corners, eaves: number, rise: number, tin
   pantiles(k, [C, D, left, right], tint)
   pantiles(k, [B, C, right], tint)
   pantiles(k, [D, A, left], tint)
-  const crest = '#bc8063'
-  k.rod(...left, ...right, 0.107, crest, 8)
-  for (const p of [A, D]) k.rod(...p, ...left, 0.102, crest, 8)
-  for (const p of [B, C]) k.rod(...p, ...right, 0.102, crest, 8)
+  crest(k, left, right, 0.107, caps)
+  for (const p of [A, D]) crest(k, p, left, 0.102, caps)
+  for (const p of [B, C]) crest(k, p, right, 0.102, caps)
   for (const [a, b] of [
     [A, B],
     [B, C],
@@ -83,10 +102,11 @@ export function shelter(
   height: number,
   rise: number,
   tint: string,
-  bays: number
+  bays: number,
+  caps?: Caps
 ) {
   const [a, b, c, d] = corners
-  tiled(k, corners, height, rise, tint)
+  tiled(k, corners, height, rise, tint, caps)
   const l = mix(a, d, 0.5),
     r = mix(b, c, 0.5),
     yaw = yawOf(l, r)

@@ -1,5 +1,11 @@
 {
+  "lastVerified": "2026-12-29",
   "frontages": [
+    {
+      "name": "Genetics, service lane from the north-east",
+      "source": "https://www.geograph.org.uk/photo/7018284",
+      "windows": "Robert Lamb, 13 November 2021. Grey weathered ashlar and a double plinth turn the corner below the plum brick. Deep curved aprons sit beneath the paired first-floor windows. The four eastern bays have a narrow companion beside each upper pair. The central hood projects over a larger cross window. Lead-capped segmental pediments face the lane and east return. A low stack appears to the right of the ribbed copper cupola and pale finial."
+    },
     {
       "name": "School of Agriculture, south entrance",
       "address": "Downing Site, Downing Street",
@@ -30,6 +36,7 @@
   "issues": [
     "Heights are estimated against the neighbouring Botany Building and the entrance photographs. Dome ribs, carving, coats of arms, stack positions, basement lights and the masked western return are approximate.",
     "The stepped south entrance has a compressed curved foot and the upper steps are recessed into the wall. The rear stair stops at a high landing. The glazed ramp enclosure is compressed at path level. Full-depth landings and walkable changes of level would require collision and approach work.",
-    "The service lane door nodes set the entrance positions. The exact treatment of the third north opening and the basement access are uncertain."
+    "The service lane door nodes set the entrance positions. The exact treatment of the third north opening and the basement access are uncertain.",
+    "High survey returns appear displaced relative to this roof and the cycle shelters. The finial, dome openings, north ridge stack, window bars and depth of the curved mouldings are estimates from an oblique view. Lower stone colour allows for weathering and shade in the overcast reference."
   ]
 }

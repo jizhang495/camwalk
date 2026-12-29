@@ -1,5 +1,11 @@
 {
+  "lastVerified": "2026-12-29",
   "frontages": [
+    {
+      "name": "Genetics shelter from the north-east",
+      "source": "https://www.geograph.org.uk/photo/7018284",
+      "windows": "Robert Lamb, 13 November 2021. The farther shelter under the north windows has reddish weathered half-round caps and a dark diagonal brace above the stands. A red-rimmed 5 disc appears above its north-east corner."
+    },
     {
       "name": "Genetics cycle shelter below the north windows",
       "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/genetics-library",
@@ -12,6 +18,7 @@
     }
   ],
   "issues": [
-    "Canopy height, roof pitch and post positions are scaled from the bicycles and vans. The roof lining and arrangement of stands and bicycles are estimates. The footprint remains closed to through walking."
+    "Canopy height, roof pitch and post positions are scaled from the bicycles and vans. The roof lining, cap spacing, brace angle and arrangement of stands and bicycles are estimates. The footprint remains closed to through walking.",
+    "The 5 disc uses the existing corner upright. Its exact mounting, angle and continued presence after 2021 are uncertain."
   ]
 }

@@ -1,5 +1,6 @@
 import { city, type Vec2 } from './index'
 import { standingEyeHeight } from '../three/motor'
+import { fisherPlinth } from './fisherPlinth'
 import { collegePoint, collegeYaw } from '../three/pembrokePlan'
 
 // An OSM point can lie inside a wall. Keep the physical subject, the
@@ -12,6 +13,7 @@ export type LandmarkSite = {
   view: Vec2
   yaw: number
   y: number
+  sightSize?: number
   pitch: number
   aliases: string[]
   address: string
@@ -25,6 +27,20 @@ function anchor(a: Anchor): LandmarkSite {
 }
 
 export const landmarkSites: LandmarkSite[] = [
+  // The POI lies on the raised stone circle. Approach between the
+  // two nearer birches from the Guildhall Place end of Fisher Square.
+  anchor({
+    id: 'n599695675',
+    name: 'Between the Lines',
+    aliases: [],
+    address: 'Fisher Square',
+    pos: [185.65, -49.35],
+    view: fisherPlinth.centre,
+    yaw: -0.742,
+    y: 1.08,
+    // A sight ray stops at the near face of the round stone.
+    sightSize: 1.46,
+  }),
   anchor({
     id: 'n1498617952',
     name: 'William Pitt the Younger',
@@ -139,4 +155,8 @@ function pedestal(id: string, r: number, h: number) {
   const { view, pos } = landmarkSites.find((site) => site.id === id)!
   return { pos: view, approach: pos, r, h }
 }
-export const landmarkObstacles = [pedestal('n1498617952', 0.75, 3.4), pedestal('n2384369088', 1.08, 4.7)]
+export const landmarkObstacles = [
+  pedestal('n1498617952', 0.75, 3.4),
+  pedestal('n2384369088', 1.08, 4.7),
+  pedestal('n599695675', fisherPlinth.radius, fisherPlinth.height),
+]

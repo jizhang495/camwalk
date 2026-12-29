@@ -1,8 +1,12 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
-import { bevel, courses, panel, round } from '../regional/chestertonCastleJoinery'
+import { bevel, panel, quad, round, type Point } from '../regional/chestertonCastleJoinery'
+import { coat, face, panel as wall } from '../regional/homeFinish'
+import { sheet } from '../regional/placeParts'
+import { windowGlass } from '../wallPanel'
 import type { BuildingDetail } from './types'
+import { collegeGlazing } from './collegeGlazing'
 import { near } from './regionalDetails'
 
 // The White Horse Inn, 2 Castle Street. Three gabled casements rise directly
@@ -18,14 +22,17 @@ import { near } from './regionalDetails'
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=mahJoiI-4AC9W5fFyt4hpA&heading=235&pitch=10&fov=90
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=IS6f2MeLp4_MOo3NidRUdw&heading=301&pitch=8&fov=75
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=47A1iK6w6mYMZ9WrZTE4_A&heading=35&pitch=10&fov=80
-const lime = '#d5b985',
-  render = 'plaster:#ffebb2',
-  grain = 52,
-  paintedBrick = 'portland:#fff0c5',
+// N Chadwick, 28 July 2023, shows the roughcast, tile laps and the two
+// different street cases. Keep the later open passage shown above.
+// https://www.geograph.org.uk/photo/7906708
+const dash = coat('dash:#e3cc9e')
+const lime = '#e1c89a',
+  render = { ...dash, scale: 21.5, gain: dash.gain * 1.33 },
+  paintedBrick = coat('painted:#ead4a9'),
   green = '#2c4a35',
   highlight = '#496651',
   shadow = '#182919',
-  tile = 'slate:#af7a5b',
+  tile = 'agedClay:#675346',
   stock = 'stock:#cec2a4',
   oak = '#493d32',
   height = 5.35,
@@ -33,50 +40,85 @@ const lime = '#d5b985',
   span = 2.74,
   depth = 2.84
 
-function casement(k: Kit, x: number, y: number, w: number, h: number, lights = 4) {
+function casement(k: Kit, x: number, y: number, w: number, h: number, lights = 4, curtains = false) {
   panel(k, x, y, 0.021, w + 0.136, h + 0.135, shadow)
   bevel(k, x, y, 0.015, w + 0.136, h + 0.135, 0.054, 0.071, green)
-  panel(k, x, y, 0.051, w + 0.03, h + 0.024, 'glass:#8c9b94')
+  // The white curtains are drawn on the first floor. The paired lights
+  // in the three dormers above them face open rooms.
+  if (curtains)
+    collegeGlazing(k, x, y, 0.051, w + 0.03, h + 0.024, {
+      style: 'sash',
+      seed: Math.round(x + 7),
+      curtain: 'drawn',
+      curtainTint: x < 0 ? 'glass:#c4cdcd' : 'glass:#d5dcdd',
+    })
+  else {
+    // Sky reflection across both leaves. The tree in front of the left
+    // dormer reduces the light slightly there.
+    const sky = x < -3 ? '#8d99a4' : x > 3 ? '#9daab7' : '#a0afc3'
+    windowGlass(k, x, y, 0.051, w + 0.03, h + 0.024, 0, false, 'glass:' + sky)
+  }
   for (let i = 1; i < lights; i++)
-    panel(k, x + w * (i / lights - 0.5), y, 0.077, i === lights / 2 ? 0.067 : 0.025, h + 0.042, green)
-  for (const s of [-1, 1]) panel(k, x, y + (s * h) / 6, 0.072, w + 0.046, 0.032, green)
+    panel(
+      k,
+      x + w * (i / lights - 0.5),
+      y,
+      0.077,
+      i === lights / 2 ? (curtains ? 0.033 : 0.067) : 0.024,
+      h + 0.042,
+      green
+    )
+  for (const s of [-1, 1])
+    panel(k, x, y + (s * h) / 6, 0.072, w + 0.046, curtains && s > 0 ? 0.046 : 0.025, green)
   k.box(x, y - h / 2 - 0.065, 0.067, w + 0.213, 0.079, 0.221, green)
-  panel(k, x, y + h / 2 + 0.068, 0.089, w + 0.16, 0.041, highlight)
+  k.box(x, y + h / 2 + 0.068, 0.093, w + 0.229, 0.054, 0.212, green)
+  panel(k, x, y + h / 2 + 0.084, 0.201, w + 0.225, 0.015, highlight)
 }
 
-// The two windows at street level are shop displays, with paperbacks,
-// cards and hanging pennants visible behind a narrow grid of green bars.
-function shop(k: Kit, x: number, w: number, columns: number) {
+// Narrow book spines sit behind the illustrated cards leaning against
+// them. Keep the larger, warm-lit panels behind the broad right transom.
+function shop(k: Kit, x: number, w: number, broad = false) {
   const y = 1.644,
-    h = 1.254
+    h = 1.254,
+    bottom = y - h / 2,
+    n = broad ? 25 : 11
   panel(k, x, y, 0.019, w + 0.194, h + 0.176, shadow)
   panel(k, x, y, 0.037, w, h, 'glass:#3e3931')
   const spines = ['#a36c49', '#a99869', '#725255', '#b39576', '#487374', '#716344', '#947d67']
-  for (let row = 0; row < 2; row++) {
-    const n = columns * (row ? 2 : 3),
-      dx = w / n
-    for (let i = 0; i < n; i++) {
-      const u = x - w / 2 + dx * (i + 0.5),
-        tall = (row ? 0.177 : 0.244) + 0.042 * ((i + row) % 4),
-        v = y - h / 2 + (row * h) / 2 + tall / 2 + 0.035
-      panel(k, u, v, 0.067, dx * 0.86, tall, spines[(3 * i + row) % spines.length])
-      panel(k, u, v + tall * 0.19, 0.073, dx * 0.66, 0.039, '#dac8a8')
-    }
-    k.box(x, y + ((row - 1) * h) / 2, 0.079, w + 0.026, 0.056, 0.131, oak)
+  for (let i = 0; i < n; i++) {
+    const u = x + ((i + 0.5) / n - 0.5) * w,
+      tall = 0.259 + 0.079 * ((i * 3) % 5)
+    panel(k, u, bottom + tall / 2, 0.064, (w / n) * 0.86, tall, spines[(i * 3) % spines.length])
+    if (i % 3) panel(k, u, bottom + tall - 0.081, 0.073, (w / n) * 0.65, 0.023, '#ccb399')
   }
-  if (columns > 4)
-    for (let i = 0; i < 9; i++) {
-      const u = x + ((i - 4) * w) / 9,
-        v = y + 0.469 + Math.abs(4 - i) * 0.022
-      k.tri([u - 0.095, v, 0.101], [u, v - 0.196, 0.101], [u + 0.095, v, 0.101], i % 2 ? '#ddd1b8' : '#927b68')
+  const cards = broad ? [-0.85, -0.36, -0.15, 0.29, 0.68] : [-0.27, 0.03, 0.21]
+  for (const [i, dx] of cards.entries()) {
+    const angle = 0.21 * Math.sin(i * 4.1 + 1),
+      v = bottom + 0.126 + (i % 2) * 0.037
+    panel(k, x + dx, v, 0.111, 0.158, 0.216, i % 2 ? '#668784' : '#e1d8bc', angle)
+    panel(k, x + dx, v + 0.022, 0.117, 0.121, 0.1, spines[i], angle)
+  }
+  if (broad) {
+    for (const side of [-1, 1]) {
+      const u = x + side * 0.707
+      panel(k, u, y + 0.316, 0.065, 0.374, 0.494, side < 0 ? '#ae8751' : '#8a7245')
+      panel(k, u, y + 0.347, 0.073, 0.215, 0.268, '#634125')
+      panel(k, u, y + 0.152, 0.073, 0.147, 0.051, '#d3b683')
     }
+  }
+  k.box(x, bottom, 0.079, w + 0.026, 0.056, 0.113, oak)
   k.box(x, y, 0.143, w, h, 0.009, 'plateGlass:#b2c0b4')
   bevel(k, x, y, 0.023, w + 0.207, h + 0.207, 0.023, 0.146, green)
   bevel(k, x, y, 0.169, w + 0.161, h + 0.161, 0.082, -0.017, green)
-  for (let i = 1; i < columns; i++)
-    panel(k, x + w * (i / columns - 0.5), y, 0.159, i % 2 ? 0.024 : 0.056, h + 0.029, green)
-  for (const row of [-1, 0, 1])
-    panel(k, x, y + (row * h) / 4, 0.162, w + 0.021, row === 0 ? 0.062 : 0.026, highlight)
+  if (broad) {
+    panel(k, x, y, 0.159, 0.057, h + 0.029, green)
+    k.box(x, y + 0.057, 0.165, w + 0.021, 0.073, 0.036, green)
+  } else {
+    for (const i of [-1, 0, 1]) {
+      panel(k, x + (i * w) / 4, y, 0.159, 0.027, h + 0.029, green)
+      panel(k, x, y + (i * h) / 4, 0.162, w + 0.021, 0.026, highlight)
+    }
+  }
   k.box(x, y - h / 2 - 0.062, 0.101, w + 0.219, 0.088, 0.262, green)
 }
 
@@ -115,16 +157,36 @@ function passage(k: Kit, x: number, h: number) {
     panel(k, x - 0.637, 1.847 - i * 0.063, 0.025 - depth, i % 2 ? 0.317 : 0.283, 0.021, '#8a7754')
 }
 
+// The blocked cellar light below the small shop window still has its
+// shallow cambered head. A fainter painted repair survives to the right.
+function cellar(k: Kit, u: number, spring: number, w: number, paint: string) {
+  const step = (i: number) => {
+    const t = i / 4 - 1
+    return spring + 0.056 * (1 - t * t)
+  }
+  for (let i = 0; i < 8; i++) {
+    const a = u + (i / 8 - 0.5) * w,
+      b = a + w / 8,
+      l = step(i),
+      r = step(i + 1)
+    quad(k, [a, 0, 0.021], [b, 0, 0.021], [b, r, 0.021], [a, l, 0.021], paint)
+    quad(k, [a, l, 0.021], [b, r, 0.021], [b, r + 0.026, 0.053], [a, l + 0.026, 0.053], '#86745a')
+    quad(k, [a, l + 0.026, 0.053], [b, r + 0.026, 0.053], [b, r + 0.083, 0.012], [a, l + 0.083, 0.012], lime)
+  }
+}
+
 function street(k: Kit, w: number, h: number) {
   const x = -w / 2 + coach
   passage(k, x, h)
   // The plastered upper floor projects slightly beyond the brick underbuild.
   const start = x + span / 2 + 0.169
   k.box(0, (h + 2.47) / 2, 0.045, w + 0.008, h - 2.47, 0.123, lime)
-  // Only the later underbuild has visible courses. Use a finer plaster
-  // grain on the timber first floor and the faces of the dormers.
-  courses(k, -w / 2, w / 2, 2.47, h, 0.117, render, grain)
-  courses(k, x + span / 2 + 0.159, w / 2, 0, 2.47, 0.011, paintedBrick)
+  // The fine roughcast runs up to the dormers, with lime paint following
+  // the smaller 77 mm stock courses only below the timber frame.
+  wall(k, -w / 2, w / 2, 2.47, h, 0.117, render)
+  wall(k, start - 0.01, w / 2, 0, 0.632, 0.011, paintedBrick, 0, 0.71, 0.966)
+  wall(k, start - 0.01, w / 2, 0.632, 1.26, 0.011, paintedBrick, 0, 0.966, 1.03)
+  wall(k, start - 0.01, w / 2, 1.26, 2.47, 0.011, paintedBrick, 0, 1.03, 0.95)
   k.box((start + w / 2) / 2, 2.454, 0.075, w / 2 - start, 0.064, 0.174, green)
   for (const u of [start + 0.422, w / 2 - 0.856]) {
     k.box(u, 1.198, 0.059, 0.842, 2.427, 0.073, green)
@@ -132,92 +194,127 @@ function street(k: Kit, w: number, h: number) {
     for (const s of [-1, 1]) panel(k, u + s * 0.172, 1.199, 0.101, 0.3, 2.071, '#294434')
     panel(k, u, 0.846, 0.124, 0.291, 0.067, '#242521')
   }
-  shop(k, 0.392, 1.061, 4)
-  shop(k, 3.435, 2.228, 6)
+  shop(k, 0.24, 1.038)
+  shop(k, 3.41, 2.166, true)
+  cellar(k, 0.241, 0.526, 0.804, 'castConcrete:#ac9977')
+  cellar(k, 3.01, 0.541, 0.91, 'paintedStock:#deca9e')
   panel(k, 4.169, 0.428, 0.027, 0.748, 0.837, '#272521')
   for (let i = 0; i < 8; i++) panel(k, 3.841 + 0.094 * i, 0.429, 0.039, 0.023, 0.828, '#56524b')
-  k.sign(-0.954, 2.203, 0.052, 0.947, 0.161, 'CASTLE STREET', '#e5e0ce', '#283144', 0, {
+  panel(k, -0.954, 2.203, 0.042, 0.974, 0.183, '#242a3c')
+  k.sign(-0.954, 2.203, 0.052, 0.947, 0.161, 'CASTLE STREET', '#f2eee7', '#252d49', 0, {
     border: true,
     height: 0.74,
   })
   k.at(0, 0, 0.119, 0, () => {
-    for (const u of [-3.96, 0, 3.96]) casement(k, u, 4.034, 0.964, 1.446)
+    for (const u of [-3.96, 0, 3.96]) casement(k, u, 4.034, 0.964, 1.446, 4, true)
     const u = -2.382
-    round(k, u, 4.279, 0.031, 0.363, 0.454, '#bfaa87')
-    round(k, u, 4.279, 0.033, 0.359, 0.449, '#ebd7b0', 0, 2 * Math.PI, 20, 0.85, 0.047)
-    round(k, u, 4.279, 0.079, 0.307, 0.384, '#f4deb5')
-    for (const [i, t] of ['WHITE', 'HORSE', 'INN'].entries())
+    round(k, u, 4.279, 0.003, 0.338, 0.428, '#b09a74', 0, 2 * Math.PI, 28, 0.917, 0.024)
+    round(k, u, 4.279, 0.027, 0.31, 0.393, '#84735e', 0, 2 * Math.PI, 28, 0.969, 0.011)
+    round(k, u, 4.279, 0.038, 0.301, 0.381, '#e3d1ac', 0, 2 * Math.PI, 28)
+    for (const [i, t] of ['Former', 'WHITE', 'HORSE', 'INN'].entries())
       k.sign(
         u,
-        4.268 + (1 - i) * 0.122,
-        0.085,
-        [0.45, 0.443, 0.267][i],
-        0.115,
+        4.312 + (1 - i) * 0.123,
+        0.043,
+        [0.255, 0.415, 0.425, 0.248][i],
+        i ? 0.113 : 0.077,
         t,
         'transparent',
-        '#665338',
+        '#554934',
         0,
         {
           height: 1.163,
-          weight: 600,
+          weight: 500,
         }
       )
   })
   k.box(-w / 2 + 0.05, h / 2, 0.117, 0.071, h, 0.088, shadow)
   for (const s of [-1, 1]) k.box(-w / 2 + 0.05, 2.84 + 1.25 * s, 0.137, 0.133, 0.064, 0.141, green)
 }
+function gable(k: Kit, x: number, y: number, w: number, rise: number) {
+  const corners: Point[] = [
+    [x - w / 2, y, 0],
+    [x + w / 2, y, 0],
+    [x, y + rise, 0],
+  ]
+  face(
+    k,
+    corners,
+    render,
+    corners.map(([u, v]) => [u, v])
+  )
+}
+
+// Both pitches share one ridge. Lay the 100 mm clay courses up the slope
+// from each eave, including on the little cross roofs turned by 90°.
+function pitches(k: Kit, width: number, h: number, run: number, rise: number, over: number) {
+  for (const s of [-1, 1]) {
+    const x = (s * width) / 2,
+      y = h + 0.069 - (over * rise) / run,
+      z = -run + s * (run + over),
+      peak = h + rise + 0.069
+    const top: Point[] = [
+      [-x, y, z],
+      [x, y, z],
+      [x, peak, -run],
+      [-x, peak, -run],
+    ]
+    const underside = top.map(([u, v, d]): Point => [u, v - 0.079, d])
+    sheet(k, top, tile)
+    quad(k, underside[3], underside[2], underside[1], underside[0], oak)
+    for (const i of [0, 1, 3]) {
+      const j = (i + 1) % 4
+      quad(k, underside[i], underside[j], top[j], top[i], '#48392f')
+    }
+  }
+  k.box(0, h + rise + 0.062, -run, width + 0.012, 0.072, 0.109, '#67483b')
+}
+
 // A pitched dormer carried up from the front wall. Clip the cheeks against
 // the roof slope so no rear edge hangs out into the valley.
 function dormer(k: Kit, x: number, w: number, tall: number, rise: number, run: number, rear = false) {
   const y = height + tall
-  courses(k, x - w / 2, x + w / 2, height, y, 0, render, grain)
-  k.tri([x - w / 2, y, 0], [x + w / 2, y, 0], [x, y + rise, 0], render, [
-    [0, 0],
-    [w * grain, 0],
-    [(w * grain) / 2, rise * grain],
-  ])
+  wall(k, x - w / 2, x + w / 2, height, y, 0, render)
+  gable(k, x, y, w, rise)
   for (const s of [-1, 1]) {
     const side = x + (s * w) / 2
     k.tri([side, height, 0], [side, y, 0], [side, y, -run], lime)
-    const edge = Math.hypot(w / 2, rise),
-      slope = -s * Math.atan2(rise, w / 2)
-    k.box(x + (s * w) / 4, y + rise / 2, 0.067 - run / 2, edge + 0.181, 0.103, run + 0.264, tile, 0, 0, slope)
-    panel(k, x + (s * w) / 4, y + rise / 2 - 0.063, 0.18, edge + 0.137, 0.089, oak, slope)
   }
-  k.box(x, y + rise + 0.043, 0.09 - run / 2, 0.145, 0.099, run + 0.26, 'slate:#996049')
+  k.at(x + w / 2, 0, 0.067 - run / 2, Math.PI / 2, () => pitches(k, run + 0.264, y, w / 2, rise, 0.064))
   casement(k, x, y - (rear ? 0.546 : 0.654), rear ? 2.141 : 1.208, rear ? 0.756 : 1.161, rear ? 6 : 4)
 }
 
 function roof(k: Kit, w: number, h: number) {
   const run = 2.731,
     rise = 3.062
-  for (const s of [-1, 1])
-    k.box(
-      0,
-      h + rise / 2,
-      -run + 0.5 * s * run,
-      w + 0.176,
-      0.098,
-      Math.hypot(run, rise) + 0.295,
-      tile,
-      s * Math.atan2(rise, run)
-    )
-  // The taller west range presents a second gable above the main ridge.
-  const centre = 1.356
-  k.box(centre, h + 0.809, -5.215, 3.919, 1.673, 5.553, lime)
-  k.tri(
-    [centre - 1.964, h + 1.644, -2.436],
-    [centre + 1.964, h + 1.644, -2.436],
-    [centre, h + 3.866, -2.436],
-    lime
-  )
-  for (const s of [-1, 1])
-    k.box(centre + s * 0.982, h + 2.755, -5.215, 3.081, 0.105, 5.762, tile, 0, 0, -s * Math.atan2(2.222, 1.964))
-  k.box(0, h + rise + 0.024, -run, w + 0.187, 0.136, 0.17, 'slate:#935c44')
+  pitches(k, w + 0.176, h, run, rise, 0.132)
+  // The 1 m return 2.35 m behind the front at x=1.31 reaches 10.07 m
+  // over local ground, about 10.22 m above the common foundation.
+  // Keep the pitch seen above the front ridge in the 2023 photograph.
+  const centre = 1.356,
+    half = 2.778,
+    crossRise = 3.132
+  k.box(centre, h + 0.809, -5.215, 2 * half, 1.673, 5.553, lime)
+  // Both ends of the cross gable stand above the adjacent slopes.
+  for (const s of [-1, 1]) {
+    const z = -5.215 + s * 2.779
+    k.at(centre, 0, z, s > 0 ? 0 : Math.PI, () => gable(k, 0, h + 1.644, 2 * half, crossRise))
+  }
+  k.at(centre + half, 0, -5.215, Math.PI / 2, () => pitches(k, 5.762, h + 1.644, half, crossRise, 0.075))
   k.tri([w / 2, h, -2 * run], [w / 2, h, 0], [w / 2, h + rise, -run], lime)
-  k.box(0, h - 0.049, 0.137, w + 0.24, 0.128, 0.179, shadow)
+  // The projecting gutter stops beside the casements. A narrow black
+  // rail with a short central bracket continues below each sill.
+  k.box(0, h - 0.03, 0.137, w + 0.24, 0.068, 0.179, shadow)
+  for (const s of [-1, 1]) {
+    k.box(s * 1.98, h - 0.099, 0.176, 2.082, 0.116, 0.203, shadow)
+    const limit = w / 2 + 0.12
+    k.box((s * (4.906 + limit)) / 2, h - 0.099, 0.176, limit - 4.906, 0.116, 0.203, shadow)
+  }
   k.at(0, 0, 0.119, 0, () => {
-    for (const x of [-3.96, 0, 3.96]) dormer(k, x, 1.893, 1.328, 1.015, 2.233)
+    for (const x of [-3.96, 0, 3.96]) {
+      dormer(k, x, 1.893, 1.328, 1.015, 2.233)
+      k.rod(x, h - 0.201, 0, x, h - 0.042, 0.135, 0.014, shadow, 5)
+    }
   })
   // The 2025 visitor photograph shows a stepped outline and a dark
   // shoulder on the large original gault stack behind the near gable.
@@ -239,24 +336,14 @@ function rearRange(k: Kit, w: number, h: number) {
     rise = 3.547
   k.box(0, 1.235, 0.035, w, 2.719, 0.134, stock)
   k.box(0, 2.588, 0.057, w + 0.036, 0.086, 0.249, stock)
-  courses(k, -w / 2, w / 2, 2.609, h, 0.014, render, grain)
+  wall(k, -w / 2, w / 2, 2.609, h, 0.014, render)
   casement(k, -2.183, 4.406, 1.106, 1.063)
   casement(k, 2.115, 3.994, 0.751, 1.341, 2)
+  pitches(k, w + 0.153, h, run, rise, 0.094)
   for (const s of [-1, 1]) {
-    k.box(
-      0,
-      h + rise / 2,
-      -run + (s * run) / 2,
-      w + 0.153,
-      0.112,
-      Math.hypot(run, rise) + 0.164,
-      tile,
-      s * Math.atan2(rise, run)
-    )
     const x = (s * w) / 2
     k.tri([x, h, 0], [x, h, -2 * run], [x, h + rise, -run], lime)
   }
-  k.box(0, h + rise, -run, w + 0.201, 0.14, 0.184, tile)
   k.box(0, h - 0.047, 0.027, w, 0.109, 0.199, green)
   k.box(-w / 2 + 0.237, h / 2, 0.124, 0.093, h, 0.102, green)
   k.at(0, 0, 0.031, 0, () => dormer(k, -0.392, 2.635, 1.309, 1.293, 2.998, true))
@@ -269,12 +356,8 @@ function endWall(k: Kit, w: number, h: number) {
     r = 0.235
   k.box(0, 1.332, 0.033, w, 2.913, 0.131, stock)
   k.box(0, 2.796, 0.056, w + 0.026, 0.089, 0.163, 'stock:#b7a686')
-  k.tri([-w / 2, h, 0], [w / 2, h, 0], [0, h + 3.062, 0], render, [
-    [0, 0],
-    [w * grain, 0],
-    [(w * grain) / 2, 3.062 * grain],
-  ])
-  courses(k, -w / 2, w / 2, 2.815, h, 0.014, render, grain)
+  gable(k, 0, h, w, 3.062)
+  wall(k, -w / 2, w / 2, 2.815, h, 0.014, render)
   // A painted cartouche with four re-entrant quadrant corners.
   panel(k, 0, y, 0.032, 2 * dx - 2 * r, 2 * dy, '#f8e4b7')
   for (const s of [-1, 1]) panel(k, s * (dx - r / 2), y, 0.032, r, 2 * dy - 2 * r, '#f8e4b7')
@@ -352,7 +435,7 @@ const model: BuildingDetail = {
     else if (near(a, -185.6, -752.6)) {
       k.box(0, 1.332, 0.03, w, 2.913, 0.133, stock)
       k.box(0, h - 0.031, 0.089, w, 0.097, 0.192, shadow)
-      courses(k, -w / 2, w / 2, 2.701, h, 0.014, render, grain)
+      wall(k, -w / 2, w / 2, 2.701, h, 0.014, render)
       casement(k, -0.506, 4.027, 0.936, 1.419, 2)
     } else if (near(a, -195.9, -756.5)) {
       for (const x of [-2.056, 0.672]) casement(k, x, 4.016, 1.156, 1.187)

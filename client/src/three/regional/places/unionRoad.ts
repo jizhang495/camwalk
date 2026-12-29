@@ -1,20 +1,34 @@
 import type { Vec2 } from '../../../geo'
-import { rigid, terrain, type Kit } from '../../kit'
+import { absolute, rigid, terrain, type Kit } from '../../kit'
 import { yawOf } from '../../streetPlan'
+import { clippedHedge } from '../clippedHedge'
 import { railings } from '../hillsVillas'
 import type { Place } from '../placePainters'
-import { gardenWall, hedge, pave, shrub } from '../placeParts'
+import { gardenWall, pave, sheet, shrub, type P3 } from '../placeParts'
 import { like } from '../unionRoadParts'
-import { boat, clipped, eastWall, lowWall, on, posts, ramp, statue } from './plans/unionRoad'
+import {
+  boat,
+  clipped,
+  eastWall,
+  flight,
+  hedgeHeights,
+  landingLevel,
+  lowWall,
+  on,
+  posts,
+  rampFoot,
+  statue,
+  west,
+} from './plans/unionRoad'
 
 // Forecourts of the Scott Polar Research Institute and of the chemical laboratories.
 // Seen: hedge, iron gate, statue and front steps in https://www.geograph.org.uk/photo/4982798 of
-// 13 June 2016 and 1960478 of 2010, the west court with its boat, tree, ramp and yellow lines in
-// 8315105 of May 2026, the planes and the low wall in
+// 12 March 2016 and 1960478 of 2010, the west court with its boat, tree, ramp and yellow lines in
+// 8315105 of 9 May 2026, the planes and the low wall in
 // https://www.cambridge2000.com/cambridge2000/html/0004/P4090675.html of 9 April 2000 and the garden on
 // Union Road in https://www.cambridge2000.com/cambridge2000/html/2018/P70114731m.html of 11 July 2018.
 // Measured: trees from the Environment Agency 1 m height survey flown on 11 December 2019.
-// Estimated: the paths across the lawns, the length of the hedge and the wall at the east side.
+// Estimated: paths and statue position, hedge and wall lengths, ramp incline and the west sill height.
 const iron = '#24272a',
   bronze = 'metal:#4a5650',
   flags = 'flags:#c2bba9',
@@ -44,74 +58,139 @@ function youth(k: Kit) {
   )
 }
 
-/** White open boat on two trestles, with a tan strake and a short mast. */
+/** Sir Ernest Shackleton on low chocks. Section widths and rigging are estimated from the court view. */
 function whaler(k: Kit) {
-  const [x, z] = boat
-  rigid(k, k.ground(x, z), () =>
+  const [x, z] = boat,
+    ground = k.ground(x, z)
+  rigid(k, ground, () =>
     k.at(x, 0, z, yawOf(on(1, 0), on(0, 0)), () => {
-      const stations = [-2.7, -1.9, -0.7, 0.7, 1.9, 2.7].map((u, i) => {
-        const wide = [0.04, 0.55, 0.85, 0.85, 0.55, 0.04][i],
-          rise = [0.32, 0.12, 0, 0, 0.12, 0.32][i]
-        return {
-          u,
-          rows: [
-            [0, 0.45 + rise * 0.7],
-            [wide * 0.75, 0.75 + rise],
-            [wide, 1.3 + rise],
-          ] as Vec2[],
-        }
-      })
-      for (let i = 1; i < stations.length; i++)
-        for (const s of [-1, 1])
-          for (let j = 1; j < 3; j++) {
-            const [a, b] = [stations[i - 1], stations[i]]
-            const at = (o: typeof a, n: number): [number, number, number] => [
-              o.u,
-              o.rows[n][1],
-              s * o.rows[n][0],
-            ]
-            const quad = [at(a, j - 1), at(b, j - 1), at(b, j), at(a, j)]
-            if (s < 0) quad.reverse()
-            k.tri(quad[0], quad[1], quad[2], 'enamel:#e9e8e1')
-            k.tri(quad[0], quad[2], quad[3], 'enamel:#e9e8e1')
-          }
+      const dark = 'matte:#393837',
+        white = 'enamel:#e9e7db',
+        mast = 'matte:#e0e0d2'
+      // From the keel through the rubbing strake to the gunwale. The deck
+      // follows the taper of the hull all the way to the two stems.
+      const section = (u: number, side: number): P3[] => {
+        const t = Math.max(0, (Math.abs(u) - 1.1) / 1.6),
+          w = side * 0.79 * (1 - t * t),
+          rise = 0.21 * t * t
+        return [
+          [u, 0.105 + rise, 0],
+          [u, 0.39 + rise, 0.73 * w],
+          [u, 0.79 + rise, 0.97 * w],
+          [u, 0.837 + rise, w],
+          [u, 1.13 + rise, w],
+          [u, 1.18 + rise, w],
+        ]
+      }
+      const colours = [dark, white, 'matte:#92897b', white, 'matte:#564f43']
+      const stations = [-2.7, -2.34, -1.8, -1.1, 1.1, 1.8, 2.34, 2.7]
       for (let i = 1; i < stations.length; i++) {
-        const [a, b] = [stations[i - 1], stations[i]]
-        for (const s of [-1, 1])
-          k.rod(
-            a.u,
-            a.rows[2][1],
-            s * a.rows[2][0],
-            b.u,
-            b.rows[2][1],
-            s * b.rows[2][0],
-            0.035,
-            'matte:#9a6a3f',
-            5
-          )
+        const a = stations[i - 1],
+          b = stations[i]
+        for (const side of [-1, 1]) {
+          const l = section(side > 0 ? a : b, side),
+            r = section(side > 0 ? b : a, side)
+          colours.forEach((colour, j) => sheet(k, [l[j], r[j], r[j + 1], l[j + 1]], colour))
+        }
+        sheet(k, [section(a, 1)[4], section(b, 1)[4], section(b, -1)[4], section(a, -1)[4]], 'matte:#aa9677')
       }
-      k.box(0, 1.22, 0, 4, 0.04, 1.2, 'matte:#a58a64')
-      for (const u of [-1.4, 1.4]) {
-        k.box(u, 0.35, 0, 0.12, 0.7, 1, 'matte:#6d5a45')
-        k.box(u, 0.05, 0, 0.3, 0.12, 1.2, 'matte:#6d5a45')
+      k.sign(0, 0.994, 0.798, 2.09, 0.2, 'Sir Ernest Shackleton', 'transparent', '#28261f', 0, {
+        font: 'Georgia,serif',
+        weight: 600,
+        height: 0.76,
+        border: false,
+      })
+      for (const side of [-1, 1]) {
+        const u = side * 1.4,
+          low = k.ground(u, 0) - ground - 0.045
+        k.box(u, (low + 0.14) / 2, 0, 0.52, 0.14 - low, 1.18, dark)
+        for (const d of [-0.43, 0.43]) k.box(u, 0.225, d, 0.31, 0.19, 0.24, dark)
+        const end = 2.7 * side
+        k.rod(end, 0.31, 0, end, 1.46, 0, 0.047, white, 6)
+        k.rod(0.45, 5.91, 0, end, 1.41, 0, 0.009, 'metal:#8d8475', 5)
       }
-      k.rod(0.9, 1.2, 0, 0.9, 5.2, 0, 0.045, 'matte:#d6d0bf', 6)
+      k.rod(0.45, 1.12, 0, 0.45, 6.35, 0, 0.051, mast, 8)
     })
   )
 }
 
 function gate(k: Kit) {
-  for (const [x, z] of posts)
-    terrain(k, () =>
+  for (const [i, [x, z]] of posts.entries())
+    rigid(k, k.ground(x, z), () =>
       k.at(x, 0, z, yawOf(on(1, 0), on(0, 0)), () => {
-        k.box(0, 0.75, 0, 0.5, 1.7, 0.5, iron)
-        k.box(0, 0.16, 0, 0.6, 0.4, 0.6, iron)
-        k.box(0, 1.64, 0, 0.62, 0.1, 0.62, iron)
-        k.cyl(0, 1.78, 0, 0.05, 0.42, 0.18, iron, 4)
+        k.box(0, 0.68, 0, 0.37, 1.56, 0.37, iron)
+        k.box(0, 0.14, 0, 0.45, 0.38, 0.45, iron)
+        k.box(0, 1.37, 0, 0.4, 0.03, 0.4, iron)
+        k.box(0, 1.46, 0, 0.47, 0.06, 0.47, iron)
+        k.box(0, 1.51, 0, 0.42, 0.04, 0.42, 'metal:#616670')
+        k.at(0, 1.59, 0, Math.PI / 4, () => k.cyl(0, 0, 0, 0.02, 0.28, 0.12, 'matte:#535964', 4))
+        // Ring pulls on the road face and return of each post.
+        for (const turn of [0, i ? Math.PI / 2 : -Math.PI / 2])
+          k.at(0, 0.6, 0, turn, () => {
+            const ring = (j: number, r: number): P3 => [
+              Math.cos((Math.PI * j) / 6) * r,
+              Math.sin((Math.PI * j) / 6) * r,
+              -0.203,
+            ]
+            for (let j = 0; j < 12; j++)
+              sheet(
+                k,
+                [ring(j, 0.102), ring(j + 1, 0.102), ring(j + 1, 0.129), ring(j, 0.129)],
+                'metal:#525357'
+              )
+            k.box(0, 0.117, -0.204, 0.047, 0.054, 0.049, iron)
+          })
       })
     )
-  railings(k, on(19.6, 7.4), on(19.5, 9.3), 1.35, { pitch: 0.12, posts: 1 })
-  railings(k, on(17.4, 7.4), on(17.5, 9.3), 1.35, { pitch: 0.12, posts: 1 })
+  railings(k, on(19.73, 7.27), on(19.5, 9.3), 1.24, { pitch: 0.12, posts: 1 })
+  railings(k, on(17.27, 7.27), on(17.5, 9.3), 1.24, { pitch: 0.12, posts: 1 })
+}
+
+/** The short flight and the inclined path meet on one landing in front of the glazed west doors. */
+function approach(k: Kit) {
+  const { door, head, toe, left, split, right } = west
+  const yaw = yawOf(on(1, 0), on(0, 0)),
+    top = landingLevel,
+    foot = rampFoot,
+    slab = 'aggregate:#aaa496',
+    rail = 'metal:#c4c3b9'
+  for (const { a, b, end, height } of flight) {
+    const [x, z] = on((a + b) / 2, (left + end) / 2)
+    rigid(k, k.ground(x, z), () =>
+      k.at(x, 0, z, yaw, () => {
+        k.box(0, (height - 0.1) / 2, 0, b - a, height + 0.1, end - left, slab)
+        k.box((a - b) / 2 + 0.025, height, (split - end) / 2, 0.06, 0.009, split - left, 'stone:#c5bfae')
+      })
+    )
+  }
+  const at = (s: number, d: number, y: number): P3 => {
+    const [x, z] = on(s, d)
+    return [x, y, z]
+  }
+  absolute(k, () => {
+    const a = at(head, split, top),
+      b = at(toe, split, foot),
+      c = at(toe, right, foot),
+      d = at(head, right, top)
+    sheet(k, [a, b, c, d], 'flags:#aea897')
+    sheet(k, [d, c, at(toe, right, foot - 0.15), at(head, right, foot - 0.15)], slab)
+    sheet(k, [c, b, at(toe, split, foot - 0.15), at(toe, right, foot - 0.15)], slab)
+    // Pale retaining wall with a level coping under the inside handrail.
+    const [x, z] = on((head + toe) / 2, split)
+    k.at(x, top, z, yaw, () => {
+      k.box(0, -0.39, 0, toe - head, 0.78, 0.2, 'aggregate:#cdbfa7')
+      k.box(0, 0.028, 0, toe - head, 0.056, 0.23, 'portland:#dbd3bf')
+    })
+    for (const edge of [split, right]) {
+      k.rod(...at(head, edge, top + 0.94), ...at(toe, edge, foot + 0.94), 0.028, rail, 7)
+      for (let j = 0; j <= 5; j++) {
+        const s = head + ((toe - head) * j) / 5,
+          y = top + ((foot - top) * j) / 5
+        k.rod(...at(s, edge, edge === split ? top + 0.05 : y), ...at(s, edge, y + 0.94), 0.023, rail, 6)
+      }
+    }
+    k.rod(...at(door, right, top + 0.94), ...at(head, right, top + 0.94), 0.028, rail, 7)
+  })
 }
 
 /** Painted line on the ground. */
@@ -170,36 +249,33 @@ const place: Place = {
         on(42.2, 24.4),
       ],
       -0.032,
-      'asphalt:#8b8683'
+      'asphalt:#b3a99a'
     )
-    pave(k, [on(37.7, 24.7), on(46.8, 24.7), on(46.8, 29.6), on(37.9, 29.6)], -0.024, 'aggregate:#cfc8b8')
+    // Coarse pale stones around the tree, with a narrow edging against the drive.
+    pave(k, [on(37.7, 24.7), on(46, 24.7), on(46, 30.65), on(37.9, 30.3)], -0.024, 'flint:#e6dccb')
+    stripe(k, on(46, 24.7), on(46, 30.65), 'metal:#595749', 0.045)
+    pave(k, [on(37.9, 30.3), on(46, 30.65), on(46, 33.12), on(37.9, 33.12)], -0.024, 'flags:#aaa290')
     yield
-    for (const [a, b] of [
-      [on(47.4, 30), on(47.4, 47)],
-      [on(52.6, 30), on(52.6, 47)],
-    ])
-      stripe(k, a, b, yellow)
-    for (let d = 30; d < 46; d += 3) {
+    // Single diagonal hatch at the bottom of the steps, crossed lines beyond the ramp.
+    for (const d of [30.8, 32.95]) stripe(k, on(46, d), on(52.6, d), yellow, 0.08)
+    for (let s = 46.15; s <= 51.15; s += 1) stripe(k, on(s + 1.4, 30.8), on(s, 32.95), yellow, 0.08)
+    for (const s of [46.75, 47.4]) stripe(k, on(s, 32.95), on(s, 36), yellow, 0.07)
+    for (let d = 33; d < 35.9; d += 1.45) {
+      stripe(k, on(46.75, d), on(47.4, d + 1.42), yellow, 0.07)
+      stripe(k, on(47.4, d), on(46.75, d + 1.42), yellow, 0.07)
+    }
+    for (const s of [47.4, 52.6]) stripe(k, on(s, 36), on(s, 47), yellow)
+    for (let d = 36; d < 46; d += 3) {
       stripe(k, on(47.4, d), on(52.6, d + 2.6), yellow)
       stripe(k, on(52.6, d), on(47.4, d + 2.6), yellow)
     }
     yield
-    for (const line of clipped) {
-      hedge(k, line, 1.5, 1, '#5b7b47')
+    for (const [i, line] of clipped.entries()) {
+      clippedHedge(k, line, hedgeHeights[i], 0.88, '#6a864f')
       yield
     }
     gardenWall(k, eastWall, 1.85, like('gault:#8d7a5e'))
-    gardenWall(k, ramp, 0.85, 'aggregate:#cdc4ad', 'portland:#d8d0be', 0.24)
-    terrain(k, () => {
-      for (const d of [33.5, 34.9]) {
-        const [a, b] = [on(46.4, d), on(39.8, d)]
-        k.rod(a[0], 0.95, a[1], b[0], 1.55, b[1], 0.024, 'metal:#a9adad', 6)
-        for (const t of [0, 0.33, 0.67, 1]) {
-          const [x, z] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
-          k.rod(x, 0, z, x, 0.95 + 0.6 * t, z, 0.02, 'metal:#a9adad', 6)
-        }
-      }
-    })
+    approach(k)
     yield
     gate(k)
     yield

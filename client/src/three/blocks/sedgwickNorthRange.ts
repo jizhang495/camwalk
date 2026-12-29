@@ -69,30 +69,46 @@ function arcade(k: Kit, x: number, blind = false) {
     panel(k, x, y, 0.053, y > spring ? 1.87 : 2 * r, y === spring ? 0.078 : 0.032, iron)
 }
 
-// The three gated arches and their clock remain on w131636315. Only
-// the canted end bay and the east cupola are on this side of the join.
-function endBay(k: Kit, x: number, h: number) {
-  k.box(x, h / 2, 0.034, 3.384, h, 0.084, brick)
+// The three gated arches and their clock remain on w131636315. The two
+// outer bays return onto the museum fronts at different eaves heights.
+function endBay(k: Kit, x: number, h: number, west = false) {
+  // The library cornice stops just short of p3. Run the western
+  // courses back to it, without moving the shaft beside the last gate.
+  const centre = west ? x - 0.115 : x,
+    width = west ? 3.663 : 3.433
+  k.box(centre, h / 2, 0.034, width - 0.049, h, 0.084, brick)
   k.at(x, 0, 0.076, 0, () => arcade(k, 0, true))
   for (const y of [3.967, 4.319, 4.44, 13.552, 14.319, 14.953])
-    k.box(x, y, 0.128, 3.433, 0.128, 0.395, y === 4.44 || y > 14.9 ? lead : stone)
-  // The round-headed dormer sits above the end bay, where the surveyed
-  // roof steps up from the adjoining library to the laboratory range.
-  k.box(x, 13.947, 0.117, 3.381, 0.634, 0.257, worn)
-  k.box(
-    x,
-    (15 + h) / 2,
-    0.242,
-    3.385,
-    0.096,
-    Math.hypot(h - 15, 0.317),
-    'slate:#bb9181',
-    Math.atan2(h - 15, 0.317)
-  )
-  k.box(x, h - 0.43, 0.027, 1.689, 1.192, 0.878, white)
-  panel(k, x, h - 0.425, 0.483, 1.489, 0.988, 'glass:#53616a')
-  for (const s of sides) k.box(x + s * 0.25, h - 0.427, 0.501, 0.062, 1.038, 0.073, white)
-  arch(k, x, h + 0.163, 0.467, 0.84, 0.407, 0.079, white, lead, false, 1.663)
+    k.box(centre, y, 0.128, width, 0.128, 0.395, y === 4.44 || y > 14.9 ? lead : stone)
+  k.box(centre, 13.947, 0.117, width - 0.052, 0.634, 0.257, worn)
+  if (west) {
+    // The museum roof meets the lower library cornice. The short light
+    // in the arch infill is partly obscured by the crossing in Edkins.
+    k.box(centre, 14.654, -0.279, width - 0.05, 0.567, 0.863, worn)
+    k.box(centre, 4.142, 0.113, width, 0.228, 0.296, worn)
+    for (const y of [7.61, 10.37]) k.box(centre, y, 0.061, width, 0.148, 0.096, stone)
+    panel(k, x, 1.933, 0.112, 1.329, 1.148, 'glass:#464441')
+    for (const y of [1.345, 2.516]) k.box(x, y, 0.183, 1.583, 0.112, 0.208, stone)
+    for (const i of [-3, -1, 1, 3]) k.box(x + i * 0.222, 1.933, 0.147, 0.095, 1.09, 0.112, worn)
+    for (const y of [1.74, 2.112]) panel(k, x, y, 0.126, 1.303, 0.026, iron)
+  } else {
+    // The round-headed dormer sits above the end bay, where the surveyed
+    // roof steps up from the adjoining library to the laboratory range.
+    k.box(
+      x,
+      (15 + h) / 2,
+      0.242,
+      3.385,
+      0.096,
+      Math.hypot(h - 15, 0.317),
+      'slate:#bb9181',
+      Math.atan2(h - 15, 0.317)
+    )
+    k.box(x, h - 0.43, 0.027, 1.689, 1.192, 0.878, white)
+    panel(k, x, h - 0.425, 0.483, 1.489, 0.988, 'glass:#53616a')
+    for (const s of sides) k.box(x + s * 0.25, h - 0.427, 0.501, 0.062, 1.038, 0.073, white)
+    arch(k, x, h + 0.163, 0.467, 0.84, 0.407, 0.079, white, lead, false, 1.663)
+  }
   const sill = 4.85,
     height = 8.28
   for (const side of [-1, 0, 1]) {
@@ -115,7 +131,7 @@ function endBay(k: Kit, x: number, h: number) {
   }
 }
 
-function turret(k: Kit, x: number, h: number) {
+function turret(k: Kit, x: number, h: number, west = false) {
   const z = -0.542,
     radius = 1.129
   const ring = (y: number, r: number, height: number, finish: string) =>
@@ -130,44 +146,71 @@ function turret(k: Kit, x: number, h: number) {
   }
   for (let i = 0; i < 8; i++) {
     const a = point(i, 0),
-      b = point(i + 1, 0),
-      c = point(i + 1, crown),
-      d = point(i, crown)
-    const u = i * sideWidth,
-      v = u + sideWidth
-    k.tri(a, b, c, brick, [
-      [u, 0],
-      [v, 0],
-      [v, crown],
-    ])
-    k.tri(a, c, d, brick, [
-      [u, 0],
-      [v, crown],
-      [u, crown],
-    ])
+      b = point(i + 1, 0)
+    const at = (f: number, y: number): Point => [a[0] + (b[0] - a[0]) * f, y, a[2] + (b[2] - a[2]) * f]
+    // Warmer brick on the edges of the western octagon. Keep the
+    // courses aligned around the corner with the same metre UVs.
+    const edges = west && i >= 3 && i <= 5 ? [0, 0.126, 0.874, 1] : [0, 1]
+    for (let j = 1; j < edges.length; j++) {
+      const l = edges[j - 1],
+        r = edges[j],
+        u = (i + l) * sideWidth,
+        v = (i + r) * sideWidth,
+        finish = r - l < 0.2 ? red : brick
+      k.tri(at(l, 0), at(r, 0), at(r, crown), finish, [
+        [u, 0],
+        [v, 0],
+        [v, crown],
+      ])
+      k.tri(at(l, 0), at(r, crown), at(l, crown), finish, [
+        [u, 0],
+        [v, crown],
+        [u, crown],
+      ])
+    }
   }
+  if (west) ring(0.071, 1.162, 0.412, worn)
   for (const y of [0.43, 2.009, 3.714, 4.354, 6.023, 8.718, 11.407, 13.396]) ring(y, 1.196, 0.33, stone)
   for (const y of [4.529, 13.659, crown]) ring(y, 1.301, 0.145, lead)
   for (const side of [-1, 0, 1]) {
     const a = (side * Math.PI) / 4
     k.at(x + 1.043 * Math.sin(a), 0, z + 1.043 * Math.cos(a), a, () => {
-      for (const y of [1.45, 7.402]) {
-        k.box(0, y, 0.022, 0.477, 0.77, 0.061, stone)
-        panel(k, 0, y, 0.062, 0.252, 0.525, 'glass:#322f2b')
-      }
+      // On the museum side only the street facet has small lights,
+      // tucked under the two broad bands, with a projecting lip.
+      if (!west || side === 0)
+        for (const y of west ? [1.481, 8.183] : [1.45, 7.402]) {
+          k.box(0, y, 0.022, 0.477, 0.77, 0.061, stone)
+          panel(k, 0, y, 0.062, 0.252, 0.525, 'glass:#322f2b')
+          if (west) {
+            k.box(0, y - 0.306, 0.057, 0.554, 0.082, 0.153, worn)
+            panel(k, 0, y, 0.073, 0.252, 0.032, iron)
+          }
+        }
       k.box(0, crown - 1.434, 0.03, 0.924, 2.622, 0.106, worn)
       panel(k, 0, crown - 1.401, 0.094, 0.574, 1.97, 'glass:#42494d')
       k.box(0, crown - 1.401, 0.132, 0.063, 1.97, 0.089, stone)
       k.box(0, crown - 1.401, 0.133, 0.598, 0.082, 0.092, stone)
     })
   }
-  // A shallow dome, raised neck and vane above the projecting octagon.
   ring(crown + 0.158, 1.156, 0.223, worn)
+  // Both views crop the western crown. Close the neck with a low cap
+  // and keep the documented dome and vane on the Sedgwick side.
+  if (west) {
+    k.cyl(x, crown + 0.442, z, 0.211, 1.174, 0.387, lead, 8, 0, Math.PI / 8)
+    return
+  }
   k.ball(x, crown + 0.225, z, 1.206, 1.12, 1.206, 'metal:#97866d')
   k.cyl(x, crown + 1.444, z, 0.081, 0.278, 0.339, lead, 8)
   k.cyl(x, crown + 2.06, z, 0.025, 0.033, 1.638, iron, 6)
   k.ball(x, crown + 1.639, z, 0.123, 0.166, 0.123, lead)
   k.box(x - 0.279, crown + 2.669, z, 0.516, 0.163, 0.033, iron)
+}
+
+// MAA p3 is the west party wall of the Haddon arcade. Align the sill
+// and head with the library, and the neck with the opposite turret.
+export function haddonWest(k: Kit) {
+  endBay(k, 1.832, 15.1, true)
+  turret(k, 4.366, 16.4, true)
 }
 
 // White fronts with dark lead caps. From the west the red brick cheeks

@@ -1,5 +1,6 @@
 import type { Kit } from '../kit'
 import { opening, panel, sheet, stroke } from './botolphMasonry'
+import { botanyAttic, extension } from './botanyWest'
 import {
   boards,
   clay,
@@ -124,43 +125,6 @@ function centre(wall: Wall) {
     lamp(k, s * 7.941)
   }
   pediment(wall, 0, 10.958, 2.882, plum, 3.21)
-}
-
-// The five metal-framed windows of the 1934 extension wrap from the
-// west gate round the corner. Only the south bay has a stone doorway.
-function extension(wall: Wall, cx: number, width: number, door: boolean) {
-  const { k } = wall
-  for (let i = -2; i <= 2; i++) {
-    const x = cx + (i * width) / 5
-    if (i === 0 && door) {
-      boards(wall, x, 1.88, 4, 3.174)
-      k.box(x, 3.756, 0.048, 2.38, 0.779, 0.154, clipsham)
-      k.box(x, 7.832, 0.053, 2.34, 0.941, 0.124, clipsham)
-    } else lights(wall, x, 1.302, 1.077, 3.368, 2, 'steel')
-    if (i === 0 && !door) panel(k, x, 7.592, 0.047, 1.591, 0.983, clipsham)
-    const n = door && i === 0 ? 3 : 2
-    for (const y of [4.763, 8.378]) {
-      lights(wall, x, n === 3 ? 1.814 : 1.33, y, y + 2.303, n, i === 0 && door ? 'hopper' : 'steel')
-      if (i !== 0) panel(k, x, y + 2.462, 0.019, 1.483, 0.292, fired)
-    }
-    if (i === 0) {
-      const start = door ? 0 : 4.31
-      for (const s of [-1, 1])
-        k.box(x + s * (door ? 1.079 : 0.865), (start + 11.12) / 2, 0.066, 0.267, 11.12 - start, 0.193, clipsham)
-      k.box(x, 10.956, 0.083, door ? 2.423 : 1.993, 0.342, 0.213, clipsham)
-      k.box(x, 11.022, 0.164, 0.369, 0.59, 0.161, clipsham)
-    }
-    lights(wall, x, 1.72, 12.326, 13.922, 2, 'steel')
-  }
-  for (const y of [12.104, 14.768]) k.box(cx, y, 0.061, width, 0.361, 0.153, clipsham)
-  k.box(cx, 15.461, 0.082, width, 0.24, 0.196, '#8a7863')
-  k.box(cx, 16.937, -0.621, width - 0.16, 2.694, 0.731, lead)
-  for (let i = -2; i <= 2; i++) {
-    const x = cx + (i * (width - 0.96)) / 5
-    panel(k, x, 16.905, -0.24, 1.918, 2.26, '#29292b')
-    panel(k, x, 16.885, -0.229, 1.757, 2.072, 'glass:#8896a7', 1, 0.56)
-    panel(k, x, 16.936, -0.206, 0.081, 2.137, lead)
-  }
 }
 
 function serviceDoor(wall: Wall, x: number, steps: number) {
@@ -313,8 +277,7 @@ export default {
     k.at(246.98, eaves, 193.31, 0.40668, () => {
       for (const z of [-3.35, -10.033]) k.at(44.623, 0, z, 0, () => hip(k, 65.95, 6.696, 4.516))
       k.at(49.044, 0, -13.027, 0, () => hip(k, 17.334, 7.04, 4.188))
-      k.box(6.142, 1.296, -6.719, 10.928, 2.588, 12.693, lead)
-      k.box(6.003, 2.696, -6.83, 11.874, 0.179, 13.24, lead)
+      botanyAttic(k)
       k.box(36.163, 2.09, -3.667, 10.997, 4.179, 5.619, lead)
       for (let i = 0; i < 6; i++) k.box(36.163, 2.64 + i * 0.28, -0.824, 10.997, 0.137, 0.101, '#494b4b')
       k.box(66.787, 1.394, -3.261, 20.658, 2.794, 6.163, lead)

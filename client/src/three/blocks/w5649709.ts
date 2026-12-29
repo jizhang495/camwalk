@@ -19,7 +19,7 @@ import {
   weathered,
   wreathPanel,
 } from '../regional/fitzwilliam'
-import { lionStair, entrance, exhibition } from '../regional/fitzPortico'
+import { lionStair, passagePanel, entrance, exhibition } from '../regional/fitzPortico'
 import { near, forecourt } from './regionalDetails'
 import type { BuildingDetail } from './types'
 
@@ -163,6 +163,10 @@ function order(k: Kit) {
     k.box(s * 17.391, 0.952, -5.617, 10.166, 2.083, 5.649, weathered)
     k.box(s * 17.391, 1.907, -5.607, 10.171, 0.184, 5.642, ashlar)
     k.box(s * 17.307, 12.979, -5.788, 10.691, 0.343, 5.922, sheltered)
+    // Continue the waist of each stair soffit to the main grid. The
+    // stair lintel takes over at about 21.7 m from the central axis.
+    for (let i = 0; i < 4; i++)
+      k.at(s * (13.18 + i * 2.4), 12.808, -6.055, 0, () => passagePanel(k, 2.25, 2.83))
     k.box(s * 15.34, 7.337, -8.39, 7.578, 10.878, 0.024, sheltered)
     k.box(x, 0.258, -2.78, 6.72, 0.573, 0.386, dark)
     for (const i of [3.5, 4.5, 5.5]) column(k, s * i * pitch, -3.778)

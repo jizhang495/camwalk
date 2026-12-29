@@ -8,9 +8,10 @@ import type { BuildingDetail } from './types'
 // Gerard Goalen & Partner's 1976 hall, converted to the chapel in 2011.
 // https://www.cambridge2000.com/cambridge2000/html/2010/P10118196.html
 // https://www.geograph.org.uk/photo/6095017 (23 March 2019)
+// Fisher Square face, Secretlondon, 17 April 2026. See the site record.
 // The octagon sits above a blind brick base. The roof of the lower,
 // separately gabled wing runs back to the old hall on Guildhall Place.
-const brick = 'stock:#b6aca2',
+const brick = 'brick:#81b4ea:#6b665f:0.79',
   slate = 'slate:#a2a7ac',
   lead = 'metal:#6a6b6c',
   oak = '#593c31',
@@ -34,19 +35,29 @@ function slope(k: Kit, a: Vec2, b: Vec2, c: Vec2, d: Vec2, low: number, high: nu
 }
 
 // Clear lights alternate with the occasional dark louvred ventilator.
-function lights(k: Kit, w: number, bottom: number, top: number, panes: number, vent = -1) {
-  const h = top - bottom,
+function lights(k: Kit, w: number, bottom: number, top: number, layout: number | string[], vent = -1) {
+  const panes = typeof layout === 'number' ? layout : layout.length,
+    h = top - bottom,
     y = bottom + h / 2,
     step = w / panes
-  panel(k, 0, y, 0, w, h, glass, 1, 0.59)
+  if (typeof layout === 'number') panel(k, 0, y, 0, w, h, glass, 1, 0.59)
   for (let i = 0; i <= panes; i++) {
     const x = -w / 2 + step * i
     k.box(x, y, 0.032, i === 0 || i === panes ? 0.118 : 0.065, h, 0.118, oak)
-    if (i === vent) {
+    if (i === panes) break
+    const fill = typeof layout === 'number' ? undefined : layout[i]
+    if (i === vent || fill === 'vent') {
       panel(k, x + step / 2, y, 0.016, step, h, '#211e1c')
-      for (let v = bottom + 0.11; v < top; v += 0.105)
-        panel(k, x + step / 2, v, 0.047, step - 0.058, 0.032, '#574943')
-    }
+      for (let v = bottom + 0.095; v < top; v += 0.084)
+        sheet(
+          k,
+          [x + 0.029, v - 0.016, 0.064],
+          [x + step - 0.029, v - 0.016, 0.064],
+          [x + step - 0.029, v + 0.016, 0.032],
+          [x + 0.029, v + 0.016, 0.032],
+          '#453b35'
+        )
+    } else if (fill) panel(k, x + step / 2, y, 0, step, h, 'glass:' + fill, 1, 0.24)
   }
   for (const v of [bottom, top]) k.box(0, v, 0.028, w + 0.08, 0.075, 0.14, oak)
 }
@@ -91,29 +102,77 @@ function lane(k: Kit, site: Feature, a: Vec2, b: Vec2) {
   })
 }
 
+// The facing Lion Yard range (w40937938, points 8–10) runs obliquely
+// across the glass. U is measured along the pane from the reflected turn
+// at point 9. V estimates the normal distance at each end from Fisher Square.
+function orielGlass(k: Kit, w: number) {
+  const r = w / 2,
+    l: Vec2 = [-15.32, 10.82],
+    h: Vec2 = [w - 15.32, 7.31],
+    pane = 'streetWindow:#a18f72'
+  // Slight rake under the head. Both the rake and reflected bays are estimates.
+  k.tri([-r, 2.77, 0.012], [r, 2.77, 0.012], [r, 3.59, -0.018], pane, [l, h, h], [0.78, 1.17, 0.54])
+  k.tri([-r, 2.77, 0.012], [r, 3.59, -0.018], [-r, 3.59, -0.018], pane, [l, h, l], [0.78, 0.54, 0.22])
+}
+
+// The short, dark return meets a broad pane angled back to the brickwork.
+// Close both faces with a shallow triangular cap and a folded metal apron.
+function oriel(k: Kit) {
+  const left: Vec2 = [-1.33, 0],
+    corner: Vec2 = [-0.81, 0.52],
+    right: Vec2 = [1.52, 0],
+    cap = 'metal:#565b60'
+  k.tri(at(left, 3.64), at(corner, 3.64), at(right, 3.64), cap)
+  k.tri(at(right, 2.62), at(corner, 2.62), at(left, 2.62), lead)
+  for (const [a, b] of [
+    [left, corner],
+    [corner, right],
+  ]) {
+    const [x, z] = mix(a, b, 0.5),
+      w = length(a, b),
+      short = a === left
+    k.at(x, 0, z, yawOf(a, b), () => {
+      if (short) {
+        panel(k, 0, 3.18, 0, w, 0.826, 'glass:#273039', 1, 0.55)
+        panel(k, 0, 3.18, 0.014, 0.023, 0.798, dark)
+      } else orielGlass(k, w)
+      for (const s of [-1, 1]) {
+        k.box(s * (w / 2 - 0.024), 3.18, 0.011, 0.073, 0.84, 0.069, dark)
+        k.box(0, 3.18 + s * 0.384, 0.018, w + 0.015, 0.07, 0.085, dark)
+      }
+      k.box(0, 3.615, 0.02, w + 0.053, 0.055, 0.12, cap)
+      k.box(0, 2.694, 0.016, w + 0.044, 0.149, 0.097, cap)
+      k.box(0, 2.626, 0.039, w + 0.044, 0.025, 0.072, lead)
+      for (let u = 0.1; u < w; u += 0.36) panel(k, u - w / 2, 2.7, 0.071, 0.018, 0.018, '#393638')
+    })
+  }
+}
+
 function westGable(k: Kit, site: Feature, a: Vec2, b: Vec2) {
   elevation(k, site, a, b, (w, base) => {
     masonry(k, w, base, sill, brick)
-    // Lead-capped projecting bay, with a broad central light.
-    k.box(0, 3.04, 0.226, 2.84, 0.9, 0.484, glass)
-    for (const s of [-1, 1]) {
-      for (const x of [0.886, 1.389]) k.box(s * x, 3.04, 0.473, 0.076, 0.9, 0.073, oak)
-      k.box(s * 1.399, 3.04, 0.054, 0.063, 0.9, 0.12, oak)
-      k.box(0, 3.04 + s * 0.393, 0.239, 2.874, 0.079, 0.533, oak)
-    }
-    k.box(0, 2.549, 0.24, 2.916, 0.136, 0.553, lead)
-    k.box(0, 3.519, 0.238, 2.982, 0.086, 0.613, lead)
-    lights(k, w, sill, 5.64, 12, 3)
-    panel(k, (w * 7) / 24, 5.2, 0.036, w / 12 - 0.033, 0.54, '#764843')
-    k.box(0, 5.79, -0.018, w + 0.09, 0.3, 0.239, oak)
+    oriel(k)
+    // Reflected warm masonry across the square alternates with darker reveals.
+    lights(k, w, sill, 5.64, [
+      '#525e64',
+      '#71807d',
+      'vent',
+      '#4f5552',
+      '#8f897a',
+      '#5d5e56',
+      '#837e70',
+      '#7e766a',
+      '#475861',
+      'vent',
+      '#536366',
+      '#424f55',
+    ])
+    panel(k, 0, 5.555, 0.009, w, 0.105, '#241e1b')
+    k.box(0, 5.79, -0.018, w + 0.09, 0.3, 0.239, dark)
+    k.box(0, 5.904, 0.102, w + 0.13, 0.092, 0.097, oak)
     const half = w / 2,
       rise = gable - eaves
-    k.tri([-half, eaves, 0], [half, eaves, 0], [0, gable, 0], '#ac9175')
-    for (let i = -21; i <= 21; i++) {
-      const x = (i * half) / 22,
-        h = rise * (1 - Math.abs(i) / 22)
-      panel(k, x, eaves + h / 2, 0.014, 0.039, h, i % 3 ? '#937862' : '#a58a6f')
-    }
+    k.tri([-half, eaves, 0], [half, eaves, 0], [0, gable, 0], 'slate:#c1b8bd')
     for (const s of [-1, 1])
       k.box(
         (s * half) / 2,
@@ -135,7 +194,7 @@ function westGable(k: Kit, site: Feature, a: Vec2, b: Vec2) {
 function plaque(k: Kit) {
   k.box(0, 1.84, 0.046, 0.687, 1.58, 0.091, lead)
   const { map, onBeforeRender } = paintedSheet(192, 448, (ctx) => {
-    ctx.fillStyle = '#d3d7db'
+    ctx.fillStyle = '#d7ccb7'
     ctx.fillRect(0, 0, 192, 448)
     ctx.fillStyle = '#23272a'
     ctx.fillRect(93, 55, 6, 106)
@@ -230,11 +289,13 @@ export default {
     })
     plain(lip, start, ledge)
     elevation(k, site, start, east, (w, base) => {
-      const x = -0.33
-      masonry(k, w, base, ledge, brick, [opening(x, 4.41, 1.03, 2.47, 0.036)], '#907762')
-      panel(k, x, 1.75, -0.036, 4.41, 1.44, 'stock:#d3bc9c')
-      k.box(x, 2.505, 0.015, 4.5, 0.137, 0.083, lead)
-      k.box(x, 1.025, 0.011, 4.48, 0.059, 0.071, lead)
+      const x = -0.47,
+        width = 4.74
+      // Lighter stretchers in the blocked opening, still set behind the original sill.
+      masonry(k, w, base, ledge, brick, [opening(x, width, 1.03, 2.47, 0.036)], '#736353')
+      panel(k, x, 1.75, -0.036, width, 1.44, 'brick:#c5f4ff:#897865:0.44', 0.95, 0.85)
+      k.box(x, 2.524, 0.015, width + 0.09, 0.113, 0.083, 'castConcrete:#7e7368')
+      k.box(x, 1.025, 0.011, width + 0.07, 0.046, 0.071, lead)
       k.box(0, ledge, 0.016, w, 0.059, 0.094, 'metal:#939492')
     })
 
@@ -253,14 +314,16 @@ export default {
     plain(inset, left, eaves, ledge)
     elevation(k, site, left, right, (w) => {
       panel(k, 0, (ledge + eaves) / 2, 0, w, eaves - ledge, brick)
-      k.box(0, 5.139, 0.051, 0.059, 0.819, 0.066, '#e4e7e7')
-      k.box(0, 5.294, 0.049, 0.482, 0.062, 0.067, '#e4e7e7')
-      k.sign(0, 4.223, 0.048, 3.75, 0.383, 'Chapel of St John Fisher', 'transparent', '#e9ebed', 0, {
+      // In April 2026 the cross straddles the left end of a buff name board.
+      k.box(-0.43, 4.13, 0.037, 3.89, 0.452, 0.07, '#ddbe97')
+      k.box(-1.96, 4.084, 0.084, 0.053, 0.812, 0.039, '#f2dec3')
+      k.box(-1.96, 4.171, 0.084, 0.422, 0.05, 0.039, '#f2dec3')
+      k.sign(-0.135, 4.13, 0.082, 3.015, 0.358, 'Chapel of St John Fisher', 'transparent', '#3b2a1c', 0, {
         font: 'Arial,sans-serif',
-        weight: 700,
-        height: 0.89,
+        weight: 600,
+        pixelsPerMetre: 265,
+        height: 0.78,
         border: false,
-        raised: true,
       })
     })
     plain(right, cant, eaves, ledge)
