@@ -2,6 +2,8 @@ import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { bar, box4, facade, lights, pane, sash, type Opening } from './kingstonTerraces'
+import { oval, quad } from './millPanels'
+import { bottle as carton, notice, taper } from './millSpiceWindows'
 import { sheet, type P3 } from './placeParts'
 import {
   apron,
@@ -13,13 +15,13 @@ import {
   lid,
   pavement,
   pipe,
+  plate,
   roof,
   run,
   shopfront,
   slates,
   stack,
   wallTo,
-  type Front,
 } from './romseyShopParts'
 import { cornerShop, cut, gaultRange } from './romseyShopsPlan'
 
@@ -32,13 +34,14 @@ import { cornerShop, cut, gaultRange } from './romseyShopsPlan'
 // 25 June 2021 and 3 October 2020, Romsey Terrace: https://www.geograph.org.uk/photo/7150064
 // and https://www.geograph.org.uk/photo/6927577
 // Heights come from the 2019 survey. The yard sides are estimates.
-const weathered = gault('#b3a279'),
-  painted = '#eae8e0'
+const weathered = gault('#aa9a78:#847960:0.78'),
+  painted = '#dad8cf'
 const foot = (k: Kit) => (k.scope === 'building' ? -0.12 : -0.75)
 
-const eaves = 6.4,
+// EA profile across the first three houses, transferred to the mapped range.
+const eaves = 6.2,
   crest = 4.5,
-  ridge = 8.3,
+  ridge = 8.82,
   rear = 9.1,
   flat = 6.5,
   house = 30.25 / 6
@@ -52,7 +55,19 @@ function upper(k: Kit) {
       [3.6, eaves],
       weathered,
       [1.12, 3.02, 4.2].map(
-        (x): Opening => ({ x, y: 4.2, w: 0.92, h: 1.45, cols: i < 3 ? 2 : 1, depth: 0.09, frame: '#f0eee8' })
+        (x, j): Opening => ({
+          x,
+          y: 4.2,
+          w: 0.92,
+          h: 1.45,
+          cols: i < 3 ? 2 : 1,
+          depth: 0.125,
+          frame: painted,
+          glass:
+            i === 1 && j === 2
+              ? ['glass:#5e6364', 'glass:#9d9e99']
+              : ['glass:#414650', (i + j) % 2 ? 'glass:#6d757f' : 'glass:#546170'],
+        })
       )
     )
   for (let i = 0; i < 6; i++) {
@@ -75,56 +90,111 @@ export function gaultShops(k: Kit, site: Feature) {
     const f = foot(k),
       long = 30.25
     upper(k)
-    k.box(long / 2, eaves - 0.2, 0.05, long, 0.16, 0.12, '#3a3733')
-    gutter(k, [0, -0.13], [long, -0.13], eaves - 0.02, 'metal:#26272a')
-    roof(
+    const rise = (ridge - eaves) / crest,
+      pitch = Math.atan(rise),
+      lip = eaves - 0.2 * rise,
+      tile = 'slate:#d7bc99',
+      iron = 'metal:#303033'
+    k.box(long / 2, lip - 0.055, 0.05, long, 0.16, 0.12, '#3a3733')
+    gutter(k, [0, -0.13], [long, -0.13], lip, iron)
+    k.rod(-0.07, f, -0.19, -0.07, 5.75, -0.19, 0.055, iron, 7)
+    k.rod(-0.07, 5.75, -0.19, 0.04, lip - 0.04, 0.19, 0.055, iron, 7)
+    for (const y of [0.36, 2.85, 4.02, 5.7]) k.box(-0.059, y, -0.19, 0.14, 0.055, 0.14, iron)
+    // The scan has 29 courses across three map metres. Give them about
+    // 200 mm exposure, with no seam or lead strip halfway up the pitch.
+    const left = -0.12,
+      right = long + 0.12
+    quad(
       k,
-      slates,
-      [-0.12, -0.2, eaves],
-      [long + 0.12, -0.2, eaves],
-      [long + 0.12, crest, ridge],
-      [-0.12, crest, ridge]
+      [left, lip, 0.2],
+      [right, lip, 0.2],
+      [right, ridge, -crest],
+      [left, ridge, -crest],
+      tile,
+      ([x, y, z]) => [x * 0.52, 0.04 + Math.hypot(y - lip, z - 0.2) * 0.51]
+    )
+    k.box(
+      left + 0.044,
+      (lip + ridge) / 2 - 0.029,
+      (0.2 - crest) / 2,
+      0.09,
+      0.046,
+      Math.hypot(crest + 0.2, ridge - lip),
+      '#514a40',
+      pitch
     )
     // The rear slope runs on over the yard between the two blocks.
     const [yard, west] = [13.5, 19.8]
     const slope = (d: number) => ridge - ((d - crest) * (ridge - flat)) / (rear - crest)
     const rearRoof = (l: number, r: number, d: number) =>
-      roof(k, slates, [r, d, slope(d)], [l, d, slope(d)], [l, crest, ridge], [r, crest, ridge])
+      quad(
+        k,
+        [r, slope(d), -d],
+        [l, slope(d), -d],
+        [l, ridge, -crest],
+        [r, ridge, -crest],
+        tile,
+        ([x, y, z]) => [-x * 0.52, 2.92 - Math.hypot(ridge - y, z + crest) * 0.44]
+      )
     rearRoof(-0.12, yard, rear)
     rearRoof(yard, west, 10.3)
-    rearRoof(west, long + 0.12, rear)
-    k.box(long / 2, ridge + 0.04, -crest, long + 0.2, 0.12, 0.22, '#5d5f63')
-    wallTo(k, [west, 10.15], [yard, 10.15], [f, slope(10.3) + 0.04], weathered, [
+    rearRoof(west, long + 0.2, rear)
+    k.box(long / 2, ridge + 0.03, -crest, long + 0.2, 0.1, 0.22, '#655f55')
+    wallTo(k, [west, 10.15], [yard, 10.15], [f, slope(10.15)], weathered, [
       { x: 1.6, y: 3.7, w: 0.9, h: 1.4 },
       { x: 4.4, y: 3.7, w: 0.9, h: 1.4 },
       { x: 3, y: 0.1, w: 1, h: 2.1, kind: 'door', paint: '#4a4f4c', look: 'boards' },
     ])
-    stack(k, [15.15, crest + 0.7], [7.4, 9.5], [0.75, 1.1], 3, gault('#9f9170'), '#c9a468', 2)
-    // Roof light over 262.
-    k.at(17.6, eaves + (ridge - eaves) * 0.62, -0.62 * crest + 0.02, 0, () =>
-      k.box(0, 0.06, 0, 0.8, 0.09, 1.0, 'metal:#34373a', Math.atan2(ridge - eaves, crest))
-    )
-    k.at(17.6, eaves + (ridge - eaves) * 0.62, -0.62 * crest + 0.02, 0, () =>
-      k.box(0, 0.115, 0.02, 0.64, 0.03, 0.82, 'glass:#5b6973', Math.atan2(ridge - eaves, crest))
-    )
+    // Both the two visible pots and the roof light above 262 are on the front pitch.
+    const depth = 3.1,
+      deck = eaves + rise * depth
+    stack(k, [15.15, depth], [7.4, 9.82], [0.84, 1.08], 1, gault('#bcae8c'), '#d4b78c', 2)
+    k.box(15.15, deck + 0.03, -depth, 1.03, 0.04, 1.46, 'metal:#666663', pitch)
+    k.box(17.6, deck + 0.05, -depth, 0.88, 0.09, 1.18, 'metal:#34373a', pitch)
+    k.box(17.6, deck + 0.11, -depth + 0.03, 0.73, 0.03, 1.03, 'glass:#667380', pitch)
 
     // Gable and long wall on Romsey Terrace, paler and rougher towards the back.
     const pale = 'stock:#f2dcc0',
       deep = 26.75,
       wide = 15.3
-    run(k, [0, rear], [0, 0], (w) =>
+    run(k, [0, rear], [0, 0], (w) => {
+      const vent = w - crest
       facade(
         k,
         [
           [0, f],
           [w, f],
           [w, eaves],
-          [w - crest, ridge - 0.02],
+          [w - crest, ridge],
           [0, flat],
         ],
-        weathered
+        weathered,
+        [
+          { x: vent, y: 6.87, w: 0.73, h: 1.28, kind: 'open', depth: 0.15, sill: '#a59980' },
+          {
+            x: w - 1.4,
+            y: 4.15,
+            w: 0.81,
+            h: 1.42,
+            kind: 'lights',
+            cols: 1,
+            transom: 0.82,
+            frame: '#746b5e',
+            sill: '#ab9b80',
+          },
+        ]
       )
-    )
+      panel(k, vent, 7.51, -0.147, 0.73, 1.28, '#292824')
+      for (let j = 0; j < 11; j++)
+        bar(
+          k,
+          [vent - 0.362, vent + 0.362],
+          [6.91 + j * 0.11, 6.965 + j * 0.11],
+          [-0.15, -0.078],
+          '#514c42',
+          'b'
+        )
+    })
     run(k, [0.01, deep], [0, rear], (w) => {
       facade(k, box4([0, w], [f, flat + 0.15]), pale, [
         { x: 4.4, y: f + 0.32, w: 2.7, h: 2.75, kind: 'open', depth: 0.14 },
@@ -215,7 +285,7 @@ export function gaultShops(k: Kit, site: Feature) {
           [0, f],
           [w, f],
           [w, flat],
-          [crest, ridge - 0.02],
+          [crest, ridge],
           [0, eaves],
         ],
         weathered
@@ -273,70 +343,266 @@ export function gaultShops(k: Kit, site: Feature) {
       )
     )
     fronts(k)
-    apron(k, [-0.5, long + 0.4], 3.7)
+    apron(k, [-0.5, 3 * house], 3.7, 'flags:#ada496')
+    apron(k, [3 * house, long + 0.4], 3.7)
   })
   return true
+}
+
+// At 264–268 the three bays look into a single shop. Keep one layer of plate
+// glass in front of the bottles, printed film and the deeper shelves.
+const shopPaint = 'paintedStock:#d2d1cb',
+  trim = '#b8b7b1'
+
+function groceries(k: Kit, l: number, r: number, right: boolean) {
+  const x = (l + r) / 2,
+    w = r - l,
+    step = w / 34,
+    y = 1.58
+  k.box(x, y - 0.04, -0.29, w, 0.08, 0.4, '#c6c4b8')
+  // Front rank of spice jars, smaller tins, cartons and bottles, grouped by type.
+  for (let i = 0; i < 34; i++) {
+    const u = l + (i + 0.5) * step
+    if (right ? i % 7 === 0 : i === 3 || i === 18 || i === 25) continue
+    if ((i >= 5 && i < 18) || (right && i < 23)) {
+      const h = right ? 0.19 : 0.235,
+        z = -0.18,
+        radius = step * 0.47
+      taper(k, u, y + h / 2, z, radius, radius, h, i < 11 ? '#8d441d' : '#6c522b')
+      taper(k, u, y + h, z, radius, radius, 0.038, right ? '#d2ba6b' : '#bc3925')
+      panel(k, u, y + h * 0.54, z + radius * 0.9, step * 0.73, h * 0.48, '#e3dbb5')
+    } else {
+      const tall = i > 28 || right
+      carton(
+        k,
+        u,
+        y,
+        -0.145,
+        step,
+        tall ? 0.31 + (i % 3) * 0.043 : 0.17 + (i % 4) * 0.025,
+        i < 5 ? '#274f8a' : tall ? '#4c613d' : i % 2 ? '#994839' : '#d4ad75',
+        i % 3 ? '#e5d7ae' : '#a43420'
+      )
+    }
+  }
+  // The western display has a second bank of goods further in.
+  if (right) {
+    k.box(x, 1.93, -0.75, w, 0.042, 0.35, '#6e6657')
+    for (let i = 1; i < 20; i++)
+      if (i % 6)
+        carton(
+          k,
+          l + (i * w) / 20,
+          1.951,
+          -0.62,
+          0.16,
+          i < 12 ? 0.3 : 0.21,
+          i < 6 ? '#745434' : i < 12 ? '#873737' : '#4c653e',
+          '#dbb35f'
+        )
+  }
+}
+
+function marketWindow(k: Kit, l: number, r: number, right: boolean) {
+  const mid = (l + r) / 2,
+    w = r - l,
+    badge = mid + ((right ? 1 : -1) * w) / 4,
+    print = 2 * mid - badge
+  const skirt = pavement(k, gaultRange, mid) + 0.107
+  bar(k, [l, r], [foot(k), skirt], [-0.22, 0.021], 'paintedStock:#aba79e')
+  bar(k, [l, r], [skirt, 0.5], [-0.22, 0.018], shopPaint, 't')
+  k.box(mid, 0.51, -0.014, w, 0.05, 0.113, trim)
+  panel(k, mid, 1.7, -0.036, w, 2.4, plate)
+  for (const x of [l + 0.02, mid, r - 0.02]) k.box(x, 1.7, -0.012, 0.04, 2.4, 0.087, trim)
+  groceries(k, l, r, right)
+
+  // The roundel sits over a short opaque band. The opposite pane carries
+  // a repeated list of goods. Use the same lettering in both bays.
+  panel(k, badge, 1.055, -0.049, w / 2 - 0.054, 0.22, '#aeb2af')
+  oval(k, badge, 0.998, -0.024, 0.598, 0.598, '#211f20', 20)
+  oval(k, badge, 0.998, -0.019, 0.535, 0.535, '#908578', 20)
+  oval(k, badge, 0.998, -0.015, 0.516, 0.516, '#282528', 20)
+  letters(k, 'ROMSEY', [badge, 1, -0.007], [0.46, 0.116], ['transparent', '#e4ded1'], {
+    font: 'Georgia,serif',
+    weight: 500,
+  })
+  panel(k, print, 1, -0.056, w / 2 - 0.06, 0.89, '#aaa69a')
+  const lines = [
+    'SPICES • SEASONINGS • HALAL BUTCHER',
+    'SOUTH ASIAN • MIDDLE EASTERN FOODS',
+    'AFRO CARIBBEAN FOODS • FRESH FRUIT & VEG',
+  ]
+  for (let i = 0; i < 6; i++)
+    letters(
+      k,
+      lines[i % lines.length],
+      [print, 1.32 - 0.128 * i, -0.022],
+      [1.98, 0.116],
+      ['transparent', '#231f20'],
+      { height: 0.76 }
+    )
+}
+
+function marketEntrance(k: Kit, floor: number) {
+  const a = 6.64,
+    b = 8.49,
+    d = 0.64,
+    axis = (a + b) / 2
+  k.box(7.67, (floor + foot(k)) / 2, -0.365, 4.54, floor - foot(k), 0.78, 'stone:#b0a798')
+  k.box(axis, floor + 0.009, -0.35, b - a, 0.017, 0.48, '#524d43')
+  k.box(axis, floor + 0.031, -d + 0.073, b - a, 0.045, 0.132, trim)
+  // The glazed returns splay out from the door to the outer piers.
+  const side = (w: number, west: boolean) => {
+    const sill = floor + 0.3
+    bar(k, [0, w], [floor, sill], [-0.13, 0.01], shopPaint, 't')
+    panel(k, w / 2, (sill + 2.9) / 2, 0, w, 2.9 - sill, plate)
+    k.box(w / 2, sill, 0, w, 0.045, 0.087, trim)
+    for (const x of [0.02, w - 0.02]) k.box(x, (sill + 2.9) / 2, 0, 0.04, 2.9 - sill, 0.077, trim)
+    if (west) {
+      panel(k, w / 2, (sill + 1.31) / 2, -0.014, w - 0.054, 1.31 - sill, '#a9a9a3')
+      for (let j = 0; j < 3; j++)
+        notice(
+          k,
+          w / 2 + (j - 1) * 0.25,
+          1.61,
+          -0.028,
+          0.23,
+          0.48,
+          ['#5894ad', '#ddd6c5', '#d48b50'][j],
+          '#414952'
+        )
+    } else {
+      // Nested wire baskets just inside the glass.
+      for (let j = 0; j < 6; j++) {
+        const x = 0.17 + j * 0.156
+        k.rod(x, sill, -0.22, x + 0.212, 1.11, -0.22, 0.015, trim, 4)
+      }
+      for (const y of [0.56, 1.09]) k.box(w / 2, y, -0.22, 1.09, 0.028, 0.026, trim)
+    }
+  }
+  run(k, [5.4, 0.03], [a, d], (w) => side(w, false))
+  run(k, [b, d], [9.94, 0.03], (w) => side(w, true))
+  panel(k, axis, (floor + 2.9) / 2, -d, b - a, 2.9 - floor, plate)
+  for (const x of [a, axis, b]) k.box(x, (floor + 2.9) / 2, -d, 0.052, 2.9 - floor, 0.083, trim)
+  for (const y of [floor + 0.058, 2.53]) k.box(axis, y, -d, b - a, 0.085, 0.089, trim)
+  for (const dir of [-1, 1]) {
+    const x = axis + dir * 0.081
+    k.box(x, 1.23, -d + 0.058, 0.12, 0.332, 0.035, 'metal:#ece6d9')
+    k.box(x, 1.23, -d + 0.116, 0.03, 0.332, 0.095, trim)
+  }
+}
+
+function supermarket(k: Kit, floor: number) {
+  const span = house * 3,
+    mid = span / 2,
+    f = foot(k)
+  // Unlike the smaller shops next door the back of this display is
+  // continuous, so the shelves are visible through the angled reveals.
+  panel(k, mid, 1.4, -1.89, span, 3.2, '#736b60')
+  for (const x of [0.067, span - 0.058]) k.box(x, 1.4, -0.95, 0.067, 3.2, 1.89, '#9d988c')
+  k.box(mid, 2.935, -0.97, span - 0.066, 0.08, 1.9, '#756c5f')
+  k.box(mid, floor - 0.055, -1.17, span - 0.066, 0.093, 1.42, '#64594c')
+  // Recess the diffusers into their housings. Only a slim underside is lit.
+  for (const [x, z] of [
+    [1.65, -1.52],
+    [2.3, -0.61],
+    [2.5, -1.66],
+    [3.66, -0.82],
+    [8.46, -1.12],
+    [12.62, -1.4],
+  ]) {
+    k.box(x, 2.846, z, 0.742, 0.102, 0.37, '#514e47')
+    k.box(x, 2.79, z, 0.689, 0.013, 0.28, 'light:#e8d9b6')
+  }
+  // The bright bands and dark rectangular reflections move with the eye.
+  // Use the usual street-facing glass on the backs of the displays, keeping
+  // the printed panes, splayed sidelights and doors transparent in front.
+  for (const [l, r] of [
+    [0.22, 5.77],
+    [5.89, 7.35],
+    [7.46, 9.36],
+    [9.48, 14.97],
+  ]) {
+    const z = -1.846
+    quad(
+      k,
+      [l, 0, z],
+      [r, 0, z],
+      [r, 2.54, z],
+      [l, 2.54, z],
+      l > 7 && l < 9 ? 'streetWindow:#544a40' : 'streetWindow:#818482',
+      ([x]) => [x - 1.42, 15]
+    )
+    k.box((l + r) / 2, 2.577, z, r - l, 0.09, 0.071, '#60584c')
+  }
+  // Leave a sightline down the entrance through two banks of shelving.
+  for (const x of [1.45, 4.02, 6.26, 10.51, 12.36, 14.22]) {
+    k.box(x, 0.45, -1.59, 1.766, 0.918, 0.43, '#746654')
+    for (const y of x < 7 ? [0.91, 1.38] : [0.91, 1.38, 1.85]) {
+      k.box(x, y, -1.59, 1.811, 0.04, 0.46, '#93836e')
+      for (let i = 0; i < 7; i++) {
+        const kind = (i + Math.round(y * 11 + x * 3)) % 5
+        if (kind === 4) continue
+        const h = 0.197 + kind * 0.037
+        panel(
+          k,
+          x - 0.755 + i * 0.25,
+          y + 0.02 + h / 2,
+          -1.53,
+          0.211,
+          h,
+          ['#954f34', '#697347', '#c0a16c', '#b89478'][kind]
+        )
+      }
+    }
+  }
+
+  bar(k, [-0.008, 0.407], [f, 2.91], [-0.33, 0.06], shopPaint, 'lr')
+  for (const [a, b] of [
+    [4.8, 5.4],
+    [9.94, 10.38],
+    [14.72, span],
+  ])
+    bar(k, [a, b], [f, 2.91], [-0.33, 0.06], shopPaint, 'lr')
+  marketWindow(k, 0.407, 4.8, false)
+  marketWindow(k, 10.38, 14.72, true)
+  marketEntrance(k, floor)
+
+  k.box(mid - 0.008, 3.36, -0.05, span + 0.016, 0.92, 0.38, '#8b8080')
+  k.box(mid - 0.012, 3.845, -0.027, span + 0.024, 0.062, 0.44, 'metal:#4b4a48')
+  k.box(mid - 0.008, 2.923, -0.04, span + 0.016, 0.048, 0.38, '#c0babc')
+  const ink: [string, string] = ['transparent', '#f1f0ec']
+  // Fascia as photographed in 2026, including the small print at either end.
+  letters(k, '264 - 268', [0.81, 3.54, 0.152], [1.08, 0.284], ink, { weight: 500 })
+  letters(k, 'www.romseysupermarket.co.uk', [2, 3.106, 0.152], [3.39, 0.277], ink, { weight: 500 })
+  letters(k, '01223 662 429', [14.01, 3.126, 0.152], [1.88, 0.292], ink, { weight: 500 })
+  letters(k, 'ROMSEY SUPERMARKET', [7.72, 3.473, 0.152], [6.23, 0.566], ink, { height: 0.88 })
+  letters(k, 'GROCERS & BUTCHERS', [7.72, 3.08, 0.152], [3.48, 0.281], ink, {
+    height: 0.84,
+    weight: 500,
+    tracking: 0.05,
+  })
+  for (const x of [5.34, 10.1]) panel(k, x, 3.083, 0.154, 1.376, 0.019, ink[1])
+
+  // Surviving empty bracket above the fascia, and small wall boxes.
+  const bracket = 'metal:#303b54'
+  k.box(5.29, 5.24, 0.036, 0.049, 0.806, 0.075, bracket)
+  k.box(5.29, 5.46, 0.352, 0.039, 0.043, 0.694, bracket)
+  k.rod(5.29, 5.13, 0.045, 5.29, 5.46, 0.64, 0.021, bracket, 5)
+  k.box(0.236, 4.15, 0.133, 0.337, 0.232, 0.27, '#c6c2b2')
+  k.box(10.27, 4.41, 0.092, 0.273, 0.311, 0.19, '#c4b997')
+  for (const x of [2.52, 4.62, 10.69, 12.4]) {
+    panel(k, x, 0.246, 0.027, 0.142, 0.09, '#878581')
+    for (const y of [0.232, 0.262]) panel(k, x, y, 0.033, 0.105, 0.014, '#393835')
+  }
 }
 
 /** Shops as last photographed: 264 to 268 in August 2026, 262 in July 2024, 258 and 260 in 2021 to 2026. */
 function fronts(k: Kit) {
   const at = (n: number) => n * house,
     base = (n: number) => pavement(k, gaultRange, at(n) + house / 2)
-  const f = foot(k),
-    grey = '#cfcfcc',
-    slate = '#77737a'
-  const market: Omit<Front, 'span' | 'floor' | 'units'> = {
-    foot: f,
-    head: 2.9,
-    top: 3.82,
-    frame: grey,
-    fascia: slate,
-    riser: '#d9d9d5',
-    sill: 0.42,
-    transom: 2.5,
-    room: '#c9c6bd',
-    stock: 'shelves',
-  }
-  shopfront(k, {
-    ...market,
-    span: [0.015, at(1)],
-    floor: base(0),
-    units: [
-      { w: 0.36, kind: 'solid' },
-      { w: 4.44, kind: 'glass', lights: 2, plain: true },
-      { w: 0.24, kind: 'solid' },
-    ],
-  })
-  shopfront(k, {
-    ...market,
-    span: [at(1), at(2)],
-    floor: base(1),
-    units: [
-      { w: 0.36, kind: 'solid' },
-      { w: 0.75, kind: 'glass', back: 0.5, sill: 0.14, plain: true },
-      { w: 1.9, kind: 'door', double: true, back: 0.5, paint: '#8e877f' },
-      { w: 1.6, kind: 'glass', back: 0.5, sill: 0.14, plain: true },
-      { w: 0.42, kind: 'solid' },
-    ],
-  })
-  shopfront(k, {
-    ...market,
-    span: [at(2), at(3)],
-    floor: base(2),
-    units: [
-      { w: 0.3, kind: 'solid' },
-      { w: 4.34, kind: 'glass', lights: 2, plain: true },
-      { w: 0.4, kind: 'solid' },
-    ],
-  })
-  const ink: [string, string] = ['transparent', '#f1f0ec']
-  letters(k, '264 - 268', [1.25, 3.56, 0.152], [1.5, 0.3], ink, { height: 0.72, weight: 500 })
-  letters(k, 'ROMSEY SUPERMARKET', [6.9, 3.5, 0.152], [5.6, 0.52], ink, { height: 0.88 })
-  letters(k, 'GROCERS & BUTCHERS', [6.9, 3.1, 0.152], [3.3, 0.27], ink, {
-    height: 0.84,
-    weight: 500,
-    tracking: 0.05,
-  })
+  const f = foot(k)
+  supermarket(k, base(1) + 0.024)
 
   const black = '#1e2023'
   shopfront(k, {

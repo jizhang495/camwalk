@@ -27,6 +27,8 @@ export const avenue: Vec2[] = [
   [562.2, -1095.6],
   [562.8, -1071.8],
 ]
+/** Along the east kerb of Victoria Avenue, between the two turns into Trafalgar Street. */
+export const trafalgarMouth: Vec2 = [24, 32.5]
 export const east: Vec2[] = [
   [666.4, -1188.9],
   [703.2, -1202.4],
@@ -35,7 +37,10 @@ export const east: Vec2[] = [
 ]
 
 /** Behind the terrace: metres along it from the west, then behind its rear wall. */
-const rear = (u: number, v: number): Vec2 => [533.6 + 0.9482 * u - 0.3175 * v, -1164.4 - 0.3175 * u - 0.9482 * v]
+const rear = (u: number, v: number): Vec2 => [
+  533.6 + 0.9482 * u - 0.3175 * v,
+  -1164.4 - 0.3175 * u - 0.9482 * v,
+]
 const back: Vec2[] = [
   [539, -1168.6],
   [552, -1175.6],
@@ -150,6 +155,11 @@ export const signals: [x: number, z: number, yaw: number][] = [
   [600.6, -1172.3, 1.87],
   [606.5, -1181.4, 2.94],
   [616.6, -1181.2, 2.94],
+  // The fork beyond the shops. On the islands either side of cycleway
+  // w834724834 and on the east pavement south of w834724833.
+  [552.85, -1144.45, 0.98],
+  [556.45, -1142.35, 0.67],
+  [563.74, -1143.4, -2.95],
 ]
 export const cabinets: [x: number, z: number, w: number, h: number][] = [
   [600.4, -1161.9, 1.35, 1.08],
@@ -157,7 +167,10 @@ export const cabinets: [x: number, z: number, w: number, h: number][] = [
   [604.4, -1188.2, 0.7, 1.1],
 ]
 /** Posts along the kerb before the terrace. */
-export const posts: Vec2[] = Array.from({ length: 14 }, (_, i): Vec2 => [575.2 + i * 1.96, -1163.75 - i * 0.602])
+export const posts: Vec2[] = Array.from(
+  { length: 14 },
+  (_, i): Vec2 => [575.2 + i * 1.96, -1163.75 - i * 0.602]
+)
 /** Posts beside the shops of Victoria Avenue. */
 export const avenuePosts: Vec2[] = [
   [565.1, -1123.4],
@@ -168,6 +181,7 @@ export const avenuePosts: Vec2[] = [
   [565.26, -1104.6],
   [565.6, -1092.4],
   [565.5, -1088.8],
+  [565.4, -1100.9],
 ]
 export const stands: { from: Vec2; to: Vec2; count: number; bikes: number[] }[] = [
   { from: [590.8, -1169], to: [593.6, -1169.9], count: 3, bikes: [1, 2, 1] },
@@ -187,13 +201,21 @@ export const lamps: [x: number, z: number, yaw: number, paint: 'grey' | 'green']
   [697.4, -1193.4, 3.5, 'grey'],
   [558, -1108, Math.PI / 2, 'green'],
   [565.2, -1113.9, -Math.PI / 2, 'green'],
-  [558.4, -1083, Math.PI / 2, 'green'],
+  [557.25, -1093.5, Math.PI / 2, 'green'],
 ]
 export const islands: { at: Vec2; yaw: number }[] = [
   { at: [705.4, -1203.14], yaw: 0.324 },
   { at: [712.8, -1205.62], yaw: 0.324 },
 ]
-export const turnLeft: Vec2 = [558, -1097.6]
+// The order and spacing of the three posts on the west walk are estimated
+// from the 2022 view along the kerb. Keep a clear walk against the houses.
+export const turnLeft: Vec2 = [557.33, -1090.85]
+export const warning: Vec2 = [557.14, -1092.25]
+// One-way exit. Signs face the two approaches along Victoria Avenue.
+export const exitSigns: Vec2[] = [
+  [565.95, -1099.62],
+  [568.28, -1093.98],
+]
 export const kegs: Vec2[] = [
   [554.7, -1125.4],
   [554.8, -1124.7],
@@ -264,7 +286,12 @@ export default {
       islands.map(({ at, yaw }) => plot(at, yaw, 0.4, 0.3)),
       1
     ),
-    ...named('turn', [post(turnLeft)], 2.6),
+    ...named('turn', [post(turnLeft), post(warning)], 2.9),
+    ...named(
+      'exit',
+      exitSigns.map((at) => post(at)),
+      2.8
+    ),
     ...thicketEnds(corner),
     ...named(
       'keg',

@@ -5,6 +5,7 @@ import { bollard as keepLeft, signal } from '../madingleyFurniture'
 import { kerb, low } from '../madingleyRoad'
 import { along, pave } from '../placeParts'
 import type { Place } from '../placePainters'
+import { disc, noEntry } from '../regentRoad'
 import { hoops } from '../sidgwickFurniture'
 import { column, masonry, noWaiting, paintYard, rails, stand, stripe, yellow } from '../yardParts'
 import { offset } from '../yardPlan'
@@ -12,6 +13,7 @@ import {
   avenue,
   avenuePosts,
   cabinets,
+  exitSigns,
   islands,
   kegs,
   lamps,
@@ -23,7 +25,9 @@ import {
   stands,
   tables,
   terrace,
+  trafalgarMouth,
   turnLeft,
+  warning,
   yard,
 } from './plans/mitchamsCorner'
 
@@ -196,6 +200,51 @@ function ironPost(k: Kit) {
   k.ball(0, 0.95, 0, 0.075, 0.07, 0.075, 'enamel:#202426')
 }
 
+// The slim green lamps have a short braced arm, a projecting cap and a
+// heavier sleeve below the access panel. Dimensions from the 2022 view.
+function avenueColumn(k: Kit) {
+  k.cyl(0, 0.54, 0, 0.082, 0.097, 1.28, green, 10)
+  k.cyl(0, 4, 0, 0.04, 0.069, 6, green, 10)
+  for (const h of [0.15, 1.15]) k.cyl(0, h, 0, 0.099, 0.102, 0.04, green, 10)
+  k.box(0, 0.72, 0.09, 0.102, 0.45, 0.02, 'enamel:#334c3e')
+  k.rod(0, 6.74, 0, 0, 6.81, 0.49, 0.016, green, 6)
+  k.rod(0, 6.87, 0, 0, 6.75, 0.94, 0.022, green, 6)
+  k.ball(0, 6.735, 1.08, 0.146, 0.079, 0.295, 'metal:#788582')
+  k.ball(0, 6.69, 1.08, 0.138, 0.06, 0.265, '#dedfd5')
+}
+
+/** Victoria Avenue looking north, Martin Tester, 28 July 2022,
+ * https://www.geograph.org.uk/photo/7239997. The warning symbol is
+ * behind the direction board. The small plate at the exit is unreadable. */
+function avenueSigns(k: Kit) {
+  const white = 'enamel:#eeeee6'
+  stand(k, warning, 0, () => {
+    k.cyl(0, 1.23, 0, 0.033, 0.036, 2.65, grey, 8)
+    k.cyl(0, 2.26, 0.04, 0.41, 0.41, 0.012, grey, 3, -Math.PI / 2)
+    k.cyl(0, 2.26, 0.05, 0.407, 0.407, 0.01, 'enamel:#bb2425', 3, -Math.PI / 2)
+    k.cyl(0, 2.26, 0.058, 0.297, 0.297, 0.01, white, 3, -Math.PI / 2)
+  })
+  stand(k, turnLeft, 0, () => {
+    k.cyl(0, 1.4, 0, 0.038, 0.046, 3.01, grey, 8)
+    k.box(0, 2.32, 0.043, 0.71, 0.898, 0.015, grey)
+    k.box(0, 2.32, 0.055, 0.704, 0.892, 0.012, white)
+    k.cyl(0, 2.46, 0.065, 0.294, 0.294, 0.012, 'enamel:#1d58a6', 24, Math.PI / 2)
+    k.box(0.085, 2.424, 0.076, 0.055, 0.251, 0.007, white)
+    k.box(-0.02, 2.522, 0.076, 0.265, 0.055, 0.007, white)
+    for (const s of [-1, 1]) k.box(-0.133, 2.522 + s * 0.044, 0.08, 0.156, 0.047, 0.006, white, 0, 0, s * 0.7)
+    k.box(0, 2.866, 0.103, 0.224, 0.045, 0.279, '#414743')
+    k.box(0, 2.839, 0.155, 0.174, 0.013, 0.154, '#e2e2d6')
+  })
+  for (const [i, at] of exitSigns.entries()) {
+    const yaw = i ? -2.6 : -0.985
+    disc(k, at, yaw, 'enamel:#bb2425', noEntry, '', 2.37)
+    stand(k, at, yaw, () => {
+      k.box(0, 2.72, 0.091, 0.236, 0.06, 0.27, '#363d3d')
+      k.box(0, 1.91, 0.05, 0.465, 0.257, 0.025, white)
+    })
+  }
+}
+
 function cabinet(k: Kit, w: number, h: number) {
   k.box(0, 0.02, 0, w + 0.06, 0.12, 0.5, 'stone:#9d998e')
   k.box(0, h / 2 + 0.04, 0, w, h, 0.42, 'enamel:#2f4a38')
@@ -220,7 +269,8 @@ function picnicTable(k: Kit) {
 function yellowBox(k: Kit) {
   const at = (s: number, r: number) => offset([road[3], road[4]], s, r)
   const [from, to, l, r] = [1.4, 15, -3.5, 3.5]
-  const line = (a: Vec2, b: Vec2, wide = 0.12) => stripe(k, [a, b], [0, length(a, b)], 0, { wide, finish: yellow })
+  const line = (a: Vec2, b: Vec2, wide = 0.12) =>
+    stripe(k, [a, b], [0, length(a, b)], 0, { wide, finish: yellow })
   for (const s of [from, to]) line(at(s, l), at(s, r))
   for (const v of [l, r]) line(at(from, v), at(to, v))
   const high = r - l
@@ -270,11 +320,13 @@ function* paint(k: Kit) {
   for (const [x, z, yaw] of signals) terrain(k, () => signal(k, x, z, yaw))
   for (const [x, z, w, h] of cabinets) stand(k, [x, z], -0.3, () => cabinet(k, w, h))
   for (const [x, z, yaw, paint] of lamps)
-    stand(k, [x, z], yaw, () => column(k, paint === 'grey' ? 8.6 : 7, paint === 'grey' ? grey : green))
+    stand(k, [x, z], yaw, () => (paint === 'grey' ? column(k, 8.6, grey) : avenueColumn(k)))
   yield
   yellowBox(k)
   noWaiting(k, avenue, [2, 26], 2.95)
-  noWaiting(k, avenue, [2, 50], -2.95)
+  // The east pair turns round both kerbs in trafalgar.ts.
+  noWaiting(k, avenue, [2, trafalgarMouth[0]], -2.95)
+  noWaiting(k, avenue, [trafalgarMouth[1], 50], -2.95)
   yield
   // Low islands with a lit post in the middle of Chesterton Road.
   for (const { at, yaw } of islands)
@@ -283,13 +335,7 @@ function* paint(k: Kit) {
       for (const s of [-1, 1]) k.cyl(s * 1.3, 0.03, 0, 0.475, 0.475, 0.2, 'stone:#a9a294', 14)
       k.at(0, 0.11, 0, Math.PI / 2, () => keepLeft(k, 0, 0, 0))
     })
-  stand(k, turnLeft, 0, () => {
-    k.cyl(0, 1.25, 0, 0.038, 0.038, 2.7, 'metal:#8d9292', 8)
-    k.cyl(0, 2.3, 0.045, 0.3, 0.3, 0.014, 'enamel:#1d58a6', 20, Math.PI / 2)
-    k.box(0.05, 2.25, 0.055, 0.05, 0.24, 0.004, '#f2f0e8')
-    k.box(-0.03, 2.36, 0.055, 0.2, 0.05, 0.004, '#f2f0e8')
-    for (const s of [-1, 1]) k.box(-0.1, 2.36 + s * 0.035, 0.055, 0.12, 0.035, 0.004, '#f2f0e8', 0, 0, s * 0.7)
-  })
+  avenueSigns(k)
   for (const at of kegs)
     stand(k, at, 0, () => {
       for (const y of [0.24, 0.7]) {
@@ -298,7 +344,9 @@ function* paint(k: Kit) {
       }
     })
   // Kerb stones where the pavement meets the pub wall.
-  along(k, [terrace[1], [603.2, -1180]], 1, (size) => k.box(0, 0.2, 0, size, 0.5, 0.22, masonry('gault:#a8976f')))
+  along(k, [terrace[1], [603.2, -1180]], 1, (size) =>
+    k.box(0, 0.2, 0, size, 0.5, 0.22, masonry('gault:#a8976f'))
+  )
 }
 
 export default { paint } satisfies Place
