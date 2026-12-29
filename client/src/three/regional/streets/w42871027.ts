@@ -346,12 +346,8 @@ export default {
     ],
   ],
   parade: [
-    // Office windows south of the splayed corner, then the petrol kiosk.
-    // The long south side of the kiosk faces the pumps.
-    [
-      'w136275688',
-      { edge: 0, wall: 'brick:#c69880', heights: [6.2, 6.2], casements: true, shops: ['gallery', 'pearl'] },
-    ],
+    // The office beside the splayed corner is modelled in w136275688.
+    // The long south side of the petrol kiosk faces the pumps.
     ['w122106970', { edge: 3, wall: 'brick:#b88a75', floors: 1, shops: ['pine'] }],
     // The two narrow shop houses opposite one another below Linden Close.
     [
