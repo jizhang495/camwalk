@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Histon Road filling station",
+      "address": "Histon Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7000149",
+      "windows": "David Howard, 24 October 2021, CC BY-SA 2.0. A low grey kiosk with a dark head over the glazed south front and silver panels returning towards Histon Road. The photograph shows Esso and Londis. The mapped OSM shop is Londis. Environment Agency 1 m returns support a 4 m flat roof and an approximately 15 by 22 m canopy over the three mapped aisles."
+    }
+  ],
+  "issues": [
+    "The centre doorway is partly hidden by vans. The stock, rear finish, canopy supports, dispenser positions and sign dimensions are estimates. The lettering follows the dated view. Present trading names, hours and prices are unverified."
+  ]
+}

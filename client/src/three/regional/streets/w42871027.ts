@@ -15,6 +15,17 @@ import type { StreetStudy } from '../streetStudies'
 // https://democracy.cambridge.gov.uk/documents/s65601/2023-03-21%2BMembers%2BBriefing_compressed.pdf#page=10
 
 export default {
+  // Grey footways by the workshop and pumps, David Howard, 24 October
+  // 2021, https://www.geograph.org.uk/photo/7000149. The western walk
+  // by Fast Fit is asphalt too (w991564585, continuing as w141699670
+  // past Canterbury Street), https://www.geograph.org.uk/photo/7796845.
+  walks: [
+    [1, -1, 'asphalt:#a8a39a'],
+    [3, -1, 'asphalt:#a6a29b'],
+    [3, 1, 'asphalt:#a6a29b'],
+    [4, -1, 'asphalt:#a6a29b'],
+    [4, 1, 'asphalt:#a6a29b'],
+  ],
   homes: [
     // The angled white pair has one gate on the Histon footway and one
     // on Akeman Street. The latter ends on a splay in histonApproaches.
@@ -346,9 +357,7 @@ export default {
     ],
   ],
   parade: [
-    // The office beside the splayed corner is modelled in w136275688.
-    // The long south side of the petrol kiosk faces the pumps.
-    ['w122106970', { edge: 3, wall: 'brick:#b88a75', floors: 1, shops: ['pine'] }],
+    // The office and filling station have their own models, w136275688 and w122106970.
     // The two narrow shop houses opposite one another below Linden Close.
     [
       'w136312591',

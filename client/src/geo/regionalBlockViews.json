@@ -302,6 +302,7 @@
   {"id":"w121538874","name":"Old Hall, Newnham College","pos":[-624,538],"view":[-619.5,521.7],"pitch":0.3315,"aliases":["Old Hall"],"connected":true,"partOf":"w628604790"},
   {"id":"w121541418","name":"Sidgwick Hall","pos":[-643,474],"view":[-643,458.6],"pitch":0.2735,"aliases":[],"connected":true,"partOf":"w628604790"},
   {"id":"w121541626","name":"Fawcett Building","pos":[-606.4,461.6],"view":[-613.6,432.9],"pitch":0.1184,"aliases":["Fawcett"],"connected":true,"partOf":"w628604790"},
+  {"id":"w122106970","name":"Histon Road filling station","pos":[-423.95,-1711.73],"view":[-420.78,-1726.55],"pitch":0.0119,"aliases":[],"connected":true},
   {"id":"w122106993","name":"162–184 Histon Road","pos":[-410.8,-1660],"view":[-398.8,-1677.6],"pitch":0.1108,"aliases":[],"connected":true},
   {"id":"w1225898923","name":"Medical Centre, The Leys School","pos":[157,795.8],"view":[146.8,801.3],"pitch":0.1976,"aliases":["Medical Centre"],"connected":true,"partOf":"w138144307"},
   {"id":"w1225898925","name":"Cricket Pavilion, The Leys School","pos":[152.9,888.1],"view":[153.1,878.1],"pitch":0.1312,"aliases":[],"connected":true,"partOf":"w138144307"},

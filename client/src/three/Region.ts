@@ -24,6 +24,7 @@ import {
 } from './regional/footways'
 import { boardwalkApron, bridgeRibbon, lammasDeck } from './regional/bridges'
 import { roadFinish } from './regional/roadFinish'
+import { histonRoad } from './regional/histonRoad'
 import { saxonSetts } from './regional/saxonStreet'
 import { expandDeckBounds, regionalDeck } from './regional/bridgeDecks'
 import { railFenceJoins } from './regional/railBoundary'
@@ -144,6 +145,8 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
   const jesus = f.id === 'w53580498'
   const andrew = f.id === 'w43407810'
   if (f.id === 'w4040788') saxonSetts(k, f.points, section, finish)
+  else if (f.id === 'w42871027' && (index === 1 || index === 3 || index === 4))
+    histonRoad(k, section, index, start, finish)
   else if (turn) {
     // The outside corner has a separate mitre. Split at the axis like coreRoads.
     band(-half, 0, y, finish)
