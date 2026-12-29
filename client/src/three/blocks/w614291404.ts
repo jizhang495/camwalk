@@ -1,6 +1,7 @@
 import { ShapeUtils, Vector2 } from 'three'
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { coat, flat, panel as strip } from '../regional/homeFinish'
 import { walls } from '../regional/placeParts'
 import { panel } from '../wallPanel'
 import type { BuildingDetail } from './types'
@@ -49,6 +50,82 @@ function ribbon(k: Kit, w: number, bottom: number, rows: number, court = false) 
     k.box(x, bottom + h / 2, court ? 0.38 : 0.146, court ? 0.21 : 0.33, h, court ? 0.61 : 0.37, concrete)
   }
   k.box(0, bottom + h, 0.04, w + 0.04, 0.16, 0.39, 'metal:#98978d')
+}
+
+// The long range beside the Press drive. In Mr Ignavy's April 2022 view
+// the brick runs across the columns. The pale uprights stop at each sill
+// and the projecting shades sit below a second, narrow band of glass.
+function pressFront(k: Kit, w: number, base: number) {
+  const bays = 9,
+    span = 9,
+    top = deck + 4 * level,
+    buffBrick = coat('brick:#e3cfa9:#c6b9a2:0.42'),
+    pale = 'castConcrete:#edf1ec',
+    trim = 'enamel:#272e32'
+  const edge = w / 2
+  // Keep the nine-metre column grid. The end returns absorb the extra
+  // width of the mapped outline instead of stretching the glazed bays.
+  function pier(j: number, width: number) {
+    const x = (j - bays / 2) * span
+    return { x, l: j === 0 ? -edge : x - width / 2, r: j === bays ? edge : x + width / 2 }
+  }
+  // A continuous recess behind the piers, with vents below the ground
+  // windows and a second, finer grille immediately beneath the head.
+  k.box(0, (base + top) / 2, -0.46, w, top - base, 0.16, trim)
+  for (let y = 0.44; y > base; y -= 0.125) k.box(0, y, -0.219, w - 0.28, 0.071, 0.116, 'enamel:#98a9a6')
+  k.box(0, 0.54, -0.205, w - 0.28, 0.081, 0.32, trim)
+  for (let i = 0; i < 6; i++) k.box(0, 3.39 + i * 0.069, -0.255, w - 0.28, 0.042, 0.125, 'metal:#626866')
+  // Green reflections low down, with clearer sky above the line of
+  // planting. Keep the shared moving HDR reflection over both tones.
+  const panes = ['glass:#76a799', 'glass:#8cb1ae', 'glass:#a4bfcd', 'glass:#73948e'].map((t) => flat(t))
+  for (let j = 0; j <= bays; j++) {
+    const { x, l, r } = pier(j, 1.08)
+    k.box((l + r) / 2, (base + 3.8) / 2, -0.2, r - l, 3.8 - base, 0.4, 'castConcrete:#c0b3a5')
+    strip(k, l, r, base, 3.8, 0.012, buffBrick)
+    for (let y = 3.34; y > base; y -= 0.45) panel(k, (l + r) / 2, y, 0.021, r - l, 0.022, '#998978')
+    if (j === bays) break
+    const light = span / 4
+    for (let m = 0; m < 4; m++) {
+      const u = x + m * light,
+        pane = panes[(j + m) % panes.length]
+      strip(k, u, u + light, 0.57, 2.07, -0.313, pane, 0, 0.14, 0.33)
+      strip(k, u, u + light, 2.07, 3.35, -0.313, pane, 0, 0.65, 1.46)
+      if (m) k.box(u, 1.96, -0.269, 0.055, 2.8, 0.11, trim)
+    }
+  }
+  const lights = ['glass:#485457', 'glass:#394648', 'glass:#717e8a', 'glass:#47565c', 'glass:#5a7079']
+  for (let row = 0; row <= 4; row++) {
+    const head = 3.8 + row * level,
+      sill = row === 4 ? top : head + 1.67
+    k.box(0, head + 0.064, -0.17, w, 0.128, 0.42, pale)
+    k.box(0, (head + sill) / 2, -0.19, w, sill - head, 0.38, 'castConcrete:#c2b29d')
+    strip(k, -edge, edge, head + 0.128, sill, 0.014, buffBrick)
+    if (row === 4) break
+    k.box(0, sill, -0.135, w, 0.05, 0.37, trim)
+    for (let j = 0; j <= bays; j++) {
+      const { x, l, r } = pier(j, 0.84)
+      k.box((l + r) / 2, sill + 1.11, -0.18, r - l, 2.22, 0.386, pale)
+      if (j === bays) break
+      const centre = x + span / 2,
+        light = span / 6
+      panel(k, centre, sill + 1.94, -0.244, span, 0.56, 'glass:#d1e1ed')
+      k.box(centre, sill + 1.65, -0.065, span - 0.84, 0.065, 0.48, frame)
+      for (let m = 0; m < 6; m++) {
+        const u = x + m * light,
+          seed = 2 * row + 3 * j + m
+        panel(k, u + light / 2, sill + 0.83, -0.314, light, 1.66, lights[seed % lights.length])
+        if (!m) continue
+        // Slender mullions above the shade, broader vent edges below.
+        // Some sit back in the shade of the projecting fin.
+        k.box(u, sill + 1.11, -0.237, 0.06, 2.22, 0.18, trim)
+        const setback = seed % 4 === 0 ? 0.095 : 0
+        k.box(u - 0.093, sill + 0.83, -0.098 - setback / 2, 0.157, 1.66, 0.37 - setback, frame)
+        const lip = setback ? 'enamel:#88959c' : 'enamel:#d6dedf'
+        panel(k, u - 0.093, sill + 0.78, 0.097 - setback, 0.153, 1.41, lip)
+      }
+    }
+  }
+  k.box(0, top + 0.025, -0.16, w, 0.085, 0.43, frame)
 }
 
 function reception(k: Kit, w: number, west: boolean) {
@@ -113,6 +190,7 @@ const model: BuildingDetail = {
   mass(k, site) {
     const p = site.points
     walls(k, site, deck, ({ w }, base, i) => {
+      if (i === 5) return pressFront(k, w, base)
       if (i === 3 || i === 13) {
         reception(k, w, i === 3)
         ribbon(k, w, deck + level, 1)
@@ -170,6 +248,7 @@ const model: BuildingDetail = {
         site,
         deck + rows * level,
         ({ w }, _, i) => {
+          if (ring === south && i === 0) return // Included in pressFront.
           const court = ring === north ? (i >= 6 && i <= 8) || (i >= 12 && i <= 14) : i >= 8 && i <= 10
           ribbon(k, w, deck, rows, court)
         },

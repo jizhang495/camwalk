@@ -1,4 +1,6 @@
-import type { Kit } from '../kit'
+import { rng } from '../../art/pixel'
+import { later, rigid, type Kit } from '../kit'
+import { foliage, leafSprays } from '../plants'
 import { paintBirch } from './birchVerges'
 import { broadTree } from './castleEndTrees'
 import {
@@ -14,6 +16,7 @@ import {
   type Spot,
 } from './coleridgePlan'
 import { ground, onPlan, paving } from './coleridgeSchool'
+import { thicket } from './ruralParts'
 
 // Railings, gate piers, hedge, shelters and trees between the school and the
 // road. Sources and measurements are in coleridgePlan.ts. Heights scale to the
@@ -138,13 +141,53 @@ function entranceSign(k: Kit, level: number) {
   })
 }
 
+// Summer colour groups visible together from the crossing in Geograph 7151808.
+const canopies = {
+  pale: ['#c4cc8a', '#d2cc92', '#a1af6b', '#ecdbb0'],
+  green: ['#a5bd68', '#92a453', '#bdc978', '#899d54'],
+  copper: ['#b66595', '#9d517a', '#c27888', '#8a4269'],
+}
+
+// Broad low branches meet along the hedge, leaving the darker forks
+// just visible through the leaves. The youngest sprays are much smaller
+// than the established leaves higher up. Keep the low growth in the plot.
+function lowerBoughs(k: Kit, [s, t]: Spot, h: number, r: number, colour: keyof typeof canopies) {
+  const random = rng(Math.round(s * 100))
+  const leaf = foliage(colour === 'copper' ? '#613442' : colour === 'pale' ? '#808c4a' : '#697e41')
+  const [x, z] = toMap([s, t])
+  rigid(k, k.ground(x, z), () =>
+    onPlan(k, () => {
+      for (const side of both) {
+        const end = s + side * r * (0.62 + random(0.13))
+        const high = 2.24 + random(0.42)
+        const back = -t - 0.26 + random(0.58)
+        k.rod(s, 1.47, -t, end, high, back, 0.052, '#59483d', 6)
+        for (let i = 0; i < 3; i++) {
+          const u = s + (end - s) * (0.91 - i * 0.35)
+          const y = high + (h - high - 1.2) * i * 0.42
+          const v = back + random(0.86) - 0.43
+          const size = r * (0.34 + random(0.06))
+          if (i < 2) k.ball(u, y, v, size * 0.59, size * 0.46, size * 0.56, leaf.core)
+          leafSprays(k, [u, y, v], size, leaf, random, 59)
+        }
+      }
+    })
+  )
+}
+
 export function coleridgeFrontage(k: Kit, level: number) {
   if (k.scope === 'building') return
+  const westHedge: Spot[] = []
   onPlan(k, () => {
     coleridgeFurniture.forEach((p, i) => {
       if (p.part === 'rail' || p.part === 'bow' || p.part === 'gate')
         on(k, level, p, (w) => panel(k, w, p.part === 'bow'))
-      if (p.part === 'hedge') on(k, level, p, (w) => hedge(k, w, i))
+      if (p.part === 'hedge') {
+        if (p.a[0] >= 25 && p.b[0] < 50) {
+          if (!westHedge.length) westHedge.push(p.a)
+          westHedge.push(p.b)
+        } else on(k, level, p, (w) => hedge(k, w, i))
+      }
       if (p.part === 'pier') on(k, level, p, () => pier(k))
     })
     for (const s of shelters) cover(k, level, s)
@@ -161,20 +204,33 @@ export function coleridgeFrontage(k: Kit, level: number) {
       'asphalt:#8b8985'
     )
   })
-  for (const { at, h, r, birch } of trees)
+  // The hedge is lower than the purple canopy, leaving the forks visible.
+  thicket(k, westHedge.map(toMap), 1.13, 1.4, {
+    core: ['#66744a', '#657d4b', '#707c47'],
+    tints: canopies.green,
+    rough: 0.09,
+    sprays: 14,
+    size: 0.45,
+  })
+  for (const { at, h, r, birch, crown } of trees)
     if (birch) paintBirch(k, toMap(at), h)
-    else
+    else {
+      // Allow for the upper sprays above the surveyed crown's last bough.
+      if (crown) later(k, () => lowerBoughs(k, at, h, r, crown))
       broadTree(k, {
         at: toMap(at),
-        h,
+        h: crown && crown !== 'green' ? h - 0.23 : h,
         r,
-        clear: h * 0.26,
+        clear: crown ? 1.65 : h * 0.26,
         girth: h / 38,
-        tints: ['#7f9c5c', '#6f8c4f', '#8da566', '#5f7c46'],
+        tints: crown ? canopies[crown] : ['#7f9c5c', '#6f8c4f', '#8da566', '#5f7c46'],
         bark: '#5f564b',
-        limbs: Math.round(8 + r),
-        sprays: 78,
-        size: 0.54,
+        limbs: crown ? 9 : Math.round(8 + r),
+        sprays: crown ? 50 : 78,
+        size: crown ? 0.59 : 0.54,
+        tight: crown ? 0.83 : undefined,
+        weep: crown ? 0.2 : undefined,
         stems: 2,
       })
+    }
 }
