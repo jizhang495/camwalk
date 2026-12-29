@@ -6,6 +6,15 @@ import { city, type Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import nero from '../../client/src/three/blocks/w104589293'
 import mill from '../../client/src/three/blocks/w129695128'
+import { surveyHeight } from '../../client/src/geo/heights'
+import { clearLanding } from '../../client/src/three/navigation'
+import { shopBacking } from '../../client/src/three/blocks/shopBacking'
+import type { BuildingDetail } from '../../client/src/three/blocks/types'
+import iolla from '../../client/src/three/blocks/w1288648578'
+import aesop from '../../client/src/three/blocks/w1288738592'
+import fudge from '../../client/src/three/blocks/w134519862'
+import alAmin from '../../client/src/three/blocks/w134995429'
+import angel from '../../client/src/three/blocks/w680923107'
 import cex from '../../client/src/three/blocks/w972910235'
 import { buildingLevel, foundationLevel } from '../../client/src/three/foundations'
 import { disposeGroup, Kit } from '../../client/src/three/kit'
@@ -57,6 +66,59 @@ function sightlines(t: TestContext, paint: (k: Kit) => void) {
 }
 
 const site = (id: string) => region.buildings.find((f) => f.id === id)!
+
+const glazedShops: {
+  shop: BuildingDetail
+  // Distances along the signed elevation, measured from the left jamb
+  // of the building rather than the centre of the shop.
+  windows: number[]
+  doors: number[]
+  depth: number
+}[] = [
+  { shop: aesop, windows: [13.54, 13.93, 14.52, 15.54], doors: [12.57], depth: 1.4 },
+  { shop: iolla, windows: [0.78, 1.08, 2.34, 5.45, 6.02, 7.46], doors: [3.88], depth: 1.8 },
+  { shop: fudge, windows: [1.43, 3.25], doors: [2.38], depth: 0.69 },
+  { shop: alAmin, windows: [2.83, 8.15, 9.17], doors: [4.572, 6.887], depth: 3 },
+]
+
+test('Angel Court retains its wall when exported without the adjoining Aesop shop', () => {
+  const { from, to } = angel.shopOpening
+  assert.equal(shopBacking(new Kit('building'), angel.shopOpening, from, to, 0, 10, '#987654'), false)
+})
+
+for (const { shop, windows, doors, depth } of glazedShops) {
+  test(`${shop.name} shares each pane with the street and stays closed to walking and Blink`, (t) => {
+    const { from, to } = shop.shopOpening!
+    const { w, map } = axes(from, to)
+    const [x, z] = map([w / 2, 0])
+    const yaw = yawOf(from, to)
+    const floor = buildingLevel(shop.id)
+    const through = sightlines(t, (k) => {
+      // Angel Court has its own copy of the wall behind No. 35.
+      const models: BuildingDetail[] = shop === aesop ? [shop, angel] : [shop]
+      for (const model of models) {
+        const b = city.buildings.find((b) => b.id === model.id) ?? site(model.id)
+        const a = b.points.find(([u, v]) => u === from[0] && v === from[1])!
+        const end = b.points.find(([u, v]) => u === to[0] && v === to[1])!
+        const h = model.eaves ?? surveyHeight(model.id)?.eaves ?? 10
+        k.place(foundationLevel(b), () => {
+          model.extra?.(k, b, h)
+          k.at(x, 0, z, yaw, () => {
+            assert.ok(shopBacking(k, model.shopOpening!, a, end, -0.12, h, '#987654'))
+            model.facade?.(k, { a, b: end, x, z, w, h, yaw })
+          })
+        })
+      }
+    })
+    for (const u of [...doors, ...windows]) through(map([u, -1]), map([u, depth]), floor + 1.68)
+    for (const u of doors) {
+      assert.ok(streetClear(...map([u, -0.75]), 0.33))
+      assert.ok(!streetClear(...map([u, 0.45]), 0.33))
+      assert.ok(!streetClear(...map([u, 0.45]), 0.12, true))
+      for (const d of [0.6, 2, 4, 6, 8]) assert.ok(!clearLanding(map([u, d]), undefined, floor))
+    }
+  })
+}
 
 test('CeX and the two sides and corner of Caffè Nero look into their rooms through the same glazing', (t) => {
   const through = sightlines(t, (k) => {

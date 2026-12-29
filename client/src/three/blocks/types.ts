@@ -1,3 +1,4 @@
+import type { ShopOpening } from './shopBacking'
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 
@@ -33,6 +34,8 @@ export type BuildingDetail = {
   mass?: (k: Kit, building: Feature) => boolean
   /** Main roof and wall line where lower bays project from the ground plan. */
   shell?: (building: Feature) => Feature
+  /** Replace part of the ground-floor wall with a closed, glazed shopfront. */
+  shopOpening?: ShopOpening
   /** Called in wall space. Return true to supply the full elevation. */
   facade?: (k: Kit, face: Elevation) => boolean
   /** Called once in map space, e.g. for roof lanterns or towers. */
