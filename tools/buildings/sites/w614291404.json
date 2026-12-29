@@ -7,12 +7,17 @@
       "windows": "Rolfe Kentish, 15 May 2019, with Eric Parry Architects’ plans and elevations. The west entrance court faces Shaftesbury Road. A double-height glazed screen with glazed brick piers marks reception. Buff brick, pale spandrels, shading and a nine-metre column grid wrap the office wings. The podium courts have closer vertical screens."
     },
     {
+      "name": "South block facing the University Printing House",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_University_Press_site_-_geograph.org.uk_-_7164557.jpg",
+      "windows": "Mr Ignavy, 17 April 2022, Geograph 7164557, CC BY-SA 2.0. Looking south beside the drive. Continuous pale buff brick bands, short pale piers and recessed upper lights with slim projecting fins below a glazed transom. The ground floor has greenish glazing and grey horizontal louvres between brick piers. Estimated bay divisions, blade spacing, colours and reveal depths."
+    },
+    {
       "name": "Railway elevation",
       "source": "https://www.bouygues-uk.com/casestudies/the-triangle-cambridge-assessment-headquarters/",
       "windows": "The contractor gives 39 m to the meeting-room tower with a belvedere and plant above. The architect’s press file shows the curved point of the southern block and tower above the railway side. https://www.ericparryarchitects.co.uk/wp-content/uploads/2025/02/13.CAC-Website-Press-Clippings-1.pdf#page=12"
     }
   ],
   "issues": [
-    "OSM w614291404 gives the perimeter and four levels. No EA height fit. The 4–5 storey split, exact tower and raised garden footprints, bay spacing and shades are estimates. The courtyard planting and interior art are omitted. The western viewpoint follows pedestrian way w779949000. It is not an entrance to the private offices."
+    "OSM w614291404 gives the perimeter and four levels. The local EA composite gives about 20.75 m above ground just inside the west edge of the south block. The model uses 20.16 m above a shared floor datum, about 0.8 m above the adjacent pavement. The 4–5 storey split, exact tower and raised garden footprints, bay spacing and shades are estimates. The courtyard planting and interior art are omitted. The western viewpoint follows pedestrian way w779949000. It is not an entrance to the private offices."
   ]
 }

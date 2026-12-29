@@ -134,9 +134,12 @@ export default {
     [0, -1, 318.5, 330.1],
     [0, -1, 330.1, 341.7, 9, 332],
     [0, -1, 341.7, 353.3],
-    [0, -1, 353.3, 359.7, 9.6, 355.5],
-    // The zebra lies between these two.
-    [0, -1, 363.5, 374.6, 9.9, 367.2],
+    // School crossing, N Chadwick, 25 June 2021, Geograph 7151808.
+    // Only the east verge has a birch here. The 2019 first returns reach
+    // 11.96 m over the path at 363.45 m, at most 3.15 m on the west verge.
+    // places/plans/radegundRoad.ts gives this birch its narrower crown.
+    [0, -1, 353.3, 359.7],
+    [0, -1, 363.5, 374.6],
     [0, -1, 386.6, 395.1, 9.4, 390],
     [0, -1, 395.1, 405.4, 7.6, 401],
     [0, -1, 405.4, 415.8, 9.8, 411],
@@ -207,7 +210,7 @@ export default {
     [0, -1, 221, 'lamp'],
     [0, -1, 262, 'lamp'],
     [0, -1, 308, 'lamp'],
-    [0, -1, 349.5, 'lamp'],
+    [0, -1, 354.25, 'lamp'],
     [0, -1, 394, 'lamp'],
     [0, -1, 472, 'lamp'],
     [0, 1, 229, 'lamp'],

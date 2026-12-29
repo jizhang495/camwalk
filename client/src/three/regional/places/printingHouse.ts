@@ -3,7 +3,7 @@ import type { Feature, Vec2 } from '../../../geo'
 import type { Kit } from '../../kit'
 import { panel } from '../../wallPanel'
 import { deck, opening, sliders, trim } from '../accordiaParts'
-import { pierced, sectional, type Opening } from '../ironworksParts'
+import { light, pierced, sectional, type Opening } from '../ironworksParts'
 import type { Place } from '../placePainters'
 import { sheet, threshold, walls, type P3 } from '../placeParts'
 
@@ -64,6 +64,72 @@ function roofArches(k: Kit, p: Vec2[], h: number) {
   }
 }
 
+// Northeast offices facing the Triangle. Mr Ignavy, 17 April 2022,
+// https://www.geograph.org.uk/photo/7164557 (CC BY-SA 2.0).
+// The two narrow bands of glazing and deep pale fascia wrap the corner.
+// Estimate the shaded lower recesses on the documented 12 ft grid.
+const fascia = 'castConcrete:#b9bdb7'
+function office(k: Kit, l: number, r: number, base: number, top: number, bays: number, east = false) {
+  const step = (r - l) / bays,
+    openings: Opening[] = []
+  // The drive-side return has narrower ground lights. The north face
+  // has broad shaded bays behind columns on alternate grid lines.
+  for (let j = 0; j < bays; j += 2) {
+    const count = Math.min(2, bays - j),
+      u = l + j * step,
+      panes = east
+        ? sliders(count * 2)
+        : light({ cols: count, tint: 'glass:#26363b', frame: black, sill: false })
+    openings.push(opening(u + (count * step) / 2, 0.12, step * count - 0.34, 3.14, panes, 0.87, black))
+    if (j) k.box(u, (base + 3.3) / 2, 0.007, 0.28, 3.3 - base, 0.19, 'castConcrete:#969891')
+  }
+  pierced(k, [l, r], [base, 3.32], 'metal:#63696b', openings)
+  const x = (l + r) / 2,
+    w = r - l
+  const strips = [4.64, 6.03].map((y) =>
+    opening(x, y, w - 0.39, 1.08, light({ cols: 2 * bays, frame: alloy, tint: 'glass:#526062' }), 0.17, alloy)
+  )
+  pierced(k, [l, r], [3.32, top], fascia, strips)
+  k.box(x, 3.34, 0.01, w, 0.12, 0.31, alloy)
+  k.box(x, top - 0.035, -0.075, w, 0.07, 0.23, black)
+}
+
+// The EA crop shows a flat patch about 20.4 m OD, dropping to 19.7 m
+// west of the sixth bay, then a lower roof 25 m back from the north edge.
+// Close just those steps above the existing deck. The arches start beyond.
+const eastTop = 8.35,
+  westTop = 7.7,
+  split = 0.6,
+  depth = 0.8
+function officeRoof(k: Kit, p: Vec2[], h: number) {
+  const corner = p[12]
+  const point = (u: number, v: number): Vec2 => [
+    corner[0] + (p[13][0] - corner[0]) * u + (p[11][0] - corner[0]) * v,
+    corner[1] + (p[13][1] - corner[1]) * u + (p[11][1] - corner[1]) * v,
+  ]
+  const close = ([x, z]: Vec2, [u, v]: Vec2, low: number, high: number) =>
+    sheet(
+      k,
+      [
+        [x, low, z],
+        [u, low, v],
+        [u, high, v],
+        [x, high, z],
+      ],
+      fascia
+    )
+  const a = point(split, 0),
+    b = point(split, depth),
+    c = point(0, depth),
+    d = point(1, depth)
+  deck(k, [corner, a, b, c], eastTop, 'grass:#898b68')
+  deck(k, [a, p[13], d, b], westTop, 'grass:#898b68')
+  close(a, b, westTop, eastTop)
+  close(b, c, h, eastTop)
+  close(p[13], d, h, westTop)
+  close(d, b, h, westTop)
+}
+
 function printingHouse(k: Kit, site: Feature) {
   const h = 7.2
   const facade = (ring: Vec2[], courtSide = false) =>
@@ -73,6 +139,18 @@ function printingHouse(k: Kit, site: Feature) {
       h,
       (face, base, i) => {
         const { w } = face
+        if (!courtSide && i === 11) {
+          const join = w * (0.5 - depth)
+          office(k, -w / 2, join, base, h, 2, true)
+          office(k, join, w / 2, base, eastTop, 7, true)
+          return
+        }
+        if (!courtSide && i === 12) {
+          const join = w * (split - 0.5)
+          office(k, -w / 2, join, base, eastTop, 6)
+          office(k, join, w / 2, base, westTop, 4)
+          return
+        }
         const production = !courtSide && (i === 3 || i === 5 || i === 8 || i === 9)
         const entrance = !courtSide && i === 18
         const bays = w < 2.3 ? 0 : Math.max(1, Math.round(w / (production ? 7.32 : 3.66)))
@@ -124,6 +202,7 @@ function printingHouse(k: Kit, site: Feature) {
   facade(site.points)
   for (const hole of site.holes ?? []) facade(hole, true)
   court(k, site, h - 0.045)
+  officeRoof(k, site.points, h - 0.045)
   roofArches(k, site.points, h)
 }
 

@@ -12,6 +12,7 @@ import {
   on,
   posts,
   priority,
+  schoolLamp,
   signs,
   warning,
   zebra,
@@ -104,6 +105,29 @@ function giveWay(k: Kit) {
 
 function crossing(k: Kit) {
   const { s, wide } = zebra
+  // Two rows of faded red tiles behind the northern kerb. Continue
+  // the crossfall of the five-metre pavement between the grass verges.
+  const tile = (u: number, back: number): [number, number, number] => {
+    const [x, z] = on(u, -kerb - back)
+    return [x, 0.041 + (back * 0.036) / 5, z]
+  }
+  const left = s - wide / 2,
+    right = s + wide / 2
+  const a = tile(left, 0.96),
+    b = tile(left, 0.16),
+    c = tile(right, 0.16),
+    d = tile(right, 0.96)
+  const pad = 'tactile:#c48977'
+  k.tri(a, b, c, pad, [
+    [0, 0],
+    [0, 2],
+    [7, 2],
+  ])
+  k.tri(a, c, d, pad, [
+    [0, 0],
+    [7, 2],
+    [7, 0],
+  ])
   // Bars along the road, then a broken line and three zigzags at either side.
   for (let i = -2; i <= 2; i++)
     strip(k, s - wide / 2, s + wide / 2, i * 1.18 - 0.3, i * 1.18 + 0.3, 0.001, white)
@@ -124,6 +148,22 @@ function crossing(k: Kit) {
     (_, i): Vec2 => [s + 14 + i * 2.3, -kerb + (i % 2 ? 0.45 : 1.25)]
   )
   teeth.slice(1).forEach((b, i) => line(k, teeth[i], b, 0.1, -0.001, yellow))
+}
+
+// N Chadwick, 25 June 2021, https://www.geograph.org.uk/photo/7151808.
+// On the school side the globe is on a short bracket below the lamp.
+function schoolBeacon(k: Kit) {
+  const black = 'enamel:#242328',
+    grey = 'metal:#a4abad'
+  k.cyl(0, 0.36, 0, 0.066, 0.07, 0.84, black, 10)
+  for (let i = 0; i < 8; i++) k.cyl(0, 0.92 + i * 0.28, 0, 0.043, 0.043, 0.28, i % 2 ? black : '#eeeede', 10)
+  k.cyl(0, (schoolLamp + 3.02) / 2, 0, 0.035, 0.043, schoolLamp - 3.02, grey, 10)
+  k.ball(0, schoolLamp, 0.24, 0.12, 0.054, 0.33, grey)
+  k.ball(0, schoolLamp - 0.036, 0.27, 0.102, 0.027, 0.26, '#56595c')
+  k.cyl(0, 3, 0, 0.057, 0.057, 0.105, black, 10)
+  k.box(-0.17, 3, 0, 0.34, 0.04, 0.042, black)
+  k.cyl(-0.34, 3.035, 0, 0.074, 0.052, 0.115, black, 10)
+  k.ball(-0.34, 3.2, 0, 0.129, 0.129, 0.129, '#ffe385')
 }
 
 function beacon(k: Kit) {
@@ -307,17 +347,20 @@ const place: Place = {
     })
     yield
     for (const p of islands) stand(k, p, () => bollard(k, Math.sign(p[1])))
-    for (const p of beacons) stand(k, p, () => beacon(k))
+    for (const p of beacons) stand(k, p, () => (p[1] < 0 ? schoolBeacon(k) : beacon(k)))
     for (const p of signs) stand(k, p, () => sign(k, Math.sign(p[1])))
     stand(k, warning, () => warn(k))
     stand(k, priority, () => first(k))
     yield
     for (const [i, p] of posts.entries()) {
       stand(k, p, () => {
-        const tint = oak[(i * 5) % 3]
+        const school = p[1] < 0 && p[0] > 353 && p[0] < 375
+        const tint = school ? '#a79b8d' : oak[(i * 5) % 3]
         k.box(0, 0.44, 0, 0.145, 1.08, 0.145, tint)
         k.box(0, 0.995, 0, 0.11, 0.04, 0.11, tint)
-        k.box(0, 0.86, 0, 0.15, 0.03, 0.15, '#a5352b')
+        if (school) {
+          for (const y of [0.85, 0.93]) k.box(0, y, 0, 0.15, 0.018, 0.15, '#554c41')
+        } else k.box(0, 0.86, 0, 0.15, 0.03, 0.15, '#a5352b')
       })
       if (i % 24 === 23) yield
     }

@@ -26,6 +26,7 @@ import {
 } from '../regional/coleridgeSchool'
 import { coleridgeFrontage } from '../regional/coleridgeFrontage'
 import { middle, posts } from '../regional/coleridgePlan'
+import { sheet } from '../regional/homeFinish'
 import type { Hole } from '../regional/homeFronts'
 import type { BuildingDetail } from './types'
 
@@ -264,6 +265,22 @@ function towerRing(out = 0): Spot[] {
 const concrete = coat('render:#c5c3b1')
 const roofs = 7.6
 
+// N Chadwick, 25 June 2021, https://www.geograph.org.uk/photo/7151808.
+// Each sunk square sits above a long narrow flute in the pale precast band.
+function crown(k: Kit, w: number) {
+  k.box(w / 2, towerTop - 0.09, -0.12, w + 0.05, 0.18, 0.3, 'castConcrete:#c9c7b8')
+  k.box(w / 2, 13.29, -0.02, w + 0.02, 0.08, 0.07, 'castConcrete:#b9b7a8')
+  if (w < 1) return
+  const count = Math.round(w / 0.18)
+  for (let i = 0; i < count; i++) {
+    const x = ((i + 0.5) * w) / count
+    sheet(k, x - 0.032, x + 0.032, 13.75, 13.82, 0.007, '#847f72')
+    sheet(k, x - 0.032, x + 0.032, 13.38, 13.7, 0.007, '#989282')
+    k.box(x + 0.043, 13.54, 0.012, 0.022, 0.32, 0.026, 'castConcrete:#d7d1c1')
+  }
+  k.box(w / 2, 13.72, 0.006, w, 0.019, 0.024, 'castConcrete:#d1cebf')
+}
+
 function tower(k: Kit, level: number, floor: number) {
   const face = 2.4
   const recess = { x: face, w: 2.06, low: 4.62, top: 12.45 }
@@ -305,29 +322,26 @@ function tower(k: Kit, level: number, floor: number) {
       holes: side ? panes.map((x) => opening(x, 0.42, 11.8, 12.24)) : [],
       draw: (w) => {
         if (!side) return
-        for (const x of panes) light(k, x, 11.8, 0.42, 0.44, -0.08, 1, [0, 1], x)
+        for (const x of panes) {
+          if (q[1] > p[1]) light(k, x, 11.8, 0.42, 0.44, -0.08, 1, [0, 1], x)
+          else {
+            // The three west lights appear pale even beside the white frame.
+            k.box(x, 12.02, -0.065, 0.42, 0.44, 0.075, white)
+            sheet(k, x - 0.165, x + 0.165, 11.845, 12.195, -0.022, 'glass:#d2d4bf')
+          }
+        }
         k.box(panes[1], 11.75, 0.02, 2.02, 0.1, 0.14, '#cfcdbf')
         pipe(k, q[1] > p[1] ? w - 0.5 : 0.5, 13, rangeTop - 0.1)
       },
     })
   })
-  // Pale capping of moulded blocks with a row of small sunk squares.
   const cap = towerRing(0.03)
   cap.forEach((p, i) => {
     const q = cap[(i + 1) % cap.length]
     wall(k, level, p, q, towerTop, {
       base: 13.25,
       paint: () => concrete,
-      draw: (w) => {
-        k.box(w / 2, towerTop - 0.09, -0.12, w + 0.05, 0.18, 0.3, '#c9c7b8')
-        k.box(w / 2, 13.29, -0.02, w + 0.02, 0.08, 0.07, '#b9b7a8')
-        if (w < 1) return
-        const n = Math.floor(w / 0.18)
-        for (let j = 0; j < n; j++)
-          k.box(w / 2 + (j - (n - 1) / 2) * 0.18, 13.71, 0.002, 0.06, 0.09, 0.012, '#77766a')
-        for (let x = 0.3; x < w; x += 0.6) k.box(x, 13.47, 0.002, 0.01, 0.3, 0.008, '#9a9888')
-        k.box(w / 2, 13.62, 0.002, w, 0.012, 0.008, '#9a9888')
-      },
+      draw: (w) => crown(k, w),
     })
   })
   slab(k, [middle - 2.4, middle + 2.4, 0.4, 5.2], 13.2, felt)

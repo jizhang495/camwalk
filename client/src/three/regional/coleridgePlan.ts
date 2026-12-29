@@ -143,13 +143,26 @@ export const posts: Spot[] = [-1.96, 1.96].map((s) => [middle + 0.05 + s, -5.05]
 for (const [s, t] of posts) piece('post', [s - 0.1, t], [s + 0.1, t], 0.2, 3.6)
 
 /** Trees behind the railings, with their heights in the survey. */
-export const trees: { at: Spot; h: number; r: number; birch?: boolean }[] = [
+export const trees: {
+  at: Spot
+  h: number
+  r: number
+  birch?: boolean
+  crown?: 'pale' | 'green' | 'copper'
+}[] = [
   { at: [-8, -15], h: 8.9, r: 2.6 },
   { at: [-1.6, -16.6], h: 6.4, r: 2.5 },
   { at: [5, -11], h: 6.4, r: 2.2 },
   { at: [18, -16.8], h: 7.8, r: 4.3 },
-  { at: [46.4, -16.9], h: 5.1, r: 3.6 },
+  { at: [46.4, -16.9], h: 5.1, r: 3.6, crown: 'copper' },
   { at: [85.5, -16.6], h: 8.7, r: 3.1, birch: true },
+  // N Chadwick, 25 June 2021, https://www.geograph.org.uk/photo/7151808.
+  // Pale sprays by the grey lamp, a lower spreading tree, then a dark
+  // purple crown below the clock. First returns reach 5.74, 4.41 and
+  // 7.35 m. Stems are estimates inside the rail, clear of the shelters.
+  { at: [30.6, -15.9], h: 5.7, r: 3.6, crown: 'pale' },
+  { at: [34.7, -16.5], h: 4.5, r: 3.5, crown: 'green' },
+  { at: [42.1, -16.4], h: 7.3, r: 4.15, crown: 'copper' },
 ]
 for (const { at, h } of trees) piece('tree', [at[0] - h / 70, at[1]], [at[0] + h / 70, at[1]], h / 35, 3)
 
