@@ -30,6 +30,16 @@ const extra: Record<string, number[][]> = gaps
 // Both footways stay low up to the end of each curve, or the square corner would stand above the road.
 // In decimetres too, on the left and right of the way.
 const rounded: Record<string, [number[], number[]] | undefined> = {
+  // Walton Way crosses the first span of Milne between mapped vertices.
+  // Lower both walks across its asphalt mouth up to the rounded return.
+  w777140734: [
+    [0, 126],
+    [0, 126],
+  ],
+  w1388501062: [
+    [302, 316],
+    [302, 316],
+  ],
   w501347172: [[2801, 2924], []], // Turing Way across the Burkitt Lane cycle crossing
   w513368397: [
     [678, 799, 1714, 1828, 2765, 2886],

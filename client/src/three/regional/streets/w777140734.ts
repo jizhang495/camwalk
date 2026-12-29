@@ -115,6 +115,75 @@ const courtEnd: WallPlan = {
     [0.55, 0.91, 1, 8.4, 1.87],
   ],
 }
+// The same zinc folds and sheltered entrance recur at Florey Terrace.
+// John Sutton, 5 August 2022, looking NW from the Walton Way crossing.
+// https://www.geograph.org.uk/photo/7246484
+// The paired gaps and handed roof fronts are estimates. Retain the
+// surveyed outer spans and ridge heights. See regional/milneFold.ts.
+const folded: HomeChange = {
+  dormers: [],
+  pipes: 'stack',
+  // The felt and zinc bases both use matte. Use the unseamed one here
+  // because the exposed metal on this slope is folded horizontally.
+  cover: 'felt:#596466',
+  trim: '#666b69',
+  gutter: '#5a605e',
+  wall: courtBrick,
+  upper: courtBrick,
+  frame: '#202326',
+  glazing: 'top',
+  paint: '#27282a',
+  stepColour: '#908e86',
+  // The dark entrance lining runs on to the lower glass under the deck.
+  porchSize: [2.94, 0.58],
+  door: 4.02,
+  patches: [[0.55, 3.18, 0, 2.57, 'board:#23292b']],
+  lower: [[0.155, 1.07, 1, 2.61, 1.72]],
+  upperWindows: [
+    [0.27, 1.73, 2, 6.18, 2.68],
+    [0.595, 0.92, 1, 5.84, 1.84],
+  ],
+  juliet: '#232528',
+  side: {
+    eaves: 3.2,
+    roof: 'flat',
+    wall: courtBrick,
+    cover: 'felt:#776e67',
+    // A fixed light on a 47 cm sill beneath the entrance fascia.
+    walls: { front: { lower: [[0.5, 1.52, 1, 2.27, 1.8]] } },
+  },
+}
+// The wider plots at Walton have longer cheeks and a higher knee.
+const walton: HomeChange = {
+  ...folded,
+  knee: [3.48, 1.6],
+  patches: [[0.51, 3.16, 0, 2.57, 'board:#23292b']],
+}
+// The stepped flank of w1127507077 is visible opposite w993665359
+// in the February 2026 view. The far end by Florey faces the 2022 camera.
+const stickfastEnd: WallPlan = {
+  lower: [
+    [0.55, 0.9, 1, 2.56, 1.73],
+    [0.84, 0.89, 1, 2.17, 1.47],
+  ],
+  upper: [
+    [0.19, 1.79, 2, 5.93, 2.51],
+    [0.42, 0.86, 1, 5.93, 1.86],
+    [0.7, 0.96, 1, 4.67, 1.77],
+  ],
+  gable: [
+    [0.4, 0.9, 1, 8.35, 1.79],
+    [0.8, 0.97, 1, 9.14, 1.89],
+  ],
+}
+const floreyEnd: WallPlan = {
+  lower: [
+    [0.13, 1.04, 1, 2.57, 1.72],
+    [0.78, 2.15, 2],
+  ],
+  upper: [[0.78, 1.77, 2, 5.93, 1.91]],
+  gable: [[0.19, 1.38, 1, 9.17, 1.71]],
+}
 export default {
   homes: [
     // Lot 4 has a narrower lane at the back and fuller glazing to the avenue.
@@ -146,28 +215,34 @@ export default {
       ],
     },
     {
+      // Florey to Aston, s115.93 to 81.57 m. Sutton's first visible SW
+      // fold slopes towards the right. Estimate two mirrored pairs with
+      // 2.08 m decks in these 8.56–8.62 m plots. Keep both end heights.
       type: 'cubeTown',
       ...west,
+      ...walton,
       depth: 12.67,
       eaves: 7.08,
       ridge: 11.08,
-      knee: [3.11, 1.16],
+      patches: [[0.48, 3.16, 0, 2.57, 'board:#23292b']],
       homes: [
-        ['w906215701', 'C', { walls: { rear, left: flank } }],
-        ['w906215702', 'C', { paint: '#49423b' }],
-        ['w906215703', 'C'],
-        ['w640386500', 'C', { walls: { rear, right: flank } }],
+        ['w906215701', 'R', { main: [2.08, 9], walls: { rear, left: byDeck(false) } }],
+        ['w906215702', 'L', { main: [-0.4, 6.48], walls: { rear, right: byDeck(true) } }],
+        ['w906215703', 'R', { main: [2.08, 9], walls: { rear, left: byDeck(false) } }],
+        ['w640386500', 'L', { main: [-0.4, 6.48], walls: { rear, right: byDeck(true) } }],
       ],
     },
     {
       type: 'cubeTown',
       ...west,
+      ...walton,
       depth: 13.68,
+      patches: [[0.48, 3.16, 0, 2.57, 'board:#23292b']],
       homes: [
-        ['w906215698', 'C', { walls: { rear, left: flank } }],
-        ['w906215699', 'C'],
-        ['w906215700', 'C'],
-        ['w640386502', 'C', { walls: { rear, right: flank } }],
+        ['w906215698', 'L', { main: [-0.4, 6.32], walls: { rear, left: flank, right: byDeck(true) } }],
+        ['w906215699', 'R', { main: [2.08, 8.8], walls: { rear, left: byDeck(false) } }],
+        ['w906215700', 'L', { main: [-0.4, 6.32], walls: { rear, right: byDeck(true) } }],
+        ['w640386502', 'R', { main: [2.08, 8.8], walls: { rear, left: byDeck(false), right: flank } }],
       ],
     },
     {
@@ -187,37 +262,7 @@ export default {
       eaves: 6.78,
       ridge: 10.39,
       knee: [3.42, 1.6],
-      dormers: [],
-      pipes: 'stack',
-      // The felt and zinc bases both use matte. Use the unseamed one here
-      // because the exposed metal on this slope is folded horizontally.
-      cover: 'felt:#596466',
-      trim: '#666b69',
-      gutter: '#5a605e',
-      wall: courtBrick,
-      upper: courtBrick,
-      frame: '#202326',
-      glazing: 'top',
-      paint: '#27282a',
-      stepColour: '#908e86',
-      // The dark entrance lining runs on to the lower glass under the deck.
-      porchSize: [2.94, 0.58],
-      door: 4.02,
-      patches: [[0.55, 3.18, 0, 2.57, 'board:#23292b']],
-      lower: [[0.155, 1.07, 1, 2.61, 1.72]],
-      upperWindows: [
-        [0.27, 1.73, 2, 6.18, 2.68],
-        [0.595, 0.92, 1, 5.84, 1.84],
-      ],
-      juliet: '#232528',
-      side: {
-        eaves: 3.2,
-        roof: 'flat',
-        wall: courtBrick,
-        cover: 'felt:#776e67',
-        // A fixed light on a 47 cm sill beneath the entrance fascia.
-        walls: { front: { lower: [[0.5, 1.52, 1, 2.27, 1.8]] } },
-      },
+      ...folded,
       homes: [
         ['w1127507073', 'L', { main: [-0.4, 5.62], walls: { rear, left: flank, right: byDeck(true) } }],
         ['w1127507074', 'R', { main: [1.8, 8], walls: { rear, left: byDeck(false) } }],
@@ -228,23 +273,35 @@ export default {
     {
       type: 'cubeTown',
       ...east,
+      ...folded,
       depth: 11.81,
       eaves: 6.78,
       ridge: 10.39,
+      knee: [3.42, 1.6],
+      patches: [[0.52, 3.16, 0, 2.57, 'board:#23292b']],
       homes: [
-        ['w1127507077', 'C', { walls: { rear, left: flank } }],
-        ['w860345161', 'C', { walls: { rear, right: flank } }],
+        ['w1127507077', 'L', { main: [-0.4, 5.96], walls: { rear, left: stickfastEnd, right: byDeck(true) } }],
+        ['w860345161', 'R', { main: [1.81, 8.1], walls: { rear, left: byDeck(false), right: floreyEnd } }],
       ],
     },
     {
       type: 'cubeTown',
       ...east,
+      ...walton,
       depth: 13.29,
       homes: [
-        ['w640386503', 'C', { footway: 1.69, walls: { rear, left: flank } }],
-        ['w906215697', 'C'],
-        ['w906215696', 'C'],
-        ['w906215695', 'C', { footway: 1.62, walls: { rear, right: flank } }],
+        [
+          'w640386503',
+          'L',
+          { main: [-0.4, 6.02], footway: 1.69, walls: { rear, left: flank, right: byDeck(true) } },
+        ],
+        ['w906215697', 'R', { main: [1.88, 8.3], walls: { rear, left: byDeck(false) } }],
+        ['w906215696', 'L', { main: [-0.4, 6.02], walls: { rear, right: byDeck(true) } }],
+        [
+          'w906215695',
+          'R',
+          { main: [1.88, 8.3], footway: 1.62, walls: { rear, left: byDeck(false), right: flank } },
+        ],
       ],
     },
   ],

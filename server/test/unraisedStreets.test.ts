@@ -169,6 +169,20 @@ test('Painted pavements stop at crossing streets and fill dropped corners', asyn
   thornton.place(true, () => south.ribbon?.(thornton, f, 0, roadSection(f, 0)))
   assert.ok(thornton.top(-1673.3, -2550), 'The pavement leads up to the corner')
   assert.equal(thornton.top(-1671.1, -2553.1), undefined, 'The road from the bend lies here')
+  // Milne Avenue has no shared node with Walton Way at either footway.
+  const crossing = new Ground()
+  const walton = await load('waltonWay')
+  const way = ways.get('w585442406')!
+  for (const i of [1, 2]) crossing.place(true, () => walton.ribbon!(crossing, way, i, roadSection(way, i)))
+  const milne = roadSection(ways.get('w777140734')!, 0)
+  for (const side of [-1, 1]) {
+    for (const s of [1.7, 6.4, 10.5]) {
+      const [x, , z] = milne.point(s / milne.d, side * (milne.half + 0.5), 0)
+      const top = crossing.top(x, z)
+      assert.ok(top?.finish.startsWith('asphalt') && top.y > -0.015)
+      assert.equal(pavementLift(x, z), 0)
+    }
+  }
   // Mouth of J J Thomson Avenue, where Charles Babbage Road has no raised pavement
   const babbage = new Ground()
   for (const _ of (await load('babbage')).paint?.(babbage) ?? []);

@@ -1,6 +1,9 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { beam, studs } from './conduitShell'
+import { collegeGlazing } from '../blocks/collegeGlazing'
+import { creeper } from './defrevilleParts'
+import { stair } from './places/plans/ladyMargaretNorth'
+import { beam, slope, studs } from './conduitShell'
 import {
   black,
   brown,
@@ -14,7 +17,7 @@ import {
   white,
   type House,
 } from './ladyMargaretParts'
-import { coat } from './homeFinish'
+import { coat, panel } from './homeFinish'
 
 // Large houses north of Madingley Road, from The End House to Larmor Drive.
 // Outlines from the map. Eaves, ridges and roof shapes: Environment Agency
@@ -25,7 +28,7 @@ import { coat } from './homeFinish'
 // Photographs: Commons, "Elterholm (12 Madingley Road, Cambridge)" and
 // "Bene't House.jpg". Reference only.
 // Estimated: every opening except on the south front of Elterholm and the
-// east front of Benet House, and all finishes of the houses without a name.
+// east fronts of Benet House and The End House, and all finishes of the houses without a name.
 
 /** Black posts, rails and one row of windows on a white upper wall. */
 const timbered = (k: Kit, w: number, low: number, high: number, gap = 0.5) => {
@@ -256,39 +259,100 @@ const casement: House['usual'] = {
     [3.1, 1.05],
   ],
 }
+
+// 1911, M. H. Baillie Scott. The entrance court and lights are from
+// https://commons.wikimedia.org/wiki/File:The_End_House,_Cambridge.jpg
+// Smb1001, 31 October 2021 (CC BY-SA 4.0), reference only. Front
+// openings are scaled from the two brick gables. The rear is estimated.
+// EA Dec 2019 has a 6.7 m return on the stair roof at u=-2 and
+// 7.7–8.0 m along the projecting ridge. Allow for the ridge tiles.
+const endBrick = 'brick:#81483c:#c0b5a8:0.85'
+const endTiles = 'plainClay:#473933'
+const endTrim = '#514940'
+
+// Fine, spreading climbers follow the brickwork between the lights.
+function endVine(k: Kit, line: Vec2[], count: number) {
+  for (let i = 1; i < line.length; ++i) {
+    const [x, y] = line[i - 1],
+      [u, v] = line[i]
+    k.rod(x, y, 0.056, u, v, 0.056, 0.017, '#594c36', 5)
+  }
+  creeper(k, line, 0.42, count, ['#94ae77', '#a4b883', '#82a274'], 0.29, 0.061)
+}
+
+function endLights(k: Kit, x: number, sill: number, w: number, h: number, lights: number, rows: number) {
+  const y = sill + h / 2
+  const bar = 0.057
+  const step = (w + bar) / lights
+  // Deep timber outer frame, narrow lead cames within each light.
+  k.box(x, y, 0.015, w + 0.14, h + 0.14, 0.103, '#302f29')
+  for (let i = 0; i < lights; i++) {
+    const u = x - w / 2 + step * i
+    collegeGlazing(k, u + (step - bar) / 2, y, 0.074, step - bar, h, {
+      style: 'leaded',
+      seed: sill * 100 + i,
+      cols: step > 0.5 ? 3 : 2,
+      rows,
+      skyRows: sill > 3 ? 1 : 0,
+    })
+  }
+  for (let i = 0; i <= lights; i++) k.box(x - (w + bar) / 2 + i * step, y, 0.095, bar, h + 0.08, 0.075, endTrim)
+  for (const v of [sill - 0.03, sill + h + 0.03]) k.box(x, v, 0.082, w + 0.14, 0.06, 0.086, endTrim)
+  k.box(x, sill - 0.096, 0.055, w + 0.28, 0.07, 0.21, coat(endBrick).tint)
+  k.box(x, sill + h + 0.095, 0.064, w + 0.29, 0.046, 0.218, 'metal:#544d48')
+}
+
+function endStair(k: Kit) {
+  const { front, back, left, right } = stair
+  const w = right - left
+  const d = front - back
+  const side = coat(endBrick)
+  k.at(front, 0, -(left + right) / 2, Math.PI / 2, () => {
+    panel(k, -w / 2, w / 2, -0.42, 4.85, 0, side)
+    for (const s of [-1, 1])
+      k.at((s * w) / 2, 0, -d / 2, (s * Math.PI) / 2, () => panel(k, -d / 2, d / 2, -0.42, 4.85, 0, side))
+    endLights(k, -0.04, 2.78, 1.04, 1.91, 2, 8)
+    k.box(-0.04, 3.73, 0.112, 1.15, 0.073, 0.065, endTrim)
+    endLights(k, -1.04, 0.76, 0.32, 0.65, 1, 3)
+  })
+}
+
 export const endHouse: House = {
   eaves: 4.5,
-  wall: red,
-  cover: tiles,
-  frame: '#8b8275',
-  trim: '#7a7166',
-  panes: [1, 3],
-  sill: red,
-  door: '#5b4632',
+  wall: endBrick,
+  cover: endTiles,
+  frame: endTrim,
+  trim: '#48413c',
+  panes: [2, 4],
+  sill: endBrick,
+  door: '#4b382c',
   usual: casement,
   sides: {
     0: {
-      open: [
-        ['w', 0.5, 0.95, 2.4, 1.3, 5],
-        ['w', 0.5, 3.1, 1.9, 1.1, 4],
-      ],
+      high: 4.84,
+      open: [],
+      draw(k) {
+        endLights(k, 0, 0.53, 2.09, 1.16, 4, 5)
+        endLights(k, 0, 3.01, 1.53, 1.13, 3, 5)
+        endVine(
+          k,
+          [
+            [-2.23, -0.22],
+            [-2.01, 2.16],
+            [-1.04, 2.36],
+            [0.44, 2.23],
+            [1.98, 2.96],
+          ],
+          126
+        )
+        k.cyl(2.49, 1.96, 0.08, 0.05, 0.05, 4.99, 'enamel:#252628', 7)
+        k.rod(2.49, 4.43, 0.08, 2.84, 4.57, 0.08, 0.05, 'enamel:#252628', 7)
+      },
     },
-
-    5: {
-      top: [
-        [0, 4.25],
-        [1, 3.15],
-      ],
-      open: [['w', 0.5, 0.9, 2.2, 1.3, 4]],
-    },
-    6: { high: 3.15, open: [['p', 0.5, 0, 1.6, 2.1, 2]] },
-    7: {
-      top: [
-        [0, 3.1],
-        [1, 4.25],
-      ],
-    },
+    1: { high: 4.84, open: [] },
+    2: { open: [['d', 0.754, 0, 1, 2.15]] },
     3: {
+      high: 4.93,
       open: [
         ['d', 0.25, 0, 1, 2.05],
         ['w', 0.7, 0.95, 1.9, 1.2, 4],
@@ -296,9 +360,83 @@ export const endHouse: House = {
         ['w', 0.75, 3.1, 1.4, 1.05, 3],
       ],
     },
+    4: {
+      high: 4.93,
+      open: [],
+      draw(k) {
+        // The surveyed wall runs a few centimetres out of square with the gable.
+        panel(k, -2.92, 2.92, 4.82, 5.03, -0.085, coat(endBrick))
+        endLights(k, -1.97, 1.01, 0.39, 1.02, 1, 5)
+        endLights(k, 0, 4.17, 1.76, 1.21, 3, 5)
+        endVine(
+          k,
+          [
+            [-2.77, 0],
+            [-2.66, 2.73],
+            [-2.19, 3.47],
+            [-1.53, 3.81],
+            [-1.29, 4.34],
+          ],
+          116
+        )
+        endVine(
+          k,
+          [
+            [-2.45, 3.03],
+            [-0.55, 3.3],
+            [1.08, 3.55],
+            [2.12, 3.55],
+            [2.56, 4.34],
+          ],
+          136
+        )
+        endVine(
+          k,
+          [
+            [0.35, 1.6],
+            [0.06, 2.77],
+            [1.25, 3.33],
+            [1.45, 4.09],
+          ],
+          91
+        )
+      },
+    },
+    5: {
+      high: 2.855,
+      open: [['d', 0.23, 0, 1, 2.1]],
+      draw(k) {
+        endLights(k, 0.73, 1.08, 0.33, 1.11, 1, 5)
+        k.cyl(0.17, 1.14, 0.11, 0.049, 0.049, 2.34, 'enamel:#282629', 7)
+        k.rod(0.17, 2.27, 0.11, 0.17, 2.44, 0.54, 0.049, 'enamel:#282629', 7)
+      },
+    },
+    6: {
+      top: [
+        [0, 2.855],
+        [0.31, 4.28],
+        [1, 3.49],
+      ],
+      open: [['p', 0.5, 0, 1.6, 2.1, 2]],
+    },
+    7: { high: 3.49 },
+    8: {
+      top: [
+        [0, 4.93],
+        [0.7, 4.93],
+        [1, 4.5],
+      ],
+    },
     10: { high: 4.4, open: [] },
     11: { high: 4.4, open: [] },
     12: { high: 4.4, open: [] },
+    14: {
+      top: [
+        [0, 4.5],
+        [0.28, 4.84],
+        [1, 4.84],
+      ],
+    },
   },
   roofs: [
     {
@@ -308,24 +446,68 @@ export const endHouse: House = {
       turn: true,
       lights: [[['w', 0.5, 5.2, 1.4, 1, 3]], [['w', 0.5, 5.2, 1.4, 1, 3]]],
     },
+    { at: [-8, 0.09, -5.1, 0], eaves: 4.84, ridge: 7.96, hips: [-1, 0], over: 0.23 },
+    { at: [-8, 4.95, -17.75, -11.8], eaves: 4.93, ridge: 8.1, hips: [-1, 0], over: 0.24 },
     {
-      at: [-8, 0.1, -5.1, 0],
-      eaves: 4.7,
-      ridge: 7.6,
+      at: [-7.91, stair.front, -stair.right, -stair.left],
+      eaves: 4.85,
+      ridge: 7.11,
       hips: [-1, 0],
-      lights: [[], [['w', 0.5, 5.2, 1.3, 0.95, 3]]],
+      over: 0.19,
     },
-    { at: [-8, 4.95, -17.75, -11.8], eaves: 4.5, ridge: 7.1, hips: [-1, 0] },
   ],
-  lids: [
-    [0, tiles, [-1.3, 4.3, -17.7], [5.3, 4.3, -17.7], [5.6, 3.2, -21], [-0.9, 3.2, -21.7]],
-    [0, tiles, [-11.6, 5, -11.2], [-11.6, 5, -7.1], [-12.9, 4.3, -7.1], [-12.9, 4.3, -11.2]],
-  ],
+  dormers: [{ roof: 1, side: -1, at: 5.73, w: 1.75, up: 0.85, h: 0.92, wall: 'zinc:#49535a' }],
+  lids: [[0, endTiles, [-11.6, 5, -11.2], [-11.6, 5, -7.1], [-12.9, 4.3, -7.1], [-12.9, 4.3, -11.2]]],
+  inner: [[[5.01, -17.73], [-0.99, -17.73], 2.94, 4.93]],
+  // Survey tops include the pots. The stack behind the east gable
+  // sits on the ridge about four metres back from its verge.
   stacks: [
-    [-12.1, -9.2, 9.8, 3, true],
-    [-1.9, -2.5, 9.6, 3],
-    [1.6, -14.7, 9.2, 2],
+    [-8.68, -12.96, 8.74, 3, true],
+    [-3.76, -2.92, 9.04, 3, true],
+    [1.1, -14.79, 8.68, 2, true],
   ],
+  extra(k) {
+    endStair(k)
+    k.at(0.09, 0, -2.55, Math.PI / 2, () => endLights(k, 0, 5.91, 0.76, 0.72, 2, 3))
+    // The two sheltered entrances. Project the tiled eaves beyond
+    // the jambs and close the underside so the porch reads in shade.
+    const soffit = '#3c342d'
+    slope(
+      k,
+      [
+        [-2.24, 2.39, -11.88],
+        [-2.24, 2.39, -8.69],
+        [-4.56, 4.56, -8.69],
+        [-4.56, 4.56, -11.88],
+      ],
+      endTiles,
+      soffit
+    )
+    slope(
+      k,
+      [
+        [5.92, 2.51, -21],
+        [5.52, 2.51, -17.55],
+        [3.09, 4.28, -17.55],
+        [3.46, 4.28, -21.25],
+      ],
+      endTiles,
+      soffit
+    )
+    slope(
+      k,
+      [
+        [-0.53, 3.46, -21.64],
+        [-1.16, 3.46, -17.55],
+        [3.09, 4.28, -17.55],
+        [3.46, 4.28, -21.25],
+      ],
+      endTiles,
+      soffit
+    )
+    beam(k, [5.92, 2.45, -21], [5.52, 2.45, -17.55], 0.105, 0.135, 'enamel:#302e2b')
+    beam(k, [-2.24, 2.33, -11.88], [-2.24, 2.33, -8.69], 0.105, 0.135, 'enamel:#302e2b')
+  },
 }
 
 export const marshall: House = {

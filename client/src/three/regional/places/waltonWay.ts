@@ -8,7 +8,7 @@ import type { Place } from '../placePainters'
 // https://www.knightspark-eddington.co.uk/wp-content/uploads/2021/10/knights-park-host-brochure.pdf#page=6
 type Width = [left: number, right: number, margin?: number]
 const turn: Width = [-4.27, 5.79, 1.48]
-const walton: Width[] = [[-3.83, 2.27], [-4.78, 1.46], [-3.64, 4.43], [-2.59, 4.86], turn]
+const walton: Width[] = [[-3.83, 2.27], [-4.78, 1.46], [-6.14, 6.25], [-2.59, 4.86], turn]
 const rudduck: Width[] = [
   turn,
   [-4.72, 4.81, 1.51],
@@ -35,11 +35,22 @@ export default {
   ribbon(k, f, i, section) {
     const mews = f.id === 'w585442406'
     const joints = mews ? walton : rudduck
-    const stations: [number, Width][] = [[0, joints[i]]]
+    // On the asphalt apron the third value carries the surface above the
+    // dropped footway. Share its level with the last course of blocks.
+    const stations: [number, Width, number?][] = [[0, joints[i], mews && i === 2 ? -0.004 : undefined]]
     if (mews) {
       // Open the mews out to meet the end walls either side of Milne Avenue.
-      if (i === 1) stations.push([0.17, [-4.68, 4.28]], [0.66, [-4.44, 4.75]])
-      if (i === 2) stations.push([0.2, [-2.99, 4.16]], [0.41, [-2.91, 4.16]], [0.51, [-2.81, 4.85]])
+      if (i === 1) stations.push([0.17, [-4.68, 4.28]], [0.66, [-4.44, 4.75]], [0.75, [-4.25, 4.9], -0.012])
+      if (i === 2)
+        stations.push(
+          [0.04, [-6.14, 6.25], -0.004],
+          [0.062, [-5.5, 4.76], -0.005],
+          [0.078, [-4.67, 3.57], -0.008],
+          [0.111, [-4.16, 1.46], -0.012],
+          [0.2, [-2.99, 4.16]],
+          [0.41, [-2.91, 4.16]],
+          [0.51, [-2.81, 4.85]]
+        )
       if (i === 3) stations.push([0.8, [-1.63, 5.25]])
     } else {
       // Shift the two light margins past the corners of Beech and Ash.
@@ -61,17 +72,29 @@ export default {
       }
       return p
     }
-    stations.push([1, joints[i + 1]])
+    stations.push([1, joints[i + 1], mews && i === 1 ? -0.004 : undefined])
     for (let j = 1; j < stations.length; j++) {
-      const [t, a] = stations[j - 1],
-        [u, b] = stations[j]
+      const [t, a, h] = stations[j - 1],
+        [u, b, H] = stations[j]
+      // John Sutton, 5 August 2022, https://www.geograph.org.uk/photo/7246484
+      // Asphalt through the junction and round the grass on Milne Avenue.
+      // Estimate the switch to the mews blocks beside the two cycleways.
+      if (h !== undefined && H !== undefined) {
+        const p = point(t, a[0], h),
+          q = point(t, a[1], h)
+        const r = point(u, b[1], H),
+          s = point(u, b[0], H)
+        k.tri(p, q, r, 'asphalt:#c6c1b7')
+        k.tri(p, r, s, 'asphalt:#c6c1b7')
+        continue
+      }
       const left = courses(a),
         right = courses(b)
       for (const [m, finish] of finishes.entries()) {
-        const p = point(t, left[m], -0.017),
-          q = point(t, left[m + 1], -0.017)
-        const r = point(u, right[m + 1], -0.017),
-          s = point(u, right[m], -0.017)
+        const p = point(t, left[m], h ?? -0.017),
+          q = point(t, left[m + 1], h ?? -0.017)
+        const r = point(u, right[m + 1], H ?? -0.017),
+          s = point(u, right[m], H ?? -0.017)
         k.tri(p, q, r, finish)
         k.tri(p, r, s, finish)
       }
