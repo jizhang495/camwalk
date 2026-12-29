@@ -1,3 +1,4 @@
+import { shopBacking } from './blocks/shopBacking'
 import type { RoofSampler } from '../surveyMesh'
 import { buildingDetails } from './blocks'
 import { blueBoarShells } from './BlueBoar'
@@ -537,6 +538,7 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
             if (guild && a[0] >= 114 && v[0] >= 114 && a[0] <= 122 && v[0] <= 122 && a[1] < -111 && v[1] < -111)
               return
             if (guild && guildBacking(a, v)) return
+            if (model?.shopOpening && shopBacking(k, model.shopOpening, a, v, base, top, wall)) return
             if (
               (b.id === 'w166139209' || b.id === 'w13864475') &&
               paintGrocerWall(k, b.id, a, v, base, top, wall)

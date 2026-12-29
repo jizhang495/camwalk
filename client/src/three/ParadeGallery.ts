@@ -1,5 +1,6 @@
 import type { Kit } from './kit'
-import { bar, bevel, ellipse, panel, quad, strip } from './regional/millPanels'
+import { fudgeRoom } from './blocks/fudgeRoom'
+import { bar, bevel, ellipse, panel, strip } from './regional/millPanels'
 import { windowGlass } from './wallPanel'
 
 // The numbered plates in /parade-photo/ run opposite the addresses.
@@ -13,53 +14,19 @@ const plum = '#372834',
   paleBlue = '#80bfd3'
 const letters = { font: 'Arial,sans-serif', border: false, weight: 600, height: 0.86 }
 
-// The deep shop visible behind the foreground cake stand is compressed
-// into the 31 cm between the glass and the shell. Keep sight lines through
-// the metal legs to the shop counter, with the smaller frame above it.
-function rearCounter(k: Kit, left: number, right: number) {
-  const start = left + 0.483,
-    span = right - start,
-    mid = (start + right) / 2
-  quad(k, [left, 0.27, 0.19], [start, 0.27, 0.072], [start, 2.62, 0.072], [left, 2.62, 0.19], '#c6b199')
-  bar(k, mid, 0.589, 0.078, span, 0.59, 0.031, '#322825')
-  bar(k, mid, 0.893, 0.108, span, 0.051, 0.071, '#8a6248')
-  for (const y of [0.392, 0.654, 0.815]) panel(k, mid, y, 0.085, span, 0.013, '#af9069')
-  for (let i = 0; i < 4; i++) bar(k, start + 0.054 + i * 0.302, 0.561, 0.097, 0.019, 0.546, 0.031, iron)
-  const frame = right - 0.329
-  bar(k, frame, 1.486, 0.084, 0.284, 0.321, 0.024, '#b09274')
-  panel(k, frame, 1.486, 0.087, 0.251, 0.282, '#272420')
-  strip(k, frame - 0.106, 1.42, frame + 0.097, 1.548, 0.09, 0.014, '#867860')
-  bar(k, right - 0.089, 1.739, 0.11, 0.077, 1.46, 0.082, '#3b3229')
-  for (const y of [1.144, 1.899, 2.256]) bar(k, mid, y, 0.075, span, 0.018, 0.032, '#46382f')
-  // Small pale gift packets and a dark tin on the left plinth.
-  bar(k, left + 0.118, 0.905, 0.24, 0.114, 0.161, 0.068, '#e4caad')
-  k.cyl(left + 0.339, 0.878, 0.205, 0.078, 0.078, 0.103, '#363247', 8)
-  k.cyl(left + 0.339, 0.939, 0.205, 0.081, 0.081, 0.018, brass, 8)
-  for (const [u, c] of [
-    [0.083, '#927254'],
-    [0.194, '#cca578'],
-    [0.314, '#814e46'],
-  ] as const) {
-    bar(k, start + u, 0.98, 0.118, 0.105, 0.121, 0.046, c)
-    panel(k, start + u, 0.992, 0.122, 0.07, 0.032, ivory)
-  }
-}
-
 function confectionery(k: Kit, left: number, right: number, counter: boolean) {
   const x = (left + right) / 2,
     w = right - left
-  bar(k, x, 1.42, 0.035, w, 2.56, 0.03, counter ? '#6b5547' : '#524035')
-  // A pale return and a shadowed back rail give the counters some depth.
-  bar(k, left + 0.155, 1.49, 0.06, 0.304, 2.382, 0.05, counter ? '#c8ab8f' : '#876953')
-  bar(k, x, 1.716, 0.073, w, 0.087, 0.049, '#997b61')
-  bar(k, x, 1.629, 0.067, w, 0.032, 0.035, '#33251e')
   bar(k, x, 0.133, 0.366, w, 0.258, 0.363, '#28242a')
   bar(k, x, 0.254, 0.39, w, 0.042, 0.386, ivory)
   bar(k, x, 0.179, 0.377, 0.365, 0.129, 0.019, ivory)
   bar(k, x, 0.181, 0.382, 0.322, 0.096, 0.01, '#292427')
   for (const u of [left, right]) bar(k, u, 1.46, 0.387, 0.041, 2.43, 0.369, '#c9bdab')
   if (counter) {
-    rearCounter(k, left, right)
+    // Sample packets on the plinth stand in front of the working kitchen.
+    bar(k, left + 0.118, 0.905, 0.24, 0.114, 0.161, 0.068, '#e4caad')
+    k.cyl(left + 0.339, 0.878, 0.205, 0.078, 0.078, 0.103, '#363247', 8)
+    k.cyl(left + 0.339, 0.939, 0.205, 0.081, 0.081, 0.018, brass, 8)
     // Tall pale plinth with a sign on a stand, and the low cake counter.
     const stand = left + 0.235
     bar(k, stand, 0.547, 0.247, 0.411, 0.558, 0.21, '#e2d8cb')
@@ -90,14 +57,16 @@ function confectionery(k: Kit, left: number, right: number, counter: boolean) {
       panel(k, mid + s * 0.105, 1.187, 0.298, 0.068, 0.01, ivory)
     }
   } else {
-    bar(k, left + 0.116, 1.142, 0.084, 0.031, 1.747, 0.03, '#47362c')
+    // The narrow rack stands on the sill, clear of the aisle behind it.
+    for (const u of [left + 0.177, right - 0.061]) bar(k, u, 1.142, 0.084, 0.031, 1.747, 0.03, '#47362c')
+    bar(k, x, 1.757, 0.176, w - 0.061, 0.026, 0.152, '#a28763')
     for (let i = 0; i < 4; i++) {
       const u = left + 0.186 + i * 0.125
-      bar(k, u, 1.895, 0.103, 0.085, 0.251 - i * 0.017, 0.055, i % 2 ? '#6f4736' : '#46362f')
+      bar(k, u, 1.895 - i * 0.0085, 0.103, 0.085, 0.251 - i * 0.017, 0.055, i % 2 ? '#6f4736' : '#46362f')
       panel(k, u, 1.861, 0.105, 0.055, 0.053, '#c6a97e')
     }
     for (const y of [0.753, 1.097, 1.432]) {
-      bar(k, x + 0.09, y, 0.268, w * 0.665, 0.022, 0.231, '#a28763')
+      bar(k, x + 0.071, y, 0.268, w * 0.794, 0.022, 0.231, '#a28763')
       for (let i = 0; i < 3; i++) {
         const u = x + 0.095 + (i - 1) * 0.149
         bar(k, u, y + 0.108, 0.194, 0.131, 0.196, 0.144, i === 1 ? '#613b43' : '#ddc8a6')
@@ -106,7 +75,7 @@ function confectionery(k: Kit, left: number, right: number, counter: boolean) {
     }
     for (const s of [-1, 1]) k.box(x + 0.133 * s, 0.475, 0.203, 0.227, 0.39, 0.146, '#b89c71', 0, 0, -0.11)
   }
-  k.box(x, 1.455, 0.347, w - 0.035, 2.37, 0.008, 'plateGlass:#94887c')
+  panel(k, x, 1.455, 0.347, w - 0.035, 2.37, 'plateGlass:#94887c')
   // Small pale drips on the shop glass, beneath the roller blind.
   panel(k, x, 2.588, 0.354, w - 0.039, 0.151, '#d4bfa5')
   const drops = counter ? 8 : 4
@@ -124,17 +93,17 @@ function fudgeKitchen(k: Kit, w: number) {
   const l = w * 0.436,
     r = w * 0.739,
     x = (l + r) / 2
-  k.box(w / 2, 1.78, 0.009, w, 3.59, 0.014, plum)
+  fudgeRoom(k, w)
+  k.box(w / 2, 3.129, 0.06, w, 1.008, 0.294, plum)
   for (const u of [0.073, w - 0.073]) {
     bar(k, u, 1.81, 0.348, 0.141, 3.62, 0.339, '#251d25')
     bar(k, u, 0.169, 0.375, 0.146, 0.338, 0.362, '#1b181e')
   }
   confectionery(k, 0.148, l, true)
   confectionery(k, r, w - 0.149, false)
-  windowGlass(k, x, 1.342, 0.035, r - l, 2.61, 4, true, 'glass:#6c4c34')
-  for (const y of [1.277, 1.714]) bar(k, x + 0.239, y, 0.052, 0.461, 0.026, 0.023, '#c19f63')
-  for (let i = 0; i < 3; i++)
-    bar(k, x + 0.096 + i * 0.116, 1.379, 0.049, 0.074, 0.171, 0.029, i === 1 ? '#80603d' : '#362f26')
+  panel(k, x, 1.833, 0.035, r - l, 1.586, 'plateGlass:#a39681')
+  // Return both sides of the recessed surround into the room.
+  for (const u of [l, r]) k.box(u, 1.363, 0.065, 0.046, 2.534, 0.175, ivory)
   bar(k, x, 1.124, 0.057, r - l - 0.238, 0.039, 0.035, brass)
   for (const s of [-1, 1]) {
     const u = x - 0.114 + s * 0.124
@@ -142,8 +111,9 @@ function fudgeKitchen(k: Kit, w: number) {
     ellipse(k, u, 1.534, 0.071, 0.041, 0.044, '#7f453d')
   }
   panel(k, l + 0.334, 1.946, 0.07, 0.128, 0.157, ivory)
-  bar(k, x, 0.058, 0.37, r - l, 0.111, 0.364, 'stone:#d2c8b3')
+  bar(k, x, 0.058, 0.37, r - l, 0.111, 0.397, 'stone:#d2c8b3')
   for (const u of [l + 0.082, r - 0.082]) bar(k, u, 1.374, 0.113, 0.123, 2.54, 0.102, ivory)
+  for (const u of [l + 0.175, r - 0.175]) bar(k, u, 1.629, 0.099, 0.064, 1.239, 0.093, ivory)
   for (const y of [2.247, 2.57]) bar(k, x, y, 0.116, r - l - 0.079, 0.077, 0.086, ivory)
   bar(k, x, 0.585, 0.124, r - l - 0.187, 0.947, 0.104, '#c07534')
   for (let i = -2; i <= 2; i++) panel(k, x + i * 0.169, 0.591, 0.128, 0.009, 0.893, '#764222')

@@ -2,6 +2,7 @@ import type { Vec2 } from '../geo'
 import { surveyHeight } from '../geo/heights'
 import type { Kit } from './kit'
 import { panel, sheet } from './blocks/botolphMasonry'
+import { aesopRoom } from './trinityAesop'
 import { westDormer, westLoops, westSills, westWindows } from './trinityWestWindows'
 import { shadedReveal, shopReveal } from './trinityReveal'
 import { length, yawOf } from './streetPlan'
@@ -304,19 +305,8 @@ function sportDisplays(k: Kit) {
 function apothecary(k: Kit) {
   const x = w * 0.895
   k.box(((next + 1) * w) / 2, 3.64, 0.164, (1 - next) * w, 0.557, 0.225, wine)
-  panel(k, x, 1.878, 0.008, w * 0.166, 2.971, '#79694d', 0.46, 0.84)
-  // The back shelves sit in shadow behind the illuminated copper display.
-  for (let j = 0; j < 3; j++) {
-    const y = 1.562 + j * 0.268
-    k.box(x - 0.118, y, 0.059, 1.524, 0.039, 0.09, '#423023')
-    for (let i = 0; i < 9; i++) {
-      const u = x - 0.118 + (i - 4) * 0.156,
-        height = 0.116 + 0.02 * ((i + j) % 3)
-      k.cyl(u, y + height / 2 + 0.021, 0.066, 0.048, 0.05, height, '#4e2d1a', 7)
-      k.cyl(u, y + height + 0.049, 0.066, 0.025, 0.025, 0.057, '#1c1a19', 6)
-      panel(k, u, y + 0.102, 0.117, 0.068, 0.07, '#ded1ae')
-    }
-  }
+  aesopRoom(k)
+  // Keep the planted ledge and copper display in the actual bay.
   k.box(x, 1.235, 0.135, 1.165, 0.437, 0.029, '#bb8369')
   for (const s of [-1, 1]) {
     k.box(x + s * 0.57, 1.235, 0.189, 0.03, 0.437, 0.116, '#926249')
@@ -494,10 +484,13 @@ function roundWindow(k: Kit) {
   k.box(left + 0.033, 1.68, 0.177, 0.118, 3.36, 0.284, wine)
   k.box(right - 0.044, 1.674, 0.14, 0.099, 3.349, 0.189, wine)
   k.box(x, 3.346, 0.154, right - left, 0.075, 0.319, wine)
-  k.box(x, 1.684, 0.032, 1.185, 3.339, 0.056, wine)
+  // Rails and stiles surround the glazing on both faces of the leaf.
+  k.box(x, 0.352, 0.032, 1.185, 0.71, 0.056, wine)
+  k.box(x, 2.879, 0.032, 1.185, 0.925, 0.056, wine)
+  for (const s of [-1, 1]) k.box(x + 0.514 * s, 1.562, 0.032, 0.157, 1.714, 0.056, wine)
   k.box(x, 2.917, 0.072, 0.937, 0.603, 0.034, 'glass:#78624a')
   k.sign(x, 2.924, 0.106, 0.244, 0.136, '35', 'transparent', '#d5b882')
-  k.box(x, 1.562, 0.073, 0.874, 1.711, 0.031, 'glass:#857962')
+  panel(k, x, 1.562, 0.039, 0.874, 1.711, pane)
   for (const s of [-1, 1]) {
     k.box(x + 0.465 * s, 1.592, 0.09, 0.063, 1.881, 0.042, '#5c382d')
     k.box(x + 0.224 * s, 0.402, 0.073, 0.412, 0.398, 0.028, '#2e1817')

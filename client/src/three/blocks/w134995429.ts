@@ -1,7 +1,8 @@
 import type { Kit } from '../kit'
-import { cresting, fascia, millGables } from '../regional/millGables'
-import { panel, quad, strip } from '../regional/millPanels'
+import { cresting, fasciaFrame, millGables } from '../regional/millGables'
+import { bar, bevel, panel, quad, strip } from '../regional/millPanels'
 import type { BuildingDetail } from './types'
+import { alAminRoom } from './alAminRoom'
 
 // Both 100A and 102A are in this outline. September 2021 shows the pair
 // of green oriels and central chimney. In October 2024 the machine left
@@ -164,42 +165,101 @@ function plan(k: Kit) {
 }
 
 function goods(k: Kit, x: number, wide: boolean) {
-  // Mixed products on two real shelves in front of the parallax room.
-  const tints = ['#b76145', '#e1b353', '#789662', '#d3c9b6', '#bf7756', '#ba993f']
+  const stocked = ['#b76145', '#e1b353', '#789662', '#d3c9b6', '#bf7756', '#ba993f']
   const span = wide ? 1.331 : 1.035
-  for (const s of [-1, 1]) panel(k, x + s * (span / 2 - 0.035), 1.295, 0.162, 0.039, 1.096, '#917c5d')
-  panel(k, x, 0.938, 0.153, span - 0.071, 0.234, '#745642')
+  // Short shelves on the window side of the counter. The top of the
+  // glazing remains clear along the full depth of the sales floor.
+  for (const side of [-1, 1])
+    k.box(x + side * (span / 2 - 0.028), 1.203, -0.016, 0.048, 0.843, 0.327, '#917c5d')
   for (let r = 0; r < 2; r++) {
-    const y = 1.068 + r * 0.338
-    panel(k, x, y, 0.186, span, 0.056, '#cba77d')
-    quad(
-      k,
-      [x - span / 2, y + 0.028, 0.186],
-      [x + span / 2, y + 0.028, 0.186],
-      [x + span / 2, y + 0.028, 0.106],
-      [x - span / 2, y + 0.028, 0.106],
-      '#ddc196'
-    )
+    const y = 0.89 + r * 0.369
+    k.box(x, y, -0.006, span, 0.042, 0.358, '#cba77d')
     for (let j = 0; j < 6; j++) {
-      const u = x + (j - 2.5) * (wide ? 0.205 : 0.152),
-        h = 0.213 + 0.038 * ((r + j) % 3)
-      panel(k, u, y + 0.028 + h / 2, 0.173, wide ? 0.179 : 0.129, h, tints[(j + r * 2) % 6])
-      panel(k, u, y + 0.162, 0.177, wide ? 0.134 : 0.093, 0.067, '#efdfb0')
-      if ((r + j) % 2) panel(k, u, y + h + 0.036, 0.179, wide ? 0.119 : 0.087, 0.021, '#b09d72')
+      const u = x + (j - 2.5) * (wide ? 0.205 : 0.152)
+      const h = 0.214 + 0.042 * ((j + r) % 3)
+      const w = wide ? 0.178 : 0.133
+      const shade = stocked[(j + r * 2) % 6]
+      if (r && j % 2) {
+        k.cyl(u, y + 0.021 + h / 2, 0.069, w * 0.42, w * 0.42, h, shade, 8)
+        k.cyl(u, y + h + 0.041, 0.069, w * 0.36, w * 0.36, 0.04, '#947948', 8)
+      } else k.box(u, y + 0.021 + h / 2, 0.069, w, h, w * 0.84, shade)
+      panel(k, u, y + 0.132, 0.071 + w * 0.42, w * 0.736, 0.078, '#efdfb0')
     }
   }
 }
 
+// The retailer's May 2020 photograph shows a through-wall machine in
+// this bay. Retain that earlier detail even though it was covered by 2024.
+function cashMachine(k: Kit) {
+  const dark = '#242431',
+    steel = 'metal:#b8b6ad',
+    navy = '#121229'
+  // The cabinet backs onto the space behind the till. Its hood stops
+  // short of the front edge of the surrounding green sill.
+  bar(k, 0, 1.512, 0.123, 1.136, 1.419, 0.105, ivory)
+  bar(k, 0, 0.919, 0.022, 0.89, 1.594, 0.465, dark)
+  bar(k, 0, 1.512, 0.191, 0.916, 1.408, 0.069, '#37363b')
+  for (const s of [-1, 1]) bar(k, 0.435 * s, 1.537, 0.213, 0.039, 1.345, 0.036, steel)
+  bar(k, 0, 1.998, 0.24, 0.956, 0.437, 0.093, '#768cd3')
+  panel(k, 0, 1.998, 0.243, 0.915, 0.401, navy)
+  const print = { font: 'Arial', weight: 700, height: 0.92, border: false }
+  k.sign(0, 2.052, 0.247, 0.701, 0.144, 'free cash', 'transparent', ivory, 0, print)
+  k.sign(0, 1.935, 0.247, 0.701, 0.115, 'withdrawals', 'transparent', ivory, 0, print)
+  panel(k, 0, 1.625, 0.197, 0.817, 0.282, steel)
+  panel(k, 0, 1.624, 0.201, 0.749, 0.169, navy)
+  k.sign(-0.203, 1.649, 0.205, 0.31, 0.052, 'FREE CASH', 'transparent', gold, 0, print)
+  panel(k, -0.203, 1.594, 0.205, 0.293, 0.015, ivory)
+  for (const [i, tint] of ['#5987cc', '#e5af47', '#b65435', ivory].entries())
+    panel(k, 0.104 + i * 0.071, 1.631, 0.205, 0.058, 0.039, tint)
+  bar(k, 0, 1.49, 0.299, 0.814, 0.049, 0.123, dark)
+  bar(k, 0, 1.457, 0.28, 0.683, 0.019, 0.085, 'light:#ffdf85')
+
+  // Recessed display with two columns of selection keys, card reader,
+  // keypad and a full-width note slot below the controls.
+  bar(k, 0, 1.171, 0.206, 0.787, 0.558, 0.033, steel)
+  bevel(k, -0.144, 1.208, 0.263, 0.444, 0.312, 0.029, 0.052, '#49484b')
+  panel(k, -0.144, 1.208, 0.211, 0.388, 0.256, '#292b32')
+  panel(k, -0.144, 1.208, 0.216, 0.283, 0.212, '#455663')
+  for (let j = 0; j < 4; j++)
+    for (const s of [-1, 1]) {
+      panel(k, -0.144 + s * 0.168, 1.131 + j * 0.05, 0.219, 0.03, 0.022, ivory)
+      panel(k, -0.144 + s * 0.118, 1.131 + j * 0.05, 0.22, 0.021, 0.009, '#95ced9')
+    }
+  bar(k, 0.242, 1.323, 0.252, 0.169, 0.07, 0.051, '#303c38')
+  panel(k, 0.242, 1.331, 0.255, 0.129, 0.012, '#80c978')
+  bar(k, 0.242, 1.156, 0.235, 0.168, 0.185, 0.048, '#656568')
+  for (let j = 0; j < 4; j++)
+    for (let i = 0; i < 4; i++)
+      panel(
+        k,
+        0.185 + i * 0.038,
+        1.091 + j * 0.043,
+        0.239,
+        0.029,
+        0.029,
+        i === 3 ? ['#46a265', gold, '#bb4333', ivory][j] : ivory
+      )
+  panel(k, -0.144, 1.022, 0.211, 0.331, 0.032, '#ac3729')
+  bar(k, 0, 0.95, 0.271, 0.743, 0.076, 0.084, steel)
+  panel(k, 0, 0.959, 0.274, 0.66, 0.022, dark)
+}
+
 function grocer(k: Kit, w: number) {
-  fascia(k, w, jade)
+  fasciaFrame(k, w, jade)
+  // Close the transom, plan and tiled plinths, leaving both doorways
+  // and the two broad lights open to the same room.
+  k.box(0, 2.612, 0.074, w - 0.33, 0.347, 0.246, jade.shade)
+  k.box(0, 1.188, 0.031, 1.173, 2.556, 0.236, jade.body)
+  alAminRoom(k)
   blinds(k, w)
   for (const s of [-1, 1]) {
     const x = s * 3.642
     dado(k, x, 3.804)
     for (let j = -3; j <= 3; j++) panel(k, x + j * 0.493, 0.384, 0.16, 0.011, 0.764, '#878984')
     const door = s * 1.157
-    k.box(door, 1.233, 0.052, 1.044, 2.419, 0.054, 'retailWindow:#96a696')
-    k.box(door, 1.229, 0.209, 1.046, 2.443, 0.011, 'plateGlass:#aac9be')
+    panel(k, door, 1.229, 0.209, 1.046, 2.443, 'plateGlass:#aac9be')
+    k.box(door, 0.047, 0.118, 1.046, 0.195, 0.216, 'metal:#978d7c')
+    k.box(door, 2.434, 0.186, 1.042, 0.074, 0.12, jade.body)
     for (const d of [-1, 1]) {
       const u = door + 0.548 * d
       k.box(u, 1.322, 0.149, 0.093, 2.746, 0.287, jade.body)
@@ -216,8 +276,15 @@ function grocer(k: Kit, w: number) {
       panel(k, door + 0.269, 1.051, 0.24, 0.241, 0.046, '#ab4b3e')
       k.tri([door + 0.331, 0.986, 0.241], [door + 0.42, 1.049, 0.241], [door + 0.331, 1.116, 0.241], '#ab4b3e')
     } else entranceStrip(k, door)
-    k.box(x, 1.569, 0.063, 3.719, 1.585, 0.074, 'retailWindow:#989678')
-    k.box(x, 1.551, 0.241, 3.753, 1.496, 0.013, 'plateGlass:#b5cfc8')
+    k.box(x, 0.35, 0.042, 3.873, 0.797, 0.199, jade.shade)
+    k.box(x, 2.354, 0.136, 3.86, 0.286, 0.172, jade.body)
+    // Stop the glass at the two mullions enclosing the cash machine.
+    const glass = (l: number, r: number) =>
+      panel(k, (l + r) / 2, 1.551, 0.241, r - l, 1.496, 'plateGlass:#b5cfc8')
+    if (s < 0) {
+      glass(-5.51, -4.321)
+      glass(-3.141, -1.744)
+    } else glass(1.744, 5.51)
     k.box(x, 0.772, 0.158, 3.761, 0.088, 0.291, jade.body)
     panel(k, x, 2.352, 0.264, 3.751, 0.281, gold)
     for (let j = -10; j <= 10; j++) {
@@ -231,17 +298,13 @@ function grocer(k: Kit, w: number) {
         '#a4803f'
       )
     }
-    for (const u of [3.141, 4.321]) panel(k, s * u, 1.517, 0.275, 0.068, 1.472, jade.body)
+    for (const u of [1.744, 3.141, 4.321, 5.51]) k.box(s * u, 1.517, 0.209, 0.068, 1.472, 0.132, jade.body)
   }
   plan(k)
   goods(k, -2.456, true)
   goods(k, 2.435, true)
   goods(k, 3.739, false)
-  // The former cash-point opening is covered, with a two-tone poster
-  // beside it. Do not model an operational machine or old withdrawal sign.
-  panel(k, -3.731, 1.524, 0.201, 1.123, 1.464, jade.shade)
-  panel(k, -3.731, 1.842, 0.209, 1.038, 0.714, '#e7e1ca')
-  panel(k, -3.731, 1.168, 0.211, 1.038, 0.647, '#2f2f30')
+  k.at(-3.731, 0, 0, 0, () => cashMachine(k))
   panel(k, -4.924, 1.513, 0.195, 1.11, 1.356, '#262a2c')
   panel(k, -4.924, 1.843, 0.201, 1.049, 0.633, '#e1b534')
   for (const s of [-1, 1]) {
@@ -265,6 +328,7 @@ function grocer(k: Kit, w: number) {
 
 const model: BuildingDetail = {
   id: 'w134995429',
+  shopOpening: { from: [1462.6, 520.6], to: [1452.9, 514.5], head: 2.73 },
   name: 'Al-Amin',
   aliases: ['Al Amin', '100A–102A Mill Road', '100A Mill Road', '102A Mill Road'],
   view: [1463.4, 508.4, 1457.75, 517.55, 3.9],

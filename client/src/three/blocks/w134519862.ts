@@ -220,6 +220,7 @@ function frontage(k: Kit, w: number, top: number) {
 // the two bays. The storefront division falls north of the centre line.
 const model: BuildingDetail = {
   id: 'w134519862',
+  shopOpening: { from: [17.75, -50.81], to: [16.61, -41.32], head: 3.584, span: [0, 0.424] },
   name: '10 King’s Parade',
   aliases: ['primavera', 'primavera gallery'],
   view: [7.38, -44.2, 16.9, -43.9, 4.0412],

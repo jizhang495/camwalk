@@ -465,8 +465,13 @@ export type Paint = { body: string; shade: string; edge: string }
 // The projecting cornice, console heads and vertical plinths survive on
 // the two blue shopfronts and the green double front. Fancett's has a
 // plainer, deeper blind over its transoms.
-export function fascia(k: Kit, w: number, { body, shade, edge }: Paint, consoles = true) {
-  panel(k, 0, 1.646, 0.016, w - 0.031, 3.409, shade)
+export function fascia(k: Kit, w: number, paint: Paint, consoles = true) {
+  panel(k, 0, 1.646, 0.016, w - 0.031, 3.409, paint.shade)
+  fasciaFrame(k, w, paint, consoles)
+}
+
+// A fitted shop uses the same surrounding cornice and jambs without a backing.
+export function fasciaFrame(k: Kit, w: number, { body, shade, edge }: Paint, consoles = true) {
   k.box(0, 3.064, 0.188, w - 0.067, 0.676, 0.364, body)
   k.box(0, 3.413, 0.241, w - 0.028, 0.098, 0.494, shade)
   panel(k, 0, 3.394, 0.492, w - 0.03, 0.024, edge)
