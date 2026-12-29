@@ -157,6 +157,14 @@ const positions: [number, number, number?, number?][] = [
   [-807.9, 392.6, 389.33, -805.05],
   // Perse Way, w4072472. Between the carriageway and path w1354887906.
   [-82.5, -2211.7, -2211.52, -81.41],
+  // Jesus Green, r464. Align the near plane with the southern row along
+  // w58535168, https://www.geograph.org.uk/photo/8219008 (25 December 2025).
+  [406.1, -864, -865.14, 405.97],
+  // r463 and r471 interrupt the line between r489 and r455 on the map.
+  // The photograph and clusters of high EA last returns suggest stems
+  // about 5.5 m from the axis of w58535168, like their neighbours.
+  [325.1, -902.8, -904.39, 325.86],
+  [309.1, -910.5, -912.6, 308.72],
 ]
 
 const key = (x: number, z: number) => Math.round(x * 10) * 131072 + Math.round(z * 10)

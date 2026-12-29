@@ -1,7 +1,9 @@
 import type { Feature, Vec2 } from '../../geo'
-import { elevation, masonry, type Opening, type Point } from '../blocks/botolphMasonry'
+import { elevation, masonry, sheet, type Opening, type Point } from '../blocks/botolphMasonry'
+import { foldedPane } from '../blocks/collegeGlazing'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
+import { foliage, leafyShrub } from '../plants'
 import { walkHeight } from '../walkHeight'
 import { strip } from './barnabasChurch'
 import { bracketLamp, dressings, flat, joinery, segment } from './maltingHouse'
@@ -12,7 +14,6 @@ import {
   boards,
   eaves,
   gableHead,
-  glass,
   gothicSash,
   iron,
   ivy,
@@ -45,7 +46,6 @@ import {
   yardDoor,
   yardGates,
 } from './maltingLanePlan'
-import { shrub } from './placeParts'
 
 // Malting Cottage, The Loft, Frostlake Cottage and Little Newnham, Malting Lane.
 // Four listed homes in one mapped outline, Grade II, entry 1126168.
@@ -55,10 +55,10 @@ import { shrub } from './placeParts'
 // 6721782 (3 January 2021) and 8337677 (9 June 2026). The listing counts five
 // dormers on The Loft. The views of 2008 and 2013 together show six.
 // Roof levels follow the 1 m laser survey. The garden side is an estimate.
-const gault = 'stock:#cbd0c4',
+const gault = 'stock:#f1eadb:#aa9880:0.76',
   coping = 'stock:#a8a89c',
-  redTiles = 'slate:#cda791',
-  mossy = 'slate:#b9a68e',
+  redTiles = 'agedClay:#935e4b',
+  mossy = 'mossyClay:#786044',
   cream = 'plaster:#ece2c8',
   shutters = '#dad9c6',
   oak = 'matte:#bd8a55',
@@ -170,8 +170,17 @@ function maltingCottage(k: Kit, site: Feature) {
 function flankSash(k: Kit, o: Opening) {
   const rise = 0.09,
     top = archLine(o, rise, false),
-    z = 0.03
-  flat(k, [[o.x - o.w / 2, o.sill, z], [o.x + o.w / 2, o.sill, z], ...top.map(([u, v]): Point => [u, v, z]).reverse()], glass, [0, 0, 1]) // prettier-ignore
+    z = 0.03,
+    tint = 'glass:#d0ccc0',
+    h = o.head - rise - o.sill
+  // Pale drawn curtains in both windows in Sutton's June view.
+  foldedPane(k, o.x - o.w / 2, o.sill + h / 2, z, o.w, h, tint)
+  flat(
+    k,
+    top.map(([u, v]): Point => [u, v, z]),
+    tint,
+    [0, 0, 1]
+  )
   strip(k, [...top], 0.05, 0, 0.055, white)
   for (const s of [-1, 1])
     k.box(
@@ -358,6 +367,20 @@ function theLoft(k: Kit, site: Feature) {
       k.at(0, 0, z, 0, () =>
         ivy(k, [u(9.7), u(13)], [grade(u(11)), loft.eaves + 0.05], { seed, per, size: 0.46, tints: fresh })
       )
+    // The hydrangea fills out from the bed below the rail, with lighter
+    // shoots reaching the eaves. Leave the path to the porch clear.
+    for (const [d, y, out, wide, h] of [
+      [12.5, grade(u(12.5)), 0.54, 1.12, 1.64],
+      [11.8, 0.98, 0.43, 1.17, 1.6],
+      [12.36, 1.96, 0.55, 1.06, 1.24],
+      [10.77, 2.44, 0.43, 1.25, 1.2],
+      [11.69, 2.88, 0.53, 1.3, 1.03],
+    ])
+      leafyShrub(k, [u(d), y, out], wide, h, foliage(y > 2 ? '#98b453' : '#6f8b46'), {
+        seed: d,
+        cards: 76,
+        size: 0.38,
+      })
     ivy(k, [u(14.2), u(16)], [grade(u(15)), 2.7], { seed: 8, per: 26 })
   })
   if (k.scope === 'district') loftStrip(k, site)
@@ -411,10 +434,55 @@ function loftStrip(k: Kit, site: Feature) {
     }
     k.rod(p[0], ground(p) + railHigh - 0.13, p[1], q[0], ground(q) + railHigh - 0.13, q[1], 0.032, white, 6)
   })
-  // Low planting behind the rail.
-  for (let i = 0; i < 7; i++) {
-    const p = beforeLoft(13.7 + i * 0.75, 0.75 + 0.2 * Math.sin(i * 2.3))
-    shrub(k, ...p, 0.42 + 0.08 * Math.sin(i * 1.7), i % 3 ? '#5d7f45' : '#7c9a55')
+  // Loose planting in the narrow bed, either side of the climber.
+  for (let i = 0; i < 9; i++) {
+    const p = beforeLoft(13.4 + i * 0.61, 0.84 + 0.14 * Math.sin(i * 2.3))
+    leafyShrub(
+      k,
+      [p[0], ground(p) - 0.03, p[1]],
+      0.76,
+      0.49 + 0.14 * Math.sin(i * 1.7),
+      foliage(i % 3 ? '#688342' : '#94a958'),
+      { seed: i, cards: 32, size: 0.24 }
+    )
+  }
+}
+
+function alarm(k: Kit, x: number, y: number) {
+  k.box(x, y, 0.045, 0.17, 0.24, 0.09, '#d9a53c')
+  k.box(x, y - 0.13, 0.042, 0.16, 0.04, 0.08, '#31475b')
+}
+
+// Splash marks in the whitewash beside the drain and below the shuttered
+// windows in 8337677. Follow the existing brick UVs and leave the openings clear.
+function wornPaint(k: Kit, grade: (x: number) => number, from: number, to: number) {
+  if (k.scope !== 'district') return
+  const n = Math.ceil((to - from) / 0.26)
+  const point = (i: number, high: boolean): Point => {
+    const x = from + ((to - from) * i) / n
+    const rise = 0.16 + 0.08 * Math.sin(x * 5.5) + 0.065 * Math.sin(x * 2.3)
+    return [x, grade(x) + (high ? rise : -0.025), 0.006]
+  }
+  for (let i = 0; i < n; i++)
+    sheet(
+      k,
+      point(i, false),
+      point(i + 1, false),
+      point(i + 1, true),
+      point(i, true),
+      'paintedStock:#e6dec9',
+      0.34,
+      0.91
+    )
+}
+
+function shutterCatches(k: Kit, o: Opening) {
+  for (const s of [-1, 1]) {
+    const x = o.x + s * (o.w / 2 + 0.05)
+    for (const y of [o.sill + 0.26, o.head - 0.79]) k.box(x, y, 0.084, 0.08, 0.03, 0.028, iron)
+    // Small iron turn-buttons hold the open leaves against the wall.
+    k.box(o.x + s * (o.w + 0.045), o.sill + 0.61, 0.036, 0.02, 0.02, 0.072, iron)
+    k.box(o.x + s * (o.w + 0.018), o.sill + 0.61, 0.08, 0.11, 0.023, 0.02, iron)
   }
 }
 
@@ -428,6 +496,7 @@ function frostlake(k: Kit, site: Feature) {
     first = opening(0.1, 0.8, 3.3, 4.98, 0.14),
     slit = opening(-1.72, 0.5, 0.78, 2.32, 0.09)
   plainWall(k, site, line, low, painted, [ground, first, slit], (w, grade) => {
+    wornPaint(k, grade, -w / 2, w / 2)
     joinery(k, ground, { cols: 3, rows: 4, sash: true, frame: 0.07 })
     joinery(k, first, { cols: 3, rows: 4, sash: true, frame: 0.07 })
     k.box(slit.x, 1.5, -0.085, slit.w, 1.6, 0.012, '#e9e6dc')
@@ -436,14 +505,19 @@ function frostlake(k: Kit, site: Feature) {
     arched(k, slit, 0.25, painted, true)
     for (const o of [ground, first, slit]) sillOf(k, o, '#e6e2d6', 0.06)
     for (const s of [-1, 1] as const) shutter(k, ground, 0.02, s, '#e3dfd0', false)
+    shutterCatches(k, ground)
     gableHead(k, half, low, apex, painted)
     verge(k, half, low, apex, painted, 'metal:#d3d5d2')
     // Iron ends of the floor ties, and an alarm box.
     for (const x of [-1.9, 1.75]) k.cyl(x, 2.95, 0.02, 0.09, 0.09, 0.04, iron, 8, Math.PI / 2)
-    k.box(-0.75, 4.95, 0.03, 0.17, 0.24, 0.06, '#d9a53c')
+    alarm(k, -0.75, 4.95)
     bracketLamp(k, -w / 2 + 0.24, 3.95)
     // The valley between the two gables drains here.
-    pipe(k, w / 2 - 0.02, grade(w / 2 - 0.2), low - 0.1, white)
+    const x = w / 2 - 0.02,
+      foot = grade(x)
+    pipe(k, x, foot + 0.14, low - 0.1, '#dad8cd')
+    k.rod(x, foot + 0.16, 0.08, x, foot + 0.055, 0.15, 0.047, iron, 8)
+    for (const h of [0.17, 2.29, 3.38]) k.cyl(x, foot + h, 0.08, 0.055, 0.055, 0.06, white, 8)
     k.box(w / 2 - 0.02, low - 0.02, 0.1, 0.24, 0.22, 0.17, lead)
   })
   const back = 517.7
@@ -503,15 +577,21 @@ function littleNewnham(k: Kit, site: Feature) {
     blocked = opening(-1.12, 0.5, 0.05, 2.1, 0.09),
     small = opening(1.55, 0.42, 1.42, 2.15, 0.1)
   plainWall(k, site, line, pile.eaves, painted, [pointed, first, blocked, small], (w, grade) => {
+    wornPaint(k, grade, -w / 2, blocked.x - blocked.w / 2)
+    wornPaint(k, grade, blocked.x + blocked.w / 2, w / 2)
     gothic(k, pointed, 0.6)
     for (const s of [-1, 1] as const) shutter(k, pointed, 0.6, s, shutters)
+    shutterCatches(k, pointed)
     whiteSash(k, first)
+    alarm(k, -1.14, 5.05)
     k.box(blocked.x, 1.05, -0.085, blocked.w, 2.2, 0.012, '#e9e6dc')
     k.box(small.x, 1.785, -0.09, small.w, 0.75, 0.02, '#cfccc0')
     sillOf(k, small, '#e6e2d6', 0.05)
     gableHead(k, half, pile.eaves, apex, painted)
     verge(k, half, pile.eaves, apex, painted, 'metal:#d3d5d2')
-    k.cyl(-1.62, 1.25, 0.03, 0.02, 0.02, 2.4, white, 6)
+    k.cyl(-1.62, 1.25, 0.03, 0.02, 0.02, 2.4, '#bdb9ab', 6)
+    k.rod(-1.62, 1.19, 0.03, -1.62, 1.19, 0.18, 0.018, iron, 6)
+    k.box(-1.62, 1.23, 0.13, 0.09, 0.027, 0.024, iron)
     pipe(k, w / 2 - 0.03, grade(w / 2 - 0.2), pile.eaves - 0.15, white)
     k.box(w / 2 - 0.03, pile.eaves - 0.08, 0.1, 0.24, 0.22, 0.17, iron)
   })

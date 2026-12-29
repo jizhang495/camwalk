@@ -81,14 +81,7 @@ export const bed: Vec2[] = [
 ]
 
 /** Fence of the fellows' garden and walls on the other side, from the west. */
-const northWall: Vec2[] = [
-  [-343.2, 507.36],
-  [-337.95, 507.7],
-  ...pergolaWall,
-  ...laneWall.slice(1),
-  ...eastWall.slice(0, 2),
-  [-273.4, 501.78],
-]
+const northWall: Vec2[] = [...pergolaWall, ...laneWall.slice(1), ...eastWall.slice(0, 2), [-273.4, 501.78]]
 // Every kerb runs from left to right as seen from the road, with the ground behind it on its left.
 /** The corner of Newnham Road, a flagged pavement that ends where the lane narrows. */
 export const northKerb: Vec2[] = bend([-273.4, 502], [-266.9, 501.35], [-265.92, 498.3])
@@ -124,9 +117,9 @@ export const westKerb: Vec2[] = [
   [-387.2, 504.35],
   [-384.2, 506.55],
   [-381, 507.45],
-  [-344.2, 508.02],
+  [-344.2, 507.45],
 ]
-export const westBack: Vec2[] = [[-391.25, 491.6], ...cornerFence.slice(0, 4).reverse(), [-343.2, 507.36]]
+export const westBack: Vec2[] = [[-391.25, 491.6], ...cornerFence.slice(0, 4).reverse(), pergolaWall[0]]
 export const farKerb: Vec2[] = [
   [-391.1, 508.1],
   [-394.4, 504.75],
@@ -178,6 +171,9 @@ export const patches: [s: number, right: number, long: number, wide: number, pal
   [43.5, 0.5, 1.1, 0.9, true],
   [57.5, -0.1, 5.2, 1.1, false],
   [66, 0.05, 1.8, 0.8, true],
+  [74.4, 0.32, 2.35, 0.58, false],
+  [79.1, 1.02, 0.88, 1.65, true],
+  [81.6, 0.62, 2.65, 1.16, false],
   [89, 0.2, 7, 1.3, false],
   [101, 0.6, 1.6, 1.2, true],
 ]
