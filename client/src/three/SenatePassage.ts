@@ -18,7 +18,9 @@ const sections: Section[] = [
   [-44.46, -177.85, -180.82, -174.99],
   [-39.02, -178.06, -181.11, -175.37],
   [-37.02, -178.14, -181.22, -174.56],
+  [-36.06, -178.1814, -181.2822, -174.6291],
   [-35.63, -178.2, -181.31, -174.66],
+  [-33.02, -178.2979, -181.4323, -174.8313],
   [-32.43, -178.32, -181.46, -174.87],
   [-30.51, -178.45, -181.57, -175.01],
   [-24.97, -178.81, -181.91, -175.42],
@@ -39,10 +41,93 @@ const flags = 'wornFlags:#baaa8f'
 const margin = 'wornFlags:#a39378'
 const iron = 'metal:#26282b'
 
+// Joints in the shared 1.74 m pavement scan, in metres. Pick a whole
+// chipped stone at a time. Trim 2.5 mm of the mossy bedding on each edge
+// where the worn flags are set closer together than in the scan.
+const courses = [
+  [0.12, 0.771, 1.22, 1.86],
+  [0.151, 0.693, 1.264, 1.891],
+  [0, 0.589, 1.09, 1.74],
+]
+function rivenFlag(k: Kit, a: Point, b: Point, c: Point, d: Point, seed: number, sheltered: boolean) {
+  const row = seed % 3
+  const column = Math.floor(seed / 3) % 3
+  const inset = 0.0025
+  const left = courses[row][column] + inset,
+    right = courses[row][column + 1] - inset
+  const top = -0.02 - 0.58 * row - inset,
+    bottom = top - 0.58 + 2 * inset
+  const p: Vec2 = [left, top],
+    q: Vec2 = [left, bottom],
+    r: Vec2 = [right, bottom],
+    s: Vec2 = [right, top]
+  // The pale top course and the darker stones below it in the scan
+  // differ much more than the buff-grey flags in the two street views.
+  const dark = (row === 1 && column > 0) || (row === 2 && column === 2)
+  const buff = dark ? 'pavement:#bfb6aa' : row === 0 ? 'pavement:#a69b8c' : 'pavement:#b4ac9e'
+  const tint = sheltered ? 'pavement:#a2998d' : buff
+  // Turn alternate slabs end for end, keeping relief and colour together.
+  k.tri(a, b, c, tint, seed % 2 ? [r, s, p] : [p, q, r])
+  k.tri(a, c, d, tint, seed % 2 ? [r, p, q] : [p, r, s])
+}
+
+// Sandy Gerrard, 3 April 2023, https://www.geograph.org.uk/photo/7513077
+// Five unequal runs span about twice the door width. The larger through
+// flags change bond at the cobbles. Cuts are estimated from the north edge
+// of each field, with a shorter patch against the eastern gate pier.
+type Course = [east: number, ...cuts: number[]]
+const approach: Course[] = [
+  [-35.63, 0.37, 1.19],
+  [-35.17, 0.44, 1.26],
+  [-34.57, 0.65, 1.43],
+  [-33.83, 0.68, 1.45],
+  [-33.02, 0.95, 1.23],
+]
+const walk: Course[] = [
+  [-36.06, 0.64, 1.56],
+  [-35.63, 0.71, 1.24, 1.68],
+  [-34.92, 0.62, 1.43],
+  [-34.45, 0.69, 1.45],
+  [-33.95, 0.53, 1.4],
+  [-33.46, 1.03, 1.62],
+  [-33.02, 0.66, 1.23, 1.71],
+  [-32.43, 0.72, 1.61],
+  [-31.74, 0.57, 1.35],
+  [-31.13, 0.85, 1.52],
+  [-30.51, 0.45, 1.26],
+]
+
+function gateFlags(k: Kit, a: Section, b: Section, field: 'approach' | 'walk') {
+  const gate = field === 'approach'
+  const layout = gate ? approach : walk
+  const point = (x: number, cut?: number): Point => {
+    const t = (x - a[0]) / (b[0] - a[0])
+    const centre = a[1] + t * (b[1] - a[1])
+    const north = gate ? a[2] + t * (b[2] - a[2]) : centre - 1.06
+    return [x, 0.009, cut === undefined ? centre + (gate ? -1.06 : 1.06) : north + cut]
+  }
+  let west = a[0]
+  for (const [i, [end, ...cuts]] of layout.entries()) {
+    const east = Math.min(end, b[0])
+    if (east <= west) continue
+    let from = 0
+    for (let j = 0; j <= cuts.length; j++) {
+      const to = cuts[j]
+      const seed = i * 7 + j * 5 + (gate ? 4 : 0)
+      const sheltered = gate && j === 0
+      rivenFlag(k, point(west, from), point(west, to), point(east, to), point(east, from), seed, sheltered)
+      from = to
+    }
+    west = east
+  }
+}
+
 function paving(k: Kit) {
   for (let i = 1; i < sections.length; i++) {
     const a = sections[i - 1],
       b = sections[i]
+    const gate = a[0] >= -37.02 && b[0] <= -30.51
+    const shoulders = a[0] >= -39.02 && b[0] <= -30.51
     // Keep the coursing continuous through changes of width. Lift the
     // outer cobbles slightly and dish the two rows of setts by each wall.
     function strip(
@@ -52,26 +137,34 @@ function paving(k: Kit) {
       low = 0.009,
       high = low
     ) {
+      // Run the dish out flush at each side of the gate apron.
+      const height = (s: Section, y: number) =>
+        (s[0] === -36.06 || s[0] === -33.02) && right(s) < s[1] ? 0.009 : y
       const p: Point[] = [
-        [a[0], low, left(a)],
-        [a[0], high, right(a)],
-        [b[0], high, right(b)],
-        [b[0], low, left(b)],
+        [a[0], height(a, low), left(a)],
+        [a[0], height(a, high), right(a)],
+        [b[0], height(b, high), right(b)],
+        [b[0], height(b, low), left(b)],
       ]
       const uv = p.map(([x, , z], j): Vec2 => {
         const s = j < 2 ? a : b
         const offset = z - s[1]
         if (finish === flags || finish === margin) return [offset * 0.82, x * 0.75]
+        if (shoulders && offset < 0) {
+          // Break the repeated rows of flints along the direction of travel.
+          if (finish.startsWith('flint')) return [offset * 2.06 + x * 0.76, x * 2.15 - offset * 0.76]
+          return [x, ((z - s[2] - 0.34) * 0.115) / 0.09]
+        }
         if (finish.startsWith('flint')) return [offset * 1.35, x * 1.62]
         return [x * 1.28, (z - s[offset < 0 ? 2 : 3]) * 1.65]
       })
       k.tri(p[0], p[1], p[2], finish, [uv[0], uv[1], uv[2]])
       k.tri(p[0], p[2], p[3], finish, [uv[0], uv[2], uv[3]])
     }
-    // Full-width flagging at the gates and at the narrow east end.
+    // Full-width flagging at the narrow east end.
     // The near corners of the cobbled margins are visible in both
     // eastward views. https://commons.wikimedia.org/?curid=71351213
-    if ((a[0] >= -35.63 && b[0] <= -30.51) || a[0] >= -2.88) {
+    if (a[0] >= -2.88) {
       const north = (s: Section) => s[2] + 0.37
       const south = (s: Section) => s[3] - 0.46
       strip((s) => s[2], north, margin)
@@ -80,16 +173,36 @@ function paving(k: Kit) {
       continue
     }
     const edge = (side: number) => (s: Section) => s[1] + side * 1.06
-    strip(edge(-1), edge(1), flags)
+    if (gate) gateFlags(k, a, b, 'walk')
+    else strip(edge(-1), edge(1), flags)
     for (const side of [-1, 1]) {
       const wall = (d: number) => (s: Section) => s[side < 0 ? 2 : 3] - side * d
+      // The Old Schools crossing opposite starts farther east and is wider.
+      if (side > 0 && a[0] >= -35.63 && b[0] <= -30.51) {
+        strip(edge(1), wall(0.46), flags)
+        strip(wall(0.46), wall(0), margin)
+        continue
+      }
+      if (side < 0 && a[0] >= -36.06 && b[0] <= -33.02) {
+        gateFlags(k, a, b, 'approach')
+        continue
+      }
       // Extend the surface colour only. Past the old drainage run,
       // the apron stays flush and retains its original walking height.
       const [edgeY, drainY, wallY] = a[0] < -4.62 ? [0.001, -0.014, 0.026] : [0.009, 0.009, 0.009]
-      strip(edge(side), wall(0.52), 'flint:#97846a', 0.009, edgeY)
-      strip(wall(0.52), wall(0.43), 'cobble:#d1bf9a', edgeY, drainY)
-      strip(wall(0.43), wall(0.34), 'cobble:#d1bf9a', drainY, edgeY)
-      strip(wall(0.34), wall(0), 'flint:#816e56', edgeY, wallY)
+      const verge = shoulders && side < 0
+      const drain = verge ? 'setts:#e2dace' : 'cobble:#d1bf9a'
+      if (verge) {
+        // Darker earth reaches a little way past the paired drain,
+        // particularly below the eastern pier in Gerrard's photograph.
+        const east = a[0] >= -33.02
+        const damp = wall(east ? 0.73 : 0.61)
+        strip(edge(side), damp, 'flint:#a48a6a', 0.009, 0.002)
+        strip(damp, wall(0.52), east ? 'flint:#795f49' : 'flint:#907558', 0.002, edgeY)
+      } else strip(edge(side), wall(0.52), 'flint:#97846a', 0.009, edgeY)
+      strip(wall(0.52), wall(0.43), drain, edgeY, drainY)
+      strip(wall(0.43), wall(0.34), drain, drainY, edgeY)
+      strip(wall(0.34), wall(0), verge ? 'flint:#77695c' : 'flint:#816e56', edgeY, wallY)
     }
   }
 }
