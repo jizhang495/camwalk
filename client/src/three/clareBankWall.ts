@@ -2,7 +2,7 @@ import { rng } from '../art/pixel'
 import type { Vec2 } from '../geo'
 import { bankSpans, clareBank } from './clareBankPlan'
 import { absolute, type Kit } from './kit'
-import { leafCard } from './plants'
+import { foliage, leafCard } from './plants'
 import { coat, face, type Coat } from './regional/homeFinish'
 
 export { clareBank }
@@ -13,15 +13,38 @@ export { clareBank }
 // https://www.trinhall.cam.ac.uk/news/historic-toilet-remains-may-lurk-behind-iconic-cambridge-river-walls/
 // Portland stone on the terrace. Colours and the extent of repairs are estimates.
 // https://historicengland.org.uk/listing/the-list/list-entry/1000634
-const buff = coat('gault:#c1b78f:#969171:1'),
-  grey = coat('gault:#ada68e:#8b866b:1'),
-  aged = coat('gault:#aa9e74:#8b8064:1'),
+// The pale terrace repairs and the dark bricks below persist from winter
+// through midsummer. Keep the same stock bond across the river wall.
+// https://www.geograph.org.uk/photo/7790512 (16 July 2023)
+// https://www.geograph.org.uk/photo/7734769 (24 March 2024)
+const buff = coat('gault:#dcd0a6:#b8b197:1'),
+  grey = coat('gault:#aea99a:#969384:1'),
+  dark = coat('gault:#8e8e7f:#a29d8a:1'),
+  aged = coat('gault:#b2a881:#9d947e:1'),
+  mended = coat('gault:#c6bf9e:#afac96:1'),
+  salmon = coat('gault:#b49980:#a4907a:1'),
   rose = coat('brick:#ad936b:#958e6e:0.94'),
   red = coat('brick:#9c7149:#827853:1'),
   leached = coat('brick:#9d917a:#8c846c:0.95')
 
 type Kind = ReturnType<typeof bankSpans>[number]['kind']
 const half = 0.148
+
+// The lighter patch rises past the drain and ends over several runs of
+// darker brick. The boundary is broken up by surviving old bricks.
+function terraceRepair(x: number, y: number, variation: number) {
+  if (x > 11.8 || y > 1.88 + 0.045 * x) return variation < 0.24 ? aged : grey
+  if (y < 0.54 + 0.105 * x) return x > 4.6 && variation < 0.72 ? dark : grey
+  return variation < 0.16 ? grey : variation < 0.51 ? mended : buff
+}
+
+// Mostly worn stock between the plants on the longer southern stretch.
+// A few patches retain their red colour.
+function bankRepair(y: number, variation: number) {
+  if (variation < 0.12) return mended
+  if (variation < 0.31) return grey
+  return variation < 0.49 && y > 1.18 ? salmon : aged
+}
 
 // Keep the bond in metres and the damp band at a fixed level above the Cam.
 // The stretches of buff patching become shorter towards the Clare boundary.
@@ -53,24 +76,27 @@ function masonry(k: Kit, w: number, top: number, kind: Kind) {
       )
     }
     const base = high ? red : terrace ? grey : aged
-    panel(0, w, -0.26, 0.15, base, 0.12, 0.67)
-    panel(0, w, 0.15, 0.6, base, 0.67, 0.98)
+    // The narrow wet edge follows the level of the river through the
+    // changes in bond. Above it the masonry dries over several courses.
+    panel(0, w, -0.26, 0.025, base, 0.1, 0.22)
+    panel(0, w, 0.025, 0.15, base, 0.22, 0.63)
+    panel(0, w, 0.15, 0.6, base, 0.63, 0.98)
     if (opening && sign > 0) {
-      // The two small lights face north and west. Their exact reveals and
-      // present-day glazing behind the repair work are uncertain.
+      // The timber lights on the square return rise clear of the low
+      // garden coping. Estimate the reveals from the March 2024 view.
       const x = w / 2,
-        y = 3.36
-      panel(0, w, 0.6, y - 0.6, rose, 0.98, 1)
-      panel(0, x - 0.32, y - 0.6, y + 0.6, rose, 1, 1)
-      panel(x + 0.32, w, y - 0.6, y + 0.6, rose, 1, 1)
-      panel(0, w, y + 0.6, top - 0.42, rose, 1, 0.82)
+        y = 3.91
+      panel(0, w, 0.6, y - 0.87, rose, 0.98, 1)
+      panel(0, x - 0.48, y - 0.87, y + 0.87, rose, 1, 1)
+      panel(x + 0.48, w, y - 0.87, y + 0.87, rose, 1, 1)
+      panel(0, w, y + 0.87, top - 0.42, rose, 1, 0.82)
       panel(0, w, top - 0.42, top - 0.12, leached, 1, 0.82)
-      k.box(x, y, 0.024, 0.64, 1.2, 0.058, '#383532')
+      k.box(x, y, 0.024, 0.96, 1.74, 0.058, 'glass:#514536')
       for (const side of [-1, 1]) {
-        k.box(x + side * 0.31, y, 0.12, 0.074, 1.2, 0.15, '#886248')
-        k.box(x, y + side * 0.59, 0.13, 0.86, 0.108, 0.21, '#cab18b')
+        k.box(x + side * 0.47, y, 0.12, 0.074, 1.74, 0.15, '#a07850')
+        k.box(x, y + side * 0.86, 0.13, 1.18, 0.108, 0.21, 'portland:#e5d3b7')
       }
-      k.box(x, y, 0.089, 0.045, 1.12, 0.06, '#926a49')
+      k.box(x, y, 0.089, 0.062, 1.66, 0.06, '#ae8458')
       k.box(x, top - 0.44, 0.16, w, 0.06, 0.08, '#b38e70')
       continue
     }
@@ -86,26 +112,17 @@ function masonry(k: Kit, w: number, top: number, kind: Kind) {
       panel(0, w, 0.6, top - 0.12, base, 0.98, 0.84)
       continue
     }
-    // Follow the tapering outlines of the repairs in the bridge view.
-    // Break two or three courses at a time, keeping the brick UVs continuous.
+    // The stock bake has 26 courses per 2 m. Step the ragged edges at
+    // mortar beds and retain continuous UVs even where the colour changes.
     const cap = top - 0.12
     for (let y = 0.6; y < cap; ) {
-      const up = Math.min(cap, y + (rand(1) < 0.5 ? 0.15 : 0.225))
-      let x = 0
-      const run = (end: number, finish: Coat) => {
-        const to = Math.min(w, Math.max(x, end))
-        if (to > x) panel(x, to, y, up, finish, 0.98, up === cap ? 0.78 : 1)
+      const up = Math.min(cap, (Math.round(y * 13) + (rand() < 0.5 ? 2 : 3)) / 13)
+      for (let x = 0; x < w; ) {
+        const to = Math.min(w, x + (terrace ? 0.36 + rand(1.02) : 0.65 + rand(1.7)))
+        const mix = rand()
+        const finish = terrace ? terraceRepair((x + to) / 2, y + rand(0.61) - 0.22, mix) : bankRepair(y, mix)
+        panel(x, to, y, up, finish, 0.86 + rand(0.21), up === cap ? 0.78 : 1)
         x = to
-      }
-      if (terrace) {
-        run(2.05 + y * 0.6 + rand(0.62), y < 2.13 ? buff : grey)
-        run(4.4 + rand(0.55), grey)
-        run(6.4 + rand(0.9), y > 1.4 && y < 2.35 ? buff : aged)
-        run(7.8 + rand(0.46), y < 1.2 ? buff : grey)
-        run(9.5 + rand(0.69), y > 1.97 ? buff : aged)
-        run(w, grey)
-      } else {
-        while (x < w) run(x + 0.82 + rand(2.1), rand(1) < y / 4 ? rose : aged)
       }
       y = up
     }
@@ -113,8 +130,28 @@ function masonry(k: Kit, w: number, top: number, kind: Kind) {
   // Close the ends at the corners and leave narrow joints between coping stones.
   for (const x of [0, w]) k.box(x, top / 2 - 0.15, 0, 0.024, top + 0.06, 0.29, terrace ? '#998a6c' : '#9c6c53')
   const n = Math.ceil(w / 1.32)
-  for (let i = 0; i < n; i++)
-    k.box(((i + 0.5) * w) / n, top - 0.06, 0, w / n - 0.006, 0.12, 0.375, high ? '#a5907c' : 'portland:#e2ded1')
+  const coping = ['portland:#e2ded1', 'portland:#d1cfc3', 'portland:#c7c5b7']
+  for (let i = 0; i < n; i++) {
+    const tint = high ? '#a5907c' : coping[Math.floor(rand(coping.length))]
+    k.box(((i + 0.5) * w) / n, top - 0.06, 0, w / n - 0.006, 0.12, 0.375, tint)
+  }
+}
+
+// Small tufts rooted in the joints, distinct from the garden growth
+// over the parapet. Stay within the existing trailing ivy's projection.
+function wallLeaves(k: Kit, x: number, y: number, width: number) {
+  const rand = rng(Math.round(x * 100))
+  const { tints, light = 1 } = foliage(y < 2 ? '#809943' : '#72893f')
+  for (let i = 0; i < 16; i++) {
+    const side = rand() - 0.5
+    const rise = (0.61 - rand()) * width
+    leafCard(
+      k,
+      (u, v) => [x + width * (0.14 * u + side * v), y + rise * v, half + 0.014 + 0.1 * v],
+      tints[i % tints.length],
+      [0.52 * light, 1.2 * light]
+    )
+  }
 }
 
 function ivy(k: Kit, x: number, drop: number, spread: number) {
@@ -149,11 +186,20 @@ export function clareBankWall(k: Kit, points: Vec2[]) {
         masonry(k, w, top, kind)
         if (kind === 'windows') k.box(w / 2, top - 0.14, -w / 2, w - 0.16, 0.13, w - 0.16, '#675f55')
         if (kind === 'terrace') {
+          // Two exposed lengths of pale footing north of the outlet.
+          for (const x of [0.64, 1.8]) k.box(x, 0.043, 0.15, 1.147, 0.19, 0.054, 'portland:#aba28c')
           k.box(2.6, 0.047, 0.153, 0.42, 0.21, 0.018, '#322f25')
+          wallLeaves(k, 8.24, 2.68, 0.46)
+          wallLeaves(k, 12.08, 1.62, 0.65)
           ivy(k, 10.3, 2.5, 0.68)
         }
         if (kind === 'garden') ivy(k, 1.3, 1.2, 0.93)
         if (kind === 'bank') {
+          wallLeaves(k, 1.32, 1.43, 0.84)
+          wallLeaves(k, 3.18, 1.76, 0.76)
+          wallLeaves(k, 6.94, 1.91, 0.92)
+          wallLeaves(k, 13.6, 2.25, 0.63)
+          wallLeaves(k, 17.93, 1.39, 0.86)
           ivy(k, 10.7, 1.36, 2.06)
           ivy(k, 15.7, 0.83, 1.46)
         }

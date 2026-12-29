@@ -18,6 +18,7 @@ import {
   flatDormer,
   gableBack,
   gauged,
+  headAt,
   inward,
   iron,
   lead,
@@ -28,9 +29,9 @@ import {
   ridge,
   sheet,
   shafted,
+  sooty,
   stoneDoor,
   up,
-  wall,
   weathered,
   windowWall,
   type Light,
@@ -208,8 +209,9 @@ function streetLamps(k: Kit, w: number) {
     k.rod(x, y, mount, x, y, reach, 0.028, iron, 7)
     k.rod(x, y - 0.34, mount, x, y, 0.39, 0.022, iron, 6)
     if (x > 0) k.box(x, foot + 0.12, 0.05, 0.16, 0.28, 0.14, iron)
-    k.ball(x, y, reach, 0.27, 0.27, 0.27, 'glass:#b9c5c6')
-    k.cyl(x, y, reach, 0.3, 0.3, 0.05, 'metal:#666761', 16)
+    // Frosted globes with a narrow equatorial band on both approaches.
+    k.ball(x, y, reach, 0.27, 0.27, 0.27, '#d1d2c7')
+    k.cyl(x, y, reach, 0.286, 0.286, 0.034, 'enamel:#52554f', 16)
     k.cyl(x, y + 0.23, reach, 0.1, 0.18, 0.08, 'metal:#a1a4a0', 12)
   }
 }
@@ -329,16 +331,17 @@ function oriel(k: Kit) {
           ]
         )
         k.box(w / 2, 5.99, 0.03, w + 0.1, 0.1, 0.22, dress)
-        k.box(w / 2, 6.09, 0.07, w + 0.18, 0.1, 0.3, dress)
+        k.box(w / 2, 6.09, 0.07, w + 0.18, 0.1, 0.3, sooty)
         k.box(w / 2, 6.16, 0.09, w + 0.22, 0.05, 0.35, weathered)
         k.box(w / 2, 6.36, -0.05, w, 0.36, 0.2, dress)
         const merlons = front ? [0.15, w / 2 - 0.22, w / 2 + 0.22, w - 0.15] : [w / 2]
-        k.box(w / 2, 6.555, -0.04, w, 0.06, 0.27, weathered)
+        k.box(w / 2, 6.555, -0.04, w, 0.06, 0.27, sooty)
         for (const x of merlons) {
           const width = front ? 0.245 : 0.32
           k.box(x, 6.72, -0.05, width, 0.38, 0.2, dress)
-          k.box(x, 6.62, 0.04, width - 0.025, 0.17, 0.125, 'portland:#b2a38d')
-          k.box(x, 6.86, -0.035, width + 0.045, 0.055, 0.27, dress)
+          // The small brackets taper back into the parapet below each cap.
+          k.box(x, 6.53, 0.04, width - 0.025, 0.32, 0.09, 'portland:#b2a38d', 0.24)
+          k.box(x, 6.86, -0.035, width + 0.045, 0.055, 0.27, sooty)
           k.box(x, 6.93, -0.05, width + 0.085, 0.075, 0.33, weathered)
           k.box(x, 6.98, -0.05, width, 0.05, 0.2, weathered)
         }
@@ -423,7 +426,15 @@ function riverFront(k: Kit, w: number, base: number, step: (x: number) => number
   course(k, w, (base + 0.5) / 2, 0.5 - base, 0.06, bank)
   course(k, w, 0.54, 0.09, 0.04, 'portland:#c4b7a4')
   quoins(k, 0, 1, 0.7, eaves - 0.2)
-  coping(k, line.slice(0, 3))
+  coping(k, line.slice(0, 3), 'portland:#999b91')
+  // A darker inner fillet runs under the sloping stones above the
+  // oriel. Its width is estimated from the Bridge Street view (5337194).
+  for (const i of [0, 1]) {
+    const [x, y] = line[i],
+      [u, v] = line[i + 1]
+    const angle = Math.atan2(v - y, u - x)
+    k.box((x + u) / 2, (y + v) / 2 - 0.141, -0.03, Math.hypot(u - x, v - y), 0.079, 0.15, sooty, 0, 0, angle)
+  }
   gableBack(k, line.slice(0, 3), eaves, bank)
   k.box(-0.02, eaves - 0.1, -0.05, 0.6, 0.34, 0.44, dress)
   for (const [x, y] of [
@@ -604,7 +615,10 @@ const middle = (a: Vec2, b: Vec2): Vec2 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2
 // cheeks and ridge run into the north roof, below the main ridge.
 function northDormer(k: Kit) {
   k.at(15.65, 8.14, -0.52, 0, () => {
-    flatDormer(k, 0, 0, 0, { w: 1.38, h: 1.03, depth: 1.18, paint: '#d6cdbd', cheek: 'metal:#53544e' })
+    flatDormer(k, 0, 0, 0, { w: 1.38, h: 1.03, depth: 1.18, paint: '#adaeaa', cheek: 'metal:#53544e' })
+    // A dark fascia under the tiled hip and a short top light on the right.
+    k.box(0, 1.035, 0.096, 1.6, 0.088, 0.1, 'enamel:#453932')
+    k.box(0.4, 0.64, 0.052, 0.36, 0.038, 0.038, '#c4c4ba')
     const left: Point = [-0.84, 1.13, 0.17],
       right: Point = [0.84, 1.13, 0.17],
       apex: Point = [0, 1.68, -0.59],
@@ -616,6 +630,40 @@ function northDormer(k: Kit) {
   })
 }
 
+// The apex and the masonry just under the coping are darker than the
+// centre. Grade the existing Flemish courses in wall space, including
+// the lime joints. The extent of the staining is estimated from 4512653.
+function blindGable(k: Kit, line: Vec2[]) {
+  const [left, peak, right] = line.slice(1)
+  const brick = historicBrick.gable
+  const point = (rise: number, column: number): Point => {
+    const x = left[0] + ((right[0] - left[0]) * column) / 4
+    return [x + rise * (peak[0] - x), eaves + rise * (peak[1] - eaves), 0]
+  }
+  const bands: [number, number[]][] = [
+    [0, [1, 1, 1, 1, 1]],
+    [0.23, [0.74, 1.13, 1.14, 0.86, 0.62]],
+    [0.47, [0.53, 0.84, 1.14, 0.89, 0.43]],
+    [0.65, [0.36, 0.74, 0.57, 0.86, 0.34]],
+    [0.82, [0.28, 0.52, 0.71, 0.41, 0.24]],
+  ]
+  for (let j = 0; j < bands.length; j++) {
+    const [low, shade] = bands[j]
+    for (let i = 0; i < 4; i++) {
+      const a = point(low, i),
+        b = point(low, i + 1)
+      if (j === bands.length - 1) {
+        k.tri(a, b, [...peak, 0], brick, undefined, [shade[i], shade[i + 1], 0.27])
+      } else {
+        const [high, tint] = bands[j + 1]
+        const c = point(high, i + 1)
+        k.tri(a, b, c, brick, undefined, [shade[i], shade[i + 1], tint[i + 1]])
+        k.tri(a, c, point(high, i), brick, undefined, [shade[i], tint[i + 1], tint[i]])
+      }
+    }
+  }
+}
+
 // Seen over the Old Lodge on 4 June 2015 (Geograph 4512653). The brickwork
 // above the two windows is blind. Older, heavily pointed masonry below
 // them meets the red return on a rake. Cut both colours in the same plane.
@@ -623,7 +671,20 @@ function lodgeGable(k: Kit, w: number, base: number, line: Vec2[]) {
   const joint = 6.72,
     end = w - 1.55,
     { gable, repair } = historicBrick
-  wall(k, w, joint, line, gable)
+  const arched = {
+    x: 18.05,
+    sill: 4.7,
+    w: 0.96,
+    h: 1.4,
+    lights: 2,
+    arch: { rise: 0.45, crown: 0.24 },
+    jamb: 0.18,
+    tone: 'portland:#b7a68b',
+    ground: 'glass:#454848',
+    plain: true,
+  }
+  sheet(k, [0, joint, 0], [w, joint, 0], [w, eaves, 0], [0, eaves, 0], gable)
+  blindGable(k, line)
   windowWall(
     k,
     end,
@@ -634,21 +695,45 @@ function lodgeGable(k: Kit, w: number, base: number, line: Vec2[]) {
     ],
     repair,
     [
-      { x: 20.4, sill: 4.6, w: 1.4, h: 1.53, lights: 2, jamb: 0.13, bare: true, tone: weathered },
-      { x: 19.7, sill: 1.5, w: 1.9, h: 1.5, lights: 4, hood: 'square' },
+      // Two slender divisions are visible below the projecting label.
       {
-        x: 18.05,
-        sill: 4.7,
-        w: 0.96,
-        h: 1.4,
-        lights: 2,
-        arch: { rise: 0.45, crown: 0.24 },
-        hood: 'brick',
-        jamb: 0.18,
-        tone: weathered,
+        x: 20.4,
+        sill: 4.6,
+        w: 1.4,
+        h: 1.53,
+        lights: 3,
+        jamb: 0.13,
+        bare: true,
+        plain: true,
+        hood: 'square',
+        tone: 'portland:#baa991',
+        ground: 'glass:#292d2d',
       },
+      { x: 19.7, sill: 1.5, w: 1.9, h: 1.5, lights: 4, hood: 'square' },
+      arched,
     ]
   )
+  // Follow stoneLight's twelve head segments. Run the pale bed joints
+  // radially around the arch, roughly 31 brick ends across the curve.
+  const spring = arched.sill + arched.h - arched.arch.rise
+  const arc = (i: number, depth: number): Point => {
+    const t = -Math.cos((Math.PI * i) / 12)
+    return [
+      arched.x + t * (arched.w / 2 + arched.jamb + depth),
+      spring + headAt(t, arched.arch.crown) * (arched.arch.rise + arched.jamb + depth),
+      0.012,
+    ]
+  }
+  for (let i = 0; i < 12; i++) {
+    const a = (i * 31 * 0.075) / 12,
+      b = ((i + 1) * 31 * 0.075) / 12
+    sheet(k, arc(i, 0.16), arc(i, 0), arc(i + 1, 0), arc(i + 1, 0.16), historicBrick.arch, [
+      [0.19, a],
+      [0.03, a],
+      [0.03, b],
+      [0.19, b],
+    ])
+  }
   // The rake steps out by a header at a time.
   let y = base
   for (const [high, returnWidth] of [
@@ -722,15 +807,15 @@ const model: BuildingDetail = {
       ]
       lodgeGable(k, w, base, line)
       northDormer(k)
-      coping(k, line.slice(1))
+      coping(k, line.slice(1), 'portland:#b0afa1')
       gableBack(k, line.slice(1), eaves, rose)
       k.box(w / 2 - 3, eaves - 0.07, 0.05, w - 6, 0.14, 0.22, dress)
       quoins(k, w, -1, 0.6, eaves - 0.2)
       // In the north view a square shaft with paired pots rises behind the
       // Old Lodge. Keep the measured ridge and the existing stack position.
       block(k, 11.08, 12.12, -0.93, 0.09, eaves - 0.4, 13.12, historicBrick.repair)
-      k.box(11.6, 12.67, -0.42, 1.12, 0.12, 1.1, historicBrick.gable)
-      k.box(11.6, 13.19, -0.42, 1.26, 0.22, 1.24, historicBrick.repair)
+      k.box(11.6, 12.67, -0.42, 1.12, 0.12, 1.1, historicBrick.stack)
+      k.box(11.6, 13.19, -0.42, 1.26, 0.22, 1.24, historicBrick.stack)
       for (const s of sides) {
         const x = 11.6 + s * 0.27,
           pot = s > 0 ? '#ad5544' : '#766e62'

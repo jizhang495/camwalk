@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { limestone } from '../limestone'
 import { windowGlass } from '../wallPanel'
 import { collegeGlazing } from './collegeGlazing'
 
@@ -446,10 +447,15 @@ export function sash(k: Kit, x: number, y: number, w: number, h: number, riverBa
 
 export function riverfront(k: Kit, x: number, w: number, bays: number, ordinal: number) {
   const { ketton, trim, weathered } = riverStone
+  // Darkened recesses below the cornice and the sash hoods remain
+  // visible even in overcast light. Keep the exposed pilasters pale.
+  // https://www.geograph.org.uk/photo/712555 and /photo/7790512
+  const sheltered = limestone('#af9b7e', 0.38)
   rail(k, x, w, bays, riverStone)
   k.box(x, cornice - 0.154, 0.151, w, 0.086, 0.298, 'metal:#928a7e')
+  k.box(x, 10.962, 0.035, w, 0.185, 0.13, sheltered)
   k.box(x, 1.382, 0.026, w, 4.417, 0.09, weathered)
-  k.box(x, 7.37, -0.036, w, 7.468, 0.108, ketton)
+  k.box(x, 7.37, -0.036, w, 7.468, 0.108, limestone('#cdbda1', 0.13))
   k.box(x, 3.473, 0.096, w, 0.195, 0.262, weathered)
   k.box(x, 3.648, 0.137, w, 0.161, 0.334, trim)
   k.box(x, 0.382, 0.061, w, 0.136, 0.197, trim)
@@ -460,7 +466,7 @@ export function riverfront(k: Kit, x: number, w: number, bays: number, ordinal: 
     sash(k, u, 1.911, 1.169, 2.091, bay)
     sash(k, u, 5.322, 1.201, 2.781, bay)
     sash(k, u, 9.309, 1.173, 1.785, bay)
-    arch(k, u, 7.09, 0.179, 0.932, 0.419, 0.142, weathered, ketton, false, 0.216)
+    arch(k, u, 7.09, 0.179, 0.932, 0.419, 0.142, sheltered, ketton, false, 0.216)
     k.box(u, 7.034, 0.138, 2.123, 0.135, 0.32, trim)
     k.box(u, 7.051, 0.229, 0.343, 0.657, 0.265, ketton)
     const pier = u - step / 2 + 0.032

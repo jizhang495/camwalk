@@ -26,8 +26,11 @@ import {
 const door = -0.136
 const library = [-20.97, -17.16, -13.37, -9.63, -6.497, -3.414]
 const hall = [4.17, 8.494, 12.838, 17.253]
-const brick = 'brick:#b27a63'
-const fired = 'brick:#92553f'
+// The north wall and its stacks are a muted russet with pale joints.
+// Compensate for the red already present in the stretcher maps.
+// https://www.geograph.org.uk/photo/7790512 and /photo/712555
+const brick = 'brick:#c2f6ff:#a89e8f:0.85'
+const fired = 'brick:#a8cfd8:#8e8479:0.85'
 
 function porch(k: Kit) {
   // Compress the splayed flight into the threshold until a walkable stair
