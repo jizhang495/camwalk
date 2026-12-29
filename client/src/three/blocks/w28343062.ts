@@ -6,6 +6,7 @@ import { coat, soldiers, type Point } from '../regional/homeFinish'
 import { panel, windowGlass } from '../wallPanel'
 import { masonry, opening, sheet, stroke } from './botolphMasonry'
 import { haddonWest } from './sedgwickNorthRange'
+import { courtBrick, courtEnd, museumDoor } from './haddonCourt'
 import type { BuildingDetail, Elevation } from './types'
 
 // T. G. Jackson's Downing Street range, Tennis Court Road corner and old court entrance.
@@ -709,18 +710,22 @@ export default {
   roof: 'slate:#d7b7ad',
   facade(k, face) {
     const { w, h, x, z } = face
+    if (Math.hypot(x - 261.35, z - 126.625) < 0.15) return true // Haddon court end
     if (w > 40) street(k, face)
     else if (w > 35 && x < 230) k.at(-w / 2, 0, 0, 0, () => tennisCourt(k, w, h))
     else if (x < 241 && w < 2) {
       courtDoor(k)
       for (const lo of [7.264, 11.038]) light(k, 0, lo, lo + 2.781, 1.463)
     } else if (x > 254 && z > 125) {
+      if (w < 4 && z < 135) panel(k, 0, h / 2, 0.021, w, h, courtBrick)
       if (w > 5) {
         gable(k, 0, h, w)
         for (const s of sides)
           for (const lo of [1.053, 5.519, 10.765]) light(k, s * 1.132, lo, lo + 3.093, 1.437)
       } else {
-        for (const lo of [1.685, 6.358, 10.915]) light(k, 0, lo, lo + 2.566, Math.min(w - 0.433, 1.963))
+        const doorway = x > 256.55 && x < 260 && z > 133 && Math.abs(face.yaw - 0.437) < 0.1
+        for (const lo of doorway ? [6.358, 10.915] : [1.685, 6.358, 10.915])
+          light(k, 0, lo, lo + 2.566, Math.min(w - 0.433, 1.963))
       }
       for (const y of [4.43, 9.852, h - 0.179]) k.box(0, y, 0.042, w, 0.169, 0.235, stone)
     } else if (x < 250 && z < 160 && w > 4) {
@@ -735,6 +740,8 @@ export default {
     return true
   },
   extra(k, _, h) {
+    courtEnd(k, -1)
+    museumDoor(k)
     // Lead-clad stair turret at the inside corner of the court.
     k.cyl(240.115, h - 0.036, 138.962, 2.25, 2.25, 0.415, trim, 8)
     k.cyl(240.115, h + 1.792, 138.962, 0.052, 2.372, 3.49, 'metal:#858990', 8)

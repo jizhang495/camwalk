@@ -11,12 +11,19 @@
       "address": "Downing Site, Downing Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/6885205",
       "windows": "Colin Smith, 6 June 2021. Canted stone bays with three tiers of leaded lights, brick piers and a clock above the centre. This footprint covers the middle three bays between the museum wings."
+    },
+    {
+      "name": "Haddon Library from the Downing Site Quadrangle",
+      "address": "Downing Site, south face of the Downing Street gateway",
+      "source": "https://commons.wikimedia.org/wiki/File:University_of_Cambridge_-_Downing_Site_Quadrangle_-_geograph.org.uk_-_6885212.jpg",
+      "windows": "Colin Smith, 6 June 2021, CC BY-SA 2.0. The court side has five flat groups of four lights with stone mullions, two transoms and fine leading. Curved and triangular hoods alternate above the banded brick buttresses. Five white dormers and a louvred clock rise over the arcade."
     }
   ],
-  "lastVerified": "2026-12-17",
+  "lastVerified": "2026-12-29",
   "issues": [
     "The camera faces OSM gate n311289669 from w28342992. The closed leaves follow the 2015 photograph and retain the solid collision boundary. The real central gate was open in the 2021 view.",
     "Pier spacing, materials, gate scrollwork and the clock are estimates. The ornamental carving is simplified. The outer blind arches and turrets extend onto the adjoining museum footprints.",
+    "The court openings taper to the existing street gates. The 3.96 m spacing and 3.56 m springing height at the court end are estimates constrained by the mapped museum walls. The vault mouldings, stone carving and shared ridge belfry are approximate. Both dials show about 11.21 based on the court view.",
     "This stop shows the site entrance. The library is upstairs. See https://www.haddon.lib.cam.ac.uk/about-the-library/accessibility for visitor access."
   ]
 }
