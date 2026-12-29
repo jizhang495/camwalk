@@ -2,12 +2,13 @@ import type { Feature, Vec2 } from '../../geo'
 import { rng } from '../../art/pixel'
 import { elevation } from '../blocks/botolphMasonry'
 import { foundationLevel } from '../foundations'
-import { rigid, type Kit } from '../kit'
+import { later, rigid, type Kit } from '../kit'
+import { foliage, leafSprays, leafyShrub } from '../plants'
 import { walkHeight } from '../walkHeight'
 import { broadTree, type Tree } from './castleEndTrees'
 import { coat } from './homeFinish'
-import { boards } from './maltingLaneParts'
-import { pier, wallAlong, white } from './newnhamHouseParts'
+import { boards, ivy } from './maltingLaneParts'
+import { pier, wallAlong } from './newnhamHouseParts'
 import {
   border,
   cornerPanel,
@@ -19,17 +20,19 @@ import {
   house,
   laneHigh,
   laneWall,
+  lowWall,
   pergola,
+  pergolaBend,
   pergolaHigh,
   pergolaWall,
   pierHigh,
   pierSize,
   plan,
+  postDepth,
   roadHigh,
   roadWall,
   shrubs,
   trunks,
-  wallEnd,
   wallThick,
   yardGate,
   yews,
@@ -49,7 +52,7 @@ const grey = coat('gault:#a59b86'),
   old = coat('gault:#9b8a6c'),
   brown = coat('gault:#8d7560'),
   worn = coat('gault:#7f6a55'),
-  red = coat('gault:#a4765f'),
+  red = { tint: 'mixedStock:#ffdecb:#ac9785:0.63', scale: 1, gain: 1.15 },
   silver = '#aaa69b',
   setts = 'setts:#dccfc3'
 
@@ -140,11 +143,9 @@ function hedges(k: Kit) {
 }
 
 function laneSide(k: Kit, site: Feature) {
-  const west = Math.hypot(pergolaWall[1][0] - pergolaWall[0][0], pergolaWall[1][1] - pergolaWall[0][1])
-  wallAlong(k, site, pergolaWall, laneHigh, wallThick, red)
-  wallAlong(k, site, [wallEnd, pergolaWall[0]], laneHigh, wallThick, red)
-  wallAlong(k, site, laneWall.slice(0, 2), laneHigh, wallThick, old)
-  wallAlong(k, site, laneWall.slice(1), laneHigh, wallThick, brown)
+  wallAlong(k, site, pergolaWall, lowWall, wallThick, red)
+  wallAlong(k, site, laneWall.slice(0, 3), laneHigh, wallThick, old)
+  wallAlong(k, site, laneWall.slice(2), laneHigh, wallThick, brown)
   wallAlong(k, site, eastWall.slice(0, 2), laneHigh, wallThick, brown)
   wallAlong(k, site, eastWall.slice(1), laneHigh - 0.1, wallThick, worn)
   // The gate of the garden path stands open.
@@ -159,30 +160,43 @@ function laneSide(k: Kit, site: Feature) {
   // Brick piers on the wall carry a long white beam. Dark timbers run back to the house.
   const level = foundationLevel(site)
   const spot = (d: number): Vec2 => {
-    const i = d < west ? 1 : 2,
+    const i = d < pergolaBend ? 1 : 2,
       [a, b] = [pergolaWall[i - 1], pergolaWall[i]],
       l = Math.hypot(b[0] - a[0], b[1] - a[1]),
-      t = (d - (i === 1 ? 0 : west)) / l
+      t = (d - (i === 1 ? 0 : pergolaBend)) / l
     return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
   }
   const ground = (p: Vec2) => walkHeight(...p) - level
   for (const d of pergola) {
     const p = spot(d),
-      foot = ground(p) + laneHigh - 0.06,
+      foot = ground(p) + lowWall,
       [q, r] = [spot(d - 0.1), spot(d + 0.1)]
     elevation(k, site, q, r, () => {
-      pier(k, 0, -0.225, 0.45, 0.44, foot, pergolaHigh - 0.3, red)
-      // As far as the south wall of the house, or a post in the court.
-      const back = d < west ? Math.max(0.5, southGap(p) + 0.02) : 1.6
-      k.box(0, pergolaHigh + 0.05, -back / 2, 0.12, 0.2, back + 0.3, 'matte:#4c4238')
-      if (d >= west) k.box(0, (pergolaHigh + foot - laneHigh) / 2, -back + 0.1, 0.14, pergolaHigh - foot + laneHigh, 0.14, 'matte:#4c4238') // prettier-ignore
+      pier(k, 0, -0.19, 0.36, 0.36, foot, pergolaHigh - 0.2, red)
+      // The western bays stand free of the house on timber posts.
+      const back = d < pergolaBend ? postDepth + 0.1 : southGap(p) + 0.06
+      k.box(0, pergolaHigh + 0.04, -back / 2, 0.12, 0.16, back, 'matte:#4c4238')
+      if (d < pergolaBend) {
+        const base = ground(p) - 0.08
+        k.box(0, (pergolaHigh + base) / 2, -postDepth, 0.14, pergolaHigh - base, 0.14, 'matte:#4c4238')
+      }
     })
   }
   for (const [from, to] of [
-    [0.02, west],
-    [west, pergola[pergola.length - 1] + 0.35],
+    [0.02, pergolaBend],
+    [pergolaBend, pergola[pergola.length - 1] + 0.35],
   ])
-    elevation(k, site, spot(from), spot(to), (w) => k.box(0, pergolaHigh - 0.15, -0.09, w, 0.29, 0.13, white))
+    elevation(k, site, spot(from), spot(to), (w) => {
+      // Only the front board catches the light. The timber below sits back
+      // over the piers, mostly in the shadow of the overhanging chestnut.
+      k.box(0, pergolaHigh - 0.1, -0.2, w, 0.2, 0.15, 'weatheredOak:#746357')
+      k.box(0, pergolaHigh - 0.06, -0.115, w, 0.12, 0.03, '#bab7a8')
+    })
+  // Leaves spill over the eastern end of the wall in the June view.
+  elevation(k, site, spot(9.5), spot(12.2), (w, _, grade) => {
+    ivy(k, [-w / 2, w / 2], [grade(0), 3.2], { seed: 17, per: 42, size: 0.5 })
+    leafyShrub(k, [0.4, 1.34, -0.13], 1.2, 1.58, foliage('#839648'), { seed: 24, cards: 93 })
+  })
   boardFence(k, fence, fenceHigh, '#6f6658')
   // Joints of the upright boards on the side of the lane.
   along(k, fence, 0.24, () => k.box(0, 1, 0.017, 0.014, 1.6, 0.012, 'matte:#5b5244'))
@@ -227,6 +241,61 @@ const trees: Tree[] = [
   // Horse chestnut over the west end of the pergola.
   { ...tall, ...trunks.chestnut, h: 8.6, clear: 2.3, r: 3.6, tints: ['#8fae5c', '#7d9d4e', '#a2bd6c', '#6c8b45'], limbs: 11, stems: 1 }, // prettier-ignore
 ]
+
+// High first returns and clear last returns continue over the lane. Keep the
+// stem in the garden and carry one low bough out above the white cross beam.
+function overLane(k: Kit) {
+  const [x, z] = trunks.chestnut.at,
+    leaves = foliage('#668742'),
+    r = rng(8337677)
+  rigid(k, k.ground(x, z), () => {
+    k.rod(x, 2.36, z, x + 0.95, 3.46, z + 2.18, 0.115, tall.bark, 7)
+    k.rod(x + 0.95, 3.46, z + 2.18, x + 2.2, 4.48, z + 4.08, 0.074, tall.bark, 6)
+    for (const [dx, y, dz, radius] of [
+      [1.45, 3.63, 3.22, 1.28],
+      [2.64, 3.96, 3.55, 1.08],
+      [2.2, 4.48, 4.08, 1.34],
+      [3.05, 4.72, 5.28, 1.28],
+    ]) {
+      k.rod(x + 2.2, 4.48, z + 4.08, x + dx, y - 0.18, z + dz, 0.035, tall.bark, 5)
+      leafSprays(k, [x + dx, y, z + dz], radius, leaves, r, 190)
+    }
+    // The lower spray hangs over the beam, without a new stem in the lane.
+    k.rod(x + 2.2, 4.48, z + 4.08, x + 3.54, 2.9, z + 3.64, 0.025, tall.bark, 5)
+    for (const [dx, y, dz] of [
+      [3.23, 3.45, 3.83],
+      [3.55, 2.96, 3.69],
+      [3.72, 2.55, 3.73],
+    ])
+      leafSprays(k, [x + dx, y, z + dz], 0.62, leaves, r, 98)
+  })
+}
+
+/** Loose sprays above the planted strip between the wings. The trunk is
+ * hidden in the June photograph, so take the shoots from the existing bed. */
+function courtShoots(k: Kit) {
+  const x = -326.6,
+    z = 507.6,
+    r = rng(6721782)
+  const leaves = foliage('#8ba458'),
+    bark = 'bark:#685b49'
+  rigid(k, k.ground(x, z), () => {
+    k.rod(x, 1.3, z, x + 0.1, 3.54, z + 0.15, 0.065, bark, 6)
+    for (const [dx, y, dz, radius] of [
+      [-1.4, 3.25, 0.45, 1.1],
+      [-0.75, 4.65, -0.3, 1.32],
+      [0.34, 5.8, 0.1, 1.36],
+      [1.35, 4.85, 1.15, 1.17],
+      [1.85, 3.91, 1.52, 0.95],
+      [0.8, 3.03, 0.98, 1.06],
+    ]) {
+      k.rod(x + 0.1, 3.54, z + 0.15, x + dx, y, z + dz, 0.028, bark, 5)
+      for (const side of [-1, 1])
+        k.rod(x + dx, y, z + dz, x + dx + side * 0.48, y + 0.51, z + dz + 0.28, 0.012, bark, 4)
+      leafSprays(k, [x + dx, y, z + dz], radius, leaves, r, 116)
+    }
+  })
+}
 
 function eastBorder(k: Kit) {
   const r = rng(911)
@@ -278,6 +347,8 @@ export function grounds(k: Kit, site: Feature) {
   hedges(k)
   laneSide(k, site)
   eastBorder(k)
+  later(k, () => overLane(k))
+  later(k, () => courtShoots(k))
   for (const t of trees) {
     broadTree(k, t)
     // The stem narrows gradually above the fork.

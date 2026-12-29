@@ -32,19 +32,23 @@ export const house = {
   /** West wing, its south end behind the lane wall and the low rooms west of it. */
   court: 16.41,
   west: 21.2,
-  wing: 24.35,
+  // Treat the mapped corner as including the pergola. Set the wing back, keeping
+  // the return and the lean-to together. See the eastward view in Geograph 8337677.
+  wing: 22.05,
   rooms: 25.85,
   annex: { from: 8.6, to: 19.2, out: 28.86 },
 }
 
-// The lane wall, from the west wing to the corner of Newnham Road, by its outer face.
-// It keeps 2 m from the middle of the lane, except along the mapped house.
+// John Sutton's view of 9 June 2026 (Geograph 8337677) puts the first three
+// piers opposite Little Newnham, starting at the end of the narrow footway.
+// Estimate the wall line and height from the piers' feet and brick courses.
 export const pergolaWall: Vec2[] = [
-  [-337.7, 509.3],
-  [-328.2, 509],
-  [-324.9, 508.77],
+  [-343.25, 506.78],
+  [-337.35, 507.52],
+  [-330.9, 507.68],
 ]
 export const laneWall: Vec2[] = [
+  pergolaWall[2],
   [-324.9, 508.77],
   [-322.4, 508.6],
   [-311.6, 507.5],
@@ -66,11 +70,16 @@ export const eastWall: Vec2[] = [
 export const wallThick = 0.36
 export const laneHigh = 2.3
 /** Middle of each pier on the wall, in metres from its west end. */
-export const pergola = [0.3, 2.75, 5.2, 7.65, 10.1, 12.55]
-export const pergolaHigh = 4.25
-/** Short end of the pergola beside the west rooms, and the fence of the garden beyond. */
-export const wallEnd: Vec2 = [-337.95, 507.7]
-export const fence: Vec2[] = [[-381, 506.75], [-342.8, 507.35], wallEnd]
+export const pergola = [0.3, 2.6, 4.9, 7.2, 9.5, 11.8]
+/** Wall below the coping above the lane, beam top above the house datum. */
+export const lowWall = 1.49
+export const pergolaHigh = 3.15
+/** Rear supports of the free-standing bays. The rest run back into the house. */
+const [first, bend] = pergolaWall
+export const pergolaBend = Math.hypot(bend[0] - first[0], bend[1] - first[1])
+const fromBeam = frameOf(first, bend)
+export const postDepth = 1.5
+export const fence: Vec2[] = [[-381, 506.75], pergolaWall[0]]
 export const fenceHigh = 1.85
 
 /** Wall on Newnham Road by its outer face, from the lane to the drive. Left to right from the road. */
@@ -203,9 +212,22 @@ const lodgeBox = (id: string, s: number, out: number, w: number, d: number, high
   solidBox('mogford-' + id, lodge, s, out, w, d, high)
 
 export const newnhamHouseEdges: Solid[] = [
-  ...wall('lane', [pergolaWall[1], ...laneWall], wallThick, laneHigh),
+  ...wall('lane', laneWall, wallThick, laneHigh),
   ...wall('east', eastWall, wallThick, laneHigh),
-  ...wall('end', [wallEnd, pergolaWall[0]], wallThick, laneHigh),
+  ...wall('pergola', pergolaWall, wallThick, lowWall + 0.11),
+  ...pergola
+    .filter((d) => d < pergolaBend)
+    .map((d, i) =>
+      solidBox(
+        'newnham-house-pergola-post-' + i,
+        fromBeam,
+        d - pergolaBend / 2,
+        -postDepth,
+        0.14,
+        0.14,
+        pergolaHigh - 0.3
+      )
+    ),
   // The open leaf of the garden gate.
   ...solidLine('newnham-house-leaf', leaf, 0.08, 1.8),
   ...solidLine('newnham-house-fence', fence, 0.1, fenceHigh, 6),
@@ -234,13 +256,14 @@ export const newnhamHouseEdges: Solid[] = [
 
 /**
  * Newnham House as it stands: the pedimented bay is 4.4 m wide in the photograph and in the
- * survey, 1.1 m less than on the map. The other corners keep their mapped places.
+ * survey, 1.1 m less than on the map. The south-west end follows the built
+ * wing. The low wall in front has a separate solid all the way to the fence.
  */
 export const newnhamHouseRing: Vec2[] = [
   [-341.5, 504.6],
   [-338.5, 504.1],
-  [-337.7, 509.3],
-  [-328.2, 509],
+  plan(house.rooms, house.wing),
+  plan(house.court, house.wing),
   [-329.9, 498],
   [-325.4, 497.3],
   [-324.8, 500.3],

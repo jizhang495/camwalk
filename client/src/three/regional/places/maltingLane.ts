@@ -1,12 +1,16 @@
 import type { Vec2 } from '../../../geo'
 import { rng } from '../../../art/pixel'
-import { terrain, type Kit } from '../../kit'
+import { absolute, terrain, type Kit } from '../../kit'
+import { clump } from '../../plants'
+import { leafDrift } from '../groveParts'
 import { noWaiting } from '../laidPavement'
 import { kerb, low, dropped, stationsOf, strip } from '../madingleyRoad'
+import { lane, laneLine } from '../maltingLanePlan'
+import { eastWall, laneWall, pergolaWall } from '../newnhamHousePlan'
 import { bins as wheeled, column, parked, stand } from '../parkerFurniture'
 import type { Place } from '../placePainters'
 import { boardFence } from '../placeParts'
-import { tuft } from '../ruralParts'
+import { beside } from '../ruralParts'
 import { tiled } from '../stationRoadParts'
 import {
   apron,
@@ -39,15 +43,17 @@ const tar = 'asphalt:#b0a89c',
   old = 'asphalt:#918d87',
   pale = 'asphalt:#c3bdb3',
   footTar = 'asphalt:#9c9791',
-  bricks = 'pavers:#8b8a88',
+  bricks = 'pavers:#a6ae9b',
   flags = 'pavement:#c9c2b3',
   basalt = 'stone:#666a6c',
   granite = 'stone:#a9a69f',
-  gutter = 'setts:#a4abb0',
+  gutter = 'setts:#77736a',
   cobbles = 'setts:#c2c7c9',
   white = 'marking:#d9d7cb',
   red = 'asphalt:#a9584e',
   steel = 'metal:#9aa0a1'
+
+const cottageKerb = southKerb.filter(([x]) => x >= lane.west && x <= lane.cottage)
 
 /** A pavement with its kerb. The ground stands to the left of the kerb line. */
 function footway(k: Kit, line: Vec2[], back: Vec2[], finish: string, edge: string, drops: Vec2[] = []) {
@@ -60,8 +66,21 @@ function* road(k: Kit) {
   yield
   for (const [s, right, long, wide, light] of patches) {
     const at = (u: number, v: number) => street.at(s + u * long, right + v * wide)
-    // Worn edges, none of them square.
-    tiled(k, [at(-0.5, -0.46), at(0.47, -0.5), at(0.5, 0.45), at(-0.45, 0.5)], light ? -0.009 : -0.0105, light ? pale : old) // prettier-ignore
+    // Breaks at the ends of the repairs beside the pergola.
+    const patch =
+      s > 72 && s < 85
+        ? [
+            at(-0.5, -0.4),
+            at(-0.18, -0.48),
+            at(0.39, -0.5),
+            at(0.49, -0.29),
+            at(0.46, 0.18),
+            at(0.5, 0.45),
+            at(-0.21, 0.5),
+            at(-0.46, 0.36),
+          ]
+        : [at(-0.5, -0.46), at(0.47, -0.5), at(0.5, 0.45), at(-0.45, 0.5)]
+    tiled(k, patch, light ? -0.009 : -0.0105, light ? pale : old)
   }
   tiled(k, setts, -0.006, cobbles, 0.82)
   yield
@@ -72,12 +91,27 @@ function* road(k: Kit) {
   footway(k, southKerb.slice(0, turn), southBack.slice(0, 3), footTar, granite)
   footway(k, southKerb.slice(turn - 1), southBack.slice(2), bricks, basalt, [[-316, 510]])
   yield
-  // Three rows of setts beside it.
-  terrain(k, () => strip(k, southKerb.slice(turn - 1), 0.01, 0.4, -0.004, -0.007, gutter))
+  // Keep the setts above the dark channel of the standard kerb at −5 mm.
+  terrain(k, () => {
+    strip(k, southKerb.slice(turn - 1), 0.01, 0.4, -0.001, -0.003, gutter)
+    // Litter caught under the chestnut and in the gutter opposite (8337677).
+    leafDrift(k, pergolaWall, 0.43, -0.005, '#af9367')
+    leafDrift(k, cottageKerb, 0.37, 0.004, '#a08a58')
+    leafDrift(
+      k,
+      [
+        [lane.loft, laneLine(lane.loft)],
+        [lane.piles, laneLine(lane.piles)],
+      ],
+      0.24,
+      0.022,
+      '#8c8d57'
+    )
+  })
   footway(k, northKerb, northBack, flags, granite)
   tiled(k, gateFlags, 0.045, flags)
   footway(k, westKerb, westBack, footTar, granite)
-  terrain(k, () => strip(k, westKerb.slice(-2), 0.01, 0.27, -0.004, -0.007, gutter))
+  terrain(k, () => strip(k, westKerb.slice(-2), 0.01, 0.27, -0.001, -0.003, gutter))
   footway(k, farKerb, farBack, footTar, granite)
   yield
   for (const line of yellow) noWaiting(k, line)
@@ -129,17 +163,30 @@ function noEntry(k: Kit) {
   k.cyl(0, 2.8, 0.06, 0.06, 0.06, 0.12, '#4d5254', 8)
 }
 
-/** Weeds and moss at the foot of the north wall, thickest before the pergola. */
+/** Short tufts in the joints, thickest under the pergola and by the drain. */
 function weeds(k: Kit) {
   const r = rng(733)
-  for (let i = 0; i < 30; i++) {
-    const s = i < 18 ? 51 + i * 1.5 + r() : 20 + i * 2.1 + r()
-    // Walls stand between 0.5 and 2.6 m from the line. Keep to the parts beside the lane.
-    const [x, z] = street.at(s, 0)
-    const wall = x > -307 ? 501.05 + 0.158 * (-268.7 - x) : x > -322.4 ? 507.3 + 0.0935 * (-308.75 - x) : 508.6 + 0.045 * (-322.4 - x) // prettier-ignore
-    if (Math.abs(x + 308) < 1.3 || x < -337 || z - wall < 0.4) continue
-    tuft(k, x, wall + 0.1, 0.13 + 0.16 * r(), i % 3 ? '#8fae5e' : '#7d9a52')
-  }
+  const tuft = (x: number, z: number, y: number, height: number) =>
+    clump(k, [x, k.ground(x, z) + y, z], height, 0.1 + r(0.13), r() > 0.33 ? '#90a959' : '#728344', {
+      seed: r(6.28),
+      cards: 6,
+    })
+  absolute(k, () => {
+    for (const line of [pergolaWall, laneWall, eastWall.slice(0, 2)]) {
+      const end = stationsOf(line).at(-1)! - 0.35
+      for (let s = 0.25; s < end; s += (line === pergolaWall ? 0.1 : 0.85) + r(0.54)) {
+        const { x, z } = beside(line, s, 0.04 + r(0.08))
+        tuft(x, z, -0.016, 0.08 + r(0.13))
+      }
+    }
+    for (let x = lane.piles; x < lane.loft; x += 0.12 + r(0.49))
+      tuft(x, laneLine(x) - 0.03 - r(0.06), 0.014, 0.04 + r(0.08))
+    const end = stationsOf(cottageKerb).at(-1)!
+    for (let s = 1; s < end; s += 0.24 + r(1.07)) {
+      const { x, z } = beside(cottageKerb, s, 0.03 + r(0.04))
+      tuft(x, z, -0.005, 0.04 + r(0.07))
+    }
+  })
 }
 
 function* paint(k: Kit) {

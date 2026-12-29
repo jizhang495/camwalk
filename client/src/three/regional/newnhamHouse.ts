@@ -473,7 +473,8 @@ function laneEnds(k: Kit, site: Feature) {
   )
   raked(k, site, [low, south + 0.06], [east, south + 0.06], 4.3, 5.7, ends)
   wall(k, site, [east, 17.5], [east, south], [[eaves, pale]], [], undefined, { from: 4.2 })
-  // West wing.
+  // The shorter return still has three bays between the lane and the court.
+  const interval = (wing - 14.46) / 3
   wall(k, site, [west, wing], [court, wing], ends, [[2.4, 1.5, 4.7, 5.95]], (holes, w, base) => {
     holes.forEach((o) => modern(k, o))
     downpipe(k, w / 2 - 0.16, base + 0.1, eaves)
@@ -487,9 +488,9 @@ function laneEnds(k: Kit, site: Feature) {
       [2.05, red],
       [eaves, pale],
     ],
-    [1.9, 5, 8.1].flatMap((d): [number, number, number, number][] => [
-      [d, 1.3, 1.1, 2.6],
-      [d, 1.3, 4.5, 5.8],
+    [0.5, 1.5, 2.5].flatMap((bay): [number, number, number, number][] => [
+      [bay * interval, 1.3, 1.1, 2.6],
+      [bay * interval, 1.3, 4.5, 5.8],
     ]),
     (holes) => holes.forEach((o) => modern(k, o))
   )
