@@ -264,19 +264,80 @@ export function southFront(k: Kit, mid: number, w: number) {
   }
 }
 
-// Mark Hurn, 21 March 2007. The east residence has tall French windows,
-// louvres above and a small iron guard directly over its central door.
+// Mark Hurn, 21 March 2007. The French windows have narrow sidelights
+// and five rows with a shallow head. Above, the louvres flank a wider
+// central pane. Only the east front is visible in this photograph.
 // https://www.geograph.org.uk/photo/372511
+function eastLights(k: Kit, x: number) {
+  for (const [foot, top, half] of [
+    [0.223, 3.119, 0.978],
+    [4.602, 5.88, 0.836],
+  ]) {
+    const lower = foot < 1
+    const glass = lower ? 'glass:#343d40' : x < 0 ? 'glass:#495d72' : 'glass:#40515a'
+    const height = top - foot
+    windowGlass(k, x, (foot + top) / 2, 0.102, half * 2, height, 3, lower, glass)
+    for (const s of [-1, 1]) {
+      const edge = x + s * half
+      const stile = x + s * (lower ? 0.629 : 0.531)
+      // The jamb and stout outer stiles return behind the finer bars.
+      block(k, [edge - 0.05, edge + 0.05], [foot, top], [0.006, 0.203], joinery, 'flr')
+      block(k, [stile - 0.042, stile + 0.042], [foot, top], [0.098, 0.176], joinery, 'flr')
+      const bar = x + s * (lower ? 0.318 : 0.697)
+      rect(k, bar - 0.014, bar + 0.014, foot, top, 0.133, joinery)
+    }
+    for (const y of lower ? [0.866, 1.448, 2.032, 2.614] : [5.22])
+      rect(k, x - half, x + half, y - 0.019, y + 0.019, 0.143, joinery)
+    for (const y of [foot, top])
+      block(k, [x - half, x + half], [y - 0.04, y + 0.04], [0.063, 0.174], joinery, 'ftu')
+    block(k, [x - half - 0.106, x + half + 0.106], [foot - 0.104, foot - 0.039], [0.006, 0.222], cap, 'flrtu')
+  }
+  // The sill runs beneath both shutters, with a fine drip at the head.
+  block(k, [x - 1.823, x + 1.823], [4.432, 4.506], [0.038, 0.243], cap, 'flrtu')
+  block(k, [x - 1.825, x + 1.825], [5.91, 5.967], [0.005, 0.219], joinery, 'flrtu')
+}
+
+// The red entrance sits back inside pale stone jambs, under a stepped
+// lintel. The landing and meeting stile are partly hidden in Hurn’s view.
+function eastEntrance(k: Kit, x: number) {
+  const paint = 'enamel:#9c2d23'
+  const stone = limestone('#cebc9c', 0.13)
+  rect(k, x - 0.811, x + 0.811, 0.011, 3.314, 0.093, '#312e2b')
+  for (const s of [-1, 1]) {
+    const a = x + s * 0.812,
+      b = x + s * 1.425
+    block(k, [Math.min(a, b), Math.max(a, b)], [-0.11, 3.32], [0.005, 0.301], stone, 'flr')
+    const jamb = x + s * 0.772
+    block(k, [jamb - 0.041, jamb + 0.041], [0.024, 3.317], [0.091, 0.207], joinery, 'flr')
+    const u = x + s * 0.364
+    rect(k, u - 0.356, u + 0.356, 0.028, 2.377, 0.115, paint)
+    rect(k, u - 0.278, u + 0.278, 1.105, 2.288, 0.125, 'glass:#293b40')
+    block(k, [u - 0.29, u + 0.29], [1.073, 1.112], [0.11, 0.154], paint, 'ftu')
+    rect(k, u - 0.348, u + 0.348, 2.518, 3.177, 0.108, 'glass:#364447')
+  }
+  k.box(x, 0.005, 0.152, 1.621, 0.066, 0.305, coping)
+  k.box(x, 2.446, 0.145, 1.504, 0.144, 0.111, joinery)
+  k.box(x, 2.845, 0.124, 0.034, 0.663, 0.044, joinery)
+  k.box(x, 3.23, 0.153, 1.514, 0.106, 0.122, joinery)
+  block(k, [x - 1.494, x + 1.494], [3.282, 3.37], [0.012, 0.36], cap, 'flru')
+  block(k, [x - 1.522, x + 1.522], [3.37, 3.623], [0.012, 0.322], stone, 'flr')
+  block(k, [x - 1.6, x + 1.6], [3.623, 3.686], [0.01, 0.436], cap, 'flrtu')
+  block(k, [x - 1.547, x + 1.547], [3.686, 3.977], [0.012, 0.362], coping, 'flr')
+}
+
 export function endFront(k: Kit, w: number, east: boolean) {
   const rise = east ? 0.098 : 0
   for (const s of [-1, 1]) {
     const x = rise + s * 4.127
-    sash(k, x, 1.671, 2.007, 2.896, true)
-    sash(k, x, 5.241, 1.687, 1.278)
+    if (east) eastLights(k, x)
+    else {
+      sash(k, x, 1.671, 2.007, 2.896, true)
+      sash(k, x, 5.241, 1.687, 1.278)
+    }
     block(k, [x - 1.071, x + 1.071], [3.131, 3.252], [0.063, 0.197], joinery, 'flru')
     for (const side of [-1, 1]) {
       const a = x + side * 0.648
-      rect(k, a - 0.029, a + 0.029, 0.243, 3.127, 0.137, joinery)
+      if (!east) rect(k, a - 0.029, a + 0.029, 0.243, 3.127, 0.137, joinery)
       const b = x + side * 1.324
       block(k, [b - 0.452, b + 0.452], [4.591, 5.903], [0.009, 0.119], joinery, 'flru')
       for (let i = 0; i < 14; i++) {
@@ -304,22 +365,23 @@ export function endFront(k: Kit, w: number, east: boolean) {
     return
   }
   const x = rise
+  // Hurn's side light picks out the pale projecting cornice and the
+  // ends of small stone supports below the darker parapet coping.
+  const edge = w / 2 + 0.098
+  block(k, [-edge, edge], [6.249, 6.357], [0.041, 0.384], cap, 'flrtu')
+  block(k, [-edge, edge], [6.357, 6.416], [0.072, 0.426], coping, 'flrtu')
+  for (let i = 0; i < 22; i++) {
+    const u = (i - 10.5) * (w / 22)
+    block(k, [u - 0.062, u + 0.062], [6.178, 6.249], [0.006, 0.293], cap, 'flru')
+  }
   for (const s of [-1, 1]) {
     const u = x + s * 0.708
     block(k, [u - 0.079, u + 0.079], [4.107, 6.12], [0.012, 0.208], cap, 'flr')
   }
   block(k, [x - 0.787, x + 0.787], [5.863, 6.131], [0.012, 0.208], cap, 'flru')
-  block(k, [x - 1.425, x + 1.425], [0.029, 3.644], [0.005, 0.184], ashlar, 'flr')
-  block(k, [x - 1.61, x + 1.61], [3.564, 3.934], [0.061, 0.373], cap, 'flru')
-  block(k, [x - 1.552, x + 1.552], [3.367, 3.456], [0.111, 0.311], coping, 'flrtu')
+  eastEntrance(k, x)
   k.box(x, 4.067, 0.423, 3.337, 0.199, 1.048, coping)
-  for (const s of [-1, 1]) {
-    const u = x + s * 0.377
-    k.box(u, 1.261, 0.232, 0.722, 2.465, 0.089, 'enamel:#8f3026')
-    rect(k, u - 0.288, u + 0.288, 1.136, 2.377, 0.285, 'glass:#364753')
-    rect(k, u - 0.32, u + 0.32, 2.602, 3.289, 0.218, 'glass:#495565')
-  }
-  k.box(x, 2.553, 0.292, 1.566, 0.098, 0.218, joinery)
+  k.box(x, 3.973, 0.607, 3.39, 0.056, 0.854, cap)
   sash(k, x, 4.995, 1.193, 1.68)
   for (const y of [4.222, 4.882]) k.box(x, y, 0.948, 1.632, 0.038, 0.032, joinery)
   for (let i = -3; i < 6; i++) {

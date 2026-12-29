@@ -19,6 +19,7 @@ const brick = 'stock:#fff2c3:#c7b28e:0.55'
 const frame = 'metal:#47525a'
 const spandrel = 'metal:#bdc5ca'
 const reflections = ['glass:#a3b8c1', 'glass:#879da6', 'glass:#96acba']
+const blue = ['glass:#8ab4d5', 'glass:#7ea8c6', 'glass:#93bbd6']
 
 function glazing(
   k: Kit,
@@ -28,16 +29,32 @@ function glazing(
   top: number,
   lights: number,
   bars: number[],
-  trim = frame
+  trim = frame,
+  panes = reflections,
+  clerestory?: string[]
 ) {
   const y = (bottom + top) / 2
   const spacing = w / lights
+  const head = clerestory ? bars[bars.length - 1] : top
   for (let i = 0; i <= lights; i++) {
     const u = x - w / 2 + i * spacing
     k.box(u, y, 0.097, 0.061, top - bottom, 0.08, trim)
     if (i === lights) break
-    const tint = reflections[(i + Math.round(y)) % reflections.length]
-    windowGlass(k, u + spacing / 2, y, 0.065, spacing, top - bottom, 0, top < 4, tint)
+    const tint = panes[(i + Math.round(y)) % panes.length]
+    const cx = u + spacing / 2
+    windowGlass(k, cx, (bottom + head) / 2, 0.065, spacing, head - bottom, 0, top < 4, tint)
+    if (clerestory)
+      windowGlass(
+        k,
+        cx,
+        (head + top) / 2,
+        0.065,
+        spacing,
+        top - head,
+        0,
+        false,
+        clerestory[i % clerestory.length]
+      )
   }
   for (const v of bars) k.box(x, v, 0.084, w, 0.057, 0.065, trim)
 }
@@ -50,8 +67,10 @@ function graphene(k: Kit, w: number) {
   k.box(0, 1.37, 0, w, 3.34, 0.28, brick)
   k.box(span / 2, 7.69, 0, 1.74, 9.3, 0.28, brick)
   k.box(0, 12.35, -0.23, w + 0.1, 0.12, 0.97, ash)
-  glazing(k, -0.87, span, 3.04, 12.3, 7, [3.27, 4.58, 6.04, 6.52, 7.36, 8.13, 10.69], aluminium)
-  for (const y of [7.325, 11.495]) panel(k, -0.87, y, 0.077, span, 1.61, ash)
+  glazing(k, -0.87, span, 3.04, 12.3, 7, [3.27, 4.58, 6.04, 6.52, 7.36, 8.13, 10.69], aluminium, blue)
+  // The top lights reach the parapet. Only the narrower mid-floor
+  // channels break up the sky reflection in Venables' 2024 view.
+  for (const y of [6.52, 7.36, 8.13]) k.box(-0.87, y - 0.087, 0.083, span, 0.124, 0.039, frame)
   for (let i = 0; i <= 7; i++) k.box((span * i) / 7 - w / 2, 7.68, 0.168, 0.15, 9.35, 0.31, aluminium)
   const style = { vertical: true, font: 'Arial', border: false }
   for (const [i, name] of ['Centre', 'Graphene', 'Cambridge'].entries()) {
@@ -148,6 +167,36 @@ function laboratory(k: Kit, w: number) {
   }
   k.box(-0.19, 3.78, 0.125, 0.37, 7.26, 0.25, brick)
   k.box(0, 12.29, -6.85, w + 0.84, 0.26, 14.86, ash)
+
+  // The EA return reaches 16.1 m on a narrow strip behind the west
+  // parapet, centred near (−1664, −716). Silver casing and flues in
+  // Venables' 2024 view. Keep the roof below it at 12.4 m.
+  k.box(2.84, 14.16, -9.34, 3.11, 3.57, 6.86, 'enamel:#dce1df')
+  for (const y of [13.7, 14.81, 15.89]) k.box(2.84, y, -9.34, 3.16, 0.044, 6.91, ash)
+  k.box(2.84, 16.01, -9.34, 3.19, 0.16, 6.94, aluminium)
+  for (let i = 0; i < 5; i++) {
+    // Thin pipes resolve in the photograph but not the metre grid.
+    const height = 3.46 + (i % 3) * 0.114
+    k.cyl(1.45 + 0.224 * i, 12.4 + height / 2, -4.17, 0.083, 0.083, height, aluminium, 6)
+  }
+}
+
+// Venables, 4 March 2024, https://www.geograph.org.uk/photo/7723576.
+// The office mullions stop at the two continuous panels between floors.
+// Carry the joint round the corner below the projecting sunshades.
+function officeBay(k: Kit, x: number, w: number, end: boolean) {
+  const trim = end ? frame : aluminium
+  const lights = end ? 4 : 3
+  const top = end ? 7.34 : 7.53
+  // A pale strip of reflected sky above the lower transom, even in
+  // shade. Keep the sill row dark where the glazing faces the pool.
+  const floor = end ? ['glass:#536370', 'glass:#606e75', 'glass:#4c5968'] : reflections
+  const upper = end ? ['glass:#91adbb', 'glass:#6e8592', 'glass:#7c94a4', 'glass:#89a5b8'] : reflections
+  glazing(k, x, w, end ? 0.26 : 0.18, 3.17, lights, [1.1, end ? 2.49 : 2.59], trim, floor, reflections)
+  glazing(k, x, w, 4.43, top, lights, [5.39, end ? 6.42 : 6.79], trim, upper, end ? upper : blue)
+  panel(k, x, 3.8, 0.074, w, 1.26, end ? 'enamel:#858d90' : 'enamel:#9da5a7')
+  for (const y of [3.17, 3.8, 4.43]) k.box(x, y, 0.086, w, 0.042, 0.059, frame)
+  k.box(x, end ? 0.51 : 0.31, 0.14, w, 0.065, 0.22, trim)
 }
 
 function officeEnd(k: Kit, w: number) {
@@ -155,10 +204,12 @@ function officeEnd(k: Kit, w: number) {
   for (const s of [-1, 1]) {
     glazing(k, s * (w / 2 - 1.17), 1.43, 0.26, 8.5, 1, [2.59, 3.2, 4.22, 5.12, 7.38])
     k.box(s * 2.98, 4.04, 0.106, 0.99, 7.56, 0.27, brick)
+    k.box(s * 2.405, 3.82, 0.137, 0.16, 7.13, 0.29, brick)
+    k.box(s * 2.33, 3.82, 0.11, 0.053, 7.13, 0.132, ash)
   }
-  glazing(k, 0, 4.98, 0.28, 7.34, 4, [1.42, 2.66, 3.34, 4.07, 5.36, 6.48])
-  panel(k, 0, 3.37, 0.077, 4.98, 1.39, spandrel)
+  officeBay(k, 0, 4.65, true)
   k.box(0, 7.59, 0.11, 4.97, 0.51, 0.27, brick)
+  k.box(0, 7.318, 0.142, 4.65, 0.063, 0.212, frame)
   for (const offset of [0.07, 0.46]) k.cyl(w / 2 - offset, 4.34, 0.16, 0.165, 0.165, 8.53, aluminium)
 }
 
@@ -168,12 +219,32 @@ function officeReturn(k: Kit, w: number) {
   const pitch = w / 2
   k.box(0, 4.21, -0.09, w, 8.91, 0.26, brick)
   for (const x of [-pitch / 2, pitch / 2]) {
-    glazing(k, x, pitch - 0.56, 0.18, 7.53, 3, [1.23, 2.59, 3.48, 4.4, 5.41, 6.79], aluminium)
-    panel(k, x, 3.49, 0.08, pitch - 0.56, 1.81, spandrel)
+    officeBay(k, x, pitch - 0.56, false)
     for (const y of [2.59, 6.79]) k.box(x, y, 0.53, pitch - 0.48, 0.074, 1.02, frame)
   }
   for (const x of [-w / 2 + 0.13, 0, w / 2 - 0.13])
     k.box(x, 3.81, 0.109, x === 0 ? 0.53 : 0.27, 7.74, 0.24, brick)
+}
+
+// The gallery behind the atrium glazing is visible above W048-A. Only
+// the lower strip needs a transparent sheet, with the upper sky in glass.
+function atrium(k: Kit, w: number) {
+  const span = w - 0.05
+  k.box(0, 9.44, -3.57, w, 1.57, 7.14, aluminium)
+  k.at(0, 0, 0.13, 0, () => glazing(k, 0, span, 6.3, 9.86, 4, [6.59, 7.71, 8.83]))
+  panel(k, 0, 4.56, 0.023, span, 3.48, '#63675e')
+  k.box(0, 3.76, 0.084, span, 0.43, 0.153, 'enamel:#d3d2c3')
+  k.box(0, 3.67, 0.161, span, 0.061, 0.035, frame)
+  k.box(0, 6.11, 0.068, span, 0.38, 0.105, 'enamel:#cecdc0')
+  k.box(0, 5.9, 0.104, span, 0.082, 0.113, frame)
+  k.box(0, 4.94, 0.147, span, 0.054, 0.053, ash)
+  for (let i = 1; i < 8; i++) k.box(span * (i / 8 - 0.5), 4.45, 0.141, 0.027, 0.95, 0.033, frame)
+  panel(k, 0, 4.83, 0.195, span, 2.94, 'plateGlass:#acbcc2')
+  for (let i = -2; i <= 2; i++) k.box((span * i) / 4, 4.83, 0.227, 0.061, 2.94, 0.08, frame)
+  for (const y of [4.35, 5.47, 6.3]) k.box(0, y, 0.214, span, 0.057, 0.065, frame)
+  panel(k, 0, 3.035, 0.065, span, 0.43, 'glass:#344149')
+  k.box(0, 3.29, 0.145, w - 0.03, 0.12, 0.19, frame)
+  rigid(k, k.scope === 'district' ? k.ground(0, 0.3) : 0, () => labEntrance(k, 'swing'))
 }
 
 const model: BuildingDetail = {
@@ -208,10 +279,7 @@ const model: BuildingDetail = {
     }
     if (near(a, -1670.2, -712.7)) {
       // W048-A (n1738329977) sits on the uncovered 5.6 m return.
-      k.box(0, 9.44, -3.57, w, 1.57, 7.14, aluminium)
-      glazing(k, 0, w - 0.05, 2.82, 9.86, 4, [3.21, 4.35, 5.47, 6.59, 7.71, 8.83])
-      k.box(0, 3.29, 0.145, w - 0.03, 0.12, 0.19, frame)
-      rigid(k, k.scope === 'district' ? k.ground(0, 0.3) : 0, () => labEntrance(k, 'swing'))
+      atrium(k, w)
       return true
     }
     if (near(a, ...poolLeft)) {
@@ -249,9 +317,16 @@ const model: BuildingDetail = {
           k.box(0, 3.58, 0.09, 54.2, 0.18, 0.25, aluminium)
         })
       }
-      k.box(-1, 5.43, 0, 44.5, 3.66, 11.9, 'metal:#858f92')
-      for (let i = 0; i < 11; i++) k.box(-1, 3.94 + i * 0.286, 0, 44.72, 0.09, 12.05, 'metal:#60696a')
-      k.box(-1, 7.27, 0, 44.9, 0.16, 12.23, aluminium)
+      // The upper plant stops short of the signed pier. Most of that
+      // western end measures 12.4–13.9 m, with a much narrower flue.
+      k.box(3.6, 5.43, 0, 35.3, 3.66, 11.9, 'metal:#858f92')
+      for (let i = 0; i < 11; i++) k.box(3.6, 3.94 + i * 0.286, 0, 35.52, 0.09, 12.05, 'metal:#60696a')
+      k.box(3.6, 7.27, 0, 35.7, 0.16, 12.23, aluminium)
+      // The slim, capped stack above the Graphene pier is taller than
+      // the neighbouring roof in the photo. Its top is an estimate.
+      k.box(-22.5, 5.14, 1.42, 0.92, 3.04, 1.17, 'enamel:#d7d6c9')
+      k.box(-22.5, 6.64, 1.42, 1.01, 0.086, 1.24, aluminium)
+      for (const z of [1.04, 1.42, 1.8]) k.cyl(-22.5, 6.9, z, 0.108, 0.108, 0.47, ash, 6)
     })
     // Set the smaller plant housings back from the curved office windows.
     k.at(-1648, 8.75, -706, -0.259, () => {
