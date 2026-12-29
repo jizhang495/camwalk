@@ -1,8 +1,10 @@
-import { band, envelope, graphite, lobby, panes, silver } from '../regional/babbageParts'
-import { threshold } from '../regional/placeParts'
+import { ShapeUtils, Vector2 } from 'three'
+import { band, graphite, lobby, panes, silver } from '../regional/babbageParts'
+import { pondElevation } from '../regional/ifmTerrace'
+import { threshold, walls, type P3 } from '../regional/placeParts'
 import { panel } from '../regional/westCambridgeLabs'
 import { labServiceDoor } from '../regional/westLabEntries'
-import type { BuildingDetail } from './types'
+import type { BuildingDetail, Elevation } from './types'
 
 // Arup, 2009. On the south side of Charles Babbage Road the 52.8 m face
 // looks north, with the open courtyard set behind this range. Sika's
@@ -19,8 +21,19 @@ const detail: BuildingDetail = {
   eaves,
   roofRise: 0,
   mass(k, site) {
-    envelope(k, site, eaves, 'plaster:#dcd6c7', (face, i, court) => {
+    // Keep the hole through the roof, but leave edge 3 open for the terrace.
+    const rings = [site.points, ...(site.holes ?? [])]
+    const [outside, ...inside] = rings.map((ring) => ring.map((p) => new Vector2(...p)))
+    const roof = rings.flat().map(([x, z]): P3 => [x, eaves, z])
+    for (const [a, b, c] of ShapeUtils.triangulateShape(outside, inside))
+      k.tri(roof[a], roof[c], roof[b], 'metal:#898f91')
+
+    const elevation = (face: Elevation, base: number, i: number, court: boolean) => {
       const { w } = face
+      k.box(0, eaves, 0, w + 0.022, 0.13, 0.22, graphite)
+      if (!court && i === 3) return pondElevation(k, site, face, base)
+      k.box(0, (eaves + base) / 2, -0.07, w + 0.012, eaves - base, 0.14, 'plaster:#dcd6c7')
+      k.box(0, (0.22 + base) / 2, 0.012, w, 0.22 - base, 0.045, 'stone:#868788')
       const frontage = !court && i === 1
       const count = frontage ? 11 : Math.round(w / 4.2)
       panel(k, 0, 5.79, 0.021, w, 3.66, court ? '#b99069' : '#644535')
@@ -45,7 +58,7 @@ const detail: BuildingDetail = {
           // W074-B at OSM n1762160378, checked 26 Dec 2026.
           const u = 23.28
           k.at(u, threshold(k, site, face, u), 0, 0, () => labServiceDoor(k))
-        } else if (court || i !== 3 || j % 3 !== 0) band(k, x, 1.89, span - 0.47, 2.57, 3)
+        } else band(k, x, 1.89, span - 0.47, 2.57, 3)
         band(k, x, 5.73, span * 0.65, 2.14, 2)
         k.box(x, 6.87, 0.28, span * 0.74, 0.1, 0.69, graphite)
         for (const s of [-1, 1]) panel(k, x + s * span * 0.42, 5.79, 0.035, 0.09, 3.65, '#805331')
@@ -56,12 +69,9 @@ const detail: BuildingDetail = {
         k.box(0, 3.47, 0.88, 13.9, 0.173, 1.96, silver)
         for (const s of [-1, 1]) k.box(s * 6.9, 1.79, 0.125, 0.14, 3.54, 0.27, graphite)
       }
-      // The surveyed high strip belongs to the deeper southern range.
-      if (i === 3 && !court) {
-        k.box(0, 8.79, -13, 39.8, 2.23, 9.4, 'metal:#8e9392')
-        for (let j = -5; j <= 5; j++) k.box(j * 3.35, 9.98, -13, 2.79, 0.12, 8.4, 'glass:#687d80')
-      }
-    })
+    }
+    for (const ring of rings)
+      walls(k, site, eaves, (face, base, i) => elevation(face, base, i, ring !== site.points), ring)
     return true
   },
 }

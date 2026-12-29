@@ -7,6 +7,12 @@
       "windows": "The 2025 frontal photograph shows full height glass between white fins, each pane skewed behind its fin. It also shows the white bands, the diagonal at the inside stair, the open corner terrace and the bronze lecture theatre. The Architects’ Journal stair detail gives the fin size, spacing and skew."
     },
     {
+      "name": "Public wing · north end",
+      "address": "J J Thomson Avenue, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Ray_Dolby_Centre,_J_J_Thomson_Avenue_-_geograph.org.uk_-_8100915.jpg",
+      "windows": "John Sutton, 21 July 2025, CC BY-SA 2.0. Seven narrow lights span three glazed tiers at the avenue corner. Two projecting concrete slab edges separate the tall ground glazing and blue upper panes. A narrow dark opening with closely spaced horizontal rails stands between pale panels near the finned link."
+    },
+    {
       "name": "South wing, facing The Green",
       "source": "https://www.jesticowhiles.com/project/ray-dolby-centre-cavendish-laboratory-iii-university-of-cambridge/",
       "windows": "The 2025 photographs show two dark ribbon windows between projecting white shelves, narrowing windows in the folded ground wall, deep splayed reveals on the east end and the raised building name."
@@ -28,11 +34,11 @@
     }
   ],
   "issues": [
-    "No dated photograph of the north front, the north plant block or its covered yard was found. Their windows, cladding, doors and gates are estimates.",
+    "The public wing’s north glazing widths, recesses, low frames obscured by shrubs and reflective colours are scaled or inferred from one oblique view. The separate north wing’s far elevation, north plant block and covered yard remain estimates.",
     "The north link parapet follows the 2025 section at 13.8 m. The 2018 report states 16.6 m.",
     "The first, third and fourth plant blocks repeat the photographed second block at their mapped widths. Stair heights of 17.6, 18, 21 and 18 m scale from the sections.",
     "Roof finish, rooflights and roof plant positions are estimates. The green roof areas are not shown.",
     "The mapped terrain is from December 2019, during excavation. The ground floor stands at 13.35 m above the Cam datum, so exposed plinths along the avenue are taller than they should be."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-28"
 }
