@@ -49,6 +49,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7284195 (east end, September 2022)
 // https://www.geograph.org.uk/photo/7906508 (north-west, July 2023)
 // https://www.geograph.org.uk/photo/3821504 (north side, October 2013)
+// https://www.geograph.org.uk/photo/7017908 (spire from King Street, November 2021)
 // The south wall is an estimate. It is mostly hidden from public ground.
 const ashlar = 'portland:#dfd9ca',
   ochre = 'portland:#cbba9b',
@@ -812,7 +813,10 @@ export const lucarnes: Tier[] = [
 function lucarne(k: Kit, { y, top, w, lights }: Tier) {
   const h = top - y,
     eave = y + h * (lights === 4 ? 0.58 : 0.6)
-  const front = spireAt(y) + (lights === 4 ? 0.1 : 0.06)
+  // Keep the back of the recess clear of the solid taper at the sill.
+  // A uniform 20 cm reveal buried the lower lights inside the spire.
+  const projection = lights === 4 ? 0.1 : Math.min(0.132, w * 0.23)
+  const front = spireAt(y) + projection
   const back = spireAt(top) - 0.12
   const half = w / 2
   const holes: Pt[][] = []
@@ -840,9 +844,9 @@ function lucarne(k: Kit, { y, top, w, lights }: Tier) {
     [0, top],
     [-half, eave],
   ]
-  plate(k, outline, holes, front, ashlar)
-  const thick = Math.min(0.2, w * 0.2)
-  for (const hole of holes) reveal(k, hole, hole, front, thick, ashlar, 0.55)
+  plate(k, outline, holes, front, weathered.stone)
+  const thick = projection - 0.014
+  for (const hole of holes) reveal(k, hole, hole, front, thick, coping, 0.43)
   plate(
     k,
     [
@@ -938,18 +942,18 @@ function crocketed(k: Kit, sides: number, y: number, r: number, top: number, row
 function spire(k: Kit) {
   const string = 30.3,
     tip = 53
-  octagon(k, 0, 0, 22.3, spireAt(22.3), string, spireAt(string), ashlar)
-  octagon(k, 0, 0, string, spireAt(string), tip, spireAt(tip), ashlar)
+  octagon(k, 0, 0, 22.3, spireAt(22.3), string, spireAt(string), weathered.stone)
+  octagon(k, 0, 0, string, spireAt(string), tip, spireAt(tip), weathered.stone)
   for (let i = 0; i < 8; i++) {
     k.at(0, 0, 0, ringYaw(i) + Math.PI / 8, () => {
       const v = (y: number) => spireAt(y) / Math.cos(Math.PI / 8)
-      k.rod(0, 22.8, v(22.8), 0, string, v(string), 0.075, mould, 6)
-      k.rod(0, string, v(string), 0, tip, v(tip), 0.06, mould, 6)
+      k.rod(0, 22.8, v(22.8), 0, string, v(string), 0.075, coping, 6)
+      k.rod(0, string, v(string), 0, tip, v(tip), 0.06, coping, 6)
     })
     k.at(0, 0, 0, ringYaw(i), () => {
       const r = spireAt(string),
         w = 2 * r * eighth
-      k.box(0, string, r + 0.015, w + 0.07, 0.13, 0.17, mould)
+      k.box(0, string, r + 0.015, w + 0.07, 0.13, 0.17, 'portland:#81796d')
       for (let j = 0; j < 4; j++)
         k.box(((j + 0.5) / 4 - 0.5) * w, string + 0.12, r - 0.01, w * 0.13, 0.13, 0.13, mould)
     })
@@ -1014,8 +1018,8 @@ function spire(k: Kit) {
   k.cyl(0, tip + 0.1, 0, 0.2, 0.14, 0.3, mould, 8)
   k.cyl(0, tip + 1, 0, 0.028, 0.035, 1.7, iron, 6)
   k.ball(0, tip + 0.62, 0, 0.13, 0.13, 0.13, 'metal:#b79547')
-  // A plain gilt cock, turned to the prevailing wind.
-  k.at(0, tip + 1.95, 0, 0.6, () => {
+  // A static bearing estimated from the broadside silhouette on King Street.
+  k.at(0, tip + 1.95, 0, -0.38, () => {
     k.box(0, 0, 0, 0.52, 0.2, 0.05, 'metal:#b79547')
     k.box(0.3, 0.16, 0, 0.17, 0.24, 0.05, 'metal:#b79547', 0, 0, -0.4)
     k.box(-0.33, 0.14, 0, 0.16, 0.4, 0.04, 'metal:#b79547', 0, 0, 0.6)

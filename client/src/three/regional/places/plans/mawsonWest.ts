@@ -25,8 +25,11 @@ export const churchWalls: Vec2[][] = [
 export const north: Vec2[] = [yard(ends[0], front - 0.2), yard(ends[0], 0.4)]
 export const south: Vec2[] = [yard(ends[1], front - 0.2), yard(ends[1], 7.7)]
 
-/** Yard wall behind the houses on the north side of Wilkin Street. */
-export const yards: Vec2[] = [lane(21.1, -3.15), lane(52.9, -3.25)]
+// w3826038 is 6 m wide. Allow just over a metre of the north pavement
+// between its kerb and the wall coping, as in John Sutton's 28 May 2024
+// view. The edge of the 1 m EA returns varies between the yards.
+// https://www.geograph.org.uk/photo/7784268
+export const yards: Vec2[] = [lane(21.1, -4.18), lane(52.9, -4.23)]
 /** Garage and gate between the public house and the corner house. */
 export const garage = { from: 24.9, to: 31.9, front: 4.35, back: 9.6 }
 export const gate: Vec2[] = [lane(31.9, 4.5), lane(34, 4.5)]
@@ -50,8 +53,8 @@ export default {
     ['church-south', churchWalls[1], 0.34, 0.9],
     ['side', north, 0.24, 1.5],
     ['fence', south, 0.1, 1.5],
-    ['yards', yards, 0.24, 2],
-    ['gate', gate, 0.1, 2],
+    ['yards', yards, 0.3, 2],
+    ['gate', gate, 0.18, 2.68],
   ],
   solids: [
     [

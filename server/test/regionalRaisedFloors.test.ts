@@ -10,6 +10,7 @@ import { followRoute, safeLanding } from '../../client/src/three/navigation'
 import { placedFloors, placedWays } from '../../client/src/three/regional/bridgeDecks'
 import { overhead } from '../../client/src/three/regional/openings'
 import { places } from '../../client/src/three/regional/places'
+import { landingLevel, on as polar } from '../../client/src/three/regional/places/plans/unionRoad'
 import { piazza, stair, toMap, type UV } from '../../client/src/three/regional/rayDolbyDecks'
 import { streetClear } from '../../client/src/three/streetPlan'
 import { regionalFloor, walkHeight } from '../../client/src/three/walkHeight'
@@ -110,6 +111,24 @@ test('Raised squares and flights face up and keep both levels open', () => {
   assert.ok(!streetClear(...rack, 0.33, false, under))
   assert.ok(!streetClear(...planter, 0.33, false, piazza.level))
   assert.ok(!streetClear(...rack) && !streetClear(...planter), 'Both count without a level')
+})
+
+test('The Polar Museum steps and ramp rise to the same unobstructed landing', () => {
+  for (const [side, foot] of [
+    [32, 41.5],
+    [34, 47.6],
+  ]) {
+    let y = walkHeight(...polar(foot, side))
+    assert.ok(landingLevel - y > 0.4)
+    for (let s = foot; s >= 38.4; s -= 0.25) {
+      const p = polar(s, side)
+      const next = walkHeight(...p, y)
+      assert.ok(Math.abs(next - y) < 0.15, 'Ledge at ' + p)
+      assert.ok(streetClear(...p, radius, false, next), 'Obstruction at ' + p)
+      y = next
+    }
+    assert.ok(Math.abs(y - landingLevel) < 0.05)
+  }
 })
 
 test('Pins on the piazza land on the deck and those in the cycle store below it', () =>

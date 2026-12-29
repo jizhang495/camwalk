@@ -11,6 +11,9 @@ import { malcolmHouse, type MalcolmHouse } from './regional/malcolmHouses'
 // of the dormers projects over the cornice and the two patterns of iron guard.
 // https://commons.wikimedia.org/?curid=153224321
 // https://commons.wikimedia.org/?curid=162700120
+// The reverse view by Robert Lamb, 13 November 2021, shows the lower
+// end stack, slate hip and the two six-pot groups behind it at Nos 16–18.
+// https://www.geograph.org.uk/photo/7017908
 type House = Pick<MalcolmHouse, 'number' | 'gable' | 'stacks'> & {
   /** Street left, street right, yard right, yard left. */
   corners: [number, number, number, number]
@@ -25,8 +28,8 @@ const houses: Record<string, House> = {
   w100322395: { number: 9, corners: [1, 0, 3, 2], stacks: [['left', 4]] },
   w100322394: { number: 10, corners: [1, 0, 3, 2], stacks: [['left', 4]] },
   w100322391: { number: 11, corners: [1, 0, 3, 2], gable: 'left', stacks: [['left', 3]] },
-  w100322362: { number: 16, corners: [3, 0, 1, 2], gable: 'right', stacks: [] },
-  w100322364: { number: 17, corners: [2, 3, 0, 1], stacks: [['right', 4]] },
+  w100322362: { number: 16, corners: [3, 0, 1, 2], gable: 'right', stacks: [['right', 4]] },
+  w100322364: { number: 17, corners: [2, 3, 0, 1], stacks: [['right', 6]] },
   w100322363: { number: 18, corners: [2, 3, 0, 1], gable: 'left', stacks: [['right', 6]] },
   w100322372: { number: 19, corners: [0, 1, 2, 3], gable: 'right', stacks: [['right', 4]] },
   w100322368: { number: 20, corners: [0, 1, 2, 3], stacks: [['right', 4]] },
@@ -45,6 +48,7 @@ const stock = ['stock:#f6fcfa:#a69f90:0.59', 'stock:#f3fef9:#aba597:0.58', 'stoc
 const setbacks: Record<number, number> = {
   10: 3.82,
   11: 2.32,
+  16: 4.18,
   17: 3.24,
   18: 3.49,
   19: 2.88,

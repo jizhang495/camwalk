@@ -2,6 +2,7 @@ import type { BuildingDetail } from './types'
 import { city, type Vec2 } from '../../geo'
 import { length, yawOf } from '../streetPlan'
 import { bicycle } from '../furniture'
+import { cycleOpening } from '../christsServiceGate'
 
 // https://www.openstreetmap.org/way/147487987
 // https://theedkins.co.uk/jo/walks/lahobson3b.jpg
@@ -31,8 +32,16 @@ export default {
     const d = length(a, b)
     k.at(a[0], 0, a[1], yawOf(a, b), () => {
       // Dark splash courses, lime pointing and individual worn copings.
-      k.box(d / 2, 0.137, -0.174, d, 0.28, 0.044, 'stock:#71634e')
-      k.box(d / 2, 0.298, -0.184, d, 0.055, 0.034, 'stone:#97846a')
+      // The iron gate interrupts both splash courses at the north end.
+      for (const [start, end] of [
+        [0, d - cycleOpening[1]],
+        [d - cycleOpening[0], d],
+      ]) {
+        const mid = (start + end) / 2
+        const finish = start ? 'mixedStock:#9d998e:#978d7b:0.79' : 'stock:#71634e'
+        k.box(mid, 0.137, -0.174, end - start, 0.28, 0.044, finish)
+        k.box(mid, 0.298, -0.184, end - start, 0.055, 0.034, 'stone:#97846a')
+      }
       const courses = Math.round(d / 0.743)
       for (let i = 0; i < courses; i++) {
         const x = (d * (i + 0.5)) / courses

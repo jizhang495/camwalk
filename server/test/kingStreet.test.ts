@@ -37,8 +37,10 @@ test('King Street addresses lead to public viewpoints facing their own shops', (
 // Exercise all exterior walls, including the back. Preserve the nested local
 // transforms so a mirrored shop row or an inward-facing sign fails the test.
 function signs(id: string, model?: BuildingDetail) {
-  const result: { text: string; x: number; z: number; nx: number; nz: number }[] = []
+  const result: { text: string; x: number; y: number; z: number; nx: number; nz: number; wallYaw: number }[] =
+    []
   let frame = new Matrix4()
+  let wallYaw = 0
   const kit = {
     scope: 'district',
     box() {},
@@ -56,7 +58,7 @@ function signs(id: string, model?: BuildingDetail) {
       const [x, y, z, , , text, , , yaw = 0] = args
       const p = new Vector3(x, y, z).applyMatrix4(frame)
       const n = new Vector3(Math.sin(yaw), 0, Math.cos(yaw)).transformDirection(frame)
-      result.push({ text, x: p.x, z: p.z, nx: n.x, nz: n.z })
+      result.push({ text, x: p.x, y: p.y, z: p.z, nx: n.x, nz: n.z, wallYaw })
     },
   } as unknown as Kit
   const building = city.buildings.find((b) => b.id === id)!
@@ -75,6 +77,7 @@ function signs(id: string, model?: BuildingDetail) {
       yaw = yawOf(a, b)
     const x = (a[0] + b[0]) / 2,
       z = (a[1] + b[1]) / 2
+    wallYaw = yaw
     kit.at(x, 0, z, yaw, () => {
       if (!model?.facade?.(kit, { a, b, x, z, w, h, yaw })) eastFacade(kit, id, w, h, x, z, yaw)
     })
@@ -82,11 +85,11 @@ function signs(id: string, model?: BuildingDetail) {
   return result
 }
 
-test('King Street signs face the street in the mapped shop order, with one pub return onto Malcolm Street', () => {
+test('King Street signs face the street in the mapped shop order', () => {
   // OSM marks a point within each shop. The two widest units can have
   // fascia centres several metres from these interior points.
   const expected = [
-    [pub, [['KING STREET BREW HOUSE', 'n262797752', 6.5]], ['BREW', 'BREW', 'BREW HOUSE']],
+    [pub, [['KING STREET BREW HOUSE', 'n262797752', 6.5]], ['BREW', 'BREW']],
     [
       shops,
       [
@@ -103,11 +106,13 @@ test('King Street signs face the street in the mapped shop order, with one pub r
         ['MORRESI', 'n9560646353', 1.5],
         ['FLANNELS', 'n1832287963', 4.5],
       ],
-      [],
+      Array(6).fill('FLANNELS'),
     ],
   ] as const
   for (const [model, traders, extra] of expected) {
-    const row = signs(model.id, model)
+    // A blade projecting from the west wall faces along Malcolm Street,
+    // so its south face is parallel to the main King Street fascia.
+    const row = signs(model.id, model).filter((s) => model !== pub || Math.sin(s.wallYaw) >= -0.95)
     const main = row.filter(({ nz }) => Math.abs(nz) > 0.95).sort((a, b) => a.x - b.x)
     assert.deepEqual(
       main.map((s) => s.text),
@@ -126,8 +131,40 @@ test('King Street signs face the street in the mapped shop order, with one pub r
       assert.ok(Math.abs(sign.x - x) < tolerance, name)
       assert.ok((sign.z - z) * sign.nz > 0 && sign.nz * (model === court ? -1 : 1) > 0, name)
     }
-    for (const sign of row.filter((s) => s.text === 'BREW HOUSE')) assert.ok(sign.nx < -0.95)
+    if (model === court) {
+      // Three projecting signs are readable in both directions along King Street.
+      const blades = row.filter((s) => Math.abs(s.nx) > 0.95).sort((a, b) => a.x - b.x)
+      assert.equal(blades.length, 6)
+      for (let i = 0; i < blades.length; i += 2) {
+        const a = blades[i],
+          b = blades[i + 1]
+        assert.ok(Math.hypot(a.x - b.x, a.z - b.z) < 0.15 && a.nx * b.nx < 0)
+      }
+    }
   }
+})
+
+test('The Brew House return has a west-facing menu north of one two-sided Malcolm Street sign', () => {
+  // Robert Lamb, Geograph 7017908. The photograph predates the current name.
+  const side = signs(pub.id, pub).filter((s) => Math.sin(s.wallYaw) < -0.95)
+  const menu = side.filter((s) => s.text === 'MENU')
+  assert.equal(menu.length, 1)
+  assert.ok(menu[0].nx < -0.95)
+  const blade = side.filter((s) => s.text !== 'MENU')
+  assert.equal(blade.length, 4)
+  const faces = [-1, 1].map((direction) => {
+    const lines = blade.filter((s) => s.nz * direction > 0.95).sort((a, b) => b.y - a.y)
+    assert.deepEqual(
+      lines.map((s) => s.text),
+      ['KING STREET', 'BREW HOUSE']
+    )
+    const [a, b] = lines
+    assert.ok(Math.hypot(a.x - b.x, a.z - b.z) < 0.05)
+    assert.ok(a.x < menu[0].x && a.z > menu[0].z && b.y > menu[0].y)
+    return a
+  })
+  const [north, south] = faces
+  assert.ok(north.z < south.z && Math.hypot(north.x - south.x, north.z - south.z) < 0.15)
 })
 
 test('all fourteen mapped Malcolm Street houses have one correctly numbered door facing the road', () => {

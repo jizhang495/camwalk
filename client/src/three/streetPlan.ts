@@ -13,6 +13,7 @@ import { heffersRing, heffersStart } from './heffersPlan'
 import { apronRun, bankOpening } from './bridgeProfile'
 import { channels, hostelSlip, rails } from './causeway'
 import { bankReturn, clareBank } from './clareBankPlan'
+import { typewriterRail } from './typewriterPlan'
 import { pembrokeIds, pembrokeClear } from './pembrokePlan'
 import { gibbsId, gateRadius, offset } from './blocks/gibbsPassage'
 import { andrewPiers } from './blocks/andrewPorchPlan'
@@ -542,8 +543,8 @@ export const regionalFurniture = [
 const bankWall = city.walls.find((f) => f.id === clareBank.id)!
 const bankRoom = { ...bankWall, points: bankReturn(bankWall.points) }
 const solid = cells([...buildings, nevileGate, bankRoom, ...region.buildings, ...region.railReserves]),
-  furniture = withHomes([...regionalFurniture, ...closedSteps]),
-  thinWalls = withHomes([...newerWalls, ...placeFences]),
+  furniture = withHomes([...regionalFurniture, ...closedSteps, ...typewriterRail]),
+  thinWalls = withHomes([...newerWalls, ...placeFences, ...typewriterRail]),
   water = cells(waterAreas),
   regionalDecks = cells(
     region.roads.filter((f) => f.tags.bridge),

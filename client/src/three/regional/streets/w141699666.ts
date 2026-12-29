@@ -2,7 +2,7 @@ import type { StreetStudy } from '../streetStudies'
 
 // Shelly Row. The appraisal of 2012 (pp.17–18) describes the 1849
 // terraces, their six-over-six sashes and the raised pavement with
-// railings. Leave that public edge alone. Across Castle Street the much
+// railings. Across Castle Street the much
 // longer elevations of the new flats have little street-facing detail.
 // https://www.greatercambridgeplanning.org/media/4eqbltno/castle-and-victoria-road-conservation-area-appraisal-2012_with-addendum-2013.pdf#page=19
 // Mapped OSM front walls and EA 1 m roof ranges at 774e0cc2a.
@@ -11,10 +11,16 @@ import type { StreetStudy } from '../streetStudies'
 const gault = 'gault:#c2b28e'
 const lintel = 'gault:#af9a71'
 const slate = 'slate:#64666a'
-const cream = 'painted:#ede7d8'
+// John Sutton, Down Shelly Row, 23 March 2024. The raised walk and
+// cottages w130065922, w130065923 and w130065914 share the profile in
+// places/plans/shellyTerrace.ts. https://www.geograph.org.uk/photo/7732699
 const blue = '#304758'
 const green = '#344a41'
 export default {
+  walks: [
+    [1, 1, 'asphalt:#ab9d91'],
+    [2, 1, 'asphalt:#ab9d91'],
+  ],
   homes: [
     {
       type: 'lintelRow',
@@ -31,37 +37,6 @@ export default {
       outrigger: false,
       heads: [2.43, 5.04],
       homes: [['w130065912', 'RL', { paint: blue, each: { 1: { paint: '#603832' } } }]],
-    },
-    {
-      type: 'plainRow',
-      edge: 3,
-      wall: 'gault:#bdaa82',
-      lintel,
-      cover: slate,
-      eaves: 4.87,
-      ridge: 6.58,
-      depth: 7.17,
-      outrigger: false,
-      heads: [2.21, 4.43],
-      tall: [1.35, 1.2],
-      panes: [3, 2],
-      scraper: true,
-      homes: [
-        ['w130065922', 'R', { eaves: 4.63, ridge: 5.84, paint: '#574138', heads: [2.12, 4.16], coat: cream }],
-        [
-          'w130065923',
-          'LRL',
-          {
-            paint: green,
-            each: { 1: { paint: blue, plaque: [2.2, 2.74, 0.44, 0.35] }, 2: { paint: '#5e3938' } },
-          },
-        ],
-        [
-          'w130065914',
-          'R',
-          { eaves: 5.6, ridge: 7.2, heads: [2.36, 4.9], paint: '#383e3b', coat: 'render:#e2dccc' },
-        ],
-      ],
     },
   ],
   blocks: [

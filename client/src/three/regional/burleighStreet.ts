@@ -9,6 +9,14 @@ import type { roadSection } from './roadSection'
 // https://www.cambridgeshire.gov.uk/residents/travel-roads-and-parking/highway-projects/capital-maintenance-programme/pavement-improvements
 export const burleighWay = 'w134757107'
 
+// At 17–20 the brown blocks continue to a flush grey band, with no
+// continuous grille. Estimate a 3 m apron and 0.9 m band. Stop the run
+// at the outer returns of nos 16 and 21, where the mapped walls change.
+// https://www.geograph.org.uk/photo/7036343 (29 October 2021)
+const first = 102.5,
+  last = 126.9,
+  bandEdge = -1.05
+
 // Station along the mapped way and distance from its axis in metres.
 // Extend the edge a little under each wall. Carry the aisle over the ends
 // of the crossing ways, including the fork at the Grafton entrance.
@@ -22,9 +30,10 @@ const grafton: Vec2[] = [
   [26.4, 4.77],
   [47.8, 5.94],
   [51.5, 5.7],
+  [first, 5.33],
   [106.5, 5.3],
   [122.6, 5.22],
-  [126.9, 5.2],
+  [last, 5.2],
   [150.9, 5.1],
   [163.2, 4.6],
   [163.23, 5.85],
@@ -49,12 +58,17 @@ type Section = ReturnType<typeof roadSection>
 // coplanar strips. Keep it flush with the other pedestrian crossings.
 export function burleighPaving(k: Pick<Kit, 'tri'>, { point, d }: Section) {
   const y = -0.004
+  const metre = (s: number, r: number): Vec2 => [s, r]
+  // Turn the shared diagonal bond square to the shop windows. The grey
+  // course and the apron share a single laying line and physical scale.
+  const square = (s: number, r: number): Vec2 => [(s - r) * Math.SQRT1_2, (s + r) * Math.SQRT1_2]
   function strip(
     s: number,
     t: number,
     left: number,
     right: number,
     finish: string,
+    uv = metre,
     endLeft = left,
     endRight = right
   ) {
@@ -62,25 +76,35 @@ export function burleighPaving(k: Pick<Kit, 'tri'>, { point, d }: Section) {
       b = point(s / d, right, y),
       c = point(t / d, endRight, y),
       e = point(t / d, endLeft, y)
-    const u: Vec2 = [s, left],
-      v: Vec2 = [s, right],
-      w: Vec2 = [t, endRight],
-      r: Vec2 = [t, endLeft]
+    const u = uv(s, left),
+      v = uv(s, right),
+      w = uv(t, endRight),
+      r = uv(t, endLeft)
     k.tri(a, b, c, finish, [u, v, w])
     k.tri(a, c, e, finish, [u, w, r])
+  }
+  function aisle(s: number, t: number, finish: string) {
+    if (s < first) strip(s, Math.min(first, t), -1.95, 1.95, finish)
+    if (t > first && s < last) strip(Math.max(s, first), Math.min(t, last), bandEdge, 1.95, finish)
+    if (t > last) strip(Math.max(s, last), t, -1.95, 1.95, finish)
   }
   // Break the long brick field with pale crossings and narrow dark headers.
   let start = 0
   for (const at of [5.8, 22.7, 45.5, 65.2, 92, 115.4, 143.2, 171.9]) {
-    strip(start, at - 0.6, -1.95, 1.95, 'herringbone:#e1b49c')
-    strip(at - 0.6, at - 0.46, -1.95, 1.95, 'pavers:#b4a08d')
-    strip(at - 0.46, at + 0.46, -1.95, 1.95, 'flags:#c2b7a7')
-    strip(at + 0.46, at + 0.6, -1.95, 1.95, 'pavers:#b4a08d')
+    aisle(start, at - 0.6, 'herringbone:#e1b49c')
+    aisle(at - 0.6, at - 0.46, 'pavers:#b4a08d')
+    aisle(at - 0.46, at + 0.46, 'flags:#c2b7a7')
+    aisle(at + 0.46, at + 0.6, 'pavers:#b4a08d')
     start = at + 0.6
   }
-  strip(start, d, -1.95, 1.95, 'herringbone:#e1b49c')
+  aisle(start, d, 'herringbone:#e1b49c')
+  strip(first, last, -1.95, bandEdge, 'herringbone:#bccedb', square)
   for (const side of [-1, 1]) {
-    const edge = (a: number, b: number, tint: string) => strip(0, d, side < 0 ? -b : a, side < 0 ? -a : b, tint)
+    function edge(a: number, b: number, tint: string) {
+      if (side > 0) return strip(0, d, a, b, tint)
+      strip(0, first, -b, -a, tint)
+      strip(last, d, -b, -a, tint)
+    }
     edge(1.95, 2.11, 'pavers:#b2a08d')
     edge(2.11, 2.204, 'grate:#928879')
     edge(2.204, 2.25, 'stone:#968a7b')
@@ -90,8 +114,9 @@ export function burleighPaving(k: Pick<Kit, 'tri'>, { point, d }: Section) {
         [t, q] = profile[i]
       const end = Math.min(t, d)
       const finish = 'flags:#d8cdb7'
-      if (side < 0) strip(s, end, -p, -2.25, finish, -q, -2.25)
-      else strip(s, end, 2.25, p, finish, 2.25, q)
+      if (side > 0) strip(s, end, 2.25, p, finish, metre, 2.25, q)
+      else if (s >= first && s < last) strip(s, end, -p, -1.95, 'herringbone:#e4e1db', square, -q)
+      else strip(s, end, -p, -2.25, finish, metre, -q)
     }
   }
 }

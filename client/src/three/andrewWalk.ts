@@ -54,7 +54,9 @@ const rows: Row[] = [
   [-127.34, 273.28, 278.57],
   [-130.7, 274.98, 279.06],
 ]
-const westBlocks = 'herringbone:#a5aaa6'
+// Worn brick around the tree, pale grey blocks on the path and a warmer
+// return below the west window. The shared herringbone scan is reddish.
+const westBlocks = 'pavers:#b9bbaf'
 const layingLine = (z: number) => 274.015 - 0.064 * (z + 110.28)
 
 // The pale course runs straight past the doorway, stepping in squarely
@@ -92,10 +94,29 @@ export function andrewWalk(k: Kit) {
     const width = a[0] > -117.38 ? 2.57 : 1.23
     const near = slice(a, width),
       far = slice(b, width)
-    const border = 'flags:#b7bcb8'
-    const church = a[0] > -115.69 ? 'herringbone:#e8e2c6' : 'herringbone:#acaea5'
-    const finishes = [westBlocks, border, 'herringbone:#effaff', border, church]
-    for (let j = 0; j < finishes.length; j++)
+    const border = 'flags:#bcbeb5'
+    const church = a[0] > -115.69 ? 'herringbone:#f7efbb' : 'pavers:#b7b6ab'
+    const finishes = [westBlocks, border, 'herringbone:#e1fdff', border, church]
+    for (let j = 0; j < finishes.length; j++) {
+      if (j === 0 && a[0] > lamp[1] && b[0] < lamp[1]) {
+        // The small pale repair runs from the lamp foot to the straight
+        // edging. Split only this part of the west field at the two cuts.
+        const cut = (z: number, inset: number): [Vec2, Vec2, Vec2] => {
+          const t = (z - a[0]) / (b[0] - a[0])
+          return [
+            [near[0] + t * (far[0] - near[0]), z],
+            [lamp[0] + inset, z],
+            [layingLine(z), z],
+          ]
+        }
+        const [s, p, q] = cut(lamp[1] + 0.16, -0.22)
+        const [n, u, v] = cut(lamp[1] - 0.61, 0.34)
+        patch([near[0], a[0]], [near[1], a[0]], q, s, westBlocks)
+        patch(s, p, u, n, westBlocks)
+        patch(p, q, v, u, 'aggregate:#cec5b0')
+        patch(n, v, [far[1], b[0]], [far[0], b[0]], westBlocks)
+        continue
+      }
       patch(
         [near[j], a[0]],
         [near[j + 1], a[0]],
@@ -104,6 +125,7 @@ export function andrewWalk(k: Kit) {
         finishes[j],
         j === 2 || j === 4
       )
+    }
   }
   // Ballare branch w139888688 from the stair to the opening in the
   // west field. The two halves of its mouth follow the wall corner.
