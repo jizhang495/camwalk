@@ -5,9 +5,18 @@
       "address": "58 Sturton Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/5359491",
       "windows": "Richard Sutcliffe’s view of 19 April 2017 shows the porch with its two small windows, the round-headed window of the stepped gable and the five tall windows of the south side."
+    },
+    {
+      "name": "Cambridge Islamic College, Sturton Street entrance",
+      "address": "58 Sturton Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Islamic_College_-_geograph.org.uk_-_6654631.jpg",
+      "windows": "N Chadwick, 14 April 2019 (CC BY-SA 2.0), looking east. A narrow brick arch surrounds the upper light. The cream porch reveals frame pale panelled doors under a blue-grey hood. A small pale plaque sits beside the right window. Two name boards on timber posts stand behind iron railings flanking the gravel drive."
     }
   ],
   "issues": [
-    "The chapel opened in 1954 in place of one bombed in 1941, as told on https://capturingcambridge.org/sturton-town/sturton-street/primitive-methodist-chapel/. The north side, the east gable and the kind of roof tile are not on a photograph and are estimates. No name board was visible in 2017, so none is shown."
-  ]
+    "The chapel opened in 1954 in place of one bombed in 1941, as told on https://capturingcambridge.org/sturton-town/sturton-street/primitive-methodist-chapel/. The north side, the east gable and the kind of roof tile are estimates.",
+    "The signs were absent from the 2017 view. Their wording follows the name visible in April 2019. Later occupancy and signage are unverified. The plaque text, logo and smaller print are omitted.",
+    "Rail lengths, the verge beside No. 60, the drive width and the lower door panels are estimated where parked vehicles and bicycles obscure the frontage. The reveal depth, plaque fixings and spear profiles are approximate. A plain ring marks the position of the seal. The brick colour allows for strong backlighting."
+  ],
+  "lastVerified": "2026-12-29"
 }

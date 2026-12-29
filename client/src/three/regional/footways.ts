@@ -121,6 +121,8 @@ const road = -0.009
 export const droppedKerb = -0.015
 const kerbTop = 0.03
 export const raisedBack = 0.066
+// The asphalt beyond the crown runs back down to the surrounding ground.
+export const rearSlope = 0.43
 /** Share of the ramp climbed, for street finishes following the same slope. */
 export const kerbRise = (y: number, top = kerbTop) => (y - droppedKerb) / (top - droppedKerb)
 const level = kerbRise(road)
@@ -364,5 +366,18 @@ export function eachRegionalFootway(emit: Top) {
     for (let i = 0; i < stations.length - 1; i++) {
       const section = roadSection(f, i)
       for (const side of [-1, 1]) raisedFootway(f, i, side, section, undefined, emit)
+      // Outside 58 Sturton Street the gate leads on to the back slope of
+      // the east pavement. Carry the walker down the same strip as kerbside.
+      if (f.id === 'w1113762766' && i === 3) {
+        const crown = section.half + footWidth(f)
+        const start = (146 - stations[i]) / section.d
+        const end = (158 - stations[i]) / section.d
+        emit(
+          section.point(start, crown, raisedBack),
+          section.point(start, crown + rearSlope, -0.008),
+          section.point(end, crown + rearSlope, -0.008),
+          section.point(end, crown, raisedBack)
+        )
+      }
     }
 }

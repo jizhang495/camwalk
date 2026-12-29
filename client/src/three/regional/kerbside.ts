@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { pavementEdge } from '../pavementEdge'
 import { footWidth, profiles } from './roadSection'
-import { kerbRise, raisedFootway } from './footways'
+import { kerbRise, raisedFootway, rearSlope } from './footways'
 import type { Place } from './placePainters'
 import { strip } from './ruralParts'
 
@@ -58,7 +58,7 @@ export function kerbside(
   // or footway there the same profile.
   const width = footWidth(f),
     crown = half + width,
-    toe = crown + 0.43,
+    toe = crown + rearSlope,
     foot = half - 0.15
   // On a kerb which stands further out it falls to 18 mm.
   const lift = (r: number) =>
