@@ -13,6 +13,7 @@ const tau = Math.PI * 2
 
 export class Grove {
   trunks = new TreeInstances()
+  stems = new TreeInstances()
   wood = new TreeInstances()
   leaves = new TreeInstances()
   trails = new TreeInstances()
@@ -20,6 +21,7 @@ export class Grove {
   detail = new TreeInstances()
   clear() {
     this.trunks.clear()
+    this.stems.clear()
     this.wood.clear()
     this.leaves.clear()
     this.trails.clear()
@@ -201,12 +203,13 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
     midpoint = new T.Vector3(),
     scale = new T.Vector3(),
     color = new T.Color()
-  function limb(a: T.Vector3, b: T.Vector3, width: number, trunk = false) {
+  function limb(a: T.Vector3, b: T.Vector3, width: number, batch = g.wood) {
     d.subVectors(b, a)
     const length = d.length()
     q.setFromUnitVectors(up, d.normalize())
-    m.compose(midpoint.copy(a).lerp(b, 0.5), q, scale.set(width, length + (trunk ? 0 : width * 0.7), width))
-    ;(trunk ? g.trunks : g.wood).add(m, barkTint)
+    const overlap = batch === g.trunks ? 0 : width * 0.7
+    m.compose(midpoint.copy(a).lerp(b, 0.5), q, scale.set(width, length + overlap, width))
+    batch.add(m, barkTint)
   }
   function spray(start: T.Vector3, yaw: number, tilt: number, size: number, brightness: number, extra = false) {
     q.setFromEuler(angles.set(tilt, yaw, r(0.66) - 0.33, 'YXZ'))
@@ -278,8 +281,8 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
   if (leanX) top.x = x + leanX
   const trunkOffset = leanX ? Math.hypot(leanX, top.z - z) : offset
   const foot = trunkFoot(x, z, girth, trunkOffset / (top.y - base.y))
-  // A thin stem shows neither folds nor flare, so a branch will do.
-  limb(new T.Vector3(x, foot, z), top, girth, !form || girth > 0.09)
+  // Thin stems use the branch shape but must outlast the side branches.
+  limb(new T.Vector3(x, foot, z), top, girth, form && girth <= 0.09 ? g.stems : g.trunks)
   // Reuse the centre's scanned bark and foliage but keep a much smaller
   // branch structure for the thousands of individual mapped outer trees.
   if (simple) {

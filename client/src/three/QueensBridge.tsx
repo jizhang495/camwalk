@@ -27,10 +27,16 @@ const metal = 'metal:#48443c'
 const pitch = Math.PI / 16
 const jointRadius = timberRadius / Math.cos(pitch / 2)
 const handrail = (x: number) => y(x) + 1.235
+const knee = half - 1.25
+const seat = 1.02
+const shoe = (u: number, d: number) => seat + ((u - knee) * (y(d * half) - 0.075 - seat)) / (half - knee)
+// The Lodge newels stand clear of the stone reveals. The deck, stringers
+// and inclined shoes continue behind them to the surveyed threshold.
+const eastPost = half - 0.27
 const nodes = Array.from({ length: 8 }, (_, i) => {
   if (i === 0 || i === 7) {
-    const x = i ? half : -half
-    return { top: x, foot: x, rail: handrail(x), base: y(x) - 0.075 }
+    const x = i ? eastPost : -half
+    return { top: x, foot: x, rail: handrail(x), base: shoe(Math.abs(x), Math.sign(x)) }
   }
   const angle = (i - 3.5) * pitch
   const foot = jointRadius * Math.sin(angle),
@@ -43,8 +49,6 @@ const nodes = Array.from({ length: 8 }, (_, i) => {
 
 // The raking timber over the stone abutment is the other limit for
 // each tangent. End every bar at a joint, clear of the path and water.
-const knee = half - 1.25
-const seat = 1.02
 function intersection(above: (u: number) => boolean) {
   let lo = -half,
     hi = half
@@ -60,39 +64,91 @@ const tangents = Array.from({ length: 13 }, (_, index) => {
     d = i < 0 ? -1 : 1
   const angle = Math.abs(i) * pitch
   const line = (u: number) => timberOrigin + timberRadius / Math.cos(angle) - u * Math.tan(angle)
-  const shoe = (u: number) => seat + ((u - knee) * (y(d * half) - 0.075 - seat)) / (half - knee)
   const left = intersection((u) => line(u) > handrail(d * u))
-  const right = intersection((u) => line(u) > shoe(u))
+  const right = i === 0 ? eastPost : intersection((u) => line(u) > shoe(u, d))
   return { x: left * d, a: line(left), X: right * d, b: line(right), i }
 })
 
-// Stone courses and the splayed shoulders are estimates from the two
-// local elevations /queens/lodge.jpg and /queens/bridge.jpg.
+// Anthony Foster, 24 August 2021, https://www.geograph.org.uk/photo/6999585
+// and the local /queens/lodge.jpg and /queens/bridge.jpg. Estimate the
+// stone joints and damp courses from the upstream side of the east seat.
 function foundations(k: Kit, d: number) {
   const head = y(half * d) - 0.067
-  const course = (base: number, top: number, reach: number, w: number, tint: string) =>
-    k.box(d * (half + (0.12 - reach) / 2), (base + top) / 2, 0, reach + 0.12, top - base, w, tint)
-  // Flush courses over a continuous dark backing. A succession of
-  // tiny exposed top faces glints like holes from a low punt camera.
-  const face = width + 0.36
-  k.box(d * (half - 0.565), seat / 2, 0, 1.356, seat - 0.014, face - 0.014, '#665844')
-  course(-0.17, 0.125, 1.25, face, 'stone:#757456')
-  course(0.125, 0.347, 1.25, face, 'stone:#ae996e')
-  course(0.347, 0.612, 1.25, face, 'stone:#c9b38b')
-  course(0.612, seat, 1.25, face, 'stone:#b9ad89')
-  for (let i = 0; i < 5; i++) {
-    const start = seat + ((head - seat) * i) / 5
-    const end = seat + ((head - seat) * (i + 1)) / 5
-    course(
-      start - 0.002,
-      end,
-      1.17 - i * 0.222,
-      width + 0.343 - i * 0.009,
-      i % 2 ? 'stone:#c5ac7e' : 'stone:#d6c398'
-    )
+  // The garden end is much more discoloured even in the winter view.
+  // Borrow the patchy lime grain without the ordered punch marks of
+  // freshly tooled stone. The blocks themselves supply the coursing.
+  const dry =
+    d < 0
+      ? ['#96906e', '#89846b', '#b5aa91', '#a1957b', '#787960']
+      : ['#d0b894', '#b7a184', '#ddcda9', '#c4b695', '#9c9378']
+  const wet = ['#8b875d', '#9a8f6a', '#817959', '#b99f7a', '#766e50']
+  function course(base: number, top: number, reach: number, n: number, cuts: number[]) {
+    const w = width + 0.36 - Math.max(0, top - seat) * 0.045
+    const mid = (top + base) / 2
+    // Recess the mortar behind each course. Break the corner stones
+    // round the nose so the joints continue onto the face under the span.
+    const run = reach + 0.12
+    const bed = base < 0 || d < 0 ? '#6c644e' : '#928268'
+    k.box(d * (half - reach + run / 2), mid, 0, run - 0.022, top - base, w - 0.022, bed)
+    const ends = [0, ...cuts, run]
+    const tones = base < 0 ? wet : dry
+    for (let i = 1; i < ends.length; i++) {
+      const x = d * (half - reach + (ends[i - 1] + ends[i]) / 2)
+      const count = i === 1 ? n : 1
+      const edge = (j: number) =>
+        w * (j / count - 0.5) + (j === 0 || j === count ? 0 : 0.102 * Math.sin(j * 4.23 + mid * 13))
+      for (let j = 0; j < count; j++) {
+        const index = i + j + Math.round(mid * 7)
+        const colour = tones[index % tones.length]
+        const joint = 0.011 + 0.004 * Math.sin(index * 3.71)
+        k.box(
+          x,
+          mid,
+          (edge(j) + edge(j + 1)) / 2,
+          ends[i] - ends[i - 1] - joint,
+          top - base - joint,
+          edge(j + 1) - edge(j) - joint,
+          'plaster:' + colour
+        )
+      }
+    }
   }
-  // Pale dressed stones cover the steps below the timber shoes.
+  course(-0.17, 0.217, 1.25, 5, [0.82])
+  course(0.217, 0.506, 1.25, 4, [0.43, 0.99])
+  course(0.506, 0.811, 1.25, 5, [0.64, 1.11])
+  course(0.811, seat, 1.25, 4, [0.41, 0.93])
+  const steps = [0, 0.31, 0.6, 0.847, 1]
+  for (let i = 0; i < steps.length - 1; i++) {
+    const start = seat + (head - seat) * steps[i]
+    const end = seat + (head - seat) * steps[i + 1]
+    course(start, end, 1.11 - steps[i], 4 + (i % 2), i < 3 ? [i === 1 ? 0.43 : 0.34] : [])
+  }
+  // A broken green water mark runs along the lowest course.
+  // Wrap all three faces at the existing outer limit of the foot.
+  const nose = width + 0.36,
+    side = half + 0.12 - knee
+  function stain(run: number, offset: number) {
+    const n = Math.ceil(run / 0.084)
+    const rise = (u: number) =>
+      0.117 + 0.049 * Math.sin(u * 6.04 + d) + 0.032 * Math.sin(u * 21.37 + Math.sin(u * 8.62))
+    const moss = d < 0 ? 'plaster:#565738' : 'plaster:#797846'
+    for (let i = 0; i < n; i++) {
+      const l = (i * run) / n,
+        r = ((i + 1) * run) / n
+      const a: T.Vector3Tuple = [l - run / 2, -0.036, 0],
+        b: T.Vector3Tuple = [r - run / 2, -0.036, 0],
+        c: T.Vector3Tuple = [b[0], rise(offset + r), 0],
+        e: T.Vector3Tuple = [a[0], rise(offset + l), 0]
+      k.tri(a, b, c, moss, undefined, [0.26, 0.26, 1.08])
+      k.tri(a, c, e, moss, undefined, [0.26, 1.08, 1.08])
+    }
+  }
+  k.at(d * knee, 0, 0, (-d * Math.PI) / 2, () => stain(nose, side))
   for (const s of [-1, 1]) {
+    k.at(d * (knee + side / 2), 0, (s * nose) / 2, s < 0 ? Math.PI : 0, () =>
+      stain(side, s === d ? side + nose : 0)
+    )
+    // Pale dressed stones cover the steps below the timber shoes.
     const slope = Math.atan2(head - seat, half - knee)
     k.box(
       (d * (half + knee)) / 2,
@@ -101,7 +157,7 @@ function foundations(k: Kit, d: number) {
       Math.hypot(head - seat, half - knee),
       0.205,
       0.222,
-      'stone:#c6b38e',
+      d < 0 ? 'plaster:#888469' : 'plaster:#c8b798',
       0,
       0,
       d * slope
@@ -114,12 +170,22 @@ function fittings(k: Kit) {
   for (const s of [-1, 1]) {
     const z = s * (width / 2 + 0.073)
     function bolt(x: number, h: number) {
-      k.cyl(x, h, z + s * 0.16, 0.054, 0.054, 0.048, metal, 8, Math.PI / 2)
-      k.cyl(x, h, z + s * 0.193, 0.029, 0.029, 0.041, 'metal:#8a8276', 6, Math.PI / 2)
+      k.cyl(x, h, z + s * 0.16, 0.038, 0.038, 0.036, metal, 8, Math.PI / 2)
+      k.cyl(x, h, z + s * 0.182, 0.022, 0.022, 0.03, 'metal:#676356', 6, Math.PI / 2)
     }
     for (const { top, foot, base, rail } of nodes) {
       bolt(top, rail)
-      if (foot === top) continue
+      if (foot === top) {
+        const post = z + s * 0.108
+        // A projecting square cap and two turned mouldings under each ball.
+        const cap = 'metal:#adab94'
+        k.box(top, rail + 0.071, post, 0.226, 0.051, 0.192, cap)
+        k.cyl(top, rail + 0.146, post, 0.047, 0.078, 0.103, 'metal:#817c6c', 8)
+        k.cyl(top, rail + 0.176, post, 0.07, 0.069, 0.026, cap, 8)
+        k.ball(top, rail + 0.296, post, 0.097, 0.128, 0.097, cap)
+        bolt(foot, base)
+        continue
+      }
       // The strap turns under the cross-beam at the foot of the radial.
       const tilt = Math.atan2(foot - top, rail - base)
       k.box(foot - 0.093 * Math.sin(tilt), base + 0.093, z + s * 0.16, 0.082, 0.413, 0.018, metal, 0, 0, tilt)
@@ -129,12 +195,12 @@ function fittings(k: Kit) {
       if (chord - base > 0.15) bolt(foot + ((top - foot) * (chord - base)) / (rail - base), chord)
     }
     for (const d of [-1, 1]) {
-      const post = z + s * 0.108
-      const h = handrail(half * d)
-      k.ball(half * d, h + 0.188, post, 0.081, 0.122, 0.081, 'metal:#748070')
-      k.box(half * d, h + 0.069, post, 0.185, 0.086, 0.146, 'stone:#b9b195')
-      bolt(d * half, y(d * half) - 0.075)
       bolt(d * knee, seat)
+      // Alternate tangents cross the horizontal chord between the posts.
+      for (const i of [2, 4, 6]) {
+        const x = d * timberRadius * Math.tan((i * pitch) / 2)
+        k.cyl(x, timberOrigin + timberRadius, z + s * 0.085, 0.021, 0.021, 0.031, metal, 6, Math.PI / 2)
+      }
     }
   }
 }
@@ -199,7 +265,7 @@ export function queensTimberGeometry() {
     for (let j = 0; j < nodes.length; j++) {
       const { top, foot, base, rail: h } = nodes[j]
       const end = j === 0 || j === 7
-      beam(rail(foot, base - 0.092, 0.108), rail(top, h + 0.053, 0.108), 0.103, end ? 0.198 : 0.144, 1)
+      beam(rail(foot, base - 0.092, 0.108), rail(top, h + 0.053, 0.108), 0.103, end ? 0.21 : 0.151, 1)
       if (!end) {
         if (s > 0) beam([foot, base - 0.035, -z], [foot, base - 0.035, z], 0.152, 0.148, 0.82)
         if (base < y(foot) - 0.25)
@@ -208,8 +274,9 @@ export function queensTimberGeometry() {
       if (j === 7) continue
       const q = nodes[j + 1]
       beam(rail(top, h), rail(q.top, q.rail), 0.183, 0.123, 1)
+      const endX = q.top === eastPost ? half : q.top
       for (const offset of [-0.113, -0.902])
-        beam(rail(top, y(top) - 0.155, offset), rail(q.top, y(q.top) - 0.155, offset), 0.134, 0.127, 0.72)
+        beam(rail(top, y(top) - 0.155, offset), rail(endX, y(endX) - 0.155, offset), 0.134, 0.127, 0.72)
     }
     // Stagger alternate faces at the laps. Each beam has a single
     // straight grain from its handrail joint down to the springing.
@@ -219,7 +286,7 @@ export function queensTimberGeometry() {
         rail(x, a, offset),
         rail(X, b, offset),
         0.085 + ((i + 6) % 3) * 0.008,
-        i ? 0.102 : 0.124,
+        i ? 0.114 : 0.13,
         i % 2 ? 0.7 : 0.95
       )
     }
