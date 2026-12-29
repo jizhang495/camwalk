@@ -272,6 +272,8 @@ plant(-264.1, 46.2, 11.2, 8.7, false)
 plant(-268.9, 42.5, 13.6, 10.4, false)
 plant(-271.6, 38.1, 10.7, 8.5, true)
 plant(-258.9, 34.2, 8.6, 5.9, false)
+// Christ’s First Court, estimated between the chapel and Lodge from https://www.geograph.org.uk/photo/3522943
+plant(322.46, -177.1, 12.45, 5.85, false)
 // Filter after planting to keep the other seeds. Two estimated willows
 // stand inside Darwin Study Centre w33181398. The Queen’s Road crossing
 // w910639178 has no verge crown in the TL4055 first-return survey.
