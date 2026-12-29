@@ -27,7 +27,7 @@ import type { BuildingDetail } from './types'
 // to the main building, so the whole tower is drawn here and left out there.
 // Heights of the cornice and roof: Environment Agency 1 m survey. The north face
 // follows the others and is an estimate, like the bins and the stair.
-const plinth = 'stock:#a8c1ec:#828489:0.32',
+const plinth = 'stock:#b4c5db:#85888a:0.32',
   orange = 'paintedStock:#c28c55',
   white = '#e9e6dc',
   panel = '#23252b',
@@ -46,12 +46,12 @@ const long = 21,
 /** Face of the leaning base at a height. */
 const lean = (y: number) => (0.24 * (base - y)) / (base - foot)
 
-type Bay = 'plain' | 'round' | 'stacked'
+type Bay = 'plain' | 'round' | 'lowSill' | 'stacked'
 type Side = {
   piers: Vec2[]
   bays: Bay[]
   /** Openings of the base in each bay: windows, a doorway or a goods door. */
-  ground: ('windows' | 'delivery' | 'door' | 'goods' | 'blind')[]
+  ground: ('windows' | 'paired' | 'delivery' | 'door' | 'goods' | 'blind' | 'grilles')[]
   studs?: boolean
 }
 
@@ -91,7 +91,7 @@ function pier(k: Kit, [x, X]: Vec2, stud: boolean) {
 function roundel(k: Kit, x: number, y: number, half: number, small: number) {
   const n = 36,
     brick = 'stock:#ffeeca:#d3aa79:0.46',
-    pane = y < 7 ? 'glass:#5e7280' : 'glass:#86a6be'
+    pane = y < 7 ? 'glass:#8095a4' : 'glass:#a3c2d8'
   // Turn the courses around the opening. Four 2 m repeats give 104 radial
   // joints at a mean radius of 1.21 m. The inner bevel seats the single pane.
   const edge = (i: number) => {
@@ -129,6 +129,20 @@ function roundel(k: Kit, x: number, y: number, half: number, small: number) {
   }
   const light = (small < base ? lean(small - 0.48) : back) + 0.024
   glazing(k, [x - 0.53, x + 0.53], [small - 0.48, small + 0.48], light, '#405d92', pane)
+  block(k, [x - 0.59, x + 0.59], [small - 0.55, small - 0.48], [light - 0.03, light + 0.1], white, 'ftu')
+}
+
+/** Short returns of the white piers either side of the two offset square lights. */
+function shoulders(k: Kit, x: number, X: number) {
+  const c = (x + X) / 2
+  for (const [l, r] of [
+    [x, c - 0.54],
+    [c + 0.54, X],
+  ]) {
+    block(k, [l, r], [4.94, 6.22], [back, back + 0.12], white, 'flr')
+    rect(k, l + 0.18, r - 0.18, 4.96, 5.88, back + 0.134, orange)
+    block(k, [l, r], [6.12, 6.31], [back, 0.06], white, 'flrtu')
+  }
 }
 
 /** Brick between two piers with its windows. */
@@ -159,9 +173,11 @@ function bay(k: Kit, x: number, X: number, kind: Bay) {
       rect(k, c - 0.13, c + 0.13, y, y + 1.55, back - 0.1, dark)
       block(k, [x, X], [y - 0.24, y - 0.02], [back, back + 0.12], white, 'ftu')
     }
-  } else if (kind === 'round') {
+  } else if (kind === 'round' || kind === 'lowSill') {
     punched(k, [x, X], [4.9, eaves], back, c, [attic], orange, 0.18, white)
-    roundel(k, c, 8.45, half, 6.1)
+    // Left light raised above the delivery entrance. The next sits on the base roll.
+    roundel(k, c, 8.45, half, kind === 'round' ? 6.42 : 5.48)
+    shoulders(k, x, X)
   } else {
     // The lower round window drops into the base, which rises to meet it.
     rect(k, x, X, 4.9, eaves, back, orange)
@@ -193,16 +209,17 @@ function bay(k: Kit, x: number, X: number, kind: Bay) {
 }
 
 /** Splayed white cheek beside a window of the base. */
-function cheek(k: Kit, x: number, y: number, h: number) {
+function cheek(k: Kit, x: number, y: number, h: number, paired = false) {
   const z = lean(y),
-    w = 0.15,
+    w = paired ? 0.095 : 0.15,
+    toe = y - (paired ? 0.05 : 0.32),
     out = z + 0.3
   sweep(
     k,
     x - w,
     x + w,
     [
-      [z - 0.05, y - 0.32],
+      [z - 0.05, toe],
       [out, y + 0.1],
       [out - 0.08, y + h],
       [z - 0.1, y + h + 0.12],
@@ -211,7 +228,7 @@ function cheek(k: Kit, x: number, y: number, h: number) {
   )
   for (const s of [-1, 1]) {
     const p: P3[] = [
-      [x + s * w, y - 0.32, z - 0.05],
+      [x + s * w, toe, z - 0.05],
       [x + s * w, y + h + 0.12, z - 0.1],
       [x + s * w, y + h, out - 0.08],
       [x + s * w, y + 0.1, out],
@@ -249,11 +266,36 @@ function deliveryDoors(k: Kit, mid: number, w: number, head: number, z: number, 
   }
 }
 
+/** Twin square grilles in the leaning brickwork, with a smaller round outlet by the door. */
+function grilles(k: Kit, x: number, X: number) {
+  const mid = (x + X) / 2,
+    vent = { y: 1.46, w: 0.56, h: 0.56 },
+    z = lean(vent.y + vent.h) - 0.1
+  for (const s of [-1, 1]) {
+    const c = mid + s * 0.74
+    punched(k, s < 0 ? [x, mid] : [mid, X], [foot, base], lean, c, [vent], plinth, 0.11)
+    rect(k, c - 0.28, c + 0.28, vent.y, vent.y + vent.h, z, panel)
+    for (let i = 1; i < 6; i++) {
+      const t = (i * vent.w) / 6
+      rect(k, c - 0.28, c + 0.28, vent.y + t, vent.y + t + 0.02, z + 0.03, '#555652')
+      rect(k, c - 0.28 + t, c - 0.26 + t, vent.y, vent.y + vent.h, z + 0.04, '#555652')
+    }
+  }
+  const c = x + 0.34,
+    d = lean(0.5) + 0.012
+  disc(k, c, 0.76, d, 0.24, panel)
+  for (let i = -2; i <= 2; i++) {
+    const r = 0.17 - 0.01 * i * i
+    rect(k, c - r, c + r, 0.75 + i * 0.06, 0.78 + i * 0.06, d + 0.016, '#60625d')
+  }
+}
+
 /** Leaning base of blue-grey brick with its small windows and doors. */
 function ground(k: Kit, x: number, X: number, kind: Side['ground'][number]) {
   const mid = (x + X) / 2,
     high: Opening = { y: 3.05, w: 0.78, h: 1.2 },
     low: Opening = { y: 0.6, w: 0.8, h: 1.25 }
+  if (kind === 'grilles') return grilles(k, x, X)
   if (kind === 'blind') {
     // One small vent, closed at the back.
     const vent: Opening = { y: 1, w: 0.4, h: 0.4 }
@@ -261,16 +303,26 @@ function ground(k: Kit, x: number, X: number, kind: Side['ground'][number]) {
     rect(k, mid - 0.2, mid + 0.2, vent.y, vent.y + vent.h, lean(vent.y + vent.h) - 0.095, panel)
     return
   }
-  if (kind === 'windows') {
+  if (kind === 'windows' || kind === 'paired') {
     for (const s of [-1, 1]) {
       const c = mid + s * 0.72
       punched(k, s < 0 ? [x, mid] : [mid, X], [foot, base], lean, c, [low, high], plinth, 0.2)
-      for (const o of [low, high])
+      for (const o of [low, high]) {
         glazing(k, [c - o.w / 2, c + o.w / 2], [o.y, o.y + o.h], lean(o.y + o.h) - 0.19, blue, glass, {
           edge: 0.1,
         })
+        if (kind !== 'paired') continue
+        // Each lane light has its own two cheeks. Only the lower pair have separate hoods.
+        const z = lean(o.y),
+          head = o.y + o.h
+        for (const side of [-1, 1]) cheek(k, c + side * (o.w / 2 + 0.095), o.y, o.h, true)
+        block(k, [c - 0.56, c + 0.56], [o.y - 0.09, o.y], [z - 0.015, z + 0.31], panel, 'flrtu')
+        if (o === low)
+          block(k, [c - 0.62, c + 0.62], [head, head + 0.16], [lean(head) - 0.01, z + 0.36], white, 'flrtu')
+      }
     }
-    for (const { y, h } of [low, high]) for (const s of [-1, 0, 1]) cheek(k, mid + s * 1.3, y, h)
+    if (kind === 'windows')
+      for (const { y, h } of [low, high]) for (const s of [-1, 0, 1]) cheek(k, mid + s * 1.3, y, h)
     return
   }
   // The opening below the boards is taller and much deeper than the
@@ -379,9 +431,55 @@ const lane: Side = {
     [14.2, 15.7],
     [18.7, 21],
   ],
-  bays: ['plain', 'round', 'round', 'stacked'],
-  ground: ['windows', 'delivery', 'door', 'blind'],
+  bays: ['plain', 'round', 'lowSill', 'stacked'],
+  ground: ['paired', 'delivery', 'door', 'grilles'],
 }
+
+/** Two opposed diagonal brick courses. Mirror the metre UVs across the middle joint. */
+function chevrons(k: Kit, x: number, X: number, y: number) {
+  const finish = 'stock:#ffedcf:#c6a47c:0.42',
+    p = (s: number, t: number): P3 => [s, y + t, back + 0.014],
+    uv = (s: number, t: number): Vec2 => [(s + Math.abs(t)) * Math.SQRT1_2, (s - Math.abs(t)) * Math.SQRT1_2]
+  for (const a of [-0.22, 0]) {
+    const b = a + 0.22
+    k.tri(p(x, a), p(X, a), p(X, b), finish, [uv(x, a), uv(X, a), uv(X, b)])
+    k.tri(p(x, a), p(X, b), p(x, b), finish, [uv(x, a), uv(X, b), uv(x, b)])
+  }
+}
+
+/** Lane spandrels and the two grilles on the last inner pier. */
+function laneTrim(k: Kit) {
+  lane.bays.forEach((kind, i) => {
+    const x = lane.piers[i][1],
+      X = lane.piers[i + 1][0],
+      y = kind === 'stacked' ? 8.46 : 10.92
+    chevrons(k, x, X, y)
+    if (kind === 'plain') {
+      chevrons(k, x, X, 8.17)
+      return
+    }
+    // Round-ended pale beams with metal collars over the portholes.
+    const profile: Vec2[] = [
+      [back, y - 0.6],
+      [back + 0.13, y - 0.56],
+      [back + 0.18, y - 0.43],
+      [back + 0.13, y - 0.3],
+      [back, y - 0.28],
+    ]
+    const collar = 'metal:#a5ada8'
+    sweep(k, x, x + 0.28, profile, collar)
+    sweep(k, x + 0.28, X - 0.28, profile, white)
+    sweep(k, X - 0.28, X, profile, collar)
+    block(k, [x, X], [y - 0.31, y - 0.22], [back, back + 0.19], white, 'ftu')
+  })
+  const [l, r] = lane.piers[3]
+  for (const y of [5.08, 9.6])
+    for (let i = 0; i < 11; i++) {
+      const h = y + 0.042 + i * 0.072
+      rect(k, l + 0.29, r - 0.29, h, h + 0.028, 0.03, '#696a63')
+    }
+}
+
 const flank: Vec2[] = [
   [0, 1.7],
   [4.4, 5.9],
@@ -537,6 +635,7 @@ const model: BuildingDetail = {
     const [x, z] = site.points[1]
     k.at(x, 0, z, 2.0408, () => {
       facade(k, long, lane)
+      laneTrim(k)
       boards(k)
       onSide(k, [0, -deep], [0, 0], (w) =>
         facade(k, w, {

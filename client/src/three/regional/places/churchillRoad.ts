@@ -1,26 +1,33 @@
 import type { Feature, Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
-import { terrain, type Kit } from '../../kit'
+import { later, rigid, terrain, type Kit } from '../../kit'
 import { length, nearest, yawOf } from '../../streetPlan'
+import { broadTree } from '../castleEndTrees'
 import { face } from '../eddingtonGround'
 import { bench } from '../girtonGarden'
+import { pathLight, tableSet } from '../newnhamPlanting'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
 import { along, boardFence, lampColumn, pave, sheet, shrub, type P3 } from '../placeParts'
 import { strip, thicket } from '../ruralParts'
 import plan, {
+  benchBed,
   benches,
   board,
   bushes,
   camera,
   cars,
   field,
-  globes,
+  fieldLights,
   islands,
   lamps,
+  lawnTables,
   lot,
   mouth,
+  pollards,
   posts,
+  towerTrees,
+  youngTrees,
 } from './plans/churchillRoad'
 
 // Churchill Road, Cambridge, with the car park of the Møller Institute and the
@@ -30,7 +37,9 @@ import plan, {
 // Surfaces, posts, birches, fence, crossing, swan-neck camera and speed sign:
 //   photographs with that plan by Cristobal Palma, 2007, Cambridge 2000 P40225093e,
 //   2 April 2008, and Geograph 6067536, 20 February 2019.
-// Field path, globe lamps and benches: Geograph 3108978, 26 August 2012.
+// Field path, original globe lamps and benches: Geograph 3108978, 26 August 2012.
+// Dark lights, cut pollards, young trees, planting and lawn tables by the
+// accommodation wing: Jim Barton, 2 February 2017, https://www.geograph.org.uk/photo/5274037
 // Entrance board, yew hedge, golden shrubs and road markings at Storey's Way:
 //   Storey's Way Photographic Survey, 6 April 2016. The board has a third line for
 //   the Møller Centre. It is blank here, because that name has changed.
@@ -468,6 +477,46 @@ function carriageway(k: Kit, index: number) {
   if (here(near(...camera))) watch(k)
 }
 
+// The freshly cut heads in the February photograph are scarcely higher
+// than a door. Keep the sawn ends small and irregular across the row.
+function fieldPollard(k: Kit, [x, z]: Vec2, i: number) {
+  const bark = i % 3 ? '#514338' : '#5b4e40'
+  const h = 1.79 + 0.09 * Math.sin(i * 4.1),
+    lean = 0.1 * Math.cos(i * 2.3)
+  rigid(k, k.ground(x, z), () =>
+    k.at(x, 0, z, i * 2.4, () => {
+      k.cyl(0, 0.06, 0, 0.104, 0.156, 0.4, bark, 8)
+      k.rod(0, 0.19, 0, lean, h, 0, 0.102, bark, 8)
+      k.cyl(lean, h - 0.04, 0, 0.189, 0.096, 0.32, bark, 8)
+      for (let j = 0; j < 6; j++) {
+        const a = (j * Math.PI) / 3
+        const u = lean + 0.187 * Math.cos(a),
+          v = 0.187 * Math.sin(a),
+          y = h + 0.13 + 0.087 * Math.sin(4.6 * j + i)
+        k.rod(lean, h - 0.08, 0, u, y, v, 0.057, bark, 6)
+        k.cyl(u, y + 0.026, v, 0.047, 0.054, 0.065, bark, 6)
+        k.cyl(u, y + 0.059, v, 0.042, 0.043, 0.008, '#b49168', 6)
+      }
+    })
+  )
+}
+
+// Retain a light summer crown on the slender trees visible bare in winter.
+function fieldSapling(k: Kit, at: Vec2, i: number) {
+  broadTree(k, {
+    at,
+    h: 3.72 + 0.38 * Math.cos(i * 1.7),
+    r: 0.7 + 0.14 * Math.sin(i),
+    clear: 1.68,
+    girth: 0.031,
+    bark: '#736251',
+    tints: ['#b5bb79', '#9baa67', '#919e55'],
+    limbs: 7,
+    sprays: 5,
+    size: 0.29,
+  })
+}
+
 /** Gravel with soft, uneven edges. */
 const footpath: NonNullable<Place['ribbon']> = (k, _f, index, s) => {
   const wide = (t: number, side: number) => {
@@ -476,25 +525,52 @@ const footpath: NonNullable<Place['ribbon']> = (k, _f, index, s) => {
     return 0.86 + 0.2 * (v - Math.floor(v))
   }
   const n = Math.max(1, Math.round(s.d / 3.2))
+  // The compacted gravel by the wing has a narrower worn margin.
+  // Share its edge with the old surface at the bend and at w148247945.
+  const byWing = (t: number) => (index === 10 && t > 0) || index === 11 || (index === 12 && t * s.d < 56.3)
+  const fringe = (t: number) => (byWing(t) ? 0.12 : 0.28)
   for (let i = 0; i < n; i++) {
     const [t, u] = [i / n, (i + 1) / n]
-    const ends = (side: number, more = 0): Vec2 => [
-      side * (wide(t, side) + more),
-      side * (wide(u, side) + more),
+    const ends = (side: number, edge = false): Vec2 => [
+      side * (wide(t, side) + (edge ? fringe(t) : 0)),
+      side * (wide(u, side) + (edge ? fringe(u) : 0)),
     ]
-    strip(k, s, ends(-1), ends(1), gravel, -0.015, t, u)
+    const surface = byWing((t + u) / 2) ? 'aggregate:#bb9672' : gravel
+    strip(k, s, ends(-1), ends(1), surface, -0.015, t, u)
     for (const side of [-1, 1])
-      strip(k, s, ends(side), ends(side, 0.28), 'aggregate:#9c9a6c', [-0.015, -0.05], t, u)
+      strip(k, s, ends(side), ends(side, true), 'aggregate:#9c9a6c', [-0.015, -0.05], t, u)
   }
+  if (index === 10) {
+    // The table sets are rigid. Lower the legs into the sloping grass.
+    k.at(0, -0.058, 0, 0, () => {
+      for (const [d, r] of lawnTables) tableSet(k, ...field(d, r), -0.411)
+    })
+    towerTrees.forEach((p, i) => fieldSapling(k, p, i))
+  }
+  // Place each part on the same streamed segment as its footway.
+  pollards[index - 11]?.forEach((p, i) => later(k, () => fieldPollard(k, p, i)))
   if (index !== 12) return
-  for (const [x, z] of globes) {
+  youngTrees.forEach((p, i) => fieldSapling(k, p, i))
+  later(k, () =>
+    thicket(k, benchBed, 2.12, 1.84, {
+      core: ['#49623a', '#526a36'],
+      tints: ['#8c9f72', '#9fa969', '#88a760'],
+      size: 0.59,
+      sprays: 9,
+    })
+  )
+  for (const [i, [x, z]] of fieldLights.entries()) {
+    if (i < 7) {
+      pathLight(k, x, z)
+      continue
+    }
     k.cyl(x, 0.3, z, 0.032, 0.032, 0.8, 'metal:#a9aeae', 8)
     k.cyl(x, 0.71, z, 0.07, 0.04, 0.05, 'metal:#a9aeae', 8)
     k.ball(x, 0.83, z, 0.125, 0.125, 0.125, 'glass:#d3d6d2')
   }
   for (const [d, r] of benches) {
     const [x, z] = field(d, r)
-    k.at(x, 0, z, -0.411, () => bench(k, 'matte:#7f7463'))
+    k.at(x, -0.046, z, -0.411, () => bench(k, 'matte:#7f7463'))
   }
 }
 
