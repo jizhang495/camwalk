@@ -4,7 +4,7 @@ import { rigid, type Kit } from '../kit'
 import { capePool, poolLeft, poolRight } from '../regional/capePool'
 import { stripLights } from '../regional/engineeringGlazing'
 import { labEntrance } from '../regional/westLabEntries'
-import { panel } from '../regional/westCambridgeLabs'
+import { panel, sheet } from '../regional/westCambridgeLabs'
 import { windowGlass } from '../wallPanel'
 
 // Former CAPE building. The low office arc fronts the service bend, with the
@@ -71,6 +71,67 @@ function graphene(k: Kit, w: number) {
   }
 }
 
+// Edge 27 sits inside the two brick returns. Venables, 4 March 2024,
+// Geograph 7723576, shows the dark doorway below a silver-edged hood.
+// The cars obscure the leaf divisions and the threshold.
+function grapheneEntrance(k: Kit, w: number) {
+  const dark = 'enamel:#28343c'
+  const metal = 'metal:#a6b0af'
+  const end = (w - 0.23) / 2
+  const jamb = 1.34
+  const face = 0.33
+  const door = 0.055
+  const head = 2.49
+  const bars = [6.3, 7.27, 10.31]
+  k.box(0, 10.09, -3.8, w, 2.8, 7.6, ash)
+  glazing(k, 0, 2 * end, 3.38, 11.43, 3, bars, aluminium)
+  // The horizontal bars have a dark lower channel behind the silver cap.
+  for (const y of bars) k.box(0, y - 0.052, 0.076, 2 * end, 0.112, 0.047, frame)
+
+  // The lower frame stands proud of the continuous wall. The doors stay
+  // behind the glazed returns and the canopy still fits between the piers.
+  k.box(0, 3.36, 0.79, w - 0.12, 0.14, 1.81, frame)
+  k.box(0, 3.38, 1.7, w - 0.1, 0.094, 0.046, aluminium)
+  k.box(0, 3.278, 0.21, 2 * end, 0.072, 0.43, dark)
+  k.box(0, head, 0.2, 2 * end, 0.117, 0.36, dark)
+  for (const s of [-1, 1]) {
+    // Fixed lights, splayed glass reveals and a narrow light beside each leaf.
+    const a = s * jamb
+    const b = s * 1.21
+    const x = (s * (end + jamb)) / 2
+    windowGlass(k, x, head / 2, face, end - jamb, head, 0, true, 'glass:#465156')
+    const l = s < 0 ? a : b
+    const r = s < 0 ? b : a
+    const z0 = s < 0 ? face : door
+    const z1 = s < 0 ? door : face
+    sheet(k, [l, 0, z0], [r, 0, z1], [r, head, z1], [l, head, z0], 'glass:#2a3e4b')
+    windowGlass(k, s * 1.067, head / 2, door, 0.29, head, 0, false, 'glass:#829592')
+    for (const u of [a, s * end]) k.box(u, 1.63, face, 0.067, 3.26, 0.088, metal)
+    k.box(b, head / 2, door + 0.025, 0.064, head, 0.082, dark)
+    k.box(a, 2.895, 0.27, 0.058, 0.704, 0.14, dark)
+    windowGlass(k, x, 2.895, face, end - jamb, 0.704, 0, true, 'glass:#314552')
+
+    // Glazed pair with a narrow meeting stile, face-mounted pulls and kick plates.
+    const mid = s * 0.46
+    windowGlass(k, mid, 1.21, door, 0.92, 2.42, 0, true, s < 0 ? 'glass:#192c37' : 'glass:#243846')
+    k.box(s * 0.92, 1.22, door + 0.03, 0.081, 2.44, 0.099, metal)
+    k.box(s * 0.028, 1.22, door + 0.029, 0.05, 2.44, 0.074, frame)
+    k.box(mid, 2.388, door + 0.023, 0.89, 0.087, 0.073, dark)
+    k.box(s * 0.149, 1.34, 0.176, 0.035, 0.56, 0.034, aluminium)
+    for (const y of [1.1, 1.58]) k.box(s * 0.149, y, 0.11, 0.031, 0.032, 0.12, aluminium)
+  }
+  // A single light reflects blue sky immediately above the dark pair.
+  windowGlass(k, 0, 2.895, 0.21, 2 * jamb, 0.704, 0, false, 'glass:#83b5ce')
+  rigid(k, k.scope === 'district' ? k.ground(0, 0.14) : 0, () => {
+    k.box(0, -0.04, 0.19, 2 * end, 0.104, 0.38, 'honedStone:#929694')
+    k.box(0, 0.021, 0.16, 1.87, 0.023, 0.24, metal)
+    for (const s of [-1, 1]) {
+      k.box(s * 0.46, 0.119, door + 0.02, 0.83, 0.17, 0.039, dark)
+      k.box((s * (end + jamb)) / 2, 0.064, face, end - jamb, 0.117, 0.087, dark)
+    }
+  })
+}
+
 // West end of the taller laboratory. The projecting middle piers frame
 // two banks at each floor, with an uninterrupted dark stack on the right.
 function laboratory(k: Kit, w: number) {
@@ -134,10 +195,7 @@ const model: BuildingDetail = {
       return true
     }
     if (near(a, -1667.8, -734.1)) {
-      // The smaller projecting hood belongs to the glazed link on edge 27.
-      k.box(0, 10.09, -3.8, w, 2.8, 7.6, ash)
-      glazing(k, 0, w - 0.23, 0.06, 11.43, 3, [2.49, 3.28, 6.3, 7.27, 10.31], aluminium)
-      k.box(0, 3.36, 0.79, w - 0.12, 0.14, 1.81, frame)
+      grapheneEntrance(k, w)
       return true
     }
     if (near(a, -1670.4, -728.5)) {

@@ -104,6 +104,37 @@ const whiteWork: BlockOptions = {
 }
 
 export default {
+  // Mr Ignavy, 17 April 2025, https://www.geograph.org.uk/photo/8116026.
+  // Estimated occupancy around the wooded stretch. Stagger the two
+  // rows and leave passing gaps at the north and south drives (69, 103 m).
+  // The van at 85.1 m belongs to the local plan in clareHallNeedham.
+  // Keep at least 2 m between the rows of car bodies on the 5.9 m road.
+  walks: [[0, 1, 'asphalt:#a19c94']],
+  parking: [
+    [0, 91.2, -1.92, 4, true],
+    [0, 96.6, -1.95, 2, true],
+    [0, 108.2, -1.95, 6, true],
+    [0, 114.8, -1.93, 1],
+    [0, 120.4, -1.95, 7, true],
+    [0, 131.6, -1.95, 4, true],
+    [0, 138.2, -1.95, 0],
+    [0, 144.4, -1.92, 1, true],
+    [0, 157.2, -1.95, 2],
+    [0, 163.4, -1.95, 7, true],
+    [0, 170.2, -1.95, 3, true],
+    [0, 90.7, 1.95, 6],
+    [0, 97.5, 1.93, 1, true],
+    [0, 111.7, 1.95, 3],
+    [0, 117.7, 1.95, 4, true],
+    [0, 128.7, 1.92, 6],
+    [0, 135.9, 1.95, 5],
+    [0, 141.8, 1.95, 7, true],
+    [0, 147.7, 1.95, 4],
+    [0, 160.5, 1.94, 6, true],
+    [0, 167.1, 1.95, 2],
+  ],
+  // The joined hedge of 5a and 5b and the low house's timber
+  // boundary are drawn and guarded from the road in clareHallNeedham.
   blocks: [
     // Nos. 5a and 5b, one house of 1892. Brick below, hung tiles above, twin gables to the road.
     [
@@ -136,7 +167,6 @@ export default {
           [-7.4, 7.1, 4],
           [2.2, 9.4, 4],
         ],
-        fences: [['hedge', [-14, -8.2], [5.2, -8.2], 2.2]],
       },
     ],
     [
@@ -160,7 +190,6 @@ export default {
           2: ['n', 'n'],
         },
         stacks: [[7.6, 7.1, 4]],
-        fences: [['hedge', [-0.2, -8.2], [12, -8.2], 2.2]],
       },
     ],
     // No. 3 turns its back to the road. Bays, door and long dormer look south over the lawn.
@@ -255,7 +284,6 @@ export default {
           12: ['W'],
           8: ['s'],
         },
-        fences: [['hedge', [-2, -8.4], [22, -8.4], 1.9]],
       },
     ],
     // Two wings under tiled hips with a low range of garages.

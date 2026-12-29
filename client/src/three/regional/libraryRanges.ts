@@ -5,6 +5,7 @@ import {
   band,
   barred,
   barredHole,
+  bars as windowGrid,
   both,
   brick,
   cap,
@@ -349,6 +350,156 @@ function wingWall(
   if (door !== undefined) stoneDoor(k, door, step, 1.5, 2.7 - step, '#37302b')
 }
 
+// Burrell's Walk, Geograph 5382301. Four full bays are visible, with two
+// rows of holes in the upper course and three in the wetter stone below.
+function ventCourse(k: Kit, w: number, xs: number[], y: Vec2, z: number, rows: number, trim: string) {
+  const mid = (y[0] + y[1]) / 2,
+    h = rows * 0.09
+  const vents = xs.map((x) => opening(x, 0.45, mid - h / 2, mid + h / 2, 0.025))
+  wall(k, w, y, trim, vents, z)
+  // One filtered panel per recess. The shared perforated finish has 19 x 23
+  // cells per UV unit. Fit five columns across, leaving half a cell at each edge.
+  const u = 5 / 19,
+    v = rows / 23,
+    screen = rows === 3 ? 'perforated:#d3e0e2' : 'perforated:#ddd6ca'
+  for (const { x, sill, head, depth } of vents) {
+    const l = x - 0.225,
+      r = x + 0.225,
+      back = z - depth
+    k.tri([l, sill, back], [r, sill, back], [r, head, back], screen, [
+      [0, 0],
+      [u, 0],
+      [u, v],
+    ])
+    k.tri([l, sill, back], [r, head, back], [l, head, back], screen, [
+      [0, 0],
+      [u, v],
+      [0, v],
+    ])
+    sheet(
+      k,
+      [
+        [l, sill, z],
+        [r, sill, z],
+        [r, sill, back],
+        [l, sill, back],
+      ],
+      trim
+    )
+  }
+}
+
+/** The brick heads sit flush with the wall. Turn the stock beds upright and
+ * sample inside a brick face to avoid a horizontal joint through the lintel. */
+function uprightBricks(k: Kit, l: number, r: number, y: number, top: number) {
+  const tint = 'stock:#d4d9e5:#b7b2ac:0.72'
+  k.tri([l, y, 0], [r, y, 0], [r, top, 0], tint, [
+    [0.15, l],
+    [0.15, r],
+    [0.07, r],
+  ])
+  k.tri([l, y, 0], [r, top, 0], [l, top, 0], tint, [
+    [0.15, l],
+    [0.07, r],
+    [0.07, l],
+  ])
+}
+
+// The high lights catch the open sky. The lower glass stays dark behind
+// pale painted grilles, whose outer rails run past the brick jambs.
+function burrellWindow(k: Kit, { x, w, sill, head, depth }: Opening, upper: boolean) {
+  const y = (sill + head) / 2,
+    height = head - sill,
+    z = upper ? 0.03 - depth : 0.05,
+    wide = upper ? w - 0.07 : w + 0.14,
+    tall = upper ? height - 0.07 : height + 0.1,
+    rail = upper ? 0.07 : 0.04,
+    paint = upper ? 'enamel:#9daeb7' : 'enamel:#d4e2ef'
+  panel(k, x, y, -depth, w, height, upper ? 'glass:#b5d0e1' : 'glass:#475c6c', 1, upper ? 0.88 : 0.7)
+  if (!upper) panel(k, x, y, 0.02 - depth, 0.07, height, metal)
+  windowGrid(k, [x, y, z - 0.005], [wide, tall], upper ? [3, 10] : [7, 6], paint, 0.032, upper ? 4 : 0)
+  for (const s of both) {
+    panel(k, x + (s * wide) / 2, y, z, rail, tall + rail, paint)
+    panel(k, x, y + (s * tall) / 2, z, wide - rail, rail, paint)
+  }
+}
+
+/** The long elevation only. Leave the east balcony, courtyard and other wings alone. */
+function burrellWall(k: Kit, w: number, base: number, windows: number[]) {
+  const trim = 'portland:#eeebe7',
+    ashlar = 'portland:#d7edf7',
+    damp = 'portland:#919fa3',
+    masonry = 'stock:#d6dce7:#b8afa9',
+    edge = w / 2
+  // The geotag falls near the middle of the range. The exact bay indices
+  // are estimates. The oblique view (3922406) shows unvented stone as well.
+  const vented = windows.slice(8, 12)
+  course(k, w, [base, 0.72], [0.1, 0.32], 'portland:#bdc9cb')
+  course(k, w, [0.71, 0.87], [0.1, 0.44], damp)
+  ventCourse(k, w, vented, [0.87, 1.43], 0.1, 3, ashlar)
+  course(k, w, [1.43, 1.53], [0.03, 0.2], damp)
+  course(k, w, [1.52, 1.82], [0, 0.12], ashlar)
+  const low = windows.map((x) => barredHole(x, 1.88, 1.42, 1.5))
+  wall(k, w, [1.7, 3.38], masonry, low)
+  for (const [i, o] of low.entries()) {
+    burrellWindow(k, o, false)
+    // Each projecting sill covers the foot of its reveal. Runoff starts at
+    // the ends and fades down the stone, varying with the length of the drip.
+    k.box(o.x, 1.7, 0, 1.7, 0.26, 0.29, 'portland:#c1d0d2')
+    const l = o.x - o.w / 2,
+      r = o.x + o.w / 2
+    sheet(
+      k,
+      [
+        [l, 1.83, 0.04],
+        [r, 1.83, 0.04],
+        [r, o.sill, -o.depth],
+        [l, o.sill, -o.depth],
+      ],
+      ashlar
+    )
+    for (const s of both) {
+      const x = o.x + s * 0.84,
+        foot = 1.26 - ((i * 7 + s + 1) % 5) * 0.057
+      const tip: P3 = [x + s * 0.015, foot, 0.106],
+        centre: P3 = [x, 1.43, 0.106]
+      k.tri([x - 0.12, 1.43, 0.106], tip, centre, ashlar, undefined, [1, 1, 0.38])
+      k.tri(centre, tip, [x + 0.13, 1.43, 0.106], ashlar, undefined, [0.38, 1, 1])
+    }
+  }
+  uprightBricks(k, -edge, edge, 3.38, 3.8)
+  sheet(
+    k,
+    [
+      [-edge, 3.8, 0],
+      [edge, 3.8, 0],
+      [edge, 3.8, 0.05],
+      [-edge, 3.8, 0.05],
+    ],
+    trim
+  )
+  ventCourse(k, w, vented, [3.8, 4.29], 0.05, 2, trim)
+  k.box(0, 4.52, 0, w, 0.46, 0.1, trim)
+  k.box(0, 4.81, 0.03, w, 0.12, 0.32, trim)
+  k.box(0, 4.94, 0.06, w, 0.14, 0.4, weathered)
+  k.box(0, 5.22, 0, w, 0.44, 0.1, trim)
+  const head = 8.2,
+    lintel = head + 0.34,
+    tall = windows.map((x) => opening(x, 1.44, 5.45, head, 0.24))
+  wall(k, w, [5.4, head], masonry, tall)
+  let left = -edge
+  for (const o of tall) {
+    burrellWindow(k, o, true)
+    k.box(o.x, o.sill - 0.07, (0.07 - o.depth) / 2, o.w + 0.12, 0.14, o.depth + 0.07, trim)
+    const span = o.w / 2 + 0.08
+    flat(k, [left, o.x - span], [head, lintel], 0, masonry)
+    uprightBricks(k, o.x - span, o.x + span, head, lintel)
+    left = o.x + span
+  }
+  flat(k, [left, edge], [head, lintel], 0, masonry)
+  flat(k, [-edge, edge], [lintel, wingEave], 0, masonry, 1, 0.66)
+}
+
 const round = { r: 0.76, spring: 7.85, sill: 5.45, depth: 0.38 }
 /** Blank end of a wing: one round-headed window on a balustraded balcony. */
 function wingEnd(k: Kit, w: number, base: number) {
@@ -484,7 +635,10 @@ export function wings(k: Kit, level: number) {
       eaves(k, w, { y: wingEave, over: wingOver })
     })
   // North wing.
-  face(north[0], north[1], (w) => ({ windows: row(w, 1.85, 3.05, 21) }))
+  onMap(k, north[0], north[1], level, (w, base) => {
+    burrellWall(k, w, base, row(w, 1.85, 3.05, 21))
+    eaves(k, w, { y: wingEave, over: wingOver, step: 1.7 })
+  })
   face(north[1], north[2], () => ({ windows: [-3, 0, 3], corners: 1 }), [wingOver, wingOver], true)
   // A door is mapped here, about a metre further east. It has not been photographed.
   face(

@@ -156,11 +156,19 @@ test('The same mineral scan has independent binder and aggregate grades up close
   t.mock.method(TextureLoader.prototype, 'load', () => new Texture())
   const tar = surface('asphalt') as MeshStandardMaterial
   const loose = surface('aggregate') as MeshStandardMaterial
+  const gravel = surface('looseGravel') as MeshStandardMaterial
   t.after(() => {
     tar.dispose()
     loose.dispose()
+    gravel.dispose()
   })
   assert.equal(tar.map, loose.map)
+  assert.equal(gravel.map, loose.map)
+  assert.equal(gravel.normalMap, loose.normalMap)
+  assert.equal(gravel.roughnessMap, loose.roughnessMap)
+  assert.equal(gravel.customProgramCacheKey(), loose.customProgramCacheKey())
+  const tint = new Color('#b6a27e')
+  assert.deepEqual(representative('looseGravel', tint), representative('aggregate', tint))
   assert.ok(tar.color.r < tar.color.b && tar.color.b < 1)
   assert.equal(loose.color.r, 1.22)
   for (const id of ['w4196839', 'w4235444', 'w44221476']) {

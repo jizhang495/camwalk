@@ -32,7 +32,8 @@ export type StreetStudy = {
   // Local pavement evidence on one side of a segment. Left (-1) and
   // right (+1) follow the mapped direction, as for verges below.
   // The flags finish here lays small transverse blocks in 100 mm courses.
-  walks?: [segment: number, side: -1 | 1, finish: `${'asphalt' | 'flags'}:#${string}`][]
+  // Where the path is mapped separately, grass can run right up to the kerb.
+  walks?: [segment: number, side: -1 | 1, finish: `${'asphalt' | 'flags' | 'grass'}:#${string}`][]
   // Grass at the kerb of the footway: segment, side (1 is right of the mapped
   // direction), metres along it, and the height of a birch in the middle or at
   // another place along the segment.
@@ -47,7 +48,9 @@ export type StreetStudy = {
   // Blocks of flats and other long buildings with one roof. See homeBlocks.ts.
   blocks?: BlockRow[]
   parade?: [id: string, row: ShopRow][]
-  parking?: [segment: number, along: number, offset: number, paint: number][]
+  // Cars normally face along the traffic flow on their side. Reverse
+  // the facing when parked against it without moving the bay.
+  parking?: [segment: number, along: number, offset: number, paint: number, reverse?: boolean][]
   // Limes on the verges of this way beyond the edge of the walk, placed like the
   // parked cars. Offsets are to the right of its direction. See limes.ts.
   limes?: [segment: number, along: number, offset: number, height: number][]

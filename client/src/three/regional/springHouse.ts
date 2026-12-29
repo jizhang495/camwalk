@@ -4,8 +4,10 @@ import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import { terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
+import { windowGlass } from '../wallPanel'
 import { beam, mapper, plane, prism, rolls, side, slope, type Plan } from './conduitShell'
-import { garageDoor, glazed, pave, sheet, shrub, type P3 } from './placeParts'
+import { garageDoor, glazed, gravelUV, pave, sheet, shrub, type P3 } from './placeParts'
+import { tiled as pantiles } from './universityLibraryParts'
 
 // Spring House, an artist's house and studio of 1965 to 1967 by M J Long and
 // Colin St John Wilson. It is a private home, so it belongs to the place
@@ -14,6 +16,8 @@ import { garageDoor, glazed, pave, sheet, shrub, type P3 } from './placeParts'
 // https://www.cambridge2000.com/cambridge2000/html/0007/P7281918.html
 // https://commons.wikimedia.org/wiki/File:Spring_House,_Conduit_Head_Road,_Cambridge.jpg
 // https://www.greatercambridgeplanning.org/media/hrvfkgtz/conduit-head-road-conservation-area-appraisal.pdf
+// Smb1001, 12 March 2022, shows the muted stock, red and dark-fired faces,
+// weathered studio end and black pantiles over the loggia and log store.
 // The court follows photographs of 2022 and before, the garden front one of
 // July 2000. Roof planes are fitted to the 1 m Environment Agency survey of
 // about December 2019, so eaves can be out by about 0.3 m. Opening sizes are
@@ -23,14 +27,18 @@ import { garageDoor, glazed, pave, sheet, shrub, type P3 } from './placeParts'
 //
 // Local frame: the origin is the open south corner, +X follows the garden
 // front north-east and -Z runs back towards the court and the drive.
-const brick = 'stock:#ecd6bb',
+const brick = 'mixedStock:#fff1df:#9d876e:0.49',
+  weathered = 'mixedStock:#f9f9ef:#998d77:0.47',
+  damp = 'mixedStock:#f2efbe:#92805c:0.48',
+  lichen = 'mixedStock:#ecfbcd:#9a8b70:0.49',
   tile = 'slate:#6a5f57',
   roll = 'matte:#4b4440',
   timber = 'matte:#33291f',
+  fascia = 'matte:#3b4046',
   boards = 'matte:#855a3a',
   lead = 'metal:#a5abae',
   glass = 'glass:#45525a',
-  gravel = 'aggregate:#b9a27e',
+  gravel = 'looseGravel:#c3a67d',
   paving = 'pavers:#a08c78'
 const foot = -0.7
 
@@ -42,35 +50,31 @@ const east = (x: number) => 5.1 + 0.42 * (x - 6)
 const strip = (z: number) => 5.85 + 0.21 * z
 const studio = (x: number) => 2.7 + 0.51 * x
 
-/** Upright outline on a wall line, anticlockwise from outdoors. */
-const face = (k: Kit, x: number, z: number, yaw: number, ring: Vec2[], finish = brick) =>
-  k.at(x, 0, z, yaw, () =>
-    sheet(
-      k,
-      ring.map(([u, y]): P3 => [u, y, 0]),
-      finish
-    )
-  )
+/** Keep the brick courses at the same height through each adjoining face.
+ * The shared firing pattern colours whole bricks and leaves the joints clear. */
+function face(k: Kit, x: number, z: number, yaw: number, ring: Vec2[], finish = brick, light?: number[]) {
+  k.at(x, 0, z, yaw, () => {
+    const wall = ring.map(([u, y]): P3 => [u, y, 0])
+    for (let i = 2; i < wall.length; i++)
+      k.tri(wall[0], wall[i - 1], wall[i], finish, undefined, light && [light[0], light[i - 1], light[i]])
+  })
+}
 const tiled = (k: Kit, ring: P3[]) => {
   slope(k, ring, tile, timber)
   rolls(k, ring, roll)
 }
-/** Odd red, grey and weathered bricks among the buff ones. */
-function flecks(k: Kit, [x0, x1, y0, y1]: Vec2 | number[], n: number, seed: number) {
-  const next = rng(seed)
-  for (let i = 0; i < n; i++) {
-    const x = x0 + next(x1 - x0 - 0.22),
-      y = y0 + Math.floor(next((y1 - y0) / 0.075)) * 0.075
-    const tint = ['#d88f70', '#e0a080', '#b3a08c', '#c98262', '#b9b48c'][Math.floor(next(5))]
-    const [a, b, c, d]: P3[] = [
-      [x, y, 0.012],
-      [x + 0.215, y, 0.012],
-      [x + 0.215, y + 0.065, 0.012],
-      [x, y + 0.065, 0.012],
-    ]
-    k.tri(a, b, c, 'stock:' + tint)
-    k.tri(a, c, d, 'stock:' + tint)
-  }
+
+// The loggia has closer rolls than the high roof. The scan supplies the
+// overlapping courses. Fold it over the shared profile at each raised pan.
+const darkTiles = ['pantile:#596775', 'pantile:#616f77', 'pantile:#53636b', 'pantile:#636f69']
+function canopy(k: Kit, ring: P3[]) {
+  pantiles(k, ring, darkTiles, 0.25, 0.055)
+  plane(
+    k,
+    ring.map(([x, y, z]): P3 => [x, y - 0.07, z]),
+    timber,
+    true
+  )
 }
 const dark = { frame: timber, sill: '' }
 
@@ -85,33 +89,34 @@ function roofs(k: Kit) {
   up(south, 1, [-0.3, 0.3], [10.7, 0.3], [10.7, -6], [6, -6])
   // The stack stands in front of the upper half of this slope.
   up(east, 0, [6, -9.3], [6, -6], [8.4, -6.82], [8.4, -9.3])
-  up(east, 0, [8.4, -9.05], [8.4, -6.82], [10.7, -7.6], [10.7, -9.05])
+  // The upper verge dies into the stack, inside the garden overhang.
+  up(east, 0, [8.4, -9.05], [8.4, -6.82], [10.5, -7.53], [10.5, -9.05])
   up(strip, 1, [10.7, 0.1], [13.55, 0.1], [13.55, -6.35], [10.7, -6.35])
   up(studio, 0, [4.75, -9.4], [4.75, -19.5], [-0.35, -19.5], [-0.35, -9.4])
-  const top = east(10.7)
+  const top = east(10.5)
   tiled(k, [
     [6, 5.1, -6],
     [10.7, 5.1, -6],
-    [10.7, top, -7.6],
+    [10.5, top, -7.53],
   ])
   // Lean-to round the court side, with a deeper bay over the front door.
-  tiled(k, [
+  canopy(k, [
+    [13.75, 2.35, -10.85],
     [4.5, 2.35, -10.85],
-    [13.75, 2.35, -10.85],
+    [4.5, 3.4, -9.1],
     [10.5, 3.4, -9.1],
-    [4.5, 3.4, -9.1],
   ])
-  tiled(k, [
-    [4.5, 3.4, -9.1],
+  canopy(k, [
     [6, 3.4, -9.1],
-    [6, 3.82, -8.4],
+    [4.5, 3.4, -9.1],
     [4.5, 3.82, -8.4],
+    [6, 3.82, -8.4],
   ])
-  tiled(k, [
-    [13.75, 2.35, -10.85],
+  canopy(k, [
     [13.75, 2.35, -6.2],
-    [10.5, 3.4, -6.2],
+    [13.75, 2.35, -10.85],
     [10.5, 3.4, -9.1],
+    [10.5, 3.4, -6.2],
   ])
   k.rod(13.75, 2.39, -10.85, 10.5, 3.44, -9.1, 0.08, roll, 6)
 
@@ -142,11 +147,11 @@ function roofs(k: Kit) {
     ],
     [
       [10.7, 5.1, -6],
-      [10.7, top, -7.6],
+      [10.5, top, -7.53],
     ],
     [
-      [10.7, top, -7.6],
-      [10.7, top, -9.05],
+      [10.5, top, -7.53],
+      [10.5, top, -9.05],
     ],
     [
       [10.7, strip(0.1), 0.1],
@@ -181,7 +186,7 @@ function roofs(k: Kit) {
       [13.75, 2.35, -6.2],
     ],
   ]
-  for (const [p, q] of edges) beam(k, [p[0], p[1] - 0.13, p[2]], [q[0], q[1] - 0.13, q[2]], 0.27, 0.05, timber)
+  for (const [p, q] of edges) beam(k, [p[0], p[1] - 0.1, p[2]], [q[0], q[1] - 0.1, q[2]], 0.21, 0.05, fascia)
   // Pale gutters and flashings show against the dark tiles.
   k.box(9.12, 2.35, -10.92, 9.3, 0.09, 0.1, lead)
   k.box(-0.42, studio(-0.35) - 0.03, -14.45, 0.1, 0.09, 10.1, lead)
@@ -197,7 +202,7 @@ function roofs(k: Kit) {
       [13.7, 2.28, -9.1],
       [4.5, 2.28, -9.1],
     ],
-    timber,
+    fascia,
     true
   )
   // Splayed skylights beside the valley and at the foot of the stack.
@@ -236,7 +241,58 @@ function roofs(k: Kit) {
       [-7.58, 6.48],
       [-8.32, 6.8],
     ],
-    glass
+    'glass:#abbfca'
+  )
+}
+
+// The low end facing the drive has olive staining at the foot and scattered
+// greener patches above. Split the face on the stock bond's actual joints,
+// retaining one continuous set of UVs and merging adjacent runs.
+function studioEnd(k: Kit) {
+  const next = rng(176206720),
+    width = 4.52,
+    high = 34 / 13
+  const gain = (y: number) => 0.92 + 0.68 * Math.min(1, Math.max(0, (y - 0.3) / 1.45))
+  k.at(4.5, 0, -19.3, Math.PI, () => {
+    const course = (a: number, b: number, y: number, Y: number, finish: string) => {
+      const l = gain(y),
+        h = gain(Y)
+      k.tri([a, y, 0], [b, y, 0], [b, Y, 0], finish, undefined, [l, l, h])
+      k.tri([a, y, 0], [b, Y, 0], [a, Y, 0], finish, undefined, [l, h, h])
+    }
+    course(0, width, foot, 0, damp)
+    for (let i = 0; i < 34; i++) {
+      const y = i / 13,
+        Y = (i + 1) / 13
+      let start = 0,
+        finish = ''
+      // Six stretcher/header pairs per two metres, staggered on alternate beds.
+      for (let u = i % 2 ? 0 : -1 / 6; u < width; u += 1 / 3) {
+        const x = u + 1 / 6,
+          spot = Math.min(Math.hypot(x - 0.44, y - 1.38), Math.hypot(x - 1.31, y - 2.31)),
+          tint = spot < next(0.37) ? lichen : y < 0.64 + next(0.47) ? damp : weathered
+        if (finish && tint !== finish) {
+          course(start, u, y, Y, finish)
+          start = u
+        }
+        finish = tint
+      }
+      course(start, width, y, Y, finish)
+    }
+  })
+  face(
+    k,
+    4.5,
+    -19.3,
+    Math.PI,
+    [
+      [0, high],
+      [width, high],
+      [width, studio(0)],
+      [0, studio(4.5)],
+    ],
+    weathered,
+    [gain(high), gain(high), 1.34, 1.1]
   )
 }
 
@@ -277,18 +333,34 @@ function brickwork(k: Kit) {
     [-13.45, 4.45],
   ])
   // Court walls, from the studio round to the garage.
-  face(k, 0, -9.1, PI, [
-    [-10.5, foot],
-    [-4.5, foot],
-    [-4.5, 3.35],
-    [-10.5, 3.35],
-  ])
-  face(k, 0, -9.1, PI, [
-    [-10.52, 3.35],
-    [-6, 3.35],
-    [-6, 5],
-    [-10.52, 6.85],
-  ])
+  face(
+    k,
+    0,
+    -9.1,
+    PI,
+    [
+      [-10.5, foot],
+      [-4.5, foot],
+      [-4.5, 3.35],
+      [-10.5, 3.35],
+    ],
+    brick,
+    [1.52, 1.52, 0.18, 0.18]
+  )
+  face(
+    k,
+    0,
+    -9.1,
+    PI,
+    [
+      [-10.52, 3.35],
+      [-6, 3.35],
+      [-6, 5],
+      [-10.52, 6.85],
+    ],
+    brick,
+    [1.48, 1.34, 0.81, 1.08]
+  )
   k.box(6.1, 4.1, -8.76, 0.2, 1.9, 0.72, brick)
   face(k, 0, -8.4, PI, [
     [-6, 3.3],
@@ -308,70 +380,82 @@ function brickwork(k: Kit) {
     [9.4, 5.4],
     [8.4, 5.4],
   ])
-  k.box(4.4, (4.95 + foot) / 2, -14.35, 0.2, 4.95 - foot, 9.9, brick)
-  face(k, 0, -19.3, PI, [
-    [-4.5, foot],
-    [0.02, foot],
-    [0.02, studio(0)],
-    [-4.5, studio(4.5)],
+  studioEnd(k)
+  face(
+    k,
+    4.5,
+    -19.3,
+    PI / 2,
+    [
+      [-9.9, foot],
+      [0, foot],
+      [0, studio(4.5)],
+      [-9.9, studio(4.5)],
+    ],
+    brick,
+    [1.1, 1.37, 1.71, 1.26]
+  )
+  face(k, 0, -19.3, -PI / 2, [
+    [0, foot],
+    [9.9, foot],
+    [9.9, studio(0)],
+    [0, studio(0)],
   ])
-  k.box(0.1, (2.62 + foot) / 2, -14.35, 0.2, 2.62 - foot, 9.9, brick)
   k.box(0.15, (6.5 + foot) / 2, -7.4, 0.3, 6.5 - foot, 4, brick)
   // Return walls of the open corner.
   k.box(5.52, (6.1 + foot) / 2, -1.45, 0.24, 6.1 - foot, 2.6, brick)
   k.box(1.45, (6.1 + foot) / 2, -5.52, 2.6, 6.1 - foot, 0.24, brick)
 
-  // One stack stands on the court wall with its top raked like the roofs.
-  k.box(9.45, 5.35, -8.56, 2.1, 4, 1.12, brick)
-  prism(
-    k,
-    [
-      [8.4, 7.35],
-      [10.5, 7.35],
-      [10.5, 8.3],
-      [10.05, 8.3],
-    ],
-    -9.12,
-    -8,
-    brick
-  )
-  k.cyl(10.24, 8.36, -8.56, 0.14, 0.16, 0.18, '#9c6a4e', 10)
-
-  k.at(8.25, 0, -9.1, PI, () => {
-    flecks(k, [-2.2, 2.2, 3.6, 4.9], 60, 11)
-    flecks(k, [-2.2, 1.7, 0.1, 1], 16, 12)
+  // Darker weathering below the raked head of the stack. Tie the lower
+  // courses to the court elevation and keep the small clay pot above it.
+  const stack: Vec2[] = [
+    [8.4, 3.35],
+    [10.5, 3.35],
+    [10.5, 8.3],
+    [10.05, 8.3],
+    [8.4, 7.35],
+  ]
+  face(k, 0, -8, 0, stack)
+  face(k, 0, -9.12, PI, stack.map(([x, y]): Vec2 => [-x, y]).reverse(), brick, [0.67, 0.85, 0.97, 1.48, 1.4])
+  stack.forEach(([x, y], i) => {
+    const [u, v] = stack[(i + 1) % stack.length]
+    sheet(
+      k,
+      [
+        [x, y, -8],
+        [x, y, -9.12],
+        [u, v, -9.12],
+        [u, v, -8],
+      ],
+      brick
+    )
   })
-  k.at(9.45, 0, -9.12, PI, () => flecks(k, [-1, 1, 3.6, 7.3], 55, 13))
-  k.at(4.5, 0, -14.9, PI / 2, () => {
-    flecks(k, [-4, 4.3, 0, 2.2], 90, 14)
-    flecks(k, [-4.3, -3.2, 2.3, 4.8], 10, 15)
-  })
-  k.at(2.25, 0, -19.3, PI, () => flecks(k, [-2.2, 2.2, 0, 2.6], 60, 16))
-  flecks(k, [6.6, 10.3, 2.6, 4.7], 45, 17)
-  flecks(k, [5.5, 8.7, 0, 2.6], 45, 18)
-  flecks(k, [10.5, 13.3, 1.95, 3], 16, 19)
-  k.at(0, 0, -7.4, -PI / 2, () => flecks(k, [-1.9, 1.9, 0.2, 4.6], 60, 20))
+  k.cyl(10.24, 8.43, -8.67, 0.12, 0.16, 0.3, '#84624e', 10)
+  k.cyl(10.24, 8.56, -8.67, 0.14, 0.14, 0.05, '#856c59', 10)
 }
 
 function court(k: Kit, ground: (x: number, z: number) => number) {
   const { PI } = Math
   // Four tall lights with a transom, high in the studio wall.
   side(k, [0, 4.5, -18.8, -12.1], 'right', (w) => {
-    k.box(0, 3.55, 0.012, w, 2.4, 0.03, glass)
-    for (let i = 0; i <= 4; i++) k.box((i / 4 - 0.5) * w, 3.55, 0.045, 0.13, 2.4, 0.09, timber)
+    for (let i = 0; i < 4; i++) {
+      const x = ((i + 0.5) / 4 - 0.5) * w
+      windowGlass(k, x, 3.55, 0.027, w / 4, 2.4, i + 2, false, i % 2 ? 'glass:#92b2b7' : 'glass:#819ca6')
+    }
+    for (let i = 0; i <= 4; i++) k.box((i / 4 - 0.5) * w, 3.55, 0.045, 0.11, 2.4, 0.09, fascia)
     for (const [y, h] of [
       [2.33, 0.2],
       [3.98, 0.1],
       [4.72, 0.14],
     ])
-      k.box(0, y, 0.05, w + 0.13, h, 0.1, timber)
+      k.box(0, y, 0.05, w + 0.13, h, 0.1, fascia)
     for (let i = 0; i < 4; i++)
       k.box(((i + 0.5) / 4 - 0.5) * w, 3.95, 0.03, w / 4 - 0.16, 0.03, 0.03, 'metal:#b4b6b4')
   })
   k.at(0, 0, -9.1, PI, () => {
     const step = ground(5.8, -9.5)
-    k.box(-5.5, step + 1.1, 0.02, 1.98, 2.24, 0.04, timber)
-    k.box(-5.82, step + 1.04, 0.05, 1, 2.04, 0.05, timber)
+    k.box(-5.5, step + 1.1, 0.02, 1.98, 2.24, 0.04, fascia)
+    k.box(-5.82, step + 1.04, 0.05, 1, 2.04, 0.05, 'matte:#242e3e')
     for (const [x, w] of [
       [-5.82, 0.66],
       [-4.93, 0.62],
@@ -379,22 +463,22 @@ function court(k: Kit, ground: (x: number, z: number) => number) {
       k.box(x, step + 1.42, 0.08, w, 1.05, 0.02, 'glass:#c3c8c0')
     k.box(-5.42, step + 1, 0.1, 0.05, 0.1, 0.05, 'metal:#b79a5c')
     k.box(-5.5, step + 0.02, 0.3, 1.9, 0.08, 0.6, paving)
-    k.box(-8.45, 1.36, 0.02, 3.9, 0.44, 0.04, timber)
+    k.box(-8.45, 1.36, 0.02, 3.9, 0.44, 0.04, fascia)
     k.box(-7.7, 1.36, 0.045, 1.3, 0.3, 0.02, glass)
   })
   // Log store under a small tiled lid.
   const log = ground(7.5, -9.6)
   k.box(7.5, log + 0.3, -9.43, 1.8, 0.75, 0.66, brick)
   k.box(7.5, log + 0.72, -9.43, 1.86, 0.1, 0.7, timber)
-  tiled(k, [
-    [6.55, log + 0.78, -9.82],
+  canopy(k, [
     [8.45, log + 0.78, -9.82],
-    [8.45, log + 1.06, -9.1],
+    [6.55, log + 0.78, -9.82],
     [6.55, log + 1.06, -9.1],
+    [8.45, log + 1.06, -9.1],
   ])
   for (const x of [6.4, 8.3, 10.1]) {
     const y = ground(x, -10.4) - 0.1
-    k.box(x, (2.3 + y) / 2, -10.42, 0.12, 2.3 - y, 0.12, timber)
+    k.box(x, (2.3 + y) / 2, -10.42, 0.12, 2.3 - y, 0.12, fascia)
   }
   // The garage closes the loggia, with a passage behind its cheek.
   const sill = ground(12.3, -10.7)
@@ -557,7 +641,8 @@ export function springHouse(k: Kit, site: Feature) {
     k,
     yard.map(([x, z]) => map(x, z)),
     -0.022,
-    gravel
+    gravel,
+    gravelUV
   )
   for (const [x, z, size, tint] of [
     [5, -18.6, 0.7, '#7d8a50'],

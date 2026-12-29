@@ -4,7 +4,7 @@
       "name": "K Block, south lawn and gabled wing",
       "address": "1 West Road",
       "source": "https://commons.wikimedia.org/wiki/File:K_Block,_Gonville_%26_Caius,_West_Road,_Cambridge.jpg",
-      "windows": "The photograph of 19 March 2022 shows black shutters on two canted bays and four first-floor sashes, a green verandah with lattice supports, a raised step and a slatted bench against the blind opening. Paired dormers flank a smaller dormer by the broad chimney. An arched entrance adjoins the double-fanlight gable."
+      "windows": "Smb1001, 19 March 2022. Black shutters below the projecting ribs and cornices of two canted bays, a folded green copper canopy with lattice supports, raised flags and a slatted bench against the blind opening. Pale paired dormers flank a smaller dormer by the broad chimney. A recessed green door with glazing and a fanlight sits behind the arch. The two arched lights of the west gable have pale curtains below darker radial panes."
     },
     {
       "name": "Garden elevation before entrance alterations",
@@ -14,6 +14,8 @@
   ],
   "issues": [
     "Dimensions use the mapped range and the 2019 roof survey. The front and rear wings have been squared to the long wall. The mapped solid extends to the garden step, so the verandah is a 1.1 m deep recess with a continuous stone edge and no separate walkable surface.",
-    "The return and West Road openings, lower roofs behind the gable, dormer section and chimney pots are estimated. The garden images do not establish the entrance arrangement on the road."
-  ]
+    "The depth of the porch, sashes and dormer reveals, roof overhangs, curtain treatment, canopy seams, lattice spacing and chimney terminals are estimated. The photographed colours include direct sunlight on the upper brickwork and shade under the canopy. Some of the pale dormer glazing may reflect the sky.",
+    "The return and West Road openings, lower roofs behind the gable and dormer section are estimated. The garden images do not establish the entrance arrangement on the road."
+  ],
+  "lastVerified": "2026-12-29"
 }
