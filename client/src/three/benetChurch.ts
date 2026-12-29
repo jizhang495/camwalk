@@ -8,7 +8,9 @@ import { panel } from './wallPanel'
 // the same north and west faces. The 2018 view looks into the north porch.
 // Keep the measured ridges and 18.6 m parapet in BenetStreet.
 export const aisleStone = limestone('#b19b77')
-const rubble = 'flint:#a89681'
+const flint = 'flint:#a89681'
+const smallFlint = 'flint:#a59280'
+const rubble = 'flint:#af997b'
 const quoin = limestone('#9e937f', 0.19)
 export const porchStone = limestone('#a49b85', 0.17)
 const dress = limestone('#a99980', 0.3)
@@ -36,7 +38,7 @@ function porchLight([x, y]: Point) {
 export function ashlarFace(k: Kit, a: Point, b: Point, c: Point, tint: string) {
   const porch = tint === porchStone
   const uv = ([x, y]: Point): [number, number] => (porch ? [x * 2.36, y * 2.54] : [x * 1.93, y * 2.18])
-  k.tri(a, b, c, tint, [uv(a), uv(b), uv(c)], porch ? [2.05, 2.05, 2.05] : undefined)
+  k.tri(a, b, c, tint, [uv(a), uv(b), uv(c)], porch ? [1.68, 1.68, 1.68] : undefined)
 }
 
 // Use intact faces from the five courses in the shared limestone scan.
@@ -52,24 +54,51 @@ const faceSamples: Pt[] = [
 const porchRadius = 1.026,
   porchSpring = 1.986,
   porchRise = 1.471
-function blocks(k: Kit, l: number, r: number, low: number, high: number, z: number, tint: string) {
+function blocks(
+  k: Kit,
+  l: number,
+  r: number,
+  low: number,
+  high: number,
+  z: number,
+  tint: string,
+  gable = false
+) {
   const porch = tint === porchStone
   const support = tint === quoin
   // The tall corner support has dark weatherings over a warmer shaft.
   // Keep its individual courses close in tone to each other.
   const facing = support && high <= 3.69 ? dress : tint
-  const pitch = porch ? 0.229 : 0.283
+  const pitch = porch ? 0.229 : 0.259
   const count = Math.max(1, Math.round((high - low) / pitch))
   const pick = (n: number) => {
     const v = 45711.12 * Math.sin(n * 71.374)
     return v - Math.floor(v)
   }
-  const rake = (h: number) => (porch ? 2.805 * Math.min(1, (6.18 - h) / 2.45) : Infinity)
+  const rake = (h: number) => {
+    if (porch) return 2.805 * Math.min(1, (6.18 - h) / 2.45)
+    return gable ? (r * (high - h)) / (high - low) : Infinity
+  }
+  // The west and north aisle have narrow, pale joints. Leave the solid
+  // wall behind them for the skyline. Follow the slate verge on the gable.
+  if (tint === aisleStone) {
+    const bed = limestone('#c4b294', 0.07)
+    const d = z * 0.5
+    if (gable) ashlarFace(k, [l, low, d], [r, low, d], [0, high, d], bed)
+    else panel(k, (l + r) / 2, (high + low) / 2, d, r - l, high - low, bed)
+  }
+  // Short and tall courses share a bed. Keep the bottom, springing
+  // and top of each panel fixed while allowing the intervening lifts
+  // to differ by a few centimetres.
+  const level = (i: number) => {
+    const offset = i === 0 || i === count ? 0 : (pick(i + low) - 0.5) * (porch ? 0.064 : 0.042)
+    return low + ((high - low) * i) / count + offset
+  }
   for (let i = 0; i < count; i++) {
-    const y = low + ((high - low) * i) / count
+    const y = level(i)
     const seed = y + l * 3.31
-    const bed = (porch ? 0.016 : 0.009) * (0.75 + 0.5 * pick(seed))
-    const top = low + ((high - low) * (i + 1)) / count - bed
+    const bed = (porch ? 0.017 : 0.012) * (0.75 + 0.5 * pick(seed))
+    const top = level(i + 1) - bed
     const edge = Math.min(r, rake(y))
     // A half-ellipse clears the pointed opening, ending under the three orders.
     const height = Math.max(0, y - porchSpring) / porchRise
@@ -77,24 +106,31 @@ function blocks(k: Kit, l: number, r: number, low: number, high: number, z: numb
     let x = Math.max(l, -rake(y))
     while (x < edge) {
       const p = pick(x + seed)
-      const width = (porch ? 0.53 : 0.58) * (0.67 + 0.58 * p)
-      const end = x + width + (porch ? 0.33 : 0.2) > edge ? edge : x + width
+      const width = (porch ? 0.53 : 0.58) * (0.52 + 0.87 * p)
+      // Carry the end stones up to the rake instead of leaving an
+      // exposed triangle of mortar where the course narrows.
+      const joint = Math.max(x + width, -rake(top) + 0.14)
+      const end = joint + (porch ? 0.33 : 0.2) > Math.min(edge, rake(top)) ? edge : joint
       const right = end - bed
       const stone = (a: number, b: number) => {
         if (b - a < 0.026) return
         const leftTop = Math.max(a, -rake(top)),
           rightTop = Math.min(b, rake(top))
         if (rightTop - leftTop < 0.012) return
-        const bl: Point = [a, y, z],
-          br: Point = [b, y, z],
-          tr: Point = [rightTop, top, z],
-          tl: Point = [leftTop, top, z]
+        // Small losses at the ends of the stones, most visible on the
+        // porch. Keep each corner inside its own bed and rake.
+        const wear = (porch ? 0.011 : 0.008) * pick(8.2 * a + seed)
+        const bl: Point = [Math.max(a, -rake(y + wear)), y + wear, z],
+          br: Point = [b - wear, y, z],
+          tr: Point = [rightTop, top - wear, z],
+          tl: Point = [leftTop + wear, top, z]
         const tone = pick(a * 21.21 + y)
         const shade = (v: Point) => {
-          if (porch) return (0.48 + tone * 1.19) * porchLight(v)
-          if (support) return (high > 3.69 ? 0.8 : 1.03) + tone * 0.18
-          // Ease the last two courses into the unbroken gable above.
-          return 1 + (tone * 0.57 - 0.15) * Math.min(1, (high - v[1]) / 0.58)
+          if (porch) return (0.61 + tone * 1.02) * porchLight(v)
+          if (support) return (high > 3.69 ? 0.74 : 0.93) + tone * 0.35
+          const shelter = gable ? rake(v[1]) - Math.abs(v[0]) : high - v[1]
+          const streak = Math.cos(2.65 * v[0] + 0.7 * v[1]) * Math.sin(6.2 * v[0] - 3.8 * v[1])
+          return 0.83 + tone * 0.48 + 0.116 * streak - 0.26 * Math.max(0, 1 - shelter / 0.5)
         }
         const row = Math.floor(faceSamples.length * pick(seed * 4.13 + a))
         const [u, span] = faceSamples[row]
@@ -115,28 +151,37 @@ function blocks(k: Kit, l: number, r: number, low: number, high: number, z: numb
   }
 }
 
-// The loose stones are less regular than the long rubble courses beside
-// Trinity Lane. Use the lime bed and broken stones of the shared flint
-// scan, tinted to retain the local warm rubble colour.
-function courses(k: Kit, a: Point, b: Point, c: Point) {
-  const uv = ([x, y]: Point): [number, number] => [
-    0.97 * x + 0.086 * y,
-    1.23 * y + 0.084 * Math.sin(x * 1.87 + 0.63 * y),
-  ]
-  const gain = ([x, y]: Point) =>
-    (y < 0.5 ? 1.18 : y > 14.64 ? 1.82 : 2.31) + 0.28 * Math.sin(3.8 * x + 1.6 * y)
-  k.tri(a, b, c, rubble, [uv(a), uv(b), uv(c)], [gain(a), gain(b), gain(c)])
+// Hilton's west view shows flatter, warmer pieces in the middle stage.
+// Keep the flint scan's irregular beds across scales. The long raised
+// courses on Trinity Lane form stripes on this much taller wall.
+function courses(k: Kit, a: Point, b: Point, c: Point, tint: string) {
+  const uv = ([x, y]: Point): Pt => {
+    const drift = Math.sin(x * 1.87 + 0.63 * y)
+    if (tint === rubble) return [1.16 * x + 0.087 * y + 0.074 * drift, 1.87 * y + 0.128 * drift]
+    if (tint === smallFlint) return [1.28 * x + 0.061 * y, 1.57 * y + 0.094 * drift]
+    return [0.97 * x + 0.086 * y, 1.23 * y + 0.084 * drift]
+  }
+  const gain = ([x, y]: Point) => {
+    const foot = 1.18 + 1.13 * Math.min(1, (y + 0.75) / 11.04)
+    return (y > 14.64 ? 1.82 : foot) + (tint === rubble ? 0.39 : 0.28) * Math.sin(3.8 * x + 1.6 * y)
+  }
+  k.tri(a, b, c, tint, [uv(a), uv(b), uv(c)], [gain(a), gain(b), gain(c)])
 }
 
-function masonry(k: Kit, l: number, r: number, low: number, high: number) {
+const repair = 6.3
+function masonry(k: Kit, l: number, r: number, low: number, high: number, tint: string) {
   const n = Math.ceil((r - l) / 0.62)
+  // Let the change in masonry above the west light follow the broken bed.
+  const edge = (x: number, y: number): Point => [x, y === repair ? y + 0.174 * Math.sin(x * 3.96) : y, 0]
   for (let i = 0; i < n; i++) {
     const x = l + ((r - l) * i) / n,
       u = l + ((r - l) * (i + 1)) / n
-    courses(k, [x, low, 0], [u, low, 0], [u, high, 0])
-    courses(k, [x, low, 0], [u, high, 0], [x, high, 0])
+    courses(k, edge(x, low), edge(u, low), edge(u, high), tint)
+    courses(k, edge(x, low), edge(u, high), edge(x, high), tint)
   }
 }
+
+const archHeight = (t: number) => 0.57 * Math.sin(t) + 0.43 * (1 - Math.abs(Math.cos(t)))
 
 // Sweep a face between two concentric profiles. A deep reveal has equal
 // radii at different depths. The outer hood also widens towards the front.
@@ -161,7 +206,7 @@ function arch(
   for (let j = 1; j <= steps; j++) {
     const t = (Math.PI * j) / steps,
       u = Math.cos(t)
-    const v = round ? Math.sin(t) : 0.57 * Math.sin(t) + 0.43 * (1 - Math.abs(u))
+    const v = round ? Math.sin(t) : archHeight(t)
     const c: Point = [x + r * u, y + rise * v, z]
     const d: Point = [x + (r + band) * u, y + (rise + band) * v, front]
     if (fill) k.tri([x, y, z], a, c, fill)
@@ -186,9 +231,9 @@ function arch(
     if (wall) {
       const p: Point = [b[0], wall[0], front],
         q: Point = [d[0], wall[0], front]
-      if (wall[1] === rubble) {
-        courses(k, b, p, d)
-        courses(k, d, p, q)
+      if (wall[1] === flint || wall[1] === smallFlint) {
+        courses(k, b, p, d, wall[1])
+        courses(k, d, p, q, wall[1])
       } else {
         ashlarFace(k, b, p, d, wall[1])
         ashlarFace(k, d, p, q, wall[1])
@@ -199,14 +244,52 @@ function arch(
   }
 }
 
+// Radial joints above the three-light window and the porch door. The
+// dressed stones meet the outside of the existing projecting moulding.
+function voussoirs(k: Kit, spring: number, r: number, rise: number, width: number) {
+  arch(k, 0, spring, r, rise, 0.013, 0.014, width, limestone('#beac8d'))
+  const point = (t: number, offset: number): Point => [
+    (r + offset) * Math.cos(t),
+    spring + (rise + offset) * archHeight(t),
+    0.019,
+  ]
+  for (let i = 0; i < 24; i++) {
+    const lo = (Math.PI * i) / 24 + 0.004
+    const hi = (Math.PI * (i + 1)) / 24 - 0.004
+    const a = point(lo, 0),
+      b = point(lo, width),
+      c = point(hi, width),
+      d = point(hi, 0)
+    // Unroll a single face of the limestone scan so that a bed joint
+    // running along the aisle never cuts through an individual wedge.
+    const row = (3 * i) % faceSamples.length
+    const [u, w] = faceSamples[row]
+    const v = row * 0.6 + 0.035
+    const tint = i % 5 === 2 ? quoin : dress
+    k.tri(a, b, c, tint, [
+      [u, v],
+      [u + w, v],
+      [u + w, v + 0.53],
+    ])
+    k.tri(a, c, d, tint, [
+      [u, v],
+      [u + w, v + 0.53],
+      [u, v + 0.53],
+    ])
+  }
+}
+
 // The central belfry pair shares a stone shaft. The two outer louvres
 // sit higher on their own sills, with much smaller circular vents above.
-function bells(k: Kit, width: number) {
+function bells(k: Kit, width: number, stoneFaces: boolean) {
   const lo = 14.63,
     top = 18.3
-  const strip = (l: number, r: number, t = top) => masonry(k, l, r, lo, t)
-  masonry(k, -width / 2, width / 2, -0.75, 10.29)
-  masonry(k, -width / 2, width / 2, 10.29, lo)
+  const upper = stoneFaces ? smallFlint : flint
+  const strip = (l: number, r: number, t = top) => masonry(k, l, r, lo, t, upper)
+  const middle = stoneFaces ? rubble : flint
+  if (stoneFaces) masonry(k, -width / 2, width / 2, -0.75, repair, smallFlint)
+  masonry(k, -width / 2, width / 2, stoneFaces ? repair : -0.75, 10.29, middle)
+  masonry(k, -width / 2, width / 2, 10.29, lo, middle)
   for (const s of [-1, 1]) {
     const outer = 0.254 * width
     const x = s * outer
@@ -214,10 +297,11 @@ function bells(k: Kit, width: number) {
     strip(Math.min((s * width) / 2, x + s * r), Math.max((s * width) / 2, x + s * r))
     strip(Math.min(s * 0.64, x - s * r), Math.max(s * 0.64, x - s * r))
     strip(x - r, x + r, 15.41)
-    arch(k, x, 16.82, r, r, -0.186, 0, 0, worn, dark, true, [top, rubble])
+    arch(k, x, 16.82, r, r, -0.186, 0, 0, worn, dark, true, [top, upper])
     panel(k, x, 16.115, -0.186, 2 * r, 1.41, dark)
     for (const j of [-1, 1]) k.box(x + j * (r + 0.022), 16.115, -0.093, 0.044, 1.41, 0.186, worn)
-    for (let i = 0; i < 13; i++) k.box(x, 15.476 + i * 0.104, -0.096, 0.577, 0.05, 0.132, 'matte:#757477', 0.42)
+    const blade = stoneFaces ? 'matte:#959396' : 'matte:#757477'
+    for (let i = 0; i < 13; i++) k.box(x, 15.476 + i * 0.104, -0.096, 0.577, 0.05, 0.132, blade, 0.42)
     k.box(x, 15.371, -0.075, 0.637, 0.078, 0.214, quoin)
     for (const [radius, z, tint] of [
       [0.192, 0.012, quoin],
@@ -225,7 +309,7 @@ function bells(k: Kit, width: number) {
     ] as const)
       k.cyl(x - s * 0.302, 17.518, z, radius, radius, 0.028, tint, 12, Math.PI / 2)
     const centre = s * 0.32
-    arch(k, centre, 16.182, 0.32, 0.32, -0.304, 0, 0, soot, dark, true, [top, rubble])
+    arch(k, centre, 16.182, 0.32, 0.32, -0.304, 0, 0, soot, dark, true, [top, upper])
     k.box(s * 0.676, 15.406, -0.151, 0.072, 1.552, 0.302, worn)
     k.box(s * 0.721, 15.982, 0.036, 0.332, 0.078, 0.121, quoin)
     for (let i = 0; i < 10; i++) k.box(centre, 14.79 + i * 0.139, -0.217, 0.634, 0.051, 0.104, iron, 0.4)
@@ -234,6 +318,11 @@ function bells(k: Kit, width: number) {
   k.cyl(0, 15.37, -0.058, 0.077, 0.113, 1.32, dress, 10)
   for (const y of [14.79, 15.93, 16.04]) k.cyl(0, y, -0.058, 0.132, 0.128, 0.086, worn, 10)
   k.box(0, 16.125, -0.064, 0.322, 0.134, 0.368, quoin)
+  if (stoneFaces) {
+    // The short stone strip down from the parapet meets the paired heads.
+    k.box(0, 17.37, 0.011, 0.117, 1.81, 0.09, quoin)
+    k.box(0, 16.49, 0.028, 0.255, 0.093, 0.113, dress)
+  }
 }
 
 // Hilton’s 2017 west view and the 2026 tower view show the two mullions
@@ -245,7 +334,7 @@ function westHead(k: Kit, x: number, spring: number, r: number, rise: number) {
       ribbon(
         k,
         path.map(([u, v]): Pt => [x + side * r * u, spring + rise * v]),
-        width,
+        width * 0.81,
         0.052,
         depth,
         tint
@@ -323,7 +412,7 @@ function westHead(k: Kit, x: number, spring: number, r: number, rise: number) {
 
 // Diamond glazing, branching mullions and cusps. The large light in the
 // end of the north aisle has three divisions and no broad transom.
-function light(k: Kit, x: number, sill: number, spring: number, r: number, rise: number, n: number) {
+function light(k: Kit, x: number, sill: number, spring: number, r: number, rise: number, n: number, bars = 4) {
   const h = spring - sill,
     y = (spring + sill) / 2
   const pane = n === 3 ? 'leaded:#465063' : glass
@@ -340,11 +429,11 @@ function light(k: Kit, x: number, sill: number, spring: number, r: number, rise:
   const w = (2 * r) / n
   for (let i = 0; i < n; i++) {
     const u = x - r + (i + 0.5) * w
-    if (i) k.box(u - w / 2, y, 0.086, 0.092, h, 0.131, dress)
+    if (i) k.box(u - w / 2, y, 0.086, n === 3 ? 0.074 : 0.092, h, 0.131, dress)
     arch(k, u, spring, w / 2 - 0.047, 0.43 * w, 0.083, 0.145, 0.053, worn)
     for (const s of [-1, 1])
       arch(k, u + s * w * 0.197, spring + 0.092 * w, 0.155 * w, 0.171 * w, 0.09, 0.104, 0.031, worn)
-    for (let j = 1; j < 4; j++) k.box(u, sill + (j * h) / 4, 0.054, w - 0.074, 0.032, 0.032, iron)
+    for (let j = 1; j < bars; j++) k.box(u, sill + (j * h) / bars, 0.054, w - 0.074, 0.032, 0.032, iron)
   }
   if (n === 3) return westHead(k, x, spring, r, rise)
   for (let i = 1; i < n; i++) {
@@ -527,7 +616,10 @@ function porch(k: Kit, stoneFaces: boolean) {
     spring = porchSpring,
     rise = porchRise
   const backing = stoneFaces ? porchStone : quoin
-  if (stoneFaces) blocks(k, -2.805, 2.805, -0.16, 6.18, 0.007, porchStone)
+  if (stoneFaces) {
+    blocks(k, -2.805, 2.805, -0.16, 6.18, 0.007, porchStone)
+    voussoirs(k, spring, r + 0.435, rise + 0.435, 0.253)
+  }
   for (const s of [-1, 1]) {
     // Front ashlar stops at the opening, leaving a deep recess to the door.
     const l = Math.min(s * r, s * 2.805),
@@ -573,14 +665,46 @@ function porch(k: Kit, stoneFaces: boolean) {
   plate(k, throat, [], 0.012, dark)
 }
 
+// The 2018 porch and 2026 tower views show a narrow rubble parapet
+// behind the lower slate slope. Its coping sits below the nave ridge.
+function northParapet(k: Kit) {
+  k.at(56.8, 0, 27.86, Math.PI, () => {
+    k.box(0, 9.804, -0.213, 13.15, 1.412, 0.398, quoin)
+    masonry(k, -6.575, 6.575, 9.13, 10.515, smallFlint)
+    k.box(0, 9.847, -0.142, 13.24, 0.108, 0.54, dress)
+    k.box(0, 10.552, -0.158, 13.29, 0.103, 0.571, quoin)
+    k.box(0, 10.622, -0.158, 13.33, 0.045, 0.592, lead)
+    for (const side of [-1, 1]) k.box(6.466 * side, 9.8, -0.157, 0.218, 1.437, 0.4, dress)
+    for (const x of [-0.1, 6.148]) {
+      k.box(x, 9.589, 0.115, 0.347, 0.326, 0.251, iron)
+      k.box(x, 9.746, 0.111, 0.421, 0.074, 0.31, iron)
+      k.cyl(x, 7.883, 0.11, 0.072, 0.072, 3.09, iron, 6)
+    }
+  })
+}
+
 export function churchOpenings(k: Kit, stoneFaces: boolean) {
   k.at(50.23, 0, 18.275, Math.PI, () => porch(k, stoneFaces))
+  if (stoneFaces) {
+    northParapet(k)
+    // The exposed west return runs back to the north aisle.
+    k.at(47.425, 0, 20.29, -Math.PI / 2, () => blocks(k, -2.015, 1.89, 0, 3.73, 0.009, aisleStone))
+  }
   k.at(43.34, 0, 25.1, -Math.PI / 2, () => {
-    if (stoneFaces) blocks(k, -2.92, 2.92, 0, 6.23, 0.009, aisleStone)
-    light(k, 0, 1.676, 4.546, 1.337, 2.082, 3)
+    if (stoneFaces) {
+      blocks(k, -2.92, 2.92, 0, 6.23, 0.009, aisleStone)
+      blocks(k, -2.92, 2.92, 6.23, 7.7, 0.009, aisleStone, true)
+      voussoirs(k, 4.354, 1.257 + 0.134, 2.048 + 0.134, 0.193)
+      k.box(0, 1.483, 0.046, 5.84, 0.1, 0.139, dress, -0.17)
+    }
+    light(k, 0, 1.676, 4.354, 1.257, 2.048, 3, stoneFaces ? 6 : 4)
     for (const s of [-1, 1]) {
       k.cyl(2.624 * s, 3.096, 0.094, 0.077, 0.077, 6.282, iron, 8)
       k.cyl(2.624 * s, 6.027, 0.094, 0.198, 0.077, 0.274, iron, 8)
+      if (stoneFaces) {
+        k.rod(2.624 * s, 6.107, 0.094, s < 0 ? -3.164 : 2.92, 6.23, 0.094, 0.069, iron, 6)
+        for (const y of [2.5, 4.91]) k.cyl(2.624 * s, y, 0.094, 0.098, 0.098, 0.066, iron, 8)
+      }
     }
   })
   k.at(0, 0, 22.18, Math.PI, () => {
@@ -589,6 +713,7 @@ export function churchOpenings(k: Kit, stoneFaces: boolean) {
       blocks(k, -62.72, -53.035, 0, 6.23, 0.009, aisleStone)
       blocks(k, -47.425, -43.34, 0, 6.23, 0.009, aisleStone)
       blocks(k, -53.035, -47.425, 3.73, 6.23, 0.009, aisleStone)
+      k.box(-52.82, 6.211, 0.251, 19.21, 0.149, 0.126, iron)
     }
     // The north-west buttress returns beside the rainwater head. Its
     // upper weatherings are visible above the fence in both west views.
@@ -599,6 +724,23 @@ export function churchOpenings(k: Kit, stoneFaces: boolean) {
       [4.58, 0.135],
       [5.327, 0.096],
     ])
+    // Two weathered shoulders form the V beside the rainwater head.
+    if (stoneFaces) {
+      k.at(-43.678, 0, 0.045, 0, () => {
+        for (const s of [-1, 1]) {
+          slab(
+            k,
+            [
+              [Math.min(0, s * 0.326), 5.321],
+              [Math.max(0, s * 0.326), 5.321],
+              [s * 0.326, 5.81],
+            ],
+            0.118,
+            worn
+          )
+        }
+      })
+    }
     light(k, -45.877, 1.773, 4.004, 0.481, 0.842, 1)
     for (const x of [53.985, 57.31, 60.95]) light(k, -x, 1.775, 4.004, 0.69, 1.081, 2)
   })
@@ -607,8 +749,8 @@ export function churchOpenings(k: Kit, stoneFaces: boolean) {
   })
   k.at(64.72, 0, 25.1, Math.PI / 2, () => light(k, 0.397, 1.764, 4.074, 0.738, 1.112, 2))
 
-  k.box(46.75, 6.94, 31.685, 6.944, 15.38, 7.294, rubble)
-  k.box(46.75, 16.481, 31.685, 6.24, 3.703, 6.59, rubble)
+  k.box(46.75, 6.94, 31.685, 6.944, 15.38, 7.294, flint)
+  k.box(46.75, 16.481, 31.685, 6.24, 3.703, 6.59, flint)
   for (const y of [10.29, 14.63]) {
     k.box(46.75, y - 0.051, 31.685, 7.143, 0.132, 7.493, worn)
     k.box(46.75, y + 0.018, 31.685, 7.231, 0.065, 7.581, lead)
@@ -631,13 +773,19 @@ export function churchOpenings(k: Kit, stoneFaces: boolean) {
     k.rod(-0.377, 6.794, 0, 0.408, 6.794, 0, 0.024, iron, 6)
   })
   for (const s of [-1, 1]) {
-    k.at(46.75, 0, 31.685 + s * 3.665, s > 0 ? 0 : Math.PI, () => bells(k, 6.98))
-    k.at(46.75 + s * 3.49, 0, 31.685, (s * Math.PI) / 2, () => bells(k, 7.33))
+    k.at(46.75, 0, 31.685 + s * 3.665, s > 0 ? 0 : Math.PI, () => bells(k, 6.98, stoneFaces))
+    k.at(46.75 + s * 3.49, 0, 31.685, (s * Math.PI) / 2, () => bells(k, 7.33, stoneFaces))
     for (const t of [-1, 1]) {
       const x = 46.75 + 3.348 * s,
         z = 31.685 + 3.523 * t
       k.box(x, 8.786, z, 0.323, 19.053, 0.323, quoin)
-      for (let j = 0; j < 13; j++) k.box(x, 0.533 + j * 1.397, z, 0.362, 0.579, 0.362, dress)
+      for (let j = 0; j < 13; j++) {
+        // Longer stones bond into the rubble on alternate returns.
+        const toe = stoneFaces ? 0.166 + 0.053 * Math.sin(3.54 * j) : 0
+        const a = j % 2 ? toe : 0,
+          b = j % 2 ? 0 : toe
+        k.box(x - (a * s) / 2, 0.533 + j * 1.397, z - (b * t) / 2, 0.362 + a, 0.579, 0.362 + b, dress)
+      }
     }
   }
   k.at(43.26, 0, 31.685, -Math.PI / 2, () => {
