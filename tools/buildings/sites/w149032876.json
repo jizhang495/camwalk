@@ -4,20 +4,27 @@
       "name": "Lui’s Barbershop",
       "address": "5A Pembroke Street",
       "source": "https://luisbarbershop.co.uk/home/contact/",
-      "windows": "The barber dates the move here to 2005. The right edge of the 27 June 2019 photograph of No. 5 shows a striped barber pole on the white fascia and pale joinery in buff brick."
+      "windows": "The operator dates the move here to 2005. A front view in the barber’s Varsity advert on 26 October 2018, https://archive.varsity.co.uk/853.pdf#page=19, shows a dark grey fascia, diagonal vinyl, central glazed entrance with white panels and paired upper windows. The lime and grey branding also appears in the advert on 20 February 2026, https://archive.varsity.co.uk/943.pdf#page=30."
     },
     {
       "name": "Pembroke Street shop and upper rooms",
       "address": "5A Pembroke Street",
       "source": "https://www.theedkins.co.uk/jo/walks/listed/marpem6.jpg",
-      "windows": "Looking west from Nos. 6–12 on 27 June 2019, three tall sashes sit over two display bays and a central glazed door. The 6 November 2002 planning report specifies a flush lobby door and three street dormers. The 2016 conservation appraisal records the 2004 rebuild in buff brick with a slate mansard."
+      "windows": "Jo Edkins’ oblique street view on 27 June 2019 shows the two window bays and glazed entrance. The 6 November 2002 planning report specifies a flush lobby door and three street dormers. The 2016 conservation appraisal records the 2004 rebuild in buff brick with a slate mansard."
+    },
+    {
+      "name": "The Powder Room",
+      "address": "5A Pembroke Street",
+      "source": "https://www.fresha.com/a/the-powder-room-cambridge-5a-pembroke-street-2hwgcbmd",
+      "windows": "The salon gallery shows the white sign, broad lower screen, two narrow horizontal bands and manicure equipment. The position of its table and shelves behind the privacy film is illustrative."
     }
   ],
   "issues": [
-    "The shop divisions, display stock and dormer joinery are estimates. The left sign follows the barber pole by No. 5. The right bay has no verified sign in the photographs and is left unnamed.",
+    "The operator’s September 2025 gallery at https://luisbarbershop.co.uk/home/photos/ shows silver-framed mirrors against blue-grey paint, black chairs with metal bases, bottles, framed prints, a window bench and a grey blind. The three stations, original scissors prints, bench dimensions and 7.3 m salon depth are estimates.",
+    "The lobby and two units follow section 2.2 of https://democracy.cambridge.gov.uk/Data/Planning/20021106/Agenda/C020804FP%205A%20Pembroke%20Street.pdf. The lobby depth, partitions, poster and dormer joinery are estimates. The street door stays closed. The window blind is raised in the model.",
     "The rear stair light and two bedroom windows follow the proposed arrangement. The setback and low service roof follow the EA surface profile. Rear window sizes and the service door are estimates."
   ],
-  "lastVerified": "2026-12-26",
+  "lastVerified": "2026-12-29",
   "photoViews": [
     "commons-168357863#finishes/nc-west-fit"
   ]

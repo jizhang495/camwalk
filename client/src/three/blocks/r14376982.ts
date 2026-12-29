@@ -16,6 +16,8 @@ export function sash(k: Kit, x: number, y: number, w: number, frame: string) {
 }
 export default {
   id: 'r14376982',
+  // Byard Art occupies this section of the overlapping college wall.
+  shopOpenings: [{ from: [19.9, -74.74], to: [19.26, -69.32], head: 2.96, districtOnly: true }],
   name: '12–15 St Edward’s Passage',
   view: [52.5, -69, 50.76, -73.62, 2.16],
   facade(k, { x, z, yaw, w, h }) {

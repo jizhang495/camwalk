@@ -2,12 +2,19 @@ import { masonry, opening, panel, type Point, sash, sheet, stroke } from './bloc
 import { both, gauged, plant } from './blocks/peasHillFronts'
 import { sashWindow } from './blocks/sashWindow'
 import type { Kit } from './kit'
-import { windowGlass } from './wallPanel'
+import type { ShopOpening } from './blocks/shopBacking'
 
 // 4 and 5 Bene’t Street, w134519866. Smb1001’s two street portraits
 // are credited in benet/credits.html. Each wall runs east from x=0.
 // The two shop doors follow paradeApproaches, including the restaurant
 // whose POI sits farther east, in the building with the private gate.
+// The painted gallery is oblique to the hostel's long ground-floor wall.
+// The two ends of this cut meet the side walls behind its blue jambs.
+export const benetOpenings: ShopOpening[] = [
+  { from: [13.92, 15.54], to: [53.48, -0.43], span: [0.854, 0.981], head: 2.66, districtOnly: true },
+  { from: [53.48, -0.43], to: [58.55, -3.13], span: [0.024, 0.824], head: 3.19, districtOnly: true },
+]
+
 const ivory = '#ebeae1'
 const lead = 'metal:#645e58'
 const iron = 'enamel:#252529'
@@ -244,7 +251,9 @@ function galleryCase(k: Kit, a: number, b: number, left: boolean) {
     w = b - a
   const outer = left ? b : a
   const wing = left ? 1 : -1
-  panel(k, x, 1.748, 0.026, w, 1.862, left ? '#302d26' : '#4e4439', 0.81, 0.32)
+  // Wires carry the prints and card shelf across the open display.
+  for (const dx of left ? [-0.638, 0.265, 0.672] : [-0.405, 0.228])
+    k.box(x + dx, left ? 1.928 : 2.47, 0.059, 0.007, left ? 1.39 : 0.32, 0.007, lead)
   k.box(x, 0.321, 0.138, w, 0.984, 0.275, blue)
   k.box(x, 0.77, 0.204, w + 0.055, 0.099, 0.271, blue)
   for (const u of [a + w / 4, b - w / 4]) {
@@ -278,6 +287,7 @@ function galleryCase(k: Kit, a: number, b: number, left: boolean) {
     plant(k, x + 0.664, 0.864, 1.328, '#bf7645')
     k.box(x - 0.457, 1.006, 0.167, 0.544, 0.285, 0.202, '#a68357')
     vessel(k, x - 0.545, 1.148, 0.156, 0.222, '#91b4b0')
+    k.box(x + 0.079, 1.016, 0.065, 0.035, 0.322, 0.037, '#957754')
     framedPrint(k, x + 0.079, 1.314, 0.243, 0.292, '#844537', 'moon')
     panel(k, x + 0.061, 0.193, 0.279, 1.256, 0.108, '#2e414e')
     for (let i = -10; i <= 10; i++) panel(k, x + 0.061 + 0.059 * i, 0.193, 0.284, 0.014, 0.114, blue)
@@ -318,46 +328,12 @@ export function benetCrafts(k: Kit, w: number) {
   for (const x of [shop + 0.074, w - 0.112]) k.box(x, 1.272, 0.151, 0.096, 2.835, 0.209, bead)
   k.box(w - 0.416, 0.012, 0.162, 0.824, 0.194, 0.286, 'stone:#aea390')
 
-  // Use the available setback to keep a dark centre aisle beside
-  // the right-hand display. At this jamb the hostel is 0.45 m back.
-  panel(k, door, 1.396, -0.396, 1.069, 2.583, '#211a16', 0.48, 0.22)
-  for (let i = -2; i <= 2; i++)
-    k.box(door + i * 0.188, 0.194, -0.163, 0.186, 0.044, 0.472, i % 2 ? '#673924' : '#553122')
-  k.box(door, 2.583, -0.159, 0.976, 0.072, 0.48, '#322c23')
+  craftGallery(k, shop)
   for (const s of both) {
-    k.box(door + s * 0.492, 1.372, -0.154, 0.055, 2.619, 0.516, '#583f2c')
     k.box(door + s * 0.505, 1.391, 0.089, 0.083, 2.651, 0.103, blue)
-    k.box(door + 0.264 + s * 0.148, 0.553, -0.111, 0.034, 0.684, 0.055, '#937557', 0, 0, s * 0.053)
-    k.cyl(door + s * 0.219, 2.504, -0.221, 0.031, 0.044, 0.092, iron, 8)
-    k.cyl(door + s * 0.219, 2.456, -0.221, 0.036, 0.036, 0.012, '!#ffdeb1', 8)
+    k.box(door + s * 0.447, 1.408, 0.081, 0.043, 2.416, 0.063, bead)
   }
-  k.box(door + 0.264, 0.91, -0.164, 0.392, 0.049, 0.209, '#b39e80')
-  k.box(door + 0.264, 0.454, -0.194, 0.331, 0.032, 0.164, '#87664a')
-  k.at(door, 0, -0.396, 0, () => {
-    for (const [i, y] of [1.314, 1.673, 1.974].entries()) {
-      k.box(0.187, y, 0.066, 0.541, 0.019, 0.132, '#5c472e')
-      vessel(k, 0.298 - 0.092 * i, y + 0.009, 0.072, 0.135 + i * 0.026, '#7e684a')
-      for (let j = 0; j < 3; j++)
-        k.box(
-          (i ? 0.297 : 0.003) + j * 0.05,
-          y + 0.098,
-          0.065,
-          0.047,
-          0.179,
-          0.088,
-          ['#504236', '#6e492f', '#4c554f'][j]
-        )
-    }
-    for (let i = 0; i < 5; i++) {
-      const u = -0.356 + (i % 2) * 0.06
-      const y = 0.841 + i * 0.288
-      k.box(u, y, 0.078, 0.187, 0.237, 0.045, '#7b6147')
-      panel(k, u, y, 0.103, 0.141, 0.194, ['#502620', '#374735', '#794d2f'][i % 3])
-    }
-    vessel(k, 0.156, 0.934, 0.212, 0.147, '#b9b392')
-    vessel(k, 0.337, 0.934, 0.241, 0.223, '#727a6c')
-    vessel(k, 0.218, 0.47, 0.197, 0.206, '#524c40')
-  })
+  k.box(door, 2.582, 0.082, 0.91, 0.073, 0.063, bead)
   k.box(door, 0.139, 0.066, 1.035, 0.146, 0.104, blue)
   k.box(door, 0.025, 0.181, 1.194, 0.198, 0.286, 'honedStone:#d2c5ab')
   k.box(door, 0.149, 0.088, 1.026, 0.059, 0.109, '#9cb6b8')
@@ -433,15 +409,18 @@ function restaurantDoor(k: Kit, x: number) {
   const brass = 'metal:#b29667'
   k.box(x, 0.028, 0.178, 1.098, 0.27, 0.356, 'honedStone:#b6a48a')
   k.box(x, 0.212, 0.102, 1.003, 0.108, 0.214, 'stone:#b19d83')
-  k.box(x, 1.701, 0.053, 0.99, 2.924, 0.081, navy)
+  for (const s of both) k.box(x + s * 0.449, 1.701, 0.053, 0.092, 2.924, 0.081, navy)
+  k.box(x, 0.631, 0.053, 0.816, 0.786, 0.081, navy)
+  k.box(x, 2.496, 0.053, 0.816, 0.183, 0.081, navy)
+  k.box(x, 3.113, 0.053, 0.816, 0.137, 0.081, navy)
   panel(k, x, 0.659, 0.101, 0.783, 0.528, '#191e25')
   panel(k, x, 0.658, 0.108, 0.723, 0.474, navyEdge)
   k.box(x, 0.898, 0.124, 0.325, 0.057, 0.038, brass)
-  windowGlass(k, x, 1.716, 0.106, 0.827, 1.36, 5, true, 'glass:#494747')
+  panel(k, x, 1.716, 0.086, 0.827, 1.402, glass)
   panel(k, x + 0.161, 1.235, 0.117, 0.196, 0.268, '#baa98d')
   for (let i = 0; i < 6; i++)
     panel(k, x + 0.161, 1.329 - i * 0.037, 0.121, i % 2 ? 0.135 : 0.102, i ? 0.006 : 0.016, '#615441')
-  windowGlass(k, x, 2.806, 0.106, 0.851, 0.446, 3, true)
+  panel(k, x, 2.806, 0.086, 0.851, 0.476, glass)
   for (const v of [1.018, 2.429, 2.562, 3.058]) k.box(x, v, 0.136, 0.954, 0.066, 0.071, navyEdge)
   for (const s of both) {
     k.box(x + s * 0.421, 1.728, 0.134, 0.052, 1.379, 0.061, navyEdge)
@@ -459,7 +438,6 @@ function restaurantWindow(k: Kit, left: number, right: number) {
     x = (left + right) / 2
   const oak = '#997549'
   const dull = 'metal:#555c61'
-  panel(k, x, 1.739, 0.016, w, 1.074, '#251f19', 0.69, 0.24)
   k.box(x, 0.229, 0.13, w, 0.846, 0.264, navy)
   k.box(x, 0.656, 0.17, w, 0.079, 0.319, navyEdge)
   // Two planks on trestles, stopping well short of the door.
@@ -471,10 +449,9 @@ function restaurantWindow(k: Kit, left: number, right: number) {
   }
   k.box(bench, 0.147, 0.394, w - 0.623, 0.079, 0.061, '#836238')
 
-  // Counter, coffee tins and rear shelf. Use the same hanging shades
-  // across the window, with the track reflected in one outer sheet.
+  // The window bar continues back from the steel panels to the stools.
   k.box(x, 0.929, 0.142, w, 0.483, 0.128, 'metal:#454b51')
-  k.box(x, 1.181, 0.136, w, 0.064, 0.19, '#968b7e')
+  k.box(x, 1.181, -0.077, w, 0.064, 0.62, 'honedStone:#d4c7ad')
   k.box(x, 1.122, 0.204, w, 0.053, 0.032, lead)
   for (let i = 0; i < 4; i++) {
     const u = left + w * ((i + 0.5) / 4)
@@ -493,45 +470,10 @@ function restaurantWindow(k: Kit, left: number, right: number) {
   })
   for (const [i, colour] of ['#86552e', '#653121', '#607351', '#9e7544'].entries())
     panel(k, card, 0.838 + 0.031 * i, 0.235, 0.241 - 0.014 * i, 0.03, colour)
-  // Open gap into the darker middle, with stock at either end. Set
-  // the preparation hatch behind the customer-facing counter.
-  const hatch = x + 0.061
-  panel(k, hatch, 1.708, 0.023, 1.218, 1.012, '#141a1b', 0.49, 0.92)
-  for (const s of both) {
-    k.box(hatch + s * 0.582, 1.746, 0.06, 0.046, 1.062, 0.075, '#534637')
-    k.box(hatch, 1.711 + s * 0.443, 0.057, 1.154, 0.044, 0.059, dull)
-  }
-  // Left wall cupboard with a shaded shelf, opposite the open tins.
-  const cupboard = left + 0.531
-  k.box(cupboard, 1.789, 0.062, 0.825, 0.374, 0.08, '#463526')
-  for (const s of both) {
-    const u = cupboard + s * 0.193
-    panel(k, u, 1.788, 0.105, 0.342, 0.29, 'glass:#26221e', 0.41, 0.66)
-    panel(k, u, 1.743, 0.11, 0.351, 0.019, '#634730')
-    panel(k, u - s * 0.133, 1.814, 0.114, 0.016, 0.095, '#967441')
-  }
-  const bay = x + 1.133
-  k.box(bay, 1.641, 0.071, 0.922, 0.046, 0.106, '#634b37')
-  for (let j = 0; j < 4; j++) {
-    const h = [0.26, 0.143, 0.216, 0.176][j]
-    const u = bay + (j - 1.5) * 0.174
-    const tint = ['#774633', '#674a32', '#485752', '#937342'][j]
-    k.cyl(u, 1.664 + h / 2, 0.079, 0.054, 0.054, h, tint, 8)
-    k.cyl(u, 1.662 + h, 0.079, 0.056, 0.056, 0.015, dull, 8)
-    panel(k, u, 1.751, 0.135, 0.061, 0.044, '#ac9976')
-  }
-  k.box(hatch - 0.154, 1.392, 0.049, 0.549, 0.205, 0.061, '#41474a')
-  for (const u of [-0.348, -0.256, -0.023]) panel(k, hatch + u, 1.411, 0.083, 0.028, 0.018, '!#ff9549')
-  k.box(hatch + 0.226, 1.889, 0.065, 0.185, 0.442, 0.072, '#503a2b')
-  k.box(hatch + 0.226, 1.659, 0.082, 0.268, 0.045, 0.123, dull)
-  for (const y of [1.744, 1.849, 1.954]) panel(k, hatch + 0.226, y, 0.104, 0.148, 0.026, '#382718')
-
-  // The upper glass reads darker than the roller blind in the back.
-  // Vary the reflected light across the four panes under the fascia.
+  // The roller blind stops above the pendants, with a fan in the glass.
+  k.box(x, 2.744, 0.017, w, 0.939, 0.024, '#898681')
   for (let j = 0; j < 4; j++) {
     const u = left + ((j + 0.5) * w) / 4
-    const tint = ['#61605b', '#4d5151', '#515655', '#494c4a'][j]
-    windowGlass(k, u, 2.732, 0.033, w / 4, 0.919, j, true, 'glass:' + tint)
     k.cyl(u, 2.635, 0.129, 0.009, 0.009, 1.042, iron, 6)
     k.cyl(u, 2.062, 0.129, 0.059, 0.118, 0.096, 'metal:#363b40', 8)
     k.cyl(u, 2.011, 0.129, 0.121, 0.121, 0.018, 'enamel:#2e3236', 8)
@@ -593,6 +535,7 @@ export function benetMeat(k: Kit, w: number) {
   const left = 0.193,
     right = door - 0.579
   const grilleLeft = door + 0.581
+  diningRoom(k)
   restaurantWindow(k, left, right)
   restaurantDoor(k, door)
   grille(k, (grilleLeft + w - 0.124) / 2, w - grilleLeft - 0.124)
@@ -628,4 +571,173 @@ export function benetMeat(k: Kit, w: number) {
     k.cyl(x, y, 0.338, 0.022, 0.022, 0.056, navyEdge, 6)
     k.ball(x, y - 0.054, 0.338, 0.032, 0.036, 0.032, '!#ffdc96')
   }
+}
+
+// The storeys above the two shops have different sill lines. Keep the
+// ceilings tucked behind their own fascias and the floors at the door steps.
+function room(k: Kit, right: number, depth: number, floor: number, head: number, finish: string) {
+  const x = (0.14 + right) / 2,
+    w = right - 0.14
+  const plaster = 'render:#e3dbcc'
+  k.box(x, floor - 0.058, -depth / 2 + 0.03, w, 0.116, depth + 0.06, finish)
+  k.box(x, head + 0.055, -depth / 2 + 0.05, w, 0.11, depth + 0.1, plaster)
+  k.box(x, head / 2, -depth, w, head, 0.102, plaster)
+  for (const u of [0.14, right]) {
+    k.box(u, head / 2, -depth / 2 + 0.038, 0.098, head, depth + 0.076, plaster)
+    k.box(u, floor + 0.062, -depth / 2, 0.127, 0.124, depth, '#706254')
+  }
+}
+
+// Pale trestle, a low print rack and rows of small pieces visible beyond
+// the door in Smb1001's photograph. The hanging work and glazes vary here
+// independently of the street displays.
+function craftGallery(k: Kit, right: number) {
+  room(k, right, 5.82, 0.212, 2.635, 'weatheredOak:#a47153')
+  const glazes = ['#608f8d', '#b66b43', '#f2e3be', '#4d6782', '#b5944b']
+  for (const u of [1.15, 4.27]) {
+    k.box(u, 2.606, -2.883, 0.047, 0.061, 5.72, iron)
+    for (const z of [-0.66, -2.25, -3.49, -5.05]) {
+      k.cyl(u, 2.514, z, 0.044, 0.061, 0.129, iron, 8)
+      k.cyl(u, 2.451, z, 0.05, 0.05, 0.015, '!#ffdeb1', 8)
+    }
+  }
+  for (const sign of both) {
+    const wall = sign < 0 ? 0.19 : right - 0.05
+    k.at(wall, 0, -2.8, (-sign * Math.PI) / 2, () => {
+      k.box(0, 0.553, 0.246, 4.557, 0.683, 0.493, '#d5ccb7')
+      k.box(0, 0.926, 0.263, 4.606, 0.063, 0.536, ivory)
+      for (let i = 0; i < 5; i++) {
+        const x = (i - 2) * 0.878
+        framedPrint(
+          k,
+          x,
+          1.764 + (i % 2) * 0.122,
+          0.676,
+          i % 2 ? 0.59 : 0.739,
+          glazes[i],
+          (i + sign + 1) % 3 ? 'moon' : 'hill'
+        )
+        vessel(k, x - 0.115, 0.956, 0.206, 0.27 + (i % 3) * 0.066, glazes[(i + 3) % 5])
+        k.cyl(x + 0.154, 1.011, 0.34, 0.109, 0.058, 0.111, glazes[(i + 1) % 5], 10)
+      }
+    })
+  }
+  // Shelved back wall, with a tall rack of greeting cards to the left.
+  k.box(2.739, 0.549, -5.515, 4.887, 0.674, 0.504, '#95836d')
+  for (let row = 0; row < 4; row++) {
+    const y = 0.903 + row * 0.39
+    k.box(2.739, y, -5.535, 4.936, 0.047, 0.481, ivory)
+    for (let i = 0; i < 7; i++) {
+      const x = 2.225 + i * 0.431
+      const glaze = glazes[(row * 2 + i) % 5]
+      if ((row + i) % 2) k.cyl(x, y + 0.092, -5.498, 0.157, 0.061, 0.14, glaze, 10)
+      else vessel(k, x, y + 0.024, -5.49, 0.199 + 0.046 * (i % 3), glaze)
+    }
+    for (let i = 0; i < 5; i++) {
+      const x = 0.547 + i * 0.285
+      k.box(x, y + 0.163, -5.46, 0.225, 0.277, 0.076, ivory, -0.185)
+      panel(k, x, y + 0.166, -5.389, 0.174, 0.177, glazes[(row + i * 2) % 5])
+    }
+  }
+  k.at(3.34, 0, -2.53, 0, () => {
+    k.box(0, 1.009, 0, 1.392, 0.057, 1.585, ivory)
+    k.box(0, 0.48, 0, 1.156, 0.037, 1.367, '#cab89f')
+    for (const s of both) {
+      for (const t of both) k.box(s * 0.568, 0.6, t * 0.657, 0.069, 0.777, 0.074, ivory, 0, 0, s * 0.096)
+      for (const z of [-0.513, 0, 0.509]) {
+        const i = Math.round(2 * z) + 1
+        k.box(s * 0.304, 1.118, z, 0.408, 0.162, 0.382, '#bc956a')
+        vessel(k, s * 0.306, 1.199, z, 0.218 + i * 0.047, glazes[i + 1 + s])
+        k.cyl(s * 0.292, 0.586, z, 0.16, 0.072, 0.176, glazes[3 - i + s], 10)
+      }
+    }
+  })
+}
+
+// Window seats, a communal oak table, red metal chairs and exposed duct
+// behind the front pendants. The open kitchen is compressed at the rear.
+function diningRoom(k: Kit) {
+  const oak = '#b58554'
+  const steel = 'metal:#9c9d98'
+  const red = 'enamel:#b54332'
+  room(k, 4.733, 7.92, 0.261, 3.184, 'castConcrete:#a29886')
+  k.cyl(1.033, 2.936, -3.987, 0.183, 0.183, 7.861, steel, 12, Math.PI / 2)
+  for (const z of [-1.647, -3.512, -5.377, -7.242])
+    k.cyl(1.033, 2.936, z, 0.195, 0.195, 0.048, lead, 12, Math.PI / 2)
+  for (let i = 0; i < 4; i++) {
+    const x = 0.662 + i * 0.817
+    k.cyl(x, 0.288, -0.588, 0.179, 0.192, 0.047, lead, 8)
+    k.cyl(x, 0.644, -0.588, 0.033, 0.039, 0.702, iron, 8)
+    k.cyl(x, 0.979, -0.588, 0.168, 0.168, 0.057, oak, 10)
+  }
+  k.at(2.05, 0, -3.249, 0, () => {
+    for (const x of [-0.315, 0, 0.315]) k.box(x, 1.012, 0, 0.311, 0.078, 2.966, x ? oak : '#c0935c')
+    for (const s of both) {
+      k.box(0, 0.619, 1.099 * s, 0.698, 0.717, 0.084, iron)
+      for (const z of [-1.046, -0.354, 0.351, 1.044]) {
+        k.box(s * 0.683, 0.714, z, 0.393, 0.051, 0.389, oak)
+        for (const side of both) {
+          k.box(s * 0.843, 0.698, z + side * 0.161, 0.033, 0.877, 0.031, red)
+          k.box(s * 0.528, 0.481, z + side * 0.161, 0.033, 0.444, 0.031, red)
+        }
+        k.box(s * 0.846, 1.097, z, 0.04, 0.157, 0.369, red)
+      }
+      const z = s * 0.749
+      k.cyl(0, 2.681, z, 0.009, 0.009, 1.005, iron, 6)
+      k.cyl(0, 2.151, z, 0.066, 0.193, 0.151, steel, 12)
+      k.cyl(0, 2.075, z, 0.174, 0.174, 0.016, '!#ffdba3', 12)
+      // Ciabatta halves on an enamel tray with a tumbler opposite.
+      k.box(s * 0.231, 1.067, z, 0.327, 0.028, 0.378, steel)
+      for (const t of both) {
+        const a = z + t * 0.089
+        k.box(s * 0.231, 1.106, a, 0.189, 0.054, 0.15, '#bc7540')
+        k.box(s * 0.231, 1.146, a, 0.209, 0.047, 0.157, '#93412a', 0, t * 0.077)
+        k.box(s * 0.231, 1.191, a, 0.19, 0.05, 0.15, '#e1ab67')
+      }
+      k.cyl(-s * 0.238, 1.12, z, 0.044, 0.039, 0.138, '#c58d46', 8)
+    }
+    k.cyl(0, 1.113, 0, 0.073, 0.064, 0.127, steel, 8)
+    for (let i = -2; i <= 2; i++) k.box(i * 0.021, 1.212, 0, 0.01, 0.165, 0.015, steel, 0, 0, -0.119 * i)
+  })
+  // White tiled pass, with the stock shelf set back beyond the hatch.
+  k.box(2.217, 0.717, -5.714, 4.046, 0.918, 0.818, '#e0ded0')
+  k.box(2.217, 1.199, -5.714, 4.109, 0.067, 0.923, oak)
+  k.box(2.434, 2.735, -5.895, 4.577, 0.917, 0.282, '#e2e0d6')
+  for (const x of [0.427, 4.368]) k.box(x, 1.329, -5.895, 0.54, 2.04, 0.282, '#e2e0d6')
+  for (let i = 0; i < 8; i++) {
+    const y = 0.361 + 0.101 * i
+    panel(k, 2.217, y, -5.302, 4.04, 0.006, '#a19b8d')
+    for (let j = 0; j < 13; j++)
+      panel(k, 0.316 + j * 0.299 + (i % 2) * 0.15, y + 0.051, -5.302, 0.006, 0.098, '#a19b8d')
+  }
+  k.box(2.418, 0.701, -7.553, 4.447, 0.925, 0.638, steel)
+  for (const y of [1.202, 1.614, 2.037]) {
+    k.box(2.955, y, -7.612, 2.975, 0.043, 0.417, oak)
+    for (let i = 0; i < 12; i++) {
+      const x = 1.739 + i * 0.221
+      const shade = ['#80472a', '#425d45', '#b17d46', '#634330'][i % 4]
+      k.cyl(x, y + 0.127, -7.571, 0.058, 0.061, 0.213, shade, 8)
+      k.cyl(x, y + 0.251, -7.571, 0.024, 0.036, 0.082, shade, 8)
+      panel(k, x, y + 0.122, -7.507, 0.083, 0.093, i % 3 ? ivory : '#bd7f59')
+    }
+  }
+  k.box(0.873, 1.702, -7.584, 1.04, 1.129, 0.657, steel)
+  for (const y of [1.477, 1.983]) {
+    panel(k, 0.874, y, -7.253, 0.853, 0.339, '#342b26')
+    k.box(0.874, y + 0.161, -7.195, 0.86, 0.038, 0.043, lead)
+  }
+  k.box(1.514, 1.256, -5.576, 0.873, 0.053, 0.441, '#b68855')
+  k.cyl(1.511, 1.375, -5.587, 0.119, 0.139, 0.445, '#9c4d26', 12, 0, 0, Math.PI / 2)
+  k.box(3.593, 1.311, -5.56, 0.492, 0.162, 0.273, iron)
+  k.box(3.593, 1.488, -5.536, 0.46, 0.251, 0.069, navyEdge, -0.172)
+  // Pig silhouette above the serving hatch.
+  k.ball(2.363, 2.716, -5.712, 0.852, 0.319, 0.071, navy)
+  k.ball(3.052, 2.772, -5.709, 0.263, 0.207, 0.058, navy)
+  k.box(3.29, 2.749, -5.713, 0.18, 0.106, 0.079, navy)
+  for (const x of [1.911, 2.82]) k.box(x, 2.425, -5.708, 0.116, 0.217, 0.067, navy)
+  k.tri([2.96, 2.927, -5.695], [3.113, 2.93, -5.695], [2.986, 3.079, -5.695], navy)
+  k.sign(2.387, 2.705, -5.629, 1.275, 0.196, 'BREAD & MEAT', 'transparent', ivory, 0, {
+    font: 'Georgia,serif',
+    border: false,
+  })
 }

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo } from 'react'
 import { useProjectionCleanup } from './usePhoto'
 import * as T from 'three'
 import type { Vec2 } from '../geo'
+import type { ShopOpening } from './blocks/shopBacking'
 import { type Kit, rigid, terrain } from './kit'
 import { Model } from './Model'
 import { usePrepareShader } from './Optics'
@@ -10,11 +11,11 @@ import { districtPhotos } from './materials'
 import { length, yawOf } from './streetPlan'
 import { bicycle } from './furniture'
 import { eagleFront, gelatoFront } from './eagleFront'
-import { chopElevation, diningGlass, entranceGlass } from './chopHouse'
+import { chopElevation, chopOpenings, diningGlass, entranceGlass } from './chopHouse'
 import { friarGable, friarLane, smokeEntrance } from './friarHouse'
 import { taylorLibrary } from './taylorLibrary'
 import { bathHouse } from './bathHouse'
-import { benetCrafts, benetMeat } from './benetShops'
+import { benetCrafts, benetMeat, benetOpenings } from './benetShops'
 import { benetBank } from './benetBank'
 import { benetGifts } from './benetGifts'
 import { benetNine } from './benetNine'
@@ -122,6 +123,16 @@ function on(k: Kit, wall: Wall, run: (w: number) => void) {
 
 // The hostel's upper-floor outline overlaps the individual ground-floor
 // premises. Its south elevation is hidden behind the measured frontages.
+export const benetShopOpenings: Record<string, ShopOpening[]> = {
+  w134519874: chopOpenings,
+  w134519866: [
+    ...benetOpenings,
+    // The west end of the hostel crosses the Chop House dining room.
+    { from: [13.92, 15.54], to: [53.48, -0.43], head: 3.05, span: [0, 0.166], districtOnly: true },
+    { from: [12.68, 11.73], to: [13.92, 15.54], head: 3.05, districtOnly: true },
+    { from: [43.48, -0.85], to: [12.68, 11.73], head: 3.05, span: [0.746, 1], districtOnly: true },
+  ],
+}
 export const benetEaves: Record<string, number> = {
   w134519874: 10.65,
   w134519867: 10.36,
@@ -466,7 +477,6 @@ function chopFront(k: Kit) {
         pixelsPerMetre: 320,
         raised: true,
       })
-      k.box(entrance, 1.58, 0.025, w - glass, 2.5, 0.123, '#261a16')
       k.box(entrance, 0.086, 0.281, w - glass, 0.172, 0.565, '#915640')
       k.box(entrance, 0.239, 0.173, w - glass, 0.136, 0.358, '#a5694e')
       for (const x of [width * 0.381, width * 0.498, w - 0.075]) {
@@ -588,6 +598,7 @@ function CornerWindow() {
       <planeGeometry args={[2.015, 1.31]} />
       <meshStandardMaterial
         map={map}
+        side={T.DoubleSide}
         transparent
         depthWrite={false}
         roughness={0.4}

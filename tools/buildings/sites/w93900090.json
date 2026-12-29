@@ -4,18 +4,30 @@
       "name": "King Street Brew House",
       "address": "1 King Street",
       "source": "https://camra.org.uk/pubs/king-street-brew-house-cambridge-131202",
-      "windows": "CAMRA records the current name and March 2026 repaint. The name was already in use by 30 November 2025. https://cambridgefoodies.me.uk/2025/11/30/a-new-menu-the-king-street-brew-house/"
+      "windows": "CAMRA, 29 March 2026. The repaint has a dark lettered band around both walls, round projecting signs, five-light charcoal upper strips, green tiled piers, a recessed corner entrance, glazed folding panels and street planters."
     },
     {
       "name": "Malcolm Street return",
       "address": "1 King Street",
       "source": "https://commons.wikimedia.org/wiki/File:View_of_the_spire_of_All_Saints_Church_on_Jesus_Lane_from_King_Street_-_geograph.org.uk_-_7017908.jpg",
-      "windows": "Robert Lamb, 13 November 2021, CC BY-SA 2.0. A high white strip with a pale middle panel sits over plain brick, a projecting sign and a wall board. Glazing with a planted ledge starts about 5.3 m south of the northwest corner."
+      "windows": "Robert Lamb, 13 November 2021, CC BY-SA 2.0. The four lights flanking an opaque panel and roughly 5.3 m of solid wall remain. The CAMRA view shows dark joinery and a brewing diagram. The menu case is retained from the earlier view."
+    },
+    {
+      "name": "Taproom and dining area",
+      "address": "1 King Street",
+      "source": "https://democracy.cambridge.gov.uk/documents/g4926/Public%2Breports%2Bpack%2B11th-May-2026%2B10.00%2BLicensing%2BHearing%2BPanel%2BLicensing%2B2003%2BAct%2BSub%2BCommittee.pdf?T=10#page=25",
+      "windows": "Cambridge City Council, licensing hearing pack, 11 May 2026, p. 25, drawing 5807/70/B. The ground-floor plan locates the diagonal entrance, stair exit, three tanks, servery, drinks shelves and east window booths."
+    },
+    {
+      "name": "Ground-floor fittings",
+      "address": "1 King Street",
+      "source": "https://micropubadventures.co.uk/2026/04/04/03-04-26-04-04-26-cambridge/",
+      "windows": "Micropub Adventures, 4 April 2026. Oak tables and flooring, high stools, hanging lamps, green and tan seating, exposed fittings and a timber bar with a bank of taps."
     }
   ],
   "issues": [
-    "The 2021 view predates the rename and cuts off the corner. The fittings and lettering are estimates. Advert application 25/04114/ADV supports a pair of projecting signs but their current artwork is unverified.",
-    "The side door position and window dimensions are estimates. Shallow fittings suggest the seating and lighting described in April 2026. https://micropubadventures.co.uk/2026/04/04/03-04-26-04-04-26-cambridge/"
+    "Letterforms, the vessel mural, fittings and stair enclosure are simplified. The corner returns approximate the curved glazing with straight runs.",
+    "Rear depths are compressed to the mapped footprint. Only the public ground-floor room is modelled, with the upper rooms and service spaces screened off."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [

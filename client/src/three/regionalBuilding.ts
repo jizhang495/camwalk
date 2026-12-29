@@ -107,7 +107,7 @@ export function regionalBuilding(k: Kit, footprint: Feature, front?: Vec2, pavem
       k.at(x, 0, z, yaw, () => {
         const profile = k.scope === 'building' || bottom > 0 ? undefined : wallProfile(a, v, level, bottom)
         const base = profile?.base ?? bottom
-        if (!model?.shopOpening || !shopBacking(k, model.shopOpening, a, v, base, h, tint))
+        if (!model?.shopOpenings || !shopBacking(k, model.shopOpenings, a, v, base, h, tint))
           k.box(0, (h + base) / 2, -0.1, w + 0.04, h - base, 0.2, tint)
         const face: StreetElevation = { a, b: v, w, h, x, z, yaw, joinery: windows }
         const start = ring === loop ? a : v

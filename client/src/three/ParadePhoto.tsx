@@ -1,4 +1,5 @@
 import type { Vec2 } from '../geo'
+import type { ShopOpening } from './blocks/shopBacking'
 import { length, yawOf } from './streetPlan'
 import { Model } from './Model'
 import { buildingLevel } from './foundations'
@@ -44,6 +45,11 @@ const kettleFront: Front = {
 const wineFront: Front = {
   site: 'w134519864',
   wall: [wine, chopHouse],
+}
+// ParadePhoto supplies these glazed frontages in the district only.
+export const paradeShopOpenings: Record<string, ShopOpening[]> = {
+  [campkinsFront.site]: [{ from: lane, to: news, head: 3.04, span: [0.016, 0.958], districtOnly: true }],
+  [wineFront.site]: [{ from: wine, to: chopHouse, head: 3.155, span: [0.09, 0.86], districtOnly: true }],
 }
 // The four-bay range turns at the footprint boundary. The last third
 // of No. 6's mapped wall carries the narrower shop and first-floor guard.

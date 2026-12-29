@@ -7,6 +7,12 @@
       "windows": "The 17 September 2022 view shows whitewashed brick, a flat-topped attic light and a single raised sash with a wire basket below. Three top lights span the shop window. The dark green fascia stops above the separate right-hand entrance. The second sign projects near the left pipe."
     },
     {
+      "name": "Indigo Coffee House ground floor",
+      "address": "8 St Edward’s Passage",
+      "source": "https://ultimatehotchocolate.wordpress.com/2012/07/30/hot-chocolate-at-indigo-coffee-house-cambridge-uk/",
+      "windows": "The 30 July 2012 account describes two tables, an ordering counter, purple mugs and stairs to more seating. Smb1001’s 2022 street photograph shows dark round tables, pale stools, a framed board, a paper menu and strings of lights through the window. The steep stair is reported by visitors, but the street view shows the purple glazed panel and notices, not the flight. A 2019 account describes banknotes on the walls and seating upstairs, https://www.varsity.co.uk/lifestyle/17979."
+    },
+    {
       "name": "Indigo Coffee",
       "address": "8 St Edward’s Passage",
       "source": "https://ratings.food.gov.uk/business/1473372/indigo-coffee-house-cambridge",
@@ -21,7 +27,7 @@
   ],
   "issues": [
     "Dimensions of the parapet and attic window, sash opening, sign lettering, basket and entrance recess are estimated from the oblique photograph. The roof follows the survey with a dark tile tint.",
-    "The café fittings are indicative. The folding chairs, pavement table and portable board are omitted to keep the walking line open."
+    "The entry screen angle, partition, 5.4 m depth, rear counter and stair position are inferred from limited views. Only the ground floor and beginning of the stairwell are modelled. The pavement table, folding chairs and sandwich board follow the 2022 photograph. Their dimensions and the width of the clear passage are estimates."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-29"
 }

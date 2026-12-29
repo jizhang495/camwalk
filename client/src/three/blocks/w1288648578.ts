@@ -181,7 +181,7 @@ function poster(k: Kit, x: number) {
 // https://capturingcambridge.org/centre/green-street/36-green-street/
 export default {
   id: 'w1288648578',
-  shopOpening: { from: [136.99, -307.42], to: [130.36, -303.39], head: 2.9 },
+  shopOpenings: [{ from: [136.99, -307.42], to: [130.36, -303.39], head: 2.9 }],
   name: 'iOLLA',
   aliases: ['36 Green Street', 'IOLLA Cambridge', 'IOLLA Eyewear'],
   view: [130.68, -310.33, 133.68, -305.4, 3.08],

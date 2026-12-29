@@ -40,7 +40,7 @@ function courtGate(k: Kit, x: number, w: number) {
   k.box(x, 5.547, -0.517, w, 0.102, 0.949, iron)
 }
 
-function cycle(k: Kit, color: string) {
+function cycle(k: Kit, color: string, town = false) {
   for (const x of [-0.534, 0.534]) {
     const tyre = (i: number, r: number): Point => [
       x + r * Math.cos((i * Math.PI) / 10),
@@ -71,53 +71,213 @@ function cycle(k: Kit, color: string) {
   strip(k, [0.534, 0.344, 0.016], [0.374, 0.939, 0.016], 0.041, 0.055, color)
   k.box(0.419, 0.929, 0, 0.149, 0.024, 0.021, iron)
   k.box(0.489, 0.931, 0, 0.029, 0.034, 0.361, iron)
+  if (town) {
+    k.box(-0.529, 0.736, 0, 0.397, 0.026, 0.125, iron)
+    strip(k, hub, [-0.685, 0.736, 0], 0.017, 0.019, iron)
+    strip(k, [-0.336, 0.736, 0], [-0.157, 0.735, 0], 0.016, 0.019, iron)
+  } else {
+    for (const z of [-0.177, 0.177]) {
+      strip(k, [0.489, 0.931, z], [0.543, 0.867, z], 0.028, 0.026, iron)
+      strip(k, [0.543, 0.867, z], [0.446, 0.8, z], 0.028, 0.026, iron)
+    }
+  }
+  for (const s of sides)
+    strip(k, [-0.534, 0.344 + s * 0.021, 0.045], [-0.067, 0.302 + s * 0.069, 0.045], 0.008, 0.012, iron)
   k.box(-0.2, 0.888, 0, 0.025, 0.124, 0.025, iron)
   k.box(-0.183, 0.961, 0, 0.248, 0.043, 0.097, frame)
   k.cyl(-0.067, 0.302, 0.026, 0.074, 0.074, 0.056, iron, 8, Math.PI / 2)
 }
 
-function shop(k: Kit, w: number) {
-  const alloy = 'metal:#b8b8b7'
-  const door = 2.189,
-    l = door + 0.089
-  k.box(w / 2, 1.249, -1.41, w, 3.661, 0.123, '#463f30')
+const alloy = 'metal:#b8b8b7'
+const ply = '#c09a6a'
+const ivory = '#eee9db'
+const pane = 'plateGlass:#a5b3b8'
+const ink = '#182320'
+const green = '#277835'
+const sans = { border: false, font: 'Arial, sans-serif', height: 1.04 }
+const doorWidth = 2.189
+const display = doorWidth + 0.089
+
+function fasciaAndDoors(k: Kit, w: number) {
   k.box(w / 2, 2.918, 0.022, w, 0.952, 0.175, '#eceae6')
   k.box(w / 2, 3.424, 0.026, w + 0.033, 0.055, 0.212, '#aaa59c')
-  k.sign(w / 2 - 1.144, 2.907, 0.123, 2.563, 0.689, 'PRIMO', 'transparent', '#2c7934', 0, {
-    border: false,
-    font: 'Arial, sans-serif',
+  const cog = w / 2 + 0.69
+  k.sign(cog - 1.458, 2.907, 0.123, 2.66, 0.74, 'PRIM', 'transparent', green, 0, {
+    ...sans,
     weight: 800,
-    height: 1.042,
+    tracking: 0.078,
   })
-  k.sign(w / 2 + 1.371, 2.849, 0.123, 2.11, 0.504, 'Cycles', 'transparent', '#202321', 0, {
-    border: false,
-    font: 'Arial, sans-serif',
-    weight: 700,
-    height: 0.966,
-  })
-  k.box(door / 2, 1.197, -0.188, door, 2.554, 0.117, alloy)
+  // The O encloses a red chainring with a white centre.
+  k.cyl(cog, 2.907, 0.118, 0.274, 0.274, 0.03, green, 32, Math.PI / 2)
+  k.cyl(cog, 2.907, 0.138, 0.183, 0.183, 0.014, ivory, 24, Math.PI / 2)
+  const red = '#b8261a'
+  k.cyl(cog, 2.907, 0.15, 0.137, 0.137, 0.016, red, 24, Math.PI / 2)
+  for (let i = 0; i < 6; i++) k.box(cog, 2.907, 0.151, 0.35, 0.044, 0.01, red, 0, 0, (i * Math.PI) / 6)
+  k.cyl(cog, 2.907, 0.162, 0.089, 0.089, 0.016, ivory, 20, Math.PI / 2)
+  k.sign(cog + 1.243, 2.83, 0.123, 1.913, 0.51, 'Cycles', 'transparent', '#202321', 0, sans)
+
+  // The middle rails and flush pulls are solid. The lights on either side
+  // of them share a single transparent sheet per leaf.
+  const mid = doorWidth / 2
+  k.box(mid, -0.098, -0.103, doorWidth, 0.31, 0.287, '#a7a298')
+  k.box(doorWidth + 0.044, 1.1, -0.102, 0.094, 2.691, 0.217, alloy)
+  k.box(mid, 2.283, -0.16, doorWidth, 0.325, 0.079, ivory)
+  k.sign(mid, 2.297, -0.112, 2.009, 0.256, 'CYCLESCHEME', 'transparent', '#922922', 0, { ...sans, weight: 400 })
+  for (const x of [0.043, doorWidth - 0.043]) k.box(x, 1.25, -0.127, 0.089, 2.4, 0.18, alloy)
   for (const s of sides) {
-    const x = door / 2 + s * 0.551
-    panel(k, x, 1.208, -0.109, 0.946, 1.984, 'glass:#393f49')
-    k.box(x, 1.012, -0.067, 0.994, 0.139, 0.09, alloy)
-    k.box(door / 2 + s * 0.136, 1.083, -0.042, 0.067, 0.33, 0.093, alloy)
+    const x = mid + s * 0.505
+    panel(k, x, 1.093, -0.147, 0.945, 1.936, pane)
+    for (const edge of sides) k.box(x + edge * 0.46, 1.095, -0.147, 0.087, 2.07, 0.095, alloy)
+    for (const y of [0.126, 2.079]) k.box(x, y, -0.147, 0.932, 0.124, 0.093, alloy)
+    k.box(x, 1.006, -0.147, 0.927, 0.179, 0.096, alloy)
+    k.box(mid + s * 0.103, 1.006, -0.139, 0.113, 0.238, 0.159, alloy)
   }
-  k.box(door / 2, 0.063, -0.039, door, 0.147, 0.224, '#a7a298')
-  k.box((l + w) / 2, 0.023, -0.659, w - l, 0.437, 1.414, '#dfd6bf')
-  const span = (w - l) / 2
-  panel(k, (l + w) / 2, 1.337, -0.023, w - l, 2.212, 'plateGlass:#a5b3b8')
-  for (const x of [l, l + span, w - 0.052]) {
-    k.box(x, 1.35, 0.004, 0.082, 2.268, 0.098, alloy)
+}
+
+function cyclingMannequin(k: Kit) {
+  // Bib shorts, cap and dark glasses on a shop dummy in the narrow return.
+  const resin = '#dfc8a6'
+  k.cyl(0, 1.226, 0, 0.198, 0.144, 0.422, resin, 8)
+  k.cyl(0, 1.003, 0, 0.155, 0.18, 0.244, ink, 8)
+  k.cyl(0, 1.489, 0, 0.063, 0.067, 0.13, resin, 7)
+  k.ball(0, 1.622, 0, 0.108, 0.142, 0.104, resin)
+  k.ball(0, 1.725, 0, 0.119, 0.073, 0.121, '#5d6663')
+  k.box(0, 1.69, 0.112, 0.197, 0.019, 0.146, ink)
+  k.box(0, 1.64, 0.084, 0.188, 0.047, 0.046, ink)
+  for (const s of sides) {
+    k.rod(s * 0.106, 0.552, 0, s * 0.12, 0.066, 0, 0.051, resin, 7)
+    k.rod(s * 0.09, 0.965, 0, s * 0.106, 0.528, 0, 0.082, ink, 7)
+    k.ball(s * 0.12, 0.054, 0.044, 0.065, 0.053, 0.136, resin)
+    k.rod(s * 0.194, 1.403, 0, s * 0.258, 1.101, -0.017, 0.052, resin, 7)
+    k.rod(s * 0.258, 1.107, -0.017, s * 0.201, 0.793, 0.055, 0.041, resin, 7)
+    k.box(s * 0.106, 1.277, 0.123, 0.058, 0.39, 0.105, ivory, 0, 0, -s * 0.13)
   }
-  k.box((l + w) / 2, 0.359, 0.002, w - l, 0.209, 0.082, iron)
-  for (const u of [0.214, 0.426, 0.649, 0.837]) {
-    k.at(l + u * (w - l), 0.267, -0.536 - (u > 0.38 && u < 0.7 ? 0.298 : 0), u < 0.5 ? -0.183 : 0.191, () => {
-      cycle(k, u < 0.3 ? '#6b9886' : u < 0.5 ? '#b33934' : u < 0.8 ? '#bebeb6' : '#343f48')
+}
+
+function showcase(k: Kit, w: number) {
+  const right = w - 1.151,
+    span = right - display,
+    centre = display + span / 2
+  k.box((display + w) / 2, -0.035, -0.097, w - display, 0.434, 0.238, ivory)
+  panel(k, (display + w) / 2, 1.319, -0.023, w - display, 2.262, pane)
+  for (const x of [display, centre, right, w - 0.052]) {
+    k.box(x, 1.317, 0.004, 0.082, 2.284, 0.098, alloy)
+  }
+  k.box((display + w) / 2, 0.193, 0.008, w - display, 0.048, 0.116, alloy)
+  k.box(centre, 0.288, -0.993, span, 0.232, 1.893, ply)
+  k.box(centre, 2.313, -0.887, span, 0.265, 1.664, ply)
+  for (const x of [display + 0.092, right - 0.092]) {
+    k.box(x, 1.322, -0.987, 0.174, 1.983, 1.862, ply)
+    k.box(x, 1.317, -0.061, 0.193, 2.24, 0.041, ink)
+  }
+  k.box(centre, 2.331, -0.063, span, 0.234, 0.036, ink)
+  k.box(centre, 0.311, 0.002, span, 0.2, 0.082, ink)
+  for (const [i, text] of ['SALES  ★  SERVICING  ★  BIKE', 'FITTING    @    PRIMO Cycles'].entries())
+    k.sign(
+      centre + ((i - 0.5) * span) / 2,
+      0.31,
+      0.052,
+      span / 2 - 0.08,
+      0.197,
+      text,
+      'transparent',
+      ivory,
+      0,
+      { ...sans, tracking: 0.09 }
+    )
+  // The upper red road bike is on a narrow trestle behind the front row.
+  const platform = centre - 0.35
+  k.box(platform, 0.785, -1.429, 2.206, 0.068, 0.677, '#918c80')
+  for (const s of sides) k.box(platform + s * 0.881, 0.581, -1.429, 0.081, 0.354, 0.601, iron)
+  k.at(platform, 0.819, -1.429, -0.069, () => cycle(k, '#b32120'))
+  for (const [i, tint] of ['#608781', '#c0d0cb', '#962331', '#2d3330', '#4a4741'].entries()) {
+    const x = centre + (i - 2) * 1.816
+    k.at(x, 0.404, i % 2 ? -1.023 : -0.696, i % 2 ? -0.496 : -0.248, () => cycle(k, tint, i === 4))
+    k.box(x, 2.159, -0.898, 0.555, 0.043, 0.077, '!#f3eadb')
+  }
+  k.box(right + 0.57, 0.208, -0.664, 1.089, 0.055, 1.224, '#858477')
+  k.box(right + 0.57, 1.304, -1.282, 1.094, 2.38, 0.065, ivory)
+  k.at(right + 0.52, 0.236, -0.901, -0.184, () => cyclingMannequin(k))
+}
+
+function accessories(k: Kit) {
+  k.box(0, 1.268, 0, 3.063, 2.364, 0.128, ply)
+  for (let j = 0; j < 16; j++) k.box(0, 0.244 + j * 0.136, 0.066, 3.029, 0.013, 0.013, '#805832')
+  for (let row = 0; row < 4; row++) {
+    const y = 0.642 + row * 0.399
+    for (let i = 0; i < 10; i++) {
+      const x = (i - 4.5) * 0.285
+      k.box(x, y, 0.135, 0.192, 0.249, 0.135, i < 6 ? '#2f2c26' : '#1d2d4d')
+      k.box(x, y + 0.059, 0.208, 0.147, 0.079, 0.015, i < 6 ? '#ecb937' : ivory)
+    }
+  }
+}
+
+function showroom(k: Kit, w: number) {
+  // Keep the stock clear of the passage on the west and the separate
+  // house door on the east. Dimensions behind the window are estimates.
+  const depth = 8.86
+  for (let i = 0; i < 52; i++) {
+    const left = (i * w) / 52,
+      right = ((i + 1) * w) / 52
+    pitch(
+      k,
+      [
+        [left, 0.054, -0.14],
+        [right, 0.054, -0.14],
+        [right, 0.054, -depth],
+        [left, 0.054, -depth],
+      ],
+      ['weatheredOak:#cdad81', 'weatheredOak:#c4a278', 'weatheredOak:#cba577'][i % 3]
+    )
+  }
+  k.box(w / 2, 2.824, -depth / 2, w, 0.12, depth, ivory)
+  k.box(w / 2, 2.608, -0.186, w, 0.35, 0.271, ivory)
+  for (const x of [0.056, w - 0.056]) k.box(x, 1.405, -depth / 2, 0.112, 2.808, depth, '#ddd6c6')
+  k.box(w / 2, 1.405, -depth, w, 2.808, 0.133, '#e2dccc')
+  for (const x of [1.66, 4.923, 8.19, 11.454]) {
+    for (const z of [-2.531, -4.552, -6.574]) {
+      k.box(x, 2.746, z, 0.651, 0.045, 0.65, '#a9a89a')
+      k.box(x, 2.717, z, 0.605, 0.017, 0.602, '!#fff6e5')
+    }
+  }
+  // Two tiers across the back and staggered plinths across the middle.
+  for (const x of [0.39, 2.355, 4.32, 6.285]) k.box(x, 0.674, -8.204, 0.059, 1.24, 0.694, iron)
+  for (const [level, y] of [0.129, 1.306].entries()) {
+    k.box(3.337, y - 0.037, -8.2, 6.022, 0.074, 0.986, ivory)
+    for (const [i, tint] of ['#23455e', '#9b3228', '#333739'].entries()) {
+      k.at(1.37 + i * 1.977, y, -8.212, 0.326, () => cycle(k, level ? tint : '#575954'))
+    }
+  }
+  for (const [i, tint] of ['#373233', '#93292a', '#273639', '#64898e', '#27364b'].entries()) {
+    k.at(2.852 + i * 1.079, 0.054, -3.563 - i * 0.586, -0.956, () => {
+      k.box(0, 0.048, 0, 1.924, 0.096, 0.499, ivory)
+      k.at(0, 0.096, 0, 0, () => cycle(k, tint, i === 0))
     })
-    k.box(l + u * (w - l), 2.273, -0.728, 0.622, 0.053, 0.092, '!#f2e7cf')
   }
-  for (const x of [0, l, w]) k.box(x, 1.24, -0.761, 0.112, 2.724, 1.323, '#9f8158')
-  k.box(w / 2, 2.413, -0.676, w, 0.112, 1.387, '#4c4535')
+  k.at(0.211, 0, -3.029, Math.PI / 2, () => accessories(k))
+  k.at(11.437, 0, -8.721, 0, () => accessories(k))
+  // Helmet shelves beside a freestanding plywood sales desk.
+  k.box(10.897, 1.174, -5.173, 2.12, 2.24, 0.086, ply)
+  for (let i = 0; i < 4; i++) {
+    const y = 0.441 + i * 0.465
+    k.box(10.897, y, -4.966, 2.12, 0.039, 0.475, ivory)
+    for (let j = 0; j < 5; j++) {
+      const x = 10.071 + j * 0.41
+      k.ball(x, y + 0.113, -4.97, 0.151, 0.101, 0.126, [ink, ivory, '#b97938', '#475763'][(i + j) % 4])
+      k.box(x, y + 0.067, -4.956, 0.291, 0.049, 0.239, ink)
+    }
+  }
+  k.box(9.016, 0.505, -6.927, 2.976, 0.902, 0.71, ply)
+  k.box(9.016, 0.991, -6.927, 3.084, 0.071, 0.819, ink)
+  k.box(8.031, 1.133, -6.943, 0.102, 0.232, 0.118, iron)
+  k.box(8.031, 1.359, -6.914, 0.551, 0.351, 0.062, ink, -0.113)
+}
+
+function shop(k: Kit, w: number) {
+  fasciaAndDoors(k, w)
+  showcase(k, w)
+  showroom(k, w)
 }
 
 function paintedRow(k: Kit, w: number) {

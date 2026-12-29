@@ -1,5 +1,7 @@
 import type { Kit } from '../kit'
 import { roofBand, type RoofSection } from './botolphBrickwork'
+import { panel, sheet } from './botolphMasonry'
+import { barber } from './luisBarbershop'
 import { drain } from './garretWindows'
 import { plainSash, sashWindow } from './sashWindow'
 import type { BuildingDetail } from './types'
@@ -18,7 +20,7 @@ const buff = 'stock:#ebc692',
   dark = '#343430',
   slate = 'slate:#9aa3ad',
   eaves = 6.1,
-  bays = [-2.748, 0, 2.748]
+  bays = [-2.531, 0, 2.531]
 
 function dormer(k: Kit, x: number, front: boolean) {
   const w = front ? 1.319 : 0.911
@@ -60,92 +62,160 @@ function upper(k: Kit, w: number, base: number) {
   k.box(-0.252, 8.275, -1.085, 8.979, 0.052, 0.144, lead)
   for (const x of bays) {
     dormer(k, x, true)
-    k.box(x, 4.411, 0.017, 1.261, 1.881, 0.055, dark)
-    sashWindow(k, x, 4.411, 0.044, 1.154, 1.78, 2, white)
-    for (const s of [-1, 1]) k.box(x, 4.411 + s * 0.42, 0.094, 1.058, 0.023, 0.031, white)
-    k.box(x, 3.453, 0.072, 1.315, 0.081, 0.221, lead)
+    for (const s of [-1, 1]) {
+      const u = x + s * 0.424
+      sashWindow(k, u, 4.307, 0.012, 0.848, 1.612, 2, white)
+      for (const dy of [-0.393, 0.393]) k.box(u, 4.307 + dy, 0.069, 0.757, 0.022, 0.029, white)
+    }
+    k.box(x, 3.453, 0.072, 1.749, 0.081, 0.221, lead)
   }
 }
 
-function shopWindow(k: Kit, barber: boolean) {
-  const frame = '#e8e1d3',
-    timber = '#81583c',
+const pane = 'plateGlass:#a4bac3'
+const floor = 0.165
+
+// The Powder Room shares No. 5A. Only the upper part of the salon
+// is visible above the privacy film in its Fresha photograph.
+function display(k: Kit) {
+  const timber = '#81583c',
     brass = 'metal:#bc9867'
-  k.box(0, 1.484, 0.041, 2.823, 2.073, 0.088, barber ? '#56483c' : '#75675b')
-  // Cabinets drawn in depth between the brick reveal and the outer glass.
-  const mirror = barber ? -0.361 : 0.435
-  k.box(mirror, 1.704, 0.085, 1.206, 1.25, 0.03, barber ? timber : brass)
-  k.box(mirror, 1.704, 0.103, 1.084, 1.129, 0.023, 'glass:#808489')
-  for (const s of [-1, 1]) {
-    k.box(mirror + s * 0.676, 1.745, 0.113, 0.082, 0.721, 0.071, 'light:#ffead0')
-    k.box(s * 1.383, 1.481, 0.126, 0.085, 2.092, 0.192, frame)
-  }
-  const display = barber ? 0.858 : -0.866,
-    stock = barber ? ['#814321', '#243831', '#baa782', '#503a31'] : ['#d5a794', '#a3695b', '#e9d4a6', '#a9878a']
-  for (const [i, y] of [0.993, 1.424, 1.878].entries()) {
-    k.box(display, y, 0.132, 0.792, 0.045, 0.137, timber)
+  k.box(3.786, 1.32, -2.253, 0.108, 2.491, 4.511, '#d2bead')
+  k.box(2.302, 1.32, -4.438, 2.952, 2.491, 0.121, '#e6dbcc')
+  k.box(2.302, 0.61, -4.022, 1.993, 0.89, 0.607, timber)
+  k.box(2.302, 1.074, -4.022, 2.036, 0.055, 0.634, white)
+  k.box(2.564, 1.729, -4.348, 1.206, 1.25, 0.068, brass)
+  panel(k, 2.564, 1.729, -4.311, 1.084, 1.129, 'glass:#808489')
+  const stock = ['#d5a794', '#a3695b', '#e9d4a6', '#a9878a']
+  for (const side of [-1, 1]) k.box(1.466 + side * 0.394, 1.13, -0.358, 0.036, 1.93, 0.229, timber)
+  for (const [i, y] of [0.932, 1.363, 1.817].entries()) {
+    k.box(1.466, y, -0.358, 0.792, 0.045, 0.243, timber)
     for (let j = 0; j < 4; j++) {
-      const x = display + (j - 1.5) * 0.164,
+      const x = 1.466 + (j - 1.5) * 0.164,
         n = (i + j) % 4,
         height = [0.151, 0.211, 0.127, 0.236][n]
-      k.box(x, y + 0.024 + height / 2, 0.137, 0.104, height, 0.093, stock[n])
-      k.box(x, y + 0.026 + height / 2, 0.187, 0.081, 0.052, 0.009, n === 2 ? timber : white)
-      k.box(x, y + 0.035 + height, 0.137, 0.066, 0.036, 0.061, n % 2 ? brass : dark)
+      k.box(x, y + 0.024 + height / 2, -0.358, 0.104, height, 0.093, stock[n])
+      k.box(x, y + 0.026 + height / 2, -0.308, 0.081, 0.052, 0.009, n === 2 ? timber : white)
+      k.box(x, y + 0.035 + height, -0.358, 0.066, 0.036, 0.061, n % 2 ? brass : dark)
     }
   }
-  k.box(0, 0.897, 0.147, 2.703, 0.063, 0.143, timber)
-  if (barber) {
-    k.box(mirror, 0.928, 0.161, 0.685, 0.549, 0.083, '#211f20')
-    k.box(mirror, 1.202, 0.154, 0.131, 0.183, 0.062, 'metal:#aca694')
-    k.box(mirror, 1.352, 0.17, 0.361, 0.186, 0.086, '#29272a')
-    for (const s of [-1, 1]) k.box(mirror + s * 0.438, 0.847, 0.156, 0.123, 0.072, 0.116, '#282323')
-  } else {
-    k.box(mirror, 1.088, 0.167, 0.619, 0.381, 0.095, frame)
-    k.box(mirror, 1.111, 0.205, 0.519, 0.246, 0.02, '#b7897d')
-    k.box(mirror, 1.185, 0.216, 0.564, 0.017, 0.006, brass)
-    k.box(mirror, 1.166, 0.218, 0.1, 0.058, 0.005, brass)
+  // Manicure table, folded towels and a task lamp.
+  for (const x of [2.118, 3.281]) k.box(x, 0.54, -1.79, 0.052, 0.75, 0.624, brass)
+  k.box(2.699, 0.935, -1.79, 1.302, 0.044, 0.688, pane)
+  for (let i = 0; i < 3; i++)
+    k.box(2.948, 0.989 + 0.062 * i, -1.755, 0.425, 0.061, 0.292, i % 2 ? white : '#d9aaa2')
+  k.rod(2.2, 0.956, -1.83, 2.25, 1.38, -1.83, 0.016, white)
+  k.rod(2.25, 1.38, -1.83, 2.626, 1.34, -1.83, 0.032, white)
+}
+
+// The 2002 proposal describes two shop entrances off a common lobby
+// with the replacement staircase in the middle of the plan.
+function lobby(k: Kit) {
+  k.box(1.509, floor - 0.066, -3.69, 4.722, 0.132, 7.364, 'stone:#cabca6')
+  k.box(0, 2.557, -3.706, 7.608, 0.074, 7.415, '#eceae1')
+  k.box(0, 1.32, -2.446, 1.642, 2.421, 0.108, '#d2c7b2')
+  k.box(0, 1.188, -2.354, 1.061, 2.049, 0.098, '#75604f')
+  k.box(0, 1.187, -2.3, 0.928, 1.947, 0.017, '#957653')
+  k.box(0.341, 1.124, -2.259, 0.146, 0.035, 0.072, lead)
+  k.box(0.173, 0.174, -0.636, 1.092, 0.018, 0.894, '#494748')
+  for (const s of [-1, 1]) {
+    const x = s * 0.808
+    k.box(s * 1.137, 1.328, -0.373, 0.756, 2.408, 0.286, white)
+    k.box(x, 1.328, -4.513, 0.107, 2.408, 5.744, white)
+    k.box(x, 2.37, -1.077, 0.107, 0.319, 1.147, white)
+    for (const z of [-0.556, -1.6]) k.box(x, 1.2, z, 0.147, 2.091, 0.085, white)
   }
-  k.box(0, 1.478, 0.228, 2.694, 1.954, 0.01, 'plateGlass:#a4bac3')
-  k.box(0, 0.437, 0.102, 2.902, 0.115, 0.276, frame)
-  k.box(0, 2.47, 0.134, 2.832, 0.084, 0.193, frame)
+}
+
+// Varsity, 26 October 2018, p. 19. The diagonal strip belongs to the
+// glass, independently of the waiting bench and roller blind behind it.
+function barberFront(k: Kit) {
+  const charcoal = '#57565e',
+    lime = '#c5df21'
+  const type = { font: 'Arial,sans-serif', height: 1.24, border: false }
+  k.box(0, 2.974, 0.044, 2.232, 0.707, 0.069, charcoal)
+  k.sign(0.484, 2.909, 0.084, 0.694, 0.533, 'Lui’s', 'transparent', lime, 0, type)
+  k.sign(-0.724, 2.811, 0.085, 0.578, 0.095, 'GENTS', 'transparent', white, 0, type)
+  k.sign(-0.724, 2.703, 0.085, 0.666, 0.091, 'HAIRDRESSING', 'transparent', white, 0, type)
+  sheet(
+    k,
+    [-1.031, 0.491, 0.111],
+    [1.031, 0.491, 0.111],
+    [1.031, 1.319, 0.111],
+    [-1.031, 0.834, 0.111],
+    charcoal
+  )
+  k.sign(0.611, 0.973, 0.115, 0.583, 0.431, 'Lui’s', 'transparent', lime, 0, type)
+  k.sign(0.611, 0.683, 0.115, 0.583, 0.121, 'Barbershop', 'transparent', white, 0, type)
+  // Small black poster pasted to the left pane.
+  k.box(-0.587, 1.449, 0.098, 0.452, 0.651, 0.009, '#26252c')
+  k.sign(-0.513, 1.615, 0.104, 0.248, 0.204, 'Lui’s', 'transparent', lime, 0, type)
+  for (let i = 0; i < 4; i++) panel(k, -0.548, 1.416 - i * 0.052, 0.105, 0.192 + 0.025 * (i % 3), 0.018, white)
+}
+
+function salonFront(k: Kit) {
+  const label = { weight: 400, tracking: 0.072, border: false, height: 1.04 }
+  k.box(0, 2.976, 0.044, 2.193, 0.69, 0.069, white)
+  k.sign(-0.069, 2.991, 0.083, 1.797, 0.181, 'The Powder Room', 'transparent', '#565052', 0, {
+    ...label,
+    smallCaps: true,
+  })
+  k.sign(0.336, 2.81, 0.083, 0.917, 0.083, 'BOUTIQUE BEAUTY SALON', 'transparent', '#565052', 0, label)
+  for (const [y, h] of [
+    [0.895, 0.808],
+    [1.411, 0.075],
+    [1.551, 0.075],
+  ])
+    k.box(0, y, 0.106, 2.062, h, 0.007, '#9cacb1')
+}
+
+function lobbyFront(k: Kit, foot: number) {
+  // White paired lights alongside the full-height glazed lobby door.
+  const drop = foot ? 0.282 : 0
+  for (const x of [-1.166, 0.101, 1.166]) k.box(x, 1.249 - drop / 2, 0.046, 0.099, 2.509 + drop, 0.144, white)
+  for (const y of [1.962, 2.456]) k.box(0, y, 0.046, 2.245, 0.095, 0.144, white)
+  panel(k, 0, 2.209, 0.055, 2.241, 0.403, pane)
+  k.box(-0.539, 0.571 - drop / 2, 0.065, 1.178, 0.821 + drop, 0.081, white)
+  for (const x of [-0.826, -0.241]) {
+    k.box(x, 0.559 - drop / 2, 0.109, 0.449, 0.628 + drop, 0.019, '#c8c0af')
+    k.box(x, 0.559 - drop / 2, 0.12, 0.39, 0.563 + drop, 0.014, white)
+    panel(k, x, 1.439, 0.063, 0.591, 0.959, pane)
+    k.box(x, 1.438, 0.075, 0.028, 0.934, 0.061, white)
+  }
+  for (const y of [1.274, 1.59]) k.box(-0.539, y, 0.075, 1.185, 0.031, 0.061, white)
+  k.box(-0.533, 1.445, 0.065, 0.068, 0.968, 0.085, white)
+  k.box(-0.243, 0.924, 0.127, 0.307, 0.06, 0.047, lead)
+  k.box(0.634, 0.462 - drop, 0.065, 0.968, 0.603, 0.083, white)
+  panel(k, 0.634, 1.34 - drop / 2, 0.063, 0.967, 1.158 + drop, pane)
+  k.box(0.634, 0.781 - drop, 0.067, 0.967, 0.057, 0.091, white)
+  for (const y of [0.921, 1.225]) k.box(1.073, y, 0.114, 0.062, 0.064, 0.138, lead)
+  k.rod(1.073, 0.921, 0.182, 1.073, 1.225, 0.182, 0.021, lead)
+  k.box(0, 0.081 - (foot + drop) / 2, 0.051, 2.441, 0.171 + foot - drop, 0.318, coping)
 }
 
 function shop(k: Kit) {
-  // The front pavement falls 0.22–0.33 m below the footprint datum.
   const foot = k.scope === 'district' ? 0.383 : 0
-  for (const s of [-1, 1]) {
-    k.at(s * 2.252, 0, 0, 0, () => shopWindow(k, s < 0))
-    k.box(s * 2.252, 0.192 - foot / 2, 0.017, 2.829, 0.402 + foot, 0.048, 'stock:#b89572')
-  }
-  // The separate fascia carries a painted barber pole at each end.
-  k.at(-2.252, 2.982, 0.049, 0, () => {
-    k.box(0, 0, -0.014, 2.914, 0.797, 0.078, white)
-    k.sign(0, 0.076, 0.034, 1.764, 0.433, 'LUI’S', 'transparent', dark, 0, { border: false, height: 0.874 })
-    k.sign(0, -0.204, 0.035, 1.745, 0.153, 'BARBERSHOP', 'transparent', dark, 0, {
-      border: false,
-      tracking: 0.098,
+  for (const side of [-1, 1]) {
+    k.box(side * 1.313, 1.25 - foot / 2, -0.105, 0.213, 2.504 + foot, 0.21, buff)
+    k.at(side * 2.531, 0, 0, 0, () => {
+      k.box(0, 0.192 - foot / 2, -0.058, 2.235, 0.402 + foot, 0.126, buff)
+      for (const s of [-1, 1]) k.box(s * 1.073, 1.481, 0.049, 0.091, 2.092, 0.21, white)
+      panel(k, 0, 1.478, 0.09, 2.061, 1.98, pane)
+      k.box(0, 0.437, 0.046, 2.256, 0.115, 0.274, white)
+      k.box(0, 2.47, 0.043, 2.232, 0.084, 0.232, white)
+      if (side < 0) barberFront(k)
+      else salonFront(k)
     })
-    for (const s of [-1, 1]) {
-      const x = 1.197 * s
-      for (const j of [-1, 0, 1]) k.box(x, j * 0.146, 0.036, 0.188, 0.071, 0.012, '#af4f3e', 0, 0, -0.697)
-      for (const j of [-1, 1]) k.box(x, j * 0.283, 0.034, 0.189, 0.044, 0.015, dark)
-    }
-  })
-  // Glazed lobby door and overlight between the two displays.
-  const drop = k.scope === 'district' ? 0.192 : 0
-  k.box(0, 1.248 - drop / 2, 0.047, 1.527, 2.496 + drop, 0.121, white)
-  k.box(0, 1.306, 0.115, 1.264, 1.465, 0.04, 'glass:#57514b')
-  for (const y of [1.035, 1.524]) k.box(0, y, 0.143, 1.28, 0.054, 0.066, white)
-  k.box(0, 2.293, 0.115, 1.263, 0.284, 0.041, 'glass:#806858')
-  k.box(0, 0.33 - drop / 2, 0.112, 1.236, 0.302 + drop, 0.042, '#bab1a0')
-  for (const y of [0.896, 1.287]) k.box(-0.581, y, 0.157, 0.073, 0.09, 0.095, 'metal:#947d56')
-  k.rod(-0.581, 0.896, 0.187, -0.581, 1.287, 0.187, 0.026, 'metal:#947d56')
-  k.box(0, 0.047 - (foot + drop) / 2, 0.117, 1.614, 0.159 + foot - drop, 0.248, coping)
+  }
+  lobbyFront(k, foot)
+  lobby(k)
+  k.at(0, floor, 0, 0, () => barber(k))
+  display(k)
 }
 
 export default {
   id: 'w149032876',
   name: '5A Pembroke Street shopfront',
+  shopOpenings: [{ from: [78.19, 205.4], to: [85.63, 201.82], head: 2.5, span: [0.061, 0.939] }],
   view: [85.752, 211.594, 81.884, 203.556, 2.745],
   wall: buff,
   eaves: 2.664,

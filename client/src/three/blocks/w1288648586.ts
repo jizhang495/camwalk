@@ -20,6 +20,7 @@ const chalk = '#f9f7ed',
   stone = 'portland:#f7f1e4',
   lead = 'metal:#869197'
 const red = 'mixedStock:#bd8d7f:#e1d6c8:0.81'
+const pane = 'plateGlass:#bbc3c2'
 const fan = 3.066,
   crown = 3.933,
   eave = 10.309
@@ -222,7 +223,7 @@ function easel(k: Kit, x: number, y: number, z: number, w: number, piece: Piece)
   const wood = '#ad814d'
   for (const s of [-1, 1])
     k.rod(x + s * w * 0.329, y, z + 0.034, x + s * 0.044, y + 1.084, z - 0.103, 0.019, wood, 6)
-  k.rod(x, y, z - 0.326, x, y + 1.031, z - 0.106, 0.022, wood, 6)
+  k.rod(x, y, z - 0.208, x, y + 1.031, z - 0.106, 0.022, wood, 6)
   k.box(x, y + 0.224, z + 0.042, w + 0.052, 0.043, 0.134, wood)
   relief(k, x, y + 0.589, z + 0.031, w, 0.693, piece)
 }
@@ -230,10 +231,11 @@ function easel(k: Kit, x: number, y: number, z: number, w: number, piece: Piece)
 function fanlight(k: Kit, l: number, r: number, z: number) {
   const x = (l + r) / 2,
     w = r - l
-  panel(k, x, 2.874, z, w, 0.396, 'glass:#81897b', 0.72, 1)
+  k.box(x, 2.874, z, w, 0.396, 0.008, 'plateGlass:#a9b1a3')
   const count = Math.round(w / 0.09)
-  for (let i = 1; i < count; i++) panel(k, l + (i * w) / count, 2.874, z + 0.008, 0.011, 0.367, 'metal:#a5a396')
-  panel(k, x, 2.875, z + 0.012, w, 0.012, 'metal:#a5a396')
+  for (let i = 1; i < count; i++) k.box(l + (i * w) / count, 2.874, z, 0.011, 0.367, 0.017, 'metal:#a5a396')
+  k.box(x, 2.875, z, w, 0.012, 0.024, 'metal:#a5a396')
+  k.box(x, 3.051, z, w, 0.047, 0.116, edge)
   k.box(x, 2.664, z + 0.018, w, 0.087, 0.112, edge)
 }
 
@@ -241,9 +243,9 @@ function fanlight(k: Kit, l: number, r: number, z: number) {
 function display(k: Kit, left: number, right: number, north: boolean) {
   const x = (left + right) / 2,
     w = right - left
-  k.box(x, 1.522, -0.843, w, 2.365, 0.091, north ? '#bcc8b7' : '#c3b8a6')
   k.box(x, 0.203, -0.366, w, 0.316, 0.993, joinery)
-  k.box(x, 0.369, -0.359, w + 0.039, 0.067, 1.057, edge)
+  k.box(x, 0.369, -0.459, w + 0.039, 0.067, 1.257, edge)
+  k.box(x, 0.199, -0.966, w, 0.284, 0.241, joinery)
   k.box(x, 0.206, 0.132, w - 0.182, 0.212, 0.037, edge)
   panel(k, x, 0.206, 0.154, w - 0.228, 0.157, joinery)
   relief(k, x, north ? 1.921 : 1.991, -0.727, w * 0.762, north ? 0.696 : 0.862, north ? 'mosaic' : 'blue')
@@ -251,11 +253,15 @@ function display(k: Kit, left: number, right: number, north: boolean) {
   for (const side of [-1, 1]) {
     const u = x + side * (w / 2 - 0.022)
     k.box(u, 1.522, 0.112, 0.047, 2.295, 0.067, edge)
-    k.box(u, 1.513, -0.337, 0.009, 2.218, 0.881, 'plateGlass:#a9b1b3')
+    // The hanging frame leaves a view around its edges into the gallery.
+    k.rod(x + side * w * 0.28, 2.18, -0.733, x + side * w * 0.28, 2.652, -0.733, 0.005, ebony, 4)
   }
-  k.box(x, 1.513, 0.108, w - 0.057, 2.218, 0.009, 'plateGlass:#bbc3c2')
+  const corner = north ? right - 0.022 : left + 0.022
+  k.box(corner, 1.513, -0.483, 0.009, 2.218, 1.173, pane)
+  k.box(corner, 2.874, -0.483, 0.039, 0.396, 1.173, joinery)
+  k.box(x, 1.513, 0.108, w - 0.057, 2.218, 0.009, pane)
   fanlight(k, left, right, 0.111)
-  k.box(x, 2.668, -0.375, w, 0.091, 0.955, edge)
+  k.box(x, 2.668, -0.492, w, 0.091, 1.183, edge)
   k.box(x, 2.609, -0.417, w - 0.181, 0.025, 0.06, '!#f8e9bf')
   for (const s of [-1, 1]) {
     k.cyl(x + s * w * 0.281, 2.556, -0.465, 0.039, 0.039, 0.105, ebony, 8)
@@ -269,30 +275,112 @@ function entrance(k: Kit, l: number, r: number, isGallery: boolean) {
   // Step faces end behind the mapped street line. Access is exterior only.
   for (let i = 0; i < 3; i++)
     k.box(x, 0.088 + 0.071 * i, -0.67 - i * 0.121, w, 0.077, 0.837 - i * 0.242, 'portland:#d4c6ad')
-  k.box(x, 1.631, -1.159, w, 2.98, 0.125, joinery)
   const door = x + (isGallery ? 0.222 : 0.184)
-  const glass = isGallery ? 'glass:#687564' : 'glass:#5f6559'
-  panel(k, door, 1.574, -1.085, 0.812, 1.929, glass, 0.87, 0.54)
+  const side = door - l - 0.455
+  const jamb = r - door - 0.455
+  k.box(l + 0.025, 1.449, -1.08, 0.05, 2.383, 0.09, joinery)
+  k.box(l + side / 2, 0.34, -1.08, side, 0.162, 0.092, joinery)
+  k.box(l + (side + 0.048) / 2, 1.51, -1.08, side - 0.04, 2.204, 0.009, pane)
+  k.box(r - jamb / 2, 1.449, -1.08, jamb, 2.383, 0.09, joinery)
+  k.box(x, 2.574, -1.08, w, 0.105, 0.09, joinery)
+  k.box(door, 0.439, -1.08, 0.913, 0.337, 0.088, joinery)
+  k.box(door, 1.566, -1.08, 0.794, 1.928, 0.009, pane)
   for (const s of [-1, 1]) {
     k.box(door + s * 0.424, 1.465, -1.061, 0.063, 2.333, 0.072, edge)
     for (const y of [1.213, 1.836]) k.box(door + s * 0.219, y, -1.064, 0.428, 0.029, 0.037, edge)
-    k.box(door + s * 0.111, 1.621, -1.067, 0.022, 1.851, 0.039, edge)
+    k.box(door + s * 0.111, 1.566, -1.067, 0.022, 1.947, 0.039, edge)
   }
-  k.box(door, 0.46, -1.065, 0.79, 0.256, 0.037, edge)
-  k.box(door, 0.458, -1.038, 0.213, 0.064, 0.028, 'metal:#dddacb')
-  k.cyl(door - 0.327, 1.267, -1.008, 0.016, 0.016, 0.534, 'metal:#dccba5', 8)
-  const side = door - l - 0.489
-  panel(k, l + side / 2, 1.486, -1.085, side, 2.172, 'glass:#73786c')
-  if (isGallery) easel(k, l + side / 2 + 0.165, 0.284, -0.446, side * 0.94, 'sun')
+  k.box(door, 0.46, -1.035, 0.79, 0.256, 0.018, edge)
+  k.box(door, 0.458, -1.014, 0.213, 0.064, 0.028, 'metal:#dddacb')
+  k.cyl(door - 0.327, 1.267, -0.985, 0.016, 0.016, 0.534, 'metal:#dccba5', 8)
+  for (const y of [1.036, 1.498])
+    k.rod(door - 0.327, y, -0.985, door - 0.392, y, -1.052, 0.012, 'metal:#dccba5', 6)
+  if (isGallery) easel(k, l + side / 2 + 0.165, 0.269, -0.79, side * 0.94, 'sun')
   fanlight(k, l, r, -1.057)
   k.box(x, 3.047, -0.542, w, 0.047, 1.207, edge)
   k.box(x, 3.008, -0.743, w * 0.573, 0.024, 0.061, '!#ffdda4')
 }
 
+// Two tapered bronze arcs cross above the stone plinth.
+function sculpture(k: Kit) {
+  k.box(0, 0.042, 0, 0.493, 0.084, 0.493, ebony)
+  k.box(0, 0.542, 0, 0.567, 0.935, 0.567, 'honedStone:#f5f2e7')
+  k.box(0, 1.034, 0, 0.396, 0.049, 0.334, 'metal:#433329')
+  for (const s of [-1, 1]) {
+    const bronze = s < 0 ? 'metal:#b47e45' : 'metal:#50877b'
+    const point = (t: number): Point => [
+      s * (0.26 * Math.sin(t * 4.13) + 0.056),
+      1.058 + t * (0.927 + s * 0.139),
+      s * (0.106 - 0.192 * t),
+    ]
+    for (let i = 0; i < 8; i++) {
+      const radius = 0.052 - i * 0.005
+      k.rod(...point(i / 8), ...point((i + 1) / 8), radius, bronze, 6)
+    }
+  }
+}
+
+// Layered river landscape facing the right-hand door.
+function river(k: Kit) {
+  k.box(0, 0, 0, 2.176, 1.283, 0.071, ebony)
+  panel(k, 0, 0, 0.038, 2.112, 1.215, '#f8efda')
+  panel(k, 0, 0, 0.041, 1.955, 1.055, '#eb9573', 0.61, 1)
+  k.cyl(0.351, 0.157, 0.049, 0.173, 0.173, 0.012, '#f9d996', 18, Math.PI / 2)
+  sheet(k, [-0.98, -0.53, 0.059], [0.98, -0.53, 0.059], [0.98, 0.112, 0.059], [-0.98, -0.144, 0.059], '#567384')
+  sheet(k, [-0.98, -0.53, 0.063], [0.98, -0.53, 0.063], [0.98, -0.267, 0.063], [-0.98, 0.061, 0.063], '#304053')
+  sheet(
+    k,
+    [-0.71, -0.53, 0.067],
+    [0.061, -0.53, 0.067],
+    [0.645, -0.155, 0.067],
+    [0.574, -0.155, 0.067],
+    '#f5c880'
+  )
+  for (let i = 0; i < 6; i++) {
+    const y = -0.21 - i * 0.05
+    panel(k, 0.492 - i * 0.15, y, 0.071, 0.365 + i * 0.081, 0.018, i % 2 ? '#67495d' : '#b96857')
+  }
+}
+
+function gallery(k: Kit) {
+  const paper = 'render:#faf7ee'
+  // The narrow Heffers-side door is separate. The other bays share one
+  // floor, level with the third step, and clear views around the displays.
+  k.box(3.068, 0.163, -5.379, 5.81, 0.212, 8.598, 'weatheredOak:#ccaa84')
+  k.box(3.068, 3.093, -4.847, 5.81, 0.116, 9.68, paper)
+  k.box(3.068, 1.627, -9.612, 5.81, 2.843, 0.132, paper)
+  k.box(3.068, 0.334, -9.535, 5.74, 0.129, 0.039, chalk)
+  const positions = [-2.137, -4.184, -6.231, -8.278]
+  for (const s of [-1, 1]) {
+    const wall = 3.068 + s * 2.836
+    k.box(wall, 1.627, -5.207, 0.118, 2.843, 8.86, paper)
+    k.box(wall - s * 0.069, 0.334, -5.207, 0.037, 0.129, 8.86, chalk)
+    k.at(wall - s * 0.09, 0, 0, (-s * Math.PI) / 2, () => {
+      const works: Piece[] = s < 0 ? ['blue', 'sun', 'fold', 'rose'] : ['mosaic', 'rose', 'blue', 'fold']
+      for (const [i, piece] of works.entries()) {
+        const x = s * positions[i]
+        relief(k, x, 1.821, 0, i % 2 ? 1.194 : 1.541, i % 2 ? 1.297 : 1.088, piece)
+        k.box(x, 1.051, -0.021, 0.136, 0.074, 0.015, '#ddd6c5')
+      }
+    })
+    const rail = 3.068 + s * 1.396
+    k.box(rail, 3.01, -5.183, 0.045, 0.058, 8.08, ebony)
+    for (const z of positions) {
+      k.rod(rail, 3.006, z, rail, 2.927, z, 0.016, ebony)
+      k.rod(rail, 2.937, z, rail + s * 0.13, 2.813, z, 0.063, '#554b42')
+    }
+  }
+  k.at(4.157, 1.869, -9.507, 0, () => river(k))
+  relief(k, 1.522, 1.851, -9.507, 1.78, 1.479, 'mosaic')
+  k.at(1.561, 0.269, -3.891, 0.32, () => sculpture(k))
+  // Low upholstered viewing bench between the two recessed door axes.
+  for (const x of [2.741, 3.476]) k.box(x, 0.437, -6.35, 0.084, 0.335, 0.453, ebony)
+  k.box(3.108, 0.617, -6.35, 1.278, 0.076, 0.533, ebony)
+  k.box(3.108, 0.715, -6.35, 1.302, 0.124, 0.544, '#7a5040')
+}
+
 function shop(k: Kit, base: number) {
-  // A closed inner lining runs across the full footprint shared by the
-  // separately mapped gallery and Blue Boar R, S and T.
-  k.box(mid, (base + fan) / 2, -1.286, width, fan - base, 0.165, ebony)
+  gallery(k)
   k.box(mid, (0.057 + base) / 2, -0.574, width, 0.057 - base, 1.357, 'portland:#c7bda6')
   k.box(mid, (fan + crown) / 2, -0.582, width, crown - fan, 1.326, joinery)
   for (const [x, w] of [

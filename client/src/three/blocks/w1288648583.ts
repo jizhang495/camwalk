@@ -1,112 +1,276 @@
 import type { BuildingDetail } from './types'
-import { marketBlind, marketSash } from './marketJoinery'
-import { panel, sheet } from './botolphMasonry'
+import { marketSash } from './marketJoinery'
+import { panel, sheet, stroke } from './botolphMasonry'
 import type { Kit } from '../kit'
 
-// The flank of 13 Trinity Street has a pale arched entrance and a second
-// display facing the passage. trinity13.ts supplies the Trinity Street upper floors.
-// https://www.geograph.org.uk/photo/5484200
-// https://greatercambridgeplanning.org/media/iqkh5sid/green-street.pdf#page=1
-// https://capturingcambridge.org/centre/trinity-street/13-trinity-street/
-const cream = '#e3dcd0',
+// O'Neil Langan Architects, Cambridge photographs 1–6
+// https://www.olarch.com/space-nk/
+const cream = '#e9e3da',
   iron = 'metal:#242625',
-  sill = 'portland:#b6a791'
+  sill = 'portland:#b6a791',
+  chrome = 'metal:#b7aea0',
+  white = '#f7efe0',
+  glass = 'plateGlass:#b4c0bd'
+const both = [-1, 1]
+const floor = 0.26
+const stock = [white, '#b89185', '#654333', '#e4c09b', '#9cb4b8', '#50414b', '#b87946', '#d6d7c6']
 
-// Behind the two rows of bottles, the back of each case is set in from
-// the pane. The Green Street run has less depth than the main windows.
-function casework(k: Kit, x: number, cell: number, depth: number, bay: number) {
-  const back = depth * 0.26
-  const pane = depth + 0.087
-  const left = x - cell / 2 + 0.058
-  const right = x + cell / 2 - 0.058
-  const low = 0.502
-  const top = 3.601
-  const paint = ['#85726a', '#5f5653', '#756459', '#514345', '#8b7c6b'][bay]
-  marketBlind(k, x, low, top, cell, back, paint)
-  for (const [u, a, b] of [
-    [left, pane, back],
-    [right, back, pane],
-  ])
-    sheet(k, [u, top, a], [u, low, a], [u, low, b], [u, top, b], '#b8a88e', 1, 0.48)
-  sheet(k, [left, top, back], [right, top, back], [right, top, pane], [left, top, pane], '#ceb796')
-  const run = cell * 0.526
-  const centre = x + (bay % 2 ? 0.109 : -0.098) * cell
-  const y = 1.97 + 0.145 * (bay % 3)
-  panel(k, centre, y + 0.245, back + 0.008, run, 0.507, '#b9a385', 0.78, 0.42)
-  panel(k, centre, y, back + 0.043, run + 0.034, 0.031, '#705240')
-  for (let j = 0; j < 6; j++) {
-    const u = centre + ((j - 2.5) * run) / 6.41
-    const h = 0.126 + ((bay * 2 + j * 3) % 5) * 0.036
-    const tint = ['#f0e3cf', '#44373a', '#b46c4d', '#dac2b9'][(bay + j) % 4]
-    panel(k, u, y + 0.015 + h / 2, back + 0.021, 0.092, h, tint, 0.61, 1.04)
-    panel(k, u, y + h + 0.032, back + 0.022, 0.069, 0.036, '#c19f66')
+// Group similar products together. The cases in the windows have no backs.
+function products(k: Kit, width: number, y: number, seed: number) {
+  const n = Math.floor(width / 0.157)
+  for (let i = 0; i < n; i++) {
+    const group = Math.floor(i / 3) + seed
+    const x = ((i + 0.5) / n - 0.5) * width
+    const h = 0.115 + ((group * 7 + (i % 2)) % 5) * 0.032
+    const tint = stock[group % stock.length]
+    if (group % 3 === 1) {
+      k.cyl(x, y + h / 2, 0, 0.049, 0.049, h, tint, 8)
+      k.cyl(x, y + h + 0.022, 0, 0.031, 0.031, 0.044, group % 2 ? iron : chrome, 8)
+    } else {
+      k.box(x, y + h / 2, 0, 0.117, h, 0.101, tint)
+      if (i % 3) k.box(x, y + h * 0.59, 0, 0.119, 0.041, 0.104, group % 2 ? white : '#a09181')
+    }
   }
-  panel(k, centre, y + 0.482, back + 0.031, run, 0.016, '!#e4bf84')
-  panel(k, x, 3.373, depth + 0.023, cell * 0.721, 0.034, '!#ecd6ae')
-  panel(k, x, (top + low) / 2, pane, cell, top - low, 'plateGlass:#afbdc4')
 }
 
-function shop(k: Kit, w: number, n: number, depth: number) {
-  const cell = w / n
-  for (let i = 0; i < n; i++) {
-    const x = (i + 0.5) * cell - w / 2
-    const door = i === 1 && n === 5
-    const base = door ? 0.035 : 0.481
-    const height = 3.63 - base
-    if (door) k.box(x, base + height * 0.5, depth, cell, height, 0.105, 'glass:#504a45')
-    else casework(k, x, cell, depth, i)
-    k.box(x, base * 0.5, depth + 0.087, cell, base, 0.266, sill)
-    k.box(x, base + 0.065, depth + 0.149, cell, 0.111, 0.206, cream)
-    for (const t of [-1, 1]) {
-      k.box(x + t * (cell / 2 - 0.058), 1.992, depth + 0.116, 0.131, 3.486, 0.291, cream)
-      for (const y of [0.357, 3.433, 3.547])
-        k.box(x + t * (cell / 2 - 0.058), y, depth + 0.145, 0.212, 0.069, 0.338, cream)
-      k.box(x + (t * cell) / 6, base + height * 0.5, depth + 0.119, 0.024, height, 0.05, cream)
+function casework(k: Kit, w: number, seed: number, label?: string) {
+  k.box(0, 0.36, 0, w, 0.59, 0.424, cream)
+  k.box(0, 0.04, 0, w - 0.06, 0.08, 0.356, chrome)
+  k.box(0, 0.658, 0, w + 0.025, 0.046, 0.451, white)
+  for (const s of both) {
+    k.box(s * (w / 2 - 0.028), 1.602, 0, 0.047, 1.87, 0.283, chrome)
+    k.box(s * w * 0.25, 0.59, label ? 0.22 : -0.22, 0.054, 0.03, 0.04, chrome)
+  }
+  if (label) {
+    k.box(0, 1.65, -0.179, w, 2.06, 0.057, '#e5d9c3')
+    k.sign(0, 2.43, -0.139, 1.37, 0.203, label, 'transparent', '#382e28', 0, { font: 'Arial', weight: 400 })
+  }
+  for (let row = 0; row < 5; row++) {
+    const y = 0.682 + row * 0.342
+    if (row) {
+      sheet(k, [-w / 2, y, -0.14], [-w / 2, y, 0.14], [w / 2, y, 0.14], [w / 2, y, -0.14], glass)
+      for (const s of both) k.box(0, y, s * 0.14, w, 0.015, 0.012, '#869486')
     }
-    for (let j = 1; j < 5; j++) k.box(x, base + (height * j) / 5, depth + 0.125, cell, 0.034, 0.071, cream)
-    if (door) k.rod(x + 0.445, 1.03, depth + 0.226, x + 0.445, 1.64, depth + 0.226, 0.022, 'metal:#d8b977')
-    if (!door) {
-      for (let row = 0; row < 2; row++) {
-        const y = 0.721 + row * 0.637
-        k.box(x, y, depth + 0.024, cell - 0.25, 0.045, 0.104, 'metal:#b39966')
-        for (let j = 0; j < 7; j++) {
-          const u = x + ((j - 3) * (cell - 0.39)) / 7
-          const tall = 0.287 - (j % 3) * 0.044
-          const centre = y + 0.0225 + tall / 2
-          k.box(
-            u,
-            centre,
-            depth + 0.028,
-            0.129,
-            tall,
-            0.066,
-            ['#f7e7cb', '#cdbbaf', '#a68260', '#faf5eb'][(i + j + row) % 4]
-          )
-          panel(k, u, centre, depth + 0.064, 0.093, 0.069, j % 2 ? '#eadcce' : '#51443a')
-          if (j % 3) k.box(u, y + tall + 0.042, depth + 0.028, 0.067, 0.039, 0.038, 'metal:#b39966')
-        }
+    products(k, w - 0.125, y, seed + row * 3)
+  }
+  k.box(0, 2.55, 0, w, 0.055, 0.3, label ? cream : chrome)
+  k.box(0, 2.518, 0, w - 0.103, 0.014, 0.116, '!#ffedc4')
+}
+
+function island(k: Kit, makeup: boolean) {
+  for (const s of both) {
+    for (const d of both) k.box(s * 0.807, 0.447, d * 0.313, 0.035, 0.894, 0.035, chrome)
+    k.box(s * 0.807, 0.022, 0, 0.039, 0.044, 0.663, chrome)
+  }
+  k.box(0, 0.939, 0, 1.91, 0.103, 0.853, white)
+  if (makeup) {
+    for (let j = 0; j < 3; j++) {
+      const z = 0.231 - j * 0.219
+      const y = 1.048 + j * 0.075
+      k.box(0, y - 0.029, z, 1.658, 0.058, 0.222, iron)
+      for (let i = 0; i < 14; i++) {
+        const x = (i - 6.5) * 0.112
+        k.cyl(x, y + 0.047, z, 0.03, 0.03, 0.094, iron, 8)
+        k.cyl(x, y + 0.109, z, 0.024, 0.024, 0.03, ['#9d4241', '#dc8468', '#cf3858', '#b67563'][(j + i) % 4], 8)
       }
     }
+  } else {
+    for (const s of both) k.at(0, 0, s * 0.218, 0, () => products(k, 1.64, 0.991, s + 3))
+    k.cyl(0, 1.224, 0, 0.044, 0.102, 0.468, cream, 10)
+    for (const s of [-1, 0, 1]) {
+      k.rod(0, 1.435, 0, s * 0.258, 1.978, s * 0.088, 0.011, '#635739', 5)
+      for (let i = 0; i < 3; i++)
+        k.ball(
+          s * (0.175 + i * 0.04),
+          1.806 + i * 0.088,
+          s * 0.07,
+          0.059,
+          0.048,
+          0.043,
+          i === 1 ? '#f1cbbf' : white
+        )
+    }
   }
-  k.box(0, 3.784, depth + 0.116, w, 0.425, 0.27, cream)
-  for (const y of [3.615, 4.004]) k.box(0, y, depth + 0.125, w + 0.08, 0.071, 0.42, cream)
-  k.sign(0, 3.804, depth + 0.269, 2.069, 0.357, 'SPACE NK', cream, '#302d2c', 0, {
+}
+
+// The sales floor follows the staggered party wall and both street lines.
+// Two long aisles open onto the mirrored make-up benches at the far end.
+const room: BuildingDetail['extra'] = (k, { points }) => {
+  for (let i = 0; i < points.length; i++) {
+    const [x, z] = points[i],
+      [u, v] = points[(i + 1) % points.length]
+    k.tri([61, floor, -281.5], [u, floor, v], [x, floor, z], 'weatheredOak:#543c30')
+    k.tri([61, 3.55, -281.5], [x, 3.55, z], [u, 3.55, v], '#eee6d7')
+    if (i < 5 || i === 6) {
+      const w = Math.hypot(u - x, v - z)
+      k.at((x + u) / 2, 0, (z + v) / 2, Math.atan2(z - v, u - x), () => {
+        k.box(0, 1.89, 0.23, w, 3.31, 0.094, 'plaster:#d1bc9f')
+        k.box(0, 3.384, 0.52, w, 0.326, 0.606, '#b5a188')
+      })
+    }
+  }
+  k.at(59.255, floor, -285.92, 0.098, () => {
+    for (const [i, label] of ['Skincare', 'Men', 'Bath & Body', 'Fragrance'].entries())
+      k.at((i - 1.5) * 2.21, 0, 0, 0, () => casework(k, 2.175, i, label))
+  })
+  k.at(55.662, floor, -276.923, Math.PI - 0.011, () => {
+    for (const s of both)
+      k.at(s * 1.076, 0, 0, 0, () => casework(k, 2.129, s + 3, s > 0 ? 'Fragrance' : 'Bath & Body'))
+  })
+  k.at(66.725, floor, -281.15, -Math.PI / 2, () => {
+    for (const s of [-1, 0, 1]) {
+      const x = s * 2.272
+      k.box(x, 1.529, 0, 2.254, 2.976, 0.189, cream)
+      k.box(x, 1.93, 0.102, 2.035, 1.779, 0.027, 'glass:#a9a797')
+      for (const end of both) k.box(x + end * 0.957, 1.93, 0.154, 0.11, 1.768, 0.113, '!#fff4ce')
+      k.box(x, 0.936, 0.385, 2.247, 0.117, 0.716, white)
+      k.box(x - 1.076, 0.449, 0.398, 0.076, 0.898, 0.664, cream)
+      k.at(x, 0, 0.449, 0, () => products(k, 1.572, 0.995, s + 6))
+      k.cyl(x, 0.71, 1.138, 0.269, 0.269, 0.086, cream, 12)
+      k.cyl(x, 0.345, 1.138, 0.037, 0.037, 0.667, chrome, 8)
+      k.cyl(x, 0.028, 1.138, 0.234, 0.234, 0.056, chrome, 12)
+    }
+  })
+  k.at(56.5, floor, -279.49, -Math.PI / 2, () => island(k, false))
+  k.at(58.82, floor, -283.664, 0, () => island(k, false))
+  k.at(62.95, floor, -281.18, -Math.PI / 2, () => island(k, true))
+  for (const x of [54.92, 58.01, 61.1, 64.19])
+    for (const z of [-283.98, -281.24, -278.5]) {
+      k.box(x, 3.532, z, 0.718, 0.036, 0.238, iron)
+      for (const s of [-1, 0, 1]) k.cyl(x + s * 0.224, 3.503, z, 0.085, 0.085, 0.023, '!#fff0ce', 8)
+    }
+}
+
+// Both narrow lights have the same radiating fan. Only the northern one
+// reaches the pavement, with a letter plate and a stepped stone threshold.
+function fan(k: Kit, x: number, w: number, z: number) {
+  const y = 3.172
+  k.box(x, 2.822, z, w, 0.113, 0.157, cream)
+  k.box(x, y, z, 0.03, 0.604, 0.044, cream)
+  k.box(x, y, z, w, 0.032, 0.044, cream)
+  for (const a of both)
+    for (const b of both) {
+      const edge = x + (a * w) / 2
+      stroke(k, x, y, edge, y + b * 0.291, z + 0.019, 0.038, cream)
+      let u = edge,
+        v = y
+      for (let i = 1; i <= 6; i++) {
+        const t = (Math.PI * i) / 12
+        const p = edge - a * w * 0.5 * Math.sin(t),
+          q = y + b * 0.29 * (1 - Math.cos(t))
+        stroke(k, u, v, p, q, z + 0.024, 0.025, cream)
+        u = p
+        v = q
+      }
+    }
+}
+
+function shop(k: Kit, width: number, trinity: boolean) {
+  const cuts = trinity ? [0, 0.245, 0.394, 0.625, 0.771, 1] : [0, 0.5, 1]
+  const pane = trinity ? 0.312 : 0.116
+  const post = trinity ? 0.353 : 0.291
+  const z = pane + 0.012
+  for (let i = 0; i < cuts.length; i++) {
+    const left = (cuts[i] - 0.5) * width
+    const end = i === 0 || i === cuts.length - 1
+    const centre = left + ((end ? (i ? -1 : 1) : 0) * post) / 4
+    const w = end ? post / 2 : post
+    k.box(centre, 1.987, pane / 2 - 0.072, w, 4.13, pane + 0.406, cream)
+    for (const y of [0.631, 0.707, 3.483, 3.555]) k.box(centre, y, pane + 0.11, w + 0.049, 0.057, 0.169, cream)
+    if (trinity)
+      for (const s of both) {
+        const u = centre + s * w * 0.383
+        k.cyl(u, 3.482, pane + 0.174, 0.068, 0.068, 0.105, cream, 10, Math.PI / 2)
+        k.cyl(u, 3.482, pane + 0.238, 0.035, 0.035, 0.029, '#cbbeb0', 8, Math.PI / 2)
+      }
+    if (i === cuts.length - 1) break
+    const span = (cuts[i + 1] - cuts[i]) * width
+    const x = left + span / 2
+    const wide = !trinity || i % 2 === 0
+    const door = trinity && i === 1
+    const open = span - post
+    const bottom = door ? 0.741 : trinity ? 0.768 : 0.93
+    const top = wide ? 3.477 : 2.781
+    panel(k, x, (bottom + 3.51) / 2, pane, open + 0.02, 3.51 - bottom, glass)
+    k.box(
+      x,
+      bottom / 2 - 0.074,
+      pane / 2 - 0.026,
+      open,
+      bottom + 0.148,
+      pane + 0.238,
+      door || !trinity ? cream : sill
+    )
+    for (const y of [bottom - 0.096, bottom - 0.026, 3.501])
+      k.box(x, y, pane + 0.033, open, 0.063, 0.197, cream)
+    const cols = wide ? (trinity ? 3 : 4) : 2
+    for (let j = 1; j < cols; j++)
+      k.box(x + open * (j / cols - 0.5), (bottom + top) / 2, z, 0.027, top - bottom, 0.055, cream)
+    const rows = wide ? (trinity ? 4 : 5) : 3
+    for (let j = 1; j < rows; j++) k.box(x, bottom + ((top - bottom) * j) / rows, z, open, 0.028, 0.055, cream)
+    if (!wide) fan(k, x, open, z)
+    if (door) {
+      k.box(x, 0.187, pane + 0.189, open + 0.039, 0.149, 0.343, '#483528')
+      k.box(x, 0.057, pane + 0.352, open + 0.657, 0.144, 0.466, sill)
+      k.box(x, 0.588, pane + 0.109, 0.42, 0.103, 0.055, iron)
+      k.sign(x, 2.829, pane + 0.109, 0.205, 0.097, '13', cream, '#39302b', 0, { height: 0.93 })
+      for (const s of both) {
+        const u = x + s * (open / 2 + 0.082)
+        k.rod(u, 1.024, pane + 0.212, u, 1.49, pane + 0.212, 0.019, chrome)
+        for (const y of [1.034, 1.48]) k.rod(u, y, pane + 0.114, u, y, pane + 0.212, 0.018, chrome)
+      }
+      k.box(x, 0.491, -0.163, open, 0.464, 0.047, cream)
+      continue
+    }
+    if (trinity && (i === 0 || i === 2)) {
+      k.box(x, 0.238, pane + 0.105, 1.024, 0.382, 0.047, iron)
+      for (let j = -3; j <= 3; j++)
+        k.box(x + j * 0.137, 0.238, pane + 0.141, 0.018, 0.382, 0.031, 'metal:#584e42')
+    }
+    if (!trinity || i === 0 || i === 4) {
+      k.at(x, floor, -0.416, 0, () => casework(k, open - 0.12, i + 2))
+    } else if (i === 2) {
+      // The pale ring suspended above the bed of pebbles in Cambridge view 4.
+      k.box(x, 0.535, -0.154, open, 0.55, 0.638, white)
+      for (let j = 0; j < 16; j++) {
+        const a = (j * Math.PI) / 8
+        k.box(x + 0.492 * Math.cos(a), 1.932 + 0.492 * Math.sin(a), -0.149, 0.375, 0.231, 0.148, white, 0, 0, a)
+        k.ball(
+          x + (j - 7.5) * 0.108,
+          0.846,
+          -0.193 + 0.104 * Math.sin(j * 3.855),
+          0.073,
+          0.049,
+          0.063,
+          j % 2 ? cream : '#cebcaa'
+        )
+      }
+      k.box(x, 3.078, -0.149, 0.012, 0.967, 0.012, chrome)
+    }
+  }
+  k.box(0, 3.765, 0, width, 0.536, 2 * pane + 0.26, cream)
+  for (const y of [3.611, 4.003]) k.box(0, y, pane + 0.093, width + 0.066, 0.066, 0.337, cream)
+  k.sign(0, 3.802, pane + 0.142, 2.654, 0.313, 'SPACE.NK.apothecary', cream, '#63594d', 0, {
     font: 'Arial',
-    tracking: 0.11,
     weight: 500,
-    height: 0.71,
+    height: 0.793,
   })
 }
 
 export default {
   id: 'w1288648583',
+  shopOpenings: [
+    { from: [53.99, -286], to: [52.31, -276.33], head: 3.54 },
+    { from: [58.66, -276.26], to: [67.12, -277.02], head: 3.54, span: [0.075, 0.875] },
+  ],
+  extra: room,
   name: 'Space NK',
   aliases: ['SpaceNK', '13 Trinity Street'],
   view: [48.92, -283.66, 52.99, -280.9, 3.28],
   wall: 'stock:#b89a80',
   facade(k, { x, z, w, h, yaw }) {
     if (Math.sin(yaw) < -0.84 && x < 55) {
-      shop(k, w, 5, 0.31)
+      shop(k, w, true)
       k.box(-w / 2 + 0.753, 4.984, 0.694, 0.08, 0.823, 1.075, cream)
       k.box(-w / 2 + 0.753, 5.512, 0.608, 0.061, 0.049, 1.23, iron)
       for (const side of [-1, 1])
@@ -125,8 +289,9 @@ export default {
       return true
     }
     if (z < -278 || Math.cos(yaw) < 0.85) return false
-    k.box(0, 0.267, 0.02, w, 0.531, 0.138, 'stock:#968372')
+
     if (x < 59) {
+      k.box(0, 0.267, 0.02, w, 0.531, 0.138, 'stock:#968372')
       // The western return is blind at its corner, with three sashes
       // above the white arched service entrance.
       const u = 1.758
@@ -149,7 +314,7 @@ export default {
         height: 0.72,
       })
       k.cyl(-2.76, h / 2, 0.111, 0.052, 0.062, h, iron)
-    } else shop(k, w, 4, 0.06)
+    } else k.at(-0.025 * w, 0, 0, 0, () => shop(k, 0.8 * w, false))
     for (const base of [4.833, 7.668, 10.672]) {
       const count = x < 59 ? 1 : 3
       for (let i = 0; i < count; i++) {

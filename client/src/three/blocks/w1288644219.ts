@@ -1,15 +1,27 @@
 import type { BuildingDetail } from './types'
 import type { Kit } from '../kit'
-import { arch, bracket, door, letters, pane, pipe, shop, white } from '../GreenNorth'
+import { arch, brass, jamb, letters, pane, pipe, white } from '../GreenNorth'
 import { greenShopUpper, returnPipe } from '../greenStreetReturn'
+import { hatter, shoeShop, tailor } from './greenStreetRooms'
 import { panel, sheet, stroke, type Point } from './botolphMasonry'
 
 // Left to right from the facing pavement, Green Street 5, 4 and 3.
-// https://www.oliverbrownlondon.com/pages/stores/cambridge (address, not a colour survey)
+// https://www.oliverbrownlondon.com/pages/stores/cambridge
 // https://lairdlondon.co.uk/cdn/shop/files/1771599587_0_2048x.png?v=7609830589082788454
 // https://www.modishonline.co.uk/img/modish-cambridge.webp
-// The shop at no. 5 is a new lease. Its sage paint and suit display are
-// inferred from the tailor's other branches, unlike the two historic fronts.
+
+function glazedDoor(k: Kit, x: number, w: number, z: number, paint: string) {
+  const glass = 'plateGlass:#9aaeb0'
+  for (const side of [-1, 1]) {
+    k.box(x + side * (w / 2 - 0.048), 1.389, z, 0.098, 2.152, 0.086, paint)
+    k.cyl(x + w / 2 - 0.112, 1.23, z + side * 0.092, 0.017, 0.017, 0.301, brass, 8)
+  }
+  for (const y of [1.099, 1.361]) k.box(x + w / 2 - 0.112, y, z, 0.027, 0.027, 0.192, brass)
+  k.box(x, 0.579, z, w, 0.522, 0.081, paint)
+  k.box(x, 0.628, z + 0.053, 0.341, 0.078, 0.026, brass)
+  k.box(x, 1.594, z, w - 0.176, 1.53, 0.011, glass)
+  k.box(x, 2.409, z, w, 0.121, 0.108, paint)
+}
 
 // The elliptical windows and narrower round-headed doors survive at 3 and 5.
 // https://historicengland.org.uk/listing/the-list/list-entry/1099221
@@ -44,14 +56,26 @@ function shoeArch(k: Kit, x: number, half: number, rise: number, depth: number) 
 
 function archedShop(k: Kit, number: 3 | 5, paint: string) {
   if (number === 5) {
-    shop(k, 4.62, paint, '#70614f')
-    pane(k, -0.655, 2.899, paint, 0.411, 1)
-    door(k, 1.518, 0.963, paint, 0.257)
+    const brick = 'paintedStock:#667969'
+    k.box(0, 3.253, 0.114, 4.782, 0.691, 0.291, brick)
+    k.box(-0.012, 3.235, 0.318, 4.252, 0.555, 0.156, '#eadbc6')
+    for (const y of [2.978, 3.492]) k.box(-0.012, y, 0.408, 4.284, 0.044, 0.051, '#dac8ad')
+    for (const [x, w] of [
+      [-2.242, 0.301],
+      [0.912, 0.244],
+      [2.173, 0.421],
+    ])
+      k.box(x, 1.473, 0.121, w, 2.946, 0.313, brick)
+    pane(k, -0.655, 2.899, paint, 0.584, 1)
+    k.box(-0.655, 2.378, 0.283, 2.912, 0.062, 0.082, paint)
+    for (const s of [-1, 1]) k.box(-0.655 + s * 0.431, 2.624, 0.274, 0.048, 0.489, 0.062, paint)
+    for (const s of [-1, 1]) k.box(1.518 + s * 0.499, 1.411, 0.068, 0.072, 2.823, 0.298, white)
+    k.box(1.518, 0.077, 0.257, 0.957, 0.165, 0.351, 'stone:#9e9081')
+    k.box(1.518, 0.16, 0.048, 0.958, 0.32, 0.226, 'stone:#928777')
+    glazedDoor(k, 1.518, 0.962, 0.024, paint)
     arch(k, -0.655, 2.954, 2.377, 0.552, paint)
     arch(k, 1.518, 0.995, 2.463, 0.49, paint)
-    k.box(0.921, 1.208, 0.208, 0.224, 2.416, 0.279, paint)
   } else {
-    panel(k, 0, 1.578, 0.053, 4.709, 3.179, '#372e28')
     const lime = 'paintedStock:#eeeae2'
     panel(k, 0, 3.475, 0.276, 4.71, 0.498, lime)
     for (const [x, w] of [
@@ -81,16 +105,13 @@ function archedShop(k: Kit, number: 3 | 5, paint: string) {
       [0.158, 0.295],
       [0.319, 0.13],
     ]) {
-      k.box(1.518, y - 0.097, z, 0.919, 0.144, 0.171, 'brick:#a1745f')
-      k.box(1.518, y - 0.017, z, 0.934, 0.041, 0.2, 'stone:#b0a38c')
+      k.box(1.518, y - 0.097, z - 0.027, 0.919, 0.154, 0.225, 'brick:#a1745f')
+      k.box(1.518, y - 0.017, z, 0.934, 0.041, 0.272, 'stone:#b0a38c')
     }
-    panel(k, 1.518, 1.389, 0.087, 0.904, 2.144, '#827262', 0.43, 0.77)
-    panel(k, 1.518, 1.602, 0.106, 0.785, 1.41, 'plateGlass:#939e9e')
-    k.box(1.518, 0.601, 0.111, 0.889, 0.556, 0.073, white)
-    k.box(1.518, 0.698, 0.163, 0.34, 0.088, 0.026, 'metal:#40362a')
-    for (const s of [-1, 1]) k.box(1.518 + s * 0.407, 1.411, 0.119, 0.077, 2.206, 0.068, white)
-    k.box(1.518, 2.412, 0.141, 0.897, 0.114, 0.095, white)
+
+    glazedDoor(k, 1.518, 0.916, 0.106, white)
   }
+  k.box(1.518, 2.686, number === 3 ? 0.106 : 0.024, 0.94, 0.458, 0.011, 'plateGlass:#9aaeb0')
   for (const x of [-2.161, 2.057]) k.box(x, 2.419, 0.241, 0.288, 0.115, 0.298, paint)
   for (let i = 0; i < 12; i++) {
     const a = (i * Math.PI) / 12,
@@ -158,81 +179,52 @@ export default {
   name: 'Modish',
   aliases: ['3 Green Street', 'Modish Shoes'],
   view: [150.82, -317.53, 148.31, -321.8, 2.46],
+  shopOpenings: [{ from: [137.94, -315.73], to: [150.32, -322.98], head: 2.91 }],
   facade(k, { w, h, yaw }) {
     if (w < 13 || Math.cos(yaw) < 0.81) return false
     greenShopUpper(k, w, h)
     pipe(k, -2.454, h)
     returnPipe(k, w / 2 - 0.044, h, -0.118)
-    const sage = '#596a5c'
+
+    k.box(0, -0.067, -0.127, w, 0.464, 0.25, 'stone:#897d6d')
+    // Close the narrow strips at the party walls between the shop casings.
+    k.box(-2.399, 1.46, 0.028, 0.085, 2.92, 0.114, '#706358')
+    k.box(2.356, 1.46, 0.028, 0.084, 2.92, 0.114, white)
+    k.box(w / 2 - 0.071, 1.46, 0.091, 0.148, 2.92, 0.202, white)
+    const sage = '#445f54'
     k.at(-4.785, 0, 0, 0, () => {
       archedShop(k, 5, sage)
-      k.sign(0, 3.184, 0.284, 3.769, 0.424, 'OLIVER BROWN', 'transparent', '#f1e3cb', 0, letters)
-      for (const s of [-1, 1]) {
-        const x = -0.655 + s * 0.651
-        const gold = 'metal:#b39263'
-        k.cyl(x, 0.66, 0.179, 0.013, 0.012, 0.471, gold)
-        k.box(x, 0.486, 0.17, 0.351, 0.06, 0.129, gold)
-        const cloth = s === 1 ? '#293039' : '#544733'
-        k.box(x, 1.189, 0.168, 0.326, 0.709, 0.084, cloth)
-        k.ball(x, 1.447, 0.167, 0.228, 0.204, 0.066, cloth)
-        for (const d of [-1, 1]) {
-          k.box(x + d * 0.217, 1.241, 0.171, 0.088, 0.674, 0.095, cloth, 0, 0, d * 0.089)
-          k.ball(x + d * 0.184, 1.554, 0.17, 0.065, 0.07, 0.048, cloth)
-          k.box(x + d * 0.108, 1.078, 0.219, 0.123, 0.034, 0.011, '#242629')
-          k.tri(
-            [x + d * 0.134, 1.578, 0.232],
-            [x, 1.239, 0.235],
-            [x + d * 0.176, 1.414, 0.232],
-            s === 1 ? '#424753' : '#77624c'
-          )
-          if (d !== s) continue
-          k.box(x + d * 0.535, 1.42, 0.119, 0.18, 1.967, 0.034, '#a09983')
-          for (let i = 0; i < 6; i++) {
-            const y = 0.674 + i * 0.283
-            k.box(x + d * 0.534, y, 0.179, 0.267, 0.033, 0.127, '#75462e')
-            k.box(
-              x + d * 0.534,
-              y + 0.088,
-              0.166,
-              0.202,
-              0.119,
-              0.083,
-              ['#ece4ce', '#545d6a', '#c0baa2'][(d + i + 1) % 3]
-            )
-          }
-        }
-        k.cyl(x, 1.648, 0.172, 0.046, 0.063, 0.141, gold, 10)
-        k.ball(x, 1.739, 0.17, 0.043, 0.035, 0.041, gold)
-        k.tri([x - 0.104, 1.598, 0.234], [x, 1.292, 0.237], [x + 0.104, 1.598, 0.234], white)
-        k.box(x, 1.47, 0.242, 0.036, 0.224, 0.009, '#623435')
-        for (const y of [1.249, 1.182]) k.ball(x, y, 0.22, 0.011, 0.011, 0.006, gold)
-      }
+      k.sign(-0.012, 3.235, 0.413, 3.317, 0.391, 'OLIVER BROWN', 'transparent', '#88735b', 0, letters)
+      tailor(k)
     })
     k.at(-0.026, 0, 0, 0, () => {
-      const ochre = '#d6b378'
-      shop(k, 4.762, ochre, '#624834')
-      door(k, 0, 1.032, ochre, 0.323)
-      k.box(0, 0.082, 0.361, 1.059, 0.166, 0.331, 'stone:#938675')
-      k.sign(0, 3.18, 0.278, 4.253, 0.439, 'LAIRD HATTERS', 'transparent', '#452626', 0, letters)
+      const ochre = '#ddbf8a'
+      k.box(0, 3.196, 0.124, 4.762, 0.5, 0.264, ochre)
+      k.box(0, 2.944, 0.154, 4.762, 0.084, 0.336, ochre)
+      k.box(0, 3.475, 0.163, 4.762, 0.118, 0.345, ochre)
+      k.box(0, 3.554, 0.18, 4.762, 0.049, 0.401, 'metal:#524c40')
+      // Two steps into the recess, with shallow glazed returns either side.
+      k.box(0, 0.082, 0.233, 1.078, 0.166, 0.363, 'stone:#938675')
+      k.box(0, 0.16, -0.101, 1.082, 0.32, 0.431, 'stone:#a2927c')
+      glazedDoor(k, 0, 1.064, -0.277, ochre)
+      k.box(0, 2.713, -0.276, 1.067, 0.493, 0.11, ochre)
+      k.box(0, 2.914, 0, 1.13, 0.092, 0.588, ochre)
+      k.sign(0.039, 3.18, 0.278, 3.787, 0.439, 'LAIRD HATTERS', 'transparent', '#452626', 0, letters)
       k.sign(-2.185, 3.188, 0.277, 0.313, 0.391, '4', 'transparent', '#452626', 0, letters)
-      bracket(k, -1.724, 'Hats', ochre, '#311d17', 'Caps')
       for (const side of [-1, 1]) {
+        jamb(k, side * 2.258, ochre)
+        k.box(side * 2.127, 1.456, 0.112, 0.141, 2.912, 0.253, ochre)
+        k.box(side * 0.579, 1.452, 0.234, 0.124, 2.904, 0.164, ochre)
+        k.box(side * 0.579, 0.345, -0.05, 0.137, 0.69, 0.581, ochre)
+        k.box(side * 0.579, 1.67, -0.051, 0.012, 1.982, 0.541, 'plateGlass:#9aaeb0')
+        k.box(side * 0.579, 2.786, -0.051, 0.139, 0.261, 0.541, ochre)
+        k.box(side * 0.579, 1.452, -0.276, 0.129, 2.904, 0.12, ochre)
         const x = side * 1.357
         pane(k, x, 1.468, ochre, 0.671, 1)
         arch(k, x, 1.477, 2.73, 0.151, ochre)
         k.box(x, 0.715, 0.287, 1.489, 0.042, 0.105, white)
-        for (let i = 0; i < 3; i++) {
-          const y = 0.808 + i * 0.513
-          k.box(x, y, 0.152, 1.347, 0.032, 0.174, '#745133')
-          for (const j of [-1, 1]) {
-            const u = x + j * 0.332,
-              velvet = ['#5b4335', '#b39962', '#36333c'][(i + (j + 1) / 2) % 3]
-            k.cyl(u, y + 0.062, 0.167, 0.208, 0.208, 0.035, velvet, 12)
-            k.cyl(u, y + 0.14, 0.167, 0.122, 0.134, 0.144, velvet, 12)
-            k.cyl(u, y + 0.097, 0.167, 0.134, 0.136, 0.041, '#2a2522', 12)
-          }
-        }
       }
+      hatter(k)
     })
     k.at(4.73, 0, 0, 0, () => {
       archedShop(k, 3, white)
@@ -249,22 +241,7 @@ export default {
           ['#c73c32', '#488380', '#cda047', '#ea7477'][(i + 6) % 4]
         )
       }
-      for (const x of [-1.751, 0.23]) {
-        k.box(x, 1.199, 0.119, 0.582, 1.032, 0.039, '#c7a47b')
-        for (let i = 0; i < 3; i++) {
-          const y = 0.89 + 0.285 * i
-          k.box(x, y, 0.178, 0.635, 0.034, 0.145, white)
-          k.ball(x, y + 0.074, 0.18, 0.176, 0.049, 0.073, ['#733629', '#aa8e64', '#312e32'][i])
-          k.ball(x + 0.113, y + 0.118, 0.18, 0.064, 0.083, 0.072, '#453735')
-        }
-      }
-      for (let i = 0; i < 7; i++) {
-        const x = -1.843 + 0.36 * i,
-          colour = ['#94372b', '#ac8a52', '#333437'][i % 3]
-        k.box(x, 0.681, 0.174, 0.323, 0.096, 0.141, '#d6c5ad')
-        k.ball(x, 0.775, 0.177, 0.158, 0.047, 0.076, colour)
-        k.ball(x + 0.09, 0.82, 0.181, 0.063, 0.09, 0.074, colour)
-      }
+      shoeShop(k)
     })
     return true
   },

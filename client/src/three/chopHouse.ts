@@ -1,13 +1,25 @@
 import type { Kit } from './kit'
+import type { ShopOpening } from './blocks/shopBacking'
+import { diningRoom } from './chopDining'
 import { sashWindow } from './blocks/sashWindow'
 import { coat, flat } from './regional/homeFinish'
 import { paintWall, type Hole } from './regional/homeFronts'
 import { strip } from './regional/millPanels'
-import { panel, windowGlass } from './wallPanel'
+import { panel } from './wallPanel'
 
 // w134519874, Tilman2007, 23 May 2026. The two views of 1 King's Parade
 // in the site record show separate cleavers above the awnings and the door.
 type Side = 'parade' | 'corner' | 'benet'
+const pane = 'plateGlass:#aabac0'
+
+// BenetStreet owns the three linked fronts. Retain the backing in isolated
+// building exports and behind the pale, separate door on Bene’t Street.
+export const chopOpenings: ShopOpening[] = [
+  { from: [8.82, 6.61], to: [8.94, 16.52], head: 2.85, districtOnly: true },
+  { from: [8.94, 16.52], to: [13.67, 15.96], head: 2.85, districtOnly: true },
+  { from: [13.67, 15.96], to: [25.03, 12.25], head: 2.85, span: [0, 0.56], districtOnly: true },
+]
+
 const white = '#f4f2ea'
 const lead = 'metal:#55565a'
 const iron = 'enamel:#302e2c'
@@ -162,6 +174,7 @@ export function chopElevation(k: Kit, w: number, side: Side) {
     { height: 0.83, pixelsPerMetre: 450 }
   )
   if (front) {
+    diningRoom(k)
     dormers(k, w)
     k.cyl(0.042, 5.257, 0.184, 0.054, 0.062, 10.51, '#785343', 8)
     for (const y of [3.594, 6.014, 8.667]) k.cyl(0.042, y, 0.184, 0.084, 0.084, 0.067, white, 8)
@@ -179,23 +192,6 @@ export function chopElevation(k: Kit, w: number, side: Side) {
   k.box((from + w) / 2, 3.429, 0.173, w - from, 0.025, 0.028, iron)
 }
 
-// Reuse the shared street reflection for the upper part of the glass.
-// Project towards Scott's Building (w164848658, about 18–17 m away)
-// and the stepped Taylor Library return (w148880401, about 12–9 m).
-function diningLight(k: Kit, side: Side, l: number, r: number, seed: number) {
-  const gap = (x: number): [number, number] => {
-    if (side === 'parade') return [x + 0.86, 18.13 - 0.116 * x]
-    if (side === 'corner') return [x - 3.71, 12.52 - 0.497 * x]
-    return [x + 1.05, 10.13 - 0.106 * x]
-  }
-  const a = gap(l)
-  const b = gap(r)
-  const tint = side === 'benet' ? 'streetWindow:#b5a47e' : 'streetWindow:#84857b'
-  const light = seed % 3 === 1 ? 1 : 0.64
-  k.tri([l, 0.8, 0.03], [r, 0.8, 0.03], [r, 2.78, 0.03], tint, [a, b, b], [0.26, 0.44, light])
-  k.tri([l, 0.8, 0.03], [r, 2.78, 0.03], [l, 2.78, 0.03], tint, [a, b, a], [0.26, light, 1.13])
-}
-
 // Repeated gold scrolls run along the low parade panes beneath the
 // reflections. Keep the named lettering on the returning window.
 function scrolls(k: Kit, x: number, w: number) {
@@ -211,42 +207,28 @@ function scrolls(k: Kit, x: number, w: number) {
   }
 }
 
-// A shallow dining bay behind the existing oak uprights. Keep the
-// middle of the corner dark behind the separate gilded lettering.
+// A single transparent pane per run, behind the outside beads and gold leaf.
 export function diningGlass(k: Kit, edges: number[], side: Side) {
   const span = edges[edges.length - 1]
-  panel(k, span / 2, 1.59, 0.019, span, 2.48, '#211b19')
-  for (let i = 0; i < edges.length - 1; i++) {
-    const pitch = edges[i + 1] - edges[i]
-    const x = edges[i] + pitch / 2
-    if (side === 'corner' && i === 1) {
-      windowGlass(k, x, 1.846, 0.025, pitch - 0.114, 1.868, 2, true, 'glass:#39332a')
-      continue
-    }
-    diningLight(k, side, edges[i] + 0.056, edges[i + 1] - 0.056, i)
-    k.box(x, 0.585, 0.06, pitch - 0.054, 0.444, 0.079, '#79382b')
-    if (side === 'parade' && i < 4) scrolls(k, x, pitch - 0.062)
-    if (side === 'benet' && i === 1) {
-      // The framed menu is visible from the church. Its text is unreadable.
-      k.box(x, 1.15, 0.111, 0.533, 0.731, 0.084, '#a47a45')
-      panel(k, x, 1.15, 0.156, 0.45, 0.649, '#363834')
-      for (let j = 0; j < 6; j++) panel(k, x, 1.326 - j * 0.072, 0.16, j % 2 ? 0.29 : 0.34, 0.021, '#b8ae94')
-    }
-    if (i % 2 === 0) {
-      k.box(x, 0.846, 0.131, pitch * 0.76, 0.058, 0.191, '#bc9268')
-      k.box(x, 0.629, 0.13, 0.088, 0.419, 0.084, frame)
-      for (const s of [-1, 1]) {
-        const u = x + s * 0.169
-        k.cyl(u, 0.923, 0.144, 0.013, 0.01, 0.102, '#baad99', 6)
-        k.cyl(u, 1.006, 0.144, 0.043, 0.028, 0.084, 'glass:#cac0b1', 8)
-      }
-    } else {
-      k.box(x, 2.517, 0.135, 0.015, 0.616, 0.015, frame)
-      k.cyl(x, 2.172, 0.135, 0.033, 0.102, 0.119, gold, 8)
-      k.cyl(x, 2.079, 0.135, 0.062, 0.032, 0.077, '!#f9d994', 8)
-    }
+  panel(k, span / 2, 1.59, 0.242, span, 2.48, pane)
+  k.box(span / 2, 0.384, 0.029, span, 0.062, 0.346, frame)
+  if (side === 'parade') {
+    k.box(0.034, 1.59, 0.04, 0.084, 2.47, 0.3, frame)
+    for (let i = 0; i < 4; i++) scrolls(k, (edges[i] + edges[i + 1]) / 2, edges[i + 1] - edges[i] - 0.062)
   }
-  panel(k, span / 2, 1.59, 0.242, span, 2.48, 'plateGlass:#aabac0')
+  if (side === 'benet') {
+    const x = (edges[1] + edges[2]) / 2
+    // Suspend the menu inside the window as seen from Bene’t Street.
+    for (const s of [-1, 1]) k.rod(x + s * 0.2, 1.582, 0.11, x + s * 0.2, 2.82, 0.11, 0.006, iron, 5)
+    k.box(x, 1.346, 0.111, 0.672, 0.476, 0.084, '#a47a45')
+    panel(k, x, 1.346, 0.156, 0.604, 0.409, '#363834')
+    for (const s of [-1, 1]) {
+      const u = x + s * 0.127
+      panel(k, u, 1.346, 0.16, 0.243, 0.325, '#e6dbbe')
+      for (let j = 0; j < 6; j++) panel(k, u, 1.45 - j * 0.041, 0.164, j % 2 ? 0.157 : 0.19, 0.009, '#91836a')
+    }
+    k.box(span, 1.545, 0.075, 0.085, 2.51, 0.18, frame)
+  }
 }
 
 export function entranceGlass(k: Kit, width: number) {
@@ -258,15 +240,16 @@ export function entranceGlass(k: Kit, width: number) {
   ]) {
     const span = width * (to - from)
     const u = (width * (from + to)) / 2
-    windowGlass(k, u, 1.567, 0.098, span, 2.428, 2, true, 'glass:#363331')
-    k.box(u, 0.626, 0.116, span, 0.574, 0.043, frame)
+    panel(k, u, 1.56, 0.121, span, 2.5, pane)
+    k.box(u, 0.61, 0.116, span, 0.61, 0.043, frame)
     k.box(u, 2.339, 0.128, span, 0.071, 0.042, frame)
   }
-  k.box(x, 1.547, 0.109, w, 2.478, 0.036, frame)
-  windowGlass(k, x, 1.455, 0.132, w - 0.124, 1.672, 0, true, 'glass:#342e2e')
+  k.box(x, 0.433, 0.109, w, 0.265, 0.056, frame)
+  k.box(x, 2.349, 0.108, w, 0.128, 0.08, frame)
+  for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.036), 1.559, 0.111, 0.077, 2.501, 0.071, frame)
+  panel(k, x, 1.559, 0.129, w - 0.14, 2.514, pane)
   for (const s of [-1, 1]) k.box(x + (s * w) / 6, 1.455, 0.15, 0.033, 1.692, 0.035, frame)
   for (const y of [1.034, 1.455, 1.876]) k.box(x, y, 0.15, w, 0.034, 0.035, frame)
-  panel(k, x, 2.587, 0.134, w - 0.131, 0.379, 'glass:#736d60')
   // Fanlight and short radial glazing bars beneath the entrance fascia.
   for (let i = 0; i < 7; i++) {
     const t = (Math.PI * i) / 6

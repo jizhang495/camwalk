@@ -35,7 +35,7 @@ export type BuildingDetail = {
   /** Main roof and wall line where lower bays project from the ground plan. */
   shell?: (building: Feature) => Feature
   /** Replace part of the ground-floor wall with a closed, glazed shopfront. */
-  shopOpening?: ShopOpening
+  shopOpenings?: ShopOpening[]
   /** Called in wall space. Return true to supply the full elevation. */
   facade?: (k: Kit, face: Elevation) => boolean
   /** Called once in map space, e.g. for roof lanterns or towers. */

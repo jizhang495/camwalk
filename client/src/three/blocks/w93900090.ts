@@ -1,115 +1,184 @@
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
-import { blade, casement, storefront } from './kingStreet'
+import { inscription, paintedLine } from '../regional/millLettering'
+import { taproom } from './kingStreetTaproom'
 
-// https://camra.org.uk/pubs/king-street-brew-house-cambridge-131202
-// https://www.kingstbrewhousecambridge.co.uk/
-// The new name was in use by November 2025. Keep the historic OSM label searchable.
-const green = '#244442'
-const gold = '#f7e0a5'
+const green = '#1d3735'
+const black = 'enamel:#24292a'
+const tile = 'paintedStock:#204240'
 const brass = 'metal:#b49b62'
-const iron = 'enamel:#2b3030'
+const sides = [-1, 1]
+const letters = { font: 'Arial,sans-serif', weight: 900, height: 1.16, tracking: 0.35 }
 
-function trough(k: Kit, x: number, i: number, width = 2.87) {
-  k.box(x, 3.592, 0.312, width, 0.214, 0.388, green)
-  const n = Math.floor(width / 0.5)
-  for (let j = -n; j <= n; j++) {
-    const u = x + j * 0.25
-    const v = 3.739 + 0.073 * Math.sin(i * 3 + j * 5)
-    k.ball(u, v, 0.42, 0.22, 0.136, 0.18, j % 2 ? '#44522c' : '#657238')
-    if (j % 3) k.ball(u, v + 0.041, 0.565, 0.065, 0.067, 0.064, j % 2 ? '#ac3547' : '#ffddd2')
+// The March 2026 repaint runs round the corner. "KING" faces Malcolm Street.
+function upper(k: Kit, w: number, h: number, side: boolean) {
+  const band = h - 2.64
+  k.box(w / 2, h - 0.1, 0.047, w, 0.2, 0.12, 'castConcrete:#786e61')
+  k.box(w / 2, band, 0.013, w, 1.42, 0.033, 'paintedStock:#392f2c')
+  for (const s of sides) k.box(w / 2, band + s * 0.687, 0.032, w, 0.047, 0.01, '#c6b9a2')
+  // Painted capitals on the brickwork. Space the strokes independently
+  // of the smaller fascia below so the name spans both street elevations.
+  const ink = '#c7bca9'
+  if (side) inscription(k, w - 2.96, band, 0.04, 1.15, 'KING', ink, false, 10.23)
+  else {
+    const line = 'STREET BREWHOUSE'
+    for (const [i, ch] of [...line].entries()) {
+      const x = ((i + 0.5) * w) / line.length
+      if (ch === 'W') paintedLine(k, x, band, 0.04, 0.834, 0.993, ch, ink)
+      else inscription(k, x, band, 0.04, 1.15, ch, ink)
+    }
+  }
+  for (const i of side ? [0] : [0, 1, 2, 3, 4]) {
+    for (const y of [band - 1.25, band + 1.25]) {
+      if ((side && y < band) || (!side && (y < band ? i === 2 : i > 2))) continue
+      const x = side ? 3.05 : ((i + 0.5) * w) / 5
+      const width = side ? 4.56 : w / 5 - 0.35
+      k.box(x, y, 0.04, width + 0.1, 0.98, 0.109, black)
+      for (let j = 0; j < 5; j++) {
+        const blank = side ? j === 2 : (i === 1 && j === 0) || (i === 2 && j === 4)
+        k.box(
+          x + ((j - 2) * width) / 5,
+          y,
+          0.1,
+          width / 5 - 0.073,
+          0.813,
+          0.035,
+          blank ? '#424849' : 'glass:#515660'
+        )
+      }
+      k.box(x, y - 0.49, 0.08, width + 0.16, 0.06, 0.188, black)
+    }
+  }
+  const x = side ? 4.56 : w / 2
+  k.box(x, 4.06, 0.079, 0.109, 1.23, 0.18, black)
+  k.cyl(x, 4.1, 0.713, 0.614, 0.614, 0.109, green, 24, 0, 0, Math.PI / 2)
+  for (const s of sides) {
+    k.cyl(x + s * 0.054, 4.1, 0.713, 0.547, 0.547, 0.018, '#efe2bd', 24, 0, 0, Math.PI / 2)
+    const lines = side ? ['KING STREET', 'BREW HOUSE'] : ['BREW']
+    for (const [i, line] of lines.entries())
+      k.sign(
+        x + s * 0.065,
+        side ? 4.19 - i * 0.18 : 4.1,
+        0.713,
+        0.953,
+        side ? 0.148 : 0.286,
+        line,
+        'transparent',
+        green,
+        (s * Math.PI) / 2,
+        letters
+      )
   }
 }
 
-// The shared pub joinery leaves 90 mm between the lining and the plate glass.
-// Keep the fittings to either side of the more deeply recessed double doors.
-function bar(k: Kit, w: number, entrance: number, label?: string) {
-  storefront(k, w, { paint: green, room: '#453932', pub: true, serif: true, ink: gold, entrance, label })
-  const door = (entrance - 0.5) * w
-  for (const side of [-1, 1]) {
-    const start = door + side * 0.815
-    const span = w / 2 - side * start
-    const count = Math.max(1, Math.round(span / 1.48))
-    const pitch = span / count
-    const mid = start + (side * span) / 2
-    k.box(mid, 2.48, 0.062, span, 0.45, 0.024, '#2c2622')
-    k.box(mid, 0.986, 0.071, span - 0.1, 0.35, 0.04, side < 0 ? '#855235' : '#365046')
-    for (let i = 0; i < count; i++) {
-      const x = start + side * (i + 0.5) * pitch
-      const lamp = x + side * pitch * (i % 2 ? 0.18 : -0.15)
-      const y = 1.93 + (i % 3) * 0.071
-      k.box(lamp, (2.68 + y) / 2, 0.101, 0.015, 2.68 - y, 0.013, iron)
-      k.box(lamp, y, 0.1, 0.207, 0.063, 0.063, brass)
-      k.ball(lamp, y - 0.05, 0.1, 0.054, 0.06, 0.03, 'light:#ffcb80')
-      if (pitch < 0.8) continue
-      k.box(x, 1.03, 0.113, 0.79, 0.065, 0.035, '#a37449')
-      k.box(x, 0.93, 0.109, 0.082, 0.17, 0.031, iron)
-      if (i % 3 === 1) {
-        k.box(x, 1.35, 0.075, 0.96, 0.043, 0.046, '#986a43')
-        for (let j = -2; j <= 2; j++) {
-          const u = x + j * 0.145
-          const tint = j % 2 ? '#885328' : '#4c613e'
-          k.box(u, 1.467, 0.075, 0.085, 0.19, 0.043, tint)
-          k.box(u, 1.591, 0.075, 0.038, 0.06, 0.035, tint)
-        }
-      } else {
-        const u = x + side * (i % 2 ? -0.24 : 0.19)
-        k.box(u, 1.575, 0.063, 0.44, 0.495, 0.03, '#251e1c')
-        k.box(u, 1.575, 0.081, 0.37, 0.43, 0.012, '#ceb991')
-        k.box(u, 1.575, 0.089, 0.29, 0.35, 0.01, i % 2 ? '#594838' : '#78624b')
+// One continuous opening per folding run. The rails and the two door
+// leaves frame a single sheet of glass visible from either side.
+function joinery(k: Kit, left: number, right: number, n: number, door = false) {
+  const width = right - left
+  const mid = (left + right) / 2
+  const sill = door ? 0.16 : 1.06
+  const finish = door ? 'weatheredOak:#865333' : green
+  k.box(mid, (sill + 2.76) / 2, 0, width, 2.76 - sill, 0.014, 'plateGlass:#a3b5b7')
+  for (let i = 0; i <= n; i++)
+    k.box(left + (i * width) / n, 1.445, 0, 0.068, 2.69, 0.104, i === 0 || i === n ? green : finish)
+  for (const y of [sill, 2.255, 2.73]) k.box(mid, y, 0, width, 0.085, 0.125, finish)
+  if (door) {
+    k.box(mid, 1.043, 0, width, 0.158, 0.129, finish)
+    for (const s of n === 1 ? [1] : sides) {
+      const x = n === 1 ? right - 0.137 : mid + s * 0.094
+      for (const f of sides) {
+        k.rod(x, 1.08, f * 0.137, x, 1.56, f * 0.137, 0.019, brass)
+        for (const y of [1.106, 1.529]) k.box(x, y, f * 0.09, 0.029, 0.027, 0.104, brass)
       }
+    }
+  } else {
+    k.box(mid, 0.553, 0, width, 0.994, 0.07, green)
+    for (let j = 0; j < n; j++) {
+      const x = left + ((j + 0.5) * width) / n
+      k.box(x, 0.574, 0.048, width / n - 0.143, 0.782, 0.043, '#29423c')
+      k.box(x, 2.49, 0, 0.038, 0.474, 0.051, green)
     }
   }
 }
 
-// Malcolm Street, looking east. The 2021 view (Geograph 7017908) shows
-// one high strip of four lights around a pale central panel.
-function malcolm(k: Kit, w: number, h: number) {
-  const left = -w / 2
-  k.box(0, h - 0.12, 0.035, w, 0.24, 0.082, '#494139')
-  k.box(0, h - 0.24, 0.052, w, 0.039, 0.137, 'metal:#c4c6c5')
-  const white = '#e6e8e4'
-  const cx = left + 3.05
-  const cy = h - 1.52
-  k.box(cx, cy, 0.023, 4.58, 1.037, 0.057, '#413933')
-  for (let i = -2; i <= 2; i++) {
-    const x = cx + i * 0.89
-    k.box(x, cy, 0.067, 0.88, 0.87, 0.024, i === 0 ? '#c1c8cb' : 'glass:#31404c')
-    k.box(x - 0.445, cy, 0.095, 0.073, 0.914, 0.079, white)
-  }
-  k.box(cx + 2.225, cy, 0.095, 0.073, 0.914, 0.079, white)
-  for (const s of [-1, 1]) k.box(cx, cy + s * 0.426, 0.102, 4.52, 0.077, 0.082, white)
-  k.box(cx, cy - 0.487, 0.1, 4.57, 0.046, 0.201, 'enamel:#c0c1bd')
+function planter(k: Kit, x: number, width: number) {
+  k.box(x, 0.36, 0.215, width, 0.67, 0.423, 'weatheredOak:#5c4333')
+  const n = Math.round(width / 0.32)
+  for (let i = 0; i < n; i++)
+    k.ball(
+      x + width * ((i + 0.5) / n - 0.5),
+      0.743 + 0.064 * Math.cos(i * 4),
+      0.214,
+      0.234,
+      0.169,
+      0.19,
+      i % 2 ? '#515e37' : '#354730'
+    )
+}
 
-  // Suspended blade and the smaller framed menu case to its north.
-  const post = left + 4.56
-  k.box(post, 5.035, 0.65, 0.069, 0.071, 1.31, iron)
-  k.rod(post, 5.33, 0, post, 5.035, 0.73, 0.023, iron)
-  for (const z of [0.36, 1.07]) k.box(post, 4.944, z, 0.029, 0.154, 0.029, iron)
-  k.box(post, 4.217, 0.72, 0.104, 1.32, 0.957, green)
-  for (const s of [-1, 1]) {
-    const angle = (s * Math.PI) / 2
-    const x = post + s * 0.057
-    k.sign(x, 4.431, 0.72, 0.9, 0.22, 'KING STREET', 'transparent', gold, angle, { weight: 600 })
-    k.sign(x, 4.155, 0.72, 0.9, 0.31, 'BREW HOUSE', 'transparent', '#f1e9d7', angle, { weight: 700 })
-    k.box(post, 4.217 + s * 0.626, 0.72, 0.117, 0.073, 0.986, iron)
+function malcolm(k: Kit, w: number) {
+  const end = w - 4.98
+  k.box(end / 2, 1.39, 0.03, end, 2.78, 0.09, 'paintedStock:#25403f')
+  // Simplified white and ochre brewing-vessel diagram on the blind wall.
+  for (const [i, x] of [0.695, 1.39, 3.09, 3.836, 4.582].entries()) {
+    const y = 1.31 + 0.24 * Math.sin(i * 4)
+    const c = i % 2 ? '#d4a764' : '#e4d9be'
+    k.box(x, y, 0.085, 0.56, 0.87, 0.014, c)
+    k.box(x, y, 0.096, 0.49, 0.78, 0.012, green)
+    for (const s of sides) {
+      k.rod(x + s * 0.216, y - 0.423, 0.092, x + s * 0.216, 0.36, 0.092, 0.018, c, 5)
+      k.rod(x + s * 0.272, y + s * 0.424, 0.092, x, y + s * 0.573, 0.092, 0.019, c, 5)
+    }
+    k.box(x, (2.35 + y + 0.57) / 2, 0.092, 0.04, 2.35 - y - 0.57, 0.02, c)
+    k.box(x, y, 0.104, 0.41, i % 2 ? 0.68 : 0.35, 0.018, c)
   }
-  const board = left + 2.22
-  k.box(board, 1.47, 0.059, 0.94, 1.29, 0.121, iron)
-  k.box(board, 2.123, 0.102, 1.12, 0.084, 0.215, iron)
-  k.sign(board, 1.866, 0.126, 0.755, 0.231, 'MENU', 'transparent', gold, 0, { tracking: 0.1 })
+  for (const y of [0.36, 2.35]) k.box(2.63, y, 0.093, 3.97, 0.037, 0.023, '#e4d9be')
+  const board = 2.22
+  k.box(board, 1.47, 0.122, 0.94, 1.29, 0.121, black)
+  k.box(board, 2.123, 0.145, 1.12, 0.084, 0.215, black)
+  k.sign(board, 1.866, 0.19, 0.755, 0.231, 'MENU', 'transparent', '#f7e0a5', 0, { tracking: 0.1 })
   for (let i = 0; i < 6; i++)
-    k.box(board, 1.625 - i * 0.12, 0.124, i % 2 ? 0.52 : 0.704, 0.028, 0.012, '#b6b2a2')
-  k.box(left + 5.98, 6.41, 0.072, 0.293, 0.42, 0.158, iron)
-  k.box(left + 5.98, 6.41, 0.157, 0.205, 0.313, 0.035, '#c2cbd0')
+    k.box(board, 1.625 - i * 0.12, 0.186, i % 2 ? 0.52 : 0.704, 0.028, 0.012, '#b6b2a2')
+  joinery(k, end, w - 2.55, 5)
+  planter(k, end - 0.23, 0.43)
+}
 
-  // Shorten only the glazed run. Retain the door's position on the full wall.
-  const blank = 5.33
-  const width = w - blank
-  k.at(blank / 2, 0, 0, 0, () => {
-    bar(k, width, (0.64 * w - blank) / width)
-    for (const side of [-1, 1]) trough(k, (side * width) / 4, side, width / 2 - 0.05)
+// Distances are measured east from the southwest corner. The licence
+// plan shows a diagonal main entrance and a second exit by the stair.
+function king(k: Kit, w: number) {
+  k.box(0.25, 1.4, -0.25, 0.515, 2.9, 0.515, tile)
+  k.at(1.275, 0, -1.275, -Math.PI / 4, () => {
+    const end = 2.55 / Math.SQRT2
+    joinery(k, -end, -0.82, 2)
+    joinery(k, -0.82, 0.82, 2, true)
+    joinery(k, 0.82, end, 2)
   })
+  joinery(k, 2.55, 4.53, 4)
+  joinery(k, 4.53, 9.09, 6)
+  joinery(k, 13.64, 18.19, 6)
+  joinery(k, 18.19, w, 6)
+  for (const x of [4.53, 9.09, 13.64, 18.19, w - 0.17]) k.box(x, 1.39, 0, 0.34, 2.82, 0.4, tile)
+  for (const x of [6.81, 15.915, 20.46]) {
+    k.box(x, 2.958, 0.197, 4.185, 0.18, 0.418, green)
+    for (const s of sides) k.cyl(x + 1.23 * s, 2.784, 0.221, 0.115, 0.095, 0.138, 'light:#ffd28c', 8)
+    planter(k, x, 4.031)
+  }
+  k.sign(11.36, 3.123, 0.195, 4.336, 0.397, 'KING STREET BREW HOUSE', 'transparent', '#8d6041', 0, {
+    ...letters,
+    raised: true,
+    tracking: 0.055,
+  })
+  // Recessed stair and fire exit. Leave a view into the room at the right.
+  k.box(9.17, 1.43, -0.86, 0.166, 2.76, 1.72, tile)
+  k.box(13.55, 1.43, -0.86, 0.166, 2.76, 1.72, tile)
+  k.box(10.73, 1.43, -1.62, 3.03, 2.71, 0.151, green)
+  for (let i = 0; i < 11; i++)
+    k.box(9.45 + i * 0.244, 0.2 + i * 0.099, -0.855, 0.244, 0.18 + i * 0.198, 1.238, 'weatheredOak:#684536')
+  k.rod(9.4, 1.12, -0.188, 11.42, 2.743, -0.188, 0.04, brass)
+  for (let i = 0; i < 4; i++) k.box(9.45 + i * 0.61, 0.69 + i * 0.495, -0.22, 0.043, 0.931, 0.043, black)
+  k.box(12.165, 1.39, -0.843, 0.175, 2.78, 1.658, green)
+  k.at(12.86, 0, -1.6, 0, () => joinery(k, -0.62, 0.62, 1, true))
+  taproom(k, w)
 }
 
 export default {
@@ -118,26 +187,20 @@ export default {
   aliases: ['The Cambridge Brew House', 'King Street Brewhouse', '1 King Street'],
   view: [324, -372, 327, -379.2, 3.2],
   wall: 'stock:#c9b69a',
+  shopOpenings: [
+    { from: [317.59, -379.37], to: [340.32, -378.97], head: 2.76 },
+    { from: [317.78, -389.68], to: [317.59, -379.37], head: 2.76, span: [0.516, 1] },
+  ],
   facade(k, { w, h, yaw }) {
-    if (Math.sin(yaw) < -0.94 && w > 9) {
-      malcolm(k, w, h)
-      return true
-    }
-    if (Math.cos(yaw) <= 0.94) return false
-    const bays = 5
-    k.box(0, h - 0.145, 0.066, w, 0.238, 0.19, 'portland:#d9cdb5')
-    for (let i = 0; i < bays; i++) {
-      const x = w * ((i + 0.5) / bays - 0.5)
-      for (const y of [5.04, 6.986]) casement(k, x, y, 2.55, 0.927, '#eae2cd', 4)
-      trough(k, x, i)
-    }
-    bar(k, w, 0.356, 'KING STREET BREW HOUSE')
-    blade(k, -w / 2 + 0.48, 'BREW', green, gold)
-    for (const x of [-w * 0.421, -w * 0.135, w * 0.156, w * 0.434]) {
-      k.rod(x, 3.443, 0.215, x, 3.561, 0.69, 0.023, brass)
-      k.cyl(x, 3.492, 0.696, 0.063, 0.154, 0.137, green, 10)
-      k.cyl(x, 3.428, 0.696, 0.154, 0.154, 0.029, gold, 10)
-    }
+    const side = Math.sin(yaw) < -0.94 && w > 9
+    if (!side && Math.cos(yaw) <= 0.94) return false
+    k.at(-w / 2, 0, 0, 0, () => {
+      upper(k, w, h, side)
+      k.box(w / 2, 2.9, 0.052, w, 0.335, 0.242, green)
+      k.box(w / 2, -0.078, -0.068, w, 0.403, 0.146, green)
+      if (side) malcolm(k, w)
+      else king(k, w)
+    })
     return true
   },
 } satisfies BuildingDetail

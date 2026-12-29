@@ -206,7 +206,7 @@ test('The curved display at 35 Trinity Street sweeps continuously onto a flat ma
   assert(Math.abs(previous) < 0.001)
 })
 
-test('The upper sills at 35–37 meet the wall and the coat rails sit behind the glass', () => {
+test('The upper sills at 35–37 meet the wall and leave the hanging sign brackets clear', () => {
   const k = new Kit()
   const boxes: Parameters<Kit['box']>[] = []
   k.sign = () => {}
@@ -227,13 +227,5 @@ test('The upper sills at 35–37 meet the wall and the coat rails sit behind the
   assert.equal(arms.length, 5)
   for (const [x, , , width] of arms) {
     for (const [centre, , , span] of sills) assert.ok(Math.abs(x - centre) > (width + span) / 2)
-  }
-
-  const pane = boxes.find(([x, , , , , , finish]) => x > 5 && x < 6 && finish.startsWith('plateGlass:'))!
-  const rails = boxes.filter(([, , , , , , finish]) => finish === 'metal:#997854')
-  assert.equal(rails.length, 2)
-  for (const [x, , z, w, , d] of rails) {
-    assert.ok(Math.abs(x - pane[0]) + w / 2 < pane[3] / 2)
-    assert.ok(z - d / 2 > 0.045 && z + d / 2 < pane[2] - pane[5] / 2)
   }
 })

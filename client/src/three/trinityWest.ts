@@ -3,6 +3,7 @@ import { surveyHeight } from '../geo/heights'
 import type { Kit } from './kit'
 import { panel, sheet } from './blocks/botolphMasonry'
 import { aesopRoom } from './trinityAesop'
+import { outfitters } from './trinityOutfitters'
 import { westDormer, westLoops, westSills, westWindows } from './trinityWestWindows'
 import { shadedReveal, shopReveal } from './trinityReveal'
 import { length, yawOf } from './streetPlan'
@@ -193,15 +194,13 @@ export function cornerTrim(k: Kit, w: number, h: number, top: number, z: number)
   })
 }
 
-// Sport mannequins sit between the mullions. Keep the shallow limbs and
-// their contrasting shorts behind the 249 mm glazing line.
+// Sport mannequins sit between the mullions, on the raised window stages.
 function runner(k: Kit, x: number, base: number, shirt: string, shorts: string) {
   const resin = '#dedad0'
   const stride = Math.sin(4 * x) > 0 ? 1 : -1
   k.ball(x, base + 1.62, 0.126, 0.091, 0.137, 0.096, resin)
   k.cyl(x, base + 1.493, 0.123, 0.055, 0.055, 0.117, resin, 7)
-  // The waist narrows below the shoulders. Offset the forearms and hands
-  // to clear the shirt front inside the shallow cabinet.
+  // The waist narrows below the shoulders. Offset the forearms and hands.
   k.ball(x, base + 1.373, 0.11, 0.217, 0.099, 0.109, shirt)
   k.ball(x, base + 1.172, 0.118, 0.181, 0.284, 0.11, shirt)
   k.box(x, base + 0.97, 0.119, 0.319, 0.151, 0.172, shirt)
@@ -221,31 +220,6 @@ function runner(k: Kit, x: number, base: number, shirt: string, shorts: string) 
   }
 }
 
-// The jamb racks are much shallower than the cabinets. The silhouette
-// of a trainer and a pale sole remain visible through the narrow arch.
-function trainers(k: Kit, x: number, y: number, z: number, rows: number, pairs: number) {
-  const shades = ['#ce592f', '#e9c334', '#376998', '#ece6d4', '#7f9944']
-  for (let j = 0; j < rows; j++) {
-    const v = y + j * 0.241
-    k.box(x, v, z, pairs * 0.321, 0.026, 0.042, '#b5a589')
-    for (let i = 0; i < pairs; i++) {
-      const u = x + (i - (pairs - 1) / 2) * 0.321
-      const tint = shades[(i + j * 2 + (i % 3) * j) % shades.length]
-      k.box(u, v + 0.035, z, 0.253, 0.044, 0.04, '#eee7ce')
-      const front = z + 0.018
-      sheet(
-        k,
-        [u - 0.123, v + 0.057, front],
-        [u + 0.123, v + 0.057, front],
-        [u - 0.016, v + 0.145, front],
-        [u - 0.116, v + 0.13, front],
-        tint
-      )
-      k.tri([u - 0.016, v + 0.145, front], [u + 0.123, v + 0.057, front], [u + 0.113, v + 0.091, front], tint)
-    }
-  }
-}
-
 function sportDisplays(k: Kit) {
   // Separate top lights, each fitted to the existing fascia and transom.
   for (const [l, r, tint] of [
@@ -254,52 +228,41 @@ function sportDisplays(k: Kit) {
   ] as const) {
     const x = ((l + r) * w) / 2,
       span = (r - l) * w
-    panel(k, x, 1.9, 0.008, span, 3.0, l < 0.4 ? '#b89c70' : '#423728', 0.37, 1.04)
-    k.box(x, 2.973, 0.116, span, 0.777, 0.045, 'glass:#a0a197')
+    // Close the inside of the window seat and the returns at its ends.
+    k.box(x, 0.227, -0.272, span, 0.34, 0.58, tint)
+    k.box(x, 0.414, -0.165, span, 0.043, 0.803, '#c4b5a2')
+    for (const edge of [l, r]) k.box(edge * w, 1.69, 0.088, 0.055, 3.38, 0.328, tint)
     k.box(x, 2.976, 0.192, span, 0.776, 0.008, pane)
-    if (l > 0.4)
+    if (l < 0.4) {
+      // Nine bars in the rectified Rohan transom, with narrow end panes.
+      for (const t of [0.086, 0.174, 0.269, 0.368, 0.469, 0.572, 0.679, 0.79, 0.902])
+        k.box(t * 0.28 * w, 2.975, 0.221, 0.056, 0.783, 0.066, slate)
+    } else {
       for (let i = 1; i < 6; i++) k.box(l * w + (span * i) / 6, 2.975, 0.221, 0.046, 0.783, 0.066, tint)
+    }
     for (let j = 0; j < 3; j++)
-      k.box(x + (j - 1) * span * 0.31, 2.426, 0.066, 0.373, 0.048, 0.082, 'light:#ffefcf')
-    k.box(x, 0.414, 0.117, span, 0.043, 0.239, '#c4b5a2')
+      k.box(x + (j - 1) * span * 0.31, 2.52, 0.173, 0.373, 0.048, 0.082, 'light:#ffefcf')
   }
-  for (const [x, shirt, shorts] of [
-    [2.404, '#6a98ad', '#a83938'],
-    [3.68, '#3e6956', '#373c48'],
-  ] as const) {
-    runner(k, x, 0.435, shirt, shorts)
-    k.cyl(x, 2.151, 0.126, 0.084, 0.113, 0.083, '#454749', 10)
-    k.cyl(x, 2.111, 0.126, 0.116, 0.116, 0.018, '#393b3b', 10)
-  }
-  // A rail of outdoor jackets at the south end of Rohan's display.
-  k.box(0.986, 1.97, 0.113, 1.328, 0.035, 0.037, 'metal:#8e7a57')
-  for (const [i, tint] of [
-    '#3c5678',
-    '#b46639',
-    '#c3ae80',
-    '#405b56',
-    '#776665',
-    '#435070',
-    '#974947',
-  ].entries()) {
-    const x = 0.493 + 0.165 * i
-    k.box(x, 1.904, 0.117, 0.017, 0.138, 0.017, 'metal:#b18f69')
-    k.box(x, 1.387, 0.119, 0.146, 0.942 - (i % 3) * 0.03, 0.157, tint, 0, -0.23)
-    k.box(x + 0.019, 1.408, 0.195, 0.081, 0.713, 0.057, tint, 0, 0, -0.094)
-  }
-  panel(k, shoes.x, 1.314, 0.008, shoes.radius * 2 - 0.181, 2.49, '#916c4b', 0.39, 0.93)
-  trainers(k, shoes.x, 0.781, 0.033, 7, 2)
-  trainers(k, 8.488, 0.65, 0.037, 7, 8)
-  // A lit plinth, stacked shoe boxes and two running figures at No 36.
-  for (const [i, x] of [7.507, 8.504, 9.545].entries()) {
-    k.box(x, 0.513, 0.135, 0.752, 0.16, 0.187, '#c7c9c0')
-    if (i) runner(k, x, 0.593, i === 1 ? '#dd8344' : '#507994', '#252e41')
-    else
-      for (let j = 0; j < 4; j++) {
-        k.box(x, 0.653 + 0.134 * j, 0.125, 0.51, 0.119, 0.152, j % 2 ? '#314f78' : '#b64b32')
-        panel(k, x - 0.143, 0.653 + 0.134 * j, 0.205, 0.151, 0.069, '#d9c9a9')
-      }
-  }
+  k.at(0, 0, -0.319, 0, () => {
+    for (const [x, shirt, shorts] of [
+      [2.404, '#6a98ad', '#a83938'],
+      [3.68, '#3e6956', '#373c48'],
+    ] as const) {
+      runner(k, x, 0.435, shirt, shorts)
+      k.cyl(x, 2.151, 0.126, 0.084, 0.113, 0.083, '#454749', 10)
+      k.cyl(x, 2.111, 0.126, 0.116, 0.116, 0.018, '#393b3b', 10)
+    }
+    // A lit plinth, stacked shoe boxes and two running figures at No 36.
+    for (const [i, x] of [7.507, 8.504, 9.545].entries()) {
+      k.box(x, 0.513, 0.135, 0.752, 0.16, 0.463, '#c7c9c0')
+      if (i) runner(k, x, 0.593, i === 1 ? '#dd8344' : '#507994', '#252e41')
+      else
+        for (let j = 0; j < 4; j++) {
+          k.box(x, 0.653 + 0.134 * j, 0.125, 0.435, 0.119, 0.253, j % 2 ? '#314f78' : '#b64b32')
+          panel(k, x - 0.143, 0.653 + 0.134 * j, 0.254, 0.128, 0.069, '#d9c9a9')
+        }
+    }
+  })
 }
 
 function apothecary(k: Kit) {
@@ -362,34 +325,6 @@ function column(k: Kit, x: number, tint: string) {
     k.box(x, y, 0.206, width, height, 0.284, tint)
 }
 
-// No 37. Two tiers of hanging coats in the recessed doorway.
-function coatDisplay(k: Kit) {
-  const { x } = coats
-  panel(k, x, 1.319, 0.009, 1.532, 2.472, '#8a653f', 0.19, 0.87)
-  k.box(x, 0.552, 0.042, 1.471, 0.087, 0.056, '#8c582d')
-  panel(k, x, 0.499, 0.05, 1.418, 0.023, 'light:#f4bb6a')
-  const fabric = ['#4c494a', '#50403a', '#293241', '#855c3a', '#333637', '#373435']
-  for (const [y, slope, hooks] of [
-    [2.271, -0.026, [-0.494, -0.269, -0.064, 0.171, 0.392, 0.577]],
-    [1.71, 0, [-0.48, -0.282, 0.143, 0.341, 0.56]],
-  ] as const) {
-    k.box(x, y, 0.061, 1.49, 0.017, 0.018, 'metal:#997854', 0, 0, slope)
-    for (const [i, u] of hooks.entries()) {
-      const rail = y + slope * u
-      const height = (y > 2 ? 0.438 : 0.848) + (i % 3) * 0.033
-      k.box(x + u, rail - 0.061 - height / 2, 0.043, 0.174, height, 0.046, fabric[i])
-      panel(k, x + u + 0.041, rail - 0.06 - height / 2, 0.07, 0.047, height * 0.88, fabric[i], 0.5, 1.31)
-      k.box(x + u, rail - 0.013, 0.069, 0.01, 0.048, 0.011, 'metal:#b69c76')
-      for (const s of [-1, 1])
-        k.box(x + u + s * 0.041, rail - 0.051, 0.074, 0.091, 0.013, 0.016, '#926744', 0, 0, -s * 0.41)
-    }
-  }
-  k.box(x, 0.115, 0.118, 1.425, 0.007, 0.027, 'metal:#987448')
-  // Follow the nine bars in the rectified transom, including the narrow end panes.
-  for (const t of [0.086, 0.174, 0.269, 0.368, 0.469, 0.572, 0.679, 0.79, 0.902])
-    k.box(t * 0.28 * w, 2.975, 0.221, 0.056, 0.783, 0.066, slate)
-}
-
 // Swept timber architraves. From the back of the fanlight to the
 // spandrel each adjacent pair of profiles makes one continuous ribbon.
 function arch(k: Kit, { x, radius, number }: Portal) {
@@ -408,9 +343,20 @@ function arch(k: Kit, { x, radius, number }: Portal) {
     wide ? '#958e82' : '#d9d1c3',
     wide ? 0.113 : 0.084
   )
-  k.box(x, spring + 0.471, 0.067, 2 * radius + 0.052, 0.976, 0.069, 'glass:#766c56')
+  k.box(x, spring + 0.451, 0.067, 2 * radius + 0.052, 0.909, 0.008, pane)
   k.box(x, spring, 0.183, 2 * radius + 0.129, 0.06, 0.297, tint)
-  k.box(x, 1.315, wide ? 0.094 : 0.063, 2 * radius - 0.209, 2.411, 0.008, pane)
+  // Closed glazed leaves. The broader opening at No 37 takes a pair.
+  const leaf = 2 * (radius - 0.095)
+  const finish = wide ? 'metal:#aa8654' : 'metal:#919195'
+  k.box(x, 1.33, 0.063, leaf, 2.43, 0.008, pane)
+  k.box(x, 2.515, 0.065, leaf, 0.066, 0.056, tint)
+  k.box(x, 0.165, 0.065, leaf, 0.112, 0.056, finish)
+  if (wide) k.box(x, 1.352, 0.065, 0.035, 2.264, 0.044, finish)
+  for (const dx of wide ? [-0.093, 0.093] : [leaf / 2 - 0.089]) {
+    for (const z of [-0.006, 0.132]) k.cyl(x + dx, 1.15, z, 0.016, 0.016, 0.393, finish, 8)
+    for (const y of [0.98, 1.32]) k.box(x + dx, y, 0.063, 0.03, 0.03, 0.14, finish)
+  }
+  for (const s of [-1, 1]) k.box(x + s * (radius + 0.071), 1.287, -0.024, 0.337, 2.58, 0.134, tint)
   for (const s of [-1, 1]) {
     k.box(x + s * (radius + 0.052), 1.281, 0.164, 0.105, 2.56, 0.294, tint)
     k.box(x + s * (radius + 0.102), spring, 0.232, 0.285, 0.082, 0.241, lip)
@@ -554,12 +500,12 @@ export function westShopTrim(k: Kit) {
     ] as const) {
       const size = (r - l) * w,
         x = ((r + l) * w) / 2
-      k.box(x, 1.47, 0.249, size, 2.09, 0.008, pane)
+      k.box(x, 1.481, 0.249, size, 2.119, 0.008, pane)
       k.box(x, 0.203, 0.132, size, 0.406, 0.267, tint)
       for (const y of [0.077, 0.327, 0.394, 2.564]) k.box(x, y, 0.237, size, 0.055, 0.143, tint)
       for (let i = 1; i <= 2; i++) k.box((l + ((r - l) * i) / 3) * w, 1.47, 0.229, 0.048, 2.131, 0.097, tint)
     }
-    coatDisplay(k)
+    outfitters(k)
     sportDisplays(k)
     apothecary(k)
     arch(k, coats)

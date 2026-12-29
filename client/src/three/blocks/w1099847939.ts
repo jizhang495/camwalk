@@ -13,13 +13,15 @@ import {
   type Opening,
   type Point,
 } from './botolphMasonry'
-import { bookcase, books, mahogany, plate, segment } from './pressDisplay'
+import { mahogany, plate, segment } from './pressDisplay'
+import { openDisplay, pressFloor, pressRoom } from './pressRoom'
 import { basket, chalk, diamonds, dormer, gault, pressSash, threshold } from './pressWindows'
 import { BookPrints } from './pressPrints'
 import { pitchedRoof } from './roofPitches'
 import type { BuildingDetail } from './types'
 
 const eaves = 9.61
+const shopLevel = 0.072 // Keep the floor finish 2 mm below the stone step.
 const plinth = '#292728'
 const cornice = 'stock:#947c62'
 const white = 'paintedStock:#eeeae0'
@@ -44,29 +46,25 @@ function upper(k: Kit, w: number, n: number) {
 }
 
 function arcade(k: Kit, w: number, base: number) {
-  // The jamb of the Trinity Street entrance passes behind the first
-  // display, 74 cm from this wall at its closest point.
-  const bays = Array.from({ length: 7 }, (_, i) =>
-    opening(((i - 3) * w) / 7, 1.329, 0.359, 2.91, i === 0 ? 0.667 : 0.783)
-  )
+  const bays = Array.from({ length: 7 }, (_, i) => opening(((i - 3) * w) / 7, 1.329, 0.359, 2.91, 0.25))
   masonry(k, w, base, 3.079, white, bays, chalk)
   const prints = new BookPrints()
   for (const [i, o] of bays.entries()) {
     const x = o.x
-    books(k, prints, o, i)
+    openDisplay(k, prints, o, i)
     segment(k, o, 2.298, 0.467, 0.137, white)
     k.box(x, 2.348, -0.038, o.w, 0.147, 0.19, chalk)
     k.box(x, 2.241, -0.047, o.w, 0.044, 0.134, '#d8d2c8')
     k.box(x, 0.34, -0.046, o.w + 0.123, 0.083, 0.243, chalk)
     panel(k, x, 0.213, 0.003, o.w, 0.119, '#e1ded6')
     prints.panel(x, 1.829, -0.052, 1.087, 0.274)
-    k.box(x, 2.604, -0.143, o.w, 0.428, 0.022, 'glass:#352e2b')
   }
   prints.hang(k)
   // The black foot and horizontal string stop at each aperture.
   for (let i = 0; i <= 7; i++) {
     const l = i ? bays[i - 1].x + bays[0].w / 2 : -w / 2
     const r = i === 7 ? w / 2 : bays[i].x - bays[0].w / 2
+    k.box((l + r) / 2, 1.57, -0.127, r - l, 2.92, 0.235, '#ddd5bf')
     k.box((l + r) / 2, (0.263 + base) / 2, 0.014, r - l, 0.263 - base, 0.051, plinth)
     k.box((l + r) / 2, 2.287, 0.035, r - l, 0.111, 0.094, chalk)
   }
@@ -79,27 +77,17 @@ function arcade(k: Kit, w: number, base: number) {
 // Broad segmental arch with a recessed glazed pair of doors. Keep the
 // public approach outside the mapped wall even when the doors look open.
 function doors(k: Kit, w: number, base: number, floor: number) {
-  const arch: Opening = opening(0, 2.561, floor, 2.992, 1.681)
+  const arch: Opening = opening(0, 2.561, floor, 2.992, 0.276)
   masonry(k, w, base, 3.079, chalk, [arch], '#cfc5ae')
   segment(k, arch, 2.316, 0.488, 0.338, chalk, false)
-  // The cabinets are visible through the sidelights. A narrow aisle
-  // behind the central pair of glass doors leads to the back of the shop.
-  panel(k, 0, 1.494, -arch.depth, arch.w, 3.18, '#654b35', 0.37, 0.22)
-  k.box(0, floor + 0.012, -0.844, arch.w, 0.059, 1.683, '#917354')
-  for (const s of [-1, 1]) k.box(s * 0.35, 2.149, -1.117, 0.188, 0.03, 0.271, '!#f4cc79')
-  bookcase(k, opening(0, 0.884, 0.137, 2.053, arch.depth - 0.019), 2, 4)
-  k.box(0, 1.11, -0.134, 2.394, 2.294, 0.012, plate)
-  k.box(0, 0.096, -0.133, 1.125, 0.145, 0.089, mahogany)
-  for (const s of [-1, 1])
-    k.at(0.737 * s, 0, -0.971, -s * 0.741, () => {
-      bookcase(k, opening(0, 0.857, 0.024, 2.515, 0.158), 3 + s, 5)
-      for (const u of [-0.42, 0.42]) k.box(u, 1.269, -0.127, 0.059, 2.508, 0.089, '#8f603c')
-    })
+  panel(k, 0, 1.16, -0.134, 2.394, 2.19, plate)
+  k.box(0, 0.135, -0.133, 1.125, 0.145, 0.089, mahogany)
   const posters = new BookPrints()
   const rise = 0.49
   for (const s of [-1, 1]) {
     const x = (s * (w + arch.w)) / 4,
       width = (w - arch.w) / 2
+    k.box(x, 1.57, -0.139, width, 2.92, 0.26, '#ddd5bf')
     k.box(x, (0.217 + base) / 2, 0.014, width, 0.217 - base, 0.049, plinth)
     for (let i = 0; i < 6; i++) panel(k, x, 0.295 + i * 0.39, 0.012, width, 0.023, '#a8a295')
     k.box(x, 2.291, 0.033, width, 0.144, 0.093, chalk)
@@ -110,12 +98,13 @@ function doors(k: Kit, w: number, base: number, floor: number) {
     k.box(s * 0.931, 0.182, -0.093, 0.627, 0.408, 0.138, mahogany)
     panel(k, s * 0.926, 0.183, -0.017, 0.495, 0.304, '#5f483a')
     panel(k, s * 0.926, 0.183, -0.014, 0.446, 0.252, mahogany)
-    k.box(s * 0.031, 1.11, -0.085, 0.059, 2.25, 0.071, mahogany)
+    k.box(s * 0.031, 1.11, -0.107, 0.059, 2.25, 0.111, mahogany)
     k.box(s * 0.124, 1.034, -0.038, 0.038, 0.359, 0.051, 'metal:#dfb865')
     for (const high of [0.868, 1.191]) k.box(s * 0.124, high, -0.081, 0.031, 0.034, 0.105, 'metal:#b78a42')
     k.box(s * 0.943, 1.429, -0.052, 0.465, 0.811, 0.021, '#d3c4a4')
     posters.panel(s * 0.943, 1.061, -0.031, 0.407, 0.733, s > 0 ? 2 : 17)
   }
+  pressRoom(k, posters, floor + shopLevel)
   posters.hang(k)
   k.box(0, 2.427, -0.109, arch.w, 0.414, 0.163, mahogany)
   k.box(0, 2.752, -0.162, arch.w, 0.337, 0.092, mahogany)
@@ -156,7 +145,12 @@ export default {
   mass(k, site) {
     const p = site.points
     if (p.length !== 8 || p[6][0] !== 34.79 || p[7][1] !== -174.43) return false
-    elevation(k, site, p[4], p[6], (w, b, g) => trinity(k, w, b, g(0)))
+    let floor = 0
+    elevation(k, site, p[4], p[6], (w, b, g) => {
+      floor = g(0)
+      trinity(k, w, b, floor)
+    })
+    pressFloor(k, p, floor + shopLevel)
     elevation(k, site, p[6], p[7], (w, b) => {
       upper(k, w, 7)
       arcade(k, w, b)

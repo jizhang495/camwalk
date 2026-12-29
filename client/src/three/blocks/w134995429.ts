@@ -328,7 +328,7 @@ function grocer(k: Kit, w: number) {
 
 const model: BuildingDetail = {
   id: 'w134995429',
-  shopOpening: { from: [1462.6, 520.6], to: [1452.9, 514.5], head: 2.73 },
+  shopOpenings: [{ from: [1462.6, 520.6], to: [1452.9, 514.5], head: 2.73 }],
   name: 'Al-Amin',
   aliases: ['Al Amin', '100A–102A Mill Road', '100A Mill Road', '102A Mill Road'],
   view: [1463.4, 508.4, 1457.75, 517.55, 3.9],
