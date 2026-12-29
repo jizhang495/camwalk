@@ -94,11 +94,9 @@ export const photoCrops: Record<string, PhotoCrop> = {
   '/queens/bridge.jpg': trim(1920, 1440, 0, 192, 192, 512),
   // Keep the full books and market-passage photos for the reflection shader.
   '/sidney-north/blue-boar.jpg': trim(1920, 1440, 0, 0, 64, 384),
-  '/sidney-north/book-upper.jpg': trim(960, 1446, 0, 320, 576, 512),
   '/sidney-north/fopp.jpg': trim(960, 720, 0, 64, 384, 192),
   '/sidney-north/hobbs.jpg': trim(960, 720, 320, 192, 128, 192),
   '/sidney-north/posters.jpg': trim(960, 720, 192, 192, 320, 192),
-  '/sidney-north/stationer.jpg': trim(960, 641, 256, 256, 512, 128),
   '/sidney-north/tea.jpg': trim(960, 720, 0, 64, 448, 128),
   '/trinity/gate.jpg': trim(1920, 2261, 320, 320, 384, 192),
   '/trinity/pier.jpg': trim(960, 757, 256, 0, 256, 64),

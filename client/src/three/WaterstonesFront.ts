@@ -1,7 +1,8 @@
 import type { Kit } from './kit'
-import { opening, panel, stroke } from './blocks/botolphMasonry'
+import { opening, panel, sheet, stroke, type Point } from './blocks/botolphMasonry'
 import { book, bookcase } from './blocks/pressDisplay'
 import { BookPrints } from './blocks/pressPrints'
+import { windowGlass } from './wallPanel'
 
 // The west entrance of Hobson's Passage at Waterstones, 22 Sidney St.
 // Local X is measured from the north end of w135595983. The surveyed
@@ -293,14 +294,197 @@ function bookshop(k: Kit, w: number) {
     k.box(c, y, 0.112, wide, h, d, ashlar)
 }
 
+// 5737489 shows the tall four-light bays. 4899873 shows the smaller
+// third-storey windows above them and the uninterrupted grey brick parapet.
+const frame = '#303136',
+  cream = 'honedStone:#e4ded3',
+  iron = 'enamel:#28292d'
+
+function casement(k: Kit, sill: number, width: number, height: number, seed: number, upper: boolean) {
+  const y = sill + height / 2
+  k.box(0, y, 0.053, width + 0.06, height + 0.06, 0.049, frame)
+  windowGlass(
+    k,
+    0,
+    y,
+    0.082,
+    width - 0.046,
+    height - 0.06,
+    seed,
+    false,
+    upper ? 'glass:#494b52' : 'glass:#80716a'
+  )
+  for (const side of [-1, 1]) {
+    const x = side * (width / 2 + 0.105)
+    k.box(x, y, 0.109, 0.21, height + 0.08, 0.174, cream)
+    k.box(x - side * 0.087, y, 0.197, 0.044, height, 0.05, pale)
+    k.box(side * width * 0.25, y, 0.099, 0.024, height, 0.034, frame)
+  }
+  const rows = upper ? 6 : 8
+  for (let i = 1; i < rows; i++) k.box(0, sill + (height * i) / rows, 0.091, width, 0.027, 0.043, frame)
+  k.box(0, y, 0.112, 0.081, height, 0.062, frame)
+  for (const edge of [sill - 0.045, sill + height + 0.08])
+    k.box(0, edge, 0.123, width + 0.444, 0.15, 0.206, cream)
+  if (upper) {
+    k.box(0, sill + height + 0.149, 0.16, 0.32, 0.338, 0.208, pale)
+    k.box(0, sill + height + 0.294, 0.18, 0.402, 0.063, 0.258, cream)
+  } else {
+    k.box(0, sill + height + 0.178, 0.148, width + 0.51, 0.077, 0.242, stone)
+    k.box(0, sill + height + 0.267, 0.174, width + 0.627, 0.108, 0.338, cream)
+  }
+}
+
+// A stepped circular reveal keeps the glass behind the stone lip even at
+// the oblique angle from Hobson's Passage. The leaf carving is simplified.
+function roundel(k: Kit) {
+  const point = (angle: number, r: number, z: number): Point => [r * Math.cos(angle), r * Math.sin(angle), z]
+  const profile = [
+    [0.39, 0.062],
+    [0.39, 0.201],
+    [0.436, 0.231],
+    [0.533, 0.183],
+    [0.565, 0.038],
+  ]
+  for (let i = 0; i < 24; i++) {
+    const a = (i * Math.PI) / 12,
+      b = ((i + 1) * Math.PI) / 12
+    for (let j = 1; j < profile.length; j++) {
+      const [r, z] = profile[j - 1],
+        [R, Z] = profile[j]
+      sheet(k, point(a, r, z), point(a, R, Z), point(b, R, Z), point(b, r, z), j === 1 ? stone : cream)
+    }
+  }
+  k.cyl(0, 0, 0.069, 0.397, 0.397, 0.025, 'glass:#616776', 24, Math.PI / 2)
+  for (const a of [0, Math.PI / 2]) k.box(0, 0, 0.101, 0.786, 0.033, 0.032, frame, 0, 0, a)
+  for (const s of [-1, 1]) {
+    k.box(s * 0.508, -0.332, 0.118, 0.151, 0.713, 0.137, cream, 0, 0, s * 0.49)
+    for (const [x, y, r] of [
+      [0.684, -0.451, 0.116],
+      [0.48, 0.159, 0.097],
+      [0.367, 0.365, 0.081],
+    ]) {
+      k.cyl(s * x, y, 0.152, r, r, 0.115, pale, 12, Math.PI / 2)
+      k.cyl(s * x, y, 0.219, r * 0.51, r * 0.51, 0.027, stone, 12, Math.PI / 2)
+    }
+  }
+  for (let i = -2; i <= 2; i++)
+    k.box(
+      i * 0.099,
+      0.527 - i * i * 0.013,
+      0.202,
+      0.092,
+      0.295 - Math.abs(i) * 0.053,
+      0.127,
+      cream,
+      0,
+      0,
+      -i * 0.226
+    )
+}
+
+function bookBalcony(k: Kit) {
+  const z = 0.517
+  const top = (x: number) => 0.841 + 0.23 * Math.exp(-8 * x * x)
+  k.box(0, 0, 0.289, 1.905, 0.082, 0.524, iron)
+  for (const s of [-1, 1]) {
+    for (const x of [0.922, 0.324]) k.box(s * x, top(x) / 2, z, 0.036, top(x), 0.039, iron)
+    for (const y of [0.144, 0.841]) k.box(s * 0.922, y, 0.336, 0.038, 0.034, 0.389, iron)
+    k.box(s * 0.922, 0.418, 0.325, 0.028, 0.825, 0.031, iron)
+  }
+  k.box(0, 0.144, z, 1.863, 0.034, 0.037, iron)
+  // Raised centre and paired scrolls set between four square uprights.
+  for (let i = -5; i < 5; i++) {
+    const a = i * 0.185,
+      b = (i + 1) * 0.185
+    k.rod(a, top(a), z, b, top(b), z, 0.024, iron, 6)
+  }
+  for (const x of [-0.622, 0, 0.622]) {
+    const h = top(x) - 0.144
+    for (const s of [-1, 1]) {
+      let u = x,
+        v = 0.144
+      for (let i = 1; i <= 10; i++) {
+        const a = (i * Math.PI) / 10
+        const next = x + s * 0.267 * Math.sin(a * 2),
+          y = 0.144 + (h * i) / 10
+        stroke(k, u, v, next, y, z, 0.028, iron)
+        u = next
+        v = y
+      }
+    }
+    k.box(x, 0.144 + h / 2, z, 0.086, 0.086, 0.048, iron, 0, 0, Math.PI / 4)
+  }
+}
+
+function upperFront(k: Kit, w: number) {
+  // The pale brick darkens unevenly above the stone ledge, especially
+  // below the bracket. Keep the same metre UVs through every course.
+  const brick = 'paintedStock:#c7c3c0'
+  const column = (i: number) => {
+    const x = (w * i) / 24
+    const mark = 0.13 * Math.cos(i * 4.3) - (x > 10.1 ? 0.08 : 0)
+    const points: Point[] = [
+      [x, 4.26, 0.037],
+      [x, 4.67 - mark, 0.037],
+      [x, 5.51 - mark, 0.037],
+      [x, 14.7, 0.037],
+    ]
+    return { points, tint: [0.606 + mark, 0.849 + mark * 0.65, 1 + mark * 0.16, 1] }
+  }
+  let left = column(0)
+  for (let i = 1; i <= 24; i++) {
+    const right = column(i)
+    for (let j = 0; j < 3; j++) {
+      const a = left.points[j],
+        b = right.points[j],
+        c = right.points[j + 1],
+        d = left.points[j + 1]
+      k.tri(a, b, c, brick, undefined, [left.tint[j], right.tint[j], right.tint[j + 1]])
+      k.tri(a, c, d, brick, undefined, [left.tint[j], right.tint[j + 1], left.tint[j + 1]])
+    }
+    left = right
+  }
+  // Pale pentagonal box on the pier between the last window and the blade.
+  k.cyl(w * 0.708, 5.407, 0.112, 0.221, 0.221, 0.164, '#938c7f', 5, -Math.PI / 2)
+  k.cyl(w * 0.708, 5.407, 0.213, 0.207, 0.207, 0.044, '#e9e6d6', 5, -Math.PI / 2)
+  for (const [i, u] of [0.191, 0.372, 0.59].entries()) {
+    const x = w * u
+    k.at(x, 0, 0, 0, () => {
+      casement(k, 4.358, 1.486, 2.979, 4 + i, false)
+      casement(k, 10.352, 1.311, 2.389, 9 + i, true)
+    })
+    k.at(x, 8.267, 0, 0, () => roundel(k))
+    k.at(x, 4.32, 0, 0, () => bookBalcony(k))
+  }
+}
+
+// The north opening belongs to Vinyl. The 2018 picture shows an older
+// tenant, so only the stone surround and dark recessed entrance follow it.
+function clubBay(k: Kit, w: number) {
+  const x = w * 0.121,
+    width = w * 0.202 - 0.32
+  k.box((w * leftJamb) / 2, 1.984, 0.019, w * leftJamb, 3.968, 0.051, ashlar)
+  k.box(x, 1.19, 0.061, width, 2.38, 0.041, '#262327')
+  for (const side of [-1, 1]) {
+    const centre = x + side * width * 0.25
+    panel(k, centre, 1.36, 0.085, width * 0.46, 1.793, 'glass:#292730')
+    k.box(x + side * (width / 2 - 0.056), 1.196, 0.127, 0.116, 2.392, 0.163, frame)
+    k.box(x + side * 0.109, 1.121, 0.111, 0.027, 0.45, 0.039, 'metal:#9c938d')
+  }
+  k.box(x, 2.778, 0.133, width, 0.834, 0.169, frame)
+  k.sign(x, 2.778, 0.223, width * 0.48, 0.424, 'VINYL', 'transparent', '#f5ebe0', 0, lettering)
+  k.box(x, 3.23, 0.123, width, 0.086, 0.249, cream)
+}
+
 export function waterstonesFront(k: Kit, w: number) {
+  upperFront(k, w)
+  clubBay(k, w)
   bookshop(k, w)
   const left = 11.834,
     right = 14.731,
     centre = (left + right) / 2,
     opening = right - left
-  const start = rightJamb * w,
-    span = w - start
+  const start = rightJamb * w
   for (const [a, b] of [
     [start, left],
     [right, w - 0.012],
@@ -316,6 +500,8 @@ export function waterstonesFront(k: Kit, w: number) {
   }
   k.at(11.252, 0, 0, 0, () => consoleStone(k))
   k.box(centre, 3.858, 0.098, opening, 0.201, 0.159, ashlar)
+  // The moulded cornice runs continuously from the club to the passage.
+  k.box(w / 2, 4.08, 0.038, w, 0.354, 0.095, ashlar)
   for (const [y, h, d] of [
     [3.966, 0.062, 0.23],
     [4.087, 0.161, 0.146],
@@ -323,8 +509,8 @@ export function waterstonesFront(k: Kit, w: number) {
     [4.225, 0.061, 0.339],
     [4.291, 0.076, 0.412],
   ])
-    k.box(w - span / 2, y, 0.118, span, h, d, y === 4.156 ? shadow : ashlar)
-  k.rod(start, 3.963, 0.182, w - 0.017, 3.963, 0.182, 0.085, stone, 12)
+    k.box(w / 2, y, 0.118, w, h, d, y === 4.291 ? 'portland:#a4a08d' : y === 4.156 ? shadow : ashlar)
+  k.rod(0.017, 3.963, 0.182, w - 0.017, 3.963, 0.182, 0.085, stone, 12)
   // The passage sign is lettered in Hugh Venables' Geograph 3363287
   // but looks blank in 5737489. Keep it secondary to the glazed fascia.
   const board = '#29292e'

@@ -2,32 +2,40 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { foliage, leafyShrub } from '../plants'
 import type { Hole } from '../regional/downingEast'
-import {
-  archRing,
-  archTop,
-  curve,
-  deck,
-  foot,
-  joinery,
-  light,
-  onWall,
-  plate,
-  white,
-} from '../regional/howardParts'
+import { curve, deck, foot, joinery, light, onWall, plate, white } from '../regional/howardParts'
 import { steps } from '../regional/places/plans/hotelRow'
-import { panel } from './botolphMasonry'
+import { panel, sheet } from './botolphMasonry'
+import { radialStock } from './radialStock'
 
 // No. 17 and the coach arch seen from the south, Geograph 7185745,
 // N Chadwick, 24 December 2021. The inner pattern and depths are estimates.
+const segments = 24
+const lip = 0.21
+
+// The brick face turns under the arch, with a dark lining farther in.
+function hotelHead(k: Kit, hole: Hole, spring: number, width: number, brick: string, rubbed: string) {
+  const { x, w, head, depth = 0.16 } = hole
+  const arc = (extra: number) => curve(x, w / 2 + extra, spring, head - spring + extra, segments)
+  const inner = arc(0)
+  const back = -Math.min(lip, depth)
+  radialStock(k, inner, arc(width), rubbed, { front: 0.014, back, rim: 0 })
+  for (let i = 1; i < inner.length; i++) {
+    const a = inner[i - 1],
+      b = inner[i]
+    plate(k, [a, b, [b[0], head], [a[0], head]], 0, brick)
+    if (depth > lip)
+      sheet(k, [...b, back], [...a, back], [...a, -depth], [...b, -depth], 'matte:#454343', 1, 0.52)
+  }
+}
+
 export function hotelDoor(k: Kit, entry: Hole, brick: string, rubbed: string) {
   const spring = 3.35
-  archTop(k, entry, entry.head - spring, brick, joinery)
-  archRing(k, entry.x, entry.w / 2, spring, entry.head - spring, 0.3, rubbed)
+  hotelHead(k, entry, spring, 0.3, brick, rubbed)
   // Fan and sidelights sit forward of the dark inner leaves. The timber
   // returns fill the difference in depth either side of those leaves.
   k.at(entry.x, 0, -(entry.depth ?? 0.16), 0, () => {
     const outer = curve(0, 1.235, spring + 0.066, 0.594, 16)
-    plate(k, [...curve(0, 1.35, spring, 0.75)].reverse(), 0, joinery)
+    plate(k, curve(0, 1.35, spring, 0.75, segments).reverse(), 0, joinery)
     plate(k, [...outer].reverse(), 0.012, 'glass:#333b38')
     // Overlapping bowed bars and a fine bead on the outer ellipse.
     const arc = (points: Vec2[], r: number) => {
@@ -71,16 +79,15 @@ export function hotelDoor(k: Kit, entry: Hole, brick: string, rubbed: string) {
   })
 }
 
-/** Leave a short brick edge and line the rest of each return with
- * blue-grey painted brick. The gate leaves fold back inside the arch. */
-export const reveal = 0.105
+// The shell closes the first centimetre. The exposed brick jamb and
+// blue-grey painted return share the rest without overlapping it.
+export const reveal = 0.01
 export function coachPassage(k: Kit, arch: Hole, brick: string, rubbed: string) {
   const half = arch.w / 2,
     rise = 0.68,
     spring = arch.head - rise,
     back = -(arch.depth ?? 2.6) + 0.02
-  archTop(k, arch, rise, brick, 'matte:#343539')
-  archRing(k, arch.x, half, spring, rise, 0.34, rubbed)
+  hotelHead(k, arch, spring, 0.34, brick, rubbed)
   panel(k, arch.x, arch.head / 2, back, arch.w, arch.head, 'matte:#23211f')
   panel(k, arch.x, 1.25, back + 0.02, 1.5, 2.3, 'glass:#2c2a26')
   for (const s of [-0.5, 0, 0.5]) k.box(arch.x + s * 1.5, 1.25, back + 0.05, 0.08, 2.4, 0.06, 'matte:#4a3423')
@@ -88,13 +95,29 @@ export function coachPassage(k: Kit, arch: Hole, brick: string, rubbed: string) 
   deck(k, { x: [arch.x - half, arch.x + half], z: [back, 0] }, 0.02, 'flags:#a69c8c')
   for (const s of [-1, 1]) {
     const x = arch.x + s * half
-    onWall(k, [x, s < 0 ? -reveal : back], [x, s < 0 ? back : -reveal], (w) => {
-      panel(k, w / 2, spring / 2, 0, w, spring, 'paintedStock:#9fadb5', 0.76, 1)
-      k.box(w / 2, 0.086, 0.006, w, 0.143, 0.026, 'paintedStock:#747e81')
+    const jamb = spring - 0.21
+    onWall(k, [x, s < 0 ? -reveal : -lip], [x, s < 0 ? -lip : -reveal], (w) => {
+      // The worn return is darker towards the springing than at the foot.
+      panel(k, w / 2, jamb / 2, 0, w, jamb, 'stock:#a69f94:#897b67:0.63', 0.82, 0.41)
+    })
+    k.box(x + s * 0.16, spring - 0.105, -0.098, 0.332, 0.21, 0.224, 'honedStone:#736552')
+    onWall(k, [x, s < 0 ? -lip : back], [x, s < 0 ? back : -lip], (w) => {
+      // Shade towards the closed lobby, symmetrically on both walls.
+      sheet(
+        k,
+        [0, spring, 0],
+        [0, 0, 0],
+        [w, 0, 0],
+        [w, spring, 0],
+        'paintedStock:#828887',
+        s < 0 ? 0.88 : 0.43,
+        s < 0 ? 0.43 : 0.88
+      )
+      k.box(w / 2, 0.086, 0.006, w, 0.143, 0.026, 'paintedStock:#626969')
       k.box(w / 2, spring - 0.034, 0.014, w, 0.069, 0.04, 'enamel:#3c4447')
     })
-    k.box(arch.x + s * 1.21, 1.18, -1.1, 0.06, 2.3, 1.15, 'matte:#7c8f99')
-    k.box(arch.x + s * 1.17, 1.18, -1.1, 0.02, 0.1, 1.1, 'matte:#64757e')
+    k.box(arch.x + s * 1.21, 1.18, -1.1, 0.06, 2.3, 1.15, 'matte:#606b6e')
+    k.box(arch.x + s * 1.17, 1.18, -1.1, 0.02, 0.1, 1.1, 'matte:#4c565b')
   }
 }
 

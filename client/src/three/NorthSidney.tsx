@@ -12,6 +12,7 @@ import { sidneyPhotos } from './sidneyPhotos'
 import { length, yawOf } from './streetPlan'
 import { bicycle } from './furniture'
 import { waterstonesFront, waterstonesThreshold } from './WaterstonesFront'
+import { rymanFront } from './rymanFront'
 import { woollenMill } from './woollenMill'
 import { greenStreetReturn } from './greenStreetReturn'
 import { sidneyCafe, sidneyCafeBlade, sidneyCafeMenu } from './sidneyCafe'
@@ -140,29 +141,6 @@ type Plate = { file: string; wall: Wall; height: number; gain: number; paint: (p
 // recede. Split around occluding passers-by and repeat clear glazing.
 export const northSidneyPlates: Plate[] = [
   {
-    file: 'books',
-    wall: books,
-    height: 720,
-    gain: 1.06,
-    paint(p) {
-      p.patch(books, 0, 1, 4.27, 7.94, [64, 98, 781, -18, 815, 230, 53, 319])
-      p.patch(books, 0, 1, 2.79, 4.27, [53, 319, 815, 230, 825, 344, 46, 394])
-      // Keep the neighbouring shop to the north. The bookshop's displays,
-      // recessed doors and lettered transom now stand in front of the wall.
-      p.patch(books, 0, 0.231, 2.1, 2.79, [46, 394, 198, 385, 196, 424, 42, 430])
-      p.patch(books, 0, 0.231, 0, 2.1, [54, 430, 171, 424, 164, 486, 51, 480])
-    },
-  },
-  {
-    file: 'book-upper',
-    wall: books,
-    height: 1446,
-    gain: 1.04,
-    paint(p) {
-      p.patch(books, 0, 1, 7.94, 14.7, [84, 614, 283, 424, 280, 738, 68, 855])
-    },
-  },
-  {
     file: 'sidney-house',
     wall: house,
     height: 1440,
@@ -258,21 +236,6 @@ export const northSidneyPlates: Plate[] = [
       }
       // Pub and theatre direction board around the corner above the fascia.
       p.patch(sideWindow, 0.616, 0.753, 4.01, 6.78, [214, 0, 256, 0, 256, 164, 211, 166], 0.121)
-      p.level = base(ryman)
-      p.patch(ryman, 0, 1, 0, 3.78, [601, 286, 675, 320, 672, 450, 600, 460])
-      // Use the actual shop's window stock behind the rails. Split the
-      // glazed run around the projecting courier board on the pavement.
-      p.patch(ryman, 0.01, 0.42, 0.21, 2.65, [601, 330, 659, 347, 658, 425, 601, 425], 0.083)
-      p.patch(ryman, 0.721, 0.99, 0.21, 2.65, [627, 339, 668, 349, 668, 449, 627, 453], 0.083)
-    },
-  },
-  {
-    file: 'stationer',
-    wall: ryman,
-    height: 641,
-    gain: 1.15,
-    paint(p) {
-      p.patch(ryman, 0.43, 0.715, 0.19, 2.76, [332, 333, 358, 338, 359, 437, 329, 442], 0.084)
     },
   },
   {
@@ -534,14 +497,19 @@ function details(k: Kit) {
   }
   at(books, (w) => {
     pipes(w, 14.7)
-    cap(w, 4.25, limestone, 0.46)
-    cap(w, 4.02, limestone, 0.26)
     posts(w, [0.02, 0.222], 4, limestone, 0.32)
     waterstonesFront(k, w)
-    cap(w, 7.94, limestone)
-    for (const u of [0.191, 0.372, 0.59]) balcony(w * u, 4.32, 1.55)
-    // Register the projecting blade to its fixing on the photographed pier.
-    sign(w * 0.834, 4.87, 'W', '#28272a', '#f9eee3')
+    // The pair of long fittings either side of the blade in Geograph
+    // 5737489 are joined across the top of its single central bracket.
+    const x = w * 0.834
+    sign(x, 4.87, 'W', '#28272a', '#f9eee3')
+    k.box(x, 5.269, 0.07, 0.104, 0.281, 0.08, iron)
+    for (const z of [0.364, 1]) k.rod(x - 0.361, 5.28, z, x + 0.361, 5.28, z, 0.019, iron)
+    for (const side of [-1, 1]) {
+      const u = x + side * 0.355
+      k.box(u, 5.257, 0.683, 0.076, 0.081, 0.822, iron)
+      k.box(u, 5.215, 0.683, 0.054, 0.012, 0.761, '#c6bca1')
+    }
   })
   at(books, (w) => waterstonesThreshold(k, w), 0)
   at(entrance, (w) => {
@@ -572,44 +540,7 @@ function details(k: Kit) {
       cap(w, 3.786, iron, 0.304)
       cap(w, 10.28, limestone, 0.4)
       cap(w, 7.136, limestone, 0.22)
-      if (wall === ryman) {
-        k.box(w * 0.5, 0.126, 0.108, w, 0.253, 0.209, '#4f4540')
-        k.box(w * 0.5, 2.64, 0.133, w, 0.11, 0.23, '#52251f')
-        for (const u of [0.08, 0.21, 0.326, 0.564, 0.776, 0.924]) {
-          k.rod(w * u, 2.506, 0.181, w * u, 2.642, 0.13, 0.016, iron)
-          k.cyl(w * u, 2.492, 0.182, 0.045, 0.083, 0.072, '!#fff1d2', 10)
-        }
-        // Stationery displays and rails flank the glazed door.
-        const stock = ['#49596e', '#ded3bb', '#6f3031', '#be895a', '#547271', '#c3b890', '#a05038']
-        for (const u of [0.199, 0.855]) {
-          const left = w * u - 0.77
-          for (const x of [w * u - 0.813, w * u + 0.813]) k.box(x, 0.677, 0.147, 0.045, 0.941, 0.136, iron)
-          for (let row = 0; row < 3; row++) {
-            const y = 0.389 + row * 0.341
-            k.box(w * u, y, 0.159, 1.68, 0.042, 0.134, iron)
-            for (let j = 0; j < 18; j++) {
-              const x = left + j * 0.091,
-                h = 0.214 + Math.sin(j * 5 + row) * 0.033
-              const color = stock[(j * 3 + row + Math.floor(u * 10)) % stock.length]
-              k.box(x, y + h / 2 + 0.02, 0.158, 0.087, h, 0.112, color)
-              k.box(x, y + h - 0.03, 0.218, 0.069, 0.031, 0.006, '#e0d8c0')
-            }
-          }
-        }
-        for (const [x, width] of [
-          [0.216, 0.41],
-          [0.858, 0.264],
-        ]) {
-          for (const pos of [x - 0.5 * width, x + 0.5 * width])
-            k.box(w * pos, 1.41, 0.163, 0.039, 2.345, 0.136, iron)
-        }
-        k.box(w * 0.58, 1.469, 0.149, 0.061, 2.5, 0.092, '#472a26')
-        for (const u of [0.461, 0.698]) k.rod(w * u, 0.82, 0.234, w * u, 1.56, 0.234, 0.021, iron)
-        k.box(w * 0.5, 3.18, 0.096, w, 1.05, 0.161, '#bb2520')
-        k.sign(w * 0.5, 3.18, 0.183, w * 0.48, 0.772, 'Ryman', '#bb2520', '#fffdf1')
-        posts(w, [0, 0.43, 0.721, 0.998], 2.65, '#992321', 0.102)
-        sign(w * 0.89, 3.32, 'Ryman', '#b82620', '#fff7eb')
-      }
+      if (wall === ryman) rymanFront(k, w)
     })
   // Frame the photographed sashes with projecting timber, sills and
   // brick returns. The blind bays along Market Passage stay uninterrupted.
