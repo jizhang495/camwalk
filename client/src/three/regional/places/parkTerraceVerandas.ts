@@ -1,9 +1,12 @@
 import type { Feature } from '../../../geo'
 import type { Kit } from '../../kit'
+import { bench, litter } from '../kiteFurniture'
 import { type Hole, band, lining, panel, pierced } from '../libraryParts'
+import { parked } from '../parkerFurniture'
 import { flatCap, grid } from '../parkSideLights'
 import { pitched, sheet, threshold, walls } from '../placeParts'
 import type { Place } from '../placePainters'
+import { bins, cars, seats, yaw } from './plans/parkTerraceVerandas'
 
 // Nos. 1–6 (1835) and 9–14 (1839–40). The latter entry records
 // eighteen lights and six-panel doors. The appraisal shows how the thin
@@ -162,4 +165,14 @@ function range(k: Kit, site: Feature) {
   })
 }
 
-export default { homes: { w172008805: range, w161131050: range } } satisfies Place
+export default {
+  homes: { w172008805: range, w161131050: range },
+  *paint(k) {
+    parked(k, cars.slice(0, 4))
+    yield
+    parked(k, cars.slice(4))
+    yield
+    for (const p of seats) bench(k, p, yaw)
+    for (const p of bins) litter(k, p, yaw)
+  },
+} satisfies Place

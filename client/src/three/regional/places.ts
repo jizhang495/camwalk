@@ -173,5 +173,8 @@ const fenced = [
   'zionSteps',
   'fenCausewayBanks',
   'mathsCentre-newton',
+  'parkersPieceNorth',
+  'parkTerraceVerandas-bench',
+  'parkTerraceVerandas-bin',
 ]
 export const placeFences = placeGuards.filter(({ id }) => fenced.some((name) => id.startsWith(name + '-')))
