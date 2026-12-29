@@ -1,5 +1,6 @@
 import { buildingLevel } from './foundations'
 import { type Kit, rigid, terrain } from './kit'
+import { foliage, leafCard } from './plants'
 
 // East and west are local +X and -X in the chapel. All facade details face local +Z.
 // The footprint and orientation use OpenStreetMap ways 164848633 and 164708972.
@@ -909,29 +910,67 @@ function screen(k: Kit, section: number) {
   }
 }
 
+// The same limestone as the chapel, with lighter faces on the dressed
+// piers and deeper colour beneath the cornice and at the footings.
+const courtStone = 'portland:#fffefb',
+  courtBase = 'portland:#d9d2c5',
+  carved = 'honedStone:#dccfb9'
+
 // Height and corner radius of each of the cap's octagonal rings.
+export const cupolaNeck = 18.64
+export const cupolaSpire = { base: cupolaNeck + 2.257, height: 2.811 }
 export const cupolaProfile = [
   [15.23, 1.713],
   [15.62, 1.958],
   [16.31, 1.901],
   [16.91, 1.603],
-  [17.53, 0.751],
-  [18.11, 0.31],
+  [17.72, 0.792],
+  [cupolaNeck, 0.514],
 ] as const
 
-function cupola(k: Kit) {
-  k.cyl(0, 11.771, 0, 2.094, 2.094, 0.714, ashlar, 8, 0, pi / 8)
-  k.cyl(0, 13.533, 0, 1.678, 1.678, 3.37, rain, 8, 0, pi / 8)
+// The court windows run down to the sloping seat. The two pairs of
+// perforated panels sit below shallow blind arches and a circular dial.
+function courtDrum(k: Kit, clock: boolean) {
+  k.box(0, 12.566, 1.683, 1.405, 4.96, 0.222, carved)
+  for (const s of [-1, 1]) {
+    const x = s * 0.305
+    k.box(x, 11.389, 1.806, 0.559, 2.265, 0.074, '#261f19')
+    for (let i = 0; i < 6; i++)
+      for (const d of [-1, 1]) foil(k, x + d * 0.139, 10.454 + i * 0.365, 1.869, 0.161, cut)
+    arc(k, x, 12.379, 1.88, 0.263, 0.276, 0.042, pale, 4)
+    k.box(x, 12.982, 1.806, 0.528, 0.824, 0.056, cut)
+    for (const d of [-1, 1]) arc(k, x + d * 0.133, 13.342, 1.861, 0.119, 0.178, 0.038, pale, 4)
+    k.box(x, 12.968, 1.851, 0.045, 0.767, 0.071, pale)
+  }
+  k.box(0, 11.906, 1.825, 0.067, 3.429, 0.142, pale)
+  k.cyl(0, 14.278, 1.813, 0.626, 0.626, 0.081, groove, 16, half)
+  k.cyl(0, 14.278, 1.864, 0.539, 0.539, 0.058, carved, 16, half)
+  for (let j = 0; j < 12; j++) {
+    const a = (pi * j) / 6
+    k.box(0.545 * Math.sin(a), 14.278 + 0.545 * Math.cos(a), 1.894, 0.121, 0.147, 0.052, pale, 0, 0, -a)
+  }
+  if (clock) {
+    k.rod(0, 14.279, 1.926, -0.28, 14.446, 1.926, 0.026, steel, 5)
+    k.rod(0, 14.279, 1.926, 0.383, 14.537, 1.926, 0.022, steel, 5)
+  }
+}
+
+function cupolaDrum(k: Kit) {
+  // Stepped base behind the lower parapet towards Front Court.
+  k.cyl(0, 9.428, 0, 2.278, 2.278, 0.754, rain, 8, 0, pi / 8)
+  k.cyl(0, 9.861, 0, 2.381, 2.381, 0.173, pale, 8, 0, pi / 8)
+  k.cyl(0, 10.071, 0, 1.937, 2.298, 0.321, ashlar, 8, 0, pi / 8)
+  k.cyl(0, 12.594, 0, 1.678, 1.678, 5.171, rain, 8, 0, pi / 8)
   for (let i = 0; i < 8; i++)
     k.at(0, 0, 0, (pi * i) / 4, () => {
-      k.cyl(0.637, 13.638, 1.547, 0.124, 0.124, 3.021, pale, 8)
-      k.at(0, 12.454, 1.577, 0, () => tracery(k, 0.716, 2.155, 2))
+      k.box(0.729, 12.628, 1.678, 0.204, 4.968, 0.344, carved)
+      if (i >= 3 && i <= 5) courtDrum(k, i === 4)
+      else k.at(0, 12.454, 1.577, 0, () => tracery(k, 0.716, 2.155, 2))
     })
-  for (const [y, r] of [
-    [12.093, 1.937],
-    [15.13, 1.986],
-  ])
-    k.cyl(0, y, 0, r, r, 0.226, pale, 8, 0, pi / 8)
+  k.cyl(0, 15.13, 0, 2.054, 2.054, 0.252, pale, 8, 0, pi / 8)
+}
+
+function cupolaCap(k: Kit) {
   // Bulbous cap with a rib down each arris.
   for (let j = 1; j < cupolaProfile.length; j++) {
     const [y, r] = cupolaProfile[j - 1],
@@ -945,91 +984,235 @@ function cupola(k: Kit) {
       k.rod(...p, ...q, 0.061, pale, 6)
     }
   }
-  k.cyl(0, 18.339, 0, 0.221, 0.35, 0.54, pale, 8)
-  k.ball(0, 18.721, 0, 0.285, 0.341, 0.285, cut)
-  k.cyl(0, 19.271, 0, 0.472, 0.48, 2.12, rain, 8, 0, pi / 8)
-  pinnacle(k, 0, 20.138, 0, 0.53, 1.78, true)
+  k.cyl(0, cupolaNeck + 0.052, 0, 0.648, 0.648, 0.182, cut, 8, 0, pi / 8)
+  k.cyl(0, cupolaNeck + 1.161, 0, 0.472, 0.48, 2.12, rain, 8, 0, pi / 8)
+  k.cyl(0, cupolaNeck + 2.202, 0, 0.612, 0.612, 0.149, cut, 8, 0, pi / 8)
+  lodgeSpire(k, cupolaSpire.base, 0.589, cupolaSpire.height)
+}
+
+// The two views in /chapel/gate.jpg and /chapel/porters.jpg both show
+// a long crocketed point and cross above the collar of each pinnacle.
+function lodgeSpire(k: Kit, y: number, r: number, h: number) {
+  const rise = h * 0.741
+  k.cyl(0, y + rise / 2, 0, r * 0.125, r, rise, rain, 8)
+  for (let i = 0; i < 8; i++)
+    k.at(0, y, 0, (i * pi) / 4, () => {
+      for (const t of [0.13, 0.33, 0.53, 0.73, 0.93]) {
+        const z = r * (1 - t * 0.875),
+          u = rise * t,
+          a = 0.204 * r
+        const tip: V = [0, u + a, z + a]
+        const root: V = [0, u - a, z]
+        const left: V = [-a, u, z - a * 0.48],
+          right: V = [a, u, z - a * 0.48]
+        k.tri(root, right, tip, cut)
+        k.tri(tip, left, root, pale)
+        k.tri(left, tip, right, pale)
+      }
+    })
+  k.cyl(0, y + rise, 0, r * 0.319, r * 0.319, h * 0.039, pale, 8)
+  k.box(0, y + h * 0.864, 0, r * 0.26, h * 0.251, r * 0.26, cut)
+  k.box(0, y + h * 0.867, 0, r * 0.852, h * 0.058, r * 0.286, pale)
+  k.cyl(0, y + h * 0.978, 0, 0, r * 0.239, h * 0.088, pale, 6)
+}
+
+function courtPinnacle(k: Kit, foot: number, collar: number, r: number) {
+  const height = collar - foot
+  k.cyl(0, foot + height / 2, 0, r, r, height, carved, 8, 0, pi / 8)
+  k.cyl(0, foot, 0, r, 1.21 * r, 0.31, rain, 8, 0, pi / 8)
+  k.cyl(0, collar, 0, 1.169 * r, 1.169 * r, 0.143, pale, 8, 0, pi / 8)
+  k.cyl(0, collar + 0.41 * r, 0, r, r, r * 0.706, rain, 8, 0, pi / 8)
+  for (let i = 0; i < 8; i++)
+    k.at(0, foot, 0, (i * pi) / 4, () => {
+      // Blind lancets between the raised arrises, below a crenellated band.
+      const z = r * Math.cos(pi / 8)
+      k.box(0.377 * r, height / 2, z, 0.115 * r, height, 0.192 * r, pale)
+      k.box(0, height / 2 - 0.119, z, 0.075 * r, height - 0.311, 0.074 * r, cut)
+      arc(k, 0, height - r * 0.52, z + 0.025, r * 0.307, r * 0.34, 0.056, cut, 3)
+      k.box(0, height + r * 0.836, z * 0.91, r * 0.451, r * 0.325, r * 0.195, pale)
+    })
+  lodgeSpire(k, collar + r * 0.716, r * 0.883, r * 4.416)
+}
+
+// Two narrow lights share a square hood. Only the taller lights between
+// the four main piers have a second pair above a stone transom.
+function courtLights(k: Kit, w: number, h: number, tall: boolean) {
+  const r = w / 2
+  k.box(0, h / 2, 0.032, w + 0.18, h + 0.18, 0.083, groove)
+  k.box(0, h / 2, 0.088, w, h, 0.039, tall ? 'leaded:#50545a' : 'leaded:#555451')
+  k.box(0, h / 2, 0.131, 0.091, h, 0.135, pale)
+  if (tall) k.box(0, h / 2, 0.134, w, 0.101, 0.151, pale)
+  for (const s of [-1, 1]) {
+    k.box(s * (r + 0.056), h / 2, 0.149, 0.122, h + 0.12, 0.198, cut)
+    k.box(s * (r + 0.158), h / 2, 0.128, 0.109, h + 0.21, 0.331, carved)
+    for (const y of tall ? [h / 2, h] : [h]) {
+      const x = (s * r) / 2
+      arc(k, x, y - 0.318, 0.158, r * 0.433, 0.263, 0.065, cut, 5)
+      for (const d of [-1, 1])
+        k.tri(
+          [x + d * r * 0.46, y - 0.316, 0.158],
+          [x + d * r * 0.253, y - 0.272, 0.158],
+          [x + d * r * 0.397, y - 0.172, 0.158],
+          pale
+        )
+    }
+    if (!tall) {
+      k.box(s * (r + 0.233), h - 0.213, 0.183, 0.107, 0.697, 0.411, rain)
+      k.box(s * (r + 0.238), h - 0.557, 0.167, 0.184, 0.077, 0.461, cut)
+    }
+  }
+  k.box(0, h + 0.049, 0.154, w + 0.356, 0.128, 0.308, cut)
+  k.box(0, h + 0.158, 0.188, w + 0.569, 0.106, 0.412, carved)
+  k.box(0, -0.064, 0.187, w + 0.49, 0.138, 0.406, courtStone)
+}
+
+// A clipped climber spreads out above the stone plinth. Most of the
+// foliage sits tight against the wall, clear of the opening and path.
+function courtVine(k: Kit, side: number) {
+  const { core, tints } = foliage('#719352')
+  // Outline of the trained plant, running from its narrow root to the
+  // shoulders that spread beneath the sill. The two sides grow unevenly.
+  const outline = [
+    [-0.37, -0.46, 0.327],
+    [0.69, -0.32, 0.627],
+    [1.19, -0.177, 1.303],
+    [1.431, -0.045, 2.094],
+    [2.565, 0, 2.226],
+    [3.613, 0.031, 2.123],
+    [3.826, 0.058, 1.885],
+  ]
+  for (let j = 1; j < outline.length; j++) {
+    const [y, x, w] = outline[j - 1],
+      [Y, X, W] = outline[j]
+    const edge = (i: number, up: number, centre: number, r: number): V => {
+      const u = i / 4 - 1
+      const z = i === 0 || i === 8 ? 0.008 : 0.441 - 0.22 * u ** 4 + 0.051 * Math.cos(i * 4.16 + up + side)
+      return [side * centre + r * u, up, z]
+    }
+    for (let i = 0; i < 8; i++)
+      quad(k, edge(i, y, x, w), edge(i + 1, y, x, w), edge(i + 1, Y, X, W), edge(i, Y, X, W), core)
+    // Turn the outer sprays over the edges. The others lean away from
+    // the wall at different angles, catching light above the shaded core.
+    const n = Math.ceil((Y - y) * (w + W) * 23)
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n
+      const u = 2 * ((i * 0.618 + j * 0.192) % 1) - 1
+      const a = side + i * 3.745 + j * 1.388
+      const c = Math.cos(a),
+        s = Math.sin(a)
+      const mid = side * (x + (X - x) * t) + u * (w + (W - w) * t)
+      const h = y + (Y - y) * t,
+        z = 0.448 - 0.22 * u ** 4 + 0.04 * s
+      leafCard(
+        k,
+        (across, along) => [
+          mid + 0.175 * across * c + (0.354 * s + u * 0.216) * along,
+          h - 0.175 * across * s + 0.414 * c * along,
+          z + (0.199 + 0.083 * c) * along + 0.094 * across * s,
+        ],
+        tints[(i + j) % 4],
+        [0.64, 1.32]
+      )
+    }
+  }
+}
+
+function courtWing(k: Kit, side: number) {
+  // Carry the west facing back to either jamb, leaving the glass behind
+  // the wall surface. The external hood mould returns only part way down.
+  const centre = -side * 0.205
+  for (const d of [-1, 1]) {
+    const width = 1.989 - d * centre
+    k.box(centre + d * (0.801 + width / 2), 4.522, 0.088, width, 6.521, 0.208, courtStone)
+  }
+  k.box(centre, 2.679, 0.088, 1.602, 2.835, 0.208, courtStone)
+  k.box(centre, 7.064, 0.088, 1.602, 1.437, 0.208, courtStone)
+  k.at(centre, 4.161, 0, 0, () => courtLights(k, 1.174, 2.065, false))
+  plinth(k, 0, 1.176, 0.084, 5.565, 0.251, courtBase)
+  k.box(0, 1.241, 0.118, 5.614, 0.142, 0.321, rain)
+  k.at(-side * 0.285, 0, 0, 0, () => courtVine(k, side))
+  k.at(side * 2.378, 0, 0.137, 0, () => {
+    plinth(k, 0, 8.649, 0, 0.902, 0.796, courtStone)
+    plinth(k, 0, 1.257, 0, 1.071, 0.942, courtBase)
+    k.box(0, 1.259, 0, 1.145, 0.145, 1.076, pale)
+    k.box(0, 7.71, 0, 1.061, 0.164, 0.952, rain)
+    courtPinnacle(k, 8.683, 11.299, 0.419)
+  })
+  // Steep coped west gable. A row of small quatrefoils runs beneath
+  // the larger recessed ornament centred on the peak.
+  k.box(-side * 0.351, 8.154, 0.064, 4.821, 0.503, 0.159, '#a2917d')
+  for (let i = -3; i <= 3; i++) {
+    const x = i * 0.686 - side * 0.351
+    foil(k, x, 8.154, 0.174, 0.304, pale)
+    arc(k, x, 8.047, 0.194, 0.311, 0.319, 0.052, pale, 4)
+    k.box(x, 7.743, 0.212, 0.171, 0.214, 0.335, i % 2 ? cut : carved)
+  }
+  for (const y of [7.834, 8.473]) k.box(0, y, 0.126, 5.579, 0.144, 0.351, carved)
+  k.at(-side * 0.239, 0, 0, 0, () => {
+    k.tri([-2.051, 8.517, 0.096], [2.051, 8.517, 0.096], [0, 10.553, 0.096], courtBase)
+    for (const s of [-1, 1]) {
+      k.box(s * 1.036, 9.532, 0.049, 2.976, 0.198, 0.438, carved, 0, 0, -s * 0.785)
+      k.box(s * 0.931, 9.441, 0.139, 2.648, 0.071, 0.186, groove, 0, 0, -s * 0.785)
+      arc(k, s * 1.13, 8.581, 0.163, 0.429, 0.371, 0.094, carved, 5)
+      foil(k, s * 0.817, 8.747, 0.184, 0.198, pale)
+      k.box(s * 0.436, 8.942, 0.161, 1.129, 0.086, 0.129, carved, 0, 0, s * 0.768)
+    }
+    foil(k, 0, 9.251, 0.143, 0.742, groove)
+    foil(k, 0, 9.251, 0.178, 0.668, pale)
+  })
 }
 
 function lodgeFront(k: Kit) {
-  // The central passage is clear at ground level through the entire depth.
+  // Front Court, looking east in Tonkonog's 8 August 2013 photograph.
+  // Square piers continue into two pairs of fluted octagons above the roof.
   for (const s of [-1, 1]) {
-    const x = s * 4.603
-    k.at(x, 4.084, 0.021, 0, () => tracery(k, 1.439, 5.99, 2))
-    k.box(x, 7.056, 0.189, 1.497, 0.095, 0.139, pale)
-    k.box(x, 10.169, 0.102, 1.917, 0.169, 0.264, rain)
-    k.at(s * 9.757, 0, 0, 0, () => {
-      for (const y of [1.171, 5.478]) k.at(0, y, 0.038, 0, () => tracery(k, 3.437, 2.893, 4))
-      k.box(0, 4.632, 0.129, 5.511, 0.213, 0.424, cut)
-      k.box(0, 4.811, 0.153, 5.511, 0.132, 0.517, pale)
-      k.box(0, 9.056, 0.238, 5.849, 0.318, 0.691, rain)
-      battlements(k, 5.51, 9.396, 6, 0.751)
-      for (const u of [-2.523, 2.523]) {
-        plinth(k, u, 9.25, 0.166, 0.434, 0.441, ashlar)
-        pinnacle(k, u, 9.201, 0.116, 0.352, 2.439)
+    k.at(s * 9.748, 0, 0, 0, () => courtWing(k, s))
+    k.at(s * 4.906, 4.116, 0, 0, () => courtLights(k, 0.972, 3.507, true))
+    k.box(s * 4.477, 4.538, 0.017, 4.964, 6.717, 0.075, courtStone)
+    plinth(k, s * 4.477, 1.188, 0.093, 4.964, 0.313, courtBase)
+    k.box(s * 4.477, 1.24, 0.14, 4.964, 0.144, 0.391, pale)
+    for (const x of [3.638, 6.174]) {
+      const u = s * x
+      plinth(k, u, 9.063, 0.151, 1.536, 0.429, courtStone)
+      plinth(k, u, 1.194, 0.185, 1.583, 0.508, courtBase)
+      k.box(u, 0.479, 0.189, 1.634, 0.073, 0.571, courtStone)
+      k.box(u, 1.253, 0.212, 1.647, 0.151, 0.557, carved)
+      k.at(u, 0, -0.254, 0, () => courtPinnacle(k, 9.196, 12.978, 0.715))
+    }
+    // A small cusped arch forms a bridge. Leave the space beneath open.
+    k.at(s * 4.906, 0, -0.254, 0, () => {
+      k.box(0, 12.146, 0, 1.389, 0.193, 0.414, rain)
+      k.box(0, 12.293, 0, 1.432, 0.113, 0.493, pale)
+      for (const d of [-1, 1]) {
+        arc(k, 0, 11.612, d * 0.142, 0.556, 0.458, 0.098, cut, 6)
+        k.tri([d * 0.558, 11.58, 0.141], [d * 0.316, 11.717, 0.141], [d * 0.518, 11.834, 0.141], cut)
       }
     })
-    plinth(k, s * 4.436, 0.898, 0.115, 4.985, 0.308)
-    k.box(s * 4.436, 0.923, 0.172, 4.985, 0.116, 0.379, pale)
-    // Engaged octagonal shafts, moulded string courses and clustered pinnacles.
-    for (const [u, h] of [
-      [2.535, 16.169],
-      [6.548, 14.631],
-    ]) {
-      k.at(s * u, 0, 0.192, 0, () => {
-        k.cyl(0, (1.38 - footing) / 2, 0, 0.613, 0.613, 1.38 + footing, rain, 8, 0, pi / 8)
-        k.cyl(0, 6.398, 0, 0.482, 0.482, 10.923, ashlar, 8, 0, pi / 8)
-        for (const y of [1.156, 3.323, 5.771, 10.435, 11.513]) {
-          k.cyl(0, y, 0, 0.572, 0.572, 0.139, cut, 8, 0, pi / 8)
-          k.cyl(0, y + 0.116, 0, 0.617, 0.617, 0.111, pale, 8, 0, pi / 8)
-        }
-        for (const v of [-1, 1]) k.cyl(v * 0.219, 6.462, 0.438, 0.059, 0.059, 10.301, pale, 6)
-        pinnacle(k, 0, 11.578, 0, 0.696, h - 11.578, true)
-      })
-    }
-    pinnacle(k, s * 4.637, 11.414, 0.038, 0.376, 2.571, true)
-    for (const y of [3.084, 3.361]) k.box(s * 2.324, y, 0.331, 0.754, 0.16, 0.686, pale)
+    k.box(s * 2.554, 5.793, 0.128, 0.209, 3.556, 0.303, rain)
+    k.box(s * 2.548, 3.997, 0.126, 0.567, 0.14, 0.411, pale)
   }
-  for (const y of [10.511, 11.288]) {
-    k.box(0, y, 0.094, 13.53, 0.194, 0.418, rain)
-    k.box(0, y + 0.154, 0.126, 13.72, 0.103, 0.491, pale)
+  for (const y of [7.941, 9.016]) {
+    k.box(0, y, 0.194, 13.932, 0.117, 0.42, cut)
+    k.box(0, y + 0.106, 0.224, 14.016, 0.117, 0.497, pale)
   }
-  for (let i = -5; i <= 5; i++) {
-    k.box(i * 1.102, 10.962, 0.101, 0.975, 0.476, 0.168, cut)
-    foil(k, i * 1.102, 10.962, 0.213, 0.195, pale)
+  // Seven relief panels between the inner piers and one above each light.
+  for (const x of [-4.906, -2.4, -1.6, -0.8, 0, 0.8, 1.6, 2.4, 4.906]) {
+    k.box(x, 8.541, 0.079, 0.761, 0.765, 0.188, '#988571')
+    foil(k, x, 8.541, 0.203, 0.373, pale)
+    foil(k, x, 8.541, 0.224, 0.167, pale)
+    k.cyl(x, 8.541, 0.214, 0.082, 0.082, 0.115, pale, 8, half)
   }
-  battlements(k, 13.479, 11.516, 14, 0.762)
-  // Carved heraldic panel in a stone recess above the arch.
-  k.box(0, 8.193, 0.079, 4.11, 4.352, 0.178, rain)
-  for (const y of [5.942, 6.718, 9.543]) {
-    k.box(0, y, 0.143, 4.219, 0.13, 0.326, cut)
-    k.box(0, y + 0.094, 0.182, 4.261, 0.083, 0.361, pale)
-  }
+  // Stone frame around the surviving heraldic relief. Keep all the
+  // ornament above the four-centred arch and outside its clear width.
+  k.box(0, 6.593, 0.079, 4.12, 2.174, 0.178, courtBase)
+  for (const x of [-1.31, 0, 1.31]) arc(k, x, 7.176, 0.243, 0.594, 0.399, 0.086, carved, 6)
+  k.box(0, 7.713, 0.181, 4.509, 0.154, 0.331, cut)
   for (const d of [-1, 1]) {
-    k.cyl(1.978 * d, 8.219, 0.224, 0.108, 0.108, 4.388, pale, 8)
-    k.cyl(0.751 * d, 8.219, 0.201, 0.055, 0.055, 4.388, cut, 8)
+    k.cyl(2.062 * d, 5.891, 0.224, 0.114, 0.114, 3.59, pale, 8)
+    k.cyl(0.657 * d, 6.57, 0.201, 0.057, 0.057, 2.103, cut, 8)
+    plinth(k, d * 2.404, 3.257, 0.041, 0.127, 0.123, rain)
   }
-  for (let s of [-1, 1]) {
-    k.at(s * 2.546, 2.758, 0.711, 0, () => {
-      k.rod(0, 0, 0, 0, 0.178, 0.481, 0.036, steel)
-      k.cyl(0, 0.214, 0.484, 0.214, 0.214, 0.061, steel, 6)
-      k.cyl(0, 0.491, 0.484, 0.19, 0.164, 0.527, '!#ffce7a', 6)
-      k.cyl(0, 0.858, 0.484, 0.054, 0.286, 0.218, steel, 6)
-      k.cyl(0, 1, 0.484, 0.019, 0.093, 0.183, steel, 6)
-      for (let i = 0; i < 6; i++)
-        k.rod(
-          0.169 * Math.sin((i * pi) / 3),
-          0.221,
-          0.484 + 0.169 * Math.cos((i * pi) / 3),
-          0.193 * Math.sin((i * pi) / 3),
-          0.769,
-          0.484 + 0.193 * Math.cos((i * pi) / 3),
-          0.014,
-          steel,
-          6
-        )
-    })
-  }
+  arc(k, 0, 3.257, 0.103, 2.341, 2.236, 0.127, rain, 12)
 }
 
 // Parade elevation. A recessed split sash and a pair of broad piers
@@ -1111,15 +1294,23 @@ function lodge(k: Kit) {
   const r = 1.995,
     depth = lodgePlan.depth
   for (const s of [-1, 1]) {
-    plinth(k, s * 4.477, 11.386, 0, 4.964, depth, ashlar)
-    plinth(k, s * 9.748, 9.422, -0.821, 5.583, depth - 1.642, ashlar)
-    k.box(s * 9.748, 9.479, -0.821, 5.581, 0.19, depth - 1.641, lead)
+    plinth(k, s * 4.477, 9.071, 0, 4.964, depth, ashlar)
+    // The one-metre survey peaks around 9.9 m on both wings. Keep the
+    // higher gable and parapet towards the Parade, above the short returns.
+    const x = s * 9.748
+    plinth(k, x, 8.617, -0.821, 5.583, depth - 1.642, ashlar)
+    k.box(x, 9.021, 2.795, 5.583, 0.815, 0.339, ashlar)
+    k.box(x, 8.638, -0.821, 5.581, 0.083, depth - 1.641, lead)
+    for (const d of [-1, 1])
+      k.box(x - s * 0.239 + d * 0.965, 9.391, -0.812, 2.452, 0.116, 7.398, lead, 0, 0, -d * 0.663)
     k.at(s * 12.548, 0, -0.822, s * half, () => {
       for (const v of [-1, 1]) k.at(v * 1.833, 6.051, 0, 0, () => tracery(k, 1.853, 2.467, 2))
     })
   }
-  k.box(0, 8.43, 0, 3.99, 5.921, depth, ashlar)
-  k.box(0, 11.419, 0, 13.664, 0.164, 9.049, lead)
+  k.box(0, 7.2835, 0, 3.99, 3.575, depth, ashlar)
+  k.box(0, 9.081, 0, 13.664, 0.086, 9.049, lead)
+  k.box(0, 10.228, 3.686, 13.918, 2.316, 1.84, ashlar)
+  k.box(0, 11.419, 3.686, 13.664, 0.164, 1.681, lead)
   k.at(0, 0, depth / 2, 0, () => arcade(k, r, 3.257, 1.89, depth, 5.496, 0.453, 12))
   k.at(0, 0, depth / 2, 0, () => streetLodge(k))
   k.at(0, 0, -depth / 2, pi, () => lodgeFront(k))
@@ -1162,15 +1353,16 @@ function lodge(k: Kit) {
     }
     if (j < 4) k.rod(0, 5.097, z, 0, 5.097, z + 2.241, 0.077, pale, 8)
   }
-  cupola(k)
+  cupolaDrum(k)
 }
 
-export function kings(k: Kit, highWindow?: HighWindow): void {
+export function kings(k: Kit, highWindow?: HighWindow, cap = cupolaCap): void {
   k.at(...chapelPlan.origin, () => chapel(k, highWindow))
   // Centre of the mapped passage between the two porter's lodge entrances.
   k.at(...lodgePlan.origin, () => {
     for (const { origin, bay } of screenPlan) k.at(...origin, () => screen(k, bay))
     lodge(k)
+    cap(k)
   })
   k.at(...lodgePlan.ground, () => {
     lamps(k)

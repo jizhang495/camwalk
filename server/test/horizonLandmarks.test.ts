@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Color, Matrix4, Ray, Vector3 } from 'three'
 import { Kit } from '../../client/src/three/kit'
-import { chapelPlan } from '../../client/src/three/Kings'
+import { chapelPlan, cupolaSpire, lodgePlan } from '../../client/src/three/Kings'
 import { buildingLevel } from '../../client/src/three/foundations'
 import { collegeMasonry } from '../../client/src/three/Pembroke'
 import { collegeBase } from '../../client/src/three/pembrokeGround'
@@ -52,6 +52,25 @@ test('both tiers cut the tall chapel windows into the wall, retaining mullions f
       }
       assert.equal(colour([side * 48, 23, 0.2], [-side, 0, 0], 48 - span / 2), 0x506274)
     }
+  }
+})
+
+test('The distant King’s gatehouse keeps a continuous silhouette from the clock drum to the tip', () => {
+  const k = new Kit()
+  chapelOpenings(k)
+  const [x, y, z] = lodgePlan.origin
+  for (const error of [1.8, 0.34]) {
+    const spans: [number, number][] = []
+    reduceBuilding(k, 'w164848633', error, (a, b, c) => {
+      if ([a, b, c].some(([u, , v]) => Math.hypot(u - x, v - z) > 2.4)) return
+      spans.push([Math.min(a[1], b[1], c[1]), Math.max(a[1], b[1], c[1])])
+    })
+    let skyline = y + 14
+    for (const [bottom, top] of spans.sort((a, b) => a[0] - b[0])) {
+      if (bottom > skyline + 0.05) break
+      skyline = Math.max(skyline, top)
+    }
+    assert.ok(skyline - y >= cupolaSpire.base + cupolaSpire.height - 0.1, `gap above ${skyline - y} m`)
   }
 })
 

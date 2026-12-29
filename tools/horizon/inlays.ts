@@ -1,6 +1,6 @@
 import { Color, Matrix4, PlaneGeometry } from 'three'
 import type { Kit } from '../../client/src/three/kit'
-import { chapelRise, crown, kings } from '../../client/src/three/Kings'
+import { chapelRise, crown, cupolaProfile, cupolaSpire, kings } from '../../client/src/three/Kings'
 import { clockGold, clockRadius, stMary } from '../../client/src/three/StMary'
 import type { AislePlan } from '../../client/src/three/stMaryAisle'
 import type { Inlay } from './walls'
@@ -19,9 +19,26 @@ function panel(k: Kit, x: number, sill: number, w: number, h: number, pattern: (
 }
 
 export function chapelOpenings(k: Kit) {
-  kings(k, (kit, w, h, n) => {
-    panel(kit, 0, 0, w, h, (fine) => lights(w, h, n, 'chapel', fine))
-  })
+  kings(
+    k,
+    (kit, w, h, n) => {
+      panel(kit, 0, 0, w, h, (fine) => lights(w, h, n, 'chapel', fine))
+    },
+    gatehouseCap
+  )
+}
+
+// The individual sloping stone faces fall below the coarse mesh's area
+// cutoff. Keep a continuous shoulder and a single taper from neck to tip.
+function gatehouseCap(k: Kit) {
+  const [, widest, shoulder, , , neck] = cupolaProfile
+  const tip = cupolaSpire.base + cupolaSpire.height
+  const rings = [[15.15, cupolaProfile[0][1]], widest, shoulder, neck, [tip, 0]]
+  for (let i = 1; i < rings.length; i++) {
+    const [y, radius] = rings[i - 1]
+    const [top, end] = rings[i]
+    k.cyl(0, (y + top) / 2, 0, end, radius, top - y, 'stone:#d4c9b7', 8, 0, Math.PI / 8)
+  }
 }
 
 export function towerOpenings(k: Kit) {
