@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
+import { foliage, leafyShrub } from '../plants'
 import { sheet, type P3 } from '../regional/placeParts'
 import { ellipse, segment, arch, deck, downpipe, ribbon, spandrel, wall } from '../regional/regentShopParts'
 import {
@@ -17,7 +18,8 @@ import {
   stacks,
   type Floor,
 } from '../regional/regentTerraceParts'
-import { panel } from './botolphMasonry'
+import { length, yawOf } from '../streetPlan'
+import { at, mix, panel } from './botolphMasonry'
 import type { BuildingDetail } from './types'
 
 // University Arms, the hotel between Regent Street, Park Terrace and Parker's Piece. The tall
@@ -27,8 +29,10 @@ import type { BuildingDetail } from './types'
 // Piece front: cambridge2000.com P31116065m, March 2019, Geograph 6414067 and 5737478, and a
 // Wikimedia Commons view of 2022 filed under Furness Lodge. Porte-cochere: cambridge2000.com
 // P80215517m, August 2018, Geograph 5737474, 2018 and 7494898, May 2023.
-// Estimated: sizes of windows and mouldings, most of the Park Terrace front, the north-east
-// end, and the roofs behind the parapets, where two small light wells are covered.
+// North-east return and terrace: N Chadwick, 28 July 2023, Geograph 7873697, CC BY-SA 2.0.
+// https://commons.wikimedia.org/wiki/File:University_Arms_-_geograph.org.uk_-_7873697.jpg
+// Estimated: sizes of windows and mouldings, most of the Park Terrace front, the openings
+// behind Hobbs Pavilion and the roofs behind the parapets, where two small light wells are covered.
 const pale = 'stock:#ecd2b8',
   grey = 'stock:#b1a68f',
   lime = 'portland:#ead9bd',
@@ -70,20 +74,21 @@ function rail(k: Kit, line: Vec2[], y: number, tint = leafy) {
   })
 }
 
-/** Square turret with arched lights on each side, under a copper ogee and a ball. */
-function turret(k: Kit, x: number, z: number, half: number, from: number) {
-  const top = 19.4
-  k.at(x, 0, z, 0, () => {
+/** The square copper skirt curves in to a round neck, collar and ball finial. */
+function turret(k: Kit, x: number, z: number, half: number, angle: number) {
+  const top = 18.85
+  const patina = 'metal:#528780'
+  k.at(x, 0, z, angle, () => {
     for (let s = 0; s < 4; s++)
       k.at(0, 0, 0, (s * Math.PI) / 2, () =>
         k.at(-half, 0, half, 0, () =>
-          front(k, [0, 0], [2 * half, 0], [from, top], grey, {
+          front(k, [0, 0], [2 * half, 0], [16.3, top], grey, {
             floors: [
               {
                 at: [half],
                 w: 1.05,
                 sill: 16.6,
-                head: 18.8,
+                head: 18.52,
                 look: [2, 4],
                 over: s < 2 ? 'round' : undefined,
                 stone: lime,
@@ -97,32 +102,35 @@ function turret(k: Kit, x: number, z: number, half: number, from: number) {
           })
         )
       )
-    const profile: Vec2[] = [
-      [half + 0.35, top + 0.15],
-      [half * 0.92, top + 0.55],
-      [half * 0.6, top + 1.5],
-      [half * 0.45, top + 2.5],
-      [half * 0.4, top + 2.9],
-      [half * 0.16, top + 3.25],
-      [0.03, top + 3.7],
+    // Half-width, rise above the cornice and how far the corners have rounded off.
+    const profile: P3[] = [
+      [half + 0.3, 0, 0],
+      [half * 0.89, 0.27, 0.16],
+      [half * 0.69, 0.76, 0.36],
+      [half * 0.52, 1.46, 0.65],
+      [half * 0.4, 2.33, 0.94],
+      [half * 0.4, 2.62, 1],
+      [half * 0.47, 2.69, 1],
+      [half * 0.47, 2.85, 1],
+      [half * 0.39, 2.94, 1],
+      [half * 0.32, 3.24, 1],
+      [0.13, 3.5, 1],
     ]
-    for (let i = 1; i < profile.length; i++) {
-      const [[a, y], [b, v]] = [profile[i - 1], profile[i]]
-      for (let s = 0; s < 4; s++)
-        k.at(0, 0, 0, (s * Math.PI) / 2, () =>
-          sheet(
-            k,
-            [
-              [-a, y, a],
-              [a, y, a],
-              [b, v, b],
-              [-b, v, b],
-            ],
-            copper
-          )
-        )
+    const point = ([a, h, round]: P3, u: number): P3 => {
+      const d = a * (1 - round + round / Math.hypot(1, u))
+      return [u * d, top + 0.15 + h, d]
     }
-    k.cyl(0, top + 3.95, 0, 0.05, 0.2, 0.5, copper, 6)
+    for (let s = 0; s < 4; s++)
+      k.at(0, 0, 0, (s * Math.PI) / 2, () => {
+        for (let i = 1; i < profile.length; i++) {
+          const a = profile[i - 1],
+            b = profile[i]
+          for (const u of [-1, -0.5, 0, 0.5])
+            sheet(k, [point(a, u), point(a, u + 0.5), point(b, u + 0.5), point(b, u)], patina)
+        }
+      })
+    k.cyl(0, 23, 0, 0.04, 0.16, 1.12, 'metal:#405d58', 8)
+    k.ball(0, 23.18, 0, 0.16, 0.19, 0.16, patina)
   })
 }
 
@@ -458,15 +466,86 @@ const block: BuildingDetail = {
   },
 }
 
-/** The tall grey block of the 1920s, with two bows, balconies and three turrets. */
+/** A single pale rail caps the brick parapet in front of the planted terrace. */
+function terrace(k: Kit, p: Vec2, q: Vec2, beds: number[]) {
+  const w = length(p, q)
+  k.at(p[0], 0, p[1], yawOf(p, q), () => {
+    k.box(w / 2, 16.77, -0.13, w, 0.74, 0.31, grey)
+    k.box(w / 2, 17.4, -0.12, w, 0.094, 0.18, ashlar)
+    for (const x of spread(Math.round(w / 1.6), 0, w)) k.box(x, 17.25, -0.12, 0.09, 0.23, 0.1, 'enamel:#4e5752')
+    for (const t of beds) {
+      const x = w * t
+      k.box(x, 16.7, -0.82, 2.32, 0.6, 0.86, 'metal:#59574b')
+      for (const i of [-1, 0, 1])
+        leafyShrub(k, [x + i * 0.78, 16.98, -0.82], 1.45, i ? 1.29 : 1.46, foliage(i ? '#939746' : '#808839'), {
+          seed: x + i,
+          cards: 11,
+          sides: 5,
+        })
+    }
+  })
+}
+
+/** Recessed attic with a shallow folded metal slope rising to the surveyed 19–20 m roof. */
+function atticRoof(k: Kit) {
+  const attic: Vec2[] = [
+    [-16.3, 27.55],
+    [10, 23.7],
+    [8.25, 4.7],
+    [0.6, 4.7],
+    [0.6, 8],
+    [-16.3, 8],
+  ]
+  const crest: Vec2[] = [
+    [-15.3, 24.95],
+    [7.45, 21.6],
+    [5.85, 5.7],
+    [1.65, 5.7],
+    [1.65, 9.1],
+    [-15.3, 9.1],
+  ]
+  const eaves = 18.46,
+    high = 19.74
+  // The ridge flashing is part of the slope. Share both edges with the roof sheets.
+  const fold = crest.map((p, i) => at(mix(p, attic[i], 0.1), high - (high - eaves) * 0.1))
+  attic.forEach((p, i) => {
+    const j = (i + 1) % attic.length
+    const q = attic[j],
+      w = length(p, q)
+    const windows: Floor = {
+      at: spread(Math.round(w / 2.42), 0, w),
+      w: 2.08,
+      sill: 16.64,
+      head: 18.25,
+      look: [2, 2],
+      frame: '#9a9c92',
+      deep: 0.26,
+      thin: true,
+      ledge: false,
+    }
+    front(k, p, q, [16.39, eaves], grey, {
+      floors: i < 2 ? [windows] : [],
+      trim: () => {
+        // The dark gutter projects beyond the window heads. Keep the sheet itself bright.
+        band(k, w + 0.09, eaves - 0.1, 0.16, 0.38, 'metal:#525c5b', -0.09)
+        band(k, w + 0.1, eaves, 0.052, 0.42, 'metal:#a6b1ae', -0.1)
+      },
+    })
+    sheet(k, [at(p, eaves), at(q, eaves), fold[j], fold[i]], 'ribbedMetal:#859292')
+    sheet(k, [fold[i], fold[j], at(crest[j], high), at(crest[i], high)], 'metal:#596563')
+  })
+  deck(k, crest, high, 'metal:#99a3a1')
+}
+
+/** The tall grey block of the 1920s, with two bows, balconies and four turrets. */
 function oldBlock(k: Kit, r: Vec2[]) {
   const top = 16.5,
     left = -19.4
   const main: Omit<Floor, 'at'>[] = [
     { w: 1.15, sill: 1.9, head: 5.4, look: [3, 6], over: 'round', stone: lime, thin: true },
-    { w: 1.05, sill: 7.2, head: 9.5, look: 2, thin: true },
-    { w: 1.05, sill: 10.5, head: 12.4, look: 2, thin: true },
-    { w: 1.05, sill: 13.6, head: 15.4, look: 2, thin: true },
+    { w: 1.05, sill: 7.65, head: 9.5, look: [3, 4], thin: true },
+    { w: 1.05, sill: 10.65, head: 12.4, look: [3, 4], thin: true },
+    { w: 1.05, sill: 13.6, head: 15.4, look: [3, 4], thin: true },
   ]
   const cellar: Omit<Floor, 'at'> = { w: 1.1, sill: 0, head: 0.75, look: [2, 1], ledge: false, thin: true }
   const run = (p: Vec2, q: Vec2, at: number[], from = low) =>
@@ -512,10 +591,9 @@ function oldBlock(k: Kit, r: Vec2[]) {
     )
   }
   for (const i of [17, 22]) k.at(r[i][0] - 0.3, 0, r[i][1] + 0.1, 0.149, () => downpipe(k, 0, 0, 16))
-  // North-east end with a single-storey bow, and Park Terrace
-  run(r[27], r[28], [])
-  const end: Vec2[] = [r[28], r[35]]
-  run(end[0], end[1], spread(4, 0, 10.3))
+  // North-east end. Two groups of three sashes between the single outer lights.
+  run(r[27], r[28], [1.54])
+  run(r[28], r[35], [2.56, 4.62, 6.63])
   for (let i = 28; i < 35; i++) {
     const [p, q] = [r[i], r[i + 1]],
       l = Math.hypot(q[0] - p[0], q[1] - p[1])
@@ -525,7 +603,8 @@ function oldBlock(k: Kit, r: Vec2[]) {
     })
   }
   deck(k, r.slice(28, 36), 5.6)
-  run(r[35], r[36], spread(4, 0, 12.7))
+  run(r[35], r[36], [1.15, 3.18, 5.22, 8.42])
+  for (const i of [27, 35]) k.at(r[i][0], 0, r[i][1], yawOf(r[i], r[i + 1]), () => downpipe(k, 0.18, 0, 16.14))
   run(r[36], r[37], spread(4, 0, 11.4))
   wall(k, r[37], r[38], [low, top], grey)
   const back: Vec2[] = [
@@ -538,40 +617,15 @@ function oldBlock(k: Kit, r: Vec2[]) {
   wall(k, back[1], back[2], [15, top], grey)
   wall(k, back[2], start, [12, top], grey)
   deck(k, [start, r[17], r[21], r[22], r[26], r[27], r[28], r[35], r[36], r[37], r[38], ...back], top - 0.1)
-  // Attic storey behind the parapet, under a copper edge
-  const attic: Vec2[] = [
-    [-14.6, 28.6],
-    [9.6, 25.1],
-    [8.8, 3.4],
-    [0.6, 3.4],
-    [0.6, 8],
-    [-14.6, 8],
-  ]
-  attic.forEach((p, i) => {
-    const q = attic[(i + 1) % attic.length],
-      l = Math.hypot(q[0] - p[0], q[1] - p[1])
-    front(k, p, q, [top - 0.1, 18.7], 'paintedStock:#e6dfcf', {
-      floors:
-        l > 6 && i < 2
-          ? [
-              {
-                at: spread(Math.round(l / 2.7), 0, l),
-                w: 1.3,
-                sill: 16.95,
-                head: 18.4,
-                look: [2, 2],
-                thin: true,
-                ledge: false,
-              },
-            ]
-          : [],
-      trim: () => band(k, l + 0.1, 19, 0.75, 0.25, copper),
-    })
-  })
-  deck(k, attic, 19.3, copper)
-  turret(k, -17.3, 28.9, 2.05, top - 0.2)
-  turret(k, 11.9, 23.9, 2.05, top - 0.2)
-  turret(k, 9.2, 3.1, 2.05, top - 0.2)
+  atticRoof(k)
+  terrace(k, r[17], [10.6, face(10.6)], [0.1, 0.39, 0.7])
+  terrace(k, [13.67, 22.12], [11.9, 6.67], [0.38])
+  // The four EA peaks line up with the four finials across Parker's Piece.
+  // Register the skirts to the masonry below, allowing for the offset of the survey.
+  turret(k, -17.12, 28.92, 2.02, 0.149)
+  turret(k, 12, 24.4, 2.04, 0.149)
+  turret(k, 9.72, 4.92, 2.01, 0.1)
+  turret(k, 0.3, 4.25, 1.86, 0)
 }
 
 /** Older grey range beside it: slate roof, dormers and a pediment over a bowed bay. */

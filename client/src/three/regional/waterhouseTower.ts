@@ -40,9 +40,11 @@ import {
 // https://www.geograph.org.uk/photo/7254897 (3 June 2022)
 // https://www.geograph.org.uk/photo/528572 (6 October 2002, from the north-east)
 // https://cambridge2000.com/cambridge2000/html/0003/P3190305.html (2000)
-export const waterRed = 'brick:#ba9d8c',
-  waterDark = 'brick:#9d8477',
-  waterArch = 'brick:#b98b78'
+// The court photograph shows short dark headers mixed through warm red
+// faces, particularly above the stair lights. The rubbed arches are paler.
+export const waterRed = 'mixedStock:#ca8970:#755342:0.93',
+  waterDark = 'mixedStock:#a77160:#624638:0.87',
+  waterArch = 'brick:#d7ac87:#ba8866:0.79'
 export const waterDatum = 2.58
 /** Main string, foot of the crenels and top of the merlons on the tower. */
 const string = 13.45,
@@ -218,7 +220,7 @@ export function waterTurret(k: Kit, site: Feature, x: number, z: number, turn: n
       const j = (i + 1) % 8,
         w = Math.hypot(eave[j][0] - eave[i][0], eave[j][1] - eave[i][1]),
         n = Math.hypot(bell[j][0] - bell[i][0], bell[j][1] - bell[i][1])
-      const slate = 'slate:#a3adaf'
+      const slate = 'slate:#b5b7af'
       sheet(k, lift(eave[j], 16.5), lift(eave[i], 16.5), lift(bell[i], 17.15), lift(bell[j], 17.15), slate, [
         [0, 0],
         [w, 0],
@@ -230,7 +232,7 @@ export function waterTurret(k: Kit, site: Feature, x: number, z: number, turn: n
         [(w + n) / 2, 0.75],
         [w / 2, 4.9],
       ])
-      k.rod(...lift(bell[i], 17.17), x, tip, z, 0.028, '#5a6167', 4)
+      k.rod(...lift(bell[i], 17.17), x, tip, z, 0.028, '#81847f', 4)
       // Underside of the eaves.
       k.tri(lift(eave[i], 16.5), lift(eave[j], 16.5), [x, 16.5, z], courtWorn)
     }
@@ -263,7 +265,9 @@ export function waterStack(k: Kit, x: number, z: number, yaw: number, size: numb
     dark: waterDark,
     band: 11.95,
     pots: Math.max(2, Math.round(Math.max(size, deep) / 0.36)),
-    potHigh: 0.55,
-    pot: '#d6ccb6',
+    potHigh: 0.41,
+    pot: '#e8c690',
   })
+  // A thin weathering overhangs the darker, corbelled brick cap.
+  k.box(x, top + 0.025, z, size + 0.33, 0.085, deep + 0.33, 'portland:#d7c4a4', 0, yaw)
 }

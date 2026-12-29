@@ -88,8 +88,10 @@ export default {
     [455.9, -529.9, 6.2, 5],
     [445.1, -533.8, 11.5, 10],
     [415.6, -534.8, 3.5, 3],
-    // Second Court
-    [426.2, -638, 21.1, 18],
+    // Second Court. First returns above 12 m extend from Z −655 to −630
+    // around the western tree. The northern boughs overlap the turret in
+    // Andrew Abbott's June 2022 view https://www.geograph.org.uk/photo/7254897
+    [426.2, -638, 21.1, 28],
     [443, -644.1, 16.4, 14],
     // Chapel Court. The birch is in the views of 2002 and 2005.
     // https://www.geograph.org.uk/photo/1057669

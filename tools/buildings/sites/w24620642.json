@@ -1,6 +1,11 @@
 {
   "frontages": [
     {
+      "name": "Clock, reading room and arcade from East Court",
+      "source": "https://commons.wikimedia.org/wiki/File:Wolfson_College,_library_building_-_geograph.org.uk_-_8138687.jpg",
+      "windows": "Stephen Craven, 25 August 2025, CC BY-SA 2.0. Four lights per reading-room bay sit above the recessed arcade."
+    },
+    {
       "name": "Court side",
       "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2023-09/leelibray3_2.jpg"
     },
@@ -13,6 +18,9 @@
       "source": "https://www.wolfson.cam.ac.uk/about/our-history"
     }
   ],
-  "issues": ["The garden side north of the stair and the north end are estimated."],
-  "lastVerified": "2026-12-25"
+  "issues": [
+    "The garden side north of the stair and the north end are estimated.",
+    "Tower heights and finial scrolls are scaled from the court photograph. The dial is fixed and the furniture and planting are approximate."
+  ],
+  "lastVerified": "2026-12-29"
 }
