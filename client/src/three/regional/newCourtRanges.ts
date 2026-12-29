@@ -3,10 +3,12 @@ import type { Kit } from '../kit'
 import {
   aged,
   arch,
+  barDepth,
   battlements,
   both,
   buttress,
   casement,
+  casementGlass,
   chimneys,
   cinquefoil,
   course,
@@ -21,6 +23,7 @@ import {
   ketton,
   label,
   lattice,
+  latticePane,
   lead,
   light,
   mullion,
@@ -150,8 +153,8 @@ export function front(k: Kit, a: Vec2, b: Vec2, f: Front) {
     for (const x of f.lancets ?? []) {
       const o = lancet(x)
       orders(k, o, 0.14, 0, 0.24, 1, [dressed])
-      fill(k, { ...o, w: o.w + 0.04 }, -0.25, glass)
-      lattice(k, x, o.sill, o.spring + o.rise * 0.5, o.w * 0.8, -0.235)
+      fill(k, { ...o, w: o.w + 0.04 }, -0.25, casementGlass)
+      lattice(k, x, o.sill, o.spring + o.rise * 0.5, o.w * 0.8, -0.25 + barDepth)
       hoodMould(k, o, 0.24, 0, 0.09, 0.1, aged)
     }
     // The second layer of cusps is lost to the eye above the first floor.
@@ -296,10 +299,10 @@ function gableWindow(k: Kit, o: Light) {
     ],
     dressed
   )
-  fill(k, { ...o, w: o.w + 0.04 }, -0.33, glass)
+  fill(k, { ...o, w: o.w + 0.04 }, -0.33, casementGlass)
   for (const s of both) {
     const x = s * 0.33
-    lattice(k, x, 11.85, 13.86, 0.56, -0.315)
+    lattice(k, x, 11.85, 13.86, 0.56, -0.33 + barDepth)
     const head: Vec2[] = [
       [x - 0.29, 13.6],
       [x - 0.2, 13.84],
@@ -358,23 +361,25 @@ function oriel(k: Kit) {
   for (const [a, b, n] of sides)
     wall(k, a, b, (w) => {
       const each = w / n,
-        g = 0.13
+        g = 0.15,
+        pane = -0.16
       for (const [sill, top] of [
         [4.65, 6.71],
         [8.33, 10.23],
       ]) {
-        quad(k, [0, sill, -0.12], [w, sill, -0.12], [w, top, -0.12], [0, top, -0.12], glass)
+        latticePane(k, 0, w, sill, top, pane)
         for (let i = 0; i < n; i++) {
           const x = (i + 0.5) * each,
             r = each / 2 - g / 2
-          lattice(k, x, sill, top - 0.1, r * 2 - 0.02, -0.105)
+          lattice(k, x, sill, top - 0.1, r * 2 - 0.02, pane + barDepth)
           cinquefoil(k, x, top - r * 1.35, r, top, -0.03)
         }
       }
-      for (let i = 0; i <= n; i++) mullion(k, i * each, 4.2, 10.4, 0.05, i % n ? g : g * 1.3, -0.12)
+      for (let i = 0; i <= n; i++) mullion(k, i * each, 4.2, 10.4, 0.05, i % n ? g : g * 1.3, pane, pale)
       // Panelled apron between the storeys, and a plain one below.
       quad(k, [0, 4.15, -0.02], [w, 4.15, -0.02], [w, 4.65, -0.02], [0, 4.65, -0.02], ketton)
-      quad(k, [0, 6.71, -0.05], [w, 6.71, -0.05], [w, 8.33, -0.05], [0, 8.33, -0.05], ketton)
+      // The paired cusps stand proud of a weathered, recessed stone panel.
+      quad(k, [0, 6.71, -0.05], [w, 6.71, -0.05], [w, 8.33, -0.05], [0, 8.33, -0.05], 'stone:#cdb797')
       const m = n * 2
       for (let i = 0; i < m; i++) {
         const x = ((i + 0.5) * w) / m
@@ -411,8 +416,8 @@ function oriel(k: Kit) {
       [-0.2, 11.02],
       [-0.2, 10.7],
     ],
-    aged,
-    { caps: false }
+    dressed,
+    { caps: false, shade: [0.34, 0.45, 0.68, 0.93, 1, 0.9, 0.82, 0.75] }
   )
   for (const [a, b, n] of sides)
     wall(k, a, b, (w) => {

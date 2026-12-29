@@ -159,6 +159,7 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
     yew = tags.genus === 'Taxus',
     orchard = !!tags.name?.includes('Newton') || tags.genus === 'Magnolia'
   const willow = tags.genus === 'Salix' || (x === -154.86 && z === 260.84)
+  const pendulous = willow && tags.crown === 'pendulous'
   const profile = canopySizes[id]
   const gate = trinityTrees.some((tree) => tree.id === id)
   const height = Number(tags.height) || (orchard ? 6.2 : (profile?.[0] ?? 8.3 + r(6.6)))
@@ -183,7 +184,7 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
   const tint = form?.leaf
     ? new T.Color(form.leaf)
     : willow
-      ? new T.Color('#f1e4b5')
+      ? new T.Color(tags.leaf_tint ?? '#f1e4b5')
       : chestnut
         ? new T.Color('#bfccae')
         : yew
@@ -227,8 +228,12 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
   ) {
     const anchor = end.clone().add(polar(yaw + turn, r(0.95), r(0.52)))
     q.setFromEuler(angles.set(Math.PI - 0.07, yaw + r(Math.PI), r(0.21) - 0.105, 'YXZ'))
-    const length = Math.max(0.2, Math.min(longest, anchor.y - floor(anchor.x, anchor.z))) * (0.51 + r(0.49))
-    m.compose(anchor, q, scale.set(0.82 + r(0.74), length, 0.98))
+    // Narrower, longer curtains can follow the bank without turning the
+    // lower crown into one broad sheet. Trim each strand independently.
+    const drop = pendulous ? 0.82 + r(0.18) : 0.51 + r(0.49)
+    const length = Math.max(0.2, Math.min(longest, anchor.y - floor(anchor.x, anchor.z))) * drop
+    const width = pendulous ? 0.63 + r(0.43) : 0.82 + r(0.74)
+    m.compose(anchor, q, scale.set(width, length, 0.98))
     // A tilted spray can start over the water and end on the bank.
     let trim = 0
     for (const tip of willowTips) {
@@ -239,7 +244,7 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
       scale.y = Math.max(0.1, length - trim * 1.01)
       m.compose(anchor, q, scale)
     }
-    color.copy(tint).multiplyScalar(0.64 + r(0.61))
+    color.copy(tint).multiplyScalar((pendulous ? 1.02 : 0.64) + r(0.61))
     if (!limits.length || trimSpray(m, limits, true)) g.trails.add(m, color)
   }
 
@@ -269,7 +274,10 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
   }
   const offset = radius * (0.08 + r(0.19))
   const top = base.clone().add(polar(angle, offset, crest))
-  const foot = trunkFoot(x, z, girth, offset / (top.y - base.y))
+  const leanX = Number(tags.crown_lean_x)
+  if (leanX) top.x = x + leanX
+  const trunkOffset = leanX ? Math.hypot(leanX, top.z - z) : offset
+  const foot = trunkFoot(x, z, girth, trunkOffset / (top.y - base.y))
   // A thin stem shows neither folds nor flare, so a branch will do.
   limb(new T.Vector3(x, foot, z), top, girth, !form || girth > 0.09)
   // Reuse the centre's scanned bark and foliage but keep a much smaller
@@ -365,10 +373,15 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
   for (let i = 0; i < count; i++) {
     const t = (i + r(0.76)) / count
     const a = angle + i * 2.39996 + r(0.36)
-    const fork = (chestnut || gate ? 0.152 : willow ? 0.235 : 0.257) + t * (chestnut || gate ? 0.795 : 0.67)
+    // Keep the woody forks high when the long sprays hang over water.
+    const fork = pendulous
+      ? 0.35 + t * 0.55
+      : (chestnut || gate ? 0.152 : willow ? 0.235 : 0.257) + t * (chestnut || gate ? 0.795 : 0.67)
     const start = base.clone().lerp(top, fork)
     const range = radius * (0.9 + r(0.22)) * (1 - 0.51 * t ** 2)
     const shoulder = start.clone().add(polar(a, range * 0.32, height * (0.028 + r(0.107))))
+    // The lower forks also grow towards the light above the water.
+    if (leanX) shoulder.x += leanX * (1 - fork) * 0.7
     const knee = shoulder.clone().add(polar(a + r(1.21) - 0.605, range * 0.225, height * (0.026 + r(0.084))))
     const thick = girth * (0.46 - 0.265 * t)
     limb(start, shoulder, thick)
@@ -392,8 +405,9 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
         spray(twig, yaw, 1.13 + r(1.27), length * 0.67, shade)
         spray(twig, yaw - s * 1.13, 0.77 + r(0.5), length * 0.78, shade * 1.08, true)
       }
-      if (willow && t < 0.79) {
+      if (willow && t < (pendulous ? 0.93 : 0.79)) {
         for (let j = 0; j < 4; j++) hang(end, yaw, j * 1.57)
+        if (pendulous) hang(knee, a, s * 0.76)
       }
     }
   }

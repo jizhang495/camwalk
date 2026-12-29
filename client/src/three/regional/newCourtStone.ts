@@ -14,11 +14,17 @@ export const dressed = 'stone:#dcd6cd'
 export const aged = 'stone:#a79e90'
 export const deep = 'stone:#8d7a62'
 export const gault = 'stock:#b9bbb8'
-export const slates = 'slate:#aeb2bd'
+// The slate behind the pale crenellations reads as a narrow charcoal band.
+export const slates = 'slate:#736b61'
 export const lead = 'matte:#62686d'
 export const pipe = 'enamel:#5c6468'
 export const iron = 'enamel:#20231f'
 export const glass = 'glass:#3b4654'
+export const casementGlass = 'glass:#57534f'
+const paintedBars = '#cec8bd'
+// Across North Paddock one step of a 24-bit depth buffer can exceed
+// 20 mm. Seat the glazing behind the front edges of the painted bars.
+export const barDepth = 0.045
 export const white = '#dedcd3'
 export const oak = 'matte:#33291f'
 
@@ -150,7 +156,28 @@ export function battlements(
   }: { foot: number; head: number; gap: number; top: number; back?: number },
   { pitch = 0.96, slot = 0.32, thick = 0.3, tint = parapet, start = 0 } = {}
 ) {
-  if (head > foot) strip(k, start, w, 0, string(foot, head, 0.14), aged)
+  if (head > foot) {
+    // A hollow under the projecting drip separates the merlons from the
+    // wall. Carry the shadow round the court even beyond the shadow map.
+    const h = head - foot
+    course(
+      k,
+      [
+        [start, 0],
+        [w, 0],
+      ],
+      [
+        [0, foot],
+        [0.04, foot + 0.14 * h],
+        [0.17, foot + 0.42 * h],
+        [0.17, foot + 0.65 * h],
+        [0.09, foot + 0.9 * h],
+        [0, head],
+      ],
+      dressed,
+      { shade: [0.25, 0.36, 0.47, 0.98, 1, 0.84] }
+    )
+  }
   const n = Math.max(1, Math.round((w - start) / pitch)),
     p = (w - start) / n
   const rear = -thick
@@ -162,8 +189,8 @@ export function battlements(
   for (let i = 0; i < n; i++) {
     const m = start + (i + 0.5) * p,
       half = (p - slot) / 2
-    k.box(m, (gap + top) / 2 - 0.1, mid, half * 2, top - gap, thick, tint)
-    k.box(m, top - 0.045, mid + 0.02, half * 2 + 0.11, 0.09, thick + 0.1, aged)
+    k.box(m, (gap + top - 0.17) / 2, mid, half * 2, top - gap - 0.07, thick, tint)
+    k.box(m, top - 0.06, mid + 0.02, half * 2 + 0.11, 0.12, thick + 0.1, dressed)
     if (i) k.box(m - p / 2, gap - 0.05, mid + 0.02, slot, 0.09, thick + 0.1, aged)
   }
   for (const x of [start + slot / 4, w - slot / 4])
@@ -413,6 +440,29 @@ export function cinquefoil(
   }
 }
 
+// The stone hood shades the top of the glazing. Use plain reflective glass
+// behind the physical lozenges to avoid a second, conflicting diamond pattern.
+export function latticePane(
+  k: Kit,
+  l: number,
+  r: number,
+  sill: number,
+  head: number,
+  z: number,
+  blind = false
+) {
+  quad(
+    k,
+    [l, head, z],
+    [l, sill, z],
+    [r, sill, z],
+    [r, head, z],
+    blind ? ketton : casementGlass,
+    undefined,
+    blind ? undefined : [0.56, 1]
+  )
+}
+
 /** Panes like long lozenges between two narrow borders, in white painted bars. */
 export function lattice(
   k: Kit,
@@ -421,7 +471,7 @@ export function lattice(
   high: number,
   w: number,
   z: number,
-  tint = white,
+  tint = paintedBars,
   bar = 0.022,
   ties = true
 ) {
@@ -501,24 +551,18 @@ export function casement(
   quad(k, [l, c.top, back], [r, c.top, back], [R, high, 0], [L, high, 0], aged, undefined, [0.7, 0.8])
   quad(k, [L, low, 0], [R, low, 0], [r, c.sill, back], [l, c.sill, back], pale)
   k.box(c.x, low - 0.04, 0.02, R - L + 0.08, 0.08, 0.08, dressed)
-  const pane = back - 0.07,
+  // Clear the second row of cusps, 60 mm behind the head.
+  const recess = c.blind ? 0.07 : 0.085 + barDepth,
+    pane = back - recess,
     rise = Math.min(w * 0.7, (c.top - c.sill) * 0.42)
-  // The glass runs on behind the stone, so no gap shows from the side or from below.
-  quad(
-    k,
-    [l - 0.22, c.sill - 0.15, pane],
-    [r + 0.22, c.sill - 0.15, pane],
-    [r + 0.22, c.top + 0.3, pane],
-    [l - 0.22, c.top + 0.3, pane],
-    c.blind ? ketton : glass
-  )
+  // Keep the same angular cover behind the stone on the oblique returns.
+  latticePane(k, l - 3.2 * recess, r + 3.2 * recess, c.sill - 2 * recess, c.top + 4.3 * recess, pane, c.blind)
   for (let i = 0; i < c.n; i++) {
     const x = l + w / 2 + i * (w + mull)
     // High on the plainer fronts the short ties of the lozenges are too thin to see.
-    if (!c.blind) lattice(k, x, c.sill, c.top - rise * 0.2, w - 0.02, pane + 0.012, white, 0.022, ties)
+    if (!c.blind) lattice(k, x, c.sill, c.top - rise * 0.2, w - 0.02, pane + barDepth, paintedBars, 0.022, ties)
     cinquefoil(k, x, c.top - rise, w / 2, c.top, back, dressed, fine)
-    if (i)
-      k.box(x - w / 2 - mull / 2, (c.sill + c.top) / 2, back + 0.01, mull * 0.8, c.top - c.sill, 0.09, dressed)
+    if (i) mullion(k, x - w / 2 - mull / 2, c.sill, c.top, back + 0.055, mull, pane, pale)
   }
   if (c.label !== undefined) label(k, c.x, all / 2 + 0.13, c.label, drop)
 }

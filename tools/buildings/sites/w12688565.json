@@ -1,0 +1,25 @@
+{
+  "lastVerified": "2026-12-29",
+  "frontages": [
+    {
+      "name": "Gibbs’ Building from the Backs",
+      "address": "King’s College, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Towards_King%27s_College_from_The_Backs_-_geograph.org.uk_-_7102775.jpg",
+      "windows": "John Sutton, 22 February 2022, CC BY-SA 2.0. From across the meadow the north wing has seven regular bays outside the projecting centre, pale cool stone in shadow, darker lower lights and repeated stacks above the balustrade."
+    },
+    {
+      "name": "West lawn elevation and central gatehall",
+      "source": "https://commons.wikimedia.org/wiki/File:20130215_Kings_College_Chapel_Hi-res_01.jpg",
+      "windows": "Dmitry Tonkonog, 15 February 2013, CC BY-SA 3.0. The right of the chapel view shows three panes across, four rows at ground level and five on both upper floors. Low cellar openings, an oculus, a divided lunette and a shallow line of capped stone chimneys are visible."
+    },
+    {
+      "name": "Front Court stair entrances",
+      "source": "https://commons.wikimedia.org/wiki/File:20130808_Kings_College_Chapel_01.jpg",
+      "windows": "Dmitry Tonkonog, 8 August 2013, CC BY-SA 3.0. The left side shows the northern bays, weathered rustication, cellar lights, narrow sashes with the meeting rail below centre on the upper floors and a stair entrance under a raised lintel."
+    }
+  ],
+  "issues": [
+    "Bay centres, glass widths, cellar recesses, stone tint, stack widths and the oculus are estimates. The north wing is clearest. The south wing follows the same rhythm and the end windows use the same joinery. Fine carving and the interior are not surveyed.",
+    "Environment Agency TL4055 data from 11 December 2019 show paired ridges around 16.2 m and a higher cross roof between the pediments. The 14.5 m eaves and 16.7 m main ridge follow the height record. Small roof details and the number and height of eastern stacks are less certain. Isolated high returns were not used to raise the roof."
+  ]
+}

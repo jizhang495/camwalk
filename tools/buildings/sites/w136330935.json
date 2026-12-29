@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Pembroke College Auditorium",
+      "address": "Trumpington Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1268350",
+      "windows": "James Cubitt’s former Emmanuel Church is now Pembroke College Auditorium. Its liturgical west front faces east towards Trumpington Street, with a rose window above the pointed entrance. The model also cites https://www.cambridge2000.com/cambridge2000/html/0006/P6171322.html and https://www.geograph.org.uk/photo/8164969"
+    },
+    {
+      "name": "Former Emmanuel Church, south aisle",
+      "address": "Little St Mary’s Lane, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/648494",
+      "windows": "Sebastian Ballard, 22 December 2007 (CC BY-SA 2.0), looking east towards Pembroke’s Chapel Gate before the auditorium conversion. The left wall has two pairs of pointed lights, one above the other, with sloping stone sills. The lower aisle has round-headed windows above a continuous stone band, dentils and a dark gutter. Narrow pointed lights mark the polygonal stair beyond. See also https://www.greatercambridgeplanning.org/media/0dqpyc4b/little-st-mary-s-lane.pdf#page=3"
+    }
+  ],
+  "issues": [
+    "The 2007 photograph does not establish which details survived the conversion. Little St Mary’s Church (w104421677) is across the lane. The tall light farther west, sill heights, glazing bars, vent, stair mouldings and stone colours are estimates.",
+    "The Environment Agency 2022 composite gives roof heights of about 5.2 m at the mapped aisle wall and 11.4 m at 2.6 m inward. The model uses the roughly 2 m return at the east end to estimate the nave setback. The gutter height and lean-to pitch are inferred from the oblique view and metre samples. The main roof retains the survey’s 11.1 m eaves and 17.2 m ridge."
+  ],
+  "lastVerified": "2026-12-29"
+}

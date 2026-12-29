@@ -9,6 +9,7 @@ import {
   gable,
   gableFace,
   lightHole,
+  lightWidth,
   mullioned,
   rangeEdge,
   ridge,
@@ -22,14 +23,14 @@ import { foundationLevel } from '../foundations'
 
 // Masonry of Westminster College by Henry Hare, 1899, and its chapel of 1921.
 // Tints are matched by eye to daylight photographs of 2008 to 2025.
-// The brick and tile scans are dark red and grey, so the tints pull them to
-// the orange-brown brick and the olive tiles.
-export const brick = 'brick:#a8a9a6',
+// Queen’s Road, April 2023 (Geograph 7513258). The hall brick is a
+// deeper red-brown than the clay pots, with an olive-grey roof.
+export const brick = 'brick:#9b9090',
   ashlar = 'stone:#dbdad6',
   worn = 'stone:#bfbbb2',
   tile = 'slate:#d0c49e',
   gutterLead = '#5f6365',
-  glass = 'glass:#39434c',
+  glass = 'glass:#859398',
   leadwork = 'metal:#3c4347',
   black = 'metal:#262829'
 
@@ -272,11 +273,24 @@ export function oriel(k: Kit, x: number) {
     const pane = (a: Vec2, b: Vec2, lights: number, wide: number) =>
       k.at(a[0], 0, a[1], Math.atan2(a[1] - b[1], b[0] - a[0]), () => {
         const w = Math.hypot(b[0] - a[0], b[1] - a[1])
-        mullioned(
-          k,
-          { x: w / 2, sill: 5.4, head: 8.35, lights, wide, bars: [6.95], cusped: true, bare: true },
-          ashlar
-        )
+        const frame = { x: w / 2, sill: 5.4, head: 8.35, lights, wide, bars: [6.95], cusped: true, bare: true }
+        const width = lightWidth(frame),
+          cheek = (w - width) / 2,
+          h = frame.head - frame.sill,
+          y = frame.sill + h / 2
+        mullioned(k, frame, ashlar)
+        for (const s of both) {
+          // Return the canted cheeks all the way to the glass. The round
+          // corner shafts alone leave daylight beside these side lights.
+          if (lights === 1) k.box(frame.x + (s * (width + cheek)) / 2, y, -0.075, cheek, h, 0.17, ashlar)
+          // The two stone mullions across the front project past the transom.
+          else k.box(frame.x + (s * (width - wide)) / 4, y, 0.019, 0.145, h, 0.085, 'stone:#ece8d9')
+        }
+        // Dark timber rebates just inside each light, behind the stone cusps.
+        const pitch = lights === 1 ? 0 : (width - wide) / (lights - 1)
+        for (let i = 0; i < lights; i++)
+          for (const s of both)
+            panel(k, cheek + i * pitch + wide / 2 + s * (wide / 2 - 0.025), y, -0.14, 0.05, h, '#2e2723')
       })
     pane(plan[1], plan[2], 3, 0.63)
     pane(plan[0], plan[1], 1, 0.7)
@@ -345,9 +359,9 @@ export function oakDoor(k: Kit, o: Door) {
   k.cyl(x + 0.09, step + 1.02, -0.07, 0.05, 0.05, 0.03, black, 10, Math.PI / 2)
 }
 
-/** Dark leaded panel, for the bands of small lights in the lantern. */
+/** Narrow lights between dark lead bars on the two stages of the lantern. */
 export function leaded(k: Kit, w: number, low: number, high: number, bars: number) {
-  panel(k, 0, (low + high) / 2, 0, w, high - low, glass, 1, 0.85)
+  panel(k, 0, (low + high) / 2, 0, w, high - low, glass, 1, 0.72)
   for (let i = 0; i <= bars; i++)
     k.box((i / bars - 0.5) * w, (low + high) / 2, 0.02, 0.07, high - low, 0.07, leadwork)
   k.box(0, (low + high) / 2, 0.02, w, 0.05, 0.05, leadwork)

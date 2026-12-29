@@ -2,17 +2,32 @@ import type { Vec2, Feature } from '../geo'
 import { region } from '../geo/region'
 import { raised, silverFootway } from './bridgeProfile'
 import { silverApproach } from './silverApproach'
+import { meadowCrossing } from './kingsMeadowWalk'
+import { queensRoadFlags } from './queensRoadWalk'
+import { lobbyPaving } from './typewriterStair'
 import { length, roadWidth, streetAxes, yawOf } from './streetPlan'
+import { streetSections } from './streetSections'
 import { shoppingWays } from './ShoppingStreets'
 import { downingTurn } from './MarketLanes'
 import { passageWays } from './SenatePassage'
 import { bridgeReturn, eastWays } from './EastPaving'
 import { northWays } from './NorthPaving'
-import { westWays, westVerge, backsRoad, westRoad, greenKerb, coachBay, crossingKerb } from './WestPaving'
+import {
+  westWays,
+  westVerge,
+  backsRoad,
+  westRoad,
+  greenKerb,
+  coachBay,
+  crossingKerb,
+  avenuePaths,
+} from './WestPaving'
 import { southWays, southRoad, southVerge, southSegments, southKerb } from './SouthPaving'
 import type { Kit } from './kit'
 import { paradeVerge } from './ParadePaving'
 import { pavementEdge } from './pavementEdge'
+import { queensEntry } from './QueensLane'
+import { queensNorthVerge } from './queensRoadNorth'
 
 export function along(f: Feature, callback: (a: Vec2, b: Vec2, w: number, angle: number) => void) {
   for (let j = 1; j < f.points.length; j++) {
@@ -36,20 +51,44 @@ const sidneyApproach = (r: Feature) => r.tags.name === 'Market Passage' || r.tag
 
 // Minor paths and bridges do not carry kerbs or road markings.
 function path(k: Kit, r: Feature) {
+  if (r.id === 'w147488045') return lobbyPaving(k)
   const w = roadWidth(r)
   // The service road's round end underlaps Tennis Court Road at the
   // regional link w131625083. Recess it 6 mm below the through asphalt.
   const y = r.tags.bridge ? 0.02 : r.id === 'w358213637' ? -0.014 : asphalt(r) ? -0.008 : -0.019
   // Ward Library's asphalt service lane stays below the main street at the join.
-  const m = r.tags.name === 'Green Street' ? 'pavers:#d4bdba' : asphalt(r) || r.id === 'w15394834' ? tarmac : 'pavement:#ded6c9'
-  along(r, (a, b, d, yaw) => {
-    const l = w / 2 + 0.02,
-      a0 = Math.sin(yaw) * l,
+  const m =
+    r.tags.name === 'Green Street' ? 'pavers:#d4bdba' : asphalt(r) || r.id === 'w15394834' ? tarmac : 'pavement:#ded6c9'
+  const l = w / 2 + 0.02
+  let rest = r
+  // Trinity's South Paddock, geograph.org.uk/photo/8282533 (30 March 2026).
+  // Share the corners through the two bends by Trinity Bridge. The
+  // fifth span ends where the footway turns away from the Cam.
+  if (r.id === 'w218221812') {
+    const gravel = 'aggregate:#d6b987'
+    const uv = ([x, , z]: Vec): Vec2 => [x * 0.22, -z * 0.22]
+    const sections = streetSections(r.points.slice(0, 6))
+    rest = { ...r, points: r.points.slice(5) }
+    // Cut the gravel on the exact starting edge of the paved return.
+    sections[5] = streetSections(rest.points.slice(0, 2))[0]
+    for (let i = 1; i < sections.length; i++) {
+      const p = sections[i - 1].point(-l, y)
+      const s = sections[i - 1].point(l, y)
+      const q = sections[i].point(-l, y)
+      const t = sections[i].point(l, y)
+      k.tri(p, s, t, gravel, [uv(p), uv(s), uv(t)])
+      k.tri(p, t, q, gravel, [uv(p), uv(t), uv(q)])
+    }
+  }
+  along(rest, (a, b, d, yaw) => {
+    const a0 = Math.sin(yaw) * l,
       a1 = Math.cos(yaw) * l
     const p: Vec = [a[0] - a0, y, a[1] - a1]
     const q: Vec = [b[0] - a0, y, b[1] - a1]
     const s: Vec = [a[0] + a0, y, a[1] + a1]
     const t: Vec = [b[0] + a0, y, b[1] + a1]
+    if (r.id === 'w23502313' && meadowCrossing(k, p, q, s, t, m)) return
+    if (r.id === 'w23502314' && q[2] < -194) return queensRoadFlags(k, p, q, s, t)
     k.tri(p, s, t, m)
     k.tri(p, t, q, m)
     if (d > 0.3 && w > 2.2) {
@@ -380,6 +419,7 @@ function carriageways(k: Kit, roads: Feature[]) {
     function band(inner: number, outer: number, low: number, high: number, color: string) {
       quad(a(inner, low), a(outer, high), b(outer, high), b(inner, low), color)
     }
+    if (id === 'w3792612' && queensNorthVerge(k, from.point, to.point, a, b, side, rim)) return
     band(-0.21, -0.065, -0.003, -0.003, '#57534d')
     const profile = southRoad[id]
     const stand = id === 'w53601936' && side === -1 && coachBay(a, b)
@@ -389,10 +429,13 @@ function carriageways(k: Kit, roads: Feature[]) {
       const worn = profile?.treatment === 'mary' || profile?.treatment === 'mill' || id === 'w53601936'
       const r = worn ? 0.018 : 0.025
       const tailors = id === 'w143724342' && side === 1 && a(0, 0)[0] > -23
-      for (const inset of tailors ? [0.31] : [0.31, 0.445])
-        band(-inset - r, -inset + r, 0.001, 0.001, worn || tailors ? 'marking:#baa46e' : 'marking:#d7b653')
+      const queens = id === 'w148215570'
+      const paint = queens || worn || tailors ? 'marking:#baa46e' : 'marking:#d7b653'
+      for (const inset of tailors ? [0.31] : queens ? [0.255, 0.358] : [0.31, 0.445])
+        band(-inset - r, -inset + r, 0.001, 0.001, paint)
     }
 
+    if (id === 'w148215570' && queensEntry(k, a, b, side, rim)) return
     if (id === 'w147493268') return marketVerge(from, to, side)
     const p = 0.046 + from.lift,
       q = 0.046 + to.lift
@@ -477,7 +520,13 @@ export function coreRoads(k: Kit, garden?: (points: Vec2[]) => void) {
       !sidneyApproach(f)
     )
       main.push(...southSegments(f))
-    else if (garden) path(k, f)
+    else if (garden) {
+      // At Trinity the gate apron and two forks share their last spans with the drive.
+      const rest = avenuePaths.get(f.id)
+      if (rest) {
+        for (const points of rest) path(k, { ...f, points })
+      } else path(k, f)
+    }
   }
   carriageways(k, main)
 }

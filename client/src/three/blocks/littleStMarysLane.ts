@@ -16,6 +16,7 @@ export const lime = 'paintedStock:#eee9de'
 type Point = [number, number, number]
 type Corner = number | Vec2
 type Range = [number, number, Corner, Corner] // front L, R, then rear L, R
+type Mansard = boolean | { fraction: number; height: number; lowerPitch?: typeof pitch }
 
 export function face(k: Kit, a: Vec2, b: Vec2, draw: (w: number) => void) {
   const dx = b[0] - a[0],
@@ -52,7 +53,7 @@ export function rangeRoof(
   rise: number,
   cover: string,
   end: string,
-  mansard = false
+  mansard: Mansard = false
 ) {
   const [a, b, c, d] = corners.map((p) => (typeof p === 'number' ? points[p] : p))
   const along = (u: Vec2, v: Vec2, t: number, y: number): Point => [
@@ -76,19 +77,21 @@ export function rangeRoof(
   gable(frontL, rearL, left)
   gable(rearR, frontR, right)
   if (mansard) {
-    const elbowL = along(a, c, 0.29, 2.45),
-      elbowR = along(b, d, 0.29, 2.45)
-    pitch(k, frontL, frontR, elbowL, elbowR, cover)
+    const { fraction, height } = mansard === true ? { fraction: 0.29, height: 2.45 } : mansard
+    const elbowL = along(a, c, fraction, height),
+      elbowR = along(b, d, fraction, height)
+    const lowerPitch = mansard === true ? pitch : (mansard.lowerPitch ?? pitch)
+    lowerPitch(k, frontL, frontR, elbowL, elbowR, cover)
     pitch(k, elbowL, elbowR, left, right, cover)
     k.tri(frontL, elbowL, left, end, [
       [0, 0],
-      [span(frontL, rearL) * 0.29, 2.45],
+      [span(frontL, rearL) * fraction, height],
       [span(frontL, rearL) / 2, rise],
     ])
     k.tri(frontR, right, elbowR, end, [
       [0, 0],
       [span(frontR, rearR) / 2, rise],
-      [span(frontR, rearR) * 0.29, 2.45],
+      [span(frontR, rearR) * fraction, height],
     ])
   } else pitch(k, frontL, frontR, left, right, cover)
   pitch(k, rearR, rearL, right, left, cover)
@@ -102,7 +105,7 @@ type Cottage = Pick<BuildingDetail, 'id' | 'name' | 'view'> & {
   rise: number
   eaves: number
   pavement: number
-  mansard?: boolean
+  mansard?: Mansard
   backs: [number, number, number][]
   backBrick?: string
   backLights?: 2 | 3
@@ -160,8 +163,8 @@ export function lower(k: Kit, w: number, top: number, tint: string) {
   k.box(0, (top - 0.17) / 2, 0.004, w, top + 0.17, 0.038, tint)
 }
 
-export function gutter(k: Kit, w: number, h: number, tint = iron) {
-  k.box(0, h - 0.119, 0.056, w, 0.168, 0.133, '#afa494')
+export function gutter(k: Kit, w: number, h: number, tint = iron, fascia = '#afa494') {
+  k.box(0, h - 0.119, 0.056, w, 0.168, 0.133, fascia)
   k.box(0, h - 0.032, 0.14, w, 0.115, 0.133, tint)
 }
 

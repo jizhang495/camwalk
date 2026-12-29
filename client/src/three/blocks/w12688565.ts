@@ -1,4 +1,6 @@
 import type { Kit } from '../kit'
+import { slope } from '../regional/barnabasChurch'
+import { panel, windowGlass } from '../wallPanel'
 import type { BuildingDetail } from './types'
 import { gateRadius, gateDepth, spring } from './gibbsPassage'
 
@@ -6,12 +8,12 @@ import { gateRadius, gateDepth, spring } from './gibbsPassage'
 // https://georgiangroup.org.uk/wp-content/uploads/2020/10/GGJ_2019_05_Tyack.pdf#page=9
 // https://thomann-hanry.co.uk/projects/kings-college/
 // https://commons.wikimedia.org/wiki/File:King%27s_College_-_Gibbs%27_Building.jpg
-const stone = 'portland:#deceba'
-const light = 'portland:#f3e6cf'
-const worn = 'portland:#bbaa92'
-const joint = 'portland:#8f806f'
-const shade = '#453d35'
-const paint = '#ede6d5'
+// The shared Portland map already supplies the warmth of the stone.
+const stone = 'portland:#eef5ff'
+const light = 'portland:#fcfcff'
+const worn = 'portland:#c1c1c0'
+const joint = 'portland:#888581'
+const paint = '#ebeae6'
 const sides = [-1, 1]
 type Point = [number, number, number]
 
@@ -43,33 +45,105 @@ function pediment(k: Kit, y: number, z: number, w: number, rise: number) {
   }
 }
 
+// The long elevations in chapel/west.jpg and chapel/south.jpg show nine over
+// six lights above the rustication, six over six below it. Partition the glass
+// at each bar so depth precision across the Backs cannot erase the grid.
 function sash(k: Kit, x: number, sill: number, height: number, floor: number) {
-  const w = floor === 1 ? 1.68 : 1.57
+  const w = floor === 2 ? 1.15 : 1.11
   const y = sill + height / 2
   const top = sill + height
-  const rows = floor === 1 ? 6 : 4
-  k.box(x, y, 0.083, w + 0.17, height + 0.11, 0.19, shade)
-  k.box(x, y, 0.184, w, height, 0.04, floor === 2 ? 'glass:#81909a' : 'glass:#66767c')
+  const rows = floor ? 5 : 4
+  const rail = (j: number) => (j === 0 || j === 2 || j === rows ? 0.065 : 0.032)
+  const bright = Math.abs(Math.round(x * 3 + floor)) % 4 === 1
+  const glass = floor ? (bright ? 'glass:#72838f' : 'glass:#526578') : 'glass:#404d58'
+  const z = 0.252
+  for (let j = 0; j <= rows; j++) {
+    const v = sill + (height * j) / rows
+    k.box(x, v, z, w, rail(j), j === 2 ? 0.074 : 0.049, paint)
+    if (j === rows) break
+    const b = v + rail(j) / 2
+    const t = v + height / rows - rail(j + 1) / 2
+    for (let i = 0; i < 3; i++) {
+      const l = x - w / 2 + (w * i) / 3 + (i ? 0.016 : 0.036)
+      const r = x - w / 2 + (w * (i + 1)) / 3 - (i === 2 ? 0.036 : 0.016)
+      windowGlass(k, (l + r) / 2, (b + t) / 2, z, r - l, t - b, 0, j < 2, glass)
+    }
+  }
   for (const s of sides) {
-    k.box(x + (s * w) / 2, y, 0.22, 0.076, height, 0.07, paint)
-    k.box(x + (s * w) / 6, y, 0.214, 0.035, height, 0.032, paint)
+    k.box(x + s * (w / 2 + 0.021), y, 0.138, 0.114, height + 0.05, 0.284, paint)
+    panel(k, x + (s * w) / 6, y, z, 0.032, height, paint)
     if (floor) {
       k.box(x + s * (w / 2 + 0.18), y, 0.124, 0.209, height + 0.24, 0.324, stone)
       k.box(x + s * (w / 2 + 0.255), y, 0.28, 0.083, height + 0.28, 0.093, light)
     }
   }
-  for (let j = 0; j <= rows; j++)
-    k.box(x, sill + (height * j) / rows, 0.219, w, j % (rows / 2) ? 0.032 : 0.071, 0.051, paint)
   k.box(x, sill - 0.103, 0.181, w + 0.65, 0.17, 0.471, light)
   k.box(x, top + 0.152, 0.132, w + 0.553, 0.243, 0.326, stone)
   if (floor === 1) {
     k.box(x, top + 0.327, 0.161, w + 0.671, 0.127, 0.396, worn)
     k.box(x, top + 0.433, 0.2, w + 0.806, 0.126, 0.501, light)
   }
-  if (floor !== 2) {
-    k.box(x, top + 0.255, 0.219, 0.347, 0.516, 0.398, light)
+  k.box(x, top + 0.225, 0.219, 0.347, 0.45, 0.398, light)
+  if (floor !== 2)
     for (const s of sides) k.box(x + s * 0.185, top + 0.277, 0.242, 0.085, 0.475, 0.31, light, 0, 0, -s * 0.178)
+}
+
+function cellar(k: Kit, x: number) {
+  for (const i of [-1, 0, 1]) k.box(x + i * 0.38, 0.32, 0.186, 0.343, 0.433, 0.149, 'glass:#33393b')
+  for (const s of sides) panel(k, x + s * 0.19, 0.32, 0.261, 0.037, 0.433, worn)
+  k.box(x, 0.553, 0.197, 1.203, 0.084, 0.236, joint)
+}
+
+function oculus(k: Kit, h: number) {
+  const y = h + 1.29
+  const point = (i: number, r: number, z: number): Point => [
+    r * Math.cos((i * Math.PI) / 8),
+    y + r * Math.sin((i * Math.PI) / 8),
+    z,
+  ]
+  for (let i = 0; i < 16; i++) {
+    const a = point(i, 0.51, 0.576)
+    const b = point(i + 1, 0.51, 0.576)
+    const c = point(i, 0.688, 0.691)
+    const d = point(i + 1, 0.688, 0.691)
+    k.tri([0, y, 0.576], a, b, 'glass:#495970')
+    k.tri(a, c, d, light)
+    k.tri(a, d, b, light)
+    k.tri(c, point(i, 0.697, 0.465), d, worn)
+    k.tri(d, point(i, 0.697, 0.465), point(i + 1, 0.697, 0.465), worn)
   }
+  for (let i = 0; i < 4; i++) k.box(0, y, 0.598, 1.03, 0.031, 0.048, paint, 0, 0, (i * Math.PI) / 4)
+}
+
+// EA 1 m profiles show two low ridges with a valley between them, hipped
+// ends and a higher transverse roof between the pediments. The flat deck
+// stays at gutter level beneath the balustrade.
+function roofs(k: Kit, h: number) {
+  const tile = 'slate:#898988'
+  const edge = gateDepth / 2 - 0.17
+  for (const s of sides)
+    for (const t of sides) {
+      const ridge: Point = [s * 32.4, h + 1.72, (t * edge) / 2]
+      const join: Point = [s * 1.07, h + 1.72, (t * edge) / 2]
+      const far = (z: number): Point => [s * 35.7, h - 0.01, z]
+      const valley = (z: number): Point => [s * 4.9, h - 0.01, z]
+      slope(k, [far(0), far(t * edge), ridge], tile)
+      for (const z of [0, t * edge]) slope(k, [valley(z), far(z), ridge, join], tile)
+      // Keep transverse courses parallel to the ridge up to each valley.
+      const crown: Point = [0, h + 2.2, join[2]]
+      for (const z of [0, t * edge]) slope(k, [[0, h + 2.2, z], crown, join, valley(z)], tile)
+    }
+
+  // The east photograph and survey support fewer stacks on the court pitch.
+  for (const s of sides)
+    for (const t of sides)
+      for (const x of t > 0 ? [3.7, 11.55, 19.38, 27.2] : [3.7, 19.38]) {
+        const z = (t * edge) / 2
+        const top = h + (t > 0 ? 4.5 : 3.94)
+        k.box(s * x, (top + h) / 2, z, 1.27, top - h, 0.94, stone)
+        k.box(s * x, top - 0.21, z, 1.42, 0.154, 1.054, worn)
+        k.box(s * x, top - 0.064, z, 1.57, 0.128, 1.21, joint)
+      }
 }
 
 function stairDoor(k: Kit, x: number) {
@@ -201,16 +275,21 @@ export default {
   name: "Gibbs' Building",
   view: [-58.4, -21.3, -99.45, -30.83, 7.62],
   wall: stone,
+  roofRise: 0,
+  extra(k, _site, h) {
+    // Same centreline as gibbsPassage. Along +X towards the south, +Z to the Backs.
+    k.at(-106.36, 0, -28.75, Math.atan2(-71.7, 7.6), () => roofs(k, h))
+  },
   facade(k, { w, h, yaw }) {
     const long = w > 55
     const court = Math.sin(yaw) > 0.85
-    const panel = (y: number, z: number, height: number, depth: number, tint: string) => {
+    const band = (y: number, z: number, height: number, depth: number, tint: string) => {
       if (!long) return k.box(0, y, z, w, height, depth, tint)
       const half = w / 2 - gateRadius
       for (const s of sides) k.box(s * (gateRadius + half / 2), y, z, half, height, depth, tint)
     }
-    panel(2.216, 0.018, 4.432, 0.139, joint)
-    for (let j = 0; j < 11; j++) panel((j + 0.5) * 0.402, 0.078, 0.372, 0.151, j < 2 ? worn : stone)
+    band(2.216, 0.018, 4.432, 0.139, joint)
+    for (let j = 0; j < 11; j++) band((j + 0.5) * 0.402, 0.078, 0.372, 0.151, j < 2 ? worn : stone)
     // Break the plinth and string course at the actual openings.
     function course(y: number, from: number, to: number) {
       const x = (from + to) / 2
@@ -238,17 +317,26 @@ export default {
           k.box(s * u, 4.694 + (j + 0.5) * 0.526, 0.074, j % 2 ? 0.712 : 1.075, 0.497, 0.307, stone)
       if (long) balustrade(k, s * (w / 4 + 3.761), w / 2 - 7.972, h)
     }
-    if (long) centre(k, h)
-    else balustrade(k, 0, w - 0.481, h)
+    if (long) {
+      centre(k, h)
+      if (!court) oculus(k, h)
+    } else balustrade(k, 0, w - 0.481, h)
 
-    // The surveyed stair entrances E/F and G/H fix the spacing of the
-    // two groups of seven bays flanking the three-bay centre.
-    const offsets = long ? [5.992, 9.722, 12.476, 15.284, 19.723, 24.191, 28.673, 33.132] : [0, 4.369]
+    // Keep the surveyed stair axes E/F and G/H on the court. Across the
+    // lawn each wing has seven evenly spaced windows outside the quoins.
+    const offsets = !long
+      ? [0, 4.369]
+      : court
+        ? [5.992, 9.722, 12.476, 15.284, 19.723, 24.191, 28.673, 33.132]
+        : [5.6, 9.72, 13.63, 17.54, 21.45, 25.36, 29.27, 33.18]
     for (const offset of offsets)
       for (const s of offset ? sides : [0]) {
         const x = s * offset
         if (court && (offset === offsets[3] || offset === offsets[6])) stairDoor(k, x)
-        else sash(k, x, 1.166, 2.325, 0)
+        else {
+          sash(k, x, 1.166, 2.325, 0)
+          if (long) cellar(k, x)
+        }
         sash(k, x, 5.427, 3.064, 1)
         sash(k, x, 10.692, 2.245, 2)
       }

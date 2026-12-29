@@ -10,6 +10,12 @@ import type { StreetStudy } from '../streetStudies'
 // For The Knott retain the mapped Victorian house without extrapolating
 // the proposed extensions described in Cambridge 23/02696/FUL (2023).
 // https://democracy.cambridge.gov.uk/documents/s64478/23-02696-FUL%20-%20Appendix%201%20-%20Mount%20Pleasant%20-%20Design%20Review%20Panel.pdf
+// The committee report §§10.58–62 describes a red brick front with a gable.
+// Stephen Craven, 25 August 2025, https://www.geograph.org.uk/photo/8138634
+// The pre-works survey has a second line of 10 m returns towards edge 0,
+// 4.6–5.6 m from its left end. The main ridge ends near U 16. Returns
+// over the last 6 m are around 4–5.6 m. Estimate the break, hip profiles,
+// upper bay and attic light. The pale new front was still under construction.
 // OSM at 774e0cc2a and EA 1 m heights. Estimate sash divisions, stack
 // positions, brick tones, roof hips and the villa entrance. The #18
 // association follows the map position opposite Mount Pleasant Walk.
@@ -61,28 +67,45 @@ export default {
         floors: 2,
         eaves: 6.7,
         ridge: 10,
-        wall: 'gault:#c5af88',
+        // Fit the earlier lower roof inside the same outline. No added
+        // footprint or assumption about the completed northern extension.
+        bars: [
+          { at: [-0.06, 15.63, 0, 14.27], ridgeAt: 7.55, gableEnd: 'right' },
+          { at: [15.63, 21.78, 0, 14.27], ridges: 'across', eaves: 3.94, ridge: 5.48, ridgeAt: 2.25 },
+        ],
+        gablets: [[0, 0.246, 6.35, 3.27]],
+        wall: 'brick:#814f40:#846c5a:0.85',
+        stackWall: 'brick:#784a3b:#7b6450:0.83',
         gutter: black,
-        frame,
+        trim: '#543d33',
+        frame: '#d8d1c4',
         glazing: 'bars',
         overhang: 0.35,
-        lintel: 'gault:#b0986d',
+        lintel: 'brick:#694436',
+        recesses: { 0: { deep: 0.19, sill: 0.109 } },
         bands: [
-          [0.61, 0.183, stone],
-          [3.47, 0.162, stone],
-          [6.39, 0.146, stone],
+          [0.61, 0.18, 'brick:#684539'],
+          [2.95, 0.07, 'brick:#654237'],
+          [3.2, 0.15, 'brick:#674035'],
+          [3.35, 0.058, 'render:#b99c7b'],
+          [3.41, 0.105, 'brick:#59382d'],
+          [6.2, 0.16, 'brick:#634235'],
+          [6.4, 0.15, 'brick:#8f5944'],
         ],
         door: '#3d4547',
         canopy: 'hood',
-        sill: '#ded4c2',
+        slab: '#776b5e',
+        sill: '#cbbca5',
         pitch: 3.49,
         head: 2.64,
-        sizes: { w: [1.34, 1.63, 1], W: [1.96, 1.71, 2] },
-        walls: { 0: ['wwwnwww', 'WwwDwwW'], 1: ['wwsw'], 2: ['wnwwnw', 'wdwsww'], 3: ['wwnw'] },
-        stacks: [
-          [4.14, 7.26, 4],
-          [17.75, 7.26, 4],
-        ],
+        // Group the first-floor oriel under the cross-gable and leave
+        // the entrance centred on the original 21.78 m frontage.
+        widths: { 0: [3.45, 3.82, 2.35, 2.54, 3.2, 3.2, 3.22] },
+        bay: [2.86, 0.7],
+        sizes: { w: [1.34, 1.63, 1], W: [1.96, 1.71, 2], C: [2.86, 1.35, 3], s: [0.96, 0.92, 2] },
+        walls: { 0: ['.s.....', 'wCwnwww', 'WWwDwwW'], 1: ['wwsw'], 2: ['wnwwnw', 'wdwsww'], 3: ['wwnw'] },
+        usual: ['.'],
+        stacks: [[4.14, 7.26, 4]],
         paths: false,
       },
     ],

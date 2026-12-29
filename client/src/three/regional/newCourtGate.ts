@@ -633,19 +633,22 @@ function northFront(k: Kit) {
 }
 
 function interior(k: Kit) {
+  // At lawn distance the moving shadows miss this wall. Keep some shade
+  // inside the vault, leaving the sunlit masonry across the court alone.
+  const sheltered = 'stone:#99948f'
   const { w, e, s, n, crown, spring } = hall
   const mid = (cloister.north + cloister.thick + cloister.south - cloister.thick) / 2
   wall(k, [e, s], [w, s], (span) =>
-    pierced(k, 0, span, foot, crown, ketton, [arch(e - middle, front, foot, 3.5, 3.24, 0, dressed)])
+    pierced(k, 0, span, foot, crown, sheltered, [arch(e - middle, front, foot, 3.5, 3.24, 0, dressed)])
   )
   wall(k, [w, n], [e, n], (span) =>
-    pierced(k, 0, span, foot, crown, ketton, [arch(middle - w, back, foot, 3.2, 3.05, 0, dressed)])
+    pierced(k, 0, span, foot, crown, sheltered, [arch(middle - w, back, foot, 3.2, 3.05, 0, dressed)])
   )
   wall(k, [w, s], [w, n], (span) =>
-    pierced(k, 0, span, foot, crown, ketton, [arch(s - mid, side, foot, 2.5, 2.2, 0, dressed)])
+    pierced(k, 0, span, foot, crown, sheltered, [arch(s - mid, side, foot, 2.5, 2.2, 0, dressed)])
   )
   wall(k, [e, n], [e, s], (span) =>
-    pierced(k, 0, span, foot, crown, ketton, [arch(mid - n, side, foot, 2.5, 2.2, 0, dressed)])
+    pierced(k, 0, span, foot, crown, sheltered, [arch(mid - n, side, foot, 2.5, 2.2, 0, dressed)])
   )
   const reach = 3.05
   const height = (u: number, v: number) => {

@@ -4,12 +4,17 @@ import { terrainHeight } from '@camwalk/shared'
 import { pavementEdge } from './pavementEdge'
 import { roadStencil } from './roadStencil'
 import { coursing, surfaceCover } from './Stonework'
+import { streetSections } from './streetSections'
 import { channels, hostelApproach, lanterns, rails } from './causeway'
 import { causewayRails } from './terrainRails'
-import { length, streetAxes, yawOf } from './streetPlan'
+import { length, roadWidth, streetAxes, yawOf } from './streetPlan'
 import { trinityBin } from './TrinityFurniture'
 import { touringCoach } from './QueensRoadCoach'
 import { johnsBeacons, johnsWestCrossing, johnsZebra } from './johnsWestCrossing'
+import { queensBollards, queensRefuge } from './queensRoadNorth'
+import { meadowApproach, meadowFurniture, meadowMouth, meadowVerge } from './kingsMeadowApproach'
+import { scholarsVerge } from './kingsMeadowWalk'
+import { queensRoadVerge } from './queensRoadWalk'
 
 // Sections at the Backs. Widths and colours are visual estimates.
 // https://www.greatercambridgeplanning.org/media/k14fr2v5/garret-hostel-lane.pdf
@@ -21,7 +26,17 @@ const west = 'w143623495',
   burrell = 'w42691276'
 const road = ['w3792612', 'w862944906', 'w1215347038', 'w53601936']
 const westAccess = 'w1311373549'
-export const westWays = new Set([...avenues, ...east, west, shared, burrell, westAccess, 'w910639178'])
+export const westWays = new Set([
+  ...avenues,
+  ...east,
+  west,
+  shared,
+  burrell,
+  westAccess,
+  'w910639178',
+  'w37779239',
+  'w37779241',
+])
 export const backsRoad = new Set(road)
 export const westRoad = 'w143475565'
 const points = (id: string) => city.roads.find((f) => f.id === id)!.points
@@ -61,6 +76,9 @@ function standMarkings(k: Kit, a: Corner, b: Corner) {
 export function westVerge(k: Kit, id: string, a: Corner, b: Corner, side: number) {
   const westSt = id === westRoad
   const south = id === 'w53601936'
+  const backs = id === 'w862944906' || id === 'w1215347038'
+  const gate = backs && side === -1 ? meadowMouth(a, b) : undefined
+  const hostel = id === 'w862944906' && side === -1 && b(0, 0)[2] > -198 && a(0, 0)[2] < -124
   function band(l: number, r: number, y: number, c: string, h = y) {
     k.tri(a(l, y), a(r, h), b(r, h), c)
     k.tri(a(l, y), b(r, h), b(l, y), c)
@@ -73,11 +91,18 @@ export function westVerge(k: Kit, id: string, a: Corner, b: Corner, side: number
       band(1.992, 11, -0.028, 'grass:#919e60')
       if (coachBay(a, b)) standMarkings(k, a, b)
     }
-  } else {
-    band(0.135, 11, -0.028, 'grass:#919e60')
-    if (side === -1) band(2.94, 4.83, -0.017, 'asphalt:#b8ad96')
+  } else if (hostel) queensRoadVerge(k, a, b, meadowBranch)
+  else {
+    if (id === 'w862944906' && side === -1 && b(0, 0)[2] < -80 && a(0, 0)[2] > 50)
+      scholarsVerge(k, a, b, meadowBranch)
+    else band(0.135, 11, -0.028, 'grass:#919e60')
+    if (gate) {
+      const joins = gate.north
+        ? [pathEnd('w23502314', meadowFork, true), pathEnd('w23502313', meadowNorth, true)]
+        : [pathEnd('w23502313', meadowSouth)]
+      meadowVerge(k, gate, joins)
+    } else if (side === -1) band(2.94, 4.83, -0.017, 'asphalt:#b8ad96')
   }
-  const backs = id === 'w862944906' || id === 'w1215347038'
   // The rails run on the carriageway side of the lamp bases, never
   // through the standard. See the Queen's Road appraisal, pages 1–2.
   const setback = south ? 2.02 : backs && side === 1 ? 0.291 : 0.38
@@ -133,6 +158,9 @@ export function westVerge(k: Kit, id: string, a: Corner, b: Corner, side: number
   // Low wooden verge rail, broken around the toucan crossing and drives.
   k.at(p[0], 0, p[2], yaw, () => {
     const n = Math.ceil(d / 2.62)
+    // Stop on either side of the King's driveway. Retain the spacing and
+    // phase of every other bay, including those at the next crossing.
+    const stop = gate ? (d * ((gate.north ? 60 : 68.32) - p[2])) / dz : 0
     for (let i = 0; i < n; i++) {
       const t = (i + 0.5) / n,
         z = p[2] + dz * t
@@ -153,11 +181,15 @@ export function westVerge(k: Kit, id: string, a: Corner, b: Corner, side: number
         k.box(d * t, 0.397, 0, d / n + 0.011, 0.041, 0.041, iron)
         continue
       }
-      if (backs && z > -91 && z < 102) {
+      if (hostel || (backs && z > -91 && z < 102)) {
         // Square weathered posts and a single through-bolted horizontal
         // rail. Keep its top just below the projecting post heads.
-        const x = (d * i) / n,
-          weathered = side === 1 && z > 37,
+        const start = (d * i) / n,
+          end = (d * (i + 1)) / n
+        const x = gate?.north ? Math.max(start, stop) : start
+        const last = gate && !gate.north ? Math.min(end, stop) : end
+        if (last - x < 0.03) continue
+        const weathered = hostel || (side === 1 && z > 37),
           tint = (
             weathered
               ? ['wood:#645339', 'wood:#736349', 'wood:#725d45']
@@ -166,7 +198,9 @@ export function westVerge(k: Kit, id: string, a: Corner, b: Corner, side: number
         const head = (j: number) => (weathered ? 0.37 + 0.051 * Math.sin(1.27 * j) : 0.386)
         const y = head(i),
           rise = head(i + 1) - y
-        k.box(d * t, y + rise / 2, 0, d / n - 0.002, 0.118, 0.052, tint, 0, 0, Math.atan2(rise, d / n))
+        const span = last - x
+        k.box(x + span / 2, y + rise / 2, 0, span - 0.002, 0.118, 0.052, tint, 0, 0, Math.atan2(rise, span))
+        if (last < end) k.box(last, 0.235, -0.074, 0.106, 0.565, 0.104, 'wood:#94866a')
         k.box(x, (y + 0.084) / 2, -0.074, 0.106, y + 0.179, 0.104, weathered ? tint : 'wood:#a29477')
         k.box(x, y + 0.124, -0.074, 0.107, 0.018, 0.105, 'wood:#a49179', -0.111)
         k.box(x, 0.025, -0.074, 0.109, 0.118, 0.107, 'wood:#625e45')
@@ -297,6 +331,8 @@ for (const c of signals) {
   }
 }
 westFurniture.push(...johnsBeacons)
+westFurniture.push(...queensBollards)
+westFurniture.push(...meadowFurniture)
 const drops = [...signals, johnsZebra]
 // Both ends of each crossing have a short dropped kerb. Cut the
 // existing stone profile along its own mitres, including the bevel. The
@@ -308,10 +344,11 @@ export function crossingKerb(
   b: Corner,
   rim: (a: Corner, b: Corner, p: number, q: number) => void
 ) {
+  const gate = meadowMouth(a, b)
   const drop = ([x, z]: Vec2) => drops.find((s) => x === s.x && z === s.z)
   const start = drop(from)
   const crossing = start ?? drop(to)
-  if (!crossing) return false
+  if (!crossing && !gate) return false
   const span = length(from, to)
   function cut(distance: number): Corner {
     const t = start ? distance / span : 1 - distance / span
@@ -321,9 +358,9 @@ export function crossingKerb(
       return [x + t * (X - x), y, z + t * (Z - z)]
     }
   }
-  const low = cut(crossing.half + 0.12),
-    high = cut(crossing.half + 1.02)
-  if (start) {
+  const low = gate?.low ?? cut(crossing!.half + 0.12),
+    high = gate?.high ?? cut(crossing!.half + 1.02)
+  if (gate ? gate.north : start) {
     rim(a, low, 0.015, 0.015)
     rim(low, high, 0.015, 0.046)
     rim(high, b, 0.046, 0.046)
@@ -516,6 +553,7 @@ function crossing(k: Kit) {
 }
 function linework(k: Kit) {
   const route = roadAxis
+  queensRefuge(k)
   let total = 0
   for (let i = 1; i < route.length; i++) {
     const a = route[i - 1],
@@ -527,6 +565,7 @@ function linework(k: Kit) {
           v = Math.min(d, j - total + 2)
         const z = a[1] + ((b[1] - a[1]) * (u + v) * 0.5) / d
         if (
+          i > 1 &&
           v - u > 0.01 &&
           Math.abs(z - johnsZebra.z) > 20 &&
           Math.abs(z + 195) > 22 &&
@@ -767,11 +806,125 @@ export function hostelCauseway(k: Kit) {
     }
   })
 }
+// Only the spans meeting the inner gate change. Leave the rest of each
+// mapped footway with coreRoads, including the far ends by Trinity Bridge.
+const across = points('w93096193')
+const upperCross = across.slice(0, 3)
+const lowerCross = across.slice(4)
+const upperFork = points('w26446036').slice(0, -1)
+const lowerFork = points('w218221812').slice(0, -1)
+// King's Meadow. Keep the three branches up to the edges of the apron.
+const meadowWalk = points('w23502313')
+const meadowBranch = points('w23502314')
+function meadowCut([x, z]: Vec2, end: number): Vec2 {
+  const [u, v] = meadowWalk[2]
+  return [u + ((x - u) * (end - v)) / (z - v), end]
+}
+const meadowSouth = [...meadowWalk.slice(0, 2), meadowCut(meadowWalk[1], 68.4)]
+const meadowNorth = [meadowCut(meadowWalk[3], 56.4), ...meadowWalk.slice(3)]
+const meadowFork = [meadowCut(meadowBranch[1], 56.4), ...meadowBranch.slice(1)]
+export const avenuePaths = new Map<string, Vec2[][]>([
+  ['w93096193', [upperCross, lowerCross]],
+  ['w26446036', [upperFork]],
+  ['w218221812', [lowerFork]],
+  ['w23502313', [meadowNorth, meadowSouth]],
+  ['w23502314', [meadowFork]],
+])
+
+// Match the two corners of the unkerbed path in coreRoads.path. Return
+// them west to east, including where the path runs away from the gate.
+function pathEnd(id: string, line: Vec2[], first = false): [Point, Point] {
+  const [x, z] = first ? line[0] : line.at(-1)!
+  const [u, v] = first ? line[1] : line.at(-2)!
+  const half = roadWidth(city.roads.find((f) => f.id === id)!) / 2 + 0.02
+  const scale = (Math.sign(v - z) * half) / Math.hypot(u - x, v - z)
+  const dx = (v - z) * scale
+  const dz = (x - u) * scale
+  return [
+    [x - dx, -0.019, z - dz],
+    [x + dx, -0.019, z + dz],
+  ]
+}
+
+// Stephen Craven, 27 April 2024, geograph.org.uk/photo/7796788.
+// A worn tan centre and paler shoulders widen out to the timber posts.
+// No stone channels across the apron or under the open leaves.
+function trinityDrive(k: Kit, avenue: Vec2[]) {
+  const [, , , start, cross, gate, fork, end] = streetSections(avenue)
+  const apron = city.plazas.find((f) => f.id === 'w779686537')!.points
+  const drive = 'aggregate:#a28554'
+  const margin = 'aggregate:#b89c69'
+  const verge = 'grass:#858c59'
+  // Continuous coarse grain over the path joints, about 11 mm for two texels.
+  const uv = ([x, , z]: Point): Vec2 => [x * 0.22, -z * 0.22]
+  function fan(finish: string, p: Point, ...edge: Point[]) {
+    for (let i = 1; i < edge.length; i++) {
+      let a = edge[i - 1],
+        b = edge[i]
+      if ((a[0] - p[0]) * (b[2] - p[2]) > (b[0] - p[0]) * (a[2] - p[2])) [a, b] = [b, a]
+      k.tri(p, a, b, finish, finish === verge ? undefined : [uv(p), uv(a), uv(b)])
+    }
+  }
+  // Split at grade so the pavement sampler keeps the raised part of the
+  // shoulder. The last strip descends to the footpath at −19 mm.
+  function join(finish: string, west: Point, east: Point, [a, b]: [Point, Point]) {
+    const level = (p: Point, q: Point): Point => [p[0] + (q[0] - p[0]) * 0.18, 0, p[2] + (q[2] - p[2]) * 0.18]
+    const c = level(a, west)
+    const d = level(b, east)
+    fan(finish, c, a, b, d)
+    return [c, d]
+  }
+  const left = start.point(-2.42, 0.028)
+  const right = start.point(1.64, 0.028)
+  const run = [
+    [left, right],
+    [cross.point(-1.97, 0.028), cross.point(1.82, 0.028)],
+    [gate.point(-1.79, 0.028), gate.point(1.79, 0.028)],
+    [fork.point(-2.13, 0.028), fork.point(2.13, 0.028)],
+    [end.point(-2.065, 0.028), end.point(2.065, 0.028)],
+  ]
+  for (let i = 1; i < run.length; i++) fan(drive, run[i - 1][0], run[i - 1][1], run[i][1], run[i][0])
+  for (const side of [0, 1]) {
+    const [entry, middle, pier, branch, landing] = run.map((row) => row[side])
+    const [x, z] = apron[side ? 6 : 0]
+    const corner: Point = [x, 0.028, z]
+    const [a, b] = join(margin, entry, corner, pathEnd('w93096193', side ? lowerCross : upperCross, !!side))
+    fan(margin, middle, entry, a, b, pier)
+    fan(margin, pier, b, corner)
+    // Both forks flare into the path six metres beyond the entrance.
+    const tip = side ? pathEnd('w218221812', lowerFork) : pathEnd('w26446036', upperFork)
+    const along = (p: Point, distance: number): Point => {
+      const scale = distance / Math.hypot(p[0] - branch[0], p[2] - branch[2])
+      return [branch[0] + (p[0] - branch[0]) * scale, 0.028, branch[2] + (p[2] - branch[2]) * scale]
+    }
+    const west = along(pier, 1.8)
+    const east = along(landing, 1.8)
+    fan(drive, branch, west, ...join(drive, west, east, tip), east)
+
+    // Bare pockets behind the wickets, between the fork, the field
+    // edge below and the two r28817 woodland boundaries. Slope down
+    // from the exact apron edges without extending the raised path.
+    const edge = (p: Point, t: number): Point => [
+      x + (p[0] - x) * t,
+      corner[1] + (p[1] - corner[1]) * t,
+      z + (p[2] - z) * t,
+    ]
+    if (side) {
+      fan(verge, [-370.72, -0.04, -304.98], west, pier, edge(pier, 0.2832), [-373.946, -0.065, -305.536])
+    } else {
+      const bank: Point = [-373.83, -0.04, -317.68]
+      fan(verge, [-368.22, -0.04, -316.76], west, pier, corner, bank)
+      fan(verge, bank, corner, edge(b, 0.9068), [-375.23, -0.065, -317.68])
+    }
+  }
+}
+
 export function westPaving(k: Kit) {
   rigid(k, terrainHeight(...coach.pos), () =>
     k.at(coach.pos[0], -0.008, coach.pos[1], coach.yaw, () => touringCoach(k))
   )
   parkFence(k)
+  meadowApproach(k)
   for (const {
     pos: [x, z],
     yaw,
@@ -860,7 +1013,18 @@ export function westPaving(k: Kit) {
   coursing(k, walk, (_a, _b, strip) => strip(-1.78, 1.78, 0.017, footway))
   const avenue = avenues.flatMap((id, i) => points(id).slice(i ? 1 : 0))
   avenue[0] = [-436.42, -316.47]
-  coursing(k, avenue, (a, _b, strip) => {
+  trinityDrive(k, avenue)
+  coursing(k, avenue, (a, _b, strip, i) => {
+    if (i >= 3 && i <= 6) return
+    if (i === 2) {
+      // The fences end slightly north of the centre line.
+      strip(-2.065, 2.065, 0.028, 'asphalt:#958e7e', 0.028, -2.42, 1.64)
+      for (const x of [-2.42, 1.64]) {
+        const side = Math.sign(x)
+        strip(side * 2.065, side * 2.23, 0.028, 'stone:#98947f', 0.011, x, x)
+      }
+      return
+    }
     // The raised deck in Bridges continues the avenue across the Cam.
     if (a.centre[0] >= -259.67 && a.centre[0] < -239.39) return
     strip(-2.065, 2.065, 0.028, 'asphalt:#958e7e')

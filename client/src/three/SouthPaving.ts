@@ -269,7 +269,7 @@ export const southRoad: Record<string, Street> = {
   w24448524: { left: 4.72, right: 4.42, paving: york, unlined: true, asphalt: 'asphalt:#adafae' },
   w3993100: { left: 3.08, right: 3.19, paving: york, asphalt: 'asphalt:#bab6ad', treatment: 'conduit' },
   w148215554: { width: 3.04, left: 1.45, right: 4.25, paving: grey, asphalt: 'asphalt:#afaca7' },
-  w148215570: { width: 4.15, left: 1.81, right: 1.83, paving: grey },
+  w148215570: { width: 4.15, left: 1.81, right: 1.83, paving: grey, asphalt: 'asphalt:#a6a49f' },
 }
 
 // The south end has space for a row of parked cars beside the laboratories.

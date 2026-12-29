@@ -1,7 +1,12 @@
 import type { BuildingDetail, Elevation } from './types'
 import { terrain, type Kit } from '../kit'
 import { streetThreshold } from '../coreFrontage'
+import { buildingLevel, wallFooting } from '../foundations'
+import { sheet } from '../regional/placeParts'
+import { masonry, opening, panel, type Opening } from './botolphMasonry'
+import { collegeGlazing } from './collegeGlazing'
 import { drain } from './garretWindows'
+import { near } from './regionalDetails'
 import { sash } from './trumpingtonSashes'
 
 const id = 'w136330938'
@@ -100,6 +105,157 @@ function whitewash(k: Kit, face: Elevation) {
   drain(k, w / 2 - 0.159, h)
 }
 
+// From Laundress Green the long west wall has ten regular pairs of lights.
+// John Sutton, 31 January 2022. https://www.geograph.org.uk/photo/7084412
+// The left edge of the May 2026 Mill view confirms pale painted stock,
+// rubbed red sills and offset opening lights (client/public/mill-lane/station.jpg).
+const blush = 'paintedStock:#dfc6c4',
+  chalk = 'paintedStock:#f3f0e9',
+  joinery = '#f6f4ee',
+  lip = '#884f42',
+  reveal = 0.104
+
+function lights(k: Kit, o: Opening, single: boolean, floor: number, bay: number) {
+  const { x, w, sill, head } = o,
+    y = (sill + head) / 2,
+    h = head - sill,
+    z = -o.depth,
+    top = head - 0.313,
+    low = sill + 0.343
+  // A few of the lower rooms have a pale or blue blind behind one leaf.
+  // Keep a continuous reflection on the paired window elsewhere.
+  const tints = ['glass:#414c5a', 'glass:#526374', 'glass:#586166', 'glass:#384550']
+  const tint = tints[(bay * 3 + floor) % 4]
+  if ((floor === 1 && bay === 9) || (!floor && (bay === 1 || bay === 5))) {
+    panel(k, x - w / 4, y, z, w / 2, h, tint, 0.68, 1.29)
+    collegeGlazing(k, x + w / 4, y, z, w / 2, h, {
+      style: 'sash',
+      seed: bay,
+      curtain: 'drawn',
+      curtainTint: floor ? 'glass:#6695a5' : 'glass:#adada6',
+    })
+  } else panel(k, x, y, z, w, h, tint, 0.68, 1.29)
+  for (const s of [-1, 1]) {
+    panel(k, x + s * (w / 2 - 0.038), y, z + 0.032, 0.076, h, joinery)
+    panel(k, x, y + s * (h / 2 - 0.039), z + 0.035, w, 0.078, joinery)
+  }
+  if (single) panel(k, x, top, z + 0.039, w, 0.046, joinery)
+  else {
+    k.box(x, y, z + 0.038, 0.065, h, 0.057, joinery)
+    panel(k, x - w / 4, top, z + 0.044, w / 2, 0.052, joinery)
+    if (floor !== 2) panel(k, x + w / 4, low, z + 0.044, w / 2, 0.052, joinery)
+  }
+  // The white frame sits in the shadow of a slightly raised brick head.
+  // The lower reveal is shielded by the projecting earthenware sill.
+  panel(k, x, head - 0.032, -0.014, w, 0.064, '#938679')
+  k.box(x, head + 0.049, 0.011, w + 0.152, 0.099, 0.044, bay >= 10 ? '#e9e3db' : '#d3b8b6')
+  k.box(x, sill - 0.042, -0.016, w + 0.156, 0.084, 0.239, lip)
+}
+
+function eaves(k: Kit, w: number, h: number, base: number, pipe: boolean) {
+  k.box(0, h - 0.064, 0.015, w + 0.016, 0.139, 0.284, joinery)
+  k.box(0, h - 0.014, 0.168, w + 0.027, 0.049, 0.057, '#55524c')
+  const n = Math.ceil(w / 0.865)
+  for (let i = 0; i < n; i++) {
+    const x = w * ((i + 0.5) / n - 0.5)
+    k.box(x, h - 0.18, 0.078, 0.033, 0.028, 0.241, '#b2a597', -0.657)
+  }
+  if (!pipe) return
+  const u = -w / 2 + 0.134
+  k.rod(u, base, 0.066, u, h - 0.293, 0.066, 0.058, '#e5ddd6')
+  k.rod(u, h - 0.296, 0.066, u, h - 0.096, 0.134, 0.058, joinery)
+  for (const y of [0.76, 3.38, 6.12, 8.64]) k.cyl(u, y, 0.066, 0.078, 0.074, 0.074, joinery, 8)
+}
+
+// Small wall lights in the horizontal gaps between window courses.
+function lamp(k: Kit, x: number, y: number) {
+  k.box(x, y, 0.032, 0.152, 0.123, 0.077, '#8b7d74')
+  k.box(x, y, 0.146, 0.045, 0.043, 0.208, joinery)
+  k.box(x, y - 0.028, 0.274, 0.172, 0.139, 0.116, '#e4ddd0', 0.334)
+  k.box(x, y - 0.053, 0.335, 0.148, 0.097, 0.022, '#999184', 0.334)
+}
+
+function riverside(k: Kit, face: Elevation) {
+  const { a, b, w, h } = face
+  let section: 'west' | 'step' | 'short' | 'end'
+  if (near(a, -120.04, 244.45)) section = 'west'
+  else if (near(a, -112.79, 261.6)) section = 'step'
+  else if (near(a, -111.25, 260.78)) section = 'short'
+  else if (near(a, -108.17, 267.7)) section = 'end'
+  else return false
+  const end = section === 'end',
+    colour = end ? chalk : blush,
+    half = w / 2,
+    base = k.scope === 'district' ? wallFooting(a, b, buildingLevel(id), -0.18) : 0,
+    holes: Opening[] = []
+  // The photograph shows ten pairs without a blank strip. Retain a
+  // window on the mapped return, between the two longer runs.
+  const centres = end
+    ? [-1.564, 0, 1.564]
+    : section === 'step'
+      ? [half]
+      : section === 'west'
+        ? [5.1, 7.165, 9.23, 11.295, 13.36, 15.425, 17.49]
+        : [1.24, 3.76]
+  const first = { west: 0, step: 7, short: 8, end: 10 }[section]
+  k.at(0, 0, 0.123, 0, () => {
+    for (const [j, u] of centres.entries()) {
+      const x = end ? u : u - half
+      for (const [i, sill] of [0.568, 3.648, 6.876].entries()) {
+        if (end && !i) continue
+        const single = end && !u
+        const o = opening(
+          x,
+          single ? 0.66 : section === 'step' ? 1.14 : 1.339,
+          sill,
+          sill + [1.535, 1.855, 1.451][i],
+          reveal
+        )
+        holes.push(o)
+        lights(k, o, single, i, first + j)
+      }
+    }
+    if (end) {
+      // The partly screened entrance faces Mill Lane. Its dark return
+      // is a shallow recess. The mapped wall remains closed.
+      const foot = streetThreshold(k, id, face, 0, 0.17) + 0.037
+      holes.push(opening(0, 1.96, foot, 2.327, reveal))
+      panel(k, 0, (2.327 + foot) / 2, -reveal, 1.96, 2.327 - foot, '#242821')
+      for (const s of [-1, 1]) {
+        const u = s * 0.478
+        panel(k, u, (2.281 + foot) / 2, -0.082, 0.938, 2.281 - foot, s < 0 ? '#37594b' : '#263d32')
+        for (const y of [0.596, 1.666]) panel(k, u, y, -0.07, 0.729, 0.927, s < 0 ? '#2d4a3d' : '#1d2b25')
+      }
+      k.box(0, 2.387, 0.013, 2.149, 0.118, 0.135, joinery)
+    }
+    masonry(k, w, base, h, colour, holes, end ? '#e2ddd2' : '#dec5c3')
+    eaves(k, w, h, base, section === 'west' || end)
+    for (const side of [-1, 1]) {
+      const x = side * half
+      const u = side < 0 ? -0.134 : 0,
+        v = side < 0 ? 0 : -0.134
+      sheet(
+        k,
+        [
+          [x, base, u],
+          [x, base, v],
+          [x, h, v],
+          [x, h, u],
+        ],
+        colour
+      )
+    }
+    if (section === 'west') {
+      for (const u of [11.96, 16.42]) lamp(k, u - half, 2.852)
+      lamp(k, 15.94 - half, 5.856)
+    } else if (section === 'short') {
+      lamp(k, 1.933 - half, 2.852)
+      lamp(k, 4.754 - half, 5.856)
+    }
+  })
+  return true
+}
+
 // Glazed link and two contrasting walls of Laundress Lane.
 // https://www.geograph.org.uk/photo/7362969
 export default {
@@ -108,6 +264,7 @@ export default {
   view: [-99.22, 264.1, -100.87, 265.51, 2.766],
   wall: 'stock:#d3c2ab',
   facade(k, face) {
+    if (riverside(k, face)) return true
     const { w, h, z, yaw } = face
     if (!(Math.sin(yaw) > 0.84 || z > 266)) return false
     if (w > 22 && Math.sin(yaw) > 0.92) {

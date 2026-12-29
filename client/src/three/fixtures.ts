@@ -10,7 +10,9 @@ import { northFurniture } from './NorthPaving'
 import { marketFurniture } from './MarketLanes'
 import { westFurniture } from './WestPaving'
 import { southFurniture } from './SouthPaving'
+import { paradeTerraceFurniture } from './ParadeTerracePlan'
 import { millApproach, millApproachFurniture } from './MillApproach'
+import { laundressFurniture, laundressGreen } from './laundressGreen'
 import { silverCorner, silverFurniture } from './SilverCorner'
 import { emmanuelFurniture, emmanuelSignals } from './regional/emmanuelSignals'
 import { directionPost, restrictionPost, chopPost, benetPost, passageLamp } from './Wayfinding'
@@ -39,7 +41,9 @@ export const streetObstacles: Obstacle[] = [
   ...hostelSlip.bollards.map((pos) => ({ pos, r: 0.095, h: 0.844, routePad: 0.43 })),
   { pos: hostelSlip.lamp, r: 0.144, h: 4.34 },
   ...southFurniture,
+  ...paradeTerraceFurniture,
   ...millApproachFurniture,
+  ...laundressFurniture,
   ...silverFurniture,
   ...emmanuelFurniture,
 ]
@@ -53,6 +57,7 @@ for (const pos of [directionPost, restrictionPost, chopPost, benetPost])
 const fittings: Fixture[] = []
 // These sites have bespoke fixtures in Streets, MarketLife or SidneyPaving.
 const bespoke = new Set([
+  'n578793698', // 24 spaces mapped inside No. 5. Estimate four occupied stands on the narrower Parade setts.
   'n595417855', // St Andrew's Street cycle stands sit along the bus stop kerb.
   'n12051094287', // Crescent seat by the Sussex Street birch
   'n1495612750', // Group of three posts at the mouth of Laundress Lane
@@ -183,6 +188,7 @@ function placeFixture(k: Kit, fixture: Fixture, paint: () => void) {
 
 export function fixtures(k: Kit, pillar: (k: Kit) => void) {
   millApproach(k)
+  laundressGreen(k, () => seat(k, true, true))
   silverCorner(k)
   emmanuelSignals(k)
   for (const fixture of fittings) {

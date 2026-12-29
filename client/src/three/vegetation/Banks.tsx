@@ -4,6 +4,7 @@ import * as T from 'three'
 import { terrainHeight } from '@camwalk/shared'
 import { city } from '../../geo'
 import { rng } from '../../art/pixel'
+import { brewhouseBankX, brewhouseNorth, brewhouseSouth } from '../brewhouseBank'
 import { bridges, nearest, roadWidth } from '../streetPlan'
 import { inCam } from '../terrainMesh'
 import { streetDetails } from '../viewDepth'
@@ -94,11 +95,22 @@ function grow() {
   const group = new T.Group()
   for (const clumps of cells.values()) {
     const mesh = new T.InstancedMesh(shape, blades, clumps.length)
-    clumps.forEach((item, i) => {
+    let count = 0
+    for (const item of clumps) {
+      // Keep every subsequent colour and position seed when omitting the
+      // reeds rooted in the Brewhouse landing and its waterside coping.
+      const tint = new T.Color().setHSL(0.177 + r(0.08), 0.42 + r(0.15), 0.128 + r(0.12))
+      const { x, z } = item.position
+      if (z >= brewhouseNorth && z <= brewhouseSouth) {
+        const inland = x - brewhouseBankX(z)
+        if (inland >= -0.1 && inland <= 1) continue
+      }
       item.updateMatrix()
-      mesh.setMatrixAt(i, item.matrix)
-      mesh.setColorAt(i, new T.Color().setHSL(0.177 + r(0.08), 0.42 + r(0.15), 0.128 + r(0.12)))
-    })
+      mesh.setMatrixAt(count, item.matrix)
+      mesh.setColorAt(count, tint)
+      count++
+    }
+    mesh.count = count
     mesh.receiveShadow = true
     mesh.computeBoundingSphere()
     group.add(mesh)

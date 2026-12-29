@@ -8,6 +8,7 @@ import {
   both,
   buttress,
   course,
+  deep,
   dressed,
   headLine,
   hoodMould,
@@ -15,7 +16,6 @@ import {
   ketton,
   lead,
   orders,
-  pale,
   parallel,
   pierced,
   pinnacle,
@@ -37,6 +37,9 @@ const inside = south - thick,
   court = north + thick
 /** Springing and crown of the vault, and the flat of its lead. */
 const rise = { spring: 3.05, crown: 5.32, lead: 6.02 }
+// Inside the covered walk the backs of the piers stay in shade. The court
+// and its bright walls should still be visible between them from the lawn.
+const sheltered = 'stone:#705e50'
 
 const middles = (side: -1 | 1) => {
   const p = piers(side),
@@ -100,7 +103,7 @@ function* southWall(k: Kit, side: -1 | 1) {
       -l,
       foot,
       rise.crown,
-      ketton,
+      sheltered,
       windows.map((x) => opening(-x, 0.14))
     )
   )
@@ -163,7 +166,7 @@ function corbel(k: Kit, x: number, z: number, y: number) {
 
 function traceried(k: Kit) {
   const o = opening(0)
-  orders(k, o, 0.3, 0, 0.3, 2, [dressed, pale])
+  orders(k, o, 0.3, 0, 0.3, 2, [dressed, aged])
   hoodMould(k, o, 0.4, 0, 0.1, 0.11, aged, 0.02)
   // The sill sheds the rain well out of the wall.
   quad(k, [-1.28, 1.2, 0.07], [1.28, 1.2, 0.07], [0.95, 1.5, -0.3], [-0.95, 1.5, -0.3], aged)
@@ -181,7 +184,7 @@ function traceried(k: Kit) {
   )
   const z = -0.4
   // Behind the tracery the opening widens again.
-  orders(k, { ...o, sill: 1.4 }, 0.14, -thick, -(thick - 0.46), 1, [dressed])
+  orders(k, { ...o, sill: 1.4 }, 0.14, -thick, -(thick - 0.46), 1, [deep])
   quad(k, [-1, 1.5, -0.3], [1, 1.5, -0.3], [1.06, 1.24, -thick - 0.06], [-1.06, 1.24, -thick - 0.06], dressed)
 
   const head = headLine(o, 7)
@@ -325,7 +328,7 @@ function* courtArches(k: Kit, side: -1 | 1) {
     )
     for (const u of windows) {
       const o = arcade(-u)
-      orders(k, o, 0.27, 0, thick, 3, [dressed, pale, dressed])
+      orders(k, o, 0.27, 0, thick, 3, [dressed, aged, deep])
       hoodMould(k, o, 0.36, 0, 0.1, 0.1, aged, 0)
     }
   })
@@ -337,7 +340,7 @@ function* courtArches(k: Kit, side: -1 | 1) {
       ends[bays],
       foot,
       rise.crown,
-      ketton,
+      sheltered,
       windows.map((u) => arcade(u))
     )
   )
@@ -379,7 +382,7 @@ function* courtArches(k: Kit, side: -1 | 1) {
   yield
 }
 
-const web = 'stone:#c9bba3'
+const web = 'stone:#ac9e89'
 /** Height of the pointed vault above the springing, across and along a bay. */
 const profile = (t: number) => {
   // Two centred, like the arches under it.

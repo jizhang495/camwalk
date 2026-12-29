@@ -246,85 +246,181 @@ function tower(k: Kit) {
     })
 }
 
-// The low range in Little St Mary's Lane has a continuous stone course
-// at sill height, small arched lights and an eaves band of dentils.
+// South transept and lower aisle, looking east along Little St Mary's Lane.
+// https://www.geograph.org.uk/photo/648494 (22 December 2007, before conversion)
 // https://www.greatercambridgeplanning.org/media/0dqpyc4b/little-st-mary-s-lane.pdf#page=3
+const laneStone = 'rubble:#e3efff'
+const reveal = 'honedStone:#978f82'
+const edging = 'honedStone:#655f57'
+const wornSill = 'honedStone:#948371'
+
+function laneWall(k: Kit, l: number, r: number, low: number, high: number) {
+  const a: Point = [l, low, 0],
+    b: Point = [r, high, 0]
+  const foot = low < 0 ? 0.88 : 1,
+    finish = low < 0 ? 'rubble:#e9eef6' : laneStone
+  k.tri(a, [r, low, 0], b, finish, undefined, [foot, foot, 1])
+  k.tri(a, b, [l, high, 0], finish, undefined, [foot, 1, 1])
+}
+
+// One bay up from the sill. Cut the opening out of the wall so the
+// sloping stone sill and splayed jambs read even from along the lane.
+function laneLight(
+  k: Kit,
+  x: number,
+  bay: number,
+  sill: number,
+  spring: number,
+  r: number,
+  top: number,
+  pointed = false
+) {
+  const rise = pointed ? 0.376 : r,
+    end = pointed ? pi / 3 : pi / 2,
+    steps = pointed ? 5 : 8
+  const base = sill + 0.081,
+    panel = -0.108
+  const left: Point = [x - r, base, panel],
+    right: Point = [x + r, base, panel],
+    a: Point = [x - r - 0.095, sill, 0],
+    b: Point = [x + r + 0.095, sill, 0]
+  k.tri(left, right, [x + r, spring, panel], glass)
+  k.tri(left, [x + r, spring, panel], [x - r, spring, panel], glass)
+  k.tri(a, b, right, wornSill, undefined, [1, 1, 0.74])
+  k.tri(a, right, left, wornSill, undefined, [1, 0.74, 0.74])
+  for (const s of sides) {
+    const corner: Point = [x + s * bay * 0.5, top, 0]
+    const face = (p: Point, q: Point, v: Point, finish: string) =>
+      s > 0 ? k.tri(p, q, v, finish) : k.tri(p, v, q, finish)
+    let inner = s > 0 ? right : left,
+      lip = s > 0 ? b : a,
+      outer: Point = [x + s * (r + 0.15), sill, 0]
+    face(outer, [corner[0], sill, 0], corner, laneStone)
+    for (let i = 0; i <= steps; i++) {
+      const angle = (end * i) / steps,
+        dx = s * (pointed ? 2 * Math.cos(angle) - 1 : Math.cos(angle)),
+        dy = Math.sin(angle) / Math.sin(end)
+      const arc = (d: number, z: number): Point => [x + dx * (r + d), spring + dy * (rise + d), z]
+      const pane = arc(0, panel),
+        edge = arc(0.095, 0.012),
+        hood = arc(0.15, 0)
+      if (i) face([x, spring, panel], inner, pane, glass)
+      face(inner, lip, edge, reveal)
+      face(inner, edge, pane, reveal)
+      face(lip, outer, hood, edging)
+      face(lip, hood, edge, edging)
+      face(outer, corner, hood, laneStone)
+      inner = pane
+      lip = edge
+      outer = hood
+    }
+    face(outer, corner, [x, top, 0], laneStone)
+  }
+  for (let y = base + 0.29; y < spring; y += pointed ? 0.395 : 0.183)
+    k.box(x, y, panel + 0.014, 2 * r, 0.018, 0.022, iron)
+  const bars = pointed ? 1 : 2
+  for (let i = -bars; i <= bars; i++) {
+    const dx = i * 0.151,
+      height = spring - base + (pointed ? 0 : Math.sqrt(r * r - dx * dx))
+    k.box(x + dx, base + height / 2, panel + 0.012, 0.014, height, 0.018, iron)
+  }
+}
+
+function transept(k: Kit, w: number, h: number) {
+  const centre = w / 2 - 1.764,
+    bay = 0.832
+  k.at(0, 0, 0.126, 0, () => {
+    laneWall(k, -w / 2, w / 2, -0.26, 0.925)
+    laneWall(k, -w / 2, centre - bay, 0.925, h)
+    laneWall(k, centre + bay, w / 2, 0.925, h)
+    for (const s of sides) {
+      k.at((s * w) / 2, 0, -0.063, (s * pi) / 2, () => laneWall(k, -0.063, 0.063, -0.26, h))
+      const x = centre + (s * bay) / 2
+      laneLight(k, x, bay, 0.925, 2.234, 0.245, 3.584, true)
+      laneLight(k, x, bay, 3.584, 6.358, 0.245, h, true)
+    }
+    lancet(k, -1.19, 2.164, 7.97, 0.852, 1.414)
+    k.box(centre, 0.287, 0.008, 0.247, 0.212, 0.024, iron)
+    k.box(0, h - 0.187, 0, w, 0.191, 0.349, stone)
+  })
+}
+
+const aisleDepth = 1.995
 function aisle(k: Kit, w: number) {
-  const stock = 'stock:#e4d9c3',
-    ironwork = 'metal:#343536'
-  k.box(0, 1.948, -0.046, w, 3.915, 0.228, stock)
-  k.box(0, 0.474, 0.055, w, 0.986, 0.036, 'stock:#c5b9a4')
-  k.box(0, 1.022, 0.095, w, 0.113, 0.183, 'portland:#c2b7a0')
   const bay = w / 6
+  laneWall(k, -w / 2, w / 2, -0.31, 1.274)
+  k.box(0, 1.065, 0.012, w, 0.082, 0.085, 'honedStone:#938572')
   for (let j = 0; j < 6; j++) {
     const x = (j - 2.5) * bay
-    k.at(x, 0, 0.066, 0, () => {
-      const r = 0.527,
-        spring = 2.772
-      k.box(0, 2.027, 0.019, r * 2, 1.501, 0.053, 'leaded:#4c565a')
-      for (const s of sides) {
-        k.box(s * 0.567, 2.027, 0.08, 0.145, 1.511, 0.191, shade)
-        k.box(s * (r / 2 + bay / 4 + 0.065), spring, 0.077, bay / 2 - r - 0.113, 0.077, 0.162, stone)
-      }
-      k.box(0, 1.228, 0.105, 1.283, 0.185, 0.339, stone, 0.382)
-      for (let i = 0; i < 14; i++) {
-        const phi = ((i + 0.5) * pi) / 14
-        k.box(
-          (r + 0.027) * Math.cos(phi),
-          spring + (r + 0.027) * Math.sin(phi),
-          0.081,
-          0.161,
-          0.134,
-          0.189,
-          i % 3 === 0 ? stone : shade,
-          0,
-          0,
-          phi
-        )
-        const a = (i + 0.5) / 14
-        k.box(0, spring + r * a, 0.018, 2 * r * Math.sqrt(1 - a * a), r / 14 + 0.001, 0.049, 'leaded:#4c565a')
-      }
-      for (let i = -2; i <= 2; i++) {
-        const u = i * 0.171,
-          top = spring + Math.sqrt(r * r - u * u)
-        k.box(u, (1.281 + top) / 2, 0.053, 0.016, top - 1.281, 0.022, ironwork)
-      }
-      for (let i = 0; i < 10; i++) {
-        const y = 1.443 + 0.183 * i
-        k.box(0, y, 0.053, 2 * Math.sqrt(r * r - Math.max(0, y - spring) ** 2), 0.015, 0.02, ironwork)
-      }
-    })
+    laneLight(k, x, bay, 1.274, 2.772, 0.478, 4.014)
+    for (const s of sides) k.box(x + s * (bay / 4 + 0.313), 2.772, 0.028, bay / 2 - 0.622, 0.064, 0.089, edging)
   }
   for (const x of [-2 * bay, bay, 3 * bay - 0.114]) {
-    k.rod(x, 0, 0.289, x, 3.844, 0.289, 0.053, ironwork)
-    for (const y of [0.426, 1.187, 2.787, 3.59]) k.cyl(x, y, 0.289, 0.073, 0.073, 0.066, ironwork)
+    k.rod(x, 0, 0.135, x, 3.844, 0.135, 0.047, iron)
+    for (const y of [0.426, 1.187, 2.787, 3.59]) k.cyl(x, y, 0.135, 0.064, 0.064, 0.066, iron)
   }
-  for (let i = 0; i < 89; i++) k.box(w * ((i + 0.5) / 89 - 0.5), 3.669, 0.18, 0.097, 0.129, 0.181, stone)
-  k.box(0, 3.795, 0.144, w, 0.128, 0.283, shade)
-  k.rod(-w / 2, 3.875, 0.242, w / 2, 3.875, 0.242, 0.081, ironwork)
+  for (let i = 0; i < 89; i++) k.box(w * ((i + 0.5) / 89 - 0.5), 3.669, 0.061, 0.097, 0.129, 0.143, shade)
+  k.box(0, 3.795, 0.06, w, 0.128, 0.166, edging)
+  k.rod(-w / 2, 3.875, 0.147, w / 2, 3.875, 0.147, 0.081, iron)
+
+  // Lean-to and short gabled return at the Trumpington Street end.
+  const run = aisleDepth + 0.192,
+    rise = 2.197
+  k.box(0, 3.866 + rise / 2, -0.932, w + 0.056, 0.106, Math.hypot(run, rise), slate, Math.atan2(rise, run))
+  k.at(w / 2, 0, -aisleDepth / 2, pi / 2, () => {
+    const r = aisleDepth / 2
+    laneWall(k, -r, r, -0.31, 3.968)
+    k.tri([-r, 3.968, 0], [r, 3.968, 0], [r, 6.003, 0], laneStone)
+    gable(k, 0.943, 2.746, 1.659)
+    lancet(k, 0, 0.09, 2.473, 0.651, 1.048, recess)
+  })
 }
 
 function nave(k: Kit, w: number, h: number, lane = false) {
-  const bay = Math.min(w / 2, 9.19)
+  const bay = Math.min(w / 2, 9.19),
+    sill = lane ? 6.244 : 4.472
   for (const s of sides) {
     const centre = (s * bay) / 2
     for (const v of sides) {
       const outer = centre + v * 2.545
-      lancet(k, centre + v * 0.852, 4.472, 8.29, 0.648, 1.145)
-      lancet(k, outer, 4.472, 6.614, 0.59, 1.074)
+      lancet(k, centre + v * 0.852, sill, 8.29, 0.648, 1.145)
+      lancet(k, outer, sill, 6.614, 0.59, 1.074)
       quatrefoil(k, outer, 8.698, 0.089, 0.697)
       if (!lane) for (const x of [0.89, 2.807]) lancet(k, centre + v * x, 1.033, 2.486, 0.421, 0.758)
     }
   }
   for (const x of [0, bay - 0.414, 0.414 - bay]) {
-    const low = lane ? 4.022 : 0
+    // The octagonal stair forms the eastern stop. Another projecting
+    // buttress here hides its lane-facing lancet behind a square pier.
+    if (lane && x > 0) continue
+    const low = lane ? 5.842 : 0
     k.box(x, (h + low) / 2 - 0.423, 0.221, 0.667, h - 0.846 - low, 0.543, ashlar)
     k.box(x, h - 0.681, 0.237, 0.764, 0.157, 0.778, stone, 0.549)
-    if (!lane) k.box(x, 1.932, 0.331, 0.792, 3.864, 0.741, stone)
-    k.box(x, 4.012, 0.445, 0.849, 0.141, 0.689, pale, 0.53)
+    if (!lane) {
+      k.box(x, 1.932, 0.331, 0.792, 3.864, 0.741, stone)
+      k.box(x, 4.012, 0.445, 0.849, 0.141, 0.689, pale, 0.53)
+    }
   }
-  k.box(0, 3.852, 0.191, w, 0.174, 0.714, slate, 0.428)
-  if (lane) aisle(k, w)
+  if (lane) k.at(0, 0, aisleDepth, 0, () => aisle(k, w))
+  else k.box(0, 3.852, 0.191, w, 0.174, 0.714, slate, 0.428)
+}
+
+// The narrow stair lights sit inside a wider blind arcade. The drip
+// moulding runs down to the small impost blocks at either side.
+function stairLight(k: Kit) {
+  lancet(k, 0, 9.047, 10.708, 0.227, 0.415, 'leaded:#333537')
+  const trim = 'honedStone:#a39b8b'
+  for (const s of sides) {
+    k.box(s * 0.571, 9.887, 0.042, 0.115, 2.027, 0.098, trim)
+    k.box(s * 0.571, 10.913, 0.079, 0.196, 0.101, 0.175, trim)
+    let last: Point = [s * 0.571, 10.913, 0.096]
+    for (let i = 1; i <= 4; i++) {
+      const a = (i * pi) / 12
+      const next: Point = [s * 0.571 * (2 * Math.cos(a) - 1), 10.913 + 1.006 * Math.sin(a), 0.096]
+      k.rod(...last, ...next, 0.061, trim, 6)
+      last = next
+    }
+  }
 }
 
 export default {
@@ -333,18 +429,30 @@ export default {
   view: [79.72, 302.16, 58.1, 279.38, 13.65],
   wall: ashlar,
   roof: slate,
+  shell(b) {
+    // Follow the inner end of the two-metre return at point 12. The 2022
+    // survey steps up to the nave here. The low aisle still runs 13–14.
+    return { ...b, points: [...b.points.slice(0, 13), [38.61, 294.92], ...b.points.slice(14)] }
+  },
   facade(k, { x, z, w, h }) {
+    if (z > 297 && w > 7) {
+      transept(k, w, h)
+      return true
+    }
     if (x > 58 && w > 6) {
       k.at(0, 0, -3.525, 0, () => tower(k))
       portal(k)
       rose(k)
       // Polygonal stair on the Little St Mary's Lane side.
       k.at(-5.31, 0, -5.197, 0, () => {
-        k.cyl(0, 10.67, 0, 1.918, 1.918, 3.884, ashlar, 8, 0, pi / 8)
-        for (const y of [8.785, 12.011, 12.599]) k.cyl(0, y, 0, 2.002, 2.002, 0.157, stone, 8, 0, pi / 8)
+        k.cyl(0, 9.362, 0, 1.918, 1.918, 6.5, laneStone, 8, 0, pi / 8)
+        for (const y of [8.785, 12.011, 12.599]) k.cyl(0, y, 0, 2.002, 2.002, 0.157, shade, 8, 0, pi / 8)
         for (let i = 0; i >= -4; i--)
           k.at(0, 0, 0, (i * pi) / 4, () => {
-            k.at(0, 0, 1.777, 0, () => lancet(k, 0, 9.028, 11.074, 0.443, 0.665))
+            k.at(0, 0, 1.777, 0, () => {
+              if (i === -2 || i === -3) stairLight(k)
+              else lancet(k, 0, 9.028, 11.074, 0.443, 0.665)
+            })
             if (i === -1 || i === -2)
               k.at(0, 0, 1.806, 0, () =>
                 lancet(k, 0, i === -1 ? 5.38 : 4.19, i === -1 ? 6.37 : 5.18, 0.207, 0.388)
@@ -358,9 +466,6 @@ export default {
       } else if (x > 57 && z > 283 && w > 1.96) {
         lancet(k, 0, 0.09, 2.852, 0.711, 1.047, '#47362d')
         k.box(0, 2.676, 0.105, 1.386, 0.123, 0.14, shade)
-      } else if (x > 55 && z > 286 && w > 1.95) {
-        gable(k, 0.943, 2.746, 1.659)
-        lancet(k, 0, 0.09, 2.473, 0.651, 1.048, recess)
       } else if (w > 4) lancet(k, 0, 2.164, 7.97, 0.852, 1.414)
       if (x < 54 && !(w > 17 && z > 289)) {
         k.box(0, 0.291, 0.058, w, 0.582, 0.234, shade)

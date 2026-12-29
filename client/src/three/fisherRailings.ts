@@ -1,7 +1,7 @@
 import { rng } from '../art/pixel'
 import type { Vec2 } from '../geo'
 import { absolute, type Kit } from './kit'
-import { leafCard } from './plants'
+import { foliage, leafCard, leafyShrub } from './plants'
 import { thicket } from './regional/ruralParts'
 
 // Silver Street, from the Fisher gate to the Porters' Lodge. The 2008 view
@@ -9,9 +9,9 @@ import { thicket } from './regional/ruralParts'
 // bricks on end and short projecting piers below the iron standards.
 // https://www.geograph.org.uk/photo/712901
 // https://www.geograph.org.uk/photo/6829496
-const brick = 'brick:#a29994:#807467:1'
-const foot = 'brick:#a4aeac:#847a6e:0.98'
-const coping = 'brick:#a4897c:#736252:0.9'
+const brick = 'brick:#a2a5ab:#9e9283:0.96'
+const foot = 'brick:#abbac6:#a9a08e:0.98'
+const coping = 'brick:#9c918e:#8a7f71:0.9'
 const iron = 'enamel:#282827'
 const weathered = 'enamel:#3c3731'
 const distance = (a: Vec2, b: Vec2) => Math.hypot(b[0] - a[0], b[1] - a[1])
@@ -57,6 +57,30 @@ function shoots(k: Kit, a: number, b: number, y: number, seed: number) {
   }
 }
 
+// The short run beside the right-hand gate pier is a closed pedestrian
+// leaf down to the pavement, not a continuation of the brick plinth.
+// Alan Hughes, 14 June 2026, https://www.geograph.org.uk/photo/8347368
+function sideGate(k: Kit, a: number, b: number) {
+  const left = k.ground(a, 0)
+  const right = k.ground(b, 0)
+  const tilt = Math.atan2(right - left, b - a)
+  const length = Math.hypot(b - a, right - left)
+  for (const h of [0.162, 0.827, 2.657]) {
+    k.box((a + b) / 2, (left + right) / 2 + h, 0, length, 0.041, 0.048, iron, 0, 0, tilt)
+  }
+  for (let i = 1; i < 12; i++) {
+    const x = a + (i * (b - a)) / 13
+    const y = left + (i * (right - left)) / 13
+    k.box(x, y + 1.434, 0, 0.025, 2.735, 0.03, iron)
+    k.cyl(x, y + 2.877, 0, 0, 0.033, 0.154, iron, 4)
+  }
+  k.box(b, right + 1.421, 0, 0.104, 2.903, 0.113, weathered)
+  k.box(b, right + 2.893, 0, 0.132, 0.056, 0.142, iron)
+  k.box(b - 0.137, right + 1.409, 0, 0.056, 2.713, 0.057, iron)
+  k.box(b - 0.202, right + 1.076, 0.024, 0.158, 0.265, 0.061, weathered)
+  k.box(b - 0.236, right + 1.127, 0.092, 0.144, 0.024, 0.081, 'metal:#bfb4a3')
+}
+
 // Within a bay the masonry and both rails follow the slope of the walk.
 // The bars stand plumb. Keep the face slightly inside the old hedge line.
 function bay(k: Kit, a: number, b: number, rail: boolean, standard: boolean) {
@@ -87,7 +111,7 @@ function bay(k: Kit, a: number, b: number, rail: boolean, standard: boolean) {
 
 export function fisherRailings(k: Kit, points: Vec2[]) {
   // The gate in w148215558 already occupies 2.755 m either side of
-  // n2315743613. Bury each end of the plinth just inside the brick pier.
+  // n2315743613. End the plinth and begin the side gate within the piers.
   const cut = 2.701
   const shrubs: Vec2[] = []
   for (let i = 0; i + 1 < points.length; i++) {
@@ -101,8 +125,8 @@ export function fisherRailings(k: Kit, points: Vec2[]) {
     const step = (end - start) / bays
     absolute(k, () =>
       k.at(a[0], 0, a[1], yaw, () => {
+        if (i === 1) return sideGate(k, start, end)
         for (let j = 0; j < bays; j++) {
-          // The two short chords next to the gate form a single bay.
           bay(k, start + j * step, start + (j + 1) * step, i !== 0, i > 1)
           if (i > 1) {
             const l = start + j * step
@@ -120,11 +144,26 @@ export function fisherRailings(k: Kit, points: Vec2[]) {
     shrubs.push(inside(0))
     if (i === points.length - 2) shrubs.push(inside(end - 1.8))
   }
-  thicket(k, shrubs, 1.02, 1.91, {
-    core: ['#70824a', '#787138', '#83553a'],
-    tints: ['#bfc379', '#c69166', '#b97955'],
-    rough: 0.08,
+  thicket(k, shrubs, 1.02, 2.15, {
+    core: ['#435a32', '#596533', '#5e512d'],
+    tints: ['#9ba95d', '#7e984e', '#b97955'],
+    rough: 0.05,
     size: 0.56,
     sprays: 7,
+  })
+  // Individual crowns behind the clipped hedge on the w148215649
+  // lawn. They rise across the lower windows east of the tower.
+  const bank = [
+    [-209.2, 289.2, 2.92, 5.14, '#637133'],
+    [-207.77, 288.37, 3.44, 5.76, '#778138'],
+    [-205.32, 287.68, 3.71, 6.04, '#687836'],
+    [-203.23, 286.3, 3.41, 5.37, '#586c2f'],
+    [-201.6, 284.56, 3.66, 5.11, '#737332'],
+    [-199.64, 282.61, 3.54, 5.84, '#586432'],
+  ] as const
+  absolute(k, () => {
+    for (const [x, z, w, h, tint] of bank) {
+      leafyShrub(k, [x, k.ground(x, z), z], w, h, foliage(tint), { seed: x, size: 0.98, cards: 151 })
+    }
   })
 }

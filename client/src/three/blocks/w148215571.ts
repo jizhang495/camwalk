@@ -245,19 +245,95 @@ function gable(k: Kit, w: number, base: number, east: boolean) {
 }
 
 function vestry(k: Kit, w: number, base: number) {
-  parapet(k, w, 4.298, 18)
-  k.box(0, 0.77, 0.029, w, 0.156, 0.146, weather)
+  // Queens’ Lane, John Sutton, Geograph 3856475 and 7362975. Stone
+  // covers the low bays right down to the splayed foot. Keep the lane
+  // face of the piers at 211 mm and the intervening foot within 102 mm.
+  const pitch = (w - 0.513) / 3
+  const pale = 'portland:#f1e4ca'
+  const dress = 'honedStone:#d5c8b0'
+  const shaded = 'honedStone:#908575'
+  const soot = 'honedStone:#736759'
+  const coping = 'honedStone:#ad9e87'
+  const sides = [-1, 1]
+  const sill = 1.403,
+    head = 2.987,
+    centre = (sill + head) / 2
+  const step = 0.568
+  const width = step * 3
+  const bay = pitch - 0.439
+
+  // Stop the sill and sloping foot inside the end piers. Continuous ashlar
+  // at the foot takes its own splash marks from the shared stone finish.
+  const run = w - 0.4
+  panel(k, 0, (base + 0.544) / 2, 0.098, run, 0.544 - base, 'portland:#e4d2b4')
+  k.box(0, 0.568, 0.041, run, 0.051, 0.121, weather)
+  k.box(0, 0.638, 0.03, run, 0.126, 0.102, coping, -0.36)
+  k.box(0, 1.032, 0.017, run, 0.665, 0.062, 'portland:#e7d7c0')
+  k.box(0, 1.365, 0.034, run, 0.076, 0.126, dress)
+
+  // Narrow forks rise from the two mullions to the square lintel.
+  // Leave the little triangular panes above them in the same leaded glass.
+  function lights(x: number, shade: string) {
+    panel(k, x, centre, 0.011, width, head - sill, shade)
+    for (const s of sides) {
+      k.box(x + (s * (bay + width)) / 4, centre, 0.015, (bay - width) / 2, head - sill, 0.117, pale)
+      k.box(x + s * (width / 2 + 0.03), centre, 0.044, 0.075, head - sill, 0.071, shaded)
+      // At the angle down the lane a deep bar hides almost the entire
+      // pane. The slim forks stay close to the glass, well inside the jambs.
+      k.box(x + (s * step) / 2, centre, 0.017, 0.028, head - sill, 0.014, '#e7ddc8')
+      const fork = 0.255
+      for (const i of [-1, 0, 1])
+        k.box(
+          x + i * step + (s * step) / 4,
+          head - fork / 2,
+          0.022,
+          0.028,
+          Math.hypot(step / 2, fork),
+          0.016,
+          '#ebe2d0',
+          0,
+          0,
+          s * Math.atan2(step / 2, fork)
+        )
+    }
+    k.box(x, head + 0.047, 0.025, bay, 0.094, 0.118, pale)
+    k.box(x, head + 0.047, 0.033, width + 0.138, 0.094, 0.154, shaded)
+    k.box(x, 3.307, 0.034, bay, 0.451, 0.128, pale)
+    for (const i of [-1, 0, 1]) {
+      const u = x + i * 0.798
+      k.box(u, 3.46, 0.11, 0.153, 0.151, 0.085, shaded, 0.426)
+      k.box(u, 3.517, 0.123, 0.204, 0.058, 0.165, coping)
+      k.box(u, 3.558, 0.128, 0.255, 0.045, 0.188, dress)
+    }
+  }
+
+  // Three framed merlons per bay, with darker recessed centres.
+  // Match the height of the existing parapet round both short returns.
+  k.box(0, 3.576, 0.059, w, 0.088, 0.212, soot)
+  k.box(0, 3.65, 0.057, w, 0.086, 0.252, coping)
+  k.box(0, 3.958, -0.048, w, 0.545, 0.25, pale)
+  k.box(0, 4.235, -0.031, w, 0.091, 0.31, shaded)
+  function merlon(x: number) {
+    k.box(x, 4.45, -0.059, 0.781, 0.416, 0.242, weather)
+    panel(k, x, 4.468, 0.074, 0.602, 0.322, shaded)
+    for (const s of sides) k.box(x + s * 0.337, 4.465, 0.088, 0.073, 0.386, 0.08, coping)
+    k.box(x, 4.309, 0.081, 0.695, 0.048, 0.091, coping)
+    k.box(x, 4.65, 0.063, 0.761, 0.046, 0.154, soot)
+    k.box(x, 4.6795, -0.04, 0.847, 0.058, 0.345, coping)
+  }
+
   for (let i = 0; i < 4; i++) {
-    const x = ((i - 1.5) * (w - 0.513)) / 3
-    k.box(x, (3.924 + base) / 2, 0.084, 0.473, 3.924 - base, 0.254, stone)
-    k.box(x, 3.936, 0.09, 0.534, 0.133, 0.269, weather)
+    const x = (i - 1.5) * pitch
+    k.box(x, (base + 0.612) / 2, 0.084, 0.473, 0.612 - base, 0.254, pale)
+    k.box(x, 2.091, 0.077, 0.445, 3.018, 0.248, pale)
+    k.box(x, 3.662, 0.082, 0.478, 0.126, 0.261, dress)
+    k.tri([x - 0.236, 3.721, 0.191], [x + 0.236, 3.721, 0.191], [x, 4.284, 0.191], dress)
+    for (const s of sides)
+      k.box(x + s * 0.118, 4.001, 0.106, 0.642, 0.071, 0.234, soot, 0, 0, -s * Math.atan2(0.563, 0.236))
     if (i === 3) continue
-    const mid = x + (w - 0.513) / 6
-    k.box(mid, 2.504, 0.053, 2.112, 1.87, 0.133, stone)
-    panel(k, mid, 2.542, 0.125, 1.777, 1.624, 'leaded:#666467')
-    for (const s of [-1, 1]) k.box(mid + s * 0.295, 2.541, 0.142, 0.088, 1.638, 0.102, stone)
-    k.box(mid, 1.554, 0.098, 2.236, 0.146, 0.218, weather)
-    k.box(mid, 3.452, 0.097, 2.204, 0.113, 0.21, weather)
+    const mid = x + pitch / 2
+    lights(mid, i === 1 ? 'leaded:#41413e' : 'leaded:#34363b')
+    for (const n of [-1, 0, 1]) merlon(mid + (n * pitch) / 3)
   }
 }
 

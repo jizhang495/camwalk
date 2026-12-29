@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity College · Old Brewhouse",
+      "address": "East bank of the Cam, north of Garret Hostel Lane, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8282533",
+      "windows": "John Sutton’s view from Garret Hostel Lane Bridge on 30 March 2026 shows two short, dark-framed windows tucked below a projecting gutter in the pale west wall. A pipe drops between them. The hipped roof rises east from the river. There is a hard landing beside the corner, a low rail around the grass and an orange rescue ring."
+    },
+    {
+      "name": "Garret Hostel Lane boundary",
+      "source": "https://www.greatercambridgeplanning.org/media/k14fr2v5/garret-hostel-lane.pdf#page=1",
+      "windows": "The existing tall boundary with blocked openings follows the slip to the lane. It is separate from the river-facing end of the Brewhouse."
+    }
+  ],
+  "issues": [
+    "The Environment Agency surface and ground returns support the 5.4 m eaves and 7.4 m ridge. They indicate lower service roofs at about 3.75 and 2.85 m. The hip breaks, roof finish and parapet details are estimates.",
+    "The photograph crops the long walls and vegetation hides most of the ground floor. The pale brick finish, warm brick of the returns, opening spacing away from the west face, sill depths and frames are approximate.",
+    "The landing meets the mapped river bend, grass and existing permissive path. The camera shows a light edging, seats beyond the rail and planting at the ring. Their materials, dimensions, exact locations and the southern extent of the hardstanding are estimates. The mooring arrangement varies."
+  ],
+  "lastVerified": "2026-12-29"
+}

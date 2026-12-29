@@ -51,6 +51,8 @@ import { railFenceJoins } from './regional/railBoundary'
 import { classicsLink } from './regional/classicsLink'
 import { johnsCoping } from './regional/johnsRails'
 import { foundressCoping } from './foundressWall'
+import { corpusCoping } from './corpusGardenWall'
+import { stairPoint, stairStart, stairWall } from './typewriterPlan'
 import { bankSpans, clareBank } from './clareBankPlan'
 import { perimeter } from './Perimeter'
 import { region } from '../geo/region'
@@ -496,7 +498,18 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   fence(...xuFence, 1.23)
   fence(...parsonsGate, parsonsGateHeight)
   for (const line of channels) for (let i = 1; i < line.length; i++) fence(line[i - 1], line[i], 0.97)
+  const copings: Record<string, number> = {
+    [foundressCoping.id]: foundressCoping.top,
+    [corpusCoping.id]: corpusCoping.top,
+    w148215658: 2.8,
+    w166139327: 4.2,
+  }
   for (const f of city.walls.filter(visibleWall)) {
+    if (f.id === stairWall) {
+      // The raised floor carries the rest of this edge up to New Court.
+      fence(f.points[1], stairPoint(stairStart, 0), 1.02)
+      continue
+    }
     if (f === nevileGate) {
       loop(collisionRing(f), 3.94)
       continue
@@ -534,8 +547,7 @@ export function collisionTrimesh(fields?: TerrainField[]) {
     // The bike racks provide an elevated takeoff beside the high brick
     // enclosures on Hobson Street. Match the coping modelled in EastPaving.
     const hobson = ['w147488061', 'w147488079', 'w147488083'].includes(f.id)
-    const coping = f.id === foundressCoping.id ? foundressCoping.top : f.id === 'w148215658' ? 2.8 : 1.48
-    const height = f.id === 'w166139327' ? 4.2 : hobson ? 3.05 : low ? 0.62 : coping
+    const height = copings[f.id] ?? (hobson ? 3.05 : low ? 0.62 : 1.48)
     // The two low King's Parade walls can still be hopped in both directions.
     const segment = low ? wall : fence
     for (let i = 1; i < f.points.length; i++) segment(f.points[i - 1], f.points[i], height)

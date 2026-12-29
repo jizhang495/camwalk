@@ -16,6 +16,7 @@ import { andrewFittings, andrewRail, birch, churchTree } from './andrewWalk'
 import { paintBirch } from './regional/birchVerges'
 import { broadTree } from './regional/castleEndTrees'
 import { northPaving } from './NorthPaving'
+import { allSaintsFork, allSaintsGarden } from './allSaintsGarden'
 import { westPaving, boundaryBoards } from './WestPaving'
 import { southPaving } from './SouthPaving'
 import { wayfinding } from './Wayfinding'
@@ -28,11 +29,15 @@ import { walks } from './coveredWalks'
 import { xuPaths } from './XuPaths'
 import { collegeGateSpan } from './collegeGates'
 import { foundressCoping, foundressWall } from './foundressWall'
+import { corpusCoping, corpusGardenWall } from './corpusGardenWall'
+import { lowWalkRail, stairWall } from './typewriterPlan'
+import { darwinHedge, lobbyRail, typewriterStair } from './typewriterStair'
 import { fisherRailings } from './fisherRailings'
 import { clareBank, clareBankWall } from './clareBankWall'
 import { johnsBoundary } from './regional/johnsIronwork'
 import { paradeForecourt, paradeWall } from './ParadeWall'
 import { paradeCovers, paradeWear } from './ParadePaving'
+import { paradeTerrace } from './ParadeTerrace'
 import { pavementLift } from './pavementHeight'
 
 const metal = 'metal:#363a38'
@@ -60,6 +65,7 @@ export function ground(k: Kit) {
   k.tileGround = true
   groundBase(k)
   for (const f of city.plazas) {
+    if (f.id === 'w779686537') continue // Trinity's gate apron joins the drive in WestPaving.
     if (f.id === 'r8117433') {
       const { apron, lip } = marketPaving(k, f)
       plane(k, apron, lip, 'setts:#b7a39e')
@@ -67,7 +73,11 @@ export function ground(k: Kit) {
     else plane(k, f, -0.059, f.id === 'w674008067' ? 'york:#d1cbc0' : 'pavement:#e6dcc9')
   }
   coreLawns(k, senateLawn)
-  for (const f of city.grass) if (f.id === 'w229900115') plane(k, f, -0.04, 'aggregate:#ac9177')
+  for (const f of city.grass)
+    if (f.id === 'w229900115') {
+      plane(k, f, -0.04, 'aggregate:#aa8968')
+      allSaintsGarden(k)
+    }
   let gardenEdges: Vec2[][] = []
   coreRoads(k, (points) => {
     gardenEdges = xuPaths(k, points)
@@ -105,9 +115,21 @@ export function ground(k: Kit) {
   }
   for (const f of city.walls) {
     if (!visibleWall(f)) continue
+    if (f.id === stairWall) {
+      typewriterStair(k)
+      continue
+    }
+    if (f.id === lowWalkRail) {
+      lobbyRail(k, f.points)
+      continue
+    }
     // Detailed college masonry uses the same collision lines.
     if (f.id === foundressCoping.id) {
       foundressWall(k, f.points)
+      continue
+    }
+    if (f.id === corpusCoping.id) {
+      corpusGardenWall(k, f.points)
       continue
     }
     if (f.id === 'w148215658') {
@@ -119,6 +141,7 @@ export function ground(k: Kit) {
       continue
     }
     if (f.id === 'w147458665' || f.id === 'w147458667') continue
+    if (f.id === 'w147488083') continue // Christ’s service gate and flanking wall in EastPaving.
     if (f.id === 'w137017535') continue // Gate of Honour and flanking walls, w137017447
     if (f.id === 'w137017531') continue // Caius bicycle store w137017437 already faces this collision line.
     // The church wall closes the turf behind the iron fence. N Chadwick,
@@ -133,6 +156,11 @@ export function ground(k: Kit) {
       if (f.id === 'w134521031' && Math.max(a[0], b[0]) > 82) return
       if (f.id === 'w166139327') return
       if (f.id === 'w158932507') return johnsBoundary(k, a, b, w, yaw)
+      if (f.id === 'w147488060') {
+        // The last two spans face New Court. Join them at the bend.
+        if (a === f.points.at(-3)) return darwinHedge(k, f.points.slice(-3))
+        if (a === f.points.at(-2)) return
+      }
       if (collegeGateSpan(k, f, a, b, w, yaw)) return
       k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yaw, () => {
         if (f.id === 'w137152221' && b[0] < 280) {
@@ -258,9 +286,11 @@ function pillar(k: Kit) {
 export function details(k: Kit) {
   wayfinding(k)
   fixtures(k, pillar)
+  paradeTerrace(k)
   andrewFittings(k)
   paintBirch(k, birch, 8.7)
   broadTree(k, churchTree)
+  allSaintsFork(k)
   const at = (x: number, z: number, yaw: number, paint: () => void) =>
     rigid(k, walkHeight(x, z), () => k.at(x, 0, z, yaw, paint))
   for (const [x, z] of lamps) at(x, z, 0, () => (x < 30 && z < 0 ? candle(k) : post(k)))

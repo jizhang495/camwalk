@@ -303,7 +303,8 @@ function lantern(k: Kit, u: number, v: number) {
         k.box(0, 3.04, face + 0.03, 1.5, 0.14, 0.2, leadwork)
         k.ball(0.75, 3.2, face - 0.02, 0.07, 0.12, 0.07, leadwork)
       })
-    // The pale dome rises in five rings of sixteen lead panels.
+    // In the Queen’s Road view the weathered lead reads dark against
+    // the sky, with narrow lighter ribs (Geograph 7513258, April 2023).
     const n = 16,
       rings = 5,
       wide = 1.8,
@@ -317,14 +318,14 @@ function lantern(k: Kit, u: number, v: number) {
     for (let i = 0; i < n; i++) {
       for (let j = 0; j < rings; j++) {
         const [a, b, c, d] = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)]
-        if (j < rings - 1) sheet(k, a, b, c, d, i % 2 ? '#8f9a9f' : '#97a2a6')
-        else k.tri(a, b, d, '#97a2a6')
-        if (i % 2 === 0 && j < rings - 1) k.rod(...a, ...d, 0.035, '#76828a', 5)
+        if (j < rings - 1) sheet(k, a, b, c, d, i % 2 ? '#42484b' : '#4a5155')
+        else k.tri(a, b, d, '#4a5155')
+        if (i % 2 === 0 && j < rings - 1) k.rod(...a, ...d, 0.035, '#83888b', 5)
       }
     }
-    k.cyl(0, foot + high + 0.12, 0, 0.12, 0.28, 0.34, '#8f9a9f', 8)
-    k.ball(0, foot + high + 0.4, 0, 0.13, 0.16, 0.13, '#8f9a9f')
-    k.cyl(0, foot + high + 0.86, 0, 0.012, 0.06, 0.9, '#8f9a9f', 6)
+    k.cyl(0, foot + high + 0.12, 0, 0.12, 0.28, 0.34, leadwork, 8)
+    k.ball(0, foot + high + 0.4, 0, 0.13, 0.16, 0.13, leadwork)
+    k.cyl(0, foot + high + 0.86, 0, 0.012, 0.06, 0.9, leadwork, 6)
   })
 }
 
