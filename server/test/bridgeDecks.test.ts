@@ -34,6 +34,13 @@ test('Shared bridge baselines follow the mapped spans and meet the ground at bot
   }
 })
 
+test('Trinity’s west bank descends below the side arch towards South Paddock', () => {
+  // EA TL4055 at the west verge and the river edge seen from Garret Hostel Lane.
+  const { point } = bridgeSection({ id: 'w166155996' })
+  assert.ok(Math.abs(terrainHeight(-260.18, -287.98) + riverDatum - 6.81) < 0.15)
+  assert.ok(terrainHeight(-259.24, -288.62) + 0.35 < camHeadroom(...point(0.13, 0)))
+})
+
 test('The road crowns retain the Environment Agency surface levels above a common river datum', () => {
   // Approximate peak last returns along each crossing, in metres ODN.
   for (const [id, peak] of Object.entries({
