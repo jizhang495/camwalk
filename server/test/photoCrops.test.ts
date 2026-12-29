@@ -13,7 +13,6 @@ import { queensElevations } from '../../client/src/three/QueensPhoto'
 import { sidneyCollegeImages } from '../../client/src/three/SidneyCollege'
 import { applyPhotoCrop, photoCrops, textureURL } from '../../client/src/three/textureURL'
 import { carvings, eastGate, sideRanges } from '../../client/src/three/TrinityPhoto'
-import { shopFacades } from '../../client/src/three/trinityShops'
 import { loadElevation } from '../../client/src/three/usePhoto'
 
 test('Sidney College survey UVs retain the exact original aspect ratio through upgrades', async () => {
@@ -57,7 +56,6 @@ test('Projected photographs keep every source texel and a gutter at each trimmed
   for (const [name, make] of queensElevations) mesh('/queens/' + name + '.jpg', make())
   for (const plate of northSidneyPlates)
     mesh('/sidney-north/' + plate.file + '.jpg', northSidneyGeometry(plate))
-  for (const shop of shopFacades) mesh('/trinity/' + shop.file + '.jpg', shop.create())
   mesh('/market-photo/clock.jpg', clockGeometry())
   mesh('/trinity/gate.jpg', eastGate())
   mesh('/trinity/gate.jpg', sideRanges())

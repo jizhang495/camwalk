@@ -7,6 +7,12 @@
       "windows": "The 2016 appraisal identifies the embattled two-storey range on the north side. The model uses two and three lights with inset sashes and thin stone mullions. Rainwater pipes run down the brick between bays."
     },
     {
+      "name": "Angel Court, recess at the Great Court end of Trinity Lane",
+      "address": "North side of Trinity Lane, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7790588",
+      "windows": "N Chadwick, 16 July 2023 (CC BY-SA 2.0). A low capped wall, rail between masonry piers, greenery and two rows of coloured attachments stand before a blind mottled brick return. The wider view by the same photographer on 6 October 2013 (https://www.geograph.org.uk/photo/3803719) shows the lower window bays and the taller range beyond."
+    },
+    {
       "name": "No. 38 · side door",
       "address": "38 Trinity Street, return on Trinity Lane",
       "source": "https://www.theedkins.co.uk/jo/walks/listed/martr38.jpg",
@@ -15,7 +21,8 @@
   ],
   "issues": [
     "The shop and the college have overlapping footprints. The side elevation is modelled once on the college. The sash positions, paint colours, door setback and height of the street plate are estimated.",
-    "The brick tones, crenellation spacing and subdivisions of the upper windows are estimated. No present-day occupant is inferred from the shop photograph."
+    "The brick tones, crenellation spacing and subdivisions of the upper windows are estimated. No present-day occupant is inferred from the shop photograph.",
+    "The Environment Agency TL4055 1 m surface minus terrain survey of 11 December 2019 shows a lower roof around 7.8 m near the lane rising to about 9.3 m inland. Returns near the street rise towards 10 m about 11 m along the frontage from Great Court. The pier positions, 3.2 m rail, shallow setback and pot shapes are estimates. The wall stays at the mapped boundary, so it appears narrower in the eastward view. The rail attachments are unnamed."
   ],
-  "lastVerified": "2026-12-21"
+  "lastVerified": "2026-12-29"
 }

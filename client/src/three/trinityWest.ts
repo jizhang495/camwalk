@@ -2,7 +2,6 @@ import type { Vec2 } from '../geo'
 import { surveyHeight } from '../geo/heights'
 import type { Kit } from './kit'
 import { panel, sheet } from './blocks/botolphMasonry'
-import type { Panels } from './MarketPhoto'
 import { westDormer, westLoops, westSills, westWindows } from './trinityWestWindows'
 import { shadedReveal, shopReveal } from './trinityReveal'
 import { length, yawOf } from './streetPlan'
@@ -41,24 +40,8 @@ const bay: [number, number][] = [
   [0.849, 0.309],
   [0.976, 0.309],
 ]
-type Bay = [along: number, depth: number, topX: number, topY: number, bottomX: number, bottomY: number][]
 
-function bayPhoto(p: Panels, [a, b]: [Vec2, Vec2], line: Bay, low: number, high: number) {
-  const w = length(a, b)
-  function onBay([t, z]: Bay[number]): Vec2 {
-    return [
-      a[0] + t * (b[0] - a[0]) - (z * (b[1] - a[1])) / w,
-      a[1] + t * (b[1] - a[1]) + (z * (b[0] - a[0])) / w,
-    ]
-  }
-  for (let i = 1; i < line.length; i++) {
-    const l = line[i - 1],
-      r = line[i]
-    p.patch([onBay(l), onBay(r)], 0, 1, low, high, [l[2], l[3], r[2], r[3], r[4], r[5], l[4], l[5]], 0)
-  }
-}
-
-function bayTrim(k: Kit, width: number, line: [number, number][] | Bay, trim: (span: number) => void) {
+function bayTrim(k: Kit, width: number, line: [number, number][], trim: (span: number) => void) {
   for (let i = 1; i < line.length; i++) {
     const [u, z] = line[i - 1],
       [v, depth] = line[i]
@@ -68,35 +51,33 @@ function bayTrim(k: Kit, width: number, line: [number, number][] | Bay, trim: (s
   }
 }
 
-// No. 38. Retain the display photographs, including the turn of the
-// south window onto Trinity Lane. The divided fanlights sit in one plane.
-// The two views in docs/places/trinity-approaches.md locate the openings.
-// The projection of the bay and the depth of the lobby are estimates.
-const corner: Bay = [
-  [0.011, 0.043, 77, 406, 75, 520],
-  [0.043, 0.15, 94, 404, 89, 522],
-  [0.119, 0.202, 127, 405, 123, 521],
-  [0.442, 0.202, 241, 407, 243, 515],
+// No. 38. The south display turns onto Trinity Lane. The distance from
+// the wall and lobby depth are estimates from the two views cited in
+// docs/places/trinity-approaches.md. Each station locates a glazing post.
+const corner: [number, number][] = [
+  [0.011, 0.043],
+  [0.043, 0.15],
+  [0.119, 0.202],
+  [0.442, 0.202],
 ]
-const north: Bay = [
-  [0.695, 0.202, 334, 409, 345, 514],
-  [0.96, 0.202, 407, 409, 419, 509],
+const north: [number, number][] = [
+  [0.695, 0.202],
+  [0.96, 0.202],
 ]
-const door = 0.569
+export const cornerDoor = 0.569
 
-export function cornerPhoto(p: Panels, edge: [Vec2, Vec2]) {
-  // The wall-mounted lamp stands clear of the brick. Continue the
-  // adjacent brick courses behind it so it appears only once at an angle.
-  p.patch(edge, 0.021, 0.101, 5.355, 7.815, [132, 121, 139, 122, 133, 234, 126, 234], 0.099)
-  for (const line of [corner, north]) bayPhoto(p, edge, line, 0.708, 2.31)
-  p.patch(edge, 0.495, 0.643, 0.072, 2.334, [263, 408, 299, 410, 297, 555, 267, 559], 0.052)
-  p.patch(edge, 0.118, 0.446, 2.382, 2.943, [132, 359, 241, 364, 243, 396, 131, 392], 0.201)
-  p.patch(edge, 0.48, 0.659, 2.382, 2.943, [263, 365, 315, 368, 317, 396, 263, 396], 0.201)
-  p.patch(edge, 0.697, 0.967, 2.382, 2.943, [334, 370, 405, 371, 407, 400, 335, 399], 0.201)
-}
+// Common stations for the sashes, stone sills and top rails of No. 38.
+// Heights are fractions of the masonry between fascia and parapet.
+export const cornerSills = [
+  [0.236, 0.026, 0.09],
+  [0.54, 0.021, 0.082],
+  [0.86, 0.017, 0.081],
+  [0.234, 0.514, 0.575],
+  [0.548, 0.51, 0.57],
+  [0.86, 0.507, 0.565],
+] as const
 
-// Keep the delicate loops in the photograph and lift the slender
-// uprights and returns clear of the wall at oblique angles.
+// The guard frames at both properties carry separate fine loops.
 function guard(k: Kit, x: number, y: number, z: number, span: number, rise: number) {
   for (const dy of [0.056, rise]) k.box(x, y + dy, z + 0.147, span, 0.017, 0.019, black)
   for (let n = 1; n < 8; n++)
@@ -122,29 +103,20 @@ export function cornerTrim(k: Kit, w: number, h: number, top: number, z: number)
   // No. 38 has a wall-mounted Richardson Candle above the south display.
   // https://historicengland.org.uk/listing/the-list/list-entry/1400890
   const bronze = 'metal:#514539',
-    post = 0.06 * w,
+    post = 0.052 * w,
+    centre = 6.194,
     reach = z + 0.279
-  k.cyl(post, 6.552, reach, 0.147, 0.147, 1.778, '!#fdf3da', 12)
+  k.cyl(post, centre, reach, 0.147, 0.147, 1.778, 'lamplitGlass:#e4e1d9', 12)
   for (const s of [-1, 1]) {
-    const y = 6.552 + s * 0.909
+    const y = centre + s * 0.909
     k.box(post, y, z + 0.008, 0.154, 0.22, 0.045, bronze)
     k.box(post, y, z + 0.163, 0.081, 0.062, 0.333, bronze)
     k.cyl(post, y, reach, 0.169, 0.169, 0.109, bronze, 12)
     k.cyl(post, y - s * 0.1, reach, 0.153, 0.153, 0.02, bronze, 12)
   }
-  k.cyl(post, 7.54, reach, 0.098, 0.166, 0.063, bronze, 12)
+  k.cyl(post, centre + 0.988, reach, 0.098, 0.166, 0.063, bronze, 12)
 
-  // Both storeys have shallow iron guards. Align their outer frames to
-  // the six stone sills in the rectified image. The fine loops and crossed
-  // bars stay in the photograph, just inside the projected returns.
-  for (const [t, low, high] of [
-    [0.236, 0.026, 0.09],
-    [0.54, 0.021, 0.082],
-    [0.86, 0.017, 0.081],
-    [0.234, 0.543, 0.639],
-    [0.548, 0.538, 0.633],
-    [0.86, 0.524, 0.615],
-  ]) {
+  for (const [t, low, high] of cornerSills) {
     const x = t * w,
       y = h - 0.02 + low * (top - h + 0.02),
       span = 0.197 * w
@@ -152,12 +124,10 @@ export function cornerTrim(k: Kit, w: number, h: number, top: number, z: number)
     k.box(x, y, z + 0.047, span + 0.054, 0.073, 0.141, 'portland:#b6aea1')
     guard(k, x, y, z, span, rise)
   }
-  const timber = '#e1dad0',
-    shade = '#beb6aa'
+  const timber = '#c6c7c6',
+    shade = '#a8a8a6'
   // Recess the door and darken the returns gradually towards the back.
-  // The photographed entrance and displays fit between the mouldings.
-  k.box(w / 2, 1.638, 0.013, w, 3.276, 0.039, '#413634')
-  const x = door * w
+  const x = cornerDoor * w
   shadedReveal(k, x, [w * 0.074, 0.052], [w * 0.093, 0.275], 2.329, timber, 0.32)
   k.box(x, 0.019, 0.172, w * 0.186, 0.098, 0.289, 'portland:#b7a28c')
   for (const s of [-1, 1]) {
@@ -166,10 +136,30 @@ export function cornerTrim(k: Kit, w: number, h: number, top: number, z: number)
   }
   k.box(x, 1.938, 0.063, w * 0.147, 0.046, 0.045, timber)
   k.cyl(x + 0.321, 1.133, 0.11, 0.014, 0.014, 0.428, black, 8)
+  // End boards close the narrow gaps to the two neighbouring walls.
+  k.box(0.0055 * w, 1.475, 0.029, 0.011 * w, 2.95, 0.07, timber)
+  k.box(0.996 * w, 1.475, 0.071, 0.008 * w, 2.95, 0.151, timber)
+  k.box(x, 2.355, 0.163, w * 0.184, 0.055, 0.23, timber)
+  for (const s of [-1, 1]) k.box(x + s * w * 0.091, 2.662, 0.214, 0.041, 0.565, 0.066, timber)
+  k.box(0.696 * w, 2.662, 0.214, 0.041, 0.565, 0.066, timber)
   for (const line of [corner, north]) {
+    // Meet exactly at the post centres. A single pane on each face avoids
+    // doubled reflections and seals the two changes of angle.
+    for (let i = 1; i < line.length; i++) {
+      const [l, back] = line[i - 1],
+        [r, front] = line[i]
+      sheet(
+        k,
+        [l * w, 0.712, back + 0.017],
+        [r * w, 0.712, front + 0.017],
+        [r * w, 2.316, front + 0.017],
+        [l * w, 2.316, back + 0.017],
+        pane
+      )
+    }
     bayTrim(k, w, line, (span) => {
-      k.box(0, 1.514, 0.013, span, 1.604, 0.008, pane)
-      k.box(0, 0.319, -0.05, span + 0.018, 0.714, 0.134, timber)
+      k.box(0, 0.332, -0.05, span + 0.018, 0.74, 0.134, timber)
+      k.box(0, 2.343, 0.013, span + 0.01, 0.045, 0.051, timber)
       for (const y of [0.11, 0.581, 0.642, 0.709, 2.31, 2.371])
         k.box(0, y, 0.037, span + 0.018, 0.043, 0.099, y === 0.642 ? shade : timber)
     })

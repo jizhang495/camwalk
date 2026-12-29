@@ -11,7 +11,7 @@ import { Panels } from './MarketPhoto'
 import type { Kit } from './kit'
 import { nightGlow } from './materials'
 import { gateCurve, gateLights, gateOak, gateTowerFace } from './trinityGateMasonry'
-import { shopFacades, shopTrim, shopWall, shopHeights } from './trinityShops'
+import { shopTrim, shopWall, shopHeights } from './trinityShops'
 
 // The eastern elevation and its two octagonal towers on w151179441.
 // The centre is the midpoint of the two surveyed turrets.
@@ -345,11 +345,6 @@ export function TrinityPhoto() {
         <Exposure file="newton" create={drawing} level={boardLevel()} strength={0.83} />
       </Suspense>
       <Model paint={shopTrim} />
-      {shopFacades.map((s) => (
-        <Suspense key={s.file} fallback={null}>
-          <Exposure {...s} level={buildingLevel(s.id)} />
-        </Suspense>
-      ))}
     </>
   )
 }

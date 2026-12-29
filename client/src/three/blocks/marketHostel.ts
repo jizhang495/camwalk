@@ -1,7 +1,8 @@
 import { streetThreshold } from '../coreFrontage'
 import type { Kit } from '../kit'
+import { panel } from '../wallPanel'
 import type { Elevation } from './types'
-import { marketSash } from './marketJoinery'
+import { marketBlind, marketSash } from './marketJoinery'
 import { mannequin } from './shopDisplays'
 
 // The four-storey Gault brick range at no. 4 continues round the corner
@@ -53,7 +54,7 @@ function casement(k: Kit, x: number, base: number, w: number, h: number) {
   k.box(x, base - 0.058, 0.117, w + 0.18, 0.116, 0.3, 'stone:#c1ad92')
 }
 
-function rooms(k: Kit, from: number, to: number, count: number, party = false) {
+function rooms(k: Kit, from: number, to: number, count: number, party = false, masonry = brick) {
   const w = to - from,
     x = (from + to) / 2,
     step = w / count,
@@ -65,8 +66,8 @@ function rooms(k: Kit, from: number, to: number, count: number, party = false) {
     [10.03, 1.94, eaves],
   ]) {
     if (party && base < 6) continue
-    k.box(x, (base + h + top) / 2 + 0.205, 0.082, w, top - base - h - 0.41, 0.207, brick)
-    k.box(x, base + 0.205, 0.082, w, 0.41, 0.207, brick)
+    k.box(x, (base + h + top) / 2 + 0.205, 0.082, w, top - base - h - 0.41, 0.207, masonry)
+    k.box(x, base + 0.205, 0.082, w, 0.41, 0.207, masonry)
     for (let i = 0; i <= count; i++) {
       const pier = step - opening,
         end = i === 0 || i === count
@@ -78,7 +79,7 @@ function rooms(k: Kit, from: number, to: number, count: number, party = false) {
         end ? pier / 2 : pier,
         h,
         0.207,
-        brick
+        masonry
       )
       if (i < count) casement(k, u + step / 2, base + 0.41, opening, h)
     }
@@ -139,10 +140,11 @@ function fascia(k: Kit, from: number, to: number, paint: string, trim: string) {
   k.box(x, 2.78, 0.242, w, 0.028, 0.419, '#4a4039')
 }
 
-function display(k: Kit, from: number, to: number, paint: string, room: string, step: number) {
+function display(k: Kit, from: number, to: number, paint: string, room: string | null, step: number) {
   const x = (from + to) / 2,
     w = to - from
-  k.box(x, 1.59, 0.021, w, 2.46, 0.041, room)
+  if (room) k.box(x, 1.59, 0.021, w, 2.46, 0.041, room)
+  else marketBlind(k, x, 0.36, 2.82, w, 0.041, 'render:#ae987c')
   const base = step - skirt(k)
   k.box(x, 0.201 + base / 2, 0.205, w, 0.402 - base, 0.439, paint)
   k.box(x, 0.401, 0.213, w, 0.048, 0.455, paint)
@@ -153,9 +155,9 @@ function display(k: Kit, from: number, to: number, paint: string, room: string, 
   }
 }
 
-function entrance(k: Kit, x: number, w: number, paint: string, step: number) {
+function entrance(k: Kit, x: number, w: number, paint: string, step: number, back = 'shopWindow:#baa382') {
   const foot = skirt(k)
-  k.box(x, 1.395 + step / 2, 0.032, w, 2.788 - step, 0.058, 'shopWindow:#baa382')
+  k.box(x, 1.395 + step / 2, 0.032, w, 2.788 - step, 0.058, back)
   k.box(x, 0.044 + step - foot / 2, 0.216, w, 0.059 + foot, 0.476, 'stone:#b7a994')
   k.box(x, 1.395 + step / 2, 0.105, w, 2.639 - step, 0.014, pane)
   k.box(x, 2.35 + step, 0.132, w, 0.059, 0.07, paint)
@@ -206,11 +208,34 @@ function boutique(k: Kit, w: number, step: number) {
     [0, door - 0.77],
     [door + 0.77, w],
   ]) {
-    display(k, l, r, brick, 'shopWindow:#c1a78e', step)
+    display(k, l, r, brick, null, step)
     for (const x of [l + 0.067, (l + r) / 2, r - 0.067]) k.box(x, 1.59, 0.393, 0.066, 2.449, 0.067, ink)
     k.box((l + r) / 2, 0.419, 0.228, r - l, 0.061, 0.471, ink)
   }
-  entrance(k, door, 1.54, ink, step)
+  entrance(k, door, 1.54, ink, step, 'render:#584139')
+  // A shallow rail behind the mannequins and a darker aisle behind the
+  // door. The folded shoulders face out beneath the hooks.
+  const fabric = ['#785950', '#d6ad87', '#817264', '#e3cebd', '#678586']
+  for (const x of [0.982, 3.341, w - 3.15]) {
+    k.box(x, 2.169, 0.085, 1.62, 0.032, 0.045, brass)
+    for (let i = 0; i < 7; i++) {
+      const u = x + (i - 3) * 0.211,
+        hem = 1.036 - 0.069 * (i % 4),
+        tint = fabric[(i * 3 + Math.floor(x)) % fabric.length]
+      k.box(u, 2.088, 0.085, 0.011, 0.161, 0.016, brass)
+      for (const s of sides) {
+        const edge = u + s * 0.078
+        const mid = 0.116 + (i % 3) * 0.013
+        k.tri([u, 2.021, 0.084], [edge, 1.952, 0.061], [u, hem, mid], tint)
+        k.tri([u, hem, mid], [edge, 1.952, 0.061], [u + s * 0.099, hem, 0.053], tint)
+      }
+    }
+  }
+  for (const s of sides) {
+    k.box(door + s * 0.525, 1.214, 0.075, 0.303, 2.101, 0.026, '#805d41')
+    for (const y of [0.71, 1.16, 1.61, 2.06]) k.box(door + s * 0.516, y, 0.092, 0.34, 0.029, 0.012, brass)
+  }
+  k.box(door, 2.17, 0.082, 0.17, 0.043, 0.017, 'light:#fac993')
   k.box(door, 3.388, 0.467, w, 0.014, 0.011, brass)
   k.sign(door, 3.153, 0.47, 3.623, 0.362, 'IRIS & VIOLET', 'transparent', '#ebce94', 0, {
     font: 'Arial',
@@ -256,10 +281,18 @@ function suit(k: Kit, x: number, cloth: string) {
   })
 }
 
-function menswear(k: Kit, from: number, to: number, fabric: string, step: number, standing = false) {
+function menswear(
+  k: Kit,
+  from: number,
+  to: number,
+  fabric: string,
+  step: number,
+  standing = false,
+  back = 'shopWindow:#ad906f'
+) {
   const w = to - from,
     x = (to + from) / 2
-  display(k, from, to, black, 'shopWindow:#ad906f', step)
+  display(k, from, to, black, back, step)
   k.box(x, 1.583, 0.065, w * 0.71, 2.348, 0.035, 'plaster:#d8bc97')
   for (const s of sides) {
     k.box(x + s * w * 0.348, 1.583, 0.091, 0.019, 2.348, 0.023, '!#ffdea2')
@@ -301,29 +334,85 @@ function hip(k: Kit, w: number) {
   }
 }
 
+// Westward view along St Mary's Passage, John Sutton, 23 March 2019.
+// https://www.geograph.org.uk/photo/6094985
+// The wider east pier ends the last display before the timber door.
+// Keep the sill on the pavement and the top joint under the level fascia.
+const displayEnd = 15.02
+const leaf = 18.505
 function serviceDoor(k: Kit, step: number) {
-  const paint = '#414645',
+  const oak = '#ceaa76',
+    head = 2.808 - step,
     foot = skirt(k)
-  k.box(0, 3.204 - step / 2, 0.079, 4.11, 0.792 - step, 0.18, brick)
-  k.box(0, 1.404, 0.028, 1.51, 2.808, 0.056, '#222727')
-  k.box(0, 2.563, 0.065, 1.32, 0.36, 0.015, 'glass:#49515d')
-  k.box(0, 2.847, 0.135, 1.709, 0.147, 0.292, 'stone:#c1ad92')
-  k.box(0, 0.048 - foot / 2, 0.177, 1.49, 0.066 + foot, 0.307, 'stone:#b7a994')
+  const courses = ['#aaa59c', '#b5afa7', '#aeaba4', '#b1b1a9']
+  const height = head / 7
   for (const s of sides) {
-    k.box(s * 1.405, 1.404 - foot / 2, 0.079, 1.3, 2.808 + foot, 0.18, brick)
-    k.box(s * 0.705, 1.416, 0.119, 0.124, 2.704, 0.153, paint)
-    k.box(s * 0.227, 2.559, 0.084, 0.034, 0.409, 0.028, paint)
-    k.box(s * 1.397, 0.39, 0.191, 0.576, 0.337, 0.063, 'grate:#383331')
-    for (const [y, h] of [
-      [0.609, 0.79],
-      [1.727, 0.949],
-    ])
-      k.box(s * 0.309, y, 0.067, 0.515, h, 0.047, paint)
+    const w = (s < 0 ? leaf - displayEnd : 20.56 - leaf) - 0.755
+    const x = s * (0.755 + w / 2)
+    k.box(x, (head - foot) / 2, 0.077, w, head + foot, 0.18, '#655f56')
+    for (let i = 0; i < 7; i++) {
+      const extra = i === 0 ? foot : 0
+      const tint = i ? courses[(i + (s > 0 ? 2 : 0)) % courses.length] : '#99958c'
+      k.box(x, (i + 0.5) * height - extra / 2, 0.087, w, height - 0.01 + extra, 0.17, 'honedStone:' + tint)
+    }
+    k.box(s * 0.72, head / 2, 0.084, 0.072, head, 0.143, oak)
+    k.box(s * 0.222, (head + 2.239) / 2, 0.103, 0.041, head - 2.239, 0.069, oak)
   }
-  for (const y of [0.136, 1.127, 2.324]) k.box(0, y, 0.077, 1.306, 0.132, 0.06, paint)
-  k.box(0, 1.129, 0.115, 0.384, 0.074, 0.023, brass)
-  k.box(0, 1.113, 0.132, 0.316, 0.025, 0.019, black)
-  k.box(0.586, 1.186, 0.128, 0.038, 0.284, 0.097, brass)
+  k.box(0, head / 2, 0.033, 1.51, head, 0.058, '#4f4031')
+  k.box(0, 0.048 - foot / 2, 0.122, 1.49, 0.066 + foot, 0.236, 'stone:#b7a994')
+  // A slim sidelight beside the wider oak panel, with a metal kick plate.
+  k.box(-0.184, 1.148, 0.081, 0.986, 2.146, 0.039, oak)
+  k.box(-0.184, 1.176, 0.105, 0.858, 1.904, 0.021, '#9a7347')
+  panel(k, -0.184, 1.176, 0.123, 0.821, 1.872, 'weatheredOak:#cda170')
+  k.box(-0.184, 0.147, 0.106, 0.972, 0.126, 0.014, 'metal:#756e5f')
+  k.box(0.506, 1.139, 0.081, 0.359, 2.124, 0.025, 'glass:#38433e')
+  k.box(0.333, 1.133, 0.106, 0.059, 2.128, 0.084, oak)
+  for (const y of [0.153, 0.759, 1.517]) k.box(0.511, y, 0.112, 0.356, 0.047, 0.052, oak)
+  k.box(0, (head + 2.239) / 2, 0.074, 1.364, head - 2.239, 0.021, 'glass:#565949')
+  k.box(0, 2.229, 0.122, 1.376, 0.084, 0.107, oak)
+  k.box(0.208, 1.082, 0.156, 0.029, 0.309, 0.075, brass)
+  k.box(0.958, 0.816, 0.186, 0.154, 0.209, 0.035, iron)
+  k.box(0.958, 0.87, 0.207, 0.082, 0.047, 0.013, black)
+  k.box(0.958, 0.77, 0.207, 0.036, 0.036, 0.012, brass)
+}
+
+// The dome hangs from the pipe at the end of the white fascia. A short
+// blade above the last clothing bay faces both ways along the passage.
+function passageFittings(k: Kit) {
+  k.at(20.56, 4.505, 0.242, 0, () => {
+    k.cyl(0, 0, 0, 0.074, 0.074, 0.145, iron, 8)
+    k.rod(0, 0, 0, 0, 0.015, 0.748, 0.023, iron)
+    k.rod(0, -0.093, 0, 0, 0.018, 0.322, 0.013, iron)
+    k.ball(0, 0.038, 0.748, 0.205, 0.175, 0.205, 'enamel:#353638')
+    k.cyl(0, 0, 0.748, 0.222, 0.222, 0.037, iron)
+    k.ball(0, -0.036, 0.748, 0.197, 0.153, 0.197, 'lamplitGlass:#a7aa9c')
+    k.cyl(0, -0.188, 0.748, 0.049, 0.049, 0.021, iron, 8)
+  })
+  // The black cornice steps forward of the fascia and returns against
+  // the downpipe. Keep the shallow white soffit visible over the door.
+  const start = 1.233,
+    end = 20.56,
+    middle = (start + end) / 2
+  k.box(middle, 3.432, 0.471, end - start, 0.065, 0.092, 'enamel:#44413f')
+  k.box(middle, 3.548, 0.555, end - start, 0.036, 0.063, 'metal:#5e5855')
+  k.box(middle, 2.783, 0.373, end - start, 0.042, 0.211, 'enamel:#baaf9c')
+  k.box(end - 0.037, 3.168, 0.301, 0.076, 0.673, 0.356, 'enamel:#ded8cb')
+  const x = 14.58
+  k.box(x, 2.884, 0.727, 0.032, 0.022, 0.595, iron)
+  for (const d of [0.551, 0.955]) k.box(x, 2.828, d, 0.021, 0.115, 0.021, iron)
+  k.box(x, 2.57, 0.753, 0.048, 0.421, 0.431, 'enamel:#1c1d24')
+  k.box(x, 2.57, 0.967, 0.054, 0.423, 0.012, iron)
+  for (const s of sides) {
+    const yaw = (s * Math.PI) / 2
+    k.sign(x + s * 0.029, 2.597, 0.753, 0.393, 0.177, 'BOSS', 'transparent', cream, yaw, {
+      border: false,
+    })
+    k.sign(x + s * 0.029, 2.513, 0.753, 0.35, 0.048, 'HUGO BOSS', 'transparent', cream, yaw, {
+      font: 'Arial',
+      tracking: 0.19,
+      border: false,
+    })
+  }
 }
 
 export function passageSide(k: Kit, face: Elevation) {
@@ -332,25 +421,21 @@ export function passageSide(k: Kit, face: Elevation) {
   const street = (x: number) => streetThreshold(k, 'r2196957', face, x - width / 2, 0.424)
   const corner = street(1.233)
   k.at(-width / 2, 0, 0, 0, () => {
-    rooms(k, 1.38, width, 10)
+    rooms(k, 1.38, width, 10, false, 'stock:#fffff2:#bcb298:0.44')
     for (let j = 0; j < 5; j++) dormer(k, 4.331 + j * 5.877)
     hip(k, width)
     turret(k, corner)
     k.box(width + 0.015, 10.02, 0.024, 0.282, 6.24, 0.279, brick)
     for (const x of [9.27, 20.56, width - 0.119]) k.cyl(x, 8.33, 0.242, 0.054, 0.054, 9.54, iron, 8)
-    fascia(k, 1.233, 16.45, cream, black)
-    const bay = (16.45 - 1.233) / 5
+    fascia(k, 1.233, 20.56, cream, black)
+    const bay = (displayEnd - 1.233) / 5
     const coats = ['#454435', '#555568', '#7f5b41', '#434b61', '#395052']
     for (let i = 0; i < coats.length; i++)
-      menswear(k, 1.233 + i * bay, 1.233 + (i + 1) * bay, coats[i], corner, i === 1)
+      menswear(k, 1.233 + i * bay, 1.233 + (i + 1) * bay, coats[i], corner, i === 1, 'render:#826247')
     k.sign(8.84, 3.181, 0.47, 1.222, 0.433, 'BOSS', 'transparent', black, 0, { height: 0.8 })
-    k.box(2.47, 3.168, 0.822, 0.067, 0.493, 0.744, black)
-    for (const s of sides)
-      k.sign(2.47 + s * 0.038, 3.168, 0.826, 0.646, 0.256, 'BOSS', black, cream, (s * Math.PI) / 2, {
-        border: false,
-      })
-    const step = street(18.505)
-    k.at(18.505, step, 0, 0, () => serviceDoor(k, step))
+    passageFittings(k)
+    const step = street(leaf)
+    k.at(leaf, step, 0, 0, () => serviceDoor(k, step))
     const w = width - 20.56 - 0.034
     k.at(20.56, 0, 0, 0, () => boutique(k, w, street(20.56 + w / 2)))
   })

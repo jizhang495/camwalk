@@ -234,7 +234,7 @@ test('scene uploads are bounded, keep recoverable images and reuse only current 
     await new Promise<void>((resolve) => setImmediate(resolve))
     assert.equal(starts, 1)
     const current = new Texture()
-    await detailUpload(current, '/trinity/9.jpg', new AbortController().signal)
+    await detailUpload(current, '/benet/sign.jpg', new AbortController().signal)
     assert.equal(current.version, 1)
     assert.equal(starts, 2)
     assert.ok(maps.every((map) => !map.image))
