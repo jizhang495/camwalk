@@ -8,13 +8,18 @@ import nero from '../../client/src/three/blocks/w104589293'
 import mill from '../../client/src/three/blocks/w129695128'
 import { surveyHeight } from '../../client/src/geo/heights'
 import { clearLanding } from '../../client/src/three/navigation'
-import { shopBacking } from '../../client/src/three/blocks/shopBacking'
+import { shopBacking, type ShopOpening } from '../../client/src/three/blocks/shopBacking'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 import iolla from '../../client/src/three/blocks/w1288648578'
 import aesop from '../../client/src/three/blocks/w1288738592'
 import fudge from '../../client/src/three/blocks/w134519862'
 import alAmin from '../../client/src/three/blocks/w134995429'
 import angel from '../../client/src/three/blocks/w680923107'
+import indigo from '../../client/src/three/blocks/w1095394772'
+import lui from '../../client/src/three/blocks/w149032876'
+import david from '../../client/src/three/blocks/r2196957'
+import { indigoFront, indigoBoard, indigoTable } from '../../client/src/three/blocks/indigoPlan'
+import { frameOf } from '../../client/src/three/regional/solidSpans'
 import cex from '../../client/src/three/blocks/w972910235'
 import { buildingLevel, foundationLevel } from '../../client/src/three/foundations'
 import { disposeGroup, Kit } from '../../client/src/three/kit'
@@ -24,6 +29,7 @@ import { gaultRange, place } from '../../client/src/three/regional/romseyShopsPl
 import { paintGrocerWall, paintSidneyGrocer } from '../../client/src/three/sidneyGrocer'
 import { grocerEntry, grocerExit, grocerRow, grocerYaw } from '../../client/src/three/sidneyGrocerPlan'
 import { supermarket } from '../../client/src/three/sidneySupermarket'
+import { outfitters } from '../../client/src/three/trinityOutfitters'
 import { streetClear, yawOf } from '../../client/src/three/streetPlan'
 
 // Shoot from the pavement to a point well inside the room and back. A painted
@@ -74,21 +80,85 @@ const glazedShops: {
   windows: number[]
   doors: number[]
   depth: number
+  eye?: number
 }[] = [
-  { shop: aesop, windows: [13.54, 13.93, 14.52, 15.54], doors: [12.57], depth: 1.4 },
+  // Rohan, Up & Running and Aesop share this wall with Angel Court.
+  {
+    shop: aesop,
+    windows: [3.079, 7.809, 13.54, 13.93, 14.52, 15.54],
+    doors: [5.442, 10.713, 12.57],
+    depth: 1.4,
+  },
   { shop: iolla, windows: [0.78, 1.08, 2.34, 5.45, 6.02, 7.46], doors: [3.88], depth: 1.8 },
   { shop: fudge, windows: [1.43, 3.25], doors: [2.38], depth: 0.69 },
   { shop: alAmin, windows: [2.83, 8.15, 9.17], doors: [4.572, 6.887], depth: 3 },
+  // Look over the books and through the paired sash. The timber door is solid.
+  { shop: david, windows: [1.532, 6.078, 6.778], doors: [4.037], depth: 1.1, eye: 2.062 },
+  { shop: indigo, windows: [0.94, 1.326], doors: [2.973], depth: 0.914 },
+  { shop: lui, windows: [1.663, 6.841], doors: [4.74], depth: 0.715 },
 ]
 
-test('Angel Court retains its wall when exported without the adjoining Aesop shop', () => {
-  const { from, to } = angel.shopOpening
-  assert.equal(shopBacking(new Kit('building'), angel.shopOpening, from, to, 0, 10, '#987654'), false)
+test('Indigo’s pavement furniture leaves the entrance and passage clear', () => {
+  const front = frameOf(...indigoFront)
+  for (const { x, z } of [indigoTable, indigoBoard]) assert.ok(!streetClear(...front(x, z), 0.12))
+  for (let i = -8; i <= 8; i++) assert.ok(streetClear(...front(i / 4, 1.35), 0.33))
+  for (const d of [0.6, 0.9, 1.25]) assert.ok(streetClear(...front(1.147, d), 0.33))
 })
 
-for (const { shop, windows, doors, depth } of glazedShops) {
+test('Rohan hangs coats behind its window and leaves the recessed doorway clear', (t) => {
+  t.mock.method(TextureLoader.prototype, 'load', () => new Texture())
+  t.mock.method(RGBELoader.prototype, 'load', () => new DataTexture())
+  const k = new Kit()
+  outfitters(k)
+  const room = k.finish()
+  t.after(() => disposeGroup(room))
+  room.updateMatrixWorld(true)
+  // The former flat case had two rails across the entrance. Test the
+  // assembled stock in shop coordinates, including its nested rotations.
+  const hits = (x: number, y: number) =>
+    new Raycaster(new Vector3(x, y, 1), new Vector3(0, 0, -1), 0, 3).intersectObject(room)
+  for (const x of [0.6, 1.1, 1.6]) {
+    const rail = hits(x, 1.97)
+    assert.ok(rail.length && rail[0].point.z < 0.245)
+    assert.ok(hits(x, 1.5).every(({ point }) => point.z < 0.245))
+  }
+  for (const x of [5.3, 5.7, 6.1]) {
+    for (const y of [0.6, 1.7, 2.27]) assert.equal(hits(x, y).length, 0)
+  }
+})
+
+test('Angel Court retains its wall when exported without the adjoining Trinity Street shops', () => {
+  const { from, to } = angel.shopOpenings[0]
+  assert.equal(shopBacking(new Kit('building'), angel.shopOpenings, from, to, 0, 10, '#987654'), false)
+})
+
+test('Two shops on one wall retain their dividing pier and separate lintels', (t) => {
+  const from: Vec2 = [-5, 0],
+    to: Vec2 = [5, 0]
+  // Specify the right tenant first, as on the overlapping Bene’t Street wall.
+  const openings: ShopOpening[] = [
+    { from, to, span: [0.6, 0.9], head: 2.6 },
+    { from, to, span: [0.1, 0.4], head: 3.1, districtOnly: true },
+  ]
+  for (const scope of ['district', 'building'] as const) {
+    const k = new Kit(scope)
+    assert.ok(shopBacking(k, openings, from, to, 0, 8, '#987654'))
+    const wall = k.finish()
+    t.after(() => disposeGroup(wall))
+    wall.updateMatrixWorld(true)
+    const solid = (x: number, h: number) =>
+      new Raycaster(new Vector3(x, h, 1), new Vector3(0, 0, -1), 0, 2).intersectObject(wall).length > 0
+    assert.ok(solid(-4.5, 1.6) && solid(0, 1.6) && solid(4.5, 1.6))
+    assert.equal(solid(2, 1.6), false)
+    assert.ok(solid(2, 2.9))
+    assert.equal(solid(-2, 2.9), scope === 'building')
+    assert.ok(solid(-2, 3.2))
+  }
+})
+
+for (const { shop, windows, doors, depth, eye = 1.68 } of glazedShops) {
   test(`${shop.name} shares each pane with the street and stays closed to walking and Blink`, (t) => {
-    const { from, to } = shop.shopOpening!
+    const { from, to } = shop.shopOpenings![0]
     const { w, map } = axes(from, to)
     const [x, z] = map([w / 2, 0])
     const yaw = yawOf(from, to)
@@ -104,13 +174,14 @@ for (const { shop, windows, doors, depth } of glazedShops) {
         k.place(foundationLevel(b), () => {
           model.extra?.(k, b, h)
           k.at(x, 0, z, yaw, () => {
-            assert.ok(shopBacking(k, model.shopOpening!, a, end, -0.12, h, '#987654'))
+            assert.ok(shopBacking(k, model.shopOpenings!, a, end, -0.12, h, '#987654'))
             model.facade?.(k, { a, b: end, x, z, w, h, yaw })
           })
         })
       }
     })
-    for (const u of [...doors, ...windows]) through(map([u, -1]), map([u, depth]), floor + 1.68)
+    const panes = shop === david ? windows : [...doors, ...windows]
+    for (const u of panes) through(map([u, -1]), map([u, depth]), floor + eye)
     for (const u of doors) {
       assert.ok(streetClear(...map([u, -0.75]), 0.33))
       assert.ok(!streetClear(...map([u, 0.45]), 0.33))

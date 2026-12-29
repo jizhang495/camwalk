@@ -14,11 +14,16 @@
     {
       "name": "Kitchen showroom displays",
       "source": "https://roundhousedesign.com/about-us/showrooms/roundhouse-cambridge/",
-      "windows": "The showroom page lists 12 Sussex Street. The 2026 image set shows pale slab tops, dark cabinetry, bronze tap, suspended shelving, open pendant loops and a timber floor."
+      "windows": "The showroom page lists 12 Sussex Street. The 2026 wide view from the range shows a pale island with a dark breakfast bar and looping pendant. Beyond it are a design desk, a structural pier, an island with black suspended shelving by the side windows, and a tall china cabinet. The sightline continues along the appliance wall to a charcoal kitchen and coloured pendants."
+    },
+    {
+      "name": "Roundhouse Design and Studio kitchens",
+      "source": "https://kbbfocus.com/news/1886-how-the-roundhouse-team-designed-their-new-cambridge-showroom",
+      "windows": "KBBFocus interview with showroom designer Allison Lynch, 20 June 2022. The existing parquet was relaid and the Studio displays occupy the rear. Photographs show the range with red controls, ladder and pottery, copper island and steel frame, rose pocket doors, coffee station and timber banquette."
     }
   ],
   "issues": [
     "The 2016 King Street appraisal, page 4, describes four storeys and an attic at 12 Sussex Street. Both dated views of this specific corner show a ground-floor shop, two upper floors and a low parapet, matching OSM’s three levels. The model uses the EA 9.7 m wall sample. The EA roof grid places the high 14.8 m readings only along the South Court party wall, modelled as a short raised roof set back behind the shops. https://www.greatercambridgeplanning.org/media/teyn0xkk/king-street.pdf#page=4",
-    "The parapet conceals the roof. The service door, rear elevations, projecting bay depths, shop joinery and positions of the display kitchens are estimates. The separate South Court shopfront on w147456534 retains its existing model and older Millers sign. The Roundhouse destination remains on its existing Sussex Street approach."
+    "The parapet conceals the roof. The service door, rear elevations, projecting bay depths, shop joinery, spacing of the displays and depth of the Studio area are estimates. The rear concrete floor is raised 12 cm to clear the rising terrain. The model groups the principal displays visible from the street. The separate South Court shopfront on w147456534 retains its existing model and older Millers sign. The Roundhouse destination remains on its existing Sussex Street approach."
   ]
 }

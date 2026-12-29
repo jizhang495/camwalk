@@ -14,13 +14,13 @@ import { walks, underStorey, coveredWalk } from './coveredWalks'
 import { eastFacade } from './EastFrontages'
 import { surveyHeight, surveyLift } from '../geo/heights'
 import { trinityFront, trinityHeight } from './TrinityPhoto'
-import { benetEaves, benetFront, paintEagle } from './BenetStreet'
+import { benetEaves, benetFront, benetShopOpenings, paintEagle } from './BenetStreet'
 import { northSidneyHeight, northSidneyFront } from './NorthSidney'
 import { southSidneyFront, southSidneyHeight } from './SouthernSidney'
 import { senateHouse } from './Senate'
 import { hillDetail, replacesHillWall } from './SenateHill'
 import { guildBacking, guildReturn, guildRoofOutline } from './Guildhall'
-import { hasParadeFront } from './ParadePhoto'
+import { hasParadeFront, paradeShopOpenings } from './ParadePhoto'
 import { arcade, courtBay, courtEave, riverDrop } from './queensLevels'
 import { Box2, ShapeUtils, Vector2 } from 'three'
 import { city, type Feature, type Vec2 } from '../geo'
@@ -342,6 +342,7 @@ export { blocks, clay, doorway, paints, roof, stone }
 
 function building(k: Kit, b: Feature, sample?: RoofSampler) {
   const model = buildingDetails.get(b.id)
+  const shopOpenings = model?.shopOpenings ?? benetShopOpenings[b.id] ?? paradeShopOpenings[b.id]
   // Existing hand-built sites (including bridges and Pembroke) still accept
   // independent map-space additions without producing another shell.
   const addition = () => {
@@ -538,7 +539,7 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
             if (guild && a[0] >= 114 && v[0] >= 114 && a[0] <= 122 && v[0] <= 122 && a[1] < -111 && v[1] < -111)
               return
             if (guild && guildBacking(a, v)) return
-            if (model?.shopOpening && shopBacking(k, model.shopOpening, a, v, base, top, wall)) return
+            if (shopOpenings && shopBacking(k, shopOpenings, a, v, base, top, wall)) return
             if (
               (b.id === 'w166139209' || b.id === 'w13864475') &&
               paintGrocerWall(k, b.id, a, v, base, top, wall)
@@ -629,10 +630,13 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
         const step = w / bays
         const height = h / n
         const win = Math.min(step * 0.62, 1.53)
+        // The hostel's west return and the end of its courtyard wall
+        // run through the Chop House below the first floor.
+        const overDiningRoom = k.scope === 'district' && b.id === 'w134519866' && Math.min(a[0], v[0]) < 14
         // Only surveyed frontage modules place shop signs. POIs near a wall
         // can belong to a neighbouring unit or to the opposite side of a lane.
         const entry =
-          step < 1.74
+          step < 1.74 || overDiningRoom
             ? -1
             : door
               ? Math.min(bays - 1, Math.floor(length(a, door) / step))
@@ -641,14 +645,16 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
                 : -1
         const doorX =
           entry < 0 ? undefined : northRange ? length(a, northRange) - w / 2 : (entry + 0.5) * step - w / 2
-        const fit = coreFrontage(
-          k,
-          { a, b: v, w, h, x, z, yaw },
-          foundationLevel(footprint),
-          doorX,
-          step - 0.154,
-          college
-        )
+        const fit = !overDiningRoom
+          ? coreFrontage(
+              k,
+              { a, b: v, w, h, x, z, yaw },
+              foundationLevel(footprint),
+              doorX,
+              step - 0.154,
+              college
+            )
+          : undefined
         const base = fit?.plinth ?? 0
         const band =
           fit?.band ??
@@ -674,9 +680,10 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
           k.box(pipe, h - 0.36, 0.201, 0.204, 0.278, 0.19, lead)
           k.box(pipe, 0.226 + outlet, 0.174, 0.143, 0.452, 0.161, 'metal:#393738')
           for (let l = 1; l < n; l++) k.box(pipe, (h * l) / n, 0.154, 0.172, 0.069, 0.223, lead)
-          band(0.531, 0.081, 0.059, 0.163, college ? 'stone:#c5b698' : '#888077')
+          if (!overDiningRoom) band(0.531, 0.081, 0.059, 0.163, college ? 'stone:#c5b698' : '#888077')
         }
-        band(0.27 + base / 2, 0.035, 0.54 - base, 0.141, college ? 'stone:#afa699' : '#716861')
+        if (!overDiningRoom)
+          band(0.27 + base / 2, 0.035, 0.54 - base, 0.141, college ? 'stone:#afa699' : '#716861')
         for (let j = 0; j < bays; j++) {
           const u = (j + 0.5) * step - w / 2
           // Whewell’s oriel and the two bays beside it turn the corner
@@ -684,7 +691,8 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
           if (b.id === 'r2214089' && w > 40 && v[0] > 136 && w / 2 - u < 6.8) continue
           if (j === entry && doorX !== undefined)
             doorway(k, doorX, step - 0.154, college, college ? oak : paints[id % paints.length], fit)
-          for (let l = j === entry ? 1 : 0; l < n; l++) {
+          const aboveShop = overDiningRoom && x + u * Math.cos(yaw) < 20.5
+          for (let l = j === entry || aboveShop ? 1 : 0; l < n; l++) {
             let y = (l + 0.53) * height,
               wh = Math.max(0.86, Math.min(height * 0.58, 2.65) - l * 0.076)
             if (fit && (!l || (l === 1 && j === entry))) {

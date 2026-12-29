@@ -57,8 +57,8 @@ export function pipe(k: Kit, x: number, h: number) {
   }
 }
 
-export function shop(k: Kit, w: number, paint: string, room: string) {
-  k.box(0, 1.52, 0.04, w, 3.04, 0.092, room)
+export function shop(k: Kit, w: number, paint: string, room?: string) {
+  if (room) k.box(0, 1.52, 0.04, w, 3.04, 0.092, room)
   k.box(0, 3.196, 0.114, w, 0.494, 0.249, paint)
   k.box(0, 2.944, 0.154, w, 0.073, 0.336, paint)
   k.box(0, 3.475, 0.163, w, 0.118, 0.345, paint)

@@ -3,6 +3,7 @@ import { coat, flat } from './regional/homeFinish'
 import { bar, paintWall, type Hole } from './regional/homeFronts'
 import { bevel, ellipse, panel, quad, slates, strip } from './regional/millPanels'
 import { windowGlass } from './wallPanel'
+import { wineRoom } from './WineRoom'
 
 // Whn64, 30 September 2023, parade-photo/2.jpg and the join in 3.jpg.
 // No. 2 King's Parade, w134519864. Distances south from the Copper Kettle.
@@ -37,14 +38,12 @@ function shutter(k: Kit, x: number, low: number, h: number, w: number) {
   k.box(x, low - 0.015, 0.173, 0.015, 0.064, 0.044, iron)
 }
 
-// Only the strip below the lowered blinds gives a view of the shelves.
-// Contents, card layout and depths are estimated from the dark lower panes.
+// The operator’s interior view has the blinds raised above the tables.
+// Keep the green fabric and the notices visible in Whn64’s early view.
 function display(k: Kit, { x, w, low, top }: Hole, right: boolean) {
   const y = (low + top) / 2,
     h = top - low,
-    edge = low + (right ? 0.433 : 0.398)
-  panel(k, x, y, 0.012, w, h, '#242524')
-  // The roll is shaded under the head, with a paler edge above the shelf.
+    edge = top - (right ? 0.42 : 0.52)
   const blind = right ? '#97b4ac' : '#a1b9b1'
   const folds = [
     [-0.5, 0.49],
@@ -55,9 +54,8 @@ function display(k: Kit, { x, w, low, top }: Hole, right: boolean) {
     [0.5, 0.54],
   ]
   for (const [a, b, start, end] of [
-    [edge, edge + 0.32, 1.25, 0.72],
-    [edge + 0.32, top - 0.39, 0.72, 1.02],
-    [top - 0.39, top, 1.02, 0.31],
+    [edge, top - 0.09, 1.25, 0.89],
+    [top - 0.09, top, 0.89, 0.31],
   ]) {
     for (let i = 1; i < folds.length; i++) {
       const [u, p] = folds[i - 1],
@@ -70,14 +68,12 @@ function display(k: Kit, { x, w, low, top }: Hole, right: boolean) {
   }
   k.box(x, edge, 0.028, w, 0.021, 0.038, '#68746e')
   panel(k, x, edge + 0.035, 0.044, w, 0.018, '#ced5cc')
-  k.box(x, low + 0.106, 0.043, w, 0.035, 0.075, '#715b47')
-  for (const dx of [-0.31, -0.229, 0.062, 0.148, 0.234]) {
-    const u = right ? x - dx : x + dx
-    const bottle = dx > 0 ? '#3f4134' : '#492f24'
-    k.cyl(u, low + 0.202, 0.05, 0.03, 0.03, 0.158, bottle, 7)
-    k.cyl(u, low + 0.31, 0.05, 0.012, 0.012, 0.067, bottle, 7)
-    panel(k, u, low + 0.197, 0.081, 0.049, 0.074, dx < 0 ? '#e6d8ac' : '#a39678')
+  // Dark inside lining, with a broad board under the bottom sash.
+  for (const side of [-1, 1]) {
+    k.box(x + side * (w / 2 - 0.021), y, -0.083, 0.042, h, 0.314, black)
+    k.box(x, y + side * (h / 2 - 0.02), -0.083, w, 0.04, 0.314, black)
   }
+  k.box(x, low - 0.016, -0.154, w + 0.083, 0.058, 0.31, black)
   const offset = right ? -0.368 : 0.356
   for (const [a, v, colour] of [
     [offset, right ? 0.86 : 1.4, '#f1efe7'],
@@ -91,7 +87,7 @@ function display(k: Kit, { x, w, low, top }: Hole, right: boolean) {
   const seal = low + (right ? 0.344 : 0.89)
   ellipse(k, x + 0.34, seal, 0.078, 0.066, 0.066, '#192e45')
   panel(k, x + 0.34, seal, 0.082, 0.083, 0.018, '#b9d9da')
-  k.box(x, y, 0.09, w, h, 0.007, 'plateGlass:#9aaeb4')
+  panel(k, x, y, 0.089, w, h, 'plateGlass:#9aaeb4')
 }
 
 // Small changes of glazing angle keep the probe's bright cloud from
@@ -162,12 +158,15 @@ function fanlight(k: Kit, x: number, y: number) {
       b = (Math.PI * (i + 1)) / 20
     const p = point(a, radius),
       q = point(b, radius)
-    const pane = i < 11 ? 'glass:#968068' : 'glass:#bc9d71'
-    k.tri([x, y, 0.157], [...p, 0.157], [...q, 0.157], pane)
+    // Close the rectangular opening down to the round glazing, leaving
+    // only the ironwork and lantern across the view through the arch.
+    k.tri([x, y, 0.157], [...p, 0.157], [...q, 0.157], 'plateGlass:#b39a73')
+    quad(k, [...p, 0.14], [...q, 0.14], [q[0], 3.114, 0.14], [p[0], 3.114, 0.14], ivory)
     strip(k, ...p, ...q, 0.179, 0.038, black)
     strip(k, ...point(a, 0.412), ...point(b, 0.412), 0.182, 0.017, iron)
     quad(k, [...p, 0.194], [...point(a, 0.662), 0.216], [...point(b, 0.662), 0.216], [...q, 0.194], ivory)
   }
+  for (const s of [-1, 1]) k.box(x + s * 0.614, 2.806, 0.069, 0.022, 0.616, 0.14, ivory)
   // Open iron rings below the arch, with a tapered numbered lantern.
   for (let i = 0; i < 9; i++) {
     const angle = (Math.PI * (i + 0.5)) / 9
@@ -197,7 +196,12 @@ function fanlight(k: Kit, x: number, y: number) {
 function entrance(k: Kit, x: number) {
   k.box(x, 0.077, 0.176, 1.47, 0.144, 0.349, 'honedStone:#aea393')
   k.box(x, 0.142, 0.176, 1.46, 0.028, 0.368, 'honedStone:#d5c9b4')
-  k.box(x, 1.295, 0.037, 1.247, 2.31, 0.053, '#101416')
+  k.box(x, 1.295, 0.037, 1.247, 2.31, 0.053, '#253035')
+  for (const s of [-1, 1]) {
+    const leaf = x + s * 0.308
+    for (const y of [0.685, 1.895]) k.box(leaf, y, 0.002, 0.43, 0.75, 0.025, 'enamel:#394346')
+    k.ball(leaf, 1.292, -0.026, 0.047, 0.047, 0.054, nickel)
+  }
   k.box(x, 2.464, 0.124, 1.446, 0.07, 0.17, white)
   fanlight(k, x, 2.499)
   for (const s of [-1, 1]) {
@@ -285,7 +289,7 @@ function roofEdge(k: Kit, w: number) {
 
 export function wineMerchants(k: Kit, w: number) {
   const door = w * 0.2
-  const holes: Hole[] = [{ kind: 'door', x: door, w: 1.247, low: 0.138, top: 2.484, deep: 0.12, lights: 0 }]
+  const holes: Hole[] = [{ kind: 'door', x: door, w: 1.247, low: 0.138, top: 3.114, deep: 0.12, lights: 0 }]
   for (const [bay, u] of [0.195, 0.49, 0.785].entries()) {
     for (const [low, top, span] of [
       [0.775, 3.018, 1.105],
@@ -313,6 +317,10 @@ export function wineMerchants(k: Kit, w: number) {
       reveal: flat('#ede6d9'),
       sills: 'plain',
     })
+  )
+  wineRoom(
+    k,
+    holes.filter(({ low }) => low < 2)
   )
   roofEdge(k, w)
   entrance(k, door)

@@ -1,4 +1,22 @@
 {
+  "frontages": [
+    {
+      "name": "Cambridge Gin Laboratory",
+      "address": "10 Green Street, Cambridge CB2 3JU",
+      "source": "https://www.love-cambridge.com/hidden-gems/meet-the-owners/meet-william/",
+      "windows": "Love Cambridge’s October 2020 photographs show four arched panes, a green door, a still behind small samples, a tiered array of flasks and a wooden counter. The shop photograph at https://cambridgeginlab.co.uk/cdn/shop/files/ginlab-2_jpg.webp?v=1727548918 shows timber wall panels, a stone fireplace, planted counter, refill sign and dark green ceiling."
+    },
+    {
+      "name": "Bird & Blend Tea Co.",
+      "address": "8–9 Green Street, Cambridge CB2 3JU",
+      "source": "https://www.birdandblendtea.com/pages/bird-blend-tea-co-cambridge-shop",
+      "windows": "The operator describes a wall of 100 loose-leaf teas. The storefront photo at https://www.birdandblendtea.com/cdn/shop/files/cambridge-tea-shop-store-front.jpg?v=1731346374 shows paired blue bays, a two-tier Sticky Chai display on the left and a clear view of the branded counter and colourful tins through the right window. The image version dates to November 2024."
+    }
+  ],
+  "issues": [
+    "The shop depths of 5.66 m and 6.28 m, threshold heights, stock arrangement, side displays and rear fittings are estimates. The still and glassware are simplified. Both shop doors are closed."
+  ],
+  "lastVerified": "2026-12-29",
   "photoViews": [
     "commons-125542010#entrances/en-green-4x",
     "commons-125542010#entrances/en03",

@@ -137,10 +137,18 @@ function flag(k: Kit, x: number, y: number, z: number, angle: number) {
   }
 }
 
+// Packs of landscape cards, with the same skyline on the returns inside.
+function postcards(k: Kit, x: number, y: number, z: number, i: number, tint: string) {
+  bar(k, x, y + 0.086, z, 0.228, 0.172, 0.068, cream)
+  panel(k, x, y + 0.086, z + 0.003, 0.209, 0.153, i % 2 ? '#b1c3c6' : '#e7c4a1')
+  panel(k, x, y + 0.041, z + 0.006, 0.209, 0.063, tint)
+  for (const dx of [-0.042, 0.053]) panel(k, x + dx, y + 0.088, z + 0.008, 0.023, 0.052, tint)
+}
+
 function display(k: Kit, left: number, right: number) {
   const x = (right + left) / 2,
     w = right - left
-  bar(k, x, 1.429, 0.042, w, 1.84, 0.053, '#342c29')
+  for (const side of [-1, 1]) bar(k, x + side * (w / 2 - 0.023), 1.429, 0.205, 0.046, 1.84, 0.169, '#342c29')
   bar(k, x, 0.271, 0.305, w, 0.542, 0.32, black)
   bar(k, x, 0.554, 0.342, w, 0.058, 0.118, iron)
   bar(k, x, 2.686, 0.291, w, 0.724, 0.305, black)
@@ -156,6 +164,7 @@ function display(k: Kit, left: number, right: number) {
   // Only parts of the shelves are visible past the temporary 2023 ads.
   // Estimate the stock behind them from the two lines on the transom.
   const paper = ['#b16447', '#66858c', '#9d4743', '#798e74', '#c49857']
+  bar(k, left + 0.551, 1.657, 0.186, 0.028, 1.358, 0.144, '#695544')
   for (const [j, shelf] of [0.592, 1.019, 1.448, 1.899].entries()) {
     const start = j > 1 ? left + 0.54 : left + 0.03,
       count = j > 1 ? 5 : 7,
@@ -170,11 +179,7 @@ function display(k: Kit, left: number, right: number) {
         k.cyl(u, shelf + 0.153, 0.151, 0.068, 0.068, 0.006, '#827163', 8)
         ellipse(k, u, shelf + 0.078, 0.228, 0.034, 0.034, tint, 8)
       } else if (j === 2) {
-        // Landscape cards with a small skyline against a pale sky.
-        bar(k, u, shelf + 0.086, 0.214, 0.228, 0.172, 0.068, cream)
-        panel(k, u, shelf + 0.086, 0.217, 0.209, 0.153, i % 2 ? '#b1c3c6' : '#e7c4a1')
-        panel(k, u, shelf + 0.041, 0.22, 0.209, 0.063, tint)
-        for (const dx of [-0.042, 0.053]) panel(k, u + dx, shelf + 0.088, 0.222, 0.023, 0.052, tint)
+        postcards(k, u, shelf, 0.214, i, tint)
       } else {
         const h = (i + j) % 3 ? 0.277 : 0.318
         bar(k, u, shelf + h / 2, 0.226, 0.203, h, 0.114, tint)
@@ -186,6 +191,7 @@ function display(k: Kit, left: number, right: number) {
   flag(k, left + 0.221, 2.093, 0.121, 0.756)
   flag(k, left + 0.296, 1.965, 0.171, 1.167)
   flag(k, left + 0.237, 1.831, 0.208, 0.973)
+  bar(k, left + 0.151, 1.265, 0.251, 0.302, 0.035, 0.219, '#695544')
   bar(k, left + 0.153, 1.372, 0.251, 0.222, 0.184, 0.219, '#344653')
   bar(k, left + 0.153, 1.463, 0.256, 0.239, 0.019, 0.206, '#9a896d')
   bar(k, x, 1.443, 0.293, w, 1.783, 0.008, 'plateGlass:#abc1c6')
@@ -195,10 +201,13 @@ function display(k: Kit, left: number, right: number) {
 function shopDoor(k: Kit, l: number, r: number) {
   const x = (l + r) / 2,
     w = r - l
-  bar(k, x, 1.52, 0.098, w, 3.04, 0.107, black)
+  bar(k, x, 0.606, 0.098, w, 1.212, 0.107, black)
+  bar(k, x, 2.713, 0.098, w, 0.654, 0.107, black)
+  for (const u of [l + 0.061, r - 0.061]) bar(k, u, 1.799, 0.098, 0.122, 1.174, 0.107, black)
   for (const u of [l + 0.029, r - 0.029]) bar(k, u, 1.52, 0.263, 0.058, 3.04, 0.194, black)
-  bar(k, x, 1.801, 0.129, w - 0.246, 1.163, 0.036, 'glass:#53606a')
-  bevel(k, x, 1.801, 0.158, w - 0.204, 1.202, 0.021, 0.029, 'metal:#625d55')
+  bar(k, x, 1.799, 0.088, w - 0.24, 1.174, 0.008, 'plateGlass:#abc1c6')
+  bar(k, l + 0.084, 1.497, 0.006, 0.067, 0.357, 0.058, brass)
+  bevel(k, x, 1.801, 0.124, w - 0.204, 1.202, 0.021, 0.029, 'metal:#625d55')
   bevel(k, x, 0.626, 0.135, w - 0.222, 0.894, 0.031, 0.037, 'metal:#736d5e')
   panel(k, x, 0.626, 0.105, w - 0.283, 0.832, '#403839')
   bar(k, l + 0.084, 1.497, 0.154, 0.067, 0.357, 0.058, 'metal:#d4ac6b')
@@ -275,9 +284,122 @@ function fascia(k: Kit, w: number) {
   })
 }
 
+const wrappers = ['#b73833', '#437059', '#d49545', '#4a4f88', '#b85b42', '#397796']
+
+// The stock follows the trades on the red fascia. Leave the right-hand
+// aisle open from the glazed door to the cold cabinet at the back.
+function coldCabinet(k: Kit) {
+  k.box(0, 1.178, -0.234, 1.73, 2.194, 0.09, '#343e46')
+  for (const side of [-1, 1]) k.box(side * 0.844, 1.178, 0, 0.056, 2.194, 0.566, cream)
+  k.box(0, 0.22, 0, 1.73, 0.28, 0.566, iron)
+  k.box(0, 2.189, 0, 1.73, 0.23, 0.566, scarlet)
+  for (let row = 0; row < 5; row++) {
+    const y = 0.378 + 0.35 * row
+    k.box(0, y, 0.036, 1.63, 0.036, 0.45, cream)
+    for (let i = 0; i < 12; i++) {
+      const x = (i - 5.5) * 0.132
+      const tint = wrappers[(Math.floor(i / 3) + row * 2) % wrappers.length]
+      const h = row % 2 ? 0.149 : 0.208
+      k.cyl(x, y + 0.018 + h / 2, 0.156, 0.049, 0.049, h, tint, 6)
+      if (!(row % 2)) k.cyl(x, y + h + 0.044, 0.156, 0.021, 0.049, 0.055, tint, 6)
+      panel(k, x, y + 0.117, 0.207, 0.067, 0.042, cream)
+    }
+  }
+  for (const side of [-1, 1]) {
+    k.box(side * 0.407, 1.216, 0.27, 0.809, 1.707, 0.009, 'plateGlass:#b4c6c2')
+    k.box(side * 0.024, 1.216, 0.277, 0.044, 1.707, 0.042, iron)
+    k.box(side * 0.056, 1.225, 0.317, 0.032, 0.491, 0.044, cream)
+  }
+}
+
+function periodicals(k: Kit) {
+  k.box(0, 1.043, -0.022, 1.57, 1.947, 0.063, '#615749')
+  for (let j = 0; j < 4; j++) {
+    const y = 0.366 + 0.416 * j
+    k.box(0, y, 0.126, 1.57, 0.042, 0.276, '#b4a189')
+    for (let i = 0; i < 6; i++) {
+      const u = (i - 2.5) * 0.252
+      const tint = j < 2 ? '#36373b' : wrappers[(2 * i + j) % wrappers.length]
+      bar(k, u, y + 0.185, 0.193, 0.23, 0.328, 0.113, '#e6decb')
+      panel(k, u, y + 0.296, 0.196, 0.212, 0.061, tint)
+      panel(k, u, y + 0.18, 0.196, 0.196, 0.135, wrappers[(i + j) % wrappers.length])
+      panel(k, u, y + 0.065, 0.196, 0.204, 0.012, '#49443d')
+    }
+    k.box(0, y + 0.05, 0.253, 1.57, 0.075, 0.022, iron)
+  }
+}
+
+function newsagent(k: Kit, w: number) {
+  // The party wall with No. 11 cuts diagonally into the sales floor.
+  // Keep the flats behind the solid white door partitioned off from it.
+  const left = 0.238 * w,
+    right = 0.91 * w,
+    depth = 6.2
+  const inset = 0.135 * depth,
+    angle = Math.atan2(inset, depth)
+  k.box(left / 2, 1.52, -0.087, left, 3.04, 0.138, '#433f3d')
+  k.box(left - 0.05, 1.52, -depth / 2, 0.1, 3.04, depth, 'plaster:#eee6d5')
+  k.box(
+    right - inset / 2,
+    1.52,
+    -depth / 2,
+    0.108,
+    3.04,
+    Math.hypot(depth, inset) + 0.022,
+    'plaster:#eee6d5',
+    0,
+    angle
+  )
+  k.box((left + right - inset) / 2, 1.52, -depth, right - inset - left, 3.04, 0.1, '#e1d2b9')
+  quad(
+    k,
+    [left, 0.08, 0.042],
+    [right, 0.08, 0.042],
+    [right - inset, 0.08, -depth],
+    [left, 0.08, -depth],
+    '#a69680'
+  )
+  quad(k, [left, 3.02, 0], [left, 3.02, -depth], [right - inset, 3.02, -depth], [right, 3.02, 0], cream)
+  for (const z of [-1.12, -3.19, -5.23]) {
+    k.box(2.134, 2.984, z, 1.32, 0.079, 0.193, cream)
+    k.box(2.134, 2.941, z, 1.252, 0.022, 0.12, '!#fdf4d7')
+  }
+  k.box(3.163, 0.085, -0.586, 0.872, 0.01, 1.103, '#4c4849')
+  k.at(2.04, 0, -5.862, 0, () => coldCabinet(k))
+  k.at(left + 0.05, 0, -1.03, Math.PI / 2, () => periodicals(k))
+
+  // A shallow sloping party wall leaves room for postcard rails.
+  k.at(right - 1.46 * 0.135 - 0.057, 0, -1.46, angle - Math.PI / 2, () => {
+    for (const y of [1.125, 1.454, 1.783]) {
+      k.box(0, y, 0.05, 1.549, 0.042, 0.113, '#805a3e')
+      for (let i = 0; i < 6; i++) {
+        postcards(k, (i - 2.5) * 0.25, y + 0.021, 0.078, i, i % 3 ? '#6a807a' : '#917564')
+      }
+    }
+  })
+
+  // Sweets in shallow trays across the face of the long till counter.
+  k.at(left + 0.385, 0, -3.36, Math.PI / 2, () => {
+    k.box(0, 0.551, 0.475, 2.46, 0.943, 0.519, '#6b493a')
+    k.box(0, 1.052, 0.52, 2.52, 0.073, 0.634, '#c6b196')
+    k.box(-0.84, 1.13, 0.52, 0.416, 0.108, 0.37, iron)
+    k.box(-0.84, 1.309, 0.482, 0.371, 0.299, 0.066, black, -0.18)
+    for (let j = 0; j < 3; j++) {
+      const y = 0.274 + 0.227 * j
+      k.box(0, y, 0.799, 2.45, 0.028, 0.167, '#ad855c')
+      for (let i = 0; i < 14; i++) {
+        const u = (i - 6.5) * 0.168
+        bar(k, u, y + 0.088, 0.86, 0.154, 0.148, 0.109, wrappers[(Math.floor(i / 2) + 2 * j) % wrappers.length])
+        panel(k, u, y + 0.118, 0.863, 0.111, 0.024, cream)
+      }
+    }
+  })
+}
+
 export function paradeShoppe(k: Kit, w: number) {
   upper(k, w)
   k.box(w / 2, -0.069, 0.11, w, 0.188, 0.35, 'stone:#a2998b')
+  newsagent(k, w)
   flats(k, w * 0.21)
   bar(k, w * 0.228, 1.52, 0.314, w * 0.036, 3.04, 0.328, black)
   display(k, w * 0.246, w * 0.69)

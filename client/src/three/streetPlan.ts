@@ -17,6 +17,7 @@ import { typewriterRail } from './typewriterPlan'
 import { pembrokeIds, pembrokeClear } from './pembrokePlan'
 import { gibbsId, gateRadius, offset } from './blocks/gibbsPassage'
 import { andrewPiers } from './blocks/andrewPorchPlan'
+import { indigoFurniture } from './blocks/indigoPlan'
 import { pathologyColumns } from './blocks/pathologyPorchPlan'
 import { walks } from './coveredWalks'
 import { streetTrees } from '../geo/streetTrees'
@@ -547,6 +548,7 @@ export const regionalFurniture = [
   })),
   ...pathologyColumns,
   ...andrewPiers,
+  ...indigoFurniture,
 ]
 // The return encloses a room with no exit. Its four wall faces alone
 // would leave the centre clear for a Blink or a map arrival.

@@ -218,14 +218,16 @@ function lowerWing(k: Kit, join: Vec2) {
 // https://www.greatercambridgeplanning.org/media/yhmj3edc/trinity-lane.pdf#page=5
 export default {
   id: 'w680923107',
-  // Angel Court and No. 35 share this wall, with foundations 0.493 m apart.
-  shopOpening: {
-    from: [42.92, -259.35],
-    to: [46.88, -275.33],
-    head: 3.84,
-    span: [0.715, 0.976],
-    districtOnly: true,
-  },
+  // Angel Court and Nos. 35–37 share this wall, with foundations 0.493 m apart.
+  shopOpenings: [
+    {
+      from: [42.92, -259.35],
+      to: [46.88, -275.33],
+      head: 3.84,
+      span: [0.014, 0.976],
+      districtOnly: true,
+    },
+  ],
   name: 'Trinity College · Angel Court, Trinity Lane',
   view: [18.7, -256.1, 13.541, -261.734, 4.016],
   shell(b) {

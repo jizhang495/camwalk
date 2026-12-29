@@ -11,11 +11,18 @@
       "address": "1 King’s Parade",
       "source": "https://commons.wikimedia.org/wiki/File:1126171_II_1%2C_KING%27S_PARADE_Cambridge_20260523_0001.jpg",
       "windows": "Tilman2007, 23 May 2026. The Bene’t Street entrance has three upper sashes and one lower sash above the fascia. Hanging cleaver, glazed fanlight, dark joinery and a second pale door next to No. 9."
+    },
+    {
+      "name": "The Cambridge Chop House dining room",
+      "address": "1 King’s Parade",
+      "source": "https://luxuryjetsetter398591886.wordpress.com/2022/04/25/restaurant-review-the-cambridge-chop-house-cambridge-uk/",
+      "windows": "Luxury Jetsetter, 25 April 2022. Round timber tables, bentwood chairs, leather banquettes, folded napkins, glassware and warm pendants by the ground-floor windows."
     }
   ],
   "issues": [
     "Restaurant n298290447 occupies w134519874. The sign and stepped entrance face Bene’t Street. BenetStreet.tsx and chopHouse.ts share the frontage with the existing building shell.",
-    "The setback of the door, glazing depth, curtains, dining display, dormer cheeks and blind reach are estimates. The three mapped street planes and existing 10.65 m parapet are preserved. The photographer’s corrected verticals differ from the walking camera."
+    "https://cambridgechophouse.co.uk/ distinguishes the glazed corner from the cellars. Only the street-level room is modelled. Its floor follows the two entrance steps. Seating, partitions, bar, chalkboard and service door are estimates. The ground-floor cutouts also account for the overlapping upper-storey outline of Bene’t Hostel, w134519866.",
+    "The setback of the door, glazing depth, curtains, dormer cheeks and blind reach are estimates. The three mapped street planes and existing 10.65 m parapet are preserved. The photographer’s corrected verticals differ from the walking camera."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [

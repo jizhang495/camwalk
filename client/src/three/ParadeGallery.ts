@@ -1,5 +1,6 @@
 import type { Kit } from './kit'
 import { fudgeRoom } from './blocks/fudgeRoom'
+import { primaveraRoom } from './blocks/primaveraRoom'
 import { bar, bevel, ellipse, panel, strip } from './regional/millPanels'
 import { windowGlass } from './wallPanel'
 
@@ -151,33 +152,35 @@ function upperDoor(k: Kit, w: number) {
   bar(k, x, 3.325, 0.302, w, 0.403, 0.292, paleBlue)
   bar(k, x, 3.554, 0.34, w, 0.136, 0.326, blue)
 }
-// A shallow gallery of ceramics, folded textiles and a small framed landscape.
-// The stock is representative. Taller display stands are against the back.
+
+// Open shelves, textiles and a hanging landscape in front of the gallery.
 function galleryWindow(k: Kit, w: number) {
-  bar(k, w / 2, 1.79, 0.042, w, 2.41, 0.036, '#473b34')
   for (const x of [0.154, 0.71, w - 0.387, w - 0.117]) {
-    bar(k, x, 1.642, 0.082, 0.03, 1.809, 0.042, '#928068')
+    bar(k, x, 1.642, 0.027, 0.03, 1.809, 0.042, '#928068')
   }
   for (const y of [1.349, 1.923, 2.318]) {
-    bar(k, w / 2, y, 0.096, w, 0.029, 0.052, '#8e7359')
-    bar(k, w / 2, y - 0.031, 0.093, w, 0.023, 0.042, '#302720')
+    bar(k, w / 2, y, 0.032, w, 0.029, 0.215, '#8e7359')
+    bar(k, w / 2, y - 0.031, 0.029, w, 0.023, 0.042, '#584430')
   }
   const pedestal = w * 0.163
-  bar(k, pedestal, 1.353, 0.136, 0.361, 1.192, 0.043, '#93795b')
+  bar(k, pedestal, 1.353, 0.136, 0.361, 1.192, 0.103, '#93795b')
   bar(k, pedestal, 1.385, 0.146, 0.319, 1.016, 0.017, '#665034')
   for (const s of [-1, 1]) {
     const x = pedestal + s * 0.167
     bar(k, x, 1.654, 0.158, 0.019, 0.991, 0.032, brass)
     k.ball(x, 2.158, 0.145, 0.033, 0.042, 0.033, brass)
   }
-  bar(k, pedestal, 1.971, 0.162, 0.373, 0.027, 0.047, ivory)
+  bar(k, pedestal, 1.962, 0.181, 0.373, 0.036, 0.156, ivory)
+  // A small standing bronze on the narrow cabinet.
+  k.cyl(pedestal, 2.073, 0.104, 0.039, 0.069, 0.187, brass, 8)
+  k.ball(pedestal, 2.196, 0.104, 0.035, 0.045, 0.034, brass)
   for (const [x, y, c] of [
-    [w - 0.258, 1.374, '#536253'],
-    [0.87, 1.352, '#b79958'],
-    [w - 0.165, 1.942, '#896447'],
+    [w - 0.258, 1.364, '#536253'],
+    [1.051, 1.364, '#b79958'],
+    [w - 0.222, 1.938, '#896447'],
   ] as const) {
-    k.cyl(x, y + 0.079, 0.183, 0.054, 0.084, 0.158, c, 7)
-    k.cyl(x, y + 0.213, 0.183, 0.048, 0.028, 0.112, c, 7)
+    k.cyl(x, y + 0.079, -0.069, 0.054, 0.084, 0.158, c, 7)
+    k.cyl(x, y + 0.213, -0.069, 0.048, 0.028, 0.112, c, 7)
   }
   for (const [u, h] of [
     [0.18, 0.098],
@@ -194,22 +197,36 @@ function galleryWindow(k: Kit, w: number) {
     k.cyl(x, y + 0.294, 0.216, 0.059, 0.043, 0.032, glaze, 10)
   }
   const mid = w * 0.524
+  for (const u of [mid - 0.376, mid + 0.376]) k.box(u, 2.536, 0.106, 0.006, 0.419, 0.006, brass)
   bar(k, mid, 2.035, 0.132, 0.968, 0.601, 0.048, '#d3bc94')
   panel(k, mid, 2.035, 0.136, 0.911, 0.545, '#64453a')
   panel(k, mid, 1.934, 0.14, 0.906, 0.332, '#176167')
   strip(k, mid - 0.44, 1.976, mid + 0.441, 2.067, 0.144, 0.04, '#a97d56')
   strip(k, mid - 0.441, 1.986, mid + 0.443, 1.871, 0.147, 0.023, '#749fa7')
-  for (const x of [w * 0.315, w * 0.623]) {
-    ellipse(k, x, 1.282, 0.162, 0.141, 0.141, '#af9471', 16)
-    ellipse(k, x, 1.282, 0.165, 0.118, 0.118, x < w / 2 ? '#f5eddb' : '#4a787c', 16)
-    ellipse(k, x, 1.282, 0.168, 0.068, 0.068, '#644f36')
+  // One plate standing upright on a white plinth, visible on both sides.
+  const plate = w * 0.291
+  k.box(plate, 1.004, 0.107, 0.249, 0.477, 0.131, ivory)
+  k.cyl(plate, 1.396, 0.131, 0.169, 0.169, 0.035, '#af9471', 16, Math.PI / 2)
+  ellipse(k, plate, 1.396, 0.151, 0.157, 0.157, '#f5eddb', 16)
+  ellipse(k, plate, 1.396, 0.154, 0.1, 0.1, '#463938', 16)
+  for (let i = 0; i < 8; i++) {
+    const angle = (i * Math.PI) / 4
+    ellipse(
+      k,
+      plate + 0.118 * Math.sin(angle),
+      1.396 + 0.118 * Math.cos(angle),
+      0.157,
+      0.026,
+      0.026,
+      '#463938',
+      6
+    )
   }
   for (let i = 0; i < 4; i++)
     bar(k, 0.233, 0.886 + i * 0.046, 0.272, 0.161, 0.045, 0.132, i % 2 ? '#bbbaa5' : '#6f7d86')
-  // Small hand-thrown wares on the lower left of the gallery window.
-  // The raised dishes behind the counter can be seen above them.
+  // Small hand-thrown wares at the lower left of the gallery window.
   for (const [x, y, h, tint] of [
-    [0.073, 0.747, 0.168, '#ae8556'],
+    [0.073, 0.767, 0.168, '#ae8556'],
     [0.236, 1.045, 0.146, '#e2ccb1'],
     [0.664, 0.865, 0.134, '#96745b'],
   ] as const) {
@@ -236,7 +253,10 @@ function gallery(k: Kit, w: number) {
     bend = w * 0.592,
     doorway = w * 0.708,
     end = w - 0.18
-  bar(k, w / 2, 1.79, 0.018, w, 3.58, 0.015, blue)
+  primaveraRoom(k, w)
+  bar(k, w / 2, 3.292, 0.07, w, 0.604, 0.272, blue)
+  bar(k, bend / 2, 0.385, 0.232, bend, 0.73, 0.679, '#d5c9ae')
+  bar(k, bend / 2, 0.756, 0.269, bend, 0.022, 0.726, ivory)
   function bay(width: number) {
     bar(k, width / 2, 0.315, 0.0, width, 0.69, 0.14, paleBlue)
     bar(k, width / 2, 0.666, 0.031, width, 0.063, 0.152, blue)
@@ -251,14 +271,15 @@ function gallery(k: Kit, w: number) {
     diagonal = Math.hypot(run, depth)
   k.at(bend, 0, 0.346, Math.atan2(depth, run), () => {
     bay(diagonal)
+    bar(k, diagonal / 2, 0.718, -0.105, diagonal, 0.061, 0.154, ivory)
     k.box(diagonal / 2, 1.86, 0.002, diagonal, 2.268, 0.007, 'plateGlass:#9dacb1')
     bar(k, diagonal - 0.017, 1.85, 0.037, 0.037, 2.282, 0.061, ivory)
   })
   // Continue the gallery behind the canted glass. The white plinth with
   // dark pieces on this return is visible through the end of the bay.
-  bar(k, bend + run / 2, 1.825, 0.046, run, 2.33, 0.031, '#3e3630')
+  bar(k, bend + run / 2, 0.392, 0.138, run, 0.75, 0.595, '#d5c9ae')
   bar(k, bend + run / 2, 2.818, 0.121, run, 0.34, 0.081, '#bcb19d')
-  bar(k, bend + run / 2, 1.035, 0.13, run, 0.593, 0.089, ivory)
+  bar(k, bend + run / 2, 1.049, 0.13, run, 0.564, 0.402, ivory)
   for (const side of [-1, 1]) {
     const u = bend + run / 2 + side * 0.086
     bar(k, u, 1.379, 0.124, 0.032, 0.099, 0.057, iron)
@@ -290,7 +311,18 @@ function gallery(k: Kit, w: number) {
 
   const door = (doorway + end) / 2,
     span = end - doorway
-  windowGlass(k, door, 1.565, 0.027, span, 2.85, 3, true, 'glass:#544b40')
+  k.box(door, 0.052, 0.085, span, 0.095, 0.209, 'stone:#b69f87')
+  k.box(door, 0.559, 0.033, span, 0.83, 0.069, blue)
+  k.box(door, 1.995, 0.062, span, 1.988, 0.008, 'plateGlass:#9dacb1')
+  bar(k, door, 2.205, 0.096, span, 0.118, 0.086, ivory)
+  for (const [y, width] of [
+    [1.187, 0.195],
+    [1.312, 0.127],
+    [1.533, 0.229],
+  ]) {
+    k.box(door + 0.191, y, 0.072, width, 0.094, 0.009, ivory)
+    for (const dy of [-0.016, 0.016]) panel(k, door + 0.191, y + dy, 0.08, width * 0.77, 0.009, '#607c83')
+  }
   for (const u of [doorway, end]) bar(k, u, 1.516, 0.133, 0.063, 2.934, 0.116, blue)
   for (const y of [0.115, 1.005, 2.143, 2.264, 2.979]) bar(k, door, y, 0.131, span, 0.069, 0.117, blue)
   for (const side of [-1, 1]) {
@@ -302,6 +334,9 @@ function gallery(k: Kit, w: number) {
   for (let i = 1; i < 5; i++) bar(k, doorway + (i * span) / 5, 2.612, 0.16, 0.018, 0.694, 0.043, blue)
   bar(k, door, 1.006, 0.171, span, 0.022, 0.047, paleBlue)
   bar(k, door, 0.891, 0.178, 0.247, 0.065, 0.038, brass)
+  // Returns between the projecting pilasters and the side walls.
+  bar(k, 0.069, 1.51, 0.336, 0.14, 3.02, 0.418, blue)
+  bar(k, w - 0.093, 1.51, 0.122, 0.186, 3.02, 0.201, blue)
   for (const u of [0.062, w - 0.079]) {
     bar(k, u, 1.745, 0.348, 0.124, 3.478, 0.341, blue)
     bar(k, u, 1.912, 0.357, 0.045, 2.009, 0.025, ivory)
