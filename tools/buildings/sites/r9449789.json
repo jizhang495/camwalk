@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity College · New Court service entrance",
+      "address": "Garret Hostel Lane, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Garret_Hostel_Lane_-_geograph.org.uk_-_6329654.jpg",
+      "windows": "Rod Allday, 14 November 2019. Dark barred windows face the lane. Paired pointed lights with a hood overlook the iron gate beside Bishop’s Hostel."
+    },
+    {
+      "name": "Trinity College · New Court southeast turret",
+      "address": "Garret Hostel Lane, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Garret_Hostel_Lane,_light_and_shade_-_geograph.org.uk_-_6103733.jpg",
+      "windows": "John Sutton, 29 March 2019. The pale octagon projects above a deep stone support. Two widely spaced bands separate the main stages below the crenellated crown."
+    }
+  ],
+  "issues": [
+    "The turret offset, support profile, gate height and window spacing are estimates from oblique views. The highest window repeats the lower tracery.",
+    "The gate follows fence w166156226. The notices vary between photographs and use abstract shapes. The concealed yard is unsurveyed."
+  ],
+  "lastVerified": "2026-12-28"
+}

@@ -7,6 +7,12 @@
       "windows": "The 2016 street view shows the change in window proportion, masonry and number of lights between the long range and Angel Court. A short brick return carries tall paired lights beside the narrower lane."
     },
     {
+      "name": "Trinity College · Great Court, Trinity Lane bend",
+      "address": "North side of Trinity Lane, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7790588",
+      "windows": "N Chadwick, 16 July 2023 (CC BY-SA 2.0), looking east. Short leaded lights, pale stone surrounds and yellow rubble continue around the bend before the taller brick bay. The white-trimmed dormer is beside pale brick stacks with stepped shoulders. The wider view by the same photographer on 6 October 2013 (https://www.geograph.org.uk/photo/3803719) shows a lantern at the bend. John Sutton’s westward view on 3 October 2014 (https://www.geograph.org.uk/photo/4191144) shows the open chimney hoods along the range."
+    },
+    {
       "name": "Trinity College · Great Gate, east front",
       "address": "Trinity Street, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Trinity_College_Great_Gate_2011.jpg",
@@ -20,8 +26,8 @@
     }
   ],
   "issues": [
-    "The boundary between materials is assigned to the mapped change of building. The light spacing and lamp position are estimates. The model does not identify individual staircases.",
+    "At the bend the change from rubble to brick, light grouping, lamp and drain positions are estimates from oblique views. The 1 m survey supports a rising roof behind the dormer and the return at its eastern end. The individual flue positions, heights and number of pots are estimated from photographs. The model does not identify individual staircases.",
     "The Great Gate uses the existing turret centres, octagons and portal mouldings. The lower oak leaves behind the 2011 construction barrier, quoin lengths and hidden slit positions are estimates. The wicket stays closed to match the solid model. The statue, tracery, heraldry and inscription retain local photographic reliefs. The office turret within Great Court is recorded separately under w681114800."
   ],
-  "lastVerified": "2026-12-28"
+  "lastVerified": "2026-12-29"
 }

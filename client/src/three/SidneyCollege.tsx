@@ -8,6 +8,7 @@ import { Model } from './Model'
 import { frontageLevels } from './MarketPhoto'
 import { wallFooting } from './foundations'
 import { sidneyBellcote } from './sidneyBellcote'
+import { sidneyHallRange } from './sidneyHallRange'
 import { sidneyScreen } from './sidneyScreen'
 
 // OSM street edges, ordered north to south. All elevations use local
@@ -295,10 +296,13 @@ function oriels(s: Survey) {
     })
   )
 }
+// The north side of Hall Court has its own geometry. Keep the window strip
+// and its original parapet levels on the other three elevations.
+const otherReturns = returns.slice(1)
 function ranges(s: Survey) {
-  returns.forEach((face, i) =>
+  otherReturns.forEach((face, i) =>
     s.face(face, (w) => {
-      const h = [11.63, 10.862, 10.862, 9.963][i]
+      const h = [10.862, 10.862, 9.963][i]
       const n = Math.round(w / 5.548)
       for (let j = 0; j < n; j++) {
         const l = w * (j / n - 0.5),
@@ -349,9 +353,11 @@ function masonry(k: Kit) {
       for (const x of [-0.943, 0, 0.943]) k.box(x, 7.873, 0.852, 0.426, 0.356, 0.254, trim)
     })
   )
-  returns.forEach((face, i) =>
+  const north = returns[0]
+  on(k, north, (w) => sidneyHallRange(k, w, wallFooting(...north, base(north), -0.035)))
+  otherReturns.forEach((face, i) =>
     on(k, face, (w) => {
-      const h = [11.63, 10.862, 10.862, 9.963][i]
+      const h = [10.862, 10.862, 9.963][i]
       k.box(0, h - 0.063, 0.139, w, 0.157, 0.264, stone)
       k.box(0, h + 0.451, -0.156, w, 0.973, 0.442, honey)
       const bays = Math.round(w / 1.261)
