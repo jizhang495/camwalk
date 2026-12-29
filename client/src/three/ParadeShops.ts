@@ -3,9 +3,8 @@ import { arch } from './GreenNorth'
 import { wilfredsGreen, wilfredsShop } from './Wilfreds'
 import { wilfredsDisplay } from './WilfredsDisplay'
 
-// The six plates nearest the start of the walk. Offsets are measured from
-// the left edge of each rectified image in ParadePhoto. Frame 3 includes
-// the café door numbered 4. Frame 4 carries two more windows. See the
+// Offsets are measured from the left edge of each frontage in ParadePhoto.
+// No. 3 includes the café door numbered 4. No. 4 carries two more windows. See the
 // September 2023 and March 2024 views in /parade-photo/credits.html.
 const cream = '#e3dacc',
   navy = '#17212c',
@@ -49,8 +48,7 @@ export function paradeStack(k: Kit, x: number, top: number) {
   }
 }
 
-// Leave the photographed stock and interior on the original wall plane.
-// Separate the shop glass from it, with a dark reveal under the lintel and
+// Separate the shop glass from the display with a dark reveal under the lintel and
 // a lip on the projecting sill. Thin panes use a single transparent batch.
 function display(k: Kit, left: number, right: number, sill: number, head: number, paint: string) {
   const mid = (left + right) / 2,
@@ -147,9 +145,10 @@ function sugar(k: Kit, x: number, y: number) {
 }
 
 function kettleDoor(k: Kit, w: number) {
-  entrance(k, 0.072 * w, 0.219 * w, 2.139, navy, -1)
+  entrance(k, 0.072 * w, 0.219 * w, 2.139, navy, 1)
   // Narrow fanlight and brass kick plate at the entrance under the 4.
-  k.box(0.145 * w, 0.286, 0.086, w * 0.122, 0.17, 0.042, brass)
+  k.box(0.145 * w, 0.286, 0.086, w * 0.122, 0.17, 0.042, '#be8c55')
+  k.box(0.145 * w, 0.371, 0.111, w * 0.123, 0.012, 0.011, '#e1bc81')
   k.box(0.145 * w, 2.547, 0.116, 0.136 * w, 0.664, 0.012, 'plateGlass:#7a7e7b')
   for (const u of [0.035, 0.225, 0.798, 0.976]) {
     k.box(w * u, 1.867, 0.129, 0.146, 3.734, 0.205, navy)
@@ -162,22 +161,37 @@ function kettleDoor(k: Kit, w: number) {
     k.box(w * u, 3.018, 0.288, 0.127, 0.149, 0.024, inset)
     k.box(w * u, 2.883, 0.173, 0.216, 0.043, 0.255, cream)
     k.box(w * u, 2.823, 0.184, 0.131, 0.086, 0.188, u > 0.5 ? inset : cream)
-    if (u > 0.5) k.box(w * u, 3.003, 0.302, 0.065, 0.07, 0.019, brass, 0, 0, Math.PI / 4)
+    const gilt = u > 0.5 ? '#f4ba56' : '#535b59'
+    k.box(w * u, 3.003, 0.302, 0.065, 0.07, 0.019, gilt, 0, 0, Math.PI / 4)
+    k.box(w * u, 3.057, 0.306, 0.082, 0.019, 0.016, gilt)
+    k.box(w * u, 2.793, 0.253, 0.067, 0.074, 0.054, inset, 0, 0, Math.PI / 4)
+    for (const s of [-1, 1]) {
+      k.box(w * u + s * 0.076, 2.961, 0.271, 0.034, 0.157, 0.069, '#f6efe4', 0.177, 0, -s * 0.139)
+      k.box(w * u + s * 0.051, 1.564, 0.245, 0.012, 2.392, 0.032, '#b5a99a')
+    }
   }
   // The private green front door sits beside the projecting shop.
   k.box(0.89 * w, 0.103, 0.156, w * 0.168, 0.189, 0.318, '#aa9f8e')
   k.box(0.89 * w, 2.12, 0.119, w * 0.167, 0.08, 0.199, cream)
   k.box(0.89 * w, 0.926, 0.081, 0.296, 0.071, 0.045, brass)
   k.box(0.89 * w, 0.926, 0.106, 0.253, 0.027, 0.012, '#29241e')
+  for (const s of [-1, 1]) k.box(0.89 * w, 0.926 + s * 0.033, 0.108, 0.298, 0.009, 0.011, '#d9ae6d')
   k.box(0.516 * w, 0.227, 0.118, w * 0.552, 0.456, 0.199, navy)
-  display(k, 0.247 * w, 0.784 * w, 0.465, 2.658, cream)
-  // Set one table within the bay behind the front glazing. Preserve
-  // the view of the wooden chairs on the opposite side.
-  const table = w * 0.355
-  k.box(table, 0.557, 0.108, 0.112, 0.147, 0.078, '#533b2b')
-  k.box(table, 0.638, 0.114, 0.74, 0.037, 0.143, '#af9474')
-  cup(k, table - 0.133, 0.656)
-  sugar(k, table + 0.165, 0.656)
+  // Front and rear chair backs straddle the tables in the shallow display.
+  k.at(0, 0, 0.1, 0, () => display(k, 0.247 * w, 0.784 * w, 0.465, 2.658, cream))
+  k.at(0, 0, 0.04, 0, () => {
+    for (const [u, level] of [
+      [0.372, 0.771],
+      [0.664, 0.824],
+    ]) {
+      const table = w * u
+      k.box(table, (level + 0.47) / 2, 0.108, 0.112, level - 0.47, 0.078, '#533b2b')
+      k.box(table, level, 0.114, 0.74, 0.037, 0.105, '#c7a27f')
+      k.box(table, level - 0.035, 0.116, 0.714, 0.032, 0.092, '#65412a')
+      cup(k, table + 0.084, level + 0.018)
+      sugar(k, table - 0.089, level + 0.018)
+    }
+  })
   awning(k, 0.051, w * 0.818, 3.656)
 }
 
@@ -216,8 +230,7 @@ function kettleWindows(k: Kit, w: number) {
   grate(k, 0.71 * w, 1.88)
 }
 
-// Individual returns of the shopfronts around the bend. Retain the
-// photographic stock, raising just the shelf edges and projecting items.
+// Individual returns of the shopfronts around the bend.
 export function paradeJoinery(k: Kit, no: number, w: number) {
   // Close the space below the projecting shop steps on the downhill side.
   k.box(w / 2, -0.069, 0.11, w, 0.188, 0.35, 'stone:#a2998b')
@@ -259,18 +272,28 @@ export function paradeJoinery(k: Kit, no: number, w: number) {
     grate(k, w * 0.476, 2.089)
   }
   if (no === 7) {
-    const black = '#242021'
+    const black = '#302e32'
     entrance(k, 0.444 * w, 0.574 * w, 2.57, black, -1, 2)
+    // Leave depth for the shelves, bicycle and clothing behind the plate.
     for (const [a, b] of [
       [0.028, 0.405],
       [0.597, 0.952],
     ]) {
-      const mid = (a + b) / 2
-      display(k, w * a, w * b, 0.43, 3.001, black)
-      k.box(mid * w, 0.21, 0.116, w * (b - a), 0.422, 0.203, black)
-      k.box(mid * w, 1.296, 0.134, w * (b - a), 0.035, 0.118, '#634935')
+      const x = ((a + b) * w) / 2,
+        span = w * (b - a)
+      k.at(0, 0, 0.094, 0, () => display(k, w * a, w * b, 0.43, 3.001, black))
+      k.box(x, 0.21, 0.14, span, 0.422, 0.292, black)
+      k.box(x, 0.315, 0.29, span, 0.027, 0.085, '#524c49')
+      k.box(x, 0.419, 0.39, span, 0.012, 0.012, '#989284')
+      k.box(x, 1.296, 0.149, span, 0.035, 0.218, '#a77e55')
+      k.box(x, 1.308, 0.259, span, 0.01, 0.011, '#d6c09f')
+      k.box(x, 2.929, 0.181, span - 0.124, 0.019, 0.051, '!#bfa985')
     }
-    for (const u of [0.28, 0.704, 0.84]) k.box(u * w, 1.724, 0.212, 0.031, 2.531, 0.051, black)
+    for (const u of [0.153, 0.28, 0.704, 0.84]) {
+      k.box(u * w, 1.724, 0.3, 0.031, 2.531, 0.051, black)
+      k.box(u * w - 0.013, 1.724, 0.327, 0.008, 2.531, 0.011, '#968b81')
+    }
+    k.box(w * 0.604, 1.717, 0.152, 0.084, 2.534, 0.233, '#e5dfd7')
     grate(k, w * 0.692, 0.894)
   }
   if (no === 9) {

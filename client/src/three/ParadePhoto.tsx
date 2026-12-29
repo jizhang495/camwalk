@@ -7,10 +7,10 @@ import { Panels } from './MarketPhoto'
 import { nightGlow } from './materials'
 import { Model } from './Model'
 import { buildingLevel } from './foundations'
-import { paradeBalcony as balcony, paradeBlade, paradeDrain, paradeJoinery, paradeStack } from './ParadeShops'
+import { paradeBalcony as balcony, paradeDrain, paradeJoinery, paradeStack } from './ParadeShops'
 import { campkins } from './Campkins'
+import { copperKettle } from './CopperKettle'
 import { paradeShoppe } from './ParadeShoppe'
-import { wilfredsFront } from './Wilfreds'
 import { type Kit, rigid } from './kit'
 
 // West-facing edges from the local OSM extract, north to south.
@@ -49,7 +49,10 @@ export const shoppeFront: Pick<Photo, 'site' | 'wall'> = {
 }
 const wine: Vec2 = [9.17, -0.5],
   chopHouse: Vec2 = [8.82, 6.61]
-const [, sweets] = wilfredsFront.wall
+const kettleFront: Pick<Photo, 'site' | 'wall'> = {
+  site: 'w134519859',
+  wall: [copper, wine],
+}
 // Pixel coordinates in reference previews at 499 x 750, except No. 5.
 // Where the storefront projects forward of the brickwork, survey the
 // two planes separately to keep the windows and fascia aligned.
@@ -87,17 +90,6 @@ export const paradePhotos: Photo[] = [
     exposure: 0.84,
   },
   {
-    no: 3,
-    site: 'w134519859',
-    wall: [copper, wine],
-    base: 3.76,
-    top: 12.1,
-    crop: [105, 60, 407, 61, 434, 469, 77, 469],
-    glass: [80, 469, 435, 469, 457, 686, 61, 691],
-    shopTop: 3.76,
-    exposure: 0.675,
-  },
-  {
     no: 2,
     site: 'w134519864',
     wall: [wine, chopHouse],
@@ -108,44 +100,26 @@ export const paradePhotos: Photo[] = [
     shopTop: 3.77,
     exposure: 0.632,
   },
-  {
-    no: 7,
-    site: 'w134519861',
-    wall: [sweets, innerspace],
-    base: 3.91,
-    top: 11,
-    crop: [1, 96, 375, 93, 408, 468, 1, 470],
-    glass: [1, 471, 416, 469, 430, 724, 1, 724],
-    shopTop: 3.91,
-    exposure: 0.9,
-  },
 ]
 
-const paradeBuildings = new Set([campkinsFront.site, ...paradePhotos.map(({ site }) => site)])
+const paradeBuildings = new Set([campkinsFront.site, kettleFront.site, ...paradePhotos.map(({ site }) => site)])
 export function hasParadeFront(id: string) {
   return paradeBuildings.has(id)
 }
 
 const pale = '#d6cabc',
   metal = 'metal:#383535'
-function masonry(k: Kit, no: number, w: number, top: number, base: number) {
+function masonry(k: Kit, no: number, w: number, top: number) {
   const ivory = '#e4dfd1'
   function band(y: number, h: number, tint: string, d = 0.26) {
     k.box(w / 2, y, d / 2 - 0.004, w, h, d, tint)
-  }
-  function posts(xs: number[], tint: string, width: number) {
-    for (const x of xs) {
-      k.box(x * w, base * 0.5, 0.132, width, base, 0.188, tint)
-      k.box(x * w, 0.163, 0.147, width + 0.043, 0.326, 0.241, tint)
-      k.box(x * w, base - 0.172, 0.142, width + 0.071, 0.116, 0.25, tint)
-    }
   }
   function sill(u: number, y: number, width: number, tint = ivory) {
     k.box(w * u, y, 0.115, width, 0.066, 0.245, tint)
   }
   const ashlar = 'stone:#b8a999'
-  band(top, 0.118, no === 2 || no === 3 ? ivory : ashlar, 0.28)
-  band(top - 0.137, 0.099, no === 2 || no === 3 ? '#d1c6b5' : '#94795b', 0.178)
+  band(top, 0.118, no === 2 ? ivory : ashlar, 0.28)
+  band(top - 0.137, 0.099, no === 2 ? '#d1c6b5' : '#94795b', 0.178)
   if (no === 2) {
     // No. 2, shallow shutters on the six sashes and a fanlight pediment.
     paradeDrain(k, w - 0.104, top)
@@ -179,34 +153,6 @@ function masonry(k: Kit, no: number, w: number, top: number, base: number) {
       k.ball(centre + side * 0.13, 1.286, 0.151, 0.039, 0.039, 0.051, 'metal:#a99161')
     }
     for (const x of [0.477, 0.765]) sill(x, 0.741, 1.28)
-  } else if (no === 3) {
-    // Three levels of ironwork, including the continuous high parapet.
-    const dark = '#172024'
-    band(9.737, 0.183, ivory, 0.334)
-    band(9.55, 0.113, ivory, 0.266)
-    for (let u = 0.183; u < w; u += 0.318) k.box(u, 9.624, 0.192, 0.086, 0.124, 0.147, '#d4c7b0')
-    for (const u of [0.202, 0.505, 0.802]) {
-      balcony(k, u * w, base + 0.032, 1.43)
-      balcony(k, u * w, 6.618, 1.37)
-      for (const s of [-1, 1])
-        k.box(u * w + s * 0.425, 6.024, 0.093, 1.004, 0.118, 0.261, ivory, 0, 0, -s * 0.393)
-      k.box(u * w, 5.839, 0.096, 1.862, 0.129, 0.284, ivory)
-    }
-    for (const h of [9.952, 10.124]) k.box(w / 2, h, 0.267, w, 0.024, 0.02, metal)
-    for (let u = 0.082; u < w; u += 0.106) k.box(u, 9.956, 0.267, 0.013, 0.336, 0.015, metal)
-    band(3.756, 0.112, dark, 0.366)
-    paradeDrain(k, 0.063, top)
-  } else if (no === 7) {
-    const black = '#242021'
-    posts([0.018, 0.407, 0.962], black, 0.173)
-    band(3.905, 0.11, black, 0.329)
-    band(3.579, 0.543, black, 0.239)
-    k.sign(0.234 * w, 3.606, 0.257, w * 0.391, 0.317, 'INDELIBLY CAMBRIDGE', black, '#ead5a4')
-    for (const u of [0.018, 0.407, 0.962]) {
-      for (const y of [3.297, 3.386, 3.472]) k.box(u * w, y, 0.206, 0.146, 0.027, 0.083, 'metal:#b29861')
-    }
-    for (const u of [0.265, 0.713]) for (const y of [6.745, 9.222]) sill(u, y, 1.306, '#97836e')
-    paradeBlade(k, 0.478 * w, 6.206, 'IC', black, '#e2bd83')
   }
 }
 
@@ -217,13 +163,18 @@ function onFacade(k: Kit, { wall: [a, b], site }: Pick<Photo, 'site' | 'wall'>, 
 function details(k: Kit) {
   onFacade(k, campkinsFront, () => campkins(k, length(...campkinsFront.wall)))
   onFacade(k, shoppeFront, () => paradeShoppe(k, length(...shoppeFront.wall)))
+  onFacade(k, kettleFront, () => {
+    const w = length(...kettleFront.wall)
+    paradeJoinery(k, 3, w)
+    copperKettle(k, w)
+  })
   for (const photo of paradePhotos) {
-    const { no, top, base, wall } = photo
+    const { no, top, wall } = photo
     const w = length(...wall)
     onFacade(k, photo, () => {
       paradeJoinery(k, no, w)
       const small = no === 4 || no === 5 || no === 6
-      if (!small) return masonry(k, no, w, top, base)
+      if (!small) return masonry(k, no, w, top)
       {
         k.box(w / 2, top, 0.04, w + 0.02, 0.118, 0.29, 'stone:#a2998b')
         k.box(w / 2, top - 0.135, 0.016, w, 0.115, 0.17, metal)
@@ -270,17 +221,10 @@ function details(k: Kit) {
 export function paradeGeometry(photo: Photo) {
   const { wall, base, top, crop, width = 499, height = 750, glass, aperture, shopTop } = photo
   const p = new Panels(width, height)
-  const fringe = photo.no === 7 ? 0.165 : 0
-  p.patch(wall, fringe, 1, photo.no === 5 ? 3.55 : base, top, crop, 0.045)
+  p.patch(wall, 0, 1, photo.no === 5 ? 3.55 : base, top, crop, 0.045)
   if (glass && shopTop) {
-    const [left, right] = aperture ?? [fringe, 1]
+    const [left, right] = aperture ?? [0, 1]
     p.patch(wall, left, right, photo.no === 5 ? 0.46 : 0, shopTop, glass, 0.064)
-    if (photo.no === 7) {
-      // The left margin is outside the source frame. Carry the same
-      // brick courses and displays around to the adjoining party wall.
-      p.patch(wall, 0, fringe, base, top, [310, 94, 374, 94, 407, 469, 330, 470], 0.045)
-      p.patch(wall, 0, fringe, 0, base, [289, 471, 369, 470, 384, 724, 298, 724], 0.064)
-    }
   }
   return p.geometry()
 }

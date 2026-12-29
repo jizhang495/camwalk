@@ -63,10 +63,15 @@ test('The gate forecourt follows the survey through the passage without a second
 test('King’s Parade shop thresholds sit within a step of the adjoining street', () => {
   const { points } = city.buildings.find(({ id }) => id === primavera.id)!
   const gallery = { site: primavera.id, wall: [points.at(-1)!, points[0]] }
+  // The Copper Kettle and Indelibly both face the Parade along their first edge.
+  const modelled = ['w134519859', 'w134519861'].map((site) => ({
+    site,
+    wall: city.buildings.find(({ id }) => id === site)!.points.slice(0, 2),
+  }))
   for (const {
     site,
     wall: [a, b],
-  } of [campkinsFront, shoppeFront, wilfredsFront, gallery, ...paradePhotos]) {
+  } of [campkinsFront, shoppeFront, wilfredsFront, gallery, ...modelled, ...paradePhotos]) {
     const floor = buildingLevel(site)
     for (let i = 0; i <= 20; i++) {
       const x = a[0] + ((b[0] - a[0]) * i) / 20

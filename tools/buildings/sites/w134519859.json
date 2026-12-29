@@ -3,9 +3,14 @@
     {
       "name": "The Copper Kettle",
       "address": "3–4 King’s Parade",
+      "windows": "A glazed café door marked 4, one large display pane under the striped awning and a separate green door with an oval fanlight marked Nº 3. The lower two rows of three sashes have tall and short iron railings respectively. A continuous rail guards the three paired top windows.",
       "source": "https://ratings.food.gov.uk/business/1473180/agora-at-the-copper-kettle-cambridge"
     }
   ],
-  "issues": ["The camera looks at no. 3, near the join with no. 4 on w134519868. The café spans both numbers."],
-  "lastVerified": "2026-12-18"
+  "issues": [
+    "The camera looks at no. 3, near the join with no. 4 on w134519868. The café spans both numbers.",
+    "Frontage follows Whn64’s photograph of 30 September 2023 (https://commons.wikimedia.org/wiki/File:Cambridge_-_3,_King%27s_Parade_-_20230930072902.jpg). The depth of the ironwork and mouldings, paint colours, chairs and pictures behind the reflections are estimates.",
+    "The adjacent café bay in Whn64’s photograph of the same date (https://commons.wikimedia.org/wiki/File:Cambridge_-_4,_4A_And_5,_King%27s_Parade_-_20230930072832.jpg) informs the interior fittings. Placement of the brass light, trailing plant and shelves in this bay is approximate."
+  ],
+  "lastVerified": "2026-12-28"
 }
