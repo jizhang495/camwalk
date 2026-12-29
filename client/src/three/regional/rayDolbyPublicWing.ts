@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { rigid, type Kit } from '../kit'
 import { windowGlass } from '../wallPanel'
 import { sheet, type P3 } from './placeParts'
 import { panels } from './rayDolbyNorthWing'
@@ -249,6 +249,8 @@ function rooms(k: Kit) {
     floor
   )
   soffit(k, flat([glassLine, far], [0, pier], middle - thick + 0.02).reverse(), white, 1.3)
+  // Short runs of light recede along the west wall behind the south glass.
+  for (const u of [6, 9.55, 13.1]) k.box(u, middle - thick, -19.8, 2.94, 0.044, 0.055, '!#d5e0c5')
   level(k, [glassLine, far], [0, pier], middle - 0.02, 'matte:#8f7a63')
   soffit(k, flat([glassLine, far], [0, pier], eaves - 0.11).reverse(), 'matte:#d29c62', 1.3)
   for (let i = 0; i < 24; i++)
@@ -275,6 +277,22 @@ function rooms(k: Kit) {
     k.box((a + b) / 2, (from + to) / 2 - 0.2, -2.5, run, 0.34, 2.2, white, 0, 0, Math.atan2(to - from, b - a))
     guard(k, [a, from, -1.4], [b, to, -1.4], 1)
     k.box(b + 1.1, to - 0.2, -3.5, 2.4, 0.4, 4.4, white)
+    if (i === 0) {
+      // The ramp view looks up the treads and the inner rail of the first flight.
+      // End the steps at the near edge of the existing landing.
+      const go = (b - 0.1 - a) / 24
+      const rise = (to - from) / 24
+      for (let j = 0; j < 24; j++) {
+        const u = a + (j + 0.5) * go
+        const y = from + (j + 1) * rise
+        k.box(u, y - rise / 2 - 0.03, -2.5, go, rise + 0.06, 2.16, 'matte:#b9bfba')
+        if (j % 4 === 2) k.box(u, y + 0.44, -3.54, 0.032, 0.94, 0.032, tint.steel)
+      }
+      // Close the exposed ends of the handrail at the foot and landing.
+      k.rod(a, from, -3.54, a, from + 0.97, -3.54, 0.03, tint.steel, 6)
+      k.rod(a, from + 0.97, -3.54, b - 0.1, to + 0.97, -3.54, 0.03, tint.steel, 6)
+      k.rod(b - 0.1, to, -3.54, b - 0.1, to + 0.97, -3.54, 0.03, tint.steel, 6)
+    }
   }
 }
 
@@ -306,7 +324,77 @@ function shield(k: Kit, v: number, u: number) {
   })
 }
 
+// Jim Barton, 7 July 2024, https://www.geograph.org.uk/photo/7820129.
+// Below the first-floor entrance are two service doors, on the same line
+// as the lobby and the existing walking boundary. Local X is minus V.
+function serviceDoors(k: Kit, front: number, base: number) {
+  const top = levels.first - 0.71
+  const foot = k.scope === 'district' ? Math.min(base, -2.3) : base
+  const depth = glassLine - front
+  for (const [left, right, finish] of [
+    [-pier, -12.5, 'matte:#827d74'],
+    [-12.5, -9, 'matte:#35312f'],
+  ] as const)
+    k.box((left + right) / 2, (foot + top) / 2, -depth / 2, right - left, top - foot, depth, finish)
+  for (const x of [-18.7, -16.7, -15.5, -14.3]) plate(k, x, foot, x + 0.02, top, 0.01, tint.dark)
+  // The excavated ground still slopes towards the passage under the piazza.
+  for (const x of [-17.7, -13.55]) {
+    rigid(k, k.scope === 'district' ? k.ground(x, 0.06) : 0, () => {
+      k.box(x, 1.09, 0.023, 1.16, 2.26, 0.048, tint.dark)
+      plate(k, x - 0.53, 0, x + 0.53, 2.17, 0.054, 'enamel:#64615b')
+      k.box(x, 0, 0.04, 1.16, 0.07, 0.08, tint.steel)
+      k.box(x - 0.41, 1.04, 0.065, 0.046, 0.21, 0.025, tint.dark)
+      k.box(x - 0.36, 1.08, 0.087, 0.14, 0.026, 0.035, tint.steel)
+      plate(k, x - 0.09, 1.62, x + 0.09, 1.84, 0.064, 'enamel:#354962')
+      if (x === -17.7) k.box(x + 1.29, 1.03, 0.036, 0.53, 0.76, 0.084, 'enamel:#602d25')
+    })
+  }
+}
+
+// The return shelters the west lights. East of it the upper glass catches
+// blue sky, with a greenish strip in the shade of the projecting terrace.
+// Grade the single clear sheet in linear light, retaining the rooms behind it.
+function skyPane(k: Kit, [l, r]: Vec2, [b, t]: Vec2, glass: string, low: number, high: number) {
+  k.tri([l, b, 0], [r, b, 0], [r, t, 0], glass, undefined, [low, low, high])
+  k.tri([l, b, 0], [r, t, 0], [l, t, 0], glass, undefined, [low, high, high])
+}
+
+// The curtain wraps around the lobby, leaving the drum and stairs visible.
+// Four bays have a pale glass band beside the landing. The narrow louvres
+// fill the first exposed bay clear of the corner pier.
+function southGlass(k: Kit, base: number) {
+  const pitch = (pier - 0.2) / 14
+  const y = levels.first
+  const foot = Math.max(base, sill(4) - 0.06)
+  const top = middle - thick
+  const cap = 'enamel:#d5ddda'
+  const glass = 'plateGlass:#46796c'
+  const sky = 'plateGlass:#54a6df'
+  const split = -0.2 - 7 * pitch
+  curtain(k, [-pier, -0.2], [middle, eaves], 17, { glass })
+  for (const v of [16.5, 3.8]) doorPair(k, -v, middle + 0.02, 0.09, 2.2, 2.25, 'matte:#eceae4')
+  skyPane(k, [-pier, split], [7.4, top], 'plateGlass:#5caaa6', 1.05, 1.9)
+  skyPane(k, [split, -0.2], [top - 1, top], 'plateGlass:#63bdad', 2.25, 1.55)
+  skyPane(k, [split, -0.2], [7.4, top - 1], sky, 3.8, 5.2)
+  plate(k, -pier, y, -18.5, 7.4, 0, glass)
+  skyPane(k, [-9, -0.2], [y, 7.4], sky, 0.35, 3.8)
+  plate(k, -6, y - 0.71, -0.2, y, 0, 'glass:#66a9a5')
+  plate(k, -9, foot, -0.2, y - 0.71, 0, glass)
+  if (base < foot) plate(k, -9, base, -0.2, foot, 0.02, tint.concrete)
+  for (let i = 0; i <= 14; i++) {
+    const x = -0.2 - i * pitch
+    const start = x < -18.5 ? y : x < -9 ? 7.4 : foot
+    k.box(x, (start + top) / 2, 0.03, 0.06, top - start, 0.1, tint.dark)
+    plate(k, x - 0.02, start, x + 0.02, top, 0.091, cap)
+  }
+  for (const h of [top - 0.04, 7.4]) k.box(-10.2, h, 0.023, 20, 0.075, 0.09, tint.dark)
+  for (const h of [foot + 0.04, y - 0.71, y]) k.box(-4.6, h, 0.02, 8.8, 0.067, 0.09, tint.steel)
+  for (let i = 1; i < 10; i++)
+    k.box(-0.2 - 1.5 * pitch, y + (i * (7.4 - y)) / 10, 0.095, pitch - 0.05, 0.05, 0.12, cap)
+}
+
 function southEnd(k: Kit, base: number) {
+  const precast = 'castConcrete:#c9cece'
   const slab = (y: number, t: number) =>
     k.box(
       fins.first / 2,
@@ -315,19 +403,27 @@ function southEnd(k: Kit, base: number) {
       fins.first,
       t,
       faces.publicSouth.a[1],
-      tint.concrete
+      y === middle ? precast : tint.concrete
     )
   for (const y of [high, middle]) {
     slab(y, y === high ? high - eaves : thick)
-    soffit(k, flat([0.01, glassLine], [0.01, pier], (y === high ? eaves : y - thick) - 0.008).reverse())
+    const ring = flat([0.01, glassLine], [0.01, pier], (y === high ? eaves : y - thick) - 0.008).reverse()
+    if (y === middle) soffit(k, ring, 'matte:#d1dae1', 1.72)
+    else soffit(k, ring)
+  }
+  // Continue the precast panel joints from the fascia under the terrace.
+  for (let v = 2.65; v < pier; v += fins.pitch) {
+    const t = middle - thick
+    k.at(0, 0, -v, -Math.PI / 2, () => plate(k, -0.012, t, 0.012, middle, 0.008, tint.joint))
+    soffit(k, flat([0, glassLine], [v - 0.012, v + 0.012], t - 0.017).reverse(), tint.joint, 1.16)
   }
   const west = (pier + faces.publicSouth.a[1]) / 2
   for (const [b, t] of [
     [base, middle - thick],
     [middle, eaves],
   ]) {
-    k.box(1.42, (b + t) / 2, -0.82, 1, t - b, 1.64, tint.concrete)
-    k.box(glassLine / 2, (b + t) / 2, -west, glassLine, t - b, faces.publicSouth.a[1] - pier, tint.concrete)
+    k.box(1.42, (b + t) / 2, -0.82, 1, t - b, 1.64, precast)
+    k.box(glassLine / 2, (b + t) / 2, -west, glassLine, t - b, faces.publicSouth.a[1] - pier, precast)
   }
   level(k, [0.02, glassLine], [0.1, pier], middle + 0.012, tint.paving)
   // First floor landing, level with the piazza.
@@ -344,20 +440,22 @@ function southEnd(k: Kit, base: number) {
   guard(k, [0.14, middle, -0.14], [glassLine, middle, -0.14])
 
   // Local X is minus V here, so the avenue is on the right.
-  k.at(glassLine, 0, 0, -Math.PI / 2, () => {
-    curtain(k, [-pier, -0.2], [middle, eaves], 17)
-    curtain(k, [-pier, -0.2], [y, middle - thick], 14, { transoms: [7.4] })
-    curtain(k, [-pier, -0.2], [sill(4) - 0.06, y - 0.7], 14)
-    plate(k, -pier, base, -0.2, sill(4) - 0.06, 0.02, tint.concrete)
-    for (const v of [16.5, 3.8]) doorPair(k, -v, middle + 0.02, 0.09, 2.2, 2.25, 'matte:#eceae4')
-    for (let i = 0; i < 9; i++) k.box(-1.6, y + 0.4 + i * 0.36, 0.1, 1.3, 0.04, 0.12, tint.steel)
-  })
+  k.at(glassLine, 0, 0, -Math.PI / 2, () => southGlass(k, base))
   // Glazed lobby, dark plate and canopy.
   const [front, lobbyFoot, lobbyTop] = [2.5, y, 6.66]
   k.at(front, 0, 0, -Math.PI / 2, () => {
-    curtain(k, [-18.5, -12.5], [lobbyFoot, lobbyTop], 6)
-    doorPair(k, -16.2, y + 0.01, 0.09, 1.9, 2.4, 'matte:#eceae4')
-    doorPair(k, -14.2, y + 0.01, 0.09, 1.9, 2.4, 'matte:#eceae4')
+    serviceDoors(k, front, base)
+    // Carry the pale door frames through the transom. Independent curtain
+    // posts here would cut across the moving leaves.
+    plate(k, -18.5, y, -12.5, lobbyTop, 0, 'plateGlass:#557e74')
+    for (const x of [-18.5, -17.79, -17.11, -15.2, -13.29, -12.5])
+      k.box(x, (y + lobbyTop) / 2, 0.03, 0.055, lobbyTop - y, 0.1, tint.steel)
+    for (const h of [y + 0.04, y + 2.445, lobbyTop - 0.04]) k.box(-15.5, h, 0.024, 6, 0.08, 0.08, tint.steel)
+    for (const x of [-16.2, -14.2]) {
+      doorPair(k, x, y + 0.01, 0.09, 1.9, 2.4, 'matte:#d2dad6')
+      for (const u of [x - 0.13, x + 0.13])
+        for (const h of [y + 0.84, y + 1.28]) k.box(u, h, 0.083, 0.029, 0.029, 0.17, tint.steel)
+    }
   })
   k.at((front + glassLine) / 2, 0, -18.5, Math.PI, () => curtain(k, [-0.85, 0.85], [lobbyFoot, lobbyTop], 2))
   k.box(
@@ -373,8 +471,8 @@ function southEnd(k: Kit, base: number) {
   const lip = 1.7
   k.box((lip + glassLine) / 2, 7.03, -12.55, glassLine - lip, 0.74, 12.7, 'matte:#e9e8e3')
   for (const v of [8, 11, 14, 17]) k.box(2.1, lobbyTop - 0.012, -v, 0.09, 0.02, 1.6, '!#fff1d6')
-  soffit(k, flat([lip + 0.01, glassLine], [6.21, 18.89], lobbyTop - 0.008).reverse())
-  k.at(lip, 0, 0, -Math.PI / 2, () => nameplate(k, -18.5, 6.83, 0))
+  soffit(k, flat([lip + 0.01, glassLine], [6.21, 18.89], lobbyTop - 0.008).reverse(), 'matte:#d1dae1', 1.72)
+  k.at(lip, 0, 0, -Math.PI / 2, () => nameplate(k, -18.62, 6.85, 0, 0.86))
   // Cafe tables on the terrace.
   for (const v of [5.5, 8.4, 11.3, 14.2, 18]) {
     k.cyl(2.2, middle + 0.74, -v, 0.42, 0.42, 0.03, 'matte:#e6e4de', 12)

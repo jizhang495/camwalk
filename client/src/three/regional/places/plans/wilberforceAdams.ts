@@ -7,6 +7,29 @@ export const adams = (s: number, r: number): Vec2 => [
   round(-1266.9 + s * 0.9772 - r * 0.2122),
   round(-312.4 + s * 0.2122 + r * 0.9772),
 ]
+
+// Stations estimated from the east kerb and the drive of 11 in
+// https://www.geograph.org.uk/photo/8297976 (9 April 2026).
+export const junction = {
+  lamp: adams(3.35, -7.47),
+  gardenLamp: adams(8.18, -17.34),
+  pole: adams(5.23, -29.7),
+  nearSign: adams(3.78, -29.23),
+  farSign: adams(3.84, -32.48),
+}
+const posts: NonNullable<PlacePlan['solids']> = Object.entries(junction).map(([name, [x, z]]) => {
+  const r = name === 'pole' ? 0.1 : name.endsWith('Sign') ? 0.045 : 0.085
+  return [
+    'junction-' + name,
+    [
+      [x - r, z - r],
+      [x + r, z - r],
+      [x + r, z + r],
+      [x - r, z + r],
+    ],
+    3,
+  ]
+})
 /** Hedges along the footways: from, to, metres to the right and height. The gaps are the drives. */
 const hedges: [from: number, to: number, r: number, height: number][] = [
   [8.6, 27.4, 5.9, 1.2],
@@ -45,6 +68,10 @@ const trees: [s: number, r: number, height: number, crown: number, genus?: strin
   [19.6, -10, 7, 6],
   [30.4, -10.2, 9.2, 7],
   [40.6, -10.4, 6, 5],
+  // April 2026 outlines behind the screen. The nearer crown overlaps
+  // 7–8 m first returns. The broad one by the drive is a photo estimate.
+  [9.5, -22.4, 10, 11.8, 'Acer'],
+  [9.35, -14.45, 6.95, 7.2],
   [15.4, -36.4, 6.2, 5.3],
   [28.2, -40, 6.3, 5.4],
   [37.4, -40.4, 7.4, 6.3],
@@ -73,6 +100,7 @@ const trees: [s: number, r: number, height: number, crown: number, genus?: strin
 // The first word of each wall names its treatment in ../wilberforceAdams.ts.
 export default {
   bounds: [-1267, -396, -1072, -274],
+  solids: posts,
   trees: trees.map(([s, r, ...rest]) => [...adams(s, r), ...rest]),
   walls: [
     ...hedges.map(([from, to, r, height]): [string, Vec2[], number, number] => [
@@ -87,8 +115,13 @@ export default {
       0.9,
       2,
     ]),
-    // The tall hedge turns the corner and ends at the drive of 11.
-    ['tall-corner', [adams(7.4, -8), adams(6.5, -23.8)], 1.3, 2.8],
+    // The clipped screen rounds the corner and ends at the drive of 11.
+    [
+      'tall-corner',
+      [adams(9, -6), adams(8.25, -6), adams(7.4, -7.5), adams(6.85, -14.5), adams(6.05, -24.05)],
+      1.3,
+      2.75,
+    ],
     ['rails-ground', [adams(3.4, 6.2), adams(8, 6.2)], 0.12, 1],
   ],
 } satisfies PlacePlan

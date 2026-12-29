@@ -3,6 +3,7 @@ import type { Feature, Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
 import type { Kit } from '../../kit'
 import { length, roadWidth } from '../../streetPlan'
+import { reveal } from '../eddingtonElevations'
 import { entrancePath } from '../housing'
 import type { Place } from '../placePainters'
 import { walls, threshold, type P3 } from '../placeParts'
@@ -106,6 +107,78 @@ function glazing(k: Kit, h: Hole, tint: string) {
   quad(k, h.l, h.r, h.Y - 0.59, h.Y - 0.54, z + 0.03, frame)
 }
 
+// The corner lights have a darker return and pale blinds in the upper flat.
+// Split the panes at the paired opening stiles, keeping the rails in front.
+function cornerLights(k: Kit, h: Hole, z: number, floor: number, frame: string) {
+  const w = (h.r - h.l) / 4
+  const centre = ['#41504b', '#41586a', '#3f5f73', '#68848c'][floor]
+  const end = ['#626456', '#647670', '#879a96', '#afc2bd'][floor]
+  for (const [i, tint] of ['#2b3840', centre, end].entries()) {
+    const l = h.l + (i === 2 ? 3 : i) * w
+    const lights = i === 1 ? 2 : 1
+    glass(k, { ...h, l, r: l + lights * w }, z, { lights, tint: 'glass:' + tint, frame, bar: 0.053 })
+  }
+}
+
+// Block E's open end, Hugh Venables, Geograph 7359841 (8 Dec 2022).
+// Three inset loggias (L) turn into the broad corner bay (C), shuttered
+// windows (S) and projecting balconies (P). The dark bands in the upper
+// pair are spandrels inside one opening. Widths and recesses are estimated.
+function eastBay(k: Kit, openings: Hole[], kind: string, x: number, pitch: number) {
+  const loggia = kind === 'L',
+    corner = kind === 'C',
+    paired = loggia || corner,
+    width = loggia ? pitch - 0.42 : corner ? 3.3 : 2.55,
+    panel = 'enamel:#252b33',
+    jamb = 'enamel:#191f25'
+  const top = loggia ? 12.36 : 12.58
+  const levels = paired ? [0.37, 3.34, 6.44] : [0.37, 3.34, 6.44, 9.48]
+  for (const [f, bottom] of levels.entries()) {
+    const high = [2.59, 5.59, paired ? top : 8.7, top][f]
+    const depth = loggia ? 1.24 : 0.32
+    // A narrow brick lip gives way to the shaded lining. The full depth
+    // of a loggia's side wall is visible when looking along the return.
+    const h = hole(x, width, bottom, high - bottom, loggia ? 0.045 : depth)
+    if (loggia) reveal(k, x, (high + bottom) / 2, width, high - bottom, -depth, -0.045, 'matte:#253038')
+    openings.push(h)
+    const z = -depth + 0.01
+    if (paired) {
+      const light = (y: number, Y: number, floor: number) => {
+        const opening = { ...h, y, Y }
+        if (corner) cornerLights(k, opening, z, floor, jamb)
+        else glass(k, opening, z, { lights: 4, tint: 'glass:#2b3a46', frame: jamb, bar: 0.08 })
+      }
+      light(bottom, f === 2 ? 8.64 : high, f)
+      if (f || corner) balcony(k, x, bottom, width - 0.08, true)
+      if (f === 2) {
+        const lintel = loggia ? top : top - 0.65
+        k.box(x, 8.995, -depth / 2, width, 0.71, depth, panel)
+        light(9.35, lintel, 3)
+        if (loggia) balcony(k, x, 9.35, width - 0.08, true)
+        else k.box(x, (lintel + top) / 2, -0.195, width, top - lintel, 0.25, panel)
+      }
+    } else {
+      const r = h.r - 0.83,
+        Y = f === 3 ? top - 0.65 : high
+      const tint = ['glass:#25312e', 'glass:#38536a', 'glass:#1f3951', 'glass:#15335b'][f]
+      glass(k, { ...h, r, Y }, z, {
+        lights: 3,
+        bars: [0.31, 0.76],
+        frame: jamb,
+        tint: f && Math.round(x + f) % 3 === 0 ? 'glass:#1d3045' : tint,
+      })
+      // The slim aluminium edges beside the dark mullions catch the sky.
+      for (const i of [1, 2]) {
+        const u = h.l + ((r - h.l) * i) / 3
+        quad(k, u + 0.03, u + 0.071, bottom + 0.06, Y - 0.06, z + 0.043, 'metal:#ccd1c7')
+      }
+      k.box((r + h.r) / 2, (bottom + high) / 2, -0.195, h.r - r, high - bottom, 0.25, panel)
+      if (f === 3) k.box((h.l + r) / 2, (Y + top) / 2, -0.215, r - h.l, top - Y, 0.21, panel)
+      if (kind === 'P' && (f === 1 || f === 3)) balcony(k, x, bottom, width + 0.27, false)
+    }
+  }
+}
+
 // Each side's row gives one letter per bay. Projecting and inset
 // balconies alternate with stacked windows and a glazed entrance.
 function mill(brick: string, rows: string[]) {
@@ -123,8 +196,15 @@ function mill(brick: string, rows: string[]) {
           const row = outside ? (rows[side] ?? '') : ['wIww', 'wwww', 'wwIw', 'wwww'][i]
           const openings: Hole[] = []
           const pitch = w / Math.max(1, row.length)
+          const head = row.includes('C') ? 12.84 : row.includes('L') ? 12.44 : 12
           for (let j = 0; j < row.length; j++) {
             const x = (j + 0.5 - row.length / 2) * pitch
+            if ('LCSP'.includes(row[j])) {
+              // The wider end bay pushes the next three windows along the wall.
+              const shift = row[j] === 'L' ? 0 : row[j] === 'C' ? 0.27 : 0.49
+              eastBay(k, openings, row[j], x + shift, pitch)
+              continue
+            }
             const width = Math.min(2.57, pitch - 0.54)
             for (let f = 0; f < 4; f++) {
               const level = f * 3.02
@@ -157,7 +237,13 @@ function mill(brick: string, rows: string[]) {
               }
             }
           }
-          pierced(k, [-w / 2, w / 2], [Math.min(base, ...openings.map((h) => h.y - 0.06)), 12], openings, brick)
+          pierced(
+            k,
+            [-w / 2, w / 2],
+            [Math.min(base, ...openings.map((h) => h.y - 0.06)), head],
+            openings,
+            brick
+          )
           const u = station(a),
             v = station(b)
           const cuts = [0, 1]
@@ -170,8 +256,8 @@ function mill(brick: string, rows: string[]) {
               r = (q - 0.5) * w
             const y = height(u + p * (v - u)),
               Y = height(u + q * (v - u))
-            k.tri([l, 12, 0], [r, 12, 0], [r, Y, 0], brick)
-            k.tri([l, 12, 0], [r, Y, 0], [l, y, 0], brick)
+            k.tri([l, head, 0], [r, head, 0], [r, Y, 0], brick)
+            k.tri([l, head, 0], [r, Y, 0], [l, y, 0], brick)
             k.tri([l, y - 0.09, 0.012], [r, Y - 0.09, 0.012], [r, Y, 0.012], rail)
             k.tri([l, y - 0.09, 0.012], [r, Y, 0.012], [l, y, 0.012], rail)
           }
@@ -189,8 +275,29 @@ export default {
   homes: {
     r16554690: mill('stock:#7796a9', ['wIwwBwVwwI', 'wBwwDwwBwVwB', 'wBwwVwwBwI', 'wBIwwBwIwwBw']),
     w1215191864: mill('stock:#a5b9c2', ['wIwwV', 'wBwwIwwB', 'wwB', 'wIww', 'VwIww', 'wBwwDwB', 'Bww', 'wwI']),
-    w1215191863: mill('stock:#c3c9c6', ['wwIwV', 'BwwIwBwI', 'wBw', 'IwVw', 'wwIww', 'wwBDwBw', 'wwB', 'wIw']),
-    w1215191862: mill('stock:#bfcbba', ['VwIww', 'wBwwIwwB', 'Bww', 'wwIw', 'wIwwV', 'wBwDwwB', 'wBw', 'Iww']),
-    w1215191861: mill('stock:#b8c9ad', ['wIwwV', 'wBw', 'wBwwIwwB', 'wBwwDBw', 'wwB', 'wIwV']),
+    // The photograph shows D warmer than E, with a silvery C beyond.
+    w1215191863: mill('stock:#a8bacc:#9eaaae:0.48', [
+      'wwIwV',
+      'BwwIwBwI',
+      'wBw',
+      'IwVw',
+      'wwIww',
+      'wwBDwBw',
+      'wwB',
+      'wIw',
+    ]),
+    w1215191862: mill('stock:#b0bbc0:#aaa38c:0.6', [
+      'VwIww',
+      'wBwwIwwB',
+      'Bww',
+      'wwIw',
+      'wIwwV',
+      'wBwDwwB',
+      'wBw',
+      'Iww',
+    ]),
+    // Pastel green glazed brick at the eastern end. Retain the bond and
+    // lift the joints separately. https://ehsmithclayproducts.co.uk/case_studies/rubicon/
+    w1215191861: mill('stock:#779ba3:#90a098:0.78', ['wIwwV', 'LLL', 'CSSPIwwB', 'wBwwDBw', 'wwB', 'wIwV']),
   },
 } satisfies Place

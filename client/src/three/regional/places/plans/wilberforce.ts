@@ -21,7 +21,9 @@ const hedges: [from: number, to: number, height: number][] = [
   [152.4, 182.4, 1.8],
   [187.4, 192.6, 1.6],
   [197.4, 238, 1.9],
-  [243.4, 254.6, 1.9],
+  // Beyond the drive of 11 Adams Road. The April 2026 photo shows a
+  // step down from the corner hedge, consistent with 2.1–2.3 m returns.
+  [243.4, 255.1, 2.25],
 ]
 /** Hedges between the gardens, in metres along the road. Their places are estimates. */
 const sides = [68.5, 98, 134.8, 160.4, 189.2, 211, 246.5]
@@ -32,9 +34,26 @@ const yard: Vec2[] = [
   [-1268.6, -407.2],
 ]
 
+// The small cabinets beside the two triangle backs in Geograph 8297976
+// stand between the back of the walk at 4.43 m and the hedge at 5.23 m.
+export const cabinets = [
+  { s: 247.6, wide: 0.49, high: 1.14, paint: '#7b817b' },
+  { s: 252.8, wide: 0.37, high: 0.91, paint: '#444d41' },
+]
+
 // The first word of each wall names its treatment in ../wilberforce.ts.
 export default {
   bounds: [-1271, -591, -1174, -337],
+  solids: cabinets.map(({ s, wide, high }, i) => [
+    'cabinet-' + i,
+    [
+      road(s - wide / 2, -4.62),
+      road(s - wide / 2, -4.98),
+      road(s + wide / 2, -4.98),
+      road(s + wide / 2, -4.62),
+    ],
+    high,
+  ]),
   trees: [
     // Heights and places from the survey, front gardens first
     [-1214.3, -499.6, 8.2, 5.4],
@@ -67,6 +86,9 @@ export default {
     [-1258.3, -377.6, 8.2, 6.4],
     [-1264.3, -372.6, 7.4, 6],
     [-1268.3, -395, 6.2, 5.3],
+    // Beyond the two cabinets. The December 2019 first returns reach
+    // 9.99 m here. Estimate the stem between the drive and dividing hedge.
+    [-1248.84, -349.41, 10, 9.4],
   ],
   walls: [
     ...hedges.map(([from, to, height]): [string, Vec2[], number, number] => [

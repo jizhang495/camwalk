@@ -1,6 +1,12 @@
 {
   "frontages": [
     {
+      "name": "The Icon · south corner and Eddington Avenue",
+      "address": "Eddington Avenue, Cambridge CB3 1BJ",
+      "source": "https://commons.wikimedia.org/wiki/File:Eddington,_The_Icon_-_from_the_south_-_geograph.org.uk_-_8060549.jpg",
+      "windows": "John Sutton, 30 May 2025, CC BY-SA 2.0, looking north from the Garrod Street bend. The narrow opening lights face the central notch on both buff brick wings. Glazed doors open onto the stacked links. The eastern parapet steps down towards the field. On Eddington Avenue a pair of open metal balconies near the corner and a lower one farther north stand clear of the recessed loggias. The developer lists the address at https://theicon-eddington.co.uk/contact-us/."
+    },
+    {
       "name": "Eddington Avenue terraces at Storey’s Field",
       "address": "Eddington Avenue, Cambridge",
       "source": "https://theicon-eddington.co.uk/wp-content/uploads/The-Icon-Brochure-LR-2-2-26.pdf",
@@ -13,8 +19,9 @@
     }
   ],
   "issues": [
-    "The March 2026 North West Cambridge Landscape Strategy, page 28, locates Lot M3 immediately west of the Garrod Street cricket ground. Hill’s exterior illustrations are design visualisations. No dated photograph of the completed building was verified. The commercial glazing is unlabelled.",
-    "The 10.84 m garden deck and 18.19 m upper parapets are scaled from the storeys in the drawings. The survey reports only a 9 m eave. Bay widths, returns, court openings, planting, finishes and photovoltaic arrays are estimates.",
+    "The March 2026 North West Cambridge Landscape Strategy, page 28, locates Lot M3 immediately west of the Garrod Street cricket ground. The May 2025 photograph predates completion and shows hoarding and machinery. Hill’s 2026 illustrations and plans guide the lower floors and terrace layout. The commercial glazing is unlabelled.",
+    "The 10.84 m garden deck and 18.19 m upper parapets are scaled from the storeys in the drawings. There is no completed height in the regional survey. The two south steps are estimated at 7.4 m and 10.9 m along the 16 m end from the notch. The small opening beneath the first return is interpreted as recessed glazing. Its depth, the screens on the links, lower bays behind trees, court openings, planting, finishes and photovoltaic arrays are estimates.",
     "The footprint retains its mapped courtyard. Recesses below the three east links and the gates at the ends of the gallery are shallow at walking height to respect the existing solid outline. The plans show more depth at those openings."
-  ]
+  ],
+  "lastVerified": "2026-12-29"
 }

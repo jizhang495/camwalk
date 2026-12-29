@@ -11,6 +11,9 @@ import type { StreetStudy } from '../streetStudies'
 // Match OSM levels and the EA regional survey at b4224293. The larger
 // 15.5–16.9 m range on 3A includes the tall halls. Window sequences,
 // gallery lengths, entrances, parapets and panel counts are estimates.
+// The street faces of 3A, 3C and 3D use the same plans in places/turingCourt.
+// Hugh Venables, 16 March 2024 https://www.geograph.org.uk/photo/7729275
+// John Sutton, 10 May 2023 https://www.geograph.org.uk/photo/7479293
 
 const courts = {
   floors: 3,
@@ -33,6 +36,12 @@ const courts = {
 } satisfies BlockOptions
 
 export default {
+  // The cycle track and paved walk run behind the planted separator
+  // either side of Burkitt Lane. Keep the raised kerb underneath it.
+  walks: [
+    [5, -1, 'grass:#879a5f'],
+    [6, -1, 'grass:#879a5f'],
+  ],
   blocks: [
     [
       'w501347113',
@@ -43,7 +52,7 @@ export default {
         eaves: 15.18,
         ground: 4.35,
         floors: 4,
-        wall: 'brick:#b79a78',
+        wall: 'brick:#b6937f:#c6b6a6:1',
         solar: 24,
         walls: {
           8: ['WnFw', 'FwwW', 'nFWw', 'XDXw'],
@@ -83,7 +92,7 @@ export default {
         front: 4,
         eaves: 15.17,
         floors: 5,
-        wall: 'brick:#c3a381',
+        wall: 'brick:#856e62:#aea69a:1',
         solar: 12,
         walls: {
           4: ['FwnWnWF', 'WFnw.Wn', 'nWWwFwF', 'FwWnFwn', 'WwnFwwW'],
@@ -100,6 +109,7 @@ export default {
         ...courts,
         front: 3,
         eaves: 9.43,
+        wall: 'brick:#987a69:#b5ab9f:1',
         solar: 10,
         walls: { 1: ['AAAAAA'], 3: ['FwW.nWF', 'nWFwnWw', 'wWnWF.n'] },
         clad: { 1: ['o'] },

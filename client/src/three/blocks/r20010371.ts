@@ -3,7 +3,7 @@ import { ShapeUtils, Vector2 } from 'three'
 import type { Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
-import { panel, shelf, type Point } from '../regional/eddingtonElevations'
+import { panel, reveal, shelf, type Point } from '../regional/eddingtonElevations'
 import {
   avenue,
   buff,
@@ -16,6 +16,7 @@ import {
   ground,
   light,
   rail,
+  southLight,
   top,
 } from './eddingtonGallery'
 import type { BuildingDetail } from './types'
@@ -41,21 +42,71 @@ function edges(k: Kit, ring: Vec2[], paint: (i: number, w: number) => void) {
   })
 }
 
+function penthouseBays(k: Kit, w: number, level: number) {
+  const n = Math.round(w / 3.7)
+  for (let j = 0; j < n; j++) {
+    const x = w * ((j + 0.5) / n - 0.5)
+    // Extend the projecting bay's soffit 40 mm below the garden deck.
+    if (level === 0) k.box(x, deck + floor / 2 - 0.02, 0.362, w / n - 0.01, floor + 0.04, 0.756, buff)
+    light(k, x, deck + floor * level + 0.147, w / n - 0.822, 2.36, 3, level ? 0 : 0.74, 0.182)
+  }
+}
+
 function tower(k: Kit, ring: Vec2[], front: number, gardenSide?: number) {
   cap(k, ring, top)
   edges(k, ring, (i, w) => {
     panel(k, 0, (top + deck) / 2, 0, w, top - deck, i === gardenSide ? chalk : buff)
     if (i !== front) return
-    const n = Math.round(w / 3.7)
-    for (let j = 0; j < n; j++) {
-      const x = w * ((j + 0.5) / n - 0.5)
-      for (const level of [0, 1]) {
-        const z = level ? 0 : 0.74
-        // Extend the projecting bay's soffit 40 mm below the garden deck.
-        if (level === 0) k.box(x, deck + floor / 2 - 0.02, 0.362, w / n - 0.01, floor + 0.04, 0.756, buff)
-        light(k, x, deck + floor * level + 0.147, w / n - 0.822, 2.36, 3, z, 0.182)
-      }
+    for (const level of [0, 1]) penthouseBays(k, w, level)
+  })
+}
+
+const along = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
+const upperEnd = 0.46,
+  returnEnd = 0.56,
+  terraceEnd = 0.68
+
+// John Sutton, 30 May 2025, https://www.geograph.org.uk/photo/8060549.
+// The high parapet ends about 7.4 m from the notch. It returns one bay
+// before widening. Interpolate across the skew end, keeping the court
+// and the two original floor levels, with the field lights on the returns.
+function southTower(k: Kit, p: Vec2[], q: Vec2[]) {
+  const corner = (u: number, v: number) => along(along(p[7], p[8], u), along(q[7], p[9], u), v)
+  const a = corner(upperEnd, 0),
+    b = corner(upperEnd, 0.2),
+    c = corner(returnEnd, 0.2),
+    d = corner(returnEnd, 1),
+    e = corner(terraceEnd, 0),
+    f = corner(terraceEnd, 1)
+  const lower = [p[6], p[7], a, e, f, d, q[7], q[8], q[9]]
+  const upper = [p[6], p[7], a, b, c, d, q[7], q[8], q[9]]
+  const terrace = deck + floor
+  cap(k, [a, e, f, d, c, b], terrace)
+  cap(k, upper, top)
+  edges(k, lower, (i, w) => {
+    if (i === 2) {
+      // The small glazed recess below the first return is visible just
+      // over a broad brick sill. Its depth is estimated from the shadow.
+      const bay = (w * (returnEnd - upperEnd)) / (terraceEnd - upperEnd)
+      const x = (bay - w) / 2
+      const sill = deck + 1.21,
+        lintel = deck + 2.47
+      panel(k, bay / 2, deck + floor / 2, 0, w - bay, floor, buff)
+      panel(k, x, (deck + sill) / 2, 0, bay, sill - deck, buff)
+      panel(k, x, (lintel + terrace) / 2, 0, bay, terrace - lintel, buff)
+      reveal(k, x, (sill + lintel) / 2, bay, lintel - sill, -0.5, 0, buff)
+      light(k, x, sill, bay, lintel - sill, 2, -0.63, 0.13, 'glass:#819fae')
+    } else panel(k, 0, deck + floor / 2, 0, w, floor, buff)
+    if (i === 3) penthouseBays(k, w, 0)
+    if (i >= 2 && i <= 4) {
+      k.box(0, terrace + 0.49, -0.1, w, 0.98, 0.2, buff)
+      k.box(0, terrace + 0.996, -0.098, w, 0.05, 0.244, frame)
     }
+  })
+  edges(k, upper, (i, w) => {
+    panel(k, 0, (top + terrace) / 2, 0, w, top - terrace, buff)
+    k.box(0, top, -0.09, w, 0.071, 0.238, frame)
+    if (i === 2 || i === 4) penthouseBays(k, w, 1)
   })
 }
 
@@ -120,14 +171,27 @@ function south(k: Kit, w: number, i: number, grade: (x: number) => number) {
     panel(k, 0, (deck + step) / 2, 0.014, w, deck - step, 'stock:#80715f')
     entrance(k, 0, step + 0.02, w - 0.192, 2.774, true)
   } else if (i === 3 || i === 7) {
-    const side = i === 3 ? 1 : -1,
-      x = side * (w / 2 - 2.28)
+    const west = i === 3
+    const x = west ? w / 2 - 2.05 : 4.38 - w / 2
+    const narrow = west ? x - 4.25 : 1.33 - w / 2
     light(k, x, grade(x) + 0.409, 2.36, 1.66, 2)
     for (const level of [0, 1, 2, 3, 4]) {
-      if (i === 3 || level !== 2) light(k, x, ground + level * floor + 0.164, 2.763, 2.359, 2)
+      const y = ground + level * floor
+      if (west || level !== 2) southLight(k, x, y + 0.164, west ? 1 : -1)
+      if (level < (west ? 2 : 3))
+        light(k, narrow, y + 0.278, 1.036, 2.066, 1, 0, 0.122, level === 2 ? 'glass:#83c5ff' : undefined)
+      const span = west || level < 3 ? w : w * (level === 3 ? terraceEnd : upperEnd)
+      panel(k, (span - w) / 2, y, 0.009, span, 0.026, 'matte:#b4aaa0')
     }
-    for (const level of [0, 1, 2]) light(k, x - side * 4.25, ground + level * floor + 0.278, 1.036, 2.066, 1)
-    if (i === 7) entrance(k, w / 2 - 2.47, grade(w / 2 - 2.47) + 0.018, 2.868, 2.388, true)
+    if (!west) {
+      k.box((w * terraceEnd) / 2, deck, -0.09, w * (1 - terraceEnd), 0.071, 0.238, frame)
+      entrance(k, w / 2 - 2.47, grade(w / 2 - 2.47) + 0.018, 2.868, 2.388, true)
+    }
+  } else if (i === 4 || i === 6) {
+    // Paired doors face one another inside the shaded slot.
+    const x = (i === 4 ? -1 : 1) * (w / 2 - 1.56)
+    for (const level of [1, 2, 3, 4])
+      light(k, x, ground + level * floor + 0.04, 2.18, 2.37, 2, 0, 0.122, 'glass:#627e8c')
   } else if (i === 8) {
     const pitch = w / 5
     for (let j = 0; j < 5; j++) {
@@ -151,17 +215,25 @@ function south(k: Kit, w: number, i: number, grade: (x: number) => number) {
   }
 }
 
-// Three short balconies stand across the deep notch in the south end.
+// Short balconies stand across the deep notch in the south end.
 // Only the gate at the back of that notch reaches walking height.
 function southBridges(k: Kit, p: Vec2[]) {
   const [x, z] = p[4],
     [u, v] = p[7]
   const w = Math.hypot(x - u, z - v)
   k.at((x + u) / 2, 0, (z + v) / 2, Math.atan2(z - v, u - x), () => {
-    for (const level of [1, 2, 3]) {
+    for (const level of [1, 2, 3, 4]) {
       const y = ground + level * floor
-      k.box(0, y - 0.124, -0.78, w + 0.32, 0.242, 1.55, frame)
-      rail(k, 0, y, w, -0.149)
+      // The two door openings end 2.65 m along the returns. Carry the
+      // slab past both jambs and close its back against the splayed walls.
+      k.box(-0.093, y - 0.124, -1.43, w + 0.25, 0.242, 2.85, 'metal:#57534d')
+      rail(k, -0.117, y, w + 0.131, -2.798)
+      // Dark infill behind the guard on the short links. The avenue's
+      // projecting platforms have open railings on all three sides.
+      panel(k, 0, y + 0.448, -0.107, w - 0.062, 0.785, 'perforated:#656361')
+      for (const side of [-1, 1]) k.box(side * (w / 2 - 0.029), y + 0.517, -0.071, 0.059, 1.056, 0.084, frame)
+      rail(k, 0, y, w, -0.071)
+      k.box(0, y + 1.042, -0.071, w, 0.052, 0.066, frame)
     }
   })
 }
@@ -213,9 +285,12 @@ export default {
     cap(k, p, deck, q)
     const west = [...p.slice(16), ...p.slice(0, 6), q[9], ...q.slice(0, 4)]
     cap(k, west, top)
-    edges(k, west, (i, w) => panel(k, 0, (top + deck) / 2, 0, w, top - deck, i >= 10 ? chalk : buff))
-    tower(k, [p[6], p[7], p[8], p[9], q[7], q[8], q[9]], 2)
-    const along = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
+    edges(k, west, (i, w) => {
+      // The avenue painter opens both upper and lower walls for its recessed balconies.
+      if (i !== 6) panel(k, 0, (top + deck) / 2, 0, w, top - deck, i >= 10 ? chalk : buff)
+      if (i >= 6 && i <= 8) k.box(0, top, -0.09, w, 0.071, 0.238, frame)
+    })
+    southTower(k, p, q)
     tower(k, [p[13], p[14], q[4], along(q[4], q[5], 3 / 21), along(p[12], p[13], 19 / 24)], 4, 3)
     bridges(k, q)
     southBridges(k, p)
@@ -226,7 +301,7 @@ export default {
         roofGarden(k)
         return
       }
-      panel(k, 0, (deck - 2.04) / 2, 0, w, deck + 2.04, buff)
+      if (i !== 2) panel(k, 0, (deck - 2.04) / 2, 0, w, deck + 2.04, buff)
       if (i < 3 || i > 17) {
         avenue(k, w, i, base)
         if (i === 2)

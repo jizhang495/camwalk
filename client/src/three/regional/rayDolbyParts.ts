@@ -149,7 +149,7 @@ function capitals(k: Kit, text: string, x: number, y: number, z: number, size: n
   return x
 }
 /** The name in two sizes, as over the doors and on the south wing. */
-export function nameplate(k: Kit, left: number, base: number, z: number) {
-  const next = capitals(k, 'RAY DOLBY CENTRE', left, base, z, 0.43)
-  capitals(k, 'CAVENDISH LABORATORY', next + 0.35, base, z, 0.29)
+export function nameplate(k: Kit, left: number, base: number, z: number, scale = 1) {
+  const next = capitals(k, 'RAY DOLBY CENTRE', left, base, z, 0.43 * scale)
+  capitals(k, 'CAVENDISH LABORATORY', next + 0.35, base, z, 0.29 * scale)
 }

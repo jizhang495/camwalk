@@ -2,20 +2,17 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { withinCity } from '@camwalk/shared'
 import { region } from '../../client/src/geo/region'
-import views from '../../client/src/geo/regionalBlockViews.json'
 import { radius } from '../../client/src/three/motor'
 import { blockPlans } from '../../client/src/three/regional/homeBlockPlan'
 import { roofPieces } from '../../client/src/three/regional/homeBlockPaint'
-import { homePlans } from '../../client/src/three/regional/homePlan'
 import { duplicateOutlines } from '../../client/src/three/regional/outlines'
-import { placeHomes } from '../../client/src/three/regional/places'
 import { roadSection } from '../../client/src/three/regional/roadSection'
 import { scenery } from '../../client/src/three/regional/scenery'
-import { shopRows } from '../../client/src/three/regional/streetStudies'
 import { terracePlots } from '../../client/src/three/regional/terracePlan'
 import { streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 import { assignments } from '../../tools/region/batches.mjs'
+import { streetModelCount } from './streetModels'
 
 // Survey #78. Follow the full building ID even if its street belongs to another
 // batch. On the outer edge only the anchors inside the playable boundary count.
@@ -179,18 +176,9 @@ test('The five paved passages leave space for a walker through both thresholds',
   }
 })
 
-const blocks = new Set(views.map((v) => v.id))
 const duplicates = duplicateOutlines(region.buildings)
 function rendererCount(id: string) {
-  // A public block may use the flats kit for the massing behind its detail.
-  return [
-    blocks.has(id) || blockPlans.has(id),
-    homePlans.has(id),
-    placeHomes.has(id),
-    shopRows.has(id),
-    terracePlots.has(id),
-    scenery.has(id),
-  ].filter(Boolean).length
+  return streetModelCount(id) + Number(terracePlots.has(id)) + Number(scenery.has(id))
 }
 
 for (const [area, cells] of districts) {

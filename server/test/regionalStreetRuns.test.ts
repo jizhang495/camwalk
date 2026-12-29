@@ -3,7 +3,6 @@ import { test } from 'node:test'
 import { withinCity } from '@camwalk/shared'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
-import views from '../../client/src/geo/regionalBlockViews.json'
 import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { Kit } from '../../client/src/three/kit'
 import { axisHeight, clearance, radius } from '../../client/src/three/motor'
@@ -15,7 +14,6 @@ import { paintBlockPlan, roofPieces } from '../../client/src/three/regional/home
 import { homePlans, toLocal, toWorld } from '../../client/src/three/regional/homePlan'
 import { walk } from '../../client/src/three/regional/kerbside'
 import { pathBends, pathExits } from '../../client/src/three/regional/pathJoints'
-import { placeHomes } from '../../client/src/three/regional/places'
 import girtonPathEnds from '../../client/src/three/regional/places/girtonPathEnds'
 import lawrenceWeaver from '../../client/src/three/regional/places/lawrenceWeaver'
 import marshallEnds from '../../client/src/three/regional/places/marshallEnds'
@@ -23,11 +21,11 @@ import { bank } from '../../client/src/three/regional/places/plans/riversideBank
 import windsorVerges from '../../client/src/three/regional/places/windsorVerges'
 import { residentialKerbs } from '../../client/src/three/regional/residentialKerbs'
 import { footWidth, profiles, roadSection } from '../../client/src/three/regional/roadSection'
-import { studies } from '../../client/src/three/regional/streetStudies'
 import { kerbPosts, verges } from '../../client/src/three/regional/vergePlan'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 import { assignments } from '../../tools/region/batches.mjs'
+import { streetModelCount } from './streetModels'
 
 // The streets in #68 stop at these batches. In particular, a long street can have
 // other rows outside the survey. Use the owner of the whole outline, as on the
@@ -56,17 +54,12 @@ const buildings = coverage.filter((e) => e.kind === 'buildings' && withinCity(..
 test('The surveyed streets keep their complete rows, including houses without a map pin', () => {
   assert.equal(batches.size, 128)
   assert.deepEqual(new Set(buildings.map((b) => b.owner)), batches)
-  const cameras = new Set(views.map((view) => view.id))
-  const parades = new Set([...studies.values()].flatMap((s) => s.parade?.map(([id]) => id) ?? []))
   const missing: string[] = []
   for (const { owner, feature } of buildings) {
     const { id } = feature
-    // A public building may add a camera and its own details to a block of the
-    // kit. A private house or a garden painter must have just one renderer.
-    const model = cameras.has(id)
-    const uses = [homePlans.has(id), placeHomes.has(id), parades.has(id), model || blockPlans.has(id)]
-    if (!uses.some(Boolean)) missing.push(owner + ' ' + id)
-    else assert.equal(uses.filter(Boolean).length, 1, id)
+    const count = streetModelCount(id)
+    if (!count) missing.push(owner + ' ' + id)
+    else assert.equal(count, 1, id)
   }
   assert.deepEqual(missing, [])
 })

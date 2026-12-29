@@ -1,4 +1,4 @@
-import type { HomeChange } from '../homeTypes'
+import type { HomeChange, WallPlan } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Plymouth Close and the first plots across the short cycle link into
@@ -37,6 +37,24 @@ const pair = {
   garden: 'beds',
   drive: 'side',
 } satisfies HomeChange
+
+// The two red pairs beyond the buff gable on the field side. One broad
+// upstairs window per plot. Garden doors below the fence are estimated.
+// Hugh Venables, 8 June 2023. https://www.geograph.org.uk/photo/7718318
+const gardenDoors = (left: boolean): WallPlan['lower'] => [
+  [left ? 0.7 : 0.3, 1.28, 2, 2.12, 2.02],
+  [left ? 0.26 : 0.74, 1.15, 2, 2.12, 1.1],
+]
+const fieldPair = (left: boolean): HomeChange => ({
+  cover: 'concrete:#484341',
+  crest: '#504946',
+  walls: {
+    rear: {
+      lower: gardenDoors(left),
+      upper: [[left ? 0.49 : 0.51, 1.85, 2, 5.18, 1.08]],
+    },
+  },
+})
 
 // Three storeys across the wider plots on the inside of the bend.
 // Compact rear rooms look into the gardens behind the Beagle Road row.
@@ -97,10 +115,10 @@ export default {
         ],
         ['w860344414', 'L', { paint: '#424b50', wall: 'brick:#a36a53' }],
         ['w860344413', 'R', { paint: '#50443b', wall: 'brick:#a36a53' }],
-        ['w860344412', 'L', { paint: '#3a4949' }],
-        ['w860344411', 'R', { paint: '#3a4949' }],
-        ['w860344410', 'L', { paint: '#4b3d34' }],
-        ['w860344409', 'R', { paint: '#4b3d34' }],
+        ['w860344412', 'L', { ...fieldPair(true), paint: '#3a4949' }],
+        ['w860344411', 'R', { ...fieldPair(false), paint: '#3a4949' }],
+        ['w860344410', 'L', { ...fieldPair(true), paint: '#4b3d34' }],
+        ['w860344409', 'R', { ...fieldPair(false), paint: '#4b3d34' }],
       ],
     },
     // Taller single houses between the pairs and beside the cycle link.
@@ -117,7 +135,28 @@ export default {
       homes: [
         ['w860344417', 'L', { depth: 8.66, garden: 'open' }],
         // Cross the remaining 1.68 m between the end bed and the cycle link.
-        ['w860344404', 'R', { road: 'w999743745', depth: 7.89, paint: '#585344', plot: 4.38, crossing: 0.01 }],
+        [
+          'w860344404',
+          'R',
+          {
+            road: 'w999743745',
+            depth: 7.89,
+            paint: '#585344',
+            plot: 4.38,
+            crossing: 0.01,
+            cover: 'concrete:#786051',
+            crest: '#856e5e',
+            walls: {
+              rear: {
+                lower: gardenDoors(false),
+                upper: [
+                  [0.25, 0.91, 1, 4.75, 1.22],
+                  [0.73, 0.91, 1, 4.75, 1.22],
+                ],
+              },
+            },
+          },
+        ],
       ],
     },
     {

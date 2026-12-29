@@ -42,6 +42,12 @@ const wide: Record<string, [number, number, number]> = {
 }
 
 export default {
+  // Wilberforce Road south of the Coton crossing. Mr Ignavy, 9 April
+  // 2026, https://www.geograph.org.uk/photo/8297976. Lighter west walk.
+  walks: [
+    [0, -1, 'asphalt:#948f88'],
+    [0, 1, 'asphalt:#aba59c'],
+  ],
   blocks: [
     // 10: brick below a white cornice, steep tiles with dormers and a flatter roof on top.
     [

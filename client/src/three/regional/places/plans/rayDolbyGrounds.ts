@@ -50,6 +50,20 @@ export const columns: Vec2[] = [
 const tree = (u: number, v: number, height: number, crown: number, genus: string) =>
   [...at(u, v).map((n) => +n.toFixed(2)), height, crown, genus] as [number, number, number, number, string]
 
+// Four hoops below the landing. Keep the diagonal walk from the glass
+// to the garden steps open to the east of the first stand.
+export const gardenStands: Vec2[] = [8.9, 9.95, 11, 12.05].map((v) => [-5.7, v])
+
+// The narrow crown seen from the ramp reaches just above the piazza
+// edge in Geograph 7820129 (7 July 2024). Allow for modest growth.
+// Heights, species and the far underplanting remain estimates.
+export const gardenTrees: [u: number, v: number, height: number, crown: number, genus: string][] = [
+  [-9.4, 3.2, 4.15, 1.65, 'Amelanchier'],
+  [-8.7, -2.2, 4.6, 2.1, 'Amelanchier'],
+  [-2.7, 2.4, 2.35, 1.4, 'Betula'],
+  [-2.9, -1.7, 4.6, 1.95, 'Acer'],
+]
+
 // Short square posts along the cut edge of the north-east meadow.
 // Estimated from John Sutton's July 2025 view, Geograph 8100915.
 export const meadowEdge = (u: number) => 0.04 * (u - 105) + 0.05
@@ -76,11 +90,7 @@ export default {
     tree(-53, 11.1, 9.5, 4.8, 'Quercus'),
     tree(-48.5, 11.3, 8.8, 4.2, 'Quercus'),
     tree(-50.2, 8, 9, 4.4, 'Quercus'),
-    // Garden between the piazza and the avenue doors.
-    tree(-9.4, 1.6, 6.5, 3.8, 'Amelanchier'),
-    tree(-8.7, -2.2, 6.1, 3.6, 'Amelanchier'),
-    tree(-2.7, 2.4, 6.7, 3.8, 'Betula'),
-    tree(-2.9, -1.7, 5.5, 3.4, 'Acer'),
+    ...gardenTrees.map((t) => tree(...t)),
     // The 2025 photograph shows young planting in front of the glass.
     // Keep the drawn group by the path, then two pale stems in the
     // open meadow. These are estimates, separate from the mapped limes.
@@ -147,6 +157,14 @@ export default {
     ['rack-c', block(-45.3, -36.8, 6.4, 12.4), 1, 'ground'],
     ['stands', block(-45.4, -37.6, 15.5, 17), 1, 'ground'],
     ['stands-north', block(-30.6, -17.4, 15.5, 17), 1, 'ground'],
+    ...gardenStands.map(
+      ([u, v], i): Solid => [
+        'garden-stand-' + i,
+        block(u - 0.405, u + 0.405, v - 0.035, v + 0.035),
+        0.81,
+        'ground',
+      ]
+    ),
     ...columns.map(
       ([u, v], i): Solid => ['column-' + i, block(u - 0.25, u + 0.25, v - 0.25, v + 0.25), 2.7, 'ground']
     ),

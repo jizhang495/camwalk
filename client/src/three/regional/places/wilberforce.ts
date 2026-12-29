@@ -1,9 +1,10 @@
 import type { Vec2 } from '../../../geo'
-import type { Kit } from '../../kit'
+import { rigid, type Kit } from '../../kit'
+import { clippedHedge } from '../clippedHedge'
 import type { Place } from '../placePainters'
 import { hedge, pave, sheet, shrub } from '../placeParts'
 import { band, bars, onWall, rails } from '../wilberforceParts'
-import plan, { road } from './plans/wilberforce'
+import plan, { cabinets, road } from './plans/wilberforce'
 
 // Wilberforce Road between 7 and 21: hedges and drives of the gardens on the east side, the
 // railings of the Emmanuel College sports ground, the yard of its pavilion, and the open room
@@ -98,9 +99,22 @@ const place: Place = {
     for (const [name, line, depth, height] of plan.walls) {
       if (name === 'bars-pitch') bars(k, line, height)
       else if (name === 'rails-meadow') rails(k, line, height)
+      else if (name === 'hedge-243') clippedHedge(k, line, height, depth, '#99b456', 2.15)
       else hedge(k, line, height, depth, name.startsWith('yard') ? '#5c8246' : '#63874a')
       yield
     }
+    for (const { s, wide, high, paint } of cabinets) {
+      const [x, z] = road(s, -4.8)
+      rigid(k, k.ground(x, z), () =>
+        k.at(x, 0, z, Math.atan2(-0.97286, -0.23138), () => {
+          k.box(0, 0.058, 0, wide - 0.06, 0.27, 0.29, 'metal:#42463f')
+          k.box(0, (high + 0.16) / 2, 0, wide, high - 0.16, 0.35, 'enamel:' + paint)
+          k.box(0, high, 0, wide + 0.026, 0.033, 0.38, 'metal:#65685f')
+          k.box(wide * 0.34, high * 0.56, 0.18, 0.021, 0.082, 0.026, 'metal:#3e4444')
+        })
+      )
+    }
+    yield
     roofRoom(k)
     yield
     // Shrubs below the walls, clear of every door

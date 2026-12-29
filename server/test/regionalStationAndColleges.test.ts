@@ -1,14 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { region, surveyedBuildings } from '../../client/src/geo/region'
-import views from '../../client/src/geo/regionalBlockViews.json'
 import { roofPieces } from '../../client/src/three/regional/homeBlockPaint'
 import { blockPlans } from '../../client/src/three/regional/homeBlockPlan'
-import { homePlans } from '../../client/src/three/regional/homePlan'
-import { placeHomes } from '../../client/src/three/regional/places'
-import { shopRows } from '../../client/src/three/regional/streetStudies'
 import { terracePlots } from '../../client/src/three/regional/terracePlan'
 import { assignments } from '../../tools/region/batches.mjs'
+import { streetModelCount } from './streetModels'
 
 // Follow full IDs on the district map, including small detached wings behind
 // the named streets. A nearby road is not necessarily in the same batch.
@@ -25,7 +22,6 @@ const districts = {
   WestCambridge:
     'w19n8 w20n6 w19n6 w17n6 w20n5 w17n5 w16n5 w20n4 w17n4 w16n4 w16n7 w15n7 w16n6 w13n6 w12n6 w11n6 w13n5 w12n5 w11n5 w13n4 w12n4 w12s1 w12s4',
 }
-const published = new Set(views.map((v) => v.id))
 // Howe Farm filled the last surveyed plot in w19n20. Retain coverage of the
 // original batches and check that demolished footprints have no renderer.
 const standing = new Set(region.buildings.map(({ id }) => id))
@@ -42,15 +38,7 @@ for (const [district, cells] of Object.entries(districts)) {
       owner,
       feature: { id },
     } of buildings) {
-      // A public model can add bespoke details to a block plan. A private
-      // home must never also acquire a search result through a camera.
-      const renderers = [
-        published.has(id) || blockPlans.has(id),
-        homePlans.has(id),
-        placeHomes.has(id),
-        shopRows.has(id),
-        terracePlots.has(id),
-      ].filter(Boolean).length
+      const renderers = streetModelCount(id) + Number(terracePlots.has(id))
       if (renderers !== (standing.has(id) ? 1 : 0))
         faults.push(owner + ' ' + id + ' has ' + renderers + ' models')
     }
