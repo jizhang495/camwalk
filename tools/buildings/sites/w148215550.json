@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Essex Building, Silver Street elevation",
+      "address": "Queens’ College, Silver Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Queen%27s_College%2C_Cambridge_%28Southwest_Corner%29.jpg",
+      "windows": "The right side of Ethan Doyle White’s southwest view shows a blind ground opening beside the bridge, barred lower windows and taller pale sashes below a short attic row. A wide pier separates the first bay from the other five. The street plate sits below the first upper sill. Cylindrical wall lamps flank the range."
+    },
+    {
+      "name": "Essex Building, window adjoining the Old Court stair turret",
+      "address": "Queens’ College, Silver Street",
+      "source": "https://www.geograph.org.uk/photo/2155149",
+      "windows": "Dave Hitchborne’s 16 October 2010 photograph shows the iron grille, deep pale stone surround and darker brick to the left of the drain. The paired arched light to the right belongs to Old Court. The final bays also appear at the left edge of Ethan Doyle White’s South Face 04, credited in /queens/README.md."
+    }
+  ],
+  "issues": [
+    "Bay spacing, reveal depths, ironwork, joinery and lighting positions are estimates from oblique views. The local southwest and reverse photographs have no verified capture dates.",
+    "The river elevation retains its photographic details. The lower river windows are partly hidden by the bridge. The college entrance remains at the Porters’ Lodge."
+  ]
+}

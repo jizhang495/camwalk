@@ -2,6 +2,8 @@ import { type Kit, terrain } from './kit'
 import { arch } from './GreenNorth'
 import { wilfredsGreen, wilfredsShop } from './Wilfreds'
 import { wilfredsDisplay } from './WilfredsDisplay'
+import { cafeDisplay, nomadsDisplay } from './ParadeDisplays'
+import { ellipse } from './regional/millPanels'
 
 // Offsets are measured from the left edge of each frontage in ParadePhoto.
 // No. 3 includes the café door numbered 4. No. 4 carries two more windows. See the
@@ -83,15 +85,14 @@ function entrance(k: Kit, left: number, right: number, head: number, paint: stri
 
 // The sloping canvas, apron and raised stripes use the existing box batch.
 // Only the curved hem needs individual, two-sided triangles.
-function awning(k: Kit, left: number, right: number, y: number) {
+function awning(k: Kit, left: number, right: number, y: number, winders = false) {
   const span = right - left
   const count = Math.round(span / 0.293)
   const period = span / count
-  const blue = '#667f9f',
-    stripe = '#c6cdd4'
+  const blue = winders ? '#849dba' : '#667f9f',
+    stripe = winders ? '#f3eee3' : '#c6cdd4'
   const mid = (left + right) / 2
-  // Hide the folded fabric in the photograph, including its scallops
-  // visible below the projecting blind when viewed obliquely.
+  // A dark roller box sits behind the folded fabric.
   k.box(mid, y - 0.171, 0.145, span, 0.442, 0.212, '#19212c')
   k.box(mid, y + 0.079, 0.128, span + 0.052, 0.052, 0.232, navy)
   k.box(mid, y + 0.042, 0.275, span, 0.009, 0.375, blue, 0.224)
@@ -114,7 +115,12 @@ function awning(k: Kit, left: number, right: number, y: number) {
   }
   for (const x of [left + 0.063, right - 0.063]) {
     k.rod(x, y - 0.23, 0.148, x, y - 0.026, 0.421, 0.013, iron)
-    k.rod(x, y - 0.149, 0.257, x, y - 0.647, 0.272, 0.008, iron)
+    const foot = winders ? 1.617 : y - 0.647
+    k.rod(x, y - 0.149, 0.257, x, foot, 0.272, 0.008, iron)
+    if (winders) {
+      k.rod(x, foot, 0.272, x, foot + 0.289, 0.269, 0.015, navy)
+      k.box(x, foot, 0.25, 0.045, 0.053, 0.072, brass)
+    }
   }
 }
 
@@ -197,11 +203,34 @@ function kettleDoor(k: Kit, w: number) {
 
 function kettleWindows(k: Kit, w: number) {
   // The narrow north bay has its own lower blind and painted stall riser.
-  k.box(0.195 * w, 0.262, 0.127, 0.38 * w, 0.532, 0.211, cream)
+  cafeDisplay(k, w)
+  k.box(w * 0.203, 3.344, 0.108, w * 0.35, 0.661, 0.165, '#233746')
+  k.box(w * 0.206, 3.626, 0.145, w * 0.403, 0.077, 0.304, 'metal:#7c818d')
+  k.box(w * 0.206, 3.554, 0.212, w * 0.402, 0.102, 0.131, 'metal:#91969b')
+  for (const u of [0.061, 0.187, 0.311]) k.box(w * u, 3.58, 0.284, 0.028, 0.151, 0.045, 'metal:#a6adb4')
+  k.box(w * 0.203, 3.465, 0.206, w * 0.362, 0.058, 0.114, navy)
+  k.box(w * 0.203, 3.186, 0.225, w * 0.347, 0.286, 0.046, '#314c60', -0.292)
+  k.box(w * 0.203, 3.033, 0.211, w * 0.35, 0.073, 0.178, '#304058')
+  k.box(w * 0.203, 2.266, 0.154, w * 0.326, 0.109, 0.234, cream)
+  k.box(0.195 * w, 0.288, 0.127, 0.38 * w, 0.584, 0.211, cream)
   k.box(0.195 * w, 0.089, 0.136, 0.38 * w, 0.165, 0.223, navy)
-  k.box(0.688 * w, 0.277, 0.126, 0.613 * w, 0.571, 0.218, navy)
-  for (const u of [0.024, 0.384, 0.983]) {
-    k.box(w * u, 1.981, 0.14, 0.176, 3.962, 0.237, cream)
+  k.box(0.688 * w, 0.285, 0.126, 0.613 * w, 0.579, 0.218, navy)
+  // Two oval iron vents in the low painted panel. The cill above them
+  // and the dark timber step run out to a small lip over the footing.
+  for (const u of [0.081, 0.314]) {
+    const x = w * u
+    ellipse(k, x, 0.302, 0.254, 0.139, 0.175, '#fbf5e8', 14)
+    ellipse(k, x, 0.302, 0.257, 0.103, 0.136, '#5e594c', 14)
+    k.box(x, 0.267, 0.264, 0.231, 0.035, 0.026, cream)
+  }
+  k.box(w * 0.193, 0.157, 0.245, w * 0.376, 0.029, 0.044, '#303b4d')
+  k.box(w * 0.688, 0.077, 0.256, w * 0.613, 0.082, 0.057, '#243144')
+  for (const [u, span] of [
+    [0.025, 0.05],
+    [0.391, 0.071],
+    [0.985, 0.029],
+  ]) {
+    k.box(w * u, 1.806, 0.119, w * span, 3.612, 0.219, cream)
     k.box(w * u, 0.269, 0.152, 0.202, 0.502, 0.256, navy)
   }
   display(k, 0.049 * w, 0.356 * w, 0.611, 2.205, cream)
@@ -209,24 +238,26 @@ function kettleWindows(k: Kit, w: number) {
     k.box(w * u, 1.407, 0.152, 0.106, 1.571, 0.172, cream)
     k.box(w * u, 2.114, 0.162, 0.162, 0.072, 0.19, cream)
   }
-  awning(k, 0.028 * w, 0.365 * w, 2.978)
+  awning(k, 0.028 * w, 0.365 * w, 2.978, true)
   // Four unequal transom lights above the wide pane. Only the first
   // mullion continues below the transom into the main display.
   display(k, 0.427 * w, 0.971 * w, 0.604, 2.322, cream)
   for (const u of [0.426, 0.553, 0.698, 0.839, 0.969]) k.box(w * u, 2.666, 0.136, 0.056, 0.65, 0.175, cream)
   k.box(w * 0.553, 1.481, 0.158, 0.099, 1.719, 0.151, cream)
   k.box(w * 0.689, 3.258, 0.167, w * 0.582, 0.465, 0.216, navy)
-  k.sign(w * 0.689, 3.242, 0.283, w * 0.533, 0.32, 'THE COPPER KETTLE', navy, '#edc390', 0, {
+  k.box(w * 0.689, 3.059, 0.274, w * 0.577, 0.035, 0.051, '#374553')
+  k.sign(w * 0.689, 3.242, 0.283, w * 0.533, 0.32, 'THE COPPER KETTLE', 'transparent', '#eab88a', 0, {
     border: false,
     raised: true,
-    weight: 600,
+    weight: 500,
     tracking: 0.058,
     height: 0.792,
   })
-  awning(k, 0.396 * w, 0.993 * w, 3.724)
-  cup(k, 0.181 * w, 0.643)
-  cup(k, 0.629 * w, 0.636)
-  sugar(k, 0.658 * w, 0.636)
+  awning(k, 0.396 * w, 0.993 * w, 3.724, true)
+  cup(k, 0.192 * w, 0.819)
+  cup(k, 0.629 * w, 0.786)
+  cup(k, 0.836 * w, 0.813)
+  sugar(k, 0.656 * w, 0.786)
   grate(k, 0.71 * w, 1.88)
 }
 
@@ -238,15 +269,51 @@ export function paradeJoinery(k: Kit, no: number, w: number) {
   if (no === 4) return kettleWindows(k, w)
   if (no === 5) {
     // Nomads sits in the narrow wedge beyond the change of street axis.
-    const blue = '#19243b'
+    const blue = '#1a3055'
     for (const x of [0.019, 0.981]) k.box(w * x, 1.775, 0.12, 0.149, 3.55, 0.215, blue)
+    for (const [u, span] of [
+      [0.053, 0.033],
+      [0.396, 0.027],
+      [0.954, 0.021],
+    ])
+      k.box(w * u, 1.526, 0.081, w * span, 3.052, 0.141, cream)
     k.box(w / 2, 3.56, 0.141, w, 0.108, 0.34, '#273457')
+    k.box(w / 2, 3.459, 0.159, w, 0.062, 0.208, '#31486f')
     k.box(w / 2, 3.277, 0.106, w * 0.928, 0.451, 0.16, blue)
-    k.sign(w / 2, 3.282, 0.191, w * 0.787, 0.32, 'NOMADS', blue, '#e5c293')
+    k.box(w / 2, 3.035, 0.126, w, 0.041, 0.228, cream)
+    k.box(0.227 * w, 2.983, 0.086, w * 0.314, 0.07, 0.164, cream)
+    for (const side of [-1, 1]) k.box(w * (0.5 + side * 0.177), 3.256, 0.207, 0.026, 0.387, 0.051, '#ead2a8')
+    k.sign(w / 2, 3.237, 0.201, w * 0.343, 0.26, 'NOMADS', 'transparent', '#e5c293', 0, {
+      border: false,
+      tracking: 0.065,
+    })
+    // A crescent and three peaks flank the name.
+    for (const t of [-1, 0, 1]) {
+      const x = 0.833 * w + t * 0.135
+      const z = t === 0 ? 0.2 : 0.196
+      k.tri([x - 0.135, 3.058, z], [x + 0.135, 3.058, z], [x, t === 0 ? 3.288 : 3.227, z], cream)
+    }
+    for (let i = 0; i < 10; i++) {
+      const a = 0.567 * Math.PI + i * 0.169 * Math.PI
+      k.box(
+        0.16 * w + Math.cos(a) * 0.092,
+        3.237 + Math.sin(a) * 0.092,
+        0.194,
+        0.058,
+        0.024,
+        0.009,
+        cream,
+        0,
+        0,
+        a + Math.PI / 2
+      )
+    }
     k.box(w * 0.228, 0.337, 0.066, w * 0.295, 0.256, 0.071, '#573c31')
     entrance(k, 0.078 * w, 0.376 * w, 2.913, cream, -1, 2)
     k.box(0.678 * w, 0.231, 0.123, w * 0.574, 0.467, 0.203, blue)
+    k.box(0.678 * w, 0.079, 0.234, w * 0.575, 0.089, 0.084, '#203c5c')
     display(k, 0.418 * w, 0.939 * w, 0.478, 2.99, cream)
+    nomadsDisplay(k, w)
   }
   if (no === 6) {
     const ochre = '#d9b972'

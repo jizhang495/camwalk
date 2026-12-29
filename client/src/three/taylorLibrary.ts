@@ -2,7 +2,7 @@ import type { Kit } from './kit'
 import { collegeGlazing } from './blocks/collegeGlazing'
 import { limestone } from './limestone'
 import { archRing, block, foil, light, plate, reveal, ribbon, type Pt } from './regional/bodleyMasonry'
-import { panel } from './wallPanel'
+import { panel, windowGlass } from './wallPanel'
 
 type Point = [number, number, number]
 
@@ -17,6 +17,13 @@ const darkBeds = 'stock:#ffe6b4:#3b291b:0.78'
 const dress = limestone('#c49762')
 const worn = limestone('#88613e', 0.29)
 const edge = limestone('#daa86f')
+// The exposed corner has pale, washed beds and much less ochre in the
+// dressings than the sheltered bank windows farther down Bene’t Street.
+const cornerStock = 'stock:#cee5ff:#747274:0.79'
+const streetStock = 'stock:#dbe8f4:#79736a:0.79'
+const cornerDress = limestone('#c7ae8f')
+const cornerEdge = limestone('#d2c9b7')
+const cornerShade = limestone('#8f8579', 0.32)
 const recess = limestone('#5b422f', 0.51)
 const oak = '#493322'
 const drain = 'enamel:#3c3938'
@@ -70,14 +77,18 @@ function lowerBrick(k: Kit, w: number, arches: Pt[][], east: boolean) {
     // between the corbel and the two hoods at the change of plane.
     const field = Math.max(0, Math.min(1, (y - 3.9) * 1.93))
     const soot = field * (0.21 + 0.18 * Math.cos(u * 6.2 + y) + 0.37 * runoff)
-    return Math.max(0.17, (deposit + Math.max(0, 1 - deposit) * 0.787 * bend) * (1 - 0.19 * underStops) - soot)
+    const light = Math.max(
+      0.17,
+      (deposit + Math.max(0, 1 - deposit) * 0.787 * bend) * (1 - 0.19 * underStops) - soot
+    )
+    return east ? light : 0.49 + light * 0.78
   }
   const p = ([x, y]: Pt): Point => [x, y, 0.144]
   const base = arches[0][0][1]
   const face = (a: Pt, b: Pt, c: Pt) => {
     const washed = east && a[0] >= arches[1][1][0] && a[0] < arches[2][0][0] && c[1] <= 3.158
     const deep = c[1] < 1.86 && Math.abs((a[0] + b[0]) / 2 - centre) > 0.315
-    const finish = washed ? (deep ? darkBeds : washedPier) : stained
+    const finish = !east ? streetStock : washed ? (deep ? darkBeds : washedPier) : stained
     // The photograph shows about 18 courses below the lowest roll.
     // Fit the taller beds between the sill and the corbel only.
     const uv = ([x, y]: Pt): Pt => [x + course, washed ? base + 0.72 * (y - base) : y]
@@ -227,15 +238,21 @@ const streetGlass = [
   ['#767875', '#858988', '#646964'],
   ['#826953', '#78654c', '#666157'],
 ]
+// The western windows face the open street. Keep the sky probe, without
+// the measured Bene’t Street reflection or its opposite shopfronts.
+const westGlass = ['#9babb2', '#a69e8c', '#b5aa96', '#8c979b', '#989889']
 
 function pane(k: Kit, x: number, a: number, b: number, bay: number, j: number) {
-  const glass = 'streetWindow:' + streetGlass[bay][j]
+  const west = bay >= streetGlass.length
+  const glass = west
+    ? 'glass:' + westGlass[(bay + j * 2) % westGlass.length]
+    : 'streetWindow:' + streetGlass[bay][j]
   const tilt = 0.005 * Math.cos(5.36 * bay + 1.439 * j)
   // U follows the two wall planes, with the opposite sash centred from
   // the close photograph. V is the perpendicular distance in metres from
   // each bay to No. 9 or the Chop House, including the turn at the corner.
   const origin = (bay < 3 ? 0 : Math.hypot(9.69, 3.75)) - 9.31
-  const across = [8.67, 8.75, 8.93, 9.29, 9.9][bay]
+  const across = west ? 0 : [8.67, 8.75, 8.93, 9.29, 9.9][bay]
   const steps = j === 1 ? 4 : 2
   const line = (y: number, strength: number) =>
     Array.from({ length: steps + 1 }, (_, i) => {
@@ -244,7 +261,7 @@ function pane(k: Kit, x: number, a: number, b: number, bay: number, j: number) {
       // The short chords tuck into the timber rebate under the arch.
       const h = y || crown(0, u) + 0.008
       const p: Point = [x + u, h, 0.041 + tilt * (u - (a + b) / 2) + (h - 2.36) * 0.001]
-      const uv: Pt = [x + u + origin, across]
+      const uv: Pt = west ? [x + u, h] : [x + u + origin, across]
       const variation = j === 1 ? 0.18 : 0.49
       const shade = 1 - 0.24 * (2 * t - 1) ** 2 + variation * mottling(i + bay, j + y)
       return { p, uv, light: strength * shade }
@@ -286,12 +303,20 @@ function archFace(k: Kit, outside: Pt[], mouth: Pt[], bay: number) {
       return { p: [x, y, 0.158], uv: [2 * x, 2 * y], value: gain + (jamb ? 0.88 : 0.6) * patch }
     }
     for (let n = 0; n < steps; n++) {
-      cut(k, stone(outside, n), stone(outside, n + 1), stone(mouth, n + 1), stone(mouth, n), edge)
+      cut(
+        k,
+        stone(outside, n),
+        stone(outside, n + 1),
+        stone(mouth, n + 1),
+        stone(mouth, n),
+        bay >= 3 ? cornerEdge : edge
+      )
     }
   }
 }
 
 function hall(k: Kit, x: number, i: number) {
+  const trim = i >= 3 ? cornerDress : dress
   const glass = segment(x, 0)
   const frame = segment(x, 0.055)
   const mouth = segment(x, 0.153)
@@ -313,7 +338,7 @@ function hall(k: Kit, x: number, i: number) {
     )
     panel(k, u, 1.739 + 0.148 * Math.sin(i * 3.44 + s), 0.164, 0.148, 0.009, worn)
   }
-  reveal(k, mouth, frame, 0.158, 0.082, dress, 0.53)
+  reveal(k, mouth, frame, 0.158, 0.082, trim, 0.53)
   plate(k, frame, [glass], 0.076, oak)
   reveal(k, glass, glass, 0.076, 0.04, oak)
 
@@ -346,14 +371,14 @@ function hall(k: Kit, x: number, i: number) {
     k.box(x + u, sill + h / 2, 0.115, 0.044, h, 0.018, '#685340')
     panel(k, x + u - 0.016, sill + h / 2, 0.127, 0.009, h, '#94765a')
   }
-  block(k, x, 0.81, 0.943, 2.625, 0.14, 0.204, edge, true)
+  block(k, x, 0.81, 0.943, 2.625, 0.14, 0.204, i >= 3 ? cornerEdge : edge, true)
 
   // The narrow projecting bead is lighter than the dirt on the
   // underside of the hood. Return it vertically into the carved stops.
   const stop = 1.331
   const hood: Pt[] = [[x + stop, 3.462], ...segment(x, 0.361).slice(2), [x - stop, 3.462]]
-  ribbon(k, hood, 0.07, 0.131, 0.224, worn)
-  ribbon(k, hood, 0.036, 0.219, 0.245, dress)
+  ribbon(k, hood, 0.07, 0.131, 0.224, i >= 3 ? cornerShade : worn)
+  ribbon(k, hood, 0.036, 0.219, 0.245, trim)
   for (const s of [-1, 1]) {
     if ((i === 1 && s === 1) || (i === 2 && s === -1)) continue
     headStop(k, x + s * stop, i === 3 && s === -1 ? 0.76 : -0.17 * s)
@@ -363,11 +388,20 @@ function hall(k: Kit, x: number, i: number) {
 
 // Each upper light has its own cusped head. White joinery and curtains
 // sit behind the stone webs, which cast the deeper shade in the corners.
-function upper(k: Kit, x: number, y: number, z: number, count: number, seed: number): Pt[] {
+function upper(k: Kit, x: number, y: number, z: number, count: number, seed: number, openStreet = false): Pt[] {
   const pitch = 0.749
   const width = count * pitch
   const arch = { x, sill: y, w: width + 0.28, spring: y + 2.21, apex: y + 3.34 }
   const outer = archRing(arch, 0, 0.13, 5)
+  // The three lights over the dial have a shallow hood following their
+  // heads. The paired opening above them retains a high pointed arch.
+  const clock = openStreet && count === 3
+  if (clock) {
+    for (let i = 2; i < outer.length; i++) {
+      const t = 1 - (2 * (i - 2)) / (outer.length - 3)
+      outer[i] = [x + (arch.w * t) / 2, y + 2.945 - 0.25 * t * t]
+    }
+  }
   const openings: Pt[][] = []
   const w = pitch - 0.134
   for (let i = 0; i < count; i++) {
@@ -376,25 +410,45 @@ function upper(k: Kit, x: number, y: number, z: number, count: number, seed: num
     const shape = light(u, w, y, spring, spring + 0.57, 0.28)
     const index = seed + i
     openings.push(shape)
-    plate(k, shape.slice(2), [], z - 0.103, 'glass:#82919e')
-    collegeGlazing(k, u, (y + spring) / 2, z - 0.103, w, spring - y, {
-      seed: index,
-      style: 'sash',
-      curtain: index % 5 === 0 ? 'drawn' : 'open',
-      rail: 0.57,
-    })
+    // Break up the brightest pair with a grey fold on one side and a
+    // little less sky in the other. Keep the three lower lights clear.
+    const sky = !openStreet ? 'glass:#82919e' : seed === 25 ? 'glass:#a7baca' : 'glass:#bfced8'
+    plate(k, shape.slice(2), [], z - 0.103, sky)
+    if (openStreet && (clock || index % 5 !== 0)) {
+      // These sashes face the open sky above the wall opposite. Keep the
+      // lower pane a little greyer under the white meeting rail.
+      const low =
+        clock && i === 1 ? 'glass:#bac9d1' : ['glass:#b6babc', 'glass:#a3afb8', 'glass:#acbdc1'][index % 3]
+      windowGlass(k, u, y + 0.586, z - 0.103, w, 1.172, 0, true, low)
+      windowGlass(k, u, y + 1.6135, z - 0.103, w, 0.883, 0, false, sky)
+    } else {
+      collegeGlazing(k, u, (y + spring) / 2, z - 0.103, w, spring - y, {
+        seed: index,
+        style: 'sash',
+        curtain: index % 5 === 0 ? 'drawn' : 'open',
+        curtainTint: openStreet && index === 25 ? 'glass:#a8afae' : undefined,
+        rail: 0.57,
+      })
+    }
     for (const side of [-1, 1]) {
       block(k, u + side * (w / 2 - 0.021), y, spring, 0.043, z - 0.117, z - 0.076, '#f4eee7')
     }
     k.box(u, y + 1.172, z - 0.092, w, 0.049, 0.049, '#eae7de')
   }
-  const foilLight = foil(x, y + 2.882, 0.192, 4, 0, 3)
-  openings.push(foilLight)
-  plate(k, foilLight, [], z - 0.103, 'glass:#343435')
-  plate(k, outer, openings, z, dress)
-  for (const hole of openings) reveal(k, hole, hole, z, 0.115, edge)
-  ribbon(k, outer.slice(2), 0.084, z - 0.012, z + 0.084, worn)
-  k.box(x, y - 0.069, z, width + 0.455, 0.118, 0.202, edge)
+  const lip = openStreet ? cornerEdge : edge
+  for (const offset of clock ? [-pitch / 2, pitch / 2] : [0]) {
+    const hole = foil(x + offset, y + (clock ? 2.642 : 2.882), clock ? 0.127 : 0.192, 4, 0, 3)
+    openings.push(hole)
+    plate(k, hole, [], z - 0.103, 'glass:#343435')
+  }
+  plate(k, outer, openings, z, openStreet ? cornerDress : dress)
+  for (const hole of openings) reveal(k, hole, hole, z, 0.115, lip)
+  ribbon(k, outer.slice(2), 0.084, z - 0.012, z + 0.084, openStreet ? cornerShade : worn)
+  if (openStreet) {
+    ribbon(k, outer.slice(2), 0.044, z + 0.077, z + 0.115, lip)
+    for (const shape of openings.slice(0, count)) ribbon(k, shape.slice(2), 0.038, z - 0.016, z + 0.04, lip)
+  }
+  k.box(x, y - 0.069, z, width + 0.455, 0.118, 0.202, lip)
   return outer
 }
 
@@ -628,12 +682,12 @@ function oriel(k: Kit, x: number) {
 
 // A paler expanse of stock brick runs round the bend beside the oriel.
 // The change is confined to the storey between the two string courses.
-function upperCorner(k: Kit, left: number, right: number, east: boolean) {
+function upperCorner(k: Kit, left: number, right: number) {
   const n = Math.ceil((right - left) / 0.28)
   const point = (i: number, y: number): StoneSample => {
     const x = left + (right - left) * (i / n)
-    const bend = x - (east ? right : left)
-    const width = east ? x - left : right - x
+    const bend = x - right
+    const width = x - left
     const wash = Math.min(1, width * 2.25, 2.5 * (y - 5.155), 1.3 * (9.22 - y))
     const stain = 0.32 * Math.cos(7 * bend - y) + 0.55 * mottling(bend, y)
     return { p: [x, y, 0.144], uv: [x, y], value: 1 + wash * (1.02 + stain) }
@@ -647,7 +701,204 @@ function upperCorner(k: Kit, left: number, right: number, east: boolean) {
   }
 }
 
-export function taylorLibrary(k: Kit, w: number, face: 'library' | 'inner') {
+// The white brick at the exposed end is several shades lighter than
+// under the oriel. Run the same courses through the spandrels and darken
+// the few beds immediately beneath each ledge. Each opening runs from
+// lower left to lower right, then around the head towards the left.
+function exposedBrick(k: Kit, start: number, end: number, low: number, high: number, holes: Pt[][]) {
+  const point = (x: number, y: number): StoneSample => {
+    const drip = Math.max(0, 1 - (high - y) / 0.5)
+    const weather = 0.17 * Math.sin(x * 4.2 + y * 0.73) + 0.32 * mottling(x, y)
+    const wash = low < 1 ? 1.45 : 1.99
+    return { p: [x, y, 0.144], uv: [x, y], value: wash + weather - 0.52 * drip }
+  }
+  const band = (a: Pt, b: Pt, y: number) =>
+    cut(k, point(...a), point(...b), point(b[0], y), point(a[0], y), streetStock)
+  const pier = (l: number, r: number) => {
+    const n = Math.ceil((r - l) / 0.47)
+    for (let j = 0; j < n; j++) {
+      const x = l + (j * (r - l)) / n,
+        u = l + ((j + 1) * (r - l)) / n
+      let y = low
+      for (const h of [low + 0.63, high - 1.63, high - 0.52, high]) {
+        band([x, y], [u, y], h)
+        y = h
+      }
+    }
+  }
+  let x = start
+  for (const hole of holes) {
+    const [l, sill] = hole[0],
+      r = hole[1][0]
+    pier(x, l)
+    band([l, low], [r, low], sill)
+    for (let i = 3; i < hole.length; i++) band(hole[i], hole[i - 1], high)
+    x = r
+  }
+  pier(x, end)
+}
+
+// The photograph resolves two gable ends above the paired lights. Both
+// copings stay below the 15.1 m roof samples behind them. The narrow
+// parapets do not replace or lift the surveyed roof.
+function bankGable(k: Kit, x: number, z: number, half: number) {
+  const foot = 13.18,
+    apex = 14.716
+  const rake: Pt[] = [
+    [x - half, foot],
+    [x, apex],
+    [x + half, foot],
+  ]
+  const [l, tip, r] = rake
+  const p = ([u, y]: Pt, d: number): Point => [u, y, z - d]
+  k.tri(p(l, 0), p(r, 0), p(tip, 0), cornerStock, [l, r, tip], [1.91, 1.85, 1.25])
+  k.tri(p(r, 0.325), p(l, 0.325), p(tip, 0.325), cornerStock, [r, l, tip])
+  ribbon(k, rake, 0.124, z - 0.36, z + 0.052, cornerShade)
+  ribbon(k, rake, 0.069, z + 0.049, z + 0.097, cornerEdge)
+}
+
+// Tapered weatherings at each end of the old portal cornice. Keep their
+// feet on the existing 4.28 m cap, clear of the clock and its lettering.
+function clockWeathering(k: Kit, side: number) {
+  const base: Pt[] = [
+    [-0.54, -0.38],
+    [-0.54, 0.365],
+    [0, 0.538],
+    [0.54, 0.365],
+    [0.54, -0.38],
+  ]
+  const finish = limestone('#948f86', 0.42)
+  const point = (j: number, h: number, rim: number): StoneSample => {
+    const [x, z] = base[j]
+    const span = 1 - h * 0.94 + rim
+    const p: Point = [side * (1.6 + h * 0.068) + span * x, 4.573 + 0.703 * h, 0.323 + span * (z - 0.323)]
+    return { p, uv: [0.52 * j, h], value: 0.85 + 0.4 * h + 0.15 * mottling(j, h) }
+  }
+  let low = 0
+  for (const high of [0.19, 0.46, 0.77, 1]) {
+    for (let j = 1; j < base.length; j++) {
+      const a = point(j - 1, low, 0.025),
+        b = point(j, low, 0.025)
+      cut(k, a, b, point(j, high, 0), point(j - 1, high, 0), finish)
+      cut(k, point(j - 1, low, 0), point(j, low, 0), b, a, cornerShade)
+      if (high === 1) k.tri(point(j - 1, high, 0).p, point(j, high, 0).p, [side * 1.668, 5.307, 0.293], finish)
+    }
+    low = high
+  }
+}
+
+// Small relief in the otherwise blind pier next to the drain. Only
+// the frame and three raised horizontal courses resolve in the source.
+function pierRelief(k: Kit, x: number) {
+  for (const s of [-1, 1]) {
+    block(k, x + s * 0.342, 6.47, 7.91, 0.103, 0.14, 0.23, cornerDress)
+    k.box(x, 7.19 + s * 0.677, 0.197, 0.808, 0.105, 0.141, cornerEdge)
+  }
+  panel(k, x, 7.19, 0.148, 0.594, 1.28, cornerShade)
+  for (const y of [6.81, 7.19, 7.57]) {
+    const line: Pt[] = [
+      [x - 0.23, y + 0.045],
+      [x - 0.115, y - 0.009],
+      [x + 0.13, y + 0.025],
+      [x + 0.207, y - 0.04],
+    ]
+    ribbon(k, line, 0.115, 0.146, 0.239, cornerDress)
+    for (const s of [-1, 1]) block(k, x + 0.134 * s, y - 0.118, y + 0.028, 0.064, 0.144, 0.219, cornerEdge)
+  }
+}
+
+// The 2016 photograph shows three lights over the bank entrance, then two
+// above the string. The bay sits on the clock surround's existing cornice.
+// In the west wall's coordinates, the dial axis is at (−1.977, −1.168).
+function clockBay(k: Kit) {
+  k.at(-1.977, 0, -1.168, -0.823, () => {
+    const ashlar = limestone('#cbbfad')
+    const apron = limestone('#bca88d', 0.09)
+    const bottom = 4.573,
+      top = 13.2
+    const front = 0.248,
+      half = 1.68
+    bankGable(k, 0, front, 1.479)
+    const lights = [upper(k, 0, 5.565, front, 3, 18, true), upper(k, 0, 9.47, front, 2, 25, true)]
+    // The short apron lies in the shadow of the sill and picks up the
+    // warmer stone of the portal. Its joint falls behind the string.
+    plate(k, rectangle(0, 2 * half, bottom, 5.196), [], front, apron)
+    plate(k, rectangle(0, 2 * half, 5.196, top), lights, front, ashlar)
+    // Short cheeks meet the two brick faces. Close the projecting stone
+    // over the clock and under the roof without covering the lights.
+    const outline: Pt[] = [
+      [-2.648, -0.839],
+      [-half, front],
+      [half, front],
+      [2.306, -0.558],
+    ]
+    for (let j = 1; j < outline.length; j++) {
+      const [x, z] = outline[j - 1],
+        [u, v] = outline[j]
+      const width = Math.hypot(u - x, v - z)
+      k.at(x, 0, z, Math.atan2(z - v, u - x), () => {
+        if (j !== 2) {
+          plate(k, rectangle(width / 2, width, bottom, 5.196), [], 0, apron)
+          plate(k, rectangle(width / 2, width, 5.196, top), [], 0, ashlar)
+        }
+        for (const y of [4.63, 5.196, 9.22, 13.18]) {
+          k.box(width / 2, y - 0.057, 0.016, width + 0.046, 0.045, 0.101, cornerShade)
+          k.box(width / 2, y, 0.028, width + 0.082, 0.083, 0.134, cornerEdge)
+        }
+      })
+      k.tri([x, bottom, z], [0, bottom, -0.14], [u, bottom, v], worn)
+      k.tri([x, top, z], [u, top, v], [0, top, -0.14], 'slate:#827e77')
+    }
+    for (const s of [-1, 1]) {
+      block(k, s * (half - 0.073), 4.631, top, 0.148, front - 0.028, front + 0.053, cornerDress)
+      clockWeathering(k, s)
+    }
+    // Small carved flower on the apron below the three-light opening.
+    const flower = foil(0, 4.919, 0.174, 4)
+    plate(k, flower, [], front + 0.008, worn)
+    ribbon(k, [...flower, flower[0]], 0.035, front, front + 0.046, edge)
+    plate(k, foil(0, 4.919, 0.096, 4, Math.PI / 4), [], front + 0.027, dress)
+  })
+}
+
+// Panoramax 301583d3-1e79-487b-8be4-64fa16eac19d, kkbbxym, 10 December
+// 2025, confirms the dark transoms and low arches on the clock's right.
+// Retain the previous four bay axes along this 14.47 m elevation. Details
+// farther south are inferred from the bank's other elevations.
+function trumpington(k: Kit, w: number) {
+  clockBay(k)
+  const bays = Array.from({ length: 4 }, (_, i) => ((i + 0.5) * w) / 4)
+  const arches = bays.map((x, i) => hall(k, x, streetGlass.length + i))
+  exposedBrick(k, 0, w, 0.64, 5.196, arches)
+  const first = bays.map((x, i) => upper(k, x, 5.354, 0.144, 2, 16 + 3 * i, true))
+  const high = bays.map((x, i) => upper(k, x, 9.47, 0.144, 2, 28 + 3 * i, true))
+  exposedBrick(k, 0, w, 5.196, 9.22, first)
+  exposedBrick(k, 0, w, 9.22, 13.13, high)
+  for (const u of [0.009, w - 0.009]) block(k, u, 0.64, 13.13, 0.018, -0.021, 0.141, streetStock)
+  for (const y of [0.665, 5.196, 9.22]) {
+    k.box(w / 2, y - 0.069, 0.151, w, 0.047, 0.14, cornerShade)
+    k.box(w / 2, y, 0.126, w, 0.094, 0.251, cornerEdge)
+  }
+  // The short guard sits on the stone base inside its drip line. Only
+  // the first two bays can be seen in the view past the clock.
+  const iron = 'enamel:#232426'
+  const span = w / 2 - 0.45
+  for (const y of [0.752, 1.061]) k.box(w / 4, y, 0.229, span, 0.031, 0.044, iron)
+  for (let i = 0; i <= 50; i++) {
+    const x = 0.225 + (i * span) / 50
+    const width = i % 25 === 0 ? 0.042 : 0.022
+    k.box(x, 0.904, 0.229, width, 0.416, 0.03, iron)
+    const tip: Point = [x, 1.185, 0.229]
+    const l: Point = [x - 0.033, 1.11, 0.229]
+    const r: Point = [x + 0.033, 1.11, 0.229]
+    const ridge: Point = [x, 1.083, 0.25]
+    k.tri(l, ridge, tip, iron)
+    k.tri(ridge, r, tip, iron)
+  }
+}
+
+export function taylorLibrary(k: Kit, w: number, face: 'library' | 'inner' | 'trumpington') {
+  if (face === 'trumpington') return trumpington(k, w)
   const east = face === 'library'
   const n = east ? 3 : 2
   const pitch = w / n
@@ -658,21 +909,27 @@ export function taylorLibrary(k: Kit, w: number, face: 'library' | 'inner') {
   lowerBrick(k, w, arches, east)
   // The projecting bay has a brick back at the upper floor. The pair
   // to its west is set into the turn towards the Corpus Clock.
-  const first = upper(k, pitch / 2, 5.354, 0.144, 2, east ? 7 : 10)
-  const left = east ? 0 : 0.76
-  const right = east ? orielCentre(pitch) + 1.43 : w
-  plate(k, rectangle((left + right) / 2, right - left, 5.155, 9.22), [first], 0.144, stock)
-  upperCorner(k, east ? right : 0, east ? w : left, east)
-  const high = [upper(k, pitch / 2, 9.47, 0.144, 2, east ? 11 : 14)]
+  const first = upper(k, pitch / 2, 5.354, 0.144, 2, east ? 7 : 10, !east)
+  if (east) {
+    const right = orielCentre(pitch) + 1.43
+    plate(k, rectangle(right / 2, right, 5.155, 9.22), [first], 0.144, stock)
+    upperCorner(k, right, w)
+  } else {
+    exposedBrick(k, 0, w, 5.155, 9.22, [first])
+    pierRelief(k, 1.5 * pitch)
+    bankGable(k, pitch / 2, 0.144, 1.292)
+  }
+  const high = [upper(k, pitch / 2, 9.47, 0.144, 2, east ? 11 : 14, !east)]
   if (east) high.push(upper(k, orielCentre(pitch), 9.47, 0.144, 2, 14))
-  plate(k, rectangle(w / 2, w, 9.22, 13.2), high, 0.144, stock)
+  if (east) plate(k, rectangle(w / 2, w, 9.22, 13.2), high, 0.144, stock)
+  else exposedBrick(k, 0, w, 9.22, 13.2, high)
   // Close the thin returns to the shell at the street ends and the bend.
   for (const u of [0.009, w - 0.009]) block(k, u, 0.55, 13.2, 0.018, -0.021, 0.141, stock)
   k.box(w / 2, -0.145, 0.069, w, 1.47, 0.187, worn)
   k.box(w / 2, 0.568, 0.099, w, 0.118, 0.189, dress)
   for (const y of [5.196, 9.22, 13.202]) {
-    k.box(w / 2, y - 0.069, 0.151, w, 0.047, 0.14, worn)
-    k.box(w / 2, y, 0.126, w, 0.094, 0.251, edge)
+    k.box(w / 2, y - 0.069, 0.151, w, 0.047, 0.14, east ? worn : cornerShade)
+    k.box(w / 2, y, 0.126, w, 0.094, 0.251, east ? edge : cornerEdge)
   }
   if (east) oriel(k, orielCentre(pitch))
   const x = east ? 0.154 : w - 0.184

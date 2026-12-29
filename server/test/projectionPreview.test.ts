@@ -3,10 +3,10 @@ import { test } from 'node:test'
 import { PerspectiveCamera, PlaneGeometry, Scene, Texture, type WebGLRenderer } from 'three'
 import { BitmapDecoder } from '../../client/src/three/bitmapDecoder'
 
-test('The Parade keeps the full wall until a smaller bitmap is ready and still wanted', async (t) => {
-  const file = '/parade-photo/6.jpg'
-  const preview = '/assets/preview-6.webp'
-  const full = '/assets/scene-6.webp'
+test('The chapel keeps the full wall until a smaller bitmap is ready and still wanted', async (t) => {
+  const file = '/chapel/east-wall.jpg'
+  const preview = '/assets/preview-east-wall.webp'
+  const full = '/assets/scene-east-wall.webp'
   const urls: string[] = []
   class Image {
     onload?: () => void

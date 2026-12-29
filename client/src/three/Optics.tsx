@@ -9,7 +9,6 @@ import {
   releaseSharedTextures,
   flintProgram,
   pointedWallProgram,
-  shopGlass,
   streetFacePrograms,
 } from './materials'
 import { chapelProjection } from './ChapelPhoto'
@@ -238,7 +237,6 @@ export function travelPrograms() {
       geometry,
       new T.MeshStandardMaterial({ map, emissiveMap: map, transparent: true, depthWrite: false })
     ),
-    new T.Mesh(geometry, shopGlass(map)),
     // The chapel pictures can resolve after the opening compile. Use
     // placeholder samplers for both the projection and the stone returns.
     new T.Mesh(geometry, chapelProjection(map, 1, 0, map)),

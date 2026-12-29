@@ -21,7 +21,7 @@ import {
   renderStreet,
 } from '../../client/src/three/renderStreet'
 import { onArrivalFrame } from '../../client/src/three/districtPlan'
-import { flintProgram, nightGlow, shopGlass } from '../../client/src/three/materials'
+import { flintProgram } from '../../client/src/three/materials'
 
 test('The travel shader reserves flint without starting a scan download', () => {
   const placeholder = new Texture()
@@ -30,23 +30,6 @@ test('The travel shader reserves flint without starting a scan download', () => 
   assert.equal(material.map, placeholder)
   assert.equal(material.normalMap, placeholder)
   assert.equal(material.roughnessMap, placeholder)
-  material.dispose()
-  placeholder.dispose()
-})
-
-test('The travel placeholder compiles the glazed shopfront with the shared lighting uniform', () => {
-  const placeholder = new Texture()
-  const material = shopGlass(placeholder)
-  const shader = {
-    uniforms: {},
-    vertexShader: '#include <begin_vertex>',
-    fragmentShader: '#include <roughnessmap_fragment>\n#include <emissivemap_fragment>',
-  } as Parameters<typeof material.onBeforeCompile>[0]
-  material.onBeforeCompile(shader, {} as WebGLRenderer)
-  assert.equal(material.map, placeholder)
-  assert.equal(shader.uniforms.nightGlow, nightGlow)
-  assert.match(shader.vertexShader, /elevation=localY/)
-  assert.match(shader.fragmentShader, /nightGlow\*glass/)
   material.dispose()
   placeholder.dispose()
 })

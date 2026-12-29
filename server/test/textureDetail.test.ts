@@ -21,7 +21,7 @@ import { focusLens } from '../../client/src/three/zoom'
 // Here we can control the exact drawing-buffer size, lens and travel frames.
 test('zoom resolves individual surfaces, shares slots and abandons stale requests', async (t) => {
   const slateFile = '/materials/slate-diff.jpg'
-  const files = ['/normal.jpg', '/rough.jpg', '/shop.jpg', '/parade-photo/4.jpg']
+  const files = ['/normal.jpg', '/rough.jpg', '/shop.jpg', '/chapel/east-wall.jpg']
   const extra = Array.from({ length: 6 }, (_, i) => '/distant-' + i + '.jpg')
   const sources = [...files.slice(0, 3), ...extra, files[3]]
   const urls = Object.fromEntries(sources.map((file, i) => [file, '/preview-' + i + '.webp']))
@@ -205,7 +205,7 @@ test('zoom resolves individual surfaces, shares slots and abandons stale request
   assert.deepEqual(active(), [])
   assert(!requests.some((r) => r.url === files[3]))
 
-  // At the reverse Parade start the corner may be visible for three
+  // At the Parade start the chapel wall may be visible for three
   // seconds before Chrome reaches its image. Keep it while the preview
   // queue is moving, but bypass it if the transfer really does stall.
   const finish = beginTextureDetail()

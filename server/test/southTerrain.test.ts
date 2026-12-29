@@ -10,7 +10,13 @@ import { campkins } from '../../client/src/three/Campkins'
 import { chapelSurvey } from '../../client/src/three/ChapelPhoto'
 import { buildingLevel } from '../../client/src/three/foundations'
 import { build, disposeGroup, Kit, rigid, terrain } from '../../client/src/three/kit'
-import { campkinsFront, hasParadeFront, paradePhotos, shoppeFront } from '../../client/src/three/ParadePhoto'
+import {
+  campkinsFront,
+  hasParadeFront,
+  innerFront,
+  paradeFronts,
+  shoppeFront,
+} from '../../client/src/three/ParadePhoto'
 import { paradeShoppe } from '../../client/src/three/ParadeShoppe'
 import { wilfredsFront } from '../../client/src/three/Wilfreds'
 import { paradeForecourt } from '../../client/src/three/ParadeWall'
@@ -63,15 +69,15 @@ test('The gate forecourt follows the survey through the passage without a second
 test('King’s Parade shop thresholds sit within a step of the adjoining street', () => {
   const { points } = city.buildings.find(({ id }) => id === primavera.id)!
   const gallery = { site: primavera.id, wall: [points.at(-1)!, points[0]] }
-  // The Copper Kettle and Indelibly both face the Parade along their first edge.
-  const modelled = ['w134519859', 'w134519861'].map((site) => ({
+  // The Wine Merchants, Copper Kettle and Indelibly face the Parade along their first edge.
+  const modelled = ['w134519864', 'w134519859', 'w134519861'].map((site) => ({
     site,
     wall: city.buildings.find(({ id }) => id === site)!.points.slice(0, 2),
   }))
   for (const {
     site,
     wall: [a, b],
-  } of [campkinsFront, shoppeFront, wilfredsFront, gallery, ...modelled, ...paradePhotos]) {
+  } of [campkinsFront, shoppeFront, innerFront, wilfredsFront, gallery, ...modelled, ...paradeFronts]) {
     const floor = buildingLevel(site)
     for (let i = 0; i <= 20; i++) {
       const x = a[0] + ((b[0] - a[0]) * i) / 20
@@ -88,7 +94,7 @@ for (const [model, required] of [
   test(`${model.name} has one frontage at the same anchor in the walk and standalone export`, () => {
     const site = city.buildings.find(({ id }) => id === model.id)!
     const floor = buildingLevel(site.id)
-    assert.ok(!paradePhotos.some(({ site: id }) => id === site.id))
+    assert.ok(!hasParadeFront(site.id))
     function frontage(scope: Kit['scope']) {
       const k = new Kit(scope)
       const signs: string[] = []
@@ -125,6 +131,16 @@ for (const [model, required] of [
   })
 }
 
+test('Both Parade fronts at the bend meet each other and the Inner Space wall', () => {
+  const [cafe, nomads] = paradeFronts
+  assert.equal(cafe.site, 'w134519868')
+  assert.equal(nomads.site, 'w134519870')
+  assert.equal(nomads.site, innerFront.site)
+  assert.ok(hasParadeFront(cafe.site) && hasParadeFront(nomads.site))
+  assert.deepEqual(nomads.wall[0], innerFront.wall[1])
+  assert.deepEqual(nomads.wall[1], cafe.wall[0])
+})
+
 test('Campkins leaves St Edward’s Passage clear and stops at the newsagent', (t) => {
   t.mock.method(TextureLoader.prototype, 'load', () => new Texture())
   const [a, b] = campkinsFront.wall
@@ -136,7 +152,6 @@ test('Campkins leaves St Edward’s Passage clear and stops at the newsagent', (
     assert.deepEqual(shoppeFront.wall[0], b)
     assert.equal(shoppeFront.site, campkinsFront.site)
     assert.ok(hasParadeFront(campkinsFront.site))
-    assert.ok(!paradePhotos.some(({ site }) => site === campkinsFront.site))
     const width = length(...shoppeFront.wall)
     const neighbour = build((k) => paradeShoppe(k, width))
     try {

@@ -127,13 +127,7 @@ export function preloadSurfaceColours() {
     texture(name, 'rough')
   }
   for (const name of Object.keys(spans)) if (!late.has(name)) texture(name)
-  if (progressiveTextures) {
-    for (const file of Object.values(skyline)) photo(file)
-    // A busy Parade can also start facing south towards Bene’t Street.
-    // Warm the two small plates at the corner before the district mounts.
-    photo('/benet/corner.jpg')
-    photo('/benet/library.jpg')
-  }
+  if (progressiveTextures) for (const file of Object.values(skyline)) photo(file)
 }
 
 export function configurePhoto(map: T.Texture, file: string, url = textureURL(file)) {
@@ -972,33 +966,6 @@ export function surface(name: string, instanced = false): T.Material {
     return mat
   }
   return scanSurface(name, instanced)
-}
-
-// The glazing on Bene’t Street joins the first view from Silver Street.
-// Keep one compiled variant available without reserving any real image.
-export function shopGlass(map: T.Texture) {
-  const mat = new T.MeshStandardMaterial({ map })
-  mat.onBeforeCompile = (s) => {
-    s.uniforms.nightGlow = nightGlow
-    s.vertexShader =
-      'attribute float localY; varying float elevation;\n' +
-      s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nelevation=localY;')
-    s.fragmentShader =
-      'varying float elevation; uniform float nightGlow;\n' +
-      s.fragmentShader
-        .replace(
-          '#include <roughnessmap_fragment>',
-          `#include <roughnessmap_fragment>
- float glass=(1.-smoothstep(.05,.23,sampledDiffuseColor.g))*smoothstep(.35,.8,elevation)*(1.-smoothstep(2.9,3.7,elevation));
- roughnessFactor=mix(roughnessFactor,.23,glass);`
-        )
-        .replace(
-          '#include <emissivemap_fragment>',
-          `#include <emissivemap_fragment>
- totalEmissiveRadiance+=nightGlow*glass*(diffuseColor.rgb+.054)*vec3(.95,.568,.264);`
-        )
-  }
-  return mat
 }
 
 // Shader preparation happens before uploads start. Match the real scan's

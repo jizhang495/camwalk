@@ -5,10 +5,18 @@
       "address": "10 Bene’t Street, Corpus Christi College, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Bene%27t_Street_-_View_South.jpg",
       "windows": "Txllxt TxllxT’s view of 12 September 2010 shows dark frames, two transoms and narrow sidelights under shallow arches, carved hood stops and a projecting upper bay on a shield in a quatrefoil. N Chadwick’s corner view of 9 January 2016 shows paired upper lights and the string courses at https://www.geograph.org.uk/photo/4935544. Historic England identifies the former bank and its white brick and stone dressings at https://historicengland.org.uk/listing/the-list/list-entry/1122620."
+    },
+    {
+      "name": "Taylor Library, Corpus Clock and Trumpington Street",
+      "address": "Corpus Christi College, corner of Bene’t Street and Trumpington Street, Cambridge",
+      "source": "https://panoramax.openstreetmap.fr/#focus=pic&pic=301583d3-1e79-487b-8be4-64fa16eac19d&seq=0218faff-1940-4e0b-960c-e1995c390769",
+      "windows": "The evening photograph by kkbbxym on 10 December 2025 shows low arched openings with dark transoms and pointed iron railings beside the Corpus Clock. N Chadwick’s view of 9 January 2016 shows three lights over the former bank portal, a pair above, tapered stone caps, a small relief and two gabled window bays at https://www.geograph.org.uk/photo/4935544."
     }
   ],
   "issues": [
     "The two wall lines and 13.2 m eaves follow the mapped footprint and EA survey. The close view crops the ends, so the five-bay spacing, shield position, projection depth and upper window sequence are estimates. The carved heads and shield are simplified.",
-    "The independent Corpus Clock model occupies the chamfer. The Trumpington Street elevation still uses photographic panels."
-  ]
+    "The independent clock and its portal remain on the chamfer. The upper bay projection, carved panel and gable profiles are estimates. EA roof samples reach about 15.1 m behind the gables but do not resolve their thin outer edges.",
+    "The photographs show only the start of the 14.47 m Trumpington Street return. The four existing bay axes, paired upper lights, hood carvings and glass tones farther south are estimates."
+  ],
+  "lastVerified": "2026-12-29"
 }

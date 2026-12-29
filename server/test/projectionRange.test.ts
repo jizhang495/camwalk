@@ -3,9 +3,9 @@ import { test } from 'node:test'
 import { PerspectiveCamera, PlaneGeometry, Scene, Texture, type WebGLRenderer } from 'three'
 
 test('A distant opening photo keeps its crop, zooms and returns without a second download', async (t) => {
-  const file = '/parade-photo/4.jpg'
-  const photo = '/assets/scene-shop-72ed.webp'
-  const thumbnail = '/assets/preview-shop-c24d.webp'
+  const file = '/chapel/east-wall.jpg'
+  const photo = '/assets/scene-east-wall-72ed.webp'
+  const thumbnail = '/assets/preview-east-wall-c24d.webp'
   const chapel = '/chapel/porters.jpg'
   const gate = '/assets/scene-gate-9c7f.webp'
   const requests: string[] = []
@@ -15,8 +15,8 @@ test('A distant opening photo keeps its crop, zooms and returns without a second
     height = 384
     set src(url: string) {
       if (url !== thumbnail) {
-        this.width = 1868
-        this.height = 2296
+        this.width = crop.rect.width
+        this.height = crop.rect.height
       }
       queueMicrotask(() => this.onload?.())
     }
@@ -40,6 +40,8 @@ test('A distant opening photo keeps its crop, zooms and returns without a second
     return new Response('pixels')
   })
   const { beginUploads, endUploads, detailUpload } = await import('../../client/src/three/firstUpload')
+  const { applyPhotoCrop, photoCrops } = await import('../../client/src/three/textureURL')
+  const crop = photoCrops[file]
   const { beginTextureDetail, startPreview, updateTextureDetail, trackProjection } = await import(
     '../../client/src/three/textureDetail'
   )
@@ -58,8 +60,9 @@ test('A distant opening photo keeps its crop, zooms and returns without a second
   const map = new Texture()
   const wall = new PlaneGeometry(12, 15)
   const settle = () => new Promise<void>((resolve) => setImmediate(resolve))
-  map.offset.set(0.1, 0.2)
-  map.repeat.set(1.18, 1.2)
+  applyPhotoCrop(map, crop)
+  const offset = map.offset.toArray()
+  const repeat = map.repeat.toArray()
   await startPreview(map, file)
   t.after(trackProjection(map, wall)!)
   const second = new Texture()
@@ -67,8 +70,8 @@ test('A distant opening photo keeps its crop, zooms and returns without a second
   t.after(trackProjection(second, wall)!)
   await settle()
   endUploads(gl)
-  assert.equal(map.image.width, 1868)
-  assert.equal(second.image.width, 1868)
+  assert.equal(map.image.width, crop.rect.width)
+  assert.equal(second.image.width, crop.rect.width)
   assert.deepEqual(requests, [photo, gate])
   const sample = async (z: number, dt: number, zoom = 1, target?: { x: number; z: number }) => {
     time += dt
@@ -82,41 +85,41 @@ test('A distant opening photo keeps its crop, zooms and returns without a second
   }
   let freed = 0
   map.addEventListener('dispose', () => freed++)
-  assert.equal(await sample(140, 200), 1868)
-  assert.equal(await sample(140, 5900), 1868)
-  assert.equal(await sample(140, 500, 4), 1868, 'the zoom still resolves the full elevation')
-  assert.equal(await sample(140, 7000, 4), 1868)
-  assert.equal(await sample(140, 300), 1868)
+  assert.equal(await sample(140, 200), crop.rect.width)
+  assert.equal(await sample(140, 5900), crop.rect.width)
+  assert.equal(await sample(140, 500, 4), crop.rect.width, 'the zoom still resolves the full elevation')
+  assert.equal(await sample(140, 7000, 4), crop.rect.width)
+  assert.equal(await sample(140, 300), crop.rect.width)
   assert.equal(await sample(140, 6100), 256)
   assert.equal(freed, 1)
   assert.deepEqual(preparedWidths, [256], 'upload the small preview at release without waiting for a turn')
-  assert.equal(second.image.width, 1868, 'only one preview should transfer during a sample')
+  assert.equal(second.image.width, crop.rect.width, 'only one preview should transfer during a sample')
   await sample(140, 125)
   assert.equal(second.image.width, 256)
   assert.deepEqual(preparedWidths, [256, 256])
   assert.equal(await sample(80, 500), 256, 'moving along the threshold cannot churn the texture')
   assert.equal(await sample(180, 500), 256)
-  assert.equal(await sample(180, 18, 1, { x: 0, z: 76 }), 1868, 'the lift can prepare the full view')
-  assert.equal(await sample(185, 200), 1868)
+  assert.equal(await sample(180, 18, 1, { x: 0, z: 76 }), crop.rect.width, 'the lift can prepare the full view')
+  assert.equal(await sample(185, 200), crop.rect.width)
   lost = true
   assert.equal(await sample(185, 7100), 256)
   assert.deepEqual(preparedWidths, [256, 256], 'leave a lost context for the renderer to restore')
   lost = false
-  assert.equal(await sample(16, 200), 1868)
-  assert.deepEqual(map.offset.toArray(), [0.1, 0.2])
-  assert.deepEqual(map.repeat.toArray(), [1.18, 1.2])
+  assert.equal(await sample(16, 200), crop.rect.width)
+  assert.deepEqual(map.offset.toArray(), offset)
+  assert.deepEqual(map.repeat.toArray(), repeat)
   assert.deepEqual(requests, [photo, gate])
 
   // Shared window maps also appear on remote buildings, outside the
   // measured wall. A trip must never shrink them behind those users.
-  for (const file of ['/market-photo/guildhall.webp', '/market-photo/12.webp', '/sidney-south/1020.jpg']) {
+  for (const file of ['/market-photo/guildhall.webp', '/market-photo/12.webp', '/sidney-south/99.jpg']) {
     const shared = new Texture()
     shared.name = file
     assert.equal(trackProjection(shared, wall), undefined)
   }
 
   const restored = [photo, gate]
-  for (const file of ['/parade-photo/9.jpg', '/market-hill/82.jpg']) {
+  for (const file of ['/market-hill/124.jpg', '/market-hill/82.jpg']) {
     const extra = new Texture()
     extra.name = file
     extra.userData.prepared = false

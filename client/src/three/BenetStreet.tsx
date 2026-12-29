@@ -6,20 +6,25 @@ import { type Kit, rigid, terrain } from './kit'
 import { Model } from './Model'
 import { usePrepareShader } from './Optics'
 import { frontageLevels, Panels } from './MarketPhoto'
-import { shopGlass, districtPhotos } from './materials'
+import { districtPhotos } from './materials'
 import { length, yawOf } from './streetPlan'
 import { bicycle } from './furniture'
 import { eagleFront, gelatoFront } from './eagleFront'
+import { chopElevation, diningGlass, entranceGlass } from './chopHouse'
 import { friarGable, friarLane, smokeEntrance } from './friarHouse'
 import { taylorLibrary } from './taylorLibrary'
+import { bathHouse } from './bathHouse'
+import { benetCrafts, benetMeat } from './benetShops'
+import { benetBank } from './benetBank'
+import { benetGifts } from './benetGifts'
+import { benetNine } from './benetNine'
 import { eagleWall as eagle, gelatoWall as gelato } from './eaglePlan'
 import { wallFooting } from './foundations'
 import { aisleStone, ashlarFace, churchOpenings, porchStone } from './benetChurch'
 
 const photos = districtPhotos()
 
-// The walls run left-to-right when standing on the street. Use a separate
-// photograph chart at each change of plane, including the two chamfered corners.
+// The walls run left-to-right when standing on the street.
 type Wall = [Vec2, Vec2]
 type Plate = {
   file: string
@@ -39,6 +44,8 @@ const parade: Wall = [
   [8.94, 16.52],
 ]
 const turn: Wall = [parade[1], [13.67, 15.96]]
+// The gilded middle light is wider than the flanking panes.
+const cornerBars = [0, 0.212, 0.678, 1]
 const chop: Wall = [turn[1], [25.03, 12.25]]
 const nine: Wall = [chop[1], eagle[0]]
 const crafts: Wall = [gelato[1], [53.48, -0.43]]
@@ -51,6 +58,7 @@ const bank: Wall = [
   [75.78, -4.45],
   [86.93, 15.85],
 ]
+const bankFront: Wall = [[81.77, -7.22], bank[0]]
 const gifts: Wall = [
   [70.49, -1.4],
   [65.38, 0.67],
@@ -91,7 +99,7 @@ const wallLevel = frontageLevels({
   w149032866: [eagle, gelato],
   w134519866: [crafts, meat],
   w149032883: [bath],
-  w1095395397: [bank],
+  w1095395397: [bankFront, bank],
   w134521107: [gifts],
   w134521110: [friar, lane],
   w134521108: [smokeworks],
@@ -145,61 +153,13 @@ export function benetFront(id: string, x: number, z: number, yaw: number) {
     case 'w1095395397':
       return east < -0.8 || south < -0.8
     case 'w148880401':
-      return south < -0.6 || east < -0.86
+      // The short face over the Corpus Clock points just west of the main library range.
+      return south < -0.6 || east < -0.85
     default:
       return false
   }
 }
 const street: Plate[] = [
-  {
-    file: 'chop',
-    wall: parade,
-    width: 820,
-    height: 633,
-    gain: 0.84,
-    draw(p) {
-      p.patch(parade, 0, 1, 3.42, 10.65, [102, 210, 409, 94, 410, 402, 104, 430])
-      p.patch(turn, 0, 1, 3.42, 10.65, [410, 93, 489, 118, 490, 404, 413, 403])
-    },
-  },
-  {
-    file: 'corner',
-    wall: chop,
-    width: 453,
-    height: 680,
-    gain: 0.91,
-    draw(p) {
-      p.patch(chop, 0, 1, 3.44, 10.65, [81, 230, 347, 27, 350, 396, 74, 434])
-      p.patch(chop, 0.56, 1, 0, 3.46, [223, 418, 351, 399, 351, 611, 225, 608])
-      // Panelled door under the fanlight, behind the outer shop window.
-      p.patch(chop, 0.381, 0.498, 0.305, 2.82, [171, 482, 210, 479, 211, 602, 171, 603], 0.095)
-    },
-  },
-  {
-    file: 'restaurant',
-    wall: chop,
-    width: 820,
-    height: 548,
-    gain: 1.15,
-    draw(p) {
-      // Keep the reflection of King's, clear of the cyclist in the doorway.
-      // The narrow fascia above is lettered separately in chopFront.
-      p.patch(chop, 0, 0.275, 0.33, 2.86, [178, 191, 397, 190, 394, 421, 178, 421], 0.252)
-      p.patch(chop, 0.275, 0.381, 0.305, 2.86, [398, 202, 477, 202, 477, 387, 398, 387], 0.101)
-      p.patch(chop, 0.498, 0.56, 0.305, 2.86, [567, 198, 621, 198, 621, 368, 567, 368], 0.101)
-      p.patch(turn, 0, 1, 0.33, 2.86, [178, 191, 397, 190, 394, 421, 178, 421], 0.086)
-    },
-  },
-  {
-    file: 'nine',
-    wall: nine,
-    width: 500,
-    height: 667,
-    gain: 0.83,
-    draw(p) {
-      p.patch(nine, 0, 1, 0.71, 10.36, [31, 49, 483, 6, 495, 526, 5, 533])
-    },
-  },
   {
     file: 'sign',
     wall: eagle,
@@ -242,82 +202,6 @@ const street: Plate[] = [
           )
         }
       }
-    },
-  },
-  {
-    file: 'crafts',
-    wall: crafts,
-    width: 500,
-    height: 667,
-    gain: 0.91,
-    draw(p) {
-      p.patch(crafts, 0, 1, 0.14, 9.68, [102, 135, 413, 132, 441, 534, 73, 536])
-    },
-  },
-  {
-    file: 'meat',
-    wall: meat,
-    width: 500,
-    height: 667,
-    gain: 0.96,
-    draw(p) {
-      p.patch(meat, 0, 1, 0.41, 9.68, [84, 1, 407, 47, 480, 612, 14, 628])
-    },
-  },
-  {
-    file: 'bath',
-    wall: bath,
-    width: 820,
-    height: 547,
-    gain: 1.2,
-    draw(p) {
-      p.patch(bath, 0, 1, 2.89, 6.94, [264, 53, 442, 224, 439, 317, 263, 271])
-      p.patch(bath, 0, 0.68, 0.1, 2.91, [253, 280, 395, 310, 394, 401, 254, 446])
-      p.patch(bath, 0.68, 1, 0.1, 2.91, [262, 286, 345, 303, 345, 415, 262, 441])
-    },
-  },
-  {
-    file: 'bank',
-    wall: bank,
-    width: 500,
-    height: 667,
-    gain: 0.91,
-    draw(p) {
-      p.patch([[81.77, -7.22], bank[0]], 0, 1, 0.08, 11.8, [125, 78, 260, 57, 255, 557, 102, 563])
-      for (let i = 0; i < 4; i++)
-        p.patch(bank, i / 4, (i + 1) / 4, 0.08, 11.8, [261, 58, 359, 121, 376, 525, 259, 556])
-    },
-  },
-  {
-    file: 'gifts',
-    wall: gifts,
-    width: 500,
-    height: 667,
-    gain: 0.94,
-    draw(p) {
-      p.patch(gifts, 0, 1, 0.1, 10.12, [111, 91, 370, 2, 443, 663, 50, 602])
-    },
-  },
-  {
-    file: 'library',
-    wall: taylor,
-    width: 820,
-    height: 547,
-    gain: 1.16,
-    draw(p) {
-      for (let i = 0; i < 4; i++)
-        p.patch(taylor, i / 4, (i + 1) / 4, 0.62, 5.24, [295, 160, 633, 152, 643, 538, 304, 540], 0.135)
-    },
-  },
-  {
-    file: 'taylor',
-    wall: taylor,
-    width: 250,
-    height: 376,
-    gain: 1.16,
-    draw(p) {
-      for (let i = 0; i < 4; i++)
-        p.patch(taylor, i / 4, (i + 1) / 4, 5.23, 13.22, [11, 43, 70, 40, 60, 181, 5, 180], 0.13)
     },
   },
 ]
@@ -495,11 +379,11 @@ function chopAwning(k: Kit, start: number, end: number) {
   const count = 21
   const point = (i: number, t: number): [number, number, number] => [
     start + ((end - start) * i) / (count * 2),
-    3.36 - 0.96 * t - 0.076 * Math.sin(t * Math.PI),
-    0.32 + 1.63 * t,
+    3.36 - 1.08 * t - 0.076 * Math.sin(t * Math.PI),
+    0.32 + 1.82 * t,
   ]
   for (let i = 0; i < count * 2; i++) {
-    const cloth = i % 2 ? '#ddc79f' : '#fff6e4'
+    const cloth = i % 2 ? '#dcd1bb' : '#f1eae0'
     for (let j = 0; j < 5; j++) {
       const a = point(i, j / 5),
         b = point(i + 1, j / 5),
@@ -510,10 +394,10 @@ function chopAwning(k: Kit, start: number, end: number) {
     }
   }
   k.rod(start, 3.36, 0.32, end, 3.36, 0.32, 0.053, '#e5d3b5')
-  k.rod(start, 2.4, 1.95, end, 2.4, 1.95, 0.034, '#c2ad8c')
+  k.rod(start, 2.28, 2.14, end, 2.28, 2.14, 0.034, '#a99881')
   for (const x of [start + 0.065, end - 0.065]) {
-    k.rod(x, 2.15, 0.285, x, 2.37, 1.95, 0.021, lead)
-    k.rod(x, 2.37, 1.95, x, 2.4, 1.95, 0.034, lead)
+    k.rod(x, 2.15, 0.285, x, 2.25, 2.14, 0.021, lead)
+    k.rod(x, 2.25, 2.14, x, 2.28, 2.14, 0.034, lead)
     k.box(x, 2.15, 0.275, 0.082, 0.167, 0.088, lead)
   }
 }
@@ -533,21 +417,25 @@ function chopFront(k: Kit) {
   })
   for (const edge of [parade, turn, chop]) {
     on(k, edge, (width) => {
+      const side = edge === parade ? 'parade' : edge === turn ? 'corner' : 'benet'
+      chopElevation(k, width, side)
       const w = edge === chop ? width * 0.56 : width
       const glass = edge === chop ? width * 0.275 : w
       const bays = edge === parade ? 8 : 3
-      const bay = glass / bays
+      const edges =
+        edge === turn
+          ? cornerBars.map((u) => u * glass)
+          : Array.from({ length: bays + 1 }, (_, i) => (i * glass) / bays)
       k.box(w / 2, 3.1, 0.143, w, 0.58, 0.291, oak)
       for (const y of [2.838, 3.35, 3.421])
         k.box(w / 2, y, 0.182, w + 0.034, 0.067, 0.334, y === 3.421 ? lead : oak)
       k.box(w / 2, 2.895, 0.303, w, 0.029, 0.05, bead)
-      k.box(glass / 2, 0.163, 0.135, glass, 0.338, 0.273, '#e3dace')
+      k.box(glass / 2, -0.06, 0.135, glass, 0.784, 0.273, '#e3dace')
       k.box(glass / 2, 0.35, 0.17, glass, 0.074, 0.313, oak)
       k.box(glass / 2, 0.397, 0.182, glass, 0.023, 0.271, bead)
-      if (edge === parade) k.box(w / 2, 1.6, 0.135, w, 2.51, 0.211, 'restaurantWindow:#e4d4bb')
-      if (edge === turn) k.box(w / 2, 1.6, 0.164, bay, 2.51, 0.155, 'restaurantWindow:#cab599')
+      diningGlass(k, edges, side)
       for (let j = 0; j <= bays; j++) {
-        const x = bay * j
+        const x = edges[j]
         const post = !j || j === bays || (edge === parade && j === 4)
         k.box(x, 1.59, 0.208, post ? 0.127 : 0.055, 2.48, 0.157, oak)
         k.box(x, 1.59, 0.29, 0.022, 2.48, 0.02, bead)
@@ -560,11 +448,15 @@ function chopFront(k: Kit) {
       }
       if (edge !== chop) {
         const n = edge === parade ? 2 : 1
-        for (let j = 0; j < n; j++) chopAwning(k, (j * w) / n + 0.024, ((j + 1) * w) / n - 0.024)
+        for (let j = 0; j < n; j++) chopAwning(k, (j * w) / n + 0.061, ((j + 1) * w) / n - 0.061)
         return
       }
       const entrance = (glass + w) / 2,
         door = width * 0.4395
+      entranceGlass(k, width)
+      k.box(w - 0.071, 3.148, 0.317, 0.183, 0.7, 0.123, oak)
+      for (const x of [w - 0.121, w - 0.071, w - 0.021]) k.box(x, 3.125, 0.38, 0.023, 0.398, 0.022, bead)
+      k.box(w - 0.071, 3.48, 0.312, 0.262, 0.106, 0.186, lead)
       k.sign(w / 2, 3.11, 0.299, w - 0.05, 0.412, 'CAMBRIDGE CHOP HOUSE', '#eee3cf', '#37251f', 0, {
         weight: 400,
         font: 'Georgia, serif',
@@ -628,62 +520,21 @@ export function paintEagle(k: Kit) {
 
 function decoration(k: Kit) {
   churchyard(k)
-  // Eaves and plinth heights in metres, grouped by building.
-  const fronts: [Wall, number, number][] = [
-    [parade, 10.65, 0.2],
-    [turn, 10.65, 0.2],
-    [chop, 10.65, 0.2],
-    [nine, 10.36, 0.74],
-    [crafts, 9.68, 0.2],
-    [meat, 9.68, 0.43],
-    [bath, 6.94, 0.2],
-    [bank, 11.8, 0.2],
-    [gifts, 10.1, 0.2],
-    [taylor, 13.22, 0.64],
-  ]
-  for (const [edge, h, size] of fronts) {
-    on(k, edge, (w) => {
-      k.box(w / 2, size / 2 - 0.45, 0.067, w, 0.91 + size, 0.183, edge === meat ? lead : lintel)
-      k.box(w / 2, h - 0.033, 0.049, w + 0.023, 0.138, 0.27, chalk)
-      if (edge !== turn) {
-        k.cyl(0.051, h * 0.5, 0.13, 0.046, 0.057, h, lead, 8)
-        for (let i = 1; i < h; i += 2.66) k.cyl(0.051, i, 0.13, 0.065, 0.065, 0.062, lead, 8)
-      }
-      if (edge === crafts || edge === meat)
-        k.box(w / 2, h / 2, -0.593, w, h, 1.217, edge === meat ? 'brick:#d6b28f' : chalk)
-      if (edge === taylor) {
-        for (const y of [5.23, 9.22, 13.24]) k.box(w / 2, y, 0.126, w, 0.162, 0.467, lintel)
-        const bays = 4
-        for (let j = 0; j < bays; j++) {
-          const u = ((j + 0.5) * w) / bays
-          k.box(u, 9.538, 0.147, 2.49, 0.13, 0.438, lintel)
-          for (const s of [-1, 1]) k.box(u + s * 0.987, 7.338, 0.136, 0.14, 3.708, 0.243, lintel)
-        }
-      }
-    })
-  }
-  on(k, parade, (w) => {
-    for (let i = 0; i < 3; i++) {
-      const u = (w * (i + 0.5)) / 3
-      k.box(u, 11.215, -1.074, 1.3, 1.65, 1.23, chalk)
-      k.box(u, 11.44, -0.425, 0.99, 0.922, 0.1, 'sash:#e8dfd7')
-      k.box(u, 12.016, -1.05, 1.475, 0.152, 1.524, lead)
-      for (const y of [3.59, 7.14]) k.box(u, y, 0.082, 1.429, 0.093, 0.23, lintel)
-    }
+  on(k, nine, (w) => benetNine(k, w))
+  on(k, gifts, (w) => benetGifts(k, w))
+  on(k, bankFront, (w) => benetBank(k, w, 'front'))
+  on(k, bank, (w) => benetBank(k, w, 'side'))
+  on(k, taylor, (w) => {
+    const h = 13.22
+    k.box(w / 2, -0.13, 0.067, w, 1.55, 0.183, lintel)
+    k.box(w / 2, h - 0.033, 0.049, w + 0.023, 0.138, 0.27, chalk)
+    k.cyl(0.051, h * 0.5, 0.13, 0.046, 0.057, h, lead, 8)
+    for (let i = 1; i < h; i += 2.66) k.cyl(0.051, i, 0.13, 0.065, 0.065, 0.062, lead, 8)
+    taylorLibrary(k, w, 'trumpington')
   })
   chopFront(k)
-  on(k, meat, (w) => {
-    for (const u of [0.369, 0.743])
-      for (const y of [4.175, 7.324]) {
-        const x = w * u
-        k.box(x, y, 0.212, 1.28, 0.078, 0.408, lead)
-        for (let j = 0; j < 10; j++)
-          k.rod(x - 0.6 + j * 0.133, y, 0.404, x - 0.6 + j * 0.133, y + 0.626, 0.404, 0.013, lead)
-        k.rod(x - 0.627, y + 0.627, 0.404, x + 0.627, y + 0.627, 0.404, 0.023, lead)
-      }
-    k.box(w / 2, 3.746, 0.126, w, 0.13, 0.352, lead)
-    for (let j = 0; j < 16; j++) k.ball(w * (0.04 + j * 0.057), 3.6, 0.164, 0.031, 0.037, 0.031, '!#ffde9d')
-  })
+  on(k, crafts, (w) => benetCrafts(k, w))
+  on(k, meat, (w) => benetMeat(k, w))
   on(k, library, (w) => taylorLibrary(k, w, 'library'))
   on(k, inner, (w) => taylorLibrary(k, w, 'inner'))
   on(k, friar, (w) => friarGable(k, w))
@@ -698,23 +549,8 @@ function decoration(k: Kit) {
     k.box(w * 0.395, 0.86, 0.282, w * 0.21 + 0.084, 0.081, 0.076, lead)
     smokeEntrance(k, w)
   })
-  on(k, bath, (w) => {
-    k.box(w / 2, 2.92, 0.079, w, 0.137, 0.263, lead)
-    k.box(w / 2, 4.34, 0.699, 0.104, 1.164, 0.94, '#1d3426')
-    for (const s of [-1, 1])
-      k.at(w / 2 + s * 0.058, 4.354, 0.699, (s * Math.PI) / 2, () =>
-        k.sign(0, 0, 0, 0.919, 0.65, 'BATH HOUSE', '#294230', '#eee5c5')
-      )
-    k.rod(w / 2, 4.994, 0.068, w / 2, 4.994, 1.24, 0.034, lead)
-  })
-  for (const edge of [nine, eagle])
-    on(k, edge, (w) => {
-      k.box(w / 2, 3.96, 0.09, w, 0.065, 0.231, lead)
-      if (edge === eagle) return // its lamp loads with the brackets on the pub
-      const u = w - 0.53
-      for (const y of [4.92, 6.67]) k.cyl(u, y, 0.224, 0.152, 0.155, 0.14, lead, 12)
-      k.cyl(u, 5.79, 0.23, 0.109, 0.109, 1.67, '#fcf7e8', 18)
-    })
+  on(k, bath, (w) => bathHouse(k, w))
+  on(k, eagle, (w) => k.box(w / 2, 3.96, 0.09, w, 0.065, 0.231, lead))
 }
 // Gold lettering applied directly to the glass. Leave the gaps between
 // the letters transparent so the dining room moves behind them.
@@ -746,37 +582,36 @@ function CornerWindow() {
     return texture
   }, [])
   useEffect(() => () => map.dispose(), [map])
-  const [x, z] = offset(turn, length(...turn) / 2, 0.257)
+  const [x, z] = offset(turn, (length(...turn) * (cornerBars[1] + cornerBars[2])) / 2, 0.257)
   return (
-    <mesh position={[x, wallLevel(turn) + 1.653, z]} rotation-y={yawOf(...turn)}>
-      <planeGeometry args={[1.397, 1.31]} />
+    <mesh position={[x, wallLevel(turn) + 1.515, z]} rotation-y={yawOf(...turn)}>
+      <planeGeometry args={[2.015, 1.31]} />
       <meshStandardMaterial
         map={map}
         transparent
         depthWrite={false}
         roughness={0.4}
         emissiveMap={map}
-        emissive="#836738"
+        emissive="#74562a"
       />
     </mesh>
   )
 }
 
 function Elevation({ plate }: { plate: Plate }) {
-  const glazed = street.includes(plate) && plate.file !== 'sign' && plate.file !== 'posters'
   const geometry = useMemo(() => {
-    const p = new Panels(plate.width, plate.height, glazed)
+    const p = new Panels(plate.width, plate.height)
     p.level = wallLevel(plate.wall)
     plate.draw(p)
     return p.geometry()
-  }, [plate, glazed])
+  }, [plate])
   const material = useMemo(() => {
     const map = photos.get('/benet/' + (plate.source ?? plate.file) + '.jpg')
-    const mat = glazed ? shopGlass(map) : new T.MeshStandardMaterial({ map })
+    const mat = new T.MeshStandardMaterial({ map })
     mat.roughness = 0.81
     mat.color.setScalar(plate.gain)
     return mat
-  }, [plate, glazed])
+  }, [plate])
   const ref = usePrepareShader()
   useProjectionCleanup(geometry, material)
   return <mesh ref={ref} geometry={geometry} material={material} receiveShadow />
