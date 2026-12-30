@@ -1,0 +1,30 @@
+{
+  "id": "commons-202431388",
+  "url": "https://commons.wikimedia.org/wiki/File:Donkey%27s_Common_-_geograph.org.uk_-_8416077.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8416077"
+  ],
+  "page": 202431388,
+  "photographer": "Mr Addlepated",
+  "date": "2026-08-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.201606026996,
+  "lon": 0.13072089391689,
+  "sha256": "a99b4496f492d3c91cae3445583c030aa8f31b9e95ae42bb047899a8ebebd52a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Donkey%27s_Common_-_geograph.org.uk_-_8416077.jpg/1280px-Donkey%27s_Common_-_geograph.org.uk_-_8416077.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "context/gonville-202431388": {
+      "name": "Donkey's Common",
+      "targets": [
+        "w52614856",
+        "w3986795"
+      ],
+      "note": "The signal opening, parking sign, roadside guardrail and black horizontal rails remain visible. The shaded angle obscures small joints.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

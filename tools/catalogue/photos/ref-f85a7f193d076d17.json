@@ -1,0 +1,64 @@
+{
+  "id": "ref-f85a7f193d076d17",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.2232843,0.1066302&heading=218.8&pitch=-6.30&fov=90&pano=UfTGkaSTNCvc50Qwrb_fCA",
+  "photographer": "Google Street View · 53 Cliveden Close",
+  "date": "2024-10",
+  "views": {
+    "heldout-100/r-n04": {
+      "name": "Cliveden Close",
+      "targets": [
+        "w4076116"
+      ],
+      "cameraBlock": "B168",
+      "note": "Close comparison. Both look southwest at the end of the road. The five-house terrace, the side path and the row at right align from within about 5 m. Low backlight in October darkens the far terrace. The white frames and brick piers help separate the colour of the hanging tiles from the shadow.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-743.12,-2145.79],
+        "view": [-750.01,-2137.22],
+        "heading": 218.8,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.103626070618628
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "6cae4c92fb05dff4cde4d030df6d92efc85a75c7f6b7477ceaa5ef7e28c1e9c1",
+          "elevation": 10.483626070618627,
+          "when": "2026-12-27T18:44:54.968Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "6253291cde1338065e0456b202749b0e14a4176e8bd2c7db83b41786e2dd18b9",
+          "elevation": 10.483626070618627,
+          "when": "2026-12-27T19:17:46.115Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "The road reads as asphalt in both. Long bands of overlapping tiles across the upper storey, including scalloped red tiles on the right, have become small flat panels in a brick wall. The missing charcoal upper storey changes the main wall to a continuous yellow buff. Cream panels replace a red tile band on the return. The asphalt is a plausible grey.",
+        "surfaces": {
+          "wall": {
+            "material": "mismatch",
+            "colour": "mismatch"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

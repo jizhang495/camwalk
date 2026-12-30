@@ -1,0 +1,134 @@
+{
+  "id": "commons-159800146",
+  "url": "https://commons.wikimedia.org/wiki/File:Horse_Chestnut_Avenue_-_geograph.org.uk_-_7395660.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7395660"
+  ],
+  "page": 159800146,
+  "photographer": "Hugh Venables",
+  "date": "2022-05-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "53e1602d3e2345e84591428de399ff1cfc2b9b810c3f2024ec5f3a239839ede4",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Horse_Chestnut_Avenue_-_geograph.org.uk_-_7395660.jpg/1280px-Horse_Chestnut_Avenue_-_geograph.org.uk_-_7395660.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "cambridgewalks/jx15": {
+      "name": "Horse Chestnut Avenue from the Ridgeway",
+      "targets": [
+        "w4195891",
+        "w503590361",
+        "w1178636690",
+        "w1234933086",
+        "w161654326",
+        "w161654378"
+      ],
+      "cameraBlock": "G011",
+      "note": "North-northeast across the rough grass east of the avenue. The paired Huntingdon Road rooflines and the EA crown near (−1520, −1530) constrain the framing. Distant roof identities are provisional.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1533.25,-1491.21],
+        "view": [-1527.559915973058,-1500.6239759807606],
+        "heading": 31.15,
+        "pitch": 0.0838,
+        "vfov": 36.64,
+        "zoom": 2.3174685860714463,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 21.656806138753893
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "55b91b78effd2b3f75e14555b4dbd733244b23d9df64adfc3ad5ac22c6c8be05",
+          "elevation": 20.036806138753892,
+          "at": "2026-12-29T09:21:24.840Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "f097abb2b9ef08846b31cce31c1dc1ad11bb48343d792664cabd4d1cfddc4758",
+          "elevation": 20.036806138753892,
+          "at": "2026-12-29T10:24:35.706Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 21.656806138753893
+        },
+        {
+          "version": "land142",
+          "sha256": "c9add8b7cbf96d70bce67aca8cc1ef05a4b47d8f8f7d6aa6cd5f30e98dd0fac9",
+          "elevation": 20.036806138753892,
+          "at": "2026-12-29T10:34:45.497Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 21.656806138753893
+        },
+        {
+          "version": "land143",
+          "sha256": "4a4ab69f91ba56a76d9109d79a4b5ffe2aefbcfb3f2a8479f1d6095a7d715e56",
+          "elevation": 20.036806138753892,
+          "at": "2026-12-29T10:37:15.608Z",
+          "script": "15ffd9fadab3d5a50e7c052f2a69a49ca393e733e4c3adb46f544a230dffd856",
+          "lockedEye": 21.656806138753893
+        }
+      ],
+      "review": "jx15"
+    },
+    "cambridgewalks/jx15-4x": {
+      "name": "Horse Chestnut Avenue from the Ridgeway, 4×",
+      "targets": [
+        "w4195891",
+        "w503590361",
+        "w1178636690",
+        "w1234933086",
+        "w161654326",
+        "w161654378"
+      ],
+      "cameraBlock": "G011",
+      "note": "Lower chestnut crowns, field edge and distant Huntingdon Road roofs. Same stance and photograph, tighter control.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1533.25,-1491.21],
+        "view": [-1527.6753511783809,-1500.6927891738467],
+        "heading": 30.45,
+        "pitch": 0.063,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 21.656806138753893
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "e872a120cae58589470a2a8cb7d88ea95a7fe33be0922f088dd70820e5064587",
+          "elevation": 20.036806138753892,
+          "at": "2026-12-29T09:21:37.773Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "250cc22ca7b01b17d013aa345c93f3c2a672e47479aa7581ad7a51e5a231415d",
+          "elevation": 20.036806138753892,
+          "at": "2026-12-29T10:24:36.611Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 21.656806138753893
+        },
+        {
+          "version": "land142",
+          "sha256": "81984bd3b3ca837c3391a950dad097636c345f4dbb195379ff9eaaf431786721",
+          "elevation": 20.036806138753892,
+          "at": "2026-12-29T10:34:46.390Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 21.656806138753893
+        },
+        {
+          "version": "land143",
+          "sha256": "395a47d6a2865d6599de47d3db88cad9273a590f8e6633a75edfce713fc367db",
+          "elevation": 20.036806138753892,
+          "at": "2026-12-29T10:37:16.530Z",
+          "script": "15ffd9fadab3d5a50e7c052f2a69a49ca393e733e4c3adb46f544a230dffd856",
+          "lockedEye": 21.656806138753893
+        }
+      ],
+      "review": "jx15"
+    }
+  }
+}

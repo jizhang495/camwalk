@@ -1,0 +1,244 @@
+{
+  "id": "commons-146470923",
+  "url": "https://commons.wikimedia.org/wiki/File:Downing_College_-_quadrangle_and_chapel.jpg",
+  "page": 146470923,
+  "photographer": "The wub",
+  "date": "2024-03-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "0d5df1f788680ae606c18ccc5cc356278c36538e60d72d0379df597cc3c17964",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Downing_College_-_quadrangle_and_chapel.jpg/1280px-Downing_College_-_quadrangle_and_chapel.jpg",
+  "width": 1280,
+  "height": 1919,
+  "views": {
+    "streets-k/kx10": {
+      "name": "Downing College quadrangle and chapel",
+      "targets": [
+        "w134800768",
+        "w134800769",
+        "w13220788",
+        "w27558380",
+        "w28344638",
+        "w134800840",
+        "w134800859",
+        "w134800860"
+      ],
+      "cameraBlock": "B600-01",
+      "note": "West-northwest from the east walk. Fit the two avenue trunks, crossing path and six chapel columns. The photographed portico is wider than the model. Existing reconstruction reference.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [460.88,336.97],
+        "view": [450.69397338312814,332.81730668597135],
+        "heading": 292.18,
+        "pitch": -0.03724,
+        "vfov": 41.104,
+        "zoom": 2.0466448045029577,
+        "viewSize": [854,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 7.457224206626415
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "4a15974b01cd3f4e43f2b2364735f1bf6f23a63f6c6aa476d648ce15a780b483",
+          "elevation": 5.837224206626415,
+          "at": "2026-12-29T12:09:01.652Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "6c31918176d6b05b6708fd7f90992770b6bd17afa2849e9a12bd2b4113be485a",
+          "elevation": 5.837224206626415,
+          "at": "2026-12-29T12:25:06.274Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 7.457224206626415
+        },
+        {
+          "version": "land146",
+          "sha256": "e7fbf578605a367c01d9da86053898d23b385aa1e0529ce73c49317696313f14",
+          "elevation": 5.837224206626415,
+          "at": "2026-12-29T12:41:16.576Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 7.457224206626415
+        },
+        {
+          "version": "land147",
+          "sha256": "05fc50a918b9893761641d4e97fd294163e9b765a479ef05cd1ee547b2e7bbd2",
+          "elevation": 5.837224206626415,
+          "at": "2026-12-29T12:52:16.454Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 7.457224206626415
+        },
+        {
+          "version": "land148",
+          "sha256": "05c453f0d2d5012ac76356bec3d30a694b685c65c5c94e82a22e9fc11a74e9d9",
+          "elevation": 5.837224206626415,
+          "at": "2026-12-29T13:03:02.454Z",
+          "script": "952b2d7ac6e50bd706be85f20a5f2e8db44d2bda7fa010f3a9d1d7263319cf4e",
+          "lockedEye": 7.457224206626415
+        },
+        {
+          "version": "land150",
+          "sha256": "e12683dac5c6908ea8f0d579a6bcb70a324e15e88730ffb4dabbdea935de668f",
+          "elevation": 5.837224206626415,
+          "at": "2026-12-29T13:06:29.996Z",
+          "script": "7b0349bce57c572f187206075930f8d957449649423dcea31efcc98ea243966b",
+          "lockedEye": 7.457224206626415
+        }
+      ],
+      "review": "kx10"
+    },
+    "streets-k/kx10-4x": {
+      "name": "Downing College chapel, Ionic portico and arched light, 4×",
+      "targets": [
+        "w134800768",
+        "w134800769",
+        "w13220788",
+        "w27558380",
+        "w28344638",
+        "w134800840",
+        "w134800859",
+        "w134800860"
+      ],
+      "cameraBlock": "B600-01",
+      "note": "Same stance, turn towards the columns and raise the lens. Check the Ionic capitals, recessed door and upper arch. The source framing differs.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [460.88,336.97],
+        "view": [450.3662768372184,333.7355564224447],
+        "heading": 287.1,
+        "pitch": 0.053,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [854,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 7.457224206626415
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "5cf5f6d4ba230e15b3b2caa517d02324750246b199212b22eea94ebd4c92b91f",
+          "elevation": 5.837224206626415,
+          "at": "2026-12-29T12:09:02.609Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "d1e819741594d41f6369663eaede268acc31115006a4ed9572864e16c77c63fb",
+          "elevation": 5.837224206626415,
+          "at": "2026-12-29T12:25:07.272Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 7.457224206626415
+        },
+        {
+          "version": "land146",
+          "sha256": "248724395142b455835e4879a9bf2077a78f1d45ad9ade02633439d8b6d8696d",
+          "elevation": 5.837224206626415,
+          "at": "2026-12-29T12:41:17.789Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 7.457224206626415
+        },
+        {
+          "version": "land147",
+          "sha256": "7a8f8ba50c74933ee718ac30dab8217dbcbcb5ed9b4cdc1edeb3c430c57666a1",
+          "elevation": 5.837224206626415,
+          "at": "2026-12-29T12:52:17.720Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 7.457224206626415
+        },
+        {
+          "version": "land148",
+          "sha256": "96a527501d6f1fd4d81f83b11d652c3bcfb9a902bc99ab525855548c049d3443",
+          "elevation": 5.837224206626415,
+          "at": "2026-12-29T13:03:03.498Z",
+          "script": "952b2d7ac6e50bd706be85f20a5f2e8db44d2bda7fa010f3a9d1d7263319cf4e",
+          "lockedEye": 7.457224206626415
+        },
+        {
+          "version": "land150",
+          "sha256": "ffa759478659924955b9ed4c95dbb4c434f86992ade8628c8b7bed5b3a4eb9a7",
+          "elevation": 5.837224206626415,
+          "at": "2026-12-29T13:06:31.003Z",
+          "script": "7b0349bce57c572f187206075930f8d957449649423dcea31efcc98ea243966b",
+          "lockedEye": 7.457224206626415
+        }
+      ],
+      "review": "kx10"
+    },
+    "streets-k/kx10-walk": {
+      "name": "Downing College chapel approach from the north crossing",
+      "targets": [
+        "w134800768",
+        "w134800769",
+        "w13220788",
+        "w27558380",
+        "w28344638",
+        "w134800840",
+        "w134800859",
+        "w134800860"
+      ],
+      "cameraBlock": "B600-01",
+      "note": "Wider walking view at the start of w134800840 towards the portico and the adjoining ranges. Different position and lens. Use for ground and architecture context only.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [417.9,343.9],
+        "view": [412.16889404975365,334.51094122997137],
+        "heading": 328.6,
+        "pitch": 0.118,
+        "vfov": 58,
+        "zoom": 1.3842945302226262,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 7.320629098415375
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "cea074c8c751843bdca9227d4bcea007eee392618216de806ad2ee7bf1ce210b",
+          "elevation": 5.700629098415375,
+          "at": "2026-12-29T12:09:15.742Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "2b13482d044a5e282d8e25d455a3c39a528abcbcbe657bafb1048fc36016e240",
+          "elevation": 5.700629098415375,
+          "at": "2026-12-29T12:27:02.428Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 7.320629098415375
+        },
+        {
+          "version": "land146",
+          "sha256": "1c9c2203c0530679514536fa9660a156c1be1cb35cc9e8bf44dccef426a1a807",
+          "elevation": 5.700629098415375,
+          "at": "2026-12-29T12:43:21.544Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 7.320629098415375
+        },
+        {
+          "version": "land147",
+          "sha256": "e034b77bc62c7d130fa979f166f3f0dffdd54d6db4d7d3feedd3a6626ef5c44d",
+          "elevation": 5.700629098415375,
+          "at": "2026-12-29T12:52:59.444Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 7.320629098415375
+        },
+        {
+          "version": "land148",
+          "sha256": "1ac15ea5fe8766ee9c0e4e43cde9f476e69fd916eea019259b11c052bfd09728",
+          "elevation": 5.700629098415375,
+          "at": "2026-12-29T13:03:17.378Z",
+          "script": "952b2d7ac6e50bd706be85f20a5f2e8db44d2bda7fa010f3a9d1d7263319cf4e",
+          "lockedEye": 7.320629098415375
+        },
+        {
+          "version": "land150",
+          "sha256": "fc2b18a37032e9b66135d8d4753bfd81e8bc279305a6a809baffe655c2013a00",
+          "elevation": 5.700629098415375,
+          "at": "2026-12-29T13:06:46.203Z",
+          "script": "7b0349bce57c572f187206075930f8d957449649423dcea31efcc98ea243966b",
+          "lockedEye": 7.320629098415375
+        }
+      ],
+      "review": "kx10"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "commons-176431875",
+  "url": "https://commons.wikimedia.org/wiki/File:Goldie_boathouse_-_geograph.org.uk_-_8137502.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8137502"
+  ],
+  "page": 176431875,
+  "photographer": "Stephen Craven",
+  "date": "2025-08-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "07b82c7029ebac42e9992a293a77e6b6747686af1c20e82a30637d63cfdac3d4",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Goldie_boathouse_-_geograph.org.uk_-_8137502.jpg/960px-Goldie_boathouse_-_geograph.org.uk_-_8137502.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "highstreets/hu-goldie": {
+      "name": "Goldie Boathouse and east wing across the Cam",
+      "targets": [
+        "w13989043"
+      ],
+      "context": [
+        "w586622942"
+      ],
+      "cameraBlock": "B441",
+      "note": "Midsummer Common grass just off w586622942, about 3 m west of the Craven tag. Fit the gallery ends, ridge, door and east wing. The St Catharine’s flagpole at left also constrains the angle. The mapped outline extends beyond the gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [881.46,-766.2],
+        "view": [887.3193644578602,-775.5095568181287],
+        "heading": 32.186,
+        "pitch": 0.0065,
+        "vfov": 48.08,
+        "zoom": 1.7202115943097616,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 2.7665045072138317
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "907a6f10ab8f85259900554886a34e8a5c70c65585512b41f1f498e66529d317",
+          "elevation": 1.1465045072138316,
+          "at": "2026-12-29T06:36:43.113Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "ca388123d289c61c89e4f9c21fc3e5926345bc87b1549082b913f851463e471b",
+          "elevation": 1.1465045072138316,
+          "at": "2026-12-29T07:04:40.245Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 2.7665045072138317
+        },
+        {
+          "version": "land133",
+          "sha256": "c13e67576c77252662853adda9d8c21b12c37eaa65c12a97a2a755e30054cf89",
+          "elevation": 1.1465045072138316,
+          "at": "2026-12-29T07:26:53.049Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 2.7665045072138317
+        }
+      ],
+      "review": "hu-goldie"
+    },
+    "highstreets/hu-goldie-4x": {
+      "name": "Goldie Boathouse, gallery and dormers at 4×",
+      "targets": [
+        "w13989043"
+      ],
+      "cameraBlock": "B441",
+      "note": "Same station as hu-goldie. Keep the chimney, dormers, balcony brackets and mint double doors together. The comparison photograph is wider.",
+      "parent": "hu-goldie",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [881.46,-766.2],
+        "view": [887.5505048587252,-775.360008218656],
+        "heading": 33.62,
+        "pitch": 0.102,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 2.7665045072138317
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "f59d716f1e472cba0d6077385558235420503d1623b1a5940edfb690a7e75195",
+          "elevation": 1.1465045072138316,
+          "at": "2026-12-29T06:36:44.272Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "40ea0b0deae96846b076bc311595b274fc1e44dda7dd81bd62f700aab61c001b",
+          "elevation": 1.1465045072138316,
+          "at": "2026-12-29T07:04:41.192Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 2.7665045072138317
+        },
+        {
+          "version": "land133",
+          "sha256": "562c9304210f5eccb059b3e30b3e1add49d1bf6c392f48de980676c0e666f2a6",
+          "elevation": 1.1465045072138316,
+          "at": "2026-12-29T07:26:54.009Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 2.7665045072138317
+        }
+      ],
+      "review": "hu-goldie"
+    }
+  }
+}

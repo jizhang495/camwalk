@@ -1,0 +1,72 @@
+{
+  "id": "commons-170444571",
+  "url": "https://commons.wikimedia.org/wiki/File:King_Street_shaded_on_a_sunny_November_afternoon_-_geograph.org.uk_-_7930297.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7930297"
+  ],
+  "page": 170444571,
+  "photographer": "John Sutton",
+  "date": "2024-11-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "f15b4bba26a15e0cb52627b54a560e4533abe9c92b3d33c0fd5bcac58b973ddc",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/King_Street_shaded_on_a_sunny_November_afternoon_-_geograph.org.uk_-_7930297.jpg/960px-King_Street_shaded_on_a_sunny_November_afternoon_-_geograph.org.uk_-_7930297.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/h-e12": {
+      "name": "King Street",
+      "targets": [
+        "w3986777"
+      ],
+      "cameraBlock": "B492",
+      "note": "Close comparison. Both look west past Flannels towards the curved block beyond the Brew House. The photographer stands nearer the left kerb, with the post office opposite. The November street is in cool shade with a strip of low sun high on the right. More of that wall catches sun in the game, so the window reflections are a poor exposure guide.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [373.02,-372.24],
+        "view": [362.02,-372.39],
+        "heading": 270.78,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.4136299908161165
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "003ba9be2c428cd13ca4caa68cbe86c6a0499b2a7e188c9b91bc849bc856c805",
+          "elevation": 2.7936299908161164,
+          "when": "2026-12-27T18:48:15.711Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The asphalt and double yellow line read well, but the jointed slabs and small paver strips by Flannels become one unbroken surface. The model loses the pale brick bays on the left and the recessed shopfronts on the right. The cool grey road and yellow lines are credible. The game gives the right wall a richer brown and spreads red and green over whole shop bays where the photo shows mostly buff brick and dark recesses.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

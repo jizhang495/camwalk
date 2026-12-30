@@ -1,0 +1,72 @@
+{
+  "id": "commons-123033196",
+  "url": "https://commons.wikimedia.org/wiki/File:Trinity_Lane_-_geograph.org.uk_-_3803719.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3803719"
+  ],
+  "page": 123033196,
+  "photographer": "N Chadwick",
+  "date": "2013-10-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "ae33313788af012669262c032b5ee53204db455b56e3a6df941063220cd97c70",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/07/Trinity_Lane_-_geograph.org.uk_-_3803719.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "heldout-100/h-n12": {
+      "name": "Trinity Lane",
+      "targets": [
+        "w3993027"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "Close comparison. Both look east along the narrow lane. The lamps on the rubble wall, wider left pavement and shallow right bend line up. The foreground is shaded in both views. The photo exposes the distant sunlit wall very brightly, so the comparison stays near the lamps.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-42.03,-266.88],
+        "view": [-31.03,-266.96],
+        "heading": 89.58,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.626624834537506
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "589873f69b09574175f4bd73f977c822eb9899b8f1c88343b9f1e6a3a8fd87d6",
+          "elevation": 3.006624834537506,
+          "when": "2026-12-27T18:47:29.475Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The game captures the asphalt, narrow stone flags and paired lines, though the paint looks fresh. Great Court has much smaller, more irregular rubble and deeper joints than the long even blocks in game. The right wall loses the strong red of the brick and gains a broad tan base. The pale paving and yellow paint read well, though the asphalt looks bluer.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

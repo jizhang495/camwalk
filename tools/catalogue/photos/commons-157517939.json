@@ -1,0 +1,125 @@
+{
+  "id": "commons-157517939",
+  "url": "https://commons.wikimedia.org/wiki/File:Carter_Jonas_-_Hills_Road_-_geograph.org.uk_-_7171019.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7171019"
+  ],
+  "page": 157517939,
+  "photographer": "Mr Ignavy",
+  "date": "2022-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "cb59eda33ce75a9d2c7bfa6999d50064300a02ad91508713a3c7cb94cc04eb29",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Carter_Jonas_-_Hills_Road_-_geograph.org.uk_-_7171019.jpg/1280px-Carter_Jonas_-_Hills_Road_-_geograph.org.uk_-_7171019.jpg",
+  "width": 1280,
+  "height": 1520,
+  "views": {
+    "streets-m/mu09": {
+      "name": "Carter Jonas - Hills Road",
+      "targets": [
+        "w326545377",
+        "w384977572"
+      ],
+      "cameraBlock": "B784-08",
+      "note": "Across Hills Road towards the northwest corner of The Marque at Cherry Hinton Road. Align the chamfered tower, stepped screen, double-height open terrace and 2022 shopfront.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1254.8,1657.75],
+        "view": [1265.6394868833183,1655.8776955091737],
+        "heading": 80.2,
+        "pitch": 0.368,
+        "vfov": 61.5,
+        "zoom": 1.2897607089641692,
+        "viewSize": [1280,1520],
+        "eyeHeight": 1.62,
+        "eyeY": 13.151560827493672
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "2804ae86df1c43e35738067197470fabc7dd92c606ab93030f032f8cb4c19f07",
+          "elevation": 11.53156082749367,
+          "at": "2026-12-29T13:30:13.945Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "21267f5191ef55b6c6b843375a1fc4a04d094be3ed0bacb17496df318f6da86c",
+          "elevation": 11.53156082749367,
+          "at": "2026-12-29T14:02:07.439Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 13.151560827493672
+        },
+        {
+          "version": "land159",
+          "sha256": "197362d2858c6d23f8d866bf7471c3bbf64ee276942836868b5a409792029c0e",
+          "elevation": 11.53156082749367,
+          "at": "2026-12-29T14:20:07.919Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 13.151560827493672
+        },
+        {
+          "version": "land160",
+          "sha256": "097607c97253ff723dd858b66b457dc6039e7f723c648a34cbd577777bd01d38",
+          "elevation": 11.53156082749367,
+          "at": "2026-12-29T14:26:15.088Z",
+          "script": "0db90032ae83d6b8e3befe5d802dbfe826c8a55c32a049b35b5e17f358855f4c",
+          "lockedEye": 13.151560827493672
+        }
+      ],
+      "review": "mu09"
+    },
+    "streets-m/mu09-4x": {
+      "name": "Carter Jonas - Hills Road · 4×",
+      "targets": [
+        "w326545377"
+      ],
+      "cameraBlock": "B784-08",
+      "note": "Same eye at 4×. Inspect the navy fascia, warm lettering, shallow property cards, brick piers and open terrace. The left end of the display is outside this crop.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1254.8,1657.75],
+        "view": [1265.6630659467519,1656.0197404135452],
+        "heading": 80.95,
+        "pitch": 0.1165,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1520],
+        "eyeHeight": 1.62,
+        "eyeY": 13.151560827493672
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "8b950c76684b0460dea64ca48dcb48511463829e793fb8003f8b0fbd5435997a",
+          "elevation": 11.53156082749367,
+          "at": "2026-12-29T13:30:15.039Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "01f1aa2d416fe7fd7f8fad7e3a52fec0be477ca7b83e759bcb1617200fab44e0",
+          "elevation": 11.53156082749367,
+          "at": "2026-12-29T14:02:08.526Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 13.151560827493672
+        },
+        {
+          "version": "land159",
+          "sha256": "8c61e6a45aab6a52afa550d27dd0bb87e5df406bc5b7a7157658d111f664edbd",
+          "elevation": 11.53156082749367,
+          "at": "2026-12-29T14:20:08.934Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 13.151560827493672
+        },
+        {
+          "version": "land160",
+          "sha256": "32610178b8cbe4d1ce287650f458571497dd6d3990fbf347eeb5dda043f6dc31",
+          "elevation": 11.53156082749367,
+          "at": "2026-12-29T14:26:16.388Z",
+          "script": "0db90032ae83d6b8e3befe5d802dbfe826c8a55c32a049b35b5e17f358855f4c",
+          "lockedEye": 13.151560827493672
+        }
+      ],
+      "review": "mu09"
+    }
+  }
+}

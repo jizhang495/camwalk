@@ -1,0 +1,82 @@
+{
+  "id": "commons-27975225",
+  "url": "https://commons.wikimedia.org/wiki/File:20130808_Kings_College_Entrance_Hi-res.jpg",
+  "page": 27975225,
+  "photographer": "Dmitry Tonkonog",
+  "date": "2013-08-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "da5831ac0ce5a790291fa23be0b94b34217483e9710fb87c11939b68bcbb984c",
+  "repoPath": "client/public/chapel/gate.jpg",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "architecture/c-wilkins": {
+      "name": "King’s College, court face of Wilkins’ gatehouse looking east across Front Court",
+      "targets": [
+        "w164708972"
+      ],
+      "cameraBlock": "B504-04",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-86,-13],
+        "view": [-75.98883432246505,-17.55813139092613],
+        "heading": 65.52,
+        "pitch": 0.1736,
+        "vfov": 23.92,
+        "zoom": 3.6224230212120685,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.694999923706055
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "85847cbffab436a48a67809ede82004655b053281798fcb0eed803f62a17be7a",
+          "elevation": 4.074999923706055,
+          "at": "2026-12-28T23:11:52.381Z"
+        }
+      ],
+      "review": "c-wilkins"
+    },
+    "architecture/c-wilkins-b": {
+      "name": "King’s College, court face of Wilkins’ gatehouse looking east across Front Court",
+      "targets": [
+        "w164708972"
+      ],
+      "cameraBlock": "B504-04",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-88,-11.5],
+        "view": [-78.0192849515755,-16.1244272209813],
+        "heading": 65.14,
+        "pitch": 0.1603,
+        "vfov": 21.98,
+        "zoom": 3.9512368535361397,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.723124792575836
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "46b6ab5792833b6902318cfc2c36490dcec25683f745dba32dc78b53deb1a7b2",
+          "elevation": 4.103124792575836,
+          "at": "2026-12-28T23:21:23.020Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "ce789567cc918cd544bf82598e5a2391c9c428689873046bdb13a71bac3aedb1",
+          "elevation": 4.103124792575836,
+          "at": "2026-12-28T23:31:42.458Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "ecec0e7f2c9ad82502f591b6c33b5ea3a2ab38cae20c5a5beadc9ef853ce52f6",
+          "elevation": 4.103124792575836,
+          "at": "2026-12-29T00:01:29.225Z"
+        }
+      ],
+      "review": "c-wilkins-b"
+    }
+  }
+}

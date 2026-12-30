@@ -1,0 +1,53 @@
+{
+  "id": "commons-123610730",
+  "url": "https://commons.wikimedia.org/wiki/File:Wimpole_Way_-_Harcamlow_Way_-_geograph.org.uk_-_3869227.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3869227"
+  ],
+  "page": 123610730,
+  "photographer": "N Chadwick",
+  "date": "2014-01-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "876d81d6b64f9b161697354d0db79024a3b2043901fba8ce016323ad81532c47",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Wimpole_Way_-_Harcamlow_Way_-_geograph.org.uk_-_3869227.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "heldout-100/r-w05-support-1": {
+      "name": "Coton Path",
+      "targets": [
+        "w910639927"
+      ],
+      "cameraBlock": "G016",
+      "note": "Supporting citation for Coton Path (r-w05). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w05",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-2744.37,-431.85],
+        "view": [-2755.37,-431.72],
+        "heading": 269.32,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.798411102294917
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "35d30590e09624c6e7ffc59ebe3b8c8e945187787a8dbd1f82e034aa933f5de0",
+          "elevation": 12.178411102294916,
+          "when": "2026-12-27T18:46:25.663Z"
+        }
+      ]
+    }
+  }
+}

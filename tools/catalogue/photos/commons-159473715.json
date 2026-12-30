@@ -1,0 +1,72 @@
+{
+  "id": "commons-159473715",
+  "url": "https://commons.wikimedia.org/wiki/File:Voi_scooters_on_West_Road_-_geograph.org.uk_-_7361891.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7361891"
+  ],
+  "page": 159473715,
+  "photographer": "Hugh Venables",
+  "date": "2022-08-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "8db1532e4cf8a21dc9c78b14f4cce30c7671a7cbf2a90d178fe60f26c1d4672a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Voi_scooters_on_West_Road_-_geograph.org.uk_-_7361891.jpg/960px-Voi_scooters_on_West_Road_-_geograph.org.uk_-_7361891.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/h-w20": {
+      "name": "West Road",
+      "targets": [
+        "w143475565"
+      ],
+      "cameraBlock": "B538-03",
+      "note": "Partial overlap. Both look east towards the bend at Queen’s Road. The photo starts about 54 m farther on, beside the south pavement and the high hedge before the house with chimneys. The August photo has even cloud light and much more tree cover. Compare dry asphalt away from the game’s building shadow.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-507.77,128],
+        "view": [-496.8,127.13],
+        "heading": 85.47,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.64643700003624
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "3c3ea4ec94d5f202b6ce2dace967637a9911566fc90f234610fe57c651caf96e",
+          "elevation": 4.02643700003624,
+          "when": "2026-12-27T18:46:55.774Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "Both show asphalt with a double yellow line on the south side. The game loses the narrow rows of setts at the kerb and the patched drive crossing, and adds a paved strip beside open grass on the wooded side. The road and south footway read as mid-grey in both, though the game runs slightly cooler and its yellow paint looks fresh. The hedge hides most of the building so wall and roof colour remain uncertain.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

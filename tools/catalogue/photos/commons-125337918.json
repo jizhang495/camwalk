@@ -1,0 +1,53 @@
+{
+  "id": "commons-125337918",
+  "url": "https://commons.wikimedia.org/wiki/File:Free_School_Lane,_Cambridge_-_geograph.org.uk_-_3987098.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3987098"
+  ],
+  "page": 125337918,
+  "photographer": "Kate Jewell",
+  "date": "2014-05-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "3cfa8745a5e62282684e7a77a5fdccbe110adf4d0063797aac3c2ec42156f062",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Free_School_Lane%2C_Cambridge_-_geograph.org.uk_-_3987098.jpg",
+  "width": 427,
+  "height": 640,
+  "views": {
+    "heldout-100/h-s06-support-1": {
+      "name": "Free School Lane",
+      "targets": [
+        "w365877271"
+      ],
+      "cameraBlock": "B565",
+      "note": "Supporting citation for Free School Lane (h-s06). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-s06",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [105.28,104.73],
+        "view": [102.6,94.06],
+        "heading": 345.9,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.391347366571428
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "3ee2086d8637f798b026b3cc66084ff25c9a37c47206f676d6cee9e9e1770885",
+          "elevation": 4.771347366571428,
+          "when": "2026-12-27T18:44:35.128Z"
+        }
+      ]
+    }
+  }
+}

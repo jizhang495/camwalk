@@ -1,0 +1,72 @@
+{
+  "id": "commons-159457215",
+  "url": "https://commons.wikimedia.org/wiki/File:Road_into_Eddington_-_geograph.org.uk_-_7359846.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7359846"
+  ],
+  "page": 159457215,
+  "photographer": "Hugh Venables",
+  "date": "2022-12-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "5a1701a2c964aa529e9d1a88ceabe8d4495cbeb9c27b9b9a41339b84abc4e559",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Road_into_Eddington_-_geograph.org.uk_-_7359846.jpg/960px-Road_into_Eddington_-_geograph.org.uk_-_7359846.jpg",
+  "width": 960,
+  "height": 624,
+  "views": {
+    "heldout-100/r-w10": {
+      "name": "Eddington Avenue cycle path",
+      "targets": [
+        "w501347182"
+      ],
+      "cameraBlock": "G032",
+      "note": "Partial overlap. Looking back northeast along Eddington Avenue towards the Turing Way junction. The bend, parallel tracks and crossing locate the road, with the field-side path on the right in the photo. Low winter sun leaves the near track in deep shade. The opposite kerb and cycle strip in sunlight help separate colour from shadow.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-2044.76,-1356.38],
+        "view": [-2049.83,-1346.62],
+        "heading": 207.45,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.072365731000904
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "be15bbfedb3d69332bf75a92752327b88cfbfaf1636cd6ac994b1188b9ae84f3",
+          "elevation": 11.452365731000903,
+          "when": "2026-12-27T18:44:48.357Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "Both show a continuous path and roadway. The game loses the separate red cycle surfacing, jointed paving on the far side and painted markings along the bend. The game gives the paths and road much the same pale grey. Both tracks show a clear red against charcoal asphalt in the photo, even where sun reaches the road.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mismatch"
+          }
+        }
+      }
+    }
+  }
+}

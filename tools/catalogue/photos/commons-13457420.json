@@ -1,0 +1,53 @@
+{
+  "id": "commons-13457420",
+  "url": "https://commons.wikimedia.org/wiki/File:Curve_in_Queen%27s_Road_-_geograph.org.uk_-_784853.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/784853"
+  ],
+  "page": 13457420,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-04-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "b4b67097cf1706e49c92161316a3eeacb0f1118652332855a370d3ceb55055cf",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Curve_in_Queen%27s_Road_-_geograph.org.uk_-_784853.jpg",
+  "width": 640,
+  "height": 469,
+  "views": {
+    "heldout-100/h-w06-support-1": {
+      "name": "Queen's Road",
+      "targets": [
+        "w3792612"
+      ],
+      "cameraBlock": "B457-02",
+      "note": "Supporting citation for Queen's Road (h-w06). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-w06",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-434.34,-556.23],
+        "view": [-433.46,-567.19],
+        "heading": 4.59,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.13707918182016
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "60e9ef0c657e6fe71e5381ee83a756ed3e4dce6089d7b2980745add1ae73dd30",
+          "elevation": 2.5170791818201597,
+          "when": "2026-12-27T18:47:05.722Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "commons-143511293",
+  "url": "https://commons.wikimedia.org/wiki/File:Fenners_Lawn,_Gresham_Road_-_geograph.org.uk_-_6064321.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6064321"
+  ],
+  "page": 143511293,
+  "photographer": "John Sutton",
+  "date": "2019-02-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "8c22ccf4837e899147f0b264aefda81e75974451c34130e4a8487117a54af121",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Fenners_Lawn%2C_Gresham_Road_-_geograph.org.uk_-_6064321.jpg/960px-Fenners_Lawn%2C_Gresham_Road_-_geograph.org.uk_-_6064321.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/r-e15": {
+      "name": "Drosier Road footway",
+      "targets": [
+        "w171234474"
+      ],
+      "cameraBlock": "B609-06-U4",
+      "note": "Partial overlap. The photo looks roughly north across Gresham Road at the curved Fenner’s Lawn frontage. Only the three-storey red block in the gap between the two nearer houses is visible from the north-east-facing Drosier Road path. Low winter sun catches the projecting brickwork through bare trees. The small game fragment is darker and partly screened by foliage.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [820.19,505.63],
+        "view": [829.22,499.35],
+        "heading": 55.18,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.209277640581139
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "d71fb99e8825c6ef50d0801e0b545e772810d5b0f45d553f276aea636df163d9",
+          "elevation": 6.589277640581138,
+          "when": "2026-12-27T18:46:42.275Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The red masonry and three rows of light-framed openings read correctly at distance. The visible game wall looks flat beside the projecting brick piers and deep reveals in the photo, and the bond cannot be judged. The shaded brick reds and light window surrounds broadly agree. The photographs leave the prominent nearer yellow-brick walls, roofs and path unverified.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "unverified",
+            "colour": "unverified"
+          }
+        }
+      }
+    }
+  }
+}

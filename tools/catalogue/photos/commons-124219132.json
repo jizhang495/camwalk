@@ -1,0 +1,186 @@
+{
+  "id": "commons-124219132",
+  "url": "https://commons.wikimedia.org/wiki/File:12_Market_Hill,_Cambridge.jpg",
+  "page": 124219132,
+  "photographer": "Smb1001",
+  "date": "2022-10-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "aa29351ba5763461e4756456babd67a4fab1d075583f5c9cc32750f27213095b",
+  "repoPath": "client/public/market-photo/12.webp",
+  "width": 1280,
+  "height": 1707,
+  "views": {
+    "entrances/en-marks-door": {
+      "name": "Marks & Spencer, 6–11 Market Hill, ATM and displays from the north",
+      "targets": [
+        "w229680560"
+      ],
+      "cameraBlock": "B516",
+      "fit": "control",
+      "note": "Street control along the Market Hill frontage. The photograph shows the north pier and part of the ATM at its right edge. It does not verify the middle doors or display contents.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [125.5,-187.6],
+        "view": [135.69902240023467,-183.47932747242496],
+        "heading": 112,
+        "pitch": 0.055,
+        "vfov": 68,
+        "zoom": 1.137609042464051,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.343476044535637
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "b4f7259d022100b0af88d239e5746506f9e448fef882453a0c799281ef7d6fbc",
+          "elevation": 3.723476044535637,
+          "at": "2026-12-29T03:37:17.443Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "0261e3c6a65876b5f87bcc0dbd69e11c4a4159c47bda2655e28f218642dbba7d",
+          "elevation": 3.723476044535637,
+          "at": "2026-12-29T03:50:24.865Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "74aaac9a1f2ac52bd81730d412d6ac5e6637929a4e7d6b55ea645febdd35a6dc",
+          "elevation": 3.723476044535637,
+          "at": "2026-12-29T04:13:12.632Z"
+        }
+      ],
+      "review": "en-marks-door"
+    },
+    "landmarks/market12": {
+      "name": "Market House at 12 Market Hill",
+      "targets": [
+        "w1211951054"
+      ],
+      "cameraBlock": "B521",
+      "status": "Photo reference",
+      "reference": "market12",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [112.94,-190.27],
+        "view": [123.78046573375914,-192.13662869237402],
+        "heading": 80.23,
+        "pitch": 0.2236,
+        "vfov": 51.9,
+        "zoom": 1.576744245583512,
+        "viewSize": [840,1120],
+        "eyeHeight": 1.62,
+        "eyeY": 5.312907838672401
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "1bd4c24f53403c4295bbbf83269499f37b97ea19c197161e9770d30a5e353b71",
+          "elevation": 3.692907838672401,
+          "at": "2026-12-28T20:00:47.590Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "f2c9307c322ade712fb2554c98c0827bc7713b2d8118be913abf533d5de77131",
+          "elevation": 3.692907838672401,
+          "at": "2026-12-28T20:05:26.169Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "e02c87c7642af7c6cc85bed95a1b15e36c55c0d1070028292257dd364ba822b4",
+          "elevation": 3.692907838672401,
+          "at": "2026-12-28T20:27:34.431Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. The first-storey left and centre blind patterns now repeat. Reflections across the rest are more uniform. The diagonal cable visible at left in Before and the photo is absent. The stepped parapet and terracotta finish are closer. Avoid baking in the exact reflected lamp.\nAt 1× all four uses are distinct. At 4× the slats, glazing bars and ventilators are visible. The photographed sun patch and reflected opposite roof are absent under the different sky. The unoccupied entrance remains shallower than the real one. Stopped here to preserve the current shaded colours."
+      }
+    },
+    "landmarks/market12-1x": {
+      "name": "Market House at 12 Market Hill",
+      "targets": [
+        "w1211951054"
+      ],
+      "cameraBlock": "B521",
+      "status": "Walking control",
+      "reference": "market12",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [112.94,-190.27],
+        "view": [123.78046573375914,-192.13662869237402],
+        "heading": 80.23,
+        "pitch": 0.2236,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.312907838672401
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5cf36ae2cf727c59a268ca514675a9b1fd65b8dca38d1375885ec900758f5888",
+          "elevation": 3.692907838672401,
+          "at": "2026-12-28T20:01:01.115Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "6dd9fa2be19d5af15ea65de54944020665cba990e36f0c2d7309601600ae6b9b",
+          "elevation": 3.692907838672401,
+          "at": "2026-12-28T20:05:27.824Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "f768f0dfad2c34ed0c7c2026d14c3dbba624ad12515c03e3b9880e7f9ac3b4f2",
+          "elevation": 3.692907838672401,
+          "at": "2026-12-28T20:27:36.174Z"
+        }
+      ]
+    },
+    "landmarks/market12-4x": {
+      "name": "Market House at 12 Market Hill",
+      "targets": [
+        "w1211951054"
+      ],
+      "cameraBlock": "B521",
+      "status": "Zoom control",
+      "reference": "market12",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [112.94,-190.27],
+        "view": [123.78046573375914,-192.13662869237402],
+        "heading": 80.23,
+        "pitch": 0.2236,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.312907838672401
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5f61e8ac9888693d155a305e2959951bc08b1723d6766dd336d168ee63e3a432",
+          "elevation": 3.692907838672401,
+          "at": "2026-12-28T20:01:01.823Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "8861a712b374ebe247580103b4f6daf3317330328c1ceefc24e2f245af465b24",
+          "elevation": 3.692907838672401,
+          "at": "2026-12-28T20:05:40.245Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "6b7314ea2314a8fce4c0d5617d2c8288fde93f480e58a58a5e85b84c6fb76cdd",
+          "elevation": 3.692907838672401,
+          "at": "2026-12-28T20:27:37.147Z"
+        }
+      ]
+    }
+  }
+}

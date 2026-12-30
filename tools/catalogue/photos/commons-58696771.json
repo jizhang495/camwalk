@@ -1,0 +1,108 @@
+{
+  "id": "commons-58696771",
+  "url": "https://commons.wikimedia.org/wiki/File:Magnetic_Resonance_Research_Centre_West_Cambridge.jpg",
+  "page": 58696771,
+  "photographer": "Curt1us",
+  "date": "2016-12-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "d322fd00a5aeb924c02ecb0332d2ca026217fcbfadb49cb6a5f7f5bb0a36e3e5",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Magnetic_Resonance_Research_Centre_West_Cambridge.jpg/1280px-Magnetic_Resonance_Research_Centre_West_Cambridge.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-n/nu10": {
+      "name": "Magnetic Resonance Research Centre West Cambridge",
+      "targets": [
+        "w14473027"
+      ],
+      "context": [
+        "w14474013"
+      ],
+      "cameraBlock": "B449",
+      "note": "From the west side of service lane w14474013 towards the long west elevation, looking north-east. Fit the north eaves corner, entrance cheeks, window grid and near block plinth. The tag is inside the building. Source dates from 2016, before the 2025 proposals.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1617.829,-541.035],
+        "view": [-1610.0129071054614,-548.7750705335252],
+        "heading": 45.28,
+        "pitch": 0.15,
+        "vfov": 49.761,
+        "zoom": 1.654538744563843,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 10.588807986378669
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "52edb1fc98b097dd009ee50ac692d4e4ba2d481dff4970dd3d09203a10ad46ec",
+          "elevation": 8.968807986378668,
+          "at": "2026-12-29T14:32:29.127Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "f8ba21e93fe4faa431560b7787942a6d1b215a98da7c338d8f491765dc1cf49d",
+          "elevation": 8.968807986378668,
+          "at": "2026-12-29T14:47:20.600Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 10.588807986378669
+        },
+        {
+          "version": "land163",
+          "sha256": "a73f73907d1917c021a98864dd39cf9b412d8bc3e6efd87cf4edab20ca3b0d90",
+          "elevation": 8.968807986378668,
+          "at": "2026-12-29T15:04:26.571Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 10.588807986378669
+        }
+      ],
+      "review": "nu10"
+    },
+    "streets-n/nu10-4x": {
+      "name": "Magnetic Resonance Research Centre West Cambridge · 4×",
+      "targets": [
+        "w14473027"
+      ],
+      "cameraBlock": "B449",
+      "note": "Same stance, aimed north-east along the west elevation towards W044-A and the neighbouring glazed bays. Compare the sloping entrance cheeks, post heads, blue-grey panels, vents, braces and pale blockwork.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1617.829,-541.035],
+        "view": [-1612.4457930307626,-550.6277619967533],
+        "heading": 29.3,
+        "pitch": 0.085,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 10.588807986378669
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "6e8cc0bec453b5111dc6ed8a7febe417b8cc5333639669883110682a90bc25aa",
+          "elevation": 8.968807986378668,
+          "at": "2026-12-29T14:32:30.044Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "703ea12221a977bad98b1ee1e0ee7892f30ea4daecd6f67462a8d14c98cd707c",
+          "elevation": 8.968807986378668,
+          "at": "2026-12-29T14:47:21.558Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 10.588807986378669
+        },
+        {
+          "version": "land163",
+          "sha256": "8c3ecffee4e7c9f7f1f7e615aa5268117505dc3a2418b3ed337628fc8bb67da5",
+          "elevation": 8.968807986378668,
+          "at": "2026-12-29T15:04:27.518Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 10.588807986378669
+        }
+      ],
+      "review": "nu10"
+    }
+  }
+}

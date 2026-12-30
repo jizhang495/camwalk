@@ -1,0 +1,378 @@
+{
+  "id": "commons-141513280",
+  "url": "https://commons.wikimedia.org/wiki/File:Fitzwilliam_Street,_Cambridge_-_geograph.org.uk_-_5824437.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5824437"
+  ],
+  "page": 141513280,
+  "photographer": "Christopher Hilton",
+  "date": "2017-04-30",
+  "licence": "CC BY-SA 2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "56b9c7886d77835bced05ca9e6916752ccf04ff661ac2c0af02b0cd403f0d89e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Fitzwilliam_Street%2C_Cambridge_-_geograph.org.uk_-_5824437.jpg/1280px-Fitzwilliam_Street%2C_Cambridge_-_geograph.org.uk_-_5824437.jpg",
+  "width": 1280,
+  "height": 851,
+  "views": {
+    "architecture/p054": {
+      "name": "Fitzwilliam Street, Cambridge",
+      "targets": [
+        "w369785840",
+        "w151554002",
+        "w182357081",
+        "w182357077",
+        "w3993097",
+        "w3993100"
+      ],
+      "cameraBlock": "B623",
+      "fit": "close",
+      "note": "Look north across Trumpington Street from near the museum side. Fit the pharmacy entrance, its return and the receding terrace with the far street corner just at the right edge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [179.1,426.2],
+        "view": [183.8182864674346,416.2633117785037],
+        "heading": 25.4,
+        "pitch": 0.133,
+        "vfov": 36.4,
+        "zoom": 2.3338382926661354,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 6.585608386696968
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "5b78da2ed2dba64536c012b17c08f4d9390894996d545c71296203747d09a087",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T23:08:48.311Z"
+        }
+      ],
+      "review": "p054"
+    },
+    "landmarks/p054": {
+      "name": "Fitzwilliam Street, Cambridge",
+      "targets": [
+        "w151554002",
+        "w182357081",
+        "w182357077",
+        "w369785840"
+      ],
+      "cameraBlock": "B623",
+      "status": "Photo reference",
+      "reference": "p054",
+      "fit": "close",
+      "note": "Look north across Trumpington Street from near the museum side. Fit the pharmacy entrance, its return and the receding terrace with the far street corner just at the right edge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [179.1,426.2],
+        "view": [183.8182864674346,416.2633117785037],
+        "heading": 25.4,
+        "pitch": 0.133,
+        "vfov": 36.4,
+        "zoom": 2.3338382926661354,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 6.585608386696968
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5ff9a10c834e30b7314ddee8543d5470745386a2fc10471d62d02ce2d6003a08",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T18:22:23.571Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "fda6685e4f5c6d443f9449d300f270f375a7f3bd27638903846316499f7100bc",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T18:37:56.996Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "44d8b75db950368c256ffad228cd94961996d4a1e762ddb6a1ab85ed0943b044",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T18:51:19.092Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "5b78da2ed2dba64536c012b17c08f4d9390894996d545c71296203747d09a087",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T19:02:50.899Z"
+        }
+      ],
+      "review": {
+        "observation": "land8 preservation review. Sign, crest, curved kerb and arched sashes read more clearly.\nKeep this version. The remaining dark channel and metal bridge are intentional features of Hobson's Conduit. The road and markings look lighter and cleaner than the older photograph, which has different light and exposure. The southern radius is an estimate at the right edge of the source. No further local correction was justified by this view. In-game walking remains unverified by this agent."
+      }
+    },
+    "landmarks/p054-1x": {
+      "name": "Fitzwilliam Street, Cambridge",
+      "targets": [
+        "w151554002",
+        "w182357081",
+        "w182357077",
+        "w369785840"
+      ],
+      "cameraBlock": "B623",
+      "status": "Walking control",
+      "reference": "p054",
+      "fit": "close",
+      "note": "Look north across Trumpington Street from near the museum side. Fit the pharmacy entrance, its return and the receding terrace with the far street corner just at the right edge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [179.1,426.2],
+        "view": [183.8182864674346,416.2633117785037],
+        "heading": 25.4,
+        "pitch": 0.133,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.585608386696968
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "12998dba84ec284501aced998ab5214a7511170c46a345926fd684146470dd0d",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T18:23:01.885Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "192d52ce4df457eabe7521b8a32038215f6a30b3b9d757111c283126b7f261b3",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T18:37:57.955Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "066e87b419b1bfb0311cd7534e6a76a9922a6aeaf3f6474cf343f9e42d9eafdf",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T18:51:20.461Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "0494c36ad3713ea17499eb809dd392774fab2a52a823c32d879c23aaa5c9850b",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T19:02:51.835Z"
+        }
+      ]
+    },
+    "landmarks/p054-4x": {
+      "name": "Fitzwilliam Street, Cambridge",
+      "targets": [
+        "w151554002",
+        "w182357081",
+        "w182357077",
+        "w369785840"
+      ],
+      "cameraBlock": "B623",
+      "status": "Zoom control",
+      "reference": "p054",
+      "fit": "close",
+      "note": "Look north across Trumpington Street from near the museum side. Fit the pharmacy entrance, its return and the receding terrace with the far street corner just at the right edge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [179.1,426.2],
+        "view": [183.8182864674346,416.2633117785037],
+        "heading": 25.4,
+        "pitch": 0.133,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.585608386696968
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ec29f4ba910bdbdbb7230d46f787da9b26ece9f75868df34bc3689f22fbb2c13",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T18:23:02.682Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "af9742b17a8195dff17bdff5ede55e1c237a66e1175851e400c1653e894b2101",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T18:38:10.725Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "fa5be3b9c96e94994084e99a9a3e561da419971e7b7456974c046b1f0c8515eb",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T18:51:21.217Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "48e01d955fa67c8254d7cda8da1f89a79c92ae2a9a3be11bbc7cb281abdd38c3",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T19:03:02.773Z"
+        }
+      ]
+    },
+    "landmarks/p054-corner": {
+      "name": "Fitzwilliam Street, Cambridge",
+      "targets": [
+        "w151554002",
+        "w182357081",
+        "w182357077",
+        "w369785840"
+      ],
+      "cameraBlock": "B623",
+      "status": "Supporting angle",
+      "reference": "p054",
+      "fit": "close",
+      "note": "Near threshold and crossing supplementary physical join",
+      "optics": "Optics",
+      "camera": {
+        "pos": [179.1,426.2],
+        "view": [183.8182864674346,416.2633117785037],
+        "heading": 25.4,
+        "pitch": -0.135,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.585608386696968
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "cbafb5fd2bc54606cf407c30dec1104ca88f0c9de43c3ee9550ee4dd856ce9a6",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T18:35:31.743Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "a5e02464eaa666d4d5d6c676c000dde3ae2982143c0eaf653acb1ef1098681ce",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T18:38:11.400Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "fe905b701f1e42901d97f384e1f5ea8f7dac9e3504494317e4cb23493d6c86e9",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T18:51:32.281Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "ebe3a6f5de27cf37944a142ae88e918075834927b852ae68755c337f02d801b4",
+          "elevation": 4.965608386696968,
+          "at": "2026-12-28T19:03:03.451Z"
+        }
+      ]
+    },
+    "photo-first/p054": {
+      "name": "Fitzwilliam Street, Cambridge",
+      "targets": [
+        "w369785840",
+        "w3993097"
+      ],
+      "cameraBlock": "B623",
+      "fit": "close",
+      "note": "Look north across Trumpington Street from near the museum side. Fit the pharmacy entrance, its return and the receding terrace with the far street corner just at the right edge.",
+      "crop": "contain",
+      "alignment": "The hanging shield, angled shop door, pair of blue doors and receding balconies confirm the corner at 25°, despite the recorded 67° bearing.",
+      "light": "The April 2017 exposure is darker than the game. The shop paint remains near white in both. The game casts a sharper shadow across the return.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 6
+      },
+      "camera": {
+        "pos": [179.1,426.2],
+        "view": [183.8182864674346,416.2633117785037],
+        "heading": 25.4,
+        "pitch": 0.133,
+        "vfov": 36.4,
+        "zoom": 2.3338382926661354,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 6.585608386696968
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "c4ff595c8b6cf02bc2f0ec8f65cfde70fb54422ac9a82593bc36e6d9f041ff63",
+          "elevation": 4.965608386696968,
+          "when": "2026-12-27T21:57:12.941Z",
+          "optics": "Optics",
+          "key": "ed3d435275396e7b5b9d0e8bf0b1dd6ba8ad9bd1c04ff91b7ff63b5b476f0503",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "067da70e0706c41c862276487754cbc33332c680626dca2fa8201088a64f7ecc",
+          "elevation": 4.965608386696968,
+          "when": "2026-12-28T00:52:28.150Z",
+          "optics": "Optics",
+          "key": "ed3d435275396e7b5b9d0e8bf0b1dd6ba8ad9bd1c04ff91b7ff63b5b476f0503",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "c4ff595c8b6cf02bc2f0ec8f65cfde70fb54422ac9a82593bc36e6d9f041ff63",
+          "elevation": 4.965608386696968,
+          "when": "2026-12-28T05:33:22.426Z",
+          "optics": "Optics",
+          "key": "ed3d435275396e7b5b9d0e8bf0b1dd6ba8ad9bd1c04ff91b7ff63b5b476f0503",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "067da70e0706c41c862276487754cbc33332c680626dca2fa8201088a64f7ecc",
+          "elevation": 4.965608386696968,
+          "when": "2026-12-28T06:17:34.449Z",
+          "optics": "Optics",
+          "key": "ed3d435275396e7b5b9d0e8bf0b1dd6ba8ad9bd1c04ff91b7ff63b5b476f0503",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The hanging shield, angled shop door, pair of blue doors and receding balconies confirm the corner at 25°, despite the recorded 67° bearing. The April 2017 exposure is darker than the game. The shop paint remains near white in both. The game casts a sharper shadow across the return. The patterned red brick, contrasting stock brick return and sash divisions read well. The clean plinth misses wear. Jointed paving breaks off around the shop corner, where the photograph shows a continuous kerbed footway. The revised asphalt still runs across the gap in the kerbed paving beside the pharmacy door. The red brick, green shield and white paint retain their relationship. The side terrace looks paler and yellower and the road cooler and lighter. Too little roof is shared. The darker junction is closer in value to the photograph, though the road still looks cool and the side terrace pale.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Carry the flag paving and kerb around the angled pharmacy entrance into Fitzwilliam Street.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

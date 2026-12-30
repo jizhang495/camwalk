@@ -1,0 +1,72 @@
+{
+  "id": "commons-160835910",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Mary%27s_Street._Cambridge_-_geograph.org.uk_-_7416906.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7416906"
+  ],
+  "page": 160835910,
+  "photographer": "Hugh Venables",
+  "date": "2023-02-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "1a7cdbcb862f4a0436ff9d813cda9cd60ffd952228cf0facf3f2e81406f48869",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/St_Mary%27s_Street._Cambridge_-_geograph.org.uk_-_7416906.jpg/960px-St_Mary%27s_Street._Cambridge_-_geograph.org.uk_-_7416906.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/h-m19": {
+      "name": "St Mary's Street",
+      "targets": [
+        "w147493298"
+      ],
+      "cameraBlock": "B523",
+      "note": "Close comparison. Both views face east towards the market past the bookshop arches and No. 28. July views across and back along the street show the flags and Great St Mary’s behind the bicycles. In February the near paving is shaded and the square is much brighter than in game. The July overcast views help check the masonry and paving against white trim.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [41.58,-166.91],
+        "view": [52.57,-167.41],
+        "heading": 87.4,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.775241527557373
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "d48288feeb3c3c7bb26c53227692af4eb79ceec2d6af4e0a5616458450e2925a",
+          "elevation": 4.155241527557373,
+          "when": "2026-12-27T18:45:24.360Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "match",
+        "colour": "match",
+        "observation": "Herringbone blocks, narrow drain grilles, large flags and fine brickwork above the shop read well. The church stone between the buttresses looks smoother and less weathered in game. The muted red-brown lane, grey flags and white and buff shopfronts agree broadly. The upper brick looks slightly more golden against similar white sash frames.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

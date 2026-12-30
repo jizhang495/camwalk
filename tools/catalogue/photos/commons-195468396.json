@@ -1,0 +1,212 @@
+{
+  "id": "commons-195468396",
+  "url": "https://commons.wikimedia.org/wiki/File:Malting_Lane_on_a_June_morning_-_geograph.org.uk_-_8337677.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8337677"
+  ],
+  "page": 195468396,
+  "photographer": "John Sutton",
+  "date": "2026-06-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "e0ae8816d11e6bf1e5ae940e0e3feece2747efbda18859405e828e9ab8916194",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/94/Malting_Lane_on_a_June_morning_-_geograph.org.uk_-_8337677.jpg",
+  "width": 1103,
+  "height": 1280,
+  "views": {
+    "streets-k/kx07": {
+      "name": "Malting Lane looking east from Little Newnham",
+      "targets": [
+        "w143469310",
+        "w119612808",
+        "w989055314",
+        "w3997939"
+      ],
+      "cameraBlock": "B615",
+      "note": "Near the north kerb. Fit the south-side shutters, drainpipe, lamp, rail and Malting Cottage flank. Keep any obstruction by the modelled pergola in the baseline.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-348.18,508.04],
+        "view": [-337.23064181796104,509.0943032777225],
+        "heading": 95.5,
+        "pitch": 0.0495,
+        "vfov": 43,
+        "zoom": 1.9479730433192193,
+        "viewSize": [1103,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.610390800237653
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "decf9f7216dc2dac30f779a941542f68308b5dc79f7bc3b3c3fb407e94dcf47c",
+          "elevation": 2.9903908002376527,
+          "at": "2026-12-29T12:08:05.525Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "253f7a5993cb8cd1dc4060d2f00d80c845f5aa6460a1fc187af09c9c415fe1d1",
+          "elevation": 2.9903908002376527,
+          "at": "2026-12-29T12:24:18.940Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 4.610390800237653
+        },
+        {
+          "version": "land146",
+          "sha256": "bf1c1412856ad845aaaa4ecdcc1ae8bb805446b7a14cf55d93aa39665ff1dc9b",
+          "elevation": 2.9903908002376527,
+          "at": "2026-12-29T12:39:58.047Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 4.610390800237653
+        }
+      ],
+      "review": "kx07"
+    },
+    "streets-k/kx07-4x": {
+      "name": "Malting Lane, Little Newnham shutter and Frostlake lamp, 4×",
+      "targets": [
+        "w143469310",
+        "w119612808",
+        "w989055314",
+        "w3997939"
+      ],
+      "cameraBlock": "B615",
+      "note": "Same stance. Pan right for the pointed sash, shutter, pipe and small projecting lamp. Framing control only.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-348.18,508.04],
+        "view": [-337.6248400150594,511.1365460907775],
+        "heading": 106.35,
+        "pitch": 0.036,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1103,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.610390800237653
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "4f3b6f7bd4d17d214fcd27cf5e229619bc9ad08c52dfba14a685796f59ebe480",
+          "elevation": 2.9903908002376527,
+          "at": "2026-12-29T12:08:06.542Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "652e8fdb86cb262cf9188e0ee009a56e043052220291c4bbed601bebc69f5574",
+          "elevation": 2.9903908002376527,
+          "at": "2026-12-29T12:24:19.957Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 4.610390800237653
+        },
+        {
+          "version": "land146",
+          "sha256": "3f0365743845835d59f3a580e79f9b81beeab0808a8ff40b8979a6e4091eb80e",
+          "elevation": 2.9903908002376527,
+          "at": "2026-12-29T12:40:14.639Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 4.610390800237653
+        }
+      ],
+      "review": "kx07"
+    },
+    "streets-k/kx07-lane": {
+      "name": "Malting Lane, current carriageway sightline control",
+      "targets": [
+        "w143469310",
+        "w119612808",
+        "w989055314",
+        "w3997939"
+      ],
+      "cameraBlock": "B615",
+      "note": "Supplementary control only. Move south into the lane to see beyond the modelled pergola return, accepting the right-hand sash shifts left.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-347.44,509.46],
+        "view": [-336.443053267602,509.7191574131697],
+        "heading": 91.35,
+        "pitch": 0.054,
+        "vfov": 43,
+        "zoom": 1.9479730433192193,
+        "viewSize": [1103,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.623327236175538
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "fa61a679484a962b779f42f8d0c34923915b816002f97c109e4f930fdf20fcb0",
+          "elevation": 3.0033272361755383,
+          "at": "2026-12-29T12:08:19.725Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "fade520f66bb8103c69df2193f4fe2472c2c4c62ff8381437f9279e4cdfbc095",
+          "elevation": 3.0033272361755383,
+          "at": "2026-12-29T12:26:47.720Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 4.623327236175538
+        },
+        {
+          "version": "land146",
+          "sha256": "d1db2fcaad30580994016de296c9ac3d846b70a9e6b1c077a979add66433eae9",
+          "elevation": 3.0033272361755383,
+          "at": "2026-12-29T12:43:06.418Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 4.623327236175538
+        }
+      ],
+      "review": "kx07"
+    },
+    "streets-k/kx07-step": {
+      "name": "Malting Lane looking east from Little Newnham (approach)",
+      "targets": [
+        "w143469310",
+        "w119612808",
+        "w989055314",
+        "w3997939"
+      ],
+      "cameraBlock": "B615",
+      "note": "Near the north kerb. Fit the south-side shutters, drainpipe, lamp, rail and Malting Cottage flank. Keep any obstruction by the modelled pergola in the baseline.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-321,509.4],
+        "view": [-331.9911383462589,508.9585502821418],
+        "heading": 272.3,
+        "pitch": 0.063,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1120,660],
+        "eyeHeight": 1.62,
+        "eyeY": 4.253756862282751
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "53bba98c863f2665ecc31c9b71ce53373fc1ec5f05b4a90cfd03d1c8891026d8",
+          "elevation": 2.633756862282751,
+          "at": "2026-12-29T12:19:40.730Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "2befca1520907accba157dde112500c7a43786a3db67e120be52fb3f056d4e2f",
+          "elevation": 2.633756862282751,
+          "at": "2026-12-29T12:26:33.473Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 4.253756862282751
+        },
+        {
+          "version": "land146",
+          "sha256": "29b854eeda979af71bd8da245d2c849e10f9fd4b302e08e540553d41e2d21177",
+          "elevation": 2.633756862282751,
+          "at": "2026-12-29T12:42:51.589Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 4.253756862282751
+        }
+      ],
+      "review": "kx07"
+    }
+  }
+}

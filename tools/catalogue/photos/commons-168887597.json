@@ -1,0 +1,129 @@
+{
+  "id": "commons-168887597",
+  "url": "https://commons.wikimedia.org/wiki/File:Hobson%27s_Conduit_-_geograph.org.uk_-_7856976.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7856976"
+  ],
+  "page": 168887597,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "98a41aa988a46d75c0416d30ecab7962f956bb092661d39df9cb0dd73aaebec2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Hobson%27s_Conduit_-_geograph.org.uk_-_7856976.jpg",
+  "width": 684,
+  "height": 1024,
+  "views": {
+    "courts/ct05": {
+      "name": "Hobson’s Conduit fountainhead, Brookside and Lensfield Road",
+      "targets": [
+        "w206540639",
+        "w4040785",
+        "w874663932",
+        "w159704084"
+      ],
+      "cameraBlock": "G085",
+      "note": "Look northeast over the green towards the heraldic fountainhead. Estimate its centre near (334.9,679.99) from the local EA returns. The blue side window of 69–71 Lensfield Road, rail and brook anchor the background. The monument has no separate exported footprint. Its finial height and lens are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [330.45,682.77],
+        "view": [339.3941083715173,676.3666473282698],
+        "heading": 54.4,
+        "pitch": 0.013,
+        "vfov": 76,
+        "zoom": 0.9821337574195896,
+        "viewSize": [684,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.685339189469811
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "411a4f30c93a1dd5bf92d4c70cb3fe5a96bd7bec12c29c1ed2817462a4404297",
+          "elevation": 6.065339189469811,
+          "at": "2026-12-29T05:21:39.714Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "e796819645f3436f6a396285c03fd3915bcb055ed70234e3845da2f1f961eef8",
+          "elevation": 6.065339189469811,
+          "at": "2026-12-29T05:43:57.338Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 7.685339189469811
+        },
+        {
+          "version": "land130",
+          "sha256": "80e49f8499db4cd90d1704e53475447e5eef5a6860fcbe7987e94675b7723245",
+          "elevation": 6.065339189469811,
+          "at": "2026-12-29T06:02:33.660Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 7.685339189469811
+        },
+        {
+          "version": "land131",
+          "sha256": "19e8824b3ead70f0cf9739f04c1d7db844c8c285c7bfba9db5afb92015209018",
+          "elevation": 6.065339189469811,
+          "at": "2026-12-29T06:17:29.297Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 7.685339189469811
+        }
+      ],
+      "review": "ct05"
+    },
+    "courts/ct05-4x": {
+      "name": "Hobson’s Conduit, royal arms and inscription · 4×",
+      "targets": [
+        "w206540639",
+        "w4040785"
+      ],
+      "cameraBlock": "G085",
+      "note": "Same position as ct05. Aim near the arms over the west inscription at (365,246) in the portrait photograph. The finial and lower shell niches fall outside this crop.",
+      "parent": "ct05",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [330.45,682.77],
+        "view": [339.61425796058796,676.6858915170915],
+        "heading": 56.42,
+        "pitch": 0.3984,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [684,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.685339189469811
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "f9d4a15f73d58ff457d8495646b1dc9f813d546c8d5731f2ed6e5d4febf5eca3",
+          "elevation": 6.065339189469811,
+          "at": "2026-12-29T05:21:40.582Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "1d3870bdf350a0d3d1827b944701a6f6c6526aab803d7d3973ce407ada35e7b2",
+          "elevation": 6.065339189469811,
+          "at": "2026-12-29T05:44:11.279Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 7.685339189469811
+        },
+        {
+          "version": "land130",
+          "sha256": "13bed0dd72d6e641d86f467a94d23c9ba29be2ce31fec7c575a706f66ab3b263",
+          "elevation": 6.065339189469811,
+          "at": "2026-12-29T06:02:46.918Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 7.685339189469811
+        },
+        {
+          "version": "land131",
+          "sha256": "1b1c6eb1d21eceae1126829b5fc86e3899e4a03d4ff5479221c99307644ff48a",
+          "elevation": 6.065339189469811,
+          "at": "2026-12-29T06:17:30.178Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 7.685339189469811
+        }
+      ],
+      "review": "ct05"
+    }
+  }
+}

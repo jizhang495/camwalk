@@ -1,0 +1,72 @@
+{
+  "id": "commons-149951466",
+  "url": "https://commons.wikimedia.org/wiki/File:Stanley_Rd_-_geograph.org.uk_-_6442340.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6442340"
+  ],
+  "page": 149951466,
+  "photographer": "N Chadwick",
+  "date": "2018-10-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "4cbe5d97b0d1b7333eeef6bd992330f4ab4ea9bb69ec2670976b1ef49f691816",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Stanley_Rd_-_geograph.org.uk_-_6442340.jpg/960px-Stanley_Rd_-_geograph.org.uk_-_6442340.jpg",
+  "width": 960,
+  "height": 638,
+  "views": {
+    "heldout-100/r-e21": {
+      "name": "Stanley Road",
+      "targets": [
+        "w3875398"
+      ],
+      "cameraBlock": "B414",
+      "note": "Partial overlap. Both 2018 photos look northwest from the Newmarket Road end, opposite the game. The short terrace and longer row swap sides, with the industrial access beyond them in the February photo. The October road catches sun while the brick fronts are shaded. The damp February view helps confirm the masonry pattern, with little scope to judge brightness.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [2093.37,-934.46],
+        "view": [2101.75,-927.33],
+        "heading": 130.39,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.649087383151053
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "663f7610eb720d2c54d42e1e845ef7581c25566a9fac96ff38f541543cefd514",
+          "elevation": 6.029087383151053,
+          "when": "2026-12-27T18:48:46.956Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Exposed brick with pale lintels fits the short terrace. The longer row ends in bare brick in both photos, while the game gives it smooth render and replaces the continuous footways with jointed slabs. Some subdued brown stock brick is plausible. The cream end house and pale paving make the street lighter than the photographed rows, even beside the white window trim.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

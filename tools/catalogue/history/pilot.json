@@ -1,0 +1,15 @@
+{
+  "batch": "pilot",
+  "versions": {
+    "before": {
+      "status": "exact",
+      "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f"
+    },
+    "after": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    }
+  }
+}

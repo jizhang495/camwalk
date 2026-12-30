@@ -1,0 +1,64 @@
+{
+  "id": "commons-13509284",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Empress,_Thoday_Street_-_geograph.org.uk_-_823971.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/823971"
+  ],
+  "page": 13509284,
+  "photographer": "Keith Edkins",
+  "date": "2008-05-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [640,480],
+  "sha256": "ddee1a0c36874426cc79ad5152400c98bd17a0d13fdd195ee7f42686bc36ba99",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/3c/The_Empress%2C_Thoday_Street_-_geograph.org.uk_-_823971.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "architecture/a11": {
+      "name": "The Empress, Thoday Street",
+      "targets": [
+        "w133626688",
+        "w53195544"
+      ],
+      "cameraBlock": "B637",
+      "fit": "partial",
+      "note": "Look east-northeast to the clipped corner, painted name, two sash ranges and dated gablet. Pose moved clear of the southwest terrace. The 2008 white finish predates red paint documented in 2018 and 2021. Source already used in tools/buildings/sites/w133626688.json. Judge shape and proportions, not current hue from this older image.",
+      "archivePos": [2023.616,534.102],
+      "geotagShiftMetres": 19.73,
+      "authoringOverlap": "tools/buildings/sites/w133626688.json",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2013.53,551.06],
+        "view": [2024.0179958955089,547.7430824406105],
+        "heading": 72.45,
+        "pitch": 0.087,
+        "vfov": 44.85,
+        "zoom": 1.8593716365926982,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 11.842065249681472
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "7010f3605afe04f53efac362dd2fc2f4b0a6dc1b3da7cd99feefaf7b2d9bc926",
+          "elevation": 10.22206524968147,
+          "at": "2026-12-28T23:12:47.006Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "7010f3605afe04f53efac362dd2fc2f4b0a6dc1b3da7cd99feefaf7b2d9bc926",
+          "elevation": 10.22206524968147,
+          "at": "2026-12-29T00:09:35.117Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "7010f3605afe04f53efac362dd2fc2f4b0a6dc1b3da7cd99feefaf7b2d9bc926",
+          "elevation": 10.22206524968147,
+          "at": "2026-12-29T00:29:52.744Z"
+        }
+      ],
+      "review": "a11"
+    }
+  }
+}

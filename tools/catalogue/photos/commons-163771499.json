@@ -1,0 +1,53 @@
+{
+  "id": "commons-163771499",
+  "url": "https://commons.wikimedia.org/wiki/File:Marmora_Road,_sun_setting_-_geograph.org.uk_-_7549256.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7549256"
+  ],
+  "page": 163771499,
+  "photographer": "John Sutton",
+  "date": "2023-07-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "000670e980ebfdbbcdedfcd3e68d64c3f0b5ae326ec3d2ee45400acde56b5676",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Marmora_Road%2C_sun_setting_-_geograph.org.uk_-_7549256.jpg/960px-Marmora_Road%2C_sun_setting_-_geograph.org.uk_-_7549256.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/r-e04-support-1": {
+      "name": "Marmora Road",
+      "targets": [
+        "w4196801"
+      ],
+      "cameraBlock": "B676",
+      "note": "Supporting citation for Marmora Road (r-e04). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e04",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [2296.45,954.46],
+        "view": [2285.6,952.63],
+        "heading": 279.57,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.640790397822858
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "481a2feef6046349350016799dcbf485344290f09e1db2abc93e295580eafc40",
+          "elevation": 7.020790397822858,
+          "when": "2026-12-27T18:48:19.759Z"
+        }
+      ]
+    }
+  }
+}

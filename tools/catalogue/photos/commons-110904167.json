@@ -1,0 +1,487 @@
+{
+  "id": "commons-110904167",
+  "url": "https://commons.wikimedia.org/wiki/File:Senate_House,_Cambridge_facade.jpg",
+  "page": 110904167,
+  "photographer": "Images George Rex",
+  "date": "2014-04-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "73a9ee83682503e3eb8487c11f8298c7e0f5da6cfc28f19e30e72f83d265baaa",
+  "repoPath": "client/public/senate/south.jpg",
+  "width": 1600,
+  "height": 1060,
+  "views": {
+    "architecture/senatehouse": {
+      "name": "University of Cambridge Senate House, south elevation",
+      "targets": [
+        "w5094870"
+      ],
+      "cameraBlock": "B504-07",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [8.07,-130.69],
+        "view": [4.068870856527063,-140.93650992178564],
+        "heading": 338.67,
+        "pitch": 0.1415,
+        "vfov": 40.86,
+        "zoom": 2.0599780469449382,
+        "viewSize": [1200,795],
+        "eyeHeight": 1.62,
+        "eyeY": 5.828625030517579
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "76d85086d55a199339855a0273c5cffb47b710e505814a26d31caf75dbb54d9b",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T00:15:39.347Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "0b114a79e521abdce9f44c6e2489c8bdade720351aa8f62dea4f291fbbe4e31b",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T00:26:26.058Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "2fa869aa11b8888e438b5267beae9ce701a4dbe411c0bcb7fd5ef680a7d900da",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T00:32:20.959Z"
+        }
+      ],
+      "review": "senatehouse"
+    },
+    "architecture/senatehouse-1x": {
+      "name": "University of Cambridge Senate House, south elevation",
+      "targets": [
+        "w5094870"
+      ],
+      "cameraBlock": "B504-07",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [8.07,-130.69],
+        "view": [4.068870856527063,-140.93650992178564],
+        "heading": 338.67,
+        "pitch": 0.1415,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.828625030517579
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "a723f5aa1a92ab205c8e035b60e51d7d2712ceda1b824137aa8714e7c826496e",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T00:15:40.808Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "a7c3616af50864093a7433e6902413b02eac5c8c84f0656b4167577390845bc8",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T00:26:27.291Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "c3abb8492f74075927a558f001edf97d86391134ed60bfdd7b0e434bfa0722ca",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T00:34:03.844Z"
+        }
+      ],
+      "review": "senatehouse"
+    },
+    "architecture/senatehouse-4x": {
+      "name": "University of Cambridge Senate House, south elevation",
+      "targets": [
+        "w5094870"
+      ],
+      "cameraBlock": "B504-07",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [8.07,-130.69],
+        "view": [4.068870856527063,-140.93650992178564],
+        "heading": 338.67,
+        "pitch": 0.1415,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.828625030517579
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "4b2bee9ef95ae1f61475369102c74d7ad24e8668c2e40a0761875a5907dab834",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T00:15:41.746Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "27188572b4c9ca6c9d5f5c5f7a9e7bce3d2c3cc8e652663649fec732669501e7",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T00:26:28.133Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "f251dd35324446add866b80134b133e8f13692aaf9e1ea972a076dadeec86ba9",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T00:32:21.977Z"
+        }
+      ],
+      "review": "senatehouse"
+    },
+    "architecture/senatehouse-oblique": {
+      "name": "University of Cambridge Senate House, south elevation",
+      "targets": [
+        "w5094870"
+      ],
+      "cameraBlock": "B504-07",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [6.02,-154.19],
+        "view": [-0.9025243015482163,-162.73860557602669],
+        "heading": 321,
+        "pitch": 0.61,
+        "vfov": 21.718,
+        "zoom": 4.000085881874477,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.8450000190734865
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "7de427646ded64ba124906a18712c28fcbac524b96363bb565e64b16d37d59f3",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-29T00:22:13.469Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "1453485d1a4d3777e2b329b5c9103b71f923ab24d7ccbbddd32cb8a2f65f22b5",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-29T00:27:17.384Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "de769a1a516c92d0b2b8c40135a4f677b80676808b1b78df3cfb790e69ff452e",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-29T00:32:22.670Z"
+        }
+      ],
+      "review": "senatehouse"
+    },
+    "finishes/senatehouse": {
+      "name": "University of Cambridge Senate House, south elevation",
+      "targets": [
+        "w5094870"
+      ],
+      "cameraBlock": "B504-07",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [8.07,-130.69],
+        "view": [4.068870856527063,-140.93650992178564],
+        "heading": 338.67,
+        "pitch": 0.1415,
+        "vfov": 40.86,
+        "zoom": 2.0599780469449382,
+        "viewSize": [1200,795],
+        "eyeHeight": 1.62,
+        "eyeY": 5.828625030517579
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "7cf11022e2332075e0626ea743e612920896a6fd78601801e414f068cf2e0c10",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T01:27:40.028Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "e40117d367e8e71df3f1335d981f118aaf82c7891ed408ee31fd54938dac8009",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T01:38:35.841Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "a0a11630f06e7ed20cc53c7d00c31df19b1ad7356ef3e86cea39aded34474aaa",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T01:56:56.801Z"
+        }
+      ],
+      "review": "senatehouse"
+    },
+    "finishes/senatehouse-4x": {
+      "name": "University of Cambridge Senate House, south elevation",
+      "targets": [
+        "w5094870"
+      ],
+      "cameraBlock": "B504-07",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [8.07,-130.69],
+        "view": [4.068870856527063,-140.93650992178564],
+        "heading": 338.67,
+        "pitch": 0.1415,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.828625030517579
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "f251dd35324446add866b80134b133e8f13692aaf9e1ea972a076dadeec86ba9",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T01:27:41.141Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "eed15ad282df53d235921d6a289eeb640e0807aaef05b63ec578d0ce90806b50",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-29T01:56:57.857Z"
+        }
+      ],
+      "review": "senatehouse"
+    },
+    "finishes/senatehouse-oblique": {
+      "name": "University of Cambridge Senate House, south elevation",
+      "targets": [
+        "w5094870"
+      ],
+      "cameraBlock": "B504-07",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [6.02,-154.19],
+        "view": [-0.9025243015482163,-162.73860557602669],
+        "heading": 321,
+        "pitch": 0.61,
+        "vfov": 21.718,
+        "zoom": 4.000085881874477,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.8450000190734865
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "de769a1a516c92d0b2b8c40135a4f677b80676808b1b78df3cfb790e69ff452e",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-29T01:27:42.034Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "de769a1a516c92d0b2b8c40135a4f677b80676808b1b78df3cfb790e69ff452e",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-29T01:38:36.885Z"
+        }
+      ],
+      "review": "senatehouse"
+    },
+    "landmarks/senatehouse": {
+      "name": "University of Cambridge Senate House, south elevation",
+      "targets": [
+        "w5094870"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Photo reference",
+      "reference": "senatehouse",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [8.07,-130.69],
+        "view": [4.068870856527063,-140.93650992178564],
+        "heading": 338.67,
+        "pitch": 0.1415,
+        "vfov": 40.86,
+        "zoom": 2.0599780469449382,
+        "viewSize": [1200,795],
+        "eyeHeight": 1.62,
+        "eyeY": 5.828625030517579
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "18e5ec82a9a5dc4bc27b258e2523e453e13dc1d41fa16b49a7557c9874ed76e4",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T19:15:32.252Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "c9f3ae22c537fd590ead3f55ff52d73564f46ea0d80773be7bb94a0562f0acc9",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T19:20:04.632Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "30090e8458e3fc12e6fb25bc40eac7680709023ee89e77e830435e38237cf8a0",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T19:31:54.774Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "ed63d38cd399d247e23027c296ff5970db018b32ea33d78ce9c3b48579e65c2a",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T19:43:30.652Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "cad9ad94ff6688a9efb4bf57471993c8173d50b439581267772b9e2a555fc2d4",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T19:55:43.705Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "2e59e9c1669d7faa8fe80b6ee0da5464e8007caa68fa28b6c39718eff410270f",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T20:13:21.290Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "38399ec3fe439a2bf1ca6bd9459b4e2af3f769ab22c373e9e1351659c01109a8",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T21:11:31.339Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "4525d965f550c1000dbf8cdffbe21ce82af80f95b862a0ecb7efa58d17ea4c74",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T21:33:18.509Z"
+        }
+      ],
+      "review": {
+        "observation": "land14 preservation review. Strong loss of depth in the central three bays. The changed foreground also obscures a lower sash and floodlight. See below.\nAfter land11 the door finish was corrected from an unregistered wood key to the shared matte finish, with the same colours. The captures predate this small material correction."
+      }
+    },
+    "landmarks/senatehouse-1x": {
+      "name": "University of Cambridge Senate House, south elevation",
+      "targets": [
+        "w5094870"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Walking control",
+      "reference": "senatehouse",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [8.07,-130.69],
+        "view": [4.068870856527063,-140.93650992178564],
+        "heading": 338.67,
+        "pitch": 0.1415,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.828625030517579
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "9294e60a63920f27300f929a5895075a2912868a96a9a16464f570a3b6869fc7",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T19:15:33.345Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "66b95da7b19152f8a9b098d3a7ffbe22a0ab7ecbf8785c17a5e6d202b9742969",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T19:20:15.052Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "8a40af10a52a91211a14f9e0c0fc25bbb5d09b940e5aa646fc6bbe6639cbe0b5",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T19:32:07.500Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "333d4ded7d75c107cd868f04400fdec3073276883ca138e0a6422b56546b8023",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T19:43:42.867Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "22bb9c955e5f84dc4bff662e9e07fbc8ed66d5d51fdbb4443c9c2b693947db95",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T21:11:42.921Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "3ec068a4823f92477ca11f44152528baf1a5ab82fefde7dd223011b5f5d4280f",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T21:33:19.785Z"
+        }
+      ]
+    },
+    "landmarks/senatehouse-4x": {
+      "name": "University of Cambridge Senate House, south elevation",
+      "targets": [
+        "w5094870"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Zoom control",
+      "reference": "senatehouse",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [8.07,-130.69],
+        "view": [4.068870856527063,-140.93650992178564],
+        "heading": 338.67,
+        "pitch": 0.1415,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.828625030517579
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "54e271d231d74eba319ab8a7adea14ad49478be28779d43b2f37199360bee14c",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T19:15:34.042Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "bd466dd4c722017b5fa769613b1eb64d034bb6d52576f7c20776ff382707e389",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T19:20:15.775Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "24d0219ce12f80b5c35af50b2090c058cb90a9b01678548c1ee352ee9445fa97",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T19:32:08.254Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "f897a02d199e54ab2127dc4573c5ca3f80e1d2c5ca3cbef92fd676ac01628fa7",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T19:43:43.587Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "4b2bee9ef95ae1f61475369102c74d7ad24e8668c2e40a0761875a5907dab834",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T21:11:43.799Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "4b2bee9ef95ae1f61475369102c74d7ad24e8668c2e40a0761875a5907dab834",
+          "elevation": 4.208625030517579,
+          "at": "2026-12-28T21:33:20.707Z"
+        }
+      ]
+    }
+  }
+}

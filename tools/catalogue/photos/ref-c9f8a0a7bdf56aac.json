@@ -1,0 +1,37 @@
+{
+  "id": "ref-c9f8a0a7bdf56aac",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.1991002,0.1478142&heading=286.52&pitch=-6.30&fov=90&pano=GvpBg2_Sn3rFeNzgB3uCqg",
+  "photographer": "Google Street View",
+  "views": {
+    "heldout-100/r-e07-support-1": {
+      "name": "Tom Amey Court",
+      "targets": [
+        "w3959620"
+      ],
+      "cameraBlock": "B599",
+      "note": "Supporting citation for Tom Amey Court (r-e07). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e07",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [2072.44,545.21],
+        "view": [2061.89,542.08],
+        "heading": 286.52,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 10.613960370421395
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "cb038bbbd5be321509e268e43df2de344adbe9da3848aa883b2e43d5ada82f3e",
+          "elevation": 8.993960370421394,
+          "when": "2026-12-27T18:46:34.634Z"
+        }
+      ]
+    }
+  }
+}

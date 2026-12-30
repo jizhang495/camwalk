@@ -1,0 +1,45 @@
+{
+  "id": "ref-a938457054a9fb73",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.2098519,0.0863161&heading=275.48&pitch=-6.30&fov=90&pano=zo90CL3VpjkElBVv-3BLcQ",
+  "photographer": "Google Street View",
+  "date": "2026-04",
+  "views": {
+    "heldout-100/r-w15-support-3": {
+      "name": "Path by Materials Science",
+      "targets": [
+        "w1575394631"
+      ],
+      "cameraBlock": "B449",
+      "note": "Supporting citation for Path by Materials Science (r-w15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w15",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-2131.9,-651.15],
+        "view": [-2142.85,-652.2],
+        "heading": 275.48,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 14.973119171857839
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "03c88ca85c54270c3f0e20df681964f41d62dab22c11c9c0a5c33a60a02cddb0",
+          "elevation": 13.353119171857838,
+          "when": "2026-12-27T18:46:43.470Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "08d42883e03e51b2a285997657a784821bed569dcff1c1aa78e8ed5d9ea02499",
+          "elevation": 13.353119171857838,
+          "when": "2026-12-27T19:18:10.919Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

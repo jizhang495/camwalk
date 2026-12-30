@@ -1,0 +1,139 @@
+{
+  "id": "commons-136770924",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge,_Peas_Hill_-_geograph.org.uk_-_5367980.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5367980"
+  ],
+  "page": 136770924,
+  "photographer": "John Sutton",
+  "date": "2017-04-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3b3799e7ed561eede98037058e4191ef86e30ddafef0c7e5ece31c1b753d9ee0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Cambridge%2C_Peas_Hill_-_geograph.org.uk_-_5367980.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "finishes/fv-edward": {
+      "name": "St Edward King and Martyr, looking south from Market Hill along Peas Hill",
+      "targets": [
+        "w26344576"
+      ],
+      "cameraBlock": "B539",
+      "optics": "Optics",
+      "camera": {
+        "pos": [89.97,-113.32],
+        "view": [88.35169196977499,-102.43969305950841],
+        "heading": 188.46,
+        "pitch": 0.145,
+        "vfov": 65.55,
+        "zoom": 1.1918001409974242,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 6.3244315993785865
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "ef5013c576a360f467ab6fe46590c9d5eaa85981fc2af9f566017ecf35fbd833",
+          "elevation": 4.704431599378586,
+          "at": "2026-12-29T01:29:00.573Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "c9bb079ab0781993056623b1b17115c55d21781ccb80bad1b4273fead9e6972a",
+          "elevation": 4.704431599378586,
+          "at": "2026-12-29T01:39:37.506Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "3ffa5c5d4312b9b92e7b406165f6a7166493faaf6c8bbbc4fbcdb7ae2d45e5a8",
+          "elevation": 4.704431599378586,
+          "at": "2026-12-29T01:49:26.694Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "823a740c076be707843fa2bfce6d82e4179dd787f428d56f45d015fd0e220883",
+          "elevation": 4.704431599378586,
+          "at": "2026-12-29T02:07:11.703Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "823a740c076be707843fa2bfce6d82e4179dd787f428d56f45d015fd0e220883",
+          "elevation": 4.704431599378586,
+          "at": "2026-12-29T02:28:52.896Z"
+        }
+      ],
+      "review": "fv-edward"
+    },
+    "finishes/fv-edward-4x": {
+      "name": "St Edward King and Martyr, looking south from Market Hill along Peas Hill",
+      "targets": [
+        "w26344576"
+      ],
+      "cameraBlock": "B539",
+      "note": "Walking camera, retargeted 4× detail. Same photograph for orientation only.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [89.97,-113.32],
+        "view": [86.85319517597456,-102.77080440559888],
+        "heading": 196.46,
+        "pitch": 0.093,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.3244315993785865
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "52e45d60be7f522b0153505b6e39607dab132ef5cc1e08d7af3cc1589879556d",
+          "elevation": 4.704431599378586,
+          "at": "2026-12-29T02:09:17.151Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "deb3f46661a9dfd333db5952f48f8f4d2599f1456fae946d1b5144960219ceef",
+          "elevation": 4.704431599378586,
+          "at": "2026-12-29T02:12:14.156Z"
+        }
+      ],
+      "review": "fv-edward"
+    },
+    "heldout-100/h-m12-support-1": {
+      "name": "Peas Hill",
+      "targets": [
+        "w3993045"
+      ],
+      "cameraBlock": "B544",
+      "note": "Supporting citation for Peas Hill (h-m12). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-m12",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [88.84,-96.47],
+        "view": [88.39,-107.46],
+        "heading": 357.66,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.409494423866271
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "713442befd023ee61834f864a46e2c5026887e9ee027d54093525f4592dad9ec",
+          "elevation": 4.789494423866271,
+          "when": "2026-12-27T18:45:26.270Z"
+        }
+      ]
+    }
+  }
+}

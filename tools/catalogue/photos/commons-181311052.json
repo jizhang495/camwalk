@@ -1,0 +1,293 @@
+{
+  "id": "commons-181311052",
+  "url": "https://commons.wikimedia.org/wiki/File:St_John%27s_Gatehouse_and_The_Old_Divinity_School_-_geograph.org.uk_-_8206976.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8206976"
+  ],
+  "page": 181311052,
+  "photographer": "John Sutton",
+  "date": "2025-12-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "1dfd0e1765a6729876db1660ed966fc3f5636ca715a8581583379c302be0e3e4",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/St_John%27s_Gatehouse_and_The_Old_Divinity_School_-_geograph.org.uk_-_8206976.jpg/960px-St_John%27s_Gatehouse_and_The_Old_Divinity_School_-_geograph.org.uk_-_8206976.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "highstreets/hu03": {
+      "name": "St John’s Gatehouse and the Old Divinity School",
+      "targets": [
+        "w158913878",
+        "w263621279",
+        "w229900115"
+      ],
+      "cameraBlock": "B471",
+      "note": "North-west from just south of the planted bed in All Saints’ Garden. Fit the Great Gate threshold, paired octagonal turrets, school corner and bare foreground stems. The December source has a thinner canopy than the summer renderer.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [49.14,-390.25],
+        "view": [42.641788502556736,-399.1254294169069],
+        "heading": 323.79,
+        "pitch": 0.1358,
+        "vfov": 53.84,
+        "zoom": 1.5111765108032111,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.681142901182175
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "e59faf0a7360fff1f0009b3a6b59733913fc6720a451758e394cb65d206da845",
+          "elevation": 4.0611429011821745,
+          "at": "2026-12-29T06:25:51.697Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "2d0861093e1b5aad2b2ca9c020a4d63a9c787be59a7151c2ddb39ebf70091fb7",
+          "elevation": 4.0611429011821745,
+          "at": "2026-12-29T06:53:48.952Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.681142901182175
+        },
+        {
+          "version": "land133",
+          "sha256": "d3dce23ffff307d5cc323629aa38e44d9a5f904bba2fd538b72ee6359fc9f4fa",
+          "elevation": 4.0611429011821745,
+          "at": "2026-12-29T07:17:03.250Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.681142901182175
+        },
+        {
+          "version": "land134",
+          "sha256": "f01645d8583682cc5cb0b51e5b9c46a570c25d8280ae6a55a1c09b9ff9d5f950",
+          "elevation": 4.0611429011821745,
+          "at": "2026-12-29T07:35:40.068Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 5.681142901182175
+        },
+        {
+          "version": "land135",
+          "sha256": "f435152c1e8210a298412590692b342b4f93f5640a4eb371bc84470615427547",
+          "elevation": 4.0611429011821745,
+          "at": "2026-12-29T07:43:48.863Z",
+          "script": "6ba12c9de853208c7927f3f0efb5cbf7094088411559c887bc0d517a0be823a9",
+          "lockedEye": 5.681142901182175
+        }
+      ],
+      "review": "hu03"
+    },
+    "highstreets/hu03-4x": {
+      "name": "Great Gate and school corner, upper stages, 4×",
+      "targets": [
+        "w158913878",
+        "w263621279",
+        "w229900115"
+      ],
+      "cameraBlock": "B471",
+      "note": "4× control from hu03, same photograph and position. Compare the two high castellated turrets against the school lantern, carved bands, louvres and low hipped cap. Both outer edges are close to the crop. The gate threshold is below this view.",
+      "parent": "hu03",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [49.14,-390.25],
+        "view": [42.73196508204938,-399.19075435801284],
+        "heading": 324.37,
+        "pitch": 0.366,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.681142901182175
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "e457afb3c0f3ed608d4287774d70d71f59e28df0f9881792fa63d3ed80005e8e",
+          "elevation": 4.0611429011821745,
+          "at": "2026-12-29T06:26:07.716Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "140fc60cf6cf5bbc77189891845a0f521ddac70499f8d50054c65225fe32f0ba",
+          "elevation": 4.0611429011821745,
+          "at": "2026-12-29T06:54:06.442Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.681142901182175
+        },
+        {
+          "version": "land133",
+          "sha256": "86e8193e0fd9d1c3fd46a334de9271cd5ff6f73811fc2368bd6aa17cc3ae7420",
+          "elevation": 4.0611429011821745,
+          "at": "2026-12-29T07:17:19.036Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.681142901182175
+        },
+        {
+          "version": "land134",
+          "sha256": "3c85b7378077af3893fd1136572d6984fccc5c58e48f32b4b578559d74c78725",
+          "elevation": 4.0611429011821745,
+          "at": "2026-12-29T07:35:53.282Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 5.681142901182175
+        },
+        {
+          "version": "land135",
+          "sha256": "9298c843736b63d7b4ca1058cdbdfa83a3fc3060ae9c923b85450c7b779a24f1",
+          "elevation": 4.0611429011821745,
+          "at": "2026-12-29T07:44:02.269Z",
+          "script": "6ba12c9de853208c7927f3f0efb5cbf7094088411559c887bc0d517a0be823a9",
+          "lockedEye": 5.681142901182175
+        }
+      ],
+      "review": "hu03"
+    },
+    "highstreets/hu03-front": {
+      "name": "St John’s Great Gate, frontal control from St John’s Street",
+      "targets": [
+        "w158913878"
+      ],
+      "cameraBlock": "B471-U1",
+      "note": "Inspect the gate door, tower apertures and glazing without the summer canopy. Sutton’s garden photograph is oblique. This closer frontal check is not an extra match or site.",
+      "parent": "hu03",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [38.72,-412.73],
+        "view": [28.824025982976387,-417.5330925719159],
+        "heading": 295.89,
+        "pitch": 0.39,
+        "vfov": 60.3,
+        "zoom": 1.3210501537437815,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.12090714275837
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "f99bf3f37b46fe596caad7f639371eaafa076505bcd43c4f5e198289100ee974",
+          "elevation": 3.5009071427583702,
+          "at": "2026-12-29T06:42:15.079Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "9291a7ec1b8902bdee4edc26a43a520d840cc2262ba82e57ef9130c69635cc4f",
+          "elevation": 3.5009071427583702,
+          "at": "2026-12-29T07:06:16.729Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.12090714275837
+        },
+        {
+          "version": "land133",
+          "sha256": "5c80536fc93e61c11cb0dd4b1ed4c2a56867e413d0313d67ff7da335a68a254b",
+          "elevation": 3.5009071427583702,
+          "at": "2026-12-29T07:28:38.575Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.12090714275837
+        }
+      ],
+      "review": "hu03-front"
+    },
+    "highstreets/hu-divinity": {
+      "name": "Old Divinity School, octagon and first south window",
+      "targets": [
+        "w263621279"
+      ],
+      "context": [
+        "w3993017"
+      ],
+      "cameraBlock": "B471",
+      "note": "Close control on All Saints’ Passage w3993017. Moved beyond the foliage along the garden sightline to the octagon (bearing 332° instead of 334°). Steeper perspective than hu03. Inspect the open lantern, two window stages, stonework and adjacent hall tracery. No independent match or extra site.",
+      "parent": "hu03",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [41.4,-406.36],
+        "view": [38.92553840221748,-417.0780707126376],
+        "heading": 347,
+        "pitch": 0.681,
+        "vfov": 64,
+        "zoom": 1.2279798739277974,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.381318898142388
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "41e27552e16c927c468e08ddd0e318a1718dbc3a8d1b53989a7ca813a883c1ab",
+          "elevation": 3.761318898142388,
+          "at": "2026-12-29T06:42:29.052Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "00077118461073096a2f7fda4e2b95899ed6f1d1deb592350070d887607a089d",
+          "elevation": 3.761318898142388,
+          "at": "2026-12-29T07:06:30.549Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.381318898142388
+        },
+        {
+          "version": "land133",
+          "sha256": "82a04bd9e21e6bf08a18edaffe057b61f7dfe0900666cf510cd2907d8f8b2359",
+          "elevation": 3.761318898142388,
+          "at": "2026-12-29T07:28:53.240Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.381318898142388
+        }
+      ],
+      "review": "hu03-garden"
+    },
+    "highstreets/hu-gate-road": {
+      "name": "Great Gate from the junction on St John’s Street",
+      "targets": [
+        "w158913878"
+      ],
+      "context": [
+        "w169496345",
+        "w196727484"
+      ],
+      "cameraBlock": "B471",
+      "note": "Street-facing inspection at the junction of w169496345 and w196727484. The wider field keeps the turret tops and threshold in view. Supporting control for hu03. The garden photograph is oblique.",
+      "parent": "hu03",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [34.2,-414.92],
+        "view": [24.305703181432712,-419.7265466258104],
+        "heading": 295.91,
+        "pitch": 0.466,
+        "vfov": 82,
+        "zoom": 0.8827087249790516,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.988951360972002
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "a3c4d61d73d87abdff8c742e21000d070901870fcf60e9bb7beea7321f3aa559",
+          "elevation": 3.3689513609720017,
+          "at": "2026-12-29T07:10:36.982Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "c8a1a4b27ed8c1f19377b040a8a4d6203d7532e48d4bdec2235cfd168aa2c2fa",
+          "elevation": 3.3689513609720017,
+          "at": "2026-12-29T07:11:31.683Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.988951360972002
+        },
+        {
+          "version": "land133",
+          "sha256": "da19be217b4781c441ce41963475a899b00ef7c3dc7aca42e765e598fb11bb66",
+          "elevation": 3.3689513609720017,
+          "at": "2026-12-29T07:30:07.977Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.988951360972002
+        }
+      ],
+      "review": "hu03-street"
+    }
+  }
+}

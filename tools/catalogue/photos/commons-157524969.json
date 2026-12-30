@@ -1,0 +1,145 @@
+{
+  "id": "commons-157524969",
+  "url": "https://commons.wikimedia.org/wiki/File:Hills_Road_-_Marshall_Road_-_geograph.org.uk_-_7172266.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7172266"
+  ],
+  "page": 157524969,
+  "photographer": "Mr Ignavy",
+  "date": "2022-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "0624b9159c12322a067dba0e06b37991976816494a50b851eab2623bfbe60c17",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Hills_Road_-_Marshall_Road_-_geograph.org.uk_-_7172266.jpg/1280px-Hills_Road_-_Marshall_Road_-_geograph.org.uk_-_7172266.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "collegelanes/ix09": {
+      "name": "Hills Road terrace at Marshall Road",
+      "targets": [
+        "w172152135",
+        "w4235902",
+        "w566807933"
+      ],
+      "cameraBlock": "B769",
+      "note": "North-northeast across Marshall Road from the southern walk near Hills Road. Fit the red return, the two nearest roof gables, the bay parapets and the short return window. This is a residential terrace. Keep the foreground tree, street plate and speed-zone sign in the comparison even if clipped. The pin and tree position are approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1411.46,2012.3],
+        "view": [1414.8792655330801,2001.844923567267],
+        "heading": 18.11,
+        "pitch": 0.1272,
+        "vfov": 55.54,
+        "zoom": 1.4572140554127873,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 11.327944881952497
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "2818cd62d44b9e70cfccee68db0d68cc4f0f91d18dc2141468f476b5d94527fd",
+          "elevation": 9.707944881952496,
+          "at": "2026-12-29T07:52:15.528Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "d8b2814f1f3517456b6b7ab342fc73b4fcb9830463be3d56f62fea8063d32624",
+          "elevation": 9.707944881952496,
+          "at": "2026-12-29T08:23:34.658Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 11.327944881952497
+        },
+        {
+          "version": "land138",
+          "sha256": "51a7cdf0af1fe8e863222ba65c33a71a4c859178a0ad0662d483f61c2e7866ab",
+          "elevation": 9.707944881952496,
+          "at": "2026-12-29T08:48:22.765Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 11.327944881952497
+        },
+        {
+          "version": "land139",
+          "sha256": "636f49195eb6128d322dbc6e28d489bf0ccd0a156aa88a36fe7e14cfdb0363ee",
+          "elevation": 9.707944881952496,
+          "at": "2026-12-29T09:07:21.461Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 11.327944881952497
+        },
+        {
+          "version": "land140",
+          "sha256": "5563be5e28b2679d6b32629f039fb4d0f7d31378440498b506605a38c9de7dd0",
+          "elevation": 9.707944881952496,
+          "at": "2026-12-29T09:12:37.730Z",
+          "script": "89fdba519d7e27a07006c653ecfdac6cc6c9d01e4f71fb3fc5b2bd543dabd681",
+          "lockedEye": 11.327944881952497
+        }
+      ],
+      "review": "ix09"
+    },
+    "collegelanes/ix09-4x": {
+      "name": "Marshall Road corner, Hills Road bay and arched door, 4×",
+      "targets": [
+        "w172152135",
+        "w4235902",
+        "w566807933"
+      ],
+      "cameraBlock": "B769",
+      "note": "Same position as ix09. Compare the stone bay crenellations and mouldings, sash lights, red spandrel, pale lintel, arch and keystone. The gable tip and threshold are outside this tighter crop. Use ix09 to assess the roof and boundary.",
+      "parent": "ix09",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1411.46,2012.3],
+        "view": [1417.9256377752172,2003.4008130618756],
+        "heading": 36,
+        "pitch": 0.213,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 11.327944881952497
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "9ff21c6b0527b415ab02efdfc6ee9306eae1cb3e85f3e2f2715f360408dffbab",
+          "elevation": 9.707944881952496,
+          "at": "2026-12-29T07:52:16.517Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "9c31fe5a31aea124388ae160f6964b61eb1e500c01272bde7f720415d2ff2108",
+          "elevation": 9.707944881952496,
+          "at": "2026-12-29T08:23:47.975Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 11.327944881952497
+        },
+        {
+          "version": "land138",
+          "sha256": "b3a922ac4c5b887f1739748b4b0d1fe3c44faeb5c96e70de790ed1642d52281c",
+          "elevation": 9.707944881952496,
+          "at": "2026-12-29T08:48:35.355Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 11.327944881952497
+        },
+        {
+          "version": "land139",
+          "sha256": "011d50711cf318a410323b18d101c83455407ff3e3cbaf4fe2e546284cb9c6ec",
+          "elevation": 9.707944881952496,
+          "at": "2026-12-29T09:07:35.166Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 11.327944881952497
+        },
+        {
+          "version": "land140",
+          "sha256": "345f606737c541a9809feb289eb812a8d1b61ebb1cd89698377539ef19e5f10c",
+          "elevation": 9.707944881952496,
+          "at": "2026-12-29T09:12:50.092Z",
+          "script": "89fdba519d7e27a07006c653ecfdac6cc6c9d01e4f71fb3fc5b2bd543dabd681",
+          "lockedEye": 11.327944881952497
+        }
+      ],
+      "review": "ix09"
+    }
+  }
+}

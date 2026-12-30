@@ -1,0 +1,213 @@
+{
+  "id": "commons-141208643",
+  "url": "https://commons.wikimedia.org/wiki/File:Select_English,_Station_Rd_-_geograph.org.uk_-_5781383.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5781383"
+  ],
+  "page": 141208643,
+  "photographer": "N Chadwick",
+  "date": "2018-02-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9554573e2d5eda88ba2a4da433c53d37814ead49b1f83ab34d2a4b1f69e98433",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Select_English%2C_Station_Rd_-_geograph.org.uk_-_5781383.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "entrances/en-select": {
+      "name": "9–11 Station Road, Select English in 2018, from the west",
+      "targets": [
+        "w134809479"
+      ],
+      "cameraBlock": "B679",
+      "optics": "Optics",
+      "camera": {
+        "pos": [972.5,992.4],
+        "view": [981.3765634335819,985.9033376561808],
+        "heading": 53.8,
+        "pitch": 0.093,
+        "vfov": 47,
+        "zoom": 1.764731254596657,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 9.710312815904619
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "58c542f352846f1bed640dc88399788dac29c316dfc287574c0163a14ff7f593",
+          "elevation": 8.090312815904618,
+          "at": "2026-12-29T03:43:23.053Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "91d687e531020e43141bf03adb08d5963087f8605f31c79735a175385683afa9",
+          "elevation": 8.090312815904618,
+          "at": "2026-12-29T03:50:29.030Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "a4dfee1597fd07ce79421f85c1f79f3d9960979127abab56da169cf28a19bd19",
+          "elevation": 8.090312815904618,
+          "at": "2026-12-29T04:13:57.628Z"
+        }
+      ],
+      "review": "en-select"
+    },
+    "entrances/en-select-door": {
+      "name": "9–11 Station Road, paired doors from the shared drive",
+      "targets": [
+        "w134809479"
+      ],
+      "cameraBlock": "B679-S1",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [987.44,984.93],
+        "view": [991.8227182331223,974.8408087098588],
+        "heading": 23.48,
+        "pitch": 0.084,
+        "vfov": 68,
+        "zoom": 1.137609042464051,
+        "viewSize": [1216,760],
+        "eyeHeight": 1.62,
+        "eyeY": 9.860967552065858
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "38362e838ec611670d2f4a78b8d104f938fd7cc84ac157353e56bd584360249f",
+          "elevation": 8.240967552065857,
+          "at": "2026-12-29T03:43:25.304Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "57790946073b107f42545cd4fdf141df090fd6de1c4563d9db021731194e4ac7",
+          "elevation": 8.240967552065857,
+          "at": "2026-12-29T03:50:30.156Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "57af8207f5589f8d62c0739ca0f1a9148d8a476c3fbe94c5be5272325d239e17",
+          "elevation": 8.240967552065857,
+          "at": "2026-12-29T04:14:11.822Z"
+        }
+      ],
+      "review": "en-select"
+    },
+    "photo-first/p061": {
+      "name": "Select English, Station Rd",
+      "targets": [
+        "w1472002912",
+        "w134809479"
+      ],
+      "cameraBlock": "B679",
+      "fit": "partial",
+      "note": "The white bays and red quoins point to the nearer twin gables of w134809479. Move west to include its left return and both doors. The sign and driveway are uncertain.",
+      "crop": "contain",
+      "alignment": "Both white bays, the paired central doors and the gables line up. The view from farther west shows more of the return and a wall hides the drive.",
+      "light": "The overcast February 2018 photo has bare branches. Strong sun and leaf shadows in the game raise local contrast.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 22
+      },
+      "camera": {
+        "pos": [972.5,992.4],
+        "view": [981.3765634335819,985.9033376561808],
+        "heading": 53.8,
+        "pitch": 0.093,
+        "vfov": 47,
+        "zoom": 1.764731254596657,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 9.710312815904619
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "b059c0e9b8b6b13035d47a6da2de0220361571336e13a440b9d45d0824a2c3c3",
+          "elevation": 8.090312815904618,
+          "when": "2026-12-27T21:57:33.680Z",
+          "optics": "Optics",
+          "key": "bd8fa01ff9640ec8e3fd76b5f9d1a0eaa10d7a1d5fe4a9853f8f38c727adeba5",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "83edff8761d8063023d78fba7ef72ea6d91dd407208bb994f4cd901359a6abcd",
+          "elevation": 8.090312815904618,
+          "when": "2026-12-28T00:52:39.498Z",
+          "optics": "Optics",
+          "key": "bd8fa01ff9640ec8e3fd76b5f9d1a0eaa10d7a1d5fe4a9853f8f38c727adeba5",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "71c9791cb4789108bc8b9f4f507793a4464c1c9b5633c8842e9f6e9be42cae5d",
+          "elevation": 8.090312815904618,
+          "when": "2026-12-28T05:33:34.907Z",
+          "optics": "Optics",
+          "key": "bd8fa01ff9640ec8e3fd76b5f9d1a0eaa10d7a1d5fe4a9853f8f38c727adeba5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "b00698445f34691e666367ad52c27663a23b9e269bf01dbfc689eada36e039ca",
+          "elevation": 8.090312815904618,
+          "when": "2026-12-28T06:17:45.852Z",
+          "optics": "Optics",
+          "key": "bd8fa01ff9640ec8e3fd76b5f9d1a0eaa10d7a1d5fe4a9853f8f38c727adeba5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "match",
+        "colour": "mixed",
+        "observation": "Both white bays, the paired central doors and the gables line up. The view from farther west shows more of the return and a wall hides the drive. The overcast February 2018 photo has bare branches. Strong sun and leaf shadows in the game raise local contrast. Fine pale brick, stepped red quoins, arch heads, white bay panels and the dark roof courses read well. The bay ornament is simplified. The drive cannot be compared. The revised foreground wall shows less vertical streaking, but only a short rough end beside the sign is visible in the photograph. Buff brick, white trim and charcoal roofing are convincing. The blue doors are much brighter than the photographed navy even in shade, and the red brick stands out more. The revised wall still sits in mottled sun and the paired doors remain brighter blue than the photographed navy.",
+        "before": {
+          "material": "match",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "Tone down the royal blue on the paired entrance doors of w134809479.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

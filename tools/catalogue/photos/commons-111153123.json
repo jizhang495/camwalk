@@ -1,0 +1,51 @@
+{
+  "id": "commons-111153123",
+  "url": "https://commons.wikimedia.org/wiki/File:Merton_Cottage,_Queen%27s_Road,_Cambridge.jpg",
+  "page": 111153123,
+  "photographer": "Smb1001",
+  "date": "2021-10-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "dateSource": "original",
+  "dateOriginal": "2021-10-16 17:02:59",
+  "credit": "Own work",
+  "sha256": "1249e1a78e4d36d181d7f3920dcbc97b83a4897121df72d314e68f5eb0dded50",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Merton_Cottage%2C_Queen%27s_Road%2C_Cambridge.jpg/960px-Merton_Cottage%2C_Queen%27s_Road%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/h-w06-support-2": {
+      "name": "Queen's Road",
+      "targets": [
+        "w3792612"
+      ],
+      "cameraBlock": "B457-02",
+      "note": "Supporting citation for Queen's Road (h-w06). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-w06",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-434.34,-556.23],
+        "view": [-433.46,-567.19],
+        "heading": 4.59,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.13707918182016
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "60e9ef0c657e6fe71e5381ee83a756ed3e4dce6089d7b2980745add1ae73dd30",
+          "elevation": 2.5170791818201597,
+          "when": "2026-12-27T18:47:05.722Z"
+        }
+      ]
+    }
+  }
+}

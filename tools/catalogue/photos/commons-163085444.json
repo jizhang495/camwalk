@@ -1,0 +1,67 @@
+{
+  "id": "commons-163085444",
+  "url": "https://commons.wikimedia.org/wiki/File:Pizza_Pilgrims_-_geograph.org.uk_-_7503109.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7503109"
+  ],
+  "page": 163085444,
+  "photographer": "Mr Ignavy",
+  "date": "2023-06-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "b9dbd28dc9fc7a18441b956fde5c39df0231e6576f37748d6a149b543b5b8c54",
+  "repoPath": "client/public/sidney-south/134.jpg",
+  "width": 960,
+  "height": 1253,
+  "views": {
+    "highstreets/hu-unit-return": {
+      "name": "Unit A, 59 Sidney Street · Sidney Street return",
+      "targets": [
+        "w1099846442"
+      ],
+      "cameraBlock": "B500",
+      "note": "From the Waterstones pavement look southwest along the Sidney Street return towards the Market Street corner. Match the tripartite sash and dark cornice, striped blinds and division between checked tables and boxed stock. This June 2023 photograph shows the newer frontage. The parent photograph dates from the 2008 Monsoon tenancy. Estimated optics, with residual drift at the dormers and lower posts. Same site.",
+      "parent": "hu-unit",
+      "control": true,
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/7503109"
+      },
+      "camera": {
+        "pos": [214.51,-257.89],
+        "view": [206.33540691974866,-250.52956333005255],
+        "heading": 228,
+        "pitch": 0.27136,
+        "vfov": 67.36,
+        "zoom": 1.1514287890083164,
+        "viewSize": [960,1253],
+        "eyeHeight": 1.62,
+        "eyeY": 4.8265441136731875
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "4b494e88b9cd1ad3b61cb7fef697a66b535c753d73d3a1e6a0c59496b5f767dd",
+          "elevation": 3.2065441136731874,
+          "at": "2026-12-29T06:47:05.656Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "7d7f2022dd82c9629e2f9bcc0ab5422185f9d85fa697d94c1bf89168c3ba87e4",
+          "elevation": 3.2065441136731874,
+          "at": "2026-12-29T07:07:57.890Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.8265441136731875
+        },
+        {
+          "version": "land133",
+          "sha256": "701bce05fb54767b323aadfe3976e1d63a887a892fa9371ea8bc37627a21bae0",
+          "elevation": 3.2065441136731874,
+          "at": "2026-12-29T07:26:22.819Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.8265441136731875
+        }
+      ],
+      "review": "hu-unit"
+    }
+  }
+}

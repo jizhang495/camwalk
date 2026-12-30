@@ -1,0 +1,63 @@
+{
+  "id": "commons-13371405",
+  "url": "https://commons.wikimedia.org/wiki/File:Next_-_Sidney_Street_-_geograph.org.uk_-_703666.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/703666"
+  ],
+  "page": 13371405,
+  "photographer": "Sebastian Ballard",
+  "date": "undated",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "670dc1dce50f09a7d2d2cdea382a7b5364a15d6c649584cbcf10017be63adeb4",
+  "repoPath": "client/public/sidney-south/109.jpg",
+  "width": 500,
+  "height": 375,
+  "views": {
+    "frontages/fr-next-return": {
+      "name": "Next, 13–15 Sidney Street from the south",
+      "targets": [
+        "w1047150807"
+      ],
+      "context": [
+        "w147493283"
+      ],
+      "cameraBlock": "B516",
+      "note": "View NNE along Sidney Street w147493283. Match the long right display, the shallow projecting bay and the five paired upper lights to its right. The white fascia, uppercase lettering and display stock differ between photographs. Use the return for stable geometry only. No local capture date.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [230.76,-202.5],
+        "view": [233.73475662493533,-213.09012856496102],
+        "heading": 15.69,
+        "pitch": 0.089,
+        "vfov": 39.98,
+        "zoom": 2.109358987585774,
+        "viewSize": [500,375],
+        "eyeHeight": 1.62,
+        "eyeY": 4.572693555857986
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "671cd8344abab6e20e6ec26a6d7ae5843b7ed713560805f7ba6b9b4167b86567",
+          "elevation": 2.9526935558579863,
+          "at": "2026-12-29T04:25:48.940Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "2aa6b3c8f6bf23757d81895119ef034d5d24737d4731741946ad0192a1693692",
+          "elevation": 2.9526935558579863,
+          "at": "2026-12-29T04:46:22.981Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "873ed0f8d80727408cef5bc4099dee20f7f9580ca190ea8157fb3de589a8a2e3",
+          "elevation": 2.9526935558579863,
+          "at": "2026-12-29T05:05:23.867Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 4.572693555857986
+        }
+      ],
+      "review": "fr-next"
+    }
+  }
+}

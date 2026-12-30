@@ -1,0 +1,113 @@
+{
+  "id": "commons-170873012",
+  "url": "https://commons.wikimedia.org/wiki/File:The_corner_of_Blinco_Grove_and_Hills_Road_-_geograph.org.uk_-_7961395.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7961395"
+  ],
+  "page": 170873012,
+  "photographer": "John Sutton",
+  "date": "2025-01-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "6830cb8baab81af4deec6c9b64037d54123e7437ebed4b43d768e3c041451ff1",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/The_corner_of_Blinco_Grove_and_Hills_Road_-_geograph.org.uk_-_7961395.jpg/960px-The_corner_of_Blinco_Grove_and_Hills_Road_-_geograph.org.uk_-_7961395.jpg",
+  "width": 960,
+  "height": 768,
+  "views": {
+    "entrances/en09": {
+      "name": "The corner of Blinco Grove and Hills Road",
+      "targets": [
+        "w148113995",
+        "w566807933",
+        "w566807934",
+        "w566807935",
+        "w148114066",
+        "w3811741"
+      ],
+      "cameraBlock": "B771",
+      "note": "WSW along Blinco Grove across Hills Road towards the Mary Allan entrance. Fit paired signposts, opposite wall and wing junction. Winter trees are bare.",
+      "archivePos": [1461.091,2063.789],
+      "latitude": 52.18545263,
+      "longitude": 0.13887179,
+      "recordedHeading": "",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1461,2060.3],
+        "view": [1450.3698631274654,2063.1284607247017],
+        "heading": 255.1,
+        "pitch": 0.078,
+        "vfov": 35.5,
+        "zoom": 2.397128829561459,
+        "viewSize": [960,768],
+        "eyeHeight": 1.62,
+        "eyeY": 11.069682636260989
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "66539c13698a0988a96689c73da13e392c391e56ab8c05fb8d6dc92662ae981d",
+          "elevation": 9.449682636260988,
+          "at": "2026-12-29T03:45:06.481Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "fff461a46cb2a9010be04304d5ea9ee0840184e2ac27e5b269df391e406ee4a2",
+          "elevation": 9.449682636260988,
+          "at": "2026-12-29T03:53:45.037Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "a416b9e844a349d8dbbd3df1346cf53f1865adda507546855e0a026e463b290d",
+          "elevation": 9.449682636260988,
+          "at": "2026-12-29T04:09:20.951Z"
+        }
+      ],
+      "review": "en09"
+    },
+    "entrances/en-allan-4x": {
+      "name": "The corner of Blinco Grove and Hills Road · 4×",
+      "targets": [
+        "w148113995",
+        "w566807933",
+        "w566807934",
+        "w566807935",
+        "w148114066",
+        "w3811741"
+      ],
+      "cameraBlock": "B771",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "archivePos": [1461.091,2063.789],
+      "latitude": 52.18545263,
+      "longitude": 0.13887179,
+      "recordedHeading": "",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1461,2060.3],
+        "view": [1450.5992956684074,2063.881249699029],
+        "heading": 251,
+        "pitch": 0.102,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 11.069682636260989
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "2eed18b4aab14c793e44c23de9355e287cd3a90b44459b134e27f936a8b37f89",
+          "elevation": 9.449682636260988,
+          "at": "2026-12-29T04:00:39.344Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "c9f5bd6d92813a26ec5b7fada5811afb73fa4c049790a1f8c8567b1149d044fa",
+          "elevation": 9.449682636260988,
+          "at": "2026-12-29T04:09:22.045Z"
+        }
+      ],
+      "review": "en-allan-4x"
+    }
+  }
+}

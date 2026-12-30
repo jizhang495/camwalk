@@ -1,0 +1,163 @@
+{
+  "id": "commons-163424267",
+  "url": "https://commons.wikimedia.org/wiki/File:New_buildings_at_Christ%27s_College_-_geograph.org.uk_-_7530116.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7530116"
+  ],
+  "page": 163424267,
+  "photographer": "John Sutton",
+  "date": "2023-07-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "12f8865e5a028d6fbdd11bddf415d9aa1c92eacbc2ea93fe2e76da05cf0f41d0",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/New_buildings_at_Christ%27s_College_-_geograph.org.uk_-_7530116.jpg/960px-New_buildings_at_Christ%27s_College_-_geograph.org.uk_-_7530116.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "highstreets/hu02": {
+      "name": "Christ’s College from Hobson Street",
+      "targets": [
+        "w1476229095",
+        "w1047162156",
+        "w147488083",
+        "w813410467"
+      ],
+      "cameraBlock": "B500",
+      "note": "From the west pavement of Hobson Street, 13.0 m northeast of the pin. Fit the X staircase corner at left and the Service Court gateway on w813410467, with the pale Yusuf Hamied Court return behind. w147488083 currently closes the drive in-game. The construction equipment and hoardings are temporary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [269.45,-290.93],
+        "view": [279.6697482683973,-294.99899807453755],
+        "heading": 68.29,
+        "pitch": 0.2097,
+        "vfov": 51.46,
+        "zoom": 1.5922536378252568,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.764144147932529
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "ff4a172a185a1c7ff1f2816ee0be8d686142105b7a52614fcd89415d8fcf5c25",
+          "elevation": 3.144144147932529,
+          "at": "2026-12-29T06:25:23.404Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "db29ba4e51cfc1f844486ac11a11731435ff7a9824c1f48f5c041678593e1c34",
+          "elevation": 3.144144147932529,
+          "at": "2026-12-29T06:53:15.638Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.764144147932529
+        },
+        {
+          "version": "land133",
+          "sha256": "7ed7642269245164be1508cd9fbc10791c9ac5753d3175761629a9bfbecd7eb1",
+          "elevation": 3.144144147932529,
+          "at": "2026-12-29T07:16:30.008Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.764144147932529
+        },
+        {
+          "version": "land134",
+          "sha256": "ed6a6a4706a731110abe70b98d07e05e5ef21cb7bd707193a67b420bce149236",
+          "elevation": 3.144144147932529,
+          "at": "2026-12-29T07:35:12.621Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 4.764144147932529
+        },
+        {
+          "version": "land135",
+          "sha256": "f1b7efabcf8823c06122ddc9d2f1319f56ec468056c6053794cab99873a5ae3c",
+          "elevation": 3.144144147932529,
+          "at": "2026-12-29T07:43:21.864Z",
+          "script": "6ba12c9de853208c7927f3f0efb5cbf7094088411559c887bc0d517a0be823a9",
+          "lockedEye": 4.764144147932529
+        },
+        {
+          "version": "land136",
+          "sha256": "3f93b72d0af144ef82710d68227db34ee53989dc1d717e92a2c362f6e9428243",
+          "elevation": 3.144144147932529,
+          "at": "2026-12-29T07:46:49.776Z",
+          "script": "2bf9c464cbae773054a61cdeb9534b53ca35bb346c98c56256d4f83ccb9f4e46",
+          "lockedEye": 4.764144147932529
+        }
+      ],
+      "review": "hu02"
+    },
+    "highstreets/hu02-4x": {
+      "name": "Christ’s College, service court west façade, 4×",
+      "targets": [
+        "w1476229095",
+        "w1047162156",
+        "w147488083",
+        "w813410467"
+      ],
+      "cameraBlock": "B500",
+      "note": "Same eye as hu02. Centre near (406,530) in Sutton’s photo for the three upper floors of narrow windows, metal spandrels, ventilation slats and brick piers. This sightline may be obscured by the full-height mapped X staircase return. The original is a 2023 construction view.",
+      "parent": "hu02",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [269.45,-290.93],
+        "view": [279.33589274652724,-295.75380810192115],
+        "heading": 63.99,
+        "pitch": 0.1591,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.764144147932529
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "da434d2cbc81685fb569ffee463ef147e4a8e6b5c92b957c7064ca71630f957c",
+          "elevation": 3.144144147932529,
+          "at": "2026-12-29T06:25:37.765Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "0a05239230c05cbd7cabcdee26f118e1a0b1b2881e3ea716446950fb6c556835",
+          "elevation": 3.144144147932529,
+          "at": "2026-12-29T06:53:32.695Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.764144147932529
+        },
+        {
+          "version": "land133",
+          "sha256": "5ed4bf867d01a48f2c1f80a5e98ea18c44700b9fbc00395721c6093fb4665f64",
+          "elevation": 3.144144147932529,
+          "at": "2026-12-29T07:16:46.680Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.764144147932529
+        },
+        {
+          "version": "land134",
+          "sha256": "7bbc587b7ad786290f8a34e7df502270842ec96a8f4eafeacaaed6151ee11095",
+          "elevation": 3.144144147932529,
+          "at": "2026-12-29T07:35:26.363Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 4.764144147932529
+        },
+        {
+          "version": "land135",
+          "sha256": "42e9ddd9a88ca78b04eb005838d3cfce9fd2ad4762c54daf23451936b4db66ea",
+          "elevation": 3.144144147932529,
+          "at": "2026-12-29T07:43:34.845Z",
+          "script": "6ba12c9de853208c7927f3f0efb5cbf7094088411559c887bc0d517a0be823a9",
+          "lockedEye": 4.764144147932529
+        },
+        {
+          "version": "land136",
+          "sha256": "4cce3fe52c64466723e3cc756dcc859a557102f5ad0700ec298392c41dcc8f4e",
+          "elevation": 3.144144147932529,
+          "at": "2026-12-29T07:47:06.960Z",
+          "script": "2bf9c464cbae773054a61cdeb9534b53ca35bb346c98c56256d4f83ccb9f4e46",
+          "lockedEye": 4.764144147932529
+        }
+      ],
+      "review": "hu02"
+    }
+  }
+}

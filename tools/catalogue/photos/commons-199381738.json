@@ -1,0 +1,128 @@
+{
+  "id": "commons-199381738",
+  "url": "https://commons.wikimedia.org/wiki/File:Aldi_on_the_Newmarket_Road_-_geograph.org.uk_-_8383167.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8383167"
+  ],
+  "page": 199381738,
+  "photographer": "Mr Ignavy",
+  "date": "2026-08-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "3cd5049f0f753f46cf36449dda8ab389f2a399f45e1e3636eb7b9a79af841766",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Aldi_on_the_Newmarket_Road_-_geograph.org.uk_-_8383167.jpg/960px-Aldi_on_the_Newmarket_Road_-_geograph.org.uk_-_8383167.jpg",
+  "width": 960,
+  "height": 621,
+  "views": {
+    "courts/ct12": {
+      "name": "Aldi on Newmarket Road",
+      "targets": [
+        "w3875475"
+      ],
+      "context": [
+        "w1361715776"
+      ],
+      "cameraBlock": "B444",
+      "note": "Northwest from the opposite footway w1361715776. Shifted 15.7 m from the unheaded camera pin to align the four buff piers, fascia and canopy return at the edge 0/1 corner. Keep the bus shelter and side parking approach in frame. The side doors are obscured.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2079.84,-838.88],
+        "view": [2070.859159518898,-845.2317323820354],
+        "heading": 305.27,
+        "pitch": 0.107,
+        "vfov": 40.98,
+        "zoom": 2.0534017262136337,
+        "viewSize": [960,621],
+        "eyeHeight": 1.62,
+        "eyeY": 7.578489170074464
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "eb6948e986b28a0dde40b151da8c06a20457cb057fab44fdad07bf4243ed6a5a",
+          "elevation": 5.958489170074464,
+          "at": "2026-12-29T05:24:13.086Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "dc34fc1010c5094b3dde36a857f5da14717c8245645512b95731a0aec7ebafda",
+          "elevation": 5.958489170074464,
+          "at": "2026-12-29T05:48:04.922Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 7.578489170074464
+        },
+        {
+          "version": "land130",
+          "sha256": "f85d9e6fe04c37793398377bc0c503f43158a767b2d954d82bcb18e07ce75f23",
+          "elevation": 5.958489170074464,
+          "at": "2026-12-29T06:05:15.041Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 7.578489170074464
+        },
+        {
+          "version": "land131",
+          "sha256": "887d292867510d838b571c43837ce55a49237ece5e38e2c65ea4123d30f46eac",
+          "elevation": 5.958489170074464,
+          "at": "2026-12-29T06:18:49.645Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 7.578489170074464
+        }
+      ],
+      "review": "ct12"
+    },
+    "courts/ct12-4x": {
+      "name": "Aldi on Newmarket Road, canopy and parking entrance, 4×",
+      "targets": [
+        "w3875475"
+      ],
+      "cameraBlock": "B444",
+      "note": "Same footway and photograph as ct12. Inspect the two right piers, dark mullions, canopy soffit and its junction with the side parking court. The shelter overlaps the lower glazing. The entrance axis is unverified.",
+      "parent": "ct12",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [2079.84,-838.88],
+        "view": [2072.2264250874255,-846.819362509082],
+        "heading": 316.2,
+        "pitch": 0.068,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,621],
+        "eyeHeight": 1.62,
+        "eyeY": 7.578489170074464
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "478fada44a4f2fe1f01a5aa26772161487642d1de0e1a1faedcb0459f24111d2",
+          "elevation": 5.958489170074464,
+          "at": "2026-12-29T05:24:13.951Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "8aecde57c6b99db3ecefac432e15dc1ffb2f1437245cf513ab77c185247e5183",
+          "elevation": 5.958489170074464,
+          "at": "2026-12-29T05:48:17.725Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 7.578489170074464
+        },
+        {
+          "version": "land130",
+          "sha256": "5c90876d3f5e7193d35313ee3ec30fb0cf09a86a1acbf76696a57c63aa7b1386",
+          "elevation": 5.958489170074464,
+          "at": "2026-12-29T06:05:15.951Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 7.578489170074464
+        },
+        {
+          "version": "land131",
+          "sha256": "c9fd143964e860b8c06a3bf016870f1c8a947d204c0e2f183abd7922330c5d45",
+          "elevation": 5.958489170074464,
+          "at": "2026-12-29T06:18:50.473Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 7.578489170074464
+        }
+      ],
+      "review": "ct12"
+    }
+  }
+}

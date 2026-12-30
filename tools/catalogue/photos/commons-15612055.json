@@ -1,0 +1,523 @@
+{
+  "id": "commons-15612055",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_skyline_from_Castle_Mound.jpg",
+  "page": 15612055,
+  "photographer": "Cmglee",
+  "date": "2011-06-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "dateSource": "upload",
+  "sha256": "47a8d8e7950939b929051fac5d63b274a8e0da80411e71149567283c272fd223",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/de/Cambridge_skyline_from_Castle_Mound.jpg",
+  "inferred": true,
+  "width": 2048,
+  "height": 1024,
+  "views": {
+    "horizon/matched-photo": {
+      "name": "Castle Mound skyline · matched-photo",
+      "targets": [
+        "w127761106",
+        "w158913949",
+        "w164848633"
+      ],
+      "cameraBlock": "G065",
+      "fit": "approximate",
+      "note": "Cmglee’s 2011 upload has warmer, lower light. Its exposure date is unknown. St John’s Chapel tower is at left, King’s Chapel at right above St Giles. The fitted lens exceeds normal 4× zoom.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "dateSource": "upload"
+      },
+      "camera": {
+        "pos": [-196.2,-886.44],
+        "view": [-194.7655,-881.6505],
+        "heading": 163.32655058247838,
+        "pitch": -0.074203376,
+        "vfov": 16.253895838895566,
+        "zoom": 5.373402,
+        "viewSize": [2048,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 22.58128573894513,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "a8c7c908715d2fe112bf535c84e7f3f00baf3e2181b3fa26ca2e03319e37dc1a",
+          "elevation": 20.96128573894513,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "3957997730e9334f80dbf4b826bd1c152469d7f96f8770a1710c57f5a1a17aee",
+          "elevation": 25.941174550056484,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ],
+      "review": {
+        "observation": "The surveyed inset raised the fitted ground by nearly five metres, restoring the sightline over St Giles. Tree species and positions remain uncertain."
+      }
+    },
+    "horizon/matched-1x": {
+      "name": "Castle Mound skyline · matched-1x",
+      "targets": [
+        "w127761106",
+        "w158913949",
+        "w164848633"
+      ],
+      "cameraBlock": "G065",
+      "fit": "context",
+      "note": "Cmglee’s 2011 upload has warmer, lower light. Its exposure date is unknown. St John’s Chapel tower is at left, King’s Chapel at right above St Giles.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "dateSource": "upload"
+      },
+      "camera": {
+        "pos": [-196.2,-886.44],
+        "view": [-194.7655,-881.6505],
+        "heading": 163.32655058247838,
+        "pitch": -0.074203376,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [2048,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 22.58128573894513,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "2fb9d347a415030df8e48b195b08bf25220255ea2b17d84f56bb64998f6818d4",
+          "elevation": 20.96128573894513,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "991b79d9b6b609f9c565370c5a577b6f35283f4cf909cf73445e2247d083d96d",
+          "elevation": 25.941174550056484,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/matched-4x": {
+      "name": "Castle Mound skyline · matched-4x",
+      "targets": [
+        "w127761106",
+        "w158913949",
+        "w164848633"
+      ],
+      "cameraBlock": "G065",
+      "fit": "context",
+      "note": "Cmglee’s 2011 upload has warmer, lower light. Its exposure date is unknown. St John’s Chapel tower is at left, King’s Chapel at right above St Giles.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "dateSource": "upload"
+      },
+      "camera": {
+        "pos": [-196.2,-886.44],
+        "view": [-194.7655,-881.6505],
+        "heading": 163.32655058247838,
+        "pitch": -0.074203376,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [2048,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 22.58128573894513,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "bd6281ca87004501180f3026a878859305839c79540c67a16bb1a969a29c530f",
+          "elevation": 20.96128573894513,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "6c7ac71b8a1badfc07853f98fa576b2e43a6605b9c2686128ec630fe42b960a2",
+          "elevation": 25.941174550056484,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/summit-1x": {
+      "name": "Castle Mound skyline · summit-1x",
+      "targets": [
+        "w127761106",
+        "w158913949",
+        "w164848633"
+      ],
+      "cameraBlock": "G065",
+      "fit": "context",
+      "note": "Cmglee’s 2011 upload has warmer, lower light. Its exposure date is unknown. St John’s Chapel tower is at left, King’s Chapel at right above St Giles.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "dateSource": "upload"
+      },
+      "camera": {
+        "pos": [-192,-896],
+        "view": [-190.6143144954923,-891.1958480787347],
+        "heading": 163.9105880023783,
+        "pitch": -0.07578175018688502,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 28.12,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "5c92087afcfecbee93ee79a44ecfefc1f468649d75850d9fb193b2a21b648b75",
+          "elevation": 26.5,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "97067d6fd02d9cb7a1133d937b8e2ad1dd6c152ea44f206afeb259d9ad7f1daa",
+          "elevation": 26.92499839782715,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/summit-4x": {
+      "name": "Castle Mound skyline · summit-4x",
+      "targets": [
+        "w127761106",
+        "w158913949",
+        "w164848633"
+      ],
+      "cameraBlock": "G065",
+      "fit": "context",
+      "note": "Cmglee’s 2011 upload has warmer, lower light. Its exposure date is unknown. St John’s Chapel tower is at left, King’s Chapel at right above St Giles.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "dateSource": "upload"
+      },
+      "camera": {
+        "pos": [-192,-896],
+        "view": [-190.6143144954923,-891.1958480787347],
+        "heading": 163.9105880023783,
+        "pitch": -0.07578175018688502,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 28.12,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "87256c8441499ae296a782ab10e9c89099227d4b47f2bafe907cd522b60d5f26",
+          "elevation": 26.5,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "a91f8339d671cdd6bef5f0f2bda79cff553fc0e18eaad182a96f4024f44cf5c5",
+          "elevation": 26.92499839782715,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/poi-4x": {
+      "name": "Castle Mound skyline · poi-4x",
+      "targets": [
+        "w127761106",
+        "w158913949",
+        "w164848633"
+      ],
+      "cameraBlock": "G065",
+      "fit": "context",
+      "note": "Cmglee’s 2011 upload has warmer, lower light. Its exposure date is unknown. St John’s Chapel tower is at left, King’s Chapel at right above St Giles.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "dateSource": "upload"
+      },
+      "camera": {
+        "pos": [-189.9,-892],
+        "view": [-188.52005986405894,-887.194194633444],
+        "heading": 163.97909722079316,
+        "pitch": -0.0727008262798817,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 26.020122542381323,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "b2bed3aad5d5e503cd017125aa128d9c58aa3179ad6ea7e7e69b5a6e8e4a6169",
+          "elevation": 24.40012254238132,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "587e3ebc72be133327a6cd8ed04ee9644979c0bb4834f02b41985a3e3bdb229d",
+          "elevation": 27.07374710559845,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/play-castle-1x": {
+      "name": "Castle Mound skyline · play-castle-1x",
+      "targets": [
+        "w127761106",
+        "w158913949",
+        "w164848633"
+      ],
+      "cameraBlock": "G065",
+      "fit": "context",
+      "note": "Cmglee’s 2011 upload has warmer, lower light. Its exposure date is unknown. St John’s Chapel tower is at left, King’s Chapel at right above St Giles. In-play comparison from a different lens or viewpoint. Version camera positions and absolute eye levels differ. Do not treat these as standing-eye matches.",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "upload"
+      },
+      "camera": {
+        "pos": [-193.06542798627737,-899.6778918861112],
+        "view": [-190.28291192180598,-890.0728096714209],
+        "heading": 163.84411720264063,
+        "pitch": -0.07510855261911469,
+        "vfov": 75.00000000000001,
+        "zoom": 1,
+        "viewSize": [1100,650],
+        "eyeY": 29.31348426070517,
+        "mode": "third-person"
+      },
+      "captures": [
+        {
+          "version": "base1",
+          "sha256": "9fc38c16d91249339916883be19c944650d0777d02d099f7d00aa6bcec936ac0",
+          "view": {
+            "pos": [-193.06501678578402,-899.6780008355829],
+            "view": [-190.2835675036366,-890.0726096467326],
+            "pitch": -0.07514237067442267,
+            "zoom": 1
+          },
+          "absoluteEye": 28.888482911635688,
+          "status": "local"
+        },
+        {
+          "version": "courtplay",
+          "sha256": "02ef2122bf36b854670e294dbef3d43b5eed8b9a5e158d71ddc6f5287e615ed7",
+          "view": {
+            "pos": [-193.06542798627737,-899.6778918861112],
+            "view": [-190.28291192180598,-890.0728096714209],
+            "pitch": -0.07510855261911469,
+            "zoom": 1
+          },
+          "absoluteEye": 29.31348426070517,
+          "status": "local"
+        }
+      ]
+    },
+    "horizon/play-castle-4x": {
+      "name": "Castle Mound skyline · play-castle-4x",
+      "targets": [
+        "w127761106",
+        "w158913949",
+        "w164848633"
+      ],
+      "cameraBlock": "G065",
+      "fit": "context",
+      "note": "Cmglee’s 2011 upload has warmer, lower light. Its exposure date is unknown. St John’s Chapel tower is at left, King’s Chapel at right above St Giles. In-play comparison from a different lens or viewpoint. Version camera positions and absolute eye levels differ. Do not treat these as standing-eye matches.",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "upload"
+      },
+      "camera": {
+        "pos": [-193.0561317405647,-899.6803694991191],
+        "view": [-190.29775273569248,-890.068327818733],
+        "heading": 163.98804622398643,
+        "pitch": -0.07578174991643193,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [1100,650],
+        "eyeY": 29.316061984673993,
+        "mode": "third-person"
+      },
+      "captures": [
+        {
+          "version": "base1",
+          "sha256": "77611654b8c6db84d0eb5765bf27f28df0773ca412d544e1719f1212a4bd14af",
+          "view": {
+            "pos": [-193.05626379328646,-899.680331601147],
+            "view": [-190.2975399112423,-890.0683888972687],
+            "pitch": -0.07578175018688504,
+            "zoom": 4
+          },
+          "absoluteEye": 28.89093114159334,
+          "status": "local"
+        },
+        {
+          "version": "courtplay",
+          "sha256": "0a4114af750069871c01a3eca14dcf554d000a3787ce88538c0c8353ba83c696",
+          "view": {
+            "pos": [-193.0561317405647,-899.6803694991191],
+            "view": [-190.29775273569248,-890.068327818733],
+            "pitch": -0.07578174991643193,
+            "zoom": 4
+          },
+          "absoluteEye": 29.316061984673993,
+          "status": "local"
+        }
+      ]
+    },
+    "horizon/pan-castle-1x": {
+      "name": "Castle Mound skyline · pan-castle-1x",
+      "targets": [
+        "w127761106",
+        "w158913949",
+        "w164848633"
+      ],
+      "cameraBlock": "G065",
+      "fit": "context",
+      "note": "Cmglee’s 2011 upload has warmer, lower light. Its exposure date is unknown. St John’s Chapel tower is at left, King’s Chapel at right above St Giles. In-play comparison from a different lens or viewpoint. Version camera positions and absolute eye levels differ. Do not treat these as standing-eye matches.",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "upload"
+      },
+      "camera": {
+        "pos": [-194.1802959730184,-898.9077333940222],
+        "view": [-188.18118364695795,-890.9070677155108],
+        "heading": 143.1364595859476,
+        "pitch": -0.3286810711564186,
+        "vfov": 75.00000000000001,
+        "zoom": 1,
+        "viewSize": [1100,650],
+        "eyeY": 30.26487125623245,
+        "mode": "third-person"
+      },
+      "captures": [
+        {
+          "version": "eastbase",
+          "sha256": "33d862a8b5a35c60f9ea78be7be9ce3bee2321d332ffa4ac12d31262a3a96e7e",
+          "view": {
+            "pos": [-194.18241646635747,-898.9059182260992],
+            "view": [-188.1771738016243,-890.9098529101035],
+            "pitch": -0.3288255143129965,
+            "zoom": 1
+          },
+          "absoluteEye": 29.840265369258592,
+          "status": "local"
+        },
+        {
+          "version": "courteast",
+          "sha256": "2277739f97f2df5c03af927238bdf8df604fb63dfcca3ecef4567574a868948c",
+          "view": {
+            "pos": [-194.1802959730184,-898.9077333940222],
+            "view": [-188.18118364695795,-890.9070677155108],
+            "pitch": -0.3286810711564186,
+            "zoom": 1
+          },
+          "absoluteEye": 30.26487125623245,
+          "status": "local"
+        }
+      ]
+    },
+    "horizon/player-castle": {
+      "name": "Castle Mound skyline · player-castle",
+      "targets": [
+        "w127761106",
+        "w158913949",
+        "w164848633"
+      ],
+      "cameraBlock": "G065",
+      "fit": "context",
+      "note": "Cmglee’s 2011 upload has warmer, lower light. Its exposure date is unknown. St John’s Chapel tower is at left, King’s Chapel at right above St Giles. In-play comparison from a different lens or viewpoint. Version camera positions and absolute eye levels differ. Do not treat these as standing-eye matches.",
+      "crop": {
+        "game": {
+          "x": 136,
+          "y": 93,
+          "width": 1732,
+          "height": 677
+        }
+      },
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "upload"
+      },
+      "camera": {
+        "pos": [-194.2418470415872,-897.9503200778865],
+        "view": [-186.39401342880177,-891.7526182791522],
+        "heading": 128.29935373245883,
+        "pitch": -0.47268234637807394,
+        "vfov": 75.00000000000001,
+        "zoom": 1,
+        "viewSize": [1920,912],
+        "eyeY": 30.77064444239305,
+        "mode": "third-person"
+      },
+      "captures": [
+        {
+          "version": "fitbase",
+          "sha256": "5509aae9aa351af157e6da4e8edccf3edf93f9cafd6b8de77cbe7fac294dcdd5",
+          "view": {
+            "pos": [-194.24242851678918,-897.9496040089005],
+            "view": [-186.39297577636106,-891.7539529796877],
+            "pitch": -0.47263977198418483,
+            "zoom": 1
+          },
+          "absoluteEye": 30.18697417731414,
+          "crop": {
+            "x": 136,
+            "y": 93,
+            "width": 1732,
+            "height": 677
+          },
+          "status": "local"
+        },
+        {
+          "version": "courtref",
+          "sha256": "e9f8bc7d33db0e5ef76a1ae5c5f178a9d3f140e78d1126111b26977855248ca5",
+          "view": {
+            "pos": [-194.2418470415872,-897.9503200778865],
+            "view": [-186.39401342880177,-891.7526182791522],
+            "pitch": -0.47268234637807394,
+            "zoom": 1
+          },
+          "absoluteEye": 30.77064444239305,
+          "crop": {
+            "x": 136,
+            "y": 93,
+            "width": 1732,
+            "height": 677
+          },
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

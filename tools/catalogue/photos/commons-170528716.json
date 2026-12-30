@@ -1,0 +1,430 @@
+{
+  "id": "commons-170528716",
+  "url": "https://commons.wikimedia.org/wiki/File:Assorted_street_furniture_outside_The_Guildhall_-_geograph.org.uk_-_7939435.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7939435"
+  ],
+  "page": 170528716,
+  "photographer": "Mr Ignavy",
+  "date": "2024-11-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d2dd07277b80f6d5e02d2b657a77fe5773221433356d79351abcdf19796eb0e1",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Assorted_street_furniture_outside_The_Guildhall_-_geograph.org.uk_-_7939435.jpg/960px-Assorted_street_furniture_outside_The_Guildhall_-_geograph.org.uk_-_7939435.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "finishes/peashill": {
+      "name": "King’s College Market Hostel, Peas Hill return of 31–33 Market Hill",
+      "targets": [
+        "r2196957",
+        "w3993045"
+      ],
+      "cameraBlock": "B539",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [90.23,-115.78],
+        "view": [86.6433049960767,-105.3811722319854],
+        "heading": 199.03,
+        "pitch": -0.0056,
+        "vfov": 49.1,
+        "zoom": 1.6798590418243744,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.3090534700490295
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "a6cb9e08b3c4acf886d255a0ac7853dc192a131e6d58ff6f8b2c7c42799bf25d",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-29T01:26:51.061Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "95f63e4e6ddfa3eb11d1c6f763cfc4840196f589d2f433c52f91c38325584e86",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-29T01:39:36.361Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "5e717e0d2c171b8a5c1850229e92f62e142937dfa2c66dabb3f5266f7299b275",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-29T01:51:06.059Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "07c7ad5e64930c391c232a235823113e06e953a4ed408b2ee1bdefc992225472",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-29T02:07:10.646Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "a349d89632ca485d9cc6f0ae88701f3b555e2b2153da73abafaa0c3c9f1b26ad",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-29T02:28:24.797Z"
+        }
+      ],
+      "review": "peashill"
+    },
+    "finishes/peashill-4x": {
+      "name": "King’s College Market Hostel, Peas Hill return of 31–33 Market Hill",
+      "targets": [
+        "r2196957",
+        "w3993045"
+      ],
+      "cameraBlock": "B539",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [90.23,-115.78],
+        "view": [86.6433049960767,-105.3811722319854],
+        "heading": 199.03,
+        "pitch": -0.0056,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.3090534700490295
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "6d287ddbe1e521d0ebe54818b0d0bf4e4b40139441ddbab85061aafe13325cf9",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-29T02:10:53.788Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "43178302ecbbf0473c4bc67592e0bd0ed9549d4d8577280cd3eb8b8866d5e18a",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-29T02:13:48.892Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "1061aaf20650fb57cc6406a44ccca865959271772834e02acfb0550edbabaf3f",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-29T02:28:25.940Z"
+        }
+      ],
+      "review": "peashill"
+    },
+    "finishes/peas-reverse": {
+      "name": "King’s College Market Hostel, Peas Hill return of 31–33 Market Hill",
+      "targets": [
+        "r2196957",
+        "w3993045"
+      ],
+      "cameraBlock": "B544",
+      "fit": "estimated",
+      "note": "Supplementary street check, not the photo lens",
+      "optics": "Optics",
+      "camera": {
+        "pos": [88.84,-96.47],
+        "view": [88.3908771282364,-107.46082747776794],
+        "heading": 357.66,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.409494304656982
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "7af01c93dcd51ec503ceebcbb6680a81df618fd2872374788b7697548ea04d33",
+          "elevation": 4.789494304656982,
+          "at": "2026-12-29T02:10:57.008Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "7c3ed6d553bceda773b6f39c5657b2e3c552e28732da30ac1f4099636a0bfb46",
+          "elevation": 4.789494304656982,
+          "at": "2026-12-29T02:13:51.823Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "10711473922c310cef2fa3677cc524aafc28520df69ad3daa44851def0b8147a",
+          "elevation": 4.789494304656982,
+          "at": "2026-12-29T02:28:51.066Z"
+        }
+      ],
+      "review": "peashill"
+    },
+    "landmarks/peashill": {
+      "name": "King’s College Market Hostel, Peas Hill return of 31–33 Market Hill",
+      "targets": [
+        "r2196957"
+      ],
+      "cameraBlock": "B539",
+      "status": "Photo reference",
+      "reference": "peashill",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [90.23,-115.78],
+        "view": [86.6433049960767,-105.3811722319854],
+        "heading": 199.03,
+        "pitch": -0.0056,
+        "vfov": 49.1,
+        "zoom": 1.6798590418243744,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.3090534700490295
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f2bda2935348fdcbc8067ca47d7adeec6bf2d1bbbba852c20a3ed97baa99a557",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T18:56:39.704Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "61c429d948cc4aec356ed6cad123260d6e38888f437faae3f58870b1dbcdf8d2",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T19:11:46.813Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "36abef7faa909500474014735e17de7cda82de9ec5956058e96f776dfba50016",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T19:34:27.283Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "d232be02456e50b2b261eb3c3c33b90c41bb2cef681830f99ce59b5b1b4ab44b",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T19:56:56.820Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "7972cfe2dc656c158cbdbc2eac8b511a30f4630a69c3fbc136e19d4f9bb1e6ad",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T20:11:54.199Z"
+        }
+      ],
+      "review": {
+        "observation": "At land9 three pier medians were 101/87/80, 99/85/78 and 101/87/81 against 184/157/125, 196/165/133 and 207/178/148 in 2024. The entrance lightbox was closer, 156/154/151 against 159/168/150. The next pass changed the brick finish, metalwork and displays. Shelf contents and lighting are estimates."
+      }
+    },
+    "landmarks/peashill-1x": {
+      "name": "King’s College Market Hostel, Peas Hill return of 31–33 Market Hill",
+      "targets": [
+        "r2196957"
+      ],
+      "cameraBlock": "B539",
+      "status": "Walking control",
+      "reference": "peashill",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [90.23,-115.78],
+        "view": [86.6433049960767,-105.3811722319854],
+        "heading": 199.03,
+        "pitch": -0.0056,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.3090534700490295
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "94b7b9dd58b38b595fc0ce43bbacaf051892da67b58d152bc10c86a66ff2d804",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T18:56:56.128Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "6f4dc641f33579555dafa617d6bc3737fcf0ad4c0f7fb24953cd8672857bbb36",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T19:11:47.618Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "8f4153ad7a544b3e542a7a73a9402f08159e86dda0ca6147fcdcc43039400379",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T19:34:28.336Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "9f07138ed852ddd2f1bf0192c58dea1b669ea88152ba10fa0ac414a3c4647d36",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T19:56:57.697Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "8173098558032bb6401d912aea820d777c1912df7a77e810902d032453440d2f",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T20:11:55.537Z"
+        }
+      ]
+    },
+    "landmarks/peashill-4x": {
+      "name": "King’s College Market Hostel, Peas Hill return of 31–33 Market Hill",
+      "targets": [
+        "r2196957"
+      ],
+      "cameraBlock": "B539",
+      "status": "Zoom control",
+      "reference": "peashill",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [90.23,-115.78],
+        "view": [86.6433049960767,-105.3811722319854],
+        "heading": 199.03,
+        "pitch": -0.0056,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.3090534700490295
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2f8c50490f3ee735ee2855b87631371a7f56a262b22995c90fbbe95ada7b1d51",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T18:56:56.855Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "4467a7dcbf427a81aa12c82b905784981bc841c65b4ddf809db8ea850132aaea",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T19:11:48.293Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "bfad528e1240436f2a25568cbe48cfd424178361e88ce01b4d4b8402cbcfb732",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T19:34:29.060Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "2c1e0559c5059a3dfa8babdb2ea79935ef1e6ed9480e5ad9e96fa1fb018b0448",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T19:56:58.381Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "a616561cbc90b6987b3390ce249f37f1d0e579a996129d707bee1b9b2385790b",
+          "elevation": 4.689053470049029,
+          "at": "2026-12-28T20:11:56.524Z"
+        }
+      ]
+    },
+    "landmarks/peas-reverse": {
+      "name": "King’s College Market Hostel, Peas Hill return of 31–33 Market Hill",
+      "targets": [
+        "r2196957"
+      ],
+      "cameraBlock": "B544",
+      "status": "Supporting angle",
+      "reference": "peashill",
+      "fit": "estimated",
+      "note": "Supplementary street check, not the photo lens",
+      "optics": "Optics",
+      "camera": {
+        "pos": [88.84,-96.47],
+        "view": [88.3908771282364,-107.46082747776794],
+        "heading": 357.66,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.409494304656982
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5fb707f244204c15d32440b38100c4f9356ef03fc81f2297cd174dc81a239477",
+          "elevation": 4.789494304656982,
+          "at": "2026-12-28T19:08:23.143Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "da9172b4f145f53d124310f8ba4035054cab805fa3419467581cc169db982e5a",
+          "elevation": 4.789494304656982,
+          "at": "2026-12-28T19:12:00.189Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "602e4acd64ae50f43a45b721a9e44eb1ef6f3bcdc8d308aa84a73c979e6ff4cd",
+          "elevation": 4.789494304656982,
+          "at": "2026-12-28T19:34:45.448Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "b27030ec75593cae0f92e61453be2d08f7f879e9831090c848cb6444516e1f63",
+          "elevation": 4.789494304656982,
+          "at": "2026-12-28T19:57:10.950Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "d10b34d39f291a30e7d606b0389539542f6d501843f1c1204058dece3be7ff49",
+          "elevation": 4.789494304656982,
+          "at": "2026-12-28T20:12:10.656Z"
+        }
+      ]
+    },
+    "heldout-100/h-m12": {
+      "name": "Peas Hill",
+      "targets": [
+        "w3993045"
+      ],
+      "cameraBlock": "B544",
+      "note": "Partial overlap. The photograph looks south from the market, reversing the game view. The glazed shop opposite the Guildhall and beside St Edward’s identifies the shared stretch, with bins hiding some flags. The paving is wet under grey skies and the game is dry and brighter. A 2017 daytime view and a 2011 front view also show the pale brick panels above the shop.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [88.84,-96.47],
+        "view": [88.39,-107.46],
+        "heading": 357.66,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.409494423866271
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "713442befd023ee61834f864a46e2c5026887e9ee027d54093525f4592dad9ec",
+          "elevation": 4.789494423866271,
+          "when": "2026-12-27T18:45:26.270Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The large staggered flags are plausible. Above the left display the game runs dark brick across the bays, losing the individual pale brick panels divided by broad dark strips. The game’s brown brick above the glazing is much darker than the cream panels even relative to their dark frames. The grey flags look warmer in game, though wetness limits the comparison.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mismatch"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

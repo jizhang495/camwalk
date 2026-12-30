@@ -1,0 +1,53 @@
+{
+  "id": "commons-153604896",
+  "url": "https://commons.wikimedia.org/wiki/File:All_Saints_Garden_-_geograph.org.uk_-_6815564.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6815564"
+  ],
+  "page": 153604896,
+  "photographer": "Mr Ignavy",
+  "date": "2021-04-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "f69574f1a550a6e22a5af4c0248ee5e97704ca23953a9bdbba005229354f6201",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/All_Saints_Garden_-_geograph.org.uk_-_6815564.jpg/960px-All_Saints_Garden_-_geograph.org.uk_-_6815564.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/h-n02-support-2": {
+      "name": "All Saints' Passage",
+      "targets": [
+        "w1025473838"
+      ],
+      "cameraBlock": "B471",
+      "note": "Supporting citation for All Saints' Passage (h-n02). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-n02",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [61.73,-379.11],
+        "view": [70.55,-385.69],
+        "heading": 53.28,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.637116930484773
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "8d6de6c713131f70db8a384c00e49e800c6f1c5809b2ad34da63a2049cc37703",
+          "elevation": 4.0171169304847725,
+          "when": "2026-12-27T18:45:40.023Z"
+        }
+      ]
+    }
+  }
+}

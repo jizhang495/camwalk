@@ -1,0 +1,72 @@
+{
+  "id": "commons-13667214",
+  "url": "https://commons.wikimedia.org/wiki/File:Carluccio%27s_-_geograph.org.uk_-_974633.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/974633"
+  ],
+  "page": 13667214,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-07-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "39b6e2386f21360ee4c416ddd5b907c069a0d46a43a3278d2761674d9dab6655",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/56/Carluccio%27s_-_geograph.org.uk_-_974633.jpg",
+  "width": 640,
+  "height": 475,
+  "views": {
+    "heldout-100/h-m06": {
+      "name": "Guildhall Place",
+      "targets": [
+        "w3993056"
+      ],
+      "cameraBlock": "B548",
+      "note": "Partial overlap. The photo looks obliquely towards the curved restaurant from Fisher Square, closer than the southeast game view. A 2024 view back up Guildhall Place confirms the striped approach. The older photo shows diffuse daylight under a deep canopy. The game sits in shade, so the more recent daylight views help judge the paving tones.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [183.27,-50.21],
+        "view": [189.95,-41.47],
+        "heading": 142.61,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.903563959598542
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "0e28cebda473b2ede7cbd1ad52b58682e75ccca758e96653b0b3d5ed62e43d91",
+          "elevation": 4.283563959598542,
+          "when": "2026-12-27T18:45:27.686Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The pale glazing bars and shelves are recognisable. Both show bands of small blocks, but the real bands curve around steps where the game switches abruptly to broad flat flags. The brick drum appears reddish brown in game and warm buff in the older views. The red bands look more saturated against the grey in game, though shade accounts for some darkness.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

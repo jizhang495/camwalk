@@ -1,0 +1,72 @@
+{
+  "id": "commons-175406568",
+  "url": "https://commons.wikimedia.org/wiki/File:Petty_Cury,_Cambridge_2013._Frith_then_%5E_now_-_geograph.org.uk_-_3523216.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3523216"
+  ],
+  "page": 175406568,
+  "photographer": "Barry Lawson",
+  "date": "2013-06-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "2d74b6db87aeac9424d2509bb1ae9b55cfe30443111c001631d698ce0447733d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Petty_Cury%2C_Cambridge_2013._Frith_then_%5E_now_-_geograph.org.uk_-_3523216.jpg/960px-Petty_Cury%2C_Cambridge_2013._Frith_then_%5E_now_-_geograph.org.uk_-_3523216.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/h-m15": {
+      "name": "Petty Cury",
+      "targets": [
+        "w3993047"
+      ],
+      "cameraBlock": "B516",
+      "note": "Partial overlap. Looking roughly east down Petty Cury, about 40° left of the game centre. The Lion Yard piers, gabled entrance and opposite optician locate the left arm of the junction. The overcast photo exposes for a bright sky and leaves the arcade dark. The game has stronger sun and shade, and several shopfronts have since changed.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [139.72,-119.62],
+        "view": [149.11,-113.89],
+        "heading": 121.39,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.727622187137603
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "0c3193d5599731ffbe9e76bac58c3025a4a233f9067d4c37e0426866abb6e99b",
+          "elevation": 4.107622187137603,
+          "when": "2026-12-27T18:44:52.415Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The brick panels and repeated bays line up, but the game gives the smooth pale piers conspicuous cloudy mottling. The long flags and dark cross bands down Petty Cury read well. Warm brown brick and muted buff paving are plausible. Against the dark window frames the simulated piers look greyer and the brick above looks more red.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

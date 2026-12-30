@@ -1,0 +1,72 @@
+{
+  "id": "commons-130138938",
+  "url": "https://commons.wikimedia.org/wiki/File:Coleridge_Road,_telephone_exchange_and_a_classic_car_-_geograph.org.uk_-_4573166.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4573166"
+  ],
+  "page": 130138938,
+  "photographer": "John Sutton",
+  "date": "2015-07-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "e356389e748bd049875fd461a5e6a0803a668f31f455cb7d79d3961c5a14ecc2",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Coleridge_Road%2C_telephone_exchange_and_a_classic_car_-_geograph.org.uk_-_4573166.jpg/960px-Coleridge_Road%2C_telephone_exchange_and_a_classic_car_-_geograph.org.uk_-_4573166.jpg",
+  "width": 960,
+  "height": 639,
+  "views": {
+    "heldout-100/r-e13": {
+      "name": "Coleridge Road",
+      "targets": [
+        "w3301612"
+      ],
+      "cameraBlock": "B748",
+      "note": "Close comparison. Both views look south along Coleridge Road with the telephone exchange, low wing and drive on the right. The photographer is nearer the opposite kerb and looks slightly more towards the gable. The July road lies partly in shade and the game is brighter. A second view from June 2021 shows the same brick and white frames in flatter light.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1907.79,1646.56],
+        "view": [1905.05,1657.21],
+        "heading": 194.43,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.21432067364455
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "9111646241296f1250204cd2f32283aaf078c49075e2957b5659bfacd7d41f9d",
+          "elevation": 5.59432067364455,
+          "when": "2026-12-27T18:47:15.285Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The brick courses and asphalt are credible, but the exchange loses its recessed arch and fine white window grids. The game shows little of the roof and adds white centre dashes to the plain road. The exchange brick is lighter and more orange in the game, with dark openings replacing conspicuous white joinery. The grey footway also loses the muted pink seen in both photographs.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

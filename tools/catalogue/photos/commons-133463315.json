@@ -1,0 +1,30 @@
+{
+  "id": "commons-133463315",
+  "url": "https://commons.wikimedia.org/wiki/File:Gonville_Place_-_geograph.org.uk_-_4982773.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4982773"
+  ],
+  "page": 133463315,
+  "photographer": "N Chadwick",
+  "date": "2016-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.202056371823,
+  "lon": 0.13074209335531,
+  "recordedHeading": 225,
+  "sha256": "f0a16ccae381060ec090c236a50d1dfe1c1dc489fc3c4ddef67fde9cc8d727d7",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/08/Gonville_Place_-_geograph.org.uk_-_4982773.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "context/gonville-133463315": {
+      "name": "Gonville Place",
+      "targets": [
+        "w52614856"
+      ],
+      "note": "P034 evidence for the line of Gonville Place beside Parker’s Piece.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

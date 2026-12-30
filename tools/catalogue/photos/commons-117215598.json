@@ -1,0 +1,171 @@
+{
+  "id": "commons-117215598",
+  "url": "https://commons.wikimedia.org/wiki/File:Ibberson_Building,_Homerton_College,_Cambridge.jpg",
+  "page": 117215598,
+  "photographer": "Smb1001",
+  "date": "2022-04-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "e93444071c5eb10a50d9e7fc821037006793bbfb09480cc850d975acf9b99201",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Ibberson_Building%2C_Homerton_College%2C_Cambridge.jpg/960px-Ibberson_Building%2C_Homerton_College%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "highstreets/hu07": {
+      "name": "Homerton College, Ibberson Building from the lawn",
+      "targets": [
+        "w1054171495",
+        "w148113994",
+        "w148114081"
+      ],
+      "cameraBlock": "B784-02",
+      "note": "From the bend of w148114081 southwest of the hall, about 24.7 m west of the original camera pin. Fit the west ridge, four arched bays, paired eastern gables and Cavendish corner. The ridge projects farther forward in the EA survey than in the existing model.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1183.75,2045.6],
+        "view": [1188.2679073787483,2035.570617520652],
+        "heading": 24.25,
+        "pitch": 0.13765,
+        "vfov": 40,
+        "zoom": 2.108213572810322,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 10.62688751459121
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "55314a40d3b3d99467558eb369ea1e978c4d79852cfd87be601390594dfd334d",
+          "elevation": 9.00688751459121,
+          "at": "2026-12-29T06:27:19.108Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "30f5fe902d62efdf78a2c70751b53627479fa6ab25e4d49a14737e97676fd435",
+          "elevation": 9.00688751459121,
+          "at": "2026-12-29T06:55:56.313Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 10.62688751459121
+        },
+        {
+          "version": "land133",
+          "sha256": "152e62e893e09ef9eed875e19a35fdcfc9b0a39423eb1bf2342474ccb3a6108d",
+          "elevation": 9.00688751459121,
+          "at": "2026-12-29T07:18:34.797Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 10.62688751459121
+        },
+        {
+          "version": "land134",
+          "sha256": "1ff84a155b0b3f01c96ddcc0a08b8d648ddeef57ce0c47fb23e433932cff75db",
+          "elevation": 9.00688751459121,
+          "at": "2026-12-29T07:36:34.475Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 10.62688751459121
+        }
+      ],
+      "review": "hu07"
+    },
+    "highstreets/hu07-4x": {
+      "name": "Homerton College, Ibberson lawn doors and dormer, 4×",
+      "targets": [
+        "w1054171495"
+      ],
+      "cameraBlock": "B784-02",
+      "note": "Same eye as hu07. Centre near (481,381) in the photograph. Check the four divided fanlights, dark folding doors and outer leaves, west pier, staggered brick and long dormer. Shrubs and people obscure part of the base.",
+      "parent": "hu07",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1183.75,2045.6],
+        "view": [1188.2784076443813,2035.5753541605545],
+        "heading": 24.31,
+        "pitch": 0.11642,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 10.62688751459121
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "7d7523501049bc001e5dd5765b840f993f71ab16078baa3d057898d78b16e6d0",
+          "elevation": 9.00688751459121,
+          "at": "2026-12-29T06:27:33.079Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "543ed9c7aea80af7a6633f875a2b9d975f5581bcdaa6764de741fa6fa5d47e31",
+          "elevation": 9.00688751459121,
+          "at": "2026-12-29T06:56:10.775Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 10.62688751459121
+        },
+        {
+          "version": "land133",
+          "sha256": "deef581711e24787162d0a1a3cc50bb2c950979e0191b992ca86d2fdac18ef70",
+          "elevation": 9.00688751459121,
+          "at": "2026-12-29T07:18:35.721Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 10.62688751459121
+        },
+        {
+          "version": "land134",
+          "sha256": "d28673954ad298b4782c053b4286058e0ba3aca69990f08c81ee1b8e16cb2e9f",
+          "elevation": 9.00688751459121,
+          "at": "2026-12-29T07:36:35.343Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 10.62688751459121
+        }
+      ],
+      "review": "hu07"
+    },
+    "highstreets/hu07-back": {
+      "name": "Ibberson north extension from Harrison Drive",
+      "targets": [
+        "w1054171495"
+      ],
+      "cameraBlock": "B784-06",
+      "note": "Unmatched control from the existing Harrison Drive camera, aimed at (1189.3,1996.2) at about 5.4 m. Check stainless roof, rear brickwork and junctions to the hall. Source documents the opposite side only.",
+      "parent": "hu07",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1175.3,1988.5],
+        "view": [1184.9384484330135,1993.8009727224483],
+        "heading": 118.81,
+        "pitch": 0.231,
+        "vfov": 52,
+        "zoom": 1.573253471200733,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.11759306432775
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "e49761d70b88aecea8496155ccd5f1326af3969315a37d9a12de97d547816a98",
+          "elevation": 9.497593064327749,
+          "at": "2026-12-29T06:43:13.356Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "f9a8877d7cfc07f04eb0b77fffe12b7975141fa1b682a1a25095108fff65058d",
+          "elevation": 9.497593064327749,
+          "at": "2026-12-29T07:07:15.935Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 11.11759306432775
+        },
+        {
+          "version": "land133",
+          "sha256": "f9a8877d7cfc07f04eb0b77fffe12b7975141fa1b682a1a25095108fff65058d",
+          "elevation": 9.497593064327749,
+          "at": "2026-12-29T07:29:39.295Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 11.11759306432775
+        }
+      ],
+      "review": "hu07-back"
+    }
+  }
+}

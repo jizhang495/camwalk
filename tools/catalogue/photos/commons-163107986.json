@@ -1,0 +1,187 @@
+{
+  "id": "commons-163107986",
+  "url": "https://commons.wikimedia.org/wiki/File:Falmouth_Avenue,_Darwin_Green_-_geograph.org.uk_-_7507379.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7507379"
+  ],
+  "page": 163107986,
+  "photographer": "Hugh Venables",
+  "date": "2023-06-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.22346264800708,
+  "lon": 0.10028709471292852,
+  "recordedHeading": 135,
+  "sha256": "1773067eed806f074ce93d5d81437c2c2d014cde9b5d1b6f55c21c0b313e34a0",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Falmouth_Avenue%2C_Darwin_Green_-_geograph.org.uk_-_7507379.jpg/1280px-Falmouth_Avenue%2C_Darwin_Green_-_geograph.org.uk_-_7507379.jpg",
+  "width": 1280,
+  "height": 859,
+  "views": {
+    "photo-first/p006": {
+      "name": "Falmouth Avenue, Darwin Green",
+      "targets": [
+        "w656658117",
+        "w1196778691",
+        "w1376303366"
+      ],
+      "cameraBlock": "B238",
+      "fit": "partial",
+      "note": "Shift across Falmouth Avenue toward the diagonal footway so the first full gable, long side wall and receding pairs have the photographed separation. The construction fence dates from 2023.",
+      "crop": "contain",
+      "publishedId": "falmouth-avenue",
+      "alignment": "The nearest gable, two small side openings and receding roof pairs line up. The game shows a longer unbroken run of gables.",
+      "light": "Strong June sun lights the photographed side wall and roof. The game puts both in softer shade. The 2023 works obscure much of the ground.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 9
+      },
+      "camera": {
+        "pos": [-1167.5,-2174.2],
+        "view": [-1163.379327472425,-2164.000977599765],
+        "heading": 158,
+        "pitch": 0.076,
+        "vfov": 45.144,
+        "zoom": 1.8459268114288274,
+        "viewSize": [1180,792],
+        "eyeHeight": 1.62,
+        "eyeY": 15.101248028278356
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "71a883f0bfe4b0c96db160d56abe2fd31e7331915ad714f0372a3e3ed66b7722",
+          "elevation": 13.481248028278355,
+          "when": "2026-12-27T21:55:33.692Z",
+          "optics": "Optics",
+          "key": "b1eb9c51aab00c22cefd592d766fbe001fba9998518e7cdec4d7e13f98c6d750",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "804f7e79612504549cb16947f571fd67e6e181267fc43919e90d33087df003e9",
+          "elevation": 13.481248028278355,
+          "when": "2026-12-28T00:50:25.010Z",
+          "optics": "Optics",
+          "key": "b1eb9c51aab00c22cefd592d766fbe001fba9998518e7cdec4d7e13f98c6d750",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "71a883f0bfe4b0c96db160d56abe2fd31e7331915ad714f0372a3e3ed66b7722",
+          "elevation": 13.481248028278355,
+          "when": "2026-12-28T05:31:22.864Z",
+          "optics": "Optics",
+          "key": "b1eb9c51aab00c22cefd592d766fbe001fba9998518e7cdec4d7e13f98c6d750",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "804f7e79612504549cb16947f571fd67e6e181267fc43919e90d33087df003e9",
+          "elevation": 13.481248028278355,
+          "when": "2026-12-28T06:15:30.568Z",
+          "optics": "Optics",
+          "key": "b1eb9c51aab00c22cefd592d766fbe001fba9998518e7cdec4d7e13f98c6d750",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "match",
+        "colour": "mixed",
+        "observation": "The nearest gable, two small side openings and receding roof pairs line up. The game shows a longer unbroken run of gables. Strong June sun lights the photographed side wall and roof. The game puts both in softer shade. The 2023 works obscure much of the ground. The grey roof courses and smooth road are plausible. On the broad side wall, dark mottling repeats diagonally and mortar fades into the brick. The photograph resolves fine pale bed joints throughout. Fine pale mortar now separates the bricks across the broad side wall at a convincing scale without the conspicuous diagonal repeat. The game brick is more saturated red even on the shaded gable, with nearly black glass. The roof and exposed asphalt retain credible cool greys allowing for shade. The softer red is closer to the photographed brick, though the gable panes remain dark grey against the blue sky reflections in the photo.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "match",
+              "match"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "match",
+            "match"
+          ]
+        },
+        "priority": "Break up the repeat on the first long side wall and separate its pale mortar from the red brick tint.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "side return, rose brick",
+            "note": "The real return is in direct sun under a clear sky. The game has strong side shade. This is a colour and lightness stress test.",
+            "photo": {
+              "frames": [
+                [944,267,1071,465]
+              ],
+              "rgb": [188,145,121]
+            },
+            "clean": {
+              "frames": [
+                [867,249,973,450]
+              ],
+              "rgb": [110,62,55],
+              "de00": 32.21
+            },
+            "paced": {
+              "frames": [
+                [867,249,973,450]
+              ],
+              "rgb": [110,77,70],
+              "de00": 28.25
+            }
+          },
+          {
+            "surface": "near roof plane",
+            "note": "Roof plane on the first gable. Direct versus grazing light.",
+            "photo": {
+              "frames": [
+                [961,164,1076,188]
+              ],
+              "rgb": [138,144,156]
+            },
+            "clean": {
+              "frames": [
+                [878,157,1001,173]
+              ],
+              "rgb": [72,77,96],
+              "de00": 26.13
+            },
+            "paced": {
+              "frames": [
+                [878,157,1001,173]
+              ],
+              "rgb": [72,77,96],
+              "de00": 26.13
+            }
+          }
+        ]
+      }
+    }
+  }
+}

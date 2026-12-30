@@ -1,0 +1,104 @@
+{
+  "id": "commons-143492297",
+  "url": "https://commons.wikimedia.org/wiki/File:Along_Saxon_Street_-_geograph.org.uk_-_6060341.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6060341"
+  ],
+  "page": 143492297,
+  "photographer": "John Sutton",
+  "date": "2019-02-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.197681839057374,
+  "lon": 0.12394795982065099,
+  "recordedHeading": 270,
+  "sha256": "6825708396501d72eea4676a4301388d5827284e4b9666c5d59eba7cdae4a752",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Along_Saxon_Street_-_geograph.org.uk_-_6060341.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "photo-first/saxon-west": {
+      "name": "Saxon Street · Westbound",
+      "targets": [
+        "w4040788",
+        "w159707524",
+        "w159705519"
+      ],
+      "cameraBlock": "B643",
+      "fit": "partial",
+      "note": "2019 westbound at the cottage terrace",
+      "control": true,
+      "crop": "contain",
+      "publishedId": "saxon-west",
+      "alignment": "West between the terrace and wall. The projecting corner and far roof correspond, though the width and front garden openings differ.",
+      "light": "Low February sun lights the gable and part of the ground. The street is in much deeper shadow than in the render.",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [447.62,689.67],
+        "view": [436.6763122028833,690.7816192690124],
+        "heading": 264.2,
+        "pitch": 0.122,
+        "vfov": 58.1,
+        "zoom": 1.3814500539697612,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.554805762469766
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "5d8f782a30d8f8886f4353dfb4d378569f010babe2956cf3d4f64b713b3890ef",
+          "elevation": 5.934805762469766,
+          "when": "2026-12-27T22:08:27.838Z",
+          "optics": "Optics",
+          "key": "1202de8076dec6ef6d6ca4362d494def7690639ae666ae34dafe62f3bf7342f9",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "e93e91faf0cb991a968c4ed05246ba76e32a328159bafe4ff33d9fefd9a1ee91",
+          "elevation": 5.934805762469766,
+          "when": "2026-12-28T00:49:42.506Z",
+          "optics": "Optics",
+          "key": "1202de8076dec6ef6d6ca4362d494def7690639ae666ae34dafe62f3bf7342f9",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "5d8f782a30d8f8886f4353dfb4d378569f010babe2956cf3d4f64b713b3890ef",
+          "elevation": 5.934805762469766,
+          "when": "2026-12-28T05:30:41.183Z",
+          "optics": "Optics",
+          "key": "1202de8076dec6ef6d6ca4362d494def7690639ae666ae34dafe62f3bf7342f9",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "e93e91faf0cb991a968c4ed05246ba76e32a328159bafe4ff33d9fefd9a1ee91",
+          "elevation": 5.934805762469766,
+          "when": "2026-12-28T06:14:46.826Z",
+          "optics": "Optics",
+          "key": "1202de8076dec6ef6d6ca4362d494def7690639ae666ae34dafe62f3bf7342f9",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "West between the terrace and wall. The projecting corner and far roof correspond, though the width and front garden openings differ. Low February sun lights the gable and part of the ground. The street is in much deeper shadow than in the render. The rows of setts and asphalt paths now continue between the walls. The rendered surface lacks irregular edges, staining and darker repairs. The stone and mortar group together more naturally in shade. The near gable lacks the golden highlight and the asphalt is still lighter than the photographed shadow.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mixed"
+        },
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

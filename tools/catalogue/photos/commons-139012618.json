@@ -1,0 +1,186 @@
+{
+  "id": "commons-139012618",
+  "url": "https://commons.wikimedia.org/wiki/File:Sunday_morning_in_Saxon_Road_-_geograph.org.uk_-_5548395.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5548395"
+  ],
+  "page": 139012618,
+  "photographer": "John Sutton",
+  "date": "2017-09-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "eea51910a4b78b8e44e8b784f6484289a05b8d8f82987546eeeae94a06927bbe",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Sunday_morning_in_Saxon_Road_-_geograph.org.uk_-_5548395.jpg/960px-Sunday_morning_in_Saxon_Road_-_geograph.org.uk_-_5548395.jpg",
+  "width": 960,
+  "height": 686,
+  "views": {
+    "collegelanes/ix-saxon": {
+      "name": "Saxon Road, Abbey, from Beche Road towards Spring Terrace",
+      "targets": [
+        "w3875506",
+        "w73484065",
+        "w67562888",
+        "w67561402",
+        "w67562876"
+      ],
+      "cameraBlock": "B431",
+      "note": "Supplemental repeat of r-e24. Look north-west along the final segment of Saxon Road in Abbey. Match the close Beche Road corners, the hip and timber fence left, grey gates and return right. The 2020 photograph 151384035 shows a later garage at right. Preserve access and the earlier score.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1590.92,-666.71],
+        "view": [1586.0996430194505,-676.5975759708873],
+        "heading": 334.01,
+        "pitch": 0.0424,
+        "vfov": 37.87,
+        "zoom": 2.2367192634083195,
+        "viewSize": [960,686],
+        "eyeHeight": 1.62,
+        "eyeY": 5.5328022941947
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "69636c25830636649dbe8211a6620eed207ec5fbbd159f3aecfd7b1bca2c7c42",
+          "elevation": 3.9128022941947,
+          "at": "2026-12-29T07:57:21.454Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "2d0ff3bb97479bc6e9657ce40f1f9ddb5353aee0b033b371c531be2797f96356",
+          "elevation": 3.9128022941947,
+          "at": "2026-12-29T08:29:06.374Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.5328022941947
+        },
+        {
+          "version": "land138",
+          "sha256": "db86482a54bd283fc5d4b129c4a756d681b3a05644a80199257f411e75886373",
+          "elevation": 3.9128022941947,
+          "at": "2026-12-29T08:53:39.940Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.5328022941947
+        },
+        {
+          "version": "land139",
+          "sha256": "8481de48df6f56e94f41c25bb5449c7ead7af016f0651fe82b602e06a98cae10",
+          "elevation": 3.9128022941947,
+          "at": "2026-12-29T09:09:22.209Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 5.5328022941947
+        }
+      ],
+      "review": "ix-saxon"
+    },
+    "collegelanes/ix-saxon-4x": {
+      "name": "Saxon Road, Abbey, from Beche Road towards Spring Terrace · 4×",
+      "targets": [
+        "w3875506",
+        "w73484065",
+        "w67562888",
+        "w67561402",
+        "w67562876"
+      ],
+      "cameraBlock": "B431",
+      "note": "Fixed eye, aim along the centre of the street between the terrace corners. Check the Spring Terrace end, fence and gate meeting the left footway, the grey boundary on the right and both approach gaps.",
+      "parent": "ix-saxon",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1590.92,-666.71],
+        "view": [1585.7151749290686,-676.4007066811973],
+        "heading": 331.76,
+        "pitch": 0.022,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,686],
+        "eyeHeight": 1.62,
+        "eyeY": 5.5328022941947
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "e6ac3ad0b705be4dd9b357837f9fff34193e09a61311531c3a802828fa2be88e",
+          "elevation": 3.9128022941947,
+          "at": "2026-12-29T07:57:36.945Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "a80337a0f675152340a95faad36ebfc3bbd2ed7ef38d8a95d35b5e0fa809f7bf",
+          "elevation": 3.9128022941947,
+          "at": "2026-12-29T08:29:20.070Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.5328022941947
+        },
+        {
+          "version": "land138",
+          "sha256": "226212887e5372ed766965ed1d0b995a5961745484f13c794a22e36909406a8b",
+          "elevation": 3.9128022941947,
+          "at": "2026-12-29T08:53:40.798Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.5328022941947
+        },
+        {
+          "version": "land139",
+          "sha256": "f2f2b76e3b113554489c3fa592edb7589d05ff3f91504cfb5a92aafbd804c568",
+          "elevation": 3.9128022941947,
+          "at": "2026-12-29T09:09:35.368Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 5.5328022941947
+        }
+      ],
+      "review": "ix-saxon"
+    },
+    "heldout-100/r-e24": {
+      "name": "Saxon Road",
+      "targets": [
+        "w3875506"
+      ],
+      "cameraBlock": "B431",
+      "note": "Close comparison. Both views look northwest between the end walls towards the terraces, with Spring Terrace and the utility pole on the left and bay windows on the right. The game takes in more of both sides. Both have sun on the end walls and shade along the fronts. The 2020 view also shows the brickwork in sunlight, while the 2016 close view of Spring Terrace is duller.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1588.58,-673.1],
+        "view": [1583.21,-682.7],
+        "heading": 330.78,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.435234436690808
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "6a3c7d23f2078154bec06410aac31cc794bba99428fe79bb3f1f19fb21d1bfda",
+          "elevation": 3.815234436690808,
+          "when": "2026-12-27T18:44:38.128Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Brick courses and the asphalt road are credible, but grass and low brick replace long stretches of timber fencing and gates. The left pavement is uniformly flagged where a smoother strip runs past the fence, and the parking dashes are missing. The shaded brown brick, pale trim and grey road are plausible. Both sunlit ends look almost as pale as the white trim in game, losing the buff and grey variation most visible on Spring Terrace.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

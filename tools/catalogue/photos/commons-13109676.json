@@ -1,0 +1,53 @@
+{
+  "id": "commons-13109676",
+  "url": "https://commons.wikimedia.org/wiki/File:Petty_Cury_-_geograph.org.uk_-_570461.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/570461"
+  ],
+  "page": 13109676,
+  "photographer": "Lisa Wild",
+  "date": "2007-08-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "68215137a5d68516e99de5f8b261b1b0d25f1babb6b84f9da1978188a5901cf2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/53/Petty_Cury_-_geograph.org.uk_-_570461.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "heldout-100/h-m15-support-1": {
+      "name": "Petty Cury",
+      "targets": [
+        "w3993047"
+      ],
+      "cameraBlock": "B516",
+      "note": "Supporting citation for Petty Cury (h-m15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-m15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [139.72,-119.62],
+        "view": [149.11,-113.89],
+        "heading": 121.39,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.727622187137603
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "0c3193d5599731ffbe9e76bac58c3025a4a233f9067d4c37e0426866abb6e99b",
+          "elevation": 4.107622187137603,
+          "when": "2026-12-27T18:44:52.415Z"
+        }
+      ]
+    }
+  }
+}

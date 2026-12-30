@@ -1,0 +1,211 @@
+{
+  "id": "commons-156495571",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Paul%27s_Rd_-_geograph.org.uk_-_7061639.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7061639"
+  ],
+  "page": 156495571,
+  "photographer": "N Chadwick",
+  "date": "2021-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.19759646834589,
+  "lon": 0.12877283741344764,
+  "recordedHeading": 67,
+  "sha256": "8f213d11d33b1ee5714ddaceb705faa591291c5ecc9fa4a6a268e142df9279ac",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2a/St_Paul%27s_Rd_-_geograph.org.uk_-_7061639.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "photo-first/p038": {
+      "name": "St Paul's Rd",
+      "targets": [
+        "w513367070",
+        "w45826776"
+      ],
+      "cameraBlock": "B647",
+      "fit": "close",
+      "note": "Restore the viewpoint across Hills Road near the original pin. Sight along St Paul's Road between Terrington House and the church with the cross street in front. Trees obscure the near corners.",
+      "crop": "contain",
+      "publishedId": "terrington-house",
+      "alignment": "The three stepped office bays, church corner with diamond brickwork and red cycle strip locate the junction well. Trees conceal part of each front in the photo.",
+      "light": "Strong June 2021 sun reflects off the panels. The softer rendered light changes brightness but cannot account for the office cladding or its hue.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 23
+      },
+      "camera": {
+        "pos": [771.25,713.1],
+        "view": [780.4753762473997,707.1089706148347],
+        "heading": 57,
+        "pitch": 0.056,
+        "vfov": 44,
+        "zoom": 1.899200940218249,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 8.550793216526515
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "08790c89e38af7d4ced7afab1cf88c959381936196d60b69aa84a283f1f0d5c5",
+          "elevation": 6.9307932165265145,
+          "when": "2026-12-27T21:56:43.359Z",
+          "optics": "Optics",
+          "key": "239a99245a193d63213fbde5a0829b738588fcb15be95b97503306e85be38896",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "df16d801a29c318de72b7fdf8c7407442facd58b3ff111222da1f4877a791324",
+          "elevation": 6.9307932165265145,
+          "when": "2026-12-28T00:51:53.878Z",
+          "optics": "Optics",
+          "key": "239a99245a193d63213fbde5a0829b738588fcb15be95b97503306e85be38896",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "da50662a66161af2efcb62f7f0913d16c80234bc39cf694adc15ec37be6781ad",
+          "elevation": 6.9307932165265145,
+          "when": "2026-12-28T05:32:50.900Z",
+          "optics": "Optics",
+          "key": "239a99245a193d63213fbde5a0829b738588fcb15be95b97503306e85be38896",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "6dfee2d6781ae57255169a41eac9da9af0039127ff39cc8a69a644e92564693f",
+          "elevation": 6.9307932165265145,
+          "when": "2026-12-28T06:16:59.811Z",
+          "optics": "Optics",
+          "key": "239a99245a193d63213fbde5a0829b738588fcb15be95b97503306e85be38896",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "match",
+        "colour": "mixed",
+        "observation": "The three stepped office bays, church corner with diamond brickwork and red cycle strip locate the junction well. Trees conceal part of each front in the photo. Strong June 2021 sun reflects off the panels. The softer rendered light changes brightness but cannot account for the office cladding or its hue. Terrington House has broad panel bands with horizontal louvres wrapping glazed corners. The game shows brick piers and discrete windows. Church diaperwork, asphalt and the cycle crossing are recognisable. The revised panel joints, continuous glazing and horizontal louvres now wrap the three visible office bays as photographed. Orange brick replaces dominant silver-grey and charcoal on the left. The church reds and grey road are credible. The cycle strip is a little darker and redder. Silver and charcoal now match the office bands, though the asphalt and red cycle crossing look darker than in the June sun.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mismatch"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "match",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "match"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "match",
+            "mixed"
+          ]
+        },
+        "priority": "Use the 2021 photograph to replace the estimated red brick bays of Terrington House w45826776 with silver-grey panels, dark strip glazing and louvres.",
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Direct light, near lane, avoid the dashed line in game.",
+            "light": "sun",
+            "photo": {
+              "frames": [
+                [187,568,562,606]
+              ],
+              "rgb": [139,138,135]
+            },
+            "clean": {
+              "frames": [
+                [248,687,689,740]
+              ],
+              "rgb": [128,123,125],
+              "de00": 6.58
+            },
+            "paced": {
+              "frames": [
+                [248,687,689,740]
+              ],
+              "rgb": [104,103,108],
+              "de00": 14.46
+            }
+          },
+          {
+            "surface": "Terrington House, white panels",
+            "note": "A sliver clear of leaves on the photographed turn. Use the upper bank in the game where the tree does not hide it. The road line checks exposure on the ground only.",
+            "photo": {
+              "frames": [
+                [210,90,269,104]
+              ],
+              "rgb": [112,120,98.5]
+            },
+            "clean": {
+              "frames": [
+                [120,152,190,174]
+              ],
+              "rgb": [130,88,70],
+              "de00": 25.68
+            },
+            "paced": {
+              "frames": [
+                [120,152,190,174]
+              ],
+              "rgb": [172,170,168],
+              "de00": 21.28
+            }
+          },
+          {
+            "surface": "Terrington House, window strips",
+            "note": "Check a glazed return, not the foreground tree. Glare and orientation differ.",
+            "photo": {
+              "frames": [
+                [370,255,399,269]
+              ],
+              "rgb": [233,233,226]
+            },
+            "clean": {
+              "frames": [
+                [76,212,169,239]
+              ],
+              "rgb": [24,31,41],
+              "de00": 80.48
+            },
+            "paced": {
+              "frames": [
+                [76,212,169,239]
+              ],
+              "rgb": [16,20,25],
+              "de00": 86.12
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "id": "commons-183146456",
+  "url": "https://commons.wikimedia.org/wiki/File:New_Court,_Pembroke_College_-_geograph.org.uk_-_8226619.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8226619"
+  ],
+  "page": 183146456,
+  "photographer": "Alan Murray-Rust",
+  "date": "2025-12-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "23033f77daaf43899876e95f3cdc585e4e082541566f49120236d8542273ec7a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/New_Court%2C_Pembroke_College_-_geograph.org.uk_-_8226619.jpg/960px-New_Court%2C_Pembroke_College_-_geograph.org.uk_-_8226619.jpg",
+  "width": 960,
+  "height": 711,
+  "views": {
+    "landmarks/pembrokecorner": {
+      "name": "Pembroke College New Court, Tennis Court Road corner",
+      "targets": [
+        "w136601300"
+      ],
+      "cameraBlock": "B557",
+      "status": "Photo reference",
+      "reference": "pembrokecorner",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [223.63,119.67],
+        "view": [216.93057843079012,128.39454873549374],
+        "heading": 217.52,
+        "pitch": 0.2379,
+        "vfov": 43.52000000000001,
+        "zoom": 1.9223453930662406,
+        "viewSize": [960,711],
+        "eyeHeight": 6.44,
+        "eyeY": 6.44,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "df51cc135a69498ef26ca9c663ecd8f08a0026521491b5c8998cfcd7cef40c59",
+          "elevation": 0,
+          "at": "2026-12-28T21:20:57.979Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "eee3fe603cc025b12a48cd83a63f9b5e37845bb6a3f4d3e37bd72007826589b4",
+          "elevation": 0,
+          "at": "2026-12-28T21:25:37.034Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "c99b2ab4501384149bdd6bcbd902d098a7d861aab949690587a457181b281eef",
+          "elevation": 0,
+          "at": "2026-12-28T21:44:15.262Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": {
+        "observation": "Pass 2 compared frozen land0 and land21, including 1× and 4×. The stair, pipe positions, sign and blind corner now read correctly. The main stack cap at roughly (355, 60) remained left and low against (385, 35). The two nearest stacks were adjusted on their existing roof slope and given panels, bands and lip detail. The top rail at the corner was about 50 pixels high with sky through it. Recessed the turned parapet against the mapped eaves, retaining their height and the hip. Added volutes around the attic vents, finer rectangular casements at the corner, single and paired lower lights on Pembroke Street and a single grille below each ordinary tall pair on Tennis Court Road. The relief sat about 6 px high and was lowered 0.16 m."
+      }
+    },
+    "landmarks/pembrokecorner-1x": {
+      "name": "Pembroke College New Court, Tennis Court Road corner",
+      "targets": [
+        "w136601300"
+      ],
+      "cameraBlock": "B557",
+      "status": "Walking control",
+      "reference": "pembrokecorner",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [223.63,119.67],
+        "view": [216.93057843079012,128.39454873549374],
+        "heading": 217.52,
+        "pitch": 0.2379,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 6.44,
+        "eyeY": 6.44,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "7842ddc4e6710723fee691848c36f391f0a8f2b24095720b224727308d3209dc",
+          "elevation": 0,
+          "at": "2026-12-28T21:20:59.056Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "b45c5f07b68832c37c61a988f496f18a9a7d4173a510d140b5ada7685e3ad3db",
+          "elevation": 0,
+          "at": "2026-12-28T21:25:38.162Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "a48c62fff948dbb26b6bcb6918af35f754a7a16af435ede7bda37e65ec5f580d",
+          "elevation": 0,
+          "at": "2026-12-28T21:44:28.786Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "landmarks/pembrokecorner-4x": {
+      "name": "Pembroke College New Court, Tennis Court Road corner",
+      "targets": [
+        "w136601300"
+      ],
+      "cameraBlock": "B557",
+      "status": "Zoom control",
+      "reference": "pembrokecorner",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [223.63,119.67],
+        "view": [216.93057843079012,128.39454873549374],
+        "heading": 217.52,
+        "pitch": 0.2379,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 6.44,
+        "eyeY": 6.44,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ce5e6f279abe200cf998b01a53b7857805cd5278132f104112fc55078c57d5bd",
+          "elevation": 0,
+          "at": "2026-12-28T21:20:59.936Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "facb05172085c83470a826403687e02a7b492ba9973e803f46607c340d54f487",
+          "elevation": 0,
+          "at": "2026-12-28T21:25:50.004Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "ff73fe0180f09c6db8823e978dfee283a6af88d43b7e45c1b42d35216c8eb62a",
+          "elevation": 0,
+          "at": "2026-12-28T21:44:29.465Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "heldout-100/h-s05-support-2": {
+      "name": "Downing Street",
+      "targets": [
+        "w3993066"
+      ],
+      "cameraBlock": "B600-02",
+      "note": "Supporting citation for Downing Street (h-s05). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-s05",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [241.04,118.53],
+        "view": [230.85,122.66],
+        "heading": 247.94,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.5789772963523845
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "eaa3b3048d85a21160cefd3156ae12eceaf525d23d2efbf10ceb680611fe82e8",
+          "elevation": 4.958977296352384,
+          "when": "2026-12-27T18:47:18.009Z"
+        }
+      ]
+    }
+  }
+}

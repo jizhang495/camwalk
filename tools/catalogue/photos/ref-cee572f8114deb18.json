@@ -1,0 +1,57 @@
+{
+  "id": "ref-cee572f8114deb18",
+  "url": "https://www.cambridge.gov.uk/media/juqe4myw/appendix-08-draft-corn-exchange-design-and-access-statement-part-1.pdf#page=14",
+  "photographer": "Cartwright Pickard, Cambridge Civic Quarter design and access statement, p. 14",
+  "date": "2025-09-16 report, photographs undated",
+  "views": {
+    "heldout-100/h-m11": {
+      "name": "Parsons Court",
+      "targets": [
+        "w3993061"
+      ],
+      "cameraBlock": "B557",
+      "note": "Close comparison. The first and third photographs look northwest towards Wheeler Street like the game, from slightly farther back. The sashes on the left and banded Corn Exchange arches on the right locate the same lane. The report shows both diffuse light and direct sun, with some wet paving. The white sashes stay distinct in shade, but the game's narrow strip of sun makes paving brightness hard to judge.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [150.8,-16.75],
+        "view": [145.01,-26.11],
+        "heading": 328.26,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.100622298717499
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "f71a9808a037d31cb7c13490bb8792949afa9f95da36f78be03571d02f260cc2",
+          "elevation": 4.480622298717499,
+          "when": "2026-12-27T18:48:28.231Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "match",
+        "colour": "mixed",
+        "observation": "The herringbone blocks, narrow drainage strip, brick courses and contrasting arch bands are convincing. The game has much more regular paving edges and cleaner joints than the access photo. The shaded brown brick, white sashes and red bands read well. The sunlit Corn Exchange brick looks browner than the pale buff in the third photo, and the blocks look mauve beside the warmer grey-brown paving in the first.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

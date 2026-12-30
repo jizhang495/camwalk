@@ -1,0 +1,242 @@
+{
+  "id": "commons-143707888",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Mary%27s_Passage_-_geograph.org.uk_-_6094985.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6094985"
+  ],
+  "page": 143707888,
+  "photographer": "John Sutton",
+  "date": "2019-03-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [732,1024],
+  "sha256": "5ffdd6bac879b032085d8184c5f495830b4b6cd677e78ceec0971cb0b4f236b4",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4e/St_Mary%27s_Passage_-_geograph.org.uk_-_6094985.jpg",
+  "width": 732,
+  "height": 1024,
+  "views": {
+    "entrances/en02": {
+      "name": "St Mary’s Passage shops looking west",
+      "targets": [
+        "r2196957",
+        "w1080560696",
+        "w119881004",
+        "w134387879",
+        "w134387872",
+        "w135762297",
+        "w147493297"
+      ],
+      "cameraBlock": "B544",
+      "fit": "partial",
+      "note": "From beside Market Hostel, looking west down the passage towards the white Old Schools. Fit the Sahara gable, restaurant, red-brick return at Ryder & Amies, iron fence and tower. The 2019 street scene predates later tenancies at the near displays.",
+      "archivePos": [74.652,-118.182],
+      "latitude": 52.20506211,
+      "longitude": 0.11859195,
+      "recordedHeading": "",
+      "geotagShiftMetres": 12.55,
+      "authoringOverlap": "Geograph 6094985 is cited in blocks w1080560696, w119881004 and w134387879. New to this review, not independent of authoring.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [63.39,-123.73],
+        "view": [52.502461460014324,-122.16108172923937],
+        "heading": 261.8,
+        "pitch": 0.0505,
+        "vfov": 60.05,
+        "zoom": 1.3277111022401311,
+        "viewSize": [732,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 6.026299588680267
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "7bfafbe82aef0508968eecf042722f008db3abd284c2801e00abc9229c6fcb94",
+          "elevation": 4.406299588680267,
+          "at": "2026-12-29T03:44:21.227Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "7503ae01d91dde2a9075028f75c2c783a2d1171f951f955c6c85215a4f81fc79",
+          "elevation": 4.406299588680267,
+          "at": "2026-12-29T03:52:42.210Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "6cc7cfdf9322c5693bf4ab6126c785f17e8f7dd5d02f2fd699bafe00b8274e92",
+          "elevation": 4.406299588680267,
+          "at": "2026-12-29T04:05:19.627Z"
+        },
+        {
+          "version": "land124",
+          "sha256": "1a8c7e4935f1016a5c670fffc35508c061067573a3dff8d44a203578eb66874b",
+          "elevation": 4.406299588680267,
+          "at": "2026-12-29T04:15:56.487Z"
+        }
+      ],
+      "review": "en02"
+    },
+    "entrances/en-passage-door": {
+      "name": "St Mary’s Passage, Market Hostel door and west end of BOSS",
+      "targets": [
+        "r2196957"
+      ],
+      "cameraBlock": "B544",
+      "fit": "control",
+      "note": "Door, reveals and wall light seen from the passage. The photograph only shows the join obliquely. No. 4’s current shop replaces CUCKOO.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [67.1,-126.38],
+        "view": [61.9358128093552,-116.6675764785518],
+        "heading": 208,
+        "pitch": 0.183,
+        "vfov": 62,
+        "zoom": 1.2770465623472063,
+        "viewSize": [1152,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.9408551645278935
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "cd7b5126531bef1189f20387e982b4d512ba3fb19f2ddae53b5d78d5b323901a",
+          "elevation": 4.320855164527893,
+          "at": "2026-12-29T03:44:58.336Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "17a6ad13d3cbc1e65971e102cdb43f0863e6c2affab7709122b726cf58c19ad7",
+          "elevation": 4.320855164527893,
+          "at": "2026-12-29T03:53:11.936Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "20fce9a68392b950e4ce9ab19963d134ce0cf1e6458b53c6c03b07778497e0c4",
+          "elevation": 4.320855164527893,
+          "at": "2026-12-29T04:05:57.471Z"
+        },
+        {
+          "version": "land124",
+          "sha256": "84fb33428d6c265b5062adbce4d3e5c5f2a27d4a84ebc56c037aa77e32ec8d3c",
+          "elevation": 4.320855164527893,
+          "at": "2026-12-29T04:16:11.298Z"
+        }
+      ],
+      "review": "en-passage-door"
+    },
+    "entrances/en02-east": {
+      "name": "St Mary’s Passage shops looking west",
+      "targets": [
+        "r2196957",
+        "w1080560696",
+        "w119881004",
+        "w134387879",
+        "w134387872",
+        "w135762297",
+        "w147493297"
+      ],
+      "cameraBlock": "B544",
+      "fit": "partial",
+      "note": "Supplemental east approach to en02 on w147493297, looking west. Joint fit to the service leaf, boundary pipe, hanging Sahara shield and red-brick return. Mid-distance fascia and skyline disagree with the other fit. Both cameras refer to the same original photo and count as one case.",
+      "archivePos": [74.652,-118.182],
+      "latitude": 52.20506211,
+      "longitude": 0.11859195,
+      "recordedHeading": "",
+      "geotagShiftMetres": 9.52,
+      "authoringOverlap": "Geograph 6094985 is cited in blocks w1080560696, w119881004 and w134387879. New to this review, not independent of authoring.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [76.93,-127.43],
+        "view": [66.09247973241435,-125.54634545373357],
+        "heading": 260.14,
+        "pitch": 0.0368,
+        "vfov": 46.7,
+        "zoom": 1.7774420729838638,
+        "viewSize": [732,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 5.974430553913117
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "6d2f0cf69039ccc536d4ea1dcd57dafa47be5a5affa7c61830f21ffe0149efd7",
+          "elevation": 4.354430553913117,
+          "at": "2026-12-29T03:46:26.931Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "ff2822ed4a4e1773f62fc5e7b5a6e586a4ad934371e01a9c57ccd49a13359888",
+          "elevation": 4.354430553913117,
+          "at": "2026-12-29T03:52:22.228Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "7f816d2b86fd215c5a73b178f7011719680d684598ad8aa76c0b7321c53a0391",
+          "elevation": 4.354430553913117,
+          "at": "2026-12-29T04:05:31.918Z"
+        },
+        {
+          "version": "land124",
+          "sha256": "b4cc300d77e04550ed11d8ea1c14389117f4a1d797506ea89df1468a852ff752",
+          "elevation": 4.354430553913117,
+          "at": "2026-12-29T04:15:57.389Z"
+        }
+      ],
+      "review": "en02"
+    },
+    "entrances/en-passage-4x": {
+      "name": "St Mary’s Passage shops looking west · 4×",
+      "targets": [
+        "r2196957",
+        "w1080560696",
+        "w119881004",
+        "w134387879",
+        "w134387872",
+        "w135762297",
+        "w147493297"
+      ],
+      "cameraBlock": "B544",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "archivePos": [74.652,-118.182],
+      "latitude": 52.20506211,
+      "longitude": 0.11859195,
+      "recordedHeading": "",
+      "geotagShiftMetres": 9.52,
+      "authoringOverlap": "Geograph 6094985 is cited in blocks w1080560696, w119881004 and w134387879. New to this review, not independent of authoring.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [76.93,-127.43],
+        "view": [66.41064768440661,-124.2139112480499],
+        "heading": 253,
+        "pitch": 0.111,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 5.974430553913117
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "4bfecbfd58720a2368dc297b1508c42c7427015145d74cc6a2ff5a05bcbb0f8d",
+          "elevation": 4.354430553913117,
+          "at": "2026-12-29T03:58:22.859Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "153f423f46b700eed929becbb6f38ea78d4374692821aa308dd8c45708f838cb",
+          "elevation": 4.354430553913117,
+          "at": "2026-12-29T04:05:44.398Z"
+        },
+        {
+          "version": "land124",
+          "sha256": "0e38b1d5c1951925fff110b95164d3b4c7d271b9720c1ca14bbd374cd9972685",
+          "elevation": 4.354430553913117,
+          "at": "2026-12-29T04:15:58.356Z"
+        }
+      ],
+      "review": "en-passage-door"
+    }
+  }
+}

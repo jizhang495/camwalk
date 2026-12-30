@@ -1,0 +1,72 @@
+{
+  "id": "commons-123319573",
+  "url": "https://commons.wikimedia.org/wiki/File:Off_Barton_Rd_-_geograph.org.uk_-_3837671.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3837671"
+  ],
+  "page": 123319573,
+  "photographer": "N Chadwick",
+  "date": "2014-01-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "74a53fab1bee4184fb23a6cfbabb68d2ac72f1cbf6fc184037a77f290169c360",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Off_Barton_Rd_-_geograph.org.uk_-_3837671.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "heldout-100/r-s08": {
+      "name": "Clare Road",
+      "targets": [
+        "w3997876"
+      ],
+      "cameraBlock": "B630-05-U6",
+      "note": "Partial overlap. The photo looks north up Clare Road from Barton Road, reversing the game view. St Mark’s pointed windows and angled east end identify the southward sightline in the separate church view. A nearby August 2015 panorama shows gravel by a gate to the west. The public images span 2008–2016 and include dry as well as damp patches. Later resurfacing remains possible.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-621.97,746.82],
+        "view": [-622.27,757.82],
+        "heading": 181.56,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.569999923706055
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "e65a13afd7790f50bb6e4cf58396698e80af67c57277ef5370f2689a434af225",
+          "elevation": 4.949999923706055,
+          "when": "2026-12-27T18:44:26.978Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The broad kerbed asphalt and separate pavements conflict with the narrow, unkerbed gravel lane running up to the hedges. The distant church shows pointed openings but little of its brick relief or stone trim, and too little roof to judge. The road reads pale grey across its width, missing the ochre gravel even along the drier edges. St Mark’s looks uniformly brown at this distance, with little of the red brick and light stone contrast.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mismatch",
+            "colour": "mismatch"
+          }
+        }
+      }
+    }
+  }
+}

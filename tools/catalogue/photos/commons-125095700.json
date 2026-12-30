@@ -1,0 +1,170 @@
+{
+  "id": "commons-125095700",
+  "url": "https://commons.wikimedia.org/wiki/File:Newmarket_Road_Travelodge_-_geograph.org.uk_-_3964237.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3964237"
+  ],
+  "page": 125095700,
+  "photographer": "N Chadwick",
+  "date": "2014-03-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "05af5c7bf096d8fbd0836ad4e38eef3dd493d27fe5de9dcbcffed493b85d301d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Newmarket_Road_Travelodge_-_geograph.org.uk_-_3964237.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "collegelanes/ix-travel": {
+      "name": "Travelodge, Newmarket Road",
+      "targets": [
+        "w238100179"
+      ],
+      "cameraBlock": "B453",
+      "note": "Reframe the p042-east approach for the H061 daylight photograph. Fit the stair roof, front steps and two unequal wings. The photographer pin appears west of this public approach.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1658.2,-580.2],
+        "view": [1661.6812466389974,-569.7653978591195],
+        "heading": 161.55,
+        "pitch": 0.246,
+        "vfov": 50.64,
+        "zoom": 1.6218272997102972,
+        "viewSize": [1280,860],
+        "eyeHeight": 1.62,
+        "eyeY": 8.871962114248728
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "eebd28b3541223e86b7ca5365615f52bbd5b42a767be963572559bbd68e57a32",
+          "elevation": 7.251962114248728,
+          "at": "2026-12-29T07:58:37.112Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "53753829d944f5b9399a120bcfef20b5a27cbf39665bfac839d64efdf05ba25e",
+          "elevation": 7.251962114248728,
+          "at": "2026-12-29T08:30:12.422Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 8.871962114248728
+        },
+        {
+          "version": "land138",
+          "sha256": "d52e99e0d7428fb7b3e422b5284c8486f6f1c5a632a0c292c534b3db55120bc6",
+          "elevation": 7.251962114248728,
+          "at": "2026-12-29T08:54:30.495Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 8.871962114248728
+        },
+        {
+          "version": "land139",
+          "sha256": "d52e99e0d7428fb7b3e422b5284c8486f6f1c5a632a0c292c534b3db55120bc6",
+          "elevation": 7.251962114248728,
+          "at": "2026-12-29T09:10:00.872Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 8.871962114248728
+        }
+      ],
+      "review": "ix-travel"
+    },
+    "collegelanes/ix-travel-4x": {
+      "name": "Travelodge, Newmarket Road, 4×",
+      "targets": [
+        "w238100179"
+      ],
+      "cameraBlock": "B453",
+      "note": "Turn left and up from the same public approach to the upper boards on edge 16 between the glazed stair and projecting brick fins. Check seams, dark breaks and the threshold from timber to brick.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1658.2,-580.2],
+        "view": [1663.6099739897488,-570.6223081365999],
+        "heading": 150.54,
+        "pitch": 0.316,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,860],
+        "eyeHeight": 1.62,
+        "eyeY": 8.871962114248728
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "669c98aa962f04ce64715fe462a54e663e4880bd85d0ce890dd6aad48adae4ea",
+          "elevation": 7.251962114248728,
+          "at": "2026-12-29T07:58:53.742Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "c8b111e1cc9d7c2d09d2c1d5a046f197405736cdbaa759167c52d2b767e2f3ab",
+          "elevation": 7.251962114248728,
+          "at": "2026-12-29T08:30:26.555Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 8.871962114248728
+        },
+        {
+          "version": "land138",
+          "sha256": "86613d6844e03bf2d71dd90c90f6663de0e18111ca2b9c9bc16ad7d5cfd050ae",
+          "elevation": 7.251962114248728,
+          "at": "2026-12-29T08:54:43.477Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 8.871962114248728
+        }
+      ],
+      "review": "ix-travel"
+    },
+    "heldout-100/r-e01": {
+      "name": "Godesdone Road",
+      "targets": [
+        "w3875510"
+      ],
+      "cameraBlock": "B453",
+      "note": "Close comparison. Both views look south across Newmarket Road to the Travelodge. The stepped wings and twin vertical strips of glass over the entrance line up. Clear March light catches the road and leaves much of the frontage in shade. The game has a larger foreground shadow, so compare the façade bands against one another.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1663.12,-576.83],
+        "view": [1665.64,-566.12],
+        "heading": 166.76,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.980741524994375
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "7b56d1ff42cffab277b4daed2ccef1a42e5a3ab858926fd1df05fcd8af188669",
+          "elevation": 7.360741524994375,
+          "when": "2026-12-27T18:47:03.058Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The lower buff brick is plausible, but flat upper walls replace vertical cladding, deep timber bays and metal rails. The asphalt lacks the repaired strips visible across the junction. The buff lower wall is close. The solid brown upper band loses the photograph’s pale boards and charcoal trim, and the grey road lacks the reddish patches.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

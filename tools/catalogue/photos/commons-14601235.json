@@ -1,0 +1,154 @@
+{
+  "id": "commons-14601235",
+  "url": "https://commons.wikimedia.org/wiki/File:Warren_Close_-_geograph.org.uk_-_1778009.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1778009"
+  ],
+  "page": 14601235,
+  "photographer": "John Sutton",
+  "date": "2010-03-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [800,572],
+  "sha256": "22080ed8c2476a6123e3becd89ca23eb8b6b44d2e1bf03d6389c027b786ce109",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Warren_Close_-_geograph.org.uk_-_1778009.jpg",
+  "width": 800,
+  "height": 572,
+  "views": {
+    "architecture/a03": {
+      "name": "Warren Close",
+      "targets": [
+        "w138152005",
+        "w59278102",
+        "w45675958"
+      ],
+      "cameraBlock": "B709",
+      "fit": "close",
+      "note": "Face Block B across the park, with the long balcony of Block C on the left and the path running toward the central gap. Fit the four outer corners of the six-storey coloured screen. The 2010 image predates CB1 redevelopment behind the camera.",
+      "archivePos": [1203.231,1200.617],
+      "geotagShiftMetres": 40.03,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1163.21,1199.92],
+        "view": [1167.4266116150889,1189.76026641651],
+        "heading": 22.54,
+        "pitch": 0.1207,
+        "vfov": 34.25,
+        "zoom": 2.4903684056412567,
+        "viewSize": [800,572],
+        "eyeHeight": 1.62,
+        "eyeY": 12.271451921463012
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "0e7474ba021c241ae8beaa75886429d737ac52bb8dc54a7156b2889714c7bb31",
+          "elevation": 10.65145192146301,
+          "at": "2026-12-28T23:12:11.332Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "6486f779d8cd09628950bb2fce126e83ab56d2452f446652422756b96e2f11e8",
+          "elevation": 10.65145192146301,
+          "at": "2026-12-28T23:25:24.766Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "27e02e83c67c7bcaa7b4989e040f235d7654b714252ad903d9a6029704bb38b7",
+          "elevation": 10.65145192146301,
+          "at": "2026-12-28T23:36:41.413Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "2adb5520ec7169e11717fff5dade43a2cd08adbb3006977639238e135d1d617a",
+          "elevation": 10.65145192146301,
+          "at": "2026-12-29T00:29:01.042Z"
+        }
+      ],
+      "review": "a03"
+    },
+    "finishes/a03": {
+      "name": "Warren Close",
+      "targets": [
+        "w138152005",
+        "w59278102",
+        "w45675958"
+      ],
+      "cameraBlock": "B709",
+      "fit": "close",
+      "note": "Face Block B across the park, with the long balcony of Block C on the left and the path running toward the central gap. Fit the four outer corners of the six-storey coloured screen. The 2010 image predates CB1 redevelopment behind the camera.",
+      "archivePos": [1203.231,1200.617],
+      "geotagShiftMetres": 40.03,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1163.21,1199.92],
+        "view": [1167.4266116150889,1189.76026641651],
+        "heading": 22.54,
+        "pitch": 0.1207,
+        "vfov": 34.25,
+        "zoom": 2.4903684056412567,
+        "viewSize": [800,572],
+        "eyeHeight": 1.62,
+        "eyeY": 12.271451921463012
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "7a63a82f396a3e20ca24fe0ccc951bef1550257ad1351101cde21a510477c108",
+          "elevation": 10.65145192146301,
+          "at": "2026-12-29T01:25:49.195Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "d72b9ad42debac8e4cab1da37b3403c04fa3513109af2b516381d6803cac4890",
+          "elevation": 10.65145192146301,
+          "at": "2026-12-29T01:36:59.394Z"
+        }
+      ],
+      "review": "a03"
+    },
+    "finishes/a03-4x": {
+      "name": "Warren Close",
+      "targets": [
+        "w138152005",
+        "w59278102",
+        "w45675958"
+      ],
+      "cameraBlock": "B709",
+      "fit": "close",
+      "note": "Face Block B across the park, with the long balcony of Block C on the left and the path running toward the central gap. Fit the four outer corners of the six-storey coloured screen. The 2010 image predates CB1 redevelopment behind the camera.",
+      "control": true,
+      "archivePos": [1203.231,1200.617],
+      "geotagShiftMetres": 40.03,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1163.21,1199.92],
+        "view": [1167.4266116150889,1189.76026641651],
+        "heading": 22.54,
+        "pitch": 0.1207,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.271451921463012
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "24ed6533bf95dd2b387b6f1a5faa10de9edb795fe15386cccdd6f1adb34c8f2c",
+          "elevation": 10.65145192146301,
+          "at": "2026-12-29T01:34:16.478Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "7988687aa11cf0d58e27c28da707fb4b758dc903de37c7db1102dfe0712e0333",
+          "elevation": 10.65145192146301,
+          "at": "2026-12-29T01:37:00.391Z"
+        }
+      ],
+      "review": "a03"
+    }
+  }
+}

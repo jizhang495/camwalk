@@ -1,0 +1,147 @@
+{
+  "id": "commons-196079211",
+  "url": "https://commons.wikimedia.org/wiki/File:Selwyn_College,_Cambridge_-_geograph.org.uk_-_8347356.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8347356"
+  ],
+  "page": 196079211,
+  "photographer": "Alan Hughes",
+  "date": "2026-06-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "dcf39e15ec794f8f39fc44ee303eefa3842067dd8039edb211b290cc1533af9a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Selwyn_College%2C_Cambridge_-_geograph.org.uk_-_8347356.jpg/960px-Selwyn_College%2C_Cambridge_-_geograph.org.uk_-_8347356.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "finishes/fc-selwyn": {
+      "name": "Selwyn College, Bartlam Library from Grange Road",
+      "targets": [
+        "w970679163"
+      ],
+      "cameraBlock": "B561-02",
+      "note": "Fit the shield, street gable, four tall windows, south corner, parapet and gate pier. The photographed verticals are straighter and the building postdates the terrain survey.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-832.55,211.03],
+        "view": [-823.3371915595364,205.01966218592304],
+        "heading": 56.88,
+        "pitch": 0.3069,
+        "vfov": 64.39,
+        "zoom": 1.2187304281822018,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 7.081682821490736
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "b38e9cfb7797a0871f859d0fa85e9645fc512d46e852c5dd21b05411cb700ec9",
+          "elevation": 5.461682821490736,
+          "at": "2026-12-29T01:31:09.389Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "e0ec3dbbc439dacc9ffb9256c7fa95e0d5840f01ef90beee645a54fd68f74ec9",
+          "elevation": 5.461682821490736,
+          "at": "2026-12-29T01:46:47.159Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "98be9bb5c4a0891eb7869c86d781c226ef7ece1f02274af097cff5f31f139b79",
+          "elevation": 5.461682821490736,
+          "at": "2026-12-29T02:05:25.290Z"
+        }
+      ],
+      "review": "fc-selwyn"
+    },
+    "finishes/fc-selwyn-4x": {
+      "name": "Selwyn College, Bartlam Library from Grange Road",
+      "targets": [
+        "w970679163"
+      ],
+      "cameraBlock": "B561-02",
+      "note": "Walking camera, retargeted 4× detail. Same photograph for orientation only.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-832.55,211.03],
+        "view": [-823.5525615182398,204.70180114353676],
+        "heading": 54.88,
+        "pitch": 0.22,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.081682821490736
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "6b2a90c418aa20997dd5efb0f00904c724198d2330847264864dff2cb40406e4",
+          "elevation": 5.461682821490736,
+          "at": "2026-12-29T02:09:20.648Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "52ba9c4cd62783f86bf99b4c8b06cc387095d6c60f82f9257d1ce05e08561248",
+          "elevation": 5.461682821490736,
+          "at": "2026-12-29T02:12:17.376Z"
+        }
+      ],
+      "review": "fc-selwyn"
+    },
+    "heldout-100/r-w12": {
+      "name": "Grange Road",
+      "targets": [
+        "w27421489"
+      ],
+      "cameraBlock": "B561-02",
+      "note": "Partial overlap. The photo looks north-east across Grange Road at Selwyn’s library. Its left brick panel, downpipe, stone base and railings are at the right edge of the northbound game view. The overcast photo resolves pale mortar and stone clearly. The game wall is shaded against a brighter sky and seen at a grazing angle.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-826.91,200.63],
+        "view": [-825.92,189.67],
+        "heading": 5.16,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.940479569435118
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "456ae094528656f49ebff8397c3eda6b184af9fd21868e4e2b111034b6fc1781",
+          "elevation": 5.3204795694351175,
+          "when": "2026-12-27T18:46:39.240Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Brick, stone courses and ironwork align, though the light pointing almost disappears in the game. The pavement beside the railings has large flagstones where the photo shows a continuous surface, and the asphalt lacks the patch repairs. The warm red-brown brick and pale stone contrast works in both views. The game road looks pinker and more uniform than the grey and buff strips in the photo.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "commons-194811448",
+  "url": "https://commons.wikimedia.org/wiki/File:Whittle_front.jpg",
+  "page": 194811448,
+  "photographer": "TurboNCPP",
+  "date": "2026-06-29",
+  "licence": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sha256": "10864f4ac0e5b41c8658fc32ab26ffe8821de70983769750975d19d89002a155",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Whittle_front.jpg/960px-Whittle_front.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "courts/ct09": {
+      "name": "Whittle Laboratory, Bennett Innovation Lab entrance, provisional south approach",
+      "targets": [
+        "r2192012",
+        "w1236576001",
+        "w129857427"
+      ],
+      "cameraBlock": "B449",
+      "note": "Low-confidence orientation. The 2026 entrance is absent from the earlier campus map. Face approximately normal to the south wall towards the presumed western extension. The low brick range at the right edge, central sign, recess, paired bay groups and three steps are the photo anchors. The tag is about 21 m to the south-west. Do not use this estimate to set a footprint or move access.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1750.6,-850.75],
+        "view": [-1749.5839235380877,-861.7029716800304],
+        "heading": 5.3,
+        "pitch": 0.293,
+        "vfov": 78.4,
+        "zoom": 0.9408358407768221,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 14.067802971005438
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "a217cf37e6fc52f072d9a27c899040553dfeca701213437a5932dd9fbb140c9a",
+          "elevation": 12.447802971005437,
+          "at": "2026-12-29T05:23:11.753Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "f64c4f91acaf6649582d07bdaaf41fa8848086256a7090f87bba79646fd1cdc9",
+          "elevation": 12.447802971005437,
+          "at": "2026-12-29T05:46:43.860Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 14.067802971005438
+        },
+        {
+          "version": "land130",
+          "sha256": "e008c44d3e07a4d831199c4359b244ea13d20270aacb649744d9a0be5889ea44",
+          "elevation": 12.447802971005437,
+          "at": "2026-12-29T06:04:20.609Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 14.067802971005438
+        }
+      ],
+      "review": "ct09"
+    },
+    "courts/ct09-4x": {
+      "name": "Whittle Laboratory, Bennett Innovation Lab entrance, provisional south approach, 4×",
+      "targets": [
+        "r2192012",
+        "w1236576001",
+        "w129857427"
+      ],
+      "cameraBlock": "B449",
+      "note": "Same provisional position, looking at the photographed sign band and shaded central door. The current game can show the old service approach or open ground instead of the new entrance. The earlier hall and its west fan belong to different elevations.",
+      "parent": "ct09",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1750.6,-850.75],
+        "view": [-1748.9740964775742,-861.6291744969811],
+        "heading": 8.5,
+        "pitch": 0.087,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 14.067802971005438
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "91e9d5f51034fc33979c6c18b7b766bc6fd902a20d5aa854155a4e9cb5ac95ea",
+          "elevation": 12.447802971005437,
+          "at": "2026-12-29T05:23:12.679Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "82ca212b12eb089e5de332d712b09f86810e7632e006d8f0d89754a9c507fda5",
+          "elevation": 12.447802971005437,
+          "at": "2026-12-29T05:46:57.386Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 14.067802971005438
+        },
+        {
+          "version": "land130",
+          "sha256": "16d39b1a7c91162df1d85d0205c271e6c802a5ae2389514b75f735413f10fc69",
+          "elevation": 12.447802971005437,
+          "at": "2026-12-29T06:04:21.467Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 14.067802971005438
+        }
+      ],
+      "review": "ct09"
+    }
+  }
+}

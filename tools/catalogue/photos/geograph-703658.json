@@ -1,0 +1,113 @@
+{
+  "id": "geograph-703658",
+  "url": "https://www.geograph.org.uk/photo/703658",
+  "photographer": "Sebastian Ballard",
+  "date": "2008-02-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "59653880f1012907ab7342c68e854126111f84dddc8f3636e79c1baec7274630",
+  "repoPath": "client/public/sidney-south/103.jpg",
+  "width": 500,
+  "height": 375,
+  "views": {
+    "highstreets/hu-unit": {
+      "name": "Unit A, 59 Sidney Street at Market Street",
+      "targets": [
+        "w1099846442"
+      ],
+      "cameraBlock": "B500",
+      "note": "From the east pavement beneath 16–17, face the Market Street door and the Sidney return of the Joshua Taylor Building. The undated Monsoon image is historical evidence for the architecture. Use 134.jpg for the Pizza Pilgrims treatment.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [221.26,-237.4],
+        "view": [211.94982964170663,-243.25838953122405],
+        "heading": 302.18,
+        "pitch": 0.1447,
+        "vfov": 34.03,
+        "zoom": 2.5074654413311803,
+        "viewSize": [1000,750],
+        "eyeHeight": 1.62,
+        "eyeY": 4.712468812763691
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "8b3ea6fa6e9522dbb36ee3201212b1322ba091fd24967c7b4e261861129d0012",
+          "elevation": 3.0924688127636912,
+          "at": "2026-12-29T06:35:27.714Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "543bbe0aef7b883e9d6840a34c68be02d9d1ed733c78f4721267709bf025a6af",
+          "elevation": 3.0924688127636912,
+          "at": "2026-12-29T07:03:25.695Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.712468812763691
+        },
+        {
+          "version": "land133",
+          "sha256": "ea5b8cfe68a419a0a624d079beb17c30d819508e991d074989110b500f7d0a3d",
+          "elevation": 3.0924688127636912,
+          "at": "2026-12-29T07:25:17.940Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.712468812763691
+        },
+        {
+          "version": "land134",
+          "sha256": "c0d3316aa2800eed2158caf07962fb6b8f73c916f2926e89d8ee63b4f1106281",
+          "elevation": 3.0924688127636912,
+          "at": "2026-12-29T07:39:20.819Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 4.712468812763691
+        }
+      ],
+      "review": "hu-unit"
+    },
+    "highstreets/hu-unit-4x": {
+      "name": "Unit A, 59 Sidney Street at Market Street · 4×",
+      "targets": [
+        "w1099846442"
+      ],
+      "cameraBlock": "B500",
+      "note": "Check the Market Street door and glazing, lower lights, mouldings and turn of the corner. Keep Pizza Pilgrims and the existing entrance. Monsoon branding, displays and the temporary street scene do not define the target.",
+      "parent": "hu-unit",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [221.26,-237.4],
+        "view": [211.67476372646894,-242.7965957399628],
+        "heading": 299.38,
+        "pitch": 0.1297,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1000,750],
+        "eyeHeight": 1.62,
+        "eyeY": 4.712468812763691
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "06ae7320703fb5e972793c66da1e2dc150893754dca5e6c4bb1840543b064188",
+          "elevation": 3.0924688127636912,
+          "at": "2026-12-29T06:35:42.931Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "bfea5e7876c84264adcc09332370488f6ac38d1ae8cd24d04eae42e04b42ce6c",
+          "elevation": 3.0924688127636912,
+          "at": "2026-12-29T07:03:40.171Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.712468812763691
+        },
+        {
+          "version": "land133",
+          "sha256": "cd218c3a6bf52ac3b17b8576dc5eb436e17672ef002d6a6137c4dc205bcef761",
+          "elevation": 3.0924688127636912,
+          "at": "2026-12-29T07:25:34.732Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.712468812763691
+        }
+      ],
+      "review": "hu-unit"
+    }
+  }
+}

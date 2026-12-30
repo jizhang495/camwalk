@@ -1,0 +1,353 @@
+{
+  "id": "commons-134603175",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Round_Church_-_geograph.org.uk_-_5145450.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5145450"
+  ],
+  "page": 134603175,
+  "photographer": "N Chadwick",
+  "date": "2016-04-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "34f511154f0b3bc9b14e352bf968d2c7f0a225ac8d09d6315f424841d3fee1e0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/16/The_Round_Church_-_geograph.org.uk_-_5145450.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "landmarks/p009": {
+      "name": "The Round Church",
+      "targets": [
+        "w92878394",
+        "w3993020"
+      ],
+      "cameraBlock": "B454",
+      "status": "Photo reference",
+      "reference": "p009",
+      "fit": "close",
+      "note": "Move clear of the Bridge Street shop to the north side of Round Church Street. Fit the circular nave, cone and left turret above the churchyard wall. The temporary visitor tent may differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [74.6,-506.88],
+        "view": [84.70291019477395,-502.52899947180737],
+        "heading": 113.3,
+        "pitch": 0.157,
+        "vfov": 46.6,
+        "zoom": 1.7817133322201817,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 5.055671935128962
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "b2fc0f0b5554c06498d2ec85d43b54c4dbc74012472e2c1e89084078c014e97b",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T18:22:15.266Z"
+        },
+        {
+          "version": "land2",
+          "sha256": "693ed913ca7a610a97b9be947448b488bb325378159f84036ebcf88674e8f638",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T18:29:41.203Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "9e6429acfd41ee049acb4fa124be6bfd906594bf77d12be5f9eb11093705e24e",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T18:37:17.420Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "9ab823b3bd4e56423a1a0919028b6d4c69a7859c1bbaa557fa1d3e25d2da8ad5",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T19:02:32.565Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "9033802d8c186105888825caef123404bb5b12b5571cb79f89361f714fc67103",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T21:09:51.788Z"
+        }
+      ],
+      "review": {
+        "observation": "land8 preservation review. N Chadwick, 2016-04-10. The yew now hides almost the whole right-hand louvred opening on the octagonal bell turret. The photo and land0 show that opening clearly. Lower only the upper-right shoulder of the crown around x300–390, y180–250 in the matched game view. Keep the dense lower growth, darker slate and cooler stone.\nThe integrated view obscured most of the turret’s right louvre. The 2016 photograph shows foliage on its lower left and a sloping shoulder clear of most of the opening. Lowered only the estimated southern shoots and drew their outer tips back by up to 23 cm. The taper starts at the lower fork, leaving the full lower sprays, northern growth, tree position, gates, entrance and all architecture unchanged."
+      }
+    },
+    "landmarks/p009-1x": {
+      "name": "The Round Church",
+      "targets": [
+        "w92878394",
+        "w3993020"
+      ],
+      "cameraBlock": "B454",
+      "status": "Walking control",
+      "reference": "p009",
+      "fit": "close",
+      "note": "Move clear of the Bridge Street shop to the north side of Round Church Street. Fit the circular nave, cone and left turret above the churchyard wall. The temporary visitor tent may differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [74.6,-506.88],
+        "view": [84.70291019477395,-502.52899947180737],
+        "heading": 113.3,
+        "pitch": 0.157,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.055671935128962
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a88a93b35fb24563a41998eb671068616226746ca1f17f406f2489f9240a71f2",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T18:22:50.869Z"
+        },
+        {
+          "version": "land2",
+          "sha256": "62cf099c3edfdac33dfc9407d8c24210556ed5d8b0eb51b96bb084f1a2ab868b",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T18:29:45.376Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "09845ea5f8061fc3018bb753c38921b50932c434c8636f15a1ef1fcef987f998",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T18:37:19.023Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "b5765e1a27e78a3568b46a2943d7facee6a5913541b7dcd3ccf23310440e4eff",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T19:02:34.049Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "4930cbbd49101da2606f648cbd92b4357febd48a935dc7d4c7ac4061f33879e5",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T21:09:55.308Z"
+        }
+      ]
+    },
+    "landmarks/p009-4x": {
+      "name": "The Round Church",
+      "targets": [
+        "w92878394",
+        "w3993020"
+      ],
+      "cameraBlock": "B454",
+      "status": "Zoom control",
+      "reference": "p009",
+      "fit": "close",
+      "note": "Move clear of the Bridge Street shop to the north side of Round Church Street. Fit the circular nave, cone and left turret above the churchyard wall. The temporary visitor tent may differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [74.6,-506.88],
+        "view": [84.70291019477395,-502.52899947180737],
+        "heading": 113.3,
+        "pitch": 0.157,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.055671935128962
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "30e793f8d5d8db63739f39f9aee64d67d53cb4735f9ee199045f8b76fc2b0b38",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T18:22:52.631Z"
+        },
+        {
+          "version": "land2",
+          "sha256": "45d714ac23be88de8a52a47f47a1b162c25a4f041e10fcfbd249b83ee19517fd",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T18:29:46.112Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "0efabdadd03722d9ebac9f29b7ee457322d8c8089cf5cec3ba82304e7a255c2e",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T18:37:19.766Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "60d98a53209c76426ea650a4d70581ca8e5eea8cdbe456bbe334c9c60d58143e",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T19:02:34.748Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "f35c3c85ac9c4980542919c470f6f9976d2c8b1f6feb2b86419b4aa91dd0d2cf",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T21:09:56.202Z"
+        }
+      ]
+    },
+    "landmarks/p009-plate": {
+      "name": "The Round Church",
+      "targets": [
+        "w92878394",
+        "w3993020"
+      ],
+      "cameraBlock": "B454",
+      "status": "Supporting angle",
+      "reference": "p009",
+      "fit": "close",
+      "note": "Supplementary churchyard street plate, outside photo area",
+      "optics": "Optics",
+      "camera": {
+        "pos": [74.6,-506.88],
+        "view": [80.42911190656525,-497.5514709422793],
+        "heading": 148,
+        "pitch": 0.018,
+        "vfov": 50,
+        "zoom": 1.6455380360146354,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 5.055671935128962
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ab0e72ff7e25e09b91f23e9ddc6ae5051e038c05beeea0d40592fd4d7d3e421f",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T18:30:12.888Z"
+        },
+        {
+          "version": "land2",
+          "sha256": "bd4ea8c59241bfe922b0e5503bc642c640c5ef2d57ef72ff397e8723410f6b8c",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T18:29:47.790Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "ce980575b6e2920969cf0968ea5929361e3b3bf7d9d0ffe30732623240b7fd91",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T18:37:35.108Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "9ea77ad2b1d8a43975a35d532127cf023601fe81cb960f0f2ccf39c1e1895045",
+          "elevation": 3.435671935128962,
+          "at": "2026-12-28T19:02:48.868Z"
+        }
+      ]
+    },
+    "photo-first/p009": {
+      "name": "The Round Church",
+      "targets": [
+        "w3993020",
+        "w92878394"
+      ],
+      "cameraBlock": "B454",
+      "fit": "close",
+      "note": "Move clear of the Bridge Street shop to the north side of Round Church Street. Fit the circular nave, cone and left turret above the churchyard wall. The temporary visitor tent may differ.",
+      "crop": "contain",
+      "alignment": "The tower, cross, round nave and roof edges line up. A tree hides more of the left gable in the photograph and a tent obscures the door.",
+      "light": "The April photo is strongly backlit. The church lies in cool shade while the game lights the upper drum and roofs more evenly.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 14
+      },
+      "camera": {
+        "pos": [74.6,-506.88],
+        "view": [84.70291019477395,-502.52899947180737],
+        "heading": 113.3,
+        "pitch": 0.157,
+        "vfov": 46.6,
+        "zoom": 1.7817133322201817,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 5.055671935128962
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "e3cc08049fdb6cbdd027e7a48c85cd7a6136a0584f6ca26eab701131f65e504b",
+          "elevation": 3.435671935128962,
+          "when": "2026-12-27T21:55:41.900Z",
+          "optics": "Optics",
+          "key": "d958fb170f9508ffbde1321ab7963ea9bd2444e0db04c269d106e8a39773146d",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "31dea6e55aa810c9e3604d97e63cabaf28bd9c984c8ae9dd9057573c8e6bf202",
+          "elevation": 3.435671935128962,
+          "when": "2026-12-28T00:50:41.985Z",
+          "optics": "Optics",
+          "key": "d958fb170f9508ffbde1321ab7963ea9bd2444e0db04c269d106e8a39773146d",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "42b01f0a3ba4cdf3098e1edf0eb72da716c4cc13eee5df71d9ce12790d468d68",
+          "elevation": 3.435671935128962,
+          "when": "2026-12-28T05:31:40.460Z",
+          "optics": "Optics",
+          "key": "d958fb170f9508ffbde1321ab7963ea9bd2444e0db04c269d106e8a39773146d",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "1e820062caff5d033ffa7813204da4ad2039521fad21c0b744a4eb24aba48f60",
+          "elevation": 3.435671935128962,
+          "when": "2026-12-28T06:15:46.884Z",
+          "optics": "Optics",
+          "key": "d958fb170f9508ffbde1321ab7963ea9bd2444e0db04c269d106e8a39773146d",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The tower, cross, round nave and roof edges line up. A tree hides more of the left gable in the photograph and a tent obscures the door. The April photo is strongly backlit. The church lies in cool shade while the game lights the upper drum and roofs more evenly. The stone courses and arch trim are clear but very regular. Strong continuous rings on both roofs replace the broken, mottled rows in the photo. Flags and road read convincingly. The revised road retains the plain surface below the flagged walk while the roof courses still form conspicuous rings. The light upper drum over a darker base agrees. Stone skews honey-brown and roof courses look brighter and warmer. The kerb flags look neutral within the difference in shade. The asphalt has lost its pink cast and looks closer to the small sunlit patch, while the backlit church still appears much warmer in game.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "mixed",
+              "mixed"
+            ],
+            "ground": [
+              "match",
+              "match"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "match",
+            "match"
+          ]
+        },
+        "priority": "Soften the continuous dark bands around both roofs and vary the visible tile tones within each course.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

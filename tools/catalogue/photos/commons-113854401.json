@@ -1,0 +1,180 @@
+{
+  "id": "commons-113854401",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Pit_-_geograph.org.uk_-_2972277.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2972277"
+  ],
+  "page": 113854401,
+  "photographer": "Stephen McKay",
+  "date": "2012-05-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.199570307950125,
+  "lon": 0.11394125192869115,
+  "recordedHeading": 157,
+  "sha256": "6ba9058a631265fcd257ef5f5e70ac127ec3f69e7ffd13c0534460a0e7e262a3",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/58/Mill_Pit_-_geograph.org.uk_-_2972277.jpg",
+  "width": 1280,
+  "height": 856,
+  "views": {
+    "photo-first/p056": {
+      "name": "Mill Pit",
+      "targets": [
+        "w3812661",
+        "w143469256"
+      ],
+      "cameraBlock": "B620",
+      "fit": "partial",
+      "note": "Keep the Mill Pit pin and tighten the lens on the left corner of the mill, the middle doorway and the bridge. The water level and the exact position across the pool are uncertain.",
+      "crop": "contain",
+      "alignment": "The left mill corner, eaves and waterside entrance agree at 155°. The rendered bridge edge and wider window spacing prevent a bay by bay fit.",
+      "light": "The May 2012 photo has strong sun on the roof and shade across the wall. Both fronts are shaded. Exclude the changed restaurant branding and water reflections.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 8
+      },
+      "camera": {
+        "pos": [-243.295,492.897],
+        "view": [-238.71591128513558,502.8985971995177],
+        "heading": 155.4,
+        "pitch": -0.019,
+        "vfov": 20.5,
+        "zoom": 4.24337383276789,
+        "viewSize": [1180,789],
+        "eyeHeight": 1.62,
+        "eyeY": 2.4629505085237358
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "ea019fe854318de965e46e6809892181cc9e8fbe9d1b82a29890eac2c02c05a8",
+          "elevation": 0.8429505085237357,
+          "when": "2026-12-27T21:57:24.684Z",
+          "optics": "Optics",
+          "key": "40d343163f930a644d0c72e27e8d1c0629e6e51a9bfc28894bc9e65cff71aaec",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "22d058917b108351f8b3ee754c1cff395e32fc0ef7862a7b17e0e5d293143a48",
+          "elevation": 0.8429505085237357,
+          "when": "2026-12-28T00:52:31.849Z",
+          "optics": "Optics",
+          "key": "40d343163f930a644d0c72e27e8d1c0629e6e51a9bfc28894bc9e65cff71aaec",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "8c3ee847689b10f2efe1569248ff5a9728cb81440bcb0a1bdbe5eb461a599073",
+          "elevation": 0.8429505085237357,
+          "when": "2026-12-28T05:33:26.079Z",
+          "optics": "Optics",
+          "key": "40d343163f930a644d0c72e27e8d1c0629e6e51a9bfc28894bc9e65cff71aaec",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "35a485228ab3290179b73c453f513cf86600b07c08d753a3a8ada954c02ec57b",
+          "elevation": 0.8429505085237357,
+          "when": "2026-12-28T06:17:38.056Z",
+          "optics": "Optics",
+          "key": "40d343163f930a644d0c72e27e8d1c0629e6e51a9bfc28894bc9e65cff71aaec",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "The left mill corner, eaves and waterside entrance agree at 155°. The rendered bridge edge and wider window spacing prevent a bay by bay fit. The May 2012 photo has strong sun on the roof and shade across the wall. Both fronts are shaded. Exclude the changed restaurant branding and water reflections. The game brick courses repeat uniformly. The photo shows broad pale bands alternating with irregular red and buff courses. Fine overlapping roof courses are plausible. The terrace floor is obscured. The diagonal path has no clear counterpart behind the photographed willow and the mill still lacks broad pale brick bands. The wall is uniformly deep brown beside white sashes. The photo shows much lighter grey buff masonry with distinct red flecks. The roof is darker blue grey, but direct light differs strongly. The revised path looks greyer, while the shared shaded wall remains too dark brown for the mill’s grey buff and red mix.",
+        "before": {
+          "material": "mixed",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mismatch"
+            ],
+            "roof": [
+              "match",
+              "mixed"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mismatch"
+          ],
+          "roof": [
+            "match",
+            "mixed"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "Give the waterside wall pale buff bands between floors and a scattered red and grey brick mix between them.",
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p056": {
+      "name": "Mill Pit",
+      "targets": [
+        "w3812661",
+        "w143469256"
+      ],
+      "cameraBlock": "B620",
+      "fit": "partial",
+      "note": "Keep the Mill Pit pin and tighten the lens on the left corner of the mill, the middle doorway and the bridge. The water level and the exact position across the pool are uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-243.295,492.897],
+        "view": [-238.71591128513558,502.8985971995177],
+        "heading": 155.4,
+        "pitch": -0.019,
+        "vfov": 20.5,
+        "zoom": 4.24337383276789,
+        "viewSize": [1180,789],
+        "eyeHeight": 1.62,
+        "eyeY": 2.4629505085237358
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "a51aff0d24dae4ddf05661c238c32becb385f5f624f4cacc6216579f64bc9228",
+          "elevation": 0.8429505085237357,
+          "when": "2026-12-28T16:00:15.712Z",
+          "optics": "Optics",
+          "key": "40d343163f930a644d0c72e27e8d1c0629e6e51a9bfc28894bc9e65cff71aaec",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "5bba30f77122039658a8a393f3a56f28668cbe3b3ef8dc4e1682300f0a680515",
+          "elevation": 0.8429505085237357,
+          "when": "2026-12-28T16:15:36.748Z",
+          "optics": "Optics",
+          "key": "40d343163f930a644d0c72e27e8d1c0629e6e51a9bfc28894bc9e65cff71aaec",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "id": "commons-181886653",
+  "url": "https://commons.wikimedia.org/wiki/File:Shop_units_in_Darwin_Green_-_geograph.org.uk_-_8211509.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8211509"
+  ],
+  "page": 181886653,
+  "photographer": "Hugh Venables",
+  "date": "2024-06-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.22488988587475,
+  "lon": 0.10094083955717278,
+  "recordedHeading": 337,
+  "sha256": "2b1f5025f679ecf87c8497934167a3911db2dfe865c4cb10640f6534b2f3b8d2",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Shop_units_in_Darwin_Green_-_geograph.org.uk_-_8211509.jpg/1280px-Shop_units_in_Darwin_Green_-_geograph.org.uk_-_8211509.jpg",
+  "width": 1280,
+  "height": 950,
+  "views": {
+    "photo-first/p013": {
+      "name": "Shop units in Darwin Green",
+      "targets": [
+        "w1431133619",
+        "w1072031845",
+        "w1072031846"
+      ],
+      "cameraBlock": "B238",
+      "fit": "partial",
+      "note": "Turned right from the plaza and moved toward the frontage to place the stepped parapet and balcony stacks across the frame. The far end and setback of the shops are uncertain.",
+      "crop": "contain",
+      "publishedId": "darwin-green-shops",
+      "alignment": "The three balcony stacks and dark shop base locate the frontage. The rendered line runs straighter through the setback and the plaza edge curves away.",
+      "light": "The June 2024 photograph is overcast. Direct sun lifts the rendered upper brick and casts strong shadows under the balconies.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 22
+      },
+      "camera": {
+        "pos": [-1133.6,-2329.2],
+        "view": [-1135.9245727610091,-2339.951574837147],
+        "heading": 347.8,
+        "pitch": 0.095,
+        "vfov": 41.4,
+        "zoom": 2.0306719508668523,
+        "viewSize": [1180,876],
+        "eyeHeight": 1.62,
+        "eyeY": 15.37000011444092
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "b5ab99ee366a9194ced54cb954b68ba7e5d7e99b70efe703ef27626aab202194",
+          "elevation": 13.750000114440919,
+          "when": "2026-12-27T21:55:48.181Z",
+          "optics": "Optics",
+          "key": "46c44ab07ab6b6a11aca12d0644c43cec977bcdc6c3120a141a4ae7e1b334666",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "ce28fa6163dcf76e5335d6439dff390b2c4c26939690ca97f33173eea41502da",
+          "elevation": 13.750000114440919,
+          "when": "2026-12-28T00:50:50.894Z",
+          "optics": "Optics",
+          "key": "46c44ab07ab6b6a11aca12d0644c43cec977bcdc6c3120a141a4ae7e1b334666",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "edce5756cff124d6495da900e2ca5cefc23c9542695539c6733611d6dc9970b1",
+          "elevation": 13.750000114440919,
+          "when": "2026-12-28T05:31:48.574Z",
+          "optics": "Optics",
+          "key": "46c44ab07ab6b6a11aca12d0644c43cec977bcdc6c3120a141a4ae7e1b334666",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "20bbbea33c89e026920927a2e88aa730a3cb053aa9da9abf943c0ca415f105d0",
+          "elevation": 13.750000114440919,
+          "when": "2026-12-28T06:15:56.840Z",
+          "optics": "Optics",
+          "key": "46c44ab07ab6b6a11aca12d0644c43cec977bcdc6c3120a141a4ae7e1b334666",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The three balcony stacks and dark shop base locate the frontage. The rendered line runs straighter through the setback and the plaza edge curves away. The June 2024 photograph is overcast. Direct sun lifts the rendered upper brick and casts strong shadows under the balconies. The brick courses above a darker base are credible. Open railings replace broad solid panelled balcony fronts. The window recesses are shallow and the lane has large slabs in place of small blocks laid in alternating directions. The roof is hidden. The revised solid balcony fronts and vertically seamed ends fit the photo above the shops, while the lane still has oversized slabs. The pale brick is yellower and the lower band redder. Thin teal rails lose the large turquoise areas. The brown forecourt and ochre seats look warmer than the grey paving and pale seats. The turquoise panels and less yellow brick now resemble the photographed stack, though sunny upper courses are brighter and the forecourt remains too brown.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mismatch",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "match"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mismatch",
+            "mixed"
+          ]
+        },
+        "priority": "Use solid turquoise panels with fine vertical seams on the balcony fronts and ends above the shops.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "upper buff brick",
+            "note": "Compare the masonry pier between the window stacks at right. Cloud cover and warmer direct game light.",
+            "photo": {
+              "frames": [
+                [1118,89,1133,443]
+              ],
+              "rgb": [160,150,141]
+            },
+            "clean": {
+              "frames": [
+                [1063,155,1101,389]
+              ],
+              "rgb": [204,188,162],
+              "de00": 12.8
+            },
+            "paced": {
+              "frames": [
+                [1063,155,1101,389]
+              ],
+              "rgb": [193,179,166],
+              "de00": 8.96
+            }
+          },
+          {
+            "surface": "turquoise balcony front",
+            "note": "The previous balcony was transparent. The sampled pixels include its backing, exactly the discrepancy under review.",
+            "photo": {
+              "frames": [
+                [873,457,976,493]
+              ],
+              "rgb": [68,145,145]
+            },
+            "clean": {
+              "frames": [
+                [829,416,914,449]
+              ],
+              "rgb": [69,93,96],
+              "de00": 20.4
+            },
+            "paced": {
+              "frames": [
+                [829,416,914,449]
+              ],
+              "rgb": [61,146,138],
+              "de00": 3.58
+            }
+          },
+          {
+            "surface": "shop base between panes",
+            "note": "A narrow pier. Lower confidence due to different glazing proportions.",
+            "photo": {
+              "frames": [
+                [994,537,1015,646]
+              ],
+              "rgb": [71,63,60]
+            },
+            "clean": {
+              "frames": [
+                [916,511,935,571]
+              ],
+              "rgb": [117,85,71],
+              "de00": 13.85
+            },
+            "paced": {
+              "frames": [
+                [916,511,935,571]
+              ],
+              "rgb": [101,83,75],
+              "de00": 8.9
+            }
+          }
+        ]
+      }
+    }
+  }
+}

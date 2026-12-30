@@ -1,0 +1,242 @@
+{
+  "id": "commons-132404207",
+  "url": "https://commons.wikimedia.org/?curid=132404207",
+  "page": 132404207,
+  "photographer": "N Chadwick",
+  "date": "2015-06-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "50cc43a6cef062c48c72f7f88cb9653f877b60217cacee21eb01e2df248a9e5a",
+  "repoPath": "client/public/sidney-north/whewell.jpg",
+  "width": 960,
+  "height": 1442,
+  "views": {
+    "landmarks/whewell": {
+      "name": "Trinity College, Whewell’s Court • upper windows and oriel",
+      "targets": [
+        "r2214089"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "reference": "whewell",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [147.68,-388.03],
+        "view": [138.19234963872017,-393.5963714053328],
+        "heading": 300.4,
+        "pitch": 0.3792,
+        "vfov": 65.04,
+        "zoom": 1.2035348131136863,
+        "viewSize": [960,1442],
+        "eyeHeight": 1.62,
+        "eyeY": 5.971262867748739
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "3088ed17c1cc74a7d7ed654073754f73884845091d0ee8f79acb20cb387f32b3",
+          "elevation": 4.351262867748739,
+          "at": "2026-12-28T20:32:30.414Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "9aa214786b9dfbd3235560c1cc3c6d7b43fdbf6c2f78495e3af6ac7190263987",
+          "elevation": 4.351262867748739,
+          "at": "2026-12-28T20:38:26.842Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "5b55add9f9af4c5c5705d48bf9da27b2dec11264d42994d7c464978f72cb4b4d",
+          "elevation": 4.351262867748739,
+          "at": "2026-12-28T21:04:56.120Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "b3541674db32dbba42eb172a55957e4401b8d481e0a3a8814d74f5ae25d18937",
+          "elevation": 4.351262867748739,
+          "at": "2026-12-28T21:15:38.166Z"
+        }
+      ],
+      "review": {
+        "observation": "Both Land0 and Land17 show a stray glowing lantern with no visible post. The corrected side view locates it in the rightmost pane of the first southern bay. Its estimated Sidney Street position [134.1486, −396.8140] was 58 mm behind the straight façade line, 4.204 m along the wall. There is no lamp there in the source. Removed only the final estimated Sidney lamp, which also removes its halo and hidden obstacle. Lamps are consumed by coordinate and sorted by proximity at night. Remaining placements and their local order are unchanged."
+      }
+    },
+    "landmarks/whewell-1x": {
+      "name": "Trinity College, Whewell’s Court • upper windows and oriel",
+      "targets": [
+        "r2214089"
+      ],
+      "cameraBlock": "B473",
+      "status": "Walking control",
+      "reference": "whewell",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [147.68,-388.03],
+        "view": [138.19234963872017,-393.5963714053328],
+        "heading": 300.4,
+        "pitch": 0.3792,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.971262867748739
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "eddd13b0cd751a7d7edb6fe9762ccc57c4e63aab8b426e9f6ff161c127b19c5d",
+          "elevation": 4.351262867748739,
+          "at": "2026-12-28T20:32:31.670Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "cb51b0a8df5f843484cfea5cfa0c19465cad010091421db7dd468bbaad0e8724",
+          "elevation": 4.351262867748739,
+          "at": "2026-12-28T20:38:28.271Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "15536828fd2179e23bc4efd4f0f9bccd405388adcbadc6fa1d684158e536aeb4",
+          "elevation": 4.351262867748739,
+          "at": "2026-12-28T21:04:57.519Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "af92c182f6c55705966567bd84e0834d9bf9200ae78ed1ec15289cfde400dbd0",
+          "elevation": 4.351262867748739,
+          "at": "2026-12-28T21:15:39.931Z"
+        }
+      ]
+    },
+    "landmarks/whewell-4x": {
+      "name": "Trinity College, Whewell’s Court • upper windows and oriel",
+      "targets": [
+        "r2214089"
+      ],
+      "cameraBlock": "B473",
+      "status": "Zoom control",
+      "reference": "whewell",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [147.68,-388.03],
+        "view": [138.19234963872017,-393.5963714053328],
+        "heading": 300.4,
+        "pitch": 0.3792,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.971262867748739
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "6b7756bc8476c8122e2778171d40cd642d9319f71cbfd68334ec7319148b9ea6",
+          "elevation": 4.351262867748739,
+          "at": "2026-12-28T20:32:32.545Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "900feb2f32255470144bf78f5c7c446536cbeab84ffc871b220cacc2858be32c",
+          "elevation": 4.351262867748739,
+          "at": "2026-12-28T20:38:29.175Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "a4d33b9bd30adcaeff9fe99e7751e6ad29fb47a767475e163bbf52cc4e441529",
+          "elevation": 4.351262867748739,
+          "at": "2026-12-28T21:04:58.440Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "ffa4ec3d9302d93edba9abe87be19810b016cf940d3ecc227e0687415bbd861e",
+          "elevation": 4.351262867748739,
+          "at": "2026-12-28T21:15:52.766Z"
+        }
+      ]
+    },
+    "landmarks/whewell-return": {
+      "name": "Trinity College, Whewell’s Court • upper windows and oriel",
+      "targets": [
+        "r2214089"
+      ],
+      "cameraBlock": "B473",
+      "status": "Excluded",
+      "reference": "whewell",
+      "fit": "estimated",
+      "note": "Superseded return angle. See whewell-side",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [139.7,-407.89],
+        "view": [130.67174366594347,-401.60584631262344],
+        "heading": 235.16,
+        "pitch": 0.46,
+        "vfov": 41,
+        "zoom": 2.052309254918657,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.980989142656328
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "8c21e2b3953d55b9c7863a2d0018d9f7f1b497e95ecf8549377f60eb3bd55240",
+          "elevation": 4.360989142656328,
+          "at": "2026-12-28T20:33:13.557Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "8c21e2b3953d55b9c7863a2d0018d9f7f1b497e95ecf8549377f60eb3bd55240",
+          "elevation": 4.360989142656328,
+          "at": "2026-12-28T20:39:14.899Z"
+        }
+      ]
+    },
+    "landmarks/whewell-side": {
+      "name": "Trinity College, Whewell’s Court • upper windows and oriel",
+      "targets": [
+        "r2214089"
+      ],
+      "cameraBlock": "B473",
+      "status": "Supporting angle",
+      "reference": "whewell",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [136.18,-404.6],
+        "view": [127.20248650911824,-398.24356613178145],
+        "heading": 234.7,
+        "pitch": 0.69,
+        "vfov": 64,
+        "zoom": 1.2279798739277974,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.900419926941396
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "9ecefb5dd7741eddce2e2026cea28fef5a722b0950dd1caa6fcc11db9b4b741d",
+          "elevation": 4.280419926941396,
+          "at": "2026-12-28T20:42:28.028Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "124fc2b7366d10e4c82d1c32cbc5aa6124f9e9ca56b894df9bf8ef62f89bf6a6",
+          "elevation": 4.280419926941396,
+          "at": "2026-12-28T21:05:51.812Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "7d9ef24714766c37c0893dd53d408a9a13f3ea63aed4ed2afbd62b40aa386975",
+          "elevation": 4.280419926941396,
+          "at": "2026-12-28T21:15:53.897Z"
+        }
+      ]
+    }
+  }
+}

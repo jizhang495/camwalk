@@ -1,0 +1,217 @@
+{
+  "id": "commons-13457014",
+  "url": "https://commons.wikimedia.org/wiki/File:Clare_Road_-_geograph.org.uk_-_783125.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/783125"
+  ],
+  "page": 13457014,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-04-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [480,640],
+  "sha256": "9400e38b3eea3e2671c8c9fbeb3be47a3a1cd0fad691dc42a0de17e025306d2b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Clare_Road_-_geograph.org.uk_-_783125.jpg",
+  "width": 480,
+  "height": 640,
+  "views": {
+    "finishes/f07": {
+      "name": "Clare Road",
+      "targets": [
+        "w174922647",
+        "w3997876"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "partial",
+      "note": "South on Clare Road. Aim along the gravel lane towards the narrow pointed windows of St Mark’s across Barton Road. Tall fence on the east (left), ivy and trees to the west. Use the church as a bearing only. The station along this straight lane is approximate.",
+      "archivePos": [-635.798,686.543],
+      "latitude": 52.19783,
+      "longitude": 0.1082,
+      "recordedHeading": "",
+      "geotagShiftMetres": 15.44,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-620.36,686.55],
+        "view": [-620.6517848223427,697.5461293925385],
+        "heading": 181.52,
+        "pitch": 0.047,
+        "vfov": 53.49,
+        "zoom": 1.5226794362195668,
+        "viewSize": [480,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.176846237778664
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "d9ee4603f5ce0f59eb4fdac735a20003b93ef83b5f2d36368e5e551e712bafe5",
+          "elevation": 4.556846237778664,
+          "at": "2026-12-29T01:32:32.170Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "0679cf4fe4f9b10276bc6f9cd70b26e1b10da07a1d899b8ad8eacfe52f7313bb",
+          "elevation": 4.556846237778664,
+          "at": "2026-12-29T01:48:29.674Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "3d0836412f01c79410a54aa808d06c536c82318349b99890d2ccff05286809cf",
+          "elevation": 4.556846237778664,
+          "at": "2026-12-29T02:01:26.214Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "6f60061557c802b0d4cff43ea66d4121aa7a26dc9e1035ab888a5ba07115a868",
+          "elevation": 4.556846237778664,
+          "at": "2026-12-29T02:21:06.020Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "766a303505942a550fff130b994b03c374feda9db45cadff8ea80946e34235ef",
+          "elevation": 4.556846237778664,
+          "at": "2026-12-29T02:39:44.874Z"
+        }
+      ],
+      "review": "f07"
+    },
+    "finishes/f07-4x": {
+      "name": "Clare Road",
+      "targets": [
+        "w174922647",
+        "w3997876"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "partial",
+      "note": "Walking camera, retargeted 4× detail. Same photograph for orientation only.",
+      "control": true,
+      "archivePos": [-635.798,686.543],
+      "latitude": 52.19783,
+      "longitude": 0.1082,
+      "recordedHeading": "",
+      "geotagShiftMetres": 15.44,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-620.36,686.55],
+        "view": [-620.4598314627054,697.5495469760829],
+        "heading": 180.52,
+        "pitch": 0.01,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.176846237778664
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "4f80467dc1234e66195813a30a32f3b6fefa4d7bcd6d53d306fb2147e0c1369c",
+          "elevation": 4.556846237778664,
+          "at": "2026-12-29T02:10:30.154Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "70a9ff2fca87a9e9b92eff6bfbb5121045be14de3ba52eee1a775cb3126c14e9",
+          "elevation": 4.556846237778664,
+          "at": "2026-12-29T02:13:25.356Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "fd82c283b3e12e762f8e63b58c193149663dcd08fb8fc5f3657a7d38822177e9",
+          "elevation": 4.556846237778664,
+          "at": "2026-12-29T02:29:19.349Z"
+        }
+      ],
+      "review": "f07-4x"
+    },
+    "finishes/fc-barton-in": {
+      "name": "Clare Road",
+      "targets": [
+        "w174922647",
+        "w3997876"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "partial",
+      "note": "Walking control only. Taper from Barton Road and the edge of the cycleway. Original image for context.",
+      "control": true,
+      "archivePos": [-635.798,686.543],
+      "latitude": 52.19783,
+      "longitude": 0.1082,
+      "recordedHeading": "",
+      "geotagShiftMetres": 15.44,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-623.45,813.1],
+        "view": [-623.1505385028721,802.1040769913692],
+        "heading": 1.56,
+        "pitch": -0.285,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.671719164550305
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "8d1459655c747c600e5469711aa6cc2b0d4bd2d8fa8c01e001b5c3ee8afaacf7",
+          "elevation": 5.051719164550305,
+          "at": "2026-12-29T02:30:07.744Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "bd4846960757acb8f2991b791027a7c4e63bbf617b7d7a3724fd87bdb09da8a1",
+          "elevation": 5.051719164550305,
+          "at": "2026-12-29T02:32:13.764Z"
+        }
+      ],
+      "review": "f07-4x"
+    },
+    "finishes/fc-barton-out": {
+      "name": "Clare Road",
+      "targets": [
+        "w174922647",
+        "w3997876"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "partial",
+      "note": "Walking control only. Same joints looking south. Original image for context.",
+      "control": true,
+      "archivePos": [-635.798,686.543],
+      "latitude": 52.19783,
+      "longitude": 0.1082,
+      "recordedHeading": "",
+      "geotagShiftMetres": 15.44,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-623.4,802],
+        "view": [-623.6994614971279,812.9959230086308],
+        "heading": 181.56,
+        "pitch": -0.23,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.671875652074814
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "d650dafed19387afea1be1219869d862f38049504952bf2a3659cb7e341805d9",
+          "elevation": 5.051875652074814,
+          "at": "2026-12-29T02:30:08.652Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "33dd8246856dd0c34d0910b27745303b8e7450f419c16602346b24dcc68949c5",
+          "elevation": 5.051875652074814,
+          "at": "2026-12-29T02:32:14.677Z"
+        }
+      ],
+      "review": "f07-4x"
+    }
+  }
+}

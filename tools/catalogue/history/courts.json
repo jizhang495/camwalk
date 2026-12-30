@@ -1,0 +1,2407 @@
+{
+  "batch": "courts",
+  "versions": {
+    "land128": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "045e370f3d53c47f0f104252dd2b2cb9f39a7c76",
+      "builtAt": "2026-12-29T05:17:59.006Z",
+      "inputCount": 7538,
+      "inputManifestSha256": "20812ebe93b2aa2d87e4fc7af58f902ef1a96ffdb8e33a33c4d56760f1fe2cbe",
+      "verificationSha256": "1edcc13072965b8715bbeb8898412890fb5d1572af2a25509289550ca7b63cba",
+      "surveyScriptSha256": "2cff3b90a6691b41242324839a9d6d0ca1e70d13442663dc55a6f8b1020914ff",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land129": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "045e370f3d53c47f0f104252dd2b2cb9f39a7c76",
+      "builtAt": "2026-12-29T05:41:47.125Z",
+      "inputCount": 7570,
+      "inputManifestSha256": "954ad2c0f74cf706931c8ec6384786b5a47aa2baa7aca896b5e2b1795454d119",
+      "verificationSha256": "db58058a4abae30f1b621dd18c9f23f199fad3db90302ed064acb106c6205adf",
+      "surveyScriptSha256": "785729f45ab9c7c676fc1108119678d49555552997328df5a02cb5731e799b37",
+      "absoluteEyeScriptSha256": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land130": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "045e370f3d53c47f0f104252dd2b2cb9f39a7c76",
+      "builtAt": "2026-12-29T06:00:19.417Z",
+      "inputCount": 7572,
+      "inputManifestSha256": "4bf099f0baa6f54a1b132e551f22898d6e9c1dec3fdb27f8a00f6b6d692d0011",
+      "verificationSha256": "e132c6fb2978b0971345d6b366c93d5ae688937b58d563fb529495b3580e7ed7",
+      "surveyScriptSha256": "83bdabcf15ce8813cb6e32e143f91916db5a53aaa239716703cb69c72477f7ae",
+      "absoluteEyeScriptSha256": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land131": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "045e370f3d53c47f0f104252dd2b2cb9f39a7c76",
+      "builtAt": "2026-12-29T06:16:40.073Z",
+      "inputCount": 7573,
+      "inputManifestSha256": "e6a8b1412ea9feedff9d026c5bf0812739273d91856aa8f383603f32969c1565",
+      "verificationSha256": "9c5b066e12d06b4f4e04534f9ab3dc05acf1e4a942bb48e940ba3aa783391ca1",
+      "surveyScriptSha256": "6b59c03a7525a6ca3e5d4d97eec53c8c4ff241d1e307edbc94c91c364201a1f9",
+      "absoluteEyeScriptSha256": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    }
+  },
+  "reviews": {
+    "ct01": {
+      "views": [
+        "ct01",
+        "ct01-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The 4× view resolves pale stone courses, narrow arch rims, shields and rippled reflections. The tall dark block-faced banks, pale flags on the left and straight hedge on the right differ from low edging, a granular path and the hard landing under a trailing willow. The Brewhouse corner also lacks the visible pitched tiles. Light stone is plausible, but both banks are very dark and the left path loses its straw hue. Water reflects a cloudier sky and greener trees. Avoid using the blue of this March river as a tint target. High at the three arches and bends, moderate at the Brewhouse edge. The near rail clips the lower right. Treat leaf-out and punts as variable."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "mixed",
+          "colour": "mixed",
+          "observation": "The three stone arches and narrow rims still read well. Sandy aggregate, a rail, lifebuoy and surfaced landing now identify the banks better. High dark block faces still displace the low edging. Regular gold tufts line the left bank. The right tree stops well short of the water and the Brewhouse roof looks smooth. The path is now warm and the Brewhouse pale, but the masonry edges remain very dark. Little yellow-green hangs over the right arch. Reflected sky and leaf-out dominate the water colour. High at bridge and bank bends. March leaflessness, moored punts, weather and the cropped right edge limit comparison."
+        }
+      ],
+      "snapshot": "land131",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "The warm granular path and pale Brewhouse replace flags and brown wall. A drooping willow now hangs over the right landing. At 4× it still stops high above the water, the dark vertical edges dwarf the photographed bank lip and parallel clumps on the left repeat. Pale arches and yellow-green willow are credible. The tall blackish banks and even green lawn remain strong. The March photo has partly bare crowns and blue reflected sky. Do not tune the water to that blue.",
+      "patches": [
+        {
+          "surface": "river reflection",
+          "photo": {
+            "box": [
+              338,
+              463,
+              128,
+              97
+            ],
+            "rgb": [
+              118,
+              159,
+              215
+            ],
+            "y": 154.1,
+            "spread": 18
+          },
+          "land128": {
+            "box": [
+              338,
+              463,
+              128,
+              97
+            ],
+            "rgb": [
+              161,
+              171,
+              168
+            ],
+            "y": 168.7,
+            "spread": 16.5
+          }
+        },
+        {
+          "surface": "river reflection",
+          "photo": {
+            "box": [
+              338,
+              463,
+              128,
+              97
+            ],
+            "rgb": [
+              118,
+              159,
+              215
+            ],
+            "y": 154.1,
+            "spread": 18
+          },
+          "land128": {
+            "box": [
+              338,
+              463,
+              128,
+              97
+            ],
+            "rgb": [
+              161,
+              171,
+              168
+            ],
+            "y": 168.7,
+            "spread": 16.5
+          },
+          "land129": {
+            "box": [
+              338,
+              463,
+              128,
+              97
+            ],
+            "rgb": [
+              162,
+              171,
+              168
+            ],
+            "y": 168.7,
+            "spread": 16.6
+          }
+        }
+      ]
+    },
+    "ct02": {
+      "views": [
+        "ct02",
+        "ct02-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "Repetitive small bricks and thin square glass grids replace large rusticated stone bands and strongly divided metal lights. The chamfer lacks its paired windows, stained basement masonry and carved parapet. The adjoining arches help confirm the corner. The principal surface is mottled dark brown against pale, slightly pink-grey stone. The sunlit part too is more yellow and the shaded lower wall very dark. The neighbouring ochre building does not establish the tint of the museum. High on the corner. The fitted camera is about 45 m from the pin. Left door and wall less secure. A hard cast shadow splits the façade in the game."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "match",
+          "colour": "mixed",
+          "observation": "Large rusticated courses, the chamfer’s paired openings, transoms, divided lights, basement grilles and crest now read like the photographed building. At zoom a few horizontal grooves terminate abruptly and the basement is cleaner than the stained stone. The new buff-grey stone is much closer. Bright cream at the cornice gives way to grey below the sharp cast shadow. The lower windows are consistently near black, losing the pale blue reflections and blinds in the photo. High on the corner and five bays, lower at the left service entrance. The real light is diffuse. The photograph pin was about 45 m away."
+        }
+      ],
+      "snapshot": "land130",
+      "material": "match",
+      "colour": "match",
+      "observation": "The chamfer, deep ashlar, rusticated heads, five pairs of lights and basement grilles are convincing in place of brick. Bevels and finer glazing hold up at 4×. The shield and roundel remain plain, the lower stone clean. Paler lower panes and narrower dark lines now reproduce the grey-blue and pale blind pattern between buff piers. Direct sun and a hard diagonal shadow account for much of the remaining contrast against diffuse July light. Good fit at the splay.",
+      "patches": [
+        {
+          "surface": "chamfer pier",
+          "photo": {
+            "box": [
+              506,
+              230,
+              30,
+              88
+            ],
+            "rgb": [
+              166,
+              156,
+              148
+            ],
+            "y": 157.4,
+            "spread": 26.1
+          },
+          "land128": {
+            "box": [
+              513,
+              252,
+              28,
+              64
+            ],
+            "rgb": [
+              73,
+              64,
+              56
+            ],
+            "y": 65.2,
+            "spread": 14.4
+          }
+        },
+        {
+          "surface": "chamfer pier",
+          "photo": {
+            "box": [
+              506,
+              230,
+              30,
+              88
+            ],
+            "rgb": [
+              166,
+              156,
+              148
+            ],
+            "y": 157.4,
+            "spread": 26.1
+          },
+          "land128": {
+            "box": [
+              513,
+              252,
+              28,
+              64
+            ],
+            "rgb": [
+              73,
+              64,
+              56
+            ],
+            "y": 65.2,
+            "spread": 14.4
+          },
+          "land129": {
+            "box": [
+              513,
+              252,
+              28,
+              64
+            ],
+            "rgb": [
+              123,
+              116,
+              108
+            ],
+            "y": 117.3,
+            "spread": 18.9
+          }
+        }
+      ]
+    },
+    "ct03": {
+      "views": [
+        "ct03",
+        "ct03-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "Brick piers, black iron spikes and gabled wings are good anchors. The tower lacks weathering and the finer divided central opening. Strong diamond grids, tiny pier caps and flat red roofing lose the carved finials, narrow uprights and mottled tiles. Broad flags fill more of the view. Peach brick and terracotta dominate in place of subdued brown and grey-brown. Both the gate and tower shift towards orange. The green plaques and dark rails agree. Direct game sun accounts for part of the brightness increase. High on the left gate axis and front tower, lower on the right gables due to foliage. The gate and tower are offset in both views. The near kerb falls lower in the game."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "mixed",
+          "colour": "mixed",
+          "observation": "Finer divided lights, arch heads, dormers and the gilded gate birds are convincing. The roof still lacks tile variation. A new angular mass of foliage behind the right rail resembles solid stone in places. Large paving units fill more of the foreground. The brick piers and black rails are much closer and the plaques are convincing. The tower and wings remain peach against muted brown and the roof still runs red. The glass is cleaner and brighter than before. High at the gate and tower. Less tree cover reveals more of the gables. Direct game sun and the offset kerb change light on the brick and flags."
+        }
+      ],
+      "snapshot": "land130",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "The piers, gilded birds, railings and arched lights read clearly at 4×. The rock-like hedge has softened, though repeated leaves remain obvious behind the rail. The roof misses the mottled tiles and the foreground flags occupy too much of the view. Brick and roof are less orange. The tower is still light and peach, the low wall redder and the plaques darker than in the June view. The offset kerb and direct sun limit the paving comparison.",
+      "patches": [
+        {
+          "surface": "tower",
+          "photo": {
+            "box": [
+              365,
+              212,
+              31,
+              34
+            ],
+            "rgb": [
+              103,
+              86,
+              75
+            ],
+            "y": 89.1,
+            "spread": 23.2
+          },
+          "land128": {
+            "box": [
+              375,
+              216,
+              15,
+              39
+            ],
+            "rgb": [
+              196,
+              144,
+              111
+            ],
+            "y": 153.2,
+            "spread": 9.4
+          }
+        },
+        {
+          "surface": "left gate pier",
+          "photo": {
+            "box": [
+              63,
+              515,
+              17,
+              41
+            ],
+            "rgb": [
+              132,
+              100,
+              81
+            ],
+            "y": 105.6,
+            "spread": 30.5
+          },
+          "land128": {
+            "box": [
+              57,
+              513,
+              18,
+              41
+            ],
+            "rgb": [
+              191,
+              136,
+              101
+            ],
+            "y": 145.2,
+            "spread": 16.8
+          }
+        },
+        {
+          "surface": "tower",
+          "photo": {
+            "box": [
+              365,
+              212,
+              31,
+              34
+            ],
+            "rgb": [
+              103,
+              86,
+              75
+            ],
+            "y": 89.1,
+            "spread": 23.2
+          },
+          "land128": {
+            "box": [
+              375,
+              216,
+              15,
+              39
+            ],
+            "rgb": [
+              196,
+              144,
+              111
+            ],
+            "y": 153.2,
+            "spread": 9.4
+          },
+          "land129": {
+            "box": [
+              375,
+              216,
+              15,
+              39
+            ],
+            "rgb": [
+              171,
+              123,
+              97
+            ],
+            "y": 131.3,
+            "spread": 8.9
+          }
+        },
+        {
+          "surface": "left gate pier",
+          "photo": {
+            "box": [
+              63,
+              515,
+              17,
+              41
+            ],
+            "rgb": [
+              132,
+              100,
+              81
+            ],
+            "y": 105.6,
+            "spread": 30.5
+          },
+          "land128": {
+            "box": [
+              57,
+              513,
+              18,
+              41
+            ],
+            "rgb": [
+              191,
+              136,
+              101
+            ],
+            "y": 145.2,
+            "spread": 16.8
+          },
+          "land129": {
+            "box": [
+              57,
+              513,
+              18,
+              41
+            ],
+            "rgb": [
+              131,
+              86,
+              66
+            ],
+            "y": 94.3,
+            "spread": 12.2
+          }
+        }
+      ]
+    },
+    "ct04": {
+      "views": [
+        "ct04",
+        "ct04-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The identifiable gate site shows lawn, trees and a narrow flagged route. The triple ashlar surround, radiating joints, dark iron screens, heraldry and broad surfaced apron are absent. A timber rail visibly crosses the approach. Dark green turf and pale slabs occupy the pale warm drive. The grey stone and black iron contrast is absent. The meadow is dark, but the real sky is overexposed. Moderate to high using the gateway survey, chapel, Gibbs’ Building and road edge. Trees cover more of the chapel. The gate has no separately confirmed footprint. A closed grille in the June photo cannot determine route access."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "match",
+          "colour": "mixed",
+          "observation": "The missing gateway now has three ashlar arches, radiating joints, iron scrollwork and coloured shields. The timber rail no longer crosses the broad entrance. The long rays, sharp grooves, clean cap and straight dark footing still look new. The black grille and grey stone separate well. The base is almost black, the shadowed apron cold and dark and the meadow greener than the sun-bleached reference. Fine stains atop the arch are lost. High at the gate and chapel. The photo has a bright sky, fuller crown overhead and a closed central gate. An open centre is compatible with different access states."
+        }
+      ],
+      "snapshot": "land130",
+      "material": "match",
+      "colour": "mixed",
+      "observation": "The missing three-arched entrance now has short beds meeting the arch stones, scrolls, crowns and shields resolved at 4×. The lighter footing sits better. Stone staining and moss on the cap remain weak. The open centre is a different gate state. The iron and coloured arms read correctly against improved grey stone. The apron stays dark blue-grey and the meadow deep green against a paler pink-grey path and dry grass. Dappled game shade and the photo’s exposed sky limit brightness claims."
+    },
+    "ct05": {
+      "views": [
+        "ct05",
+        "ct05-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "Open mown grass reaches a flagged edge at the photographed site. There is no weathered faceted stonework, shell niche, royal arms or pale plinth. The low marker and light metal rail by the brook are also lost. The zoom looks into sky. Green turf replaces the cream foundation. The ochre shaft, gold details, blackened upper projections and dark plaque have no visible counterparts. Background blue and stock brick are only location clues. Moderate. Survey returns, the green, junction and right-hand blue opening support the site independently of the absent monument. Finial and lens estimates remain uncertain. Ignore July flowers as a permanent finish."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "mixed",
+          "colour": "mixed",
+          "observation": "The faceted stone shaft, shell niches, rail, plaque and crowned heraldry replace the empty green. The side facets are smooth. Zoom shows simplified bright supporters and marks standing in for much of the inscription. Oversized white angular flower heads dominate the foreground and the exposed block below the plinth is unusually deep. Cream ledges, warm stone, black plaque and gold accents identify the fountainhead. The central niche is too dark and the crest and flowers much brighter and cleaner than the weathered original. The brook reads as a broad dark sheet. Good frontal registration against the July view. Bank depth, concealed pedestal and finial remain estimates. Seasonal growth cannot verify the exact waterline."
+        }
+      ],
+      "snapshot": "land131",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "From empty lawn to an identifiable shell-fronted conduit with inscription, plaque and rail. Smaller flower heads reveal more of the plaque. At 4× the supporters are toy-like, the inscription mostly strokes and the deep footing too smooth and exposed. Warm shaft, creamy ledges and shell shadows are closer. The gilt, white flowers and clean plinth are bright. Dark water and the exposed blue frontage compete with the monument. July growth hides the true waterline and base."
+    },
+    "ct06": {
+      "views": [
+        "ct06",
+        "ct06-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Brick, glass balcony fronts, perforated metal panels, the tree square and bollards are convincing. The windows and entrance look flat, small grey pavers replace larger warm flags, and a brick plinth replaces the sculpture’s plain stone base. The façade is a related brown but nearly black in shadow. Pale upper windows and the bronze figure lack reflected light. The foreground flags look cool grey and the blue-green panels at the rear intense. Compare paving within a common light zone. High at the Watson sign and sculpture. The near line of posts is offset and Meade is mostly cropped. Different light and much less August foliage expose more of the rear court."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "mixed",
+          "colour": "mixed",
+          "observation": "Watson’s glass balcony fronts and perforated ends are now distinct. The drain, aggregate square, tree grilles and metallic sculpture help. The figure still sits on small dark bricks instead of a plain stone block. The entrance doors are opaque and the main paving joints closely spaced. Window highlights and a warmer court are closer. The lobby doors, brick and paving remain dark relative to the sunny source. Blue and green on the rear flats are strong. High at Watson and the sculpture. Meade is cropped. A different shadow line across the square makes the paving a poor absolute tint guide."
+        }
+      ],
+      "snapshot": "land130",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "The drain, grilles, perforated balcony ends and clearer forecourt help. At 4× the figure is metallic, but its plinth still reads as small bricks. The taller tree now covers more of Watson’s glazing. The lobby doors look opaque and the foreground flags small. Brick and panes lift out of the original deep shade. Paving remains cool and the trees darker than in bright August sun. The blue-green rear panels stand out more. Trust Watson and the figure more than the cropped right block.",
+      "patches": [
+        {
+          "surface": "Watson brick",
+          "photo": {
+            "box": [
+              54,
+              110,
+              32,
+              117
+            ],
+            "rgb": [
+              119,
+              109,
+              100
+            ],
+            "y": 110.3,
+            "spread": 22.2
+          },
+          "land128": {
+            "box": [
+              84,
+              194,
+              31,
+              76
+            ],
+            "rgb": [
+              58,
+              53,
+              55
+            ],
+            "y": 54.2,
+            "spread": 11.4
+          }
+        },
+        {
+          "surface": "front flags",
+          "photo": {
+            "box": [
+              305,
+              810,
+              57,
+              28
+            ],
+            "rgb": [
+              220,
+              204,
+              172
+            ],
+            "y": 205.5,
+            "spread": 21.6
+          },
+          "land128": {
+            "box": [
+              339,
+              766,
+              57,
+              28
+            ],
+            "rgb": [
+              126,
+              121,
+              119
+            ],
+            "y": 121.6,
+            "spread": 11.3
+          }
+        },
+        {
+          "surface": "Watson brick",
+          "photo": {
+            "box": [
+              54,
+              110,
+              32,
+              117
+            ],
+            "rgb": [
+              119,
+              109,
+              100
+            ],
+            "y": 110.3,
+            "spread": 22.2
+          },
+          "land128": {
+            "box": [
+              84,
+              194,
+              31,
+              76
+            ],
+            "rgb": [
+              58,
+              53,
+              55
+            ],
+            "y": 54.2,
+            "spread": 11.4
+          },
+          "land129": {
+            "box": [
+              84,
+              194,
+              31,
+              76
+            ],
+            "rgb": [
+              63,
+              58,
+              60
+            ],
+            "y": 59.1,
+            "spread": 25.6
+          }
+        }
+      ]
+    },
+    "ct07": {
+      "views": [
+        "ct07",
+        "ct07-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mismatch",
+        "colour": "mixed",
+        "observation": "The rising asphalt approach and covered portal are visible. The segregating seam, paler pedestrian strip, paired cycle legends, worn bollards, blue mesh, pale side screen and dense green edges give way to a single continuous deck with open pipe rails and high kerbs. Grey asphalt is plausible. The tan kerbs and black rails lose the blue and pale edges, white paint and yellow-lit portal. Sunset and backlighting make brightness and portal colour especially uncertain. High on the east ramp axis and top of the cover. The apparent ramp starts too early in the frame. Width and the distant A-shape need separate evidence."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "mixed",
+          "colour": "match",
+          "observation": "Two-way cycle markings, divided walking strip, contrasting screens and the covered portal now read clearly. The left bicycle tyre touches the painted edge. The paint and bollard look new. Repeated large leaves and a break in the hedge expose more of the flank than in the photograph. The slate-grey road, blue panel, pale fence, deep green edges and red surround agree well. White markings are unusually bright and the blue is a little dark. High on the ramp and portal, moderate on the start of the incline. One post is visible instead of the photographed two. A sunset cannot establish exact paint brightness or lamp intensity."
+        }
+      ],
+      "snapshot": "land131",
+      "material": "mixed",
+      "colour": "match",
+      "observation": "The two-way paint, divided ramp, blue screen and red portal hold together. The left wheel clears the painted edge. Smaller leaves help, but at 4× the steep hedge faces still look solid and the gaps expose houses. Only one of two posts is seen. The slate asphalt, blue and pale screens, rusty post and portal read convincingly. Paint looks fresh. The sunset is a poor guide to daytime contrast and interior lighting.",
+      "patches": [
+        {
+          "surface": "ramp asphalt",
+          "photo": {
+            "box": [
+              392,
+              716,
+              102,
+              62
+            ],
+            "rgb": [
+              92,
+              96,
+              106
+            ],
+            "y": 95.9,
+            "spread": 9.8
+          },
+          "land128": {
+            "box": [
+              392,
+              716,
+              102,
+              62
+            ],
+            "rgb": [
+              118,
+              117,
+              121
+            ],
+            "y": 117.4,
+            "spread": 15.1
+          }
+        },
+        {
+          "surface": "ramp asphalt",
+          "photo": {
+            "box": [
+              392,
+              716,
+              102,
+              62
+            ],
+            "rgb": [
+              92,
+              96,
+              106
+            ],
+            "y": 95.9,
+            "spread": 9.8
+          },
+          "land128": {
+            "box": [
+              392,
+              716,
+              102,
+              62
+            ],
+            "rgb": [
+              118,
+              117,
+              121
+            ],
+            "y": 117.4,
+            "spread": 15.1
+          },
+          "land129": {
+            "box": [
+              392,
+              716,
+              102,
+              62
+            ],
+            "rgb": [
+              90,
+              88,
+              98
+            ],
+            "y": 89.1,
+            "spread": 7.6
+          }
+        }
+      ]
+    },
+    "ct08": {
+      "views": [
+        "ct08",
+        "ct08-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The south notch and projecting balconies are identifiable. Coarse dark mortar, opaque panes and heavy brick balcony ends displace the fine pale finish, reflective divided lights and narrow metalwork. Grass and a thin strip of flags occupy the photographed herringbone foreground. The two south faces read golden brown against light grey-beige. Bright blue window reflections are dull slate and brown. The pale grey crossing and yellow line contrast are missing. Sky reflection affects glass more than masonry. High on the paired south ends, moderate on the wider right return and near junction. The 2025 photo predates completion. Exclude excavator, hoarding and hidden lower work."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "mixed",
+          "colour": "mixed",
+          "observation": "Fine brick, dark frames, paired window divisions and link balconies replace heavy projections. Herringbone blocks return. The right edge ends abruptly against plain grey, a raised strip crosses the foreground and the receding wall has pronounced horizontal bands. The south face is convincingly pale and the upper panes reflect blue. Much of the road and herringbone is red-purple against light neutral grey. The long side is darker and the lower panes blacker. High at the paired parapets. The corner and right return differ in extent. Ignore temporary equipment, hoardings and concealed lower work in this 2025 construction view."
+        }
+      ],
+      "snapshot": "land130",
+      "material": "mixed",
+      "colour": "match",
+      "observation": "Pale brick, divided lights and link balconies are clear at 4×. Grey herringbone replaces grass and now continues across the frame, but the joints stand out heavily. A raised strip still cuts across the foreground and the long flank reads in strong bands. The dominant red-purple cast has gone. The south brick, blue reflections, neutral blocks and asphalt are now close. The long flank is darker. The May 2025 construction view cannot verify surfaces hidden by hoarding.",
+      "patches": [
+        {
+          "surface": "south brick",
+          "photo": {
+            "box": [
+              426,
+              148,
+              25,
+              147
+            ],
+            "rgb": [
+              187,
+              180,
+              174
+            ],
+            "y": 181.1,
+            "spread": 5.5
+          },
+          "land128": {
+            "box": [
+              451,
+              127,
+              22,
+              143
+            ],
+            "rgb": [
+              166,
+              130,
+              92
+            ],
+            "y": 135,
+            "spread": 10.3
+          }
+        },
+        {
+          "surface": "south glass",
+          "photo": {
+            "box": [
+              463,
+              216,
+              16,
+              30
+            ],
+            "rgb": [
+              149,
+              193,
+              221
+            ],
+            "y": 185.8,
+            "spread": 9.1
+          },
+          "land128": {
+            "box": [
+              478,
+              186,
+              18,
+              32
+            ],
+            "rgb": [
+              57,
+              61,
+              61
+            ],
+            "y": 59.7,
+            "spread": 8.9
+          }
+        },
+        {
+          "surface": "south brick",
+          "photo": {
+            "box": [
+              426,
+              148,
+              25,
+              147
+            ],
+            "rgb": [
+              187,
+              180,
+              174
+            ],
+            "y": 181.1,
+            "spread": 5.5
+          },
+          "land128": {
+            "box": [
+              451,
+              127,
+              22,
+              143
+            ],
+            "rgb": [
+              166,
+              130,
+              92
+            ],
+            "y": 135,
+            "spread": 10.3
+          },
+          "land129": {
+            "box": [
+              451,
+              127,
+              22,
+              143
+            ],
+            "rgb": [
+              194,
+              185,
+              172
+            ],
+            "y": 186,
+            "spread": 7.7
+          }
+        },
+        {
+          "surface": "south glass",
+          "photo": {
+            "box": [
+              463,
+              216,
+              16,
+              30
+            ],
+            "rgb": [
+              149,
+              193,
+              221
+            ],
+            "y": 185.8,
+            "spread": 9.1
+          },
+          "land128": {
+            "box": [
+              484,
+              185,
+              20,
+              30
+            ],
+            "rgb": [
+              56,
+              61,
+              61
+            ],
+            "y": 59.9,
+            "spread": 7.9
+          },
+          "land129": {
+            "box": [
+              484,
+              185,
+              20,
+              30
+            ],
+            "rgb": [
+              137,
+              171,
+              188
+            ],
+            "y": 165.1,
+            "spread": 7.1
+          }
+        },
+        {
+          "surface": "front blocks",
+          "photo": {
+            "box": [
+              446,
+              697,
+              138,
+              35
+            ],
+            "rgb": [
+              149,
+              149,
+              150
+            ]
+          },
+          "land129": {
+            "box": [
+              446,
+              697,
+              138,
+              35
+            ],
+            "rgb": [
+              117,
+              107,
+              109
+            ]
+          },
+          "land130": {
+            "box": [
+              446,
+              697,
+              138,
+              35
+            ],
+            "rgb": [
+              145,
+              143,
+              140
+            ]
+          }
+        }
+      ]
+    },
+    "ct09": {
+      "views": [
+        "ct09",
+        "ct09-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "unverified",
+        "colour": "unverified",
+        "observation": "The entrance is missing from the proposed view. A grass plot, paths and older hall at right do not supply the silver projecting surrounds, recessed glazed atrium, slatted terrace or three steps. The zoom sees a path and open ground. The cool silver surrounds and dark blue glass have no reliably corresponding game surface. Comparing them to the surviving brick range would measure a different building. Low. The evidence audit and layout review support the new south entrance, but its registration against older halls and service paths remains unresolved. Keep the June 2026 coverage gap visible. No inferred footprint, colour sample or access change."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "unverified",
+          "colour": "unverified",
+          "observation": "Both game views show the earlier hall at right, grass and paths. The 2026 south entrance with folded metal surrounds, glazed atrium, terrace, steps and tactile paving remains absent. The zoom points across the site to distant buildings. Neither silver cladding nor blue glazing has a comparable game surface. The surviving brown hall cannot serve as its substitute. Low confidence in the new footprint and final approach. The layout evidence supports the entrance’s existence. A current survey tying it to the retained halls is still needed."
+        }
+      ],
+      "snapshot": "land130",
+      "material": "unverified",
+      "colour": "unverified",
+      "observation": "The south entrance, stepped terrace, tactile paving and folded surrounds remain absent. The 4× camera still looks down a path at distant buildings. This is a coverage miss. The location audit leaves the footprint and approach unresolved. The existing brown hall is a different elevation. No paired silver cladding or blue atrium glass is visible under any lighting in these frames. Retain the 2026 photograph without inferring those finishes from the old campus."
+    },
+    "ct10": {
+      "views": [
+        "ct10",
+        "ct10-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The sashes, slate, black rails and painted yard wall agree in type. Roof courses are subdued, the north lobby glass is opaque and the long yard wall has low, uniform piers and altered ironwork. The left stock pier and corrugated gate are lost. The dark stock brick, pale joinery, black rail and blue upper pane are recognisable. The upper brick is warmer, the slate darker and the yard render lighter and more neutral than the shaded photograph. The sign boards differ in colour as well as content. High at the chimney and four sashes. The near wall and left opening project too far left. Both elevations are shaded but sky brightness differs. The earlier model used another July view. Ignore advertising copy."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "match",
+          "colour": "match",
+          "observation": "Curtains, distinct upper and lower brick, the divided casement, board grouping and iron-topped wall now read well together. The slate still lacks fine courses. The left gate and tall pier are cut short, and the paving is regular. Pale sashes, blue curtains, cool yard paint, dark stock and navy-white boards reproduce the principal contrasts. The upper brick remains warmer and the roof darker. High on the four sashes and stack. The yard alignment is closer, but the wall foot sits higher in frame. The photograph is cooler in shade. Different advert wording has no bearing on finish."
+        }
+      ],
+      "snapshot": "land130",
+      "material": "match",
+      "colour": "match",
+      "observation": "The north wall, mixed brick, panel grouping, divided casement and ironwork remain strong. At 4× the curtains and upper panes vary convincingly. The roof is uniform and the projecting left gate still short. The cool rendered yard, grey stock, blue curtain, white frames and navy signs hold. The stack is dark and the photo cooler in shade. Exact advert wording and the utility cabinet do not determine these grades.",
+      "patches": [
+        {
+          "surface": "north brick",
+          "photo": {
+            "box": [
+              220,
+              190,
+              61,
+              74
+            ],
+            "rgb": [
+              105,
+              104,
+              103
+            ],
+            "y": 103.9,
+            "spread": 15.2
+          },
+          "land128": {
+            "box": [
+              221,
+              190,
+              61,
+              74
+            ],
+            "rgb": [
+              97,
+              86,
+              78
+            ],
+            "y": 87.7,
+            "spread": 10.8
+          }
+        },
+        {
+          "surface": "chimney",
+          "photo": {
+            "box": [
+              471,
+              70,
+              38,
+              67
+            ],
+            "rgb": [
+              83,
+              88,
+              96
+            ],
+            "y": 87.2,
+            "spread": 10.8
+          },
+          "land128": {
+            "box": [
+              476,
+              70,
+              36,
+              67
+            ],
+            "rgb": [
+              62,
+              60,
+              62
+            ],
+            "y": 60.6,
+            "spread": 6.9
+          }
+        },
+        {
+          "surface": "roof",
+          "photo": {
+            "box": [
+              233,
+              133,
+              118,
+              22
+            ],
+            "rgb": [
+              126,
+              125,
+              131
+            ],
+            "y": 125.6,
+            "spread": 16.8
+          },
+          "land128": {
+            "box": [
+              274,
+              128,
+              79,
+              23
+            ],
+            "rgb": [
+              104,
+              103,
+              112
+            ],
+            "y": 103.4,
+            "spread": 7.3
+          }
+        },
+        {
+          "surface": "yard render",
+          "photo": {
+            "box": [
+              217,
+              479,
+              59,
+              35
+            ],
+            "rgb": [
+              84,
+              104,
+              134
+            ],
+            "y": 101.6,
+            "spread": 2.5
+          },
+          "land128": {
+            "box": [
+              254,
+              437,
+              98,
+              27
+            ],
+            "rgb": [
+              131,
+              134,
+              144
+            ],
+            "y": 134.1,
+            "spread": 3.5
+          }
+        },
+        {
+          "surface": "north brick",
+          "photo": {
+            "box": [
+              220,
+              190,
+              61,
+              74
+            ],
+            "rgb": [
+              105,
+              104,
+              103
+            ],
+            "y": 103.9,
+            "spread": 15.2
+          },
+          "land128": {
+            "box": [
+              221,
+              190,
+              61,
+              74
+            ],
+            "rgb": [
+              97,
+              86,
+              78
+            ],
+            "y": 87.7,
+            "spread": 10.8
+          },
+          "land129": {
+            "box": [
+              221,
+              190,
+              61,
+              74
+            ],
+            "rgb": [
+              99,
+              88,
+              78
+            ],
+            "y": 89.7,
+            "spread": 13.4
+          }
+        },
+        {
+          "surface": "chimney",
+          "photo": {
+            "box": [
+              471,
+              70,
+              38,
+              67
+            ],
+            "rgb": [
+              83,
+              88,
+              96
+            ],
+            "y": 87.2,
+            "spread": 10.8
+          },
+          "land128": {
+            "box": [
+              476,
+              70,
+              36,
+              67
+            ],
+            "rgb": [
+              62,
+              60,
+              62
+            ],
+            "y": 60.6,
+            "spread": 6.9
+          },
+          "land129": {
+            "box": [
+              476,
+              70,
+              36,
+              67
+            ],
+            "rgb": [
+              49,
+              46,
+              49
+            ],
+            "y": 47.2,
+            "spread": 6.2
+          }
+        },
+        {
+          "surface": "roof",
+          "photo": {
+            "box": [
+              233,
+              133,
+              118,
+              22
+            ],
+            "rgb": [
+              126,
+              125,
+              131
+            ],
+            "y": 125.6,
+            "spread": 16.8
+          },
+          "land128": {
+            "box": [
+              274,
+              128,
+              79,
+              23
+            ],
+            "rgb": [
+              104,
+              103,
+              112
+            ],
+            "y": 103.4,
+            "spread": 7.3
+          },
+          "land129": {
+            "box": [
+              274,
+              128,
+              79,
+              23
+            ],
+            "rgb": [
+              104,
+              103,
+              111
+            ],
+            "y": 103.4,
+            "spread": 7.3
+          }
+        },
+        {
+          "surface": "yard render",
+          "photo": {
+            "box": [
+              217,
+              479,
+              59,
+              35
+            ],
+            "rgb": [
+              84,
+              104,
+              134
+            ],
+            "y": 101.6,
+            "spread": 2.5
+          },
+          "land128": {
+            "box": [
+              255,
+              445,
+              51,
+              19
+            ],
+            "rgb": [
+              132,
+              135,
+              145
+            ],
+            "y": 135.1,
+            "spread": 3.1
+          },
+          "land129": {
+            "box": [
+              255,
+              445,
+              51,
+              19
+            ],
+            "rgb": [
+              117,
+              123,
+              144
+            ],
+            "y": 123.2,
+            "spread": 2.4
+          }
+        }
+      ]
+    },
+    "ct11": {
+      "views": [
+        "ct11",
+        "ct11-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "A generic exposed-brick house with red arches, a sash and panelled front door stands at the pub corner. The painted brick, recessed black entrance and hanging metal sign are missing. The speed roundel and posts fit, but the footway kerb kinks sharply. Yellow stock and white trim replace cool, faintly blue paint. The sign’s black and gold are absent. Road grey and yellow lines are broadly right but bright and clean. Lighting cannot explain the finish swap. High on the pub corner using No. 41, the roundel and posts. Different tree cover and parked cars reveal more of the return. The source is already telephoto and the detail control is a reframe."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "mixed",
+          "colour": "mixed",
+          "observation": "Painted brick, black door, hanging sign and wrought bracket now identify the pub. The roundel, drain and smoother kerb line help. New triangular patches form a conspicuous sawtooth in the right gutter. The far terrace and planted margins remain bare. The black and gold sign is convincing. The wall is too bright white against the blue-grey photograph. The yellow lines are crisp and saturated and the distant brick pale. High at No. 41, the pub and posts. Telephoto framing and the lack of parked vehicles expose more pavement. Differences in direct light and canopy explain part of the wall colour."
+        }
+      ],
+      "snapshot": "land130",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "The bracket, gold sign, painted brick, hip and black door distinguish the pub at 4×. The kerb line is much straighter than in land128, but triangular bites in the right yellow paint and patches beside it still show. The far terrace is unusually exposed. The wall is cooler than in land129 but brighter than the reference even relative to the brick alongside. The distant stock and road look pale. The long lens, July tree shade and parked vehicles change how much street is visible.",
+      "patches": [
+        {
+          "surface": "pub wall",
+          "photo": {
+            "box": [
+              206,
+              272,
+              31,
+              72
+            ],
+            "rgb": [
+              127,
+              145,
+              166
+            ],
+            "y": 142.8,
+            "spread": 5
+          },
+          "land128": {
+            "box": [
+              183,
+              275,
+              13,
+              74
+            ],
+            "rgb": [
+              184,
+              165,
+              131
+            ],
+            "y": 166.9,
+            "spread": 25
+          }
+        },
+        {
+          "surface": "asphalt",
+          "photo": {
+            "box": [
+              201,
+              856,
+              130,
+              85
+            ],
+            "rgb": [
+              92,
+              90,
+              91
+            ],
+            "y": 90.5,
+            "spread": 4.7
+          },
+          "land128": {
+            "box": [
+              271,
+              856,
+              130,
+              85
+            ],
+            "rgb": [
+              125,
+              123,
+              126
+            ],
+            "y": 123.9,
+            "spread": 9.7
+          }
+        },
+        {
+          "surface": "pub wall",
+          "photo": {
+            "box": [
+              206,
+              272,
+              31,
+              72
+            ],
+            "rgb": [
+              127,
+              145,
+              166
+            ],
+            "y": 142.8,
+            "spread": 5
+          },
+          "land128": {
+            "box": [
+              183,
+              275,
+              13,
+              74
+            ],
+            "rgb": [
+              184,
+              165,
+              131
+            ],
+            "y": 166.9,
+            "spread": 25
+          },
+          "land129": {
+            "box": [
+              183,
+              275,
+              13,
+              74
+            ],
+            "rgb": [
+              211,
+              211,
+              211
+            ],
+            "y": 211,
+            "spread": 3.8
+          }
+        },
+        {
+          "surface": "asphalt",
+          "photo": {
+            "box": [
+              201,
+              856,
+              130,
+              85
+            ],
+            "rgb": [
+              92,
+              90,
+              91
+            ],
+            "y": 90.5,
+            "spread": 4.7
+          },
+          "land128": {
+            "box": [
+              271,
+              856,
+              130,
+              85
+            ],
+            "rgb": [
+              125,
+              123,
+              126
+            ],
+            "y": 123.9,
+            "spread": 9.7
+          },
+          "land129": {
+            "box": [
+              271,
+              856,
+              130,
+              85
+            ],
+            "rgb": [
+              125,
+              123,
+              126
+            ],
+            "y": 123.9,
+            "spread": 9.7
+          }
+        },
+        {
+          "surface": "pub wall",
+          "photo": {
+            "box": [
+              206,
+              272,
+              31,
+              72
+            ],
+            "rgb": [
+              127,
+              145,
+              166
+            ]
+          },
+          "land129": {
+            "box": [
+              183,
+              275,
+              13,
+              74
+            ],
+            "rgb": [
+              211,
+              211,
+              211
+            ]
+          },
+          "land130": {
+            "box": [
+              183,
+              275,
+              13,
+              74
+            ],
+            "rgb": [
+              194,
+              200,
+              207
+            ]
+          }
+        }
+      ]
+    },
+    "ct12": {
+      "views": [
+        "ct12",
+        "ct12-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The street face reads as a red industrial hall with tall opaque grids. The low dark metal fascia, white band, buff piers and reflective shop front are missing. The shelter, planted strip and paved parking return also disappear. Orange brick and alternating blue-grey and cream fills dominate in place of charcoal, off-white, buff and dark glass. An olive central verge replaces the pale surfaced strip. Some glass darkness comes from the real projecting canopy. High on the hall and parking side, moderate on exact alignment across the carriageways. The right-hand door is obscured in the August photo. No grade on other tenants or hidden doors."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "mixed",
+          "colour": "match",
+          "observation": "Four brick piers, circular details, metal roof edge, white fascia and canopy now identify the store from the car park. The broad glazing still reads as opaque black. The grass median cuts into an area that appears paved and the tree cover is sparse. The change from industrial orange to light buff brick, white, dark grey and blue brings the main contrasts into agreement. The deeply shaded storefront still lacks blue reflections. High at the corner and across the entrance width. The side doors are concealed. Strong sun and reflected sky make glass a poor absolute colour reference."
+        }
+      ],
+      "snapshot": "land131",
+      "material": "mixed",
+      "colour": "match",
+      "observation": "Banding, medallions, canopy and shelter replace the industrial hall. Planting, glass divisions and lights read at 4×, but little is reflected beyond the dark lower panes. The green central strip still conflicts with hard surfacing. The right background is almost open. The cream band, buff piers, dark fascia, blue and red pylon and glazed shelter agree well. The sunny August scene has deeper shadows, reflected trees and a brighter ground. The side entrance is obscured."
+    },
+    "ct13": {
+      "views": [
+        "ct13",
+        "ct13-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The entrance alignment is present. The weathered boundary, capped piers, timber panels, dense canopy and crossing island give way to grass and exposed buildings. The road has no distinct cycle surfacing. Zoom shows a lodge behind the photographed boundary. Carriageway grey is close. Both muted-red strips and the pale, dark-stained stock-brick boundary are missing. The exposed red buildings do not stand in for the missing wall or deep green canopy. High on the Harrison Drive opening, moderate on station and pier setbacks. The foreground car obscures one separator. April leaf-out cannot establish species or finish of the concealed lodges."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "mixed",
+          "colour": "mixed",
+          "observation": "The separated red cycle strips, asphalt, signal island, timber gate and brick piers identify the drive. The wall has coarse mottling and regular pale joints. The photo shows finer stained masonry with a distinct coping. A thin roadside verge is missing. The red cycleway and grey road are convincing. The wall is still dark grey against pale yellow-green. The stripes are bright. Gaps in the trees reveal much more red brick. Good fit at the drive and signal. A car hides the lower separator. Even allowing for April leaf-out, the photo shows more screening of the lodge. The game has deeper cast shadows."
+        }
+      ],
+      "snapshot": "land131",
+      "material": "mixed",
+      "colour": "match",
+      "observation": "The gate, island, brick wall, grassy edge and cycle strips have returned. Full crowns partly screen the lodge. At 4× even courses and an abrupt dark base lack the wall’s irregular weathering. The exposed red range and open distance still alter the approach. The wall is now pale buff and the timber, muted pink lanes, green canopy and grey road are credible together. April leaf-out under cloud makes individual crown brightness unreliable. The drive and signal are good anchors.",
+      "patches": [
+        {
+          "surface": "main road",
+          "photo": {
+            "box": [
+              481,
+              795,
+              96,
+              51
+            ],
+            "rgb": [
+              143,
+              144,
+              144
+            ],
+            "y": 143.9,
+            "spread": 15.8
+          },
+          "land128": {
+            "box": [
+              481,
+              795,
+              96,
+              51
+            ],
+            "rgb": [
+              152,
+              148,
+              147
+            ],
+            "y": 148.8,
+            "spread": 7.9
+          }
+        },
+        {
+          "surface": "main road",
+          "photo": {
+            "box": [
+              481,
+              795,
+              96,
+              51
+            ],
+            "rgb": [
+              143,
+              144,
+              144
+            ],
+            "y": 143.9,
+            "spread": 15.8
+          },
+          "land128": {
+            "box": [
+              481,
+              795,
+              96,
+              51
+            ],
+            "rgb": [
+              152,
+              148,
+              147
+            ],
+            "y": 148.8,
+            "spread": 7.9
+          },
+          "land129": {
+            "box": [
+              481,
+              795,
+              96,
+              51
+            ],
+            "rgb": [
+              152,
+              148,
+              147
+            ],
+            "y": 148.8,
+            "spread": 7.9
+          }
+        }
+      ]
+    },
+    "ct14": {
+      "views": [
+        "ct14",
+        "ct14-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Chimney rhythm, stock brick and projecting pale bays are recognisable. The flat caps, arched lintels and plain soffits differ from the low hipped caps, flat heads and dentils. The road lacks the speed cushion and single yellow edge. The left hedge is absent. Buff brick, white joinery and red doors are credible. Dark opaque panes and a pale slate roof lose the bright sash detail and deep grey roof. The empty left side admits much more light onto the road. High on street and direction. Exact unit and white dormer uncertain. Telephoto compression, parking and strong July shadows limit comparison at the base."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "mixed",
+          "colour": "match",
+          "observation": "Slate hips over the bays, paired flat heads, dormer, four-pot stacks, speed cushion and broken parking line improve the street. The right unit still shows a flat cap and curved heads, the upper roof looks smooth and eaves lack the fine tooth pattern. The stock brick, white sashes, red doors and darker bay caps agree well. The upper roof remains pale and the panes dark slate. The bright left road edge loses the hedge shadow. Good on the near two bays. The long lens and parked cars limit the exact changeover between house types and assignment of the dormer."
+        }
+      ],
+      "snapshot": "land131",
+      "material": "mixed",
+      "colour": "match",
+      "observation": "The bays have slate hips, paired red doors, four-pot stacks, dark dormer, parking line and cushion. At 4× the nearest right return retains flat caps and round heads, the eaves are plain and the roof smooth. The opposite hedge barely extends along the walk. Pale stock, white trim, reds and dark caps stay close. The roof and road look brighter and panes flatter. Sparse canopy gives little of the July shadow. Long-lens overlap and cars limit the point where the bay type changes.",
+      "patches": [
+        {
+          "surface": "upper stock",
+          "photo": {
+            "box": [
+              862,
+              86,
+              22,
+              83
+            ],
+            "rgb": [
+              196,
+              181,
+              147
+            ],
+            "y": 181.8,
+            "spread": 26.5
+          },
+          "land128": {
+            "box": [
+              853,
+              66,
+              19,
+              86
+            ],
+            "rgb": [
+              175,
+              156,
+              125
+            ],
+            "y": 157.3,
+            "spread": 20.4
+          }
+        },
+        {
+          "surface": "upper stock",
+          "photo": {
+            "box": [
+              862,
+              86,
+              22,
+              83
+            ],
+            "rgb": [
+              196,
+              181,
+              147
+            ],
+            "y": 181.8,
+            "spread": 26.5
+          },
+          "land128": {
+            "box": [
+              853,
+              66,
+              19,
+              86
+            ],
+            "rgb": [
+              175,
+              156,
+              125
+            ],
+            "y": 157.3,
+            "spread": 20.4
+          },
+          "land129": {
+            "box": [
+              853,
+              66,
+              19,
+              86
+            ],
+            "rgb": [
+              182,
+              167,
+              144
+            ],
+            "y": 169,
+            "spread": 20.7
+          }
+        }
+      ]
+    },
+    "ct15": {
+      "views": [
+        "ct15",
+        "ct15-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Stock brick and chimney runs establish the terrace. Two horizontal bands cross a plain gable, paired dormers are lost and tall pale bays replace small dark hipped bays. Flags and unmarked dry asphalt replace tarmac walks, paired yellows and patch repairs. The side brick is particularly close. The long frontage reads cream and red against honey yellow and dark frames. The nearest orange wall is uncertain. The road is too even to reproduce the dark and light patches in the winter photograph. High at the gable and pair, lower for the cropped right flank. The pin was shifted about 16 m. The January road is wet. Do not calibrate dry surfacing to it."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "match",
+          "colour": "match",
+          "observation": "Dormers, slate hip over a dark-framed bay, red strings, plain gable flank and patched asphalt with paired yellow lines read well. The lamp, 20 sign and pole help orientation. The gable mortar is strong, the hedge boxy and wires appear dotted in this still. The pale stock and red trim contrast well. A flank in shade is dark. The cropped right house reads yellower than the reference and the low dark fence below the gable is missing. High at the gable and eastern pair, weaker at the cropped right edge. The photograph shows wet January surfacing. Shallow highlights and exact asphalt brightness are uncertain."
+        }
+      ],
+      "snapshot": "land130",
+      "material": "match",
+      "colour": "match",
+      "observation": "The paired dormers, hipped window, red strings, plain flank, post and patched asphalt are strong. At 4× the dark frame and trim stay sharp. The bare frame by the gable, boxy hedge and thin broken-looking wires remain conspicuous in the still. Warm yellow stock and red strings work together. The shaded flank remains dark and the cropped right wall bright. January wet asphalt, reflected sky and bare trees explain much of the road difference.",
+      "patches": [
+        {
+          "surface": "east side",
+          "photo": {
+            "box": [
+              739,
+              192,
+              32,
+              93
+            ],
+            "rgb": [
+              124,
+              106,
+              79
+            ],
+            "y": 107.7,
+            "spread": 41.6
+          },
+          "land128": {
+            "box": [
+              674,
+              182,
+              32,
+              93
+            ],
+            "rgb": [
+              123,
+              108,
+              82
+            ],
+            "y": 109.5,
+            "spread": 18.3
+          }
+        },
+        {
+          "surface": "east side",
+          "photo": {
+            "box": [
+              739,
+              192,
+              32,
+              93
+            ],
+            "rgb": [
+              124,
+              106,
+              79
+            ],
+            "y": 107.7,
+            "spread": 41.6
+          },
+          "land128": {
+            "box": [
+              674,
+              182,
+              32,
+              93
+            ],
+            "rgb": [
+              123,
+              108,
+              82
+            ],
+            "y": 109.5,
+            "spread": 18.3
+          },
+          "land129": {
+            "box": [
+              674,
+              182,
+              32,
+              93
+            ],
+            "rgb": [
+              103,
+              88,
+              68
+            ],
+            "y": 90.1,
+            "spread": 16.2
+          }
+        }
+      ]
+    },
+    "ct16": {
+      "views": [
+        "ct16",
+        "ct16-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The paired bays, brick gables and turning road fit. The bays have continuous red infill where the photo shows contrasting pale panels. Flagstones replace continuous pavement and a blocky hedge hides the near brick edge. Parking marks and the arched wall vent are missing. Stock brick and reddish bay divisions are recognisable. Red occupies too much of the front. Dark plates of glass and the very dark near hedge suppress the white joinery, yellow infill and burgundy foliage. Fewer trees expose more of the flats. High on Nos. 5–6 and Cobwebs, moderate at the hedge gap. Different spring foliage and sun matter. The street study had already used this photograph."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "mixed",
+          "colour": "mixed",
+          "observation": "Buff panels between framed windows, brick vent, railing, meter and bin restore the frontage. The arch shows a kink in the brick pattern at zoom. The hedge changes abruptly between faceted burgundy and green masses. A pale slab interrupts the asphalt near the meter. The local stock, red surrounds and teal bin look close. The road, boundary wall and windows read darker against the white trim. A hard shadow cuts across several finishes. High at Nos. 5 and 6. The gap in the hedge, blossom and bare tree change visibility. The photograph has already informed modelling."
+        }
+      ],
+      "snapshot": "land130",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "The buff infill, two attic lights, low railing, parking meter and slotted cover help. At 4× the vent has clear louvres and straight surrounding courses. The two angular hedge blocks, pale paving seam near the meter and simplified bin still stand out. Teal enamel, stock and white frames are closer. The dark frontage, red-brown hedge and cool asphalt still differ from the pale wall and mixed green and burgundy growth. April blossom, a bare plane and the reversed wall lighting restrict direct tint inference.",
+      "patches": [
+        {
+          "surface": "panels between levels",
+          "photo": {
+            "box": [
+              188,
+              613,
+              31,
+              12
+            ],
+            "rgb": [
+              178,
+              169,
+              140
+            ],
+            "y": 169.1,
+            "spread": 24.4
+          },
+          "land128": {
+            "box": [
+              221,
+              611,
+              31,
+              21
+            ],
+            "rgb": [
+              60,
+              32,
+              28
+            ],
+            "y": 37.4,
+            "spread": 25
+          }
+        },
+        {
+          "surface": "panels between levels",
+          "photo": {
+            "box": [
+              188,
+              613,
+              31,
+              12
+            ],
+            "rgb": [
+              178,
+              169,
+              140
+            ],
+            "y": 169.1,
+            "spread": 24.4
+          },
+          "land128": {
+            "box": [
+              221,
+              598,
+              22,
+              11
+            ],
+            "rgb": [
+              59,
+              31,
+              27
+            ],
+            "y": 36.9,
+            "spread": 3
+          },
+          "land129": {
+            "box": [
+              221,
+              598,
+              22,
+              11
+            ],
+            "rgb": [
+              88,
+              80,
+              60
+            ],
+            "y": 80.3,
+            "spread": 9.4
+          }
+        }
+      ]
+    },
+    "ct17": {
+      "views": [
+        "ct17",
+        "ct17-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land128",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The receding road and hedge are present. Plain asphalt occupies the patterned crossing and broad flags replace the darker path by the hedge. At 4× the hedge is an opaque rectangular face lacking woody stems, individual leaves and the narrow dark gate. The warm pink-brown crossing is cool grey. The hedge is nearly black against mottled olive, with much less variation. The distant roofs are more conspicuous because mature cover is missing. Real overhead cloud and game backlighting differ. Moderate on the junction and hedge, low on the exact gate and lamp. The fitted heading differs from the approximate tag. Exclude the cones and temporary board visible during April works."
+      },
+      "earlier": [
+        {
+          "snapshot": "land129",
+          "material": "mismatch",
+          "colour": "mismatch",
+          "observation": "The lamps, signs and telegraph pole align well. The large pink herringbone table and black surfaced footway remain absent. Grey asphalt, long stone flags and a continuous buff edge fill their positions. Tall exposed branches now make repeated diamonds on the flat hedge and leaf sprays repeat conspicuously at zoom. Some fresh green breaks up the hedge, but it remains almost black against the spring growth. The cool grey junction lacks the broad dusty pink and warm buff foreground. Galvanised posts are convincing. High at the near lamp, sign and pole, moderate at the junction mouth. April growth, cloud and temporary cones cannot explain the missing pattern. This reference was already used in modelling."
+        }
+      ],
+      "snapshot": "land131",
+      "material": "mismatch",
+      "colour": "mismatch",
+      "observation": "Asphalt replaces the long flags. Lamps, sign backs and cabinets align well, and the distracting diamond branches have gone at 4×. The wide pink herringbone table in the April foreground remains entirely grey asphalt. The near hedge still has a clipped, planar top. Green hedge and silver posts are closer, but cool greys still occupy the broad warm pink and buff foreground. This grade compares the dated view only. Later cycle works and uncertain kerb registration call for a post-works reference before any changes. The cones and temporary board are excluded.",
+      "patches": [
+        {
+          "surface": "far hedge",
+          "photo": {
+            "box": [
+              630,
+              455,
+              105,
+              71
+            ],
+            "rgb": [
+              51,
+              60,
+              23
+            ],
+            "y": 55.5,
+            "spread": 41.2
+          },
+          "land128": {
+            "box": [
+              630,
+              455,
+              105,
+              71
+            ],
+            "rgb": [
+              12,
+              20,
+              13
+            ],
+            "y": 17.7,
+            "spread": 3.9
+          }
+        },
+        {
+          "surface": "crossing position",
+          "photo": {
+            "box": [
+              885,
+              763,
+              223,
+              87
+            ],
+            "rgb": [
+              179,
+              166,
+              157
+            ],
+            "y": 168.1,
+            "spread": 20.1
+          },
+          "land128": {
+            "box": [
+              885,
+              763,
+              223,
+              87
+            ],
+            "rgb": [
+              125,
+              123,
+              125
+            ],
+            "y": 123.1,
+            "spread": 9.9
+          }
+        },
+        {
+          "surface": "far hedge",
+          "photo": {
+            "box": [
+              630,
+              455,
+              105,
+              71
+            ],
+            "rgb": [
+              51,
+              60,
+              23
+            ],
+            "y": 55.5,
+            "spread": 41.2
+          },
+          "land128": {
+            "box": [
+              630,
+              455,
+              105,
+              71
+            ],
+            "rgb": [
+              12,
+              20,
+              13
+            ],
+            "y": 17.7,
+            "spread": 3.9
+          },
+          "land129": {
+            "box": [
+              630,
+              455,
+              105,
+              71
+            ],
+            "rgb": [
+              11,
+              16,
+              11
+            ],
+            "y": 14.6,
+            "spread": 14.8
+          }
+        },
+        {
+          "surface": "crossing position",
+          "photo": {
+            "box": [
+              885,
+              763,
+              223,
+              87
+            ],
+            "rgb": [
+              179,
+              166,
+              157
+            ],
+            "y": 168.1,
+            "spread": 20.1
+          },
+          "land128": {
+            "box": [
+              885,
+              763,
+              223,
+              87
+            ],
+            "rgb": [
+              125,
+              123,
+              125
+            ],
+            "y": 123.1,
+            "spread": 9.9
+          },
+          "land129": {
+            "box": [
+              885,
+              763,
+              223,
+              87
+            ],
+            "rgb": [
+              125,
+              123,
+              125
+            ],
+            "y": 123.1,
+            "spread": 9.9
+          }
+        },
+        {
+          "surface": "hedge",
+          "photo": {
+            "box": [
+              630,
+              455,
+              105,
+              71
+            ],
+            "rgb": [
+              51,
+              60,
+              23
+            ]
+          },
+          "land129": {
+            "box": [
+              630,
+              455,
+              105,
+              71
+            ],
+            "rgb": [
+              11,
+              16,
+              11
+            ]
+          },
+          "land131": {
+            "box": [
+              630,
+              455,
+              105,
+              71
+            ],
+            "rgb": [
+              38,
+              47,
+              20
+            ]
+          }
+        },
+        {
+          "surface": "crossing position",
+          "photo": {
+            "box": [
+              885,
+              763,
+              223,
+              87
+            ],
+            "rgb": [
+              179,
+              166,
+              157
+            ]
+          },
+          "land129": {
+            "box": [
+              885,
+              763,
+              223,
+              87
+            ],
+            "rgb": [
+              125,
+              123,
+              125
+            ]
+          },
+          "land131": {
+            "box": [
+              885,
+              763,
+              223,
+              87
+            ],
+            "rgb": [
+              125,
+              123,
+              125
+            ]
+          }
+        }
+      ]
+    },
+    "ct01-east": {
+      "views": [
+        "ct01-east"
+      ],
+      "status": "support",
+      "observation": "Eastern bank control for the Trinity Bridge scene. The final willow still stops above the water and the bank edge appears too deep.",
+      "relatedScene": "ct01"
+    },
+    "ct04-arch": {
+      "views": [
+        "ct04-arch",
+        "ct04-back"
+      ],
+      "status": "support",
+      "observation": "Arch and reverse inspection controls. The 2023 photograph locates the restored gateway. These angles do not give a separate score.",
+      "relatedScene": "ct04"
+    },
+    "ct07-ramp": {
+      "views": [
+        "ct07-ramp"
+      ],
+      "status": "support",
+      "observation": "Ramp control for the mapped crossing and rising deck. The original ramp lies in evening shade, limiting colour comparison.",
+      "relatedScene": "ct07"
+    },
+    "ct08-paving": {
+      "views": [
+        "ct08-paving"
+      ],
+      "status": "support",
+      "observation": "The final paving colour is closer than land129, but the raised strip and deep joint shadows still stand out.",
+      "relatedScene": "ct08"
+    },
+    "ct14-fit": {
+      "views": [
+        "ct14-fit"
+      ],
+      "status": "support",
+      "observation": "Street fit control. The first pass brought the flat white lintel and paired red doors closer to the dated source.",
+      "relatedScene": "ct14"
+    },
+    "ct-polar": {
+      "views": [
+        "ct-polar",
+        "ct-polar-4x",
+        "ct-polar-west",
+        "ct-polar-west-4x",
+        "ct-polar-ramp"
+      ],
+      "status": "support",
+      "observation": "Land129 improved the raised hood, recessed door leaves and two four-by-four lights. The 2016 street view is overcast. The model has stronger shadow. The east end needs a tall sash interrupting the stone string."
+    },
+    "ct-benet": {
+      "views": [
+        "ct-benet",
+        "ct-benet-walk",
+        "ct-benet-gate",
+        "ct-benet-4x"
+      ],
+      "status": "support",
+      "observation": "Land130 retained unobstructed thresholds, clear names, iron bases and distinct stock without baked shadows or people. The gutter still hid the roof slope at the gallery. Rear roof pitch is estimated."
+    },
+    "ct-sidney": {
+      "views": [
+        "ct-sidney",
+        "ct-sidney-4x",
+        "ct-sidney-entry"
+      ],
+      "status": "support",
+      "observation": "The entrance check is at a different angle. The lit backing behind clear glass in land130 produced flat beige panels where the photographs show dark reflective centres."
+    },
+    "ct-foster": {
+      "views": [
+        "ct-foster",
+        "ct-foster-4x",
+        "ct-foster-clock",
+        "ct-foster-side"
+      ],
+      "status": "support",
+      "observation": "The first modelled pass kept paired windows and improved timber doors, clock numerals and spire dormers. The oblique view showed brackets and curtains. Stripes on the pier, dark plinth, exaggerated red bands and a bare clock taper stood out. The controls use different framing."
+    }
+  }
+}

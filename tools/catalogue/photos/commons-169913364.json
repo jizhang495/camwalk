@@ -1,0 +1,110 @@
+{
+  "id": "commons-169913364",
+  "url": "https://commons.wikimedia.org/wiki/File:Chesterton,_New_Court,_Church_Street_-_geograph.org.uk_-_7898922.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7898922"
+  ],
+  "page": 169913364,
+  "photographer": "John Sutton",
+  "date": "2024-10-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "d4f93f410ddd268cb8dedf3656b1f2e4cc033660b086f131bea9d10fcb9c63ca",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Chesterton%2C_New_Court%2C_Church_Street_-_geograph.org.uk_-_7898922.jpg",
+  "width": 1280,
+  "height": 1024,
+  "views": {
+    "cambridgewalks/jx01": {
+      "name": "Chesterton, New Court from Church Street",
+      "targets": [
+        "w131311042",
+        "w131311055",
+        "w131311016"
+      ],
+      "cameraBlock": "B375",
+      "note": "Northwest down Church Street. Fit the stepped near gable of w131311042, w131311055 across the lawn and the small w131311016 return. The autumn foliage obscures part of the far wing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1508.98,-1323.85],
+        "view": [1503.5917710104745,-1333.439942041349],
+        "heading": 330.67,
+        "pitch": 0.0729,
+        "vfov": 52.67,
+        "zoom": 1.5501834322701378,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 4.5303801943361774
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "87f5e3274055c8acd62cef5a8a2b64c034b8755395decd8d0748e524cb2de7e1",
+          "elevation": 2.9103801943361773,
+          "at": "2026-12-29T09:14:00.232Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "8e77839314f3cb404b0efd044e77cf0f4b9e89890edfca2a5991326c0b965ff4",
+          "elevation": 2.9103801943361773,
+          "at": "2026-12-29T10:19:22.179Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 4.5303801943361774
+        },
+        {
+          "version": "land142",
+          "sha256": "8f851e7d22f2d53aef14b97bff5d56cf10ec05c0130a3d358c2e37f38389c936",
+          "elevation": 2.9103801943361773,
+          "at": "2026-12-29T10:31:43.200Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 4.5303801943361774
+        }
+      ],
+      "review": "jx01"
+    },
+    "cambridgewalks/jx01-4x": {
+      "name": "Chesterton, New Court from Church Street, 4×",
+      "targets": [
+        "w131311042"
+      ],
+      "cameraBlock": "B375",
+      "note": "Turn towards the New Court plaque, paired casement and lower edge of the dark gable boarding at the near corner of w131311042. Same road position.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1508.98,-1323.85],
+        "view": [1507.9887776365924,-1334.8052488892895],
+        "heading": 354.83,
+        "pitch": 0.148,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 4.5303801943361774
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "0b6ec619436aac506f700370d86746bb8d65b426a3a2b55695ec1831734509b3",
+          "elevation": 2.9103801943361773,
+          "at": "2026-12-29T09:14:01.218Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "f9b4cac94fb8049792729aab14f3260c0e94661239d8b5dd00a52d84c2a1dbe4",
+          "elevation": 2.9103801943361773,
+          "at": "2026-12-29T10:19:23.159Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 4.5303801943361774
+        },
+        {
+          "version": "land142",
+          "sha256": "74cc2f99c2ad01e2c4ae19429f2846f3be93667d4323c2d47489be3852eea1d4",
+          "elevation": 2.9103801943361773,
+          "at": "2026-12-29T10:31:44.161Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 4.5303801943361774
+        }
+      ],
+      "review": "jx01"
+    }
+  }
+}

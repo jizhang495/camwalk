@@ -1,0 +1,248 @@
+{
+  "id": "commons-157632616",
+  "url": "https://commons.wikimedia.org/wiki/File:Hotel_du_Vin_-_geograph.org.uk_-_7185745.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7185745"
+  ],
+  "page": 157632616,
+  "photographer": "N Chadwick",
+  "date": "2021-12-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "db690a4a1a726910f51980e8cb314df8f0b74e450366ac3428504889d46e6528",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/31/Hotel_du_Vin_-_geograph.org.uk_-_7185745.jpg",
+  "width": 684,
+  "height": 1024,
+  "views": {
+    "cambridgewalks/jx09": {
+      "name": "Hotel du Vin & Bistro along Trumpington Street",
+      "targets": [
+        "w134053933"
+      ],
+      "cameraBlock": "B623",
+      "note": "Looking north along the east pavement. Fit the paired flags, No. 17 fanlight, boards, window reveals and cropped Bistro arch. Geograph 7185745 was used to model this frontage.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [283.44,553.73],
+        "view": [281.2714155102651,542.9458801327655],
+        "heading": 348.63,
+        "pitch": 0.1493,
+        "vfov": 60.06,
+        "zoom": 1.3274436993112986,
+        "viewSize": [684,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.20645710989945
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "50f201a2d67e45beb04e80719e889f3fd3167226ed7595a58690d137ac223b71",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T09:17:50.663Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "af9d1beda55a493b74ed7b093755da17178afa1668854c365078586705e82f97",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T10:21:23.540Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 7.20645710989945
+        },
+        {
+          "version": "land142",
+          "sha256": "ee9624ad360b780593946d08c69fd54cc853692a51f132c510e125693bbb4920",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T10:33:30.676Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 7.20645710989945
+        }
+      ],
+      "review": "jx09"
+    },
+    "cambridgewalks/jx09-4x": {
+      "name": "Hotel du Vin, No. 17 entrance, 4×",
+      "targets": [
+        "w134053933"
+      ],
+      "cameraBlock": "B623",
+      "note": "Same stance and photograph. Inspect both boards, lanterns, the elliptical fanlight, sash guards and the step planters. The full flags are in the normal view.",
+      "parent": "jx09",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [283.44,553.73],
+        "view": [281.54688865160534,542.8941276575174],
+        "heading": 350.09,
+        "pitch": 0.1041,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [684,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.20645710989945
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "daaf00c5d798e48ff4793eb4d7ab47f8ca4295262f91fce1cb23c29e58e31141",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T09:18:04.909Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "1fb959808999f29739fd8af6cb7bb94d6719e125d2abeaaf4f5e0c4de8c9bf4f",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T10:21:24.401Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 7.20645710989945
+        },
+        {
+          "version": "land142",
+          "sha256": "74a3b222cf43af90791cfdfe7cf0a4ad60185bb34bd27a3627f2f4cc2ebf0434",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T10:33:31.556Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 7.20645710989945
+        }
+      ],
+      "review": "jx09"
+    },
+    "streets-k/kx-vin": {
+      "name": "Hotel du Vin & Bistro along Trumpington Street",
+      "targets": [
+        "w134053933"
+      ],
+      "cameraBlock": "B623",
+      "note": "Looking north along the east pavement. Fit the paired flags, No. 17 fanlight, boards, window reveals and cropped Bistro arch. Geograph 7185745 was used to model this frontage.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [283.44,553.73],
+        "view": [281.2714155102651,542.9458801327655],
+        "heading": 348.63,
+        "pitch": 0.1493,
+        "vfov": 60.06,
+        "zoom": 1.3274436993112986,
+        "viewSize": [684,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.20645710989945
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "7c0dcc5f46f31cc0e5f05bd5e9c1463aa8be072c79b9170009358a66d3f8a850",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T12:01:49.775Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "d03e4de88defd416fa93b1787a8f945a8834d9399fd41527a46ccc536c3d70b6",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T12:27:56.548Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 7.20645710989945
+        },
+        {
+          "version": "land146",
+          "sha256": "3d4d4548eea98a2e4849631dedecf27d638bff9b0708375075d87b15e484ff1d",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T12:44:21.160Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 7.20645710989945
+        }
+      ],
+      "review": "kx-vin"
+    },
+    "streets-k/kx-vin-4x": {
+      "name": "Hotel du Vin, No. 17 entrance, 4×",
+      "targets": [
+        "w134053933"
+      ],
+      "cameraBlock": "B623",
+      "note": "Same stance and photograph. Inspect both boards, lanterns, the elliptical fanlight, sash guards and the step planters. The full flags are in the normal view.",
+      "parent": "kx-vin",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [283.44,553.73],
+        "view": [281.54688865160534,542.8941276575174],
+        "heading": 350.09,
+        "pitch": 0.1041,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [684,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.20645710989945
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "74a3b222cf43af90791cfdfe7cf0a4ad60185bb34bd27a3627f2f4cc2ebf0434",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T12:01:50.675Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "1a194ff04b88427a6ee0d546dc185638472d7654f380ff1a9d881dd13c1b8a32",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T12:27:57.454Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 7.20645710989945
+        },
+        {
+          "version": "land146",
+          "sha256": "1a194ff04b88427a6ee0d546dc185638472d7654f380ff1a9d881dd13c1b8a32",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T12:44:22.092Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 7.20645710989945
+        }
+      ],
+      "review": "kx-vin"
+    },
+    "streets-k/kx-vin-coach": {
+      "name": "Hotel du Vin, coach passage and brick return",
+      "targets": [
+        "w134053933"
+      ],
+      "cameraBlock": "B623",
+      "note": "Same public stance, turned to the Bistro coach opening. Check near soffit joints and letter clearance. The original only covers the left jamb and part of this arch.",
+      "parent": "kx-vin",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [283.44,553.73],
+        "view": [285.6330472785892,542.9508282491709],
+        "heading": 11.5,
+        "pitch": 0.2405,
+        "vfov": 33,
+        "zoom": 2.590452498044323,
+        "viewSize": [684,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.20645710989945
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "fe139d3a5a6163a0fd8e97c79a2a29e72d1d591dbabaea79a782cfd26663bb28",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T12:02:04.667Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "65cb97af45ef24a9449006babf84374a0014623b2342b6adb79a219e0202a041",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T12:28:10.545Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 7.20645710989945
+        },
+        {
+          "version": "land146",
+          "sha256": "0df64609ca015be84a4a69e41572aa12d1286cdcd267ceb4872298fd1d034217",
+          "elevation": 5.58645710989945,
+          "at": "2026-12-29T12:44:34.675Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 7.20645710989945
+        }
+      ],
+      "review": "kx-vin"
+    }
+  }
+}

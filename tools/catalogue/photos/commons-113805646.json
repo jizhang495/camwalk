@@ -1,0 +1,161 @@
+{
+  "id": "commons-113805646",
+  "url": "https://commons.wikimedia.org/wiki/File:Cherry_Hinton_Road_at_7.30_on_a_Saturday_morning_-_geograph.org.uk_-_2964532.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2964532"
+  ],
+  "page": 113805646,
+  "photographer": "John Sutton",
+  "date": "2012-05-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.18886745633708,
+  "lon": 0.1388901261598677,
+  "recordedHeading": 270,
+  "sha256": "b19b686820c40ba9ecf96f126395f79c756342968d90cf68b7616f4cf41e5388",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Cherry_Hinton_Road_at_7.30_on_a_Saturday_morning_-_geograph.org.uk_-_2964532.jpg",
+  "width": 1024,
+  "height": 769,
+  "views": {
+    "photo-first/p058": {
+      "name": "Cherry Hinton Road at 7.30 on a Saturday morning",
+      "targets": [
+        "w436110099"
+      ],
+      "cameraBlock": "B742",
+      "fit": "partial",
+      "note": "Turn farther towards the bend to line up the end of the left terrace and the road vanishing point. Move slightly into the carriageway to retain the near right kerb. The developed site beyond the villas differs from the 2012 construction view.",
+      "crop": "contain",
+      "alignment": "At 286° the left villa row ends at the development site and the road recedes towards the bend. Compare the group, as individual bays and distant buildings are uncertain.",
+      "light": "The May 2012 morning photo has strong sun on the villas and tree shade across the road. The construction site has since changed.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 12
+      },
+      "camera": {
+        "pos": [1463,1677.5],
+        "view": [1452.4475462800594,1674.3942439747284],
+        "heading": 286.4,
+        "pitch": 0.096,
+        "vfov": 31.5,
+        "zoom": 2.7207362720613406,
+        "viewSize": [1180,886],
+        "eyeHeight": 1.62,
+        "eyeY": 13.312186321020128
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "f62d3b5b52843d1536dd060d3607c74f33805d3e4014d7a646d89f75ffe5c045",
+          "elevation": 11.692186321020127,
+          "when": "2026-12-27T22:07:34.947Z",
+          "optics": "Optics",
+          "key": "65398108afe30174641b74b93e6453cfa6294666e98d040d4a2d0f6167be8997",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "16b81a85c664c90056b816d1b3cf2709563490dde032080665c5768983c2b1cb",
+          "elevation": 11.692186321020127,
+          "when": "2026-12-28T00:52:35.355Z",
+          "optics": "Optics",
+          "key": "65398108afe30174641b74b93e6453cfa6294666e98d040d4a2d0f6167be8997",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "65394b411f02874a5df561162035d71d19da58ee97b60cfdae53add47765e263",
+          "elevation": 11.692186321020127,
+          "when": "2026-12-28T05:33:30.735Z",
+          "optics": "Optics",
+          "key": "65398108afe30174641b74b93e6453cfa6294666e98d040d4a2d0f6167be8997",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "aa8b1dc2abd2beb7294483b099771f0d98da7912b283ffc17f65bafa19795ae3",
+          "elevation": 11.692186321020127,
+          "when": "2026-12-28T06:17:41.850Z",
+          "optics": "Optics",
+          "key": "65398108afe30174641b74b93e6453cfa6294666e98d040d4a2d0f6167be8997",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "At 286° the left villa row ends at the development site and the road recedes towards the bend. Compare the group, as individual bays and distant buildings are uncertain. The May 2012 morning photo has strong sun on the villas and tree shade across the road. The construction site has since changed. Both rows show brick, but repeated flat fronts lose the projecting brick bays and broad pale window heads. Roof slopes are barely visible in game. Both roads are asphalt, with fewer lane markings in game. The revised asphalt retains sparse dashes in place of the turn arrows and the villa fronts still lack brick bays. The left row is predominantly pale yellow and white in game where red and orange brick surround white joinery in the photo. The asphalt is lighter even against the sunlit edge, with much less shade. The darker carriageway approaches the sunlit strip at left but the villa row remains pale yellow against the photographed orange red brick.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mismatch"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mismatch"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Restore the red brick bay fronts with pale lintels on the villa row immediately before the newer development.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Tree shade in early sunshine.",
+            "light": "shade",
+            "photo": {
+              "frames": [
+                [214,667,551,728]
+              ],
+              "rgb": [53,61,69]
+            },
+            "clean": {
+              "frames": [
+                [430,761,656,830]
+              ],
+              "rgb": [153,146,144],
+              "de00": 34.09
+            },
+            "paced": {
+              "frames": [
+                [430,761,656,830]
+              ],
+              "rgb": [125,123,125],
+              "de00": 23.59
+            }
+          }
+        ]
+      }
+    }
+  }
+}

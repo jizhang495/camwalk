@@ -1,0 +1,53 @@
+{
+  "id": "commons-165642024",
+  "url": "https://commons.wikimedia.org/wiki/File:Madingley_Road_out_of_Cambridge_-_geograph.org.uk_-_7685991.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7685991"
+  ],
+  "page": 165642024,
+  "photographer": "Hugh Venables",
+  "date": "2024-01-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "f6caa7a6c917a9c41d9972d9361571d48f154553ff2446f55eed58cbc6d32c8b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Madingley_Road_out_of_Cambridge_-_geograph.org.uk_-_7685991.jpg/960px-Madingley_Road_out_of_Cambridge_-_geograph.org.uk_-_7685991.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/r-w02-support-1": {
+      "name": "JJ Thomson Avenue",
+      "targets": [
+        "w1388399071"
+      ],
+      "cameraBlock": "B449",
+      "note": "Supporting citation for JJ Thomson Avenue (r-w02). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w02",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-1768.01,-948.39],
+        "view": [-1765.41,-959.08],
+        "heading": 13.67,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.747443799376487
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "4776ddabc007643076f85d9ad91df9caeb91f4d402ed4cf4239463364790c2bc",
+          "elevation": 12.127443799376486,
+          "when": "2026-12-27T18:45:16.552Z"
+        }
+      ]
+    }
+  }
+}

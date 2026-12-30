@@ -1,0 +1,93 @@
+{
+  "id": "commons-191316240",
+  "url": "https://commons.wikimedia.org/wiki/File:Ridgeway_cyclepath,_Eddington_-_geograph.org.uk_-_8286196.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8286196"
+  ],
+  "page": 191316240,
+  "photographer": "Hugh Venables",
+  "date": "2026-03-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "57e8ccf52b07debb31391be1d880c2b56fe895e7c30ac9afbe0f74a9babfd096",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Ridgeway_cyclepath%2C_Eddington_-_geograph.org.uk_-_8286196.jpg/960px-Ridgeway_cyclepath%2C_Eddington_-_geograph.org.uk_-_8286196.jpg",
+  "width": 960,
+  "height": 646,
+  "views": {
+    "cambridgewalks/jx-dobb": {
+      "name": "Dobb Way from the Ridgeway",
+      "targets": [
+        "w1302322198"
+      ],
+      "cameraBlock": "R007",
+      "note": "Supplemental 2026 control facing the other side of the Ridgeway. Camera position estimated from footprint perspective. The cleared ground between cycle stands and flats is under construction.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2224.87,-1880.57],
+        "view": [-2225.877664884706,-1891.523748740962],
+        "heading": 354.744,
+        "pitch": 0.0188,
+        "vfov": 52.16,
+        "zoom": 1.5676941383165885,
+        "viewSize": [960,646],
+        "eyeHeight": 1.62,
+        "eyeY": 18.924413231611254
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "c98e6adeb850caf21d1170664efaf0f38d4815a9b661955905a009783afe2a92",
+          "elevation": 17.304413231611253,
+          "at": "2026-12-29T09:29:39.377Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "e8107d59643c5917b10e011920ed3a6a53be604df53ab682cae6023a60a1e635",
+          "elevation": 17.304413231611253,
+          "at": "2026-12-29T10:26:59.084Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 18.924413231611254
+        }
+      ],
+      "review": "jx-dobb"
+    },
+    "cambridgewalks/jx-dobb-4x": {
+      "name": "Dobb Way from the Ridgeway, 4×",
+      "targets": [
+        "w1302322198"
+      ],
+      "cameraBlock": "R007",
+      "note": "Supplemental 2026 control facing the other side of the Ridgeway. Camera position estimated from footprint perspective. The cleared ground between cycle stands and flats is under construction.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2224.87,-1880.57],
+        "view": [-2223.0355437861226,-1891.4159564077754],
+        "heading": 9.6,
+        "pitch": 0.084,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,646],
+        "eyeHeight": 1.62,
+        "eyeY": 18.924413231611254
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "fddebb6afca309fd254eb5a15bac85fa60e7f65ab69f50f670ddcb80441551d6",
+          "elevation": 17.304413231611253,
+          "at": "2026-12-29T09:29:40.209Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "881e3bbcff58a13b06fe992439bb60dd833f344981b7a396d6ed0e4fbe613774",
+          "elevation": 17.304413231611253,
+          "at": "2026-12-29T10:26:59.920Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 18.924413231611254
+        }
+      ],
+      "review": "jx-dobb"
+    }
+  }
+}

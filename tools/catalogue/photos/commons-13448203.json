@@ -1,0 +1,72 @@
+{
+  "id": "commons-13448203",
+  "url": "https://commons.wikimedia.org/wiki/File:Housing_on_Chesterton_Road_-_geograph.org.uk_-_771189.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/771189"
+  ],
+  "page": 13448203,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-04-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "41ab4a0e2a8267331c4db5204b202052d403c1252316d7f53b99c045425a9150",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Housing_on_Chesterton_Road_-_geograph.org.uk_-_771189.jpg",
+  "width": 640,
+  "height": 489,
+  "views": {
+    "heldout-100/r-n15": {
+      "name": "Chesterton Road footpath",
+      "targets": [
+        "w1426200767"
+      ],
+      "cameraBlock": "G067",
+      "note": "Partial overlap. The photo faces the terrace across Chesterton Road while the game looks northeast towards the footbridge. Paired dormers between brick gables and the grey front locate the row beyond the hotel. The 2008 sunlight and 2012 winter sun both show the brick against pale trim. The 2020 road photo helps with road colour, while the wet 2022 dusk view only confirms details.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [161.51,-987.82],
+        "view": [170.83,-993.66],
+        "heading": 57.93,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.966097162365913
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "d7b55ba0bcd5591fd31d82c4c920ed3fac77e87505b797791e27a547054c7010",
+          "elevation": 2.346097162365913,
+          "when": "2026-12-27T18:44:47.019Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "Brick, pale bands and slate roofs read well, though the patterned arches above the upper windows are missing. The asphalt lacks the cycle strips, and the bridge views leave the foreground path uncertain. The red brick, cream trim, grey frontage and dark slate agree broadly in daylight. The road looks pale and lacks the red cycle lane visible in 2008 and 2020.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "match",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

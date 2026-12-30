@@ -1,0 +1,189 @@
+{
+  "id": "commons-176416639",
+  "url": "https://commons.wikimedia.org/wiki/File:The_eastern_approach_to_the_Tony_Carter_Cycle_Bridge_-_geograph.org.uk_-_8135998.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8135998"
+  ],
+  "page": 176416639,
+  "photographer": "John Sutton",
+  "date": "2025-08-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "251eff3d931d4f16e320f8e634ed835a9a9be1d25927bb2414b10d82d3c6df17",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/The_eastern_approach_to_the_Tony_Carter_Cycle_Bridge_-_geograph.org.uk_-_8135998.jpg/960px-The_eastern_approach_to_the_Tony_Carter_Cycle_Bridge_-_geograph.org.uk_-_8135998.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "courts/ct07": {
+      "name": "Tony Carter Cycle Bridge, eastern approach from Rustat Road",
+      "targets": [
+        "w5236371",
+        "w3709356",
+        "w23911334",
+        "w36884359",
+        "w1292461118"
+      ],
+      "cameraBlock": "B716",
+      "note": "Look west-northwest up the east ramp from Rustat Road. The pin falls south of the crossing. Fit the posts and bicycle markings to the foot of the ramp, and the portal roof to the measured change in height. Keep the lower walk and west approach separate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1674.16,951.68],
+        "view": [1663.4376268638966,949.2242487238794],
+        "heading": 282.9,
+        "pitch": -0.021,
+        "vfov": 44.8,
+        "zoom": 1.861674817166933,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 12.739242215156555
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "a14f4ff786bc48c3ab6b276da89e8efc16f5f8aeee8a697bf4b8af97433f884b",
+          "elevation": 11.119242215156554,
+          "at": "2026-12-29T05:22:10.497Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "93c08cc655680cbbb9086aa9b9162e0701e9e4766f6541da235e2a4785cd2342",
+          "elevation": 11.119242215156554,
+          "at": "2026-12-29T05:44:51.946Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 12.739242215156555
+        },
+        {
+          "version": "land130",
+          "sha256": "440ceaf2e4de605afd26b479c80567433d62ceaf46073b5e7befe08ac3f10467",
+          "elevation": 11.119242215156554,
+          "at": "2026-12-29T06:03:26.938Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 12.739242215156555
+        },
+        {
+          "version": "land131",
+          "sha256": "97faa18abab5e52d014b3fcbd29a2a309c870014bac6de0fe65a099843c4d8d2",
+          "elevation": 11.119242215156554,
+          "at": "2026-12-29T06:17:43.715Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 12.739242215156555
+        }
+      ],
+      "review": "ct07"
+    },
+    "courts/ct07-4x": {
+      "name": "Tony Carter Cycle Bridge, eastern portal · 4×",
+      "targets": [
+        "w5236371",
+        "w3709356"
+      ],
+      "cameraBlock": "B716",
+      "note": "Same position as ct07. Aim at (500,395) in the square photo to inspect the sloping deck, lane division and rails, canopy, strip lighting and A-shaped silhouette. The sky in the photograph is at sunset.",
+      "parent": "ct07",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1674.16,951.68],
+        "view": [1663.4811969437271,949.0412189773807],
+        "heading": 283.88,
+        "pitch": 0.05185,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 12.739242215156555
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "996d7fc3cac4ce62f92ada8c6ca9d38efbcd440b03acdca55fe6d4e42d758a83",
+          "elevation": 11.119242215156554,
+          "at": "2026-12-29T05:22:25.239Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "62fb7f4e2bf9a16b23ff324398c4b1f44f0e1e2e7d75c3d1fe544b522835e868",
+          "elevation": 11.119242215156554,
+          "at": "2026-12-29T05:45:05.302Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 12.739242215156555
+        },
+        {
+          "version": "land130",
+          "sha256": "3f4cfd54e1b27a99119bfe468b3eaa8a6e14edfc3f1b59cfdf81df20d2dbb99b",
+          "elevation": 11.119242215156554,
+          "at": "2026-12-29T06:03:40.903Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 12.739242215156555
+        },
+        {
+          "version": "land131",
+          "sha256": "0f88e2c504cf5fd2345622dd087748f00520998575d38b55029f0a291378905f",
+          "elevation": 11.119242215156554,
+          "at": "2026-12-29T06:17:57.423Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 12.739242215156555
+        }
+      ],
+      "review": "ct07"
+    },
+    "courts/ct07-ramp": {
+      "name": "Carter Bridge, ramp to shelter",
+      "targets": [
+        "w5236371",
+        "w3709356",
+        "w23911334",
+        "w36884359",
+        "w1292461118"
+      ],
+      "cameraBlock": "B716",
+      "note": "Supplementary walk or detail control. The credited photo shows the same site from a different angle. Do not count this as a separate reference or grade.",
+      "parent": "ct07",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1656.9,947.7],
+        "view": [1646.2396424590843,944.9876620601701],
+        "heading": 284.275,
+        "pitch": 0.0335,
+        "vfov": 60,
+        "zoom": 1.3290493291983525,
+        "viewSize": [960,600],
+        "eyeHeight": 1.62,
+        "eyeY": 13.534873858553759
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "87172142d252d799135f27eed0d79fd5cef51f07b13742a31bb6200a598237e8",
+          "elevation": 11.914873858553758,
+          "at": "2026-12-29T05:33:48.942Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "de3b7b4a058ac2565223cf24865db343de199b360d9ec588a262c2816125d6b9",
+          "elevation": 11.914873858553758,
+          "at": "2026-12-29T05:55:24.269Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 13.534873858553759
+        },
+        {
+          "version": "land130",
+          "sha256": "e6da1531898d880f2441f8dbe37516e045b488c537048d8f1bc1ba919a12b199",
+          "elevation": 11.914873858553758,
+          "at": "2026-12-29T06:11:25.101Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 13.534873858553759
+        },
+        {
+          "version": "land131",
+          "sha256": "2e668a7d3fa5eb24f4eb962a96ad5640410c39fb140d473c3291410ac1522dce",
+          "elevation": 11.914873858553758,
+          "at": "2026-12-29T06:18:24.028Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 13.534873858553759
+        }
+      ],
+      "review": "ct07-ramp"
+    }
+  }
+}

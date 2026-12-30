@@ -1,0 +1,30 @@
+{
+  "id": "commons-196583079",
+  "url": "https://commons.wikimedia.org/wiki/File:Demolition_complete_on_Regent_Street_-_geograph.org.uk_-_8352371.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8352371"
+  ],
+  "page": 196583079,
+  "photographer": "John Sutton",
+  "date": "2026-06-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.201889068147,
+  "lon": 0.12488016215333,
+  "sha256": "a1d21aca30ee6adce63925ac7f1391297eb4aa08c3436183cf7c9b369c26f507",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Demolition_complete_on_Regent_Street_-_geograph.org.uk_-_8352371.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "context/regent-196583079": {
+      "name": "Demolition complete on Regent Street",
+      "targets": [
+        "w44366388",
+        "w27421492"
+      ],
+      "note": "P048 context for later demolition on Regent Street. The specific demolished footprint has not been verified.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

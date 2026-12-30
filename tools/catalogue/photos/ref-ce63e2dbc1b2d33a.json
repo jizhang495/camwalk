@@ -1,0 +1,57 @@
+{
+  "id": "ref-ce63e2dbc1b2d33a",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.230028,0.0909309&heading=218.2&pitch=-6.30&fov=90&pano=VcFoc5FH2n7XsG0Lhpgv3A",
+  "photographer": "Google Street View · 225 Wellbrook Way",
+  "date": "2026-03",
+  "views": {
+    "heldout-100/r-n16": {
+      "name": "Wellbrook Way",
+      "targets": [
+        "w4076046"
+      ],
+      "cameraBlock": "B069",
+      "note": "Close comparison. The panorama is about 4 m behind the game. The gabled projection at left, the right canopy and the junction line up looking southwest. Both show strong sun on the right and a shaded left row. Glare washes out the right roof and the panorama blurs the closest blocks.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-1816.41,-2896.17],
+        "view": [-1823.21,-2887.53],
+        "heading": 218.2,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 15.32352937459946
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "628b7f56286f3b7d108515588a32f1e8dc93dacdc4fd6bb01cbe42a4a61abbdf",
+          "elevation": 13.703529374599459,
+          "when": "2026-12-27T18:46:04.726Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The yellow brick courses, flat roof units and block paving are credible. Narrow edging blocks have become a full repeated herringbone pavement. Glare limits a bond check on the drive. The sunlit wall and white joinery are close. Compared with the warm grey blocks at mid-distance, the game surface looks cool mauve even outside the shadow.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "match",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

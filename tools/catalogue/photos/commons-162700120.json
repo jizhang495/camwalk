@@ -1,0 +1,333 @@
+{
+  "id": "commons-162700120",
+  "url": "https://commons.wikimedia.org/wiki/File:Down_Malcolm_Street_-_geograph.org.uk_-_7485252.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7485252"
+  ],
+  "page": 162700120,
+  "photographer": "John Sutton",
+  "date": "2023-05-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "72096cce28a111c9a58e16faec51d5d3f2b71011e575348151d899423919b676",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Down_Malcolm_Street_-_geograph.org.uk_-_7485252.jpg/960px-Down_Malcolm_Street_-_geograph.org.uk_-_7485252.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "landmarks/malcolmeast": {
+      "name": "Malcolm Street, east terrace Nos. 16–24, left-hand sashes",
+      "targets": [
+        "w100322362",
+        "w100322364",
+        "w100322363",
+        "w100322372",
+        "w100322368",
+        "w100322366",
+        "w100322369",
+        "w100322370",
+        "w100322371"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "reference": "malcolmeast",
+      "fit": "estimated",
+      "note": "The nearest eastern sash is more likely No. 23. Do not grade No. 24 from this photograph.",
+      "inspectionCrops": [
+        [0,220,96,470],
+        [244,330,204,340]
+      ],
+      "optics": "Optics",
+      "camera": {
+        "pos": [307.9,-454.35],
+        "view": [310.03281113592783,-443.5587481422005],
+        "heading": 168.82,
+        "pitch": 0.0949,
+        "vfov": 33.24,
+        "zoom": 2.5706693132320653,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 3.9440456682443616
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "616e81f61b59e39dc56264cde5f05f2a02a4e2a4524fcca9de222cedc069121d",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T20:15:08.081Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "f98ca6a58f50c8d73572f60bc67fc8f40f0d71189a598b785260ad3d120b6c7f",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T20:20:55.303Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "1c762b1eece710452581ba462c00d4f4720fd53055cdf3081ced068a407768ed",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T20:49:59.853Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "6fcb97e8852c2615f724b8704248eae8a91aa08cc297a44ed6cda3a35701f50b",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T21:08:46.829Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "a5e901043730036c90ed7ccfd15d29546d93f9cd20032de14c8d4f7a48c9f838",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T21:29:21.170Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "15c7370abd6b2b6432f144eddfcfda257a9aabd6e00ce276692e015f98318e4b",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T21:41:00.631Z"
+        }
+      ],
+      "review": {
+        "observation": "Matched, 1× and 4× on both sides. The six-pot group is now separated at the east bend. The western clear wall patch now gives 95/90/84 against 99/98/89 in the photograph, with mean absolute vertical neighbour luma difference 6.7 against 7.6. The revised west mid-row stacks show less above the cornice than in March 2021, while the end stack at No. 11 remains taller. The recorded ridge and eave heights are preserved. Finer pot counts and placements are uncertain at this angle."
+      }
+    },
+    "landmarks/malcolmeast-1x": {
+      "name": "Malcolm Street, east terrace Nos. 16–24, left-hand sashes",
+      "targets": [
+        "w100322362",
+        "w100322364",
+        "w100322363",
+        "w100322372",
+        "w100322368",
+        "w100322366",
+        "w100322369",
+        "w100322370",
+        "w100322371"
+      ],
+      "cameraBlock": "B473",
+      "status": "Walking control",
+      "reference": "malcolmeast",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [307.9,-454.35],
+        "view": [310.03281113592783,-443.5587481422005],
+        "heading": 168.82,
+        "pitch": 0.0949,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.9440456682443616
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "b36a02427a5c288fd47cad443c647ab8e1425f880e8f1b6aecc8924d71f12e4b",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T20:15:09.944Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "d8e244ef2f05434fc581effdfb672c980bc622441bcfea5e3b29fa014f60b185",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T20:20:56.564Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "eb042d4d1ffdff848af870718e83b42b9fbc574fe6fd3d21a0f447435234838a",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T20:50:01.136Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "479405e008ee4bd7e278091db35ff068e8921e8ddaaf99aaa86ad113959e9f69",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T21:08:47.970Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "abca943c2e8a96d37343cf68e2d6b9e1482f10b768dbd8c1627b6de294af0233",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T21:29:22.152Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "d8d94b5d6392f3f1a103c7f31b814231a688d87c644fd8b57fb8c78c7e7a292e",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T21:41:15.127Z"
+        }
+      ]
+    },
+    "landmarks/malcolmeast-4x": {
+      "name": "Malcolm Street, east terrace Nos. 16–24, left-hand sashes",
+      "targets": [
+        "w100322362",
+        "w100322364",
+        "w100322363",
+        "w100322372",
+        "w100322368",
+        "w100322366",
+        "w100322369",
+        "w100322370",
+        "w100322371"
+      ],
+      "cameraBlock": "B473",
+      "status": "Zoom control",
+      "reference": "malcolmeast",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [307.9,-454.35],
+        "view": [310.03281113592783,-443.5587481422005],
+        "heading": 168.82,
+        "pitch": 0.0949,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.9440456682443616
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "d1ff43a029a166ecf9a17dc81308da2bb93ef9969f26280259c7a8bcc9d97d4b",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T20:15:10.885Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "34c1fd467db299eaf3935da1ad68883b4c2a096a5273e495ce8ceb98fd43b0e1",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T20:20:57.421Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "905cbfef562f49cea2ce0cbdb8e148886d8f0a9a25c07ff1ed5bcb37de54767f",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T20:50:01.838Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "86c5bc48e19d370e5c43b3eed09ee8ce6bfd8c2be29ba4204a6f14dc6bf56c57",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T21:08:59.538Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "30da621189eca7c64fb08e4dfce6ce81b496ca33fe6d8fc818236ba098cc34a0",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T21:29:34.750Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "30da621189eca7c64fb08e4dfce6ce81b496ca33fe6d8fc818236ba098cc34a0",
+          "elevation": 2.3240456682443615,
+          "at": "2026-12-28T21:41:16.035Z"
+        }
+      ]
+    },
+    "landmarks/malcolm-detail": {
+      "name": "Malcolm Street, east terrace Nos. 16–24, left-hand sashes",
+      "targets": [
+        "w100322362",
+        "w100322364",
+        "w100322363",
+        "w100322372",
+        "w100322368",
+        "w100322366",
+        "w100322369",
+        "w100322370",
+        "w100322371"
+      ],
+      "cameraBlock": "B473",
+      "status": "Supporting angle",
+      "reference": "malcolmeast",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [310.08,-455.69],
+        "view": [310.7208708563989,-444.7086847533905],
+        "heading": 176.66,
+        "pitch": 0.28,
+        "vfov": 26.999999999999996,
+        "zoom": 3.1961469266129363,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.881600326299668
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "40a3b5574df5b67a534e1711bf64ff1ae8ad5699e0cbdc4b2bb643e25bb0508c",
+          "elevation": 2.261600326299668,
+          "at": "2026-12-28T20:19:25.273Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "59f281f5a814f1b545c06cec857e6454b08174d13aa786008521e9327378b326",
+          "elevation": 2.261600326299668,
+          "at": "2026-12-28T20:22:31.685Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "32a02bd4e483d85725a1d65bfc9b1093a90ca2bc48c2caf16df996e93fe7bac1",
+          "elevation": 2.261600326299668,
+          "at": "2026-12-28T20:50:15.690Z"
+        }
+      ]
+    },
+    "heldout-100/h-e15": {
+      "name": "Malcolm Street",
+      "targets": [
+        "w100328270"
+      ],
+      "cameraBlock": "B473",
+      "note": "Close comparison. Both look nearly due south between the railed terraces to the bend and cupola beyond King Street. The photo is tighter, with scaffolding on the left. The May photo has soft cloud light and the game puts both rows in shade. The white sashes and two 2021 views help judge the brick independently of the changing sky and building work.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [310.08,-455.69],
+        "view": [310.72,-444.71],
+        "heading": 176.66,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.881600326299668
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "b9308c893fcf1e6b27ef350d18175a985594ef26631f4f44ba1be8b3a0f8c9f5",
+          "elevation": 2.261600326299668,
+          "when": "2026-12-27T18:48:13.314Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Both show brick courses and narrow flagged pavements, but the game repeats strong mortar outlines and clean slabs where repairs interrupt the real pavement and asphalt. Dormers are clear, with too little roof surface to judge the covering. Against the white sashes, the game brick looks deep brown where the terraces are a more muted grey-buff across the photos. The grey road, light paving and yellow lines are broadly plausible, with fresher paint in game.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

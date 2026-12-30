@@ -1,0 +1,241 @@
+{
+  "id": "geograph-7939432",
+  "url": "https://www.geograph.org.uk/photo/7939432",
+  "photographer": "Mr Addlepated (Commons credit Mr Ignavy)",
+  "date": "2024-11-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "4ab3d275c57984d115f6fbf43fd751a633712b0a7f673cb276262dbc1a1256b4",
+  "repoPath": "client/public/market-hill/145.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "landmarks/wizard": {
+      "name": "House of Wizard and Popeyes, east side of Market Hill",
+      "targets": [
+        "w1211948491",
+        "w1211948490",
+        "w1211948489"
+      ],
+      "cameraBlock": "B521",
+      "status": "Photo reference",
+      "reference": "wizard",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [127.32,-158.18],
+        "view": [137.75884749746228,-154.71150422737392],
+        "heading": 108.38,
+        "pitch": 0.0746,
+        "vfov": 59.99999999999999,
+        "zoom": 1.3290493291983525,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 5.444117131233217
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "d95d5d61b2081c23290ebe7cc004d3b939bc5c441e76753fa77a2a905224839c",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T19:49:13.533Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "621e38fde8acbdee34c167166d2653160d83d155ff89dd58e9ba7f6d0ea3f4c5",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T19:53:06.783Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "a583c74376272584e5f60e4b5bbe80e7339c3dcdf2a5667bdef683bd4832e3b7",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T20:09:21.017Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "ee2636e9bbea8c399f0bccd888b51aa1f2a061560d07761cc4067bc92f564623",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T20:30:49.552Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "2d5de0d65b0dff7e8640fb4aca0118b4ed73ff3208bb1bccd12221298a5cf2ef",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T20:47:06.091Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "fa07331ace4ef31d73b1dda41124af4e365f54d67d7ea35d9e4f4f3a54ff3afd",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T21:09:01.737Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. The product mix now reads as rows of books and boxes. The old close-up had smaller objects and garlands, but the reference is a late November Christmas display. Weak evidence for a permanent loss. The shell and rail are much clearer.\nThe land17 head-on and matched views confirm the rounded case edge, finer rack and lit head. Across the street the small goods are legible as groups, and the signs stay distinct. Compared with the November image the cases are tidier and the entrance darker. Reflections, displayed colours and daylight differ. The shopfront and posters are accepted."
+      }
+    },
+    "landmarks/wizard-1x": {
+      "name": "House of Wizard and Popeyes, east side of Market Hill",
+      "targets": [
+        "w1211948491",
+        "w1211948490",
+        "w1211948489"
+      ],
+      "cameraBlock": "B521",
+      "status": "Walking control",
+      "reference": "wizard",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [127.32,-158.18],
+        "view": [137.75884749746228,-154.71150422737392],
+        "heading": 108.38,
+        "pitch": 0.0746,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.444117131233217
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ab2b558d53f8b90d901986b825286b2989ef55147d481abf00b32d6e5da6508f",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T19:49:27.845Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "6a6a2c5dd6d42bb0f32d665cb6085ca38626fadd401569afdd9d940db7d5a6c4",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T19:53:07.710Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "023ade66142b05d1afa979387ee339caa31fe62c0ed84dda3bf6759e7d7727c9",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T20:09:22.389Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "c936ec50a3992ba7ca999423936c8b427a666d078d82b6992fbde5e1c93f3757",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T20:47:07.515Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "e1a05590b0c55dd591ab13c6e4fda1a1f890e64b73a601e3982efb4afb48bf45",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T21:09:02.953Z"
+        }
+      ]
+    },
+    "landmarks/wizard-4x": {
+      "name": "House of Wizard and Popeyes, east side of Market Hill",
+      "targets": [
+        "w1211948491",
+        "w1211948490",
+        "w1211948489"
+      ],
+      "cameraBlock": "B521",
+      "status": "Zoom control",
+      "reference": "wizard",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [127.32,-158.18],
+        "view": [137.75884749746228,-154.71150422737392],
+        "heading": 108.38,
+        "pitch": 0.0746,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.444117131233217
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "7b2566bc90decca3c11c3714fc63a57bdcb5e5df7e420dd2c43bfdc2faf19814",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T19:49:41.551Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "ab5d8c308bab05a6f8e089a8d0b6dc7630e70a45467a5161c6114925aa90ad0d",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T19:53:19.872Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "b42e1b3a3596281f77b44fe50ac2cc507cf8d9742821f7a4a981e9d8763784e0",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T20:09:36.986Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "6fbc66c577f002201bd29291a449d744860babedca3a23050919f68428e05533",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T20:30:50.443Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "3b11aaf874ab20f8f72cfd01c1540a2bdcadf6ce2dd87155597a5d23f3c78b0d",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T20:47:08.448Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "5af0c990a65bc701da8f32c77fd96de776d7a90d5df6e7b2dfb241c17e7a6022",
+          "elevation": 3.8241171312332165,
+          "at": "2026-12-28T21:09:13.449Z"
+        }
+      ]
+    },
+    "landmarks/wizard-stock": {
+      "name": "House of Wizard and Popeyes, east side of Market Hill",
+      "targets": [
+        "w1211948491",
+        "w1211948490",
+        "w1211948489"
+      ],
+      "cameraBlock": "B516",
+      "status": "Supporting angle",
+      "reference": "wizard",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [130.12,-158.12],
+        "view": [141.12,-158.12],
+        "heading": 90,
+        "pitch": 0.019,
+        "vfov": 39.00000000000001,
+        "zoom": 2.166864568823037,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.431748323440552
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "01253df49fa0261f0444b06867237ad91d97976884b79a343fda3499b6aa266a",
+          "elevation": 3.8117483234405523,
+          "at": "2026-12-28T20:19:22.832Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "6de399a7c740af1ef8094bd6971277b7d223327f3cd2e4ab1639273b63cb34fa",
+          "elevation": 3.8117483234405523,
+          "at": "2026-12-28T20:24:49.852Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "3cfc3ed2b37e31a6ca9834511d5cb335be474e64e45b721f0d15b3ced9def845",
+          "elevation": 3.8117483234405523,
+          "at": "2026-12-28T20:47:23.072Z"
+        }
+      ]
+    }
+  }
+}

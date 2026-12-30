@@ -1,0 +1,127 @@
+{
+  "id": "geograph-5032495",
+  "url": "https://www.geograph.org.uk/photo/5032495",
+  "photographer": "N Chadwick",
+  "date": "2016-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "bd7c24f0e9867659df95cc3f08debcede606135d9f7bac2ea21e4d13db609dc2",
+  "repoPath": "client/public/market-hill/43.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "pilot/market-157": {
+      "name": "Market Square toward Guildhall",
+      "targets": [
+        "w1212634130"
+      ],
+      "cameraBlock": "B521",
+      "fit": "approximate",
+      "note": "Looking towards Guildhall from the 2016 camera grid. The stone in the photograph is wet.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [95,-146],
+        "view": [104.77,-122.99],
+        "heading": 156.9940198485533,
+        "pitch": -0.115,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.826254596710205,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "15a092a5c7d520f1f89845f97a22563c8b98b7ba475552a7e026fbcc0cd9ead7",
+          "elevation": 4.206254596710205,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "242d5db18bc3505bd4b35c991eeef66420de13617a12b836b7fe4bf7481e7fb7",
+          "elevation": 4.206254596710205,
+          "status": "local"
+        }
+      ]
+    },
+    "pilot/market-granite": {
+      "name": "Market Square apron",
+      "targets": [
+        "w1212634130"
+      ],
+      "cameraBlock": "B521",
+      "fit": "approximate",
+      "note": "Reframed towards the setts under the 2016 camera. The wet surface limits comparison with the dry game.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [95,-146],
+        "view": [104.77,-122.99],
+        "heading": 156.9940198485533,
+        "pitch": -0.445,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.826254596710205,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "911f2e8dfb93071185590747d0aeaaf22371a465ff340c5626b8c3f734e28f4e",
+          "elevation": 4.206254596710205,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "d58730d5968276ab43d5d4439df0ce0fe7036091836701bb8518472681fb5860",
+          "elevation": 4.206254596710205,
+          "status": "local"
+        }
+      ]
+    },
+    "pilot/market-aisle": {
+      "name": "East aisle",
+      "targets": [
+        "w1212634130"
+      ],
+      "cameraBlock": "B521",
+      "fit": "approximate",
+      "note": "Supplementary view on the drainage axis. The photographer stood farther west.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [117.3,-156],
+        "view": [121,-126],
+        "heading": 172.9690267008482,
+        "pitch": -0.12,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.561875488758088,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8cc7c85dd45aae249f956276e38cffb8b35fb092880ed3c5707deca87f8941ee",
+          "elevation": 3.941875488758088,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "e2c71e717b4e4da5104ec0aec71cfcb3231c1707ba1301f3267317fa207d2be5",
+          "elevation": 3.941875488758088,
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

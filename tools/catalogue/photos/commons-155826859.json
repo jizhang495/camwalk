@@ -1,0 +1,381 @@
+{
+  "id": "commons-155826859",
+  "url": "https://commons.wikimedia.org/wiki/File:Behind_St_Andrew_the_Great_Church_-_geograph.org.uk_-_7023928.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7023928"
+  ],
+  "page": 155826859,
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [960,1129],
+  "sha256": "e23023ec29b948cacfc0b3959ffa71752781a7bda6ecaf50179329b617df7831",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Behind_St_Andrew_the_Great_Church_-_geograph.org.uk_-_7023928.jpg/960px-Behind_St_Andrew_the_Great_Church_-_geograph.org.uk_-_7023928.jpg",
+  "width": 960,
+  "height": 1129,
+  "views": {
+    "architecture/a01": {
+      "name": "Behind St Andrew the Great Church",
+      "targets": [
+        "w135595981",
+        "w40937938",
+        "w137152218"
+      ],
+      "cameraBlock": "B548",
+      "fit": "partial",
+      "note": "Looking north between the church’s southwest return and Lion Yard. The narrow paved aisle, lamp, colonnade and gabled stone projection are the anchors. Trees obscure most upper work. Verify the west tower profile and street sightline first.",
+      "archivePos": [264.315,-102.562],
+      "geotagShiftMetres": 10.98,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [273.36,-96.34],
+        "view": [273.95486694283255,-107.32390337358834],
+        "heading": 3.1,
+        "pitch": 0.1421,
+        "vfov": 58.45,
+        "zoom": 1.3715643598873597,
+        "viewSize": [960,1129],
+        "eyeHeight": 1.62,
+        "eyeY": 6.7152490901947015
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "066e0a1120460fcccc6ce94e140a4ae33e626df61c715d95b4f86485b6c7b6d3",
+          "elevation": 5.095249090194701,
+          "at": "2026-12-28T23:11:56.679Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "3ad719a85af44ab18d290d6646b0a659ce0c48a1fcb31dbb644b6b55b07ecd42",
+          "elevation": 5.095249090194701,
+          "at": "2026-12-28T23:26:16.770Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "7e4163881118a97cd8b277f29b97dec14d7adf1940d488566ead8e775d3e1990",
+          "elevation": 5.095249090194701,
+          "at": "2026-12-28T23:53:46.039Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "6b3dafcf9aac1040081a11884c9bd8bb6f9dab6e63b58b87683d1e072a09c9ee",
+          "elevation": 5.095249090194701,
+          "at": "2026-12-29T00:07:48.664Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "c82f1b467a31176b5918634c78bd3f0eca45dc11dd9711a2fe65306445126cbf",
+          "elevation": 5.095249090194701,
+          "at": "2026-12-29T00:28:56.018Z"
+        },
+        {
+          "version": "land109",
+          "sha256": "c47e2c49d14d6da3cece201619fabfde12cb7411ed309ac0a60c5f2f65b6756f",
+          "elevation": 5.095249090194701,
+          "at": "2026-12-29T00:41:31.507Z"
+        }
+      ],
+      "review": "a01"
+    },
+    "architecture/a01-b": {
+      "name": "Behind St Andrew the Great Church",
+      "targets": [
+        "w135595981",
+        "w40937938",
+        "w137152218"
+      ],
+      "cameraBlock": "B548",
+      "fit": "partial",
+      "note": "From the same church path, move 0.63 m toward Lion Yard and turn a little right. Retain the near west corner on the right and put the distant gap closer to the centre. The low two-light gable and trees are missing in the first frame.",
+      "archivePos": [264.315,-102.562],
+      "geotagShiftMetres": 10.39,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [272.73,-96.46],
+        "view": [274.09914142800676,-107.37446067151811],
+        "heading": 7.15,
+        "pitch": 0.139,
+        "vfov": 58.95,
+        "zoom": 1.3576276919058319,
+        "viewSize": [960,1129],
+        "eyeHeight": 1.62,
+        "eyeY": 6.725560839176178
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "0c19737049bc0d9a8f8432f904a6d1348e52dde060604ab054b9435be283dfc9",
+          "elevation": 5.105560839176178,
+          "at": "2026-12-28T23:22:11.084Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "52f1c027878aab294ef89c89e56de82009a6494573725041b747097adf533244",
+          "elevation": 5.105560839176178,
+          "at": "2026-12-28T23:26:17.667Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "c67c15b28b332e9ffbb18a15d21347ac1699ef65735b262788024d5571cad8cd",
+          "elevation": 5.105560839176178,
+          "at": "2026-12-28T23:56:27.006Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "8b4a83c6b52dcf74090aeef90f75a8d62561e2bda147f02cb68285c7bf0b9c23",
+          "elevation": 5.105560839176178,
+          "at": "2026-12-29T00:08:16.551Z"
+        }
+      ],
+      "review": "a01-b"
+    },
+    "architecture/a01-c": {
+      "name": "Behind St Andrew the Great Church",
+      "targets": [
+        "w135595981",
+        "w40937938",
+        "w137152218"
+      ],
+      "cameraBlock": "B548",
+      "fit": "partial",
+      "note": "Looking north between the church’s southwest return and Lion Yard. The narrow paved aisle, lamp, colonnade and gabled stone projection are the anchors. Trees obscure most upper work. Verify the west tower profile and street sightline first.",
+      "control": true,
+      "archivePos": [264.315,-102.562],
+      "geotagShiftMetres": 10.98,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [272.6,-101],
+        "view": [275.1342836934425,-111.70408362080339],
+        "heading": 13.32,
+        "pitch": 0.0842,
+        "vfov": 35.91,
+        "zoom": 2.36791604026331,
+        "viewSize": [960,1129],
+        "eyeHeight": 1.62,
+        "eyeY": 6.651246132850646
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "492c9893ab93ea8da918ea812cc86206579f541d840df8611fd854d5ef476c62",
+          "elevation": 5.0312461328506455,
+          "at": "2026-12-28T23:30:40.147Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "eea3f27d178856ab66f4a12a5107bb6f68fa3856d905e4e271a6edd55fea1c50",
+          "elevation": 5.0312461328506455,
+          "at": "2026-12-28T23:56:27.956Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "c15a376dddc1d2a52a8b51b3b4f479ad3cc2800f646e67c185f51d65deea1b61",
+          "elevation": 5.0312461328506455,
+          "at": "2026-12-29T00:08:17.506Z"
+        }
+      ],
+      "review": "a01-b"
+    },
+    "architecture/a01-d": {
+      "name": "Behind St Andrew the Great Church",
+      "targets": [
+        "w135595981",
+        "w40937938",
+        "w137152218"
+      ],
+      "cameraBlock": "B548-U3",
+      "fit": "partial",
+      "note": "Looking north between the church’s southwest return and Lion Yard. The narrow paved aisle, lamp, colonnade and gabled stone projection are the anchors. Trees obscure most upper work. Verify the west tower profile and street sightline first.",
+      "control": true,
+      "archivePos": [264.315,-102.562],
+      "geotagShiftMetres": 10.98,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [274.67,-106.15],
+        "view": [276.0296162441454,-117.06565131674039],
+        "heading": 7.1,
+        "pitch": 0.16,
+        "vfov": 59.7,
+        "zoom": 1.3371213797682808,
+        "viewSize": [960,1129],
+        "eyeHeight": 1.62,
+        "eyeY": 6.263554615974421
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "cd4383e36ab7c7ea6cd9c1d837e2a3f84387ec7e0b0c05f5fa64403bf8dae19b",
+          "elevation": 4.643554615974421,
+          "at": "2026-12-28T23:39:32.717Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "ce362bb2f0131d70d941da74cb27937a7d6775a77933a8ce5a3a3d9d0e01731f",
+          "elevation": 4.643554615974421,
+          "at": "2026-12-28T23:53:47.033Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "ead51ebdd7823e864175d71e4b8c00abbf40937817fcbb161d71a425ffb15e16",
+          "elevation": 4.643554615974421,
+          "at": "2026-12-29T00:07:49.657Z"
+        },
+        {
+          "version": "land109",
+          "sha256": "cf7c434c5667037cca7fdb838ef0aee165694c18e1b374c3e69ec94b894715e6",
+          "elevation": 4.643554615974421,
+          "at": "2026-12-29T00:41:32.513Z"
+        }
+      ],
+      "review": "a01-d"
+    },
+    "architecture/a01-d-4x": {
+      "name": "Behind St Andrew the Great Church",
+      "targets": [
+        "w135595981",
+        "w40937938",
+        "w137152218"
+      ],
+      "cameraBlock": "B548-U3",
+      "fit": "partial",
+      "note": "Looking north between the church’s southwest return and Lion Yard. The narrow paved aisle, lamp, colonnade and gabled stone projection are the anchors. Trees obscure most upper work. Verify the west tower profile and street sightline first.",
+      "control": true,
+      "archivePos": [264.315,-102.562],
+      "geotagShiftMetres": 10.98,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [274.67,-106.15],
+        "view": [276.0296162441454,-117.06565131674039],
+        "heading": 7.1,
+        "pitch": 0.16,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.263554615974421
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "134bf2dd73413366ff7c648bde303d5fcf518e8c28e08bbdcba916d325f4b05a",
+          "elevation": 4.643554615974421,
+          "at": "2026-12-29T00:05:15.243Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "4939b1c7edd2a45a99ab12846e4421f07c85523289a06f2bd6c5ab8de9ace1ba",
+          "elevation": 4.643554615974421,
+          "at": "2026-12-29T00:07:51.006Z"
+        }
+      ],
+      "review": "a01-d-4x"
+    },
+    "finishes/a01": {
+      "name": "Behind St Andrew the Great Church",
+      "targets": [
+        "w135595981",
+        "w40937938",
+        "w137152218"
+      ],
+      "cameraBlock": "B548",
+      "fit": "partial",
+      "note": "Looking north between the church’s southwest return and Lion Yard. The narrow paved aisle, lamp, colonnade and gabled stone projection are the anchors. Trees obscure most upper work. Verify the west tower profile and street sightline first.",
+      "archivePos": [264.315,-102.562],
+      "geotagShiftMetres": 10.98,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [273.36,-96.34],
+        "view": [273.95486694283255,-107.32390337358834],
+        "heading": 3.1,
+        "pitch": 0.1421,
+        "vfov": 58.45,
+        "zoom": 1.3715643598873597,
+        "viewSize": [960,1129],
+        "eyeHeight": 1.62,
+        "eyeY": 6.7152490901947015
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "c8580ac62e197daf093098ffc1a660937d65777fc3f2fe173626223be4fc9719",
+          "elevation": 5.095249090194701,
+          "at": "2026-12-29T01:26:55.817Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "e9814e3476e1582f8a3b9fdba2cc318ce648f54c6f71b2bd5d70baad3c3537e2",
+          "elevation": 5.095249090194701,
+          "at": "2026-12-29T01:39:08.416Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "b4701ec64bb45cdc8bd178b5829d3ce1159c0d0c12c2e47286a8d3ca5e7e61b1",
+          "elevation": 5.095249090194701,
+          "at": "2026-12-29T02:06:45.279Z"
+        }
+      ],
+      "review": "a01"
+    },
+    "finishes/a01-d": {
+      "name": "Behind St Andrew the Great Church",
+      "targets": [
+        "w135595981",
+        "w40937938",
+        "w137152218"
+      ],
+      "cameraBlock": "B548-U3",
+      "fit": "partial",
+      "note": "Looking north between the church’s southwest return and Lion Yard. The narrow paved aisle, lamp, colonnade and gabled stone projection are the anchors. Trees obscure most upper work. Verify the west tower profile and street sightline first.",
+      "control": true,
+      "archivePos": [264.315,-102.562],
+      "geotagShiftMetres": 10.98,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [274.67,-106.15],
+        "view": [276.0296162441454,-117.06565131674039],
+        "heading": 7.1,
+        "pitch": 0.16,
+        "vfov": 59.7,
+        "zoom": 1.3371213797682808,
+        "viewSize": [960,1129],
+        "eyeHeight": 1.62,
+        "eyeY": 6.263554615974421
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "17e19a847db9daad44963cf1e837c723cb6b95ac772a7c7d3791019ced3635ba",
+          "elevation": 4.643554615974421,
+          "at": "2026-12-29T01:27:11.880Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "3cabbc47f12b338b2d3f685d2a620da1c88036a10b3fde0db0b084835dc170ec",
+          "elevation": 4.643554615974421,
+          "at": "2026-12-29T01:39:09.422Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "771613f442baeac864399dd394d3d23871801c2e07c3d3c684a53b864df10816",
+          "elevation": 4.643554615974421,
+          "at": "2026-12-29T01:51:08.835Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "39ffbb62c096c9fd60aaf8b69a8c7ed4994d38e8f0e658a630d4cd8835c589d0",
+          "elevation": 4.643554615974421,
+          "at": "2026-12-29T02:06:46.318Z"
+        }
+      ],
+      "review": "a01"
+    }
+  }
+}

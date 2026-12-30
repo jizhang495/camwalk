@@ -1,0 +1,140 @@
+{
+  "id": "commons-13534520",
+  "url": "https://commons.wikimedia.org/wiki/File:Another_former_pub_in_Gwydir_Street_-_geograph.org.uk_-_854154.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/854154"
+  ],
+  "page": 13534520,
+  "photographer": "Keith Edkins",
+  "date": "2008-06-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "47df4e3178916a628368ccef73887fc03de7be5fac1197672ea82e3d61d862a3",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Another_former_pub_in_Gwydir_Street_-_geograph.org.uk_-_854154.jpg",
+  "inferred": true,
+  "width": 640,
+  "height": 480,
+  "views": {
+    "masonry/gwydir": {
+      "name": "Gwydir Street · Nos. 105 and 103",
+      "targets": [
+        "w4678100",
+        "w860363266",
+        "w860363283"
+      ],
+      "cameraBlock": "B574",
+      "note": "All three look more golden than the photograph. The 2008 view is only 640 × 480. The entrance next door and the parked car differ, so judge the exposed wall at No. 105.",
+      "crop": {
+        "detailCentre": [0.254,0.248],
+        "detailZoom": 3.45,
+        "detailAspectAt1440": 1.63
+      },
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1487.856,237.6],
+        "view": [1486.0145658815657,232.9514388906387],
+        "heading": 338.3899999999997,
+        "pitch": 0.048869219055841226,
+        "vfov": 30.44,
+        "zoom": 2.8203411484711265,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 10.240442610740661,
+        "rollDeg": 0.25
+      },
+      "captures": [
+        {
+          "version": "scan",
+          "sha256": "27c26f983492d60cb3263c587f4fd269a69df719f4f4983b731da411ceeaa0d1",
+          "elevation": 8.62044261074066,
+          "status": "local"
+        },
+        {
+          "version": "first",
+          "sha256": "ae6fea85067fb6c983fc4ffa8c69fce596e83afe223cbf8394f118f2247bae4e",
+          "elevation": 8.62044261074066,
+          "status": "local"
+        },
+        {
+          "version": "calibrated",
+          "sha256": "d5075bfa2bd5cf55860127d01c04cd3a8c97ffabba544c26999085de86dbf8fa",
+          "elevation": 8.62044261074066,
+          "status": "local"
+        },
+        {
+          "version": "repacked",
+          "sha256": "95503e7af61f9a5f1b3ad6144784a68ced7a134e30c24c81fdd078c7fedb6238",
+          "elevation": 8.62044261074066,
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "The original scan has a slight edge. The broken mortar edges and uneven brick faces beside the upper sash look most convincing in the scan. The calibrated version comes close, but the vertical joints repeat too evenly. The first pass is closer in contrast and too smooth in texture.",
+        "materialRank": {
+          "scan": 1,
+          "first": 3,
+          "calibrated": 2,
+          "repacked": 1
+        },
+        "wallContrast": {
+          "percent": {
+            "scan": 25.5,
+            "first": 12.5,
+            "calibrated": 24.8,
+            "photo": 17
+          },
+          "normalisedPatches": [
+            [0.2828125,0.15208333333333332,0.1015625,0.15416666666666667],
+            [0.1328125,0.06458333333333334,0.0421875,0.21458333333333332],
+            [0.125,0.4875,0.0328125,0.23541666666666666],
+            [0.2765625,0.5104166666666666,0.0234375,0.21041666666666667]
+          ],
+          "resolution": "640 × 480"
+        }
+      }
+    },
+    "horizon/gwydir": {
+      "name": "Gwydir Street · 103–105 · gwydir",
+      "targets": [
+        "w4678100",
+        "w860363266",
+        "w860363283"
+      ],
+      "cameraBlock": "B574",
+      "fit": "approximate",
+      "note": "Camera tilt, light and street activity are estimates. Compare the buff brick and darker joints beside the former Brewers Arms.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1487.856,237.6],
+        "view": [1486.0145658815657,232.9514388906387],
+        "heading": 338.3899999999997,
+        "pitch": 0.048869219055841226,
+        "vfov": 30.44,
+        "zoom": 2.8203411484711265,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 10.240442610740661,
+        "rollDeg": 0.25
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "d5075bfa2bd5cf55860127d01c04cd3a8c97ffabba544c26999085de86dbf8fa",
+          "elevation": 8.62044261074066,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "c5e5a8ae14178c5e7f12329ff98e97f9b6f779d2246d7763c866e564cd4734ae",
+          "elevation": 8.62044261074066,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    }
+  }
+}

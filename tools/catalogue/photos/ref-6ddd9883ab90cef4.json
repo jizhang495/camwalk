@@ -1,0 +1,44 @@
+{
+  "id": "ref-6ddd9883ab90cef4",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.197722,0.122677&heading=85.41&pitch=-6.30&fov=90&pano=wt3Ovb5Zht82qiL0p4EEYA",
+  "photographer": "Google Street View",
+  "views": {
+    "heldout-100/r-s18-support-4": {
+      "name": "Saxon Street",
+      "targets": [
+        "w4040788"
+      ],
+      "cameraBlock": "B656",
+      "note": "Supporting citation for Saxon Street (r-s18). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s18",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [353.93,698.56],
+        "view": [364.89,697.68],
+        "heading": 85.41,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.730967437922956
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "14ce86792aec7b39e855f341cb6b4c7332264676c7f39a065652ad4e67e60ca5",
+          "elevation": 6.110967437922956,
+          "when": "2026-12-27T18:48:49.579Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "14ce86792aec7b39e855f341cb6b4c7332264676c7f39a065652ad4e67e60ca5",
+          "elevation": 6.110967437922956,
+          "when": "2026-12-27T19:19:33.322Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

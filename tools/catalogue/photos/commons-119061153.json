@@ -1,0 +1,58 @@
+{
+  "id": "commons-119061153",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Market_place_-_geograph.org.uk_-_3586508.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3586508"
+  ],
+  "page": 119061153,
+  "photographer": "David Dixon",
+  "date": "2013-08-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "253846d50f04441e1116e4d7fa9137440de5c2d9994b973bdce13e8931417ccd",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Cambridge_Market_place_-_geograph.org.uk_-_3586508.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "entrances/en-marks-north": {
+      "name": "Marks & Spencer, 6–11 Market Hill, north range across the market",
+      "targets": [
+        "w229680560"
+      ],
+      "cameraBlock": "B544",
+      "note": "Estimated fit to cornice lines at the south-west corner of the square. The former white building with green awnings is No. 12, by 2022 repainted red.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [81.3,-127.3],
+        "view": [87.11119168478717,-136.63970295045087],
+        "heading": 31.89,
+        "pitch": -0.07136,
+        "vfov": 46.1,
+        "zoom": 1.8033320652281704,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.020616903305053
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "a2fd63533be1e4247aa72bc7a37a22a3c2d9ffb11b72ed936ad305a44d9d465a",
+          "elevation": 4.400616903305053,
+          "at": "2026-12-29T03:40:10.550Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "7ca8b8bf68031da330b898c0f041377c988d9a5b379439e69c07457c8bee5107",
+          "elevation": 4.400616903305053,
+          "at": "2026-12-29T03:49:51.094Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "bb114832fcd77611225799b3d66453f355270fc2ac996568966a878a86f4dc2c",
+          "elevation": 4.400616903305053,
+          "at": "2026-12-29T04:12:18.852Z"
+        }
+      ],
+      "review": "en-marks-door"
+    }
+  }
+}

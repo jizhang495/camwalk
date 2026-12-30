@@ -1,0 +1,53 @@
+{
+  "id": "commons-151239665",
+  "url": "https://commons.wikimedia.org/wiki/File:Victoria_Road_and_St_Luke%27s_-_geograph.org.uk_-_6557137.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6557137"
+  ],
+  "page": 151239665,
+  "photographer": "John Sutton",
+  "date": "2020-08-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "4ad749cbf7e0522628346148d284c431a8446b3256a4d24b43ce142731cc430b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/09/Victoria_Road_and_St_Luke%27s_-_geograph.org.uk_-_6557137.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "heldout-100/r-n14-support-3": {
+      "name": "Victoria Road",
+      "targets": [
+        "w386808585"
+      ],
+      "cameraBlock": "B355",
+      "note": "Supporting citation for Victoria Road (r-n14). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n14",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-244.45,-1294.65],
+        "view": [-233.83,-1297.51],
+        "heading": 74.93,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.720157712101937
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "2006701c7005506885eaffa26037128da415232cbe3dcd80c74a33174bf0125b",
+          "elevation": 11.100157712101936,
+          "when": "2026-12-27T18:48:25.427Z"
+        }
+      ]
+    }
+  }
+}

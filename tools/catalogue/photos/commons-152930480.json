@@ -1,0 +1,231 @@
+{
+  "id": "commons-152930480",
+  "url": "https://commons.wikimedia.org/wiki/File:Coniston_Road_-_southwards_-_geograph.org.uk_-_6745102.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6745102"
+  ],
+  "page": 152930480,
+  "photographer": "John Sutton",
+  "date": "2021-02-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "0a8be2b2e8fe1cd6687f0fa5197267d9892d65955d26fc88f5c5cd1f8188a132",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Coniston_Road_-_southwards_-_geograph.org.uk_-_6745102.jpg",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-k/kx06": {
+      "name": "Coniston Road southwards",
+      "targets": [
+        "w4235904",
+        "w171783426",
+        "w171783430",
+        "w171783427",
+        "w171783440",
+        "w171783431"
+      ],
+      "cameraBlock": "B752",
+      "note": "Look south from the paved head of the close. Fit Nos. 7 and 6 at left, No. 12 at right and the nearest west verge tree. Lamp and parking are checks, not alignment anchors.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2024.06,1675.31],
+        "view": [2022.2861473300147,1686.1660327332404],
+        "heading": 189.28,
+        "pitch": 0.04416,
+        "vfov": 44.92,
+        "zoom": 1.856155353705211,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 5.3448154994845405
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "7965f989d936d4f7c14b44b275937d28cafd5c21c354fbdf97376378af03c988",
+          "elevation": 3.7248154994845404,
+          "at": "2026-12-29T12:04:09.567Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "3fe29df7886c62dc69fea48bbea36d4d4192e72f8f523596f0166ddc3ecd3249",
+          "elevation": 3.7248154994845404,
+          "at": "2026-12-29T12:24:02.696Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 5.3448154994845405
+        },
+        {
+          "version": "land146",
+          "sha256": "5ff343399a13cf706e40e33ac5d28420c2c1e86cf4a7c03fddbaa5b801a40589",
+          "elevation": 3.7248154994845404,
+          "at": "2026-12-29T12:39:41.509Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 5.3448154994845405
+        },
+        {
+          "version": "land147",
+          "sha256": "afdaeb2b9c7239dc11e3b86f89b9697bd62906993459c6caa15c247c68b47fd7",
+          "elevation": 3.7248154994845404,
+          "at": "2026-12-29T12:52:01.331Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 5.3448154994845405
+        },
+        {
+          "version": "land148",
+          "sha256": "fa1ceddddc2aaa5ae38a896e86a3843043664b9787dbdda00429e0b26a646e35",
+          "elevation": 3.7248154994845404,
+          "at": "2026-12-29T13:02:47.705Z",
+          "script": "952b2d7ac6e50bd706be85f20a5f2e8db44d2bda7fa010f3a9d1d7263319cf4e",
+          "lockedEye": 5.3448154994845405
+        },
+        {
+          "version": "land152",
+          "sha256": "09941bf043e8e2dd8df05a077dd6d20c163e9211a716454a650adfc75f7a4779",
+          "elevation": 3.7248154994845404,
+          "at": "2026-12-29T13:35:56.769Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 5.3448154994845405
+        }
+      ],
+      "review": "kx06"
+    },
+    "streets-k/kx06-4x": {
+      "name": "Coniston Road southwards, east-side houses and lamp, 4×",
+      "targets": [
+        "w4235904",
+        "w171783426",
+        "w171783430",
+        "w171783427"
+      ],
+      "cameraBlock": "B752",
+      "note": "Same turning head. Aim at photo (239,281) on the end gable and bays of No. 6, including the lamp and No. 7.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [2024.06,1675.31],
+        "view": [2025.7959472370437,1686.1721584959068],
+        "heading": 170.92,
+        "pitch": 0.11135,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 5.3448154994845405
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "1bf4fe82f83b972804ad52a50a8b56d6a3751ff120c1230807b211e2a4a17899",
+          "elevation": 3.7248154994845404,
+          "at": "2026-12-29T12:04:10.451Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "840eb2a53a7d167f933dbe51624dfeeb0a8bb03d839995809d0847d9746d137d",
+          "elevation": 3.7248154994845404,
+          "at": "2026-12-29T12:24:03.590Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 5.3448154994845405
+        },
+        {
+          "version": "land146",
+          "sha256": "16dafa75bb219296d4d42fe91e82a478316b1fd5a9ad6332aa8806ea738622cc",
+          "elevation": 3.7248154994845404,
+          "at": "2026-12-29T12:39:42.450Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 5.3448154994845405
+        },
+        {
+          "version": "land147",
+          "sha256": "7c79872f43339316f7e3a0494db7969681adac8a81a8a2ff91c7968818b5d310",
+          "elevation": 3.7248154994845404,
+          "at": "2026-12-29T12:52:02.232Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 5.3448154994845405
+        },
+        {
+          "version": "land148",
+          "sha256": "032b445f4a0faaf8b060146a9f0b9265f4ce22a7d4a7859dc6275bf9b2e4ae21",
+          "elevation": 3.7248154994845404,
+          "at": "2026-12-29T13:02:48.619Z",
+          "script": "952b2d7ac6e50bd706be85f20a5f2e8db44d2bda7fa010f3a9d1d7263319cf4e",
+          "lockedEye": 5.3448154994845405
+        },
+        {
+          "version": "land152",
+          "sha256": "559e231ca2f1699ea4e320808d1101ab40cf746a1f2633564f7c03bc33831875",
+          "elevation": 3.7248154994845404,
+          "at": "2026-12-29T13:35:57.652Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 5.3448154994845405
+        }
+      ],
+      "review": "kx06"
+    },
+    "streets-k/kx06-turn": {
+      "name": "Coniston Road, northbound reverse view along the verge",
+      "targets": [
+        "w4235904",
+        "w171783426",
+        "w171783430",
+        "w171783427",
+        "w171783440",
+        "w171783431"
+      ],
+      "cameraBlock": "B752",
+      "note": "Reverse view from the road intended for crown, kerb and parked car clearance.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [2017.55,1695.75],
+        "view": [2019.4601299543363,1684.9171147168656],
+        "heading": 10,
+        "pitch": 0.106,
+        "vfov": 65,
+        "zoom": 1.20446210596358,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 5.315941480696201
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "4c1709676f045aece5f002b09803c55aa56ecf7094a6fd1c210d65bd9b3ededa",
+          "elevation": 3.6959414806962005,
+          "at": "2026-12-29T12:34:22.180Z"
+        },
+        {
+          "version": "land146",
+          "sha256": "fc5e0fe03ea93cbb8682739ee19e0f716f7df9444a6c142722746aca8574ba54",
+          "elevation": 3.6959414806962005,
+          "at": "2026-12-29T12:49:16.822Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 5.315941480696201
+        },
+        {
+          "version": "land147",
+          "sha256": "00ce222503b189993e829378461b47590aa945bd4f3bc816bf38227c2fbe4f92",
+          "elevation": 3.6959414806962005,
+          "at": "2026-12-29T12:53:41.123Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 5.315941480696201
+        },
+        {
+          "version": "land148",
+          "sha256": "865a3e076ff3bed6af3101826bd0f3305ed94ff3f57478922d1d1008792f1cae",
+          "elevation": 3.6959414806962005,
+          "at": "2026-12-29T13:03:32.630Z",
+          "script": "952b2d7ac6e50bd706be85f20a5f2e8db44d2bda7fa010f3a9d1d7263319cf4e",
+          "lockedEye": 5.315941480696201
+        },
+        {
+          "version": "land152",
+          "sha256": "d6f75e02334cb400b958b023ab8ec0400a7004f6a64fec4033132f5bf09ba819",
+          "elevation": 3.6959414806962005,
+          "at": "2026-12-29T13:36:09.898Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 5.315941480696201
+        }
+      ],
+      "review": "kx06"
+    }
+  }
+}

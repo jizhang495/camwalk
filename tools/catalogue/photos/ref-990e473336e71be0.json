@@ -1,0 +1,57 @@
+{
+  "id": "ref-990e473336e71be0",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.2008168,0.0945204&heading=285.88&pitch=-6.30&fov=90&pano=YJ7IqrSukzcjwObyo8sSZg",
+  "photographer": "Google Street View · 1 Penarth Place",
+  "date": "2026-04",
+  "views": {
+    "heldout-100/r-w13": {
+      "name": "Penarth Place",
+      "targets": [
+        "w3997851"
+      ],
+      "cameraBlock": "B607",
+      "note": "Close comparison. Both look west-northwest out of Penarth Place across Gough Way. The garage between two houses and the verge locate the crossing. Ballard’s older view looks north along Gough Way. The cloudy panorama has lower contrast than the game. The trees obscure parts of the left house. Compare unshaded road and the upper floors on the right.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-1571.01,354.2],
+        "view": [-1581.59,351.19],
+        "heading": 285.88,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.213855946362021
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "2e2166358c85082d0219b40bb73350a622d32ce1ca603ceacdd65d629592b5fa",
+          "elevation": 5.593855946362021,
+          "when": "2026-12-27T18:48:42.794Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The junction has asphalt, a grass strip and a separate path. The game straightens the rounded kerb. It shows brick and garage doors opposite, but loses the dark panels between windows and the projecting tiled slope above the ground floor. Warm brick and white garage doors are plausible. The game puts bright white across a larger part of the upper floor, loses deep brown panels and makes the road and roofs much lighter.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

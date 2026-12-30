@@ -1,0 +1,161 @@
+{
+  "id": "commons-132432767",
+  "url": "https://commons.wikimedia.org/wiki/File:Cromwell_Rd_-_geograph.org.uk_-_4844961.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4844961"
+  ],
+  "page": 132432767,
+  "photographer": "N Chadwick",
+  "date": "2015-10-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.202934143165336,
+  "lon": 0.14673621020638922,
+  "recordedHeading": 202,
+  "sha256": "0257cb9366f95db05f3830a4edcf8b74e541a08bbabde19acbc51264703c4149",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/55/Cromwell_Rd_-_geograph.org.uk_-_4844961.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "photo-first/p032": {
+      "name": "Cromwell Rd",
+      "targets": [
+        "w1014648364"
+      ],
+      "cameraBlock": "B576",
+      "fit": "partial",
+      "note": "Move back towards the junction and use the two hipped ends west of the bend to set the lens. Aim lower to show more road. The left verge and parked cars are uncertain.",
+      "crop": "contain",
+      "alignment": "The road bends left past hipped ends in both views. Different setbacks, planting and parked cars make individual pairs uncertain.",
+      "light": "Cloudy autumn light in 2015 flattens the road and walls compared with the bright, dry render.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 12
+      },
+      "camera": {
+        "pos": [2003.1,114],
+        "view": [1998.191824055792,123.84427797762228],
+        "heading": 206.5,
+        "pitch": 0.005,
+        "vfov": 38.5,
+        "zoom": 2.1972870471486483,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 7.2034386211633645
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "d3bdabdd5261d8b6bd861a017540814fc4ed1dc06d6fad574ff88748cba6ed30",
+          "elevation": 5.583438621163364,
+          "when": "2026-12-27T22:09:00.562Z",
+          "optics": "Optics",
+          "key": "f8484417eda540963a35e91c11c1ea301d7b273d1d7f9c701c2f76a06934ba5f",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "79ab76eddc6d311a826e5840cccfb9018141002ed481a14d89cfc1fe2bcd687d",
+          "elevation": 5.583438621163364,
+          "when": "2026-12-28T00:51:31.441Z",
+          "optics": "Optics",
+          "key": "f8484417eda540963a35e91c11c1ea301d7b273d1d7f9c701c2f76a06934ba5f",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "59e1d3e5bf44854a54db78b7e13baac5fb6b5d0f78242f40fa27736837d8605b",
+          "elevation": 5.583438621163364,
+          "when": "2026-12-28T05:32:28.458Z",
+          "optics": "Optics",
+          "key": "f8484417eda540963a35e91c11c1ea301d7b273d1d7f9c701c2f76a06934ba5f",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "e23fd66a18c1d40b1b6f975a32d74f08b03e6fe6cdb133e14f0db8ef90b220d7",
+          "elevation": 5.583438621163364,
+          "when": "2026-12-28T06:16:37.956Z",
+          "optics": "Optics",
+          "key": "f8484417eda540963a35e91c11c1ea301d7b273d1d7f9c701c2f76a06934ba5f",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The road bends left past hipped ends in both views. Different setbacks, planting and parked cars make individual pairs uncertain. Cloudy autumn light in 2015 flattens the road and walls compared with the bright, dry render. Buff brick and brown hipped roofs recur, but smooth pale ends interrupt the run in game. Fine roof joints cannot be compared. The asphalt lacks the gutter, repairs and paired edge lines. The revised road still lacks the patched drainage strip and paired lines following the bend. The brown hips and some muted buff masonry agree. White end walls stand out and the road is much lighter relative to the footway. The cooler grey brings the road closer to the overcast photo, though the pale end walls still break up the buff row.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "match"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Carry the kerbside drainage strip and paired yellow lines through the bend if still present.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Overcast autumn at the bend.",
+            "light": "diffuse",
+            "photo": {
+              "frames": [
+                [79,323,252,391]
+              ],
+              "rgb": [132,130,131]
+            },
+            "clean": {
+              "frames": [
+                [211,632,467,718]
+              ],
+              "rgb": [166,159,155],
+              "de00": 10.5
+            },
+            "paced": {
+              "frames": [
+                [211,632,467,718]
+              ],
+              "rgb": [144,140,139],
+              "de00": 3.94
+            }
+          }
+        ]
+      }
+    }
+  }
+}

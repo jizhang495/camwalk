@@ -1,0 +1,200 @@
+{
+  "id": "commons-118039977",
+  "url": "https://commons.wikimedia.org/wiki/File:Sainsbury%27s,_Sidney_Street,_Cambridge,_Frith_then_^_now_-_geograph.org.uk_-_3524777.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3524777"
+  ],
+  "page": 118039977,
+  "photographer": "Barry Lawson",
+  "date": "2013-06-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "9caa7ed048b5b771e8c7c567d1690aa432cfd25637183229288e556ba746b371",
+  "repoPath": "client/public/sidney-north/grocer.jpg",
+  "width": 1920,
+  "height": 1440,
+  "views": {
+    "landmarks/grocer": {
+      "name": "Sainsbury’s, Sidney Street opposite Sidney Sussex College",
+      "targets": [
+        "w13864475"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "reference": "grocer",
+      "fit": "estimated",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/3524777"
+      },
+      "camera": {
+        "pos": [160.12,-364.67],
+        "view": [160.26782493783062,-353.6709933272247],
+        "heading": 179.23,
+        "pitch": 0.2728,
+        "vfov": 55.56,
+        "zoom": 1.4565973399236785,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.965448915064336
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "e117a6cda0ef7296ed90f1989a2a61f14b85cabb84af5002894d9689c33b7fd1",
+          "elevation": 4.345448915064336,
+          "at": "2026-12-28T20:00:12.789Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "53402d101fbdce930ebf7f57677d18dd17e30bd2e1e48288bee50957c7bb1929",
+          "elevation": 4.345448915064336,
+          "at": "2026-12-28T20:05:09.524Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "4cae24ccdf1bf2e4c0e5f19ea41a68f84382fde0c4a326df31e5c21c0abd55ed",
+          "elevation": 4.345448915064336,
+          "at": "2026-12-28T20:26:56.744Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. The sculpted dark keystones above the semicircular lights now read as narrow V marks. The floral frieze and nuanced masonry above the red insets are weaker. The new dark shop glazing is closer to the dated view. The old duplicated sign was an artefact.\nCompared land15 grocer, 1×, 4× and grocer-door against land0 and both primary photographs. The cut-out entrance is open to the sliding doors, the crests stay legible above the seven arches, and the globe, angled peach display, shelf ends and film now read in depth. The other contributor’s smaller wisteria restores the view along the street. There is no duplicate sign, fake room or stray wall over the door. The game is more shaded, the glass darker and the shield faces and posters simplified. The brick road, lack of trolley stacks and historical differences in the neighbouring tenancies are outside this frontage’s scope."
+      }
+    },
+    "landmarks/grocer-1x": {
+      "name": "Sainsbury’s, Sidney Street opposite Sidney Sussex College",
+      "targets": [
+        "w13864475"
+      ],
+      "cameraBlock": "B473",
+      "status": "Walking control",
+      "reference": "grocer",
+      "fit": "estimated",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/3524777"
+      },
+      "camera": {
+        "pos": [160.12,-364.67],
+        "view": [160.26782493783062,-353.6709933272247],
+        "heading": 179.23,
+        "pitch": 0.2728,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.965448915064336
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "383c07b5352915b2bd207a378942f0c7de59d060d26cf54dda9572742adad188",
+          "elevation": 4.345448915064336,
+          "at": "2026-12-28T20:00:28.918Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "e22b3d6261e6f4af8600ff7c4dae2b78b2c5f612a4136a091b411670a0656384",
+          "elevation": 4.345448915064336,
+          "at": "2026-12-28T20:05:10.751Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "da26c757b2916554676edb9338a6eb9e4cdd6a054dae829d1c9ee3a2bbc69d5c",
+          "elevation": 4.345448915064336,
+          "at": "2026-12-28T20:27:19.914Z"
+        }
+      ]
+    },
+    "landmarks/grocer-4x": {
+      "name": "Sainsbury’s, Sidney Street opposite Sidney Sussex College",
+      "targets": [
+        "w13864475"
+      ],
+      "cameraBlock": "B473",
+      "status": "Zoom control",
+      "reference": "grocer",
+      "fit": "estimated",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/3524777"
+      },
+      "camera": {
+        "pos": [160.12,-364.67],
+        "view": [160.26782493783062,-353.6709933272247],
+        "heading": 179.23,
+        "pitch": 0.2728,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.965448915064336
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a60e53a17e7b933488525998e3a30e76b63f264181c4d25c7feb8fba3ebd599e",
+          "elevation": 4.345448915064336,
+          "at": "2026-12-28T20:00:43.279Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "466dba1b2b8985fb1bd8a5dc78f171ddf13f8f2672a890d646dc2231e4d3c1fa",
+          "elevation": 4.345448915064336,
+          "at": "2026-12-28T20:05:11.652Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "37aa25839f948458d9cd635f4b64290f54d36004b5c6db96ecfa15e547e57cbb",
+          "elevation": 4.345448915064336,
+          "at": "2026-12-28T20:27:21.661Z"
+        }
+      ]
+    },
+    "landmarks/grocer-door": {
+      "name": "Sainsbury’s, Sidney Street opposite Sidney Sussex College",
+      "targets": [
+        "w13864475"
+      ],
+      "cameraBlock": "B473",
+      "status": "Supporting angle",
+      "reference": "grocer",
+      "fit": "estimated",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/3524777"
+      },
+      "camera": {
+        "pos": [166.1,-349.7],
+        "view": [155.24027593106672,-347.948888025673],
+        "heading": 260.84,
+        "pitch": 0.11,
+        "vfov": 58.00000000000001,
+        "zoom": 1.3842945302226262,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.797828059699386
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "796d09a38afdd6a61a368693e4fceb5f336cf8c762bc88b6dabe30f9897e3229",
+          "elevation": 4.177828059699386,
+          "at": "2026-12-28T20:00:45.359Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "e3533b937524469dcf9de9e6569c825a3ee853014dd9923771ce4fc28ac824d0",
+          "elevation": 4.177828059699386,
+          "at": "2026-12-28T20:05:23.960Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "3cd2df2b63081260201660b8be048387cb9c47843419804c0f47889d29acd85e",
+          "elevation": 4.177828059699386,
+          "at": "2026-12-28T20:27:22.777Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "commons-157393594",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_University_Press_site_-_geograph.org.uk_-_7164557.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7164557"
+  ],
+  "page": 157393594,
+  "photographer": "Mr Ignavy",
+  "date": "2022-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "33b87dd3ee3a727658daae61c5587d248e561496443a1ab71787f8c1b2e959ce",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Cambridge_University_Press_site_-_geograph.org.uk_-_7164557.jpg/1280px-Cambridge_University_Press_site_-_geograph.org.uk_-_7164557.jpg",
+  "width": 1280,
+  "height": 926,
+  "views": {
+    "streets-l/lu04": {
+      "name": "Cambridge University Press site, south between the Triangle and Printing House",
+      "targets": [
+        "w614291404",
+        "r2048824",
+        "w4040831",
+        "w4040832"
+      ],
+      "cameraBlock": "B759-U3",
+      "note": "South-southeast along the campus approach. Match the Triangle far corner, Printing House northeast corner, centre dashes and pedestrian crossing. Preserve the foreground path and hedge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [935.94,1784.32],
+        "view": [939.7058295079431,1794.6553049358547],
+        "heading": 159.98,
+        "pitch": -0.025,
+        "vfov": 51.495,
+        "zoom": 1.5910109000933925,
+        "viewSize": [1280,926],
+        "eyeHeight": 1.62,
+        "eyeY": 9.101501449942571
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "65df981274f07038fc6a7beed293af94bcf91095181fb10d26649ad77a3b55d9",
+          "elevation": 7.481501449942571,
+          "at": "2026-12-29T12:56:42.524Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "be592b692b61b2c71042dd596607d991454a7911246565fc996e7d4e2466aca1",
+          "elevation": 7.481501449942571,
+          "at": "2026-12-29T13:18:36.239Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 9.101501449942571
+        },
+        {
+          "version": "land152",
+          "sha256": "54dac877ac8494a67bb0e150e624ecf45b186482e75df2ae00063c67fa3a5ff5",
+          "elevation": 7.481501449942571,
+          "at": "2026-12-29T13:37:22.899Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 9.101501449942571
+        }
+      ],
+      "review": "lu04"
+    },
+    "streets-l/lu04-4x": {
+      "name": "The Triangle, western brick and glazing bays, 4×",
+      "targets": [
+        "w614291404"
+      ],
+      "cameraBlock": "B759-U3",
+      "note": "Same stance, centred near original pixel (330,299). Check the buff spandrels, window divisions, recessed piers, ground glazing and horizontal louvres.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [935.94,1784.32],
+        "view": [942.6895599656774,1793.0058183419712],
+        "heading": 142.15,
+        "pitch": 0.13736,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,926],
+        "eyeHeight": 1.62,
+        "eyeY": 9.101501449942571
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "604f30692c81320c9b4c67e3b6adbcf6773d553dcc82544178ffc170024b6228",
+          "elevation": 7.481501449942571,
+          "at": "2026-12-29T12:56:43.436Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "2168c27549ce32b040fac315afc8d4fe5dcc112e093b259c7b470312a6f89717",
+          "elevation": 7.481501449942571,
+          "at": "2026-12-29T13:18:37.240Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 9.101501449942571
+        },
+        {
+          "version": "land152",
+          "sha256": "7cea6849b70c5a52651f75deace39d7ef620ceed6de9d37891949319d2d33946",
+          "elevation": 7.481501449942571,
+          "at": "2026-12-29T13:37:23.833Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 9.101501449942571
+        }
+      ],
+      "review": "lu04"
+    },
+    "streets-l/lu04-drive": {
+      "name": "Cambridge University Press · west forecourt drive",
+      "targets": [
+        "w614291404",
+        "r2048824",
+        "w4040831",
+        "w4040832"
+      ],
+      "cameraBlock": "B759-U3",
+      "note": "East-northeast from the west drive w4040832. Check the painted junction with w4040831, the rounded kerb joins and both tactile approaches to the crossing on the left.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [927.2,1806.52],
+        "view": [937.9180707126376,1804.0455384022175],
+        "heading": 77,
+        "pitch": -0.14,
+        "vfov": 56,
+        "zoom": 1.4431321738665175,
+        "viewSize": [1280,926],
+        "eyeHeight": 1.62,
+        "eyeY": 8.820141893625241
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "0e53994c7efa630340719cc7ed394dce1a763c6c05a7e0f5962fbbd4bcf6c6c5",
+          "elevation": 7.200141893625241,
+          "at": "2026-12-29T13:15:00.424Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "4a2cd102e85db258efaed7ddd5ea21cb1c619355fddc9e0f196599515b0c1d9b",
+          "elevation": 7.200141893625241,
+          "at": "2026-12-29T13:23:56.370Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 8.820141893625241
+        },
+        {
+          "version": "land152",
+          "sha256": "ed7181c189710a3fc1f6222644f0ed4aa1601474032a014f64671a3764e8ab1f",
+          "elevation": 7.200141893625241,
+          "at": "2026-12-29T13:41:32.266Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 8.820141893625241
+        }
+      ],
+      "review": "lu04"
+    }
+  }
+}

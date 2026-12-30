@@ -1,0 +1,102 @@
+{
+  "id": "commons-13457013",
+  "url": "https://commons.wikimedia.org/wiki/File:Clare_Road_-_geograph.org.uk_-_783106.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/783106"
+  ],
+  "page": 13457013,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-04-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "07ebffaab2e49ae95c3356147b1baca3c9fdc8a6280ff18741f2a6324fd19e32",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Clare_Road_-_geograph.org.uk_-_783106.jpg",
+  "width": 480,
+  "height": 640,
+  "views": {
+    "finishes/fcr-north": {
+      "name": "Clare Road towards No. 5",
+      "targets": [
+        "w161909715",
+        "w161909710",
+        "w3997876"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "partial",
+      "note": "Estimate north-facing view down the lane from No. 4 towards the paired frontage and lamp at No. 5. Also seen in 5161966 (2016) and Commons 116063442 (2022). Street vanishing point left of centre and house to the right. Original geotag too far south for the pair and lamp.",
+      "archivePos": [-615.29,767.77],
+      "optics": "Optics",
+      "camera": {
+        "pos": [-620.63,697.6],
+        "view": [-617.8572370593257,686.9551991246983],
+        "heading": 14.6,
+        "pitch": 0.078,
+        "vfov": 53.49,
+        "zoom": 1.5226794362195668,
+        "viewSize": [480,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.260006275177005
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "7d698237c99ba4b4f7303c288a7e59b4093ef240ee1d0ad5e071cec92951d175",
+          "elevation": 4.640006275177005,
+          "at": "2026-12-29T01:51:34.714Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "ac71f538dfe83483f2efb08bfe1e6fd1fafd6ba1241c4acd4716eaa4d95c99e9",
+          "elevation": 4.640006275177005,
+          "at": "2026-12-29T01:55:50.391Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "872d95469d0907d7a97eacf3278781c15e517581209ce2a52b3a0ffc475e0cf4",
+          "elevation": 4.640006275177005,
+          "at": "2026-12-29T02:01:25.345Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "c3819e378fe491cb909b531953834356b95f9bc29855585f9f3398d52e934922",
+          "elevation": 4.640006275177005,
+          "at": "2026-12-29T02:21:05.066Z"
+        }
+      ],
+      "review": "f07-4x"
+    },
+    "heldout-100/r-s08-support-1": {
+      "name": "Clare Road",
+      "targets": [
+        "w3997876"
+      ],
+      "cameraBlock": "B630-05-U6",
+      "note": "Supporting citation for Clare Road (r-s08). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s08",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-621.97,746.82],
+        "view": [-622.27,757.82],
+        "heading": 181.56,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.569999923706055
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "e65a13afd7790f50bb6e4cf58396698e80af67c57277ef5370f2689a434af225",
+          "elevation": 4.949999923706055,
+          "when": "2026-12-27T18:44:26.978Z"
+        }
+      ]
+    }
+  }
+}

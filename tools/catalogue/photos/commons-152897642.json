@@ -1,0 +1,276 @@
+{
+  "id": "commons-152897642",
+  "url": "https://commons.wikimedia.org/wiki/File:Alpha_Rd,_St_Luke%27s_Street_junction_-_geograph.org.uk_-_6740125.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6740125"
+  ],
+  "page": 152897642,
+  "photographer": "N Chadwick",
+  "date": "2019-11-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "31a72495f0eaedc323275aaad726e84428eab070309377564bb9f70fcc4d5570",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Alpha_Rd%2C_St_Luke%27s_Street_junction_-_geograph.org.uk_-_6740125.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "landmarks/p012": {
+      "name": "Alpha Rd, St Luke's Street junction",
+      "targets": [
+        "w136107242",
+        "w144217610",
+        "w144217599",
+        "w175573304",
+        "w3994576"
+      ],
+      "cameraBlock": "B373",
+      "status": "Photo reference",
+      "reference": "p012",
+      "fit": "close",
+      "note": "Back along Alpha Road so the left return, far terrace break and pair beside the garages fit across the junction. Lower pitch puts the kerb higher in frame. The photo is at night.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-148.7,-1186.9],
+        "view": [-158.98308244035616,-1190.8061765864895],
+        "heading": 290.8,
+        "pitch": 0.085,
+        "vfov": 46.70000000000001,
+        "zoom": 1.7774420729838638,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 12.205187441824105
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c3f06f009ea4f1e24dfc4afe2afab894089372cd69a61d96f5b3230b9cd77b36",
+          "elevation": 10.585187441824104,
+          "at": "2026-12-28T20:18:50.165Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "4b6bde186c3b9f4bd83fc6aa07e8c4a35db0c52261b951b2ca907c7cd00701c7",
+          "elevation": 10.585187441824104,
+          "at": "2026-12-28T20:24:16.666Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "9bb9fa08d2e783eb15918d8f9e86458a17c31c786110d65bff8bbc3e751bd71f",
+          "elevation": 10.585187441824104,
+          "at": "2026-12-28T20:59:18.326Z"
+        }
+      ],
+      "review": {
+        "observation": "The hipped dormer, angular planting and unbanded garden wall remain simplifications. The garage cannot show the exact oval light or separate soldier heads with this wing preset. A telegraph pole, parked vehicles, centre marks and corner double yellows are outside the four homes. Further changes in this file would have limited visible benefit at p012."
+      }
+    },
+    "landmarks/p012-1x": {
+      "name": "Alpha Rd, St Luke's Street junction",
+      "targets": [
+        "w136107242",
+        "w144217610",
+        "w144217599",
+        "w175573304",
+        "w3994576"
+      ],
+      "cameraBlock": "B373",
+      "status": "Walking control",
+      "reference": "p012",
+      "fit": "close",
+      "note": "Back along Alpha Road so the left return, far terrace break and pair beside the garages fit across the junction. Lower pitch puts the kerb higher in frame. The photo is at night.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-148.7,-1186.9],
+        "view": [-158.98308244035616,-1190.8061765864895],
+        "heading": 290.8,
+        "pitch": 0.085,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.205187441824105
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f27e5b2caf8b8ae419fc47bbbbe50848eaa3f802f664f1e1733c5e4d6a70518e",
+          "elevation": 10.585187441824104,
+          "at": "2026-12-28T20:18:51.168Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "b294b33999405315c95966e0cd49b8e4a7d8976db5abe14f50a0fc30269f71d0",
+          "elevation": 10.585187441824104,
+          "at": "2026-12-28T20:24:17.682Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "501290862c23f55a07f9248607dd62a138d9689f7077930ba4346c9d5b60366c",
+          "elevation": 10.585187441824104,
+          "at": "2026-12-28T20:59:19.321Z"
+        }
+      ]
+    },
+    "landmarks/p012-4x": {
+      "name": "Alpha Rd, St Luke's Street junction",
+      "targets": [
+        "w136107242",
+        "w144217610",
+        "w144217599",
+        "w175573304",
+        "w3994576"
+      ],
+      "cameraBlock": "B373",
+      "status": "Zoom control",
+      "reference": "p012",
+      "fit": "close",
+      "note": "Back along Alpha Road so the left return, far terrace break and pair beside the garages fit across the junction. Lower pitch puts the kerb higher in frame. The photo is at night.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-148.7,-1186.9],
+        "view": [-158.98308244035616,-1190.8061765864895],
+        "heading": 290.8,
+        "pitch": 0.085,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.205187441824105
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a9a853b0d9b6d88a975a0939abd519471820071233459607033ccc0bfb0953ff",
+          "elevation": 10.585187441824104,
+          "at": "2026-12-28T20:18:51.829Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "c9dd19818c6ef767b93dabfa690e448087c3fa56f6c12c54e64b8477be0837fc",
+          "elevation": 10.585187441824104,
+          "at": "2026-12-28T20:24:18.514Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "1fc105f3546e5c19080e2dd0b820316554384821613a204c3b82d904c769a67c",
+          "elevation": 10.585187441824104,
+          "at": "2026-12-28T20:59:20.132Z"
+        }
+      ]
+    },
+    "photo-first/p012": {
+      "name": "Alpha Rd, St Luke's Street junction",
+      "targets": [
+        "w3994576",
+        "w3994575"
+      ],
+      "cameraBlock": "B373",
+      "fit": "close",
+      "note": "Back along Alpha Road so the left return, far terrace break and pair beside the garages fit across the junction. Lower pitch puts the kerb higher in frame. The photo is at night.",
+      "crop": "contain",
+      "alignment": "The left return, break between the two terraces and lower block on the right line up. The bay and doorway sequence differs.",
+      "light": "The 2019 night photograph has strong pools of yellow lamplight. The roof disappears into darkness and daylight colours cannot be judged.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 19
+      },
+      "camera": {
+        "pos": [-148.7,-1186.9],
+        "view": [-158.98308244035616,-1190.8061765864895],
+        "heading": 290.8,
+        "pitch": 0.085,
+        "vfov": 46.7,
+        "zoom": 1.7774420729838638,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 12.205187441824105
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "2cc4dd5e2a17863438ae15056081efffaa17a7ef369e706df669d1da3108ed1d",
+          "elevation": 10.585187441824104,
+          "when": "2026-12-27T21:55:46.870Z",
+          "optics": "Optics",
+          "key": "30bab4420921975695d0d98596d3fb6638b16309937310cd338016ab644f0701",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "c44cdd79ed278d786734e7f08f9382eebd0952e1527954c32f022538a86b320b",
+          "elevation": 10.585187441824104,
+          "when": "2026-12-28T00:50:49.202Z",
+          "optics": "Optics",
+          "key": "30bab4420921975695d0d98596d3fb6638b16309937310cd338016ab644f0701",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "2cc4dd5e2a17863438ae15056081efffaa17a7ef369e706df669d1da3108ed1d",
+          "elevation": 10.585187441824104,
+          "when": "2026-12-28T05:31:46.971Z",
+          "optics": "Optics",
+          "key": "30bab4420921975695d0d98596d3fb6638b16309937310cd338016ab644f0701",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "c44cdd79ed278d786734e7f08f9382eebd0952e1527954c32f022538a86b320b",
+          "elevation": 10.585187441824104,
+          "when": "2026-12-28T06:15:54.805Z",
+          "optics": "Optics",
+          "key": "30bab4420921975695d0d98596d3fb6638b16309937310cd338016ab644f0701",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "unverified",
+        "observation": "The left return, break between the two terraces and lower block on the right line up. The bay and doorway sequence differs. The 2019 night photograph has strong pools of yellow lamplight. The roof disappears into darkness and daylight colours cannot be judged. The brick courses, pale bay surrounds and smooth carriageway are plausible. The red bands on the near wall are absent and the rendered pavement has much more prominent slab joints. The double yellow lines are missing. The revised asphalt still lacks the photographed double lines beside the heavily jointed pavement. The lamp reveals a contrasting brick band but gives no reliable daylight reference for the brick, trim or road. The road now looks darker grey, but the yellow street lighting prevents a daylight colour judgement.",
+        "before": {
+          "material": "mixed",
+          "colour": "unverified",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "unverified"
+          ]
+        },
+        "priority": "Continue the contrasting horizontal brick band along the near left boundary wall and house return.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

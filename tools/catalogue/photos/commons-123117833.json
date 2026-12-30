@@ -1,0 +1,267 @@
+{
+  "id": "commons-123117833",
+  "url": "https://commons.wikimedia.org/wiki/File:Former_shop,_Clarendon_St_-_geograph.org.uk_-_3815351.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3815351"
+  ],
+  "page": 123117833,
+  "photographer": "N Chadwick",
+  "date": "2013-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2c8a9247fdcb3546e0086aaa96d83edb6d1830026a531bbc0bfc61eb57e278e4",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Former_shop%2C_Clarendon_St_-_geograph.org.uk_-_3815351.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "landmarks/p047": {
+      "name": "Former shop, Clarendon St",
+      "targets": [
+        "w145162501",
+        "w3986857"
+      ],
+      "cameraBlock": "B546",
+      "status": "Photo reference",
+      "reference": "p047",
+      "fit": "close",
+      "note": "Move closer to the junction to clear the foreground shrub and hold the corner shop door just right of centre. Use the eaves and chimney stacks on both streets for framing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [754.6,-166],
+        "view": [744.1776132487937,-162.48235101121804],
+        "heading": 251.35,
+        "pitch": 0.092,
+        "vfov": 35.8,
+        "zoom": 2.375690079274753,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 7.917506178617479
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "db8b69d43292d54a3d194f430fc7036e4cef854e761a9661d5111aaf9aefb507",
+          "elevation": 6.297506178617479,
+          "at": "2026-12-28T20:01:55.634Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "4d1649c831c8d0d07674b1748e7b836f51c01e29e3c7d717e840ce9dbb659b5e",
+          "elevation": 6.297506178617479,
+          "at": "2026-12-28T20:07:02.317Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "5395354d6aee23b45e7d8fd30e57d826600f2bf2de3eccf90fc61f922348545d",
+          "elevation": 6.297506178617479,
+          "at": "2026-12-28T20:29:09.702Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. No firm loss. The old brighter fascia lip is only marginally closer under cloud. Keep the continuous fascia, flower boxes and dark plinth. The isolated black brackets on the return already appeared in Before.\nLand0 and land14 compared with the 2013 photograph. The matched and 1× views confirmed the fascia now meets above the entrance and the door relief and blank upper board read clearly. The 4× view showed a narrow strip of exposed white brick under the projecting fascia, two extra mullions across the Clarendon Street blinds and a brown cast to the sunlit plinth. The second pass masks the 4 cm of exposed brick, closes the fascia ends and adds their dark straps, removes the two mullions and darkens the brickwork and pointing, including the short return left of the large window."
+      }
+    },
+    "landmarks/p047-1x": {
+      "name": "Former shop, Clarendon St",
+      "targets": [
+        "w145162501",
+        "w3986857"
+      ],
+      "cameraBlock": "B546",
+      "status": "Walking control",
+      "reference": "p047",
+      "fit": "close",
+      "note": "Move closer to the junction to clear the foreground shrub and hold the corner shop door just right of centre. Use the eaves and chimney stacks on both streets for framing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [754.6,-166],
+        "view": [744.1776132487937,-162.48235101121804],
+        "heading": 251.35,
+        "pitch": 0.092,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.917506178617479
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a8db7d04af04b49a9da577b4bb566f5d152e66a16c96a4914c720ea1eca64c80",
+          "elevation": 6.297506178617479,
+          "at": "2026-12-28T20:02:07.004Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "1d0ea45ef422aaa1a2094effc3bf5c15db52ee73ad429cd1ddb1455b02706464",
+          "elevation": 6.297506178617479,
+          "at": "2026-12-28T20:07:03.520Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "9865f71c28e7086cabd7a8dbaa4e84da273f8c0b325859572ea5c0fc3dc7ac25",
+          "elevation": 6.297506178617479,
+          "at": "2026-12-28T20:29:10.595Z"
+        }
+      ]
+    },
+    "landmarks/p047-4x": {
+      "name": "Former shop, Clarendon St",
+      "targets": [
+        "w145162501",
+        "w3986857"
+      ],
+      "cameraBlock": "B546",
+      "status": "Zoom control",
+      "reference": "p047",
+      "fit": "close",
+      "note": "Move closer to the junction to clear the foreground shrub and hold the corner shop door just right of centre. Use the eaves and chimney stacks on both streets for framing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [754.6,-166],
+        "view": [744.1776132487937,-162.48235101121804],
+        "heading": 251.35,
+        "pitch": 0.092,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.917506178617479
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2aae5805f92897eee04d281fb92f85ae78f872894fe8c4757550a27c818f5e0e",
+          "elevation": 6.297506178617479,
+          "at": "2026-12-28T20:02:07.681Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "3d05dd110b58d30fcdfa88539dbaebc2779f2f86712f24e2760613043801df29",
+          "elevation": 6.297506178617479,
+          "at": "2026-12-28T20:07:04.207Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "09d0f2ee2ef17b3a284d88d815f25a37e7ddfbe245202c3f06731aa383fe1c7b",
+          "elevation": 6.297506178617479,
+          "at": "2026-12-28T20:29:11.284Z"
+        }
+      ]
+    },
+    "photo-first/p047": {
+      "name": "Former shop, Clarendon St",
+      "targets": [
+        "w3986857",
+        "w145162501"
+      ],
+      "cameraBlock": "B546",
+      "fit": "close",
+      "note": "Move closer to the junction to clear the foreground shrub and hold the corner shop door just right of centre. Use the eaves and chimney stacks on both streets for framing.",
+      "crop": "contain",
+      "alignment": "The chamfered corner door, blind-covered windows, stacks and return terrace identify the former shop. The game shows slightly more of the left row.",
+      "light": "Soft October light flattens the photograph. In the game the return is more shaded than the front.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 40
+      },
+      "camera": {
+        "pos": [754.6,-166],
+        "view": [744.1776132487937,-162.48235101121804],
+        "heading": 251.35,
+        "pitch": 0.092,
+        "vfov": 35.8,
+        "zoom": 2.375690079274753,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 7.917506178617479
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "b7d6441504c63ce46d028238748015fdbfd08df0ff3df545cdd8ad42d7d89689",
+          "elevation": 6.297506178617479,
+          "when": "2026-12-27T22:07:32.841Z",
+          "optics": "Optics",
+          "key": "b41390dbc02fba781df36e998b49995e01679ef7f1da759307f63f03fba8e22b",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "c8ceb298f002f2a10e47ebe0055858286b94732a1bf37604c9b7fc2d6234989d",
+          "elevation": 6.297506178617479,
+          "when": "2026-12-28T00:52:16.238Z",
+          "optics": "Optics",
+          "key": "b41390dbc02fba781df36e998b49995e01679ef7f1da759307f63f03fba8e22b",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "b7d6441504c63ce46d028238748015fdbfd08df0ff3df545cdd8ad42d7d89689",
+          "elevation": 6.297506178617479,
+          "when": "2026-12-28T05:33:10.716Z",
+          "optics": "Optics",
+          "key": "b41390dbc02fba781df36e998b49995e01679ef7f1da759307f63f03fba8e22b",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "c8ceb298f002f2a10e47ebe0055858286b94732a1bf37604c9b7fc2d6234989d",
+          "elevation": 6.297506178617479,
+          "when": "2026-12-28T06:17:21.805Z",
+          "optics": "Optics",
+          "key": "b41390dbc02fba781df36e998b49995e01679ef7f1da759307f63f03fba8e22b",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "match",
+        "colour": "match",
+        "observation": "The chamfered corner door, blind-covered windows, stacks and return terrace identify the former shop. The game shows slightly more of the left row. Soft October light flattens the photograph. In the game the return is more shaded than the front. The painted brick, dark brick plinth, ribbed blinds, adjoining stock walls and fine roof courses read convincingly. The fascia breaks over the door and the kerb apron lacks the small contrasting paving patch. The revised asphalt still runs past the corner without the small patch of contrasting paving below the green fascia. White upper brick, deep green fascia, dark plinth and muted neighbouring stock retain their contrast. The roof reads slightly darker. The grey asphalt is close, with less variation around the corner. The cooler grey road remains plausible beside the white shop and dark plinth, though the sunlit and shaded patches are more distinct.",
+        "before": {
+          "material": "match",
+          "colour": "match",
+          "surfaces": {
+            "wall": [
+              "match",
+              "match"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "mixed",
+              "match"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "match"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "match"
+          ]
+        },
+        "priority": "Continue the dark green fascia across the angled entrance.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "id": "commons-166072494",
+  "url": "https://commons.wikimedia.org/wiki/File:Wileman_Way,_Eddington_-_geograph.org.uk_-_7729277.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7729277"
+  ],
+  "page": 166072494,
+  "photographer": "Hugh Venables",
+  "date": "2024-03-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.217947356271154,
+  "lon": 0.0868512344171107,
+  "recordedHeading": 270,
+  "sha256": "38c9ba8ad241cc4c66bdbedd4aa451c5d7944dfd4147c097368118524c10330a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Wileman_Way%2C_Eddington_-_geograph.org.uk_-_7729277.jpg/1280px-Wileman_Way%2C_Eddington_-_geograph.org.uk_-_7729277.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "photo-first/p095": {
+      "name": "Wileman Way, Eddington",
+      "targets": [
+        "w501347175",
+        "w501347108"
+      ],
+      "cameraBlock": "B316",
+      "fit": "partial",
+      "note": "Look west from the south side of Wileman Way near Burkitt Lane. Use the far end of Block 2D and the lower block beyond it. The parking bays and left frontage are uncertain.",
+      "crop": "contain",
+      "alignment": "The taller right block and the step down beyond it locate Wileman Way. Trees hide the left frontage and the parking edge differs.",
+      "light": "March 2024 sun lights the right wall in strong relief. The game has flatter light and a paler sky. Compare road patches clear of tree shadows.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 51
+      },
+      "camera": {
+        "pos": [-2098,-1559.2],
+        "view": [-2108.9271004216043,-1560.4643086554215],
+        "heading": 276.6,
+        "pitch": 0.182,
+        "vfov": 46.386,
+        "zoom": 1.7909122459605074,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 16.88127874374389
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "bcc4f0e5d1dc71ea331255950b38faed40f0f1e1a8d0eac8921fc300a2935c84",
+          "elevation": 15.26127874374389,
+          "when": "2026-12-27T21:59:10.462Z",
+          "optics": "Optics",
+          "key": "45f51d6ea2bbb67aaf41c5fefa2e2e9db34471d7f831e39479b62c6c55f33348",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "c5d6e01f027abdfe8b4c530ece31690748e550e4ad23fc9844a2ecf5eed1e22d",
+          "elevation": 15.26127874374389,
+          "when": "2026-12-28T00:53:51.583Z",
+          "optics": "Optics",
+          "key": "45f51d6ea2bbb67aaf41c5fefa2e2e9db34471d7f831e39479b62c6c55f33348",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "33ecc5a7c6b8190721ca537e6a5e78f2a4b55e42b0484ba34a007247cc783294",
+          "elevation": 15.26127874374389,
+          "when": "2026-12-28T05:34:46.190Z",
+          "optics": "Optics",
+          "key": "45f51d6ea2bbb67aaf41c5fefa2e2e9db34471d7f831e39479b62c6c55f33348",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "1318d360a2eed67ba80e317eef86f0a7faa6e59924f87fe89508396adabc581c",
+          "elevation": 15.26127874374389,
+          "when": "2026-12-28T06:18:58.170Z",
+          "optics": "Optics",
+          "key": "45f51d6ea2bbb67aaf41c5fefa2e2e9db34471d7f831e39479b62c6c55f33348",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mismatch",
+        "colour": "mixed",
+        "observation": "The taller right block and the step down beyond it locate Wileman Way. Trees hide the left frontage and the parking edge differs. March 2024 sun lights the right wall in strong relief. The game has flatter light and a paler sky. Compare road patches clear of tree shadows. Pale brick remains, but the broad dark glazed recess and upper projecting bands on Block 2D become repeated flat windows and garage doors. Both roads show aggregate, with flags and grass replacing the pictured entrance apron. The revised windows show more variation, but the repeated bays still omit the broad glazed recess and projecting bands beside the entrance. The lower buff brick is credible. Upper walls look whiter, and the dark teal glass is missing by the entrance. The carriageway is cool grey against a distinctly warm brown surface in the photo. The darker asphalt comes closer in lightness while remaining too blue for the brown road, and the paler panes still lack the deep teal of the entrance.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mismatch",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mismatch"
+          ]
+        },
+        "priority": "Give w501347108 its deep dark-framed ground-floor glazing and recessed entrance on Wileman Way.",
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p095": {
+      "name": "Wileman Way, Eddington",
+      "targets": [
+        "w501347175",
+        "w501347108"
+      ],
+      "cameraBlock": "B316",
+      "fit": "partial",
+      "note": "Look west from the south side of Wileman Way near Burkitt Lane. Use the far end of Block 2D and the lower block beyond it. The parking bays and left frontage are uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-2098,-1559.2],
+        "view": [-2108.9271004216043,-1560.4643086554215],
+        "heading": 276.6,
+        "pitch": 0.182,
+        "vfov": 46.386,
+        "zoom": 1.7909122459605074,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 16.88127874374389
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "33604f42205dbd7ee26f5965e65f3b120c3da0de2e6f7065b57b6c7d980eb3ef",
+          "elevation": 15.26127874374389,
+          "when": "2026-12-28T15:43:07.674Z",
+          "optics": "Optics",
+          "key": "45f51d6ea2bbb67aaf41c5fefa2e2e9db34471d7f831e39479b62c6c55f33348",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "b881d121d3fd9e9470f7383ac0323810a3d1522992adb041f900b28a0fac423e",
+          "elevation": 15.26127874374389,
+          "when": "2026-12-28T16:15:53.701Z",
+          "optics": "Optics",
+          "key": "45f51d6ea2bbb67aaf41c5fefa2e2e9db34471d7f831e39479b62c6c55f33348",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "Recessed glazing across multiple bays. Warm colour and screen spacing remain approximate."
+      }
+    },
+    "regional-second/p095-1x": {
+      "name": "Wileman Way, Eddington",
+      "targets": [
+        "w501347175",
+        "w501347108"
+      ],
+      "cameraBlock": "B316",
+      "fit": "partial",
+      "note": "Look west from the south side of Wileman Way near Burkitt Lane. Use the far end of Block 2D and the lower block beyond it. The parking bays and left frontage are uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-2098,-1559.2],
+        "view": [-2108.9271004216043,-1560.4643086554215],
+        "heading": 276.6,
+        "pitch": 0.182,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 16.88127874374389
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "95d784f3fe48ac43578e22cef2d126a6c97f11c25bd35fed5481ba5a68442264",
+          "elevation": 15.26127874374389,
+          "when": "2026-12-28T15:43:35.919Z",
+          "optics": "Optics",
+          "key": "20880d345d437cda4d02a9078345687c748017babd7d002f23a9289fe03233d7",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "59471b96ddda72c8e8f7b6ea5297d082405b51c9efaa4b4e240abdf08c85c3f9",
+          "elevation": 15.26127874374389,
+          "when": "2026-12-28T16:15:54.402Z",
+          "optics": "Optics",
+          "key": "20880d345d437cda4d02a9078345687c748017babd7d002f23a9289fe03233d7",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p095-4x": {
+      "name": "Wileman Way, Eddington",
+      "targets": [
+        "w501347175",
+        "w501347108"
+      ],
+      "cameraBlock": "B316",
+      "fit": "partial",
+      "note": "Look west from the south side of Wileman Way near Burkitt Lane. Use the far end of Block 2D and the lower block beyond it. The parking bays and left frontage are uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-2098,-1559.2],
+        "view": [-2108.9271004216043,-1560.4643086554215],
+        "heading": 276.6,
+        "pitch": 0.182,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 16.88127874374389
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "de248ae0c51b97e8516112866eba903bd73da148d52d2d47ef972803a5941f97",
+          "elevation": 15.26127874374389,
+          "when": "2026-12-28T15:43:36.565Z",
+          "optics": "Optics",
+          "key": "6138afad940230687e80a4d45fe5c2ca4c0af2d11ab80a62127fcde55e0d4f23",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "dc474cc4a2f8e77384f6448ac435bff7a432025ad30784b504d2cf5bc89abe8e",
+          "elevation": 15.26127874374389,
+          "when": "2026-12-28T16:15:55.053Z",
+          "optics": "Optics",
+          "key": "6138afad940230687e80a4d45fe5c2ca4c0af2d11ab80a62127fcde55e0d4f23",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p095-reverse": {
+      "name": "Wileman Way, Eddington",
+      "targets": [
+        "w501347175",
+        "w501347108"
+      ],
+      "cameraBlock": "B299",
+      "fit": "partial",
+      "note": "Oblique from the west",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-2141,-1562.6],
+        "view": [-2131.473720558371,-1568.1],
+        "heading": 60,
+        "pitch": 0.2,
+        "vfov": 46.386,
+        "zoom": 1.7909122459605074,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 16.150666620731354
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "c3d74379fb48cbfe42b1a4a6728b93b5ecf0c4e4d586f4571b170367e9914e05",
+          "elevation": 14.530666620731353,
+          "when": "2026-12-28T15:48:06.696Z",
+          "optics": "Optics",
+          "key": "5540410f61bd82fdea30dbc6240dbd4f6d7b3b2e7f01e16f3edb6ba5fdcc67fe",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "cbd86ccaf45c692ce6af76a94e3a3bb5d0656bdc0fcd651ade07bef01a886218",
+          "elevation": 14.530666620731353,
+          "when": "2026-12-28T16:15:56.634Z",
+          "optics": "Optics",
+          "key": "5540410f61bd82fdea30dbc6240dbd4f6d7b3b2e7f01e16f3edb6ba5fdcc67fe",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p095-pass": {
+      "name": "Wileman Way, Eddington",
+      "targets": [
+        "w501347175",
+        "w501347108"
+      ],
+      "cameraBlock": "B299",
+      "fit": "partial",
+      "note": "Supplementary angle for qualitative review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-2126,-1565],
+        "view": [-2125.4243044813275,-1575.9849248823002],
+        "heading": 3,
+        "pitch": 0.177,
+        "vfov": 69,
+        "zoom": 1.11646769545342,
+        "viewSize": [1100,733],
+        "eyeHeight": 1.62,
+        "eyeY": 16.57941584825516
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "ce504ec29eb1a8600823599291b65ff79b005a1e1c6c341ac215f5c0ddaef611",
+          "elevation": 14.959415848255158,
+          "when": "2026-12-28T15:55:02.766Z",
+          "optics": "Optics",
+          "key": "43f829c85230b8fb5d551e5a6be2253ea8b1d810fb398697ab1c2e5b2edb7aeb",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "b811a24bb43acae2fb2b922d8650ad57a30f3d0c98ac664034b87f39b5e97488",
+          "elevation": 14.959415848255158,
+          "when": "2026-12-28T16:15:55.863Z",
+          "optics": "Optics",
+          "key": "43f829c85230b8fb5d551e5a6be2253ea8b1d810fb398697ab1c2e5b2edb7aeb",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "commons-172089150",
+  "url": "https://commons.wikimedia.org/wiki/File:At_the_corner_of_Magnolia_Close_and_Blinco_Grove_-_geograph.org.uk_-_8044429.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8044429"
+  ],
+  "page": 172089150,
+  "photographer": "John Sutton",
+  "date": "2025-05-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "3c4c39f2939f1a75b1f92c1b103828fc2a7c8724fab591f20c60aa5bc1118c66",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/At_the_corner_of_Magnolia_Close_and_Blinco_Grove_-_geograph.org.uk_-_8044429.jpg/960px-At_the_corner_of_Magnolia_Close_and_Blinco_Grove_-_geograph.org.uk_-_8044429.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/r-s02": {
+      "name": "Magnolia Close",
+      "targets": [
+        "w4235903"
+      ],
+      "cameraBlock": "B767",
+      "note": "Partial overlap. The photo looks west towards the stepped brick gable where the close curves right to Blinco Grove, about 30 m ahead of the game camera. The 2020 reverse view confirms the bend by the low timber-clad house. The May photo lights the gable directly while the game leaves it in shade. The road catches daylight in both, with cloud in the reverse view.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1974.86,1983.84],
+        "view": [1964.04,1981.84],
+        "heading": 280.47,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.171003882884978
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "c1c56ba12cbd512d2c82800a3a2b24325b84eb0a3b911e5796a43e1b4dfa7ec2",
+          "elevation": 3.551003882884978,
+          "when": "2026-12-27T18:47:48.011Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The brick gable reads correctly at distance, though the prominent dark dormer is absent. The game shows even slabs beside the bend instead of patched surfacing, drain covers and short painted bay lines. The buff gable appears darker in game, consistent with shade. The road and pavement look closer in value and cooler than the warm asphalt and dark repairs in both photographs.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "id": "commons-157521604",
+  "url": "https://commons.wikimedia.org/wiki/File:Abbey_College_-_Purbeck_Road_-_geograph.org.uk_-_7171690.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7171690"
+  ],
+  "page": 157521604,
+  "photographer": "Mr Ignavy",
+  "date": "2022-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "0182270ae07701ebd3dea73b7277ecb662d32c15e860b24d031550dc5dfddb66",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Abbey_College_-_Purbeck_Road_-_geograph.org.uk_-_7171690.jpg/1280px-Abbey_College_-_Purbeck_Road_-_geograph.org.uk_-_7171690.jpg",
+  "width": 1280,
+  "height": 959,
+  "views": {
+    "streets-k/kx03": {
+      "name": "Abbey College, Purbeck Road residence",
+      "targets": [
+        "w650348233"
+      ],
+      "cameraBlock": "B784-06",
+      "note": "West-northwest from Purbeck Road toward the stepped east elevation. Fit the raised central sign cap, red wing, left white lower roof and north kerb. Camera estimated from EA roof returns and photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1094.3,1875.23],
+        "view": [1085.080902601133,1869.2293131101344],
+        "heading": 303.06,
+        "pitch": 0.2,
+        "vfov": 50.24,
+        "zoom": 1.6365803268467738,
+        "viewSize": [1280,959],
+        "eyeHeight": 1.62,
+        "eyeY": 11.269541783332834
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "5c8fe1058c8420abdf46b76955e2e3355d3311f853b7de0cdbec411947087980",
+          "elevation": 9.649541783332833,
+          "at": "2026-12-29T12:03:54.121Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "d8deb5a0a790270af01d0e595f44f9553a5430b6902e9070ca32813e5aef9da3",
+          "elevation": 9.649541783332833,
+          "at": "2026-12-29T12:23:18.413Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 11.269541783332834
+        },
+        {
+          "version": "land146",
+          "sha256": "c533964f7466735350244a508fd2910147946efd603ca72fcddaec8b43fd7e86",
+          "elevation": 9.649541783332833,
+          "at": "2026-12-29T12:38:54.299Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 11.269541783332834
+        }
+      ],
+      "review": "kx03"
+    },
+    "streets-k/kx03-4x": {
+      "name": "Abbey College, Purbeck Road residence, 4×",
+      "targets": [
+        "w650348233"
+      ],
+      "cameraBlock": "B784-06",
+      "note": "Same stance and heading. Raise aim to the sign, dark window reveals and glazed top-storey panels. Framing control only.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1094.3,1875.23],
+        "view": [1085.080902601133,1869.2293131101344],
+        "heading": 303.06,
+        "pitch": 0.409,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,959],
+        "eyeHeight": 1.62,
+        "eyeY": 11.269541783332834
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "4207279d0385445d4a4b724d2ef831acbc002485846d3594eec38ec64d5084dd",
+          "elevation": 9.649541783332833,
+          "at": "2026-12-29T12:03:55.050Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "d50e7a22a02fb31cc34995533d24eabb5b52cea0bbaf2b7841436db2d4aa140a",
+          "elevation": 9.649541783332833,
+          "at": "2026-12-29T12:23:19.296Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 11.269541783332834
+        },
+        {
+          "version": "land146",
+          "sha256": "3469609529fa6d10744c6098c6064b4547ad7e236d6b9ae182889f9e43cf6c77",
+          "elevation": 9.649541783332833,
+          "at": "2026-12-29T12:38:55.269Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 11.269541783332834
+        }
+      ],
+      "review": "kx03"
+    },
+    "streets-k/kx03-step": {
+      "name": "Abbey College, Purbeck Road residence (approach)",
+      "targets": [
+        "w650348233"
+      ],
+      "cameraBlock": "B784-06",
+      "note": "West-northwest from Purbeck Road toward the stepped east elevation. Fit the raised central sign cap, red wing, left white lower roof and north kerb. Camera estimated from EA roof returns and photograph.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1094.3,1875.23],
+        "view": [1085.0746237526002,1869.2389706148347],
+        "heading": 303,
+        "pitch": 0.045,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1120,660],
+        "eyeHeight": 1.62,
+        "eyeY": 11.269541783332834
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "f10634f8dfa872270e304646826ce0d8a0678d57c6debb623050a39d4ab62165",
+          "elevation": 9.649541783332833,
+          "at": "2026-12-29T12:19:14.906Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "398b738b09ca3af5c30ae585c76feb6a7272b52938ac13821e1f6b375ccd2521",
+          "elevation": 9.649541783332833,
+          "at": "2026-12-29T12:26:06.469Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 11.269541783332834
+        },
+        {
+          "version": "land146",
+          "sha256": "36cacd0a15d24981bf644893f45bcdbdcb9c081b9a1a56aaacaea2701e222bfa",
+          "elevation": 9.649541783332833,
+          "at": "2026-12-29T12:42:22.290Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 11.269541783332834
+        }
+      ],
+      "review": "kx03"
+    }
+  }
+}

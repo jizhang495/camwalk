@@ -1,0 +1,210 @@
+{
+  "id": "commons-159781674",
+  "url": "https://commons.wikimedia.org/wiki/File:Real_Eating_Co._-_geograph.org.uk_-_7393569.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7393569"
+  ],
+  "page": 159781674,
+  "photographer": "Hugh Venables",
+  "date": "2023-01-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "originalSize": [1920,1280],
+  "dateSource": "frames, dateSource original",
+  "sha256": "47fe74bed9e4826141bb5e2cb12194ce12d8cfe0234b3e341efdb75a3061ced2",
+  "repoPath": "client/public/sidney-north/market-passage.jpg",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "frontages/fr-eating": {
+      "name": "Real Eating Co., Market Passage entrance and Sidney Street window",
+      "targets": [
+        "w1288648590"
+      ],
+      "cameraBlock": "B498",
+      "fit": "partial",
+      "note": "Look northwest. Shifted 3.5 m northeast from the undirected archive pin inside w1099846442 to clear the optician corner. Match the chamfered entry just left of centre, green fascia, left Market Passage pier and Ryman join at right. The model’s doorway is wider and the far shop sign may sit farther left. Check the recessed threshold, lit counter, glazed side and reflected pedestrians separately. The 2023 winter pavement is wet.",
+      "archivePos": [199.29,-274.31],
+      "optics": "Optics",
+      "source": {
+        "dateSource": "frames, dateSource original"
+      },
+      "camera": {
+        "pos": [201.61,-276.9],
+        "view": [194.47045207140013,-285.2682050270787],
+        "heading": 319.53,
+        "pitch": 0.1161,
+        "vfov": 65.32,
+        "zoom": 1.197072072960456,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 4.948241027911318
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "c6f56dce7c46a7dd8ba4c6d7a51ae6d938974b2567545ef2656d23c111116d43",
+          "elevation": 3.328241027911318,
+          "at": "2026-12-29T04:24:32.675Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "aa008938a1606f461ca807dbd5e65aa80659f7bc7186227215bea5934b11fa55",
+          "elevation": 3.328241027911318,
+          "at": "2026-12-29T04:45:11.564Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "10646f393ad04463eb14b3eb808b1cc454f3871838edd38686d916341ee797c8",
+          "elevation": 3.328241027911318,
+          "at": "2026-12-29T05:04:15.431Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 4.948241027911318
+        }
+      ],
+      "review": "fr-eating"
+    },
+    "streets-k/fr-eating": {
+      "name": "Ryman beyond the Market Passage corner, 53 Sidney Street",
+      "targets": [
+        "w1288648590"
+      ],
+      "cameraBlock": "B498",
+      "fit": "partial",
+      "note": "Repeat the previous fr-eating camera. Ryman is the foreshortened red bay beyond the café. Align the upper sashes, projecting sign and end of the windows. Keep Blank Street in the foreground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [201.61,-276.9],
+        "view": [194.47045207140013,-285.2682050270787],
+        "heading": 319.53,
+        "pitch": 0.1161,
+        "vfov": 65.32,
+        "zoom": 1.197072072960456,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 4.948241027911318
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "ecbd3889e2fd6841f6299ff9dc3993227e4e9f4c768b8480dd90011867ce8918",
+          "elevation": 3.328241027911318,
+          "at": "2026-12-29T12:05:52.739Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "1924d5bd353dab08dffd99a9e8a6cf1dee0025743ad7d47a03d5818fce87bcf9",
+          "elevation": 3.328241027911318,
+          "at": "2026-12-29T12:31:12.875Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 4.948241027911318
+        },
+        {
+          "version": "land146",
+          "sha256": "9b34be7b42642203cc797c1cce99ba3177c2d06273f751c053df612b63402aa1",
+          "elevation": 3.328241027911318,
+          "at": "2026-12-29T12:47:49.891Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 4.948241027911318
+        }
+      ],
+      "review": "fr-eating"
+    },
+    "streets-k/kx-ryman-side": {
+      "name": "Ryman, Sidney Street door and both displays from the public approach",
+      "targets": [
+        "w1288648590"
+      ],
+      "context": [
+        "n1196867252"
+      ],
+      "cameraBlock": "B473",
+      "fit": "control",
+      "note": "View from the registered n1196867252 approach towards [195.02, -291.8]. Inspect the glazed returns and join to the café. This angle is more frontal than the dated reference.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [198.96,-293.16],
+        "view": [188.55929566840751,-289.5787503009713],
+        "heading": 251,
+        "pitch": 0.061,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 4.96900160362944
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "403316878c4ac0ac7c6c07c46164f5d81c988719fc5249fb1208d8ca8d98ec93",
+          "elevation": 3.34900160362944,
+          "at": "2026-12-29T12:06:07.158Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "ed2f2cf26ea1c1bb4ecdcd617aba8cc206520312e23d92606a3440baa6103d4b",
+          "elevation": 3.34900160362944,
+          "at": "2026-12-29T12:31:29.551Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 4.96900160362944
+        },
+        {
+          "version": "land146",
+          "sha256": "96a3221e00319ab8960dff6316f0340718ddc4955c9c53907b14b167eb321f37",
+          "elevation": 3.34900160362944,
+          "at": "2026-12-29T12:48:05.408Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 4.96900160362944
+        }
+      ],
+      "review": "fr-eating"
+    },
+    "streets-k/kx-ryman-4x": {
+      "name": "Ryman, entrance glazing and stock detail, 4×",
+      "targets": [
+        "w1288648590"
+      ],
+      "cameraBlock": "B473",
+      "fit": "control",
+      "note": "Zoom at the same public approach to inspect the former 26-pixel door crop and jambs. Check depth, pull and glazing. No direct photographic match at this angle.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [198.96,-293.16],
+        "view": [188.28674701096404,-290.49885914840365],
+        "heading": 256,
+        "pitch": -0.05,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 4.96900160362944
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "d60626618c420f554502b5c54130251ad10a2e8078a8f2858b4d3fea5cfb443f",
+          "elevation": 3.34900160362944,
+          "at": "2026-12-29T12:06:21.467Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "042b3d1dfee02fbeffd60604b426211dabe286668493d6ac73118a8f76b2399e",
+          "elevation": 3.34900160362944,
+          "at": "2026-12-29T12:31:45.505Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 4.96900160362944
+        },
+        {
+          "version": "land146",
+          "sha256": "9a1e98b937902b9c3947b1fdcd325ce73d7e922ce799f1a3d031b08a11d57350",
+          "elevation": 3.34900160362944,
+          "at": "2026-12-29T12:48:19.956Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 4.96900160362944
+        }
+      ],
+      "review": "fr-eating"
+    }
+  }
+}

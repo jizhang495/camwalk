@@ -1,0 +1,72 @@
+{
+  "id": "commons-128391167",
+  "url": "https://commons.wikimedia.org/wiki/File:Vue,_The_Grafton_Centre_-_geograph.org.uk_-_4372845.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4372845"
+  ],
+  "page": 128391167,
+  "photographer": "N Chadwick",
+  "date": "2015-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "28701a9020bb38e76baf21355be3516c9fa6050971f661a4105ba385e14bba0b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/27/Vue%2C_The_Grafton_Centre_-_geograph.org.uk_-_4372845.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "heldout-100/r-e09": {
+      "name": "East Road",
+      "targets": [
+        "w272542810"
+      ],
+      "cameraBlock": "B483",
+      "note": "Partial overlap. Looking roughly northwest across East Road, the photo faces the cinema on the left of the 40° game view. The curved corner, strip windows and banded base locate the Crispin Place junction. The February photograph shows wet asphalt under cloud. The game is brighter and dry, so the 2025 view across the railings is a better check on the flats.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1175.19,-186.66],
+        "view": [1182.32,-195.04],
+        "heading": 40.39,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.400165953338124
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "6dad087958e52672d549f72aa675073318efc419ff8a1597d613bd7536b2d6fe",
+          "elevation": 7.780165953338124,
+          "when": "2026-12-27T18:46:16.355Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The cinema gets the brick bands and smooth upper panels right. Across the road the flats lose their projecting window bays, and plain asphalt runs through the photographed yellow box. The cinema keeps its pale upper wall over buff brick, but the flats behind the railings look red against the photographed ochre brick. The light game road also loses the yellow markings, independent of wetness.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

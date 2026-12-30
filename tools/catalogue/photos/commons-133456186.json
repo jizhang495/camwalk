@@ -1,0 +1,72 @@
+{
+  "id": "commons-133456186",
+  "url": "https://commons.wikimedia.org/wiki/File:Across_Hills_Road_to_CB1_-_geograph.org.uk_-_4981582.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4981582"
+  ],
+  "page": 133456186,
+  "photographer": "John Sutton",
+  "date": "2016-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "bcec416cc28524be890b603aa0d95a4eb0c2f034cf44bdfd6bf227f07b3aa324",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Across_Hills_Road_to_CB1_-_geograph.org.uk_-_4981582.jpg/960px-Across_Hills_Road_to_CB1_-_geograph.org.uk_-_4981582.jpg",
+  "width": 960,
+  "height": 519,
+  "views": {
+    "heldout-100/r-s01": {
+      "name": "Hills Road",
+      "targets": [
+        "w1431512971"
+      ],
+      "cameraBlock": "B709",
+      "note": "Partial overlap. The photo looks east across Hills Road into Brookgate. Its right glazed corner is on the left in the southbound game view, and the 2023 pub photo looks along the same approach as the game. Both views show the dry junction in sun. The pub wall is shaded in both, but the office across the road has a brighter face in the photo.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1102.78,1279.2],
+        "view": [1107.43,1289.17],
+        "heading": 155,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.016186575889588
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "8032b8a72d8d101ee20a4c5c53173dedf308a40c7f868339b9c64be30b014c3c",
+          "elevation": 10.396186575889587,
+          "when": "2026-12-27T18:48:44.919Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Bragg House has the right brick bands, glazed corner and metal upper panels. The junction lacks the photographed tactile paving and small stone blocks beside the slabs. The sandy brick, green shop trim and grey road agree, as do the pub's brown brick and dark slate. The office on the right looks more saturated red in game, though the oblique photo only shows part of it.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "commons-13463764",
+  "url": "https://commons.wikimedia.org/wiki/File:Summerfield_-_geograph.org.uk_-_783100.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/783100"
+  ],
+  "page": 13463764,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-04-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [480,640],
+  "sha256": "15d322687bbff938df9386454fa5ac092da31272c61ed1f69ae6f88c503f1601",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Summerfield_-_geograph.org.uk_-_783100.jpg",
+  "width": 480,
+  "height": 640,
+  "views": {
+    "entrances/en07": {
+      "name": "Summerfield",
+      "targets": [
+        "w193487649",
+        "w161910754",
+        "w161910751",
+        "w1113730529",
+        "w161910752",
+        "w3997837"
+      ],
+      "cameraBlock": "B630-05-U1",
+      "fit": "partial",
+      "note": "West along Summerfield from Church Rate Walk. No. 2’s red bay at right, the east return of No. 3 and receding white cottages beyond. The gable and chimney positions are estimated. No. 1 is mostly outside the right edge. The archive pin is farther west and south.",
+      "archivePos": [-451.212,642.035],
+      "latitude": 52.19823,
+      "longitude": 0.1109,
+      "recordedHeading": "",
+      "geotagShiftMetres": 39.47,
+      "authoringOverlap": "The existing Summerfield study uses the 2011 conservation appraisal and survey heights. This photograph predates the appraisal.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-412.07,636.92],
+        "view": [-422.3199976636285,632.9278141456577],
+        "heading": 291.28,
+        "pitch": 0.0252,
+        "vfov": 49.13,
+        "zoom": 1.6786960276108027,
+        "viewSize": [480,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.615556660294536
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "851ebad7b68a608cbf7b07f5f9b899b60bb05284c7d547a89a9e4c2f6b3d1e8a",
+          "elevation": 3.995556660294536,
+          "at": "2026-12-29T03:46:50.493Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "88a8cc2306f7e303706db92badadf628f8f7b6b1173a563f9ca6de7b0108a26d",
+          "elevation": 3.995556660294536,
+          "at": "2026-12-29T03:54:06.933Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "98f3ed66fa1404697e593306b79e87513373946e5cc05663bbfddafb2efd36ad",
+          "elevation": 3.995556660294536,
+          "at": "2026-12-29T04:09:00.812Z"
+        },
+        {
+          "version": "land124",
+          "sha256": "a043619998e19dbc567af632be08fb8025eef1c202943cde284fe2a79b6963a2",
+          "elevation": 3.995556660294536,
+          "at": "2026-12-29T04:16:23.329Z"
+        }
+      ],
+      "review": "en07"
+    },
+    "entrances/en-bay-4x": {
+      "name": "Summerfield · 4×",
+      "targets": [
+        "w193487649",
+        "w161910754",
+        "w161910751",
+        "w1113730529",
+        "w161910752",
+        "w3997837"
+      ],
+      "cameraBlock": "B630-05-U1",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "archivePos": [-451.212,642.035],
+      "latitude": 52.19823,
+      "longitude": 0.1109,
+      "recordedHeading": "",
+      "geotagShiftMetres": 39.47,
+      "authoringOverlap": "The existing Summerfield study uses the 2011 conservation appraisal and survey heights. This photograph predates the appraisal.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-412.07,636.92],
+        "view": [-421.0806724871789,630.6106592001385],
+        "heading": 305,
+        "pitch": 0.191,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 5.615556660294536
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "31bf0caae449d27965ff87d7381c36860c5e160cb92f921fbf3a5f5d519aae65",
+          "elevation": 3.995556660294536,
+          "at": "2026-12-29T04:00:11.378Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "1b4fb50fcf6d002ef1bc1a5ae79a81233f8cb50f23a1fecb99b8339cdad27b71",
+          "elevation": 3.995556660294536,
+          "at": "2026-12-29T04:09:01.895Z"
+        },
+        {
+          "version": "land124",
+          "sha256": "039d94e87e482aab2646657c1061751e672a8db9686c6a60b94d53a4a65fe0b9",
+          "elevation": 3.995556660294536,
+          "at": "2026-12-29T04:16:24.389Z"
+        }
+      ],
+      "review": "en-bay-4x"
+    }
+  }
+}

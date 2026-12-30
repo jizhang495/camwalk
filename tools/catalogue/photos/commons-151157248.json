@@ -1,0 +1,110 @@
+{
+  "id": "commons-151157248",
+  "url": "https://commons.wikimedia.org/wiki/File:Spring_Restaurant_-_geograph.org.uk_-_6544165.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6544165"
+  ],
+  "page": 151157248,
+  "photographer": "N Chadwick",
+  "date": "2019-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "69b9872bafda4bc14f917332fe68a134b187ce2efc76fe982cfcaa0f2d30d4be",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/01/Spring_Restaurant_-_geograph.org.uk_-_6544165.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-n/nu05": {
+      "name": "Spring Restaurant",
+      "targets": [
+        "w135032823",
+        "w135032818",
+        "w135032825"
+      ],
+      "cameraBlock": "B598",
+      "note": "From the north-east pavement looking south-west across Mill Road at No. 66. No. 68’s blue café front is at left, No. 64’s clothes shop at right. Compare the three bays, party piers and kerb. February 2019, overcast.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1269.1,383.64],
+        "view": [1262.0942549379108,392.1205386695077],
+        "heading": 219.56,
+        "pitch": 0.093,
+        "vfov": 41.9,
+        "zoom": 2.0041810089991974,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 11.636995887756346
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "1e3b658bd0b35e1cfcf0e2e1b205842bcb15e51643ae9e47b70ae69635401868",
+          "elevation": 10.016995887756345,
+          "at": "2026-12-29T14:31:16.710Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "8deedb12f0b1487833f1dcad174eb76e1b69414a1bf69f4d243b8c11c7a0e1af",
+          "elevation": 10.016995887756345,
+          "at": "2026-12-29T14:46:04.320Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 11.636995887756346
+        },
+        {
+          "version": "land163",
+          "sha256": "c35ac4af1efd12734766128edda978f74e2844bca2f9c34f579ad2b07a14fd4c",
+          "elevation": 10.016995887756345,
+          "at": "2026-12-29T15:03:14.845Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 11.636995887756346
+        }
+      ],
+      "review": "nu05"
+    },
+    "streets-n/nu05-4x": {
+      "name": "Spring Restaurant · 4×",
+      "targets": [
+        "w135032823"
+      ],
+      "cameraBlock": "B598",
+      "note": "Same north-east pavement. Check No. 66’s left door, glazed display, menu, sign lights and fascia. The photo establishes the tenant in 2019.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1269.1,383.64],
+        "view": [1262.0957351778281,392.1217612735144],
+        "heading": 219.55,
+        "pitch": 0.067,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 11.636995887756346
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "3c39979946af648a45c140cc03e49fb80a389ecc2331794eab9b306176470f56",
+          "elevation": 10.016995887756345,
+          "at": "2026-12-29T14:31:17.620Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "3906c6ccc4ebb8e49e854df8de7c3bf73c2025c74633df3a8f1d2a896529a340",
+          "elevation": 10.016995887756345,
+          "at": "2026-12-29T14:46:05.205Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 11.636995887756346
+        },
+        {
+          "version": "land163",
+          "sha256": "dccfc3a3455c03e95085c4bd2fc6f38b681a6366ead17c7dc8fe2240bbffd1be",
+          "elevation": 10.016995887756345,
+          "at": "2026-12-29T15:03:15.783Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 11.636995887756346
+        }
+      ],
+      "review": "nu05"
+    }
+  }
+}

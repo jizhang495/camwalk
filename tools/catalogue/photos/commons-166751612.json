@@ -1,0 +1,171 @@
+{
+  "id": "commons-166751612",
+  "url": "https://commons.wikimedia.org/wiki/File:Church_of_St_Mary_the_Less_-_geograph.org.uk_-_7780818.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7780818"
+  ],
+  "page": 166751612,
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "19bf053119744426534c29061ed900c9ac235721e8eb10856af60902895bcc8e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Church_of_St_Mary_the_Less_-_geograph.org.uk_-_7780818.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-l/lu06": {
+      "name": "Little St Mary’s east gable from Trumpington Street",
+      "targets": [
+        "w104421677",
+        "w157558420"
+      ],
+      "cameraBlock": "B590-01",
+      "note": "West from the pavement opposite. Align the six-light window, south vestry, Peterhouse corner and receding churchyard rail. July foliage hides part of the window.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [91.14,303.77],
+        "view": [80.15132373230215,304.26899286942177],
+        "heading": 267.4,
+        "pitch": 0.194,
+        "vfov": 42.6,
+        "zoom": 1.968091952390015,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 5.72266376811782
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "92595b2f016a8285bba617a7384a59fa84aec7c5b511260eb43a42f88cee14c6",
+          "elevation": 4.10266376811782,
+          "at": "2026-12-29T12:57:09.441Z"
+        }
+      ],
+      "review": "lu06"
+    },
+    "streets-l/lu06-4x": {
+      "name": "Little St Mary’s east tracery and vestry, 4×",
+      "targets": [
+        "w104421677",
+        "w157558420"
+      ],
+      "cameraBlock": "B590-01",
+      "note": "Same stance, shifted left and up for the six lights, weathered south buttress, niche and hooded vestry windows.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [91.14,303.77],
+        "view": [80.17168745194023,304.60433796993465],
+        "heading": 265.65,
+        "pitch": 0.216,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 5.72266376811782
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "a8724565ca658fcadb79a8e2c3b562897719ec6b7a142b87f18d4e12a383f5fc",
+          "elevation": 4.10266376811782,
+          "at": "2026-12-29T12:57:10.365Z"
+        }
+      ],
+      "review": "lu06"
+    },
+    "streets-l/lu06-fit": {
+      "name": "Little St Mary’s east gable from Trumpington Street",
+      "targets": [
+        "w104421677",
+        "w157558420"
+      ],
+      "cameraBlock": "B590-01",
+      "note": "Moved 2.62 m west and 1.18 m south to the east kerb of Trumpington Street. Original stance lay 2.08 m inside Pembroke Red Buildings w31770339. Refit stands 0.75 m clear of the mapped frontage. Wider angle compensates for the shorter distance. Expect the near Peterhouse corner foot to crop below the frame.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [88.52,304.95],
+        "view": [77.52033926590731,305.0363929097758],
+        "heading": 269.55,
+        "pitch": 0.211,
+        "vfov": 48.8,
+        "zoom": 1.6915629559936112,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 5.720593205541373
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "017e01c5596d408f14145b56d2ebac82a47786961e5c077074ed243d2d6464a4",
+          "elevation": 4.100593205541373,
+          "at": "2026-12-29T13:04:05.234Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "2af87545958bfd9a593a8a826fdac4e6fcfb719146ee1f2d3facda8723019c7c",
+          "elevation": 4.100593205541373,
+          "at": "2026-12-29T13:19:07.258Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 5.720593205541373
+        },
+        {
+          "version": "land152",
+          "sha256": "a9ebaacf121044806a49fc920a04c95c058f279048d4d71ce5d4cb1e988294d4",
+          "elevation": 4.100593205541373,
+          "at": "2026-12-29T13:37:46.715Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 5.720593205541373
+        }
+      ],
+      "review": "lu06-fit"
+    },
+    "streets-l/lu06-fit-4x": {
+      "name": "Little St Mary’s east tracery and vestry, 4×",
+      "targets": [
+        "w104421677",
+        "w157558420"
+      ],
+      "cameraBlock": "B590-01",
+      "note": "Same corrected east kerb stance, turned slightly left and up to include the six-light window, left niche, stepped buttress and vestry.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [88.52,304.95],
+        "view": [77.52738766843478,305.3530807957721],
+        "heading": 267.9,
+        "pitch": 0.229,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 5.720593205541373
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "567e2f40fa59d627e81d39c465c03de2e54f5ce4e0ec402a47a671c17b0783b9",
+          "elevation": 4.100593205541373,
+          "at": "2026-12-29T13:04:06.278Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "badd36f1ffc4db24e0b4ca256024cd74894ce95f2903c4aa17b9000e26eb674a",
+          "elevation": 4.100593205541373,
+          "at": "2026-12-29T13:19:08.254Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 5.720593205541373
+        },
+        {
+          "version": "land152",
+          "sha256": "cfed1ff449299dd39f3a4d0bef125e960be034331d55278b1922034c89f69d94",
+          "elevation": 4.100593205541373,
+          "at": "2026-12-29T13:37:47.758Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 5.720593205541373
+        }
+      ],
+      "review": "lu06-fit"
+    }
+  }
+}

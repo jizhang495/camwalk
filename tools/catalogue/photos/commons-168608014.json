@@ -1,0 +1,157 @@
+{
+  "id": "commons-168608014",
+  "url": "https://commons.wikimedia.org/wiki/File:Argyle_St_-_geograph.org.uk_-_7836135.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7836135"
+  ],
+  "page": 168608014,
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "d37098c793584b2f2c3c7d982aad04eceb2d5bf5397131795b8d86d5777a565f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Argyle_St_-_geograph.org.uk_-_7836135.jpg/960px-Argyle_St_-_geograph.org.uk_-_7836135.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "highstreets/hu13": {
+      "name": "Argyle Street at Charles Street",
+      "targets": [
+        "w4196787",
+        "w582837323",
+        "w4196786",
+        "w1446978984",
+        "w1446978985",
+        "w1446978986",
+        "w1446978987",
+        "w1447352081",
+        "w133169120"
+      ],
+      "cameraBlock": "B672",
+      "note": "East-southeast from the east lip of the Stockwell cycle gap, 17.2 m from the unheaded pin. Fit the roughcast Charles Street gable on the right, the green-door pair on the left and the terrace roof lines towards Cockburn Street. This exact photograph informed stockwellStreet.ts.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1713.99,794.37],
+        "view": [1723.484443884424,799.9247759023676],
+        "heading": 120.33,
+        "pitch": 0.1257,
+        "vfov": 55.28,
+        "zoom": 1.4652687344411952,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 12.62621566951275
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "8e94cb7ab7c468ed190d6b32c954630a809bf1db790d7abbbd098ba94735d8c5",
+          "elevation": 11.006215669512748,
+          "at": "2026-12-29T06:29:58.279Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "806e8fbb2e5b65b50892f97b31befd69d93360222e58bee67b10d5729882c8bb",
+          "elevation": 11.006215669512748,
+          "at": "2026-12-29T06:58:48.583Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 12.62621566951275
+        },
+        {
+          "version": "land133",
+          "sha256": "c71401e4b394320a0f1d9f3b0be7b7fd20f7ff81fb8813b93e92934a9d316ddd",
+          "elevation": 11.006215669512748,
+          "at": "2026-12-29T07:20:50.378Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 12.62621566951275
+        },
+        {
+          "version": "land134",
+          "sha256": "6f7a911d9777c00dce270014753fabe05b6ed98458003c45236689c3c07f0823",
+          "elevation": 11.006215669512748,
+          "at": "2026-12-29T07:36:48.633Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 12.62621566951275
+        },
+        {
+          "version": "land135",
+          "sha256": "dd50b145f9a96692ddd73f93ecc5fbb8ca2df355c9557a890cc643fe6f246a25",
+          "elevation": 11.006215669512748,
+          "at": "2026-12-29T07:44:45.608Z",
+          "script": "6ba12c9de853208c7927f3f0efb5cbf7094088411559c887bc0d517a0be823a9",
+          "lockedEye": 12.62621566951275
+        }
+      ],
+      "review": "hu13"
+    },
+    "highstreets/hu13-4x": {
+      "name": "Argyle Street, Charles Street gable and corner house, 4×",
+      "targets": [
+        "w4196787",
+        "w582837323",
+        "w4196786",
+        "w1446978984",
+        "w1446978985",
+        "w1446978986",
+        "w1446978987",
+        "w1447352081",
+        "w133169120"
+      ],
+      "cameraBlock": "B672",
+      "note": "From hu13 towards the street plates, roughcast return, white arches and red bands on w1446978984. Preserve the tall loft outline and the short gap back onto Charles Street. The upper chimney and kerb are intentionally cropped.",
+      "parent": "hu13",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1713.99,794.37],
+        "view": [1721.7000019072984,802.215754940696],
+        "heading": 135.5,
+        "pitch": 0.155,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 12.62621566951275
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "4ccb16711df50a2e931e8c62a22727cc5f67956ad685b5717d78e163b3f6aa66",
+          "elevation": 11.006215669512748,
+          "at": "2026-12-29T06:30:13.192Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "fc469c22af698def96509410dedbb5d45f7e57db4c94003cde945a8d119980ef",
+          "elevation": 11.006215669512748,
+          "at": "2026-12-29T06:59:03.592Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 12.62621566951275
+        },
+        {
+          "version": "land133",
+          "sha256": "d84bc45aa891486011012cc83342e033d6de32e73984e2d73d0ecd5943b39076",
+          "elevation": 11.006215669512748,
+          "at": "2026-12-29T07:20:51.297Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 12.62621566951275
+        },
+        {
+          "version": "land134",
+          "sha256": "4e473cc18f45d73facc39be82ca79ee4955a93771323396b4140efe68d3d9461",
+          "elevation": 11.006215669512748,
+          "at": "2026-12-29T07:36:49.526Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 12.62621566951275
+        },
+        {
+          "version": "land135",
+          "sha256": "07ec7a0c2344f3524d4c115225db1bbb8e67d785f46a90cdbe38edfcf42bc3e1",
+          "elevation": 11.006215669512748,
+          "at": "2026-12-29T07:44:46.506Z",
+          "script": "6ba12c9de853208c7927f3f0efb5cbf7094088411559c887bc0d517a0be823a9",
+          "lockedEye": 12.62621566951275
+        }
+      ],
+      "review": "hu13"
+    }
+  }
+}

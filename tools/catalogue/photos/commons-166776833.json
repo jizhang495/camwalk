@@ -1,0 +1,118 @@
+{
+  "id": "commons-166776833",
+  "url": "https://commons.wikimedia.org/wiki/File:Up_Hartington_Grove_-_geograph.org.uk_-_7782442.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7782442"
+  ],
+  "page": 166776833,
+  "photographer": "John Sutton",
+  "date": "2024-05-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "c477a3d3f334c6208eff9ceddeb9976f28c65b6b9acfb8e6d045f51edb787652",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Up_Hartington_Grove_-_geograph.org.uk_-_7782442.jpg",
+  "width": 1280,
+  "height": 914,
+  "views": {
+    "cambridgewalks/jx14": {
+      "name": "Up Hartington Grove across Rock Road",
+      "targets": [
+        "w172167344",
+        "w176979193",
+        "w3993178",
+        "w23911368",
+        "w58073482",
+        "w3993179"
+      ],
+      "cameraBlock": "B765",
+      "note": "West from the south walk of Hartington Grove east of Rock Road. Fit the two opposing terrace ends, upper eaves, ridges, arched left door and right dormer. Left home is w172167344-8, right home is w176979193. The narrow mapped gap differs from the apparent survey and photo width. Preserve the original view for the junction, plants, lamps and wall checks.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1672.9,1887.69],
+        "view": [1661.9376206591442,1888.598977000355],
+        "heading": 265.26,
+        "pitch": 0.096,
+        "vfov": 29.95,
+        "zoom": 2.8687095628834807,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.62,
+        "eyeY": 8.500562022404601
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "e364b1e60940d95f61ee6aa493af98539535dbb6b5ee24a1a33ef2650c9e6265",
+          "elevation": 6.880562022404601,
+          "at": "2026-12-29T09:20:56.946Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "8afbe29f7a59321c4aa9d57dff51e2fb2c264c5601ac928c9a7fd1829dcaebc7",
+          "elevation": 6.880562022404601,
+          "at": "2026-12-29T10:24:22.053Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 8.500562022404601
+        },
+        {
+          "version": "land142",
+          "sha256": "7f6c578502940ec8b8c203389695699af54a11b7e29d33911756fb350cce7029",
+          "elevation": 6.880562022404601,
+          "at": "2026-12-29T10:34:22.538Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 8.500562022404601
+        }
+      ],
+      "review": "jx14"
+    },
+    "cambridgewalks/jx14-4x": {
+      "name": "Hartington Grove, red corner house on Rock Road, 4×",
+      "targets": [
+        "w172167344",
+        "w176979193",
+        "w3993178",
+        "w23911368",
+        "w58073482",
+        "w3993179"
+      ],
+      "cameraBlock": "B765",
+      "note": "Same position as jx14. Turn left onto the north end home w172167344-8. Compare the pale two-storey canted bay, fanlight, keystone, blue-grey door, slate hip, rooflight and change from red front to buff side. The right dormer and its end stack need the normal frame.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1672.9,1887.69],
+        "view": [1662.3919380166544,1890.9427885504845],
+        "heading": 252.8,
+        "pitch": 0.0945,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.62,
+        "eyeY": 8.500562022404601
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "08b755d18fad1957f2ea73387f14b275621c8ff1735c6e4682de99505a1b742e",
+          "elevation": 6.880562022404601,
+          "at": "2026-12-29T09:21:11.217Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "5ae8381cf0af6712892810f2f02ca617fd2547311bee69acabec6b577456b855",
+          "elevation": 6.880562022404601,
+          "at": "2026-12-29T10:24:23.425Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 8.500562022404601
+        },
+        {
+          "version": "land142",
+          "sha256": "c6839be705dd6269ff34cef20aefc159af0d2d9f8f7f80530a6ca6292554ce1f",
+          "elevation": 6.880562022404601,
+          "at": "2026-12-29T10:34:23.623Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 8.500562022404601
+        }
+      ],
+      "review": "jx14"
+    }
+  }
+}

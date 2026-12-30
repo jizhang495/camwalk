@@ -1,0 +1,129 @@
+{
+  "id": "commons-23616121",
+  "url": "https://commons.wikimedia.org/wiki/File:St_John%27s_College_front,_Cambridge.jpg",
+  "page": 23616121,
+  "photographer": "The wub",
+  "date": "2013-01-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "09f53cd62be8307d0c4212e690bf372998d94256baa1f154c33c3046bd4e2473",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/St_John%27s_College_front%2C_Cambridge.jpg/1280px-St_John%27s_College_front%2C_Cambridge.jpg",
+  "width": 1280,
+  "height": 925,
+  "views": {
+    "highstreets/hu03-street": {
+      "name": "St John’s Street, Great Gate and Old Divinity School from the south",
+      "targets": [
+        "w158913878",
+        "w263621279"
+      ],
+      "context": [
+        "w169496345",
+        "w166156208"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "West pavement of St John’s Street w169496345, just east of lawn w166156208. Match the two brick stacks, three visible gate turrets and the school finial above the bend. Strong winter sunlight clips the school stone. Summer foliage may hide part of the lantern. Additional control only.",
+      "parent": "hu03",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [28.47,-376.3],
+        "view": [27.905808181322318,-387.28552172596903],
+        "heading": 357.06,
+        "pitch": 0.14587,
+        "vfov": 34.51,
+        "zoom": 2.4704354909441926,
+        "viewSize": [1280,925],
+        "eyeHeight": 1.62,
+        "eyeY": 5.2427249265241915
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "075555bdd25ceecd80c4300bdd3c9d1ade84d5bbe1cb696c7d567d3cbf9f89c7",
+          "elevation": 3.6227249265241914,
+          "at": "2026-12-29T06:42:59.876Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "be763904af0baf6f24cb65fc7c89500d730c0bd030a8a54626c156105c4a4c2e",
+          "elevation": 3.6227249265241914,
+          "at": "2026-12-29T07:07:01.700Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.2427249265241915
+        },
+        {
+          "version": "land133",
+          "sha256": "c4369428f11bbc8c491194f2d3c474c5e1f3ce4377cf83a551853665294efa80",
+          "elevation": 3.6227249265241914,
+          "at": "2026-12-29T07:29:24.834Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.2427249265241915
+        },
+        {
+          "version": "land134",
+          "sha256": "277c5c47c0b5c9e1472e2dc500c43ada5c10a12412c0d17e80ae70a77b6fb2b2",
+          "elevation": 3.6227249265241914,
+          "at": "2026-12-29T07:37:17.843Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 5.2427249265241915
+        },
+        {
+          "version": "land135",
+          "sha256": "2f1cdae5b1f4dd9370586012990b13ae09804d1a26ef7aca17c6f43638100fe0",
+          "elevation": 3.6227249265241914,
+          "at": "2026-12-29T07:45:12.709Z",
+          "script": "6ba12c9de853208c7927f3f0efb5cbf7094088411559c887bc0d517a0be823a9",
+          "lockedEye": 5.2427249265241915
+        }
+      ],
+      "review": "hu03-street"
+    },
+    "highstreets/hu-divinity-cap": {
+      "name": "Old Divinity School, upper octagon and lantern from St John’s Street",
+      "targets": [
+        "w263621279"
+      ],
+      "cameraBlock": "B471",
+      "note": "Upper octagon control, north of the chapel on the west side of St John’s Street. Shifted from hu03-street for summer foliage. Check three visible stair lights, blind lancets, pierced lantern and faceted cap. Use the original street pair for alignment.",
+      "parent": "hu03",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [26.8,-391.5],
+        "view": [32.2800361587344,-401.0377777128094],
+        "heading": 29.88,
+        "pitch": 0.397,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,925],
+        "eyeHeight": 1.62,
+        "eyeY": 5.214319230550101
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "d43c502430f2cc1f123c9d3a9706382d3bc8cb5fc0416b2193e676a24bfb7e62",
+          "elevation": 3.5943192305501013,
+          "at": "2026-12-29T07:10:51.248Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "694643d821a21ebb06118ab6db07a6453e72cf3581d816fa5816626ae5023312",
+          "elevation": 3.5943192305501013,
+          "at": "2026-12-29T07:11:45.020Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.214319230550101
+        },
+        {
+          "version": "land133",
+          "sha256": "3223b482572b9ba2f215b625cce45d6cee4e8a335b684a5c839766758bb20036",
+          "elevation": 3.5943192305501013,
+          "at": "2026-12-29T07:30:22.473Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.214319230550101
+        }
+      ],
+      "review": "hu03-garden"
+    }
+  }
+}

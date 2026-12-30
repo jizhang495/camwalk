@@ -1,0 +1,189 @@
+{
+  "id": "commons-163164506",
+  "url": "https://commons.wikimedia.org/wiki/File:Westminster_and_Cheshunt_College_-_geograph.org.uk_-_7513258.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7513258"
+  ],
+  "page": 163164506,
+  "photographer": "Sandy Gerrard",
+  "date": "2023-04-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "e91f35394102435e186fa2971dc96763b6d40eb9f1f1996cdff66f405f93d7f9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Westminster_and_Cheshunt_College_-_geograph.org.uk_-_7513258.jpg/960px-Westminster_and_Cheshunt_College_-_geograph.org.uk_-_7513258.jpg",
+  "width": 960,
+  "height": 540,
+  "views": {
+    "frontages/fr10": {
+      "name": "Westminster and Cheshunt College, south gates from Queen’s Road",
+      "targets": [
+        "w147987669",
+        "w37831169",
+        "w3792612",
+        "w3373129",
+        "w3792618"
+      ],
+      "cameraBlock": "B457-02",
+      "note": "Partial fit across the roundabout. The four gate piers, crest and main doorway line up from the east pavement about 4.4 m northwest of the pin, outside Merton’s wall. The tower, flagpole and edge wall have small residual offsets. Trees obscure much of the east wing. This photograph is already cited for the bollards.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-402.05,-646.24],
+        "view": [-398.61431589636544,-656.6896925667712],
+        "heading": 18.2,
+        "pitch": 0.0626,
+        "vfov": 42.06,
+        "zoom": 1.9958310173640543,
+        "viewSize": [960,540],
+        "eyeHeight": 1.62,
+        "eyeY": 5.0434127599000895
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "917674a6cfe9e4974724a5a489864e9dd32528bcf1d43cbdb716c93ccdfb4f1d",
+          "elevation": 3.4234127599000894,
+          "at": "2026-12-29T04:20:51.673Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "9842d53db5fa24a7800564a435bdadcb4650436db8c30acf481476d93ba702ec",
+          "elevation": 3.4234127599000894,
+          "at": "2026-12-29T04:41:29.607Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "dc1083cfcbfa0ca2148ea156abea7fcbd67776ba5a26af331ff162267a4e292d",
+          "elevation": 3.4234127599000894,
+          "at": "2026-12-29T05:00:45.703Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.0434127599000895
+        },
+        {
+          "version": "land127",
+          "sha256": "c400f519cdc14d13668676febfc8b2b5b83dd3ccbcea811a1fbd662c1d4f1b3f",
+          "elevation": 3.4234127599000894,
+          "at": "2026-12-29T05:13:34.024Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 5.0434127599000895
+        },
+        {
+          "version": "land128",
+          "sha256": "5faa2ceb790aa1a2fd4aa096ebe11b09edc817d775da6d2d68d265ec12fc7fa2",
+          "elevation": 3.4234127599000894,
+          "at": "2026-12-29T05:18:26.037Z",
+          "script": "da139e97fa3e0118b26b676a3cb37bd215e545dd47854bd3305ac113e821724a",
+          "lockedEye": 5.0434127599000895
+        }
+      ],
+      "review": "fr10"
+    },
+    "frontages/fr-westminster-4x": {
+      "name": "Westminster and Cheshunt College, south gate piers and crest · 4×",
+      "targets": [
+        "w147987669",
+        "w37831169"
+      ],
+      "cameraBlock": "B457-02",
+      "fit": "control",
+      "note": "Inspection from the fr10 pavement position, aimed near (510, 252) in Gerrard’s wider photograph. Check all four pier caps, crest and railings against the doorway and stone window surrounds behind. The moving car masks the lower gate in the photograph.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-402.05,-646.24],
+        "view": [-398.1707578158824,-656.5332735355164],
+        "heading": 20.65,
+        "pitch": 0.0881,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1152,648],
+        "eyeHeight": 1.62,
+        "eyeY": 5.0434127599000895
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "eb939f5ec4dfcc4ad3e23a7459d73a9ebc412beaa3640fc887cc40e42f6305e0",
+          "elevation": 3.4234127599000894,
+          "at": "2026-12-29T04:21:05.901Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "575a865991bcb69533ab665552f3015f571b9ebe68e3671fdfbc3c3ade60c726",
+          "elevation": 3.4234127599000894,
+          "at": "2026-12-29T04:41:44.869Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "4cb4c75a09f9dab9d2a0e1a159f4adfe6aa147bd86f0271b4e9d3df2cd49cf60",
+          "elevation": 3.4234127599000894,
+          "at": "2026-12-29T05:00:59.334Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.0434127599000895
+        },
+        {
+          "version": "land127",
+          "sha256": "c7adcec083580a5ecfbdb13da309911e36e9784f2ca819dc79cffe024fd17764",
+          "elevation": 3.4234127599000894,
+          "at": "2026-12-29T05:13:35.071Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 5.0434127599000895
+        },
+        {
+          "version": "land128",
+          "sha256": "8b7bd9d1e6f5857c6758d44b75caa5e25096b557f339193a2ad6f4a138d1ba2a",
+          "elevation": 3.4234127599000894,
+          "at": "2026-12-29T05:18:40.418Z",
+          "script": "da139e97fa3e0118b26b676a3cb37bd215e545dd47854bd3305ac113e821724a",
+          "lockedEye": 5.0434127599000895
+        }
+      ],
+      "review": "fr10"
+    },
+    "frontages/fr-queens-tie": {
+      "name": "Queen’s Road, southern join in the east verge",
+      "targets": [
+        "w3792612"
+      ],
+      "cameraBlock": "B457-02",
+      "note": "Geometry control from the east footway south of the mitre. Look across the end of the low rail towards the rising grass edge between the kerb and path. Check for exposed terrain. The fr10 photograph looks away from this seam.",
+      "parent": "fr10",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-413.99,-630.06],
+        "view": [-414.66153393488344,-641.0394827826404],
+        "heading": 356.5,
+        "pitch": -0.375,
+        "vfov": 25.5,
+        "zoom": 3.3910973408970277,
+        "viewSize": [1152,648],
+        "eyeHeight": 1.62,
+        "eyeY": 4.920534982830286
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "dce5898007a67053a5e666c00144de228958ccb8c36b02bbbd448c078f091791",
+          "elevation": 3.3005349828302855,
+          "at": "2026-12-29T05:11:11.342Z"
+        },
+        {
+          "version": "land127",
+          "sha256": "878e497549acb75cccdcf4cfed19de9a8286283382cc7d6d6bc34216bdc5bcc4",
+          "elevation": 3.3005349828302855,
+          "at": "2026-12-29T05:14:56.641Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 4.920534982830286
+        },
+        {
+          "version": "land128",
+          "sha256": "98a00b2c539a5d33e8d33711b6aa60a17bcd4ee1d88414a97357702111136ab8",
+          "elevation": 3.3005349828302855,
+          "at": "2026-12-29T05:19:34.163Z",
+          "script": "da139e97fa3e0118b26b676a3cb37bd215e545dd47854bd3305ac113e821724a",
+          "lockedEye": 4.920534982830286
+        }
+      ],
+      "review": "fr-queens-tie"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "commons-166108663",
+  "url": "https://commons.wikimedia.org/wiki/File:Down_Shelly_Row_-_geograph.org.uk_-_7732699.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7732699"
+  ],
+  "page": 166108663,
+  "photographer": "John Sutton",
+  "date": "2024-03-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "a96dd706c6b8cf444c74c5df6db9667aa203143ab2d376ba5df52e919bbbacb1",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/84/Down_Shelly_Row_-_geograph.org.uk_-_7732699.jpg",
+  "width": 1280,
+  "height": 1024,
+  "views": {
+    "collegelanes/ix12": {
+      "name": "Down Shelly Row, raised footway and cottages",
+      "targets": [
+        "w130065912",
+        "w130065922",
+        "w130065923",
+        "w130065914",
+        "w130065917",
+        "w141699666",
+        "w1587154165"
+      ],
+      "context": [
+        "w1587152501"
+      ],
+      "cameraBlock": "B407",
+      "note": "Southeast from the Storey’s House side at footway w1587152501, 5.7 m uphill of the tag. Fit the yellow corner, swept gable, cream pair, chimney centres and distant row end. The painted pair appears to cross the outline split. Kerb position, camera height on the slope and the last few party lines are less certain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-409.02,-978.25],
+        "view": [-400.66926514332357,-971.0900260228483],
+        "heading": 130.61,
+        "pitch": 0.0731,
+        "vfov": 41.57,
+        "zoom": 2.0215967062727094,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 17.022691939719046
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "f978822e1fcff62bab9349cb4767b2d3ea53bca46d21697f9a2bb9033e01ea8e",
+          "elevation": 15.402691939719045,
+          "at": "2026-12-29T07:53:11.943Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "740c28d0e9fade9481ae0e2e319075b0f9f50db46865d176d366d6d8ad2bc583",
+          "elevation": 15.402691939719045,
+          "at": "2026-12-29T08:24:53.655Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 17.022691939719046
+        },
+        {
+          "version": "land138",
+          "sha256": "065ee74731e2e467f803a6f3ac06a87566bbe9cbd6bf0ab50b45fc7bee6f4f79",
+          "elevation": 15.402691939719045,
+          "at": "2026-12-29T08:49:39.337Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 17.022691939719046
+        }
+      ],
+      "review": "ix12"
+    },
+    "collegelanes/ix12-4x": {
+      "name": "Down Shelly Row, raised footway and cottages, Swept gable and painted pair, 4×",
+      "targets": [
+        "w130065912",
+        "w130065922",
+        "w130065923",
+        "w130065914",
+        "w130065917",
+        "w141699666",
+        "w1587154165"
+      ],
+      "cameraBlock": "B407",
+      "note": "Inspect the curved parapet below the first stack, black plinth, white and red door pair, sashes and rail heads. Same John Sutton frame aimed near (536,474), keeping the gable and thresholds in view. The kerb and upper pot may clip.",
+      "parent": "ix12",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-409.02,-978.25],
+        "view": [-400.14116934428955,-971.7564365570807],
+        "heading": 126.18,
+        "pitch": 0.10096,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 17.022691939719046
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "68dfd4872385d4e09ccfc930847bcda04cde5471273e5fdcafafebfaec561954",
+          "elevation": 15.402691939719045,
+          "at": "2026-12-29T07:53:28.059Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "30e7328eb29aef9cb012af347b8eaf1740c550d9a440e3adf0770325d4defdd1",
+          "elevation": 15.402691939719045,
+          "at": "2026-12-29T08:25:07.533Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 17.022691939719046
+        },
+        {
+          "version": "land138",
+          "sha256": "f40b30012f1a5c550a7d3a8cd9590cfbb75e8cfa0cb83844adfa4696d3b6dbcb",
+          "elevation": 15.402691939719045,
+          "at": "2026-12-29T08:49:53.527Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 17.022691939719046
+        }
+      ],
+      "review": "ix12"
+    }
+  }
+}

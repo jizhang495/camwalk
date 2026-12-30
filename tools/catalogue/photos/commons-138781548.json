@@ -1,0 +1,308 @@
+{
+  "id": "commons-138781548",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_College_-_geograph.org.uk_-_5525358.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5525358"
+  ],
+  "page": 138781548,
+  "photographer": "N Chadwick",
+  "date": "2017-05-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2c861b824359e6b647a67edf892f5851343fe81d855f59a053ad2bd7f6e4c02d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Newnham_College_-_geograph.org.uk_-_5525358.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "landmarks/p088": {
+      "name": "Newnham College",
+      "targets": [
+        "w125079761",
+        "w160958977"
+      ],
+      "cameraBlock": "B589-02",
+      "status": "Photo reference",
+      "reference": "p088",
+      "fit": "close",
+      "note": "Widened the view to retain the outer gables above the fence. Matched the paired window spacing and shifted the central arch slightly right. The foreground tree differs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-731.9,397],
+        "view": [-733.1833781080926,407.92487714492336],
+        "heading": 186.7,
+        "pitch": 0.224,
+        "vfov": 52.50000000000001,
+        "zoom": 1.5559852073539289,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 6.116567846536637
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a9dc85ece5e6ed0a2b3b685358093fc72cb1aece5025ce12e766e5532eac3192",
+          "elevation": 4.496567846536637,
+          "at": "2026-12-28T18:22:31.023Z"
+        },
+        {
+          "version": "land1",
+          "sha256": "cf503eee6ef17dec1ae1979d267ecb8db0e8745b1fd1f35e0bad9ed9acac45af",
+          "elevation": 4.496567846536637,
+          "at": "2026-12-28T18:28:27.703Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "77aa5b59b20dc238e67c09c50e7b89ceef52ca6fa64fddf2b509f66a3e0c79e5",
+          "elevation": 4.496567846536637,
+          "at": "2026-12-28T18:39:03.046Z"
+        }
+      ],
+      "review": {
+        "observation": "p088-tree is the closest photographic comparison. The central stair stays aligned and the mapped trunk appears at the right edge. Its trunk is thinner and darker and the canopy reaches less far across the gables. Compared with the real photograph the paving and cycle row are still more exposed. The photo cannot establish the correct paving or current planting. Leave these as limitations."
+      }
+    },
+    "landmarks/p088-1x": {
+      "name": "Newnham College",
+      "targets": [
+        "w125079761",
+        "w160958977"
+      ],
+      "cameraBlock": "B589-02",
+      "status": "Walking control",
+      "reference": "p088",
+      "fit": "close",
+      "note": "Widened the view to retain the outer gables above the fence. Matched the paired window spacing and shifted the central arch slightly right. The foreground tree differs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-731.9,397],
+        "view": [-733.1833781080926,407.92487714492336],
+        "heading": 186.7,
+        "pitch": 0.224,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.116567846536637
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2979c7ed5716d10b52410ed6a470b9de4d9bb3d551a048bbdaf9f59bdb515ed4",
+          "elevation": 4.496567846536637,
+          "at": "2026-12-28T18:23:05.134Z"
+        },
+        {
+          "version": "land1",
+          "sha256": "cc38bbb663ca425ea06d1fb2429d77d8c9c9cc1ea8d5b639a3e74b4a2e4fd8f3",
+          "elevation": 4.496567846536637,
+          "at": "2026-12-28T18:28:41.769Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "51902ec2afb414fa371f026b827ae9ccb587f5129f1aaa495e38c121adc6fab4",
+          "elevation": 4.496567846536637,
+          "at": "2026-12-28T18:39:16.180Z"
+        }
+      ]
+    },
+    "landmarks/p088-4x": {
+      "name": "Newnham College",
+      "targets": [
+        "w125079761",
+        "w160958977"
+      ],
+      "cameraBlock": "B589-02",
+      "status": "Zoom control",
+      "reference": "p088",
+      "fit": "close",
+      "note": "Widened the view to retain the outer gables above the fence. Matched the paired window spacing and shifted the central arch slightly right. The foreground tree differs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-731.9,397],
+        "view": [-733.1833781080926,407.92487714492336],
+        "heading": 186.7,
+        "pitch": 0.224,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.116567846536637
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4c01d49ef0cbb792d0116af9bf33d8e8f32f1523bad973ccc92d149d13f3f951",
+          "elevation": 4.496567846536637,
+          "at": "2026-12-28T18:23:07.874Z"
+        },
+        {
+          "version": "land1",
+          "sha256": "4049e55e097a75269a1e21ae023eb669170d16085971efaa8eea6d2cf3a64979",
+          "elevation": 4.496567846536637,
+          "at": "2026-12-28T18:28:42.421Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "ed33526a03e1a9fda1d1683e0360909ba8fc453d4becf1159751eb26cd5b0406",
+          "elevation": 4.496567846536637,
+          "at": "2026-12-28T18:39:16.836Z"
+        }
+      ]
+    },
+    "landmarks/p088-tree": {
+      "name": "Newnham College",
+      "targets": [
+        "w125079761",
+        "w160958977"
+      ],
+      "cameraBlock": "B589-02",
+      "status": "Supporting angle",
+      "reference": "p088",
+      "fit": "close",
+      "note": "Estimate by frontispiece and near trunk, retain original crop separately",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-732.74,393.88],
+        "view": [-733.4402758194477,404.8576870868456],
+        "heading": 183.65,
+        "pitch": 0.196,
+        "vfov": 47,
+        "zoom": 1.764731254596657,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 6.18529517705474
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "24ae39eb0167604d4f9567f92bc4402155b4c609ce4be3922c1bae63b61f94c8",
+          "elevation": 4.56529517705474,
+          "at": "2026-12-28T18:35:50.650Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "1d1522f59e98305ee6957b803a659a3df0d4666a4a65859542990dd3347cf073",
+          "elevation": 4.56529517705474,
+          "at": "2026-12-28T18:39:17.655Z"
+        }
+      ],
+      "review": {
+        "observation": "land4 preservation review. Garden, pale stock, blind and downpipes improved. The foreground trunk was already sparse in the matched view."
+      }
+    },
+    "photo-first/p088": {
+      "name": "Newnham College",
+      "targets": [
+        "w160958977",
+        "w125079761"
+      ],
+      "cameraBlock": "B589-02",
+      "fit": "close",
+      "note": "Widened the view to retain the outer gables above the fence. Matched the paired window spacing and shifted the central arch slightly right. The foreground tree differs.",
+      "crop": "contain",
+      "alignment": "Curved gables, paired windows, the central arched opening and railings coincide. A tree obscures most of the side roof and planting hides the paving.",
+      "light": "Diffuse May 2017 light brightens the red face. The rendered façade is shaded and even the white frames appear dimmer.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 26
+      },
+      "camera": {
+        "pos": [-731.9,397],
+        "view": [-733.1833781080926,407.92487714492336],
+        "heading": 186.7,
+        "pitch": 0.224,
+        "vfov": 52.5,
+        "zoom": 1.5559852073539289,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 6.116567846536637
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "5bf07c6189db1d1967c5faab5adb574f193e6f343bc3c4b3b2e19336aa4ea489",
+          "elevation": 4.496567846536637,
+          "when": "2026-12-27T22:07:47.381Z",
+          "optics": "Optics",
+          "key": "46227c862cf098b56ce8344f05e0bd097af444452c47b77debd59e2fd0fb3ddf",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "55357f917fe20adb4dcff0ebb2b35aaeded58782482eeca2a13a52d80d53ce91",
+          "elevation": 4.496567846536637,
+          "when": "2026-12-28T00:53:33.380Z",
+          "optics": "Optics",
+          "key": "46227c862cf098b56ce8344f05e0bd097af444452c47b77debd59e2fd0fb3ddf",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "4598b2c2bce73262a0d3b5db14180b9942d84e574d372a613b3d262fbdfc1851",
+          "elevation": 4.496567846536637,
+          "when": "2026-12-28T05:34:28.035Z",
+          "optics": "Optics",
+          "key": "46227c862cf098b56ce8344f05e0bd097af444452c47b77debd59e2fd0fb3ddf",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "cb1dddffe918821aafbf713d1fa08ef3684667a67ce5db134ae52106351d5548",
+          "elevation": 4.496567846536637,
+          "when": "2026-12-28T06:18:39.180Z",
+          "optics": "Optics",
+          "key": "46227c862cf098b56ce8344f05e0bd097af444452c47b77debd59e2fd0fb3ddf",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "match",
+        "colour": "mixed",
+        "observation": "Curved gables, paired windows, the central arched opening and railings coincide. A tree obscures most of the side roof and planting hides the paving. Diffuse May 2017 light brightens the red face. The rendered façade is shaded and even the white frames appear dimmer. The red brick, raised surrounds, fine white glazing bars and rhythm of the paired windows are convincing at this distance. The ground behind the railings is largely hidden in the photo. The red and white contrast survives. The brick is a deeper brown-red and the glass is more uniformly dark, with fewer bright curtains or reflections.",
+        "before": {
+          "material": "match",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "Vary curtains and reflections in the paired windows while keeping the existing frames.",
+        "changed": false,
+        "fit": "close"
+      }
+    }
+  }
+}

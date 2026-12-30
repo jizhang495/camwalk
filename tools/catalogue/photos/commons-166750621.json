@@ -1,0 +1,184 @@
+{
+  "id": "commons-166750621",
+  "url": "https://commons.wikimedia.org/wiki/File:Stephen_Perse_School_-_geograph.org.uk_-_7780757.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7780757"
+  ],
+  "page": 166750621,
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "b2a34648d1f1bdbb2b10377817e59ce440c053293a0df38af82fcb0e8310cbe6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Stephen_Perse_School_-_geograph.org.uk_-_7780757.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-l/lu09": {
+      "name": "Stephen Perse Sixth Form, No. 5 Brookside",
+      "targets": [
+        "w159706919",
+        "w159706922"
+      ],
+      "cameraBlock": "G085",
+      "note": "East across Hobson’s Brook from the west verge. Fit the arched blue door, three dormers, the low link and spiral escape on the left and the pointed bay on the right. The open-evening banner was temporary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [339.58,929.34],
+        "view": [350.53100076884743,928.3028972275121],
+        "heading": 84.59,
+        "pitch": 0.1478,
+        "vfov": 35.92,
+        "zoom": 2.3672115928991686,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 7.948690075278284
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "de5824f88231b6c832d44fe179d089b22b195c7173753de338d2927373257849",
+          "elevation": 6.328690075278284,
+          "at": "2026-12-29T12:58:17.862Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "df0fdb4ab9c5d8abaf569a89b1e10241cfb650b5bfd06a82f032baddaaa028f7",
+          "elevation": 6.328690075278284,
+          "at": "2026-12-29T13:19:55.814Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 7.948690075278284
+        },
+        {
+          "version": "land152",
+          "sha256": "a813e1cd5d36ee4d6446a1876a8438335df0ad9cd831eadb6c42e3c94f8dd8d7",
+          "elevation": 6.328690075278284,
+          "at": "2026-12-29T13:38:25.177Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 7.948690075278284
+        },
+        {
+          "version": "land155",
+          "sha256": "d52bb2b73f3c32eb43ceb93a9f8e4f00b475ae6930542870f31d5b96085719a6",
+          "elevation": 6.328690075278284,
+          "at": "2026-12-29T13:49:31.406Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 7.948690075278284
+        }
+      ],
+      "review": "lu09"
+    },
+    "streets-l/lu09-4x": {
+      "name": "Brookside door, pediments and escape, 4×",
+      "targets": [
+        "w159706919",
+        "w159706922"
+      ],
+      "cameraBlock": "G085",
+      "note": "Same eye, framed lower on the turquoise door and pedimented sashes. Compare pale pointing, soot staining, ironwork and the link to the north.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [339.58,929.34],
+        "view": [350.5381416790092,928.3812868297758],
+        "heading": 85,
+        "pitch": 0.119,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 7.948690075278284
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "1d45a33c0e6b550212a9bf21b351386597003dc2ef35dbeeb7ac707cee4c4d28",
+          "elevation": 6.328690075278284,
+          "at": "2026-12-29T12:58:18.759Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "3786f21c577ec116e0dec14232d77fb1504cc65e561248f3bc44f618d5161657",
+          "elevation": 6.328690075278284,
+          "at": "2026-12-29T13:19:56.769Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 7.948690075278284
+        },
+        {
+          "version": "land152",
+          "sha256": "f2666247185323e88dcde9087f9db82b59675b1183b0875af9768b38a53e6e06",
+          "elevation": 6.328690075278284,
+          "at": "2026-12-29T13:38:26.162Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 7.948690075278284
+        },
+        {
+          "version": "land155",
+          "sha256": "f933f53418c6cf8c58d5c0e92065d2f22bea2e7f86f04e58a5ef75b8fd7a4f56",
+          "elevation": 6.328690075278284,
+          "at": "2026-12-29T13:49:32.939Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 7.948690075278284
+        }
+      ],
+      "review": "lu09"
+    },
+    "streets-l/lu09-lawn": {
+      "name": "Brookside · lawn divider by No. 5",
+      "targets": [
+        "w159706919",
+        "w159706922"
+      ],
+      "context": [
+        "w206540639"
+      ],
+      "cameraBlock": "G085",
+      "note": "South across the lawn in w206540639. Check the divider, the join to the street railing on the left and the gap beside Hobson’s Brook on the right.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [354.2,918],
+        "view": [353.4326787888146,928.9732045528581],
+        "heading": 184,
+        "pitch": -0.1,
+        "vfov": 54,
+        "zoom": 1.5059640077651322,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 7.7824970984458925
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "4e51a08b98fef1ea3a31e1686fb3e3e8c67e89e46e94a93506614201a217f787",
+          "elevation": 6.162497098445892,
+          "at": "2026-12-29T13:15:26.156Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "37c48be483ba3171fb11fab3576f9c72a648a9589fb873f1f93bc0519b0e8129",
+          "elevation": 6.162497098445892,
+          "at": "2026-12-29T13:24:24.771Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 7.7824970984458925
+        },
+        {
+          "version": "land152",
+          "sha256": "c95873c98268e4ffb5266c7c83a17e0b9ec4d4377f983bea0e1db1ade5c8e176",
+          "elevation": 6.162497098445892,
+          "at": "2026-12-29T13:41:44.381Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 7.7824970984458925
+        },
+        {
+          "version": "land155",
+          "sha256": "a95c5343898493405ba53df735ed3bda8e1f569ef6e9f0120c18029231637d67",
+          "elevation": 6.162497098445892,
+          "at": "2026-12-29T13:50:46.570Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 7.7824970984458925
+        }
+      ],
+      "review": "lu09"
+    }
+  }
+}

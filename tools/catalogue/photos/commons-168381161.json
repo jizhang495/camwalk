@@ -1,0 +1,220 @@
+{
+  "id": "commons-168381161",
+  "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_the_Ray_Dolby_Centre,_West_Cambridge_-_geograph.org.uk_-_7820129.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7820129"
+  ],
+  "page": 168381161,
+  "photographer": "Jim Barton",
+  "date": "2024-07-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "fdc465d6e1e986c9e608853665f21875ec4a4abb9514cafcf51b530946839aff",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Entrance_to_the_Ray_Dolby_Centre%2C_West_Cambridge_-_geograph.org.uk_-_7820129.jpg/1280px-Entrance_to_the_Ray_Dolby_Centre%2C_West_Cambridge_-_geograph.org.uk_-_7820129.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "frontages/fr08": {
+      "name": "Ray Dolby Centre, Cavendish Laboratory entrance from the ramp",
+      "targets": [
+        "r17935287",
+        "w1302278425",
+        "w1302270332"
+      ],
+      "cameraBlock": "B420",
+      "note": "From the ramp turn east of the main deck, 0.87 m east and slightly north of the pin. The sign, curtain-wall jambs and eastern pier locate the open south end of the public wing. Check the 15.45 m ramp floor and possible garden tree occlusion.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1826.34,-783.69],
+        "view": [-1827.4497092182473,-794.6338816445966],
+        "heading": 354.21,
+        "pitch": -0.0078,
+        "vfov": 52,
+        "zoom": 1.573253471200733,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 17.07000011444092
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "3201b39d87922d8aa3c95a839c9ebf352e2ae941d25d4f002ed4bc5d145fab44",
+          "elevation": 15.450000114440918,
+          "at": "2026-12-29T04:20:34.060Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "738218f797c83cbf0982d331f9c35dafd2130b5ee419f0c16a08579aa6b885e6",
+          "elevation": 15.450000114440918,
+          "at": "2026-12-29T04:40:32.124Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "94c6a9d9200a78913991ca498eb9a605dda9f01788db4f1e28266cfb6da030c9",
+          "elevation": 15.450000114440918,
+          "at": "2026-12-29T04:59:53.342Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 17.07000011444092
+        },
+        {
+          "version": "land127",
+          "sha256": "0774bbfa688d95a5f9d16d90b52b98d9f9c4306d57dd0d94a9f1040fffb8054d",
+          "elevation": 15.450000114440918,
+          "at": "2026-12-29T05:13:07.822Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 17.07000011444092
+        }
+      ],
+      "review": "fr08"
+    },
+    "frontages/fr-dolby-4x": {
+      "name": "Ray Dolby Centre, south entrance from the ramp, 4×",
+      "targets": [
+        "r17935287",
+        "w1302278425",
+        "w1302270332"
+      ],
+      "cameraBlock": "B420",
+      "note": "4× from fr08, aimed along the canopy lip. Check the raised lettering, recessed double doors, soffit, guard and dark plate in the same Jim Barton photo. Use the normal floor probe. The ramp turn at 15.45 m plus the 1.62 m standing eye gives 17.07 m above Cam datum. The optional eyeY is absolute and is omitted here.",
+      "parent": "fr08",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1826.34,-783.69],
+        "view": [-1829.3867718734389,-794.259634863666],
+        "heading": 343.92,
+        "pitch": 0.071,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 17.07000011444092
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "daafad0d69ff6cf74e56d0ce88b089b96bab09e77707670386eec94dc01fb24d",
+          "elevation": 15.450000114440918,
+          "at": "2026-12-29T04:20:34.975Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "ab78ac9945c1d1c1c3881228c158cd5a4b17d13efdf6e217ad45d66be41ac913",
+          "elevation": 15.450000114440918,
+          "at": "2026-12-29T04:40:45.732Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "6e39e6cece4b55aeec73bf6fa2dda2ba2fb6e242c7c0037f62efed4fea39b65d",
+          "elevation": 15.450000114440918,
+          "at": "2026-12-29T05:00:06.257Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 17.07000011444092
+        },
+        {
+          "version": "land127",
+          "sha256": "6d5ec13e494a91b5b9a848726f99b93c5332336638a03cbf9932cd3c16a47aac",
+          "elevation": 15.450000114440918,
+          "at": "2026-12-29T05:13:08.712Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 17.07000011444092
+        }
+      ],
+      "review": "fr08"
+    },
+    "frontages/fr-dolby-stair": {
+      "name": "Ray Dolby Centre, south curtain and indoor stair from the lower passage",
+      "targets": [
+        "r17935287",
+        "w1302270332"
+      ],
+      "cameraBlock": "B420",
+      "note": "Control from ground level in the passage between the piazza columns and the north garden bed, U −3.05 V 5.1. Look towards U 4.2 V 4.1. Check the stair through the glass and gallery edge under the louvers at the right of fr08. Use the normal floor probe.",
+      "parent": "fr08",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1827.207,-798.444],
+        "view": [-1822.9886152411214,-808.6029974911927],
+        "heading": 22.55,
+        "pitch": 0.215,
+        "vfov": 55,
+        "zoom": 1.4740214294502016,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 14.542958698451518
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "393044541f42ce7544b2939671f2cd990d3c5cc49a8fe84f2b8a3061954156f7",
+          "elevation": 12.922958698451517,
+          "at": "2026-12-29T04:32:17.229Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "70260be5eb96b030f8253dabfd67e7e774b6ca855bc0228dbd6a149e3d44a3c1",
+          "elevation": 12.922958698451517,
+          "at": "2026-12-29T04:50:15.735Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "02dc5074694bf4b408195b3e357239973b5c7898de4b67196939314b2a299c2e",
+          "elevation": 12.922958698451517,
+          "at": "2026-12-29T05:09:09.814Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 14.542958698451518
+        },
+        {
+          "version": "land127",
+          "sha256": "161160211bc9feb64806cc997effc97640502e7e2c820cf32d2e72abdd1027d1",
+          "elevation": 12.922958698451517,
+          "at": "2026-12-29T05:14:44.427Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 14.542958698451518
+        }
+      ],
+      "review": "fr-dolby-stair"
+    },
+    "frontages/fr-dolby-doors": {
+      "name": "Ray Dolby Centre, service doors and thresholds from the lower passage",
+      "targets": [
+        "r17935287",
+        "w1302278428",
+        "w1302270332"
+      ],
+      "cameraBlock": "B420",
+      "note": "Additional control from w1302278428 at U −3.15 V 19.25, just beyond the upper deck. Face U 2.5 V 15.6. Check both service doors, contact at V 17.7 and 13.55, the fall of the paving and the soffit. Default walking eye on the passage. Different framing from the photograph.",
+      "parent": "fr08",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1840.919,-801.938],
+        "view": [-1832.8011715028222,-809.3609953853149],
+        "heading": 47.56,
+        "pitch": -0.14,
+        "vfov": 43,
+        "zoom": 1.9479730433192193,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 13.843248987853528
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "6c7328833ae2f4ff830e758ef62a4435e4185b4b2857fbdd8ff85eb9b5d3ca09",
+          "elevation": 12.223248987853527,
+          "at": "2026-12-29T05:11:23.243Z"
+        },
+        {
+          "version": "land127",
+          "sha256": "3827a29e5b924a05dd8309977b1e0103531c5f42c05fcfc14a7378f79cc197fe",
+          "elevation": 12.223248987853527,
+          "at": "2026-12-29T05:15:08.056Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 13.843248987853528
+        }
+      ],
+      "review": "fr-dolby-stair"
+    }
+  }
+}

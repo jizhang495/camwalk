@@ -1,0 +1,285 @@
+{
+  "id": "commons-133799719",
+  "url": "https://commons.wikimedia.org/wiki/File:Jakenett%27s_Almshouses,_King_Street_-_geograph.org.uk_-_5032443.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5032443"
+  ],
+  "page": 133799719,
+  "photographer": "N Chadwick",
+  "date": "2016-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "36fbd9f2a27a4b2965f3b89328eaa3abe258d04c884e13a14e2771eb25f2087d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Jakenett%27s_Almshouses%2C_King_Street_-_geograph.org.uk_-_5032443.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "landmarks/p027": {
+      "name": "Jakenett's Almshouses, King Street",
+      "targets": [
+        "w136341489",
+        "w53142666"
+      ],
+      "cameraBlock": "B472",
+      "status": "Photo reference",
+      "reference": "p027",
+      "fit": "close",
+      "note": "Step back towards Cromwell Court to clear the foreground lamp. Fit both ends of Jakenett’s Almshouses and the nearer chimney. The red pillar box stands slightly farther from the pub in game.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [526.25,-375.1],
+        "view": [535.2496468916753,-368.774942227524],
+        "heading": 125.1,
+        "pitch": 0.083,
+        "vfov": 34.3,
+        "zoom": 2.4865123923032364,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 4.353287022709848
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4a8719ae52e101f6e96c41510bd307a933506ce71f9d8d832b19bc080c3ce153",
+          "elevation": 2.733287022709848,
+          "at": "2026-12-28T18:24:58.011Z"
+        },
+        {
+          "version": "land1",
+          "sha256": "c13702c753a5fc68075feaf72da20f93c96ef44789a4f33c0bcbf0f44c31921d",
+          "elevation": 2.733287022709848,
+          "at": "2026-12-28T18:28:24.694Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "86c68a0355524cdbb8aea874201d832bbc9075df78e617d3da0a69217ba340e2",
+          "elevation": 2.733287022709848,
+          "at": "2026-12-28T18:33:48.088Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "a43003c27e79fca843d2ce169ac4b03dc8e35a6ccc5943dc825b9a0d1cb5bffe",
+          "elevation": 2.733287022709848,
+          "at": "2026-12-28T21:10:08.329Z"
+        }
+      ],
+      "review": {
+        "observation": "land3 preservation review. N Chadwick, 2016-02-20. Self-review by this site's contributor. The base now looks like an uninterrupted black band on both sides of the door. The earlier continuity of brown stock brick was closer to the photo’s broken weathering. Lighten and vary the bottom courses while keeping the slim pale separation, sash variation, buff pots and aged tiles.\nCompared land0, land17 and the photograph plus the 1× and 4× frames. The thin pale line survives. The stock and buff joints continue below it with irregular darkening. The lower strip now reads 60/52/44, closer to the original 63/58/54, while the wall above remains 88/78/64. Game samples use x533–702 and five pixels centred on y566 + 0.073 × (x − 533) with offsets of +7 below and −16 above. The photo shows more broken weathering. The original pointed casements, plaques, vents and roof openings still read clearly. The moss is a little even, and the unchanged pillar box position hides more of the nearest window than in the photograph. The available evidence does not justify further edits."
+      }
+    },
+    "landmarks/p027-1x": {
+      "name": "Jakenett's Almshouses, King Street",
+      "targets": [
+        "w136341489",
+        "w53142666"
+      ],
+      "cameraBlock": "B472",
+      "status": "Walking control",
+      "reference": "p027",
+      "fit": "close",
+      "note": "Step back towards Cromwell Court to clear the foreground lamp. Fit both ends of Jakenett’s Almshouses and the nearer chimney. The red pillar box stands slightly farther from the pub in game.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [526.25,-375.1],
+        "view": [535.2496468916753,-368.774942227524],
+        "heading": 125.1,
+        "pitch": 0.083,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.353287022709848
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fe81f9db94e895684d75de363f2ec9805191642ac78452dcea8ef967a1216660",
+          "elevation": 2.733287022709848,
+          "at": "2026-12-28T18:25:26.191Z"
+        },
+        {
+          "version": "land1",
+          "sha256": "8f7cfbf47528ef01439cfd94805fa8997b4f5493fa9e297383b5f49260f55649",
+          "elevation": 2.733287022709848,
+          "at": "2026-12-28T18:28:38.405Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "9922c7063911ecdf10055e7d1afcb8715444c05e127831e50b2fe60b7d0fd995",
+          "elevation": 2.733287022709848,
+          "at": "2026-12-28T18:33:51.326Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "7d1ac77e5e918840e5f7c7c71426f1bb707bfa0cfb9849d299d05fcc857bbdc1",
+          "elevation": 2.733287022709848,
+          "at": "2026-12-28T21:10:09.456Z"
+        }
+      ]
+    },
+    "landmarks/p027-4x": {
+      "name": "Jakenett's Almshouses, King Street",
+      "targets": [
+        "w136341489",
+        "w53142666"
+      ],
+      "cameraBlock": "B472",
+      "status": "Zoom control",
+      "reference": "p027",
+      "fit": "close",
+      "note": "Step back towards Cromwell Court to clear the foreground lamp. Fit both ends of Jakenett’s Almshouses and the nearer chimney. The red pillar box stands slightly farther from the pub in game.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [526.25,-375.1],
+        "view": [535.2496468916753,-368.774942227524],
+        "heading": 125.1,
+        "pitch": 0.083,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.353287022709848
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c1a410d6b810ece782fe8abd6d8c1fbae07bfdebe605699f94c3cf2380bc4ab9",
+          "elevation": 2.733287022709848,
+          "at": "2026-12-28T18:25:26.922Z"
+        },
+        {
+          "version": "land1",
+          "sha256": "607901ea7ded77077af6aa3833a54a622b5766e56cea4f104963f2dc23bd2a6b",
+          "elevation": 2.733287022709848,
+          "at": "2026-12-28T18:28:39.127Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "9485bb06288e5af0cf4313f7eb6c05b197bd596cb43c881fb547a1df1a8a2fef",
+          "elevation": 2.733287022709848,
+          "at": "2026-12-28T18:33:52.072Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "9ee23bc5abca53f52917ae601f0038a6b1f34387df8828ad28ed0f18fb963e1a",
+          "elevation": 2.733287022709848,
+          "at": "2026-12-28T21:10:10.157Z"
+        }
+      ]
+    },
+    "photo-first/p027": {
+      "name": "Jakenett's Almshouses, King Street",
+      "targets": [
+        "w53142666",
+        "w136341489"
+      ],
+      "cameraBlock": "B472",
+      "fit": "close",
+      "note": "Step back towards Cromwell Court to clear the foreground lamp. Fit both ends of Jakenett’s Almshouses and the nearer chimney. The red pillar box stands slightly farther from the pub in game.",
+      "crop": "contain",
+      "alignment": "Both ends of the almshouses, the blocked arches, rooflights and adjoining pub align. The postbox and parked cars are displaced slightly.",
+      "light": "The February 2016 photograph is overcast. The game frontage and most of the road are in shadow. The extent of roof moss may have changed since then.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 5
+      },
+      "camera": {
+        "pos": [526.25,-375.1],
+        "view": [535.2496468916753,-368.774942227524],
+        "heading": 125.1,
+        "pitch": 0.083,
+        "vfov": 34.3,
+        "zoom": 2.4865123923032364,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 4.353287022709848
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "2a9badd1f8cc43d625180ba5a6aedaaf023d621148c1f0558062e7a6a41d7e3e",
+          "elevation": 2.733287022709848,
+          "when": "2026-12-27T22:07:21.615Z",
+          "optics": "Optics",
+          "key": "5ea89aa40f03238240a2156a54f0257dff7d7eb47f240eb8ba90bfc77536cd36",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "ff61b89d23e0f6a6fa2daf9feaecbb8d22640be5433209278921514582631dfe",
+          "elevation": 2.733287022709848,
+          "when": "2026-12-28T00:51:20.738Z",
+          "optics": "Optics",
+          "key": "5ea89aa40f03238240a2156a54f0257dff7d7eb47f240eb8ba90bfc77536cd36",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "0381bea1013031db3e942696ad22b2a1afe749e695606a4f89e0775b945460a5",
+          "elevation": 2.733287022709848,
+          "when": "2026-12-28T05:32:17.436Z",
+          "optics": "Optics",
+          "key": "5ea89aa40f03238240a2156a54f0257dff7d7eb47f240eb8ba90bfc77536cd36",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "badd09747609498d650119ee172893aafa0addb900788442c7a717d9c95697ce",
+          "elevation": 2.733287022709848,
+          "when": "2026-12-28T06:16:27.077Z",
+          "optics": "Optics",
+          "key": "5ea89aa40f03238240a2156a54f0257dff7d7eb47f240eb8ba90bfc77536cd36",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Both ends of the almshouses, the blocked arches, rooflights and adjoining pub align. The postbox and parked cars are displaced slightly. The February 2016 photograph is overcast. The game frontage and most of the road are in shadow. The extent of roof moss may have changed since then. The fine stock-brick courses, splayed red heads, blocked arches and white tracery are convincing. The roof has credible small courses but lacks irregular moss patches. The kerbed pavement and road read well despite cleaner parking lines. The revised road retains the fine asphalt surface and brighter, more regular parking dashes than the faint marks beside the red car. The brick is a little cooler and darker beside the white trim. The roof loses its olive cast. The shaded asphalt remains a plausible grey. The darker road sits closer to the photographed grey but reads a little blue in shadow, and the roof still lacks its olive tint.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "mixed"
+            ],
+            "roof": [
+              "mixed",
+              "mixed"
+            ],
+            "ground": [
+              "match",
+              "match"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "match",
+            "match"
+          ]
+        },
+        "priority": "",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

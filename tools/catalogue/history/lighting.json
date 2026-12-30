@@ -1,0 +1,44 @@
+{
+  "entry": "client/verify.html",
+  "night": false,
+  "rain": false,
+  "crowd": "still",
+  "browser": "Chromium 159.0.8154.113",
+  "optics": "Optics",
+  "deviceScaleFactor": 1,
+  "format": "image/webp",
+  "quality": 0.95,
+  "verticalFovDegrees": 75,
+  "eyeHeightMetres": 1.62,
+  "projection": "Positive X east, positive Z south, heading in degrees clockwise from north, pitch in radians positive up. Derive zoom as tan(75° / 2) / tan(vertical FOV / 2). Use recorded per-frame eye relative to the Cam datum when available.",
+  "toneMapping": "ACESFilmic",
+  "exposure": 1.1,
+  "sun": {
+    "offset": [
+      6,
+      33,
+      48
+    ],
+    "colour": "#ffedd7",
+    "intensity": 3.92
+  },
+  "hemisphere": {
+    "sky": "#dceaff",
+    "ground": "#dec5ab",
+    "intensity": 0.66
+  },
+  "skyIntensity": 0.685,
+  "environmentIntensityMultiplier": 0.46,
+  "fog": {
+    "colour": "#cbd8e1",
+    "near": 68,
+    "far": 308
+  },
+  "assets": {
+    "version": "wear",
+    "entrySha256": "6c4c6a241aeb5863b0181e40d05038d94c55bd2a41f609a1cf1d8ae7b64d3616",
+    "horizonIndexSha256": "084db83bb6f1d36e1d34910fbcca669a57a7cda9e99e5a4e437ca82bddb93fd3",
+    "sourceKey": "22f439deae613490deda30cb2ceeb6849dfcfa3b7cb9a3bd2cc1936e5401d236"
+  },
+  "replayNote": "For the regional-second through streets-n series, exact means the archived verifier input files matched the reachable Git revision. The esbuild developer verifier reused the earlier local wear public assets and distant horizon. Worktree-only versions and their merged comparison substitutes are distinct. A fresh render is a comparison, not evidence of byte-identical recovery."
+}

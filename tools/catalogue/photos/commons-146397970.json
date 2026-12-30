@@ -1,0 +1,51 @@
+{
+  "id": "commons-146397970",
+  "url": "https://commons.wikimedia.org/wiki/File:12_And_12A,_King%27s_Parade.jpg",
+  "page": 146397970,
+  "photographer": "The wub",
+  "date": "2024-03-14 (upload or metadata)",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "licenceName": "CC BY-SA 3.0",
+  "dateSource": "upload or metadata",
+  "dateOriginal": "2024-03-14 21:31:17",
+  "credit": "Own work",
+  "sha256": "e837887e472647c538071c9461a4ede5d4b12733ba40bb147b16de7e690763f8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/12_And_12A%2C_King%27s_Parade.jpg/960px-12_And_12A%2C_King%27s_Parade.jpg",
+  "width": 960,
+  "height": 961,
+  "views": {
+    "heldout-100/h-n06-support-1": {
+      "name": "King's Parade",
+      "targets": [
+        "w3993048"
+      ],
+      "cameraBlock": "B544",
+      "note": "Supporting citation for King's Parade (h-n06). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-n06",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "upload or metadata"
+      },
+      "camera": {
+        "pos": [10.63,-58.22],
+        "view": [9.59,-47.27],
+        "heading": 185.43,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.580453958511352
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "6873983fec985e6e0dbdbf54cffa5f548444b8897823f1e9581053a3c5704b72",
+          "elevation": 4.960453958511352,
+          "when": "2026-12-27T18:46:51.446Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "commons-142999491",
+  "url": "https://commons.wikimedia.org/wiki/File:A_round_the_colleges_route_to_Downing_Street_(138)_-_geograph.org.uk_-_6011936.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6011936"
+  ],
+  "page": 142999491,
+  "photographer": "Basher Eyre",
+  "date": "2018-12-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "ab1a588c4c536d7273f2250d7dcda3d75092ed1267e94edbada12f69a1e85705",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/43/A_round_the_colleges_route_to_Downing_Street_%28138%29_-_geograph.org.uk_-_6011936.jpg",
+  "width": 480,
+  "height": 640,
+  "views": {
+    "frontages/fr-maa": {
+      "name": "Museum of Archaeology and Anthropology, Downing Street public threshold",
+      "targets": [
+        "w28343062"
+      ],
+      "context": [
+        "n1958632378"
+      ],
+      "cameraBlock": "B557",
+      "note": "Normal to n1958632378 at [234.14,129.74], between the forecourt walls. The earlier land9 maa-b approach and 1× show the closed outer panels beside the directory. Eyre shows open leaves and lit glazing, with dark stone jambs in shade. Compare threshold depth and proportions only. No change to collision or access.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [232.41,125.7],
+        "view": [236.74336100550045,135.8104887318076],
+        "heading": 156.8,
+        "pitch": 0.09,
+        "vfov": 58,
+        "zoom": 1.3842945302226262,
+        "viewSize": [480,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.777513653998701
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "e45554b6c823efd1282394f7354d3a9142527018f777898f6998af1d5288628e",
+          "elevation": 5.157513653998701,
+          "at": "2026-12-29T04:26:18.018Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "543fa18489db4274930fded9602e27af2f54f885656a743f411c83932ca6224c",
+          "elevation": 5.157513653998701,
+          "at": "2026-12-29T04:46:48.100Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "32e74cc370ff2faacb83d5ff43740f4a23f5c30aa738279be435a6c7f8f4b04f",
+          "elevation": 5.157513653998701,
+          "at": "2026-12-29T05:05:48.315Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.777513653998701
+        }
+      ],
+      "review": "fr-maa"
+    }
+  }
+}

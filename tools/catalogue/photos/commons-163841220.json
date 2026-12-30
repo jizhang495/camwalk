@@ -1,0 +1,303 @@
+{
+  "id": "commons-163841220",
+  "url": "https://commons.wikimedia.org/wiki/File:Causewayside_flats_-_31-42_-_geograph.org.uk_-_7559601.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7559601"
+  ],
+  "page": 163841220,
+  "photographer": "Mr Ignavy",
+  "date": "2023-08-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "db7a230d08bb0ceddaff66ba14457c5f9a67d79788d7155f33fcf2990a13736d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Causewayside_flats_-_31-42_-_geograph.org.uk_-_7559601.jpg/1280px-Causewayside_flats_-_31-42_-_geograph.org.uk_-_7559601.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "landmarks/p062": {
+      "name": "Causewayside flats - 31-42",
+      "targets": [
+        "w119612809",
+        "w587518531"
+      ],
+      "cameraBlock": "G021",
+      "status": "Photo reference",
+      "reference": "p062",
+      "fit": "close",
+      "note": "Move back towards the riverside path to fit the far and middle white bays and bring the near corner under the willow position. Reeds hide the actual bank edge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-211,578],
+        "view": [-215.12067252757504,588.1990224002346],
+        "heading": 202,
+        "pitch": -0.013,
+        "vfov": 43,
+        "zoom": 1.9479730433192193,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 3.129403373003006
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "235e0f58fab82f4f4506e7ce439b301b672cda6b5ded8433da86b67358753045",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T18:30:20.051Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "88dfa1f868b9ef4ca47a982c1c4c9d5705e1ca87402dbdea85d77906bfc0bd79",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T18:38:30.853Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "4962d1475efdcbf5aff706d87e5411909bf14098d29a0b1ed41966581bfa23ce",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T18:51:47.882Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "f6dbf5115b4990ee720effc108399023d4c35cac6d7e38f673406eb93cc92b3e",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T19:03:19.743Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "335188256607587354e109a0e37a01aa67dac7c52a6cbb85f7cd22b6a9004458",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T19:29:54.726Z"
+        }
+      ],
+      "review": {
+        "observation": "land11 preservation review. Minor. The lower centre of the flats and lawn were clearer in Before. The photo retains a lawn gap beneath the paired bows. Thin the central shrub tops slightly if revisiting. Dense willow cover on the right is supported.\nThe rendered scene remains darker overall. The 26 × 27 pixel pier crops at (685,285), (666,180), (671,180) give mean absolute luma differences from four diagonal neighbours of 20.85, 13.03, 9.94 display levels respectively for photo, land4 and land7. Joint edges are softer in the render. Exposure, sharpening and the slightly different projection contribute. At 4× the individual courses and upright heads remain distinct. Avoid increasing contrast based on this one uncalibrated image. The photo shows sharper reflections of trees, taller apparent flues, a small aerial and more irregular curtains. The actual aerial, concealed near end and reverse elevation lack enough evidence for further geometry here. No further architectural pass."
+      }
+    },
+    "landmarks/p062-1x": {
+      "name": "Causewayside flats - 31-42",
+      "targets": [
+        "w119612809",
+        "w587518531"
+      ],
+      "cameraBlock": "G021",
+      "status": "Walking control",
+      "reference": "p062",
+      "fit": "close",
+      "note": "Move back towards the riverside path to fit the far and middle white bays and bring the near corner under the willow position. Reeds hide the actual bank edge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-211,578],
+        "view": [-215.12067252757504,588.1990224002346],
+        "heading": 202,
+        "pitch": -0.013,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.129403373003006
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ff6b26e2d8ca07a4502b89e5389bb1ec474631de386d296173ff58acb8be1375",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T18:30:20.833Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "a96e39fb7867d678616a6de33fef07b25738e3473c28da431e72653293a92c8b",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T18:38:43.917Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "99cc0e09ea11713bc476be1be6b61c09c9d31707baa5a87a927da42a98ceae77",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T18:51:48.639Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "458e9572d1a205f7033f08f78caa680f662841aa66438ce1c4df56af0ec348e4",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T19:03:30.259Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "112123dba8472c36c3cd387397cb2792a441cbebea3fbca967edfc7c1eb483f1",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T19:29:55.482Z"
+        }
+      ]
+    },
+    "landmarks/p062-4x": {
+      "name": "Causewayside flats - 31-42",
+      "targets": [
+        "w119612809",
+        "w587518531"
+      ],
+      "cameraBlock": "G021",
+      "status": "Zoom control",
+      "reference": "p062",
+      "fit": "close",
+      "note": "Move back towards the riverside path to fit the far and middle white bays and bring the near corner under the willow position. Reeds hide the actual bank edge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-211,578],
+        "view": [-215.12067252757504,588.1990224002346],
+        "heading": 202,
+        "pitch": -0.013,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.129403373003006
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "1a70b0e745887221f3786cc2381e279511e30bee0229c93dbfc20882060013a7",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T18:30:21.500Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "857c8b29632bcb0403c78c2d8e28f474206fa6b63ff144c35acf42785f44c3d2",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T18:38:44.584Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "6993973877dd1069305a808127585a435c4f2284dd2493f35084a428e2dc6eda",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T18:51:59.116Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "6a4299ea1c2ebb2d1c12fd69255d742290d06c5be86d839d731d4a745e49c928",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T19:03:30.947Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "4b8bb51b486cbddc4752d9eafcdc4318c5528184c8d91938278987e165f69e2b",
+          "elevation": 1.509403373003006,
+          "at": "2026-12-28T19:29:56.163Z"
+        }
+      ]
+    },
+    "photo-first/p062": {
+      "name": "Causewayside flats - 31-42",
+      "targets": [
+        "w587518531",
+        "w119612809"
+      ],
+      "cameraBlock": "G021",
+      "fit": "close",
+      "note": "Move back towards the riverside path to fit the far and middle white bays and bring the near corner under the willow position. Reeds hide the actual bank edge.",
+      "crop": "contain",
+      "alignment": "The long three-storey range, white projecting bays and return at left line up across the water. The willow masks the near corner in the photo.",
+      "light": "August 2023 foliage is dense. Even the white bay panels are greyer in the game, so the darker front partly reflects exposure.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 25
+      },
+      "camera": {
+        "pos": [-211,578],
+        "view": [-215.12067252757504,588.1990224002346],
+        "heading": 202,
+        "pitch": -0.013,
+        "vfov": 43,
+        "zoom": 1.9479730433192193,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 3.129403373003006
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "faac8ca35062246a2edb7d12901fa2ac0c982d5be9ed071dc8ab7ef3fd8d0e78",
+          "elevation": 1.509403373003006,
+          "when": "2026-12-27T21:57:35.465Z",
+          "optics": "Optics",
+          "key": "6ebb911def5d331675f3b504fae1ead4f06b30e96f6accba619edbea66dcd862",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "5251cbf05cc4a2e320b603cc40dca59dc77916ff511e95243c992b062c4bd5da",
+          "elevation": 1.509403373003006,
+          "when": "2026-12-28T00:52:49.418Z",
+          "optics": "Optics",
+          "key": "6ebb911def5d331675f3b504fae1ead4f06b30e96f6accba619edbea66dcd862",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "611dae7dff02897a62c70a40e83f3c6bbc2cc758549bc6c6e2cd4244bdcd80ef",
+          "elevation": 1.509403373003006,
+          "when": "2026-12-28T05:33:45.121Z",
+          "optics": "Optics",
+          "key": "6ebb911def5d331675f3b504fae1ead4f06b30e96f6accba619edbea66dcd862",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "7e7eebb096b18af68212f62334c6a03c69f04734365628c34c342783930d64a3",
+          "elevation": 1.509403373003006,
+          "when": "2026-12-28T06:17:55.706Z",
+          "optics": "Optics",
+          "key": "6ebb911def5d331675f3b504fae1ead4f06b30e96f6accba619edbea66dcd862",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The long three-storey range, white projecting bays and return at left line up across the water. The willow masks the near corner in the photo. August 2023 foliage is dense. Even the white bay panels are greyer in the game, so the darker front partly reflects exposure. Brick and smooth bay panels are present. Pale joints, soldier courses and narrow glazing divisions are subdued. A plain lawn replaces the dense planted margin. Reeds obscure the actual bank and the game shows too little roof to compare. The revised windows show more variation between panes, though the narrow white divisions and pale brick joints remain faint across the water. The brick reads deeper red-brown than the dusty pink around the middle bay. The lawn is dull olive beside the brighter green in the photo. The lighter panes now resemble some of the photographed reflections, but the wall between the bays still looks too dark and red.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Add a broken fringe of reeds and low shrubs along the water in front of the white bays.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

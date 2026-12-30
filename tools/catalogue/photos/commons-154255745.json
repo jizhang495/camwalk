@@ -1,0 +1,214 @@
+{
+  "id": "commons-154255745",
+  "url": "https://commons.wikimedia.org/wiki/File:University_of_Cambridge_-_Downing_Site_Quadrangle_-_geograph.org.uk_-_6885212.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6885212"
+  ],
+  "page": 154255745,
+  "photographer": "Colin Smith",
+  "date": "2021-06-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "2ead0e9619a25d3a9fbddf3c5b6fe8f34e10c1bba430d5f8a9002eba7f803ef3",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/University_of_Cambridge_-_Downing_Site_Quadrangle_-_geograph.org.uk_-_6885212.jpg/1280px-University_of_Cambridge_-_Downing_Site_Quadrangle_-_geograph.org.uk_-_6885212.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-l/lu11": {
+      "name": "University Downing Site, sundial and Haddon Library from the Quadrangle",
+      "targets": [
+        "w131636315",
+        "w28343062",
+        "w40900608",
+        "n1448453393",
+        "w28343011",
+        "n13019087763",
+        "n13019089527",
+        "n1448453403",
+        "w28343037",
+        "w28343044",
+        "w131625087",
+        "r1768865",
+        "n311289669"
+      ],
+      "cameraBlock": "B600-02",
+      "note": "North-northwest over the polyhedral sundial on the south lawn edge. Fit the old museum doorway, arch axis, crest of the Haddon roof and Sedgwick return. The model compresses the arches. The clock face in the photograph looks into the court.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [282.2,153.56],
+        "view": [277.7610017401237,143.49544365365193],
+        "heading": 336.2,
+        "pitch": 0.136,
+        "vfov": 49.3,
+        "zoom": 1.6721306917901195,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.7170015335083
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "c71c03bc99bb66450c6c5520a1fb48eae36f43750a48fe1c2a1f20918684dece",
+          "elevation": 5.0970015335083,
+          "at": "2026-12-29T12:58:45.642Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "c9e6c15ea575c5f742b1838ccbde401db9a2c5ad0e4f9473f669ffbc7aec9f25",
+          "elevation": 5.0970015335083,
+          "at": "2026-12-29T13:20:27.741Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 6.7170015335083
+        },
+        {
+          "version": "land152",
+          "sha256": "b9d94748a8d68a11afcf9cacfff449ec596a14893be218aa383a934c368ccb22",
+          "elevation": 5.0970015335083,
+          "at": "2026-12-29T13:38:51.038Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 6.7170015335083
+        },
+        {
+          "version": "land155",
+          "sha256": "2c605a53b9a49f2de4f6b2c2604304b464c435de23239441bae3d2daee9d183d",
+          "elevation": 5.0970015335083,
+          "at": "2026-12-29T13:49:47.996Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 6.7170015335083
+        }
+      ],
+      "review": "lu11"
+    },
+    "streets-l/lu11-4x": {
+      "name": "Haddon Library court face, leaded windows and arch heads, 4×",
+      "targets": [
+        "w131636315",
+        "w28343062",
+        "w40900608",
+        "n1448453393",
+        "w28343011",
+        "n13019087763",
+        "n13019089527",
+        "n1448453403",
+        "w28343037",
+        "w28343044",
+        "w131625087",
+        "r1768865",
+        "n311289669"
+      ],
+      "cameraBlock": "B600-02",
+      "note": "Same pose with a small turn and upward tilt towards the central leaded lights, corbelled brick piers and three arch heads. This crops the roof clock and most of the sundial.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [282.2,153.56],
+        "view": [277.93732854902686,143.4195053325265],
+        "heading": 337.2,
+        "pitch": 0.215,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.7170015335083
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "fa0678e52e5b4c3b79373074664816c6c52a991011d34f68b6a4d0ae29ed4866",
+          "elevation": 5.0970015335083,
+          "at": "2026-12-29T12:58:46.641Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "92a15c8e98897022acea73e91e967827d2732752579051541f0b25292195ce27",
+          "elevation": 5.0970015335083,
+          "at": "2026-12-29T13:20:28.839Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 6.7170015335083
+        },
+        {
+          "version": "land152",
+          "sha256": "fbfbecf1b06226880e244803993e7cdb49657ba2e2109306ca2a5944ededf175",
+          "elevation": 5.0970015335083,
+          "at": "2026-12-29T13:38:52.067Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 6.7170015335083
+        },
+        {
+          "version": "land155",
+          "sha256": "145f2ca6aad76aba1121735e869e96c822ea19580dc1caa46299420cfb80fd4b",
+          "elevation": 5.0970015335083,
+          "at": "2026-12-29T13:49:49.063Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 6.7170015335083
+        }
+      ],
+      "review": "lu11"
+    },
+    "streets-l/lu11-gate": {
+      "name": "Haddon Library from the quadrangle path past the sundial",
+      "targets": [
+        "w131636315",
+        "w28343062",
+        "w40900608",
+        "n1448453393",
+        "w28343011",
+        "n13019087763",
+        "n13019089527",
+        "n1448453403",
+        "w28343037",
+        "w28343044",
+        "w131625087",
+        "r1768865",
+        "n311289669"
+      ],
+      "cameraBlock": "B600-02",
+      "note": "Approach on w28343044 beside the sundial lawn, 3.80 m past the first bend. Frame the hedge return, three inner arch mouths and the closed street gates beyond the vaults.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [281.742,136.821],
+        "view": [274.52535068110444,128.51919461754952],
+        "heading": 319,
+        "pitch": 0.315,
+        "vfov": 72,
+        "zoom": 1.0561349933438426,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.568060250163079
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "1afe649213c1361a670fb074056963864bb30a6979596b13c45c50999b09ac05",
+          "elevation": 4.948060250163079,
+          "at": "2026-12-29T13:14:05.037Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "fe647b4e3d298ec90d43efd6b88441de94bee2f3263da24b9f0eaa1a8a4810cc",
+          "elevation": 4.948060250163079,
+          "at": "2026-12-29T13:22:54.886Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 6.568060250163079
+        },
+        {
+          "version": "land152",
+          "sha256": "2aaf29f05909068530c5b68827d369a883f891da7255b633636b288959c64057",
+          "elevation": 4.948060250163079,
+          "at": "2026-12-29T13:40:46.067Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 6.568060250163079
+        },
+        {
+          "version": "land155",
+          "sha256": "4de651b5161420db6afbdb8f869d895b26ceb13b4e343f96a8f6b3d2ce6e803d",
+          "elevation": 4.948060250163079,
+          "at": "2026-12-29T13:50:32.397Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 6.568060250163079
+        }
+      ],
+      "review": "lu11"
+    }
+  }
+}

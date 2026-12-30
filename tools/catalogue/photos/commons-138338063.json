@@ -1,0 +1,327 @@
+{
+  "id": "commons-138338063",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_9,_King%27s_Parade_-_20230930072537.jpg",
+  "page": 138338063,
+  "photographer": "Whn64",
+  "date": "2023-09-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "f4c685d65c0f971f64b24269f090dbff80467351710f9dc1507d50e7dc32faab",
+  "repoPath": "client/public/parade-photo/9.jpg",
+  "width": 960,
+  "height": 1443,
+  "views": {
+    "landmarks/wilfreds": {
+      "name": "Wilfreds of Cambridge and Ittou, 9 and 9A King’s Parade",
+      "targets": [
+        "w134519860"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "reference": "wilfreds",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.45,-39.4],
+        "view": [16.390740084594718,-38.259734065516994],
+        "heading": 95.95,
+        "pitch": 0.243,
+        "vfov": 53.63999999999999,
+        "zoom": 1.5177325936857522,
+        "viewSize": [640,962],
+        "eyeHeight": 1.62,
+        "eyeY": 6.580112790408008
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "123958a8fecdfe1f0aa04945a09e28de0606b02d0a400ac1fd534e0d683eb7a2",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:15:44.630Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "f89447cd004b461b223cbb1e447dc47ec36ea6274c12bae34790c34ddaff5168",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:20:16.712Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "08c5422e8652862b637b77e8ad1ce7ef9a9bf3cad49159fa3111160e2982b4ed",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:32:34.020Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "584339cf0004ffdc093a74eba8bf6ca157409184a22f1616afa8e09bed40f0b0",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:56:15.693Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "a9bf88e5bfcba5b1ee59d3aa744ed67e0051e7aef46bfc9dc9146e26e4881d3e",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T20:13:18.097Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "bd8f13758e530e28d8cb1dca50d6badd5222fe75205486eb6c3707ee5d468c46",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T21:03:07.646Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "a6fc5815a48ab7d7da71980d4654ccbed78f7129eca6f55da01e401c0f0e8f04",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T21:19:47.863Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "f8f2079c9ea67f27dcf1814a73a1b18b2ee80f49ad345315eee4d77f2bd91007",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T21:32:19.999Z"
+        }
+      ],
+      "review": {
+        "observation": "land14 preservation review. The lower sashes lose the bright street reflections and both upper storeys now have more uniform brickwork. Keep the corrected gold sign, grille and flower boxes.\nThe glass is plainer than the reflected street in the photograph. The paint wear, plants and wrappers are simplified, and the red sign uses standard type. The dated shop reconstruction is convincing at the assessed distances. Further exterior detailing would be marginal. These stills do not verify walking transitions, mobile rendering or performance."
+      }
+    },
+    "landmarks/wilfreds-1x": {
+      "name": "Wilfreds of Cambridge and Ittou, 9 and 9A King’s Parade",
+      "targets": [
+        "w134519860"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Walking control",
+      "reference": "wilfreds",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.45,-39.4],
+        "view": [16.390740084594718,-38.259734065516994],
+        "heading": 95.95,
+        "pitch": 0.243,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.580112790408008
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2009064501d62936073558d19f09f4c551e483e70e172c2230ca4493fc578c49",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:15:47.079Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "7d9bb1929bd49c62654c13f0dc97274079d12e195e999f33915859fd073db47d",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:20:26.345Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "8dd4f7ed96462c105a5523844d9e0c6f69c684b64f72f36106852d7f57bc4a10",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:32:35.168Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "12f48fb21bd28411d5b8a05d53fcc625fea4039922f7d9dd169ec930e39349ba",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:56:27.856Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "d1f06caf81d1aa97ae95fc68e553f911be4d6c7ff8e6e07f0ffcbcc74f67ff12",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T21:03:08.950Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "87a979b66cdc8dd782dcff5f55e4afa39ef558132c049fb6e013c94e02a79dc8",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T21:19:58.134Z"
+        }
+      ]
+    },
+    "landmarks/wilfreds-4x": {
+      "name": "Wilfreds of Cambridge and Ittou, 9 and 9A King’s Parade",
+      "targets": [
+        "w134519860"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Zoom control",
+      "reference": "wilfreds",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.45,-39.4],
+        "view": [16.390740084594718,-38.259734065516994],
+        "heading": 95.95,
+        "pitch": 0.243,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.580112790408008
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a816a42146172b22002cd877d96fc49e180fea2bedbe3082fe34549f91a7deef",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:15:47.789Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "b86309d18c29fe7221a88a0f13dd711a09aee2bfa3d3f8beb56286fefce4306c",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:20:27.018Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "ffe929b0ad13c833b27dcc2ae2ff7b4b4f5126656e895d249715a51859f8c058",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:32:35.878Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "c275d894be78d4a4180999875f172e8422f1069936adf31b343934b6fa065482",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:56:28.530Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "9713fe532c9648b2494a4760b7d67c65785ad21924abd1826398ebd5bdfdec89",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T21:03:09.817Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "d36eda0de6752f72b4de03b786826c291bef206a0b9ef65d3601c463252c139d",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T21:19:59.097Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "c87a170413d5b4ce9d611fbd045aff69ca8d6a9495be5c8cec279a5fb247c823",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T21:32:21.026Z"
+        }
+      ]
+    },
+    "landmarks/wilfreds-display": {
+      "name": "Wilfreds of Cambridge and Ittou, 9 and 9A King’s Parade",
+      "targets": [
+        "w134519860"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Supporting angle",
+      "reference": "wilfreds",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.45,-39.4],
+        "view": [16.390740084594718,-38.259734065516994],
+        "heading": 95.95,
+        "pitch": -0.005,
+        "vfov": 16.5,
+        "zoom": 5.292162114399297,
+        "viewSize": [1080,630],
+        "eyeHeight": 1.62,
+        "eyeY": 6.580112790408008
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "72a6922c96accaaf6797d17fe40b4beb3742c3b245f370c8f303e91583848ca3",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:18:08.467Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "ff1e70a3174379dc4af046db47406c953299b6587738469a28b459302afb001b",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:19:33.419Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "0010b6a3c944b16bab0ef7895841b1c0c4ef3ba98de7fb978dccce3415a5d32a",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:32:47.879Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "ca5f80e404c7e8da690779091d6a96edb5661385e0e86caaedd19e2203b823c3",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T19:56:29.283Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "ca5f80e404c7e8da690779091d6a96edb5661385e0e86caaedd19e2203b823c3",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T20:13:19.311Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "3fb09ddfed2acfeb64a450055082627820da589d9a16e4ace7fb098336c6dd4a",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T21:03:20.425Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "24ec94c9b7556f55f6ce484c9fd0ffe2e787752c8a3f4634e321a5e206978eaf",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T21:20:00.101Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "e03ca66a36a7d6fb9d2e4e2a9d6c60f809d0bf02e33382bb370a7c0f1efc4229",
+          "elevation": 4.960112790408008,
+          "at": "2026-12-28T21:32:31.020Z"
+        }
+      ],
+      "review": {
+        "observation": "land14 preservation review. Before shows irregular stacks, visible jars, small packets and glimpses through the door. The new left bay repeats large boxes, and much of the right bay and door is blank black. Retain the bags and bunting. Vary package shapes and open sightlines without copying temporary notices.\nThe close display still simplifies wrappers, stock arrangement and reflected street detail. The right rack runs redder and both cases stay darker, especially where the original had window decals. One dated photograph cannot separate reflected light, temporary stock and shop lighting in those areas. No further tint or signage changes. This review covers the captured daylight viewpoints only."
+      }
+    },
+    "landmarks/wilfreds-door": {
+      "name": "Wilfreds of Cambridge and Ittou, 9 and 9A King’s Parade",
+      "targets": [
+        "w134519860"
+      ],
+      "cameraBlock": "B544",
+      "status": "Supporting angle",
+      "reference": "wilfreds",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [11.46,-36],
+        "view": [22.433204552858065,-35.232678788814624],
+        "heading": 94,
+        "pitch": 0.164,
+        "vfov": 44,
+        "zoom": 1.899200940218249,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.724977110475303
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f2b5c8818a015c8e17c7ee4883cb3bb130678499c464fd6d9241ed244d8657bd",
+          "elevation": 5.104977110475303,
+          "at": "2026-12-28T20:42:44.903Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "ecf920627348e8d127097cb6050685fdef3072037b2a43486c0c3a4357b14f09",
+          "elevation": 5.104977110475303,
+          "at": "2026-12-28T21:04:00.898Z"
+        }
+      ]
+    }
+  }
+}

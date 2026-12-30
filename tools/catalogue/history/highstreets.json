@@ -1,0 +1,1319 @@
+{
+  "batch": "highstreets",
+  "versions": {
+    "land131": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "045e370f3d53c47f0f104252dd2b2cb9f39a7c76",
+      "builtAt": "2026-12-29T06:16:40.073Z",
+      "inputCount": 7573,
+      "inputManifestSha256": "e6a8b1412ea9feedff9d026c5bf0812739273d91856aa8f383603f32969c1565",
+      "verificationSha256": "9c5b066e12d06b4f4e04534f9ab3dc05acf1e4a942bb48e940ba3aa783391ca1",
+      "surveyScriptSha256": "6b59c03a7525a6ca3e5d4d97eec53c8c4ff241d1e307edbc94c91c364201a1f9",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land132": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "045e370f3d53c47f0f104252dd2b2cb9f39a7c76",
+      "builtAt": "2026-12-29T06:52:17.336Z",
+      "inputCount": 7619,
+      "inputManifestSha256": "cba6ef8d3798eb3670d5ad3c3b9e1d96f0a66c30053a54ce3267b6277dd6cd08",
+      "verificationSha256": "1d5b4103de7c535562ed22cda5e794b3442c7e00161ab932c36debc852bfc2c7",
+      "surveyScriptSha256": "18641e3e8ede767d30ecf9d7b1fa642766fe1ac7c58b759a52f6bc740ac3d240",
+      "absoluteEyeScriptSha256": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land133": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "045e370f3d53c47f0f104252dd2b2cb9f39a7c76",
+      "builtAt": "2026-12-29T07:15:30.077Z",
+      "inputCount": 7623,
+      "inputManifestSha256": "cf37a5a54feee4f5ccedecb520fc236cb06fef1bf1f9487e179971f096eb355a",
+      "verificationSha256": "978c3e6fdb0fe75407c112a9116dba22f025ae54b4d0e7f983657cba745c8801",
+      "surveyScriptSha256": "fc4f1ff389b9acd9290caa3de346877131e5d8ef960d369fee5b5bd1f62943e6",
+      "absoluteEyeScriptSha256": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land134": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "045e370f3d53c47f0f104252dd2b2cb9f39a7c76",
+      "builtAt": "2026-12-29T07:34:43.639Z",
+      "inputCount": 7626,
+      "inputManifestSha256": "30bc2c25b3f96c15d42bf7678dd15819a2870f936c1f9d5de1207c08d5b11694",
+      "verificationSha256": "b9a78bbdc9a13c6c951bbdc3612c15eddeb6c3a6718ea330cfe3180151b791c3",
+      "surveyScriptSha256": "d585791e0579f6a3d0d613fd906ea029135fd1a614698e23d0c819239e7c0f66",
+      "absoluteEyeScriptSha256": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land135": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "045e370f3d53c47f0f104252dd2b2cb9f39a7c76",
+      "builtAt": "2026-12-29T07:42:53.477Z",
+      "inputCount": 7626,
+      "inputManifestSha256": "4860be31ad552b0ab7a207baf3a1bc97a4fc8bf83cc14ecdd7a39f62f205fa48",
+      "verificationSha256": "c27281be820452b89c54c03822656fd570d0e71353733b4cf73ee3ab0c0cd697",
+      "surveyScriptSha256": "9984d740982f3f02bbb818585b612545d54aaa695fb05df60999b31d1b1a1696",
+      "absoluteEyeScriptSha256": "6ba12c9de853208c7927f3f0efb5cbf7094088411559c887bc0d517a0be823a9",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land136": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "045e370f3d53c47f0f104252dd2b2cb9f39a7c76",
+      "builtAt": "2026-12-29T07:46:15.650Z",
+      "inputCount": 7626,
+      "inputManifestSha256": "4a5ecf7c4ac2a4e22cf3f15c96dcfceed23279eaa1f9dc544863a5434ae5aa1f",
+      "verificationSha256": "83362ebadee56a8e6e314d5b5b7ec40a96d6c44b2678a8841b17d968ff56d044",
+      "surveyScriptSha256": "af76783e8b2ff3844f8b8fd88e2098553ba4a5193e5fbc02d3561b4f89005341",
+      "absoluteEyeScriptSha256": "2bf9c464cbae773054a61cdeb9534b53ca35bb346c98c56256d4f83ccb9f4e46",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    }
+  },
+  "reviews": {
+    "hu01": {
+      "views": [
+        "hu01",
+        "hu01-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Fanlights, shutters, hipped bay caps and the lattice verandah are recognisable. At 4× there is little behind the panes and leaves pass through the roof. The left flagstone path, low planting and hedge are missing from the lawn. Buff stock, dark shutters and green canopy work together. The two tall gable lights are dark against the pale curtained original. The lawn is dull olive. Strong March sun makes grass and slate uncertain tint targets. High at gable and bays. Lens estimated from 14.6 m south of the pin. The 2022 photograph is an existing site reference."
+      },
+      "snapshot": "land133",
+      "material": "match",
+      "colour": "match",
+      "observation": "Curtained gable lights, green canopy, black shutters, pale dormers and flagged lawn edge now read together. Brick and hedge remain too uniform. March backlighting and a new leaf shadow across the left fanlight limit raw brightness comparisons.",
+      "patches": [
+        {
+          "surface": "paired gable light",
+          "photo": {
+            "box": [
+              138,
+              413,
+              37,
+              35
+            ],
+            "rgb": [
+              210,
+              208,
+              202
+            ],
+            "spread": 50.3
+          },
+          "land131": {
+            "box": [
+              142,
+              422,
+              37,
+              32
+            ],
+            "rgb": [
+              79,
+              81,
+              81
+            ],
+            "spread": 59.9
+          }
+        },
+        {
+          "surface": "lawn",
+          "photo": {
+            "box": [
+              435,
+              572,
+              132,
+              70
+            ],
+            "rgb": [
+              125,
+              137,
+              70
+            ],
+            "spread": 24.3
+          },
+          "land131": {
+            "box": [
+              435,
+              572,
+              132,
+              70
+            ],
+            "rgb": [
+              85,
+              83,
+              62
+            ],
+            "spread": 8.2
+          }
+        },
+        {
+          "surface": "lawn",
+          "photo": {
+            "box": [
+              435,
+              572,
+              132,
+              70
+            ],
+            "rgb": [
+              125,
+              137,
+              70
+            ]
+          },
+          "land131": {
+            "box": [
+              435,
+              572,
+              132,
+              70
+            ],
+            "rgb": [
+              85,
+              83,
+              62
+            ]
+          },
+          "land133": {
+            "box": [
+              435,
+              572,
+              132,
+              70
+            ],
+            "rgb": [
+              108,
+              128,
+              69
+            ]
+          }
+        }
+      ]
+    },
+    "hu02": {
+      "views": [
+        "hu02",
+        "hu02-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "A continuous brick wall runs across the drive and pedestrian gate. At 4× repeated upper grids fill a return that is mostly plain in the photo. Missing from view are the dark ironwork and fine frames and vents of the new court. Deep brown brick dominates in place of cream wall, pale courtyard brick, blue glazing and the red-brick corner. The change spans several finishes even allowing for shade. High at service court and X staircase. Moderate at the new return, whose survey predates completion. The July 2023 gate may have changed with the works. Exclude barriers, notice sheets and machinery."
+      },
+      "snapshot": "land136",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "Wire mesh, dark ironwork, red corner, lined cream gable, pale court and vented window heads replace a dominant brown wall. The fuller crown holds together but remains lower and coarser than the July canopy. Glazing is duller and more red brick shows through the court. July 2023 works obscure the drive. The precise gate and later return need newer evidence."
+    },
+    "hu03": {
+      "views": [
+        "hu03",
+        "hu03-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The stone and brick turret pattern, decorated gateway and chequered band identify the scene. The school lights are simplified, with dark panes and little carved detail. Soil is unusually smooth and the photographed hedge barely enters the frame. Warm brick, pale stone and gilding are present. The school reads dark red with nearly black glazing, and the alternating pale piers are stark. Compare exposed lower details only. Good at the threshold and school corner. December sun crosses bare branches. Summer foliage hides much of both towers, especially at 4×. The upper lantern cannot be judged here."
+      },
+      "snapshot": "land135",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "Lighter traceried school windows, brick and stone bands, hedge and grass read better. Bark now continues up both stems. The trunk is very dark and the soil still flat and reddish. Leaves hide much of both towers even at 4×. December sun on bare branches limits the comparison to visible lower surfaces."
+    },
+    "hu04": {
+      "views": [
+        "hu04",
+        "hu04-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The pointed light and cross identify the nave. At 4× angular rosettes and a uniform dark lattice replace carved tracery and leadwork. The projecting porch with timber door, paired low openings, long tiled pitch and tall glazed hall gable are lost. An even wine-red façade, dark door and almost black glass differ strongly from varied orange-brown brick, pale stone, honey timber and reflective glass. The west wall is lit directly in the October photo and shaded in the game. Good at the nave and walk axis. The secondary door is farther right than the photographed canopy. The exact relationship to the mapped branch is uncertain."
+      },
+      "snapshot": "land134",
+      "material": "match",
+      "colour": "mixed",
+      "observation": "The leaded west light, radial tracery, buttress courses, boarded door and separate glazed side range now have the right surface pattern. Roof and secondary panes are too smooth. Brick is still redder and less varied than the orange-brown reference. Direct October sun accounts for some of the difference.",
+      "patches": [
+        {
+          "surface": "left of west window",
+          "photo": {
+            "box": [
+              209,
+              251,
+              22,
+              53
+            ],
+            "rgb": [
+              140,
+              93,
+              70
+            ],
+            "spread": 45.7
+          },
+          "land131": {
+            "box": [
+              177,
+              273,
+              17,
+              50
+            ],
+            "rgb": [
+              74,
+              23,
+              19
+            ],
+            "spread": 4.8
+          }
+        },
+        {
+          "surface": "west brick, re-aligned",
+          "photo": {
+            "box": [
+              215,
+              273,
+              14,
+              25
+            ],
+            "rgb": [
+              133,
+              88,
+              66
+            ]
+          },
+          "land131": {
+            "box": [
+              180,
+              273,
+              14,
+              25
+            ],
+            "rgb": [
+              74,
+              23,
+              19
+            ]
+          },
+          "land134": {
+            "box": [
+              215,
+              273,
+              14,
+              25
+            ],
+            "rgb": [
+              95,
+              50,
+              42
+            ]
+          }
+        }
+      ]
+    },
+    "hu05": {
+      "views": [
+        "hu05",
+        "hu05-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The tower’s five lights, mast and cap are credible at 4×. The lower shaft is exposed, the hedge faces have diagonal streaks, square posts lack wear and the speed table and bright double lines miss the road repairs. The tower brick and light band look close. The lane is dark cool grey against warm aggregate, the hedge near black, the posts dark and the verge uniformly green. Dry August growth and stronger exposure affect all four. High bearing confidence. A repeated planting interval makes the exact distance uncertain. The approach already uses this image as evidence."
+      },
+      "snapshot": "land134",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "Worn yellow lines, transverse repair, grooved wooden posts and lamp improve the approach. The cold smooth road, almost solid hedges and pale angular leaves in front of the tower still stand out. The tower keeps its buff bands. August light and seasonal grass colour limit confidence in absolute brightness.",
+      "patches": [
+        {
+          "surface": "east post approach asphalt",
+          "photo": {
+            "box": [
+              250,
+              840,
+              147,
+              57
+            ],
+            "rgb": [
+              164,
+              152,
+              137
+            ],
+            "spread": 16.7
+          },
+          "land131": {
+            "box": [
+              250,
+              840,
+              147,
+              57
+            ],
+            "rgb": [
+              104,
+              103,
+              108
+            ],
+            "spread": 6.3
+          }
+        },
+        {
+          "surface": "approach asphalt",
+          "photo": {
+            "box": [
+              250,
+              840,
+              147,
+              57
+            ],
+            "rgb": [
+              164,
+              152,
+              137
+            ]
+          },
+          "land131": {
+            "box": [
+              250,
+              840,
+              147,
+              57
+            ],
+            "rgb": [
+              104,
+              103,
+              108
+            ]
+          },
+          "land134": {
+            "box": [
+              250,
+              840,
+              147,
+              57
+            ],
+            "rgb": [
+              117,
+              114,
+              115
+            ]
+          }
+        }
+      ]
+    },
+    "hu06": {
+      "views": [
+        "hu06",
+        "hu06-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "At both scales a brick range with one slit window replaces horizontal boards, a recessed entrance, notice case and shallow ribbed roof. The adjoining gable lacks its timber top. Lawn fills the curved concrete approach and bark bed. Red-orange walls, white trim and green grass conflict with near-black boarding, grey roof, green joinery, pale concrete and brown mulch. Mixed cloud and the 640 px original limit subtle colour comparisons. High confidence in both near ranges. The corner overlaps and rear hall are less certain. A private service lane locates this view and establishes no public route."
+      },
+      "snapshot": "land133",
+      "material": "match",
+      "colour": "match",
+      "observation": "The near-black lap boards, grey metal roof, green joinery, pale edged path and brown mulch agree. The apron meets a cool grey strip abruptly, and the side brick is cleaner than the weathered original. Small 640 px source and cloud limit subtle tints. Exclude banners and the open door state.",
+      "patches": [
+        {
+          "surface": "west wall",
+          "photo": {
+            "box": [
+              120,
+              184,
+              64,
+              38
+            ],
+            "rgb": [
+              16,
+              22,
+              32
+            ],
+            "spread": 3.4
+          },
+          "land131": {
+            "box": [
+              132,
+              179,
+              64,
+              38
+            ],
+            "rgb": [
+              93,
+              60,
+              47
+            ],
+            "spread": 7
+          }
+        },
+        {
+          "surface": "dark boards",
+          "photo": {
+            "box": [
+              120,
+              184,
+              64,
+              38
+            ],
+            "rgb": [
+              16,
+              22,
+              32
+            ]
+          },
+          "land131": {
+            "box": [
+              132,
+              179,
+              64,
+              38
+            ],
+            "rgb": [
+              93,
+              60,
+              47
+            ]
+          },
+          "land133": {
+            "box": [
+              132,
+              179,
+              64,
+              38
+            ],
+            "rgb": [
+              17,
+              21,
+              28
+            ]
+          }
+        }
+      ]
+    },
+    "hu07": {
+      "views": [
+        "hu07",
+        "hu07-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "Two floors of ordinary rectangular lights repeat in five bays at 4×. Four arched windows above dark boarded leaves and glazed doors, a long dormer, tile courses and the terrace edge are missing. Salmon-red roof and walls blend together against white grids. The photographed steep roof is grey-brown and the restrained red brick contrasts with dark wood and glints on the arched glass. April sunshine cannot explain the missing dark band. High on the hall and Cavendish corner. The camera is about 25 m west of the pin. Ridge setback and sloping ground limit exact matches. Ignore bare soil and portable planting."
+      },
+      "snapshot": "land134",
+      "material": "match",
+      "colour": "match",
+      "observation": "Four arched glazed heads, dark boards, narrow dormer cladding and muted brown roof above red brick give the right contrast. The roof courses resolve better at 4× than at walking distance. The wall is a little salmon and the planting regular. April shadows, door opening and temporary bare soil have limited weight.",
+      "patches": [
+        {
+          "surface": "main roof",
+          "photo": {
+            "box": [
+              236,
+              141,
+              92,
+              44
+            ],
+            "rgb": [
+              128,
+              116,
+              102
+            ],
+            "spread": 17.5
+          },
+          "land131": {
+            "box": [
+              222,
+              164,
+              82,
+              36
+            ],
+            "rgb": [
+              182,
+              120,
+              102
+            ],
+            "spread": 4.6
+          }
+        },
+        {
+          "surface": "roof",
+          "photo": {
+            "box": [
+              236,
+              141,
+              92,
+              44
+            ],
+            "rgb": [
+              128,
+              116,
+              102
+            ]
+          },
+          "land131": {
+            "box": [
+              222,
+              164,
+              82,
+              36
+            ],
+            "rgb": [
+              182,
+              120,
+              102
+            ]
+          },
+          "land134": {
+            "box": [
+              222,
+              164,
+              82,
+              36
+            ],
+            "rgb": [
+              152,
+              132,
+              116
+            ]
+          }
+        }
+      ]
+    },
+    "hu08": {
+      "views": [
+        "hu08",
+        "hu08-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "unverified",
+        "colour": "unverified",
+        "observation": "The source predates the replacement houses. Both scales show a later arrangement. Neither the old roof cap nor the old brickwork, path and cycle storage can establish a defect in that version. No present-day colour grade. April foliage and the older red-brick elevation provide no reliable target for the newer ranges. Historical camera fitted to the former roof and path bend. The local evidence review records building work from July 2022 to September 2023, after the April 2022 photograph. Current surfaces need later photographs."
+      },
+      "snapshot": "land133",
+      "material": "unverified",
+      "colour": "unverified",
+      "observation": "The April 2022 source predates replacement in 2022–23. The same newer buildings appear at both scales. Withhold both grades until a later source shows the present fabric."
+    },
+    "hu09": {
+      "views": [
+        "hu09",
+        "hu09-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "One flat framed row replaces two tiers of angled bays in buff brick with a sloping clerestory. The flat black fascia replaces the recessed stone arcade. At 4× photographic bookshelves and boxes are conspicuous behind simplified mannequins. Blue posts and pavement joints are missing. The shaded frontage and road merge into dark grey. The pale brick, light stone bands, reflected sky, blue posts and dark sign blades in both dated photographs would still separate in shade. High at the kerb and block. Moderate on individual bays. John Sutton’s 26 November 2024 view confirms Flannels after Giulio. The changed name is correct. Provenance and earlier review include a previous angle."
+      },
+      "snapshot": "land135",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "Buff angled bays, pale stone bands, dark blade signs, blue posts and physical displays are substantial gains. The transverse paving bands are much subtler, though still too regular. Upper panes repeat a dark rectangle and lack the photographed curtain variation. Road and shopfront stay notably cool and dim. The 2024 view supports Flannels following Giulio."
+    },
+    "hu10": {
+      "views": [
+        "hu10",
+        "hu10-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "mismatch",
+        "colour": "mixed",
+        "observation": "At 4× open bars and flush panes replace bronze panel screens, recessed bays and covered parking. The right rail, vegetation, hard forecourt, paired yellow lines and repaired strips are absent. The straight flagged walks give a different street edge. The red brick and dark frames are plausible. Little bronze, green or yellow separates the two sides. The road runs cool and dark against warmer aggregate. Direct spring sun and shade affect those tones. Good at the nearer corners and road axis. The setback and parking depth are estimates and vehicles conceal much of the real base. This is farther along the street than the earlier Hills Road junction view."
+      },
+      "snapshot": "land133",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "Bronze screens, recessed bays, hedge, black rail and paired lines are much closer. The left parking margin still merges into the road and the repair strip looks painted red. Asphalt is cool and lacks coarse grain. Spring sunshine and parked cars obscure part of the true base.",
+      "patches": [
+        {
+          "surface": "road",
+          "photo": {
+            "box": [
+              395,
+              570,
+              107,
+              86
+            ],
+            "rgb": [
+              177,
+              167,
+              154
+            ],
+            "spread": 28
+          },
+          "land131": {
+            "box": [
+              395,
+              570,
+              107,
+              86
+            ],
+            "rgb": [
+              122,
+              121,
+              124
+            ],
+            "spread": 7.9
+          }
+        },
+        {
+          "surface": "road",
+          "photo": {
+            "box": [
+              395,
+              570,
+              107,
+              86
+            ],
+            "rgb": [
+              177,
+              167,
+              154
+            ]
+          },
+          "land131": {
+            "box": [
+              395,
+              570,
+              107,
+              86
+            ],
+            "rgb": [
+              122,
+              121,
+              124
+            ]
+          },
+          "land133": {
+            "box": [
+              395,
+              570,
+              107,
+              86
+            ],
+            "rgb": [
+              123,
+              121,
+              124
+            ]
+          }
+        }
+      ]
+    },
+    "hu11": {
+      "views": [
+        "hu11",
+        "hu11-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "mismatch",
+        "colour": "mixed",
+        "observation": "Stock brick and canted bays survive. The zoom shows repeated square-headed units instead of arched triplets, recessed door surrounds and sash divisions. Railings, basement lights, broad hard forecourt and painted parking bays are missing. The buff family and white frames are plausible, but walls are washed out against the darker stock. The panes miss pale blinds, the road is cooler and grass replaces warm hardstanding. High at the two groups. Moderate at the near gable, inboard of the mapped corner. Overlap limits individual numbers. Exclude scaffolding, portable toilet and parked car. The April source has stronger sunlight."
+      },
+      "snapshot": "land133",
+      "material": "match",
+      "colour": "mixed",
+      "observation": "Arched sash triplets, recessed surrounds, canted stock bays, basement rails and hard forecourt carry the photographed pattern. Blinds are a little opaque, and dark blue-grey road dominates the warmer patched foreground. Scaffolding hides the nearest return. Loss of its previous generic openings cannot be judged from this angle."
+    },
+    "hu12": {
+      "views": [
+        "hu12",
+        "hu12-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "At 4× the panelled doors, radial fanlights, plaque and letter plate are strong. Thick transoms and pronounced pale mortar compete with the brick heads. The main sash lacks curtains and the basement grille, passage and paving are simplified. The two blue doors separate, but No. 9 is muted navy instead of a saturated blue. Brick is warmer, the sash nearly black and the pavement brown. The cooler December photograph has little direct sun, so compare door contrast and sash against trim. High at the doors and stucco break. The source is slightly rolled and cuts off most of the upper storey. The sale board is transient."
+      },
+      "snapshot": "land133",
+      "material": "match",
+      "colour": "match",
+      "observation": "Pale stock, distinct blue panelled doors, radial heads, pale curtains, grille and paving now agree closely. Repeated clean brick and bright road paint understate wear. The game adds a leaf shadow absent from this cool December photograph. Ignore the sale board.",
+      "patches": [
+        {
+          "surface": "stock above fanlights",
+          "photo": {
+            "box": [
+              260,
+              111,
+              74,
+              36
+            ],
+            "rgb": [
+              170,
+              175,
+              160
+            ],
+            "spread": 27
+          },
+          "land131": {
+            "box": [
+              260,
+              111,
+              74,
+              36
+            ],
+            "rgb": [
+              174,
+              153,
+              124
+            ],
+            "spread": 22.9
+          }
+        },
+        {
+          "surface": "No 9 door",
+          "photo": {
+            "box": [
+              304,
+              299,
+              46,
+              73
+            ],
+            "rgb": [
+              16,
+              22,
+              103
+            ],
+            "spread": 3.5
+          },
+          "land131": {
+            "box": [
+              284,
+              299,
+              46,
+              73
+            ],
+            "rgb": [
+              46,
+              50,
+              81
+            ],
+            "spread": 6.3
+          }
+        },
+        {
+          "surface": "No 9 sash",
+          "photo": {
+            "box": [
+              481,
+              214,
+              115,
+              160
+            ],
+            "rgb": [
+              122,
+              152,
+              173
+            ],
+            "spread": 34.2
+          },
+          "land131": {
+            "box": [
+              485,
+              214,
+              108,
+              160
+            ],
+            "rgb": [
+              53,
+              58,
+              63
+            ],
+            "spread": 55.7
+          }
+        },
+        {
+          "surface": "brick over fanlights",
+          "photo": {
+            "box": [
+              260,
+              111,
+              74,
+              36
+            ],
+            "rgb": [
+              170,
+              175,
+              160
+            ]
+          },
+          "land131": {
+            "box": [
+              260,
+              111,
+              74,
+              36
+            ],
+            "rgb": [
+              174,
+              153,
+              124
+            ]
+          },
+          "land133": {
+            "box": [
+              260,
+              111,
+              74,
+              36
+            ],
+            "rgb": [
+              176,
+              168,
+              150
+            ]
+          }
+        },
+        {
+          "surface": "No. 9 blue panel, inset",
+          "photo": {
+            "box": [
+              310,
+              313,
+              28,
+              62
+            ],
+            "rgb": [
+              15,
+              21,
+              102
+            ]
+          },
+          "land131": {
+            "box": [
+              300,
+              313,
+              28,
+              62
+            ],
+            "rgb": [
+              45,
+              49,
+              81
+            ]
+          },
+          "land133": {
+            "box": [
+              300,
+              313,
+              28,
+              62
+            ],
+            "rgb": [
+              30,
+              37,
+              106
+            ]
+          }
+        },
+        {
+          "surface": "curtained sash",
+          "photo": {
+            "box": [
+              481,
+              214,
+              115,
+              160
+            ],
+            "rgb": [
+              122,
+              152,
+              173
+            ]
+          },
+          "land131": {
+            "box": [
+              485,
+              214,
+              108,
+              160
+            ],
+            "rgb": [
+              53,
+              58,
+              63
+            ]
+          },
+          "land133": {
+            "box": [
+              485,
+              214,
+              108,
+              160
+            ],
+            "rgb": [
+              110,
+              131,
+              144
+            ]
+          }
+        }
+      ]
+    },
+    "hu13": {
+      "views": [
+        "hu13",
+        "hu13-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The sign, cream stock, red strings, green doors and wires establish the corner. The zoom reveals a smooth uniform return without the weathered roughcast. Stone flags replace dark footway, and the parking sign, left paint return and road markings are absent. The green pair and alternating red and buff bands are close. The gable is cleaner, greyer and paler, right windows darker and the road cooler. Cloud in the July photograph reduces the difference between sides. High at the plate and corner, about 17 m from the pin. Parked cars obscure the lower street. The same photograph already informed this corner."
+      },
+      "snapshot": "land135",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "The once grey return is close to the photographed brown-grey. The parking plate, white marks and darker footway help. The stain now has softer edges. The wall still lacks roughcast grain at 4×. Left and right brick differ more than in the cloudy photo. The roadway stays cool.",
+      "patches": [
+        {
+          "surface": "rendered gable",
+          "photo": {
+            "box": [
+              804,
+              142,
+              103,
+              91
+            ],
+            "rgb": [
+              113,
+              106,
+              91
+            ],
+            "spread": 3.9
+          },
+          "land131": {
+            "box": [
+              804,
+              142,
+              103,
+              91
+            ],
+            "rgb": [
+              129,
+              125,
+              120
+            ],
+            "spread": 0.5
+          }
+        },
+        {
+          "surface": "rendered gable",
+          "photo": {
+            "box": [
+              804,
+              142,
+              103,
+              91
+            ],
+            "rgb": [
+              113,
+              106,
+              91
+            ]
+          },
+          "land131": {
+            "box": [
+              804,
+              142,
+              103,
+              91
+            ],
+            "rgb": [
+              129,
+              125,
+              120
+            ]
+          },
+          "land135": {
+            "box": [
+              804,
+              142,
+              103,
+              91
+            ],
+            "rgb": [
+              113,
+              104,
+              88
+            ]
+          }
+        }
+      ]
+    },
+    "hu14": {
+      "views": [
+        "hu14",
+        "hu14-4x"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land131",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "Both scales show plain lawn across the island. The block chevrons, planted centre and blue arrow are absent. Railings and flags fill the approach instead of tactile paving, edge lines and the single striped post. The paired tiled roofs are hard to identify. Even allowing for November leaf colour and low sun, the broad black-white apron, blue sign, yellow markings, buff tactile band and red roof accents are absent against grey asphalt and grass. Good at ring and road axes. The fitted eye is about 12 m from the pin. Crown height and exact house attribution are weaker. Neither the rider nor the car is a permanent reference."
+      },
+      "snapshot": "land133",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "Block chevrons, blue arrow, planted island and red roof accents replace empty grass. The foreground still shows linked black posts and slabs over much of the expected tactile area. The road is smooth and cool and the planting angular at 4×. November foliage and low sun explain some palette differences.",
+      "patches": [
+        {
+          "surface": "asphalt below island",
+          "photo": {
+            "box": [
+              362,
+              459,
+              98,
+              34
+            ],
+            "rgb": [
+              129,
+              121,
+              109
+            ],
+            "spread": 16.9
+          },
+          "land131": {
+            "box": [
+              362,
+              459,
+              98,
+              34
+            ],
+            "rgb": [
+              125,
+              123,
+              126
+            ],
+            "spread": 7
+          }
+        },
+        {
+          "surface": "approach asphalt",
+          "photo": {
+            "box": [
+              362,
+              459,
+              98,
+              34
+            ],
+            "rgb": [
+              129,
+              121,
+              109
+            ]
+          },
+          "land131": {
+            "box": [
+              362,
+              459,
+              98,
+              34
+            ],
+            "rgb": [
+              125,
+              123,
+              126
+            ]
+          },
+          "land133": {
+            "box": [
+              362,
+              459,
+              98,
+              34
+            ],
+            "rgb": [
+              125,
+              123,
+              126
+            ]
+          }
+        }
+      ]
+    },
+    "hu03-front": {
+      "views": [
+        "hu03-front"
+      ],
+      "status": "rejected",
+      "observation": "The camera at (38.72, −412.73) was inside the Old Divinity School footprint. Retain for diagnosis only. Use hu-gate-road instead.",
+      "relatedScene": "hu03"
+    },
+    "hu03-street": {
+      "views": [
+        "hu03-street",
+        "hu-gate-road"
+      ],
+      "status": "support",
+      "observation": "Land132 tower tops and thresholds aligned to within about 15 pixels in the southern view. The near wall obscured more of the wing. The road control replaced a failed frontal view and showed the full door, both parapets, college sign and relief.",
+      "relatedScene": "hu03"
+    },
+    "hu03-garden": {
+      "views": [
+        "hu03-garden",
+        "hu-divinity",
+        "hu-divinity-cap"
+      ],
+      "status": "support",
+      "observation": "The passage control is too steep to evaluate the roof through the cornice. Other angles check the upper treatment, approach and garden.",
+      "relatedScene": "hu03"
+    },
+    "hu07-back": {
+      "views": [
+        "hu07-back"
+      ],
+      "status": "support",
+      "observation": "The later review distinguished the narrow eastern entrance from the small arch. This reverse angle is a control only.",
+      "relatedScene": "hu07"
+    },
+    "hu14-houses": {
+      "views": [
+        "hu14-houses"
+      ],
+      "status": "support",
+      "observation": "The first pass placed the sign centre and overall bed closer to the original. This housing angle supplements the roundabout scene.",
+      "relatedScene": "hu14"
+    },
+    "hu-parade": {
+      "views": [
+        "hu-parade",
+        "hu-parade-4x"
+      ],
+      "status": "support",
+      "observation": "The baseline dropped the attic above Nomads. A fourth opening, lighter stock, cornice and coping appear in the references. The sunny view gives better evidence for the open sashes."
+    },
+    "hu-tr15": {
+      "views": [
+        "hu-tr15",
+        "hu-tr15-4x"
+      ],
+      "status": "support",
+      "observation": "The land133 views from Nos. 15 and 16 were checked against both 2016 originals. The oblique 2021 photograph resolves the four pots, the separate grey group and pale projecting rim."
+    },
+    "hu-tr16": {
+      "views": [
+        "hu-tr16",
+        "hu-tr16-4x"
+      ],
+      "status": "support",
+      "observation": "The single southern pot is separate from the four pots near No. 15. The survey does not resolve the narrow flue. Its height is estimated."
+    },
+    "hu-tr17": {
+      "views": [
+        "hu-tr17",
+        "hu-tr17-4x"
+      ],
+      "status": "support",
+      "observation": "The revised shutter ridges and scrolls were clear at 4×. Dark backing and side stiles concealed the cut ends of the sloping strips."
+    },
+    "hu-tr33": {
+      "views": [
+        "hu-tr33",
+        "hu-tr33-4x",
+        "hu-tr33-roof"
+      ],
+      "status": "support",
+      "observation": "Land133 showed three divided attic lights. A whole-elevation match would put the viewer inside the opposite building. Treat this portrait angle as a relative relief check."
+    },
+    "hu-market16": {
+      "views": [
+        "hu-market16",
+        "hu-market16-4x"
+      ],
+      "status": "support",
+      "observation": "At land132 the bay and crest were distinct, but the flat roof behind the crest, heavy white stonework, red brick and blank left display were conspicuous."
+    },
+    "hu-market18": {
+      "views": [
+        "hu-market18",
+        "hu-market18-4x"
+      ],
+      "status": "support",
+      "observation": "Land132 showed the roof strip above the cap, a door meeting the slab and a clear single rail in the near view."
+    },
+    "hu-unit": {
+      "views": [
+        "hu-unit",
+        "hu-unit-4x",
+        "hu-unit-return"
+      ],
+      "status": "support",
+      "observation": "Land132 sharpened sash divisions, lettering and the door. The corner gained a pale line and gap in the cornice. The old photograph conveyed more depth on the Sidney Street return."
+    },
+    "hu-market2": {
+      "views": [
+        "hu-market2",
+        "hu-market2-4x"
+      ],
+      "status": "support",
+      "observation": "The 2008 oblique and 2016 frontal photographs support two lights with a thin cap over the parapet. The higher exposed gable belongs to the western neighbour."
+    },
+    "hu-goldie": {
+      "views": [
+        "hu-goldie",
+        "hu-goldie-4x",
+        "hu-goldie-b"
+      ],
+      "status": "support",
+      "observation": "The gallery axes, silhouette, dormers and inscription in land132 aligned closely. Hard shadows under the deck made the rail and trim unusually bright against the overcast photograph."
+    },
+    "hu-jesus": {
+      "views": [
+        "hu-jesus",
+        "hu-jesus-4x",
+        "hu-jesus-b"
+      ],
+      "status": "support",
+      "observation": "Two pale racing shells visible in 2012 support occasional equipment. The later survey and neighbouring view cannot establish a permanent rack."
+    },
+    "hu-corpus": {
+      "views": [
+        "hu-corpus",
+        "hu-corpus-4x"
+      ],
+      "status": "support",
+      "observation": "The street and zoom views in land132 showed closer spacing of piers and poles and a better fit for the three faceted bays."
+    },
+    "hu-combined": {
+      "views": [
+        "hu-combined",
+        "hu-combined-4x"
+      ],
+      "status": "support",
+      "observation": "The first four door heads at land132 were near y385 against y388. The shield line improved. Two long upper lights began too far right and appeared as narrow panes."
+    }
+  }
+}

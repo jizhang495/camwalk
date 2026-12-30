@@ -1,0 +1,119 @@
+{
+  "id": "commons-13747432",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_with_good_size_garages_-_geograph.org.uk_-_1049391.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1049391"
+  ],
+  "page": 13747432,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-10-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [640,475],
+  "sha256": "ff1cfc945186270bdede2d422404b87e58a4e25c95415617f78f35efd19709cc",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Houses_with_good_size_garages_-_geograph.org.uk_-_1049391.jpg",
+  "width": 640,
+  "height": 475,
+  "views": {
+    "entrances/en05": {
+      "name": "Houses with good size garages",
+      "targets": [
+        "w176193808",
+        "w176193858",
+        "w176193820",
+        "w3997843",
+        "w433137102",
+        "w3997851"
+      ],
+      "cameraBlock": "B607",
+      "fit": "partial",
+      "note": "From the eastern footpath w3997843 as credited, looking northwest across Penarth Place at the projecting double garages of w176193808 and w176193858. Cars, vegetation and paint may have changed since 2008. The distant left neighbour w176193820 is secondary.",
+      "archivePos": [-1442.51,362.744],
+      "latitude": 52.20074,
+      "longitude": 0.0964,
+      "recordedHeading": "",
+      "geotagShiftMetres": 40.25,
+      "authoringOverlap": "Two Penarth Place sale records were cited in the existing house studies. This is a different dated photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1464.7,396.33],
+        "view": [-1471.1780570776596,387.43984946704586],
+        "heading": 323.92,
+        "pitch": 0.0018,
+        "vfov": 29.35,
+        "zoom": 2.9300846360838007,
+        "viewSize": [640,475],
+        "eyeHeight": 1.62,
+        "eyeY": 5.727095495760441
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "4677f5ededb93599ad39e819fea217b105332f337e818c6e31f40c2f0d3349ff",
+          "elevation": 4.107095495760441,
+          "at": "2026-12-29T03:46:32.856Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "cd058c88580018255ce5f9898de13d700aba160a16ee75f1facdb2c814019cf8",
+          "elevation": 4.107095495760441,
+          "at": "2026-12-29T03:53:59.898Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "2ecf1ff49b23e056e220f6b4477f841f66594a0e5539d248a907151bc6256ef2",
+          "elevation": 4.107095495760441,
+          "at": "2026-12-29T04:08:43.986Z"
+        }
+      ],
+      "review": "en05"
+    },
+    "entrances/en-penarth-4x": {
+      "name": "Houses with good size garages · 4×",
+      "targets": [
+        "w176193808",
+        "w176193858",
+        "w176193820",
+        "w3997843",
+        "w433137102",
+        "w3997851"
+      ],
+      "cameraBlock": "B607",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "archivePos": [-1442.51,362.744],
+      "latitude": 52.20074,
+      "longitude": 0.0964,
+      "recordedHeading": "",
+      "geotagShiftMetres": 40.25,
+      "authoringOverlap": "Two Penarth Place sale records were cited in the existing house studies. This is a different dated photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1464.7,396.33],
+        "view": [-1471.9166493188957,388.0281946175495],
+        "heading": 319,
+        "pitch": 0.012,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 5.727095495760441
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "781dc21e0c6d7de4216629f8450c731b94bcf14ea550fa61b5609339cbb497f6",
+          "elevation": 4.107095495760441,
+          "at": "2026-12-29T04:01:05.854Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "fb6c24ad7ce44b2a78c579480f6242254613c1ebc908b1a151be33355044bbb3",
+          "elevation": 4.107095495760441,
+          "at": "2026-12-29T04:08:44.868Z"
+        }
+      ],
+      "review": "en-penarth-4x"
+    }
+  }
+}

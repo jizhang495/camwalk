@@ -1,0 +1,163 @@
+{
+  "id": "commons-163163584",
+  "url": "https://commons.wikimedia.org/wiki/File:St_John%27s_College_Old_Bridge_-_geograph.org.uk_-_7513070.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7513070"
+  ],
+  "page": 163163584,
+  "photographer": "Sandy Gerrard",
+  "date": "2023-04-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "d2c97a0d41ad5ac194de48e674cf80997421c3b961477ac3f2022ba52d81d4c1",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/St_John%27s_College_Old_Bridge_-_geograph.org.uk_-_7513070.jpg/1280px-St_John%27s_College_Old_Bridge_-_geograph.org.uk_-_7513070.jpg",
+  "width": 1280,
+  "height": 720,
+  "views": {
+    "streets-l/lu01": {
+      "name": "St John’s College Old Bridge from the west-bank verge",
+      "targets": [
+        "w26201064",
+        "w158913908",
+        "w158913894"
+      ],
+      "cameraBlock": "B457-02",
+      "note": "Northeast to Kitchen (Wren) Bridge. Align the central arch, gate piers and round gable windows of Third Court. The enclosed Bridge of Sighs is in the left background.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-141.17,-441.62],
+        "view": [-131.81309603276875,-447.40345468971725],
+        "heading": 58.28,
+        "pitch": 0.0947,
+        "vfov": 64,
+        "zoom": 1.2279798739277974,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.2779995968937894
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "34e3f9ccde2a868a940adddc436bbfff1aeb2a8b4e38e215f34645ee9ec6420c",
+          "elevation": 1.6579995968937893,
+          "at": "2026-12-29T12:55:18.679Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "14b14930ffcf9be05293245213f40e944a57ef86a775de6c0f134b451c4e772a",
+          "elevation": 1.6579995968937893,
+          "at": "2026-12-29T13:17:33.119Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 3.2779995968937894
+        },
+        {
+          "version": "land152",
+          "sha256": "74e35da72e802c1f05036be668aa037402c05247d3d2d53e338bdf39b314e1b9",
+          "elevation": 1.6579995968937893,
+          "at": "2026-12-29T13:36:34.362Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 3.2779995968937894
+        }
+      ],
+      "review": "lu01"
+    },
+    "streets-l/lu01-4x": {
+      "name": "Kitchen Bridge, south balustrade and vaults, 4×",
+      "targets": [
+        "w26201064",
+        "w158913908",
+        "w158913894"
+      ],
+      "cameraBlock": "B457-02",
+      "note": "Same stance, reframe the central coat of arms and middle arch with both cutwaters and the east gateway.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-141.17,-441.62],
+        "view": [-131.39961688186168,-446.6736732902709],
+        "heading": 62.65,
+        "pitch": 0.005,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.2779995968937894
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "6c4a95b74703bf15e90270b0944e0922dcf34163c62fa13a2972d35ef16705f7",
+          "elevation": 1.6579995968937893,
+          "at": "2026-12-29T12:55:33.255Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "725f8550adc97172ce100513b83864444828b1a156ee2832189b41d2fa6ef076",
+          "elevation": 1.6579995968937893,
+          "at": "2026-12-29T13:17:34.204Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 3.2779995968937894
+        },
+        {
+          "version": "land152",
+          "sha256": "4d6d5ab82fbf11adf09efbfc211df10f738ac90b9c5259bfed83ebbf434afaab",
+          "elevation": 1.6579995968937893,
+          "at": "2026-12-29T13:36:35.443Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 3.2779995968937894
+        }
+      ],
+      "review": "lu01"
+    },
+    "streets-l/lu01-cross": {
+      "name": "Kitchen Bridge from the crown towards the east gate",
+      "targets": [
+        "w26201064",
+        "w158913908",
+        "w158913894"
+      ],
+      "context": [
+        "w1564060140"
+      ],
+      "cameraBlock": "B504-02",
+      "note": "On the w26201064 deck centreline 7.90 m from the east end. Look slightly right along the path to w1564060140 to check both open leaves, the south pier and the curved garden wall.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-125.425,-450.468],
+        "view": [-115.29944661202316,-446.169957586618],
+        "heading": 113,
+        "pitch": 0.045,
+        "vfov": 70,
+        "zoom": 1.0958565084015828,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.438927013338845
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "c3a3841fd64b5216e968d0bae02e6c51f1f8af257c5301f8ccec0a757e71ff3f",
+          "elevation": 2.818927013338845,
+          "at": "2026-12-29T13:13:51.239Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "d5030d861f4802ca9bf59a39839bd3f9eb86a9a9ed45696dba2af852786f6b5d",
+          "elevation": 2.818927013338845,
+          "at": "2026-12-29T13:22:39.889Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 4.438927013338845
+        },
+        {
+          "version": "land152",
+          "sha256": "28d27db31e49187c3478adb529712f56e464587793f46fc9964059d5b0422936",
+          "elevation": 2.818927013338845,
+          "at": "2026-12-29T13:40:34.791Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 4.438927013338845
+        }
+      ],
+      "review": "lu01"
+    }
+  }
+}

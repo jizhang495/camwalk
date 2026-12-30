@@ -1,0 +1,64 @@
+{
+  "id": "commons-170119122",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Station_-_geograph.org.uk_-_7915163.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7915163"
+  ],
+  "page": 170119122,
+  "photographer": "N Chadwick",
+  "date": "2023-07-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "b210a7e5b48f10005fe7fc694aec1fb5621549b905eaa93a331bf1605825a774",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Cambridge_Station_-_geograph.org.uk_-_7915163.jpg/640px-Cambridge_Station_-_geograph.org.uk_-_7915163.jpg",
+  "inferred": true,
+  "width": 640,
+  "height": 428,
+  "views": {
+    "horizon/photosquare-support": {
+      "name": "Station Square, arcade · photosquare",
+      "targets": [
+        "w5639400"
+      ],
+      "cameraBlock": "B690-U3",
+      "fit": "context",
+      "note": "Grazing angle on glazing, arch heads, soffits and bollards. Material evidence only.",
+      "role": "support",
+      "primary": "photosquare",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/7915163"
+      },
+      "camera": {
+        "pos": [1329.32768,1024.93],
+        "view": [1331.613831,1029.376742],
+        "heading": 152.7914791912051,
+        "pitch": 0.043157,
+        "vfov": 31.68771307763806,
+        "zoom": 2.703775,
+        "viewSize": [1280,856],
+        "eyeHeight": 1.62,
+        "eyeY": 12.075814830064775,
+        "rollDeg": 2.094349
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "5defc125ffcccf012994e56c05b8ba09d66f3ac4453ca0da0e435a0b843d7c25",
+          "elevation": 10.455814830064774,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "ddfefde935c42bffe379afec12883667bd4e16231865528c0c7f1bbb9232b5ff",
+          "elevation": 10.455814830064774,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    }
+  }
+}

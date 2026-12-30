@@ -1,0 +1,244 @@
+{
+  "id": "commons-140836960",
+  "url": "https://commons.wikimedia.org/wiki/File:Waterstones_-_Cambridge_branch_-_geograph.org.uk_-_5737489.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5737489"
+  ],
+  "page": 140836960,
+  "photographer": "Mr Ignavy",
+  "date": "2018-04-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "60c2853f229ef4658e99dfd9eaee2d99ed7be225fea4e245a5e2f9935d643899",
+  "repoPath": "client/public/sidney-north/books.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "architecture/s-waterstones": {
+      "name": "Waterstones and Hobson’s Passage, 22 Sidney Street, east side",
+      "targets": [
+        "w135595983"
+      ],
+      "cameraBlock": "B498",
+      "optics": "Optics",
+      "camera": {
+        "pos": [208.6,-253.18],
+        "view": [217.4991869381244,-259.6456377752172],
+        "heading": 54,
+        "pitch": 0.162,
+        "vfov": 71.82,
+        "zoom": 1.0596312499951197,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.847103561460972
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "44d208c326a417d2ce02ea096a0a34c724ac20571be2fa9a54fb41a1c5ed4d97",
+          "elevation": 3.2271035614609715,
+          "at": "2026-12-28T23:10:25.200Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "b92bc28027e87aa0c75cd967e484cc6870d29350082a236f31970156cbf90018",
+          "elevation": 3.2271035614609715,
+          "at": "2026-12-28T23:19:29.514Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "b5b53ba0ce25d295143d39c80a737aca69b4ee4b02710b3ee31571b721a735d2",
+          "elevation": 3.2271035614609715,
+          "at": "2026-12-28T23:34:21.563Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "165af856d160f514551a983623f6dcf35cc0765835256ad0ecfb3871e0abcdc8",
+          "elevation": 3.2271035614609715,
+          "at": "2026-12-28T23:56:55.085Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "74c4043d5a80257fb7c7c84a8b9c8922c27ddf619323b543049fc1c2a42c2f2f",
+          "elevation": 3.2271035614609715,
+          "at": "2026-12-29T00:18:32.012Z"
+        }
+      ],
+      "review": "s-waterstones"
+    },
+    "architecture/s-waterstones-side": {
+      "name": "Waterstones and Hobson’s Passage, 22 Sidney Street, east side",
+      "targets": [
+        "w135595983"
+      ],
+      "cameraBlock": "B498",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [210.35,-249.74],
+        "view": [217.56664931889557,-258.0418053824505],
+        "heading": 41,
+        "pitch": 0.091,
+        "vfov": 60,
+        "zoom": 1.3290493291983525,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.820113147199153
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "1fc667351f2ffc74b0e2436de0c96c949f500e66efdc8c8086fc1a469a7cede6",
+          "elevation": 3.2001131471991533,
+          "at": "2026-12-28T23:47:14.965Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "e33e69160b7604d828fc49c781d5ff07694e0ee07d85b8a462dcd60d9a6a678e",
+          "elevation": 3.2001131471991533,
+          "at": "2026-12-28T23:58:00.095Z"
+        }
+      ],
+      "review": "s-waterstones"
+    },
+    "streets-k/s-waterstones": {
+      "name": "Waterstones and Hobson’s Passage, 22 Sidney Street, east side",
+      "targets": [
+        "w135595983"
+      ],
+      "cameraBlock": "B498",
+      "fit": "partial",
+      "note": "Reuse the s-waterstones match. Align the passage, flanking club bay and cornice. The wet 2018 photo clips the highest stonework and shows the former Kuda name.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [208.6,-253.18],
+        "view": [217.4991869381244,-259.6456377752172],
+        "heading": 54,
+        "pitch": 0.162,
+        "vfov": 71.82,
+        "zoom": 1.0596312499951197,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.847103561460972
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "a0606168c7a7e048a22c0cedf8bb3c7c1a36865619a6fa425f1aca568f2f8551",
+          "elevation": 3.2271035614609715,
+          "at": "2026-12-29T12:05:06.608Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "39493400832e36b87de8696125b7d37c01d75a26853938b0d4e156c9c8148b96",
+          "elevation": 3.2271035614609715,
+          "at": "2026-12-29T12:30:25.893Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 4.847103561460972
+        },
+        {
+          "version": "land146",
+          "sha256": "31a3eca2824b2a0dc7456d88818b4525aeda1887e27c4889e081e56305a80d0e",
+          "elevation": 3.2271035614609715,
+          "at": "2026-12-29T12:47:03.948Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 4.847103561460972
+        }
+      ],
+      "review": "s-waterstones"
+    },
+    "streets-k/s-waterstones-side": {
+      "name": "Waterstones and Hobson’s Passage, south approach",
+      "targets": [
+        "w135595983"
+      ],
+      "cameraBlock": "B498",
+      "fit": "control",
+      "note": "Retain the exact architecture/angles.json side control. Check balcony projection, the single W blade and doorway depth. Different angle and aspect from the source.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [210.35,-249.74],
+        "view": [217.56664931889557,-258.0418053824505],
+        "heading": 41,
+        "pitch": 0.091,
+        "vfov": 60,
+        "zoom": 1.3290493291983525,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.820113147199153
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "abab48e6f6826b4c36019979c6eb95aa74affeffbfdeb777a1c2958b4301e35e",
+          "elevation": 3.2001131471991533,
+          "at": "2026-12-29T12:05:22.079Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "18fc352655fb303889fbaa059207d3461313ce57acd6925979f660103de55753",
+          "elevation": 3.2001131471991533,
+          "at": "2026-12-29T12:30:41.510Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 4.820113147199153
+        },
+        {
+          "version": "land146",
+          "sha256": "a71324efd9273b9ccb0f30a21c50147097203f8f854c6b7faeba6862027e0e34",
+          "elevation": 3.2001131471991533,
+          "at": "2026-12-29T12:47:19.647Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 4.820113147199153
+        }
+      ],
+      "review": "s-waterstones"
+    },
+    "streets-k/s-waterstones-upper-4x": {
+      "name": "Waterstones, centre and south roundels, 4×",
+      "targets": [
+        "w135595983"
+      ],
+      "cameraBlock": "B498",
+      "fit": "control",
+      "note": "Tilt up and turn left from the matched camera. Check the former 7.94 m seam, carved surrounds, glazed divisions and curved balcony heads. The photo crops the south roundel.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [208.6,-253.18],
+        "view": [215.14305065426475,-262.0224254667894],
+        "heading": 36.5,
+        "pitch": 0.475,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.847103561460972
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "8bb20ff7774cca656ab86371a14b75aaa24e79089ffc69e41957391db2401dc7",
+          "elevation": 3.2271035614609715,
+          "at": "2026-12-29T12:05:36.949Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "2a8d38a4a7584baef6cb4e3fa48d7fb37bfb0afb6917923cac5c889ec1149c2f",
+          "elevation": 3.2271035614609715,
+          "at": "2026-12-29T12:30:56.209Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 4.847103561460972
+        },
+        {
+          "version": "land146",
+          "sha256": "769e0d3899221db323d2805e802b3c7df735e0b4b324952cf4368eab1980637b",
+          "elevation": 3.2271035614609715,
+          "at": "2026-12-29T12:47:34.383Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 4.847103561460972
+        }
+      ],
+      "review": "s-waterstones"
+    }
+  }
+}

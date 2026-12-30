@@ -1,0 +1,141 @@
+{
+  "id": "commons-141558798",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Benet%27s_Church_Porch_-_geograph.org.uk_-_5834731.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5834731"
+  ],
+  "page": 141558798,
+  "photographer": "Brian Westlake",
+  "date": "2018-06-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "08ec317d872cc0bfea1e929cbca328d7d3f7881bbf6de1aac4e39592333b2176",
+  "repoPath": "client/public/benet/porch.jpg",
+  "width": 500,
+  "height": 667,
+  "views": {
+    "architecture/benetporch": {
+      "name": "St Bene't’s porch",
+      "targets": [
+        "w134521042"
+      ],
+      "cameraBlock": "B565",
+      "fit": "estimated",
+      "note": "Photo taken through the gate. Outside camera adds iron bars in front",
+      "optics": "Optics",
+      "camera": {
+        "pos": [46.5,8.49],
+        "view": [51.25986765462626,18.406837192897875],
+        "heading": 154.36,
+        "pitch": 0.146,
+        "vfov": 55.5,
+        "zoom": 1.45844871371059,
+        "viewSize": [500,667],
+        "eyeHeight": 1.62,
+        "eyeY": 6.457907787561417
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "301d1094765597c123ea43aa287b1cf7eea2266a5fd3ad6db6b66267004f257c",
+          "elevation": 4.8379077875614165,
+          "at": "2026-12-28T23:04:36.699Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "e754b448c1db485005809c51990514b9e39f83f271a041314ff1c75dc257605a",
+          "elevation": 4.8379077875614165,
+          "at": "2026-12-28T23:15:53.714Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "24a1de5fef534457ea2cb55bf71c94fd8833d509b18e4eda0c717f022abd74ec",
+          "elevation": 4.8379077875614165,
+          "at": "2026-12-28T23:36:12.911Z"
+        }
+      ],
+      "review": "benettower"
+    },
+    "landmarks/benetporch": {
+      "name": "St Bene't’s porch",
+      "targets": [
+        "w134521042"
+      ],
+      "cameraBlock": "B565",
+      "status": "Photo reference",
+      "reference": "benetporch",
+      "fit": "estimated",
+      "note": "Photo taken through the gate. Outside camera adds iron bars in front",
+      "optics": "Optics",
+      "camera": {
+        "pos": [46.5,8.49],
+        "view": [51.25986765462626,18.406837192897875],
+        "heading": 154.36,
+        "pitch": 0.146,
+        "vfov": 55.50000000000001,
+        "zoom": 1.45844871371059,
+        "viewSize": [500,667],
+        "eyeHeight": 1.62,
+        "eyeY": 6.457907787561417
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "dfb6adab749846c1aa8fa7ccd85d8275a44feabbbf44df873380272e03489fe4",
+          "elevation": 4.8379077875614165,
+          "at": "2026-12-28T19:51:09.286Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "696135546396e324a7fe59bf4b63df127473168287fa96d4ac00d9436b736533",
+          "elevation": 4.8379077875614165,
+          "at": "2026-12-28T19:53:48.708Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "cf75be1478c25df6dc8024e361c52b560c76cb117e6a6fb91a5442c5da9ec755",
+          "elevation": 4.8379077875614165,
+          "at": "2026-12-28T20:10:27.747Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "fba6fbc57277241c10c46a23ef27ad97ea34f732097160575b25303f3a51f2ed",
+          "elevation": 4.8379077875614165,
+          "at": "2026-12-28T20:31:13.257Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "00732c352349595940f61c1e0432a7277fc068a0e5d205163cdf9a49a156f1f2",
+          "elevation": 4.8379077875614165,
+          "at": "2026-12-28T20:44:34.752Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "c377207f1fc3daeeb79b183aa925162c89e7d54276ec5a813c075c2996fb9913",
+          "elevation": 4.8379077875614165,
+          "at": "2026-12-28T20:56:14.045Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "0a69d0d7d8158333df4163b092638a33e3401e919b64662c61997b1cb3f5a08f",
+          "elevation": 4.8379077875614165,
+          "at": "2026-12-28T21:46:49.757Z"
+        },
+        {
+          "version": "land24",
+          "sha256": "e379ac1be500326a70a01de36e1dec7a50f7497a89fb68b9ca64ee33648838e5",
+          "elevation": 4.8379077875614165,
+          "at": "2026-12-28T21:54:09.418Z"
+        },
+        {
+          "version": "land25",
+          "sha256": "1185c3bd16ea8f15895d7490f3f8a126a139192145f13d406ee9cbe7add9e5a3",
+          "elevation": 4.8379077875614165,
+          "at": "2026-12-28T21:59:38.419Z"
+        }
+      ],
+      "review": {
+        "observation": "Kept the tower openings, new west tracery, porch trefoil and corrected tree placement. Restored lime joints and stone variation after an overly smooth pass, then reduced the alternating stripes on the support. West ashlar local P90−10 was 24.6 vs 25.6 in its reference. The gate viewpoint differs and some rubble is too regular. See church notes."
+      }
+    }
+  }
+}

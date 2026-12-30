@@ -1,0 +1,170 @@
+{
+  "id": "commons-138338247",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Junior_Parlour_Trinity_College_-_20230930081745.jpg",
+  "page": 138338247,
+  "photographer": "Whn64",
+  "date": "2023-09-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "41d95b42b4242dbae895a9ca6a62e47fe01204e4bd37e4a8a82f794c41622bd7",
+  "repoPath": "client/public/trinity/bar.jpg",
+  "width": 960,
+  "height": 1443,
+  "views": {
+    "landmarks/clarendon": {
+      "name": "Clarendon Fine Art and Junior Parlour, 23–24 Trinity Street",
+      "targets": [
+        "w1288648586",
+        "w13864467"
+      ],
+      "cameraBlock": "B504-01",
+      "status": "Photo reference",
+      "reference": "clarendon",
+      "fit": "estimated",
+      "note": "Customer merchandise and figures change. Display works are original approximations",
+      "optics": "Optics",
+      "camera": {
+        "pos": [29.96,-346.97],
+        "view": [40.9280791292826,-347.80740086804076],
+        "heading": 85.634,
+        "pitch": 0.2116,
+        "vfov": 41.980000000000004,
+        "zoom": 1.9999984161724187,
+        "viewSize": [960,1443],
+        "eyeHeight": 5.517,
+        "eyeY": 5.517,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4e5cabce4a139f02bf17f7b4e8b9bf9d3f5aeca671e61384cd0b27a4367fb112",
+          "elevation": 0,
+          "at": "2026-12-28T21:34:26.159Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "95b5b2cc73f0d4fa12e6cddf91b38bf9e1ffc9db55e77d3b483ef8769e806948",
+          "elevation": 0,
+          "at": "2026-12-28T21:42:28.680Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "7022f6e4f63ad1be3444a50300f90a341d620531bcf7703842e1421257e1834e",
+          "elevation": 0,
+          "at": "2026-12-28T21:51:46.987Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": {
+        "observation": "Both roof joins are intact in the wider view, and the upper windows retain the lighter sky tone at street distance. The redundant blind rail and brick strip at the side door have gone. All five original display pieces are distinct. The half-hidden central easel clears the post and the bike still stands in front of it from this viewpoint. Lettering and door divisions read more clearly in the fitted and zoomed views. Small lettering still loses strokes at 1×. The masks, tiled roof, chimney position and reflected foliage are approximate. The fitted crop misses the top of one dormer because the surveyed elevation is disproportionately tall for the mapped width. The wider upper view shows the entire model. The judgement is based on static captures. No movement or hardware performance claims are made here."
+      }
+    },
+    "landmarks/clarendon-1x": {
+      "name": "Clarendon Fine Art and Junior Parlour, 23–24 Trinity Street",
+      "targets": [
+        "w1288648586",
+        "w13864467"
+      ],
+      "cameraBlock": "B504-01",
+      "status": "Walking control",
+      "reference": "clarendon",
+      "fit": "estimated",
+      "note": "Customer merchandise and figures change. Display works are original approximations",
+      "optics": "Optics",
+      "camera": {
+        "pos": [29.96,-346.97],
+        "view": [40.9280791292826,-347.80740086804076],
+        "heading": 85.634,
+        "pitch": 0.2116,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 5.517,
+        "eyeY": 5.517,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "8a552e9d386759919e6eaab7c2dfb5fd9f41a8a87e66a7d6c419c37180b1e703",
+          "elevation": 0,
+          "at": "2026-12-28T21:34:27.826Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "751a8e879bb338a55ad04756770c7753e65f598687b77ca74d09bd8132bc8dc6",
+          "elevation": 0,
+          "at": "2026-12-28T21:42:30.144Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "ed919edf7283aa0b6e0726d85d13ec4f02de96d1f7de959e7c1044ae614949e1",
+          "elevation": 0,
+          "at": "2026-12-28T21:51:51.357Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "landmarks/clarendon-4x": {
+      "name": "Clarendon Fine Art and Junior Parlour, 23–24 Trinity Street",
+      "targets": [
+        "w1288648586",
+        "w13864467"
+      ],
+      "cameraBlock": "B504-01",
+      "status": "Zoom control",
+      "reference": "clarendon",
+      "fit": "estimated",
+      "note": "Customer merchandise and figures change. Display works are original approximations",
+      "optics": "Optics",
+      "camera": {
+        "pos": [29.96,-346.97],
+        "view": [40.9280791292826,-347.80740086804076],
+        "heading": 85.634,
+        "pitch": 0.2116,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 5.517,
+        "eyeY": 5.517,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c4d3c39f29473639545f99bf2bd4827412be0cf8fa25ac29364dc3a2175cf21a",
+          "elevation": 0,
+          "at": "2026-12-28T21:34:28.734Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "c8aba535aea0aeb7e061705f6949848b293ec3d4798fa7bfbf227d18c150bc5c",
+          "elevation": 0,
+          "at": "2026-12-28T21:42:31.049Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "e7429898ab3de85d9350e37f855e448fd2e85e9aec42d9dba15cb1e3d365cea2",
+          "elevation": 0,
+          "at": "2026-12-28T21:51:52.318Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    }
+  }
+}

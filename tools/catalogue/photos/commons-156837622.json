@@ -1,0 +1,53 @@
+{
+  "id": "commons-156837622",
+  "url": "https://commons.wikimedia.org/wiki/File:Path_and_ditch_through_West_Cambridge_Site_-_geograph.org.uk_-_7111083.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7111083"
+  ],
+  "page": 156837622,
+  "photographer": "Hugh Venables",
+  "date": "2020-02-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "cd69e6cec58426cab65c627bc6799d9fb1658c64ec2e1011a648e21867738fb2",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Path_and_ditch_through_West_Cambridge_Site_-_geograph.org.uk_-_7111083.jpg/960px-Path_and_ditch_through_West_Cambridge_Site_-_geograph.org.uk_-_7111083.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/r-w07-support-1": {
+      "name": "Philippa Fawcett Drive",
+      "targets": [
+        "w230238089"
+      ],
+      "cameraBlock": "B449",
+      "note": "Supporting citation for Philippa Fawcett Drive (r-w07). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w07",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-2141.74,-506.01],
+        "view": [-2130.82,-504.67],
+        "heading": 97,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.343983905911443
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "a5e04246d13d707ef7efaa6fd9167b90c980336a1e508c1048278ea7cb5fdaf9",
+          "elevation": 10.723983905911442,
+          "when": "2026-12-27T18:45:52.168Z"
+        }
+      ]
+    }
+  }
+}

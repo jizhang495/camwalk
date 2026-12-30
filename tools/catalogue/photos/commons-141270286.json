@@ -1,0 +1,72 @@
+{
+  "id": "commons-141270286",
+  "url": "https://commons.wikimedia.org/wiki/File:CB1,_towards_Warren_Close_-_geograph.org.uk_-_5790597.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5790597"
+  ],
+  "page": 141270286,
+  "photographer": "John Sutton",
+  "date": "2018-05-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "0589424d1dcedc91e0718227d54e730f03b787f7196637db019463f5b431d5ba",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/CB1%2C_towards_Warren_Close_-_geograph.org.uk_-_5790597.jpg/960px-CB1%2C_towards_Warren_Close_-_geograph.org.uk_-_5790597.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/r-e25": {
+      "name": "Mill Park path to Warren Close",
+      "targets": [
+        "w369300236"
+      ],
+      "cameraBlock": "B709",
+      "note": "Close comparison. Both look west-north-west between the Mill Park blocks at the blue and green screens on Warren Close. The photo starts further back and left, lining up the benches, trees and paved border. The May photo has soft light on both sides. Direct sun in the game brightens the right brick and paving, while the January view confirms strong reflections in shaded windows.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1228.67,1203.34],
+        "view": [1218.6,1198.91],
+        "heading": 293.75,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.047082459926607
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "1972003ebb85529e8fa386e47d4facd2e46ae651c4b1525e33eb76bd12b74f18",
+          "elevation": 10.427082459926606,
+          "when": "2026-12-27T18:44:29.336Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The rectangular flags, edging strips and finer surface around the benches have convincing scale. Brick courses and inset openings are clear, but the façades lose the thin horizontal brick projections and the panes look flat. The tan central surface, pale paving and alternating blue and green panels agree well. The shaded left wall reads redder and the windows much darker than in either photo, with more uncertainty on the sunlit right.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "commons-138338166",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_12_And_12A,_King%27s_Parade_-_20230930072413.jpg",
+  "page": 138338166,
+  "photographer": "Whn64",
+  "date": "2023-09-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "bd33099568d583fe02575d9fef17fb39ea6a943264faffd84e10ed121166a078",
+  "repoPath": "client/public/parade-photo/13.jpg",
+  "width": 960,
+  "height": 1443,
+  "views": {
+    "landmarks/paradeshoppe": {
+      "name": "12 King’s Parade and Campkins",
+      "targets": [
+        "w134519873"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "reference": "paradeshoppe",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [7.52,-54.45],
+        "view": [18.449940917954542,-53.21048738206383],
+        "heading": 96.47,
+        "pitch": 0.3991,
+        "vfov": 64,
+        "zoom": 1.2279798739277974,
+        "viewSize": [960,1443],
+        "eyeHeight": 1.62,
+        "eyeY": 6.555025792121887
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "69d3f8454b9a83a7453e8fcbf491d39ff9a2610c260aa685626f756c9778e4f4",
+          "elevation": 4.935025792121887,
+          "at": "2026-12-28T20:32:42.156Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "436d8bba5f016d493bacf0c8c96be8219e246fb1bcab83abf4c6250acda17e10",
+          "elevation": 4.935025792121887,
+          "at": "2026-12-28T20:38:41.697Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "5a0d4b706542a3e94f31ce3e886b142b5d5eb1f16b2581025c43158d332492b6",
+          "elevation": 4.935025792121887,
+          "at": "2026-12-28T21:05:36.083Z"
+        }
+      ],
+      "review": {
+        "observation": "Signed off land17 against land0 and Whn64. At 1× the entrance and joins read cleanly, the small lettering filters at distance and the door glass and angled flags are distinct. At 4× the banner meets the sill and the window and pipe positions track the original more closely. The 2023 reflection of the opposite building and transient posters are intentionally absent. The shared roof pitch and dormers above both shops remain a separate modelling opportunity."
+      }
+    },
+    "landmarks/paradeshoppe-1x": {
+      "name": "12 King’s Parade and Campkins",
+      "targets": [
+        "w134519873"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Walking control",
+      "reference": "paradeshoppe",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [7.52,-54.45],
+        "view": [18.449940917954542,-53.21048738206383],
+        "heading": 96.47,
+        "pitch": 0.3991,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.555025792121887
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "8220a5484866591d5e020a701202fc13be3a04098d86d63a6d7d5fd140bdeae1",
+          "elevation": 4.935025792121887,
+          "at": "2026-12-28T20:32:43.314Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "bc1906332a18d9befc5af7f078108d5299fb9feea90ce0b88535446dc02cb556",
+          "elevation": 4.935025792121887,
+          "at": "2026-12-28T20:38:42.870Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "a9cb6484066b615175540679597f75e62824800295b7a3e78438d44aecc7723a",
+          "elevation": 4.935025792121887,
+          "at": "2026-12-28T21:05:37.508Z"
+        }
+      ]
+    },
+    "landmarks/paradeshoppe-4x": {
+      "name": "12 King’s Parade and Campkins",
+      "targets": [
+        "w134519873"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Zoom control",
+      "reference": "paradeshoppe",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [7.52,-54.45],
+        "view": [18.449940917954542,-53.21048738206383],
+        "heading": 96.47,
+        "pitch": 0.3991,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.555025792121887
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "22c3889979fde07ce4375ae09982588b7e3ee6783c49cb475b8937f89cc890a5",
+          "elevation": 4.935025792121887,
+          "at": "2026-12-28T20:32:43.968Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "32f4f37416104d5b56e0c32c6c79d6c5c60e837c5bde1ef66441faba49a4ffdc",
+          "elevation": 4.935025792121887,
+          "at": "2026-12-28T20:38:43.533Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "828a4188e822c0f47beda6817f8c2e49cde21338967a264ef9355a8dbd99f0a4",
+          "elevation": 4.935025792121887,
+          "at": "2026-12-28T21:05:38.378Z"
+        }
+      ]
+    }
+  }
+}

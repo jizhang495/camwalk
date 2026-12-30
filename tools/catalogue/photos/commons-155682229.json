@@ -1,0 +1,349 @@
+{
+  "id": "commons-155682229",
+  "url": "https://commons.wikimedia.org/wiki/File:View_of_the_spire_of_All_Saints_Church_on_Jesus_Lane_from_King_Street_-_geograph.org.uk_-_7017908.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7017908"
+  ],
+  "page": 155682229,
+  "photographer": "Robert Lamb",
+  "date": "2021-11-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "41bd4dac4674fa7fd115646e2ce721792092151888c779bfca44a3e1a9889d4a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/View_of_the_spire_of_All_Saints_Church_on_Jesus_Lane_from_King_Street_-_geograph.org.uk_-_7017908.jpg/1280px-View_of_the_spire_of_All_Saints_Church_on_Jesus_Lane_from_King_Street_-_geograph.org.uk_-_7017908.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "cambridgewalks/jx16": {
+      "name": "All Saints’ spire beyond the Malcolm Street roofs from King Street",
+      "targets": [
+        "w93900071",
+        "w147456496",
+        "w147456628",
+        "w93900090",
+        "w100322362",
+        "w100322364",
+        "w100322363"
+      ],
+      "cameraBlock": "B473",
+      "note": "Northeast from the west pavement at the Hobson Street bend into King Street. Fit the vane, gate, west pub return and chimney groups. The 2021 scene predates the mural and pub rename. The Malcolm Street homes partly hide the tower.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [257.32,-354.06],
+        "view": [265.89151449072483,-360.95413804150263],
+        "heading": 51.19,
+        "pitch": 0.1326,
+        "vfov": 20.12,
+        "zoom": 4.3252366691583894,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 4.709374519884589
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "3ff82c43ae34f8ba66414007499eae090d164c70917412ea2e76780200a63828",
+          "elevation": 3.089374519884589,
+          "at": "2026-12-29T09:21:53.114Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "df054d7a8f266d88f22115b6f7dd80cef526e29c449b2cc5de795e1211c5a6f7",
+          "elevation": 3.089374519884589,
+          "at": "2026-12-29T10:24:51.903Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 4.709374519884589
+        }
+      ],
+      "review": "jx16"
+    },
+    "cambridgewalks/jx16-4x": {
+      "name": "King Street, All Saints’ spire and Malcolm Street roofs, 4×",
+      "targets": [
+        "w93900071",
+        "w147456496",
+        "w147456628",
+        "w93900090",
+        "w100322362",
+        "w100322364",
+        "w100322363"
+      ],
+      "cameraBlock": "B473",
+      "note": "Same eye. The 21.72° control is slightly wider than the estimated photograph. Keep the spire, Blundell Court, mural, terrace pots and pub in view.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [257.32,-354.06],
+        "view": [265.9191201984976,-360.9196743225747],
+        "heading": 51.42,
+        "pitch": 0.1236,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 4.709374519884589
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "9643786dbd9bbf3c897afbac634639d191c9999c6d63de69a353687c2ced955b",
+          "elevation": 3.089374519884589,
+          "at": "2026-12-29T09:22:09.514Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "04439e4e2e84dbcf26bcf3c67513f7d0809bd8d491514d4e771da7814f896892",
+          "elevation": 3.089374519884589,
+          "at": "2026-12-29T10:24:52.867Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 4.709374519884589
+        }
+      ],
+      "review": "jx16"
+    },
+    "cambridgewalks/jx16-brew": {
+      "name": "Brew House corner",
+      "targets": [
+        "w93900090"
+      ],
+      "cameraBlock": "B473",
+      "note": "Proximity control of the pub, source shows only Malcolm Street from a different position.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [308.1,-373.9],
+        "view": [317.3253762473997,-379.89102938516527],
+        "heading": 57,
+        "pitch": 0.15,
+        "vfov": 48,
+        "zoom": 1.7234446326099035,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 4.755626591444016
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "8c2da13f3e1840f44467d4ff64a29c7fb9e9ba05c7469a1023990b0e59740804",
+          "elevation": 3.135626591444016,
+          "at": "2026-12-29T09:30:06.695Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "4681a1ca2052cdfd673067a2339ce1d2cde7db79c28dda370610635dd19ebeab",
+          "elevation": 3.135626591444016,
+          "at": "2026-12-29T10:27:18.708Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 4.755626591444016
+        }
+      ],
+      "review": "jx16-brew"
+    },
+    "cambridgewalks/jx16-brew-door": {
+      "name": "Brew House door",
+      "targets": [
+        "w93900090"
+      ],
+      "cameraBlock": "B470",
+      "note": "Door geometry and high glazing. Reference shows a different side. No photo likeness inference.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [325.2,-373.55],
+        "view": [326.36890478469854,-384.48771738546526],
+        "heading": 6.1,
+        "pitch": 0.1,
+        "vfov": 56,
+        "zoom": 1.4431321738665175,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 4.5950000190734865
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "46e163e42be0b29919726d11427601860008b91b3073f98c5f8af3182915ab80",
+          "elevation": 2.9750000190734864,
+          "at": "2026-12-29T09:30:20.394Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "14fe9ababe0c2e3cb1d06fd49a3f6996350977ddba5c8e3b259c53337706de0b",
+          "elevation": 2.9750000190734864,
+          "at": "2026-12-29T10:27:33.863Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 4.5950000190734865
+        }
+      ],
+      "review": "jx16-brew"
+    },
+    "cambridgewalks/jx-malcolm-end": {
+      "name": "Nos. 16–18 Malcolm Street from the bend by the cycleway",
+      "targets": [
+        "w100322362",
+        "w100322364",
+        "w100322363"
+      ],
+      "cameraBlock": "B473",
+      "note": "Control only. Check the south roof hip from street level, the changing stack heights and the lower dormer returns. The credited image is the longer King Street view of this roof.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [308.94,-387.51],
+        "view": [317.5127176142462,-394.40264192500905],
+        "heading": 51.2,
+        "pitch": 0.49,
+        "vfov": 48.8,
+        "zoom": 1.6915629559936112,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 4.777211120426654
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "3f8a8e374c9b6452782a5ea6cdbf1d963373aed2f11c7a4552a27382942a2462",
+          "elevation": 3.1572111204266537,
+          "at": "2026-12-29T09:31:02.939Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "683fdc8930dde05eaa0f2c62d77a7ad68bc58adbfe93dc970e3e8c8b6a9e5d83",
+          "elevation": 3.1572111204266537,
+          "at": "2026-12-29T10:28:04.223Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 4.777211120426654
+        }
+      ],
+      "review": "jx16-brew"
+    },
+    "streets-k/kb-blundell": {
+      "name": "Sidney Sussex, Blundell Court from the King Street bend",
+      "targets": [
+        "w147456496"
+      ],
+      "cameraBlock": "B473",
+      "note": "Repeat jx16 from the west pavement at Hobson Street. The left third shows Blundell Court above the college wall. Align using the right edge of the stepped bays, All Saints’ vane and the gate. The 2021 photo predates the mural.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [257.32,-354.06],
+        "view": [265.89151449072483,-360.95413804150263],
+        "heading": 51.19,
+        "pitch": 0.1326,
+        "vfov": 20.12,
+        "zoom": 4.3252366691583894,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 4.709374519884589
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "df054d7a8f266d88f22115b6f7dd80cef526e29c449b2cc5de795e1211c5a6f7",
+          "elevation": 3.089374519884589,
+          "at": "2026-12-29T12:06:58.829Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "4f0514e3f1187f3cd52a1baf94117e36aa8556c326a2db76176f94e93f0550f7",
+          "elevation": 3.089374519884589,
+          "at": "2026-12-29T12:27:29.687Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 4.709374519884589
+        },
+        {
+          "version": "land146",
+          "sha256": "4f0514e3f1187f3cd52a1baf94117e36aa8556c326a2db76176f94e93f0550f7",
+          "elevation": 3.089374519884589,
+          "at": "2026-12-29T12:43:51.842Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 4.709374519884589
+        }
+      ],
+      "review": "kb-blundell"
+    },
+    "streets-k/kb-blundell-4x": {
+      "name": "Blundell Court, brick piers and folded metal crown, 4×",
+      "targets": [
+        "w147456496"
+      ],
+      "cameraBlock": "B473",
+      "note": "Same standing eye, look left and up to centre the stepped piers and opening lights of the bay between footprint points 31 and 32. This control is slightly wider than the photograph. Only the overlapping King Street side is evidenced.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [257.32,-354.06],
+        "view": [264.5453389906032,-362.3542435743634],
+        "heading": 41.06,
+        "pitch": 0.196,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 4.709374519884589
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "e1225875f0669a75aa5ba1865af285f61377224661f4c377f0b012ccef06ff08",
+          "elevation": 3.089374519884589,
+          "at": "2026-12-29T12:06:59.824Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "c9dc048e1db62a81a0e05871c5e1a0cb18b9902dc4937e85f98ea42c69b1ac97",
+          "elevation": 3.089374519884589,
+          "at": "2026-12-29T12:27:44.020Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 4.709374519884589
+        },
+        {
+          "version": "land146",
+          "sha256": "59106de8f40aa4e084fa9100fb0d9078a7274247c5213fc0807eac372f5635e4",
+          "elevation": 3.089374519884589,
+          "at": "2026-12-29T12:44:07.252Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 4.709374519884589
+        }
+      ],
+      "review": "kb-blundell"
+    },
+    "streets-k/kb-blundell-west": {
+      "name": "Blundell Court, western turn of the metal crown",
+      "targets": [
+        "w147456496"
+      ],
+      "cameraBlock": "B473",
+      "note": "Sightline only. West of the 2021 photographic crop. Check the end bay, short returns and coping.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [257.32,-354.06],
+        "view": [261.6886267969826,-364.1553008825238],
+        "heading": 23.4,
+        "pitch": 0.206,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 4.709374519884589
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "85e816326d91a78abb1946dd1a9c152d071d8b3ad0b3c2011695d055d84fc74e",
+          "elevation": 3.089374519884589,
+          "at": "2026-12-29T12:33:40.949Z"
+        },
+        {
+          "version": "land146",
+          "sha256": "83aa97c10bbffdba210596acb8c6ff970b1dd8abeada150f4cce945ab1ae0cbd",
+          "elevation": 3.089374519884589,
+          "at": "2026-12-29T12:48:35.153Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 4.709374519884589
+        }
+      ],
+      "review": "kb-blundell"
+    }
+  }
+}

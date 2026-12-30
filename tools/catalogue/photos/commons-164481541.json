@@ -1,0 +1,53 @@
+{
+  "id": "commons-164481541",
+  "url": "https://commons.wikimedia.org/wiki/File:Adding_an_extension_on_Suez_Road_-_geograph.org.uk_-_7620137.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7620137"
+  ],
+  "page": 164481541,
+  "photographer": "John Sutton",
+  "date": "2023-10-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "a7dec25d5d0e480c764e7b9e1f9297cd726bfbf69279b59fdc0e51efb762b6ac",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Adding_an_extension_on_Suez_Road_-_geograph.org.uk_-_7620137.jpg/960px-Adding_an_extension_on_Suez_Road_-_geograph.org.uk_-_7620137.jpg",
+  "width": 960,
+  "height": 768,
+  "views": {
+    "heldout-100/r-e17-support-2": {
+      "name": "Suez Road",
+      "targets": [
+        "w4196806"
+      ],
+      "cameraBlock": "B710",
+      "note": "Supporting citation for Suez Road (r-e17). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e17",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [2210.99,1149.93],
+        "view": [2208.53,1160.65],
+        "heading": 192.92,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.070721326470377
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "3655d4ce02b83bf00dbcb3594c3f053125faa6cad6a7986990739bd3e3e94cf2",
+          "elevation": 7.450721326470377,
+          "when": "2026-12-27T18:46:30.568Z"
+        }
+      ]
+    }
+  }
+}

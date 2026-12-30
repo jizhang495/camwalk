@@ -1,0 +1,72 @@
+{
+  "id": "commons-153860365",
+  "url": "https://commons.wikimedia.org/wiki/File:The_corner_of_Rock_Road_and_Blinco_Grove_-_geograph.org.uk_-_6848627.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6848627"
+  ],
+  "page": 153860365,
+  "photographer": "John Sutton",
+  "date": "2021-05-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "a3bbcb774a2a485a989316697167354207693c2bbb718d0184e82590c3a557dd",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/The_corner_of_Rock_Road_and_Blinco_Grove_-_geograph.org.uk_-_6848627.jpg/960px-The_corner_of_Rock_Road_and_Blinco_Grove_-_geograph.org.uk_-_6848627.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/r-s23": {
+      "name": "Rock Road",
+      "targets": [
+        "w58073482"
+      ],
+      "cameraBlock": "B769",
+      "note": "Partial overlap. The photo looks south towards Blinco Grove, back along the game’s northbound view. The corner shop is on the game’s right, with the three tall library windows farther along in the second view. Cloud softens the photographed brickwork. The game puts the corner in stronger sun and shade, so compare the shaded faces and white trim.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1678.26,2005.05],
+        "view": [1676.3,1994.23],
+        "heading": 349.73,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.362981727719305
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "268d2c1876ead850616b6610707a622524beb8442e273811e759654e13306651",
+          "elevation": 6.742981727719305,
+          "when": "2026-12-27T18:47:42.806Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The corner has brick courses in both views, but a straight red band replaces the red arch and corner bricks. The game gives the patched asphalt footway regular slab joints. The library’s red brick and pale trim read well. The corner looks more golden than the grey buff in the photo, and the road has a pale pink cast.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

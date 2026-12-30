@@ -1,0 +1,66 @@
+{
+  "id": "commons-154912208",
+  "url": "https://commons.wikimedia.org/wiki/File:Radegund_Road_corner_-_geograph.org.uk_-_6947810.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6947810"
+  ],
+  "page": 154912208,
+  "photographer": "John Sutton",
+  "date": "2021-08-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "b294b67bdab66e719e1b970e07ab21ce4eaadaf1c940ec49d8df6fc935c5ab53",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Radegund_Road_corner_-_geograph.org.uk_-_6947810.jpg",
+  "inferred": true,
+  "width": 640,
+  "height": 427,
+  "views": {
+    "horizon/coleridge-sutton-support": {
+      "name": "Coleridge Road · Sutton 7038082, Dec 2021 · coleridge-sutton",
+      "targets": [
+        "w3301612",
+        "w170461020",
+        "w170461001"
+      ],
+      "cameraBlock": "B707",
+      "fit": "context",
+      "note": "Earlier structural work during reconstruction at No. 115.",
+      "role": "support",
+      "primary": "coleridge-sutton",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/6947810"
+      },
+      "camera": {
+        "pos": [1989.21,1219.66],
+        "view": [2006.36,1237.85],
+        "heading": 136.68563718301363,
+        "pitch": 0.0895,
+        "vfov": 33.24817912631453,
+        "zoom": 2.57,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 12.207300960645284,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "a5a4ddcb76deafdb8406db81286c5407fda4e7ae3314af95897eeba4464b242c",
+          "elevation": 10.587300960645283,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "6d71356b1d89796f2c9ba079993f9528df7159fa5defb82b3da9e38ec21a06d9",
+          "elevation": 10.587300960645283,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    }
+  }
+}

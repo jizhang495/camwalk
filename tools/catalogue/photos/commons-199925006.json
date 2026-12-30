@@ -1,0 +1,57 @@
+{
+  "id": "commons-199925006",
+  "url": "https://commons.wikimedia.org/wiki/File:1126171_II_1%2C_KING%27S_PARADE_Cambridge_20260523_0001.jpg",
+  "page": 199925006,
+  "photographer": "Tilman2007",
+  "date": "2026-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "9b5f48e5e1215ac0eb85a8d1d9cd9d6a56f408c40d0e04863bc316be76fac643",
+  "repoPath": "client/public/benet/corner.jpg",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "entrances/en-chop-detail": {
+      "name": "Cambridge Chop House, looking west along Bene’t Street",
+      "targets": [
+        "w134519874"
+      ],
+      "cameraBlock": "B565",
+      "fit": "approximate",
+      "note": "Calibrated the fast return to the main entablature and far edge of w134519874. The source has corrected verticals. Compare the entrance and sashes rather than the edges of the sky.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [35.93,16.66],
+        "view": [25.128817362043105,14.578064933409662],
+        "heading": 280.91,
+        "pitch": 0.24646,
+        "vfov": 48.13,
+        "zoom": 1.7181960796020614,
+        "viewSize": [960,1440],
+        "eyeHeight": 1.62,
+        "eyeY": 6.433491683609719
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "ed0ece734cb89a557d6f1afe481ddd4eba4825c924f4f95ddff537b5fc11f155",
+          "elevation": 4.813491683609719,
+          "at": "2026-12-29T03:44:14.307Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "e0035dcc2b01a80382f25ff8cc74e031fc61d3ccbfaf63e7ed35fc66979607ce",
+          "elevation": 4.813491683609719,
+          "at": "2026-12-29T03:52:19.227Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "bae45dae473326c9970a0457000646ae7eb6381764bbefed419cf9de57e51052",
+          "elevation": 4.813491683609719,
+          "at": "2026-12-29T04:04:56.107Z"
+        }
+      ],
+      "review": "en-chop-detail"
+    }
+  }
+}

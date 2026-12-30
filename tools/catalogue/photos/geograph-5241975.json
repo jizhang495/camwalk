@@ -1,0 +1,55 @@
+{
+  "id": "geograph-5241975",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge,_taxi_ranks_in_Station_Square_-_geograph.org.uk_-_5241975.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5241975"
+  ],
+  "page": 135759717,
+  "photographer": "John Sutton",
+  "date": "2017-01-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "views": {
+    "pilot/station-2017": {
+      "name": "Along the square",
+      "targets": [
+        "w1212222956",
+        "w1159704447"
+      ],
+      "cameraBlock": "B690-U6",
+      "fit": "approximate",
+      "note": "Station Square during construction. Allow approximately 10 m error in the recorded position.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/5241975"
+      },
+      "camera": {
+        "pos": [1350.35,1070.1],
+        "view": [1336.68,1037.88],
+        "heading": 337.0099131847005,
+        "pitch": -0.12,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.377968537211423,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "14a5b3c82dca4d2eae675e8bca3e4c29ca18ad0184da948c5894be9f1d0d7ae0",
+          "elevation": 10.757968537211422,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "306302e19c1e3ef7bd4e45b13222acc3a070e73a56815a2edace07efc6da271e",
+          "elevation": 10.757968537211422,
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

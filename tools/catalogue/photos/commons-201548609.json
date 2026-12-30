@@ -1,0 +1,215 @@
+{
+  "id": "commons-201548609",
+  "url": "https://commons.wikimedia.org/wiki/File:Institute_of_Astronomy,_Cambridge_2026_40.jpg",
+  "page": 201548609,
+  "photographer": "Mike Peel (www.mikepeel.net)",
+  "date": "2026-09-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "54c6b0c889a01f2a41afdc037b155bd57dffcd30fcdd15dfb48410ac20431f8e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Institute_of_Astronomy%2C_Cambridge_2026_40.jpg/960px-Institute_of_Astronomy%2C_Cambridge_2026_40.jpg",
+  "width": 960,
+  "height": 607,
+  "views": {
+    "landmarks/observatorywide": {
+      "name": "Cambridge Observatory, public south approach across the lawn",
+      "targets": [
+        "w23439371"
+      ],
+      "cameraBlock": "B357-02",
+      "status": "Photo reference",
+      "reference": "observatorywide",
+      "fit": "estimated",
+      "note": "Different sun, tree shadows and parked cars",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1516.47,-1139.94],
+        "view": [-1516.497645986247,-1150.939965259011],
+        "heading": 359.856,
+        "pitch": 0.0494,
+        "vfov": 84.23,
+        "zoom": 0.8487707964442788,
+        "viewSize": [960,607],
+        "eyeHeight": 20.59,
+        "eyeY": 20.59,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5f9c56ba2405d061b2211d92b84cc0be01416c8e534bb2b6ccf6c86e0e565454",
+          "elevation": 0,
+          "at": "2026-12-28T21:22:51.044Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "e5bf25215ce7213e1930ff17ed02c4ab27b7e20b45affddad1aa1d6293b35ebe",
+          "elevation": 0,
+          "at": "2026-12-28T21:28:17.093Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "2cca7adca4b6396dca8f9961c7638f9b16abec54e829e44a3469fde9932a6be1",
+          "elevation": 0,
+          "at": "2026-12-28T21:38:50.563Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "e8ee182786182d634af92384d86de720d1d3ef65edc30542a212243859ef07c2",
+          "elevation": 0,
+          "at": "2026-12-28T21:49:44.968Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land24",
+          "sha256": "2e693f55c34ce6a970908144a8f1a9391b810a0b5885ba7fece614a7f8d3b0d3",
+          "elevation": 0,
+          "at": "2026-12-28T21:55:33.771Z",
+          "script": "a739dd2566d262ebe3d2edbb933151c9644608589a6b851d7ebf607fb0f11440",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": {
+        "observation": "Restored staggered chimneys and roof details, actual window groupings and framing vegetation. The canopy, lawns and parked traffic differ."
+      }
+    },
+    "landmarks/observatorywide-1x": {
+      "name": "Cambridge Observatory, public south approach across the lawn",
+      "targets": [
+        "w23439371"
+      ],
+      "cameraBlock": "B357-02",
+      "status": "Walking control",
+      "reference": "observatorywide",
+      "fit": "estimated",
+      "note": "Different sun, tree shadows and parked cars",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1516.47,-1139.94],
+        "view": [-1516.497645986247,-1150.939965259011],
+        "heading": 359.856,
+        "pitch": 0.0494,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 20.59,
+        "eyeY": 20.59,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "9808648978b2528c787ec370f79d875c5c961a4eb8f487bdada070a48dcee64c",
+          "elevation": 0,
+          "at": "2026-12-28T21:22:51.944Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "ce36fcb2714378a25299daea09c923b920a97806fedcd3f23345aa8cba5b410c",
+          "elevation": 0,
+          "at": "2026-12-28T21:28:17.810Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "7d8cb9e9135c0716e4e7e3003f92c8424229f4aa5057fc34b63dfad15e05fe1f",
+          "elevation": 0,
+          "at": "2026-12-28T21:38:51.307Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "24ee6a4c0ba1bb507f047117f96381b665a5395eb816c3a80b739f8f2555b21a",
+          "elevation": 0,
+          "at": "2026-12-28T21:49:45.686Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land24",
+          "sha256": "93c389b5abf7b14bfbda57ec5c1ea525fb250d882e6b6b0b1f2b4a3243d082d3",
+          "elevation": 0,
+          "at": "2026-12-28T21:55:34.481Z",
+          "script": "a739dd2566d262ebe3d2edbb933151c9644608589a6b851d7ebf607fb0f11440",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "landmarks/observatorywide-4x": {
+      "name": "Cambridge Observatory, public south approach across the lawn",
+      "targets": [
+        "w23439371"
+      ],
+      "cameraBlock": "B357-02",
+      "status": "Zoom control",
+      "reference": "observatorywide",
+      "fit": "estimated",
+      "note": "Different sun, tree shadows and parked cars",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1516.47,-1139.94],
+        "view": [-1516.497645986247,-1150.939965259011],
+        "heading": 359.856,
+        "pitch": 0.0494,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 20.59,
+        "eyeY": 20.59,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ba4edc8bd68f6ec021d16ce454ab5cf063df9c6148bf3f025bc6aba997f26c4a",
+          "elevation": 0,
+          "at": "2026-12-28T21:22:52.737Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "cea4776fc54d2f5139c7c374bdaf6f0db4b34c8b804831167a95681a42ead1f1",
+          "elevation": 0,
+          "at": "2026-12-28T21:28:18.468Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "123b95ab6a62934c09018bdc96f455606e854dda27e1002c62fe4d9a246b476b",
+          "elevation": 0,
+          "at": "2026-12-28T21:38:51.954Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "11917cd6e9e086f48b5011af3560d02040390c3af61cdc73a4f0a11c6cdb4d44",
+          "elevation": 0,
+          "at": "2026-12-28T21:49:46.355Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land24",
+          "sha256": "d9168168126540770df5c7a681461ef2ce1b38113202d59cbb0639ec731bf2e7",
+          "elevation": 0,
+          "at": "2026-12-28T21:55:35.117Z",
+          "script": "a739dd2566d262ebe3d2edbb933151c9644608589a6b851d7ebf607fb0f11440",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    }
+  }
+}

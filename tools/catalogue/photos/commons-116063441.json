@@ -1,0 +1,106 @@
+{
+  "id": "commons-116063441",
+  "url": "https://commons.wikimedia.org/wiki/File:2_Grantchester_Road,_Cambridge.jpg",
+  "page": 116063441,
+  "photographer": "Smb1001",
+  "date": "2022-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "40f574f41ebc1c93912cfd3092a09ee5c618583e88d815aa20a3ca430b053c6e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/2_Grantchester_Road%2C_Cambridge.jpg/1280px-2_Grantchester_Road%2C_Cambridge.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "regional-second/grantchester": {
+      "name": "2A and 2 Grantchester Road",
+      "targets": [
+        "w176008987",
+        "w176009012"
+      ],
+      "cameraBlock": "B692",
+      "note": "No. 2A (w176008987) at left. No. 2 (w176009012) receding to right. Sunny March morning with bare branches and cast shadows. The foreground tree stands further left in the model. Compare the wall below the left pair of windows separately from tree shadows.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1162.62,793.24],
+        "view": [-1169.4285256384203,784.6003253168321],
+        "heading": 321.76,
+        "pitch": 0.029,
+        "vfov": 53.05951,
+        "zoom": 1.5370203913441658,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.9941283339261995
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "7342a649f64840451980f7a8becdd2eb9a57fb51388270ae65452c60d4515899",
+          "elevation": 5.374128333926199,
+          "when": "2026-12-28T15:47:56.758Z",
+          "optics": "Optics",
+          "key": "14bbeadaf1c5c0cc77bfd083e878fa9459313e3ea06abc18f77bcbe78723f2f9",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "49e5d923a14438dc5b7040a29327607edc2587be45b32e542de2defa09fc3819",
+          "elevation": 5.374128333926199,
+          "when": "2026-12-28T16:02:39.680Z",
+          "optics": "Optics",
+          "key": "14bbeadaf1c5c0cc77bfd083e878fa9459313e3ea06abc18f77bcbe78723f2f9",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "Block scale and paths. The seasons and the position of the foreground tree differ."
+      }
+    },
+    "regional-second/grantchester-4x": {
+      "name": "2A and 2 Grantchester Road",
+      "targets": [
+        "w176008987",
+        "w176009012"
+      ],
+      "cameraBlock": "B692",
+      "note": "No. 2A (w176008987) at left. No. 2 (w176009012) receding to right. Sunny March morning with bare branches and cast shadows. The foreground tree stands further left in the model. Compare the wall below the left pair of windows separately from tree shadows.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1162.62,793.24],
+        "view": [-1170.9218053824504,786.0233506811044],
+        "heading": 311,
+        "pitch": 0.153,
+        "vfov": 21.71845520905751,
+        "zoom": 4.000000000000001,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.9941283339261995
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "2360fed9855dc0ca69c472392a9ebf61362d9136b3e5591050167b44b526bb8b",
+          "elevation": 5.374128333926199,
+          "when": "2026-12-28T15:48:16.044Z",
+          "optics": "Optics",
+          "key": "afb15cb936e67f0b22686bfbb96c9b8875dd824835351c9c2bf58748d2e46c35",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "44e42e512406bd1730e166d3cd5545d51c1c7c97c49dc9ff8de950718d49726a",
+          "elevation": 5.374128333926199,
+          "when": "2026-12-28T16:02:56.652Z",
+          "optics": "Optics",
+          "key": "afb15cb936e67f0b22686bfbb96c9b8875dd824835351c9c2bf58748d2e46c35",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

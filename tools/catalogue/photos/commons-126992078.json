@@ -1,0 +1,201 @@
+{
+  "id": "commons-126992078",
+  "url": "https://commons.wikimedia.org/wiki/File:New_building_at_Peterhouse_-_geograph.org.uk_-_4185235.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4185235"
+  ],
+  "page": 126992078,
+  "photographer": "John Sutton",
+  "date": "2014-09-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2fcd013da48ac5de6708b225749ae297b5e317ed216d05ba1287513e20cfb89f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/New_building_at_Peterhouse_-_geograph.org.uk_-_4185235.jpg/960px-New_building_at_Peterhouse_-_geograph.org.uk_-_4185235.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "landmarks/gisborne": {
+      "name": "Peterhouse, Gisborne Court and Whittle from Coe Fen",
+      "targets": [
+        "w157556173",
+        "w335049223"
+      ],
+      "cameraBlock": "B626",
+      "status": "Photo reference",
+      "reference": "gisborne",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [17.91,448.58],
+        "view": [14.325119988524957,438.18054639400094],
+        "heading": 340.98,
+        "pitch": -0.019,
+        "vfov": 38.55,
+        "zoom": 2.1942106504868524,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.372219498008487
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "6a0fcc9f3c32438cfef335946251dab643f8e3a4b01f535c9e49ce6b94a27905",
+          "elevation": 2.752219498008487,
+          "at": "2026-12-28T19:08:33.098Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "d491fbb0ea4f5e1c638e6138045b23195f793661e49bcd26f8b54459e3845b24",
+          "elevation": 2.752219498008487,
+          "at": "2026-12-28T19:13:01.025Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "b7a2117a3d11bdee4b767c3f18760956ac3896e889082ebb18317f96e6d91bd0",
+          "elevation": 2.752219498008487,
+          "at": "2026-12-28T19:30:22.957Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "7de543221cd94ae374f15f853bc7d7cd20c532b9668c93bd92cdb1d0aa372044",
+          "elevation": 2.752219498008487,
+          "at": "2026-12-28T19:44:47.034Z"
+        }
+      ],
+      "review": {
+        "observation": "land12 preservation review. The earlier building looked darker in keeping with the cloudy September reference, but the brighter Whittle view supports the lighter finish. No structural loss. Keep the ground wall and check exposure before adjusting colour.\nThe 2014 1× view and 2015 1× view retain the stepped skyline. 2014 4× largely excludes the range. 2015 4× resolves the open crown and collars at the near edge. The glass and trim are cleaner and more uniform than in the photos, and the eastern flues remain simplified. The hidden ground openings and exact crest shape need closer independent evidence. No further local edit proposed."
+      }
+    },
+    "landmarks/gisborne-1x": {
+      "name": "Peterhouse, Gisborne Court and Whittle from Coe Fen",
+      "targets": [
+        "w157556173",
+        "w335049223"
+      ],
+      "cameraBlock": "B626",
+      "status": "Walking control",
+      "reference": "gisborne",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [17.91,448.58],
+        "view": [14.325119988524957,438.18054639400094],
+        "heading": 340.98,
+        "pitch": -0.019,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.372219498008487
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a46c47ec2cd811ae08a4077b15b52566bcdd811f63351a1c56ac653a6187aa91",
+          "elevation": 2.752219498008487,
+          "at": "2026-12-28T19:08:34.065Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "9f592a09802a9fe6fd36361a6c0f50314219380ec97000b500581e83cca19473",
+          "elevation": 2.752219498008487,
+          "at": "2026-12-28T19:13:01.957Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "1d939aa017a38adbf0f19e9359ece4492dcc12aa5eb92203fc8b7c93e4dc0f70",
+          "elevation": 2.752219498008487,
+          "at": "2026-12-28T19:30:23.967Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "fce1964574dc4452c58f78b9465d5d3a8843c29b1ba32c97c9a3abd600104abc",
+          "elevation": 2.752219498008487,
+          "at": "2026-12-28T19:44:48.004Z"
+        }
+      ]
+    },
+    "landmarks/gisborne-4x": {
+      "name": "Peterhouse, Gisborne Court and Whittle from Coe Fen",
+      "targets": [
+        "w157556173",
+        "w335049223"
+      ],
+      "cameraBlock": "B626",
+      "status": "Zoom control",
+      "reference": "gisborne",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [17.91,448.58],
+        "view": [14.325119988524957,438.18054639400094],
+        "heading": 340.98,
+        "pitch": -0.019,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.372219498008487
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5596815a3e7ac8506172aaf12ac8de00477a8db3cb700718fd9732cb3c45b0e6",
+          "elevation": 2.752219498008487,
+          "at": "2026-12-28T19:08:34.729Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "4d6b0a42d66d4b91b3054f591b7e1a379ab686b72b1e419f38bb92a54ad0239c",
+          "elevation": 2.752219498008487,
+          "at": "2026-12-28T19:13:12.048Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "d851880e15df96f54868e5c445576d7e140fdbb961122585071c23a203615cab",
+          "elevation": 2.752219498008487,
+          "at": "2026-12-28T19:30:24.691Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "6aacf68819636c6e45377cc44aa01024e40cbe6da0a927d4dedb1e5d62734099",
+          "elevation": 2.752219498008487,
+          "at": "2026-12-28T19:44:48.715Z"
+        }
+      ]
+    },
+    "heldout-100/r-s15-support-2": {
+      "name": "Coe Fen path",
+      "targets": [
+        "w356576063"
+      ],
+      "cameraBlock": "B626",
+      "note": "Supporting citation for Coe Fen path (r-s15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-7.37,441.62],
+        "view": [-12.47,431.88],
+        "heading": 332.36,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.7991877716779774
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "f8a3af13521f4a5548bf6d96d86ede17e6ec631a7f2c97cbbeee06b3b42f716d",
+          "elevation": 2.1791877716779773,
+          "when": "2026-12-27T18:45:54.102Z"
+        }
+      ]
+    }
+  }
+}

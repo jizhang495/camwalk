@@ -1,0 +1,273 @@
+{
+  "id": "commons-157620338",
+  "url": "https://commons.wikimedia.org/wiki/File:Brooklands_Lodge_-_geograph.org.uk_-_7184123.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7184123"
+  ],
+  "page": 157620338,
+  "photographer": "N Chadwick",
+  "date": "2021-12-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.19219404929561,
+  "lon": 0.1241250037793464,
+  "recordedHeading": 67,
+  "sha256": "b4c8bb317e73abb1e76f5e9ea4f3c28bfeb38e7e56a8fe93dce9b2ba335042c3",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Brooklands_Lodge_-_geograph.org.uk_-_7184123.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "photo-first/p060": {
+      "name": "Brooklands Lodge",
+      "targets": [
+        "w682249273",
+        "w43482844"
+      ],
+      "cameraBlock": "B712",
+      "fit": "close",
+      "note": "Centre the Brooklands Lodge door perpendicular to the front wall. Use the eaves and right corner to set the scale and leave foreground for the water and railing.",
+      "crop": "contain",
+      "alignment": "The central door, shuttered arched windows, paired stacks and right corner agree at 71°. The game shows more of the lower wall and less of the roof slope.",
+      "light": "Diffuse December 2021 light brightens the photographed door and roof. The game has a darker front. Winter undergrowth and damp ground limit verge comparisons.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 17
+      },
+      "camera": {
+        "pos": [449,1309],
+        "view": [459.3881400726123,1305.3824668858756],
+        "heading": 70.8,
+        "pitch": 0.037,
+        "vfov": 38.3,
+        "zoom": 2.2096699087261866,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 6.8915823470579785
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "3c7e565bcdc232f2a3484833bb1d38682463625f163df59d5c6917dd953ca869",
+          "elevation": 5.271582347057978,
+          "when": "2026-12-27T21:57:31.154Z",
+          "optics": "Optics",
+          "key": "d0d4a4000ec4c053cfa594924066cb689a01b8475be7bf280016900a6a018e08",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "209c41a7c81891232f739ebb019d539355d7fc11fab306053d368ed0e6a84886",
+          "elevation": 5.271582347057978,
+          "when": "2026-12-28T00:52:37.423Z",
+          "optics": "Optics",
+          "key": "d0d4a4000ec4c053cfa594924066cb689a01b8475be7bf280016900a6a018e08",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "7f0277493563c6c6c46e91d98277fd62c5e0294592fc488bda25472e4b23fe87",
+          "elevation": 5.271582347057978,
+          "when": "2026-12-28T05:33:32.823Z",
+          "optics": "Optics",
+          "key": "d0d4a4000ec4c053cfa594924066cb689a01b8475be7bf280016900a6a018e08",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "afd7122d220f59ba37f00898f6735e281b7ce0868f2b2733b35a085bc8808d1a",
+          "elevation": 5.271582347057978,
+          "when": "2026-12-28T06:17:43.812Z",
+          "optics": "Optics",
+          "key": "d0d4a4000ec4c053cfa594924066cb689a01b8475be7bf280016900a6a018e08",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The central door, shuttered arched windows, paired stacks and right corner agree at 71°. The game shows more of the lower wall and less of the roof slope. Diffuse December 2021 light brightens the photographed door and roof. The game has a darker front. Winter undergrowth and damp ground limit verge comparisons. The brick courses and pointed joinery are recognisable. The game repeats strong joints uniformly across the wall and simplifies the glazing bars. The roof is much flatter. Smooth turf replaces a broken damp bank. The revised foreground strip does little to reproduce the broken grassy verge and the lodge still has uniformly strong joints. White trim and black shutters agree. The wall looks darker and more orange than the pale weathered buff in the photo, even allowing for dimmer trim. The roof retains a grey hue but reads much darker. The darker strip along the bottom leaves the main colour gap intact, with orange brown brick against the photographed weathered buff.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "mixed",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Use paler, less orange stock brick with softer joints and patchy darkening near the base of Brooklands Lodge.",
+        "changed": true,
+        "fit": "close"
+      }
+    },
+    "regional-second/p060": {
+      "name": "Brooklands Lodge",
+      "targets": [
+        "w682249273",
+        "w43482844"
+      ],
+      "cameraBlock": "B712",
+      "fit": "close",
+      "note": "Centre the Brooklands Lodge door perpendicular to the front wall. Use the eaves and right corner to set the scale and leave foreground for the water and railing.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [449,1309],
+        "view": [459.3881400726123,1305.3824668858756],
+        "heading": 70.8,
+        "pitch": 0.037,
+        "vfov": 38.3,
+        "zoom": 2.2096699087261866,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 6.8915823470579785
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "f1215f77d8379c4462761d516e4a6a5756aae65225ccca3d6d1dfa0dff457add",
+          "elevation": 5.271582347057978,
+          "when": "2026-12-28T15:42:53.868Z",
+          "optics": "Optics",
+          "key": "d0d4a4000ec4c053cfa594924066cb689a01b8475be7bf280016900a6a018e08",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "240759a82a4de5e680c917388676221dead9d13333f1f22926918adc748e6f97",
+          "elevation": 5.271582347057978,
+          "when": "2026-12-28T16:01:51.130Z",
+          "optics": "Optics",
+          "key": "d0d4a4000ec4c053cfa594924066cb689a01b8475be7bf280016900a6a018e08",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "Roof pitch, pointed windows and stock. The verge is still sparse."
+      }
+    },
+    "regional-second/p060-1x": {
+      "name": "Brooklands Lodge",
+      "targets": [
+        "w682249273",
+        "w43482844"
+      ],
+      "cameraBlock": "B712",
+      "fit": "close",
+      "note": "Centre the Brooklands Lodge door perpendicular to the front wall. Use the eaves and right corner to set the scale and leave foreground for the water and railing.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [449,1309],
+        "view": [459.3881400726123,1305.3824668858756],
+        "heading": 70.8,
+        "pitch": 0.037,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.8915823470579785
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "a69ff2eee37c69c110011843350861ed2446cd633d9731a751f8cdc96dd5532d",
+          "elevation": 5.271582347057978,
+          "when": "2026-12-28T15:43:15.460Z",
+          "optics": "Optics",
+          "key": "c8c654b0c5ef5b9cc0c77c910928e68d80bf827c6b203dbaebfc67da399e8285",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "82d0bf3bc40315582fa9e04a33ed874b7b08dfd1fe442fa81eae0780d9e20277",
+          "elevation": 5.271582347057978,
+          "when": "2026-12-28T16:02:11.086Z",
+          "optics": "Optics",
+          "key": "c8c654b0c5ef5b9cc0c77c910928e68d80bf827c6b203dbaebfc67da399e8285",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p060-4x": {
+      "name": "Brooklands Lodge",
+      "targets": [
+        "w682249273",
+        "w43482844"
+      ],
+      "cameraBlock": "B712",
+      "fit": "close",
+      "note": "Centre the Brooklands Lodge door perpendicular to the front wall. Use the eaves and right corner to set the scale and leave foreground for the water and railing.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [449,1309],
+        "view": [459.3881400726123,1305.3824668858756],
+        "heading": 70.8,
+        "pitch": 0.037,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.8915823470579785
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "9d4744f4b7bb24dd80681a474b9c1ae3b59db5ddca312676b7676e086ae8e30a",
+          "elevation": 5.271582347057978,
+          "when": "2026-12-28T15:43:16.113Z",
+          "optics": "Optics",
+          "key": "2650d371502a4fa014199cc1f66cd53e940b646712bb1a03f292b36a02219f75",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "3b08c0cb6bb3270d3c98cc3b778f69a520bb3f78b7fd56b98889ae310ed259a6",
+          "elevation": 5.271582347057978,
+          "when": "2026-12-28T16:02:11.743Z",
+          "optics": "Optics",
+          "key": "2650d371502a4fa014199cc1f66cd53e940b646712bb1a03f292b36a02219f75",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

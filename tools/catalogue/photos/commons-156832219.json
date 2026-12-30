@@ -1,0 +1,60 @@
+{
+  "id": "commons-156832219",
+  "url": "https://commons.wikimedia.org/wiki/File:Blossom_on_Gough_Way_in_early_March_-_geograph.org.uk_-_7109762.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7109762"
+  ],
+  "page": 156832219,
+  "photographer": "John Sutton",
+  "date": "2022-03-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "0a75bff13588494a925b915b611777afabbc21f4a998d6a94b343a81f0ef9dd8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Blossom_on_Gough_Way_in_early_March_-_geograph.org.uk_-_7109762.jpg/960px-Blossom_on_Gough_Way_in_early_March_-_geograph.org.uk_-_7109762.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/r-w01-support-1": {
+      "name": "Gough Way",
+      "targets": [
+        "w3997858"
+      ],
+      "cameraBlock": "B628-R1",
+      "note": "Supporting citation for Gough Way (r-w01). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w01",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-1497.18,473.66],
+        "view": [-1486.36,475.62],
+        "heading": 100.27,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.878872287273407
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "6a9541e44dd4530e4a39648327da6875a2dc22c95d2335cee294adeb36df2bcf",
+          "elevation": 4.258872287273407,
+          "when": "2026-12-27T18:47:54.812Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "d64366e72190bb962195214868515cd0137940d16ba1489d9daebb5988a0ec35",
+          "elevation": 4.258872287273407,
+          "when": "2026-12-27T19:18:56.848Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "commons-123974437",
+  "url": "https://commons.wikimedia.org/wiki/File:College_buildings_in_Pembroke_Street,_Cambridge_-_geograph.org.uk_-_3899478.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3899478"
+  ],
+  "page": 123974437,
+  "photographer": "Roger Kidd",
+  "date": "2014-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "0c73fde1916ca521e6636e22e23e52ecdcf84abc94bc253310942d1dcb68af5f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/61/College_buildings_in_Pembroke_Street%2C_Cambridge_-_geograph.org.uk_-_3899478.jpg",
+  "width": 765,
+  "height": 1024,
+  "views": {
+    "landmarks/chimney-detail": {
+      "name": "Chimney Court gateway and projecting stone bays, Pembroke Street",
+      "targets": [
+        "r1840656"
+      ],
+      "cameraBlock": "B578",
+      "status": "Photo reference",
+      "reference": "chimney-detail",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [82.9,204.02],
+        "view": [92.99606319797368,199.65313523194027],
+        "heading": 66.61,
+        "pitch": 0.138,
+        "vfov": 23.249999999999996,
+        "zoom": 3.7298624311224104,
+        "viewSize": [765,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 5.742712246697169
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5e8a14006f9ac3e173f3d6da366bf59f4e107b002293853fbff79ce7db3f1d07",
+          "elevation": 4.122712246697169,
+          "at": "2026-12-28T20:53:42.116Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "f44fa48f27375ab17c6ad93c418d5294d23fb10fb0bebc479c5bcecd7019b6e2",
+          "elevation": 4.122712246697169,
+          "at": "2026-12-28T21:16:56.570Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "1cf1ea48a41a45df5cb31aceeb88ec57513e7e6036fe704cb7f82e008fe66c98",
+          "elevation": 4.122712246697169,
+          "at": "2026-12-28T21:32:02.308Z"
+        }
+      ],
+      "review": {
+        "observation": "At zoom the grey slate appeared to run downhill, the upper lights were almost as dark as the ground floor and the near stack was too narrow. Oriented the upper pitches along the ridge, lightened the upper lights with more sky reflections and added the raised lead/stone edge and gutter lip. The visible left edge of the near stack was around x488 in land20/chimney-detail and x451 in Kidd’s image. Broadened the three shafts and slightly adjusted the group over its wall, keeping the height. The lower lock plate is an estimate. The adjacent walls obscure some of the photographed arcade from this eye position."
+      }
+    }
+  }
+}

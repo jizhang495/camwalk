@@ -1,0 +1,64 @@
+{
+  "id": "ref-2dd7afb4a0f48a17",
+  "url": "https://www.girton-cambs.org.uk/wp-content/uploads/2024/11/Girton-Parish-Council-%40Full-Council-Agenda-Pack-13th-November-2024-at-7pm.pdf#page=45",
+  "photographer": "Girton Local Nature Recovery Plan Group, image 4",
+  "date": "July 2024 report, capture date unknown",
+  "views": {
+    "heldout-100/r-n10": {
+      "name": "Wellbrook Way meadow",
+      "targets": [
+        "w679235530"
+      ],
+      "cameraBlock": "B069",
+      "note": "Partial overlap. Looking southwest along the Wellbrook Way meadow, opposite the game. The aerial on page 44 locates the northeast end by the bend into the boundary path, but the exact camera position is uncertain. The meadow is in summer sun, with straw-coloured seed heads. The game has softer light, and mowing or the season could change the grass.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-1610.95,-2774.55],
+        "view": [-1603.9,-2782.99],
+        "heading": 39.87,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.444543396830557
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "bcfd9a70bc2dba4f9e8424734402ff7d0e38577ced15e1c856542a11a312086e",
+          "elevation": 10.824543396830556,
+          "when": "2026-12-27T18:48:39.308Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "f4c4b655bff28804fff20203e4a4ac19503946d99b491b5c4e2c5f204fa4a362",
+          "elevation": 10.824543396830556,
+          "when": "2026-12-27T19:19:24.171Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mismatch",
+        "colour": "mixed",
+        "observation": "The meadow photo shows a narrow worn track with grass underfoot, tall verges and dense woodland along one side. The game shows a broad, evenly surfaced path with sharp edges and short turf. Both verges are green, though the game lacks much of the straw and olive variation. The continuous tan strip differs from the mostly green tread with patches of bare earth.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mismatch",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

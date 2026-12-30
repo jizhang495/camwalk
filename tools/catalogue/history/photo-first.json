@@ -1,0 +1,115 @@
+{
+  "batch": "photo-first",
+  "versions": {
+    "base": {
+      "status": "exact",
+      "revision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+      "snapshotHead": "7952dcefc4e57652d45a978705ce715eccf981fe",
+      "builtAt": "2026-12-27T21:18:37.807Z",
+      "sourceKey": "00824e1e919d913c90a9a49f04ca1ef2cc073532a0d96a4cc8f8ae9bfa79fd8e",
+      "entrySha256": "28f832d4fcce5501f81669ee13988eb751b88f964d7325c20ba7f12930f35084",
+      "horizonIndexSha256": "8048f2e0c59c61a9dedcc6f4e55103289e2245725f049a98edc4d0816884365c",
+      "verificationSha256": "7ff21db126ed3aa023d16940d3539adebd9a44d16ceef44449fee9b53456786f",
+      "note": "Clean checkout recorded by the archived capture manifest."
+    },
+    "candidate": {
+      "status": "local",
+      "comparisonRevision": "790b6d3327afd053ab6ae1546b6886bee044f304",
+      "snapshotHead": "7952dcefc4e57652d45a978705ce715eccf981fe",
+      "builtAt": "2026-12-27T23:41:12.060Z",
+      "sourceKey": "bef6d6cc0c29ec12161d42721556010168ff5f696a078d056d1a05738f9a1455",
+      "entrySha256": "20eebf326df68178e1855ae63c0bdcf78905834437dc734fdb614e2ddd09db0d",
+      "horizonIndexSha256": "adb65c9bd5885edffacd5c5c4ded7a6d26facab93315122fff12075a7bb74d31",
+      "verificationSha256": "0732ef3c0225b4e0f225ef255bfbebea8153d9224e5bc6f7a673d82617b0eed0",
+      "note": "Uncommitted regional pass. The merged regional release includes later changes."
+    },
+    "final": {
+      "status": "local",
+      "comparisonRevision": "790b6d3327afd053ab6ae1546b6886bee044f304",
+      "snapshotHead": "7952dcefc4e57652d45a978705ce715eccf981fe",
+      "builtAt": "2026-12-28T00:07:50.000Z",
+      "sourceKey": "fb6356d86af0543294e860a22e8fe19196b1d0fcb9d162b8733544bb51c0fe7f",
+      "entrySha256": "5ef1fd8bc8ef05557e5f0693643d7cf0583b0de945728365f750f9ea8886c113",
+      "horizonIndexSha256": "81c798b526a294b064123b7527e8720b1091713cf594af74685adc1b58f955ba",
+      "verificationSha256": "35495a6de1691c15cf2de1f0856ce930588fb47bfa01c4ce117354fd7ead0c79",
+      "note": "Uncommitted regional pass. The merged regional release includes later changes."
+    },
+    "release": {
+      "status": "local",
+      "comparisonRevision": "790b6d3327afd053ab6ae1546b6886bee044f304",
+      "snapshotHead": "7952dcefc4e57652d45a978705ce715eccf981fe",
+      "builtAt": "2026-12-28T00:49:16.833Z",
+      "sourceKey": "7df61221f7e0b49548a11597b59ec57d620ecc11c6e011cefc32366387bfd902",
+      "entrySha256": "824d653eeb8bf0756b7ebf2db3715d6908b2c7fd3b20db970ab92781fc9e853d",
+      "horizonIndexSha256": "0b5d818f6b068e1c7fdc0b1c8b1d760b027ec2cbdec11910589fd178a20573fd",
+      "verificationSha256": "054c14bf20a495f68ffb72d1d7ba15f63207c9ca0bc0753c57fe7f139837793d",
+      "note": "Uncommitted regional pass. The merged regional release includes later changes."
+    },
+    "buffers": {
+      "status": "local",
+      "comparisonRevision": "790b6d3327afd053ab6ae1546b6886bee044f304",
+      "snapshotHead": "7952dcefc4e57652d45a978705ce715eccf981fe",
+      "builtAt": "2026-12-28T03:38:00.286Z",
+      "sourceKey": "d4566280d26a4c06878e8799b275ff78c64621bd5bff4b5eae4e6f12165b8749",
+      "entrySha256": "633e11876083791d6831e039e17030864a317c7c408c8f79627530fd3693f6bc",
+      "horizonIndexSha256": "1e6277b57d262f5d009024c8580b6dd7965ef2bca22f8f3e0791cf4865fdc4c9",
+      "verificationSha256": "1e7c4252b23c6c81a5a654649f4fb69c376930d4caca31c196a8945c667d2c9f",
+      "note": "Uncommitted regional pass. The merged regional release includes later changes."
+    },
+    "clean": {
+      "status": "exact",
+      "revision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+      "snapshotHead": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+      "builtAt": "2026-12-28T05:03:32.656Z",
+      "sourceKey": "18e3cf1be9c3e5f0083c5b58ddff1660be1fa3d2acd08053d3a456d85ba3eb98",
+      "entrySha256": "7a1b0700f98dc2c2b60369996b2ca84b0ef974325b05206bb2a76adf7a94c864",
+      "horizonIndexSha256": "bc5a2d7120df0b1a6427aa2f5b2a2e9cacf1e636a883af761803e3029ceb3f4d",
+      "verificationSha256": "c3d202832d0150515fd05722022740f6fac7818a0203289a519402a559a411fa",
+      "note": "Clean checkout recorded by the archived capture manifest."
+    },
+    "ride": {
+      "status": "local",
+      "comparisonRevision": "790b6d3327afd053ab6ae1546b6886bee044f304",
+      "snapshotHead": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+      "builtAt": "2026-12-28T05:12:36.164Z",
+      "sourceKey": "624d164e16eacc3156206edcf2f57cf093d5e39ef38de52dcfd3a1cb3106f9ee",
+      "entrySha256": "27714f9af7ad10b71a246178d2b302ae556babd00d5687fd461ccaa4c47ef6dd",
+      "horizonIndexSha256": "e28aba90773b0d2b1f3f4db5668e976d5c89b0386b547b209c119020095cbbeb",
+      "verificationSha256": "4dd2e4cc760dbf5f82e2047056d0456f7c5f2e3aa44f45ffe8cc5f142db92e6a",
+      "note": "Uncommitted regional pass. The merged regional release includes later changes."
+    },
+    "paced": {
+      "status": "local",
+      "comparisonRevision": "790b6d3327afd053ab6ae1546b6886bee044f304",
+      "snapshotHead": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+      "builtAt": "2026-12-28T05:52:29.578Z",
+      "sourceKey": "4116e04b6bf872815bea0a7a4202505b422e98cd1ca60430f6b64cbbea935400",
+      "entrySha256": "df9e9404637449a58baf61bc72f40028cd9264d79be4d10efcb7a08a200d4ae3",
+      "horizonIndexSha256": "f0b585d3989465316e72e68f4b72668b66ff3efb8b9477eda34067e4a491d6bb",
+      "verificationSha256": "d80977e706d2adacaa8add69240caf059a3937f4901158920c7ae555c8a29675",
+      "note": "Uncommitted regional pass. The merged regional release includes later changes."
+    },
+    "walls": {
+      "status": "local",
+      "comparisonRevision": "790b6d3327afd053ab6ae1546b6886bee044f304",
+      "snapshotHead": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+      "builtAt": "2026-12-28T07:34:40.850Z",
+      "sourceKey": "9e9de97aae2d3e675db68af7e10a4e92b0486386c52100fc6b0814638b1293ec",
+      "entrySha256": "c90ccde687e1a82f1634918fff9fb4931ba564cf3ac43a6d25bcd78f0ddd8f77",
+      "horizonIndexSha256": "a740ded91df46bac5bdee7954172c8065cf32149d5ab776e577c4b9954d7f0cf",
+      "verificationSha256": "d80977e706d2adacaa8add69240caf059a3937f4901158920c7ae555c8a29675",
+      "note": "Uncommitted regional pass. The merged regional release includes later changes."
+    },
+    "wear": {
+      "status": "local",
+      "comparisonRevision": "790b6d3327afd053ab6ae1546b6886bee044f304",
+      "snapshotHead": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+      "builtAt": "2026-12-28T13:06:13.488Z",
+      "sourceKey": "22f439deae613490deda30cb2ceeb6849dfcfa3b7cb9a3bd2cc1936e5401d236",
+      "entrySha256": "6c4c6a241aeb5863b0181e40d05038d94c55bd2a41f609a1cf1d8ae7b64d3616",
+      "horizonIndexSha256": "084db83bb6f1d36e1d34910fbcca669a57a7cda9e99e5a4e437ca82bddb93fd3",
+      "verificationSha256": "606c7cb9f0998582a28d6f320d52b10de1b44ec9097aad333e539b7ccc4fa253",
+      "note": "Uncommitted regional pass. The merged regional release includes later changes."
+    }
+  }
+}

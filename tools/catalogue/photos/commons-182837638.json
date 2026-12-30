@@ -1,0 +1,127 @@
+{
+  "id": "commons-182837638",
+  "url": "https://commons.wikimedia.org/wiki/File:Jesus_College_railings,_Victoria_Avenue,_Cambridge_-_geograph.org.uk_-_8221940.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8221940"
+  ],
+  "page": 182837638,
+  "photographer": "Alan Murray-Rust",
+  "date": "2025-12-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "e30de48abd05f2956e4ef267ee8efd7f66deaf55c10fda30d6611707b1affc9b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Jesus_College_railings%2C_Victoria_Avenue%2C_Cambridge_-_geograph.org.uk_-_8221940.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "cambridgewalks/jx03": {
+      "name": "Jesus College railings on Victoria Avenue",
+      "targets": [
+        "w31159939",
+        "w27370197"
+      ],
+      "cameraBlock": "B448",
+      "note": "North-northwest from the west verge of segment 5. Match the avenue tree at (653.6,−560), three capped brick piers and the path parallel to the college boundary. The drive at w27370197 is a provisional far anchor. No mapped fence ID found. Pier line and spacing are estimates from the source and 1 m survey. The game’s ordinary pavement is nearer the road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [653.32,-553.2],
+        "view": [648.8055938113515,-563.2309589154722],
+        "heading": 335.77,
+        "pitch": -0.03235,
+        "vfov": 45.17,
+        "zoom": 1.844745799045365,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 2.7627496120333657
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "b3964e37cf45b5ac823aca409c2416176b2ebfa54470045321a0e4d19f66684e",
+          "elevation": 1.1427496120333656,
+          "at": "2026-12-29T09:14:43.895Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "195ffe97c3d31f64d942f9cd226fdb9d577951254a2f96b26659d62ddb6d7170",
+          "elevation": 1.1427496120333656,
+          "at": "2026-12-29T10:19:47.888Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 2.7627496120333657
+        },
+        {
+          "version": "land142",
+          "sha256": "ef5da6fbbcbecff48c2eb5fcbf0179c44b4b89f53666a70c5faa5995767c2a2a",
+          "elevation": 1.1427496120333656,
+          "at": "2026-12-29T10:32:13.437Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 2.7627496120333657
+        },
+        {
+          "version": "land143",
+          "sha256": "8f916794905fdd40d27b5e0850d662c2a5f9e21c08c74a51102ce6c82783a575",
+          "elevation": 1.1427496120333656,
+          "at": "2026-12-29T10:36:36.305Z",
+          "script": "15ffd9fadab3d5a50e7c052f2a69a49ca393e733e4c3adb46f544a230dffd856",
+          "lockedEye": 2.7627496120333657
+        }
+      ],
+      "review": "jx03"
+    },
+    "cambridgewalks/jx03-4x": {
+      "name": "Jesus College railings on Victoria Avenue, near pier and ironwork, 4×",
+      "targets": [
+        "w31159939",
+        "w27370197"
+      ],
+      "cameraBlock": "B448",
+      "note": "Same photograph, aimed near (504,432). Compare the projecting cap, mixed buff and red brick courses, tall and short spear tips, stiffening posts and stone plinth. The near foot crops out. Bare December branches and shadows are seasonal.",
+      "parent": "jx03",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [653.32,-553.2],
+        "view": [647.6628115475772,-562.6337807274589],
+        "heading": 329.05,
+        "pitch": 0.00916,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 2.7627496120333657
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "88122f23f9689c7fa5d0d71b12b60e81f27773d006a4714258d65288e185ff62",
+          "elevation": 1.1427496120333656,
+          "at": "2026-12-29T09:14:57.777Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "52f2f429f917915402b507345d10b6cc38a2142ef5ac639b7f0aabdcf325baca",
+          "elevation": 1.1427496120333656,
+          "at": "2026-12-29T10:19:48.882Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 2.7627496120333657
+        },
+        {
+          "version": "land142",
+          "sha256": "a0422c75d0e30d168059c1e0a3cf5ae8681cb3abf33edef6e5649d1be0e3b18d",
+          "elevation": 1.1427496120333656,
+          "at": "2026-12-29T10:32:14.456Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 2.7627496120333657
+        },
+        {
+          "version": "land143",
+          "sha256": "ad9921e980b8c5c8a5e1efa18cb5e5862611725de1d86d2c015c42294c561a61",
+          "elevation": 1.1427496120333656,
+          "at": "2026-12-29T10:36:37.271Z",
+          "script": "15ffd9fadab3d5a50e7c052f2a69a49ca393e733e4c3adb46f544a230dffd856",
+          "lockedEye": 2.7627496120333657
+        }
+      ],
+      "review": "jx03"
+    }
+  }
+}

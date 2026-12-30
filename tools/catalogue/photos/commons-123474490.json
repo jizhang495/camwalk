@@ -1,0 +1,95 @@
+{
+  "id": "commons-123474490",
+  "url": "https://commons.wikimedia.org/wiki/File:Queens%27_Lane,_bricks_and_bicycles_-_geograph.org.uk_-_3856464.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3856464"
+  ],
+  "page": 123474490,
+  "photographer": "John Sutton",
+  "date": "2014-02-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "922dd074b86919b3f14f9053bcdabb63d94ef98005ffbed389194d72be06a750",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Queens%27_Lane%2C_bricks_and_bicycles_-_geograph.org.uk_-_3856464.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "architecture/c-walnut-detail": {
+      "name": "Walnut Tree Court, relieving arches from Queens’ Lane",
+      "targets": [
+        "w148215565"
+      ],
+      "cameraBlock": "B568",
+      "control": true,
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/3856464"
+      },
+      "camera": {
+        "pos": [-81.49,138.54],
+        "view": [-92.23132965999245,140.91146307906456],
+        "heading": 257.55,
+        "pitch": 0.2,
+        "vfov": 49,
+        "zoom": 1.6837454034379111,
+        "viewSize": [640,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.77675989151001
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "04485d17ef9d69f6253997e5b9dbc997b0a7f3f0e721dabe9552bdca851627f1",
+          "elevation": 4.15675989151001,
+          "at": "2026-12-28T23:46:41.162Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "9f86fefe954ae06e47ade1f4fda66dc370e1d8616f108a6def34a27224727a2b",
+          "elevation": 4.15675989151001,
+          "at": "2026-12-28T23:49:39.679Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "3d6bb2405edb785a211f741d4fe3856ecef2ca6555c2f5a96b986c341744e304",
+          "elevation": 4.15675989151001,
+          "at": "2026-12-29T00:11:54.697Z"
+        }
+      ],
+      "review": "c-walnut"
+    },
+    "heldout-100/h-w14-support-2": {
+      "name": "Queens Lane",
+      "targets": [
+        "w148215570"
+      ],
+      "cameraBlock": "B568",
+      "note": "Supporting citation for Queens Lane (h-w14). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-w14",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-86.83,109.07],
+        "view": [-86.13,120.05],
+        "heading": 176.35,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.584634615182877
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "24444f9d5c0d71a45df6146eb061edb63f8d3b0d4220a07f7bbc2065bff41d39",
+          "elevation": 3.9646346151828773,
+          "when": "2026-12-27T18:44:20.001Z"
+        }
+      ]
+    }
+  }
+}

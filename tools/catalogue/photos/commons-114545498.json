@@ -1,0 +1,359 @@
+{
+  "id": "commons-114545498",
+  "url": "https://commons.wikimedia.org/wiki/File:Study_Centre_-_geograph.org.uk_-_3108989.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3108989"
+  ],
+  "page": 114545498,
+  "photographer": "DS Pugh",
+  "date": "2012-08-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8816bbe96a82dc82651e3feeb39edf0511b42ce3faa33f2614e20c4e680db9d9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Study_Centre_-_geograph.org.uk_-_3108989.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "landmarks/p081": {
+      "name": "Study Centre",
+      "targets": [
+        "w148247775",
+        "w148315411",
+        "w1390657783"
+      ],
+      "cameraBlock": "B357-01",
+      "status": "Photo reference",
+      "reference": "p081",
+      "fit": "partial",
+      "note": "Estimated camera and partial field. Use darwinbridge for the shield and lantern Moved towards the terrace to put the hedge to the right of the path and bring the tables forward. The glazed corner and distant pavilion constrain the bearing. The hedge extent is uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1142.6,-1139.6],
+        "view": [-1144.6706229551005,-1128.7966430875485],
+        "heading": 190.85,
+        "pitch": -0.028,
+        "vfov": 37.489,
+        "zoom": 2.261185505030785,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 13.262499394416807
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fc1fce2e0ec5fbef76bd9df1c9a7365a2c421ee988b856e69c712eb0a2ae87b3",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T18:35:33.703Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "edc551ab57c5929dcea3cbcfe8eb438ce755a6aef3933948d52e73548b03c405",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T18:42:25.738Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "11ab7f5da0c2ef0752d788a94a70bb0f02dc62ba8e31a2da627dccef6a203b21",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T18:54:36.047Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "36a01a2882acd019c933a85176d6ebe06ee7862ad4aca86e2e3a808550e0311f",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T19:00:28.506Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "521dd79b8f94301cb13240725f46030d36453ea8dc111fffc4825477cb1a64a1",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T21:10:46.650Z"
+        }
+      ],
+      "review": {
+        "observation": "land8 preservation review. Priority. Before’s continuous, fine-textured right hedge face better approximated the clipped topiary. Repeated diagonal fronds now sit proud of the face and top. Recover a dense surface, round the crown slightly and confine smaller leaves to the silhouette. Keep the new paving, grass strip and glass. The shot is partial, but lighting cannot explain the leaf shape.\nReviewed land8/p081{,-1x,-4x,-reverse} against the 2012 photograph and land7. At 1× the asphalt taper meets the entire outside flag, and the formerly isolated leaf sprays now meet the end of the hedge. From the reverse direction the planter crowns sit in their rims and the hedge meets the lawn. No detached leaf clusters or floating geometry are apparent in these stills. The clipped hedge shoulder still looks angular at close range, some distant joints break up and the glass only suggests the reflected architecture. The one-row seating estimate preserves circulation. No further model changes warranted by these views. Motion, other seasons and current furniture have not been verified."
+      }
+    },
+    "landmarks/p081-1x": {
+      "name": "Study Centre",
+      "targets": [
+        "w148247775",
+        "w148315411",
+        "w1390657783"
+      ],
+      "cameraBlock": "B357-01",
+      "status": "Walking control",
+      "reference": "p081",
+      "fit": "partial",
+      "note": "Estimated camera and partial field. Use darwinbridge for the shield and lantern Moved towards the terrace to put the hedge to the right of the path and bring the tables forward. The glazed corner and distant pavilion constrain the bearing. The hedge extent is uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1142.6,-1139.6],
+        "view": [-1144.6706229551005,-1128.7966430875485],
+        "heading": 190.85,
+        "pitch": -0.028,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 13.262499394416807
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "9bdc032d5d8e4a6a7b923af03e6705d6694a4cc21aa57995e7261b0ea861ba74",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T18:35:34.453Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "cb49286291f02950209ff4570ef84e3f87343fcf46112184a77ca95d1f15b452",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T18:42:26.521Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "d0adc59ac511cfc54255f17f2fbe661ee68d5fcdd4e3884da3ac0d02d77c3924",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T18:54:36.842Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "c0a64d7253c5804d165b7f6de503c21c094d9bf2a0513802ac8373c95c1571e1",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T19:00:29.241Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "20124608dcda828fa298599198a4eeca7aeebd5282ad8d4bf5cdb5c9f19a5ff0",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T21:10:47.403Z"
+        }
+      ]
+    },
+    "landmarks/p081-4x": {
+      "name": "Study Centre",
+      "targets": [
+        "w148247775",
+        "w148315411",
+        "w1390657783"
+      ],
+      "cameraBlock": "B357-01",
+      "status": "Zoom control",
+      "reference": "p081",
+      "fit": "partial",
+      "note": "Estimated camera and partial field. Use darwinbridge for the shield and lantern Moved towards the terrace to put the hedge to the right of the path and bring the tables forward. The glazed corner and distant pavilion constrain the bearing. The hedge extent is uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1142.6,-1139.6],
+        "view": [-1144.6706229551005,-1128.7966430875485],
+        "heading": 190.85,
+        "pitch": -0.028,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 13.262499394416807
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "29b03583364c15ef0922e35509426ef2d9783f0936c1ed2e3e16fe07ec3e449e",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T18:35:47.042Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "86c97075eb7d6fb9f9a7239b25e58d821e18a44f63579a25a8f0b730d858ff1a",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T18:42:27.207Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "404d8217d54f24f0dc33a9892cadb357de00b0c4f9d0e2ea72fd765b0ac1f0f7",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T18:54:49.091Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "8e7f1144a2104a7de5aabfddc742cdeb3bddf597c1c5e6fba95913381e3bfd9e",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T19:00:40.234Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "bf966c4730045a577036129f461fcaf1b03f1d79d582db472936d6afd22cb277",
+          "elevation": 11.642499394416806,
+          "at": "2026-12-28T21:10:48.318Z"
+        }
+      ]
+    },
+    "landmarks/p081-reverse": {
+      "name": "Study Centre",
+      "targets": [
+        "w148247775",
+        "w148315411",
+        "w1390657783"
+      ],
+      "cameraBlock": "B357-01",
+      "status": "Supporting angle",
+      "reference": "p081",
+      "fit": "partial",
+      "note": "Reverse walk check",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1149.5,-1114.6],
+        "view": [-1144.8686060529576,-1124.577484157206],
+        "heading": 24.9,
+        "pitch": 0,
+        "vfov": 54,
+        "zoom": 1.5059640077651322,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.892818542718889
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4a1ecaf96a90a16522daaddb502930dccd7cd7a13ee712ebd5a3b858b68571e7",
+          "elevation": 11.272818542718888,
+          "at": "2026-12-28T18:48:33.107Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "a2515839b0fe1339d3487841f6a5f7edf14c273ca6636bc33c64714127207a25",
+          "elevation": 11.272818542718888,
+          "at": "2026-12-28T18:55:03.397Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "f704cfacb2ab8d22c7e10730678459a192f443ba33f022e9b4c93456f4a002d0",
+          "elevation": 11.272818542718888,
+          "at": "2026-12-28T19:00:40.995Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "c0e501c38e9b8aa87f7ebcfe39a0bc297ed255523e48ce1f1ecf1f4213dc1664",
+          "elevation": 11.272818542718888,
+          "at": "2026-12-28T21:10:59.179Z"
+        }
+      ]
+    },
+    "photo-first/p081": {
+      "name": "Study Centre",
+      "targets": [
+        "w1390657783",
+        "w148247775",
+        "w148315411",
+        "w26200689"
+      ],
+      "cameraBlock": "B357-01",
+      "fit": "partial",
+      "note": "Moved towards the terrace to put the hedge to the right of the path and bring the tables forward. The glazed corner and distant pavilion constrain the bearing. The hedge extent is uncertain.",
+      "crop": "contain",
+      "alignment": "The glazed corner, café terrace, circular window and truss align. The path occupies much more of the game view.",
+      "light": "Bright overcast in August 2012. The game casts a deep shadow across the seating and entrance.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 8
+      },
+      "camera": {
+        "pos": [-1142.6,-1139.6],
+        "view": [-1144.6706229551005,-1128.7966430875485],
+        "heading": 190.85,
+        "pitch": -0.028,
+        "vfov": 37.489,
+        "zoom": 2.261185505030785,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 13.262499394416807
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "90467a77f176bad42963472e4b8287fde285319e694e1d3257af8bd8c7e88ad2",
+          "elevation": 11.642499394416806,
+          "when": "2026-12-27T22:07:43.468Z",
+          "optics": "Optics",
+          "key": "0f10181d066e713ebbfda5a37b8a88ec1f421303d156f63a84ff65ed60ac1d6f",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "0c47c9fe31c2d27e1465b5f686d0fe9e355f0650e03bb6dd9a49afdba0f19213",
+          "elevation": 11.642499394416806,
+          "when": "2026-12-28T00:53:22.613Z",
+          "optics": "Optics",
+          "key": "0f10181d066e713ebbfda5a37b8a88ec1f421303d156f63a84ff65ed60ac1d6f",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "824ad00fd08e28a42dcf80b6cb1f9b724fdea82c1c21128c2eacbfdd249d42d9",
+          "elevation": 11.642499394416806,
+          "when": "2026-12-28T05:34:17.171Z",
+          "optics": "Optics",
+          "key": "0f10181d066e713ebbfda5a37b8a88ec1f421303d156f63a84ff65ed60ac1d6f",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "8bbbd7a92b5bf5d2d0b054fd6151f8e390dc86fa2d74b3e8096b39ff0baad43b",
+          "elevation": 11.642499394416806,
+          "when": "2026-12-28T06:18:28.534Z",
+          "optics": "Optics",
+          "key": "0f10181d066e713ebbfda5a37b8a88ec1f421303d156f63a84ff65ed60ac1d6f",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The glazed corner, café terrace, circular window and truss align. The path occupies much more of the game view. Bright overcast in August 2012. The game casts a deep shadow across the seating and entrance. The brick entrance and small rectangular terrace blocks read well. The path loses its two rows of square flags, separate grass margin and joints. The revised path still has continuous fine grain where two rows of square flags sit across a grass strip from the terrace. Both views separate a dark terrace from a pale path. The path looks pinker and the brick much browner in game. The glass lacks the green reflections. The cooler grey reduces the pink cast but leaves the walk darker than the pale slabs in the overcast photo.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Give the hedge-side walk two rows of light grey flags and a grass strip beside the café terrace.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

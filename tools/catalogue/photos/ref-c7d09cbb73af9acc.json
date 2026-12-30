@@ -1,0 +1,333 @@
+{
+  "id": "ref-c7d09cbb73af9acc",
+  "url": "https://www.onthemarket.com/details/17570438/#/photos/1",
+  "photographer": "Bush & Co",
+  "accessed": "2026-12-27",
+  "views": {
+    "photo-first/philip": {
+      "name": "St Philip’s Road",
+      "targets": [
+        "w4678146",
+        "w134020935"
+      ],
+      "cameraBlock": "B650",
+      "fit": "partial",
+      "note": "No. 79 / 81 head on",
+      "control": true,
+      "crop": "contain",
+      "alignment": "The dark privet and adjacent pair of doors identify Nos. 79 and 81. The listing link opens a wider street view. The paths are foreshortened in the model.",
+      "light": "Undated sales photo viewed 27 December 2026, diffuse light and possible exposure correction. The right door and railings are partly shaded in the render.",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [2279.53,629.61],
+        "view": [2282.801123614856,619.1076312054693],
+        "heading": 17.3,
+        "pitch": -0.262,
+        "vfov": 54,
+        "zoom": 1.5059640077651322,
+        "viewSize": [1280,800],
+        "eyeHeight": 1.62,
+        "eyeY": 7.98222658425569
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "4be27160babd3e511ff4faa4f8b13de2fc5e1c01a6810e82b1691359982bdf47",
+          "elevation": 6.36222658425569,
+          "when": "2026-12-27T21:46:06.708Z",
+          "optics": "Optics",
+          "key": "a5f9543a21bb8895807810550c2b2dfb32c1b1fbdb9f69b2ed46b0fc78ff6ccc",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "653851d6aa674289d8d06a9486231a1152568d748a70e75241051af1bf1cbe6a",
+          "elevation": 6.36222658425569,
+          "when": "2026-12-28T00:49:51.877Z",
+          "optics": "Optics",
+          "key": "a5f9543a21bb8895807810550c2b2dfb32c1b1fbdb9f69b2ed46b0fc78ff6ccc",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "4be27160babd3e511ff4faa4f8b13de2fc5e1c01a6810e82b1691359982bdf47",
+          "elevation": 6.36222658425569,
+          "when": "2026-12-28T05:30:50.978Z",
+          "optics": "Optics",
+          "key": "a5f9543a21bb8895807810550c2b2dfb32c1b1fbdb9f69b2ed46b0fc78ff6ccc",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "653851d6aa674289d8d06a9486231a1152568d748a70e75241051af1bf1cbe6a",
+          "elevation": 6.36222658425569,
+          "when": "2026-12-28T06:14:57.384Z",
+          "optics": "Optics",
+          "key": "a5f9543a21bb8895807810550c2b2dfb32c1b1fbdb9f69b2ed46b0fc78ff6ccc",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The dark privet and adjacent pair of doors identify Nos. 79 and 81. The listing link opens a wider street view. The paths are foreshortened in the model. Undated sales photo viewed 27 December 2026, diffuse light and possible exposure correction. The right door and railings are partly shaded in the render. The existing red paths already meet the brick pier. The closer check shows paving, a low divider and ironwork. A grille now stands above the low wall. The tile motif, pier height and attachment of the open gate are estimates. The revised red and slate-grey doors sit under continuous buff brick with red courses. The old left side was cream, the doors blue and green. The exact colour of a narrow strip hidden by ironwork remains uncertain.",
+        "before": {
+          "material": "mixed",
+          "colour": "mismatch"
+        },
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "photo-first/philip-oblique": {
+      "name": "St Philip’s Road · Across both gates",
+      "targets": [
+        "w4678146",
+        "w134020935"
+      ],
+      "cameraBlock": "B650",
+      "fit": "unverified",
+      "note": "No. 79 / 81 toward right",
+      "control": true,
+      "crop": "contain",
+      "alignment": "Looking northeast at the divider from in front of No. 79. Compare with the 2020 view in the street study. The listing is the additional head-on source.",
+      "light": "Undated sales photo viewed 27 December 2026, diffuse light and possible exposure correction. The right door and railings are partly shaded in the render.",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [2276.81,628.76],
+        "view": [2284.854890717811,621.2580180393126],
+        "heading": 47,
+        "pitch": -0.314,
+        "vfov": 61,
+        "zoom": 1.3026627279554543,
+        "viewSize": [1280,800],
+        "eyeHeight": 1.62,
+        "eyeY": 8.035348142385487
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "525ed74d0fd151a3a840842abe6354f9335ca6866c9e42dd933aca71a12d3052",
+          "elevation": 6.415348142385487,
+          "when": "2026-12-27T21:46:07.553Z",
+          "optics": "Optics",
+          "key": "f222b71bd4b60275c9a6f9ac340294a49cad0c51db5f8e2177401c7f6ad89a34",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "1baeaf7e6a436b12fd11b00fdde004b59792c9f7fa7fd469de529b7aea313f01",
+          "elevation": 6.415348142385487,
+          "when": "2026-12-28T00:49:52.610Z",
+          "optics": "Optics",
+          "key": "f222b71bd4b60275c9a6f9ac340294a49cad0c51db5f8e2177401c7f6ad89a34",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "525ed74d0fd151a3a840842abe6354f9335ca6866c9e42dd933aca71a12d3052",
+          "elevation": 6.415348142385487,
+          "when": "2026-12-28T05:30:51.714Z",
+          "optics": "Optics",
+          "key": "f222b71bd4b60275c9a6f9ac340294a49cad0c51db5f8e2177401c7f6ad89a34",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "1baeaf7e6a436b12fd11b00fdde004b59792c9f7fa7fd469de529b7aea313f01",
+          "elevation": 6.415348142385487,
+          "when": "2026-12-28T06:14:58.120Z",
+          "optics": "Optics",
+          "key": "f222b71bd4b60275c9a6f9ac340294a49cad0c51db5f8e2177401c7f6ad89a34",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "unverified",
+        "colour": "unverified",
+        "observation": "Looking northeast at the divider from in front of No. 79. Compare with the 2020 view in the street study. The listing is the additional head-on source. Undated sales photo viewed 27 December 2026, diffuse light and possible exposure correction. The right door and railings are partly shaded in the render. Check that the paving reaches both sides of the pier. The left hedge remains too low. A parked vehicle obscures the far bay from across the road. The paired red and grey doors, buff wall with narrow red courses and pale blue adjoining door are estimated from a sales photograph.",
+        "before": {
+          "material": "unverified",
+          "colour": "unverified"
+        },
+        "changed": true,
+        "fit": "unverified"
+      }
+    },
+    "photo-first/philip-pier": {
+      "name": "St Philip’s Road · 4× detail",
+      "targets": [
+        "w4678146",
+        "w134020935"
+      ],
+      "cameraBlock": "B650",
+      "fit": "unverified",
+      "note": "Shared pier at 4x",
+      "control": true,
+      "crop": "contain",
+      "alignment": "4× detail at walking height looking directly along the narrow divider. The front pier occludes the gate edge. Use the oblique camera as well.",
+      "light": "Undated sales photo viewed 27 December 2026, diffuse light and possible exposure correction. The right door and railings are partly shaded in the render.",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [2279.53,629.61],
+        "view": [2282.801123614856,619.1076312054693],
+        "heading": 17.3,
+        "pitch": -0.227,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,800],
+        "eyeHeight": 1.62,
+        "eyeY": 7.98222658425569
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "a72123b1e935661389f6da8afa492f9c4218fd8c2fc1818a85ab75af2f659c53",
+          "elevation": 6.36222658425569,
+          "when": "2026-12-27T23:47:55.166Z",
+          "optics": "Optics",
+          "key": "c6d32f222dcfbf5d115607f14085c6dac60093bcd7fa30ea1e70ffdfc98f05bb",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "12266acb661d96dcc70d2020883001505b2c64851e73352be41d5379c55c1ba9",
+          "elevation": 6.36222658425569,
+          "when": "2026-12-28T00:54:52.979Z",
+          "optics": "Optics",
+          "key": "c6d32f222dcfbf5d115607f14085c6dac60093bcd7fa30ea1e70ffdfc98f05bb",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "a72123b1e935661389f6da8afa492f9c4218fd8c2fc1818a85ab75af2f659c53",
+          "elevation": 6.36222658425569,
+          "when": "2026-12-28T05:35:25.277Z",
+          "optics": "Optics",
+          "key": "c6d32f222dcfbf5d115607f14085c6dac60093bcd7fa30ea1e70ffdfc98f05bb",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "12266acb661d96dcc70d2020883001505b2c64851e73352be41d5379c55c1ba9",
+          "elevation": 6.36222658425569,
+          "when": "2026-12-28T06:19:37.240Z",
+          "optics": "Optics",
+          "key": "c6d32f222dcfbf5d115607f14085c6dac60093bcd7fa30ea1e70ffdfc98f05bb",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "unverified",
+        "colour": "unverified",
+        "observation": "4× detail at walking height looking directly along the narrow divider. The front pier occludes the gate edge. Use the oblique camera as well. Undated sales photo viewed 27 December 2026, diffuse light and possible exposure correction. The right door and railings are partly shaded in the render. Check that the paving reaches both sides of the pier. The left hedge remains too low. A parked vehicle obscures the far bay from across the road. The paired red and grey doors, buff wall with narrow red courses and pale blue adjoining door are estimated from a sales photograph.",
+        "before": {
+          "material": "unverified",
+          "colour": "unverified"
+        },
+        "changed": true,
+        "fit": "unverified"
+      }
+    },
+    "photo-first/philip-range4": {
+      "name": "St Philip’s Road · Opposite pavement",
+      "targets": [
+        "w4678146",
+        "w134020935"
+      ],
+      "cameraBlock": "B650",
+      "fit": "close",
+      "note": "Estimate from the outside of the south kerb opposite No. 81, Bush & Co",
+      "control": true,
+      "crop": "contain",
+      "publishedId": "philip",
+      "alignment": "Standing opposite No. 81. The pier is three tenths of the way across the frame. The eaves, chimney and adjoining blue door match the listing view. The real camera appears higher or perspective corrected.",
+      "light": "Undated sales photo viewed 27 December 2026, diffuse light and possible exposure correction. The right door and railings are partly shaded in the render.",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [2280.82,634.85],
+        "view": [2284.091123614856,624.3476312054693],
+        "heading": 17.3,
+        "pitch": 0.104,
+        "vfov": 55,
+        "zoom": 1.4740214294502016,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 7.909260112643246
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "12b950c6a8cda54eacf9cc897adfb514545f6fd49836a4202250c111a6730058",
+          "elevation": 6.2892601126432455,
+          "when": "2026-12-27T23:49:43.872Z",
+          "optics": "Optics",
+          "key": "89090799174d924e4f2fdd984b1a82344759ae804c6c1136d188575338b120ec",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "6f51691b419c657fc2f2fece9b6112663ed90c56378edc85abd4e457e5b59a50",
+          "elevation": 6.2892601126432455,
+          "when": "2026-12-28T00:54:53.898Z",
+          "optics": "Optics",
+          "key": "89090799174d924e4f2fdd984b1a82344759ae804c6c1136d188575338b120ec",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "12b950c6a8cda54eacf9cc897adfb514545f6fd49836a4202250c111a6730058",
+          "elevation": 6.2892601126432455,
+          "when": "2026-12-28T05:35:26.217Z",
+          "optics": "Optics",
+          "key": "89090799174d924e4f2fdd984b1a82344759ae804c6c1136d188575338b120ec",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "6f51691b419c657fc2f2fece9b6112663ed90c56378edc85abd4e457e5b59a50",
+          "elevation": 6.2892601126432455,
+          "when": "2026-12-28T06:19:38.163Z",
+          "optics": "Optics",
+          "key": "89090799174d924e4f2fdd984b1a82344759ae804c6c1136d188575338b120ec",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "match",
+        "observation": "Standing opposite No. 81. The pier is three tenths of the way across the frame. The eaves, chimney and adjoining blue door match the listing view. The real camera appears higher or perspective corrected. Undated sales photo viewed 27 December 2026, diffuse light and possible exposure correction. The right door and railings are partly shaded in the render. The single sash above each door and the pair above the bay now match all three houses. The divider sits between red paths. The left hedge is low, the path depth compressed, the band heights approximate and the leaded door lights simplified. Continuous buff courses, red string bands and the red, slate and blue doors describe the same houses in the reference. The mortar is now much closer in brightness to the faces. The photographed yellow brick is a little warmer.",
+        "before": {
+          "material": "mixed",
+          "colour": "mismatch"
+        },
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

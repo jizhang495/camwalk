@@ -1,0 +1,83 @@
+{
+  "id": "commons-13187484",
+  "url": "https://commons.wikimedia.org/wiki/File:Little_St_Mary_%27s_Lane_-_geograph.org.uk_-_648494.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/648494"
+  ],
+  "page": 13187484,
+  "photographer": "Sebastian Ballard",
+  "date": "2007-12-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [480,640],
+  "sha256": "cb930d3ebf4747a36361b4863fa5bfdc84a77749778c3e06c29fa69972edcce9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/21/Little_St_Mary_%27s_Lane_-_geograph.org.uk_-_648494.jpg",
+  "width": 480,
+  "height": 640,
+  "views": {
+    "finishes/f04": {
+      "name": "Little St Mary 's Lane",
+      "targets": [
+        "w136330935",
+        "w1193313883",
+        "w136601302",
+        "w31770339",
+        "w104421677",
+        "w3993082"
+      ],
+      "cameraBlock": "B592",
+      "fit": "partial",
+      "note": "Look east-northeast down Little St Mary’s Lane. Match the former church aisle and polygonal stair on the left and churchyard rail on the right, with Pembroke’s Chapel Gate between the chapel and Red Buildings across Trumpington Street. The pin is far back by the cottages. Pembroke’s auditorium conversion postdates the 2007 photo.",
+      "archivePos": [-34.183,323.799],
+      "latitude": 52.20109,
+      "longitude": 0.117,
+      "recordedHeading": "",
+      "geotagShiftMetres": 70.09,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [32.4,301.9],
+        "view": [42.56340940228167,297.69225602946034],
+        "heading": 67.51,
+        "pitch": 0.0095,
+        "vfov": 50.74,
+        "zoom": 1.6181730087176316,
+        "viewSize": [480,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.992502179145814
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "dba9ad1d3e5c4be9781dd940d6377e2714def7daa145a8b23d81e40348661bcb",
+          "elevation": 4.372502179145814,
+          "at": "2026-12-29T01:30:04.301Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "2c22146390cf4e33993704a220446b6ec527190bd3b2ef0e092925f441947fa7",
+          "elevation": 4.372502179145814,
+          "at": "2026-12-29T01:48:03.544Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "14f5771894af0ca0e8dc3b4fd699e0d791288b7a983bf306432d7892300dda85",
+          "elevation": 4.372502179145814,
+          "at": "2026-12-29T02:02:14.858Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "ec7c09df195215f530e52bb4e88ae4b3e36bdab9d1183a2a6eb4a881e6baf016",
+          "elevation": 4.372502179145814,
+          "at": "2026-12-29T02:24:24.117Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "ab7e8ecef51e2e36b8d75d1c7585b53dfa377534b16717cb4d9501c5b8b5d375",
+          "elevation": 4.372502179145814,
+          "at": "2026-12-29T02:39:18.065Z"
+        }
+      ],
+      "review": "f04"
+    }
+  }
+}

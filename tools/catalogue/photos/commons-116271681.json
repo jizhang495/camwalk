@@ -1,0 +1,162 @@
+{
+  "id": "commons-116271681",
+  "url": "https://commons.wikimedia.org/wiki/File:Montague_Road,_Cambridge_-_geograph.org.uk_-_3353970.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3353970"
+  ],
+  "page": 116271681,
+  "photographer": "Hugh Venables",
+  "date": "2013-03-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.21443627090259,
+  "lon": 0.13235898025317147,
+  "recordedHeading": 90,
+  "sha256": "40ba9e4f2fc01873c9dc4260c9d9359b07c10942ca72f01dab5296616bddcb14",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Montague_Road%2C_Cambridge_-_geograph.org.uk_-_3353970.jpg/1280px-Montague_Road%2C_Cambridge_-_geograph.org.uk_-_3353970.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "photo-first/p016": {
+      "name": "Montague Road, Cambridge",
+      "targets": [
+        "w3994648",
+        "w169445982"
+      ],
+      "cameraBlock": "B381",
+      "fit": "partial",
+      "note": "Turned left to place the Montague Road vanishing point at the far right, with the fenced corner house and receding bays at left. Trees obscure parts of the first house.",
+      "crop": "contain",
+      "alignment": "The fence, paired bays, tall evergreen and next two gables locate the corner. The near car shifts across the fence and branches hide parts of the photographed wall.",
+      "light": "The March 2013 road and near house sit in deep shade. The rendered road is largely sunlit. Compare the sheltered bay and brick pier separately from the bright slopes.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 30
+      },
+      "camera": {
+        "pos": [1016.5,-1167.4],
+        "view": [1026.869056402014,-1171.0718754515715],
+        "heading": 70.5,
+        "pitch": -0.018,
+        "vfov": 39,
+        "zoom": 2.166864568823037,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 4.368125831484796
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "8353e54968fd7b10bbe74634a47565c9c92d7c44139fa99bedf085ad830c1832",
+          "elevation": 2.7481258314847956,
+          "when": "2026-12-27T21:55:54.246Z",
+          "optics": "Optics",
+          "key": "4a2f2413de74057b8632545e86f33ff71c17941e41ff59fedcca0be0354324b5",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "65fdeab570fbace8e04c5ba18b7d409e39e1a9a9e37c0cd3d43008c2e7f79991",
+          "elevation": 2.7481258314847956,
+          "when": "2026-12-28T00:50:57.216Z",
+          "optics": "Optics",
+          "key": "4a2f2413de74057b8632545e86f33ff71c17941e41ff59fedcca0be0354324b5",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "6513c9fbdc2f9e88237a1db37c47ff2cf211b2143eba5dbd4f990751ddb596d7",
+          "elevation": 2.7481258314847956,
+          "when": "2026-12-28T05:31:54.801Z",
+          "optics": "Optics",
+          "key": "4a2f2413de74057b8632545e86f33ff71c17941e41ff59fedcca0be0354324b5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "bd20f02481c62f12fc6d5d23144ba5855e7e656b0fea3777aed2e34191f30d1d",
+          "elevation": 2.7481258314847956,
+          "when": "2026-12-28T06:16:04.355Z",
+          "optics": "Optics",
+          "key": "4a2f2413de74057b8632545e86f33ff71c17941e41ff59fedcca0be0354324b5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The fence, paired bays, tall evergreen and next two gables locate the corner. The near car shifts across the fence and branches hide parts of the photographed wall. The March 2013 road and near house sit in deep shade. The rendered road is largely sunlit. Compare the sheltered bay and brick pier separately from the bright slopes. The brick scale, pale bay surrounds and receding white fronts are convincing. The grey roof courses look unusually clean beside the mottled next gable. The asphalt has stronger cloudy patches and the parking lines look freshly painted. The revised asphalt retains stronger mottling and cleaner parking lines than the worn surface beside the fence. The shaded buff brick and cream surrounds are close. The roofs look bluer and the road markedly lighter even under trees, though the lighting limits certainty. Darker grey brings the carriageway closer, though even the rendered tree shadow is light beside the deeply shaded March road.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "match"
+            ],
+            "roof": [
+              "mixed",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "match"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Break up the uniform grey of the first gabled roof beyond the corner with restrained pale weathering.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Photo just below shade line. Sun in the game.",
+            "light": "shade",
+            "photo": {
+              "frames": [
+                [462,716,1004,889]
+              ],
+              "rgb": [60,61,61]
+            },
+            "clean": {
+              "frames": [
+                [588,655,1111,800]
+              ],
+              "rgb": [153,145,143],
+              "de00": 32.71
+            },
+            "paced": {
+              "frames": [
+                [588,655,1111,800]
+              ],
+              "rgb": [125,122,125],
+              "de00": 22.58
+            }
+          }
+        ]
+      }
+    }
+  }
+}

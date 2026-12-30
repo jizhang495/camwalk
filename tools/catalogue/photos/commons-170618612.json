@@ -1,0 +1,210 @@
+{
+  "id": "commons-170618612",
+  "url": "https://commons.wikimedia.org/wiki/File:Sunlight_on_All_Saints%27_Passage_-_geograph.org.uk_-_7949571.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7949571"
+  ],
+  "page": 170618612,
+  "photographer": "Mr Ignavy",
+  "date": "2024-12-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [960,720],
+  "sha256": "f677e1497c1d067424e73a20313e764f467147e192911661679d9b5b7002ddc9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Sunlight_on_All_Saints%27_Passage_-_geograph.org.uk_-_7949571.jpg/960px-Sunlight_on_All_Saints%27_Passage_-_geograph.org.uk_-_7949571.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "finishes/f03": {
+      "name": "Sunlight on All Saints' Passage",
+      "targets": [
+        "w158913878",
+        "w263621279",
+        "w229900115",
+        "w1025473838"
+      ],
+      "cameraBlock": "B471",
+      "fit": "partial",
+      "note": "Look north-northwest from inside All Saints’ Garden across the gravel and railings. Align St John’s Great Gate at the left third and the Old Divinity School’s octagonal turret just left of centre. The right gable, trees and furniture are less certain. Compare winter sun and leaf cover separately from stone and brick.",
+      "archivePos": [52.246,-378.871],
+      "latitude": 52.20740493,
+      "longitude": 0.11826422,
+      "recordedHeading": "",
+      "geotagShiftMetres": 1.77,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.8,-380.55],
+        "view": [48.804236464797235,-390.79860350344103],
+        "heading": 338.7,
+        "pitch": 0.097,
+        "vfov": 50.2,
+        "zoom": 1.6380677146041531,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.706869843006134
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "aee9a617ed1bc81d73be5aa59fe62f9a42489c7228e845918ca4a1efae75c7c6",
+          "elevation": 4.086869843006134,
+          "at": "2026-12-29T01:29:37.558Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "7565bf95d9d69532ddd8e8a7a827a777c04cbca94c3a11faa1be7655c0164a13",
+          "elevation": 4.086869843006134,
+          "at": "2026-12-29T01:47:40.540Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "38919ae846b9f8a5413ca4ef98648b384507db34b0406cce3b4917e7e608ccc3",
+          "elevation": 4.086869843006134,
+          "at": "2026-12-29T02:04:11.713Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "318b50f5a1a21e9f074604bcaac1a332be04120f8b389a55d9eda133317cc116",
+          "elevation": 4.086869843006134,
+          "at": "2026-12-29T02:24:00.858Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "12c4272d8cc5f4076dbe2fea3d995e4604d83ac65921cdb2fb705f467cc5b701",
+          "elevation": 4.086869843006134,
+          "at": "2026-12-29T02:39:15.201Z"
+        }
+      ],
+      "review": "f03"
+    },
+    "finishes/fj-court": {
+      "name": "Sunlight on All Saints' Passage",
+      "targets": [
+        "w158913878",
+        "w263621279",
+        "w229900115",
+        "w1025473838"
+      ],
+      "cameraBlock": "B471",
+      "fit": "partial",
+      "note": "From near the southeast rail inside All Saints’ Garden. Fit the arch of the Great Gate and octagonal turret together with the east corner of the Divinity School and Corfield Court gates. The original camera underestimates foreshortening of the school. The memorial and inferred tree positions disagree. Summer foliage limits the winter roofline comparison.",
+      "archivePos": [52.246,-378.871],
+      "latitude": 52.20740493,
+      "longitude": 0.11826422,
+      "recordedHeading": "",
+      "geotagShiftMetres": 7.02,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [59.1,-380.38],
+        "view": [53.907018242239815,-390.0770583407325],
+        "heading": 331.83,
+        "pitch": 0.111,
+        "vfov": 51.8,
+        "zoom": 1.5802475617560006,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.722370617389679
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "aae825b60189df38a7d29f4a02c106fcf8f84350e32a7f060f659e5df5ecdcbe",
+          "elevation": 4.102370617389679,
+          "at": "2026-12-29T01:35:38.996Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "1500476c375e8c65b3643f7707fad09586fafc0ebd2ea0591a4c6a015fcab5f5",
+          "elevation": 4.102370617389679,
+          "at": "2026-12-29T01:47:39.412Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "0989a14942244f2ba1091da98cdc1f55141c5e1306210c8056a2f063e291d3cf",
+          "elevation": 4.102370617389679,
+          "at": "2026-12-29T02:04:10.472Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "b694c5df46de95a11e13bcd00b3fa6e8c2708619fb41ab60815613e546508029",
+          "elevation": 4.102370617389679,
+          "at": "2026-12-29T02:23:59.733Z"
+        }
+      ],
+      "review": "fj-court"
+    },
+    "highstreets/hu03-garden": {
+      "name": "Sunlight on All Saints' Passage",
+      "targets": [
+        "w158913878",
+        "w263621279",
+        "w229900115",
+        "w1025473838"
+      ],
+      "cameraBlock": "B471",
+      "fit": "partial",
+      "note": "From near the southeast rail inside All Saints’ Garden. Fit the arch of the Great Gate and octagonal turret together with the east corner of the Divinity School and Corfield Court gates. The original camera underestimates foreshortening of the school. The memorial and inferred tree positions disagree. Summer foliage limits the winter roofline comparison.",
+      "control": true,
+      "archivePos": [52.246,-378.871],
+      "latitude": 52.20740493,
+      "longitude": 0.11826422,
+      "recordedHeading": "",
+      "geotagShiftMetres": 7.02,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [59.1,-380.38],
+        "view": [53.907018242239815,-390.0770583407325],
+        "heading": 331.83,
+        "pitch": 0.111,
+        "vfov": 51.8,
+        "zoom": 1.5802475617560006,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.722370617389679
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "626f875cce1802661acfc1fa4f24ccf63eb7f8e784c5b60876fdde4e0b9d1646",
+          "elevation": 4.102370617389679,
+          "at": "2026-12-29T06:42:43.799Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "70c7f54afe19778515786c4c38b61b1f91598e129b51fe35b1d4f9f638cfd482",
+          "elevation": 4.102370617389679,
+          "at": "2026-12-29T07:06:45.460Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.722370617389679
+        },
+        {
+          "version": "land133",
+          "sha256": "45def2aee3a96cca2a5ab786ffe7fffecd1c2d28742643224a860ad90f2426dc",
+          "elevation": 4.102370617389679,
+          "at": "2026-12-29T07:29:09.469Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.722370617389679
+        },
+        {
+          "version": "land134",
+          "sha256": "369b4e9d800db0d27b40e60e1cd848a624ecdd32e9d8125dc61694c8c9f23ab8",
+          "elevation": 4.102370617389679,
+          "at": "2026-12-29T07:37:02.875Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 5.722370617389679
+        },
+        {
+          "version": "land135",
+          "sha256": "8a6380cfe38656c093ee08c07b4d29c4998e1d0de32ed28ae3129c27d7f5cd34",
+          "elevation": 4.102370617389679,
+          "at": "2026-12-29T07:44:59.463Z",
+          "script": "6ba12c9de853208c7927f3f0efb5cbf7094088411559c887bc0d517a0be823a9",
+          "lockedEye": 5.722370617389679
+        }
+      ],
+      "review": "hu03-garden"
+    }
+  }
+}

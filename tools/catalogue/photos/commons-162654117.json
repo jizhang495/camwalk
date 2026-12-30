@@ -1,0 +1,116 @@
+{
+  "id": "commons-162654117",
+  "url": "https://commons.wikimedia.org/wiki/File:Eddington,_building_at_the_end_of_Milne_Avenue_-_geograph.org.uk_-_7479068.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7479068"
+  ],
+  "page": 162654117,
+  "photographer": "John Sutton",
+  "date": "2023-05-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [960,768],
+  "sha256": "70ee108e3fcc59583bc58cf87ca66c5901e095f1da41b630966cedb464f3a0ac",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Eddington%2C_building_at_the_end_of_Milne_Avenue_-_geograph.org.uk_-_7479068.jpg/960px-Eddington%2C_building_at_the_end_of_Milne_Avenue_-_geograph.org.uk_-_7479068.jpg",
+  "width": 960,
+  "height": 768,
+  "views": {
+    "architecture/a12": {
+      "name": "Eddington, building at the end of Milne Avenue",
+      "targets": [
+        "w1127507072",
+        "w1127507071",
+        "w1127507073",
+        "w777140734"
+      ],
+      "cameraBlock": "B250",
+      "fit": "partial",
+      "note": "Look northwest along Milne Avenue toward the Huxley Row junction, fitting the completed pale end house, metal dormer return and cycleway. Exact end plot is estimated. Ignore temporary fences and scaffolding, and do not grade the far building from its 2023 construction phase.",
+      "archivePos": [-2084.034,-1941.793],
+      "geotagShiftMetres": 18.79,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2065.55,-1938.39],
+        "view": [-2071.4521974656823,-1947.6724600767307],
+        "heading": 327.55,
+        "pitch": 0.12,
+        "vfov": 37.07,
+        "zoom": 2.288651542583681,
+        "viewSize": [960,768],
+        "eyeHeight": 1.62,
+        "eyeY": 19.85242996811867
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "993243e611fadf04b374b7ee85e1616a925283a4101ee9c17c2b06cabc03f34b",
+          "elevation": 18.23242996811867,
+          "at": "2026-12-28T23:12:57.870Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "993243e611fadf04b374b7ee85e1616a925283a4101ee9c17c2b06cabc03f34b",
+          "elevation": 18.23242996811867,
+          "at": "2026-12-29T00:09:57.408Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "993243e611fadf04b374b7ee85e1616a925283a4101ee9c17c2b06cabc03f34b",
+          "elevation": 18.23242996811867,
+          "at": "2026-12-29T00:29:54.284Z"
+        }
+      ],
+      "review": "a12"
+    },
+    "finishes/fm-milne": {
+      "name": "Milne Avenue, completed end by Huxley Row",
+      "targets": [
+        "w1127507073",
+        "w777140734"
+      ],
+      "cameraBlock": "B253",
+      "fit": "partial",
+      "note": "Refit of a12. Look NW past the Aston Terrace turn towards Huxley Row. Fit the completed house corner at x599, top line (599,212) to (807,97) and verge. Identification probable from reverse view, front span and adjacent junctions. Ignore 2023 scaffolded work, temporary gate and wire panels.",
+      "archivePos": [-2084.034,-1941.793],
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2062.153,-1933.179],
+        "view": [-2066.9331082473177,-1943.0860967060953],
+        "heading": 334.243,
+        "pitch": 0.14733,
+        "vfov": 47.341,
+        "zoom": 1.7504678889388279,
+        "viewSize": [960,768],
+        "eyeHeight": 1.62,
+        "eyeY": 19.87881488966942
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "994a67ee62a8426c0e03376088006c7b9e2565e3a721f431b866f4bfa7b70f2f",
+          "elevation": 18.25881488966942,
+          "at": "2026-12-29T01:36:08.566Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "99476f69a1aeb8a59158d2846debcb14b494d50e82d2f4ee5d58a93accc8fc93",
+          "elevation": 18.25881488966942,
+          "at": "2026-12-29T01:48:56.030Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "bcd8293f131efa8fcacef2436bbc349071b48eb412bd61be17e7904f8b76681e",
+          "elevation": 18.25881488966942,
+          "at": "2026-12-29T02:03:46.244Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "71fc123d7d9722a7527345739a16db3d0d3b3ea363ffcfa2b69b0c05a393f348",
+          "elevation": 18.25881488966942,
+          "at": "2026-12-29T02:26:45.398Z"
+        }
+      ],
+      "review": "fm-milne"
+    }
+  }
+}

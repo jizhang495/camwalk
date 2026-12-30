@@ -1,0 +1,180 @@
+{
+  "id": "commons-156688317",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham,_St_Mark%27s_Church_and_War_Memorial_-_geograph.org.uk_-_7092141.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7092141"
+  ],
+  "page": 156688317,
+  "photographer": "John Sutton",
+  "date": "2022-02-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "44a52667da49acd6a0c371c677a98896e0fc3be924a2c8bf104e4151cfd7208f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Newnham%2C_St_Mark%27s_Church_and_War_Memorial_-_geograph.org.uk_-_7092141.jpg/960px-Newnham%2C_St_Mark%27s_Church_and_War_Memorial_-_geograph.org.uk_-_7092141.jpg",
+  "width": 960,
+  "height": 768,
+  "views": {
+    "landmarks/stmarks": {
+      "name": "St Mark’s Church, Newnham, from Barton Road",
+      "targets": [
+        "w174922647"
+      ],
+      "cameraBlock": "B630-05",
+      "status": "Photo reference",
+      "reference": "stmarks",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-618.31,809.41],
+        "view": [-623.4674053819626,819.1260264370833],
+        "heading": 207.96,
+        "pitch": 0.2116,
+        "vfov": 51.52000000000001,
+        "zoom": 1.5901241935646917,
+        "viewSize": [960,768],
+        "eyeHeight": 1.62,
+        "eyeY": 6.687781572639942
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "83f68d79a6ce44e2cd4db1354e0cdf6b5aa52b20fefac1babb4a5cd39a40ba5d",
+          "elevation": 5.067781572639942,
+          "at": "2026-12-28T19:27:49.488Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "0bb990dea9da91d8f01417f2ee7b51db8f0728bc80048c748ced4758068e2b12",
+          "elevation": 5.067781572639942,
+          "at": "2026-12-28T19:41:07.161Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "2b43fd1bb86679de1ed909cd5672f2453101f412dbd10c93367f209a709316d1",
+          "elevation": 5.067781572639942,
+          "at": "2026-12-28T19:54:30.692Z"
+        }
+      ],
+      "review": {
+        "observation": "The matched and 1× views now place the hip and the downpipe near the church shoulder in Sutton’s photograph. At 4× the lighter leaded lights, wider spacing, darker brick piers and folded flashing read clearly. The lower roof has lost the green and blue checks. The main roof still appears more mottled in directional sunlight than under the February sky. The spire tip, southern windows and width of the glazed west return remain estimates. The garden owner kept the mapped memorial pin. Its position projects nearer to the porch than in the photograph. The foreground chains and different planting remain visible. Stopped after two passes."
+      }
+    },
+    "landmarks/stmarks-1x": {
+      "name": "St Mark’s Church, Newnham, from Barton Road",
+      "targets": [
+        "w174922647"
+      ],
+      "cameraBlock": "B630-05",
+      "status": "Walking control",
+      "reference": "stmarks",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-618.31,809.41],
+        "view": [-623.4674053819626,819.1260264370833],
+        "heading": 207.96,
+        "pitch": 0.2116,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.687781572639942
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fa81a97ba035c2e8a2dedb07830d53931769caaf9d01e96eba296f38a07b1002",
+          "elevation": 5.067781572639942,
+          "at": "2026-12-28T19:27:50.185Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "fae17c57c2bb586ec32eb4ea1a69a6d4027502e9d50ef9a8f000a69cbeb73952",
+          "elevation": 5.067781572639942,
+          "at": "2026-12-28T19:41:07.888Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "c1e22b2b8cda29b9ec44a7068fa8e30aa64df1937dcde83dc8e3208cd92bf9e6",
+          "elevation": 5.067781572639942,
+          "at": "2026-12-28T19:54:42.704Z"
+        }
+      ]
+    },
+    "landmarks/stmarks-4x": {
+      "name": "St Mark’s Church, Newnham, from Barton Road",
+      "targets": [
+        "w174922647"
+      ],
+      "cameraBlock": "B630-05",
+      "status": "Zoom control",
+      "reference": "stmarks",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-618.31,809.41],
+        "view": [-623.4674053819626,819.1260264370833],
+        "heading": 207.96,
+        "pitch": 0.2116,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.687781572639942
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "1932c77edbdb18cc56736dfba0e5fa82e12b61d61696ee6bb0091e3f1e838f1b",
+          "elevation": 5.067781572639942,
+          "at": "2026-12-28T19:27:50.818Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "067f9fbd8ead83387cc7782f2fa5b6ba4444cbc559fdb0474020b1c204c68b82",
+          "elevation": 5.067781572639942,
+          "at": "2026-12-28T19:41:08.558Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "eb8aa46513cb6b3d8108b46cd4f0fade8a12177cb8935405de7429d2ea6eb0c5",
+          "elevation": 5.067781572639942,
+          "at": "2026-12-28T19:54:43.362Z"
+        }
+      ]
+    },
+    "heldout-100/r-s08-support-3": {
+      "name": "Clare Road",
+      "targets": [
+        "w3997876"
+      ],
+      "cameraBlock": "B630-05-U6",
+      "note": "Supporting citation for Clare Road (r-s08). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s08",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-621.97,746.82],
+        "view": [-622.27,757.82],
+        "heading": 181.56,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.569999923706055
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "e65a13afd7790f50bb6e4cf58396698e80af67c57277ef5370f2689a434af225",
+          "elevation": 4.949999923706055,
+          "when": "2026-12-27T18:44:26.978Z"
+        }
+      ]
+    }
+  }
+}

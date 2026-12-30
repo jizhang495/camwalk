@@ -1,0 +1,285 @@
+{
+  "id": "commons-166750337",
+  "url": "https://commons.wikimedia.org/wiki/File:Renovation,_Belvoir_Terrace_-_geograph.org.uk_-_7780740.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7780740"
+  ],
+  "page": 166750337,
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ee7e7e7975a6490f07b5ddfa0b98e7b397c37d1bad7e4432324004a2b2d26305",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Renovation%2C_Belvoir_Terrace_-_geograph.org.uk_-_7780740.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "landmarks/p051": {
+      "name": "Renovation, Belvoir Terrace",
+      "targets": [
+        "w33167277",
+        "w226729317"
+      ],
+      "cameraBlock": "B712",
+      "status": "Photo reference",
+      "reference": "p051",
+      "fit": "partial",
+      "note": "Back across Trumpington Road to frame the long Belvoir Terrace elevation head on. Eaves, pavement and road edge constrain distance. Trees and renovation screens hide individual bays.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [366.8,1086.5],
+        "view": [356.28064768440663,1089.71608875195],
+        "heading": 253,
+        "pitch": 0.136,
+        "vfov": 35.534,
+        "zoom": 2.394681506679472,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 7.5434414976835225
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "707bd799df1fc2a10932f8694657d58c9eb48ff138e521f6f437cc87f544efda",
+          "elevation": 5.923441497683522,
+          "at": "2026-12-28T20:18:36.812Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "c7e7f008f84bb740f96ec3982b58186082dc2b574c913b82260fc5bf585d5fda",
+          "elevation": 5.923441497683522,
+          "at": "2026-12-28T20:24:02.919Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "ff7c3f1b45877d0e3e1abbdaa06d66c101e8267d7318a09acfe056a03b5542ad",
+          "elevation": 5.923441497683522,
+          "at": "2026-12-28T20:59:01.984Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "f36975f947f0761424aaa84693cd9b2f7a7d8c626d1f3ec92de4ccc07ce087b5",
+          "elevation": 5.923441497683522,
+          "at": "2026-12-28T21:18:49.503Z"
+        }
+      ],
+      "review": {
+        "observation": "Changed only the open-wall gault recipe. Warmer buff faces, paler pointing and a larger share of stock grain preserve more of the earlier variation. The aperture treatment, mesh and shared materials are unchanged from Land17."
+      }
+    },
+    "landmarks/p051-1x": {
+      "name": "Renovation, Belvoir Terrace",
+      "targets": [
+        "w33167277",
+        "w226729317"
+      ],
+      "cameraBlock": "B712",
+      "status": "Walking control",
+      "reference": "p051",
+      "fit": "partial",
+      "note": "Back across Trumpington Road to frame the long Belvoir Terrace elevation head on. Eaves, pavement and road edge constrain distance. Trees and renovation screens hide individual bays.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [366.8,1086.5],
+        "view": [356.28064768440663,1089.71608875195],
+        "heading": 253,
+        "pitch": 0.136,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.5434414976835225
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "9061fbf609be98606c0bc5c51a4a7bc2a1552aeca440d8eaa1e6673c7cd51aa5",
+          "elevation": 5.923441497683522,
+          "at": "2026-12-28T20:18:37.522Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "1eb5192700ce2215e0fcd358470f08add7a28f700bf55989c2033b40dee6bdc3",
+          "elevation": 5.923441497683522,
+          "at": "2026-12-28T20:24:03.910Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "36f4bbf79b7645c12aa6ad613a5444452009ee9ac57de0282977f42541d71e02",
+          "elevation": 5.923441497683522,
+          "at": "2026-12-28T20:59:02.909Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "3a6efaac1187c7192b8543077f63d15eddd0064edea3b93e8cbf4825635cd467",
+          "elevation": 5.923441497683522,
+          "at": "2026-12-28T21:18:50.205Z"
+        }
+      ]
+    },
+    "landmarks/p051-4x": {
+      "name": "Renovation, Belvoir Terrace",
+      "targets": [
+        "w33167277",
+        "w226729317"
+      ],
+      "cameraBlock": "B712",
+      "status": "Zoom control",
+      "reference": "p051",
+      "fit": "partial",
+      "note": "Back across Trumpington Road to frame the long Belvoir Terrace elevation head on. Eaves, pavement and road edge constrain distance. Trees and renovation screens hide individual bays.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [366.8,1086.5],
+        "view": [356.28064768440663,1089.71608875195],
+        "heading": 253,
+        "pitch": 0.136,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.5434414976835225
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "555d4306048263d3964c4bb81334bb2342b359e657f44e5ebb4a5e95e7385d62",
+          "elevation": 5.923441497683522,
+          "at": "2026-12-28T20:18:38.405Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "eb71fd514643e8fa86fc4e70a95d750f02b26ce35f811d59b2a57a3ebd585c94",
+          "elevation": 5.923441497683522,
+          "at": "2026-12-28T20:24:04.565Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "2e64a51c094e741c6bd5f25dfece3f5bae9eb589a4d28a213d7afbb6d6771eb5",
+          "elevation": 5.923441497683522,
+          "at": "2026-12-28T20:59:03.744Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "5eb5b59846049ab7e14971aaf019756da49a961c0044a7e9bd94dbc136c822a6",
+          "elevation": 5.923441497683522,
+          "at": "2026-12-28T21:18:50.853Z"
+        }
+      ]
+    },
+    "photo-first/p051": {
+      "name": "Renovation, Belvoir Terrace",
+      "targets": [
+        "w226729317",
+        "w33167277"
+      ],
+      "cameraBlock": "B712",
+      "fit": "partial",
+      "note": "Back across Trumpington Road to frame the long Belvoir Terrace elevation head on. Eaves, pavement and road edge constrain distance. Trees and renovation screens hide individual bays.",
+      "crop": "contain",
+      "alignment": "The long terrace and road edge line up broadly at 253°. Trees and scaffolding leave only the left bays and a strip of roof clear.",
+      "light": "July 2023 sun alternates with leaf shadows. The game front is in even shade. Exclude the temporary blue screens.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 1
+      },
+      "camera": {
+        "pos": [366.8,1086.5],
+        "view": [356.28064768440663,1089.71608875195],
+        "heading": 253,
+        "pitch": 0.136,
+        "vfov": 35.534,
+        "zoom": 2.394681506679472,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 7.5434414976835225
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "ae772f852cab3ac42b9a7757251752266ff76bd42b53a94b5f76f98900fdd92a",
+          "elevation": 5.923441497683522,
+          "when": "2026-12-27T21:57:08.770Z",
+          "optics": "Optics",
+          "key": "fd01d1e89f1f823519fb034c03e509736bdf171bb85cea3ecc5a78af438b7981",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "bbfd48701d94eb384d6bd8c88fcd2262214df49c709591eca9a9f47183fed41d",
+          "elevation": 5.923441497683522,
+          "when": "2026-12-28T00:52:23.358Z",
+          "optics": "Optics",
+          "key": "fd01d1e89f1f823519fb034c03e509736bdf171bb85cea3ecc5a78af438b7981",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "ae772f852cab3ac42b9a7757251752266ff76bd42b53a94b5f76f98900fdd92a",
+          "elevation": 5.923441497683522,
+          "when": "2026-12-28T05:33:17.772Z",
+          "optics": "Optics",
+          "key": "fd01d1e89f1f823519fb034c03e509736bdf171bb85cea3ecc5a78af438b7981",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "bbfd48701d94eb384d6bd8c88fcd2262214df49c709591eca9a9f47183fed41d",
+          "elevation": 5.923441497683522,
+          "when": "2026-12-28T06:17:29.279Z",
+          "optics": "Optics",
+          "key": "fd01d1e89f1f823519fb034c03e509736bdf171bb85cea3ecc5a78af438b7981",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The long terrace and road edge line up broadly at 253°. Trees and scaffolding leave only the left bays and a strip of roof clear. July 2023 sun alternates with leaf shadows. The game front is in even shade. Exclude the temporary blue screens. The fine brick courses and grey roof surface are plausible. The game repeats equal sashes where the upper windows are short and loses the white entrance surround. Regular flags replace a continuous footway. The revised panes vary in reflection, but the repeated upper sashes still lack the terrace’s shorter top row. The brick reads browner and darker than the exposed buff patches, partly from shade. Both roofs read grey. The footway loses its pinkish tan. The darker grey road moves away from the warm sunlit strip at the kerb and the shaded brick still looks brown beside the exposed buff bays.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "mismatch",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "mismatch",
+            "mixed"
+          ]
+        },
+        "priority": "Use a continuous lightly textured finish on the Trumpington Road footway opposite the terrace.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

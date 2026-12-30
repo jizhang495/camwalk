@@ -1,0 +1,72 @@
+{
+  "id": "commons-168608262",
+  "url": "https://commons.wikimedia.org/wiki/File:Charles_St_-_geograph.org.uk_-_7836161.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7836161"
+  ],
+  "page": 168608262,
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "817b77bc86ec8323d9be3bd8916a8f35adaa81645f4718c3cbc966279634b3e2",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Charles_St_-_geograph.org.uk_-_7836161.jpg/960px-Charles_St_-_geograph.org.uk_-_7836161.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "heldout-100/r-e06": {
+      "name": "Charles Street",
+      "targets": [
+        "w4196785"
+      ],
+      "cameraBlock": "B672",
+      "note": "Close comparison. Both look roughly south towards the left bend into Greville Road and the path to Rustat Road. The hipped corner house is clear, but hedges and a tree hide much of both frontages. Cloudy July light softens the photograph. The game puts direct sun across the road and leaves the brick front in shade.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1685.39,886.84],
+        "view": [1682.86,897.55],
+        "heading": 193.29,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.649145627617841
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "e0f40c16f679c974e49d017fe6edad29188352635de107c91fe8f18fcbe53fc4",
+          "elevation": 11.02914562761784,
+          "when": "2026-12-27T18:45:20.364Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The corner brickwork, small roof tiles and asphalt are plausible. The real footway has a continuous surface and a pale strip near the bend, where the game shows jointed flags and omits the double yellow lines. The red brick and muted brown roof agree broadly. The pale game pavement loses the darker edge visible beside the grey asphalt, even allowing for sun.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "match",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

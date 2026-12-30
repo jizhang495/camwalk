@@ -1,0 +1,241 @@
+{
+  "id": "commons-199924475",
+  "url": "https://commons.wikimedia.org/wiki/File:1126066_II_20_AND_21,_TRINITY_STREET_Cambridge_20260523_0001.jpg",
+  "aliases": [
+    "https://commons.wikimedia.org/?curid=199924475"
+  ],
+  "page": 199924475,
+  "photographer": "Tilman2007",
+  "date": "2026-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "983544c8f843e73de8a180f796b2e4d4e5a3cb40b5749f89770d17aca1ec9d2f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/1126066_II_20_AND_21%2C_TRINITY_STREET_Cambridge_20260523_0001.jpg/960px-1126066_II_20_AND_21%2C_TRINITY_STREET_Cambridge_20260523_0001.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "entrances/en-toast": {
+      "name": "TOAST, 19 Trinity Street and Heffers, looking north",
+      "targets": [
+        "w1288648573"
+      ],
+      "cameraBlock": "B484",
+      "optics": "Optics",
+      "source": {
+        "url": "https://commons.wikimedia.org/?curid=199924475"
+      },
+      "camera": {
+        "pos": [45.02,-320.81],
+        "view": [50.87676451073719,-330.121192698348],
+        "heading": 32.17,
+        "pitch": 0.3158,
+        "vfov": 60.61,
+        "zoom": 1.3128597401602928,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.686295892377498
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "fb93d8cf2434bb616dd75429d1335e045d2acd74b4e3d11203f745ae1d645261",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-29T03:37:24.209Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "d46d98671c37db709a67ca5273c796b68b6933a3d2c787781c889cebc09e0365",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-29T03:50:45.915Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "c44371085b7f7a2e47b11950854874626bad18f37988747dcee755fdcbfa6e48",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-29T04:06:49.790Z"
+        }
+      ],
+      "review": "en-toast"
+    },
+    "entrances/en-toast-4x": {
+      "name": "TOAST, 19 Trinity Street and Heffers, looking north · 4×",
+      "targets": [
+        "w1288648573"
+      ],
+      "cameraBlock": "B484",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "optics": "Optics",
+      "source": {
+        "url": "https://commons.wikimedia.org/?curid=199924475"
+      },
+      "camera": {
+        "pos": [45.02,-320.81],
+        "view": [53.19459308025134,-328.17043666994743],
+        "heading": 48,
+        "pitch": 0.092,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 5.686295892377498
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "72d49da30aed508928e88047322af2483ffc995699a5ff10b943b91e83c94757",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-29T03:59:15.161Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "9f463c18741a750fc631bbb2d29884a5fdcecd91a842a4c8f9da42fa5e739469",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-29T04:07:19.788Z"
+        }
+      ],
+      "review": "en-toast"
+    },
+    "landmarks/heffers-2026": {
+      "name": "Heffers, 20–21 Trinity Street, looking north",
+      "targets": [
+        "w1288648577",
+        "w13864467"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "reference": "heffers-2026",
+      "fit": "estimated",
+      "optics": "Optics",
+      "source": {
+        "url": "https://commons.wikimedia.org/?curid=199924475"
+      },
+      "camera": {
+        "pos": [45.02,-320.81],
+        "view": [50.87676451073719,-330.121192698348],
+        "heading": 32.17,
+        "pitch": 0.3158,
+        "vfov": 60.61000000000001,
+        "zoom": 1.3128597401602928,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.686295892377498
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c78865f64dcd25e46ae05b7178625978be8a2c659a262457b5637967418a0e5b",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-28T21:21:44.347Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "3438ecbf583bcdbb2fb60cc3aa87fe57f99c9f1f3d1a0e77d83601a21d8e198c",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-28T21:26:29.984Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "5c903ee4d44bace191d57da93b143d768b6d58cd4c3a02e362f472068d6a768c",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-28T21:41:56.155Z"
+        }
+      ],
+      "review": {
+        "observation": "Land21 retained the turned sign, five-piece glazing rhythm, hanging light and cobalt entrance. The brighter book covers and varied brickwork in the old build looked livelier. The 2017 and undated pre-refit views are historical controls for windows and brick. Use the 23 May 2026 photographs for signs, door and stock."
+      }
+    },
+    "landmarks/heffers-2026-1x": {
+      "name": "Heffers, 20–21 Trinity Street, looking north",
+      "targets": [
+        "w1288648577",
+        "w13864467"
+      ],
+      "cameraBlock": "B484",
+      "status": "Walking control",
+      "reference": "heffers-2026",
+      "fit": "estimated",
+      "optics": "Optics",
+      "source": {
+        "url": "https://commons.wikimedia.org/?curid=199924475"
+      },
+      "camera": {
+        "pos": [45.02,-320.81],
+        "view": [50.87676451073719,-330.121192698348],
+        "heading": 32.17,
+        "pitch": 0.3158,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.686295892377498
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "7fcb211107b3cd3dab5334b540793075f6a26611af9e60677e0d24c6694adb07",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-28T21:21:59.503Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "eaf773a343f225007c22ada7ff76ba8188c91950d1f3e4f3785ec5206e8b0639",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-28T21:26:31.138Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "dbe3349750f15e21b4ef1e0270ec5d504a98b16628eea3fc4a56f11d34553c95",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-28T21:41:57.454Z"
+        }
+      ]
+    },
+    "landmarks/heffers-2026-4x": {
+      "name": "Heffers, 20–21 Trinity Street, looking north",
+      "targets": [
+        "w1288648577",
+        "w13864467"
+      ],
+      "cameraBlock": "B484",
+      "status": "Zoom control",
+      "reference": "heffers-2026",
+      "fit": "estimated",
+      "optics": "Optics",
+      "source": {
+        "url": "https://commons.wikimedia.org/?curid=199924475"
+      },
+      "camera": {
+        "pos": [45.02,-320.81],
+        "view": [50.87676451073719,-330.121192698348],
+        "heading": 32.17,
+        "pitch": 0.3158,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.686295892377498
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "d7a58b41d64c4f65a4e9819517bd22fb25b1be970b6b599e539cd68b66a87772",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-28T21:22:00.570Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "abfb3e2918694f10d184f2b41adc5a370deb65d64232ff85c37a5452c1622a74",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-28T21:26:32.111Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "783e95d16f492c863c535d0965111941cc295666dbb7c1ea3cb35a639bed1fb1",
+          "elevation": 4.066295892377498,
+          "at": "2026-12-28T21:41:58.454Z"
+        }
+      ]
+    }
+  }
+}

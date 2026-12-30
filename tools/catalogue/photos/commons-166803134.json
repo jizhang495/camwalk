@@ -1,0 +1,65 @@
+{
+  "id": "commons-166803134",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Tram_Depot,_Dover_Street_-_geograph.org.uk_-_7784233.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7784233"
+  ],
+  "page": 166803134,
+  "photographer": "John Sutton",
+  "date": "2024-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "94729e8742cbeac2b65bef44e0815a9d6419786b47d4e1049170c5debb2e83eb",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c2/The_Tram_Depot%2C_Dover_Street_-_geograph.org.uk_-_7784233.jpg",
+  "width": 1280,
+  "height": 1024,
+  "views": {
+    "regional-second/tram-7784233": {
+      "name": "The Tram Depot",
+      "targets": [
+        "w148827006",
+        "w3986849"
+      ],
+      "cameraBlock": "B555",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/7784233"
+      },
+      "camera": {
+        "pos": [1034.09,-47.47],
+        "view": [1039.3556104373465,-57.127812729707784],
+        "heading": 28.6,
+        "pitch": 0.056,
+        "vfov": 52.24,
+        "zoom": 1.564926350404293,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 8.977044429779056
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "0706694c07671dabb9bac445b192a85f90191f5aaf1e52dbc9922bf460dc7664",
+          "elevation": 7.357044429779056,
+          "when": "2026-12-28T16:08:37.431Z",
+          "optics": "Optics",
+          "key": "139ad82651eb5349766f2b76b363a9eb46fae34fb55dc2a3e4bf1f35434f1976",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "ea67ab4a4ee938492eb09f1b5387da0e732b5679952b955c312db37017ccb4ef",
+          "elevation": 7.357044429779056,
+          "when": "2026-12-28T16:16:06.388Z",
+          "optics": "Optics",
+          "key": "139ad82651eb5349766f2b76b363a9eb46fae34fb55dc2a3e4bf1f35434f1976",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

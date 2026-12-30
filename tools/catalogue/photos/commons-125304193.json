@@ -1,0 +1,134 @@
+{
+  "id": "commons-125304193",
+  "url": "https://commons.wikimedia.org/wiki/File:Unusual_house-office_conversion_-_geograph.org.uk_-_3982387.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3982387"
+  ],
+  "page": 125304193,
+  "photographer": "Kim Fyson",
+  "date": "2014-05-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.21135948754273,
+  "lon": 0.11347601019904492,
+  "recordedHeading": 247,
+  "sha256": "bbfaa656ce81a06d7bd67c93363e236e0a0792eccd097a821afef5a023359dd0",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Unusual_house-office_conversion_-_geograph.org.uk_-_3982387.jpg/1280px-Unusual_house-office_conversion_-_geograph.org.uk_-_3982387.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "photo-first/p024": {
+      "name": "Unusual house-office conversion",
+      "targets": [
+        "w148815880"
+      ],
+      "cameraBlock": "B418",
+      "fit": "partial",
+      "note": "From the road centre across St Peter’s Street, shifted about 1.5 m for clear standing room. Fit the end return and foreground utility pole.",
+      "crop": "contain",
+      "alignment": "The terrace end, paired chimney stacks and red bands are visible. The white conversion and pole cannot be matched in the tighter game view. Only the adjoining brick terrace and pavement are scored.",
+      "light": "Strong May 2014 sunlight hits the return while the frontage stays shaded in both views. Only a thin strip of pavement is comparable.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 60
+      },
+      "camera": {
+        "pos": [-272.7,-820.13],
+        "view": [-282.5867345092908,-815.3079173853201],
+        "heading": 244,
+        "pitch": 0.177,
+        "vfov": 51,
+        "zoom": 1.6087344850548981,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 10.518506482243541
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "b98b22f3f3458c023697d2622b859fa1bf291a8aed0a052e48e717d6e3365b7a",
+          "elevation": 8.89850648224354,
+          "when": "2026-12-27T21:58:21.967Z",
+          "optics": "Optics",
+          "key": "2d537715c698efb0469c37ff03adf41f335e17fb65e161734a511fd3021baf77",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "cff4100c3d90fef7dd8df5661948567df5455f322a59db3fff4edc2ab8fa4a77",
+          "elevation": 8.89850648224354,
+          "when": "2026-12-28T00:51:14.178Z",
+          "optics": "Optics",
+          "key": "2d537715c698efb0469c37ff03adf41f335e17fb65e161734a511fd3021baf77",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "b98b22f3f3458c023697d2622b859fa1bf291a8aed0a052e48e717d6e3365b7a",
+          "elevation": 8.89850648224354,
+          "when": "2026-12-28T05:32:10.978Z",
+          "optics": "Optics",
+          "key": "2d537715c698efb0469c37ff03adf41f335e17fb65e161734a511fd3021baf77",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "cff4100c3d90fef7dd8df5661948567df5455f322a59db3fff4edc2ab8fa4a77",
+          "elevation": 8.89850648224354,
+          "when": "2026-12-28T06:16:20.780Z",
+          "optics": "Optics",
+          "key": "2d537715c698efb0469c37ff03adf41f335e17fb65e161734a511fd3021baf77",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The terrace end, paired chimney stacks and red bands are visible. The white conversion and pole cannot be matched in the tighter game view. Only the adjoining brick terrace and pavement are scored. Strong May 2014 sunlight hits the return while the frontage stays shaded in both views. Only a thin strip of pavement is comparable. The adjoining terrace has the right brick courses and red dressings, but the joints are much stronger and more regular. Large jointed flags replace the continuous dark footway at the front garden. The revised terrace windows show variation between panes, though the strong mortar grid still stands out against the finer photographed brickwork. Brown stock and red trim are plausible, though the bands are brighter and the return is very yellow. The visible footway shifts from dark brown-grey to cooler pale grey. The lighter grey upper panes better suggest the shaded curtains, while the sunlit return remains yellower than the exposed strip beside the conversion.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mismatch",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mismatch",
+            "mixed"
+          ]
+        },
+        "priority": "Use a continuous asphalt footway beside the terrace on this side of St Peter’s Street.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

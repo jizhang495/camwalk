@@ -1,0 +1,497 @@
+{
+  "batch": "streets-k",
+  "versions": {
+    "land144": {
+      "status": "exact",
+      "revision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "f281c7d3670e10f148454f84f5c9f1f2643b9d6f",
+      "builtAt": "2026-12-29T12:00:58.912Z",
+      "inputCount": 7710,
+      "inputManifestSha256": "168f877806877d88c3e50375c47028afb239b78237a6c05d272c251e6198221a",
+      "verificationSha256": "9462af4de7f6f9b313fd9c653f46d36944dd427e50a7af8258d33a65b30892f3",
+      "surveyScriptSha256": "1e4c36f3621511f689f0f01e16cd4a6ed2618bf5ffe7c2a10036183e237e2e9c",
+      "absoluteEyeScriptSha256": "e65d0c74915e45ee6e701673b6b4b41f9f876d6610dbbf3994cb0c4d2cc3ff1b",
+      "note": "All recorded verifier source hashes match after allowing LF/CRLF."
+    },
+    "land145": {
+      "status": "local",
+      "comparisonRevision": "5bc4db9a260567cc9b27f77fea622bf9d9226aef",
+      "snapshotHead": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "builtAt": "2026-12-29T12:22:23.107Z",
+      "inputCount": 7722,
+      "inputManifestSha256": "1ccfd0aeccca27205c3aa67b95f91c3548749ea58b6437aaf08340e70de869f6",
+      "verificationSha256": "260dcc7f77e142a96ebbe6e8eb72d107f5f5ed74002632fa8f395cb14094ee28",
+      "surveyScriptSha256": "d603b46184c1b818266150c3dd1686982ab6acfb1bbc4e432995ec7cce5e22eb",
+      "absoluteEyeScriptSha256": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land146": {
+      "status": "local",
+      "comparisonRevision": "5bc4db9a260567cc9b27f77fea622bf9d9226aef",
+      "snapshotHead": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "builtAt": "2026-12-29T12:38:02.195Z",
+      "inputCount": 7727,
+      "inputManifestSha256": "9c5a76dd4d8fc97e5bc9218e14add16535e76995ab9487539ae0d00e0d83a1d1",
+      "verificationSha256": "119d41319068e591cf142102c7c598264b276995aabbe02421249f8fa2b03935",
+      "surveyScriptSha256": "19d3f30d0a4860db15031b941d7f3975f892a40afef342f03c57fd873417861d",
+      "absoluteEyeScriptSha256": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land147": {
+      "status": "local",
+      "comparisonRevision": "5bc4db9a260567cc9b27f77fea622bf9d9226aef",
+      "snapshotHead": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "builtAt": "2026-12-29T12:51:11.015Z",
+      "inputCount": 7727,
+      "inputManifestSha256": "5a533d0c8c04cf663fe5c91c5835063425d05ac8c1f24e824bbb4d46da7829ab",
+      "verificationSha256": "4908db3cefbc96e1fe185f05ecd72a693fbef18b9a3f436e0676829c045cc2d6",
+      "surveyScriptSha256": "db11784e63ae2d9a88de7a59d59264f16572d0f424e03b362f97d4aa1066edc8",
+      "absoluteEyeScriptSha256": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land148": {
+      "status": "local",
+      "comparisonRevision": "5bc4db9a260567cc9b27f77fea622bf9d9226aef",
+      "snapshotHead": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "builtAt": "2026-12-29T13:02:23.077Z",
+      "inputCount": 7727,
+      "inputManifestSha256": "78b5dd2a8dd60c33558fad9f0800c973a6beea7b02b1ec661741cc9e8bd3bdf5",
+      "verificationSha256": "759247fd5f2e542747b7e22e48fc0433d1523b73453ab7e48cd3e32b2f70cd2e",
+      "surveyScriptSha256": "7587f344ade4af18c586b6dd06ca77d70a86641e03a3a9eb8a97d226a92651ee",
+      "absoluteEyeScriptSha256": "952b2d7ac6e50bd706be85f20a5f2e8db44d2bda7fa010f3a9d1d7263319cf4e",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land150": {
+      "status": "local",
+      "comparisonRevision": "5bc4db9a260567cc9b27f77fea622bf9d9226aef",
+      "snapshotHead": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "builtAt": "2026-12-29T13:06:06.748Z",
+      "inputCount": 7727,
+      "inputManifestSha256": "4eda46169edfb6f228d621d1d0ca21f0ed2bc05e6b4be9d9dd2e5a21a143d1cf",
+      "verificationSha256": "1c2d940b8622e7f0e7224817d4844a63a9fd9131b048c75429fb1c4f97088aea",
+      "surveyScriptSha256": "aefe7541e780884c3f942c4a8de6365e033a3900da10664ce467dafde64d0e94",
+      "absoluteEyeScriptSha256": "7b0349bce57c572f187206075930f8d957449649423dcea31efcc98ea243966b",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land152": {
+      "status": "local",
+      "comparisonRevision": "81eca9860078b0d6128fc5ffc6a0aed935c5fc76",
+      "snapshotHead": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "builtAt": "2026-12-29T13:35:32.403Z",
+      "inputCount": 7744,
+      "inputManifestSha256": "487484e2f89c84bdf8ab3032e19f53f93aa76ada9d820ca128431e1206c95eb9",
+      "verificationSha256": "fbe1ab3f1d889a05f094a4ff45bc3c3e61b8d63cbf81e1100956c8929e360784",
+      "surveyScriptSha256": "871b1bc70c7cf8d89242da105f0ab9aa18843889f201997e71138de5b4a60008",
+      "absoluteEyeScriptSha256": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land154": {
+      "status": "local",
+      "comparisonRevision": "81eca9860078b0d6128fc5ffc6a0aed935c5fc76",
+      "snapshotHead": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "builtAt": "2026-12-29T13:42:45.578Z",
+      "inputCount": 7744,
+      "inputManifestSha256": "57900769489ad8ae14f78c3b071ad304e87ed4dcc0aa8ddbae8d162a17991352",
+      "verificationSha256": "83a160dab25446b8ca9b35993bd5160fac1212b4322375bd36f300a1115ff527",
+      "surveyScriptSha256": "d63cb0ca057860fce17bd7ddd972af40cfae10f9e09610a0344f2efb8a4e311d",
+      "absoluteEyeScriptSha256": "053eb750079aba461a567da1e2d789d6157961069fbb3d6db07492a0c8431356",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land155": {
+      "status": "exact",
+      "revision": "81eca9860078b0d6128fc5ffc6a0aed935c5fc76",
+      "snapshotHead": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "builtAt": "2026-12-29T13:47:43.625Z",
+      "inputCount": 7744,
+      "inputManifestSha256": "5143dfb8223cce84ca054e43cbaf991de56d374171162a8dc5c942421c75f2b5",
+      "verificationSha256": "05e7335ca385e5ab74a1030afea28b3d3a6a7b9ed9bd21bfee47c17798268280",
+      "surveyScriptSha256": "c46fa25e806ac715d367e1c52f48cf30759eccab86330ef58abf88f8f78e2672",
+      "absoluteEyeScriptSha256": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+      "note": "All recorded verifier source hashes match after allowing LF/CRLF."
+    }
+  },
+  "reviews": {
+    "kx01": {
+      "views": [
+        "kx01",
+        "kx01-4x",
+        "kx01-step"
+      ],
+      "status": "scored",
+      "snapshot": "land147",
+      "material": "match",
+      "colour": "match",
+      "observation": "The diagonal break on the nearest root has gone. Ridges follow the flare and the path remains clear. Grey-brown trunks look convincing in softer light than the sunny December photo. The turf still lacks worn bare patches, and a small dark wedge on a distant right trunk was already visible in land146.",
+      "before": {
+        "snapshot": "land144",
+        "material": "mismatch",
+        "colour": "mixed",
+        "observation": "Keep the straight grey path across green turf. Sparse narrow trunks in continuous lawn lose the avenue of deeply ridged, flared trunks and worn soil at their feet. Bark reads uniformly dark brown. Winter sun and tighter framing exaggerate the difference in grass brightness and tree size."
+      },
+      "earlier": [
+        {
+          "snapshot": "land146",
+          "material": "mixed",
+          "colour": "match",
+          "observation": "The avenue, flared roots, lamps and grey-brown bark now frame the straight path convincingly. There is a sharp diagonal change in grain on the nearest left root and an abrupt edge against uniformly green turf. The photo shows rougher bark and worn soil. Winter sun explains much of its brighter grass."
+        }
+      ]
+    },
+    "kx02": {
+      "views": [
+        "kx02",
+        "kx02-4x",
+        "kx02-angle"
+      ],
+      "status": "scored",
+      "snapshot": "land146",
+      "material": "match",
+      "colour": "match",
+      "observation": "The darker pitched roof, subdued blue glass, weathered pickets and greyer pavers work together. The buff turret and white cross remain distinct. Roof courses are finer and less pronounced than in the cloudy photo, particularly high on the slope.",
+      "before": {
+        "snapshot": "land144",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Keep the buff brick bell turret, cross, triangular glazing and block paving. Roof courses almost disappear. Even allowing for sunshine versus cloud, the roof looks pale relative to the white cross and fascia, the glass too luminous blue and the paving too pink."
+      }
+    },
+    "kx03": {
+      "views": [
+        "kx03",
+        "kx03-4x",
+        "kx03-step"
+      ],
+      "status": "scored",
+      "snapshot": "land146",
+      "material": "match",
+      "colour": "match",
+      "observation": "Red brick bays, blue-grey panel joints, recessed dark strip, lettering and black window frames now align closely with the white tower. The hedge hides the lower storey appropriately. Stronger shadow on the right wing and fuller summer leaves account for most remaining differences.",
+      "before": {
+        "snapshot": "land144",
+        "material": "mismatch",
+        "colour": "mixed",
+        "observation": "Keep the red brick and dark frames. The broad brick frontage with repeated white window panels loses the two narrower brick sections, white sign tower and jointed blue-grey cladding. The red is duller and dominates the palette despite comparable daylight. The camera angle makes individual bays harder to align."
+      }
+    },
+    "kx04": {
+      "views": [
+        "kx04",
+        "kx04-4x",
+        "kx04-step"
+      ],
+      "status": "scored",
+      "snapshot": "land146",
+      "material": "match",
+      "colour": "match",
+      "observation": "The red canopy now projects over a continuous block apron and slab strip. The curved roof, metal louvres, green glass and dark ticket machines agree closely. The road and slabs look brighter in daylight than in the backlit original. No open seam at the curved kerb is visible here.",
+      "before": {
+        "snapshot": "land144",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "Keep the red steel accent and curved roof edge. Yellow brick, opaque panes and green verge replace the cool glazed corner, silver framing, dark louvres and paved apron to the kerb. The photo is backlit, but those material boundaries are clear."
+      }
+    },
+    "kx05": {
+      "views": [
+        "kx05",
+        "kx05-4x",
+        "kx05-drive"
+      ],
+      "status": "scored",
+      "snapshot": "land147",
+      "material": "match",
+      "colour": "match",
+      "observation": "Darker glazing restores the contrast against white bay frames. The yellow stock return, tiled hip, pickets and bay meet cleanly. The glass looks more uniformly blue than the photo and the front receives more light. The road still lacks the photographed white markings and double yellows.",
+      "before": {
+        "snapshot": "land144",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "Keep the white bay frames and paired homes. The model alternates white render and red brick. In the photo, yellow stock brick contrasts with white trim on both shaded fronts and sunny ends. The nearest roof lacks the conspicuous dark tiled hip. The photo shows weathered pickets where the model has a low wall."
+      },
+      "earlier": [
+        {
+          "snapshot": "land146",
+          "material": "match",
+          "colour": "mixed",
+          "observation": "Yellow stock brick, tiled hips, pickets and projecting bays restore the repeated frontage. The sunny end wall is credible. The front gets more light than in the photo, but the nearest bay panes now all read pale beige against the white frames. The baseline retained some dark glazing contrast that the photo also shows."
+        }
+      ]
+    },
+    "kx06": {
+      "views": [
+        "kx06",
+        "kx06-4x",
+        "kx06-turn"
+      ],
+      "status": "scored",
+      "snapshot": "land148",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "The flat canopy and regular verge planting have improved. Both directions reveal a compact, pointed underside, coarse curled leaf clusters and bright olive tips. The near crown in the photo is broader and more open. Left roofs still look almost cream against the dark fascias. Wet weather explains much of the road brightness difference. The assessment was recorded on land148. The land152 pair also includes changes to lamp and grass clearance at the drive and kerbs. No separate grade was recorded for that pair.",
+      "before": {
+        "snapshot": "land144",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Keep the pale render, white projecting bays, brick chimneys and hedges. The left roofs look almost cream above the dark fascias. The sparse right tree, continuous hedge and scant verge lose the rounded green canopy and broken garden edges. Wet overcast conditions explain much of the darker photographed asphalt."
+      },
+      "earlier": [
+        {
+          "snapshot": "land146",
+          "material": "mixed",
+          "colour": "mixed",
+          "observation": "The verge, lamp position, road hump and broken garden edges improve the street. Pale render and white bays survive. Dark, flat-topped foliage now repeats along the street and the verge plants form a conspicuous grid. The nearest right crown still lacks the rounded volume in the photo. Left roof slopes remain nearly cream. Wet weather accounts for much of the asphalt difference."
+        }
+      ]
+    },
+    "kx07": {
+      "views": [
+        "kx07",
+        "kx07-4x",
+        "kx07-lane",
+        "kx07-step"
+      ],
+      "status": "scored",
+      "snapshot": "land146",
+      "material": "match",
+      "colour": "match",
+      "observation": "The low red brick boundary, canopy, patched road and open sightline restore the lane. The pointed window, lamp and white brick survive at 4×. The paint still looks freshly applied. Shade explains much of the cooler road and darker brick.",
+      "before": {
+        "snapshot": "land144",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Keep the white painted brick, pointed window, shutters and lamp on the right. Courses and kerb are too pristine. The left fence and projecting buff wall interrupt the view along the low reddish brick boundary. Missing canopy changes the shade, so avoid retinting the whole white wall."
+      }
+    },
+    "kx08": {
+      "views": [
+        "kx08",
+        "kx08-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land146",
+      "material": "match",
+      "colour": "match",
+      "observation": "Staggered grey-brown boards replace smooth red panels. The paired white window, blinds and corner trim hold up at 4×. A straight horizontal light-to-dark band across the new hedge is visible at normal view. Its green foliage is plausible outside March.",
+      "before": {
+        "snapshot": "land144",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "Keep the flat roof and white frames. The exposed upper end reads as smooth rust-red panels. Even against the white trim, the photo shows weathered grey-brown overlapping boards with staggered ends and a paired window. The hedge hides the lower storey."
+      }
+    },
+    "kx09": {
+      "views": [
+        "kx09",
+        "kx09-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land146",
+      "material": "match",
+      "colour": "match",
+      "observation": "Gravel, gate piers and climbing greenery restore the court. Pale joints, fine dark glazing bars and red brick work together on the projecting gable at 4×. The gravel looks finer and the brick brighter, with the real façade in deep backlight.",
+      "before": {
+        "snapshot": "land144",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Keep the red brick and paired principal gables. Pale mortar and dark fine glazing bars are less distinct in game. Green lawn replaces the gravel court. Backlighting darkens the real brick and tiles, so the apparent orange shift is less certain than the ground error."
+      }
+    },
+    "kx10": {
+      "views": [
+        "kx10",
+        "kx10-4x",
+        "kx10-walk"
+      ],
+      "status": "scored",
+      "snapshot": "land150",
+      "material": "mixed",
+      "colour": "match",
+      "observation": "land150 removes the dark fans that dominated land146. At full size, isolated triangular blades still stand out on flat turf across the lower third. The photo shows a continuous textured sward. Pale gold ashlar, white joinery and pink-brown gravel remain convincing in the 4× view and walk. Softer light through leaves plausibly accounts for the muted green against March sun through bare branches.",
+      "before": {
+        "snapshot": "land144",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Preserve the ashlar portico, capitals and white sashes. Stone varies less between blocks, the path lacks gravel grain and the foreground turf looks flat and dull even beside the shaded grass in the photo. March sun through bare branches accounts for some of the brighter gold and green."
+      },
+      "earlier": [
+        {
+          "snapshot": "land146",
+          "material": "mixed",
+          "colour": "match",
+          "observation": "Warmer varied ashlar, a clearer arched light and granular path improve the view. The greener lawn is plausible under a leafy canopy in softer light. The foreground grass regressed. Repeated dark, sharply cut fan-shaped tufts now dominate at normal view and remain conspicuous below the portico at 4×."
+        }
+      ]
+    },
+    "kx11": {
+      "views": [
+        "kx11",
+        "kx11-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land146",
+      "material": "match",
+      "colour": "match",
+      "observation": "The replacement of the tall yard wall with iron gates, darker slate and second chimney restore the frontage. The whitewashed brick, green sign and dark sills remain convincing at 4×. Slabs still run across the smoother entrance seen in the photo.",
+      "before": {
+        "snapshot": "land144",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "Keep the convincing whitewashed brick, dark sills and plinth, green sign and black ironwork. The roof looks pale for slate. A solid brown brick wall interrupts the open iron gates and the slab pattern continues across the smoother yard entrance."
+      }
+    },
+    "kx12": {
+      "views": [
+        "kx12",
+        "kx12-4x",
+        "kx12-turn",
+        "kx12-aston"
+      ],
+      "status": "scored",
+      "snapshot": "land155",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "The asphalt continues to the bottom of the matched view. The turn shows a clean junction with the block paving beyond, and the full WALTON WAY plate. The shorter left crown now reaches y260 as in Sutton. The paler grass is closer. The return and sign now read correctly, though the rest of the street still differs. Foreground. The kerb nose is near (603,752) against about (589,757), and the plate ends just beside the pole near x100. The return is close. The photograph has a pale kerb edge, yellow tactile patch, service covers and a mix of soft grasses and ground cover. The captured corner has a dark lip and conspicuously repeated upright fans. The near pole shows a dark back instead of the small light sign face. Exact radius, plate offsets and the asphalt extent beyond the frame are estimates. Street and skyline. The right crowns climb above the eaves and conceal the conspicuous upper gable light and much of the diagonal folds that are visible in Sutton. The 4× view confirms this occlusion. The left crown still extends too far down its trunk. Beyond the first trees the street is markedly more open and sparsely planted. Bright finished blocks close the distant view where Sutton shows sky, fencing, trees and construction. The site notes record later development, so I did not score the lack of 2022 scaffolding as a defect. The horizon cannot be verified as current from Sutton alone. Light. Sutton has strong sun on the left row and across the junction. The game shades both. Median sRGB for lit asphalt at (1030,850), 60 × 40 px, was 124/122/124 in land155 and 126/124/120 in Sutton. At (324,831), 72 × 25 px, it was 80/85/98 in the shaded mouth versus 131/128/123 in sun. The green-grey right panel at (1028,272), 29 × 25 px, was 136/139/131 versus 117/122/116. The left metal reads charcoal, the verge dark olive and the uncluttered distance pale compared with the photograph. Mixed describes the visible scene. The measurements give little reason to retint shared asphalt. Coordinates are top left, with no exposure normalisation. Next useful check. Preserve the road and plate. Check the right canopy against the upper gable and the mixed planting and tactile corner against a closer contemporary view before changing the building. The static turn no longer shows the earlier stippling. Motion and traversability remain outside this check.",
+      "before": {
+        "snapshot": "land144",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Preserve the angled ends, pale brick and dark frames. The near right terrace reads yellow over brown with light dormer panels. The photo shows mottled pink-grey brick and olive-grey standing seams. Sparse verge planting loses shade, but the panel hue differs even on lit faces."
+      },
+      "earlier": [
+        {
+          "snapshot": "land146",
+          "material": "mixed",
+          "colour": "mixed",
+          "observation": "Pink-grey brick, olive metal seams, recessed entries and trees improve the right side. The opposite upper storey still reads as pale roof with projecting dormers where the photo shows broad green-grey metal folds. The straight paved strip misses the rounded planted corner. The offset view and trees limit exact bay alignment."
+        },
+        {
+          "snapshot": "land147",
+          "material": "match",
+          "colour": "match",
+          "observation": "Both grades improve from mixed. The left side now shows broad dark folded metal and pale mottled pink-grey brick. The turn and Aston approach confirm the folds and recessed entries. The shaded metal is darker than in the sunny photo. The right row retains its green-grey finish and dark frames at 4×. The angular planted corner remains less rounded than the reference.",
+          "scope": "terraces"
+        },
+        {
+          "snapshot": "land147",
+          "material": "mixed",
+          "colour": "mixed",
+          "observation": "The folded roofs, pink-grey brick, lamps, planted verges and timber posts recover the rows well. The entire foreground still reads as paving and verge beside a straight road. The turn shows a speckled overlap on the block strip.",
+          "scope": "whole scene"
+        },
+        {
+          "snapshot": "land154",
+          "material": "mixed",
+          "colour": "mixed",
+          "observation": "Asphalt now sweeps left around the planted kerb. The two poles and the visible “…ALTON WAY” crop agree with Sutton. A rectangular patch of grass and slabs reappears along the lower edge around y910. Speckling remains across the blocks in the turn.",
+          "scope": "whole scene"
+        }
+      ],
+      "reassessedBefore": {
+        "snapshot": "land144",
+        "material": "mismatch",
+        "colour": "mixed",
+        "observation": "A red block strip ends at uninterrupted paving. No nameplate, near tree rows or planted corner. Regular light dormers and brown ground-floor bands replace folded metal, mottled pale brick and dark recesses. The asphalt and dark frames are plausible.",
+        "scope": "whole scene"
+      },
+      "scope": "whole scene",
+      "alignment": "Correct junction, visible mismatch. The plate reads “…ALTON WAY”. Looking NW along Milne Avenue from w1388501062, the only mapped residential cross lane here is Walton Way w585442406. Its centre at (−1991,−1881.2) projects to (1064,812) on w777140734. At x470 its mapped centreline is near y818, with the current ribbon roughly y766–896. The footpath w1177264252 is further away at y735–741. The photograph shows a transverse asphalt mouth with a large rounded return. Land147 shows a block-paved lane on the left interrupted by the continuing Milne footway and kerb. The map tags Walton paving stones. Retain those beyond the photographed mouth. Camera. The land147 manifest matches kx12, including actual view vector. Eye (−1982.696,20.112,−1868.926), s180.85,r−4.65 in Milne axes, yaw 313.691°, pitch +0.05218 rad, vertical 27.746°, f1943.52 px at 1280 × 960. Project with eye 1.62 m above the 16 m terrain grid. Milne vanishing point (440,582). Mapped front corners at the two distinct breaks w640386500 and w640386503 project to x247 and x984 near roof level, against about x241 and x987. The archive pin would put these at x401 and x1474. Moving forward 3.82 m to hide the kerb discrepancy moves the NE corner to x1026 and NE post top from x1135 to x1261. Keep the frozen pose."
+    },
+    "kx-vin": {
+      "views": [
+        "kx-vin",
+        "kx-vin-4x",
+        "kx-vin-coach"
+      ],
+      "status": "support",
+      "snapshot": "land146",
+      "observation": "The land144 brickwork ran horizontally through arches with a black soffit and bright flat cheek. Land145 restored the elliptical joints and deep soffit but exposed an overbright return. The springing, worn reveal and lip were adjusted for land146. Lip depth and the far cheek remain estimates in low winter light."
+    },
+    "kx-devon": {
+      "views": [
+        "kx-devon",
+        "kx-devon-4x",
+        "kx-devon-side"
+      ],
+      "status": "support",
+      "snapshot": "land146",
+      "observation": "The door’s stepped rings and blue joinery informed the refit. Flat ochre wedges and grey glass persisted at land145. The window heads, outer stock arch, tapered keys and sash contrast were adjusted for land146. The gutter hides much of both surveyed stacks from this position."
+    },
+    "kg-trinity": {
+      "views": [
+        "kg-trinity",
+        "kg-trinity-4x",
+        "kg-trinity-door"
+      ],
+      "status": "support",
+      "snapshot": "land146",
+      "observation": "Land145 showed sparse bright stars in the wicket relief. The revised trefoils, reveals and central boss sit over the retained inlays. Carving depths and the hidden threshold are estimates."
+    },
+    "kg-wilkins": {
+      "views": [
+        "kg-wilkins",
+        "kg-wilkins-4x",
+        "kg-wilkins-step",
+        "kg-wilkins-fit"
+      ],
+      "status": "support",
+      "snapshot": "land146",
+      "observation": "Land145 lost the mottled shaft recesses and the crockets appeared too heavy. The original inlays were reinstated under the relief with more slender crockets, small bosses and stepped bands. Panorama distortion and carving depths are uncertain."
+    },
+    "en-graph": {
+      "views": [
+        "en-graph",
+        "en-graph-4x"
+      ],
+      "status": "support",
+      "snapshot": "land146",
+      "observation": "In land145 a 9 × 9 upper glass patch gave sRGB 25/34/48 against about 46/61/71 in the photograph. Reflections and shade limit this comparison. The lower panes were closer. Land146 adjusted upper glass and gallery beams and removed bands obscuring the Graphene Centre. Plant fittings, the sign and camera fit remain uncertain."
+    },
+    "observatoryeast": {
+      "views": [
+        "observatoryeast",
+        "observatoryeast-4x"
+      ],
+      "status": "support",
+      "snapshot": "land146",
+      "observation": "The east joinery was retained. Changes for land146 brightened upper glass, extended sills and rounded the evergreen. The planting in 2007 is uncertain."
+    },
+    "s-waterstones": {
+      "views": [
+        "s-waterstones",
+        "s-waterstones-side",
+        "s-waterstones-upper-4x"
+      ],
+      "status": "support",
+      "snapshot": "land146",
+      "observation": "The hard seam through the upper façade was gone at 4× in land145. The blade still lacked crossbars and arms. These were added along with a pentagonal fitting, warmer glazing and weathering towards the stone cornice. Upper carving and casement heights are estimated."
+    },
+    "fr-eating": {
+      "views": [
+        "fr-eating",
+        "kx-ryman-side",
+        "kx-ryman-4x"
+      ],
+      "status": "support",
+      "snapshot": "land146",
+      "observation": "At land145 the blurred Ryman doorway was gone, but identical rows of files flanked a black entrance. The displays were varied and brightened for land146. Exact stock, lamp details and staining are estimated."
+    },
+    "kb-blundell": {
+      "views": [
+        "kb-blundell",
+        "kb-blundell-4x",
+        "kb-blundell-west"
+      ],
+      "status": "support",
+      "snapshot": "land146",
+      "observation": "The stepped King Street brick piers, folded metal crown and silver frames follow the overcast view. The 2.02 m cladding band, pier depths, opening angles and light widths are estimates. The game daylight is brighter."
+    },
+    "fm-milne-b": {
+      "views": [
+        "fm-milne-b"
+      ],
+      "status": "support",
+      "snapshot": "land147",
+      "observation": "Reverse view of Milne Avenue used to check Huxley. The first pass restored the folded edges on the opposite range, but the zinc was too bright and sparse leaves stood out against the wall. This direction does not show the same four western fronts as the Sutton photograph at Walton Way."
+    }
+  }
+}

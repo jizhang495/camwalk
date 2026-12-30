@@ -1,0 +1,108 @@
+{
+  "id": "commons-166803836",
+  "url": "https://commons.wikimedia.org/wiki/File:Wilkin_Street_and_The_Salisbury_Arms_-_geograph.org.uk_-_7784268.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7784268"
+  ],
+  "page": 166803836,
+  "photographer": "John Sutton",
+  "date": "2024-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "2fe512ea0f48dffefcb1d1c5df6264ef1ed8f8dc798ff8004b7415692a3121dc",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Wilkin_Street_and_The_Salisbury_Arms_-_geograph.org.uk_-_7784268.jpg/960px-Wilkin_Street_and_The_Salisbury_Arms_-_geograph.org.uk_-_7784268.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "frontages/fr02": {
+      "name": "Wilkin Street and The Salisbury Arms",
+      "targets": [
+        "w134707033"
+      ],
+      "context": [
+        "w3826038"
+      ],
+      "cameraBlock": "B627",
+      "note": "ESE along Wilkin Street w3826038. Fit the pub’s blue west gable, hanging sign and long dormered side with w134746673 across Tenison Road. The Tenison Road entrance is around the corner. Shifted clear of w134835374 and the north yard wall.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1192.66,608.37],
+        "view": [1201.2254949573023,615.2716154729475],
+        "heading": 128.86,
+        "pitch": 0.046,
+        "vfov": 47.35,
+        "zoom": 1.7500940601188621,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 11.347060858011247
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "e099f5a67781bc192b8dd864d2b9cefa43048ffa3a5a25d32bfdedc5e4014e20",
+          "elevation": 9.727060858011246,
+          "at": "2026-12-29T04:18:29.631Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "1e35f0d0a21e35bdc140719ff08e23f37f49836226b2a241ac2abaeaf4dafa79",
+          "elevation": 9.727060858011246,
+          "at": "2026-12-29T04:37:24.273Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "709e85b76fbcef6f34472b0a1c1a71350b9a44da74559a5c454b0fa338a47261",
+          "elevation": 9.727060858011246,
+          "at": "2026-12-29T04:56:49.189Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 11.347060858011247
+        }
+      ],
+      "review": "fr02"
+    },
+    "frontages/fr-salisbury-4x": {
+      "name": "Salisbury Arms, Wilkin Street gable and projecting sign, 4×",
+      "targets": [
+        "w134707033"
+      ],
+      "cameraBlock": "B627",
+      "note": "4× from fr02 towards the west gable. Inspect the paired lights, name board, roof outline, hanging sign and dormer junctions above the parked cars. Same John Sutton photograph with tighter framing.",
+      "parent": "fr02",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1192.66,608.37],
+        "view": [1199.6953049850013,616.8260323892483],
+        "heading": 140.24,
+        "pitch": 0.238,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [900,600],
+        "eyeHeight": 1.62,
+        "eyeY": 11.347060858011247
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "774472442b575771265feec2b4f560412ff8e0388e68b20a254bc24d382ac66b",
+          "elevation": 9.727060858011246,
+          "at": "2026-12-29T04:18:42.279Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "8cd088a86115a7a684a514f1c3008129b68857cbaa26348546352fcfaa01f76a",
+          "elevation": 9.727060858011246,
+          "at": "2026-12-29T04:37:38.368Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "30080fec53b1677a41d45e32169dea5ace956242471f00b5196be93b06c3c318",
+          "elevation": 9.727060858011246,
+          "at": "2026-12-29T04:57:03.008Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 11.347060858011247
+        }
+      ],
+      "review": "fr02"
+    }
+  }
+}

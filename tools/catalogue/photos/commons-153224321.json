@@ -1,0 +1,250 @@
+{
+  "id": "commons-153224321",
+  "url": "https://commons.wikimedia.org/wiki/File:Malcolm_Street_and_building_work_at_Christ%27s_College_-_geograph.org.uk_-_6768959.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6768959"
+  ],
+  "page": 153224321,
+  "photographer": "John Sutton",
+  "date": "2021-03-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d555994eabd7562a4946a2f0da21bed176bdd1c4b6c79e59a0eaec41d8985bc9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Malcolm_Street_and_building_work_at_Christ%27s_College_-_geograph.org.uk_-_6768959.jpg/960px-Malcolm_Street_and_building_work_at_Christ%27s_College_-_geograph.org.uk_-_6768959.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "landmarks/malcolmwest": {
+      "name": "Malcolm Street, west terrace Nos. 7–11, right-hand sashes",
+      "targets": [
+        "w100322389",
+        "w100322397",
+        "w100322395",
+        "w100322394",
+        "w100322391"
+      ],
+      "cameraBlock": "B470",
+      "status": "Photo reference",
+      "reference": "malcolmwest",
+      "fit": "estimated",
+      "inspectionCrops": [
+        [560,165,400,510],
+        [800,210,160,230]
+      ],
+      "optics": "Optics",
+      "camera": {
+        "pos": [310.44,-461.86],
+        "view": [310.40928224508883,-450.86004289010486],
+        "heading": 180.16,
+        "pitch": 0.0771,
+        "vfov": 29.51,
+        "zoom": 2.913479388656219,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 3.634986565113067
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "091cf26ec39b00507020dae1a1af757bc42974076d2a2c91168780e2734a26f2",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T20:14:51.769Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "92fe3dd068346c6e72c6a9a65e61af8f44ad2d31e06e322feb9c99dfa3cc21c2",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T20:20:40.100Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "73203e800fcffcffa30a0f7444c326c6ad6a6e0da1161fbf9ea6f6c0e0533941",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T20:49:43.807Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "53a7187cbcdbeedda87550c504e452639d3fbdd49d549c9408c36c9fd5b669d3",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T21:08:31.569Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "12925b2b7382111452a465d9a2bb8d4a6f57ebf803370d74875667a34ddb9a1d",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T21:28:49.050Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "cb5668e4861e0c187184a09633a81a24d14a1adc89f06db356b2045e006a04f6",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T21:40:44.631Z"
+        }
+      ],
+      "review": {
+        "observation": "Matched, 1× and 4× on both sides. The six-pot group is now separated at the east bend. The western clear wall patch now gives 95/90/84 against 99/98/89 in the photograph, with mean absolute vertical neighbour luma difference 6.7 against 7.6. The revised west mid-row stacks show less above the cornice than in March 2021, while the end stack at No. 11 remains taller. The recorded ridge and eave heights are preserved. Finer pot counts and placements are uncertain at this angle."
+      }
+    },
+    "landmarks/malcolmwest-1x": {
+      "name": "Malcolm Street, west terrace Nos. 7–11, right-hand sashes",
+      "targets": [
+        "w100322389",
+        "w100322397",
+        "w100322395",
+        "w100322394",
+        "w100322391"
+      ],
+      "cameraBlock": "B470",
+      "status": "Walking control",
+      "reference": "malcolmwest",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [310.44,-461.86],
+        "view": [310.40928224508883,-450.86004289010486],
+        "heading": 180.16,
+        "pitch": 0.0771,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.634986565113067
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c6d020f3fd335d7c7d4b62734af5d37b4f1b19797a573663e1a0d061d4f9d1ed",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T20:14:53.534Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "6d9d790fc2b58fa62020dc5a3933c2b3ebc33bcd7a7f3653fee3916beaab7495",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T20:20:41.855Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "997acb185b5bb13a2212069ab3ac752d44ebd35e311b8cddd58499e2b6f2739e",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T20:49:45.462Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "b79874355050365cd2a515930d12ddb06393ff4af264749df94ee68ca0d74948",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T21:08:33.826Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "2fd7c5c8dea7d2c20a11ea33e08cd918be4b8d2ae155dd32814e3ae68b0d35bb",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T21:29:06.349Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "843f47ae29bd3ae58745726ad34d518483cb2634d38e14b7a0f199b62e6bbaff",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T21:40:58.878Z"
+        }
+      ]
+    },
+    "landmarks/malcolmwest-4x": {
+      "name": "Malcolm Street, west terrace Nos. 7–11, right-hand sashes",
+      "targets": [
+        "w100322389",
+        "w100322397",
+        "w100322395",
+        "w100322394",
+        "w100322391"
+      ],
+      "cameraBlock": "B470",
+      "status": "Zoom control",
+      "reference": "malcolmwest",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [310.44,-461.86],
+        "view": [310.40928224508883,-450.86004289010486],
+        "heading": 180.16,
+        "pitch": 0.0771,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.634986565113067
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "02c99d5ee3806b064c40cf304e7e70b201710a363df95c8c64113a60797f9d1c",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T20:14:54.458Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "1db152745f7a8d37e1bb64219cb44760643bde0b14bb2b7878420897eabb7c34",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T20:20:42.779Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "ab3453e4ab846f822751057b5274746eccb804ad72468ad4c541ba4e4e4bebd9",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T20:49:46.355Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "df71cb9e2cd01a59d3a87e43550938656107218ee9774484a0bb9ece6c34a876",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T21:08:45.825Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "1cf38f833aa69b675f7361751470fa041c06ce27ad34dacc9c9506acc08f095f",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T21:29:20.111Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "1a6175dfd8c019802bb7f38c5ece6fb05b06873959432fd648f16398895116aa",
+          "elevation": 2.014986565113067,
+          "at": "2026-12-28T21:40:59.812Z"
+        }
+      ]
+    },
+    "heldout-100/h-e15-support-2": {
+      "name": "Malcolm Street",
+      "targets": [
+        "w100328270"
+      ],
+      "cameraBlock": "B473",
+      "note": "Supporting citation for Malcolm Street (h-e15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-e15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [310.08,-455.69],
+        "view": [310.72,-444.71],
+        "heading": 176.66,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.881600326299668
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "b9308c893fcf1e6b27ef350d18175a985594ef26631f4f44ba1be8b3a0f8c9f5",
+          "elevation": 2.261600326299668,
+          "when": "2026-12-27T18:48:13.314Z"
+        }
+      ]
+    }
+  }
+}

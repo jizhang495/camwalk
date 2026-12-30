@@ -1,0 +1,38 @@
+{
+  "id": "ref-a52d68fc7265a93d",
+  "url": "https://greatercambridgeplanning.org/media/hrvfkgtz/conduit-head-road-conservation-area-appraisal.pdf#page=13",
+  "photographer": "Greater Cambridge Shared Planning, Conduit Head Road appraisal",
+  "date": "January 2024 publication, photograph undated",
+  "views": {
+    "heldout-100/r-w21-support-1": {
+      "name": "Conduit Head Road",
+      "targets": [
+        "w4195877"
+      ],
+      "cameraBlock": "B357-04",
+      "note": "Supporting citation for Conduit Head Road (r-w21). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w21",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-1890.14,-1213.95],
+        "view": [-1895.49,-1204.34],
+        "heading": 209.11,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.33336162269115
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "f77c126aaf3c74678d45c32fdf64f302e0559c654746379a78fa3f595a8f79d1",
+          "elevation": 11.71336162269115,
+          "when": "2026-12-27T18:44:24.470Z"
+        }
+      ]
+    }
+  }
+}

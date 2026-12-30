@@ -1,0 +1,218 @@
+{
+  "id": "commons-189771171",
+  "url": "https://commons.wikimedia.org/wiki/File:St_John%27s_College_Chapel_-_geograph.org.uk_-_8273979.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8273979"
+  ],
+  "page": 189771171,
+  "photographer": "John Sutton",
+  "date": "2026-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5060ac163c213ec715149fa284b2ba4a6e3775bfbbb5c2e3e5daa9704f5aa578",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/St_John%27s_College_Chapel_-_geograph.org.uk_-_8273979.jpg/960px-St_John%27s_College_Chapel_-_geograph.org.uk_-_8273979.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "landmarks/johnstower": {
+      "name": "St John’s College Chapel from the Round Church approach",
+      "targets": [
+        "w158913949",
+        "w92878394"
+      ],
+      "cameraBlock": "B465",
+      "status": "Excluded",
+      "reference": "johnstower-b",
+      "fit": "estimated",
+      "note": "Camera revised in johnstower-b",
+      "optics": "Optics",
+      "camera": {
+        "pos": [85.11,-485.19],
+        "view": [74.11032435503455,-485.2744731055056],
+        "heading": 270.44,
+        "pitch": 0.1335,
+        "vfov": 57.94,
+        "zoom": 1.3860055187767484,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.069948474764824
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f101b11dfd115d389ccbd89a1e209e920367560061c16b8878284f181533c299",
+          "elevation": 3.449948474764824,
+          "at": "2026-12-28T18:40:02.074Z"
+        }
+      ],
+      "review": {
+        "observation": "land8 preservation review. No primary After. The stairs, rail and hedge silhouettes improve in the alternate pair. The partly hidden chapel and summer tree predate the changes."
+      }
+    },
+    "landmarks/johnstower-b": {
+      "name": "St John’s College Chapel from the Round Church approach",
+      "targets": [
+        "w158913949",
+        "w92878394"
+      ],
+      "cameraBlock": "B465-U2",
+      "status": "Photo reference",
+      "reference": "johnstower-b",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [88.46,-486.49],
+        "view": [77.4605832001276,-486.37673013337593],
+        "heading": 269.41,
+        "pitch": 0.129,
+        "vfov": 56.10000000000001,
+        "zoom": 1.4400990009141905,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.98193706214428
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "76440ab7c84b3810cfef949e9d23248fa602d2df0d0a7b7d0352e37b52ca2d3f",
+          "elevation": 3.36193706214428,
+          "at": "2026-12-28T18:44:21.547Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "4ad0eb13b6538ffebe89436fbdcbd33a25f1e054e2b2e4d35060c8e03b520775",
+          "elevation": 3.36193706214428,
+          "at": "2026-12-28T18:53:01.586Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "89befebf7f7f08ed9b0686684164f9e1c70963f9711131a45b8634bb1274b721",
+          "elevation": 3.36193706214428,
+          "at": "2026-12-28T19:04:17.152Z"
+        }
+      ],
+      "review": {
+        "observation": "Land12 and 4× show a clear warning and zone sign without the two lines through the words. The warning tip is now near (61, 245), against (62, 245) in Garlick’s frame. The lamp cap centre is near (709, 119) against (711, 119). The dark plate is visible immediately below the zone board, and the arrow and parking panel sit on the narrower shaft. The 1× approach shows space around the cabinet and through on both the carriageway and wall side. The bracket on No. 13’s side is still an estimate. The short posts overlap more in perspective than in the photograph. Retained the mapped kerb and path clearance. No further local changes."
+      }
+    },
+    "landmarks/johnstower-b-1x": {
+      "name": "St John’s College Chapel from the Round Church approach",
+      "targets": [
+        "w158913949",
+        "w92878394"
+      ],
+      "cameraBlock": "B465-U2",
+      "status": "Walking control",
+      "reference": "johnstower-b",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [88.46,-486.49],
+        "view": [77.4605832001276,-486.37673013337593],
+        "heading": 269.41,
+        "pitch": 0.129,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.98193706214428
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c7280faf52888eb114e5b7ecba23334ba137bf6129194cccfa961044eb54a9cb",
+          "elevation": 3.36193706214428,
+          "at": "2026-12-28T18:44:37.380Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "544822eb522973b8ee8e10f674beced96f8d2ae41930e757eee2860cd51388c3",
+          "elevation": 3.36193706214428,
+          "at": "2026-12-28T18:53:02.853Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "92ea4baeb44a982c65aa41e149402906fe57f4e75e936e471443adffce1f713e",
+          "elevation": 3.36193706214428,
+          "at": "2026-12-28T19:04:29.147Z"
+        }
+      ]
+    },
+    "landmarks/johnstower-b-4x": {
+      "name": "St John’s College Chapel from the Round Church approach",
+      "targets": [
+        "w158913949",
+        "w92878394"
+      ],
+      "cameraBlock": "B465-U2",
+      "status": "Zoom control",
+      "reference": "johnstower-b",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [88.46,-486.49],
+        "view": [77.4605832001276,-486.37673013337593],
+        "heading": 269.41,
+        "pitch": 0.129,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.98193706214428
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "d309686ed2b8e478291b6eab723b720ff2164b32f1e549fb91b9374a191572cd",
+          "elevation": 3.36193706214428,
+          "at": "2026-12-28T18:44:38.113Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "1c929b22e976ebf2bebf1bac308048beed5b6748457f611097dcaccb8c625a2d",
+          "elevation": 3.36193706214428,
+          "at": "2026-12-28T18:53:03.575Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "b61cd840ab2f33d42f50010b703e0ca30503b4e29f8e787e3cf9c5e9dbc5f10f",
+          "elevation": 3.36193706214428,
+          "at": "2026-12-28T19:04:29.841Z"
+        }
+      ]
+    },
+    "heldout-100/h-n04-support-3": {
+      "name": "Bridge Street",
+      "targets": [
+        "w9042753"
+      ],
+      "cameraBlock": "B471",
+      "note": "Supporting citation for Bridge Street (h-n04). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-n04",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [86.05,-470.85],
+        "view": [79.78,-479.89],
+        "heading": 325.26,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.1771861636638645
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "4e43b10a8b27ede6c766fd21a8eb6e0bee49fd5007a69168975dfc32fdbdf277",
+          "elevation": 3.5571861636638644,
+          "when": "2026-12-27T18:48:33.330Z"
+        }
+      ]
+    }
+  }
+}

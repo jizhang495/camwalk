@@ -1,0 +1,274 @@
+{
+  "id": "commons-124276567",
+  "url": "https://commons.wikimedia.org/wiki/File:Clare_College_-_geograph.org.uk_-_3922423.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3922423"
+  ],
+  "page": 124276567,
+  "photographer": "N Chadwick",
+  "date": "2014-01-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "79a02a3f00dc9973686d6f4115a03a152998a0534b03b5875b925393081c9c58",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/01/Clare_College_-_geograph.org.uk_-_3922423.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "landmarks/p085": {
+      "name": "Clare College",
+      "targets": [
+        "w139285982",
+        "w87201084",
+        "w98523436",
+        "w1064357121"
+      ],
+      "cameraBlock": "B538-02",
+      "status": "Photo reference",
+      "reference": "p085",
+      "fit": "close",
+      "note": "Moved north along the library approach. Fitted the near clad corner, its junction with the Gillespie Centre and the far end of the tall glazing. Parking bays lack a direct counterpart.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-603.3,-185.9],
+        "view": [-595.0997640034884,-178.56814282725603],
+        "heading": 131.8,
+        "pitch": 0.05,
+        "vfov": 46.995,
+        "zoom": 1.7649418466936877,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 5.647823288440705
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a8add858f5c7e84db1cd59159fe72fe7632c1e6bcbe6a956303fb035c0f15218",
+          "elevation": 4.027823288440705,
+          "at": "2026-12-28T18:25:17.902Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "c82110f9e0632330395e819218a7304cc0979e44128ac8c05e0e4b3b10314317",
+          "elevation": 4.027823288440705,
+          "at": "2026-12-28T19:09:33.054Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "b8676bbccba1040ad8f4123ba839f89f3205c044d049358e4736a91018a321f2",
+          "elevation": 4.027823288440705,
+          "at": "2026-12-28T19:21:12.781Z"
+        }
+      ],
+      "review": {
+        "observation": "land10 preservation review. N Chadwick, 2014-01-12. The added tree masks the heads of the three tall hall windows, clearer in land0. The photographed tree is bare. This is a weak seasonal signal, insufficient reason to remove trees or change the improved forecourt.\nAt 1× the corner glazing wraps continuously and the narrow high light reads beneath the cedar. At 4× the cedar streaks are continuous, the brick faces vary without the original strong mortar grid, and the second trunk sits in front of a pier, leaving all three lower openings visible. The hall pier still looks darker and the glass shows less reflected sky than the low winter sun produces. Keep the common brick finish until a less backlit view supports separate treatment. No independent walking or performance run."
+      }
+    },
+    "landmarks/p085-1x": {
+      "name": "Clare College",
+      "targets": [
+        "w139285982",
+        "w87201084",
+        "w98523436",
+        "w1064357121"
+      ],
+      "cameraBlock": "B538-02",
+      "status": "Walking control",
+      "reference": "p085",
+      "fit": "close",
+      "note": "Moved north along the library approach. Fitted the near clad corner, its junction with the Gillespie Centre and the far end of the tall glazing. Parking bays lack a direct counterpart.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-603.3,-185.9],
+        "view": [-595.0997640034884,-178.56814282725603],
+        "heading": 131.8,
+        "pitch": 0.05,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.647823288440705
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c733fbd8a0de0373a2beadffb705f9d64d631c2e09c4d2f83f441e258d5f79f8",
+          "elevation": 4.027823288440705,
+          "at": "2026-12-28T18:27:21.783Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "4baf625d76f11fe8f1b355de7b48858e9c12ed88e49e94d9090795284895ce37",
+          "elevation": 4.027823288440705,
+          "at": "2026-12-28T19:09:34.016Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "9c0cbfc3471db5134daaf1a434540e2a26aa86117c660c1558e869ac25194099",
+          "elevation": 4.027823288440705,
+          "at": "2026-12-28T19:21:13.617Z"
+        }
+      ]
+    },
+    "landmarks/p085-4x": {
+      "name": "Clare College",
+      "targets": [
+        "w139285982",
+        "w87201084",
+        "w98523436",
+        "w1064357121"
+      ],
+      "cameraBlock": "B538-02",
+      "status": "Zoom control",
+      "reference": "p085",
+      "fit": "close",
+      "note": "Moved north along the library approach. Fitted the near clad corner, its junction with the Gillespie Centre and the far end of the tall glazing. Parking bays lack a direct counterpart.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-603.3,-185.9],
+        "view": [-595.0997640034884,-178.56814282725603],
+        "heading": 131.8,
+        "pitch": 0.05,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.647823288440705
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "71a307f47c3377b2e22b38756243a34699f4e1f250d4a58978eef08557880ddd",
+          "elevation": 4.027823288440705,
+          "at": "2026-12-28T18:27:22.457Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "0f83d0bae69dd5a6b1b433df8902f88f8c7e0c2e8a1c027951bffb0364865b74",
+          "elevation": 4.027823288440705,
+          "at": "2026-12-28T19:09:44.403Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "a6e56bb329ecabb986dfad8b008cdd1514ce84b788cc53e6b984962fb6ffd71a",
+          "elevation": 4.027823288440705,
+          "at": "2026-12-28T19:21:14.299Z"
+        }
+      ]
+    },
+    "photo-first/p085": {
+      "name": "Clare College",
+      "targets": [
+        "w1064357121",
+        "w139285982",
+        "w87201084"
+      ],
+      "cameraBlock": "B538-02",
+      "fit": "close",
+      "note": "Moved north along the library approach. Fitted the near clad corner, its junction with the Gillespie Centre and the far end of the tall glazing. Parking bays lack a direct counterpart.",
+      "crop": "contain",
+      "alignment": "The clad corner, brick base and three tall glazed bays align well. Parking and the tree line differ.",
+      "light": "Low January 2014 backlight, glare and damp asphalt complicate exposure. Both near walls are shaded.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 20
+      },
+      "camera": {
+        "pos": [-603.3,-185.9],
+        "view": [-595.0997640034884,-178.56814282725603],
+        "heading": 131.8,
+        "pitch": 0.05,
+        "vfov": 46.995,
+        "zoom": 1.7649418466936877,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 5.647823288440705
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "2622081799a5d6e55be2e315f9f16fc9c02cbb0b007bc414e6241a0acee13e6c",
+          "elevation": 4.027823288440705,
+          "when": "2026-12-27T21:58:54.981Z",
+          "optics": "Optics",
+          "key": "bc8b980e5d2cfc26c8f242f77848456646f6a584990dbc59b29007fc99f1cd4c",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "456484a45a4d69ee67f11c0d6d7c6333b7202888421c9e0c30f84f90aca01b24",
+          "elevation": 4.027823288440705,
+          "when": "2026-12-28T00:53:28.997Z",
+          "optics": "Optics",
+          "key": "bc8b980e5d2cfc26c8f242f77848456646f6a584990dbc59b29007fc99f1cd4c",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "9238674030a9b88dddb1db3b84dfdca1022c8e7eb96ff08946880dd3e61bbf03",
+          "elevation": 4.027823288440705,
+          "when": "2026-12-28T05:34:23.869Z",
+          "optics": "Optics",
+          "key": "bc8b980e5d2cfc26c8f242f77848456646f6a584990dbc59b29007fc99f1cd4c",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "e21a1d2b23a6451bd29963d75f764d0502fe7ab7558f8295001e7de31783cc87",
+          "elevation": 4.027823288440705,
+          "when": "2026-12-28T06:18:34.979Z",
+          "optics": "Optics",
+          "key": "bc8b980e5d2cfc26c8f242f77848456646f6a584990dbc59b29007fc99f1cd4c",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The clad corner, brick base and three tall glazed bays align well. Parking and the tree line differ. Low January 2014 backlight, glare and damp asphalt complicate exposure. Both near walls are shaded. Vertical boards and brick courses are convincing. Coarse dark joints replace the lighter mottled brick faces. The verge survives but the marked parking apron is absent. The revised surface beside the verge is still a narrow unmarked path where the photo shows parking bays. The shaded base looks browner and darker than the cool grey-buff brick in the photograph. Cladding is close. The verge is less saturated. Wet parking bays give no dry path reference. The path has lost some pink but wet parking bays offer no direct colour check and the shaded brick base remains too brown.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Lighten the mottled brick faces and soften dark joints locally beneath the vertical cladding. Check in shade before extending to the tall window piers.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

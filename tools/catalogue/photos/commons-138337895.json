@@ -1,0 +1,97 @@
+{
+  "id": "commons-138337895",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_6_And_6A,_King%27s_Parade_-_20230930072736.jpg",
+  "page": 138337895,
+  "photographer": "Whn64",
+  "date": "2023-09-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "d14c86661dabcd813df336984aa4287e8871aa81eb3db7fde4a29542711eb598",
+  "repoPath": "client/public/parade-photo/6.jpg",
+  "width": 1996,
+  "height": 3000,
+  "views": {
+    "finishes/xb-inner": {
+      "name": "Inner Space, 6–6A King’s Parade, east side",
+      "targets": [
+        "w134519870"
+      ],
+      "cameraBlock": "B504-04",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1.84,-28.14],
+        "view": [11.965553387976843,-23.84195758661799],
+        "heading": 113,
+        "pitch": 0.30875,
+        "vfov": 58,
+        "zoom": 1.3842945302226262,
+        "viewSize": [800,1202],
+        "eyeHeight": 1.62,
+        "eyeY": 6.491283145296453
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "4049cf934a3d55a1e64dc918d01836414dbbb7ce9797d35520c8878f60adc6a0",
+          "elevation": 4.871283145296453,
+          "at": "2026-12-29T02:42:34.771Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "ba2285b8e20933aa0961265b1f6e1675c08661b005cb7c7611a3aecf138f1647",
+          "elevation": 4.871283145296453,
+          "at": "2026-12-29T03:07:02.239Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "41c0657f7f7e37856a73164afe11ca3ea497afc50346b0a6a14f5b0b7f2c5bea",
+          "elevation": 4.871283145296453,
+          "at": "2026-12-29T03:13:34.192Z"
+        }
+      ],
+      "review": "xb-inner"
+    },
+    "finishes/xb-window": {
+      "name": "Inner Space, 6–6A King’s Parade, east side · inspection",
+      "targets": [
+        "w134519870"
+      ],
+      "cameraBlock": "B504-04",
+      "fit": "control",
+      "note": "Only a context photograph. This angle inspects the join or approach.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.56,-22.92],
+        "view": [16.49566060369547,-21.73200708723375],
+        "heading": 96.2,
+        "pitch": -0.015,
+        "vfov": 54,
+        "zoom": 1.5059640077651322,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.564511280059814
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "6d3c73ae8d1bc94a620c4974c4cc1259321890379ba3d6b8b924b972d8546969",
+          "elevation": 4.944511280059814,
+          "at": "2026-12-29T02:52:02.668Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "526de7b7bdccd587a6d8b7fbab8fff6a705331f069e7a40399b1dd51fe84fca5",
+          "elevation": 4.944511280059814,
+          "at": "2026-12-29T03:07:23.870Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "58a622c40933250ab2f62d59a47f0c1c6e3c882e29f7a551c09ba6f706afc854",
+          "elevation": 4.944511280059814,
+          "at": "2026-12-29T03:14:00.070Z"
+        }
+      ],
+      "review": "xb-inner"
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "commons-140583388",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge,_on_Conduit_Head_Road_-_geograph.org.uk_-_5711372.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5711372"
+  ],
+  "page": 140583388,
+  "photographer": "John Sutton",
+  "date": "2018-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.21340150912458,
+  "lon": 0.08956590845044055,
+  "recordedHeading": 45,
+  "sha256": "795cdb63a1adf989875f20e1a2921ae023929aab7d85194b8e59cd6bf4e98a8f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Cambridge%2C_on_Conduit_Head_Road_-_geograph.org.uk_-_5711372.jpg",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "photo-first/p097": {
+      "name": "Cambridge, on Conduit Head Road",
+      "targets": [
+        "w4195876",
+        "w176206723"
+      ],
+      "cameraBlock": "B357-04",
+      "fit": "close",
+      "note": "Step back towards the bend and just inside the left kerb. Use the road vanishing point, parked cars and garage with solar panels. Tree positions and the width of the verge are less certain.",
+      "crop": "contain",
+      "alignment": "The kerb lines, end of the yellow markings, garage, stepped solar array and diagonal fence align. The driveway is slightly shifted.",
+      "light": "The March 2018 sun casts sharp bare-branch shadows. The game has leafy trees and diffuse light. The panels reflect different skies.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 55
+      },
+      "camera": {
+        "pos": [-1906.1,-1036.2],
+        "view": [-1899.1031395769446,-1044.687870417265],
+        "heading": 39.5,
+        "pitch": 0.061,
+        "vfov": 45,
+        "zoom": 1.852491221153703,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 14.307181557416925
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "4a25a9676d25e64b4b340b534691e936ee0dff131167a51d9f693337ba2a1b97",
+          "elevation": 12.687181557416924,
+          "when": "2026-12-27T21:59:27.557Z",
+          "optics": "Optics",
+          "key": "f95828a2b503369bfe7ec0d3000d0661c1e62bb313ff093144312666e917e5a5",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "c1e3909ea414b8be5c801632e778ce64289edf2d413fed3eed352e67a3c5b560",
+          "elevation": 12.687181557416924,
+          "when": "2026-12-28T00:53:54.962Z",
+          "optics": "Optics",
+          "key": "f95828a2b503369bfe7ec0d3000d0661c1e62bb313ff093144312666e917e5a5",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "0e5c00910c5dd3651588bfecaddaf27c0f37e0418d96b61273b0f048a4e05712",
+          "elevation": 12.687181557416924,
+          "when": "2026-12-28T05:34:50.072Z",
+          "optics": "Optics",
+          "key": "f95828a2b503369bfe7ec0d3000d0661c1e62bb313ff093144312666e917e5a5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "caac139718152c0d07009af96fe5f6e45692a7bcf62f79ae54bd74dec081b3a9",
+          "elevation": 12.687181557416924,
+          "when": "2026-12-28T06:19:01.608Z",
+          "optics": "Optics",
+          "key": "f95828a2b503369bfe7ec0d3000d0661c1e62bb313ff093144312666e917e5a5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "match",
+        "colour": "mixed",
+        "observation": "The kerb lines, end of the yellow markings, garage, stepped solar array and diagonal fence align. The driveway is slightly shifted. The March 2018 sun casts sharp bare-branch shadows. The game has leafy trees and diffuse light. The panels reflect different skies. The garage has convincing buff brick, a ribbed door and closely spaced tile ridges around the stepped panel grid. Fine asphalt, kerbs, yellow lines and the drive crossing read correctly at this scale. The revised road retains the fine asphalt grain and clear drive crossing, with the stepped solar array still legible above the garage. Brick and asphalt are plausible in clear patches. Roof tiles look brighter orange and the array reads pale blue-grey against the deeper blue in the photograph. Reflection limits the panel comparison. The cooler grey asphalt remains plausible between the branch shadows, while the tiles still look too orange and the panels too pale.",
+        "before": {
+          "material": "match",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "match"
+            ],
+            "roof": [
+              "match",
+              "mixed"
+            ],
+            "ground": [
+              "match",
+              "match"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "match"
+          ],
+          "roof": [
+            "match",
+            "mixed"
+          ],
+          "ground": [
+            "match",
+            "match"
+          ]
+        },
+        "priority": "",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

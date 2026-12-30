@@ -1,0 +1,73 @@
+{
+  "id": "commons-50916147",
+  "url": "https://commons.wikimedia.org/wiki/File:20_And_21,_Trinity_Street.jpg",
+  "page": 50916147,
+  "photographer": "Magnus Manske",
+  "date": "date unknown",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "76c11c10dcb041874d53c4f857eeb6ed40f89560a82de3277cb7a6fcb236bdbd",
+  "repoPath": "client/public/trinity/20.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "landmarks/heffers-front": {
+      "name": "Heffers, 20–21 Trinity Street, looking north",
+      "targets": [
+        "w1288648577",
+        "w13864467"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "reference": "heffers-front",
+      "fit": "estimated",
+      "note": "Archive frontage, later shop signs based on 2026 references",
+      "optics": "Optics",
+      "camera": {
+        "pos": [40.9,-334.92],
+        "view": [51.506068462749724,-337.8374152538619],
+        "heading": 74.62,
+        "pitch": 0.315,
+        "vfov": 58.00000000000001,
+        "zoom": 1.3842945302226262,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.594880385339121
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "92c0352fd453ad6ecd98e5ac3588af89286ab432eab4bc0dc7f1c90d1471ace9",
+          "elevation": 3.9748803853391212,
+          "at": "2026-12-28T20:32:56.544Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "c3fd2f3e453b139175950ac21792c23397c7d4b02024d887539cb2c46618f683",
+          "elevation": 3.9748803853391212,
+          "at": "2026-12-28T20:38:57.319Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "6671a5196ea1bef81c2433adc4642dfac993127e2304af0953cbb809e85b1c6b",
+          "elevation": 3.9748803853391212,
+          "at": "2026-12-28T21:04:41.484Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "11646b5150ce7de8ff73376464ff950e76b162567adfd7d48a388cd0357983e1",
+          "elevation": 3.9748803853391212,
+          "at": "2026-12-28T21:27:08.381Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "6d59b60093d5e04292b837f0e2aef84e214a2a857c619ac1b37f02a3745901c1",
+          "elevation": 3.9748803853391212,
+          "at": "2026-12-28T21:42:14.948Z"
+        }
+      ],
+      "review": {
+        "observation": "Land21 retained the turned sign, five-piece glazing rhythm, hanging light and cobalt entrance. The brighter book covers and varied brickwork in the old build looked livelier. The 2017 and undated pre-refit views are historical controls for windows and brick. Use the 23 May 2026 photographs for signs, door and stock."
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "commons-166413971",
+  "url": "https://commons.wikimedia.org/wiki/File:Hills_Road,_tall_trees_and_Homerton_entrances_-_geograph.org.uk_-_7756539.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7756539"
+  ],
+  "page": 166413971,
+  "photographer": "John Sutton",
+  "date": "2024-04-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "3f2b9b9cd1e46a0db29343c9acc05eea6a6fc969a35d8e05437ab17dd08799f9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Hills_Road%2C_tall_trees_and_Homerton_entrances_-_geograph.org.uk_-_7756539.jpg/960px-Hills_Road%2C_tall_trees_and_Homerton_entrances_-_geograph.org.uk_-_7756539.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "courts/ct13": {
+      "name": "Hills Road, tall trees and Homerton entrances",
+      "targets": [
+        "w4235898",
+        "w566807933",
+        "w566807934",
+        "w566807935",
+        "w1392178844",
+        "w1418029867"
+      ],
+      "cameraBlock": "B764",
+      "note": "South by west from the east walk past Rathmore Road, 12.5 m from the unheaded pin. Align both red cycle strips, the Harrison Drive opening and the signal island by w1392178844. The older service drive falls behind the observer. The car hides the lower left kerb.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1358.52,1876.57],
+        "view": [1356.7082635109082,1887.419774693241],
+        "heading": 189.48,
+        "pitch": 0.116,
+        "vfov": 53.37,
+        "zoom": 1.5266554516116753,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 12.957859611511232
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "a43bd0942365a5d8ae170358647f48e6c5b922c0657927a12e49fa09a17af913",
+          "elevation": 11.337859611511231,
+          "at": "2026-12-29T05:24:29.426Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "22f74affd2057e0367aab1acef7d53af7cd2cc63f4b9299d2fad2dbc68a3505b",
+          "elevation": 11.337859611511231,
+          "at": "2026-12-29T05:48:31.114Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 12.957859611511232
+        },
+        {
+          "version": "land130",
+          "sha256": "f3286221674e4357f4d3afb2185b131759bdb2034fb6700bdcb9f1a97d8e6f19",
+          "elevation": 11.337859611511231,
+          "at": "2026-12-29T06:05:29.661Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 12.957859611511232
+        },
+        {
+          "version": "land131",
+          "sha256": "c011b5e3287cc54bf77401d6c0c76f54ac8203b205a934022882f92fbf6a05e0",
+          "elevation": 11.337859611511231,
+          "at": "2026-12-29T06:19:03.756Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 12.957859611511232
+        }
+      ],
+      "review": "ct13"
+    },
+    "courts/ct13-4x": {
+      "name": "Hills Road, Harrison Drive piers and west wall, 4×",
+      "targets": [
+        "w4235898",
+        "w566807933",
+        "w566807934",
+        "w566807935",
+        "w1392178844",
+        "w1418029867"
+      ],
+      "cameraBlock": "B764",
+      "note": "Same position as ct13. Examine the opening, weathered pale brickwork, coping, both pier caps, timber return and board by the south pier. Keep the west cycle strip low in the frame. The crowns and crossing are outside this crop.",
+      "parent": "ct13",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1358.52,1876.57],
+        "view": [1356.4060263904994,1887.364957877562],
+        "heading": 191.08,
+        "pitch": 0.0385,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 12.957859611511232
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "e1c9876411427f3a82efb79eb35bf29469b0a6c3a9d25eea910d41d01841e19b",
+          "elevation": 11.337859611511231,
+          "at": "2026-12-29T05:24:44.259Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "3b6420a8f97226fc812c03a16dc0202a4cccf42ef7640599a599b21a68ac3c5c",
+          "elevation": 11.337859611511231,
+          "at": "2026-12-29T05:48:45.006Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 12.957859611511232
+        },
+        {
+          "version": "land130",
+          "sha256": "b1bd212768bfffc3c78226371da708c69496e03e7e3f47046ad9ace88e7dd667",
+          "elevation": 11.337859611511231,
+          "at": "2026-12-29T06:05:30.555Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 12.957859611511232
+        },
+        {
+          "version": "land131",
+          "sha256": "b9cacce89b727f6907fd9e52a1eb7a7af2e5411bc736ff10f3b8c290d09461cf",
+          "elevation": 11.337859611511231,
+          "at": "2026-12-29T06:19:04.679Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 12.957859611511232
+        }
+      ],
+      "review": "ct13"
+    }
+  }
+}

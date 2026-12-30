@@ -1,0 +1,103 @@
+{
+  "id": "commons-34982668",
+  "url": "https://commons.wikimedia.org/wiki/File:Fitzwilliam_Museum,_Cambridge.jpg",
+  "page": 34982668,
+  "photographer": "Vysotsky (Wikimedia)",
+  "date": "2014-07-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "5d92265824eb89cce6563b8b03867a686362661eaa023f5fb92dde8fdce04d1d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Fitzwilliam_Museum%2C_Cambridge.jpg/500px-Fitzwilliam_Museum%2C_Cambridge.jpg",
+  "inferred": true,
+  "width": 500,
+  "height": 667,
+  "views": {
+    "frontages/fr-fitz": {
+      "name": "Fitzwilliam Museum, south lion flight and side colonnade",
+      "targets": [
+        "w5649709"
+      ],
+      "cameraBlock": "B624-03",
+      "note": "The background masonry at left suggests the south flight, looking NW from inside the museum grounds to p49–50. Align the paw line, inner capitals and stair landing. The earlier front and plinth views conceal this flank. Ground height and exact side are estimates. Local archived thumbnail with no numeric Commons page ID recorded.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [168.05,438.01],
+        "view": [160.7899816524297,429.7460945314614],
+        "heading": 318.7,
+        "pitch": 0.51,
+        "vfov": 73,
+        "zoom": 1.0369829087961406,
+        "viewSize": [500,667],
+        "eyeHeight": 1.62,
+        "eyeY": 6.538781352341176
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "c17447dbe148942e754521c1214e31e4a5a9ee8b90268ace9a22100d958c2d0f",
+          "elevation": 4.918781352341176,
+          "at": "2026-12-29T04:26:20.835Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "72cdb4d9e82616c53ff9f4454bec2f6ee0591fe27bcf9b59e6cbeb6f975a3a68",
+          "elevation": 4.918781352341176,
+          "at": "2026-12-29T04:47:00.559Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "008500b559f995bbc1ef7c93230e4344352732d1993720c91dc014722f5fb3f6",
+          "elevation": 4.918781352341176,
+          "at": "2026-12-29T05:06:00.796Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.538781352341176
+        }
+      ],
+      "review": "fr-fitz"
+    },
+    "frontages/fr-fitz-return": {
+      "name": "Fitzwilliam Museum, lion pair and plinth, 4× control",
+      "targets": [
+        "w5649709"
+      ],
+      "cameraBlock": "B624-03",
+      "note": "Supporting 4× control from a step back and to the right of fr-fitz. Check both carved faces, paws and cap projections, retaining the stair opening and line of sight. Same Vysotsky evidence with different framing. Do not score as a second match.",
+      "parent": "fr-fitz",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [170.2,439.45],
+        "view": [162.18134509836446,431.91998183478444],
+        "heading": 313.2,
+        "pitch": 0.212,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [1280,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.543281326591968
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "cdedf1a89bb3fb7d41f22bdfb4373750c0bdd8c35e173656fda11bea0e472dfa",
+          "elevation": 4.923281326591968,
+          "at": "2026-12-29T04:26:21.890Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "6cb37eb09fd0fea6541ef062f0c9cd27373742db2f5b19972551f23f84053457",
+          "elevation": 4.923281326591968,
+          "at": "2026-12-29T04:47:12.950Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "2f64d73d01236d1b7d2fcc442e5bd0d3f5ced272f28d3a70b4ae3390f1128cfa",
+          "elevation": 4.923281326591968,
+          "at": "2026-12-29T05:06:13.429Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.543281326591968
+        }
+      ],
+      "review": "fr-fitz"
+    }
+  }
+}

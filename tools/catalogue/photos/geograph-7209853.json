@@ -1,0 +1,207 @@
+{
+  "id": "geograph-7209853",
+  "url": "https://www.geograph.org.uk/photo/7209853",
+  "photographer": "Alan Hughes",
+  "date": "2022-06-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "5822e267fc2757afb56b02c743dc76872cd96ad5b086174872d8d834dcbca56b",
+  "repoPath": "client/public/sidney-south/205.jpg",
+  "width": 960,
+  "height": 718,
+  "views": {
+    "courts/ct-foster": {
+      "name": "Foster’s Bank, 3 Sidney Street",
+      "targets": [
+        "w229676053"
+      ],
+      "cameraBlock": "B548",
+      "note": "Targeted control outside the draw. From the Lion Yard side of the Petty Cury mouth align the closed timber portal, tower, paired gables and lower arcade. Oblique camera and field of view estimated. Capture date unknown. Perspective at the right annexe and height of the door head are less certain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [259.61,-150.88],
+        "view": [262.4199033372937,-161.51505727464905],
+        "heading": 14.8,
+        "pitch": 0.382,
+        "vfov": 66.15,
+        "zoom": 1.1782006402419687,
+        "viewSize": [960,718],
+        "eyeHeight": 1.62,
+        "eyeY": 5.071015298068524
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "c5636a5f548118104656d6d9c5ee5d5e7cd0358bba737c194659fec370159ded",
+          "elevation": 3.4510152980685236,
+          "at": "2026-12-29T05:29:14.148Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "7e8e4d34682e39361b074cf9fd793c140165f17ecfc4dabf6e8e197829f0904a",
+          "elevation": 3.4510152980685236,
+          "at": "2026-12-29T05:53:29.807Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 5.071015298068524
+        },
+        {
+          "version": "land130",
+          "sha256": "cbfc86f8dfe281aac233cc288772bdddf47c6f1e712a5426e999529e8d667846",
+          "elevation": 3.4510152980685236,
+          "at": "2026-12-29T06:09:29.732Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 5.071015298068524
+        }
+      ],
+      "review": "ct-foster"
+    },
+    "courts/ct-foster-4x": {
+      "name": "Foster’s Bank, carved portal and timber doors, 4×",
+      "targets": [
+        "w229676053"
+      ],
+      "cameraBlock": "B548",
+      "note": "Same eye aimed at the centre of the portal below the clock. Check the timber leaves, mouldings, carved surround, sign and junction to the last pair of arches. Threshold and crest may just clip. The undated normal-angle source has closed doors. Verbcatcher’s secondary frontal view shows them open.",
+      "parent": "ct-foster",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [259.61,-150.88],
+        "view": [262.5976926844351,-161.46648631149037],
+        "heading": 15.76,
+        "pitch": 0.0826,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,718],
+        "eyeHeight": 1.62,
+        "eyeY": 5.071015298068524
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "57c1e1da6495954c55c89944ebf3fe1405f2105cde03e5c6d29c9dee889377f4",
+          "elevation": 3.4510152980685236,
+          "at": "2026-12-29T05:29:27.163Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "a4403952ef5c08380d5bf0e99d79a44856ea1608a163d02af439cf9292b0c01d",
+          "elevation": 3.4510152980685236,
+          "at": "2026-12-29T05:53:43.556Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 5.071015298068524
+        },
+        {
+          "version": "land130",
+          "sha256": "c13420f6229ce263edc7a0620295a9b1ce73502a03c5fc228273bdde385ed783",
+          "elevation": 3.4510152980685236,
+          "at": "2026-12-29T06:09:44.193Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 5.071015298068524
+        }
+      ],
+      "review": "ct-foster"
+    },
+    "courts/ct-foster-clock": {
+      "name": "Foster’s Bank, tower and dials from the south",
+      "targets": [
+        "w229676053"
+      ],
+      "cameraBlock": "B548",
+      "note": "Supplementary walk or detail control. The credited photo shows the same site from a different angle. Do not count this as a separate reference or grade.",
+      "parent": "ct-foster",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [259.61,-150.88],
+        "view": [262.8077241295808,-161.40494942463368],
+        "heading": 16.9,
+        "pitch": 0.6712,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,600],
+        "eyeHeight": 1.62,
+        "eyeY": 5.071015298068524
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "bebc117b9b7d118e52b0661cd9f8352d19b77dbe588bed0a39c0c7367104a03b",
+          "elevation": 3.4510152980685236,
+          "at": "2026-12-29T05:34:41.889Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "793cad4e9c9cff1d453eb3a8b21d5bc2d6967c18328705956970a617224dbc43",
+          "elevation": 3.4510152980685236,
+          "at": "2026-12-29T05:56:22.069Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 5.071015298068524
+        },
+        {
+          "version": "land130",
+          "sha256": "41fac9e03056725677c267f09ae1077ef19809b590b68068b842871295ac83f4",
+          "elevation": 3.4510152980685236,
+          "at": "2026-12-29T06:12:17.658Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 5.071015298068524
+        }
+      ],
+      "review": "ct-foster"
+    },
+    "courts/ct-foster-side": {
+      "name": "Foster’s Bank, return from Marks & Spencer",
+      "targets": [
+        "w229676053"
+      ],
+      "cameraBlock": "B516",
+      "note": "Supplementary walk or detail control. The credited photo shows the same site from a different angle. Do not count this as a separate reference or grade.",
+      "parent": "ct-foster",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [245.9,-169.5],
+        "view": [256.4998323666669,-166.56000785739818],
+        "heading": 105.502,
+        "pitch": 0.5572,
+        "vfov": 37,
+        "zoom": 2.2932986304795158,
+        "viewSize": [960,600],
+        "eyeHeight": 1.62,
+        "eyeY": 4.821849600374699
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "f40ff9ed721227ddba6ce3c63193d2aa862cada50c37e9e52e18001d528a6140",
+          "elevation": 3.2018496003746986,
+          "at": "2026-12-29T05:34:55.076Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "9577fd0d75902768864fe7c5686c674b81586e39296152b17eb784cbcfb8e749",
+          "elevation": 3.2018496003746986,
+          "at": "2026-12-29T05:56:36.745Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 4.821849600374699
+        },
+        {
+          "version": "land130",
+          "sha256": "e936e8031e6173d732a9fd18d4ee1b42fbacde7791f0f096cc034c22b3dbf1e2",
+          "elevation": 3.2018496003746986,
+          "at": "2026-12-29T06:12:30.803Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 4.821849600374699
+        },
+        {
+          "version": "land131",
+          "sha256": "da5881d9131aac500aaba3cff9a7143822289a9654f6ea58c9b00e3bf121d475",
+          "elevation": 3.2018496003746986,
+          "at": "2026-12-29T06:21:50.095Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 4.821849600374699
+        }
+      ],
+      "review": "ct-foster"
+    }
+  }
+}

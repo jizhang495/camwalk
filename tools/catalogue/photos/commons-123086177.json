@@ -1,0 +1,125 @@
+{
+  "id": "commons-123086177",
+  "url": "https://commons.wikimedia.org/wiki/File:4_Bene%27t_Street%2C_Cambridge.jpg",
+  "page": 123086177,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "8c3b6756da8ee30781d95a62e8d19b1d684606c46b2db9277f1ea8f1dfbdd0b0",
+  "repoPath": "client/public/benet/meat.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "courts/ct-benet-gate": {
+      "name": "Bread and Meat, 4 Bene’t Street, restaurant and gate side",
+      "targets": [
+        "w134519866"
+      ],
+      "context": [
+        "w3993043"
+      ],
+      "cameraBlock": "B557",
+      "note": "From the south kerb of w3993043 looking slightly east of the façade normal. Match the hanging lights, dark shopfront, doorway and two pairs of sash guards. The photo includes the private gate. The physical gate lies farther east on w134519863 in the game. Keep it there and avoid a duplicated opening.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [58.2,3.67],
+        "view": [54.17027284092488,-6.565296723760008],
+        "heading": 338.51,
+        "pitch": 0.376,
+        "vfov": 73,
+        "zoom": 1.0369829087961406,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.526173508167268
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "4d4bbff70198fe2499ed4542a20ff84b19efa7ceaee4282603d1c2e4fb4f9ee6",
+          "elevation": 4.906173508167268,
+          "at": "2026-12-29T05:28:17.172Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "bb749f8d9b08d88836c8daf44490123b212ce3b79b21237f5d2cc4a2f41f8fca",
+          "elevation": 4.906173508167268,
+          "at": "2026-12-29T05:52:34.232Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 6.526173508167268
+        },
+        {
+          "version": "land130",
+          "sha256": "2ed90f09bea6e795a27854390c9e50fd10b3bac55ce185c9e36cf309ed4298d9",
+          "elevation": 4.906173508167268,
+          "at": "2026-12-29T06:08:46.057Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 6.526173508167268
+        },
+        {
+          "version": "land131",
+          "sha256": "6c280fe3ccfac61f4d45ef2e1555d335325131171fa7b71fe97073acd9272a7a",
+          "elevation": 4.906173508167268,
+          "at": "2026-12-29T06:20:20.131Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 6.526173508167268
+        }
+      ],
+      "review": "ct-benet"
+    },
+    "courts/ct-benet-4x": {
+      "name": "Bread and Meat, right door and east jamb at 4×",
+      "targets": [
+        "w134519866"
+      ],
+      "cameraBlock": "B557",
+      "note": "From ct-benet-gate, rotate towards the right-hand entrance and its join to the east continuation. Check depth, glazing, frame edges and the last lamps against the right third of the portrait. The real mapped gate is outside this crop.",
+      "parent": "ct-benet-gate",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [58.2,3.67],
+        "view": [57.30058982521111,-7.293168398664969],
+        "heading": 355.31,
+        "pitch": 0.115,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.526173508167268
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "ec7b0287d46f2b0106840b2aa8719259d634a5c16a57956a3fa2eec7d07e8d43",
+          "elevation": 4.906173508167268,
+          "at": "2026-12-29T05:28:29.776Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "90042d44a65295185839b9d54820b9f82b32570c9eb42f857dc3a2e26163ea1c",
+          "elevation": 4.906173508167268,
+          "at": "2026-12-29T05:52:46.223Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 6.526173508167268
+        },
+        {
+          "version": "land130",
+          "sha256": "666463799a416292cd978db640b9d8fb6e80dff9583fc0ac4cd311c92f075ebc",
+          "elevation": 4.906173508167268,
+          "at": "2026-12-29T06:08:46.988Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 6.526173508167268
+        },
+        {
+          "version": "land131",
+          "sha256": "1e6a00a5d097dad6bb0cb6936f678a112168be0ed7ab12dc951a87632853b35b",
+          "elevation": 4.906173508167268,
+          "at": "2026-12-29T06:20:32.536Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 6.526173508167268
+        }
+      ],
+      "review": "ct-benet"
+    }
+  }
+}

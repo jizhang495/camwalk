@@ -1,0 +1,162 @@
+{
+  "id": "commons-130676864",
+  "url": "https://commons.wikimedia.org/wiki/File:Shell_petrol_station_-_geograph.org.uk_-_4631168.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4631168"
+  ],
+  "page": 130676864,
+  "photographer": "Hugh Venables",
+  "date": "2015-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "c779354b38fa0571818374f9c24ad8cbe5b4bcf3d6bc050e14efecd2a6443115",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/78/Shell_petrol_station_-_geograph.org.uk_-_4631168.jpg",
+  "width": 2560,
+  "height": 1952,
+  "views": {
+    "landmarks/p064-garage": {
+      "name": "Newnham Road, garage forecourt",
+      "targets": [
+        "w206376725",
+        "w430531668"
+      ],
+      "cameraBlock": "B620",
+      "status": "Photo reference",
+      "reference": "p064-garage",
+      "fit": "estimated",
+      "note": "The Shell canopy w430531668 appears in the source but is absent from the game extract.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-312.95,615.9],
+        "view": [-320.7687942126029,608.1626582690844],
+        "heading": 314.7,
+        "pitch": -0.027,
+        "vfov": 45.1,
+        "zoom": 1.8479283876122488,
+        "viewSize": [1180,900],
+        "eyeHeight": 1.62,
+        "eyeY": 4.542031200379134
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fda147030a94870cdb8b89bfb2c4483cdb5f8de65072f4ca8898fa60383b2e04",
+          "elevation": 2.922031200379134,
+          "at": "2026-12-28T18:48:35.776Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "b711085014b47e2875a86d4750ef8381b45d962899fa43d6ced609e2bf9dd15e",
+          "elevation": 2.922031200379134,
+          "at": "2026-12-28T18:55:05.194Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "b0b633e8aa471a342a755c2c81266dcb16ae9c24fc683a544a6384f9ad3120d9",
+          "elevation": 2.922031200379134,
+          "at": "2026-12-28T19:00:42.985Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "d3959a762a0ef8cb6122e38cf35a26ecd58ffdbc7914c73b3b1f873aa6e36da7",
+          "elevation": 2.922031200379134,
+          "at": "2026-12-28T19:10:57.897Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "b449fe009cb49d75417f10e205f73cc33b5b38523f877eb950c288df36685f8d",
+          "elevation": 2.922031200379134,
+          "at": "2026-12-28T19:29:40.432Z"
+        }
+      ],
+      "review": {
+        "observation": "Compared both matched cameras and both 1× and 4× pairs. At 1× the garage sits between the gabled almshouses and the two-storey roadside range. The new north refuge, modelled separately, lines up with the forecourt divider. The angled wall now hides the extraneous tan windows without blocking either approach. Its upper openings read as a staggered screen. At 4× the entrance, shallow shelf cases, filler hoses, smaller grade lettering and stepped grooves are distinct. The lamps no longer glare. In the more distant roundabout view, the red lip and white service bay are visible around the eastern end of the almshouses."
+      }
+    },
+    "landmarks/p064-garage-1x": {
+      "name": "Newnham Road, garage forecourt",
+      "targets": [
+        "w206376725",
+        "w430531668"
+      ],
+      "cameraBlock": "B620",
+      "status": "Walking control",
+      "reference": "p064-garage",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-312.95,615.9],
+        "view": [-320.7687942126029,608.1626582690844],
+        "heading": 314.7,
+        "pitch": -0.027,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.542031200379134
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "d67fce755f1d6965f9bf7859e88556a7e084833884e6cade686f7c1f5f37f3bd",
+          "elevation": 2.922031200379134,
+          "at": "2026-12-28T19:08:18.167Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "62355043817697525a095ad2c772be795dea6597720dcbcb8a1bcadf21c94851",
+          "elevation": 2.922031200379134,
+          "at": "2026-12-28T19:11:10.848Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "155699bbc60515faa4c707da3d60ab223522552592cad8a31fad798ec048f6c9",
+          "elevation": 2.922031200379134,
+          "at": "2026-12-28T19:29:41.267Z"
+        }
+      ]
+    },
+    "landmarks/p064-garage-4x": {
+      "name": "Newnham Road, garage forecourt",
+      "targets": [
+        "w206376725",
+        "w430531668"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "reference": "p064-garage",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-312.95,615.9],
+        "view": [-320.7687942126029,608.1626582690844],
+        "heading": 314.7,
+        "pitch": -0.027,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.542031200379134
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5f1ca7612427635acbb42fe5ef83e6f74fe5f6390d7c95cd55cf0b0532b41739",
+          "elevation": 2.922031200379134,
+          "at": "2026-12-28T19:08:18.836Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "40bbb670e4b5443475f4be65fd539b65a60226cd01defb27e1c3f8c10350114c",
+          "elevation": 2.922031200379134,
+          "at": "2026-12-28T19:11:11.523Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "0b5d94fefe5e3e7b4939fea464f5121adc1345f2527acc9047fc11d33260b54d",
+          "elevation": 2.922031200379134,
+          "at": "2026-12-28T19:29:41.952Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "commons-163322492",
+  "url": "https://commons.wikimedia.org/wiki/File:Anglia_Ruskin_University,_Cambridge_-_geograph.org.uk_-_7523209.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7523209"
+  ],
+  "page": 163322492,
+  "photographer": "David Howard",
+  "date": "2023-06-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "f5f6de3ce7ecd291ff554da745f9353a36ef380de8843055d75f81fc339f59e8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Anglia_Ruskin_University%2C_Cambridge_-_geograph.org.uk_-_7523209.jpg/1280px-Anglia_Ruskin_University%2C_Cambridge_-_geograph.org.uk_-_7523209.jpg",
+  "width": 1280,
+  "height": 821,
+  "views": {
+    "streets-m/mu07": {
+      "name": "Anglia Ruskin University, Cambridge",
+      "targets": [
+        "w135077620",
+        "w134555063"
+      ],
+      "cameraBlock": "B558",
+      "note": "Looking east-north-east across Bradmore Street from East Road. Match the narrow window columns and roof corner of Helmore beyond the blue university sign and tree. Zion Baptist Church’s arched timber door occupies the right edge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1018.16,35.16],
+        "view": [1028.301982002684,30.90086850904634],
+        "heading": 67.22,
+        "pitch": 0.145,
+        "vfov": 39.25,
+        "zoom": 2.151932821822405,
+        "viewSize": [1280,821],
+        "eyeHeight": 1.62,
+        "eyeY": 9.49463067054749
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "ba031ced06c7d06a55802036482f97fb4db12e107eb59e531376d909ae77d11b",
+          "elevation": 7.87463067054749,
+          "at": "2026-12-29T13:29:40.935Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "7028bfd19c7f09841d1707c68b29bff975017d1692e63bf7e7a4c70b1032808d",
+          "elevation": 7.87463067054749,
+          "at": "2026-12-29T14:01:36.450Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 9.49463067054749
+        },
+        {
+          "version": "land158",
+          "sha256": "af091bae9bc90c7616739f6ba4a0ff71bbf0bfac71160ec4215d49d4e41f0824",
+          "elevation": 7.87463067054749,
+          "at": "2026-12-29T14:10:55.358Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 9.49463067054749
+        },
+        {
+          "version": "land159",
+          "sha256": "1e42ead70be7f6e6a6763b9034c9a21db73ef6f11f2cd493f6308834fdd217d0",
+          "elevation": 7.87463067054749,
+          "at": "2026-12-29T14:19:38.021Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 9.49463067054749
+        }
+      ],
+      "review": "mu07"
+    },
+    "streets-m/mu07-4x": {
+      "name": "Anglia Ruskin University, Cambridge · 4×",
+      "targets": [
+        "w135077620",
+        "w134555063"
+      ],
+      "cameraBlock": "B558",
+      "note": "Same stance along East Road. Frame the welcome sign, narrow brown-framed Helmore lights and white lower wall between the tree and Zion’s return.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1018.16,35.16],
+        "view": [1028.2090000340686,30.685896926166194],
+        "heading": 66,
+        "pitch": 0.107,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,821],
+        "eyeHeight": 1.62,
+        "eyeY": 9.49463067054749
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "c732bcd334cb29a9ceffc1c2cf088a8b8013a1743559ec977dfce4687ace956c",
+          "elevation": 7.87463067054749,
+          "at": "2026-12-29T13:29:41.987Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "f3b30ba8dec92659d9554ce4c9905759b688256249a129759c3430d696d570a5",
+          "elevation": 7.87463067054749,
+          "at": "2026-12-29T14:01:37.472Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 9.49463067054749
+        },
+        {
+          "version": "land158",
+          "sha256": "cfaa9e441cd2b8da23e23816ef3acb8026759f283f209d2ebc12f1a929c89f74",
+          "elevation": 7.87463067054749,
+          "at": "2026-12-29T14:10:56.669Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 9.49463067054749
+        },
+        {
+          "version": "land159",
+          "sha256": "29f9e4fdf85f3d8deab6d324f2c72882d9a67a7b8f672b7bd04075a27ad52029",
+          "elevation": 7.87463067054749,
+          "at": "2026-12-29T14:19:38.980Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 9.49463067054749
+        }
+      ],
+      "review": "mu07"
+    }
+  }
+}

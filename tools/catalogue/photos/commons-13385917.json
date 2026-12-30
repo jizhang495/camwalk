@@ -1,0 +1,53 @@
+{
+  "id": "commons-13385917",
+  "url": "https://commons.wikimedia.org/wiki/File:Three_lane_pedestrian_-_cycle_crossing_-_geograph.org.uk_-_712532.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/712532"
+  ],
+  "page": 13385917,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-02-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "6c70241243f4cc8204099aee28d38889b28b7ed79afbd5f56832f839095ef56d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/86/Three_lane_pedestrian_-_cycle_crossing_-_geograph.org.uk_-_712532.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "heldout-100/h-w13-support-2": {
+      "name": "Queen's Road (shared-use path)",
+      "targets": [
+        "w80993449"
+      ],
+      "cameraBlock": "B538-05",
+      "note": "Supporting citation for Queen's Road (shared-use path) (h-w13). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-w13",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-437.43,-249.66],
+        "view": [-436.25,-238.72],
+        "heading": 173.84,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.0242570943385365
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "02eb407705ec7da6cf2253f1c3257125109ffe90213a04e5bc3a2fef38e41eee",
+          "elevation": 2.4042570943385364,
+          "when": "2026-12-27T18:45:44.492Z"
+        }
+      ]
+    }
+  }
+}

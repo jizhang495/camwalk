@@ -1,0 +1,106 @@
+{
+  "id": "commons-116347615",
+  "url": "https://commons.wikimedia.org/wiki/File:K_Block,_Gonville_%26_Caius,_West_Road,_Cambridge.jpg",
+  "page": 116347615,
+  "photographer": "Smb1001",
+  "date": "2022-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "bca7cf8113902706faf63a0e3d2a151fa8b8c7d79d4feda3d97ccd3f36fb8839",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/K_Block%2C_Gonville_%26_Caius%2C_West_Road%2C_Cambridge.jpg/960px-K_Block%2C_Gonville_%26_Caius%2C_West_Road%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "highstreets/hu01": {
+      "name": "K Block, Gonville & Caius, south garden",
+      "targets": [
+        "w206376728"
+      ],
+      "cameraBlock": "B589-03",
+      "note": "From the southwest side of K Lawn, 14.6 m south of the geotag. Fit the double-fanlight gable, link arch, two bay caps and verandah. The 2022 source is also the existing site reference. The model squares the footprint and the handheld lens is estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-421.12,169.16],
+        "view": [-418.3323768210973,158.51908100714772],
+        "heading": 14.68,
+        "pitch": 0.071,
+        "vfov": 63.94,
+        "zoom": 1.2294118105024798,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.467498524188995
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "2d9161ef62ae8013560519fda106f732fa20c450019185f004c58790f3fef85d",
+          "elevation": 3.847498524188995,
+          "at": "2026-12-29T06:25:08.630Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "39863520e188d7a482e3189ac19546156bbf5b4aabf2bab7f873e30cb046d47b",
+          "elevation": 3.847498524188995,
+          "at": "2026-12-29T06:52:45.613Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.467498524188995
+        },
+        {
+          "version": "land133",
+          "sha256": "1cbe36086397f2de15efac4186ae64e4ccd89abac5bce7be1f04203e9291d3e4",
+          "elevation": 3.847498524188995,
+          "at": "2026-12-29T07:15:58.550Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.467498524188995
+        }
+      ],
+      "review": "hu01"
+    },
+    "highstreets/hu01-4x": {
+      "name": "K Block, near bay and copper verandah, 4×",
+      "targets": [
+        "w206376728"
+      ],
+      "cameraBlock": "B589-03",
+      "note": "Same eye as hu01. Centre near (594,355) in Smb1001’s photograph for the near canted bay, shutters, pale brick piers, dormers, copper roof, lattice standards and bench. The far bay clips at this zoom.",
+      "parent": "hu01",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-421.12,169.16],
+        "view": [-416.3169074280841,159.2640259829764],
+        "heading": 25.89,
+        "pitch": 0.0782,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.467498524188995
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "df34a0f627c41a8327bc8d7148b771235107964465f1a67abc1d3e85bfdf19a1",
+          "elevation": 3.847498524188995,
+          "at": "2026-12-29T06:25:09.565Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "49d0d9752487558c70abd773d69ce700438c998fbd6fd9a34a5cde5f17ca65dc",
+          "elevation": 3.847498524188995,
+          "at": "2026-12-29T06:52:59.577Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.467498524188995
+        },
+        {
+          "version": "land133",
+          "sha256": "b0a2aa851246eac880180ba7da30ca5202b962001f19fefa151423b4bd1d0436",
+          "elevation": 3.847498524188995,
+          "at": "2026-12-29T07:16:12.918Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.467498524188995
+        }
+      ],
+      "review": "hu01"
+    }
+  }
+}

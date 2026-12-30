@@ -1,0 +1,79 @@
+{
+  "id": "commons-156927311",
+  "url": "https://commons.wikimedia.org/wiki/File:Up_Adams_Road_-_geograph.org.uk_-_7124354.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7124354"
+  ],
+  "page": 156927311,
+  "photographer": "John Sutton",
+  "date": "2022-03-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "dc6663b2984fd0e5098c01d36ef75d537ec2624ba098afb258b905c763a73395",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Up_Adams_Road_-_geograph.org.uk_-_7124354.jpg/960px-Up_Adams_Road_-_geograph.org.uk_-_7124354.jpg",
+  "width": 960,
+  "height": 1200,
+  "views": {
+    "heldout-100/r-w16": {
+      "name": "Adams Road",
+      "targets": [
+        "w3997909"
+      ],
+      "cameraBlock": "B524",
+      "note": "Partial overlap. The reverse view identifies the red gabled house at number 2 opposite the field. An August 2026 Greater Cambridge Partnership photo shows the signal end of the resurfaced road. The exact foreground segment is uncertain. The photographed end wall catches March sun, while the game shows the darker flank. Compare the gables by hue and trim, as the opposite angles limit the roof comparison.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-912.61,-235.45],
+        "view": [-901.86,-233.12],
+        "heading": 102.23,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.891853805780413
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "4e958e3aec73472305d9bee53eee7b2a8efb52b211f15af6acc55d7d980e5cfe",
+          "elevation": 5.271853805780413,
+          "when": "2026-12-27T18:47:00.414Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "dc88680c1dcfcc068ffb8f4acb8cfff6f3e3924683a35c586afc59307d7a0a77",
+          "elevation": 5.271853805780413,
+          "when": "2026-12-27T19:18:20.236Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The stepped brickwork and eaves are flatter in the game. The uninterrupted new asphalt and double yellow lines agree with the Partnership photograph. Red brick, white windows and a dark roof fit. The March 2022 grey road predates resurfacing. August 2026 shows red asphalt like the game, a little more orange under strong sun.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

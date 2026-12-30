@@ -1,0 +1,161 @@
+{
+  "id": "commons-199952059",
+  "url": "https://commons.wikimedia.org/wiki/File:1331913_II_35-37,_TRINITY_STREET_Cambridge_20260523_0003.jpg",
+  "page": 199952059,
+  "photographer": "Tilman2007",
+  "date": "2026-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "a0faaebac1f1fb03b404b6b240907b50e53f780a1e3da0cacce9b83f4e54224f",
+  "repoPath": "client/public/trinity/aesop.jpg",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "landmarks/trinity35": {
+      "name": "35 Trinity Street, curved window",
+      "targets": [
+        "w1288738592"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "reference": "trinity35",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [51.44,-277.12],
+        "view": [42.230339827784874,-271.1048391948083],
+        "heading": 236.85,
+        "pitch": 0.483,
+        "vfov": 91,
+        "zoom": 0.7540501310017305,
+        "viewSize": [640,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.746080875989521
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "879227ca0c48fa83098ee063b6c63c13cb9214d3ebf10af4e1457318dd26af13",
+          "elevation": 4.126080875989521,
+          "at": "2026-12-28T19:38:50.185Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "355791a8bb1f1bc7dc59f1bd17d9c42c84dce188e9777273e9ce2c1115491f50",
+          "elevation": 4.126080875989521,
+          "at": "2026-12-28T19:41:38.252Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "e1f7fed33dcd31cac751e75150aaa62e32911bdf6668b79c8fdb9ebc4b67b7fc",
+          "elevation": 4.126080875989521,
+          "at": "2026-12-28T19:55:45.870Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "b8ae66e6bdbc22c362eccea6b601cb0bea5efea6337075cdf877cb168a8eaa32",
+          "elevation": 4.126080875989521,
+          "at": "2026-12-28T20:12:34.234Z"
+        }
+      ],
+      "review": {
+        "observation": "land14 preservation review. The copper case survives, but separated pots and a sparse bottle grid replace the asymmetric leafy display visible in Before. Bright bunting is temporary. The smaller pale steps at the window jambs in the supplementary view suggest the new steps are overstated.\nThe seven Land14 captures, including trinity37-gables, show the stepped panels, finials and distinct third head without a visible interruption at the verges. The 1× and 4× views from both ends show no new clipping, duplicated joinery or displacement. The gables read shallower than in the photographs. Their original centres and roof slopes are retained, and the tiny plaques remain approximate. Accepted for this batch."
+      }
+    },
+    "landmarks/trinity35-1x": {
+      "name": "35 Trinity Street, curved window",
+      "targets": [
+        "w1288738592"
+      ],
+      "cameraBlock": "B484",
+      "status": "Walking control",
+      "reference": "trinity35",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [51.44,-277.12],
+        "view": [42.230339827784874,-271.1048391948083],
+        "heading": 236.85,
+        "pitch": 0.483,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.746080875989521
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "3fe6454c4aca5abcc5ee3209c728a428ce0dc02579206b21f47971ec7e68cacc",
+          "elevation": 4.126080875989521,
+          "at": "2026-12-28T19:38:51.118Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "6e26b223770669fd5e8d28ddf9418b070a0c08d456a340ca267a2a6ec8119b8d",
+          "elevation": 4.126080875989521,
+          "at": "2026-12-28T19:41:39.237Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "53a566e0fb06818815ae1a614074e89a5343b52c54ef177be2d47c70e6f80490",
+          "elevation": 4.126080875989521,
+          "at": "2026-12-28T19:55:58.327Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "3801f01d3c20676e5a326666edb7281a42c300bf060b71e902ee13045649385e",
+          "elevation": 4.126080875989521,
+          "at": "2026-12-28T20:12:47.592Z"
+        }
+      ]
+    },
+    "landmarks/trinity35-4x": {
+      "name": "35 Trinity Street, curved window",
+      "targets": [
+        "w1288738592"
+      ],
+      "cameraBlock": "B484",
+      "status": "Zoom control",
+      "reference": "trinity35",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [51.44,-277.12],
+        "view": [42.230339827784874,-271.1048391948083],
+        "heading": 236.85,
+        "pitch": 0.483,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.746080875989521
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5044dcde89cb4c7468d75b54bda8ef49ea635860feeeb6aec5d11b419fbb0aa5",
+          "elevation": 4.126080875989521,
+          "at": "2026-12-28T19:38:51.799Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "87e5101302e27e99b595a725602625650612c7c3a9728da24e59b79ded046209",
+          "elevation": 4.126080875989521,
+          "at": "2026-12-28T19:41:39.936Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "76f83280d03856c072012a46612806927c10590368a8e7beb40b2ba412054f39",
+          "elevation": 4.126080875989521,
+          "at": "2026-12-28T19:55:59.012Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "76f83280d03856c072012a46612806927c10590368a8e7beb40b2ba412054f39",
+          "elevation": 4.126080875989521,
+          "at": "2026-12-28T20:12:48.507Z"
+        }
+      ]
+    }
+  }
+}

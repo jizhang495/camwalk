@@ -1,0 +1,259 @@
+{
+  "id": "commons-13378499",
+  "url": "https://commons.wikimedia.org/wiki/File:Clare_College_-_Old_Court_-_geograph.org.uk_-_712555.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/712555"
+  ],
+  "page": 13378499,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-02-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "f7ae4380428bf74362b04a8ffc8417fe67d2496241e5de86868b9c773eff9d5c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Clare_College_-_Old_Court_-_geograph.org.uk_-_712555.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "architecture/clarebank": {
+      "name": "Old Court from Garret Hostel Bridge, east bank and garden wall",
+      "targets": [
+        "w139308032",
+        "w139308035",
+        "w165739955"
+      ],
+      "cameraBlock": "B504-08",
+      "fit": "estimated",
+      "note": "February leaf cover differs from game season",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-244,-202.93],
+        "view": [-237.92869316156737,-193.75725595726115],
+        "heading": 146.5,
+        "pitch": 0.0318,
+        "vfov": 38.75,
+        "zoom": 2.1819814403134195,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 5.438401353913391
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "b322a030b5fb9eebb933d1bd6dfd2a63657f93f598b415a11a49c8eb3d38ed80",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T23:09:19.490Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "bff9e74abb2ff3e7fbd82c361c80271ea243adcc94910c1b780a2e34d4421efc",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T23:16:16.980Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "b5c433a8fe5ddfa15fc4ffc9ca19c446d7f67f0fa8d1cfb5ad9d6ab914bed732",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T23:35:18.756Z"
+        }
+      ],
+      "review": "clarebank"
+    },
+    "landmarks/clarebank": {
+      "name": "Old Court from Garret Hostel Bridge, east bank and garden wall",
+      "targets": [
+        "w165739955",
+        "w151177822",
+        "w165737393",
+        "w139308035",
+        "w139308031"
+      ],
+      "cameraBlock": "B504-08",
+      "status": "Photo reference",
+      "reference": "clarebank",
+      "fit": "estimated",
+      "note": "February leaf cover differs from game season",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-244,-202.93],
+        "view": [-237.92869316156737,-193.75725595726115],
+        "heading": 146.5,
+        "pitch": 0.0318,
+        "vfov": 38.75,
+        "zoom": 2.1819814403134195,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 5.438401353913391
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "53176bbe9e6d3bd0bf9caf9cd7f28dcb74932087122f015cf4f47ce1ffd2e22f",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T20:16:39.555Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "9d728c6842302cefda673eed18188840de87f1428014e71201cb1921e2e641db",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T20:22:18.001Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "57d0ce8924e83f30a88e407fc0184cfc4bd9c8e6d6ee6bdf97e3fd7b8ea42027",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T20:46:19.725Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "ea67568d64e71b2f632bb2140013a55d24ace0642774dc3ac7e6cb189b6f1d5b",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T21:07:22.414Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "d75e387d0b80447ddc79185c480d216daed2120b75577b166230425d6459e25c",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T21:27:40.082Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "292e5828dbb1a01edde8ee1f6073d39f96a526aa13b47994ad39b79cdadbaf10",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T21:45:06.118Z"
+        }
+      ],
+      "review": {
+        "observation": "Matched the bank walls and range, tower crowns and sashes under different lighting. Planting remains cooler and denser than the winter views. Corrected the square w165739955 return and linked wall in the landing and clearance checks."
+      }
+    },
+    "landmarks/clarebank-1x": {
+      "name": "Old Court from Garret Hostel Bridge, east bank and garden wall",
+      "targets": [
+        "w165739955",
+        "w151177822",
+        "w165737393",
+        "w139308035",
+        "w139308031"
+      ],
+      "cameraBlock": "B504-08",
+      "status": "Walking control",
+      "reference": "clarebank",
+      "fit": "estimated",
+      "note": "February leaf cover differs from game season",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-244,-202.93],
+        "view": [-237.92869316156737,-193.75725595726115],
+        "heading": 146.5,
+        "pitch": 0.0318,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.438401353913391
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "eac037c7964047a587ac3712c81a8bb0167d5283ad90a0f70c63994955038d60",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T20:16:40.364Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "03e8e1457739044e942fc712fc06ac47af832be01b6371242d8223d767ebc554",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T20:22:19.177Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "d8da97720311c70679ed3ed4a1450218d37f8a216978894f5742669eaacf0793",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T20:46:20.837Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "e3980452f06e24ecc05f386bb19a8494ed742b250a544b17ebe3173dfc52d556",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T21:07:23.453Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "fd9fdf87a8a5b8aa090f3bb906df4ed96c6dfc0939d88ffc67c1ef807b88ca5c",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T21:27:40.952Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "ef1df68810fa698cd3aebe65982e3342b3bdef770948cbf99e2775b387560402",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T21:45:06.940Z"
+        }
+      ]
+    },
+    "landmarks/clarebank-4x": {
+      "name": "Old Court from Garret Hostel Bridge, east bank and garden wall",
+      "targets": [
+        "w165739955",
+        "w151177822",
+        "w165737393",
+        "w139308035",
+        "w139308031"
+      ],
+      "cameraBlock": "B504-08",
+      "status": "Zoom control",
+      "reference": "clarebank",
+      "fit": "estimated",
+      "note": "February leaf cover differs from game season",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-244,-202.93],
+        "view": [-237.92869316156737,-193.75725595726115],
+        "heading": 146.5,
+        "pitch": 0.0318,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.438401353913391
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "0b3e901b4377ba5b9446bdb14f4a9652a1108c8a2ad0a08a146c693931821761",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T20:16:41.265Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "3ffc3350c5bdea24afc2541cb4751d7dbc0b8c8334f13ba81ee63960043d7cdf",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T20:22:19.889Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "eca2e2e2e741ccf981d059d82adba5f853938b4b26b436249e402cdd80bd4c4a",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T20:46:30.933Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "e9c2a52d673a10ac16a62918f1ee48a988bf7acbe04f4610fea511cf882e4d13",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T21:07:35.495Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "197cb957153cf88c51dfdce47688388d2fe65a765ec630b0c2ea5cdb64b43bc0",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T21:27:53.425Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "79f1b1802ae826a226482accfa2b038408e68e2c7ef4cf3a82c6f5ade8d75a89",
+          "elevation": 3.8184013539133907,
+          "at": "2026-12-28T21:45:19.301Z"
+        }
+      ]
+    }
+  }
+}

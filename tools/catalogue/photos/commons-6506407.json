@@ -1,0 +1,325 @@
+{
+  "id": "commons-6506407",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Sedgwick_Museum_of_Earth_Sciences,_Downing_Street_-_geograph.org.uk_-_699009.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/699009"
+  ],
+  "page": 6506407,
+  "photographer": "Keith Edkins",
+  "date": "2008-02-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "2ce4c267458d0e1c5a3dfe6f8f2a5ff23bb976078176f3f329f21c0ac4c2f13e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7e/The_Sedgwick_Museum_of_Earth_Sciences%2C_Downing_Street_-_geograph.org.uk_-_699009.jpg",
+  "width": 640,
+  "height": 475,
+  "views": {
+    "frontages/fr-haddon": {
+      "name": "Haddon Library, western arch and museum join on Downing Street",
+      "targets": [
+        "w28343062",
+        "w131636315"
+      ],
+      "cameraBlock": "B557",
+      "note": "Reuse land13 sedgwick. Look east. Inspect x390–500 on the right for the west blind arch, canted bay and banded turret on w28343062 beyond the three gated arches of w131636315. The earlier 4× and east join controls crop this target. The reference has wet asphalt and crossing signals across the lower arch. The crown is cropped.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [240.89,114.88],
+        "view": [251.88973193775934,114.95679386327757],
+        "heading": 90.4,
+        "pitch": 0.19,
+        "vfov": 46.59,
+        "zoom": 1.7821414102653461,
+        "viewSize": [640,475],
+        "eyeHeight": 1.62,
+        "eyeY": 6.438083407928563
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "8051d55dab4260c012ac4b619f83598ba13e128c2286ec777c8508aeffc95302",
+          "elevation": 4.818083407928563,
+          "at": "2026-12-29T04:26:03.731Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "f12d0aa4ecc6386d5e65898135dcfcf36eee9b87478c7dbb8865c7045e4d05f5",
+          "elevation": 4.818083407928563,
+          "at": "2026-12-29T04:46:35.647Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "6c9cc5664d7253390699e3d0176f9908a4f2d34f870fd7fe7ce6c6f30ef035e9",
+          "elevation": 4.818083407928563,
+          "at": "2026-12-29T05:05:36.399Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.438083407928563
+        }
+      ],
+      "review": "fr-haddon"
+    },
+    "frontages/fr-haddon-join": {
+      "name": "Haddon Library, western blind arch and MAA join from the opposite pavement",
+      "targets": [
+        "w28343062",
+        "w131636315"
+      ],
+      "cameraBlock": "B557",
+      "note": "Walking control toward the museum join. Inspect lower gallery, blind arch and turret clear of the first closed gate. Distinct position from the Edkins photograph.",
+      "parent": "fr-haddon",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [254.01,108.68],
+        "view": [258.23724854925786,118.8353123882428],
+        "heading": 157.4,
+        "pitch": 0.411,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,800],
+        "eyeHeight": 1.62,
+        "eyeY": 6.576474180573925
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "2ee3ba73d224180a788fa506a8201e16e0613ac0ab6c4c785921709dae98c5bb",
+          "elevation": 4.956474180573925,
+          "at": "2026-12-29T04:32:29.218Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "94a8a8bb75123e5ffdf209c2311daa03dbcede6784c6fb47a34222123a112247",
+          "elevation": 4.956474180573925,
+          "at": "2026-12-29T04:50:29.357Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "7c2c098e77c3a57ef8ae5a85fb949a2d3eb8c78d5353e1c3424094ad31c5013c",
+          "elevation": 4.956474180573925,
+          "at": "2026-12-29T05:09:22.130Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.576474180573925
+        }
+      ],
+      "review": "fr-haddon"
+    },
+    "frontages/fr-haddon-ends": {
+      "name": "Haddon Library, full Downing Street arcade between MAA and Sedgwick",
+      "targets": [
+        "w28343062",
+        "w131636315",
+        "w40900608"
+      ],
+      "cameraBlock": "B557",
+      "note": "Check all three gates and the eastern join against the previous model. Wider angle than the Edkins photograph. No second match claimed.",
+      "parent": "fr-haddon",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [261.84,104.73],
+        "view": [265.92504619105256,114.94334409569005],
+        "heading": 158.2,
+        "pitch": 0.419,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1440,816],
+        "eyeHeight": 1.62,
+        "eyeY": 6.348681678604486
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "4fa659e9bfa9aba641d8b955782b7a9337c3182a6758a48bf9ebf9b83821e541",
+          "elevation": 4.728681678604486,
+          "at": "2026-12-29T04:32:41.983Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "4c5f93b131dd15e5bc4b6182df65137e04bed8ec70fb5cfbd5bbe367a6d63e4b",
+          "elevation": 4.728681678604486,
+          "at": "2026-12-29T04:50:43.565Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "7c8e0bcc4ac73f708e47caca272f5323ecac32712cdea684e66aac03c45fce88",
+          "elevation": 4.728681678604486,
+          "at": "2026-12-29T05:09:35.822Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.348681678604486
+        }
+      ],
+      "review": "fr-haddon"
+    },
+    "landmarks/sedgwick": {
+      "name": "Sedgwick Museum, Downing Street elevation",
+      "targets": [
+        "w40900608"
+      ],
+      "cameraBlock": "B557",
+      "status": "Photo reference",
+      "reference": "sedgwick",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [240.89,114.88],
+        "view": [251.88973193775934,114.95679386327757],
+        "heading": 90.4,
+        "pitch": 0.19,
+        "vfov": 46.59,
+        "zoom": 1.7821414102653461,
+        "viewSize": [640,475],
+        "eyeHeight": 1.62,
+        "eyeY": 6.438083407928563
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "3a2b43be144e3740f873c89e87b72da6a6320d119e4976b4c5c689501298d69c",
+          "elevation": 4.818083407928563,
+          "at": "2026-12-28T19:38:20.793Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "f248d408fcdcab1c15c198cd34fad0ab9b5e9caaefbc120e7143cda859e754f9",
+          "elevation": 4.818083407928563,
+          "at": "2026-12-28T19:45:44.047Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "7b14f6446ec1337ffca07190e2fe335e370feced27d74c8cb01c9f25cdc89d31",
+          "elevation": 4.818083407928563,
+          "at": "2026-12-28T19:57:47.968Z"
+        }
+      ],
+      "review": {
+        "observation": "land13 preservation review. Possible local loss. The nearest wall used to be darker than the surrounding dressings, closer to this overcast photograph. It now reads paler than the adjoining museum wing. The brighter MAA source supports the buff material. Check local shade at the junction and preserve the new long arcade.\nChecked sedgwick, 1×, 4× and sedgwick-join against both photographs. The join shows normal brick proportions on the octagon, the moulded blind arch beside the three intact gates, and the rounded dormer above. From the west the tall lights now retain visible glass at 4×. No open seam is apparent. The dome is partly hidden from this approach, and the laboratory glass reflects a brighter sky than the overcast source. The farther roofline, tower height and bay spacing remain estimates. The western flanking arch and tower in the photographs would require separate work on the MAA side of the Haddon gates. No further changes to D032."
+      }
+    },
+    "landmarks/sedgwick-1x": {
+      "name": "Sedgwick Museum, Downing Street elevation",
+      "targets": [
+        "w40900608"
+      ],
+      "cameraBlock": "B557",
+      "status": "Walking control",
+      "reference": "sedgwick",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [240.89,114.88],
+        "view": [251.88973193775934,114.95679386327757],
+        "heading": 90.4,
+        "pitch": 0.19,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.438083407928563
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "56e3fd334341bb6b63baa897b39ad1339c9db55d64549bf9265231034624eb10",
+          "elevation": 4.818083407928563,
+          "at": "2026-12-28T19:38:21.679Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "76da69c6bbcedc9f9894849770c96237f0058dd488372def05b192fb5a2dc115",
+          "elevation": 4.818083407928563,
+          "at": "2026-12-28T19:45:44.887Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "04d7d1c5a2c837056e959cb4f2c96e3de05dc6d1c760ca0d5846aae4c1bdffc6",
+          "elevation": 4.818083407928563,
+          "at": "2026-12-28T19:58:00.435Z"
+        }
+      ]
+    },
+    "landmarks/sedgwick-4x": {
+      "name": "Sedgwick Museum, Downing Street elevation",
+      "targets": [
+        "w40900608"
+      ],
+      "cameraBlock": "B557",
+      "status": "Zoom control",
+      "reference": "sedgwick",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [240.89,114.88],
+        "view": [251.88973193775934,114.95679386327757],
+        "heading": 90.4,
+        "pitch": 0.19,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.438083407928563
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "848ecc3b717eb124b9e2b046ae486642ce721697c2000b9fdd326f146dbf70ba",
+          "elevation": 4.818083407928563,
+          "at": "2026-12-28T19:38:22.386Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "cfdfce61095c5c2fe2d4a84a0d390f00d21328cf371f2e063f537fdb13a81bc7",
+          "elevation": 4.818083407928563,
+          "at": "2026-12-28T19:45:45.584Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "9b31d63007140d3d05bf7809c4dfbee7c7c05dd243f2e1f9fdec29ec9a8335bc",
+          "elevation": 4.818083407928563,
+          "at": "2026-12-28T19:58:01.149Z"
+        }
+      ]
+    },
+    "landmarks/sedgwick-join": {
+      "name": "Sedgwick Museum, Downing Street elevation",
+      "targets": [
+        "w40900608"
+      ],
+      "cameraBlock": "B557",
+      "status": "Supporting angle",
+      "reference": "sedgwick",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [271.14,102.5],
+        "view": [275.48041840160755,112.6074610114997],
+        "heading": 156.76,
+        "pitch": 0.452,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.619157345342726
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "bca524497d93f49203e651cc99083a4cf773fd5220cd69c63dafb594eccd72b0",
+          "elevation": 4.999157345342726,
+          "at": "2026-12-28T19:40:42.942Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "3c0bfda2c45773bf94cfc847aece70e44f6bc871451fd892a7af3c16b204e072",
+          "elevation": 4.999157345342726,
+          "at": "2026-12-28T19:45:57.944Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "53b01662710a10ee15d0e28d00155336c848560a6be5f24868d263e32d79c90d",
+          "elevation": 4.999157345342726,
+          "at": "2026-12-28T19:58:02.039Z"
+        }
+      ]
+    }
+  }
+}

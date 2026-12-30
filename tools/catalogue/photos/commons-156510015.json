@@ -1,0 +1,352 @@
+{
+  "id": "commons-156510015",
+  "url": "https://commons.wikimedia.org/wiki/File:A_grey_morning_on_Cherry_Hinton_Road_-_geograph.org.uk_-_7063913.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7063913"
+  ],
+  "page": 156510015,
+  "photographer": "John Sutton",
+  "date": "2022-01-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4a1e9c67a32d43804f77cf72563d0e112ed0e5b95eb647aba0814d17cea1f599",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/3c/A_grey_morning_on_Cherry_Hinton_Road_-_geograph.org.uk_-_7063913.jpg",
+  "width": 1280,
+  "height": 1024,
+  "views": {
+    "landmarks/p036": {
+      "name": "A grey morning on Cherry Hinton Road",
+      "targets": [
+        "w171768719",
+        "w171770879",
+        "w436110096"
+      ],
+      "cameraBlock": "B767",
+      "status": "Photo reference",
+      "reference": "p036",
+      "fit": "close",
+      "note": "Pan right from the projected pavement position to bring the end shop and the gable across Cowper Road left in frame. Follow the terrace eaves. The junction tree and signals are absent in the trial.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2050.583,1829.66],
+        "view": [2060.9837043315924,1826.0787503009713],
+        "heading": 71,
+        "pitch": 0.129,
+        "vfov": 43,
+        "zoom": 1.9479730433192193,
+        "viewSize": [1180,944],
+        "eyeHeight": 1.62,
+        "eyeY": 5.598789489838886
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c5aa37d818838bd2dc1f6abe60fd54964df05ccc081da522ccb1b1241b5dc5f7",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T18:35:01.126Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "208fc5e38be5fd0594d09593885fc61d8ba4cf110a54560f6a995adbd5b8f097",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T18:41:08.526Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "789f1d0bd3c3f3d033a609d07757e47401a06ac5aa47dfb4e460f44933478fe3",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T18:53:50.904Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "576ea7927b5faaf776525fb932536bcfaf3a99da0f5890694fce9c9e4ca51183",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T18:59:22.169Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "5eefbce0d6507f6a30a7d9e6584352a6f4381b090579c2470fccaa707b933e31",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T19:09:58.932Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "7994120d4ccef8e0ac644e2ecffe2ca12aaf8c7e642794f1ea80450fb0284bb3",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T19:21:39.252Z"
+        }
+      ],
+      "review": {
+        "observation": "land10 preservation review. No clear loss. Before exposed the roof more, but a larger bare tree is present in the wet January photo. Retain the tree, bicycles, signal and shopfronts.\nLand9 at 1× and matched framing shows the corner tree, cycles, wall and green signal in their expected order. The paths to the shops remain visible. At 4× the crop shows the birch and upper shopfronts and excludes most of the pavement. The matched view showed a bare join at the trunk, flat red cycle guards, a spindly evergreen above the bins and empty space under the west shop display. The photograph shows dark soil, orange guards with pale marks, a broader evergreen and stacked blue pallets there."
+      }
+    },
+    "landmarks/p036-1x": {
+      "name": "A grey morning on Cherry Hinton Road",
+      "targets": [
+        "w171768719",
+        "w171770879",
+        "w436110096"
+      ],
+      "cameraBlock": "B767",
+      "status": "Walking control",
+      "reference": "p036",
+      "fit": "close",
+      "note": "Pan right from the projected pavement position to bring the end shop and the gable across Cowper Road left in frame. Follow the terrace eaves. The junction tree and signals are absent in the trial.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2050.583,1829.66],
+        "view": [2060.9837043315924,1826.0787503009713],
+        "heading": 71,
+        "pitch": 0.129,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.598789489838886
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4ee682362f5a3be8263ee31427a1d124a3fc7206fe8a748fae55b24540369a93",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T18:35:15.085Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "e9913e7cfe76576b0ad1aa8402148d1ab0cef5a787481952d9b9df1b0566ab2a",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T18:41:21.991Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "d49e20220619df130b48df1d671495d86ede61f0861a5fa5d6340bfe0f59a0ea",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T18:53:51.715Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "d3b2dafd6662b188910796db089745448ff964e6c2f62d4cd42783e91ac6d497",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T18:59:22.988Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "a8e5c222a1e88ad04dba4245706f7887c9b25c1d2d0787bb1179c06be9aa3d69",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T19:09:59.777Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "991daeb152e3e52b15530115ffd31030570d6a3e5153a2413a83ad1d2b8defab",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T19:21:40.055Z"
+        }
+      ]
+    },
+    "landmarks/p036-4x": {
+      "name": "A grey morning on Cherry Hinton Road",
+      "targets": [
+        "w171768719",
+        "w171770879",
+        "w436110096"
+      ],
+      "cameraBlock": "B767",
+      "status": "Zoom control",
+      "reference": "p036",
+      "fit": "close",
+      "note": "Pan right from the projected pavement position to bring the end shop and the gable across Cowper Road left in frame. Follow the terrace eaves. The junction tree and signals are absent in the trial.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2050.583,1829.66],
+        "view": [2060.9837043315924,1826.0787503009713],
+        "heading": 71,
+        "pitch": 0.129,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.598789489838886
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "66da31994bfb04b84a1a7eaa5bb58f9c7139fd89941b8a5b724050cf37d65f9d",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T18:35:15.756Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "c302e8d7dd8f7ecf79ecbd9f55a611d9a7d1468c6dc805ba86b0658ac20a20a5",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T18:41:22.672Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "7bc825c88a15755fff13f9947e8fcfd34ce806154108d81c2f8dad851e6b6c6d",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T18:53:52.381Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "72bf40fcd0062587b36c4dc0a9c3e4b59a806599a3674af504ea88a00dd3cbc7",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T18:59:23.681Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "0cb48009a4dd59c896155000233565fbec2b016d5578bf0e5ba3d81ff83897b0",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T19:10:11.613Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "932226ce4e64b01121c70434ce11cefec07f52de90e8136fe011013d88abec97",
+          "elevation": 3.978789489838886,
+          "at": "2026-12-28T19:21:40.733Z"
+        }
+      ]
+    },
+    "photo-first/p036": {
+      "name": "A grey morning on Cherry Hinton Road",
+      "targets": [
+        "w436110096",
+        "w171768719",
+        "w171770879"
+      ],
+      "cameraBlock": "B767",
+      "fit": "close",
+      "note": "Pan right from the projected pavement position to bring the end shop and the gable across Cowper Road left in frame. Follow the terrace eaves. The junction tree and signals are absent in the trial.",
+      "crop": "contain",
+      "alignment": "The end shop, Cowper Road opening, facing gable and repeated chimneys identify the row. The junction tree and lights are absent.",
+      "light": "Wet January 2022 roofs and asphalt reflect a grey sky. Dry daylight explains much of the lighter road and lower roof contrast in game.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 21
+      },
+      "camera": {
+        "pos": [2050.583,1829.66],
+        "view": [2060.9837043315924,1826.0787503009713],
+        "heading": 71,
+        "pitch": 0.129,
+        "vfov": 43,
+        "zoom": 1.9479730433192193,
+        "viewSize": [1180,944],
+        "eyeHeight": 1.62,
+        "eyeY": 5.598789489838886
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "ce610477a188a7d8c9a9dc0c356c160f75ba6a51d9ed15b8e2969ab94dadb5c0",
+          "elevation": 3.978789489838886,
+          "when": "2026-12-27T21:56:39.792Z",
+          "optics": "Optics",
+          "key": "cd5d86a316c21ef74e0da057d0baeb74d939c203f6751548c9fcf8128bf0a930",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "e30b61a79d75ae9bace64c2e94403145677db37ee579694812a129859f7d0100",
+          "elevation": 3.978789489838886,
+          "when": "2026-12-28T00:51:49.844Z",
+          "optics": "Optics",
+          "key": "cd5d86a316c21ef74e0da057d0baeb74d939c203f6751548c9fcf8128bf0a930",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "ce610477a188a7d8c9a9dc0c356c160f75ba6a51d9ed15b8e2969ab94dadb5c0",
+          "elevation": 3.978789489838886,
+          "when": "2026-12-28T05:32:46.178Z",
+          "optics": "Optics",
+          "key": "cd5d86a316c21ef74e0da057d0baeb74d939c203f6751548c9fcf8128bf0a930",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "e30b61a79d75ae9bace64c2e94403145677db37ee579694812a129859f7d0100",
+          "elevation": 3.978789489838886,
+          "when": "2026-12-28T06:16:55.659Z",
+          "optics": "Optics",
+          "key": "cd5d86a316c21ef74e0da057d0baeb74d939c203f6751548c9fcf8128bf0a930",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The end shop, Cowper Road opening, facing gable and repeated chimneys identify the row. The junction tree and lights are absent. Wet January 2022 roofs and asphalt reflect a grey sky. Dry daylight explains much of the lighter road and lower roof contrast in game. The brick courses and narrow slate rows are plausible. Pale painted sections and a red band break up a largely continuous buff terrace. Grass replaces the paved apron of the near shop. The revised road still looks dry and grass continues to separate the near shop from its paved frontage. The slate grey is credible. The brick is paler, and dark teal and black shop frames lose the light surround and vivid red across the junction. Tenants may have changed. The darker surface is closer to the wet lane near Cowper Road, though it lacks the reflected light along the kerb.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Extend the hard forecourt to the west shop windows at Cowper Road on w171768719 and remove the intervening lawn.",
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Wet morning road, match restricted to substrate rather than specular reflections.",
+            "light": "wet",
+            "photo": {
+              "frames": [
+                [572,934,773,1005]
+              ],
+              "rgb": [97,97,92]
+            },
+            "clean": {
+              "frames": [
+                [690,861,908,921]
+              ],
+              "rgb": [151,144,142],
+              "de00": 19.87
+            },
+            "paced": {
+              "frames": [
+                [690,861,908,921]
+              ],
+              "rgb": [124,122,124],
+              "de00": 11.15
+            }
+          }
+        ]
+      }
+    }
+  }
+}

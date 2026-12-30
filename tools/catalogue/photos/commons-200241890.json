@@ -1,0 +1,108 @@
+{
+  "id": "commons-200241890",
+  "url": "https://commons.wikimedia.org/wiki/File:Romsey_Supermarket,_Mill_Road_-_geograph.org.uk_-_8391534.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8391534"
+  ],
+  "page": 200241890,
+  "photographer": "Hugh Venables",
+  "date": "2026-08-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "9dcfa0b79d8a2aca8e8de296e3f540c0a592022108a2e4f09e6c935299142a13",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Romsey_Supermarket%2C_Mill_Road_-_geograph.org.uk_-_8391534.jpg/1280px-Romsey_Supermarket%2C_Mill_Road_-_geograph.org.uk_-_8391534.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-m/mu08": {
+      "name": "Romsey Supermarket, Mill Road",
+      "targets": [
+        "w129695128"
+      ],
+      "cameraBlock": "B640",
+      "note": "South-west from the flags on the west side of Ross Street across Mill Road. Register the Romsey Terrace corner, nine sashes, fascia and street sign. Check the gable and stack separately. The 262 scaffolding is temporary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2012.1,751.27],
+        "view": [2006.0046998072794,760.4268179822808],
+        "heading": 213.65,
+        "pitch": 0.119,
+        "vfov": 49.32,
+        "zoom": 1.671361089638356,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 11.797207570076004
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "07423ac23e32df6d5d90f3167dedfdc6016c747625065c064492a11c8fbaedd6",
+          "elevation": 10.177207570076003,
+          "at": "2026-12-29T13:29:58.740Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "03c69a1cefa5aff2f223cabaced9ee3d449c75b1b02287cbd9f3016b9d4cc15f",
+          "elevation": 10.177207570076003,
+          "at": "2026-12-29T14:01:52.788Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 11.797207570076004
+        },
+        {
+          "version": "land159",
+          "sha256": "e20ba937a28e707038d0dc3f12043eb3e74f992f8988dee05852555d9f194253",
+          "elevation": 10.177207570076003,
+          "at": "2026-12-29T14:19:53.474Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 11.797207570076004
+        }
+      ],
+      "review": "mu08"
+    },
+    "streets-m/mu08-4x": {
+      "name": "Romsey Supermarket, Mill Road · 4×",
+      "targets": [
+        "w129695128"
+      ],
+      "cameraBlock": "B640",
+      "note": "Same flagged corner. Centre the recessed doors, fascia and upper sashes of 264–268 for joinery, lettering, frosted bands and shelf detail.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [2012.1,751.27],
+        "view": [2005.403624280904,759.9968867432036],
+        "heading": 217.5,
+        "pitch": 0.1,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 11.797207570076004
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "a8e1de5b3123821c3ac280a92335f2c9a9237c96f9f390724666967001799133",
+          "elevation": 10.177207570076003,
+          "at": "2026-12-29T13:29:59.838Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "7b10913ddaa77fcfad355e5cc930f924fc42053b2ed00aaaa01f03f235658fc8",
+          "elevation": 10.177207570076003,
+          "at": "2026-12-29T14:01:54.103Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 11.797207570076004
+        },
+        {
+          "version": "land159",
+          "sha256": "80d8b972e2baa460b535bcb2c46b481a3415e582a5c44ed12b8ba615ca735c59",
+          "elevation": 10.177207570076003,
+          "at": "2026-12-29T14:19:54.476Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 11.797207570076004
+        }
+      ],
+      "review": "mu08"
+    }
+  }
+}

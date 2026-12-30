@@ -1,0 +1,57 @@
+{
+  "id": "ref-1af0ce1246fced3a",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.2078811,0.0773573&heading=269.32&pitch=-6.30&fov=90&pano=CIHM0ogKEICAgIDq3c6ojAE",
+  "photographer": "Simon Folder via Google Maps",
+  "date": "2019-08",
+  "views": {
+    "heldout-100/r-w05": {
+      "name": "Coton Path",
+      "targets": [
+        "w910639927"
+      ],
+      "cameraBlock": "G016",
+      "note": "Close comparison. The panorama is roughly 12 m southwest of the camera looking west from the trail entrance. The path bends right at the motorway fence in both. The ramp photograph looks back towards that bend. Heavy August tree shade and yellow reflected light warm much of the panorama. The game has isolated shadows and a large area of path under open sky.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-2744.37,-431.85],
+        "view": [-2755.37,-431.72],
+        "heading": 269.32,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.798411102294917
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "35d30590e09624c6e7ffc59ebe3b8c8e945187787a8dbd1f82e034aa933f5de0",
+          "elevation": 12.178411102294916,
+          "when": "2026-12-27T18:46:25.663Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "A continuous hard surface turns right in both. The real bend is confined by rough timber rails, leaf litter and dense trees, replaced by low metal posts and clean, abrupt grass edges. Even in dappled sun the path reads as a warm earthy grey compared with the cooler pale game surface. The missing canopy makes the largest difference in brightness.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

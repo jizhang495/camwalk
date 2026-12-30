@@ -1,0 +1,152 @@
+{
+  "id": "commons-157382366",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_in_Copse_Way_-_geograph.org.uk_-_7162311.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7162311"
+  ],
+  "page": 157382366,
+  "photographer": "Mr Ignavy",
+  "date": "2022-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "b0ef667aab501340c366cc7114860ca5c25d88f1ddb4c08a82f07849ce01d6bb",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Houses_in_Copse_Way_-_geograph.org.uk_-_7162311.jpg/960px-Houses_in_Copse_Way_-_geograph.org.uk_-_7162311.jpg",
+  "width": 960,
+  "height": 695,
+  "views": {
+    "frontages/fr15": {
+      "name": "Copse Way, Accordia, looking west from the east end",
+      "targets": [
+        "w161805693",
+        "w161815603",
+        "w161789371",
+        "w134683698"
+      ],
+      "cameraBlock": "B759-U1",
+      "note": "From the paved east approach, 2.58 m east and 6.59 m north of the archive pin. Fit the seven recessed top-floor bays on the north side, broad timber door and low parapet linking to the tall flank at right, and opposing end wall at left. Camera estimated from the 1 m surface survey and photograph. The mapped north row starts about 3 m behind its apparent front, so expect a substantial framing offset in the existing geometry. No recorded heading or lens.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [867.97,1569.29],
+        "view": [858.0967698175273,1564.4403272518748],
+        "heading": 296.16,
+        "pitch": 0.1022,
+        "vfov": 45.35,
+        "zoom": 1.8366047565535564,
+        "viewSize": [960,695],
+        "eyeHeight": 1.62,
+        "eyeY": 9.065275872945787
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "ae74904a7a9c970365a39e605a9f5c670f57bd566bd8bfb2eefda8611ae4257d",
+          "elevation": 7.445275872945786,
+          "at": "2026-12-29T04:23:08.693Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "6aac3a76f0ab8192886711a6722792666fa831b38ee35fba01a3d74467e021ba",
+          "elevation": 7.445275872945786,
+          "at": "2026-12-29T04:43:49.501Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "ae8faaf5f4845ecf9c2f8b49dfc5e0e51b4064e7932fbb5752b429590aa9d506",
+          "elevation": 7.445275872945786,
+          "at": "2026-12-29T05:02:56.358Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 9.065275872945787
+        }
+      ],
+      "review": "fr15"
+    },
+    "frontages/fr-copse-4x": {
+      "name": "Copse Way, north terrace loggias and brick parapet, 4×",
+      "targets": [
+        "w161805693"
+      ],
+      "cameraBlock": "B759-U1",
+      "note": "4× from fr15, aimed at the narrow black-framed light beside the nearest recessed balcony on edge 0, around (295, 277) in the photograph. Check the depth and shadow of the brick reveals, dark balcony guards, glazing and pale brick bond continuing over the openings to the parapet and around the east corner. Keep the camera fixed across builds to see the effect of the mapped setback.",
+      "parent": "fr15",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [867.97,1569.29],
+        "view": [857.2716940340484,1566.7314360553457],
+        "heading": 283.45,
+        "pitch": 0.1823,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.065275872945787
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "d94a42e41ebf1da0d35d41a7dcbc86024e0dd516653644e88ba3ea986fbbd0e6",
+          "elevation": 7.445275872945786,
+          "at": "2026-12-29T04:23:21.245Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "044ebdb603bb6819eec9fd1738b0b274019ba233c48d174c10250d9815b07290",
+          "elevation": 7.445275872945786,
+          "at": "2026-12-29T04:44:02.728Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "8f797c091abf088ab58641cfcdc6a646071b5ce3dd875bb4a267826eb731c085",
+          "elevation": 7.445275872945786,
+          "at": "2026-12-29T05:03:09.909Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 9.065275872945787
+        }
+      ],
+      "review": "fr15"
+    },
+    "frontages/fr-copse-fit": {
+      "name": "Copse Way, terrace, planted garage and eastern villa",
+      "targets": [
+        "w161805693",
+        "w161815603",
+        "w134683698"
+      ],
+      "context": [
+        "w503535807"
+      ],
+      "cameraBlock": "G105",
+      "note": "Diagnostic fit from the east walk near w503535807. Favour the north terrace corner and roof openings, garage and narrow lights at right. The mapped garage gap is wider than the photographed one. Expect the villa corner about 75 px right of the source and the south terrace cropped out at left. Preserve fr15 as primary.",
+      "parent": "fr15",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [874.96,1567],
+        "view": [864.6566059182677,1563.1477188061458],
+        "heading": 290.5,
+        "pitch": 0.0776,
+        "vfov": 35.28,
+        "zoom": 2.4130747837330104,
+        "viewSize": [960,695],
+        "eyeHeight": 1.62,
+        "eyeY": 9.125870250463485
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "54ccb9db78af84f5da0f109ec38aed15698ae9df72325a6408e9c9683cfbdc0b",
+          "elevation": 7.505870250463485,
+          "at": "2026-12-29T04:53:27.853Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "4b2fa8fa2a65e686a39c7f09397601e94992a9f46d7e2c477de9348226d9e846",
+          "elevation": 7.505870250463485,
+          "at": "2026-12-29T05:10:26.160Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 9.125870250463485
+        }
+      ],
+      "review": "fr-copse-fit"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "commons-152380710",
+  "url": "https://commons.wikimedia.org/wiki/File:Panton_Arms_-_geograph.org.uk_-_6689923.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6689923"
+  ],
+  "page": 152380710,
+  "photographer": "Mr Ignavy",
+  "date": "2020-09-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "b144ad3beb55a12d99c0eaac5e5bc393196f15841a8f03ea781a9b4ddef72b56",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Panton_Arms_-_geograph.org.uk_-_6689923.jpg",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-k/kx11": {
+      "name": "Panton Arms from Panton Street",
+      "targets": [
+        "w172029720"
+      ],
+      "cameraBlock": "B702",
+      "note": "North-east from Panton Street. Align the west gable, yard corner, five upper sashes and pantile lean-to. The photographed gates are shut; keep the game entrance open.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [503.6,858.1],
+        "view": [509.69370193366393,848.9421183266184],
+        "heading": 33.64,
+        "pitch": 0.128,
+        "vfov": 57,
+        "zoom": 1.4132405065273945,
+        "viewSize": [800,600],
+        "eyeHeight": 1.62,
+        "eyeY": 7.506867241263383
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "68304eace884321908b950907a4e52d5ffbbb9004fccb733356bd338e4c8b6d6",
+          "elevation": 5.886867241263383,
+          "at": "2026-12-29T12:04:23.295Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "5760a600acbf69865742b97e3b81dd3329e2ef465d9ea312098199c1d3f586e9",
+          "elevation": 5.886867241263383,
+          "at": "2026-12-29T12:25:21.836Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 7.506867241263383
+        },
+        {
+          "version": "land146",
+          "sha256": "ed462f3ac23dddcd1c88fcc4021752e57fd70fa4b824157d22a3eb4bcc308d14",
+          "elevation": 5.886867241263383,
+          "at": "2026-12-29T12:41:32.965Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 7.506867241263383
+        }
+      ],
+      "review": "kx11"
+    },
+    "streets-k/kx11-4x": {
+      "name": "Panton Arms, west corner and yard sign, 4×",
+      "targets": [
+        "w172029720"
+      ],
+      "cameraBlock": "B702",
+      "note": "Same stance. Inspect gable lettering, painted stock, lantern, first upper sash, name board and baskets.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [503.6,858.1],
+        "view": [506.7462515444521,847.5595492876712],
+        "heading": 16.62,
+        "pitch": 0.18,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [800,600],
+        "eyeHeight": 1.62,
+        "eyeY": 7.506867241263383
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "6cc22c2a80f647b5ace3804d1d496da04550ed9b43c3a3f485cbf361c1abd116",
+          "elevation": 5.886867241263383,
+          "at": "2026-12-29T12:04:24.161Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "40fead128cd849c5b9d83ddffa0a3c2bb57762d699c157bb74f9b08ba8761bcb",
+          "elevation": 5.886867241263383,
+          "at": "2026-12-29T12:25:22.747Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 7.506867241263383
+        },
+        {
+          "version": "land146",
+          "sha256": "312967ffceb334ed098ad85a52018e72a02e5c69e088a6ff8a9a3e33f42b0b38",
+          "elevation": 5.886867241263383,
+          "at": "2026-12-29T12:41:33.940Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 7.506867241263383
+        }
+      ],
+      "review": "kx11"
+    }
+  }
+}

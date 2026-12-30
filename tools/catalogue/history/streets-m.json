@@ -1,0 +1,295 @@
+{
+  "batch": "streets-m",
+  "versions": {
+    "land151": {
+      "status": "local",
+      "comparisonRevision": "81eca9860078b0d6128fc5ffc6a0aed935c5fc76",
+      "snapshotHead": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "builtAt": "2026-12-29T13:17:06.301Z",
+      "inputCount": 7743,
+      "inputManifestSha256": "caa0c49366bd59bc10d2dd500ea6b3d7274b036b6075012afde4bd36da5c3b1b",
+      "verificationSha256": "5ada0efa26e181062869b97af11e385ce20057d15c61395cf3bd5756f3dbfcf5",
+      "surveyScriptSha256": "b9feeda673ee1fbdbe9fa625dc0739713c7e02bba61ba3e38b7ca57ab4a4e2af",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land156": {
+      "status": "local",
+      "comparisonRevision": "adb9eb4e82aab3ede1f7bff062af4bbfee08ec6b",
+      "snapshotHead": "c2ad271b0f0379af3aa9a7210df75d269c76eb90",
+      "builtAt": "2026-12-29T13:59:56.318Z",
+      "inputCount": 7761,
+      "inputManifestSha256": "f3c3c2e096833a754755f468d2565d8959f801b4c31c408b5e9e72c0bf8a8d2e",
+      "verificationSha256": "b976d0ca4bf0051938b278b77bb09adf19e58275c3e515cd6b71ff3df78ef867",
+      "surveyScriptSha256": "1ed1b3f25ec55c4bac068c4256d185106582de40aa772e2e8fb0cbda05c29fef",
+      "absoluteEyeScriptSha256": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land158": {
+      "status": "local",
+      "comparisonRevision": "adb9eb4e82aab3ede1f7bff062af4bbfee08ec6b",
+      "snapshotHead": "c2ad271b0f0379af3aa9a7210df75d269c76eb90",
+      "builtAt": "2026-12-29T14:09:19.408Z",
+      "inputCount": 7765,
+      "inputManifestSha256": "c3fc928efad8aefeddfa1e71a90c7f25f6c704b2125ef1bf2b569aa9535b319c",
+      "verificationSha256": "ee2d3b3c84053657fcbdb84cdd5d1a75bfb1d5b825d6372125b0450509364b61",
+      "surveyScriptSha256": "fc55915443483c7a81e13890ef98e250747a77ddf4fd9ce7b6d56114d8c00ae9",
+      "absoluteEyeScriptSha256": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land159": {
+      "status": "local",
+      "comparisonRevision": "adb9eb4e82aab3ede1f7bff062af4bbfee08ec6b",
+      "snapshotHead": "5d61c366b42081bc924bdcbd8f3e0878f9ee49f2",
+      "builtAt": "2026-12-29T14:17:56.731Z",
+      "inputCount": 7765,
+      "inputManifestSha256": "aac1094ce9886ab545c97fabbad4e26364dc3d1701c74853d4abba711649344b",
+      "verificationSha256": "3755ab811b53931096d92420235813022659b511be5189d18c9b3d7ceba0c31f",
+      "surveyScriptSha256": "6e2e3f7e2ceb86176d554c384ede004a86613886b5d617738a8cc0a2c133fbe6",
+      "absoluteEyeScriptSha256": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land160": {
+      "status": "exact",
+      "revision": "adb9eb4e82aab3ede1f7bff062af4bbfee08ec6b",
+      "snapshotHead": "5d61c366b42081bc924bdcbd8f3e0878f9ee49f2",
+      "builtAt": "2026-12-29T14:24:16.147Z",
+      "inputCount": 7765,
+      "inputManifestSha256": "3685f315394ef3d5b993c3057cdc39135ec1b28a9e01cca8b67f7c7e8ea85f6f",
+      "verificationSha256": "7e7aa5061898de46557f0c7e71aacccd480d1461637c64915f262c86d413eecf",
+      "surveyScriptSha256": "81ec2c22bc2afab5b31eca2f1409363dc542f0ddce90a59421ae788f07f4325f",
+      "absoluteEyeScriptSha256": "0db90032ae83d6b8e3befe5d802dbfe826c8a55c32a049b35b5e17f358855f4c",
+      "note": "All recorded verifier source hashes match after allowing LF/CRLF."
+    }
+  },
+  "reviews": {
+    "mu01": {
+      "views": [
+        "mu01",
+        "mu01-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land160",
+      "material": "match",
+      "colour": "match",
+      "observation": "Material / texture match · colour match. Against David Howard’s 2021-10-24 photo and land151, the land160 1× view now has a continuous dark burgundy crown. The three exposed spheres in land159 are gone. The tree is still a little smaller and coarser than in the backlit photo. The 4× view retains the crisp canopy return, soffit, pumps and dark kiosk. The bright background sheds remain a secondary difference.",
+      "before": {
+        "snapshot": "land151",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "Moderate confidence. Keep the road angle and low shop setback. The empty pale apron, exposed sheds and green shop with box displays lose the defining red and white canopy, dark soffit, white columns, pump islands, pylon and entrance tree. Backlight deepens the photo’s shadows. The missing red cycle strip and double yellows also change the approach. Recheck the near canopy corner against the shop ends once built."
+      },
+      "earlier": [
+        {
+          "snapshot": "land159",
+          "material": "mixed",
+          "colour": "match",
+          "observation": "1× — Canopy corner, lamp and kiosk now line up well. The burgundy cycle lanes, double yellows and tan foreground apron restore the approach. The left entrance tree has three conspicuous bare brown spheres between sparse leaf clusters. Bright generic sheds remain exposed behind the forecourt. 4× — The red fascia returns cleanly over the dark soffit and recessed lamps. White columns and islands carry pumps with bent hoses and inset displays. The kiosk’s dark glazing and shelving read correctly, though the repeated pale boxes behind the pumps are distracting. Regression — Land158 had a much fuller crown with overbright purple streaks. Keep land159’s muted burgundy and recover the leaf cover. October backlight deepens the photo’s road and tree shadows. It cannot explain the open spherical forms. The extreme edges of the fitted viewpoint are less certain."
+        }
+      ]
+    },
+    "mu02": {
+      "views": [
+        "mu02",
+        "mu02-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land159",
+      "material": "match",
+      "colour": "match",
+      "observation": "1× — The green lamp and blue turn sign now anchor the foreground, slightly farther right than in the photo. The no-entry sign and rounded double yellows define the corner. Pink-grey paving still has a dark raised-looking seam near the camera, also visible in land151. The right-hand house is cropped more tightly. 4× — Dark blue tiled piers frame the recessed double door and brass pulls. A lettered cream fascia, chilled display and framed side illustration replace blank panels. The gable now has legible, quieter straw courses, with the open upper light and rails retained along the row. Limits — The blue board is still nearly blank, and adjacent glass and displays lack reflections and depth. Direct game sun and the chimney shadow make the gable look brighter and warmer than the cloudy reference. No substantial new loss since land156. This photo already informed the original model.",
+      "before": {
+        "snapshot": "land151",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "High confidence at No. 15 and the stepped shop row. The near lamp and turn sign sit too far away and the right edge differs. Preserve the tiled blue piers, red cut-corner entrance, cream fascia and upper rails. Blank fascia, flat blue side panel and opaque windows with a few boxes lose the lettering, displays and street reflections. The gable reads bright yellow with conspicuous pale joints. Game sunshine explains part of the difference from the cloudy photo."
+      }
+    },
+    "mu03": {
+      "views": [
+        "mu03",
+        "mu03-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land159",
+      "material": "match",
+      "colour": "match",
+      "observation": "1× — The amber wall sign, tan apron and red cycle lane put the garage in context. The newly modelled sign back masks the shutter as in the photo, though it appears wider and flatter. The signal and small front-garden tree by the left terrace are still missing, and its roof edge is very pale. 4× — Brown-red courses, upright bricks and curved shoulders frame the stepped parapet. The outlined fascia lettering and paired lamps read well against the brick. A recessed silver shutter with a wicket door replaces the broad grey stripes. Fine ribs still make visible wavy bands, reduced from land156’s harsh white lines. Motion shimmer cannot be judged from stills. Limits — Close fit on both parapet ends and the sill line. The masonry is cleaner than the overcast photograph, but the relation between brick, lintel and amber board is convincing. No obvious loss from land158. This photo was also a modelling source.",
+      "before": {
+        "snapshot": "land151",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "High confidence on the parapet ends, amber board and threshold. Keep the curved shoulders, stepped coping, board and tall divided lights. At zoom the shutter has coarse dull grey bands and little reveal, where the photo shows fine bright metal ribs in deep shade. Plain coloured rectangles flank it. The brick is smoother and pinker than the mottled brown-red courses. The crossing signal, roadside sign, red cycle strip and tan apron are missing or indistinct even allowing for overcast light."
+      }
+    },
+    "mu04": {
+      "views": [
+        "mu04",
+        "mu04-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land159",
+      "material": "match",
+      "colour": "match",
+      "observation": "1× — The paired boards, spear rails and gravel surface now establish the forecourt. The gable and porch align closely. A parked car hides the central opening and most of the right approach, so those joins are unverified. The dark side fence still conceals the route past the hall visible in the photo. 4× — Muted grey-buff brick replaces the yellow high-contrast joints. A darker arch frames the divided round-headed window. Pale recessed panels, blue-grey hood and small plaque restore the entrance. The two low windows have fewer horizontal bars than land156. The photo is too small and shaded to resolve every division confidently. Limits — Strong backlight and flare darken the real frontage relative to the sunlit neighbour. The wall, doors and hall now have a plausible colour relationship. The board layout better matches 2019 than land156’s large lettering. Current occupancy remains uncertain.",
+      "before": {
+        "snapshot": "land151",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "High confidence on the stepped gable, arch and porch. Keep their proportions, the cross and the hall’s divided windows. The black entrance needs pale recessed panels relative to the window trim. Bright yellow joints dominate the brick at zoom. Strong backlight and flare make the photo’s shaded wall a poor absolute tint target. The level tan court lacks coarse gravel, fine spear rails and the two pale boards visible in 2019. Current signage is uncertain."
+      }
+    },
+    "mu05": {
+      "views": [
+        "mu05",
+        "mu05-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land159",
+      "material": "mixed",
+      "colour": "match",
+      "observation": "① The maroon lattice, mast, bay 11 rails and curved screen align with the photograph. The screen looks opaque at the bend and very clear below. ② Yellow hatching and a drain strip now cross a muted reddish apron. The large rectangular pavers still miss the small interlocking blocks across most of the foreground. Land159 reduces land158's pink cast. Wet reflections in the photo limit value comparisons. ③ The taller crowns frame the stand. The far fence and pale end building remain less distinct. No lost shelter detail at 4×.",
+      "before": {
+        "snapshot": "land151",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The buff range ends near x180 in both views. The park at 4× looks like a wrong turn, but the surveyed stand projects across that sightline. Keep the apron eye and check the bay alignment again once built. ① The whole dark maroon lattice, curved translucent rear screen, posts and black rails are absent. ② A grey path, green lawn and small patch of herringbone replace the broad muted red interlocking apron, inset drain and yellow hatching. ③ A few short trees leave the skyline open where tall crowns rise behind the shelter. The wet photograph limits value comparisons."
+      }
+    },
+    "mu06": {
+      "views": [
+        "mu06",
+        "mu06-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land159",
+      "material": "match",
+      "colour": "match",
+      "observation": "① Both gable peaks now align closely. The pointed window, branching stonework and dark leaded lights hold up at 4×, with simplified smaller tracery. ② The brown-red brick, dormer and darker tiled aisle recover the weathered palette against pale trim. The roof has fewer orange patches under stronger game sunlight. ③ The low pink wall, rails, paved court, sign and shrubs recover the corner. The signal hides more of the east window, the gate stands open and the pink tactile paving and road paint remain absent. No major loss.",
+      "before": {
+        "snapshot": "land151",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The left gable apex is within about 15 px. The high right peak falls about 65 px left and the porch is too low. Keep the red masonry family and buttresses. ① Paired round heads replace a single pointed opening with pale branching tracery. ② The tall repeated arches and shallow pink roof omit the low aisle, three groups of square lights, dormer and mottled tile sweep. Even against adjacent pale trim the game brick looks much redder, and the roof much lighter, than the weathered brown range under cloud. ③ Grass replaces the paved approach, iron rail, low pink wall, blue board and planted gate."
+      }
+    },
+    "mu07": {
+      "views": [
+        "mu07",
+        "mu07-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land159",
+      "material": "match",
+      "colour": "match",
+      "observation": "① Helmore's narrow lights, roof screen and white base now agree. The brick against that base is darker on the shaded game frontage than in direct June sun. ② Paving, low walls, welcome board and the broad tree restore the approach. The board has a blank lower half. The crown is less solid than in land158 and a few leaf tips appear detached against the sky. ③ In comparable shade the pale banded stock, terracotta arch, boarded doors and hinges are convincing. More of the right door shows and the corner pavement beside the steps is missing from the frame. The comparison eye is in the carriageway.",
+      "before": {
+        "snapshot": "land151",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The campus roof corner near (800,130) and church edge near x855 align. The fitted eye lies in the carriageway, suitable only for comparison. ① Broad horizontal lights, dark glass strips and a red base replace narrow brown-framed windows, white plinth and projecting roof screen. ② A lawn fills the paved forecourt. The broad tree, blue and yellow welcome sign and white boundary walls are absent. ③ Zion’s low plain red arch and dark double doors lack the layered terracotta orders, banded pale brick, timber boards, iron hinges and raised steps. The photo has direct sun on Helmore but both portals are shaded. The game’s dark brown brick still contrasts too strongly with the pale trim."
+      }
+    },
+    "mu08": {
+      "views": [
+        "mu08",
+        "mu08-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land159",
+      "material": "match",
+      "colour": "match",
+      "observation": "① Weathered slate courses and the shifted stack bring the silhouette close while retaining all nine sashes. The left ridge is still slightly low. ② The warmer grey fascia, larger name and fine rules align well against the shaded lintels. ③ The left display is now appreciably darker than the trim. Varied stock, recessed doors, roundels and frosted bands give depth. The repeated wording on the lower panes is conspicuous at 4×. The sunlit side return and kerb lack the photograph's wear. No major loss.",
+      "before": {
+        "snapshot": "land151",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The fascia, nine sashes and blue dead-end sign align closely. Keep the buff brick, white heads, recessed entrance and physical shelves. ① The shallow dark roof loses the visible weathered slate slope. The ridge tip sits about 45 px low and the stack about 60 px left. ② The display is very pale and sparse, with uniform boxes and no lower frosted bands or roundels around the glass doors. ③ The fascia is cooler and darker, with smaller central lettering and missing fine rules. Compare the shaded shopfront separately from the strongly lit return. Relative colour check. At Romsey the first white lintel and adjoining brick give similar shaded references. Median sRGB for the lintel was 158/158/162 in game and 146/152/157 in the photo. The corresponding left display was 125/127/131 and 24/24/25. This supports darkening the display locally. It gives no reason to darken the whole scene. The paired lintel patches are 32 × 6 px from (350,233) and (350,226), display patches 30 × 21 from (383,474) and (383,473), in game and photo order. Reflections and stock placement vary."
+      }
+    },
+    "mu09": {
+      "views": [
+        "mu09",
+        "mu09-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land160",
+      "material": "match",
+      "colour": "match",
+      "observation": "Final grades are match for material / texture, match for colour and match for geometry. Geometry improves from mixed. The land159 findings above remain the historical record. The refreshed 1× and 4× panels compare land151, land160 and Mr Ignavy’s 17 April 2022 photograph. 1× confirms the dark shelf is gone. Across x370–1279, y490–585 the silver ribs are continuous, with thin panel joints and dark joists visible only inside the balcony openings. The stagger, tower fold and open terrace agree closely with the photograph. The cool panels still contrast well with the sunlit buff return and shaded brick. The slightly low far tower and missing junction furniture remain secondary differences. 4× covers the terrace and shop below the repaired join. The right soffit edge is clean. Brick piers, pale blinds and navy fascia retain their colour and detail. Brighter mortar, repeated cards and subdued reflections remain visible. No new loss.",
+      "before": {
+        "snapshot": "land151",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "geometry": "mismatch",
+        "observation": "Keep the folded tower, high warm brick return and projecting balconies. Across the main frontage, dark glass and thin cream rails replace large pale grey panels and buff brick. Even the shaded west face in the photo shows bright window reflections and open sky through the terrace. The tower corner aligns well at 80.2°, the far upper setback less certainly. The fascia establishes the tenant in 2022 only."
+      },
+      "earlier": [
+        {
+          "snapshot": "land159",
+          "material": "match",
+          "colour": "match",
+          "geometry": "mixed",
+          "observation": "1× The silver screen, staggered openings, exposed brick and two-storey terrace now identify the corner. The fold and fascia align closely. New loss in 159 versus 156 is a dark continuous shelf cutting across the silver ribs under the highest balcony, roughly x370–1279, y490–585. The photo shows continuous ribs. The far tower corner still falls a little low. The road lacks the island, signals and junction markings. The open top steelwork, seams and removed projecting left bay improve the silhouette. 4× The navy and gold fascia, suspended cards, low glass guard and buff pillars are convincing. Mortar is brighter against the brick, displays repeat and the shop glazing has much less reflected street detail. The back wall and fans are too evenly lit relative to the shaded soffit. The right joist visible through the wall in 156 is gone. Clear April sun lights the high return while the west face is shaded. The tenant is established for 2022 only."
+        }
+      ],
+      "geometry": "match"
+    },
+    "mu10": {
+      "views": [
+        "mu10",
+        "mu10-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land159",
+      "material": "mixed",
+      "colour": "mixed",
+      "geometry": "mixed",
+      "observation": "1× The arch, pale balustrade, orange fitting and greenery recover the crossing. The canopy still reveals brick buildings through large gaps. The left bank occupies much more of the foreground. Its low planting has thinned since 158, exposing a straight grassy edge and repeated tufts. The right curtain of leaves has also thinned. The water is dark blue-green with strong mirror patches against the paler, rippled olive Cam in diffuse May light. Sky and foliage vary, so avoid tuning water tint from this alone. 4× The lining now meets the east springing where 156 exposed a gap. The coping and face still look clean and warm against the weathered grey in the photo. The crest is simplified and the open balusters look angular. Fine carving is unresolved at source size. A long retaining wall, a sunlit grass triangle and hanging foliage remain visible under the arch. This is consistent with the oblique view of the east bank and a game river roughly 1.49 m below the survey. The stills give no evidence of a barrier across the channel.",
+      "before": {
+        "snapshot": "land151",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "geometry": "mismatch",
+        "observation": "Keep the sweep of the deck and rippled Cam. At both scales a tan slab and black rail span an exposed channel. The photographed arch, pale solid shoulders and green banks dominate even in diffuse light. Different sky reflections make the water colour unreliable. The 36.4° fit is 38.6 m from the catalogue tag. Water level, precise bank position and fine carving are uncertain in a 640 × 480 source. Check that vegetation and bridge detail loaded before inferring which assets are absent."
+      }
+    },
+    "mu11": {
+      "views": [
+        "mu11",
+        "mu11-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land159",
+      "material": "match",
+      "colour": "mixed",
+      "geometry": "match",
+      "observation": "1× The hall, gate, colonnade and visible court are present in 158 and 159. The four posts, raised name and diagonal parapet align well. The lobby projects farther left, narrowing the adjacent window. The right wing has a small dark light where the photograph shows broad reflective glazing. The narrow pavers read pink-brown against the grey gate and posts, with much less contrast between blocks and weaker shade beneath the canopy. March sunlight and the lack of matching cast shadow limit brightness comparisons. The new green ledges improve the through-view. Gate decoration and cycle trailers are date-sensitive. 4× The lighter upper window and thinner name improve legibility over 158. The window does overlap the lettering in the source. The vent slots still look wider, the buff brick shows more pale joint contrast and the brown soffit loses the photograph’s reflected light at the far end. Timber joints, downlights and post heads remain distinct. No renewed hall loss.",
+      "before": {
+        "snapshot": "land151",
+        "material": "mismatch",
+        "colour": "mixed",
+        "geometry": "mismatch",
+        "observation": "Preserve the diagonal hall parapet, buff brick family and charcoal frames. The game closes the entrance with glass and brick, with grass in place of the patterned apron. The hall mortar looks much whiter and coarser relative to the faces at 4×. Bright March sun and deep canopy shade limit colour confidence. The 57.2° fit leaves the right corner uncertain. Gate fittings, planting and parked cycles may have changed since 2017."
+      }
+    },
+    "mu12": {
+      "views": [
+        "mu12",
+        "mu12-4x"
+      ],
+      "status": "scored",
+      "snapshot": "land159",
+      "material": "match",
+      "colour": "mixed",
+      "geometry": "match",
+      "observation": "1× Four half dormers, the doorway, lattice shelter, sculpture and crossing now land very close to the reference. The near trunk is still about 200 px left of the photographed trunk. The right background remains much more exposed, the drain reads as a strip of repeated tufts and the parapets look smooth and pale. The shelter roof is less reflective. Leaf cover changes the occlusion. Low January sun and damp road glare complicate the darker asphalt comparison. 4× The former brick wedge through slate is gone. The stepped return, trimmed dormer cheeks and lettering remain clean through 158 and 159. The masonry is less pink, though its pointing is stronger and the lower slate is still cooler against the pale sign and dormer trim. The blinds remain nearly uniform ivory across both rows and the lobby glass lacks the photographed reflections. The sculpture is high contrast black and white compared with the softer steel. No new visible roof or entrance loss.",
+      "before": {
+        "snapshot": "land151",
+        "material": "mixed",
+        "colour": "mixed",
+        "geometry": "mixed",
+        "observation": "Preserve the canted stair bay, cap, warm masonry, slate and sculpture. Against the pale dormer trim the brick looks pinker with stronger mortar, the lower slate bluer and glazing flatter. At 4× brick breaks through the slate skirt at the right return. The 56.7° square crop matches the eaves better than the foreground tree. Allow for low winter sun at 11:03, bare branches and reflective asphalt."
+      }
+    }
+  }
+}

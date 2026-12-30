@@ -1,0 +1,53 @@
+{
+  "id": "commons-128129734",
+  "url": "https://commons.wikimedia.org/wiki/File:Market_Passage_-_geograph.org.uk_-_4332965.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4332965"
+  ],
+  "page": 128129734,
+  "photographer": "N Chadwick",
+  "date": "2014-12-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "4e5dbed37e87449d3ff519703b907c96db0f885a41a7114fb88f87a33244e082",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/94/Market_Passage_-_geograph.org.uk_-_4332965.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "heldout-100/h-e16-support-2": {
+      "name": "Market Passage",
+      "targets": [
+        "w123474941"
+      ],
+      "cameraBlock": "B495",
+      "note": "Supporting citation for Market Passage (h-e16). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-e16",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [183.89,-272.05],
+        "view": [173.91,-267.43],
+        "heading": 245.16,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.1051558709144595
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "acf3bebc554b7d934cc28829f4aa38d513c7298d954269efc647e0bde07bb0fd",
+          "elevation": 3.4851558709144594,
+          "when": "2026-12-27T18:46:08.972Z"
+        }
+      ]
+    }
+  }
+}

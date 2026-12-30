@@ -1,0 +1,189 @@
+{
+  "id": "commons-167113098",
+  "url": "https://commons.wikimedia.org/wiki/File:Golden_Dragon_and_Nutters,_Victoria_Road,_Cambridge_-_geograph.org.uk_-_7785743.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7785743"
+  ],
+  "page": 167113098,
+  "photographer": "Stephen Craven",
+  "date": "2024-04-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ac7e57017a892ef2a6a58f5148d638f5d1ea81d128c33a8fe4ec4096c2404f77",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Golden_Dragon_and_Nutters%2C_Victoria_Road%2C_Cambridge_-_geograph.org.uk_-_7785743.jpg/960px-Golden_Dragon_and_Nutters%2C_Victoria_Road%2C_Cambridge_-_geograph.org.uk_-_7785743.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "entrances/en-dragon": {
+      "name": "Golden Dragon, 175 Victoria Road looking southwest",
+      "targets": [
+        "w136625338"
+      ],
+      "cameraBlock": "B354",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-217.69,-1297.36],
+        "view": [-223.038011580944,-1287.7475719961037],
+        "heading": 209.09,
+        "pitch": 0.0643,
+        "vfov": 45.31,
+        "zoom": 1.8384085809939836,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.434153885841368
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "7d4ca3ddfb2a65b81dcb0b9ae7063967acab66601af2a685fc5a79c4c3dab4a1",
+          "elevation": 10.814153885841367,
+          "at": "2026-12-29T03:42:35.837Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "18d0303aac5e6d9c661e28f31e0d52b3e66bd46a38c5a090a9afe7a5394626f3",
+          "elevation": 10.814153885841367,
+          "at": "2026-12-29T03:48:16.982Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "69d9e92a8302035d1caf77fb8170f4d8dd625ebf34c49a3cf763775956d773a6",
+          "elevation": 10.814153885841367,
+          "at": "2026-12-29T04:11:23.649Z"
+        }
+      ],
+      "review": "en-dragon"
+    },
+    "entrances/en-dragon-entry": {
+      "name": "Golden Dragon, 175 Victoria Road entrance from opposite footway",
+      "targets": [
+        "w136625338"
+      ],
+      "cameraBlock": "B325",
+      "note": "4× control for the entrance, tile joints, glazing and fascia. Use en-dragon for the matched photograph.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-218.47,-1302.79],
+        "view": [-219.91340151386976,-1291.885111551705],
+        "heading": 187.54,
+        "pitch": 0.028,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.537013013659568
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "e1ead094cf2c865455452f2a6785c19aec90f5ae6788b5a21bc7037cd09a65bf",
+          "elevation": 10.917013013659567,
+          "at": "2026-12-29T03:42:53.055Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "0dca072586b9ce8d42dbd622c4a0985e10765ef7eaa52681ee03809e62fe687c",
+          "elevation": 10.917013013659567,
+          "at": "2026-12-29T03:48:32.048Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "01f7cf6953088bfdce64b9922b3450159262b915fee5e3c2cd02842d997a4dc9",
+          "elevation": 10.917013013659567,
+          "at": "2026-12-29T04:11:24.521Z"
+        }
+      ],
+      "review": "en-dragon"
+    },
+    "entrances/en-nutters-4x": {
+      "name": "Golden Dragon, 175 Victoria Road looking southwest · 4×",
+      "targets": [
+        "w136625338"
+      ],
+      "cameraBlock": "B354",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-217.69,-1297.36],
+        "view": [-224.46227622858223,-1288.691881710326],
+        "heading": 218,
+        "pitch": 0.105,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 12.434153885841368
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "319337437b6fbb0207c8fd67063a49200871e20ecc28590da5b9be672d0dcaa2",
+          "elevation": 10.814153885841367,
+          "at": "2026-12-29T04:01:09.179Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "838bc22629668c17bd6e91c00588445f1b1feb06a0aa6c5b7599f505a79ed33b",
+          "elevation": 10.814153885841367,
+          "at": "2026-12-29T04:11:25.373Z"
+        }
+      ],
+      "review": "en-nutters-4x"
+    },
+    "heldout-100/r-n14": {
+      "name": "Victoria Road",
+      "targets": [
+        "w386808585"
+      ],
+      "cameraBlock": "B355",
+      "note": "Partial overlap. The April photo faces across Victoria Road towards the Golden Dragon and Nutters on the right of the eastbound game view. A second view shows the Carpenters Arms on the opposite corner at French’s Road. April cloud and damp patches deepen the road tones. The shops sit in game shade but nearby white façades still read white, so the unpainted upper wall is a clear difference.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-244.45,-1294.65],
+        "view": [-233.83,-1297.51],
+        "heading": 74.93,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.720157712101937
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "2006701c7005506885eaffa26037128da415232cbe3dcd80c74a33174bf0125b",
+          "elevation": 11.100157712101936,
+          "when": "2026-12-27T18:48:25.427Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The right block shows bare brick above a single dark shopfront where the photo has painted brick and separate window surrounds. The pub brick and road asphalt look plausible, but regular paving slabs replace the worn shop forecourt. The red and yellow takeaway and green pub trim are recognisable. Brown upper brick and navy shop paint replace white and grey at Nutters, and the modelled pavement looks too pale even allowing for damp.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

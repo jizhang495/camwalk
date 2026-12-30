@@ -1,0 +1,64 @@
+{
+  "id": "ref-411c4f8f23ef7744",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.2013348,0.0955368&heading=99.37&pitch=-6.30&fov=90&pano=77skUdrePjgdmTNbxWGYcg",
+  "photographer": "Google Street View · 6 Wootton Way",
+  "date": "2026-04",
+  "views": {
+    "heldout-100/r-w23": {
+      "name": "Wootton Way",
+      "targets": [
+        "w3997791"
+      ],
+      "cameraBlock": "B588",
+      "note": "Close comparison. The road runs east towards the same dead end. Both have low brick houses with white fascias. The photograph is about 3 m back and thick gardens obscure the garage fronts. The photograph has bright cloud and shaded fronts. Compare with the window frames and kerbs, allowing for a lighter road in game sunlight.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-1501.52,296.56],
+        "view": [-1490.67,298.35],
+        "heading": 99.37,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.808758673667908
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "cc56e62427516f9367a5fbeaf44d67cb01dd5f18e0f676337b3a1c8a218cc692",
+          "elevation": 5.188758673667908,
+          "when": "2026-12-27T18:45:58.227Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "2caaf6741d4586b2ca10ded887023a24569f884d83a5ba5acb519eaa8aef5d80",
+          "elevation": 5.188758673667908,
+          "when": "2026-12-27T19:18:02.780Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "Red brick and asphalt are credible. The game repeats a dark band under the eaves on almost every bay. In the photograph upper brick continues beside local patches of hanging tile and dense shrubs obscure most drives. The dominant red-brown masonry and pale trim agree. The road looks lighter in game, but the reference is partly blurred and lit by a grey sky.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "id": "commons-154663497",
+  "url": "https://commons.wikimedia.org/wiki/File:Christ%27s_College_-_geograph.org.uk_-_6922991.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6922991"
+  ],
+  "page": 154663497,
+  "photographer": "N Chadwick",
+  "date": "2020-10-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ccc008360f9e01f403f706e91f6dcc1342537512ec9e0569e87803a3e3a18c58",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Christ%27s_College_-_geograph.org.uk_-_6922991.jpg/960px-Christ%27s_College_-_geograph.org.uk_-_6922991.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "landmarks/christsfellows": {
+      "name": "Christ’s College Fellows’ Building from Milton’s Walk",
+      "targets": [
+        "w147487969"
+      ],
+      "cameraBlock": "B501",
+      "status": "Photo reference",
+      "reference": "christsfellows",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [428.19,-185.68],
+        "view": [419.1015125344103,-191.87672458544182],
+        "heading": 304.287,
+        "pitch": 0.1861,
+        "vfov": 40.96,
+        "zoom": 2.0544952184803935,
+        "viewSize": [960,641],
+        "eyeHeight": 6.615,
+        "eyeY": 6.615,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2a00895729cb62da1dcd047effb5a874e3b03c53693d5f79d13f0049e8bb9032",
+          "elevation": 0,
+          "at": "2026-12-28T21:34:08.893Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "c8a142d5340f56911699b4c3d1161073909f8273f4415e3cfffe210eee34f705",
+          "elevation": 0,
+          "at": "2026-12-28T21:39:20.263Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "1cbe388970efc3b044107c0de54d58e4ed16450a75b86baa8901c86c61dc1ed0",
+          "elevation": 0,
+          "at": "2026-12-28T21:49:28.332Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land24",
+          "sha256": "0450cf112ed8672c05a388d28c14b8cafe120cd7fa8085ea5dbdabdf741585b4",
+          "elevation": 0,
+          "at": "2026-12-28T21:54:59.032Z",
+          "script": "a739dd2566d262ebe3d2edbb933151c9644608589a6b851d7ebf607fb0f11440",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": {
+        "observation": "Restored staggered chimneys and roof details, actual window groupings and framing vegetation. The canopy, lawns and parked traffic differ."
+      }
+    },
+    "landmarks/christsfellows-1x": {
+      "name": "Christ’s College Fellows’ Building from Milton’s Walk",
+      "targets": [
+        "w147487969"
+      ],
+      "cameraBlock": "B501",
+      "status": "Walking control",
+      "reference": "christsfellows",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [428.19,-185.68],
+        "view": [419.1015125344103,-191.87672458544182],
+        "heading": 304.287,
+        "pitch": 0.1861,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 6.615,
+        "eyeY": 6.615,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "42161f91907c0f94a66d67d7bdbda607a1e789f86ab09872a069438dea063987",
+          "elevation": 0,
+          "at": "2026-12-28T21:34:11.400Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "79358033c25722b7b62b493b23325c3ce22a8062e181e91171677901065e8fff",
+          "elevation": 0,
+          "at": "2026-12-28T21:39:34.944Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "7e879eb5aa52c81c16fece5c661623beec6eb4a9672fffa306cee57ca77e123e",
+          "elevation": 0,
+          "at": "2026-12-28T21:49:32.003Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land24",
+          "sha256": "f0357aedac1f693d2fc782b9c12e0a23eb224a28d732f44fa72b405f8291e96e",
+          "elevation": 0,
+          "at": "2026-12-28T21:55:12.929Z",
+          "script": "a739dd2566d262ebe3d2edbb933151c9644608589a6b851d7ebf607fb0f11440",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "landmarks/christsfellows-4x": {
+      "name": "Christ’s College Fellows’ Building from Milton’s Walk",
+      "targets": [
+        "w147487969"
+      ],
+      "cameraBlock": "B501",
+      "status": "Zoom control",
+      "reference": "christsfellows",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [428.19,-185.68],
+        "view": [419.1015125344103,-191.87672458544182],
+        "heading": 304.287,
+        "pitch": 0.1861,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 6.615,
+        "eyeY": 6.615,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "81fc445f74dac57c224ee93456c06e7c435f94f0884d4f98267dddc4a18aa5a7",
+          "elevation": 0,
+          "at": "2026-12-28T21:34:12.312Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "413c510b0678e96a494bc0d41a6b22ea742dd7d0702f9f2af74a8d70c5887e79",
+          "elevation": 0,
+          "at": "2026-12-28T21:39:35.922Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "e701ba7a4ef8207af19bdfdf91e8c7afc2112b67629a429b4934eea054fdc547",
+          "elevation": 0,
+          "at": "2026-12-28T21:49:32.883Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land24",
+          "sha256": "722b418d9ec07a0a301cee6ceb22f7603873ee8c24433c1189126c5b439948bf",
+          "elevation": 0,
+          "at": "2026-12-28T21:55:13.872Z",
+          "script": "a739dd2566d262ebe3d2edbb933151c9644608589a6b851d7ebf607fb0f11440",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "heldout-100/h-e01": {
+      "name": "Christ's Lane",
+      "targets": [
+        "w3986778"
+      ],
+      "cameraBlock": "B531",
+      "note": "Partial overlap. The park photograph fixes the end of the Fellows’ Building above the boundary wall. The college’s undated directions also show the lane and grass junction looking along the game route. Cloud and tree shade darken the October view. Sun catches the game’s stonework, so the brightness difference alone says little about tint.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [398.28,-171.64],
+        "view": [405.68,-179.78],
+        "heading": 42.27,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.664105506390333
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "992f7fe373823f9c38c8a55256126a142cc9a3f9a30edf8fa3d78e0706863284",
+          "elevation": 5.044105506390333,
+          "when": "2026-12-27T18:47:09.224Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The brickwork, white bars and drain agree broadly. The ageing on the boundary wall and stone cornice is understated. Thin railings and mature trees are missing beside the grass. Warm stone above the wall reads well. Near the drain the game brick looks dark brown, then clean yellow at the gate. Both real walls show greyer weathered surfaces. The grey lane is plausible.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "id": "commons-135620741",
+  "url": "https://commons.wikimedia.org/wiki/File:Travelodge,_Newmarket_Rd_-_geograph.org.uk_-_5219958.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5219958"
+  ],
+  "page": 135620741,
+  "photographer": "N Chadwick",
+  "date": "2016-06-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.20896223212791,
+  "lon": 0.141611102728944,
+  "recordedHeading": 157,
+  "sha256": "53b8f4441241d6469bcfc2d674e59748b160e11611bca5de1a703b49b0c93c6b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Travelodge%2C_Newmarket_Rd_-_geograph.org.uk_-_5219958.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "photo-first/p042": {
+      "name": "Travelodge, Newmarket Rd",
+      "targets": [
+        "w834716400",
+        "w238100179"
+      ],
+      "cameraBlock": "B453",
+      "fit": "partial",
+      "note": "Shift west along Newmarket Road to centre the tall glazed strip and retain the hotel parapet. The strip may only approximate the illuminated stairwell and the night exposure limits comparison.",
+      "crop": "contain",
+      "alignment": "The hotel parapet and vertical glazed strip correspond approximately. The entrance is the only clear anchor in the dark frontage.",
+      "light": "June night exposure isolates the lit lobby and stairs. Daylight wall and ground colour cannot be recovered.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 32
+      },
+      "camera": {
+        "pos": [1633.9,-567.3],
+        "view": [1636.9320109139871,-556.7261213446784],
+        "heading": 164,
+        "pitch": 0.214,
+        "vfov": 33.3,
+        "zoom": 2.5657668259484097,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 8.88527519941329
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "bd99e4323ae42a756584f91546ec8c97be658c05a30a8a36e3e9bb36cb44e1aa",
+          "elevation": 7.265275199413289,
+          "when": "2026-12-27T22:07:27.456Z",
+          "optics": "Optics",
+          "key": "e93f2c43f7dc6edfb9d1ccc1edd777c20bfaa70bdbc7d5e30dc248dee3187170",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "d15b536b232635aee8e0201e12f4417d8fd690e131569bea406c1cb039e1fb64",
+          "elevation": 7.265275199413289,
+          "when": "2026-12-28T00:52:04.025Z",
+          "optics": "Optics",
+          "key": "e93f2c43f7dc6edfb9d1ccc1edd777c20bfaa70bdbc7d5e30dc248dee3187170",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "bd99e4323ae42a756584f91546ec8c97be658c05a30a8a36e3e9bb36cb44e1aa",
+          "elevation": 7.265275199413289,
+          "when": "2026-12-28T05:32:59.844Z",
+          "optics": "Optics",
+          "key": "e93f2c43f7dc6edfb9d1ccc1edd777c20bfaa70bdbc7d5e30dc248dee3187170",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "d15b536b232635aee8e0201e12f4417d8fd690e131569bea406c1cb039e1fb64",
+          "elevation": 7.265275199413289,
+          "when": "2026-12-28T06:17:09.779Z",
+          "optics": "Optics",
+          "key": "e93f2c43f7dc6edfb9d1ccc1edd777c20bfaa70bdbc7d5e30dc248dee3187170",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mismatch",
+        "colour": "unverified",
+        "observation": "The hotel parapet and vertical glazed strip correspond approximately. The entrance is the only clear anchor in the dark frontage. June night exposure isolates the lit lobby and stairs. Daylight wall and ground colour cannot be recovered. Two broad, subdivided glazed bays over a recessed entrance read as one narrow strip of dark panes. Grass extends to the base where the photograph shows an illuminated landing and steps. The revised glass makes the floor divisions clearer, but the narrow strip still lacks the paired bays and entrance steps. The yellow and white light comes from inside. The exterior finish and paving are lost in darkness. More panes now read pale grey, though the night photograph only shows the glow of the lit interior clearly.",
+        "before": {
+          "material": "mismatch",
+          "colour": "unverified",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mismatch",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mismatch",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mismatch",
+            "unverified"
+          ]
+        },
+        "priority": "Model the paired stair glazing and recessed entrance with a hard landing at the foot of the glass.",
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p042": {
+      "name": "Travelodge, Newmarket Rd",
+      "targets": [
+        "w834716400",
+        "w238100179"
+      ],
+      "cameraBlock": "B453",
+      "fit": "partial",
+      "note": "Shift west along Newmarket Road to centre the tall glazed strip and retain the hotel parapet. The strip may only approximate the illuminated stairwell and the night exposure limits comparison.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1633.9,-567.3],
+        "view": [1636.9320109139871,-556.7261213446784],
+        "heading": 164,
+        "pitch": 0.214,
+        "vfov": 33.3,
+        "zoom": 2.5657668259484097,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 8.88527519941329
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "57d69bb69f8fa90817876265fa125f9c1c8d6ec4cba1404286bf70f737ff156e",
+          "elevation": 7.265275199413289,
+          "when": "2026-12-28T15:42:52.705Z",
+          "optics": "Optics",
+          "key": "e93f2c43f7dc6edfb9d1ccc1edd777c20bfaa70bdbc7d5e30dc248dee3187170",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region4",
+          "sha256": "57d69bb69f8fa90817876265fa125f9c1c8d6ec4cba1404286bf70f737ff156e",
+          "elevation": 7.265275199413289,
+          "when": "2026-12-28T16:24:08.577Z",
+          "optics": "Optics",
+          "key": "e93f2c43f7dc6edfb9d1ccc1edd777c20bfaa70bdbc7d5e30dc248dee3187170",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "The night photograph supports the massing and glazing. A daytime game view cannot verify night colours."
+      }
+    },
+    "regional-second/p042-east": {
+      "name": "Travelodge, Newmarket Rd",
+      "targets": [
+        "w834716400",
+        "w238100179"
+      ],
+      "cameraBlock": "B453",
+      "fit": "partial",
+      "note": "steps off Newmarket Road",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1658.2,-580.2],
+        "view": [1661.4160887519502,-569.6806476844066],
+        "heading": 163,
+        "pitch": 0.2,
+        "vfov": 33.3,
+        "zoom": 2.5657668259484097,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 8.871962114248728
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "000bf730c76ad2a46d542cac9651a491ca185151840d86a5afdce78d085f7928",
+          "elevation": 7.251962114248728,
+          "when": "2026-12-28T15:48:04.899Z",
+          "optics": "Optics",
+          "key": "ed4690fbf53fcaf34202bd58505bb714b71d9cdac44eb512878db384379d5d56",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region4",
+          "sha256": "092fde1b1c3f4ccfa623b61d1a511c9be06da75ce3eb4e25387f55f5be8d6180",
+          "elevation": 7.251962114248728,
+          "when": "2026-12-28T16:24:10.212Z",
+          "optics": "Optics",
+          "key": "ed4690fbf53fcaf34202bd58505bb714b71d9cdac44eb512878db384379d5d56",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p042-steps": {
+      "name": "Travelodge, Newmarket Rd",
+      "targets": [
+        "w834716400",
+        "w238100179"
+      ],
+      "cameraBlock": "B462",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1665.38,-556.85],
+        "view": [1667.1576420321371,-545.9945871195251],
+        "heading": 170.7,
+        "pitch": -0.025,
+        "vfov": 52,
+        "zoom": 1.573253471200733,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.172591750025745
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "01fdb75ad153fcc574da765323d42af0d467ad32f2b6a15ce39c6455d91697e0",
+          "elevation": 7.552591750025745,
+          "when": "2026-12-28T16:08:50.956Z",
+          "optics": "Optics",
+          "key": "8650141b1951650a552055152b1e65f45958cb6033f4aad018d6c24e1fa8cb25",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region4",
+          "sha256": "3b83ff6916eb47cbfc679aa29dc6be0f35ef1764e4c38aebab7c62251afd09c3",
+          "elevation": 7.552591750025745,
+          "when": "2026-12-28T16:24:11.026Z",
+          "optics": "Optics",
+          "key": "8650141b1951650a552055152b1e65f45958cb6033f4aad018d6c24e1fa8cb25",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p042-door": {
+      "name": "Travelodge, Newmarket Rd",
+      "targets": [
+        "w834716400",
+        "w238100179"
+      ],
+      "cameraBlock": "B462",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1661.9,-554.6],
+        "view": [1669.4997065218456,-546.6473613949947],
+        "heading": 136.3,
+        "pitch": -0.13,
+        "vfov": 71,
+        "zoom": 1.0757527621027676,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.22656457066536
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "9ba8b794407429f7909aa2a120134385c07ef4f544ff4917d29ab118ce4398a7",
+          "elevation": 7.60656457066536,
+          "when": "2026-12-28T16:08:51.734Z",
+          "optics": "Optics",
+          "key": "823200f5a449648d725dca0136f0e8aff6a302ff8ebd26c414876653a31ac951",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region4",
+          "sha256": "3383b6f452b19d41aa4d5d675d6f9ab6b32b3e72681a6c0cd6da76fd5dd07468",
+          "elevation": 7.60656457066536,
+          "when": "2026-12-28T16:24:09.427Z",
+          "optics": "Optics",
+          "key": "823200f5a449648d725dca0136f0e8aff6a302ff8ebd26c414876653a31ac951",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

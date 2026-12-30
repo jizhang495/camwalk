@@ -1,0 +1,53 @@
+{
+  "id": "commons-132194640",
+  "url": "https://commons.wikimedia.org/wiki/File:Reiss,_Trinity_St_-_geograph.org.uk_-_4806478.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4806478"
+  ],
+  "page": 132194640,
+  "photographer": "N Chadwick",
+  "date": "2015-04-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "48f4127e237dae9eb327a43bd97d1ddec06069fe5d464723f89f0ac1ad91c68f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/68/Reiss%2C_Trinity_St_-_geograph.org.uk_-_4806478.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "heldout-100/h-n19-support-1": {
+      "name": "Trinity Street",
+      "targets": [
+        "w5094873"
+      ],
+      "cameraBlock": "B484",
+      "note": "Supporting citation for Trinity Street (h-n19). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-n19",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [40.26,-347.32],
+        "view": [43.26,-336.74],
+        "heading": 164.17,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.542946224390678
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "53479f8b9580d6efa19995cbe444a268adc4ef2a9b6bc2db89c0309f2d72404c",
+          "elevation": 3.922946224390678,
+          "when": "2026-12-27T18:45:50.897Z"
+        }
+      ]
+    }
+  }
+}

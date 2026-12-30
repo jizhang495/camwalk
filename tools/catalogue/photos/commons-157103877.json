@@ -1,0 +1,161 @@
+{
+  "id": "commons-157103877",
+  "url": "https://commons.wikimedia.org/wiki/File:Davey_Rd,_Rustat_Rd_junction_-_geograph.org.uk_-_7142744.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7142744"
+  ],
+  "page": 157103877,
+  "photographer": "N Chadwick",
+  "date": "2021-06-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.19349179870158,
+  "lon": 0.14189185204855811,
+  "recordedHeading": 270,
+  "sha256": "6aab0b1938e3efd303d02ac84fb098bcda20a4ee467f2753a7cacb20e47003e9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/91/Davey_Rd%2C_Rustat_Rd_junction_-_geograph.org.uk_-_7142744.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "photo-first/p050": {
+      "name": "Davey Rd, Rustat Rd junction",
+      "targets": [
+        "w3709354"
+      ],
+      "cameraBlock": "B701",
+      "fit": "partial",
+      "note": "Advance along Davy Road toward Rustat Road, just right of the centre line. Estimate the distance using the kerb returns, roundel and path opening. The opposing hedges and trees are absent in the trial.",
+      "crop": "contain",
+      "alignment": "The junction and opening onto the path correspond. Summer foliage hides most buildings in the photograph and the game exposes the full gap.",
+      "light": "June foliage shades the margins. The road is open to the sky in both views, with stronger directional light in the game.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 48
+      },
+      "camera": {
+        "pos": [1644.7,1152.63],
+        "view": [1633.8138347449838,1151.0515811580972],
+        "heading": 278.25,
+        "pitch": -0.082,
+        "vfov": 43.329,
+        "zoom": 1.9316905791200905,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 12.955276764631272
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "3e4d6b0c8c7b8c59370fd4e56172bc9991c84a351388c8e47cd8d873ab66296a",
+          "elevation": 11.33527676463127,
+          "when": "2026-12-27T21:57:07.535Z",
+          "optics": "Optics",
+          "key": "1ee7d26d81879a3c799e7b2c62b735232691ddb4a37e921d0f72f36ce675d344",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "368d4ac8ca5d7f93e2ab6b7ab3acb2856ccd03a5e3a4e225b601bda31d9e655f",
+          "elevation": 11.33527676463127,
+          "when": "2026-12-28T00:52:22.155Z",
+          "optics": "Optics",
+          "key": "1ee7d26d81879a3c799e7b2c62b735232691ddb4a37e921d0f72f36ce675d344",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "1761560013abff974c05c5c95118ee9206594f6b4e4170a43fac726e17ddba0f",
+          "elevation": 11.33527676463127,
+          "when": "2026-12-28T05:33:16.568Z",
+          "optics": "Optics",
+          "key": "1ee7d26d81879a3c799e7b2c62b735232691ddb4a37e921d0f72f36ce675d344",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "3228089bdb1e7af0435621784127309d2896a5d762e0957deec447273c00309d",
+          "elevation": 11.33527676463127,
+          "when": "2026-12-28T06:17:28.072Z",
+          "optics": "Optics",
+          "key": "1ee7d26d81879a3c799e7b2c62b735232691ddb4a37e921d0f72f36ce675d344",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The junction and opening onto the path correspond. Summer foliage hides most buildings in the photograph and the game exposes the full gap. June foliage shades the margins. The road is open to the sky in both views, with stronger directional light in the game. The asphalt and the narrow path are plausible. The game has coarse mottling, angular kerb returns and no roundel, give-way paint or double yellows. Too little wall is exposed for a finish comparison. The revised asphalt still shows coarser mottling than the photograph and lacks the roundel and curved double yellows. The asphalt is lighter and warmer than the more neutral grey photograph. Missing white and yellow markings reduce contrast. The shaded building fragments do not establish a wall colour. The darker, less pink asphalt now closely matches the neutral grey approach, though the crossing road brightens more in the photograph.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "match"
+          ]
+        },
+        "priority": "Restore the mini-roundabout roundel and approach markings at the Rustat Road junction after confirming the current layout.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "East check, approach behind give-way line.",
+            "light": "check",
+            "photo": {
+              "frames": [
+                [518,548,777,650]
+              ],
+              "rgb": [123,121,122]
+            },
+            "clean": {
+              "frames": [
+                [569,624,861,724]
+              ],
+              "rgb": [153,146,144],
+              "de00": 9.75
+            },
+            "paced": {
+              "frames": [
+                [569,624,861,724]
+              ],
+              "rgb": [125,123,125],
+              "de00": 1
+            }
+          }
+        ]
+      }
+    }
+  }
+}

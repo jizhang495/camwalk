@@ -1,0 +1,111 @@
+{
+  "id": "commons-159033344",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Octagon,_St_Chads_-_geograph.org.uk_-_7333958.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7333958"
+  ],
+  "page": 159033344,
+  "photographer": "Hugh Venables",
+  "date": "2022-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "3b2fda2c66d8f89f46aa016fc9485f00f69a32d8cb5aedb3c81d5bc4b0815eb5",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/The_Octagon%2C_St_Chads_-_geograph.org.uk_-_7333958.jpg/960px-The_Octagon%2C_St_Chads_-_geograph.org.uk_-_7333958.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "highstreets/hu08": {
+      "name": "St Chad’s, The Octagon from the south footway in April 2022",
+      "targets": [
+        "w1352390822",
+        "w157592037",
+        "w157592036"
+      ],
+      "cameraBlock": "B538-04",
+      "note": "Superseded historical draw. The College replaced the Octagon in 2022–23. Keep the April 2022 photograph for provenance only. From the woodland verge about 1.8 m southwest of the w157592036 centreline and 17.1 m northeast of the pin, fit the former roof cap, low brick eaves and path bend.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-771.35,145.29],
+        "view": [-777.656195097484,136.27712568641562],
+        "heading": 325.02,
+        "pitch": 0.044,
+        "vfov": 43.78,
+        "zoom": 1.9097489090622657,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.304408562797817
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "ee8aa8c56d5ef4e854173bb5881af16223b655fb974994447ea2f7a064b0baae",
+          "elevation": 4.684408562797817,
+          "at": "2026-12-29T06:28:01.923Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "e473249d222dd31dfe180e034b6d9e79edc04e573e2117e7b86d4d7e80807f93",
+          "elevation": 4.684408562797817,
+          "at": "2026-12-29T06:56:45.314Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 6.304408562797817
+        },
+        {
+          "version": "land133",
+          "sha256": "612c8fde5b8c29a6c47eab557e17d80ecbc7fc979df0a3399c7e1032b38820a1",
+          "elevation": 4.684408562797817,
+          "at": "2026-12-29T07:19:04.697Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 6.304408562797817
+        }
+      ],
+      "review": "hu08"
+    },
+    "highstreets/hu08-4x": {
+      "name": "St Chad’s, The Octagon roof and garden lights in April 2022, 4×",
+      "targets": [
+        "w1352390822"
+      ],
+      "cameraBlock": "B538-04",
+      "note": "Superseded historical control. Same eye as hu08. Aim near (404,261) in the April 2022 photograph at the former roof and tall curtained window. Omit from present-day model assessment.",
+      "parent": "hu08",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-771.35,145.29],
+        "view": [-778.486626439089,136.91930331042295],
+        "heading": 319.55,
+        "pitch": 0.1174,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.304408562797817
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "9a63e9324cd8dc85ddb509e490aa30a0ad8bdf0ea37b0ebf94164377da948e4b",
+          "elevation": 4.684408562797817,
+          "at": "2026-12-29T06:28:02.819Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "fb91b840706ddbb6277a3ff207e4c4c766a89004baceefe00f51225baf2e3c3f",
+          "elevation": 4.684408562797817,
+          "at": "2026-12-29T06:57:00.123Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 6.304408562797817
+        },
+        {
+          "version": "land133",
+          "sha256": "af0d4178fd7b32247375e6f8599eb5dcf3f4fcb2698caf2e9f3bdc0fc28cfea4",
+          "elevation": 4.684408562797817,
+          "at": "2026-12-29T07:19:05.578Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 6.304408562797817
+        }
+      ],
+      "review": "hu08"
+    }
+  }
+}

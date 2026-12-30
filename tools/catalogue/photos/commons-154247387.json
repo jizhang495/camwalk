@@ -1,0 +1,130 @@
+{
+  "id": "commons-154247387",
+  "url": "https://commons.wikimedia.org/wiki/File:Halfords,_Cambridge_Retail_Park_-_geograph.org.uk_-_6883140.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6883140"
+  ],
+  "page": 154247387,
+  "photographer": "Hugh Venables",
+  "date": "2021-06-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "c2d52e17db05b70a26e5f117a7d8177e21571b63db1e7800ca38b5f0da66d814",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Halfords%2C_Cambridge_Retail_Park_-_geograph.org.uk_-_6883140.jpg/960px-Halfords%2C_Cambridge_Retail_Park_-_geograph.org.uk_-_6883140.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "collegelanes/ix-half": {
+      "name": "Halfords and Furniture Village, Cambridge Retail Park",
+      "targets": [
+        "w42232572",
+        "w42232570"
+      ],
+      "context": [
+        "w1361715777"
+      ],
+      "cameraBlock": "B444",
+      "note": "Supplementary control from the car park aisle beside w1361715777. The Halfords centre is southeast, left of the image centre. Fit the entrance and canopy against the adjoining silver Furniture Village parapet. The yellow van masks the lower right display. Preserve the adjoining model.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1983.4,-664.5],
+        "view": [1987.2810386401643,-654.2074036767416],
+        "heading": 159.34,
+        "pitch": 0.0092,
+        "vfov": 53.1,
+        "zoom": 1.5356623613653386,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.623460155129434
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "6d7df60bf6b9e3a3016d9410401d3eefb584fc8a62451de09f5e1d22b35eed71",
+          "elevation": 5.003460155129434,
+          "at": "2026-12-29T07:58:06.603Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "dd03ef1b1cfd4fc9b8fae0dab5beeec9e38f44c689333b283982554d29eab3ff",
+          "elevation": 5.003460155129434,
+          "at": "2026-12-29T08:29:44.782Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.623460155129434
+        },
+        {
+          "version": "land138",
+          "sha256": "7ed8b1d28689ef0d40b56eec166e30a50c9e7ecde6325e7a5711a99fe4794993",
+          "elevation": 5.003460155129434,
+          "at": "2026-12-29T08:54:04.253Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.623460155129434
+        },
+        {
+          "version": "land139",
+          "sha256": "7b9b4a1f6c87cdc8e130d41061a51de6bd56250d44620860944c1887fcdd8791",
+          "elevation": 5.003460155129434,
+          "at": "2026-12-29T09:06:06.458Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 6.623460155129434
+        }
+      ],
+      "review": "ix-half"
+    },
+    "collegelanes/ix-half-4x": {
+      "name": "Halfords, Unit 6 entrance and stepped silver surround, 4×",
+      "targets": [
+        "w42232572"
+      ],
+      "cameraBlock": "B444",
+      "note": "Same position, turned towards Halfords edge 2. Check the glazing over the doors, orange sign proportions, dark clerestory, terracotta panel joints and right-hand silver reveal. The source crops the far left bay. The van partly blocks the right one.",
+      "parent": "ix-half",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1983.4,-664.5],
+        "view": [1990.6455840613055,-656.2234360021471],
+        "heading": 138.8,
+        "pitch": 0.07,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.623460155129434
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "b0e48f61872fdab92b736ba884d9a4a2bde1482b2f4f4de9c1a28926a47d28e6",
+          "elevation": 5.003460155129434,
+          "at": "2026-12-29T07:58:21.005Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "08988d797ab14649e7c6be1cb9c885322008b680444c332d55ed1549cd81844d",
+          "elevation": 5.003460155129434,
+          "at": "2026-12-29T08:29:57.852Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.623460155129434
+        },
+        {
+          "version": "land138",
+          "sha256": "616af0b242c0306e02e9ed3e0720c24372a8e1321fc9e8790daf38672d97428b",
+          "elevation": 5.003460155129434,
+          "at": "2026-12-29T08:54:16.509Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.623460155129434
+        },
+        {
+          "version": "land139",
+          "sha256": "5fe6039e43c2050f9ce3a5829813b595f00cfda520d9a90634b742ddf9846e7e",
+          "elevation": 5.003460155129434,
+          "at": "2026-12-29T09:06:07.277Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 6.623460155129434
+        }
+      ],
+      "review": "ix-half"
+    }
+  }
+}

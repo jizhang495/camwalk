@@ -1,0 +1,491 @@
+{
+  "id": "commons-136101548",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Moller_Centre,_Churchill_College_Cambridge_-_geograph.org.uk_-_5274037.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5274037"
+  ],
+  "page": 136101548,
+  "photographer": "Jim Barton",
+  "date": "2017-02-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2f2e1151220c61426c60ca93a0a6686257058d52bb0ddc790b928315dcd22162",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ec/The_Moller_Centre%2C_Churchill_College_Cambridge_-_geograph.org.uk_-_5274037.jpg",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "architecture/p079-match": {
+      "name": "Møller Centre, Churchill College across the playing field",
+      "targets": [
+        "r1999560"
+      ],
+      "cameraBlock": "B403",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1129.09,-1052.71],
+        "view": [-1138.4083411352035,-1058.5553843746989],
+        "heading": 302.1,
+        "pitch": 0.053,
+        "vfov": 14.4,
+        "zoom": 6.074018549108119,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 11.820907185077672
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "3d716eacfcf25e12d6a5d6aae218f8cf40536aa83d3ae4228871d7978a55c3a1",
+          "elevation": 10.200907185077671,
+          "at": "2026-12-29T00:15:16.757Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "9522262310526cee8a37e6f0012f82b6f9fb3fd1aa2bcb1d36d845d7980e6598",
+          "elevation": 10.200907185077671,
+          "at": "2026-12-29T00:26:05.738Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "a3936b42c4aa4ebb452c687134a70fa709a0d5ba0384a2b9d18e64ab0ec23c1f",
+          "elevation": 10.200907185077671,
+          "at": "2026-12-29T00:33:37.971Z"
+        },
+        {
+          "version": "land109",
+          "sha256": "b3ac1308c6507862451943ef0f72c924645e231a59e573a2ef5d698348430a12",
+          "elevation": 10.200907185077671,
+          "at": "2026-12-29T00:41:02.490Z"
+        }
+      ],
+      "review": "p079-match"
+    },
+    "architecture/p079-close": {
+      "name": "Møller Centre, open terrace and glazed bridge",
+      "targets": [
+        "r1999560"
+      ],
+      "cameraBlock": "B403",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1241.89,-1106.82],
+        "view": [-1250.900672487179,-1113.1293407998614],
+        "heading": 305,
+        "pitch": 0.18,
+        "vfov": 34,
+        "zoom": 2.5098134878645313,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 13.794915706515305
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "556f2ee34addb603fafc63b8ef353ce670d45bfb83ad00494b309cf1f1689ea8",
+          "elevation": 12.174915706515304,
+          "at": "2026-12-29T00:15:17.887Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "097e322e7d2326e5895d6b32542d65831a25af020ad9531045564b31ad6173d1",
+          "elevation": 12.174915706515304,
+          "at": "2026-12-29T00:26:06.753Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "fd762d628085e3e770f0ac0cc906e8c5f4b9b6678f4098a2cd1c13c852a2b4f2",
+          "elevation": 12.174915706515304,
+          "at": "2026-12-29T00:33:38.878Z"
+        },
+        {
+          "version": "land109",
+          "sha256": "d2245e92be1f561d72ebb9d8416d45483fae11a7858533f7ebda83989e34666c",
+          "elevation": 12.174915706515304,
+          "at": "2026-12-29T00:41:03.361Z"
+        }
+      ],
+      "review": "p079-match"
+    },
+    "architecture/p079-full": {
+      "name": "Møller Centre, tower from the approach",
+      "targets": [
+        "r1999560"
+      ],
+      "cameraBlock": "B403",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1241.89,-1106.82],
+        "view": [-1250.900672487179,-1113.1293407998614],
+        "heading": 305,
+        "pitch": 0.264,
+        "vfov": 39,
+        "zoom": 2.166864568823037,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 13.794915706515305
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "d94dbc65cdeacf4728a30b315323aed446cd2bd7bd2abc2aa096f3100002c03e",
+          "elevation": 12.174915706515304,
+          "at": "2026-12-29T00:31:11.668Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "d399711a1465869371eab37e2bba3a4c30baef1f045cf77d69aa9e0e24a560d6",
+          "elevation": 12.174915706515304,
+          "at": "2026-12-29T00:33:39.540Z"
+        },
+        {
+          "version": "land109",
+          "sha256": "6ddde45db8887214a487fda7e2192f5f663f62d84de01b6e84d1e06ebeae21ad",
+          "elevation": 12.174915706515304,
+          "at": "2026-12-29T00:41:04.059Z"
+        }
+      ],
+      "review": "p079-match"
+    },
+    "photo-first/p079": {
+      "name": "The Moller Centre, Churchill College Cambridge",
+      "targets": [
+        "w148315437",
+        "r1999560"
+      ],
+      "cameraBlock": "B403",
+      "fit": "partial",
+      "note": "Move across the lawn toward the long wing and turn back toward the tower. The wing roof and plinth converge much nearer the tower in the photo. The tower appears shorter in the model.",
+      "crop": "contain",
+      "alignment": "The open tower, glass pyramid and three-storey wing identify the same elevation. The tower is shorter in frame and the link is broader.",
+      "light": "February 2017 cloud gives pale soft reflections. The brighter virtual sky, lawn season and viewing angle limit precise tint judgements.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 5
+      },
+      "camera": {
+        "pos": [-1153.6,-1057.4],
+        "view": [-1162.599646891675,-1063.7250577724762],
+        "heading": 305.1,
+        "pitch": 0.069,
+        "vfov": 18.25,
+        "zoom": 4.777233917200229,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 12.103746976852417
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "cef85e1f193489f09b94c3bba14c293e3398ff51a65a8ba8c02bf58d7977bf7f",
+          "elevation": 10.483746976852416,
+          "when": "2026-12-27T22:07:42.583Z",
+          "optics": "Optics",
+          "key": "26a5d10e59a004f0b6bed8b13e7fbbbf71260f033d0634cf312450a4bd705946",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "540f34e30c3f0c98209b4da8c6e3bb42ddd2b2b07bc17c5dbf8b11efa4455def",
+          "elevation": 10.483746976852416,
+          "when": "2026-12-28T00:53:19.144Z",
+          "optics": "Optics",
+          "key": "26a5d10e59a004f0b6bed8b13e7fbbbf71260f033d0634cf312450a4bd705946",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "c27ce452093074a56d5eabc8b1b3cecc3ae4493acc28992df12440422cbc4dad",
+          "elevation": 10.483746976852416,
+          "when": "2026-12-28T05:34:13.213Z",
+          "optics": "Optics",
+          "key": "26a5d10e59a004f0b6bed8b13e7fbbbf71260f033d0634cf312450a4bd705946",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "3c6ad81ce00be801562a0e5ecf20f5df230f7459e4d4f4cc8ef23826a0bcc953",
+          "elevation": 10.483746976852416,
+          "when": "2026-12-28T06:18:24.911Z",
+          "optics": "Optics",
+          "key": "26a5d10e59a004f0b6bed8b13e7fbbbf71260f033d0634cf312450a4bd705946",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The open tower, glass pyramid and three-storey wing identify the same elevation. The tower is shorter in frame and the link is broader. February 2017 cloud gives pale soft reflections. The brighter virtual sky, lawn season and viewing angle limit precise tint judgements. The wing's brick and pale bands work, though its repeated windows omit a deep pale recess. The tower has broad panes in place of fine grids. The glazed pyramid reads clearly. The lawn and path are plausible with some visible streaking. The warm ochre wing is convincing. Tower glass is darker teal against a brighter cream frame. The cap is cooler blue and the lawn less olive.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Restore the fine pale glazing grid on the Møller tower below its open top, keeping the glass pyramid distinct.",
+        "changed": false,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p079": {
+      "name": "The Moller Centre, Churchill College Cambridge",
+      "targets": [
+        "w148315437",
+        "r1999560"
+      ],
+      "cameraBlock": "B403",
+      "fit": "partial",
+      "note": "Move across the lawn toward the long wing and turn back toward the tower. The wing roof and plinth converge much nearer the tower in the photo. The tower appears shorter in the model.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1153.6,-1057.4],
+        "view": [-1162.599646891675,-1063.7250577724762],
+        "heading": 305.1,
+        "pitch": 0.069,
+        "vfov": 18.25,
+        "zoom": 4.777233917200229,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 12.103746976852417
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "a5b5e1d1a0bb129a162fbb7aa2a8f43c3013899040972ae8dd912e8707202a9b",
+          "elevation": 10.483746976852416,
+          "when": "2026-12-28T15:43:03.981Z",
+          "optics": "Optics",
+          "key": "26a5d10e59a004f0b6bed8b13e7fbbbf71260f033d0634cf312450a4bd705946",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "04db17290e75f376156ce772ca57d3ebc94c247d844460d3915468b6d4cea479",
+          "elevation": 10.483746976852416,
+          "when": "2026-12-28T16:01:59.566Z",
+          "optics": "Optics",
+          "key": "26a5d10e59a004f0b6bed8b13e7fbbbf71260f033d0634cf312450a4bd705946",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p079-1x": {
+      "name": "The Moller Centre, Churchill College Cambridge",
+      "targets": [
+        "w148315437",
+        "r1999560"
+      ],
+      "cameraBlock": "B403",
+      "fit": "partial",
+      "note": "Move across the lawn toward the long wing and turn back toward the tower. The wing roof and plinth converge much nearer the tower in the photo. The tower appears shorter in the model.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1153.6,-1057.4],
+        "view": [-1162.599646891675,-1063.7250577724762],
+        "heading": 305.1,
+        "pitch": 0.069,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.103746976852417
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "875fcf2b8f29da39571c39fb13c8bc207ff5b980c89d056ddad7051e1cf9cfd8",
+          "elevation": 10.483746976852416,
+          "when": "2026-12-28T15:43:21.820Z",
+          "optics": "Optics",
+          "key": "1e140a33d80f84a2a90317bd9ef47ca813492dc089db698fb208513e1cd0a771",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "e2acfc56c117c6e0da0a3e5281f292234ef39a61940b95ab6519077a772d2624",
+          "elevation": 10.483746976852416,
+          "when": "2026-12-28T16:02:17.592Z",
+          "optics": "Optics",
+          "key": "1e140a33d80f84a2a90317bd9ef47ca813492dc089db698fb208513e1cd0a771",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p079-4x": {
+      "name": "The Moller Centre, Churchill College Cambridge",
+      "targets": [
+        "w148315437",
+        "r1999560"
+      ],
+      "cameraBlock": "B403",
+      "fit": "partial",
+      "note": "Move across the lawn toward the long wing and turn back toward the tower. The wing roof and plinth converge much nearer the tower in the photo. The tower appears shorter in the model.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1153.6,-1057.4],
+        "view": [-1162.599646891675,-1063.7250577724762],
+        "heading": 305.1,
+        "pitch": 0.069,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.103746976852417
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "3cd9054158cc02e3547e7e2a06ed3da4474434f6ebac799dd5f050039cf0e8be",
+          "elevation": 10.483746976852416,
+          "when": "2026-12-28T15:43:22.451Z",
+          "optics": "Optics",
+          "key": "a5d213f0bdf07375c6a3411f0b8227b19ed075c0553954bf892b9ee03a97e690",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "1c7859c6ced31e5910a6895155885d62027e98a648dacfb71a8f379b83dce65a",
+          "elevation": 10.483746976852416,
+          "when": "2026-12-28T16:02:18.234Z",
+          "optics": "Optics",
+          "key": "a5d213f0bdf07375c6a3411f0b8227b19ed075c0553954bf892b9ee03a97e690",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p079-match": {
+      "name": "The Moller Centre, Churchill College Cambridge",
+      "targets": [
+        "w148315437",
+        "r1999560"
+      ],
+      "cameraBlock": "B403",
+      "fit": "partial",
+      "note": "Supplementary angle for qualitative review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1129.09,-1052.71],
+        "view": [-1138.4083411352035,-1058.5553843746989],
+        "heading": 302.1,
+        "pitch": 0.053,
+        "vfov": 14.4,
+        "zoom": 6.074018549108119,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 11.820907185077672
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "f37d6c59c87194e8c4273a7db38a5dcb5e0e2410a43e920ffd86e7133264adec",
+          "elevation": 10.200907185077671,
+          "when": "2026-12-28T15:54:51.378Z",
+          "optics": "Optics",
+          "key": "ebb7c64cd194e63c66cbbae4f749a6ba420607c1e877e14154166ac34917e8a9",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "2ca2845b1f3f2eec383e2a601db08db9ea1e375bc8e320ada7eed1edce48dbc4",
+          "elevation": 10.200907185077671,
+          "when": "2026-12-28T16:03:05.701Z",
+          "optics": "Optics",
+          "key": "ebb7c64cd194e63c66cbbae4f749a6ba420607c1e877e14154166ac34917e8a9",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p079-close": {
+      "name": "The Moller Centre, Churchill College Cambridge",
+      "targets": [
+        "w148315437",
+        "r1999560"
+      ],
+      "cameraBlock": "B403",
+      "fit": "partial",
+      "note": "Supplementary angle for qualitative review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1241.89,-1106.82],
+        "view": [-1250.900672487179,-1113.1293407998614],
+        "heading": 305,
+        "pitch": 0.18,
+        "vfov": 34,
+        "zoom": 2.5098134878645313,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 13.794915706515305
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "e8f2cc6851107fbd8cab7dc5414fffe24d106ea6f5d7fe5a548a05afbccaeabd",
+          "elevation": 12.174915706515304,
+          "when": "2026-12-28T15:54:52.112Z",
+          "optics": "Optics",
+          "key": "035f7b95bed5a37147655214cd934cc05c0b7393ba74337f7e2acc81f038f563",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "361451e36922b9c2580e017fea962467d0e8664ccad9ce4174c19f43c4127809",
+          "elevation": 12.174915706515304,
+          "when": "2026-12-28T16:03:06.513Z",
+          "optics": "Optics",
+          "key": "035f7b95bed5a37147655214cd934cc05c0b7393ba74337f7e2acc81f038f563",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

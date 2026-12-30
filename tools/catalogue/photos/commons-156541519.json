@@ -1,0 +1,161 @@
+{
+  "id": "commons-156541519",
+  "url": "https://commons.wikimedia.org/wiki/File:Victoria_Rd_-_geograph.org.uk_-_7068422.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7068422"
+  ],
+  "page": 156541519,
+  "photographer": "N Chadwick",
+  "date": "2021-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.215491659161216,
+  "lon": 0.11352585752722132,
+  "recordedHeading": 247,
+  "sha256": "3d0866b535d94d71a6be8e55e451c3cf79332990530b9c93de04a2042a99daab",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/97/Victoria_Rd_-_geograph.org.uk_-_7068422.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "photo-first/p007": {
+      "name": "Victoria Rd",
+      "targets": [
+        "w386808585"
+      ],
+      "cameraBlock": "B355",
+      "fit": "partial",
+      "note": "Back up along the south pavement to include the break in the left terrace and both gables across Victoria Road. The opposite buildings and the curve beyond the gap remain approximate.",
+      "crop": "contain",
+      "alignment": "The left terrace follows the same bend past the opposite gap. The right gables and their openings differ too much to pair individual roofs.",
+      "light": "The June photo faces bright sky, leaving both rows shaded. The game lights the right row directly.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 10
+      },
+      "camera": {
+        "pos": [-262.9,-1286.65],
+        "view": [-273.8895304374004,-1286.1701867389813],
+        "heading": 267.5,
+        "pitch": -0.017,
+        "vfov": 46,
+        "zoom": 1.8077090999906484,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 13.072346186041834
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "6b783c39d392defbaf067da4e61524ae4825d5b398c4b41b4237f19480be990c",
+          "elevation": 11.452346186041833,
+          "when": "2026-12-27T21:55:36.120Z",
+          "optics": "Optics",
+          "key": "0e49920bab8ef15a3f93bbdb18ff628a66787fcc5abe571c63dd6f76d93b2067",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "27eba32aa32bd6885b36246a248cc6cd1baf76125d6b4fcc52adeb03c005d68c",
+          "elevation": 11.452346186041833,
+          "when": "2026-12-28T00:50:27.758Z",
+          "optics": "Optics",
+          "key": "0e49920bab8ef15a3f93bbdb18ff628a66787fcc5abe571c63dd6f76d93b2067",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "6b783c39d392defbaf067da4e61524ae4825d5b398c4b41b4237f19480be990c",
+          "elevation": 11.452346186041833,
+          "when": "2026-12-28T05:31:25.553Z",
+          "optics": "Optics",
+          "key": "0e49920bab8ef15a3f93bbdb18ff628a66787fcc5abe571c63dd6f76d93b2067",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "27eba32aa32bd6885b36246a248cc6cd1baf76125d6b4fcc52adeb03c005d68c",
+          "elevation": 11.452346186041833,
+          "when": "2026-12-28T06:15:32.920Z",
+          "optics": "Optics",
+          "key": "0e49920bab8ef15a3f93bbdb18ff628a66787fcc5abe571c63dd6f76d93b2067",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The left terrace follows the same bend past the opposite gap. The right gables and their openings differ too much to pair individual roofs. The June photo faces bright sky, leaving both rows shaded. The game lights the right row directly. Dark coursed brick survives on the left. The road has the dashed centre but no double yellow edges. Rows of flags replace the narrow asphalt pavement. The revised asphalt still runs up to flags along the bend where the photo shows a narrow asphalt walk and double yellow lines. The shaded left brick is broadly brown in both, with stronger yellow patches in game. The road is a plausible grey but lighter and cooler, with the yellow lines absent. The darker road comes closer to the shaded bend, though it still looks cooler beside the white dashes.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Restore the paired yellow kerb lines along the bend and the narrow asphalt footway by the left terrace.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Deep shade in both views. Late backlight in the photo.",
+            "light": "dusk",
+            "photo": {
+              "frames": [
+                [456,534,647,624]
+              ],
+              "rgb": [69,69,74]
+            },
+            "clean": {
+              "frames": [
+                [303,564,652,708]
+              ],
+              "rgb": [106,106,116],
+              "de00": 13.51
+            },
+            "paced": {
+              "frames": [
+                [303,564,652,708]
+              ],
+              "rgb": [81,86,98],
+              "de00": 6.85
+            }
+          }
+        ]
+      }
+    }
+  }
+}

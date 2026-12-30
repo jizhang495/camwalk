@@ -1,0 +1,160 @@
+{
+  "id": "commons-158717937",
+  "url": "https://commons.wikimedia.org/wiki/File:Madingley_Road_Park_and_Ride_Station_-_Cambridge_-_geograph.org.uk_-_7300153.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7300153"
+  ],
+  "page": 158717937,
+  "photographer": "Anthony Parkes",
+  "date": "2022-10-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "693d6a0b883a0a0a43eaeec170d182ef06e3f72bca08b795058188f221c509b8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Madingley_Road_Park_and_Ride_Station_-_Cambridge_-_geograph.org.uk_-_7300153.jpg/1280px-Madingley_Road_Park_and_Ride_Station_-_Cambridge_-_geograph.org.uk_-_7300153.jpg",
+  "width": 1280,
+  "height": 748,
+  "views": {
+    "streets-k/kx04": {
+      "name": "Madingley Road Park & Ride, station from the bus loop",
+      "targets": [
+        "w32943257",
+        "w349911338",
+        "w388418489"
+      ],
+      "cameraBlock": "B227-U2",
+      "note": "Northwest across the public forecourt. Match the glazed corner, red shelter posts and curved bus kerb. The site tag is roughly 6 m east of this stance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2281.72,-1185.21],
+        "view": [-2285.9879804170046,-1195.348261347986],
+        "heading": 337.17,
+        "pitch": -0.02863,
+        "vfov": 46.38,
+        "zoom": 1.79117131495231,
+        "viewSize": [1280,748],
+        "eyeHeight": 1.62,
+        "eyeY": 13.523780997395516
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "c2784b7fd2124478af3ba6b6f92ad8a6deda8b50a6da63944a7994f7ca4c9df4",
+          "elevation": 11.903780997395515,
+          "at": "2026-12-29T12:07:37.807Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "9f64bfd7550a9a5ad5b846629fdb70617cd13547f7d05953ab22e3a3fd1e297f",
+          "elevation": 11.903780997395515,
+          "at": "2026-12-29T12:23:31.780Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 13.523780997395516
+        },
+        {
+          "version": "land146",
+          "sha256": "0b2e83748b988e8f2fd07904b3d19001cb97a26dafaabb5bef03839fc7989473",
+          "elevation": 11.903780997395515,
+          "at": "2026-12-29T12:39:08.201Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 13.523780997395516
+        }
+      ],
+      "review": "kx04"
+    },
+    "streets-k/kx04-4x": {
+      "name": "Madingley Road Park & Ride, canopy and waiting-room glazing, 4×",
+      "targets": [
+        "w32943257",
+        "w349911338",
+        "w388418489"
+      ],
+      "cameraBlock": "B227-U2",
+      "note": "Same stance, directed at the ticket bays, end light and nearest canopy frame. Reframed detail control.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2281.72,-1185.21],
+        "view": [-2284.377415021415,-1195.8841812521598],
+        "heading": 346.02,
+        "pitch": -0.03055,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,748],
+        "eyeHeight": 1.62,
+        "eyeY": 13.523780997395516
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "7928c86270777d04f652aaa1cd5310b11d33a3e40343f53e6a1c1271293b14be",
+          "elevation": 11.903780997395515,
+          "at": "2026-12-29T12:07:38.698Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "a790539204d298a2903cd5de8f0b76a0dc03a9e4726b5c1c3d6ccd523df1c7c1",
+          "elevation": 11.903780997395515,
+          "at": "2026-12-29T12:23:32.667Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 13.523780997395516
+        },
+        {
+          "version": "land146",
+          "sha256": "8a921dd59e93e066016bc501be396bf6ebc7c8542707fe4b1a4be9e38d17e3f4",
+          "elevation": 11.903780997395515,
+          "at": "2026-12-29T12:39:09.105Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 13.523780997395516
+        }
+      ],
+      "review": "kx04"
+    },
+    "streets-k/kx04-step": {
+      "name": "Madingley Road Park & Ride, station from the bus loop (approach)",
+      "targets": [
+        "w32943257",
+        "w349911338",
+        "w388418489"
+      ],
+      "cameraBlock": "B227-U2",
+      "note": "Northwest across the public forecourt. Match the glazed corner, red shelter posts and curved bus kerb. The site tag is roughly 6 m east of this stance.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2281.72,-1185.21],
+        "view": [-2286.5420826146797,-1195.0967345092909],
+        "heading": 334,
+        "pitch": 0.061,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1120,660],
+        "eyeHeight": 1.62,
+        "eyeY": 13.523780997395516
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "ea91b904f7e05714e7fdb81b1de546ba22456fad6ccc49a5fef93dd311cb252e",
+          "elevation": 11.903780997395515,
+          "at": "2026-12-29T12:19:27.389Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "7516e04c3d3fb5f4314c5d166f33be9356fe1e9093db0d510a570b6ac0d1dcd9",
+          "elevation": 11.903780997395515,
+          "at": "2026-12-29T12:26:19.201Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 13.523780997395516
+        },
+        {
+          "version": "land146",
+          "sha256": "d9d49c0b17c289e87972448ecc2e26ce3226df64af19519720c15ad841b40648",
+          "elevation": 11.903780997395515,
+          "at": "2026-12-29T12:42:36.395Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 13.523780997395516
+        }
+      ],
+      "review": "kx04"
+    }
+  }
+}

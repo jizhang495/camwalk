@@ -1,0 +1,124 @@
+{
+  "id": "commons-157389219",
+  "url": "https://commons.wikimedia.org/wiki/File:Greek_Orthodox_Church_-_geograph.org.uk_-_7163664.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7163664"
+  ],
+  "page": 157389219,
+  "photographer": "N Chadwick",
+  "date": "2021-06-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "b9745add3b0f06cc7c5a35acfd4697fce70bcb5fc0d4256e1e87e168e4e2f180",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Greek_Orthodox_Church_-_geograph.org.uk_-_7163664.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-m/mu06": {
+      "name": "Greek Orthodox Church",
+      "targets": [
+        "w143733426"
+      ],
+      "cameraBlock": "B765",
+      "note": "West-south-west from the east pavement of Hartington Grove at Cherry Hinton Road. Fit the tall east and north gables, the tiled side aisle and the foot of the church. The camera tag lies 15 m to the south-west of the photographed line of sight.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1875.05,1791.7],
+        "view": [1864.2419728051368,1793.7461056070247],
+        "heading": 259.28,
+        "pitch": 0.1399,
+        "vfov": 47.95,
+        "zoom": 1.7254704351086279,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 6.298129294928796
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "b83c78bec82c028c5e25d2a05b79a82e66d24a06f95eba014782d1ccf499b86b",
+          "elevation": 4.678129294928796,
+          "at": "2026-12-29T13:29:19.009Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "4cb91ec26d7db79e0030b35d8e526cc23de9614c07789d8bf66ed0b3c24ff5dc",
+          "elevation": 4.678129294928796,
+          "at": "2026-12-29T14:01:20.828Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 6.298129294928796
+        },
+        {
+          "version": "land158",
+          "sha256": "8aeb3c179fcc520f039fca2312c11766ed3adfc0191f761fa4c070e0ac45e221",
+          "elevation": 4.678129294928796,
+          "at": "2026-12-29T14:10:40.874Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 6.298129294928796
+        },
+        {
+          "version": "land159",
+          "sha256": "8aeb3c179fcc520f039fca2312c11766ed3adfc0191f761fa4c070e0ac45e221",
+          "elevation": 4.678129294928796,
+          "at": "2026-12-29T14:19:23.070Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 6.298129294928796
+        }
+      ],
+      "review": "mu06"
+    },
+    "streets-m/mu06-4x": {
+      "name": "Greek Orthodox Church · 4×",
+      "targets": [
+        "w143733426"
+      ],
+      "cameraBlock": "B765",
+      "note": "Same eye on Hartington Grove. Turn left towards (213, 354) in the normal image to see the cross gable tracery, its stepped shoulders and the lower aisle lights. The reference is wider.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1875.05,1791.7],
+        "view": [1865.7336998565286,1797.5486367331844],
+        "heading": 237.88,
+        "pitch": 0.1158,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 6.298129294928796
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "917ca8feb937b003de5e1c3329db56dec1aa191c50c44c56dc4bd0c28873683f",
+          "elevation": 4.678129294928796,
+          "at": "2026-12-29T13:29:19.980Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "19c7c5ca784c44b4b9ec612557fd57cf8bc52bd8a434699f0fdd47580e39ba66",
+          "elevation": 4.678129294928796,
+          "at": "2026-12-29T14:01:21.750Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 6.298129294928796
+        },
+        {
+          "version": "land158",
+          "sha256": "84b5bb082c0fa1c941d86dd0f4b69b98f854c793e2b81b6d7a80f778d252065f",
+          "elevation": 4.678129294928796,
+          "at": "2026-12-29T14:10:41.819Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 6.298129294928796
+        },
+        {
+          "version": "land159",
+          "sha256": "84b5bb082c0fa1c941d86dd0f4b69b98f854c793e2b81b6d7a80f778d252065f",
+          "elevation": 4.678129294928796,
+          "at": "2026-12-29T14:19:23.941Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 6.298129294928796
+        }
+      ],
+      "review": "mu06"
+    }
+  }
+}

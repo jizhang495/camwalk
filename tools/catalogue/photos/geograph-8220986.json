@@ -1,0 +1,416 @@
+{
+  "id": "geograph-8220986",
+  "url": "https://www.geograph.org.uk/photo/8220986",
+  "photographer": "Alan Murray-Rust",
+  "date": "2025-12-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "e9f49c9f948452c94f7b7a8358be0fb1ed23b2b142412ae93ec4ca06964920bb",
+  "repoPath": "client/public/senate/schools.jpg",
+  "width": 1024,
+  "height": 710,
+  "views": {
+    "architecture/oldschools-1x": {
+      "name": "University of Cambridge Old Schools, east front from Senate House lawn",
+      "targets": [
+        "w135762298",
+        "w135762301",
+        "w135762296"
+      ],
+      "cameraBlock": "B504-07",
+      "fit": "estimated",
+      "note": "Winter sun and sky differ in the game",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [6.02,-154.19],
+        "view": [-4.305410610008057,-150.397125663203],
+        "heading": 249.83,
+        "pitch": 0.2082,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.8450000190734865
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "f4a410b90f77ef7a0296d03a51a8b8ba160c7a4f24cdb34f139b51633c51a13c",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-29T00:15:14.333Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "d119ba2627d1c589616d06ceaf445f339bf8727a86287a5183accfcd52472175",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-29T00:26:04.059Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "3dc770f50b73ae8fe4030ae5513bd389418bcf7514826c0861f145d8a96339e2",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-29T00:34:00.597Z"
+        }
+      ],
+      "review": "senatehouse"
+    },
+    "landmarks/oldschools": {
+      "name": "University of Cambridge Old Schools, east front from Senate House lawn",
+      "targets": [
+        "w135762298",
+        "w135762301",
+        "w135762296"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Photo reference",
+      "reference": "oldschools",
+      "fit": "estimated",
+      "note": "Winter sun and sky differ in the game",
+      "optics": "Optics",
+      "camera": {
+        "pos": [6.02,-154.19],
+        "view": [-4.305410610008057,-150.397125663203],
+        "heading": 249.83,
+        "pitch": 0.2082,
+        "vfov": 50.709999999999994,
+        "zoom": 1.6192678827231364,
+        "viewSize": [1024,710],
+        "eyeHeight": 1.62,
+        "eyeY": 5.8450000190734865
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "91130bb157f968b3eae92ff54b9674d478d30f2f41d07b9ea96533dc46895349",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T19:15:18.087Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "adddfa473782862646af352390c6aa9c82d0dfa7c1d0e3d14ef777fb42309d56",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T19:19:49.332Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "1e517429b10dd5d6997548a84d5da88ec4a955837237d8f384229d82f5d466a3",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T19:31:40.608Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "212b02278622d52ebae3d7f36452febb786e3a6f411c54423bdc11ec39119da6",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T19:43:13.759Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "a2f6e5eb4586911fc41c68ee895fbbca778039a58a0174ee7166e23b7b461bb9",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T19:55:30.772Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "a6884eb7a97442b4cd16feca4b51313b5a30d6002225d7733552bb54acd27822",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T21:11:17.208Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "3ffe3df33d84d1f94d62df7f53ba6dae74c0388e077b83890f0074ce019119f2",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T21:33:06.625Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "2899e238c8275279e8d6d396f904d2697482fb6e01798f6b408acd3ddd03fd8d",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T21:46:11.241Z"
+        },
+        {
+          "version": "land24",
+          "sha256": "194637992a6d02bba503ec9af5323df2be7d15bd17ed936508335970c0f5435d",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T21:54:41.054Z"
+        }
+      ],
+      "review": {
+        "observation": "land13 preservation review. Strong loss of upper moulding and swag detail, also visible in the walk. Preserve the new loggia and individually modelled windows.\nRestored the worn and dressed loggia stones, ornaments and wing separation. The centre crown is still darker than the photograph with oblique winter sun."
+      }
+    },
+    "landmarks/oldschools-1x": {
+      "name": "University of Cambridge Old Schools, east front from Senate House lawn",
+      "targets": [
+        "w135762298",
+        "w135762301",
+        "w135762296"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Walking control",
+      "reference": "oldschools",
+      "fit": "estimated",
+      "note": "Winter sun and sky differ in the game",
+      "optics": "Optics",
+      "camera": {
+        "pos": [6.02,-154.19],
+        "view": [-4.305410610008057,-150.397125663203],
+        "heading": 249.83,
+        "pitch": 0.2082,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.8450000190734865
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "19084e00edcea720c0fa3584a9036bf9cb640fd4b12eec1e94ef54b1a3ddc61f",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T19:15:18.913Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "16e5c0fe6120a716a6b4bf9890d390a8de1583343f5c0c58aa6f53ea87d52b00",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T19:20:02.579Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "83c03ae840012a7e9c915126586cdc66749142c7be2cee06207f77351607e595",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T19:31:41.408Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "fd49bddf23e195cd229720095438de09b9b9b70c3912f5104e192e561e366e82",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T19:43:14.578Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "d53207d2f83fe7e97bc5125df8450669549e5f382bc4f07f8b7ea61fa84c35cd",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T21:11:18.023Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "7b611720a47a03e459267be7a1d0a28dcef598df9578c65f3334743e80970de3",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T21:33:07.446Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "76169dc86a809f7b3c3d7945db80b97dd17ff41eb1ddf24819d5fd57c34c46fa",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T21:46:12.053Z"
+        },
+        {
+          "version": "land24",
+          "sha256": "28a319e05484d6944265d368b3da6588bf30eac2f52d6e74d445716ba91362b5",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T21:54:42.005Z"
+        }
+      ]
+    },
+    "landmarks/oldschools-4x": {
+      "name": "University of Cambridge Old Schools, east front from Senate House lawn",
+      "targets": [
+        "w135762298",
+        "w135762301",
+        "w135762296"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Zoom control",
+      "reference": "oldschools",
+      "fit": "estimated",
+      "note": "Winter sun and sky differ in the game",
+      "optics": "Optics",
+      "camera": {
+        "pos": [6.02,-154.19],
+        "view": [-4.305410610008057,-150.397125663203],
+        "heading": 249.83,
+        "pitch": 0.2082,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.8450000190734865
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "af8e245a1b7e9d72dd775c00df22d0d1351cb47358311125b98b75267559c077",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T19:15:19.593Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "3ad692af9e66255a46fa6b0f2d6f9783eab44e2c252b0daff17b40581f6c54be",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T19:20:03.270Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "8d02073b0d796b39a54e143225ec192085fbbb4ce786daeef6a1b4f83c1116cf",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T19:31:53.006Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "c388e0460ba59dae8a11513c28c4d78e34bc42d6a678793ae713a5d1e2656e77",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T19:43:15.279Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "2ea89650049db3e5f0fc2d51dc3fc5aec109c34bf046c13b9be84eab7c006214",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T21:11:18.683Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "2ea89650049db3e5f0fc2d51dc3fc5aec109c34bf046c13b9be84eab7c006214",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T21:33:08.106Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "94434eefaf1b6f23c69535bf6a286147b8d95eb6d94b6db468f2a4e886e999ac",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T21:46:12.717Z"
+        },
+        {
+          "version": "land24",
+          "sha256": "11b06a166ba3b0425cebc4dd38ec93bb9007d60399b505e3d4da7f3eeb204d8b",
+          "elevation": 4.225000019073486,
+          "at": "2026-12-28T21:54:42.842Z"
+        }
+      ]
+    },
+    "landmarks/oldschools-walk": {
+      "name": "University of Cambridge Old Schools, east front from Senate House lawn",
+      "targets": [
+        "w135762298",
+        "w135762301",
+        "w135762296"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Supporting angle",
+      "reference": "oldschools",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [9.5,-163.55],
+        "view": [-0.01184784572170372,-158.0250791354229],
+        "heading": 239.85,
+        "pitch": 0.157,
+        "vfov": 41.20000000000001,
+        "zoom": 2.0414403678026076,
+        "viewSize": [1024,710],
+        "eyeHeight": 1.62,
+        "eyeY": 5.763430651426315
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "3fa31d4b4193dc281bc3ac6169912d7141fbe0a7c060d4537d32bdddf371a43f",
+          "elevation": 4.143430651426315,
+          "at": "2026-12-28T19:28:33.532Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "ebacbb8dc9353aaaa051c0cdd812aad5d9bb75a269777e6ec1a1396698f01c0c",
+          "elevation": 4.143430651426315,
+          "at": "2026-12-28T19:31:53.763Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "da1393211804dd520f92bc933c9a679dcdfc646b31f7b5ffb3ed06571e31f1be",
+          "elevation": 4.143430651426315,
+          "at": "2026-12-28T19:43:28.682Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "5edbfecbb0e8a65922fe7a5c55984dbb3af6f7b7ac27bdd332920b03b2fef672",
+          "elevation": 4.143430651426315,
+          "at": "2026-12-28T21:11:29.351Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "1599d706c194630e5dd9d9f8c53269042d96d55d3a483bd60f9631ff9ba21442",
+          "elevation": 4.143430651426315,
+          "at": "2026-12-28T21:46:24.362Z"
+        },
+        {
+          "version": "land24",
+          "sha256": "a17982c815d20f8cf0b8391c66e5b1b0f9486b5c2757ffc85eb6ee3d00cc1e24",
+          "elevation": 4.143430651426315,
+          "at": "2026-12-28T21:54:55.066Z"
+        }
+      ]
+    },
+    "landmarks/oldschools-loggia": {
+      "name": "University of Cambridge Old Schools, east front from Senate House lawn",
+      "targets": [
+        "w135762298",
+        "w135762301",
+        "w135762296"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Supporting angle",
+      "reference": "oldschools",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-22,-142.9],
+        "view": [-32.97452706719166,-142.1518318026823],
+        "heading": 266.1,
+        "pitch": 0.045,
+        "vfov": 58.00000000000001,
+        "zoom": 1.3842945302226262,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.857505788803101
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "dcf1c9a3744fdd059034025a8bab2b203bde83476b4d0d26e375c57e2f1085cc",
+          "elevation": 4.237505788803101,
+          "at": "2026-12-28T19:39:08.107Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "568dbe42ebc240a3c6ded5c0ba998242896bd68e4a9898e814adc282bedb4f11",
+          "elevation": 4.237505788803101,
+          "at": "2026-12-28T19:43:29.537Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "fa1935e7368fde9e60c2610b0d81ffac1488a8a1306c1522319ecb3f87243bf9",
+          "elevation": 4.237505788803101,
+          "at": "2026-12-28T19:55:42.628Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "87a6485fe06b574d7a4d5bb0821322281099d63ca0d28520daeed42d41aca022",
+          "elevation": 4.237505788803101,
+          "at": "2026-12-28T21:11:30.127Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "8f998a90f7593a419ff32cca38dd87f4dce8d853fe2aebcf5f2d41e974ee29dc",
+          "elevation": 4.237505788803101,
+          "at": "2026-12-28T21:46:25.133Z"
+        },
+        {
+          "version": "land24",
+          "sha256": "139202fb14d5514166886f849f23a9c211b7464bc254b52b4d58e61e6eff224d",
+          "elevation": 4.237505788803101,
+          "at": "2026-12-28T21:54:54.054Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "commons-166068715",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Histon_Road_-_geograph.org.uk_-_7728939.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7728939"
+  ],
+  "page": 166068715,
+  "photographer": "Hugh Venables",
+  "date": "2024-03-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a88b982ce75556f569641c95ab149558085025ca151d0d51f38aa9569ac0b579",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Shops_on_Histon_Road_-_geograph.org.uk_-_7728939.jpg/960px-Shops_on_Histon_Road_-_geograph.org.uk_-_7728939.jpg",
+  "width": 960,
+  "height": 675,
+  "views": {
+    "architecture/r-histon": {
+      "name": "171–173 Histon Road and adjoining shop, Windsor Road corner",
+      "targets": [
+        "w136275689",
+        "w136275688",
+        "w42871027"
+      ],
+      "cameraBlock": "B301",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-382.86,-1760.3],
+        "view": [-393.75796552400334,-1761.794773373336],
+        "heading": 277.81,
+        "pitch": 0.059,
+        "vfov": 50.57,
+        "zoom": 1.6243933343160886,
+        "viewSize": [960,675],
+        "eyeHeight": 1.62,
+        "eyeY": 15.021681892871857
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "74c1394c69602ed1c656eaf94df35da5ba39f4187761cec8c7ccedab6e5e4cb8",
+          "elevation": 13.401681892871856,
+          "at": "2026-12-28T23:39:02.123Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "99183e608b96019b5d4064ff1b7696a7f481d2b8ffb26e296929e461fd8a568e",
+          "elevation": 13.401681892871856,
+          "at": "2026-12-28T23:52:55.916Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "afd4b3d4fa58005f42440070003dec5313c7e34a96fda5444cc8937e85a8991d",
+          "elevation": 13.401681892871856,
+          "at": "2026-12-29T00:10:21.992Z"
+        }
+      ],
+      "review": "r-histon"
+    },
+    "architecture/r-histon-4x": {
+      "name": "171–173 Histon Road and adjoining shop, Windsor Road corner",
+      "targets": [
+        "w136275689",
+        "w136275688",
+        "w42871027"
+      ],
+      "cameraBlock": "B301",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-382.86,-1760.3],
+        "view": [-393.75796552400334,-1761.794773373336],
+        "heading": 277.81,
+        "pitch": 0.059,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 15.021681892871857
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "8755005e85f84bcf24ca754804f2a3d23a1bbc87134542f0cdd58c188e57f532",
+          "elevation": 13.401681892871856,
+          "at": "2026-12-29T00:05:12.446Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "7ff006298cdae071142a660728026ed5f16d4eaec6f6a0ea5629598df77d773e",
+          "elevation": 13.401681892871856,
+          "at": "2026-12-29T00:11:30.122Z"
+        }
+      ],
+      "review": "r-histon"
+    },
+    "heldout-100/r-n25-support-1": {
+      "name": "Akeman Street footpath",
+      "targets": [
+        "w1443061536"
+      ],
+      "cameraBlock": "B260",
+      "note": "Supporting citation for Akeman Street footpath (r-n25). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n25",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-311.79,-1754.58],
+        "view": [-322.58,-1756.7],
+        "heading": 281.12,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 15.369612174664262
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "3b4b5d7126447df8a445c7e3bc7864619d5f92e4c0d44d09c6acc95328fb5143",
+          "elevation": 13.74961217466426,
+          "when": "2026-12-27T18:44:31.813Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "commons-13157804",
+  "url": "https://commons.wikimedia.org/wiki/File:Royal_Albert_Homes,_Hills_Road_-_geograph.org.uk_-_611563.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/611563"
+  ],
+  "page": 13157804,
+  "photographer": "Keith Edkins",
+  "date": "2007-11-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.192711,
+  "lon": 0.13357,
+  "sha256": "4779ab4bc698ea7b745a879af85601f052320f164aa2805cb91abdeddbe6595c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/03/Royal_Albert_Homes%2C_Hills_Road_-_geograph.org.uk_-_611563.jpg",
+  "width": 640,
+  "height": 475,
+  "views": {
+    "context/albert-611563": {
+      "name": "Royal Albert Homes",
+      "targets": [
+        "w105301820"
+      ],
+      "note": "Earlier oblique view confirms offset clock and right-hand bays.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

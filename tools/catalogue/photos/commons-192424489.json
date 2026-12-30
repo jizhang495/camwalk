@@ -1,0 +1,133 @@
+{
+  "id": "commons-192424489",
+  "url": "https://commons.wikimedia.org/wiki/File:Wilberforce_Road_-_geograph.org.uk_-_8297976.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8297976"
+  ],
+  "page": 192424489,
+  "photographer": "Mr Ignavy",
+  "date": "2026-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "59cf166579d2029e539093050d4b2fd530b0a369860ab34f599825d21c63c181",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Wilberforce_Road_-_geograph.org.uk_-_8297976.jpg/1280px-Wilberforce_Road_-_geograph.org.uk_-_8297976.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "courts/ct17": {
+      "name": "Wilberforce Road from the Adams Road junction",
+      "targets": [
+        "w1210617017",
+        "w3997927",
+        "w3997909",
+        "w3997912",
+        "w37615217"
+      ],
+      "cameraBlock": "B552",
+      "note": "From the margin west of the cycle-only approach, 2.34 m west-south-west of the pin. The road recedes out of frame left. Fit the tall hedge on the right, gap and dark gate near x420, and crossing. The +22° tag is approximate. The April 2026 cones and temporary board mark works.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1272.33,-316.12],
+        "view": [-1263.7572823857538,-323.01264192500906],
+        "heading": 51.2,
+        "pitch": -0.012,
+        "vfov": 55.1,
+        "zoom": 1.4708860556458285,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 10.030062767863274
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "ea1dda4165a3aaa2ec2ee94197900f7deb1628fc4ef3074776e1bb9e2b16ddfc",
+          "elevation": 8.410062767863273,
+          "at": "2026-12-29T05:26:36.863Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "5e6e82929e60837819f1ad8c608324915522713607b05bfe1a6cd0e581c7da57",
+          "elevation": 8.410062767863273,
+          "at": "2026-12-29T05:50:43.307Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 10.030062767863274
+        },
+        {
+          "version": "land130",
+          "sha256": "9bf31df13352a0678ed9085ce6bc0428d854be63db722a949e943d2ba3a83b2e",
+          "elevation": 8.410062767863273,
+          "at": "2026-12-29T06:07:08.699Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 10.030062767863274
+        },
+        {
+          "version": "land131",
+          "sha256": "aa14bb1c6a86acd53c1c13846c9288cabca6c697cb27983aaa8ac972ca7d48e2",
+          "elevation": 8.410062767863273,
+          "at": "2026-12-29T06:19:30.619Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 10.030062767863274
+        }
+      ],
+      "review": "ct17"
+    },
+    "courts/ct17-4x": {
+      "name": "Wilberforce Road from the Adams Road junction, 4×",
+      "targets": [
+        "w1210617017",
+        "w3997927",
+        "w3997909",
+        "w3997912",
+        "w37615217"
+      ],
+      "cameraBlock": "B552",
+      "note": "Same position, tighter on the hedge break and sign group on the east side of Wilberforce Road. Check the tall return against the lower hedge, angular sign backs and drive width. Keep the footway and current completed cycle works.",
+      "parent": "ct17",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1272.33,-316.12],
+        "view": [-1265.648865763044,-324.8585608258896],
+        "heading": 37.4,
+        "pitch": -0.018,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 10.030062767863274
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "36cbac4e27b9cfc3366cd09005a724fbab0b7aabba895d70cff49575daa3a048",
+          "elevation": 8.410062767863273,
+          "at": "2026-12-29T05:26:50.699Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "8bbdd1918a1df51d03e90535b4416e3e9e54b4406381a5171e00b2c45ea55e5e",
+          "elevation": 8.410062767863273,
+          "at": "2026-12-29T05:50:57.060Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 10.030062767863274
+        },
+        {
+          "version": "land130",
+          "sha256": "9f517615f5308bea6edb0970c2a2b5fcfe68e7ab136bf9215e8ab9e1043159ac",
+          "elevation": 8.410062767863273,
+          "at": "2026-12-29T06:07:22.346Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 10.030062767863274
+        },
+        {
+          "version": "land131",
+          "sha256": "d276ae39a7ef83c0507897edb2b361cf8d46c49b3730bbe5fb8d58ab765d667c",
+          "elevation": 8.410062767863273,
+          "at": "2026-12-29T06:19:31.547Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 10.030062767863274
+        }
+      ],
+      "review": "ct17"
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "id": "commons-123086207",
+  "url": "https://commons.wikimedia.org/wiki/File:16_Bene%27t_Street,_Cambridge.jpg",
+  "page": 123086207,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "bc6d9d33a18d571c8ba8f8f615eeaf96f371aaaca3c9d8c93d49d6910f34a78f",
+  "repoPath": "client/public/benet/bank.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "collegelanes/ix-b16": {
+      "name": "Former Barclays bank at the Bene’t Street return",
+      "targets": [
+        "w1095395397"
+      ],
+      "cameraBlock": "B544",
+      "note": "From the Bath House side, align the bank doorway, corner pier and first bay of the return. Foreshortening and top corners differ. The Commons title says 16. This is the return on mapped No. 15. Keep No. 16 Zizzi on w1095395396 separate.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [68.52,-6.97],
+        "view": [79.04662230625884,-3.7777871591364947],
+        "heading": 106.87,
+        "pitch": 0.2884,
+        "vfov": 73.71,
+        "zoom": 1.023657051102022,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.52000020980835
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "01664913b9bfecab105be583ab630263f70b0fabfbb0e6cec76669961a84d399",
+          "elevation": 4.90000020980835,
+          "at": "2026-12-29T08:00:36.071Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "9dbbf5d88c85dfea6fc73c156601d695f6401080cca710635ab657141f19a05a",
+          "elevation": 4.90000020980835,
+          "at": "2026-12-29T08:32:17.888Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.52000020980835
+        },
+        {
+          "version": "land138",
+          "sha256": "cf720b0aede0760a67a945e7536c06d6d20a90577ef0e0b3a3e748a6a0ca4345",
+          "elevation": 4.90000020980835,
+          "at": "2026-12-29T08:56:13.235Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.52000020980835
+        }
+      ],
+      "review": "ix-b16"
+    },
+    "collegelanes/ix-b16-4x": {
+      "name": "Former Barclays bank at the Bene’t Street return · Corner pier and former bank plaques · 4×",
+      "targets": [
+        "w1095395397"
+      ],
+      "cameraBlock": "B544",
+      "note": "Compare both sides of the corner near the spring of the first-floor window, the carved inscription over the door and the return sill. Distinguish the corner tower from the lower range down the lane. Keep gate M-D clear.",
+      "parent": "ix-b16",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [68.52,-6.97],
+        "view": [79.32515975801557,-4.908805539557031],
+        "heading": 100.8,
+        "pitch": 0.3254,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.52000020980835
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "12bad40fe35dbee25f127f9c9ea4dcd229173f5e6d8dd4a09e77a4119e20c68e",
+          "elevation": 4.90000020980835,
+          "at": "2026-12-29T08:00:50.221Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "df066643a827a6fea4e6e3eb14820c9af93ca052800e31d525a4fc3953ea141a",
+          "elevation": 4.90000020980835,
+          "at": "2026-12-29T08:32:30.662Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.52000020980835
+        },
+        {
+          "version": "land138",
+          "sha256": "cb19b58c18b2947e1835d02c71511b284801ba824599f1d0b380ca8feb95d932",
+          "elevation": 4.90000020980835,
+          "at": "2026-12-29T08:56:14.215Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.52000020980835
+        }
+      ],
+      "review": "ix-b16"
+    },
+    "collegelanes/ix-b16-upper": {
+      "name": "Former Barclays Bank, cornice and balustrade looking east",
+      "targets": [
+        "w1095395397"
+      ],
+      "cameraBlock": "B544",
+      "note": "Elevated framing from a standing eye farther west on Bene’t Street. Check the two balustrades, green roof flashing, carving around the cartouches and the transition to the lower range. Supplementary viewing control only, separate from the matched 2022 photograph.",
+      "parent": "ix-b16",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [60.45,-3.27],
+        "view": [71.45,-3.270000000000001],
+        "heading": 90,
+        "pitch": 0.489,
+        "vfov": 28,
+        "zoom": 3.0775804531735025,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.617915808985973
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "a058053a1a275cc241f92a3bcdad532a7e46e6197b4d58f31f42a17435678f18",
+          "elevation": 4.997915808985973,
+          "at": "2026-12-29T08:35:50.089Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "731daa75b3f0ca1b4f3ca808405667009b3c21183e55941901757bedd2412722",
+          "elevation": 4.997915808985973,
+          "at": "2026-12-29T08:36:30.959Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.617915808985973
+        },
+        {
+          "version": "land138",
+          "sha256": "19bd588062e5c913fbc4e8a5002f5627823669820e9d3ac59600a4824cf76f5c",
+          "elevation": 4.997915808985973,
+          "at": "2026-12-29T08:58:12.498Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.617915808985973
+        }
+      ],
+      "review": "ix-b16"
+    }
+  }
+}

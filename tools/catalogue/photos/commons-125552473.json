@@ -1,0 +1,229 @@
+{
+  "id": "commons-125552473",
+  "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Archaeology_and_Anthropology,_Cambridge_-_geograph.org.uk_-_4003293.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4003293"
+  ],
+  "page": 125552473,
+  "photographer": "Kate Jewell",
+  "date": "2014-05-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e870aafff7f71bbfadaa8726b1803d132756b61f12db72964a0eb15e0468c329",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/73/Museum_of_Archaeology_and_Anthropology%2C_Cambridge_-_geograph.org.uk_-_4003293.jpg",
+  "width": 640,
+  "height": 418,
+  "views": {
+    "landmarks/maa": {
+      "name": "Museum of Archaeology and Anthropology, Downing Street",
+      "targets": [
+        "w28343062"
+      ],
+      "cameraBlock": "B557",
+      "status": "Excluded",
+      "reference": "maa-b",
+      "fit": "estimated",
+      "note": "Camera revised in maa-b",
+      "optics": "Optics",
+      "camera": {
+        "pos": [225.22,123.31],
+        "view": [235.87917304547557,126.02698913995017],
+        "heading": 104.3,
+        "pitch": 0.0332,
+        "vfov": 21.730000000000004,
+        "zoom": 3.997823094003923,
+        "viewSize": [640,418],
+        "eyeHeight": 1.62,
+        "eyeY": 6.630088458061216
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "36abe9f4bcd21a2b90719531413a20a77c255faa4fee460507b1941f3197e57a",
+          "elevation": 5.010088458061216,
+          "at": "2026-12-28T18:39:54.025Z"
+        }
+      ]
+    },
+    "landmarks/maa-b": {
+      "name": "Museum of Archaeology and Anthropology, Downing Street",
+      "targets": [
+        "w28343062"
+      ],
+      "cameraBlock": "B557",
+      "status": "Photo reference",
+      "reference": "maa-b",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [224.45,124.28],
+        "view": [235.2644018792005,126.29214114692395],
+        "heading": 100.54,
+        "pitch": 0.0354,
+        "vfov": 21.74,
+        "zoom": 3.995939322737981,
+        "viewSize": [640,418],
+        "eyeHeight": 1.62,
+        "eyeY": 6.65062315106392
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "3d83d892427fab1ee1c38f961ae2188e0c4ff9222d9da0f2398bf49f29a9cfb9",
+          "elevation": 5.03062315106392,
+          "at": "2026-12-28T18:43:54.295Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "6a1c98f1f017c57b2f6304c7d1934fe37e2f17345616c190611f6af5d10c66a8",
+          "elevation": 5.03062315106392,
+          "at": "2026-12-28T18:52:31.851Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "cba3973772667c5702c7339d082839fdaa59187a6bf5689118bec0bc34d713bd",
+          "elevation": 5.03062315106392,
+          "at": "2026-12-28T19:03:47.145Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "d5abb80159a9091b280a2ecc6a99ad79a2a840c231d3ef881844bd524e1bce04",
+          "elevation": 5.03062315106392,
+          "at": "2026-12-28T19:11:22.386Z"
+        }
+      ],
+      "review": {
+        "observation": "land9 preservation review. No clear introduced loss. The isolated light, two-light bay, arches, pipe clips and narrow sign fit better. The more prominent mortar warrants a daylight check before deciding on tint.\nThe pier measured 107/87/74 and SD 15.8, up from 72/60/61 and SD 6.3 in land0. The photograph measures 165/136/111 and SD 14.9. The real door and pier are sunlit, the right brick return is deeply shaded and the game frontage has comparatively even shade. Absolute brightness remains uncertain. The street fixtures and east wall remain as described above. No further building edits after this comparison."
+      }
+    },
+    "landmarks/maa-b-1x": {
+      "name": "Museum of Archaeology and Anthropology, Downing Street",
+      "targets": [
+        "w28343062"
+      ],
+      "cameraBlock": "B557",
+      "status": "Walking control",
+      "reference": "maa-b",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [224.45,124.28],
+        "view": [235.2644018792005,126.29214114692395],
+        "heading": 100.54,
+        "pitch": 0.0354,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.65062315106392
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a009be0d5d9077490b2cd4744f22185dae2da4dde74db456454665a44e52194a",
+          "elevation": 5.03062315106392,
+          "at": "2026-12-28T18:43:55.782Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "4516d663a9b242cadfce7c3f975484b16515b8fbae00783b4f082742f1d16fb3",
+          "elevation": 5.03062315106392,
+          "at": "2026-12-28T18:52:32.769Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "3c9bd8d56d47e3edac1346315b01db5bed6fa03bff2cd51694fc930f753031ff",
+          "elevation": 5.03062315106392,
+          "at": "2026-12-28T19:03:58.208Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "b305ef4fb83f63b138000c7078b9c8772978fffb919c1ecda2644fe4ac6c73f3",
+          "elevation": 5.03062315106392,
+          "at": "2026-12-28T19:11:23.437Z"
+        }
+      ]
+    },
+    "landmarks/maa-b-4x": {
+      "name": "Museum of Archaeology and Anthropology, Downing Street",
+      "targets": [
+        "w28343062"
+      ],
+      "cameraBlock": "B557",
+      "status": "Zoom control",
+      "reference": "maa-b",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [224.45,124.28],
+        "view": [235.2644018792005,126.29214114692395],
+        "heading": 100.54,
+        "pitch": 0.0354,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.65062315106392
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "58f3277a04dd1d701569947603164f78291f7bc3d8c4a0599ecbfc9fa8422df9",
+          "elevation": 5.03062315106392,
+          "at": "2026-12-28T18:43:56.471Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "d848facff5d9fb7442344ed6344ebf7da1c9190417db4492a6dfaf17deb79881",
+          "elevation": 5.03062315106392,
+          "at": "2026-12-28T18:52:33.449Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "2540063535a227a195801e28c92e9714ba3366d899013fb2de589eadf88d70b5",
+          "elevation": 5.03062315106392,
+          "at": "2026-12-28T19:03:58.899Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "ce4f68bb2a5cab538ccead143451d6bae1f8737f3f4077f319812995c177d857",
+          "elevation": 5.03062315106392,
+          "at": "2026-12-28T19:11:24.133Z"
+        }
+      ]
+    },
+    "heldout-100/h-s05-support-1": {
+      "name": "Downing Street",
+      "targets": [
+        "w3993066"
+      ],
+      "cameraBlock": "B600-02",
+      "note": "Supporting citation for Downing Street (h-s05). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-s05",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [241.04,118.53],
+        "view": [230.85,122.66],
+        "heading": 247.94,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.5789772963523845
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "eaa3b3048d85a21160cefd3156ae12eceaf525d23d2efbf10ceb680611fe82e8",
+          "elevation": 4.958977296352384,
+          "when": "2026-12-27T18:47:18.009Z"
+        }
+      ]
+    }
+  }
+}

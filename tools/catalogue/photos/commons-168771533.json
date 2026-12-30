@@ -1,0 +1,236 @@
+{
+  "id": "commons-168771533",
+  "url": "https://commons.wikimedia.org/wiki/File:Sidgwick_Avenue,_Cambridge_-_geograph.org.uk_-_7848835.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7848835"
+  ],
+  "page": 168771533,
+  "photographer": "Bikeboy",
+  "date": "2024-08-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [1280,960],
+  "sha256": "2bc59b3126c2e8b8e4cc3c14035f967f6cb2e623c0e02198251a2b3e6d886d54",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Sidgwick_Avenue%2C_Cambridge_-_geograph.org.uk_-_7848835.jpg/1280px-Sidgwick_Avenue%2C_Cambridge_-_geograph.org.uk_-_7848835.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "finishes/ni-kennedy": {
+      "name": "Sidgwick Avenue, Kennedy covered walk and plant room",
+      "targets": [
+        "w176038889",
+        "w160958911",
+        "w125080874",
+        "w3997769"
+      ],
+      "cameraBlock": "B589-02",
+      "fit": "close",
+      "note": "Archived p080. The circular light and arch at the Kennedy return, projecting white bay, opposite gable and street direction coincide. The canopy opens up substantially in game.",
+      "archivePos": [-801.044,406.638],
+      "latitude": 52.200345519846934,
+      "longitude": 0.10578290588382337,
+      "recordedHeading": "90",
+      "geotagShiftMetres": 11.86,
+      "authoringOverlap": "Previously reviewed with p080.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-801.8,394.8],
+        "view": [-790.8681255452502,396.0223423847634],
+        "heading": 96.38,
+        "pitch": 0.105,
+        "vfov": 38.663,
+        "zoom": 2.1872861929842182,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 6.298136177062991
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "6cb304d6ef6dd5ff3f3bdaff1d486905ae89893fc2e4dc0617ba0cc6830751c4",
+          "elevation": 4.678136177062991,
+          "at": "2026-12-29T02:35:19.331Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "fb7ca090f39accf23ba32a96c1c5faf14e98b9007ce8e84e6aef6143f064eec8",
+          "elevation": 4.678136177062991,
+          "at": "2026-12-29T02:58:14.799Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "a575d4d4d13e168a3887f9019dd21bba98a6d51fdce41648b3fb7b2450aa4554",
+          "elevation": 4.678136177062991,
+          "at": "2026-12-29T03:19:25.944Z"
+        }
+      ],
+      "review": "ni-kennedy"
+    },
+    "finishes/ni-kennedy-4x": {
+      "name": "Sidgwick Avenue, Kennedy covered walk and plant room · inspection",
+      "targets": [
+        "w176038889",
+        "w160958911",
+        "w125080874",
+        "w3997769"
+      ],
+      "cameraBlock": "B589-02",
+      "fit": "control",
+      "note": "Only a context photograph. This angle inspects the join or approach.",
+      "control": true,
+      "archivePos": [-801.044,406.638],
+      "latitude": 52.200345519846934,
+      "longitude": 0.10578290588382337,
+      "recordedHeading": "90",
+      "authoringOverlap": "Previously reviewed with p080.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-801.8,394.8],
+        "view": [-791.145585227585,397.5355887588134],
+        "heading": 104.4,
+        "pitch": 0.098,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.298136177062991
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "246134a0c7c674857ad1ea64f5aa4d60c2e4b0be5389fcec544dd642d86af8b6",
+          "elevation": 4.678136177062991,
+          "at": "2026-12-29T02:51:17.014Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "e2d956e428ba71d6852307f7f11304e357c90e64ce3c7868d18a1b8a519c0fdd",
+          "elevation": 4.678136177062991,
+          "at": "2026-12-29T02:58:13.663Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "107564d39905e17a1398057061cf9e4afc8c806743418f0767759560c3f2769f",
+          "elevation": 4.678136177062991,
+          "at": "2026-12-29T03:19:24.793Z"
+        }
+      ],
+      "review": "ni-kennedy"
+    },
+    "photo-first/p080": {
+      "name": "Sidgwick Avenue, Cambridge",
+      "targets": [
+        "w3997769",
+        "w160958911",
+        "w176038889"
+      ],
+      "cameraBlock": "B589-02",
+      "fit": "close",
+      "note": "Move toward the north kerb so the Kennedy return just enters the right edge. Keep the road vanishing point between the trees. The position of the left boundary wall is approximate.",
+      "crop": "contain",
+      "alignment": "The circular light and arch at the Kennedy return, projecting white bay, opposite gable and street direction coincide. The canopy opens up substantially in game.",
+      "light": "August 2024 sun clips the near road and upper whites. Compare the shaded brick, kerb and right footway where detail survives.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 6
+      },
+      "camera": {
+        "pos": [-801.8,394.8],
+        "view": [-790.8681255452502,396.0223423847634],
+        "heading": 96.38,
+        "pitch": 0.105,
+        "vfov": 38.663,
+        "zoom": 2.1872861929842182,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 6.298136177062991
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "bb588209d0b76b0bf2e85600140c3c45a8a62844ae489ef4d13f9043472f04d5",
+          "elevation": 4.678136177062991,
+          "when": "2026-12-27T21:58:45.587Z",
+          "optics": "Optics",
+          "key": "7b2ddc02b14cd4af4748eb3004204cb12503d67ef9c0df22d3828dca313a415e",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "33349d19bcbabac5835fe40aea2f2a1ca339e1c6a611ba8ce998653f8b7f162d",
+          "elevation": 4.678136177062991,
+          "when": "2026-12-28T00:53:21.333Z",
+          "optics": "Optics",
+          "key": "7b2ddc02b14cd4af4748eb3004204cb12503d67ef9c0df22d3828dca313a415e",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "8586a8b8a919c519dd8b3f90c9a1fdf624c4c3a7a85dbbabff0ffda973cfc9c5",
+          "elevation": 4.678136177062991,
+          "when": "2026-12-28T05:34:15.865Z",
+          "optics": "Optics",
+          "key": "7b2ddc02b14cd4af4748eb3004204cb12503d67ef9c0df22d3828dca313a415e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "316be5810dbff7f5b13e8b9177e85177142007e3d28674e9d9c030a07415be76",
+          "elevation": 4.678136177062991,
+          "when": "2026-12-28T06:18:26.997Z",
+          "optics": "Optics",
+          "key": "7b2ddc02b14cd4af4748eb3004204cb12503d67ef9c0df22d3828dca313a415e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The circular light and arch at the Kennedy return, projecting white bay, opposite gable and street direction coincide. The canopy opens up substantially in game. August 2024 sun clips the near road and upper whites. Compare the shaded brick, kerb and right footway where detail survives. Red brick coursing and pale trim read well, though dark joints and age variation fade on the boundary wall. The low roof keeps its courses. The game introduces jointed flags on a smooth right footway and a dashed centre line on the unlined stretch. The revised carriageway still has a dashed centre line and the Kennedy footway retains conspicuous slab joints absent from the photograph. The shaded warm red and pale joinery are credible. The low roof lacks the green surface growth, and the shaded asphalt is cooler with a much lighter footway. The darker asphalt is closer in value to the shade by the right kerb but still looks blue beside the much lighter flags.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "match"
+            ],
+            "roof": [
+              "match",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "match"
+          ],
+          "roof": [
+            "match",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Use continuous dark paving on the Kennedy side of Sidgwick Avenue and check the centre-line extent against the 2024 view.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

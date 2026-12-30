@@ -1,0 +1,160 @@
+{
+  "id": "commons-172624057",
+  "url": "https://commons.wikimedia.org/wiki/File:Eddington,_The_Icon_-_from_the_south_-_geograph.org.uk_-_8060549.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8060549"
+  ],
+  "page": 172624057,
+  "photographer": "John Sutton",
+  "date": "2025-05-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "c74a43c0767b45c94a8d27ca9ed45ac67e15c499c86e31a3c9bb882596174b4f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Eddington%2C_The_Icon_-_from_the_south_-_geograph.org.uk_-_8060549.jpg/960px-Eddington%2C_The_Icon_-_from_the_south_-_geograph.org.uk_-_8060549.jpg",
+  "width": 960,
+  "height": 768,
+  "views": {
+    "courts/ct08": {
+      "name": "The Icon from the south, Eddington Avenue",
+      "targets": [
+        "r20010371"
+      ],
+      "context": [
+        "w1177264262"
+      ],
+      "cameraBlock": "B299-U3",
+      "note": "Approach on the west side of Eddington Avenue near Burkitt Walk and w1177264262. Align the two south parapets, notch, stepped street frontage and distant street end. Hoarding and excavator predate completion.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2010.95,-1443.91],
+        "view": [-2007.9050729222477,-1454.480166464686],
+        "heading": 16.07,
+        "pitch": 0.0418,
+        "vfov": 36.3,
+        "zoom": 2.340720711884258,
+        "viewSize": [960,768],
+        "eyeHeight": 1.62,
+        "eyeY": 14.599510611891745
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "c9c72731142d0f497f0ccf046033a1acf8e1e8521ab1b3c16e4364efbd7630be",
+          "elevation": 12.979510611891744,
+          "at": "2026-12-29T05:22:56.097Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "e915faf6f0b74558ab56cfeca428d3752678c6550804f6a1e0cae47b69f70b19",
+          "elevation": 12.979510611891744,
+          "at": "2026-12-29T05:46:16.631Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 14.599510611891745
+        },
+        {
+          "version": "land130",
+          "sha256": "5438b53f8a2f6601d95bbb9852bf7d453dae05b2c89a35ce026a0b02dd90d6fe",
+          "elevation": 12.979510611891744,
+          "at": "2026-12-29T06:04:07.212Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 14.599510611891745
+        }
+      ],
+      "review": "ct08"
+    },
+    "courts/ct08-4x": {
+      "name": "The Icon, stepped south end and link balconies, 4×",
+      "targets": [
+        "r20010371"
+      ],
+      "cameraBlock": "B299-U3",
+      "note": "Same viewpoint as ct08. Inspect the upper windows across the inset south links, masonry returns and avenue balconies.",
+      "parent": "ct08",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2010.95,-1443.91],
+        "view": [-2007.5526390110729,-1454.3722147899437],
+        "heading": 17.99,
+        "pitch": 0.161,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,768],
+        "eyeHeight": 1.62,
+        "eyeY": 14.599510611891745
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "500f5da47b3a211e6ab74b7f66f2c662c9f47cc60ada9c8f3205bd4330fcfbb7",
+          "elevation": 12.979510611891744,
+          "at": "2026-12-29T05:22:56.967Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "a80798fcf69a015e2d04c0b89c7b163761b39a9b4c6ab32bc9a97bf81a12fd6b",
+          "elevation": 12.979510611891744,
+          "at": "2026-12-29T05:46:29.876Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 14.599510611891745
+        },
+        {
+          "version": "land130",
+          "sha256": "0a21b2be5a61e2179d2fefd17258997f545048fcf6767570527bf2e0f2d91f75",
+          "elevation": 12.979510611891744,
+          "at": "2026-12-29T06:04:08.109Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 14.599510611891745
+        }
+      ],
+      "review": "ct08"
+    },
+    "courts/ct08-paving": {
+      "name": "Eddington Avenue bend below the Icon",
+      "targets": [
+        "r20010371",
+        "w1388502765"
+      ],
+      "cameraBlock": "B299",
+      "note": "Walking control closer to the junction from the west. Inspect the paving, roadway edge, tree crowns and the east pavement. The source is for street details only and has a different pose.",
+      "parent": "ct08",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2009.9,-1455.1],
+        "view": [-2005.9221297290972,-1465.3555618133705],
+        "heading": 21.2,
+        "pitch": -0.153,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 14.76779285311699
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "1565025959b04e0887a430042edb1d58ffd8d1e58d0c167468e65ea812ff0af5",
+          "elevation": 13.14779285311699,
+          "at": "2026-12-29T05:33:08.688Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "8735bc8a4b389fbd3b8091f6c3e1996b47c786a7f8eef9d436ac9691253757e9",
+          "elevation": 13.14779285311699,
+          "at": "2026-12-29T05:54:41.053Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 14.76779285311699
+        },
+        {
+          "version": "land130",
+          "sha256": "fa251ede3353ac56da62bc4ab57c84c7cd3fcbc9ca5d976b745912a3eb67297a",
+          "elevation": 13.14779285311699,
+          "at": "2026-12-29T06:10:44.281Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 14.76779285311699
+        }
+      ],
+      "review": "ct08-paving"
+    }
+  }
+}

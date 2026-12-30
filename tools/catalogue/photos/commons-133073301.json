@@ -1,0 +1,134 @@
+{
+  "id": "commons-133073301",
+  "url": "https://commons.wikimedia.org/wiki/File:Hills_Rd_-_geograph.org.uk_-_4926593.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4926593"
+  ],
+  "page": 133073301,
+  "photographer": "N Chadwick",
+  "date": "2015-11-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.19576930593722,
+  "lon": 0.13029518627511025,
+  "recordedHeading": 157,
+  "sha256": "da0e44556678b36c02aeb24d4258bc37f9e9159163d95557ea210b2019963b3b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/72/Hills_Rd_-_geograph.org.uk_-_4926593.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "photo-first/p071": {
+      "name": "Hills Rd",
+      "targets": [
+        "w44367576"
+      ],
+      "cameraBlock": "B679",
+      "fit": "partial",
+      "note": "Cross to the east kerb of Hills Road. The left cycle lane and curved glass frontage set the bearing. The 2015 trees obscure the Bateman Street turn.",
+      "crop": "contain",
+      "alignment": "The left kerb and cycle strip lead to the curved glass front with Bateman House on the right. The junction is much less screened in game.",
+      "light": "Low November sun backlights the glass and catches the asphalt. The 2015 footway is in deep tree shade and lane paint may have changed.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 43
+      },
+      "camera": {
+        "pos": [893.4,905.7],
+        "view": [896.0238680333644,916.3824770790061],
+        "heading": 166.2,
+        "pitch": -0.05,
+        "vfov": 39.926,
+        "zoom": 2.112457104840752,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 9.380628612041473
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "33a0c75d0b91bbb3fc1cefe8a5c874b41e53287642f25eec601696a7cee248fd",
+          "elevation": 7.760628612041473,
+          "when": "2026-12-27T21:58:25.035Z",
+          "optics": "Optics",
+          "key": "d2cece0cd15f13f87e12f28f64518605e37cef5a92a89b2961e70cd78ace3008",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "9a0a65f9a88859b37af11dc132bfdc243786228c4496c63a6c847f310a10e228",
+          "elevation": 7.760628612041473,
+          "when": "2026-12-28T00:53:06.406Z",
+          "optics": "Optics",
+          "key": "d2cece0cd15f13f87e12f28f64518605e37cef5a92a89b2961e70cd78ace3008",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "1618e9c6e42aaf1ec1ae7541f1f4409b55107fe12de7540899183dd0345937f3",
+          "elevation": 7.760628612041473,
+          "when": "2026-12-28T05:34:01.783Z",
+          "optics": "Optics",
+          "key": "d2cece0cd15f13f87e12f28f64518605e37cef5a92a89b2961e70cd78ace3008",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "da66f769ece88e71d1ac6bade445db6ad8fa13b7969612183b0d1cdaaa957728",
+          "elevation": 7.760628612041473,
+          "when": "2026-12-28T06:18:12.953Z",
+          "optics": "Optics",
+          "key": "d2cece0cd15f13f87e12f28f64518605e37cef5a92a89b2961e70cd78ace3008",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The left kerb and cycle strip lead to the curved glass front with Bateman House on the right. The junction is much less screened in game. Low November sun backlights the glass and catches the asphalt. The 2015 footway is in deep tree shade and lane paint may have changed. The curtain wall grid and brick piers with stacked windows read well. The game gives the footway broad regular flags and a separate herringbone gutter where the photo shows smaller staggered units and a plain edge. The revised lane keeps the fine asphalt grain, but the large flags and herringbone strip still differ from the small units at the photographed kerb. The blue-grey glass is plausible but the green uprights stand out more. The cycle strip looks distinctly redder against the road than the muted brown-grey strip in the photo. The darker cycle lane is less pink and closer to the muted strip, though still red against the road in the backlit photograph.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Check the small staggered paving and plain kerb edge on the east side of Hills Road before extending the herringbone gutter.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

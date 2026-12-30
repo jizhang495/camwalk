@@ -1,0 +1,72 @@
+{
+  "id": "commons-13539114",
+  "url": "https://commons.wikimedia.org/wiki/File:Market_Hill_-_geograph.org.uk_-_856430.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/856430"
+  ],
+  "page": 13539114,
+  "photographer": "Keith Edkins",
+  "date": "2008-06-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "6f07d5db55da88e7ee51a09365d7139b4cd323f6ef77ca6833c01da75a7979cf",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Market_Hill_-_geograph.org.uk_-_856430.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "heldout-100/h-m18": {
+      "name": "St Mary's Passage",
+      "targets": [
+        "w147493297"
+      ],
+      "cameraBlock": "B544",
+      "note": "Partial overlap. The photo looks east towards Petty Cury, like the 86° game view but farther along beside the Guildhall. The twin gables, stone bays and Guildhall corner frame the same gap beyond the stalls. Both views have bright skies and shade on the Guildhall. The 2008 photo is darker at street level, and the closer December photo has festive lights and a warmer cast.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [84.95,-128.24],
+        "view": [95.92,-129.02],
+        "heading": 85.93,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.009565173387527
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "0c9ea32a60f3ea1e9c24a914d2982a0e2f12d9575b88c07f8701be6446041585",
+          "elevation": 4.389565173387527,
+          "when": "2026-12-27T18:46:19.849Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "match",
+        "colour": "mixed",
+        "observation": "The brick over large stone blocks at the Guildhall, dressed window bays opposite and rectangular pavement flags agree. Stalls hide the lower shops and neither photograph checks the foreground market setts. Red brick and pale trim at the twin gables and grey flags beside the Guildhall read well. The Guildhall’s upper wall looks cooler and its glazing more vividly blue than in the photos.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

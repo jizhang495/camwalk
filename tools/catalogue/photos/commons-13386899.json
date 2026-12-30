@@ -1,0 +1,53 @@
+{
+  "id": "commons-13386899",
+  "url": "https://commons.wikimedia.org/wiki/File:West_Road_-_geograph.org.uk_-_712856.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/712856"
+  ],
+  "page": 13386899,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-02-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "3270fb77fd3367e107956b9e86561c7362e03301a79b37f880d1f75532ac13f4",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/dd/West_Road_-_geograph.org.uk_-_712856.jpg",
+  "width": 640,
+  "height": 476,
+  "views": {
+    "heldout-100/h-w20-support-2": {
+      "name": "West Road",
+      "targets": [
+        "w143475565"
+      ],
+      "cameraBlock": "B538-03",
+      "note": "Supporting citation for West Road (h-w20). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-w20",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-507.77,128],
+        "view": [-496.8,127.13],
+        "heading": 85.47,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.64643700003624
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "3c3ea4ec94d5f202b6ce2dace967637a9911566fc90f234610fe57c651caf96e",
+          "elevation": 4.02643700003624,
+          "when": "2026-12-27T18:46:55.774Z"
+        }
+      ]
+    }
+  }
+}

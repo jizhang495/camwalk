@@ -1,0 +1,359 @@
+{
+  "id": "commons-159781699",
+  "url": "https://commons.wikimedia.org/wiki/File:Market_Passage,_Cambridge_-_geograph.org.uk_-_7393572.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7393572"
+  ],
+  "page": 159781699,
+  "photographer": "Hugh Venables",
+  "date": "2023-01-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [960,640],
+  "dateSource": "frames, dateSource original",
+  "sha256": "26e902acafb4b91ba452bf951a999caae133ce5f3d709bef20442dfaac147959",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Market_Passage%2C_Cambridge_-_geograph.org.uk_-_7393572.jpg/960px-Market_Passage%2C_Cambridge_-_geograph.org.uk_-_7393572.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "frontages/fr-eating-light": {
+      "name": "Real Eating Co., Market Passage window transition at 4×",
+      "targets": [
+        "w1288648590"
+      ],
+      "cameraBlock": "B498",
+      "fit": "control",
+      "note": "Inspection only, looking along the north side from the clear lane. Turn right from the wider h-e16 view towards the join near (191.09, −278.12) of sideWindow and displayWindows[2] in NorthSidney.tsx. The dated photo shows the café on its right edge, opposite reflections and a warm pendant. Check for pasted customers, a bright generic room and abrupt changes of glass. Keep the rebuilt optician opposite.",
+      "control": true,
+      "archivePos": [189.3,-274.7],
+      "optics": "Optics",
+      "source": {
+        "dateSource": "frames, dateSource original"
+      },
+      "camera": {
+        "pos": [195.6,-277.01],
+        "view": [184.7755523258908,-278.96737900021225],
+        "heading": 280.25,
+        "pitch": -0.034,
+        "vfov": 21.718455,
+        "zoom": 4.000000039440954,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.046609901785851
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "56c850d0cc501c23c90d7f2807b9fb8e8698b696e1b063b94525b509815f8826",
+          "elevation": 3.4266099017858505,
+          "at": "2026-12-29T04:24:48.734Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "b7580ca05719aa26fd1a3e245ded3b9d70779baf90eb535c02a1ec3c56b56af5",
+          "elevation": 3.4266099017858505,
+          "at": "2026-12-29T04:45:26.956Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "00031e9f6365c5a0fce1901b22313c97b820d2c32f3059f99a5fb2ab96b58d99",
+          "elevation": 3.4266099017858505,
+          "at": "2026-12-29T05:04:29.973Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.046609901785851
+        }
+      ],
+      "review": "fr-eating"
+    },
+    "frontages/fr-reflection": {
+      "name": "Market Passage opposite the café, oblique glazing",
+      "targets": [
+        "w1288648590"
+      ],
+      "cameraBlock": "B495",
+      "note": "Control of the opposing façade for obsolete lettering in the reflection. Different direction from the photograph.",
+      "parent": "fr-eating-light",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [190.07,-275.83],
+        "view": [200.1190000340686,-271.35589692616617],
+        "heading": 114,
+        "pitch": 0.134,
+        "vfov": 63,
+        "zoom": 1.252163839912919,
+        "viewSize": [1100,687],
+        "eyeHeight": 1.62,
+        "eyeY": 5.086433854699135
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "dff26b6d0414b6005eae406cc1f21e257eecea9ae2c7069379a0ea45fba78dff",
+          "elevation": 3.466433854699135,
+          "at": "2026-12-29T05:11:50.427Z"
+        },
+        {
+          "version": "land127",
+          "sha256": "dff26b6d0414b6005eae406cc1f21e257eecea9ae2c7069379a0ea45fba78dff",
+          "elevation": 3.466433854699135,
+          "at": "2026-12-29T05:15:34.883Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 5.086433854699135
+        }
+      ],
+      "review": "fr-eating"
+    },
+    "landmarks/marketsash": {
+      "name": "Market Passage, optician return above the display, west from Sidney Street",
+      "targets": [
+        "w1099846442"
+      ],
+      "cameraBlock": "B495",
+      "status": "Photo reference",
+      "reference": "marketsash",
+      "fit": "estimated",
+      "inspectionCrops": [
+        [374,0,218,248]
+      ],
+      "optics": "Optics",
+      "camera": {
+        "pos": [199.99,-281.38],
+        "view": [192.6067642885219,-273.2259929832778],
+        "heading": 222.16,
+        "pitch": 0.0304,
+        "vfov": 49.70000000000001,
+        "zoom": 1.65684897634401,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.955513578355313
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "413ed925981b4fb95e0c80064f35c102abb3af64b01d280dc7c27bab36cafee1",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T20:15:26.293Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "5d2a9d26e0a1145e8ec529be9b4063fcd1bac6cbaa5540aba991789da47ecf1e",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T20:21:10.902Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "64fad57f63aaba90bbd9ef2d43680a7d8bce44ab6f780b8c43114c2ad6e4c20f",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T20:50:18.721Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "3e37ee229051d0cdb74ee036a380c1855b1e6af790683d6d7fa7bc56a290510a",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T21:08:16.292Z"
+        }
+      ],
+      "review": {
+        "observation": "Land17 · rail · 1× · 4×. The dark heads and sills no longer cover the pier. The old narrow patch now touches the corner, so use [361,16,392,78] in this and later frames. Land17 measured 159/153/152 there, ΔE00 12.8. The unchanged pale blind measured 170/164/157. The adjacent brick is somewhat cool relative to it, though the shadow differs from the photograph. At [126,281,178,418] the display measured 112/85/55 against 112/78/47 in the photograph, but its luma standard deviation was 52.0 against 65.7. The trays looked uniformly amber and the stock disappeared into the edges. Land0 had better moving reflection, while its grainy repeated stock was less convincing. A patch edge shows around the sign."
+      }
+    },
+    "landmarks/marketsash-1x": {
+      "name": "Market Passage, optician return above the display, west from Sidney Street",
+      "targets": [
+        "w1099846442"
+      ],
+      "cameraBlock": "B495",
+      "status": "Walking control",
+      "reference": "marketsash",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [199.99,-281.38],
+        "view": [192.6067642885219,-273.2259929832778],
+        "heading": 222.16,
+        "pitch": 0.0304,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.955513578355313
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "e881d7f456cba685ad9e5c7814326b2a34a850b8e8d3cb642c0782fb72c38fff",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T20:15:27.670Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "a3473651c87afc45ae3c93c3b8bdd78b0be1c838b8adc435dd0d0614303d2039",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T20:21:12.111Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "9330446d83cbe6d08038185971427c8bbf66094605481fad57402def99739e9e",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T20:50:20.198Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "321bdd7a1995b21450f0dd1e78ad7f5c4f389528063c3b06a2d5e62d6ae12034",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T21:08:17.443Z"
+        }
+      ]
+    },
+    "landmarks/marketsash-4x": {
+      "name": "Market Passage, optician return above the display, west from Sidney Street",
+      "targets": [
+        "w1099846442"
+      ],
+      "cameraBlock": "B495",
+      "status": "Zoom control",
+      "reference": "marketsash",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [199.99,-281.38],
+        "view": [192.6067642885219,-273.2259929832778],
+        "heading": 222.16,
+        "pitch": 0.0304,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.955513578355313
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "e49e2dd90d6f99ceb651dd5d852689b2a85842bc335e15e4fe4b5aaf9e5d3b01",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T20:15:28.645Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "99e2c186e05927ff95cb6c2fce5afe43029c03e1573f330505ca208f7b7d9a2d",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T20:21:12.993Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "bb4ffa4b75e236f57422b942943fbf0748f073a15a4da9ee47a916b8c67ea1e9",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T20:50:34.697Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "ece620e86e6e4102825fc5837b37c2367db55c701fc715ce03c110374bafccdc",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T21:08:18.283Z"
+        }
+      ]
+    },
+    "landmarks/marketsash-rail": {
+      "name": "Market Passage, optician return above the display, west from Sidney Street",
+      "targets": [
+        "w1099846442"
+      ],
+      "cameraBlock": "B495",
+      "status": "Supporting angle",
+      "reference": "marketsash",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [199.99,-281.38],
+        "view": [192.65814282725603,-273.1797640034885],
+        "heading": 221.8,
+        "pitch": 0.29,
+        "vfov": 29.000000000000004,
+        "zoom": 2.9670333124874526,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.955513578355313
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "52375fb545246cea8f885897c7f2f0658ae3c10507d84928bd4e2573f99a14ab",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T20:19:38.696Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "2d488120526f19a9058337074ad7fcdccc481412e10f8d1f2ad864ab022a08c6",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T20:22:33.710Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "caf3d03f4365db10186b66141f86d6a96697335bb798d9a934d84dfb416928b8",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T20:50:35.420Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "cc467d648feade6285a4efe701116b12c856892b66ae1c81f78117dd90f9ab3a",
+          "elevation": 3.3355135783553127,
+          "at": "2026-12-28T21:08:29.634Z"
+        }
+      ]
+    },
+    "heldout-100/h-e16": {
+      "name": "Market Passage",
+      "targets": [
+        "w123474941"
+      ],
+      "cameraBlock": "B495",
+      "note": "Close comparison. Both look west-southwest from Sidney Street, about 247° in the photograph and 245° in the game. The twin paving strips, shop windows on the left and café seating on the right line up towards the bend. The winter photograph has soft light and wet, reflective flags. The dry game passage is in deeper shade, so the upper brickwork is a better colour guide than the floor.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [183.89,-272.05],
+        "view": [173.91,-267.43],
+        "heading": 245.16,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.1051558709144595
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "acf3bebc554b7d934cc28829f4aa38d513c7298d954269efc647e0bde07bb0fd",
+          "elevation": 3.4851558709144594,
+          "when": "2026-12-27T18:46:08.972Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The large flags and narrow central bands read well. The left shops have flat interior pictures and blank panes where the photo shows slender metal posts and deep window displays. The dark blue and green shop frames are convincing, but the left frontage has a strong red pier and brown brick where the photo shows pale masonry. Reflections make the paving hue uncertain.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "unverified"
+          }
+        }
+      }
+    }
+  }
+}

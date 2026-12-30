@@ -1,0 +1,57 @@
+{
+  "id": "ref-8912faf5a7ea1a1c",
+  "url": "https://www.bidwells-residential.co.uk/globalassets/reapit/cb3/dobb-way-eddington-cambridge-cb3-1da_cal250173/picture-no.-06.jpg?height=900&width=1600",
+  "photographer": "Bidwells Residential · Dobb Way listing, picture 6",
+  "date": "Undated, completed building",
+  "views": {
+    "heldout-100/r-w19": {
+      "name": "Milne Avenue",
+      "targets": [
+        "w501347149"
+      ],
+      "cameraBlock": "B229",
+      "note": "Partial overlap. The photograph faces into the numbered entrance at 29–109 Milne Avenue. The game looks southwest along the apartment range on the right towards Dobb Way. The signs, bronze balcony recesses and adjacent pale piers locate the development. The exact bay is uncertain. The real return catches brighter sun than the shadowed entrance. The foreground in Street View is a playground, so I used the closer property photograph only for the building finish.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-2109.3,-2059.53],
+        "view": [-2116.16,-2050.93],
+        "heading": 218.58,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 19.909287011623384
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "0b3100ede0d122f920ce70d6dae3ced73f81bff12e697f86e50ad13f1d4898b2",
+          "elevation": 18.289287011623383,
+          "when": "2026-12-27T18:44:56.655Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The brick scale, recessed upper balconies and vertical metal rails fit the close view. The rendering loses much of the contrast between pale piers, pale soldier courses and recessed panels. The light buff brick and bronze metal are a close family match. The rendered brick looks more uniformly ivory than the pale-grey pier and warm yellow panels in the photograph.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "unverified",
+            "colour": "unverified"
+          }
+        }
+      }
+    }
+  }
+}

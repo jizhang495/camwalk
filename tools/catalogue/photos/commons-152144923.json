@@ -1,0 +1,125 @@
+{
+  "id": "commons-152144923",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Islamic_College_-_geograph.org.uk_-_6654631.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6654631"
+  ],
+  "page": 152144923,
+  "photographer": "N Chadwick",
+  "date": "2019-04-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "4ba66feea3e7ea40b8100808ffaa32e68da12937160d008e5dcedf83a5eeba35",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/57/Cambridge_Islamic_College_-_geograph.org.uk_-_6654631.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-m/mu04": {
+      "name": "Cambridge Islamic College",
+      "targets": [
+        "w134241457",
+        "w37841224"
+      ],
+      "cameraBlock": "B574",
+      "note": "East from the west pavement of Sturton Street towards No. 58. Match the porch, both shoulders of the gable, No. 60 at left and the hall at right. Parked cars may cover part of the forecourt. The signs establish the April 2019 use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1587.62,157.76],
+        "view": [1598.5757663903598,156.7745139271098],
+        "heading": 84.86,
+        "pitch": 0.0425,
+        "vfov": 44.25,
+        "zoom": 1.8873356351264514,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 9.080873807072638
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "a2ea849cc8bb90c33006282446571bad5121ad27c5788d1ef980ad8ff5dec362",
+          "elevation": 7.460873807072638,
+          "at": "2026-12-29T13:28:50.105Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "bda3c11c0ec9f479be2012bd32214ab606a1f3b891428836482e33f8374ba9cd",
+          "elevation": 7.460873807072638,
+          "at": "2026-12-29T14:00:55.109Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 9.080873807072638
+        },
+        {
+          "version": "land158",
+          "sha256": "07ed1ec616685c3e6cbf248c6ea110a78a533cf4bec5b7a93227f0ae51e38b22",
+          "elevation": 7.460873807072638,
+          "at": "2026-12-29T14:10:12.719Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 9.080873807072638
+        },
+        {
+          "version": "land159",
+          "sha256": "fdc7352d0929ce26a42e86ccc4336cd7d2e5a489dec9b3ff7cf2bf0299c0f4a4",
+          "elevation": 7.460873807072638,
+          "at": "2026-12-29T14:18:58.481Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 9.080873807072638
+        }
+      ],
+      "review": "mu04"
+    },
+    "streets-m/mu04-4x": {
+      "name": "Cambridge Islamic College · 4×",
+      "targets": [
+        "w134241457"
+      ],
+      "cameraBlock": "B574",
+      "note": "Same west pavement stance. Raise the view for the former chapel’s stepped gable, cross, round-headed window, porch and pale doors.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1587.62,157.76],
+        "view": [1598.580776180859,156.8318914324745],
+        "heading": 85.16,
+        "pitch": 0.126,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 9.080873807072638
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "ff1e66dc84dd60c50a1b1c6f11aaf321402efdcb449626948817b4364f25a780",
+          "elevation": 7.460873807072638,
+          "at": "2026-12-29T13:28:51.061Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "5e8393a3f7c51dc06f4ba2abb13123ca34158b54921639c2d94a03f69436f4a4",
+          "elevation": 7.460873807072638,
+          "at": "2026-12-29T14:00:55.983Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 9.080873807072638
+        },
+        {
+          "version": "land158",
+          "sha256": "0c21a12332b99ddec6cca399e33b97ebb1400ea542f5b8db661ec01b070898f7",
+          "elevation": 7.460873807072638,
+          "at": "2026-12-29T14:10:13.647Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 9.080873807072638
+        },
+        {
+          "version": "land159",
+          "sha256": "0c21a12332b99ddec6cca399e33b97ebb1400ea542f5b8db661ec01b070898f7",
+          "elevation": 7.460873807072638,
+          "at": "2026-12-29T14:18:59.351Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 9.080873807072638
+        }
+      ],
+      "review": "mu04"
+    }
+  }
+}

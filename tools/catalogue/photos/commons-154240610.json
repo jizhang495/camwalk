@@ -1,0 +1,60 @@
+{
+  "id": "commons-154240610",
+  "url": "https://commons.wikimedia.org/wiki/File:Autonomous_vehicle_trial_-_geograph.org.uk_-_6881843.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6881843"
+  ],
+  "page": 154240610,
+  "photographer": "Hugh Venables",
+  "date": "2021-06-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "9ba9dcb04be41d3c1ab79098966374beafa79f6758ab7364d008a635098dd0ac",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Autonomous_vehicle_trial_-_geograph.org.uk_-_6881843.jpg/960px-Autonomous_vehicle_trial_-_geograph.org.uk_-_6881843.jpg",
+  "width": 960,
+  "height": 644,
+  "views": {
+    "heldout-100/r-w15-support-1": {
+      "name": "Path by Materials Science",
+      "targets": [
+        "w1575394631"
+      ],
+      "cameraBlock": "B449",
+      "note": "Supporting citation for Path by Materials Science (r-w15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-2131.9,-651.15],
+        "view": [-2142.85,-652.2],
+        "heading": 275.48,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 14.973119171857839
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "03c88ca85c54270c3f0e20df681964f41d62dab22c11c9c0a5c33a60a02cddb0",
+          "elevation": 13.353119171857838,
+          "when": "2026-12-27T18:46:43.470Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "08d42883e03e51b2a285997657a784821bed569dcff1c1aa78e8ed5d9ea02499",
+          "elevation": 13.353119171857838,
+          "when": "2026-12-27T19:18:10.919Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

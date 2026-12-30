@@ -1,0 +1,47 @@
+{
+  "id": "geograph-664222",
+  "url": "https://www.geograph.org.uk/photo/664222",
+  "photographer": "Keith Edkins",
+  "date": "2008-01-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "views": {
+    "pilot/gw-shop": {
+      "name": "Gwydir south end",
+      "targets": [
+        "w1113762764"
+      ],
+      "cameraBlock": "B586",
+      "fit": "approximate",
+      "note": "North along Gwydir Street towards Dale’s Brewery.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1436.51,449.56],
+        "view": [1439.33,438.93],
+        "heading": 14.857586776238406,
+        "pitch": -0.1,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.695521188378333,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "50afcd316004a5cdd2ddf2bd1eab87e0282e2e8dd9bac92d9882ea792a956eed",
+          "elevation": 10.075521188378332,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "a2ad016430fdfcb37ec9c27bd25ba0b8c471b6f60ef5e849ac77e3dbe8b2742b",
+          "elevation": 10.075521188378332,
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

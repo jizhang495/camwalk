@@ -1,0 +1,110 @@
+{
+  "id": "commons-173256186",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Ray_Dolby_Centre,_J_J_Thomson_Avenue_-_geograph.org.uk_-_8100915.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8100915"
+  ],
+  "page": 173256186,
+  "photographer": "John Sutton",
+  "date": "2025-07-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "71f91d380b4b01baeb400a195d628840276312ad7fc630f4f73d9273858bde30",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/The_Ray_Dolby_Centre%2C_J_J_Thomson_Avenue_-_geograph.org.uk_-_8100915.jpg/960px-The_Ray_Dolby_Centre%2C_J_J_Thomson_Avenue_-_geograph.org.uk_-_8100915.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "architecture/public-dolby": {
+      "name": "Ray Dolby Centre public wing, north end from J J Thomson Avenue",
+      "targets": [
+        "r17935287"
+      ],
+      "cameraBlock": "B420",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1786.01,-916.11],
+        "view": [-1789.9663823637293,-905.8461294536627],
+        "heading": 201.08,
+        "pitch": 0.0652,
+        "vfov": 55.18,
+        "zoom": 1.4683852993606736,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.993476732373235
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "3c9cac7df40ae6f36726fe05a8fce70f832a946676d68e791673cdb0f75fbc3c",
+          "elevation": 12.373476732373234,
+          "at": "2026-12-28T23:38:33.261Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "5f04e9a7e85d4af424d4e84128df36042875aaf1925a6dd356bc01dbcbbe9dc8",
+          "elevation": 12.373476732373234,
+          "at": "2026-12-28T23:53:21.397Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "a0c2566586023f9b9be8dd53a9ad572319a1eff0c994c5a8d0aee11d386a6cdb",
+          "elevation": 12.373476732373234,
+          "at": "2026-12-29T00:12:49.408Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "470b0f7ea01b2e43a0e6ba3785961d3aeb2bcdab186945733e2430ed2635ffd6",
+          "elevation": 12.373476732373234,
+          "at": "2026-12-29T00:28:06.629Z"
+        }
+      ],
+      "review": "public-dolby"
+    },
+    "architecture/public-dolby-b": {
+      "name": "Ray Dolby Centre public wing, north end from J J Thomson Avenue",
+      "targets": [
+        "r17935287"
+      ],
+      "cameraBlock": "B420",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1786.57,-907.24],
+        "view": [-1791.3315983967245,-897.3239937117653],
+        "heading": 205.65,
+        "pitch": 0.116,
+        "vfov": 64.1,
+        "zoom": 1.2255986378901669,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 14.157441850304608
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "e86424a7fd5bd65fc4eed31ce5cfe5ee3630b181e77926946208dc799456e3b0",
+          "elevation": 12.537441850304607,
+          "at": "2026-12-28T23:46:17.606Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "159a99159bd1a2b93649bc258974cf9721bc9f65bde75fe454c088738d0d7b3f",
+          "elevation": 12.537441850304607,
+          "at": "2026-12-28T23:53:22.067Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "605a019262238b26e0f87f1a10ab1c8aa70dc0826f43cb22781483d99006c09f",
+          "elevation": 12.537441850304607,
+          "at": "2026-12-29T00:12:50.095Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "590b8abd194c2d2dad7bb09e25705a4915f59452b63274b15db15ec64957d321",
+          "elevation": 12.537441850304607,
+          "at": "2026-12-29T00:28:07.298Z"
+        }
+      ],
+      "review": "public-dolby"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "commons-157307792",
+  "url": "https://commons.wikimedia.org/wiki/File:Langham_Rd_-_geograph.org.uk_-_7151825.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7151825"
+  ],
+  "page": 157307792,
+  "photographer": "N Chadwick",
+  "date": "2021-06-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "6de61dc6365a9822f0736de427e46f02818bad1d6f65102111aae030d5fb6007",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Langham_Rd_-_geograph.org.uk_-_7151825.jpg/960px-Langham_Rd_-_geograph.org.uk_-_7151825.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "heldout-100/r-e03": {
+      "name": "Langham Road",
+      "targets": [
+        "w4196885"
+      ],
+      "cameraBlock": "B726",
+      "note": "Partial overlap. The photo looks west from Perne Road. The April 2019 panorama faces east-southeast from the game camera and confirms the birches and verges. The blurred middle limits a house-by-house comparison. Low June sun warms the corner. Trees shade the real road. The last modelled verge ends about 9 m behind this camera, so brighter lighting in the open game view is expected.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [2438.11,1460.82],
+        "view": [2448.81,1463.37],
+        "heading": 103.4,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.9700000190734865
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "e50581fe4d23d4133ae3eceba222e5a36c3baa56060ef12e94faaf0c0f1ec82a",
+          "elevation": 3.3500000190734864,
+          "when": "2026-12-27T18:47:23.451Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "e50581fe4d23d4133ae3eceba222e5a36c3baa56060ef12e94faaf0c0f1ec82a",
+          "elevation": 3.3500000190734864,
+          "when": "2026-12-27T19:18:48.648Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The game has asphalt but the pavements run to the kerbs, losing verge strips and birches at this end. Both corner houses show brick where the photo pairs brick with rough render over a fence. The red corner walls differ markedly from the buff brick beside the blue door and tan render opposite. The grey road looks paler in game, partly from sunlight.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mismatch"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

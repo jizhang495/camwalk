@@ -1,0 +1,161 @@
+{
+  "id": "commons-141997055",
+  "url": "https://commons.wikimedia.org/wiki/File:Albion_Road_and_Shelly_Row,_Cambridge_-_geograph.org.uk_-_5905555.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5905555"
+  ],
+  "page": 141997055,
+  "photographer": "David Hallam-Jones",
+  "date": "2018-08-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.21155429319308,
+  "lon": 0.11260683322383148,
+  "recordedHeading": 315,
+  "sha256": "9f18deda2c8be57ae0004c153a5dc18f38ef18d592c9043511a725d8a0948aa3",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Albion_Road_and_Shelly_Row%2C_Cambridge_-_geograph.org.uk_-_5905555.jpg/1280px-Albion_Road_and_Shelly_Row%2C_Cambridge_-_geograph.org.uk_-_5905555.jpg",
+  "width": 1280,
+  "height": 997,
+  "views": {
+    "photo-first/p019": {
+      "name": "Albion Road and Shelly Row, Cambridge",
+      "targets": [
+        "w964993390"
+      ],
+      "cameraBlock": "B425",
+      "fit": "close",
+      "note": "Moved across the road and turned left to include the Castle End Mission doorway, both chamfered corners and the long right wall. Used the roof return and opposite kerb to estimate distance.",
+      "crop": "contain",
+      "alignment": "The pointed doorway, plaque, angled window and long return align well. The rendered right pavement fans out more widely.",
+      "light": "The 2018 photo clips the white van and bright stone. The rendered side wall is in shade. The lit door face gives a better colour comparison.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 38
+      },
+      "camera": {
+        "pos": [-320.7,-843],
+        "view": [-330.7015971995177,-847.5790887148644],
+        "heading": 294.6,
+        "pitch": 0.069,
+        "vfov": 44,
+        "zoom": 1.899200940218249,
+        "viewSize": [1180,919],
+        "eyeHeight": 1.62,
+        "eyeY": 11.808089574575426
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "65a814c28921c2516bdcfa3f32e1280de5d5788d9fa8fb1f5664f85573ca326c",
+          "elevation": 10.188089574575425,
+          "when": "2026-12-27T21:55:59.685Z",
+          "optics": "Optics",
+          "key": "2d65ae82993527a668122538e703725471cf3a6f139d4bdd7b98962f11e7aff6",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "cf1ab5df36036acb0234a4d6adf64a2a3770b99c95106dd68c79bd56d725d808",
+          "elevation": 10.188089574575425,
+          "when": "2026-12-28T00:51:04.143Z",
+          "optics": "Optics",
+          "key": "2d65ae82993527a668122538e703725471cf3a6f139d4bdd7b98962f11e7aff6",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "65a814c28921c2516bdcfa3f32e1280de5d5788d9fa8fb1f5664f85573ca326c",
+          "elevation": 10.188089574575425,
+          "when": "2026-12-28T05:32:00.933Z",
+          "optics": "Optics",
+          "key": "2d65ae82993527a668122538e703725471cf3a6f139d4bdd7b98962f11e7aff6",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "cf1ab5df36036acb0234a4d6adf64a2a3770b99c95106dd68c79bd56d725d808",
+          "elevation": 10.188089574575425,
+          "when": "2026-12-28T06:16:10.603Z",
+          "optics": "Optics",
+          "key": "2d65ae82993527a668122538e703725471cf3a6f139d4bdd7b98962f11e7aff6",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The pointed doorway, plaque, angled window and long return align well. The rendered right pavement fans out more widely. The 2018 photo clips the white van and bright stone. The rendered side wall is in shade. The lit door face gives a better colour comparison. Brick scale, pale bands, carved arch and eaves detail are convincing. Flat-looking rectangular roof tiles lose the strong rippled rows and pale speckling. Asphalt and flags are present but the small block strip beside the kerb is missing. The revised road retains broad mottling and lacks the small kerbside blocks, while the roof still misses the rippled tile courses. The lit red brick, cream dressings and blue frames read well. The roof looks brown even on its lit face against the grey reference. The road is warmer, with shadow and exposure contributing. The less pink road is closer to the cool photographed asphalt, but the lit roof remains brown against the speckled grey tiles.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "match"
+            ],
+            "roof": [
+              "mismatch",
+              "mismatch"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "match"
+          ],
+          "roof": [
+            "mismatch",
+            "mismatch"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Give the mission roof grey profiled tile courses with subtle pale spotting, keeping its distinctive hips.",
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Pale blown sky and trim. Low confidence on the correct daylight.",
+            "light": "bright",
+            "photo": {
+              "frames": [
+                [547,817,830,870]
+              ],
+              "rgb": [125,138,158]
+            },
+            "clean": {
+              "frames": [
+                [478,748,724,821]
+              ],
+              "rgb": [155,148,145],
+              "de00": 13.11
+            },
+            "paced": {
+              "frames": [
+                [478,748,724,821]
+              ],
+              "rgb": [127,125,127],
+              "de00": 10.21
+            }
+          }
+        ]
+      }
+    }
+  }
+}

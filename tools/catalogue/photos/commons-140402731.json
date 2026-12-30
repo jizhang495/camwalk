@@ -1,0 +1,53 @@
+{
+  "id": "commons-140402731",
+  "url": "https://commons.wikimedia.org/wiki/File:Stanley_Road,_Cambridge_-_geograph.org.uk_-_5690906.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5690906"
+  ],
+  "page": 140402731,
+  "photographer": "Richard Vince",
+  "date": "2018-02-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "2e60009cdcd495e12343bddb5295da1a56399afaf85d304fa61498e76dd9225b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Stanley_Road%2C_Cambridge_-_geograph.org.uk_-_5690906.jpg/960px-Stanley_Road%2C_Cambridge_-_geograph.org.uk_-_5690906.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/r-e21-support-1": {
+      "name": "Stanley Road",
+      "targets": [
+        "w3875398"
+      ],
+      "cameraBlock": "B414",
+      "note": "Supporting citation for Stanley Road (r-e21). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e21",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [2093.37,-934.46],
+        "view": [2101.75,-927.33],
+        "heading": 130.39,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.649087383151053
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "663f7610eb720d2c54d42e1e845ef7581c25566a9fac96ff38f541543cefd514",
+          "elevation": 6.029087383151053,
+          "when": "2026-12-27T18:48:46.956Z"
+        }
+      ]
+    }
+  }
+}

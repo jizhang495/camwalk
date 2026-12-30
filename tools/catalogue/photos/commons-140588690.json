@@ -1,0 +1,72 @@
+{
+  "id": "commons-140588690",
+  "url": "https://commons.wikimedia.org/wiki/File:Guildhall_-_geograph.org.uk_-_5711938.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5711938"
+  ],
+  "page": 140588690,
+  "photographer": "N Chadwick",
+  "date": "2017-11-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "3ac4edb4d236ca6c6614b5a5b10636ffc25dce9504f03e8440c40f960683535d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Guildhall_-_geograph.org.uk_-_5711938.jpg",
+  "width": 640,
+  "height": 425,
+  "views": {
+    "heldout-100/h-m08": {
+      "name": "Market Hill",
+      "targets": [
+        "w1212634134"
+      ],
+      "cameraBlock": "B516",
+      "note": "Partial overlap. The photo looks south from nearer the stalls at the Guildhall clock, stepped parapet and balcony. Two east-facing views cover the gabled shops and paving on the left of the game view. The Guildhall front is shaded in both views, more deeply in game. The shop photos have softer light and earlier signs, so I compared the upper walls and paving.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [130.98,-159.93],
+        "view": [132.36,-149.02],
+        "heading": 172.79,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.4204397141933445
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "830c8852d9f314a35c8f77e277b169b545d7a8b64271b3238e526acee560ea8b",
+          "elevation": 3.8004397141933444,
+          "when": "2026-12-27T18:45:04.175Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The Guildhall brickwork, stone base and window divisions read well, though the nearest shop displays look blurred. The rectangular flags are plausible, but the game loses the dark edging course and patched surface along the kerb. The grey-brown Guildhall, warm red brick and pale shop surrounds are broadly consistent after allowing for shade. The paving has a plausible warm grey tone, though the kerb beside it looks much too pale.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

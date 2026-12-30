@@ -1,0 +1,125 @@
+{
+  "id": "commons-13847640",
+  "url": "https://commons.wikimedia.org/wiki/File:Part_of_Darwin_College_-_geograph.org.uk_-_1131543.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1131543"
+  ],
+  "page": 13847640,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-12-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [640,480],
+  "sha256": "739ab236f1bd062dd966cff9e0ca53322e9ed56cb4f1d73262ab2680c551b49f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Part_of_Darwin_College_-_geograph.org.uk_-_1131543.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "finishes/f06": {
+      "name": "Part of Darwin College",
+      "targets": [
+        "w138164885",
+        "w33181398",
+        "w143469263"
+      ],
+      "cameraBlock": "B583",
+      "fit": "partial",
+      "note": "On the footway opposite Darwin College, aim slightly west of south. Frame the Old Granary street gable left of centre with the white door below the left blind arch and the yard wall to the right. Fit the lower sash, arch springing and high triplet. Gable height and off-axis convergence are less certain. The plaque postdates this view or is indistinct.",
+      "archivePos": [-191.423,309.334],
+      "latitude": 52.20122,
+      "longitude": 0.1147,
+      "recordedHeading": "",
+      "geotagShiftMetres": 21.33,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-197.65,288.93],
+        "view": [-198.65460598176068,299.88402970698047],
+        "heading": 185.24,
+        "pitch": 0.215,
+        "vfov": 47.41,
+        "zoom": 1.7476052863029796,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 3.197733800443662
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "f02449573b8bad51fe3b3d36f85f70c2b391364b26ec2f53df8abb011fe83aba",
+          "elevation": 1.5777338004436618,
+          "at": "2026-12-29T01:30:11.857Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "7fa803016a02bc10f5e42c1e86bc16f72ddf6a30ab0aae4461a1c84964066d89",
+          "elevation": 1.5777338004436618,
+          "at": "2026-12-29T01:48:06.229Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "bc2af73d191b63fa6884e604a5a6912fbddacb7462699ba993d6a8d00308d47d",
+          "elevation": 1.5777338004436618,
+          "at": "2026-12-29T02:02:17.571Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "0d2cfa584091011827527920b250bac5a9dd15ab2b1f7ad614bbda2f41a0ac5c",
+          "elevation": 1.5777338004436618,
+          "at": "2026-12-29T02:24:26.457Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "d4b29de3988a817decc2a1680e6d1a0275e1050dd6b272e4481fcd2a7d3d4962",
+          "elevation": 1.5777338004436618,
+          "at": "2026-12-29T02:39:42.641Z"
+        }
+      ],
+      "review": "f06"
+    },
+    "finishes/f06-4x": {
+      "name": "Part of Darwin College",
+      "targets": [
+        "w138164885",
+        "w33181398",
+        "w143469263"
+      ],
+      "cameraBlock": "B583",
+      "fit": "partial",
+      "note": "Walking camera, retargeted 4× detail. Same photograph for orientation only.",
+      "control": true,
+      "archivePos": [-191.423,309.334],
+      "latitude": 52.20122,
+      "longitude": 0.1147,
+      "recordedHeading": "",
+      "geotagShiftMetres": 21.33,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-197.65,288.93],
+        "view": [-198.65460598176068,299.88402970698047],
+        "heading": 185.24,
+        "pitch": 0.235,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.197733800443662
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "b2fafd950842e63268865fdb6bdfbbd051d125b7376b3ac7c963fa7607889ed0",
+          "elevation": 1.5777338004436618,
+          "at": "2026-12-29T02:10:32.024Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "49cd505e9bad15e4b0660acad66b3e4d28fa622100ee6feb74ef4fa90d933ee7",
+          "elevation": 1.5777338004436618,
+          "at": "2026-12-29T02:13:27.415Z"
+        }
+      ],
+      "review": "f06-4x"
+    }
+  }
+}

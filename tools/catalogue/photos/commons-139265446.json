@@ -1,0 +1,53 @@
+{
+  "id": "commons-139265446",
+  "url": "https://commons.wikimedia.org/wiki/File:Queen%27s_Road,_Cambridge_-_geograph.org.uk_-_5580472.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5580472"
+  ],
+  "page": 139265446,
+  "photographer": "David Howard",
+  "date": "2017-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "946d929e958696669a49168ca950601d3fea14da7bc52b8e90e0c4a49e3fcfe1",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Queen%27s_Road%2C_Cambridge_-_geograph.org.uk_-_5580472.jpg/960px-Queen%27s_Road%2C_Cambridge_-_geograph.org.uk_-_5580472.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/h-w13-support-1": {
+      "name": "Queen's Road (shared-use path)",
+      "targets": [
+        "w80993449"
+      ],
+      "cameraBlock": "B538-05",
+      "note": "Supporting citation for Queen's Road (shared-use path) (h-w13). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-w13",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-437.43,-249.66],
+        "view": [-436.25,-238.72],
+        "heading": 173.84,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.0242570943385365
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "02eb407705ec7da6cf2253f1c3257125109ffe90213a04e5bc3a2fef38e41eee",
+          "elevation": 2.4042570943385364,
+          "when": "2026-12-27T18:45:44.492Z"
+        }
+      ]
+    }
+  }
+}

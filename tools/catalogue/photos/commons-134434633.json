@@ -1,0 +1,53 @@
+{
+  "id": "commons-134434633",
+  "url": "https://commons.wikimedia.org/wiki/File:Stretten_Avenue_-_geograph.org.uk_-_5121661.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5121661"
+  ],
+  "page": 134434633,
+  "photographer": "N Chadwick",
+  "date": "2016-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "b53b3dc2b3de46f7cc687478de6caa6ade40fe9fe6ee38592c64e6b309247565",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Stretten_Avenue_-_geograph.org.uk_-_5121661.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "heldout-100/r-n23-support-1": {
+      "name": "Stretten Avenue",
+      "targets": [
+        "w4076011"
+      ],
+      "cameraBlock": "B301",
+      "note": "Supporting citation for Stretten Avenue (r-n23). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n23",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [9.55,-1645.13],
+        "view": [11.86,-1655.88],
+        "heading": 12.13,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.815483371019365
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "c82282acd2049a7ab12fc6ed9078bf9e62b3767e79bb89c17a53b603b0f5226f",
+          "elevation": 11.195483371019364,
+          "when": "2026-12-27T18:48:37.484Z"
+        }
+      ]
+    }
+  }
+}

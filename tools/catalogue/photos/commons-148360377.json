@@ -1,0 +1,166 @@
+{
+  "id": "commons-148360377",
+  "url": "https://commons.wikimedia.org/wiki/File:Garret_Hostel_Lane_-_geograph.org.uk_-_6329654.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6329654"
+  ],
+  "page": 148360377,
+  "photographer": "Rod Allday",
+  "date": "2019-11-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6885b8e7b690bb3c67b51f70bc4ec0de71b1823fdcd083e8b54b0183b5250d01",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Garret_Hostel_Lane_-_geograph.org.uk_-_6329654.jpg",
+  "width": 480,
+  "height": 640,
+  "views": {
+    "architecture/c-newcourt": {
+      "name": "Trinity College, New Court corner and service gate from Garret Hostel Lane",
+      "targets": [
+        "r9449789"
+      ],
+      "cameraBlock": "B504-03",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-118.49,-234.1],
+        "view": [-128.00762831281048,-239.61495705324967],
+        "heading": 300.09,
+        "pitch": 0.1895,
+        "vfov": 86,
+        "zoom": 0.822857452266123,
+        "viewSize": [480,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.387625210881233
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "8be6f7b4b6ced4b7d63ceb95a54aed9f872d42167233ed5de80c30d83ae15543",
+          "elevation": 2.767625210881233,
+          "at": "2026-12-28T23:11:41.870Z"
+        }
+      ],
+      "review": "c-newcourt"
+    },
+    "architecture/c-newcourt-b": {
+      "name": "Trinity College, New Court corner and service gate from Garret Hostel Lane",
+      "targets": [
+        "r9449789"
+      ],
+      "cameraBlock": "B504-03",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-117.95,-233.86],
+        "view": [-127.6624235214482,-239.0241871906448],
+        "heading": 298,
+        "pitch": 0.15,
+        "vfov": 83,
+        "zoom": 0.8673053870164912,
+        "viewSize": [480,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.397374858260155
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "811949362e32d93aee7e91a7d6b690ab1f39f957a50936021b4a9eb6ccf6c619",
+          "elevation": 2.7773748582601545,
+          "at": "2026-12-28T23:21:21.223Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "a4f5ff8c770c5cfab721e0f59660b04c402e63eebe8fcc0f8f9a95f647a3c4df",
+          "elevation": 2.7773748582601545,
+          "at": "2026-12-28T23:32:12.948Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "d66d0d940f2f5515a7ec8762ddf33c90669c91925447654c15dfd129a7a473f4",
+          "elevation": 2.7773748582601545,
+          "at": "2026-12-29T00:01:58.996Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "c0492d4e66c0d09410bdb59ab67b22f07806ad8e4c13fdfecbdbc683fb5b270c",
+          "elevation": 2.7773748582601545,
+          "at": "2026-12-29T00:20:55.252Z"
+        }
+      ],
+      "review": "c-newcourt-b"
+    },
+    "architecture/c-newcourt-c": {
+      "name": "Trinity College, New Court corner and service gate from Garret Hostel Lane",
+      "targets": [
+        "r9449789"
+      ],
+      "cameraBlock": "B504-03",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-118.67,-233.92],
+        "view": [-128.05405386214443,-239.65929726642315],
+        "heading": 301.45,
+        "pitch": 0.12,
+        "vfov": 82.3,
+        "zoom": 0.8780554547414715,
+        "viewSize": [480,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.387624863982201
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "ff9849154f8b649a66d60044280e93c5e6e7a83b543321b89de1cbc972c9c8c2",
+          "elevation": 2.767624863982201,
+          "at": "2026-12-28T23:39:38.665Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "9e2374af38b88a7dd1691f29cb82ef1998a5e23b6214db853ae60c538ab6f7ea",
+          "elevation": 2.767624863982201,
+          "at": "2026-12-29T00:01:32.986Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "3533a17525188ace164f26af44d32d867255c6721f63012b235f45e295941c6d",
+          "elevation": 2.767624863982201,
+          "at": "2026-12-29T00:20:55.878Z"
+        }
+      ],
+      "review": "c-newcourt-b"
+    },
+    "heldout-100/h-w03-support-2": {
+      "name": "Garret Hostel Lane",
+      "targets": [
+        "w143623494"
+      ],
+      "cameraBlock": "B504-03",
+      "note": "Supporting citation for Garret Hostel Lane (h-w03). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-w03",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-110.76,-233.86],
+        "view": [-121.65,-235.42],
+        "heading": 278.15,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.485500078201294
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "fe064e700c6092b2157454ff92b8c5c6116e3984c140a22c5ce3656316a8779f",
+          "elevation": 2.8655000782012943,
+          "when": "2026-12-27T18:47:39.883Z"
+        }
+      ]
+    }
+  }
+}

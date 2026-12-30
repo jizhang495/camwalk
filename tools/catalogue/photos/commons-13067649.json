@@ -1,0 +1,640 @@
+{
+  "id": "commons-13067649",
+  "url": "https://commons.wikimedia.org/wiki/File:Station_Road,_Cambridge_-_geograph.org.uk_-_539623.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/539623"
+  ],
+  "page": 13067649,
+  "photographer": "Oxyman",
+  "date": "2007-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "82ebbf4d40cf911bf1259765c48e2fc5fcc65c8b1da15e8ef7deddfff78d39c6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/09/Station_Road%2C_Cambridge_-_geograph.org.uk_-_539623.jpg",
+  "inferred": true,
+  "width": 640,
+  "height": 480,
+  "views": {
+    "horizon/station-1x": {
+      "name": "Station Road · station-1x",
+      "targets": [
+        "w5639400",
+        "w3128574",
+        "w261096864",
+        "w436875351",
+        "w1541012996",
+        "w134578407",
+        "w651572595",
+        "w1014649839"
+      ],
+      "cameraBlock": "B703",
+      "fit": "context",
+      "note": "The reference predates the new offices. Check the sightline to the railway station and the row of arches.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/539623"
+      },
+      "camera": {
+        "pos": [953.6,991.7],
+        "view": [1354.2,1086.7],
+        "heading": 103.3409240879347,
+        "pitch": 0.0132,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 9.704385095238681,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "2d209a4e47ae313263e23d6fe6c0f6174989a20f8415afd0890a22f72ce1acb6",
+          "elevation": 8.08438509523868,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "7cb1a3e4cbe3e7f5b3d7b375589a3b9e372b16854162b50b9aa2a4fb2a08eb9e",
+          "elevation": 8.08438509523868,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/station-4x": {
+      "name": "Station Road · station-4x",
+      "targets": [
+        "w5639400",
+        "w3128574",
+        "w261096864",
+        "w436875351",
+        "w1541012996",
+        "w134578407",
+        "w651572595",
+        "w1014649839"
+      ],
+      "cameraBlock": "B703",
+      "fit": "context",
+      "note": "The reference predates the new offices. Check the sightline to the railway station and the row of arches.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/539623"
+      },
+      "camera": {
+        "pos": [953.6,991.7],
+        "view": [1354.2,1086.7],
+        "heading": 103.3409240879347,
+        "pitch": 0.0132,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 9.704385095238681,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "972870f6e7e95832acc33aedc5c1a05c792361b3c40d7d7ed38b14547ceb2577",
+          "elevation": 8.08438509523868,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "2eac3ebe0ba7d76b4bfb16c691468ac27481a78487738f79f63d71e6feeb472f",
+          "elevation": 8.08438509523868,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/outer-1x": {
+      "name": "Station Road · outer-1x",
+      "targets": [
+        "w5639400",
+        "w3128574",
+        "w261096864",
+        "w436875351",
+        "w1541012996",
+        "w134578407",
+        "w651572595",
+        "w1014649839"
+      ],
+      "cameraBlock": "B703",
+      "fit": "context",
+      "note": "The reference predates the new offices. Check the sightline to the railway station and the row of arches.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/539623"
+      },
+      "camera": {
+        "pos": [932,986.6],
+        "view": [1354.2,1086.7],
+        "heading": 103.33805677835898,
+        "pitch": 0.0132,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 9.78126011133195,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "6b1f69e67f6ddd057cffa7f63cdd0c53bbe40b7ede6211bca8945ec85c164aa6",
+          "elevation": 8.161260111331949,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "1167dcaf6d095470ddde9acae06261cb3761a80e26931e47ecd14c8a0853a1c0",
+          "elevation": 8.161260111331949,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/outer-4x": {
+      "name": "Station Road · outer-4x",
+      "targets": [
+        "w5639400",
+        "w3128574",
+        "w261096864",
+        "w436875351",
+        "w1541012996",
+        "w134578407",
+        "w651572595",
+        "w1014649839"
+      ],
+      "cameraBlock": "B703",
+      "fit": "context",
+      "note": "The reference predates the new offices. Check the sightline to the railway station and the row of arches.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/539623"
+      },
+      "camera": {
+        "pos": [932,986.6],
+        "view": [1354.2,1086.7],
+        "heading": 103.33805677835898,
+        "pitch": 0.0132,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 9.78126011133195,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "9039dcd421642ca88ae47e56763121a66164ef2dcad01274a8e520fd4954a057",
+          "elevation": 8.161260111331949,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "a07daa42af74e5eebba96975b19e82abf63b182d22dae0a7d233c28c543c8202",
+          "elevation": 8.161260111331949,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/photowest": {
+      "name": "Station Road · photowest",
+      "targets": [
+        "w5639400",
+        "w3128574",
+        "w261096864",
+        "w436875351",
+        "w1541012996",
+        "w134578407",
+        "w651572595",
+        "w1014649839",
+        "w134808012",
+        "w45675965"
+      ],
+      "cameraBlock": "B703",
+      "fit": "approximate",
+      "note": "The reference predates the new offices. Check the sightline to the railway station and the row of arches. The fitted lens exceeds normal 4× zoom.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/539623"
+      },
+      "camera": {
+        "pos": [916.4,981.846454],
+        "view": [921.26943,982.981642],
+        "heading": 103.12272527556974,
+        "pitch": 0.039364,
+        "vfov": 17.145859628638377,
+        "zoom": 5.089977,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 9.752309942474607,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "69010e06e3414472b08ffb9b4b7760424c07cbd89b76e0eb6971a281d17a8f44",
+          "elevation": 8.132309942474606,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "ab8c822a17968e34fa441656f80b173d062cd7ec7f51bded1e91729c12ab2bab",
+          "elevation": 8.132309942474606,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ],
+      "review": {
+        "observation": "The street continued into Station Square through the old 308 m white band. The fitted reference resolution gave about 13 px mean landmark error."
+      }
+    },
+    "horizon/play-station-1x": {
+      "name": "Station Road · play-station-1x",
+      "targets": [
+        "w5639400",
+        "w3128574",
+        "w261096864",
+        "w436875351",
+        "w1541012996",
+        "w134578407",
+        "w651572595",
+        "w1014649839"
+      ],
+      "cameraBlock": "B703",
+      "fit": "context",
+      "note": "The reference predates the new offices. Check the sightline to the railway station and the row of arches. In-play comparison from a different lens or viewpoint. Version camera positions and absolute eye levels differ. Do not treat these as standing-eye matches.",
+      "weather": "dry daylight",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/539623"
+      },
+      "camera": {
+        "pos": [949.8630000625777,990.8189945620514],
+        "view": [959.5961646114607,993.1136640076073],
+        "heading": 103.26569058584198,
+        "pitch": 0.012993937465001805,
+        "vfov": 75.00000000000001,
+        "zoom": 1,
+        "viewSize": [1100,650],
+        "eyeY": 10.133803681733843,
+        "mode": "third-person"
+      },
+      "captures": [
+        {
+          "version": "base1",
+          "sha256": "e8f027dceafdc0a4c8ed0cd2cad41d1cb67f3c5d21735bb898937515c2091144",
+          "view": {
+            "pos": [949.862930468743,990.8192860691273],
+            "view": [959.5962740937125,993.1131958054217],
+            "pitch": 0.012976744465684007,
+            "zoom": 1
+          },
+          "absoluteEye": 10.13386969728509,
+          "status": "local"
+        },
+        {
+          "version": "courtplay",
+          "sha256": "014b22528e240543d3b5dce812139cc77c875b6c6db770f041a7728fefa70c02",
+          "view": {
+            "pos": [949.8630000625777,990.8189945620514],
+            "view": [959.5961646114607,993.1136640076073],
+            "pitch": 0.012993937465001805,
+            "zoom": 1
+          },
+          "absoluteEye": 10.133803681733843,
+          "status": "local"
+        }
+      ]
+    },
+    "horizon/play-station-4x": {
+      "name": "Station Road · play-station-4x",
+      "targets": [
+        "w5639400",
+        "w3128574",
+        "w261096864",
+        "w436875351",
+        "w1541012996",
+        "w134578407",
+        "w651572595",
+        "w1014649839"
+      ],
+      "cameraBlock": "B703",
+      "fit": "context",
+      "note": "The reference predates the new offices. Check the sightline to the railway station and the row of arches. In-play comparison from a different lens or viewpoint. Version camera positions and absolute eye levels differ. Do not treat these as standing-eye matches.",
+      "weather": "dry daylight",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/539623"
+      },
+      "camera": {
+        "pos": [949.865498792445,990.8085058095475],
+        "view": [959.5921812529226,993.1304981250034],
+        "heading": 103.4265843585402,
+        "pitch": 0.013194689068318274,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [1100,650],
+        "eyeY": 10.133032861665928,
+        "mode": "third-person"
+      },
+      "captures": [
+        {
+          "version": "base1",
+          "sha256": "e016e2e0156feb2e6e273c4bf4940a2a3b5a9553f141f15ae4bf030010bb1ee8",
+          "view": {
+            "pos": [949.8654995151279,990.8085027822774],
+            "view": [959.5921800934542,993.130502981935],
+            "pitch": 0.013194689061098398,
+            "zoom": 4
+          },
+          "absoluteEye": 10.13303286169365,
+          "status": "local"
+        },
+        {
+          "version": "courtplay",
+          "sha256": "09016a4eb6d2d0bdbc7458e078bf77d28f7c6841e8102daa3e3d7cc30c863748",
+          "view": {
+            "pos": [949.865498792445,990.8085058095475],
+            "view": [959.5921812529226,993.1304981250034],
+            "pitch": 0.013194689068318274,
+            "zoom": 4
+          },
+          "absoluteEye": 10.133032861665928,
+          "status": "local"
+        }
+      ]
+    },
+    "horizon/walk-west-1x": {
+      "name": "Station Road · walk-west-1x",
+      "targets": [
+        "w5639400",
+        "w3128574",
+        "w261096864",
+        "w436875351",
+        "w1541012996",
+        "w134578407",
+        "w651572595",
+        "w1014649839"
+      ],
+      "cameraBlock": "B709",
+      "fit": "context",
+      "note": "The reference predates the new offices. Check the sightline to the railway station and the row of arches. In-play comparison from a different lens or viewpoint. Version camera positions and absolute eye levels differ. Do not treat these as standing-eye matches.",
+      "weather": "dry daylight",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/539623"
+      },
+      "camera": {
+        "pos": [980.3426564797065,998.0416934751994],
+        "view": [990.0729159547645,1000.3486504639715],
+        "heading": 103.33803389732458,
+        "pitch": -0.16077968822838165,
+        "vfov": 75.00000000000001,
+        "zoom": 1,
+        "viewSize": [1100,650],
+        "eyeY": 10.897934022784966,
+        "mode": "third-person"
+      },
+      "captures": [
+        {
+          "version": "walkbase",
+          "sha256": "c980bbaa51e7b9b5983734156d3b3a3fae1083ac403ac2f6982aa49b2303e0f2",
+          "view": {
+            "pos": [980.1698957365917,997.9945030788398],
+            "view": [989.9001505087259,1000.3014799034653],
+            "pitch": -0.160573964014926,
+            "zoom": 1
+          },
+          "absoluteEye": 10.89355765378202,
+          "status": "local"
+        },
+        {
+          "version": "courtjoin",
+          "sha256": "5b59b7ec351543c78fe5fb1a34d9e1eb9c086c7fc95ed330e09bbbb6d7e4d593",
+          "view": {
+            "pos": [980.3426564797065,998.0416934751994],
+            "view": [990.0729159547645,1000.3486504639715],
+            "pitch": -0.16077968822838165,
+            "zoom": 1
+          },
+          "absoluteEye": 10.897934022784966,
+          "status": "local"
+        }
+      ]
+    },
+    "horizon/walk-west-4x": {
+      "name": "Station Road · walk-west-4x",
+      "targets": [
+        "w5639400",
+        "w3128574",
+        "w261096864",
+        "w436875351",
+        "w1541012996",
+        "w134578407",
+        "w651572595",
+        "w1014649839"
+      ],
+      "cameraBlock": "B709",
+      "fit": "context",
+      "note": "The reference predates the new offices. Check the sightline to the railway station and the row of arches. In-play comparison from a different lens or viewpoint. Version camera positions and absolute eye levels differ. Do not treat these as standing-eye matches.",
+      "weather": "dry daylight",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/539623"
+      },
+      "camera": {
+        "pos": [978.2024468877097,997.5342657367263],
+        "view": [987.9338658889183,999.836326601021],
+        "heading": 103.30920521608351,
+        "pitch": 0.013194689145073896,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [1100,650],
+        "eyeY": 10.207200493054152,
+        "mode": "third-person"
+      },
+      "captures": [
+        {
+          "version": "walkbase",
+          "sha256": "0039fb8381c3746712b1d3fec2ff8afb9b664b5a25b627caa1be15cf94e0b8c9",
+          "view": {
+            "pos": [977.0374120717802,997.251381081366],
+            "view": [986.7642248945228,999.5728272494538],
+            "pitch": 0.013194689145069579,
+            "zoom": 4
+          },
+          "absoluteEye": 10.202154814005533,
+          "status": "local"
+        },
+        {
+          "version": "courtjoin",
+          "sha256": "33e0b8246780aa087154e1de45c34ab223c3a45f8250734d78b8cf44ba3f4ea8",
+          "view": {
+            "pos": [978.2024468877097,997.5342657367263],
+            "view": [987.9338658889183,999.836326601021],
+            "pitch": 0.013194689145073896,
+            "zoom": 4
+          },
+          "absoluteEye": 10.207200493054152,
+          "status": "local"
+        }
+      ]
+    },
+    "horizon/walk-east-1x": {
+      "name": "Station Road · walk-east-1x",
+      "targets": [
+        "w5639400",
+        "w3128574",
+        "w261096864",
+        "w436875351",
+        "w1541012996",
+        "w134578407",
+        "w651572595",
+        "w1014649839"
+      ],
+      "cameraBlock": "B709",
+      "fit": "context",
+      "note": "The reference predates the new offices. Check the sightline to the railway station and the row of arches. In-play comparison from a different lens or viewpoint. Version camera positions and absolute eye levels differ. Do not treat these as standing-eye matches.",
+      "weather": "dry daylight",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/539623"
+      },
+      "camera": {
+        "pos": [1091.7719398453733,1024.056063594737],
+        "view": [1101.5048623197172,1026.3517595912513],
+        "heading": 103.27173361207997,
+        "pitch": -0.16434851854477525,
+        "vfov": 75.00000000000001,
+        "zoom": 1,
+        "viewSize": [1100,650],
+        "eyeY": 12.01069270572897,
+        "mode": "third-person"
+      },
+      "captures": [
+        {
+          "version": "eastbase",
+          "sha256": "e3e16ae147458951b317c863e8b94c0e7320034fb584f88ac0d99ba59e6c6db7",
+          "view": {
+            "pos": [1091.6466244777662,1024.0290126947584],
+            "view": [1101.379734357491,1026.3239140149026],
+            "pitch": -0.1642496593906282,
+            "zoom": 1
+          },
+          "absoluteEye": 12.007855901023062,
+          "status": "local"
+        },
+        {
+          "version": "courteast",
+          "sha256": "34b03a694660327671e543ddc33160c561a0ec66ebcbdf569238dc7693f769f3",
+          "view": {
+            "pos": [1091.7719398453733,1024.056063594737],
+            "view": [1101.5048623197172,1026.3517595912513],
+            "pitch": -0.16434851854477525,
+            "zoom": 1
+          },
+          "absoluteEye": 12.01069270572897,
+          "status": "local"
+        }
+      ]
+    },
+    "horizon/player-station": {
+      "name": "Station Road · player-station",
+      "targets": [
+        "w5639400",
+        "w3128574",
+        "w261096864",
+        "w436875351",
+        "w1541012996",
+        "w134578407",
+        "w651572595",
+        "w1014649839"
+      ],
+      "cameraBlock": "B709",
+      "fit": "context",
+      "note": "The reference predates the new offices. Check the sightline to the railway station and the row of arches. In-play comparison from a different lens or viewpoint. Version camera positions and absolute eye levels differ. Do not treat these as standing-eye matches.",
+      "crop": {
+        "game": {
+          "x": 447,
+          "y": 75,
+          "width": 1107,
+          "height": 723
+        }
+      },
+      "weather": "dry daylight",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/539623"
+      },
+      "camera": {
+        "pos": [1053.6817502884821,1015.8610644924779],
+        "view": [1063.3480871030454,1018.4226914339783],
+        "heading": 104.8424911605332,
+        "pitch": -0.17388858728091208,
+        "vfov": 75.00000000000001,
+        "zoom": 1,
+        "viewSize": [1920,912],
+        "eyeY": 11.890903567985495,
+        "mode": "third-person"
+      },
+      "captures": [
+        {
+          "version": "fitbase",
+          "sha256": "b987471f12ad883a0863d49ca4d8ddea3b8718263b2847643faae6e9d50fd44d",
+          "view": {
+            "pos": [1053.6813424294824,1015.8622729016926],
+            "view": [1063.3485405930817,1018.4206473202838],
+            "pitch": -0.17376072839636655,
+            "zoom": 1
+          },
+          "absoluteEye": 11.890419988666192,
+          "crop": {
+            "x": 447,
+            "y": 75,
+            "width": 1107,
+            "height": 723
+          },
+          "status": "local"
+        },
+        {
+          "version": "courtref",
+          "sha256": "3bb56b182fb4512b030d5395a04fbcaac42c2beb10af81fc64b8165d1ba7e622",
+          "view": {
+            "pos": [1053.6817502884821,1015.8610644924779],
+            "view": [1063.3480871030454,1018.4226914339783],
+            "pitch": -0.17388858728091208,
+            "zoom": 1
+          },
+          "absoluteEye": 11.890903567985495,
+          "crop": {
+            "x": 447,
+            "y": 75,
+            "width": 1107,
+            "height": 723
+          },
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

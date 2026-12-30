@@ -1,0 +1,296 @@
+{
+  "id": "commons-159485082",
+  "url": "https://commons.wikimedia.org/wiki/File:A_winter_morning_on_Queens%27_Lane_-_geograph.org.uk_-_7362975.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7362975"
+  ],
+  "page": 159485082,
+  "photographer": "John Sutton",
+  "date": "2022-12-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9db554cbc21e7e462d2415b5b4c868b589ac0a4b0f95257e94de504e7466f3a3",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/A_winter_morning_on_Queens%27_Lane_-_geograph.org.uk_-_7362975.jpg/960px-A_winter_morning_on_Queens%27_Lane_-_geograph.org.uk_-_7362975.jpg",
+  "width": 960,
+  "height": 1200,
+  "views": {
+    "architecture/c-catharine": {
+      "name": "St Catharine’s College, Principal Court west gate from Queens’ Lane",
+      "targets": [
+        "w157588863"
+      ],
+      "cameraBlock": "B568",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-89.24,108.11],
+        "view": [-87.21464807368932,118.92193551472583],
+        "heading": 169.39,
+        "pitch": 0.1233,
+        "vfov": 59.67,
+        "zoom": 1.3379326355985985,
+        "viewSize": [960,1200],
+        "eyeHeight": 1.62,
+        "eyeY": 5.565387248883421
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "c7d6222bda553d17239a98df119e85e589ac40f1396f6222da038bc708bd19da",
+          "elevation": 3.9453872488834207,
+          "at": "2026-12-28T23:38:00.445Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "106eb2679e335a9d2015479fdf91a35e5de9e37a345d99c4a1c9fdcbac974604",
+          "elevation": 3.9453872488834207,
+          "at": "2026-12-28T23:49:38.400Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "34d007f3a8294936081acf76aa45202257f93bdb89de0fe9ac11ac8e0a869ece",
+          "elevation": 3.9453872488834207,
+          "at": "2026-12-29T00:11:53.607Z"
+        }
+      ],
+      "review": "c-catharine"
+    },
+    "finishes/nc-vestry-side": {
+      "name": "Queens’ College, chapel vestry side and pavement from Queens’ Lane",
+      "targets": [
+        "w148215571"
+      ],
+      "cameraBlock": "B568",
+      "fit": "control",
+      "note": "Control for the projecting stone base, end pier, pavement clearance and sight line to the gate opposite. The right edge is cropped and foreshortened. Use nc-vestry for tracery and the three-bay elevation.",
+      "archivePos": [-92.293,117.07],
+      "latitude": 52.20294789,
+      "longitude": 0.11615,
+      "recordedHeading": "",
+      "geotagShiftMetres": 9.47,
+      "authoringOverlap": "Reused archived architecture/land106 camera c-catharine for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-89.24,108.11],
+        "view": [-87.21464807368932,118.92193551472583],
+        "heading": 169.39,
+        "pitch": 0.1233,
+        "vfov": 59.67,
+        "zoom": 1.3379326355985985,
+        "viewSize": [960,1200],
+        "eyeHeight": 1.62,
+        "eyeY": 5.565387248883421
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "02087d321bc022c3a0855df5fa9239eaf1bba50cc0edb02bd3b7fb053e2c64eb",
+          "elevation": 3.9453872488834207,
+          "at": "2026-12-29T02:34:52.114Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "b2e7da8b89abd100f8fff83159905fcc87bed6bde6241d4ebcbd2603a9009794",
+          "elevation": 3.9431265258792365,
+          "at": "2026-12-29T02:54:24.777Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "7161b63d8e998478334ca2c7cbb9437201c2e9647881a949236fe4fc9cbf079f",
+          "elevation": 3.9431265258792365,
+          "at": "2026-12-29T03:17:28.183Z"
+        }
+      ],
+      "review": "nc-vestry"
+    },
+    "finishes/nc-east-gate": {
+      "name": "Queens’ College, chapel vestry side and pavement from Queens’ Lane · inspection",
+      "targets": [
+        "w148215571"
+      ],
+      "cameraBlock": "B568",
+      "fit": "control",
+      "note": "Only a context photograph. This angle inspects the join or approach.",
+      "control": true,
+      "archivePos": [-92.293,117.07],
+      "latitude": 52.20294789,
+      "longitude": 0.11615,
+      "recordedHeading": "",
+      "authoringOverlap": "Reused archived architecture/land106 camera c-catharine for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-81.3,131.4],
+        "view": [-83.21012995433624,120.56711471686572],
+        "heading": 350,
+        "pitch": -0.232,
+        "vfov": 68,
+        "zoom": 1.137609042464051,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.858270907477928
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "fdb17ad471823896751e1c1bf9637979c9fafc0b89df0581ef4e0d2cc2cfb4d1",
+          "elevation": 4.2382709074779275,
+          "at": "2026-12-29T02:50:54.079Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "02c2d69d7541aa383eadfc4b82d715f383e910ef6990ab7a2ebf173c03938c54",
+          "elevation": 4.2377969531691875,
+          "at": "2026-12-29T02:55:09.581Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "3ef04a6ffd2ef9d6c9f812a5f7c55a375e307458be23eba646ee7faa88e76785",
+          "elevation": 4.2377969531691875,
+          "at": "2026-12-29T03:18:13.817Z"
+        }
+      ],
+      "review": "nc-vestry"
+    },
+    "finishes/nc-vestry-level": {
+      "name": "Queens’ College, chapel vestry side and pavement from Queens’ Lane",
+      "targets": [
+        "w148215571"
+      ],
+      "cameraBlock": "B568",
+      "fit": "control",
+      "note": "Same lens, fixed baseline eye level for the comparison across the revised paving.",
+      "control": true,
+      "archivePos": [-92.293,117.07],
+      "latitude": 52.20294789,
+      "longitude": 0.11615,
+      "recordedHeading": "",
+      "geotagShiftMetres": 9.47,
+      "authoringOverlap": "Reused archived architecture/land106 camera c-catharine for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-89.24,108.11],
+        "view": [-87.21464807368932,118.92193551472583],
+        "heading": 169.39,
+        "pitch": 0.1233,
+        "vfov": 59.67,
+        "zoom": 1.3379326355985985,
+        "viewSize": [960,1200],
+        "eyeHeight": 5.565387248883421,
+        "eyeY": 5.565387248883421
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "4a8292aa330332c1e532616cebcf09229f28f03dbef5d2d971a482c6ccff07bb",
+          "elevation": 0,
+          "at": "2026-12-29T03:09:53.544Z",
+          "script": "c504c834235dbc596cbbb8a0884e90bfa5eeee2afc2e1f11aea412a121e8b1bc",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land118",
+          "sha256": "2f70ee36df0416a980252a8679396c37166a627374cf9e985b5540ec6c0ea267",
+          "elevation": 0,
+          "at": "2026-12-29T03:14:55.664Z",
+          "script": "10464249c9820549613947fe447540e0108ef7b523181f9845372750c88930b6",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": "nc-vestry"
+    },
+    "finishes/nc-vestry-approach": {
+      "name": "Queens’ College, chapel vestry side and pavement from Queens’ Lane",
+      "targets": [
+        "w148215571"
+      ],
+      "cameraBlock": "B568",
+      "fit": "control",
+      "note": "Use the reference for visible joins only. Alternate inspection angle, not a new photographic match.",
+      "control": true,
+      "archivePos": [-92.293,117.07],
+      "latitude": 52.20294789,
+      "longitude": 0.11615,
+      "recordedHeading": "",
+      "geotagShiftMetres": 9.47,
+      "authoringOverlap": "Reused archived architecture/land106 camera c-catharine for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-89.53,103.8],
+        "view": [-87.50464807368932,114.61193551472583],
+        "heading": 169.39,
+        "pitch": 0.043,
+        "vfov": 59.67,
+        "zoom": 1.3379326355985985,
+        "viewSize": [960,1200],
+        "eyeHeight": 1.62,
+        "eyeY": 5.39703936557494
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "eb0cfcf2156cdcade61eb96d12184b2da5f56c3ec53def5e27c4bbce2fdbc1ad",
+          "elevation": 3.7770393655749395,
+          "at": "2026-12-29T03:09:54.476Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "67c7fa9c33b562f9fd62d0793f83bb81688bf8b8db120a6b027ada9de49c3f8f",
+          "elevation": 3.777038635244857,
+          "at": "2026-12-29T03:14:56.688Z"
+        }
+      ],
+      "review": "nc-vestry"
+    },
+    "heldout-100/h-w14": {
+      "name": "Queens Lane",
+      "targets": [
+        "w148215570"
+      ],
+      "cameraBlock": "B568",
+      "note": "Close comparison. Both views face south along the bend. The narrower photo lines up the left stone arch, the right chimney stacks and the tower beyond. Snow remains at the edges and the wet road looks dark in December. The February photos show the same masonry and drier paving in stronger sun.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-86.83,109.07],
+        "view": [-86.13,120.05],
+        "heading": 176.35,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.584634615182877
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "24444f9d5c0d71a45df6146eb061edb63f8d3b0d4220a07f7bbc2065bff41d39",
+          "elevation": 3.9646346151828773,
+          "when": "2026-12-27T18:44:20.001Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Brick courses and pale stone bands read well, but the right wall lacks the patchy weathering and radial brick arches. Large smooth paving units replace the small setts across the right entrance and beside the left kerb. The buff dressings and red brick are plausible, but the long right range is too evenly red beside the mottled brown and charcoal masonry. The sunlit asphalt looks broadly grey in both the February photo and the game.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

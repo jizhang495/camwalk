@@ -1,0 +1,300 @@
+{
+  "id": "commons-122796018",
+  "url": "https://commons.wikimedia.org/wiki/File:Hills_Rd_(A1307)_-_geograph.org.uk_-_3776173.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3776173"
+  ],
+  "page": 122796018,
+  "photographer": "N Chadwick",
+  "date": "2013-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.19156207684758,
+  "lon": 0.1341907263242047,
+  "recordedHeading": 180,
+  "sha256": "9d3764f4936af34fa81174d74c79337d9b82dcab6e0d3b81b22ef88ed9fec1d4",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Hills_Rd_%28A1307%29_-_geograph.org.uk_-_3776173.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "photo-first/p068": {
+      "name": "Hills Rd (A1307)",
+      "targets": [
+        "w1431512941",
+        "w47621585"
+      ],
+      "cameraBlock": "B725",
+      "fit": "partial",
+      "note": "Cross to the northeast side of Hills Road to frame Savills and the nearer dark corner across the driveway. The bridge approach may put the real camera higher than the fixed eye level.",
+      "crop": "contain",
+      "alignment": "The rise of Hills Road, pale block across the entrance and dark brick corner at right agree. The nearer pavement and lower eye line change the framing. The twin gables are absent.",
+      "light": "Bright sky behind the October 2013 frontage darkens the photo. The game has shaded walls and a sunlit road. Later alterations are possible.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 37
+      },
+      "camera": {
+        "pos": [1153,1362],
+        "view": [1149.692236205453,1372.4908864582305],
+        "heading": 197.5,
+        "pitch": -0.007,
+        "vfov": 44.486,
+        "zoom": 1.8762510434524926,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 12.841892352104189
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "9b623e30a75b644b9770edd1b86b97d438a4dd3346abd61156c6dd25638f3114",
+          "elevation": 11.221892352104188,
+          "when": "2026-12-27T21:57:45.538Z",
+          "optics": "Optics",
+          "key": "c625324b63cdebe5443dfa972ee7146ebeb4b93e3e01ee70eb79b92514a5fc25",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "cae386c27207df397c4eece2c4a50bbfd0c18eba84cf870f126fae9d54d3c1db",
+          "elevation": 11.221892352104188,
+          "when": "2026-12-28T00:53:00.286Z",
+          "optics": "Optics",
+          "key": "c625324b63cdebe5443dfa972ee7146ebeb4b93e3e01ee70eb79b92514a5fc25",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "9b623e30a75b644b9770edd1b86b97d438a4dd3346abd61156c6dd25638f3114",
+          "elevation": 11.221892352104188,
+          "when": "2026-12-28T05:33:56.459Z",
+          "optics": "Optics",
+          "key": "c625324b63cdebe5443dfa972ee7146ebeb4b93e3e01ee70eb79b92514a5fc25",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "cae386c27207df397c4eece2c4a50bbfd0c18eba84cf870f126fae9d54d3c1db",
+          "elevation": 11.221892352104188,
+          "when": "2026-12-28T06:18:07.350Z",
+          "optics": "Optics",
+          "key": "c625324b63cdebe5443dfa972ee7146ebeb4b93e3e01ee70eb79b92514a5fc25",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mismatch",
+        "colour": "mixed",
+        "observation": "The rise of Hills Road, pale block across the entrance and dark brick corner at right agree. The nearer pavement and lower eye line change the framing. The twin gables are absent. Bright sky behind the October 2013 frontage darkens the photo. The game has shaded walls and a sunlit road. Later alterations are possible. Dark horizontal panels occupy most of the lower left frontage where the photo shows buff masonry with small openings. On the right, repeated window units break up the continuous recessed bands. Asphalt is plausible but lacks the coloured lane strip and paint. The revised road still lacks the marked reddish lane strip and the dark panels across the driveway still replace broad areas of buff masonry. The light and dark brick ordering survives. The near corner is much redder than the muted brown-purple photo and the road is pale warm grey against cooler charcoal. The cooler asphalt approaches the photographed grey but remains much lighter in direct sun, and the near corner stays too red.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mismatch",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Check the left frontage across the driveway for later changes, then restore the broad buff brick piers between the lower openings where confirmed.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Overcast, lane paint excluded from the road sample.",
+            "light": "diffuse",
+            "photo": {
+              "frames": [
+                [356,339,493,388]
+              ],
+              "rgb": [80,84,89]
+            },
+            "clean": {
+              "frames": [
+                [750,574,979,615]
+              ],
+              "rgb": [158,152,150],
+              "de00": 28.35
+            },
+            "paced": {
+              "frames": [
+                [750,574,979,615]
+              ],
+              "rgb": [134,132,133],
+              "de00": 19.24
+            }
+          }
+        ]
+      }
+    },
+    "regional-second/p068": {
+      "name": "Hills Rd (A1307)",
+      "targets": [
+        "w1431512941",
+        "w47621585"
+      ],
+      "cameraBlock": "B725",
+      "fit": "partial",
+      "note": "Cross to the northeast side of Hills Road to frame Savills and the nearer dark corner across the driveway. The bridge approach may put the real camera higher than the fixed eye level.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1153,1362],
+        "view": [1149.692236205453,1372.4908864582305],
+        "heading": 197.5,
+        "pitch": -0.007,
+        "vfov": 44.486,
+        "zoom": 1.8762510434524926,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 12.841892352104189
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "08ae53ccf8e253408e7faecaa531a88a26d08cfc675437edd460ddc4a3dad8b8",
+          "elevation": 11.221892352104188,
+          "when": "2026-12-28T16:00:18.628Z",
+          "optics": "Optics",
+          "key": "c625324b63cdebe5443dfa972ee7146ebeb4b93e3e01ee70eb79b92514a5fc25",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "c8c1a717ece039fcec8a1bd02ca049b878636936634b2f7bd74aeeba316109ad",
+          "elevation": 11.221892352104188,
+          "when": "2026-12-28T16:30:20.968Z",
+          "optics": "Optics",
+          "key": "c625324b63cdebe5443dfa972ee7146ebeb4b93e3e01ee70eb79b92514a5fc25",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "Projecting piers, north gables, dark slots and the surveyed tree. The carriageway differs."
+      }
+    },
+    "regional-second/p068-bridge": {
+      "name": "Hills Rd (A1307)",
+      "targets": [
+        "w1431512941",
+        "w47621585"
+      ],
+      "cameraBlock": "B725",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1165.6,1385.8],
+        "view": [1159.6508955845688,1395.0524675981221],
+        "heading": 212.74,
+        "pitch": 0.167,
+        "vfov": 36,
+        "zoom": 2.36158963853312,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.139396967887873
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "3e30945a317e53af40a0de02f6ca14b5a59513471afb4492fe57b996ea260bbb",
+          "elevation": 11.519396967887872,
+          "when": "2026-12-28T16:08:47.420Z",
+          "optics": "Optics",
+          "key": "e7ca7c73d9435fbc74001b72fd3834e4d6206acd523fd9b6d8d4279097a2b0d4",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "0445dce54393911286efeb1b42d649ba06d5eda544760fbfee33ffb2b1d4e36e",
+          "elevation": 11.519396967887872,
+          "when": "2026-12-28T16:30:21.698Z",
+          "optics": "Optics",
+          "key": "e7ca7c73d9435fbc74001b72fd3834e4d6206acd523fd9b6d8d4279097a2b0d4",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p068-north": {
+      "name": "Hills Rd (A1307)",
+      "targets": [
+        "w1431512941",
+        "w47621585"
+      ],
+      "cameraBlock": "B759-U2",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1151,1391.7],
+        "view": [1149.4576896616734,1402.5913396246876],
+        "heading": 188.06,
+        "pitch": 0.237,
+        "vfov": 47,
+        "zoom": 1.764731254596657,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.3806065762043
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "2d609159c4d4917f66486e034d49e202f4fd5861189945155f052acf35b7249c",
+          "elevation": 11.7606065762043,
+          "when": "2026-12-28T16:08:48.128Z",
+          "optics": "Optics",
+          "key": "2f2fcbd5d684147ff6c31349d97f16816f16a6756e26a104bfd9920f327abbac",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "090378168bfbeef2d6619f205ae7fcfb687edcf2c77bc00f9daa04e77a2606f7",
+          "elevation": 11.7606065762043,
+          "when": "2026-12-28T16:30:22.353Z",
+          "optics": "Optics",
+          "key": "2f2fcbd5d684147ff6c31349d97f16816f16a6756e26a104bfd9920f327abbac",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

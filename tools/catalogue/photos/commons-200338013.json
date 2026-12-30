@@ -1,0 +1,156 @@
+{
+  "id": "commons-200338013",
+  "url": "https://commons.wikimedia.org/wiki/File:Superdrug_-_Fitzroy_Street_-_geograph.org.uk_-_8392589.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8392589"
+  ],
+  "page": 200338013,
+  "photographer": "Mr Ignavy",
+  "date": "2026-08-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "8da796909dbdc2c1abbe53068a7196660e90add89c5bf13f847ed038f2b6abee",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Superdrug_-_Fitzroy_Street_-_geograph.org.uk_-_8392589.jpg/1280px-Superdrug_-_Fitzroy_Street_-_geograph.org.uk_-_8392589.jpg",
+  "width": 1280,
+  "height": 895,
+  "views": {
+    "streets-l/lu13": {
+      "name": "Superdrug, 38 Fitzroy Street at City Road from the Grafton square",
+      "targets": [
+        "w1037979576"
+      ],
+      "cameraBlock": "B483",
+      "note": "Look southwest across the paved junction. Fit the projecting eaves above the pharmacy corner, the end beside 36 Fitzroy Street on the right and the taller staircase on the left. Shift 7.96 m northeast from the archive pin to fit both walls and the roof height. The verticals in the photograph are straighter than the game projection.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [967.14,-306.66],
+        "view": [958.1558349908258,-300.31297084551124],
+        "heading": 234.76,
+        "pitch": 0.1101,
+        "vfov": 47.86,
+        "zoom": 1.7291269156447173,
+        "viewSize": [1280,895],
+        "eyeHeight": 1.62,
+        "eyeY": 9.603564882278445
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "0f5d30444e2791578ce737cdac0c0851d93e99170c50a5f24309a156ff4694f6",
+          "elevation": 7.983564882278444,
+          "at": "2026-12-29T12:59:29.417Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "d7e6a6e6242a1fb9d39d6532efa71bf7187c48888de853ee73f04161f8d4cae6",
+          "elevation": 7.983564882278444,
+          "at": "2026-12-29T13:21:01.671Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 9.603564882278445
+        },
+        {
+          "version": "land152",
+          "sha256": "7198b432fc490ca4da44739e40744783e57273fd73a4ff47aa02823195305a88",
+          "elevation": 7.983564882278444,
+          "at": "2026-12-29T13:39:18.623Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 9.603564882278445
+        }
+      ],
+      "review": "lu13"
+    },
+    "streets-l/lu13-4x": {
+      "name": "Superdrug, pharmacy corner fascia, glazing and square windows, 4×",
+      "targets": [
+        "w1037979576"
+      ],
+      "cameraBlock": "B483",
+      "note": "Same public stance, turn right to centre on the corner where the horizontal shop signs meet. Compare the green pharmacy panels, glass returns, brick and black window reveals. The shallow plinth and roof lie outside this detail crop.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [967.14,-306.66],
+        "view": [957.4474770825416,-301.45855794086447],
+        "heading": 241.78,
+        "pitch": 0.108,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,895],
+        "eyeHeight": 1.62,
+        "eyeY": 9.603564882278445
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "52f735a488a3f36d5ca4658392869085e91344fb05f4d586fd141a445d55d3e7",
+          "elevation": 7.983564882278444,
+          "at": "2026-12-29T12:59:45.529Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "a986ac5efca03b4fe1239354278390bd3980c07e0cf656b6fe553f5468b4c17e",
+          "elevation": 7.983564882278444,
+          "at": "2026-12-29T13:21:02.724Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 9.603564882278445
+        },
+        {
+          "version": "land152",
+          "sha256": "98237f1abc6cd40a585979f09b1032b266d968068035fb290e7550cb74e4f64f",
+          "elevation": 7.983564882278444,
+          "at": "2026-12-29T13:39:19.691Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 9.603564882278445
+        }
+      ],
+      "review": "lu13"
+    },
+    "streets-l/lu13-return": {
+      "name": "Grafton square from the Burleigh Street aisle",
+      "targets": [
+        "w134757107",
+        "w134757108",
+        "w134757109"
+      ],
+      "cameraBlock": "B483",
+      "note": "Independent return view on Burleigh Street, station 12 m. Look northwest across the brick and granite join, both edges, the Grafton entrance and the shop return. The source is for contacts and finishes only. This is not a photo-aligned view.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [968.81,-295.45],
+        "view": [960.584221004516,-302.75318833917464],
+        "heading": 311.6,
+        "pitch": -0.146,
+        "vfov": 57,
+        "zoom": 1.4132405065273945,
+        "viewSize": [1280,895],
+        "eyeHeight": 1.62,
+        "eyeY": 9.522437711358066
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "c4b2994e1f11c9dad3489f92b469a08c1e8fa49fb1e3b7376c85a8720098ea73",
+          "elevation": 7.902437711358066,
+          "at": "2026-12-29T13:13:36.214Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "8f17c751f0eee7c515c90073e5d2a95fff7ee959b255095acecbb1cb759a6ea2",
+          "elevation": 7.902437711358066,
+          "at": "2026-12-29T13:21:19.526Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 9.522437711358066
+        },
+        {
+          "version": "land152",
+          "sha256": "50f718334e7281bad17cdcfef18a6688adf9d91f474ffa5fd5ad03507c3b20bf",
+          "elevation": 7.902437711358066,
+          "at": "2026-12-29T13:39:32.630Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 9.522437711358066
+        }
+      ],
+      "review": "lu13"
+    }
+  }
+}

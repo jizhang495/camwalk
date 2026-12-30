@@ -1,0 +1,53 @@
+{
+  "id": "commons-153582537",
+  "url": "https://commons.wikimedia.org/wiki/File:Newmarket_Road,_Cooper%27s_closing_down_-_geograph.org.uk_-_6811400.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6811400"
+  ],
+  "page": 153582537,
+  "photographer": "John Sutton",
+  "date": "2021-04-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "a180d3f4c6d3dfda945d616b52b0b4d0d86422cc3d4ff162e06cfaa2642ace92",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Newmarket_Road%2C_Cooper%27s_closing_down_-_geograph.org.uk_-_6811400.jpg/960px-Newmarket_Road%2C_Cooper%27s_closing_down_-_geograph.org.uk_-_6811400.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/r-e01-support-1": {
+      "name": "Godesdone Road",
+      "targets": [
+        "w3875510"
+      ],
+      "cameraBlock": "B453",
+      "note": "Supporting citation for Godesdone Road (r-e01). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e01",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1663.12,-576.83],
+        "view": [1665.64,-566.12],
+        "heading": 166.76,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.980741524994375
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "7b56d1ff42cffab277b4daed2ccef1a42e5a3ab858926fd1df05fcd8af188669",
+          "elevation": 7.360741524994375,
+          "when": "2026-12-27T18:47:03.058Z"
+        }
+      ]
+    }
+  }
+}

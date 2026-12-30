@@ -1,0 +1,178 @@
+{
+  "id": "commons-168365882",
+  "url": "https://commons.wikimedia.org/wiki/File:The_M%C3%B8ller_Centre,_Churchill_College_-_geograph.org.uk_-_7819016.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7819016"
+  ],
+  "page": 168365882,
+  "photographer": "Jim Barton",
+  "date": "2024-07-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "8500d6ea163b610db86288ef6da42ce1ef7ee3e720f65eb2146967109f4b02be",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/The_M%C3%B8ller_Centre%2C_Churchill_College_-_geograph.org.uk_-_7819016.jpg/1280px-The_M%C3%B8ller_Centre%2C_Churchill_College_-_geograph.org.uk_-_7819016.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-l/lu15": {
+      "name": "Møller Institute from the Churchill College playing fields",
+      "targets": [
+        "r1999560"
+      ],
+      "cameraBlock": "B403",
+      "note": "Archive pin looking NE. Match the octagonal stone frame and the dark curved western roof end. The photograph is tighter than game 4×.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1451.47,-972.8],
+        "view": [-1443.624245059304,-980.5100019072983],
+        "heading": 45.5,
+        "pitch": 0.0261,
+        "vfov": 15.8,
+        "zoom": 5.529827591601151,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 16.186760867238053
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "4e5f41f072fc3be9ee74274f8cf479171101e4e8f826731e67fdf631c2dd2609",
+          "elevation": 14.566760867238052,
+          "at": "2026-12-29T13:00:13.970Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "ab7a33f7aea0c020a3ce26970b5c5336e69c714abda3f1a8f00d7dc78a3a7acf",
+          "elevation": 14.566760867238052,
+          "at": "2026-12-29T13:21:49.194Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 16.186760867238053
+        },
+        {
+          "version": "land152",
+          "sha256": "a9e37e3ca3528963638bb2c92d49270c45fc273d8de6438cdaff963dfe333252",
+          "elevation": 14.566760867238052,
+          "at": "2026-12-29T13:39:55.802Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 16.186760867238053
+        },
+        {
+          "version": "land155",
+          "sha256": "a6c04d8e40aaf83187edf3f680238d51b03e8bb4884ce12023fca96448bb18e0",
+          "elevation": 14.566760867238052,
+          "at": "2026-12-29T13:50:02.789Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 16.186760867238053
+        }
+      ],
+      "review": "lu15"
+    },
+    "streets-l/lu15-4x": {
+      "name": "Møller Institute field range, 4×",
+      "targets": [
+        "r1999560"
+      ],
+      "cameraBlock": "B403",
+      "note": "Same stance and pitch, centred on the lantern. This wider control includes more of both wings.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1451.47,-972.8],
+        "view": [-1443.1984963906086,-980.0513604268318],
+        "heading": 48.76,
+        "pitch": 0.0261,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 16.186760867238053
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "3d56c1a38858fa68b4cf91f48614d5c800403e6d493cb53f454bf7f198cd76df",
+          "elevation": 14.566760867238052,
+          "at": "2026-12-29T13:00:26.929Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "f72eeb4dfa8b23d9bd96d8f77eb53f09fa80f4e5526017dbb2a07ddf23f44d01",
+          "elevation": 14.566760867238052,
+          "at": "2026-12-29T13:21:50.108Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 16.186760867238053
+        },
+        {
+          "version": "land152",
+          "sha256": "412c4e04f4664df58989671d5214b6e8c829d92f70c0fbba39cebe65aa37799e",
+          "elevation": 14.566760867238052,
+          "at": "2026-12-29T13:39:56.770Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 16.186760867238053
+        },
+        {
+          "version": "land155",
+          "sha256": "509f349a388985f89fc3a3e713459d1c569bfa264218b47dd39dc87893dcf1ef",
+          "elevation": 14.566760867238052,
+          "at": "2026-12-29T13:50:03.712Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 16.186760867238053
+        }
+      ],
+      "review": "lu15"
+    },
+    "streets-l/lu15-near": {
+      "name": "Møller Institute tower and wings, near field control",
+      "targets": [
+        "r1999560"
+      ],
+      "cameraBlock": "B403",
+      "note": "Closer lawn view along the same bearing, about 53 m from the tower. Inspect the curved roof junctions, paired lights, glazing bars and lawn contact. No independent photo from here.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1318,-1090],
+        "view": [-1310.358757924951,-1097.9127378037251],
+        "heading": 44,
+        "pitch": 0.173,
+        "vfov": 53,
+        "zoom": 1.5390198426587935,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 15.751265993118288
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "ea481801fbf6fd24641cb469f4612dae0de16572ec36bb2ae438739a305e1288",
+          "elevation": 14.131265993118287,
+          "at": "2026-12-29T13:00:39.629Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "aa748218a1334db42c126b4c632b948f56726c65036f4ffa05e2cc5ee5be8776",
+          "elevation": 14.131265993118287,
+          "at": "2026-12-29T13:22:04.309Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 15.751265993118288
+        },
+        {
+          "version": "land152",
+          "sha256": "6f947bf0bdc94c47615ff6e28c562e000b0993a7b45f841b5f8ccb321d42ecfc",
+          "elevation": 14.131265993118287,
+          "at": "2026-12-29T13:40:08.602Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 15.751265993118288
+        },
+        {
+          "version": "land155",
+          "sha256": "7530b251963ccce6d88c9e925efb9c3268e31164316255c8aaf68ec45b12ab1c",
+          "elevation": 14.131265993118287,
+          "at": "2026-12-29T13:50:18.127Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 15.751265993118288
+        }
+      ],
+      "review": "lu15"
+    }
+  }
+}

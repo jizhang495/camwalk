@@ -1,0 +1,162 @@
+{
+  "id": "commons-153907504",
+  "url": "https://commons.wikimedia.org/wiki/File:The_German_Lutheran_Church_in_Cambridge_and_East_Anglia_-_geograph.org.uk_-_6855784.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6855784"
+  ],
+  "page": 153907504,
+  "photographer": "Mr Ignavy",
+  "date": "2021-05-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2ddee476d1b17d17420643464f7ef67202c14aaa6bed3da7c2abe5b7723462c4",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/The_German_Lutheran_Church_in_Cambridge_and_East_Anglia_-_geograph.org.uk_-_6855784.jpg/960px-The_German_Lutheran_Church_in_Cambridge_and_East_Anglia_-_geograph.org.uk_-_6855784.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "finishes/fv-shaftesbury": {
+      "name": "German Lutheran Church, No. 4 Shaftesbury Road from the opposite footway",
+      "targets": [
+        "w171043446"
+      ],
+      "cameraBlock": "B728",
+      "optics": "Optics",
+      "camera": {
+        "pos": [892.37,1490.39],
+        "view": [903.0784904747733,1492.9055976927345],
+        "heading": 103.22,
+        "pitch": 0.1262,
+        "vfov": 60.36,
+        "zoom": 1.3194589673108452,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.314762515683206
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "24bb3b15b899745a99470810e00a8e99373aa90cc005f011fb06f43179786d5c",
+          "elevation": 7.694762515683206,
+          "at": "2026-12-29T01:29:02.961Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "b0194504191a24c8fa6634346738179e53380ea733a7b19694cddc6b983218b5",
+          "elevation": 7.694762515683206,
+          "at": "2026-12-29T01:40:36.650Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "0dcf8008823fdb492a60123b066df577d067b11a0344f8e4544800526cdbe933",
+          "elevation": 7.694762515683206,
+          "at": "2026-12-29T02:04:38.196Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "156ae4d5e8e8a420ba3a5d4b9fcec8412e37f4dd2ec09468af94db78bea915e9",
+          "elevation": 7.694762515683206,
+          "at": "2026-12-29T02:27:08.964Z"
+        }
+      ],
+      "review": "fv-shaftesbury"
+    },
+    "finishes/fv-shaftesbury-b": {
+      "name": "No. 4 Shaftesbury Road looking southeast past the north gate",
+      "targets": [
+        "w171043446"
+      ],
+      "cameraBlock": "B728",
+      "optics": "Optics",
+      "camera": {
+        "pos": [891.65,1484.09],
+        "view": [901.2286359361044,1489.498302284781],
+        "heading": 119.45,
+        "pitch": 0.1455,
+        "vfov": 54.2,
+        "zoom": 1.4994884130543131,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.30651736428841
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "427b8e1e6da328da60023575ef2ec09a87e49350f17a212c221e76c8d3a798ac",
+          "elevation": 7.68651736428841,
+          "at": "2026-12-29T01:31:39.769Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "8f600a913369321de27c50570252fa0be64c9dc6913151305d453b92a220d00f",
+          "elevation": 7.68651736428841,
+          "at": "2026-12-29T01:40:35.725Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "4be9f54987ba88ee355429bc2fdc3fb3cebcb1eb5f45c7b8ca1595c7af8730a5",
+          "elevation": 7.68651736428841,
+          "at": "2026-12-29T02:04:37.297Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "8ed9f270ef5a1145397c1bf71e1fb5e998c6679e73488e72828b8f4c9476c5e6",
+          "elevation": 7.68651736428841,
+          "at": "2026-12-29T02:27:36.278Z"
+        }
+      ],
+      "review": "fv-shaftesbury"
+    },
+    "heldout-100/r-s16": {
+      "name": "Shaftesbury Road",
+      "targets": [
+        "w4040827"
+      ],
+      "cameraBlock": "B733",
+      "note": "Partial overlap. The photo looks east across Shaftesbury Road towards the church. The two-storey bay, small arched gable window and railed entrance sit on the left of the game’s southward view. Sun and ivy break up the photographed frontage. The game shades the bay but leaves much more of the road in sun.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [894.54,1475.56],
+        "view": [896.15,1486.44],
+        "heading": 171.58,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.265436261892319
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "c0f9fb60ba2192130131fa510549d22d6cd91d699a59f824baf600e3c07daddc",
+          "elevation": 7.645436261892319,
+          "when": "2026-12-27T18:47:37.498Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The brick courses and iron rails are recognisable. Bare, uniform brick replaces the ivy and pale window surrounds, and the asphalt footway lacks the narrow grass strip at the kerb. Even in the shaded bay the photographed bricks look greyer than the warm brown game wall. The road and double yellow lines look plausible in the sunlit patches.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

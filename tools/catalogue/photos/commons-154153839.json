@@ -1,0 +1,156 @@
+{
+  "id": "commons-154153839",
+  "url": "https://commons.wikimedia.org/wiki/File:Garlic_Row_-_geograph.org.uk_-_6870719.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6870719"
+  ],
+  "page": 154153839,
+  "photographer": "Alan Murray-Rust",
+  "date": "2021-06-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "a704809a0b26c9bc3abacca48a0512ebc1e5380755c62c8bcba12cd1b64a774b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Garlic_Row_-_geograph.org.uk_-_6870719.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "collegelanes/ix08": {
+      "name": "Garlic Row, street plate above Newmarket Road",
+      "targets": [
+        "w137342137"
+      ],
+      "cameraBlock": "B377",
+      "note": "Fit the original JPEG’s 162 mm equivalent telephoto and GPS from the south-west pavement on Garlic Row. Look east at edge 3, its right corner, eaves and three red courses. The baseline is unlikely to have the street plate. Plate position and size are inferred from coursing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2191.364,-997.489],
+        "view": [2202.153635083863,-999.6299751883372],
+        "heading": 78.77665,
+        "pitch": 0.264115,
+        "vfov": 9.16132,
+        "zoom": 9.577416718777812,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 7.289145989447833
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "888470d0e138e74ab51ade715fd693f1cb8d589cbbe68908ab5822ecfc5e3ee9",
+          "elevation": 5.669145989447833,
+          "at": "2026-12-29T07:51:10.236Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "8f08309a522eebca267579922cd0508557865f4541084ac15a1acd15e8e44162",
+          "elevation": 5.669145989447833,
+          "at": "2026-12-29T08:22:55.270Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 7.289145989447833
+        },
+        {
+          "version": "land138",
+          "sha256": "e6eefdb9f7b14f495603a6884afbdeb0d1fbf9e6585cf66fd005397d8a7c4eae",
+          "elevation": 5.669145989447833,
+          "at": "2026-12-29T08:47:43.687Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 7.289145989447833
+        }
+      ],
+      "review": "ix08"
+    },
+    "collegelanes/ix08-4x": {
+      "name": "Garlic Row, end gable in context · 4×",
+      "targets": [
+        "w137342137"
+      ],
+      "cameraBlock": "B377",
+      "note": "Same station as ix08. This 4× view is wider than the archival telephoto. Check the right verge, relationship of the plate to the courses and plain flank. The source does not show the lower wall.",
+      "parent": "ix08",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [2191.364,-997.489],
+        "view": [2202.078604396905,-999.9784281708496],
+        "heading": 76.91998,
+        "pitch": 0.197285,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 7.289145989447833
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "09e6b82b2420381dfdb3ecc16c2da68bc68584b0a680b879eaeffc2718e48130",
+          "elevation": 5.669145989447833,
+          "at": "2026-12-29T07:51:11.188Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "44c8dd973248a4711d339c55b0766a57e6a0f0bcd533c9567f3f0cef1f91c147",
+          "elevation": 5.669145989447833,
+          "at": "2026-12-29T08:23:08.336Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 7.289145989447833
+        },
+        {
+          "version": "land138",
+          "sha256": "94726075a343d72acccd95ea9b15f9722f10b70e8ab43f2c9b67a5b4bdd4ea58",
+          "elevation": 5.669145989447833,
+          "at": "2026-12-29T08:47:55.879Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 7.289145989447833
+        }
+      ],
+      "review": "ix08"
+    },
+    "collegelanes/ix-garlic": {
+      "name": "Garlic Row, plate at the terrace roof datum",
+      "targets": [
+        "w137342137"
+      ],
+      "cameraBlock": "B377",
+      "note": "Same position, heading and 162 mm-equivalent lens as ix08. Tilt down 0.024065 rad for the survey grid at the camera about 0.356 m above the median foundation of the eight homes. Keep the original two views for comparison.",
+      "parent": "ix08",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [2191.364,-997.489],
+        "view": [2202.153635083863,-999.6299751883372],
+        "heading": 78.77665,
+        "pitch": 0.24005,
+        "vfov": 9.16132,
+        "zoom": 9.577416718777812,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 7.289145989447833
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "16e84d568944e56843b1c839613cb69253df83b097529c7865db6532745c0aa1",
+          "elevation": 5.669145989447833,
+          "at": "2026-12-29T08:04:44.555Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "2ffb95d65d44701b79313bfd5962d59570cd9f8ca6c3ed92f1f4eac37b6c49cd",
+          "elevation": 5.669145989447833,
+          "at": "2026-12-29T08:37:09.602Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 7.289145989447833
+        },
+        {
+          "version": "land138",
+          "sha256": "7b4cdc5bfa8d74c4209e19192c129919f0246e412a83553d075009e2a9a27094",
+          "elevation": 5.669145989447833,
+          "at": "2026-12-29T08:59:08.095Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 7.289145989447833
+        }
+      ],
+      "review": "ix-garlic"
+    }
+  }
+}

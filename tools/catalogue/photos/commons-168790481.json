@@ -1,0 +1,129 @@
+{
+  "id": "commons-168790481",
+  "url": "https://commons.wikimedia.org/wiki/File:Towards_the_University_Library_-_geograph.org.uk_-_7850245.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7850245"
+  ],
+  "page": 168790481,
+  "photographer": "John Sutton",
+  "date": "2024-08-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "65b7f80a1df0b229b3c3c3c2f1fcc3b0c7c1ec2f36f2a0d50e8111605b62bda3",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Towards_the_University_Library_-_geograph.org.uk_-_7850245.jpg/960px-Towards_the_University_Library_-_geograph.org.uk_-_7850245.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "highstreets/hu05": {
+      "name": "Towards the University Library from West Road",
+      "targets": [
+        "w3997846",
+        "w133762391",
+        "r1950099"
+      ],
+      "cameraBlock": "B538-03",
+      "note": "Facing just west of north along the east kerb of w3997846. The tower crown, nearest post and tree, left hedge and asphalt edges constrain this longitudinal fit. Estimated position about 12 m south of the rounded pin. Post spacing and speed table depth may differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-591.18,124.34],
+        "view": [-591.5370316473501,113.34579569032891],
+        "heading": 358.14,
+        "pitch": 0.064,
+        "vfov": 31.65,
+        "zoom": 2.7071669182142384,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.706001648902893
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "451407613a90fde68d2193cc53cdf35943fbb5a07785e1b444af887b1f358e7b",
+          "elevation": 4.086001648902893,
+          "at": "2026-12-29T06:26:35.760Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "c34f4d81da813afba88131fba7876de5f3bd73c4b6b69186740a2c3ca1a82439",
+          "elevation": 4.086001648902893,
+          "at": "2026-12-29T06:54:58.451Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.706001648902893
+        },
+        {
+          "version": "land133",
+          "sha256": "7885e2b81bfa62d3e14e4e88abdcd4bf9f1e314f1131d4b2402a8699ef38918b",
+          "elevation": 4.086001648902893,
+          "at": "2026-12-29T07:17:49.355Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.706001648902893
+        },
+        {
+          "version": "land134",
+          "sha256": "d23582d16d60236181ee8542b1791bdf265749c2d58144bace16da4b4e8bcd4c",
+          "elevation": 4.086001648902893,
+          "at": "2026-12-29T07:36:20.614Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 5.706001648902893
+        }
+      ],
+      "review": "hu05"
+    },
+    "highstreets/hu05-4x": {
+      "name": "University Library tower from West Road drive, 4×",
+      "targets": [
+        "w3997846",
+        "w133762391",
+        "r1950099"
+      ],
+      "cameraBlock": "B538-03",
+      "note": "Same drive position looking at the south face of r1950099 through the tree gap. Compare the tile cap, five high openings, mast and belt courses. Same Sutton photo, narrower framing.",
+      "parent": "hu05",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-591.18,124.34],
+        "view": [-592.7888125562372,113.45828496242925],
+        "heading": 351.59,
+        "pitch": 0.16,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.706001648902893
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "7c8bfa5a5bf84e2e1f6704c55d553b713e0943dc0621be86c87ce0ae81b824f7",
+          "elevation": 4.086001648902893,
+          "at": "2026-12-29T06:26:50.289Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "201c06c05d4ed3e8dabb4a06be8e8d9cd66f2593f6754b8d346a41a25587ba1a",
+          "elevation": 4.086001648902893,
+          "at": "2026-12-29T06:55:13.043Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.706001648902893
+        },
+        {
+          "version": "land133",
+          "sha256": "65dab749d3a5912bde024522f6c24486f1d643650617761c0ae9ac94d2a588f1",
+          "elevation": 4.086001648902893,
+          "at": "2026-12-29T07:18:05.259Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.706001648902893
+        },
+        {
+          "version": "land134",
+          "sha256": "1cde2ecc69cb01e028ee2cebfa42b5e036dee7b1df37b70ace8abdba88818e74",
+          "elevation": 4.086001648902893,
+          "at": "2026-12-29T07:36:21.531Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 5.706001648902893
+        }
+      ],
+      "review": "hu05"
+    }
+  }
+}

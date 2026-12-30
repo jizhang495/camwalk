@@ -1,0 +1,414 @@
+{
+  "id": "commons-15604641",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Trinity_College_Great_Gate_2011.jpg",
+  "page": 15604641,
+  "photographer": "Andreas Praefcke",
+  "date": "2011-06-18",
+  "licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "sha256": "c6c1e4b6ab6b68f3ea942780212b6c386856f3e710cc579489552db629d30178",
+  "repoPath": "client/public/trinity/gate.jpg",
+  "width": 1920,
+  "height": 2261,
+  "views": {
+    "landmarks/trinitygate": {
+      "name": "Trinity College Great Gate from Trinity Street",
+      "targets": [
+        "w151179441"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "reference": "trinitygate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [43.94,-347.49],
+        "view": [32.95185230153298,-348.0004999085936],
+        "heading": 272.66,
+        "pitch": 0.2338,
+        "vfov": 35.44,
+        "zoom": 2.4014587205548548,
+        "viewSize": [864,1017],
+        "eyeHeight": 1.62,
+        "eyeY": 5.544596012548496
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "25f430299a4b10ffaa8faaba8300cc81ec1c8282e999e0ee78183961bdf384a9",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T19:59:52.276Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "c1f92298c58f438a1bee5dc1fecc40556c06d2e499a14d2a5c3dbe5b47bc1671",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:04:53.445Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "00632053faf98263b0865962d3d3729cae9b56d491613bdd8d05e6684578a0ef",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:26:11.277Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "3027598fdf20a241d6b13f7861188afbe40fb9b0db901b011a09d29ebfa00489",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:44:49.481Z"
+        },
+        {
+          "version": "land18",
+          "sha256": "7fe9f0b2c4f560385aa8035e74acf485ef2b887fd644eceb812039463520d83e",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:52:11.285Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "107aa1d63345363a786571d3306070985e80332018c0dfab75e13cab8ef9b61d",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:55:54.030Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "4019cbfa81a0e5c21b0139eb2daaae6a5108b30b4bbbf099f558eef1325c4769",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T21:15:18.134Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. The heavy split between the two leaves of the large oak gate and the irregular greyed board edges read more convincingly in Before. Keep the fitted arches. The hoarding conceals the base, and changes to the gate made after land15 are outside this review.\nRepeating the exposed oak comparison gave a green median of 60 in land19 versus 61 in the original. Across boards the mean absolute one-column difference was 14.0 versus 16.4 in the photograph. Six rows along the boards it was 3.5 versus 9.9 in the photograph and 9.1 in land0. The rejected land18 treatment reached 5.6 but read as streaks at walking distance. The numbers alone do not measure likeness."
+      }
+    },
+    "landmarks/trinitygate-1x": {
+      "name": "Trinity College Great Gate from Trinity Street",
+      "targets": [
+        "w151179441"
+      ],
+      "cameraBlock": "B484",
+      "status": "Walking control",
+      "reference": "trinitygate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [43.94,-347.49],
+        "view": [32.95185230153298,-348.0004999085936],
+        "heading": 272.66,
+        "pitch": 0.2338,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.544596012548496
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ffab051921766c7640b23a384ecc9e6e7cd7f6f5f6bde1ccef0aa01143a1884c",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T19:59:53.342Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "6e11c69a5b4d4c946096e1dc1b68f0942160bc5150e66ded58dc7e8dde37d117",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:04:54.611Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "2823d49ec612cc41dbe38e909d7a366d0ce6ec1b2d8ce566ecc3841b0a90488e",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:26:31.288Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "f237819d8f869204aac6ca122b4489e6171a8d235cfd73845a43e3c759526a1d",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:45:00.954Z"
+        },
+        {
+          "version": "land18",
+          "sha256": "00c618e1469256560bc531485ad23d160bd3face3178e63ac832edf9b348c1aa",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:52:12.501Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "2d4ffecf3fe3732ef86407bb862ba033985bb6b69ccce07d46807f9739511232",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:55:55.422Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "cc899dc26a0429fdfe2e5576377f4ba0ff5f05d6a1dc278e70842cc1570a3291",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T21:15:19.407Z"
+        }
+      ]
+    },
+    "landmarks/trinitygate-4x": {
+      "name": "Trinity College Great Gate from Trinity Street",
+      "targets": [
+        "w151179441"
+      ],
+      "cameraBlock": "B484",
+      "status": "Zoom control",
+      "reference": "trinitygate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [43.94,-347.49],
+        "view": [32.95185230153298,-348.0004999085936],
+        "heading": 272.66,
+        "pitch": 0.2338,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.544596012548496
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a8f124d429374f663bb5d0642b7b5279e6b660d3da1dbc9f63c33b1c0934c8ac",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:00:07.626Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "d5d721db2e40a97b9b9afaea7b83907d44c2440f034d6eca44b8e8da096267a5",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:04:55.302Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "0f0c85464993628398bd50ca1bee90b83b5460432401b0c43ecb44ec223722c3",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:26:32.371Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "bff8670edb714ba1d3c56d89810b752c7800563bbd2d43066a1b416266f2f3f0",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:45:01.654Z"
+        },
+        {
+          "version": "land18",
+          "sha256": "68f579f6cc0053ccde87e083c35be3016c4aea81192690d6d8f2e3b9a1778dab",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:52:13.213Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "c520e3fc390212417c6645439d94fec6325954b1bccc20e5a8ebb2b29e514c4d",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T20:56:09.984Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "b33e9a9fc9ea1253fd37ae68c12d624b52488b847876f3b73d17be5821a520ee",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-28T21:15:20.332Z"
+        }
+      ]
+    },
+    "landmarks/trinitygate-door": {
+      "name": "Trinity College Great Gate from Trinity Street",
+      "targets": [
+        "w151179441"
+      ],
+      "cameraBlock": "B504-01",
+      "status": "Supporting angle",
+      "reference": "trinitygate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [14.1,-348.88],
+        "view": [3.111852301532986,-349.3904999085936],
+        "heading": 272.66,
+        "pitch": 0.115,
+        "vfov": 39.00000000000001,
+        "zoom": 2.166864568823037,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.2407640981674195
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "b9037d478c9e2afebd34a0fa1e117c353ff3153505306174ec5d687588f40991",
+          "elevation": 3.6207640981674194,
+          "at": "2026-12-28T20:19:06.031Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "9b14668678b515071cdc1d16e5dbcbd176939dd8d487664771baf76c33ee9725",
+          "elevation": 3.6207640981674194,
+          "at": "2026-12-28T20:24:33.278Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "c76178364b793b310ff9345f893ddc60a8f4fad38b6942cbbc18e5c604edcd78",
+          "elevation": 3.6207640981674194,
+          "at": "2026-12-28T20:45:02.327Z"
+        },
+        {
+          "version": "land18",
+          "sha256": "6e578d35cf5a80e2747d418c3e000354256565ec6916814767f84ebccc9ebd7a",
+          "elevation": 3.6207640981674194,
+          "at": "2026-12-28T20:52:27.296Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "ed34cf0c49b53fa30a0a4f7b337c812613c7b8d29266ed5899e3c2eea3aae511",
+          "elevation": 3.6207640981674194,
+          "at": "2026-12-28T20:56:11.704Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "dd890bbcf2a23bed88138bb8f3e9ddfa49304c23b3cf45928cdda5b546a349d4",
+          "elevation": 3.6207640981674194,
+          "at": "2026-12-28T21:15:34.464Z"
+        }
+      ]
+    },
+    "streets-k/kg-trinity": {
+      "name": "Trinity College Great Gate from Trinity Street",
+      "targets": [
+        "w151179441"
+      ],
+      "cameraBlock": "B484",
+      "note": "Archived trinitygate. Match turret centres and the two portal heads. The 2011 barrier masks the threshold.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [43.94,-347.49],
+        "view": [32.95185230153298,-348.0004999085936],
+        "heading": 272.66,
+        "pitch": 0.2338,
+        "vfov": 35.44,
+        "zoom": 2.4014587205548548,
+        "viewSize": [864,1017],
+        "eyeHeight": 1.62,
+        "eyeY": 5.544596012548496
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "42729dbe14539a6a7b933f9dc57bb7541c7d8b02ac80c5b6eac4d37e201e77eb",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-29T12:02:46.987Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "fc933671860db450d437a9f2bc056c1c85b69a4b5abfda78288647a7848e811f",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-29T12:28:51.338Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 5.544596012548496
+        },
+        {
+          "version": "land146",
+          "sha256": "633d8d03abc13a44c846ad203f91b26b2f56b228995a03868b7cda59b486774c",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-29T12:45:17.697Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 5.544596012548496
+        }
+      ],
+      "review": "kg-trinity"
+    },
+    "streets-k/kg-trinity-4x": {
+      "name": "Trinity College Great Gate from Trinity Street · heraldry, 4×",
+      "targets": [
+        "w151179441"
+      ],
+      "cameraBlock": "B484",
+      "note": "Archived trinitygate-4x. Check the six flanking shields, main arms, statue and upper edge of both portals.",
+      "parent": "kg-trinity",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [43.94,-347.49],
+        "view": [32.95185230153298,-348.0004999085936],
+        "heading": 272.66,
+        "pitch": 0.2338,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.544596012548496
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "ff5620311a8ddd11a285e022d000379ba3e4b50271b97f535e9b7c21db404f2b",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-29T12:02:48.059Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "098082f68fdae3172a37db5595d8e36fef141c54c75501a6e8adbabd7321e681",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-29T12:28:52.343Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 5.544596012548496
+        },
+        {
+          "version": "land146",
+          "sha256": "aa5217d936af62284fab5d81035cfde0f4b96d2e4e92290b6cc41a1cf88a15dd",
+          "elevation": 3.9245960125484958,
+          "at": "2026-12-29T12:45:31.010Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 5.544596012548496
+        }
+      ],
+      "review": "kg-trinity"
+    },
+    "streets-k/kg-trinity-door": {
+      "name": "Trinity College Great Gate from Trinity Street · portal detail",
+      "targets": [
+        "w151179441"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "Archived trinitygate-door. Inspect the right wicket tracery, left rose surrounds and corbelled shelf against the lower central crop.",
+      "parent": "kg-trinity",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [14.1,-348.88],
+        "view": [3.111852301532986,-349.3904999085936],
+        "heading": 272.66,
+        "pitch": 0.115,
+        "vfov": 39,
+        "zoom": 2.166864568823037,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.2407640981674195
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "dd890bbcf2a23bed88138bb8f3e9ddfa49304c23b3cf45928cdda5b546a349d4",
+          "elevation": 3.6207640981674194,
+          "at": "2026-12-29T12:03:02.744Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "db77c763f75ea74ea24f5207cf4773cf63ed93cd7dcd64efe9b657a6c9990b89",
+          "elevation": 3.6207640981674194,
+          "at": "2026-12-29T12:29:06.012Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 5.2407640981674195
+        },
+        {
+          "version": "land146",
+          "sha256": "12fa38f25e8ca1e2e9bfb4fb717cfc8cd81f75573d4ba9ed5a5e558eb2549801",
+          "elevation": 3.6207640981674194,
+          "at": "2026-12-29T12:45:46.076Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 5.2407640981674195
+        }
+      ],
+      "review": "kg-trinity"
+    }
+  }
+}

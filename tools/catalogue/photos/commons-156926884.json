@@ -1,0 +1,53 @@
+{
+  "id": "commons-156926884",
+  "url": "https://commons.wikimedia.org/wiki/File:Eddington,_more_building_on_Turing_Way_-_geograph.org.uk_-_7124308.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7124308"
+  ],
+  "page": 156926884,
+  "photographer": "John Sutton",
+  "date": "2022-03-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "3df4a28443ebf37147dc6605254d16ce670dbdab7dc20d1283a9402be329f562",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Eddington%2C_more_building_on_Turing_Way_-_geograph.org.uk_-_7124308.jpg/960px-Eddington%2C_more_building_on_Turing_Way_-_geograph.org.uk_-_7124308.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/r-w10-support-1": {
+      "name": "Eddington Avenue cycle path",
+      "targets": [
+        "w501347182"
+      ],
+      "cameraBlock": "G032",
+      "note": "Supporting citation for Eddington Avenue cycle path (r-w10). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w10",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-2044.76,-1356.38],
+        "view": [-2049.83,-1346.62],
+        "heading": 207.45,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.072365731000904
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "be15bbfedb3d69332bf75a92752327b88cfbfaf1636cd6ac994b1188b9ae84f3",
+          "elevation": 11.452365731000903,
+          "when": "2026-12-27T18:44:48.357Z"
+        }
+      ]
+    }
+  }
+}

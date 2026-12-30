@@ -1,0 +1,53 @@
+{
+  "id": "commons-156496487",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Round_Church_-_geograph.org.uk_-_7061803.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7061803"
+  ],
+  "page": 156496487,
+  "photographer": "N Chadwick",
+  "date": "2021-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "4479fcb417c4a34ccd3485eb1cc4683b2e227fe5ea7e54368e03b07d7850afb2",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/The_Round_Church_-_geograph.org.uk_-_7061803.jpg/960px-The_Round_Church_-_geograph.org.uk_-_7061803.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "heldout-100/h-n04-support-2": {
+      "name": "Bridge Street",
+      "targets": [
+        "w9042753"
+      ],
+      "cameraBlock": "B471",
+      "note": "Supporting citation for Bridge Street (h-n04). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-n04",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [86.05,-470.85],
+        "view": [79.78,-479.89],
+        "heading": 325.26,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.1771861636638645
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "4e43b10a8b27ede6c766fd21a8eb6e0bee49fd5007a69168975dfc32fdbdf277",
+          "elevation": 3.5571861636638644,
+          "when": "2026-12-27T18:48:33.330Z"
+        }
+      ]
+    }
+  }
+}

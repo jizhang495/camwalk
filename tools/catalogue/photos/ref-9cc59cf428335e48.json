@@ -1,0 +1,37 @@
+{
+  "id": "ref-9cc59cf428335e48",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.1983272,0.1094293&heading=274.17&pitch=-6.30&fov=90&pano=KhwtxSW3XNojAjO76klKuQ",
+  "photographer": "Google Street View",
+  "views": {
+    "heldout-100/r-s25-support-1": {
+      "name": "Summerfield Drift",
+      "targets": [
+        "w29203008"
+      ],
+      "cameraBlock": "B630-05-U4",
+      "note": "Supporting citation for Summerfield Drift (r-s25). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s25",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-551.76,631.22],
+        "view": [-562.73,630.42],
+        "heading": 274.17,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.303990875482556
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "1fe13b3f90df8f0a28af6bdb8a5d2961f2fe399c8a6dfe01052d306fbba15499",
+          "elevation": 4.683990875482556,
+          "when": "2026-12-27T18:46:46.786Z"
+        }
+      ]
+    }
+  }
+}

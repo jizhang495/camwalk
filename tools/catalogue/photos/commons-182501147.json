@@ -1,0 +1,30 @@
+{
+  "id": "commons-182501147",
+  "url": "https://commons.wikimedia.org/wiki/File:Alone_at_Christmas_-_geograph.org.uk_-_8218687.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8218687"
+  ],
+  "page": 182501147,
+  "photographer": "Mr Ignavy",
+  "date": "2025-12-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.202148618028,
+  "lon": 0.13059999982212,
+  "recordedHeading": 292,
+  "sha256": "7f352b5c8380535ff065dba2cc4cdb2c60220e5d86ef85599fcfd6a4677bd3f7",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Alone_at_Christmas_-_geograph.org.uk_-_8218687.jpg/1280px-Alone_at_Christmas_-_geograph.org.uk_-_8218687.jpg",
+  "width": 1280,
+  "height": 918,
+  "views": {
+    "context/gonville-182501147": {
+      "name": "Alone at Christmas",
+      "targets": [
+        "w52614856"
+      ],
+      "note": "P034 context from the Gonville Place side of Parker’s Piece. No individual building is identified.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

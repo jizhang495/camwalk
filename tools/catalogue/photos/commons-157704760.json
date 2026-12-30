@@ -1,0 +1,261 @@
+{
+  "id": "commons-157704760",
+  "url": "https://commons.wikimedia.org/wiki/File:Guildhall_-_geograph.org.uk_-_7193748.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7193748"
+  ],
+  "page": 157704760,
+  "photographer": "N Chadwick",
+  "date": "2021-12-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "b65aa114cc123701a74e486916b61fa15faa436076dbcaddff3b94e84d317631",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Guildhall_-_geograph.org.uk_-_7193748.jpg/960px-Guildhall_-_geograph.org.uk_-_7193748.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "landmarks/guildhall": {
+      "name": "Cambridge Guildhall, north elevation from Market Hill",
+      "targets": [
+        "w5094872"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "reference": "guildhall",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [85.07,-126.33],
+        "view": [94.15816299339096,-120.13279955096182],
+        "heading": 124.29,
+        "pitch": 0.2323,
+        "vfov": 36.33,
+        "zoom": 2.3386521421807056,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 6.055048577785493
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fc5452504dfc9f8d352b071a118d0833f6bd7c7ecd225af09eda93866e296c61",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T19:50:23.973Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "73a61cb3ecca0fc970e0429034b082eb8efcf53cda7addf90ed7c6cb0a1041e4",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T19:53:20.743Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "11fffc34bb58a80dfda2abbc519823a8896e325935fa7bce09314fbe5dac1161",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T20:09:38.170Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "7251139c0551ccea85c158030d918a8757c586133b1e473a7250d34d5b3d9554",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T20:31:00.802Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "3a79b01523057bf5910e4ec5b95c14957f4659ca663908cabec80651bf5cbac6",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T20:46:36.654Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "83e4edea09f23c509fa752f3942a664d7118a07e0fe46e7ad320e65c8a0defe2",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T21:07:38.177Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "15be906e73a5c9e200e87a62ec3146a99e23d04ea8a944739e27811b854c2ead",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T21:40:26.776Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. Before conveyed more weathering under the sill bands and around the balcony supports. The warmer stone base and grey upper glazing are closer now. Restrict any treatment to the drip lines. December lights are seasonal.\nThe matched, 1×, 4× and plinth captures confirm the shorter stretchers, continuous pale sill courses, mitred corner and stepped parapet. Land0 retained stronger reflections at pavement level, darker window reveals and the green edge of the clock housing from September 2020. December 2021 shows softer, greyer reflections and confirms the dark reveals. A final pass varies the daylight caught by the lower casements, recesses the upper frames by another 43 mm, shades the underside of the heads and fits a thin metal cover above the clock. Its patina and geometry are estimates. The upper glass tint and the fitted masonry are unchanged."
+      }
+    },
+    "landmarks/guildhall-1x": {
+      "name": "Cambridge Guildhall, north elevation from Market Hill",
+      "targets": [
+        "w5094872"
+      ],
+      "cameraBlock": "B544",
+      "status": "Walking control",
+      "reference": "guildhall",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [85.07,-126.33],
+        "view": [94.15816299339096,-120.13279955096182],
+        "heading": 124.29,
+        "pitch": 0.2323,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.055048577785493
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5b6c89d7f0a564c11c7bc6026893001126b042b848fa768865edcc20cdda5aea",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T19:50:35.082Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "936d5526a4e0f74f8c2c3a6134a326f84bb46ab85901bc9a541e3c2843484205",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T19:53:21.599Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "53c3f4588bf755e50c1899cfbd78851de480d1bf4a92c4167c7e4fde06fd8477",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T20:09:39.366Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "5b6fc9f2d8fb5da6fa4af18390991205e16c064debe47243e5b9f44f8899111a",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T20:46:50.124Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "31b8d4574730d934716aab5bc13711d2787ed5d91b5dd3a77624a32900fa2d15",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T21:07:39.631Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "b53e7a93a548125cfc1eabe29401d552cfe4fec1e7b23c5b88d70c1c3fedc809",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T21:40:29.097Z"
+        }
+      ]
+    },
+    "landmarks/guildhall-4x": {
+      "name": "Cambridge Guildhall, north elevation from Market Hill",
+      "targets": [
+        "w5094872"
+      ],
+      "cameraBlock": "B544",
+      "status": "Zoom control",
+      "reference": "guildhall",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [85.07,-126.33],
+        "view": [94.15816299339096,-120.13279955096182],
+        "heading": 124.29,
+        "pitch": 0.2323,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.055048577785493
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "12bc5dc3602ae832d698e2fed8aa4eca867ee4575ba8f3dd9a7d38da0c99e777",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T19:50:47.112Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "8a19b98193847d7fc3215af990ff4b08689eab646e929a67c047a7eac325b8f9",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T19:53:33.250Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "ff5da136660d97229ea1bd447c0d3a418a2185a44dc361d77b52ca28d5e7c936",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T20:09:52.666Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "c94ea1e492a8d1e1b269fb6f599e0bccfbb1ce9791d1b5212ff372ebaad759cc",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T20:31:01.645Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "2c2a1c3e52ddebe8ed2b8f24690cd848b5cc4e77beeca2e67b8d57d33fa04f5b",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T20:46:51.094Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "5c4868c727579627cac7935db1b8180bf82db8c6c470d4d5718882872344aff4",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T21:07:52.835Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "c865c1b4243d4e882fc0d2b3bd4a25c3a968a1bc2f6ec8392462c49556c733cc",
+          "elevation": 4.435048577785493,
+          "at": "2026-12-28T21:40:40.697Z"
+        }
+      ]
+    },
+    "landmarks/guildhall-plinth": {
+      "name": "Cambridge Guildhall, north elevation from Market Hill",
+      "targets": [
+        "w5094872"
+      ],
+      "cameraBlock": "B521",
+      "status": "Supporting angle",
+      "reference": "guildhall",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [100,-122],
+        "view": [105.5,-112.47372055837117],
+        "heading": 150,
+        "pitch": 0.087,
+        "vfov": 43,
+        "zoom": 1.9479730433192193,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.057486166954041
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "87aa008d87cca9f80b074f5a89dd44121a6496365c62ca680303c12556ecdc81",
+          "elevation": 4.437486166954041,
+          "at": "2026-12-28T20:19:20.856Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "ccef1714c6f905c179f94b9dde4590787a1fb3b0ad60c3afffe2d7bcf830ff70",
+          "elevation": 4.437486166954041,
+          "at": "2026-12-28T20:24:47.947Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "b9b49079e2e6fb54a62e22179b01f8ca1652ecb041af41121957e0b9c47c0bef",
+          "elevation": 4.437486166954041,
+          "at": "2026-12-28T20:46:52.028Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "7ff94e0f8152a7b34f8564f286e9f12b9d8dadc52ae69a6cc7369f4dd4390211",
+          "elevation": 4.437486166954041,
+          "at": "2026-12-28T21:40:41.465Z"
+        }
+      ]
+    }
+  }
+}

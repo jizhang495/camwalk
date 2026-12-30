@@ -1,0 +1,180 @@
+{
+  "id": "commons-115627012",
+  "url": "https://commons.wikimedia.org/wiki/File:Regent_Street_2012_(14)_-_geograph.org.uk_-_3238315.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3238315"
+  ],
+  "page": 115627012,
+  "photographer": "Keith Edkins",
+  "date": "2012-11-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.20152409403152,
+  "lon": 0.12530185909054514,
+  "recordedHeading": 270,
+  "sha256": "2912d7f109b3b69c2c2ea2f4cb4869bf34a3aa023f854713666d363767284bcc",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Regent_Street_2012_%2814%29_-_geograph.org.uk_-_3238315.jpg",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "photo-first/p048": {
+      "name": "Regent Street 2012 (14)",
+      "targets": [
+        "w44366388",
+        "w191546281"
+      ],
+      "cameraBlock": "B604",
+      "fit": "close",
+      "note": "Move across Regent Street and north of the gate. Fit the upper window spacing and the parapet step at Nos 20 and 22. This photograph predates possible changes in shopfronts and paint.",
+      "crop": "contain",
+      "alignment": "The window groups, stepped parapet at Nos 20 and 22 and taller brick range align. The nearest roof slope is largely hidden in the game.",
+      "light": "The November 2012 photograph is overcast with dark paving. The game shades the shop row and lights the street. Paint and tenants may have changed.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 44
+      },
+      "camera": {
+        "pos": [537.14,267.84],
+        "view": [526.5995492876712,264.6937484555479],
+        "heading": 286.62,
+        "pitch": 0.116,
+        "vfov": 43.42,
+        "zoom": 1.927228401941128,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 8.462869542241098
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "b3246213f69c9ba71ece8c41a83979ac7098a133cde9998da2e4b6c6c5769661",
+          "elevation": 6.842869542241098,
+          "when": "2026-12-27T21:57:03.401Z",
+          "optics": "Optics",
+          "key": "f5ccc8bea55339daaa9b9c7089aaa0088d399f8c9d6e221b656fc8b395b34c4e",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "78701b35275a5c172dd8d1057acd07c9f2165702a14f3218fae6e22829c056a0",
+          "elevation": 6.842869542241098,
+          "when": "2026-12-28T00:52:17.551Z",
+          "optics": "Optics",
+          "key": "f5ccc8bea55339daaa9b9c7089aaa0088d399f8c9d6e221b656fc8b395b34c4e",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "b3246213f69c9ba71ece8c41a83979ac7098a133cde9998da2e4b6c6c5769661",
+          "elevation": 6.842869542241098,
+          "when": "2026-12-28T05:33:12.164Z",
+          "optics": "Optics",
+          "key": "f5ccc8bea55339daaa9b9c7089aaa0088d399f8c9d6e221b656fc8b395b34c4e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "78701b35275a5c172dd8d1057acd07c9f2165702a14f3218fae6e22829c056a0",
+          "elevation": 6.842869542241098,
+          "when": "2026-12-28T06:17:23.132Z",
+          "optics": "Optics",
+          "key": "f5ccc8bea55339daaa9b9c7089aaa0088d399f8c9d6e221b656fc8b395b34c4e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "The window groups, stepped parapet at Nos 20 and 22 and taller brick range align. The nearest roof slope is largely hidden in the game. The November 2012 photograph is overcast with dark paving. The game shades the shop row and lights the street. Paint and tenants may have changed. Painted brick, divided windows and the taller slate roof are credible. Blank fascias and repeated displays simplify the frontage. The flagged pavement has stronger, more regular joints and the road lacks its edge line. The revised road surface still lacks the painted edge line beside the regularly jointed pavement. The upper wall over the navy shop is dark blue-grey where the photograph shows cream continuing into the next bay. Adjacent white brick in the same shade makes this a local difference. The street is also much brighter. The darker road is closer to the November photograph but still too light, and the upper wall above the navy shop remains too blue.",
+        "before": {
+          "material": "mixed",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mismatch"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mismatch"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Check whether the upper wall over the navy shop still shares the pale paint of the adjacent bay before retinting it.",
+        "changed": true,
+        "fit": "close"
+      }
+    },
+    "regional-second/p048": {
+      "name": "Regent Street 2012 (14)",
+      "targets": [
+        "w44366388",
+        "w191546281"
+      ],
+      "cameraBlock": "B604",
+      "fit": "close",
+      "note": "Move across Regent Street and north of the gate. Fit the upper window spacing and the parapet step at Nos 20 and 22. This photograph predates possible changes in shopfronts and paint.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [537.14,267.84],
+        "view": [526.5995492876712,264.6937484555479],
+        "heading": 286.62,
+        "pitch": 0.116,
+        "vfov": 43.42,
+        "zoom": 1.927228401941128,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 8.462869542241098
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "6d9f96f7ff5cdca94b180265487a610767cdb4b30cce6ce076f8b0ca9739f848",
+          "elevation": 6.842869542241098,
+          "when": "2026-12-28T16:00:13.862Z",
+          "optics": "Optics",
+          "key": "f5ccc8bea55339daaa9b9c7089aaa0088d399f8c9d6e221b656fc8b395b34c4e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "6d9f96f7ff5cdca94b180265487a610767cdb4b30cce6ce076f8b0ca9739f848",
+          "elevation": 6.842869542241098,
+          "when": "2026-12-28T16:15:32.781Z",
+          "optics": "Optics",
+          "key": "f5ccc8bea55339daaa9b9c7089aaa0088d399f8c9d6e221b656fc8b395b34c4e",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

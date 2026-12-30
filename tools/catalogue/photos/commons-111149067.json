@@ -1,0 +1,155 @@
+{
+  "id": "commons-111149067",
+  "url": "https://commons.wikimedia.org/wiki/File:Gates_to_Burrell%27s_Walk_from_UL.jpg",
+  "page": 111149067,
+  "photographer": "Smb1001",
+  "date": "2021-10-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "ae6891adef317a76cb00c4068dd4a2d84a4758940c91476130e479c85249bf2f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Gates_to_Burrell%27s_Walk_from_UL.jpg/960px-Gates_to_Burrell%27s_Walk_from_UL.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "landmarks/ulgate": {
+      "name": "University Library north gate onto Burrell’s Walk",
+      "targets": [
+        "w3997889",
+        "w42691276",
+        "w1215368865"
+      ],
+      "cameraBlock": "B538-02",
+      "status": "Photo reference",
+      "reference": "ulgate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-599.94,-182.42],
+        "view": [-599.1516131754958,-193.3917111798911],
+        "heading": 4.11,
+        "pitch": -0.004,
+        "vfov": 50.79999999999999,
+        "zoom": 1.6159868833976123,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.659447137117386
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "88ed9d970bda2172d890e1152c8ef3b841adf6a347b2f91b86f0fc7d45ee59bb",
+          "elevation": 4.039447137117386,
+          "at": "2026-12-28T19:37:21.332Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "cadd3b07ac89fb295bf43ecc007b7da362b24aed79f28d1eb29c55268dd6d635",
+          "elevation": 4.039447137117386,
+          "at": "2026-12-28T19:45:01.281Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "09ce6e466029e8842c2d7812660a685cc2803e2b3aac22a009504c25bc6a1512",
+          "elevation": 4.039447137117386,
+          "at": "2026-12-28T19:58:14.232Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "9e2fd5a3366163e487bf46e4f4618415bcd189fe9081167a90ac8511b3e546d2",
+          "elevation": 4.039447137117386,
+          "at": "2026-12-28T20:13:06.647Z"
+        }
+      ],
+      "review": {
+        "observation": "Land14 final. The double yellow lines now turn beside the kerb and end above the drain. The divider continues past the cycle stencil. The warmer repair reads 136/125/120 at the same patch, cutting raw ΔE00 from 19.9 to 8.0. Its luma standard deviation rose from 7.1 to 8.3 against 10.1 in the photograph. The surface is still darker and its join with the Lerner drive is sharper than in the reference. Given the lighting difference and the shared boundary, leave the adjoining asphalt alone. Signed off."
+      }
+    },
+    "landmarks/ulgate-1x": {
+      "name": "University Library north gate onto Burrell’s Walk",
+      "targets": [
+        "w3997889",
+        "w42691276",
+        "w1215368865"
+      ],
+      "cameraBlock": "B538-02",
+      "status": "Walking control",
+      "reference": "ulgate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-599.94,-182.42],
+        "view": [-599.1516131754958,-193.3917111798911],
+        "heading": 4.11,
+        "pitch": -0.004,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.659447137117386
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ecdc19bc7a18cc50f1601dc1a871a47f56e22b2d1004e444f039574195c56505",
+          "elevation": 4.039447137117386,
+          "at": "2026-12-28T19:37:22.280Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "ee79fa8d067a99b93641bfe4859b492947b2b128c949ecb0fefc46555d874540",
+          "elevation": 4.039447137117386,
+          "at": "2026-12-28T19:45:02.199Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "8d61f95b4dd20bc89cfe06587af0e34d7d9b3293dd77fddc17372c32282d9c17",
+          "elevation": 4.039447137117386,
+          "at": "2026-12-28T19:58:15.025Z"
+        }
+      ]
+    },
+    "landmarks/ulgate-4x": {
+      "name": "University Library north gate onto Burrell’s Walk",
+      "targets": [
+        "w3997889",
+        "w42691276",
+        "w1215368865"
+      ],
+      "cameraBlock": "B538-02",
+      "status": "Zoom control",
+      "reference": "ulgate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-599.94,-182.42],
+        "view": [-599.1516131754958,-193.3917111798911],
+        "heading": 4.11,
+        "pitch": -0.004,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.659447137117386
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "98a1f15b9ea4494c887c085054ecefa3548afa9ab85c33cf49fc0f12fc922f46",
+          "elevation": 4.039447137117386,
+          "at": "2026-12-28T19:37:22.951Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "16adc40da99b8dc118ddae5325d2b2f69c942ead300003c643a5e91192671727",
+          "elevation": 4.039447137117386,
+          "at": "2026-12-28T19:45:02.857Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "f5c7b591b5c5a58f0350919621f31e4089c0286c414089a00b1a137d1d7ceb07",
+          "elevation": 4.039447137117386,
+          "at": "2026-12-28T19:58:15.720Z"
+        }
+      ]
+    }
+  }
+}

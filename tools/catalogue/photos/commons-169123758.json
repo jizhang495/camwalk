@@ -1,0 +1,178 @@
+{
+  "id": "commons-169123758",
+  "url": "https://commons.wikimedia.org/wiki/File:University_Arms_-_geograph.org.uk_-_7873697.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7873697"
+  ],
+  "page": 169123758,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "5516898818a1f244126330ac816b67532c309fa8eb354d86fccd02e220ab337a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/1b/University_Arms_-_geograph.org.uk_-_7873697.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-l/lu03": {
+      "name": "University Arms across Parker’s Piece",
+      "targets": [
+        "w970372393"
+      ],
+      "cameraBlock": "B580",
+      "note": "Long-lens match across the grass. Check all four cap positions, the bowed pediment, veranda, tree and Hobbs Pavilion. The western wing is over 300 m away.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [830,158],
+        "view": [819.1191288263174,159.6145099881144],
+        "heading": 261.56,
+        "pitch": 0.0195,
+        "vfov": 15.35,
+        "zoom": 5.693983139247081,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 8.295005431175234
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "48f1e89b81b5e3b577783edfd842f44a6220082832365af33d0979fac634b6a2",
+          "elevation": 6.675005431175234,
+          "at": "2026-12-29T12:56:15.304Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "6e2a1e4ebbc9617956e320e6fc831b5144a6022233bfa7be828044f2448f9e0c",
+          "elevation": 6.675005431175234,
+          "at": "2026-12-29T13:18:05.822Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 8.295005431175234
+        },
+        {
+          "version": "land152",
+          "sha256": "c0f0c74d0e874da07c5e18a0c33796ecc0be705e9e1987f1e40363a4457c3c98",
+          "elevation": 6.675005431175234,
+          "at": "2026-12-29T13:37:00.081Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 8.295005431175234
+        },
+        {
+          "version": "land155",
+          "sha256": "fa8e7fe2349f9b3606b610bfc138d9cfdb78be064e5e12a9fa1c2b67679812cd",
+          "elevation": 6.675005431175234,
+          "at": "2026-12-29T13:48:45.071Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 8.295005431175234
+        }
+      ],
+      "review": "lu03"
+    },
+    "streets-l/lu03-4x": {
+      "name": "University Arms across Parker’s Piece, 4×",
+      "targets": [
+        "w970372393"
+      ],
+      "cameraBlock": "B580",
+      "note": "Same stance and axis. The standard 4× control is wider than the source photograph. Check skyline continuity and legibility over the field.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [830,158],
+        "view": [819.1191288263174,159.6145099881144],
+        "heading": 261.56,
+        "pitch": 0.0195,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 8.295005431175234
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "f635a5a9449f51943edad03d73653bdbf343d31e14a267e023c2d3a012a24c1b",
+          "elevation": 6.675005431175234,
+          "at": "2026-12-29T12:56:16.173Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "c21fd174d25aed9767f93eb9f917abcc901aa9d31e63e276408d7186560f808f",
+          "elevation": 6.675005431175234,
+          "at": "2026-12-29T13:18:06.774Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 8.295005431175234
+        },
+        {
+          "version": "land152",
+          "sha256": "e1eb5b723bc9eb256b1f2d3fc68acb97f1653c2f1ae26d2d3d560ffb282ef622",
+          "elevation": 6.675005431175234,
+          "at": "2026-12-29T13:37:00.982Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 8.295005431175234
+        },
+        {
+          "version": "land155",
+          "sha256": "26134e53a9844fd621608f97d839b94d0107711ac45e198bea2516967f811991",
+          "elevation": 6.675005431175234,
+          "at": "2026-12-29T13:48:46.055Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 8.295005431175234
+        }
+      ],
+      "review": "lu03"
+    },
+    "streets-l/lu03-near": {
+      "name": "University Arms, closer control from Parker’s Piece",
+      "targets": [
+        "w970372393"
+      ],
+      "cameraBlock": "B580",
+      "note": "Closer check of the copper caps, attic planting, grouped sashes and old and new ranges. Perspective and foreground overlap change with distance.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [655,184],
+        "view": [644.0171515939982,184.6140365549248],
+        "heading": 266.8,
+        "pitch": 0.094,
+        "vfov": 32.5,
+        "zoom": 2.63257963305408,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 7.466877182722092
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "95ee1bbf08ee291c714a22ef4ec5ca801f92e7262e0206cbdfa3007d9b0476be",
+          "elevation": 5.846877182722092,
+          "at": "2026-12-29T12:56:29.914Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "1e6135093251e08c1b086b2554c446c3fa09e831dd56e0b53a7a9a15038e72c3",
+          "elevation": 5.846877182722092,
+          "at": "2026-12-29T13:18:21.381Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 7.466877182722092
+        },
+        {
+          "version": "land152",
+          "sha256": "ea0bbedbeb7e8434a180987be3028632a0de8d94088b92ac42668b995470b50d",
+          "elevation": 5.846877182722092,
+          "at": "2026-12-29T13:37:11.881Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 7.466877182722092
+        },
+        {
+          "version": "land155",
+          "sha256": "f66c054ef29696a4a525a9aad1911698eb562f84a98d903c425d6d493af28e30",
+          "elevation": 5.846877182722092,
+          "at": "2026-12-29T13:49:01.407Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 7.466877182722092
+        }
+      ],
+      "review": "lu03"
+    }
+  }
+}

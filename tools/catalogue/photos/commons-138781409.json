@@ -1,0 +1,303 @@
+{
+  "id": "commons-138781409",
+  "url": "https://commons.wikimedia.org/wiki/File:Road_to_Leckhampton_-_geograph.org.uk_-_5525340.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5525340"
+  ],
+  "page": 138781409,
+  "photographer": "N Chadwick",
+  "date": "2017-05-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [640,426],
+  "sha256": "4ffcb2fd1ac869da35b80eb2dd56f2f0d7bb6e3399bb72c160f66bda6b84efc5",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Road_to_Leckhampton_-_geograph.org.uk_-_5525340.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "entrances/en-leck": {
+      "name": "Corpus Christi, Leckhampton drive from Grange Road",
+      "targets": [
+        "w3997893",
+        "w27421489"
+      ],
+      "cameraBlock": "B617-06-U1",
+      "fit": "partial",
+      "note": "Keep p082’s kerbs and vanishing point. The small gable remains unidentified. The north side predates King’s Stephen Taylor Building in this photograph.",
+      "archivePos": [-838.452,315.407],
+      "latitude": 52.201165422451766,
+      "longitude": 0.10523573118947344,
+      "recordedHeading": "270",
+      "geotagShiftMetres": 10.86,
+      "authoringOverlap": "Retained archived p082 on the drive west of the Grange Road junction.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-838.5,304.55],
+        "view": [-849.2266428973612,302.11296652618586],
+        "heading": 282.8,
+        "pitch": -0.063,
+        "vfov": 44.915,
+        "zoom": 1.8563847729103733,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 6.868282907605171
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "207f982d3a753e806a4b15c3ffe945187820384c25990261be669fbd87f4a14d",
+          "elevation": 5.248282907605171,
+          "at": "2026-12-29T03:37:01.054Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "1135abe25ed19247dfa741c15e23ed1565b8331328e0753dc83dc8008fc57ebb",
+          "elevation": 5.248282907605171,
+          "at": "2026-12-29T03:49:03.078Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "6144219a4c9f4deca5313bd98eaa491ef3182743065f411b1a5934e833b8f7f5",
+          "elevation": 5.248282907605171,
+          "at": "2026-12-29T04:14:30.146Z"
+        }
+      ],
+      "review": "en-leck"
+    },
+    "entrances/en-leck-return": {
+      "name": "Corpus Christi, Leckhampton drive east toward Grange Road · walking control",
+      "targets": [
+        "w3997893",
+        "w27421489"
+      ],
+      "cameraBlock": "B617-06-U1",
+      "fit": "control",
+      "note": "Reverse along the centre of the drive from 33 m in. Check both boundaries, gate reveal and exit onto Grange Road. Photo faces the opposite way.",
+      "control": true,
+      "archivePos": [-838.452,315.407],
+      "latitude": 52.201165422451766,
+      "longitude": 0.10523573118947344,
+      "recordedHeading": "270",
+      "geotagShiftMetres": 30.39,
+      "authoringOverlap": "Reverse control only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-864.82,300.3],
+        "view": [-853.9805131166817,302.1723044908264],
+        "heading": 99.8,
+        "pitch": -0.055,
+        "vfov": 72,
+        "zoom": 1.0561349933438426,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.817435531020164
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "89c66b599a908ef3f3d21a8128a836f29e7e21597cdf7c94e7f00d5b6e1d7833",
+          "elevation": 5.197435531020164,
+          "at": "2026-12-29T03:37:03.117Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "803193b525fe6f4265a5ede7e9e4498c6bf5c8cc6ce1f070391d1171065ccdda",
+          "elevation": 5.197435531020164,
+          "at": "2026-12-29T03:49:45.651Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "19a4c9037115ca8c2d7b13b5d8d539691eb89d9838766a340aad7db65c25513c",
+          "elevation": 5.197435531020164,
+          "at": "2026-12-29T04:14:31.765Z"
+        }
+      ],
+      "review": "en-leck"
+    },
+    "entrances/en-drive-4x": {
+      "name": "Corpus Christi, Leckhampton drive from Grange Road · 4×",
+      "targets": [
+        "w3997893",
+        "w27421489"
+      ],
+      "cameraBlock": "B617-06-U1",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "archivePos": [-838.452,315.407],
+      "latitude": 52.201165422451766,
+      "longitude": 0.10523573118947344,
+      "recordedHeading": "270",
+      "geotagShiftMetres": 10.86,
+      "authoringOverlap": "Retained archived p082 on the drive west of the Grange Road junction.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-838.5,304.55],
+        "view": [-849.2266428973612,302.11296652618586],
+        "heading": 282.8,
+        "pitch": 0.043,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 6.868282907605171
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "875612381ed23a52b175b1ae345361015f9ea64d45503f869145123aee51d6a2",
+          "elevation": 5.248282907605171,
+          "at": "2026-12-29T03:59:57.089Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "098d87070c1223f4e502c2f970c8676cefe690928d69f010952b5a0b7bc96c3a",
+          "elevation": 5.248282907605171,
+          "at": "2026-12-29T04:14:44.037Z"
+        }
+      ],
+      "review": "en-leck"
+    },
+    "photo-first/p082": {
+      "name": "Road to Leckhampton",
+      "targets": [
+        "w27421489",
+        "w3997893"
+      ],
+      "cameraBlock": "B617-06-U1",
+      "fit": "partial",
+      "note": "Moved north onto the Leckhampton drive at Grange Road. Used the converging kerbs and slight left offset of the vanishing point. The wall and small gable are uncertain.",
+      "crop": "contain",
+      "alignment": "The straight drive and verge edges converge together. The enclosing wall, fence and small gable have no reliable counterparts.",
+      "light": "The leafy May 2017 canopy shades the drive. Direct light reaches most of the game lane.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 14
+      },
+      "camera": {
+        "pos": [-838.5,304.55],
+        "view": [-849.2266428973612,302.11296652618586],
+        "heading": 282.8,
+        "pitch": -0.063,
+        "vfov": 44.915,
+        "zoom": 1.8563847729103733,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 6.868282907605171
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "2849924cfd29a992d4e3502926b1aa3c7de23b87f9b311e07f3a1748549dce13",
+          "elevation": 5.248282907605171,
+          "when": "2026-12-27T21:58:50.103Z",
+          "optics": "Optics",
+          "key": "b5151f69fca3282a8db78bd67cc14ccdb4f95d9a22fe6e292ced2b734186cf7e",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "2086755e0d9c0944ac1cef06f6b3a9ef1f98c324366596854c22fea724623161",
+          "elevation": 5.248282907605171,
+          "when": "2026-12-28T00:53:24.350Z",
+          "optics": "Optics",
+          "key": "b5151f69fca3282a8db78bd67cc14ccdb4f95d9a22fe6e292ced2b734186cf7e",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "2d1b4dfd123be415ca3d4d038b33296dfe1d1cabb1636983253fcddce04ff84a",
+          "elevation": 5.248282907605171,
+          "when": "2026-12-28T05:34:18.880Z",
+          "optics": "Optics",
+          "key": "b5151f69fca3282a8db78bd67cc14ccdb4f95d9a22fe6e292ced2b734186cf7e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "fb450163311b104e0f9aa62c0cc6629450abdfeb3faef3dae04a945702ab3d30",
+          "elevation": 5.248282907605171,
+          "when": "2026-12-28T06:18:30.521Z",
+          "optics": "Optics",
+          "key": "b5151f69fca3282a8db78bd67cc14ccdb4f95d9a22fe6e292ced2b734186cf7e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The straight drive and verge edges converge together. The enclosing wall, fence and small gable have no reliable counterparts. The leafy May 2017 canopy shades the drive. Direct light reaches most of the game lane. Both show continuous fine asphalt. The game has conspicuous mottling and a sharp grass join, losing the narrow edging and worn margins. The revised drive keeps the fine asphalt but its mottled surface still runs straight to the grass without the worn edging. The greys are similar in value but the game lane is warmer and the verge duller olive. The open sky changes the shade substantially. The cooler hue is closer to the photographed drive, but the open stretch now looks darker than much of the lane under trees.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Restore the narrow edging and irregular grass margins along the drive from Grange Road.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Open private drive through trees, pale with feathered edges. Exclude from carriageway grade.",
+            "light": "drive",
+            "photo": {
+              "frames": [
+                [210,318,364,384]
+              ],
+              "rgb": [183,182,187]
+            },
+            "clean": {
+              "frames": [
+                [384,590,685,725]
+              ],
+              "rgb": [148,142,139],
+              "de00": 12.74
+            },
+            "paced": {
+              "frames": [
+                [384,590,685,725]
+              ],
+              "rgb": [120,119,121],
+              "de00": 20.6
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "id": "geograph-5985347",
+  "url": "https://www.geograph.org.uk/photo/5985347",
+  "photographer": "Christopher Hilton",
+  "date": "2017-04-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "8a68245171107572c3b63bd5966bfb9cf6c9e73d9859c13a81e801e9e607534f",
+  "repoPath": "client/public/benet/west.jpg",
+  "width": 500,
+  "height": 752,
+  "views": {
+    "architecture/benetwest": {
+      "name": "St Bene't’s west light",
+      "targets": [
+        "w134521042"
+      ],
+      "cameraBlock": "B565",
+      "fit": "estimated",
+      "note": "Tree silhouette and wall lighting vary with season",
+      "optics": "Optics",
+      "camera": {
+        "pos": [37.19,15.89],
+        "view": [43.6556377752172,24.789186938124423],
+        "heading": 144,
+        "pitch": 0.2407,
+        "vfov": 76.2,
+        "zoom": 0.9786083831819538,
+        "viewSize": [500,752],
+        "eyeHeight": 1.62,
+        "eyeY": 6.427837843317792
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "14717b4e3da3ab46f35e2f6b97d7ba0d1a67c64c15c7734c4037503cffaa42f2",
+          "elevation": 4.807837843317792,
+          "at": "2026-12-28T23:04:35.717Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "c0672c56604dd9a68e1274b184b398b2e125d7ab5c26afe88c1aa82f0bcfa5dc",
+          "elevation": 4.807837843317792,
+          "at": "2026-12-28T23:15:52.458Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "c0204e7f195a3864b1f201ba5740a6d0ab66fd7ae2dafde74e97019cc7f29e3a",
+          "elevation": 4.807837843317792,
+          "at": "2026-12-28T23:36:12.116Z"
+        }
+      ],
+      "review": "benettower"
+    },
+    "architecture/benetwest-b": {
+      "name": "St Bene't’s west light",
+      "targets": [
+        "w134521042"
+      ],
+      "cameraBlock": "B565",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [35.9,17.9],
+        "view": [42.835943873943876,26.437721158336124],
+        "heading": 140.91,
+        "pitch": 0.404,
+        "vfov": 70.19,
+        "zoom": 1.0919984209771039,
+        "viewSize": [500,752],
+        "eyeHeight": 4.81,
+        "eyeY": 4.81
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "f7b1eb33e73ec3eea76785d64681c1980054ab0535c80c82357783b16475bc27",
+          "elevation": 0,
+          "at": "2026-12-28T23:30:41.915Z",
+          "script": "057df69fd078ad1f4e6411cd81aae69b53fd5bfa1015b67a4cbbb98bb965db8b",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land103",
+          "sha256": "7352e272022eaa0c43326162e9f80eccbd3c8e94ab12c9463d7e27783b5f0e28",
+          "elevation": 0,
+          "at": "2026-12-28T23:35:49.776Z",
+          "script": "012fbcdfe1e283b3585f1f8dd239357e474ebfb3980e2b9b3fc438c3cf36758f",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": "benettower"
+    },
+    "architecture/benetwest-c": {
+      "name": "St Bene't’s west light",
+      "targets": [
+        "w134521042"
+      ],
+      "cameraBlock": "B565",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [37.35,18.35],
+        "view": [43.47244214893721,27.48869258334676],
+        "heading": 146.18,
+        "pitch": 0.4554,
+        "vfov": 77.71,
+        "zoom": 0.9524885273341817,
+        "viewSize": [500,752],
+        "eyeHeight": 4.81,
+        "eyeY": 4.81
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "f5bcb322df6267ec5207d928d44154e7b552c99c9d55a8daa1ab55ea5883d80f",
+          "elevation": 0,
+          "at": "2026-12-28T23:40:10.004Z",
+          "script": "057df69fd078ad1f4e6411cd81aae69b53fd5bfa1015b67a4cbbb98bb965db8b",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land106",
+          "sha256": "6e88024677dd12dd4521a95233fd6304912af4aa34a6076f021334394def328b",
+          "elevation": 0,
+          "at": "2026-12-29T00:21:17.051Z",
+          "script": "9ddcaba6c995e3487895da6410ffdd1222657c7d719bd968d353f6df6cd9331e",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": "benettower"
+    },
+    "landmarks/benetwest": {
+      "name": "St Bene't’s west light",
+      "targets": [
+        "w134521042"
+      ],
+      "cameraBlock": "B565",
+      "status": "Photo reference",
+      "reference": "benetwest",
+      "fit": "estimated",
+      "note": "Tree silhouette and wall lighting vary with season",
+      "optics": "Optics",
+      "camera": {
+        "pos": [37.19,15.89],
+        "view": [43.6556377752172,24.789186938124423],
+        "heading": 144,
+        "pitch": 0.2407,
+        "vfov": 76.2,
+        "zoom": 0.9786083831819538,
+        "viewSize": [500,752],
+        "eyeHeight": 1.62,
+        "eyeY": 6.427837843317792
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5c008448b78da1fdf6ef22c2c55caf5f283541d55144a94b93346291ba68aefd",
+          "elevation": 4.807837843317792,
+          "at": "2026-12-28T19:50:58.825Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "8ce5d85f44ecff762472fd8948d86b0d18668262137965feece0bf96c578324e",
+          "elevation": 4.807837843317792,
+          "at": "2026-12-28T19:53:47.919Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "5c49c2fc78e3d7122ef8c4b0f26379f5df269cf2d874162701ff4863f05d98b6",
+          "elevation": 4.807837843317792,
+          "at": "2026-12-28T20:10:39.055Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "79d0493b18ea0b4fdc6691ddf4d9e1e9dfa3c37edc27dde5e58abc9daf5a2f2a",
+          "elevation": 4.807837843317792,
+          "at": "2026-12-28T20:31:13.955Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "9e2c5a011e526a3e715f63c5879fc57cf7277d2868171aa06d956d39a62ef1f9",
+          "elevation": 4.807837843317792,
+          "at": "2026-12-28T20:44:46.388Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "ecb9dced3020e8ce6a29d90b91161f814651336cf719186e6301416a03b2befa",
+          "elevation": 4.807837843317792,
+          "at": "2026-12-28T20:56:24.776Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "3677162ec071fda88f63d48936b6a5c50db5946d34de1d49ddbc89340f0caad2",
+          "elevation": 4.807837843317792,
+          "at": "2026-12-28T21:46:38.164Z"
+        },
+        {
+          "version": "land24",
+          "sha256": "193b64802b7501a1d6830acbd4a35ee69b83356a03f05192e958506af695accd",
+          "elevation": 4.807837843317792,
+          "at": "2026-12-28T21:54:08.489Z"
+        },
+        {
+          "version": "land25",
+          "sha256": "ee5ec5d02f8146a61dbe287ee524df11d527386756fb5c7ac0843526ed566af8",
+          "elevation": 4.807837843317792,
+          "at": "2026-12-28T21:59:39.229Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. No confident additional loss. The old tree masked most of the aisle and west light. The new tower still looks cooler than the 2017 reference, but the cooler old tower and changes in exposure give no basis for a reversal.\nThe improved porch joints, coarser worn stone and tower light are visible from the street. The mid-stage 4× patch at 535,13,180,39 measured 45.0 in land24 against 45.7 in land0 and 40.6 in land22. Fine natural grain remains weaker than the photo on the gable. The rendered view has a darker porch and somewhat stronger joints. The support between the north aisle and the large west window looked striped. The two photos show the heaviest staining on the projecting weatherings. Reduced the support’s per-course variation, retained a warmer shaft, eased the last two aisle courses into the gable, and kept the cropped stone faces away from extra joints on the shared scan."
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "commons-157502033",
+  "url": "https://commons.wikimedia.org/wiki/File:Yeoman_Drive_-_geograph.org.uk_-_7167359.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7167359"
+  ],
+  "page": 157502033,
+  "photographer": "John Sutton",
+  "date": "2022-05-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.22290229528344,
+  "lon": 0.09645400706350331,
+  "recordedHeading": 315,
+  "sha256": "1690425977a73cf449c08889805c91b4416f838b584e5cdf2ff2502d1ad0af9b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Yeoman_Drive_-_geograph.org.uk_-_7167359.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "photo-first/p015": {
+      "name": "Yeoman Drive",
+      "targets": [
+        "w190740660",
+        "w1460179543",
+        "w190828042"
+      ],
+      "cameraBlock": "B238",
+      "fit": "close",
+      "note": "Backed across Lawrence Weaver Road and turned slightly right. The two apartment corners frame the Yeoman Drive mouth and the far block sits left of centre. Roof shape differs.",
+      "crop": "contain",
+      "publishedId": "yeoman-drive",
+      "alignment": "The two apartment corners frame the drive and the far block sits just left of centre. The right gable and balcony surrounds differ.",
+      "light": "Clear May sunshine lights the real front strongly. The game has softer light and fewer tree shadows. Only a narrow strip of the near roof can be compared.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 27
+      },
+      "camera": {
+        "pos": [-1437.1,-2101.4],
+        "view": [-1442.6332194129325,-2110.907022821491],
+        "heading": 329.8,
+        "pitch": 0.105,
+        "vfov": 53,
+        "zoom": 1.5390198426587935,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 18.353422977924346
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "f4e43c2f24ece3a8f2042e2f24a3defad0b25ca18ad31683ff403232ff897552",
+          "elevation": 16.733422977924345,
+          "when": "2026-12-27T21:55:52.012Z",
+          "optics": "Optics",
+          "key": "5d4f7ac6bd896e4b9665709e1700e8d3040987487d166b906c2f2bdf6cfebffd",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "63dff884374d25659429d4c6e883d5f1f984077af83bccc85d43a8e0e852fbab",
+          "elevation": 16.733422977924345,
+          "when": "2026-12-28T00:50:54.762Z",
+          "optics": "Optics",
+          "key": "5d4f7ac6bd896e4b9665709e1700e8d3040987487d166b906c2f2bdf6cfebffd",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "f4e43c2f24ece3a8f2042e2f24a3defad0b25ca18ad31683ff403232ff897552",
+          "elevation": 16.733422977924345,
+          "when": "2026-12-28T05:31:52.427Z",
+          "optics": "Optics",
+          "key": "5d4f7ac6bd896e4b9665709e1700e8d3040987487d166b906c2f2bdf6cfebffd",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "63dff884374d25659429d4c6e883d5f1f984077af83bccc85d43a8e0e852fbab",
+          "elevation": 16.733422977924345,
+          "when": "2026-12-28T06:16:00.584Z",
+          "optics": "Optics",
+          "key": "5d4f7ac6bd896e4b9665709e1700e8d3040987487d166b906c2f2bdf6cfebffd",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The two apartment corners frame the drive and the far block sits just left of centre. The right gable and balcony surrounds differ. Clear May sunshine lights the real front strongly. The game has softer light and fewer tree shadows. Only a narrow strip of the near roof can be compared. Pale brick and glass balconies read well. The finish loses scattered dark bricks and tall smooth surrounds. The road is asphalt in both views but lacks the crossing strip and lane paint. Too few tile courses resolve. The revised smooth surrounds better frame the balconies, but the pale brick still lacks scattered dark units and the crossing strip is absent. The brick is more golden and the cream surrounds have much less presence. The warm red roof is credible. The drive is too close in tone to the main road and the muted red strip is missing. The less golden brick now approaches the pale sunny frontage, while darker asphalt still runs across the junction without the red strip.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "match"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "match"
+          ],
+          "roof": [
+            "unverified",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Carry the muted red surfacing along the far kerb and across the Yeoman Drive mouth.",
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "front gable apartment brick",
+            "note": "Sunlit spring gable and bright game elevation. Roof orientation differs. Pale trim is secondary to the buff wall.",
+            "photo": {
+              "frames": [
+                [823,282,855,494]
+              ],
+              "rgb": [212,196,174]
+            },
+            "clean": {
+              "frames": [
+                [742,271,756,453]
+              ],
+              "rgb": [204,180,149],
+              "de00": 5.33
+            },
+            "paced": {
+              "frames": [
+                [742,271,756,453]
+              ],
+              "rgb": [207,195,180],
+              "de00": 2.73
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "id": "commons-190834223",
+  "url": "https://commons.wikimedia.org/wiki/File:Towards_Trinity_Bridge_-_geograph.org.uk_-_8282533.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8282533"
+  ],
+  "page": 190834223,
+  "photographer": "John Sutton",
+  "date": "2026-03-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "c790bd78bab9a397ae4bf29166323e74b0296a48f239d96da0e8d3e801b2c652",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Towards_Trinity_Bridge_-_geograph.org.uk_-_8282533.jpg/960px-Towards_Trinity_Bridge_-_geograph.org.uk_-_8282533.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "courts/ct01": {
+      "name": "Towards Trinity Bridge",
+      "targets": [
+        "w166155996",
+        "w570077178",
+        "w166155989"
+      ],
+      "cameraBlock": "B504-08",
+      "note": "North from Garret Hostel Lane Bridge, near the Trinity-facing rail. Align both banks, the three stone arches and the Brewhouse corner. The leafless March crowns and willow differ from summer. The draw pin is near the western landing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-244.24,-206.09],
+        "view": [-244.2515191709578,-217.08999396857564],
+        "heading": 359.94,
+        "pitch": -0.0603,
+        "vfov": 42.43,
+        "zoom": 1.9767519658199368,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.599354332774468
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "21dae00bad8c8ba42c1b4aea661b31917d60a96f0cf374889d14db1d4d93994d",
+          "elevation": 3.9793543327744683,
+          "at": "2026-12-29T05:20:41.809Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "4201fec92f898a700406cbc0c32212a672cd5a151fc9b40c14657cf219762c1c",
+          "elevation": 3.9793543327744683,
+          "at": "2026-12-29T05:42:12.502Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 5.599354332774468
+        },
+        {
+          "version": "land130",
+          "sha256": "6bb34f0ac251844fd0657b67e634b7c8fb9525f2c58079aecbb50f2f5bf0ab01",
+          "elevation": 3.9793543327744683,
+          "at": "2026-12-29T06:00:47.448Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 5.599354332774468
+        },
+        {
+          "version": "land131",
+          "sha256": "42125d6d744cffb4465c125e56077a1e0de2a1ae76dbea0bab2eb3d808a76da1",
+          "elevation": 3.9793543327744683,
+          "at": "2026-12-29T06:17:04.580Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 5.599354332774468
+        }
+      ],
+      "review": "ct01"
+    },
+    "courts/ct01-4x": {
+      "name": "Trinity Bridge, south elevation, 4×",
+      "targets": [
+        "w166155996",
+        "w570077178",
+        "w166155989"
+      ],
+      "cameraBlock": "B504-08",
+      "note": "4× control, same photograph and position as ct01. Inspect the stone courses, waterline, cutwaters, three arches and the extent of the hanging willow. Preserve bridge and punt headroom.",
+      "parent": "ct01",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-244.24,-206.09],
+        "view": [-244.77734746775175,-217.0768675107558],
+        "heading": 357.2,
+        "pitch": -0.012,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.599354332774468
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "d93791286774f055622962583c34fd4d90da24d1aa5c648315c8724a75b43b03",
+          "elevation": 3.9793543327744683,
+          "at": "2026-12-29T05:20:42.758Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "faaca10852b5c5b9a54ffe00b675ffb99efce2e62a33638839e4a97d0f041105",
+          "elevation": 3.9793543327744683,
+          "at": "2026-12-29T05:42:24.919Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 5.599354332774468
+        },
+        {
+          "version": "land130",
+          "sha256": "ae2aeaa1e105d2eabee62361e753218884c7f3375a32f7ad9d03db1eff8db351",
+          "elevation": 3.9793543327744683,
+          "at": "2026-12-29T06:01:00.732Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 5.599354332774468
+        },
+        {
+          "version": "land131",
+          "sha256": "6c9c00c9583b86c2bb3cb6a526b8b8be3318dc23b6ca915507f1b0c18be1ce54",
+          "elevation": 3.9793543327744683,
+          "at": "2026-12-29T06:17:16.992Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 5.599354332774468
+        }
+      ],
+      "review": "ct01"
+    },
+    "courts/ct01-east": {
+      "name": "Trinity College Old Brewhouse and punt landing, 4×",
+      "targets": [
+        "w166155989"
+      ],
+      "cameraBlock": "B504-08",
+      "note": "Same deck position as ct01. Turn to the Brewhouse corner and the masonry by the east landing. The upper edge of the building is only partly in the original photograph. The landing grade and hedge line differ.",
+      "parent": "ct01",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-244.24,-206.09],
+        "view": [-239.81857445678446,-216.16228852673518],
+        "heading": 23.7,
+        "pitch": -0.0645,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.599354332774468
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "e16c8a4cbc4cc59f743d5638ee79c2f7a78f78295fba5f314e0b8acc7cf8760f",
+          "elevation": 3.9793543327744683,
+          "at": "2026-12-29T05:32:42.519Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "734d9d6a78d5af7b84a0e8de857f65d1761818b412e9068071e041a648f1a458",
+          "elevation": 3.9793543327744683,
+          "at": "2026-12-29T05:54:13.121Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 5.599354332774468
+        },
+        {
+          "version": "land130",
+          "sha256": "9bac78d508e54cf6768956c2d09d8088b784779675b74d2f7e0f88a5813a25dd",
+          "elevation": 3.9793543327744683,
+          "at": "2026-12-29T06:10:17.710Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 5.599354332774468
+        },
+        {
+          "version": "land131",
+          "sha256": "beb2674961b7235359b2819668edb032260a86396256a4ca0fdddd9e202d3821",
+          "elevation": 3.9793543327744683,
+          "at": "2026-12-29T06:18:10.080Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 5.599354332774468
+        }
+      ],
+      "review": "ct01-east"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "commons-138919361",
+  "url": "https://commons.wikimedia.org/wiki/File:Homerton_College_old_and_new_-_geograph.org.uk_-_5539884.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5539884"
+  ],
+  "page": 138919361,
+  "photographer": "John Sutton",
+  "date": "2017-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "970c5f4aaa3406e33f211adfcce937c3e4abfc5d54d8b344aced9772f872e343",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Homerton_College_old_and_new_-_geograph.org.uk_-_5539884.jpg/960px-Homerton_College_old_and_new_-_geograph.org.uk_-_5539884.jpg",
+  "width": 960,
+  "height": 768,
+  "views": {
+    "finishes/fc-homerton": {
+      "name": "Homerton College, Cavendish Building and Ibberson from Harrison Drive",
+      "targets": [
+        "w148113994",
+        "w1054171495"
+      ],
+      "cameraBlock": "B784-06",
+      "note": "Provisional street fit from the tennis rail, road, teaching wing and Cavendish tower. Separate the changed service yard and Ibberson from the historic west range. Confirm the visible gables in the capture.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1172.64,1989.69],
+        "view": [1183.5644284958803,1988.4028084686415],
+        "heading": 83.28,
+        "pitch": 0.0744,
+        "vfov": 45.1,
+        "zoom": 1.8479283876122488,
+        "viewSize": [960,768],
+        "eyeHeight": 1.62,
+        "eyeY": 11.1038763568949
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "d258b02b27e5d262f7ca5252d19fd635195577e2aec43cf79184bae35d0fea7f",
+          "elevation": 9.4838763568949,
+          "at": "2026-12-29T01:31:37.792Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "afcdee3d55c250d1b20c9e38701deb63d3d3e1a10f8fed7a87cceba3468e852d",
+          "elevation": 9.4838763568949,
+          "at": "2026-12-29T01:53:38.790Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "7ba5f0926a5f7ddcb09d990b9b2960a3931fbbc7db3a36628c16ed0ad6d74c30",
+          "elevation": 9.4838763568949,
+          "at": "2026-12-29T02:28:00.609Z"
+        }
+      ],
+      "review": "fc-homerton"
+    },
+    "landmarks/harrison-reverse": {
+      "name": "East along Harrison Drive",
+      "targets": [
+        "w4235898"
+      ],
+      "cameraBlock": "B784-06",
+      "status": "Photo reference",
+      "reference": "harrison-reverse",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1161.22,1997.19],
+        "view": [1171.6442271591475,1993.6778086421023],
+        "heading": 71.38,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.087703290581715
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2aa34c2a161b960e501445b4f1fd1ffd72e8a3bab5f21217c99bb7bea845ac78",
+          "elevation": 9.467703290581714,
+          "at": "2026-12-28T19:51:21.234Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "2a93d6496975fb9a3135e1d31e31b65fa156ba9494b3258e1e2636b14d0a3e78",
+          "elevation": 9.467703290581714,
+          "at": "2026-12-28T19:54:12.521Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "55b56da9845a1c5c875831e62fbe17b9de7242ea50ef19d3bb84d3f8bd5f0cc4",
+          "elevation": 9.467703290581714,
+          "at": "2026-12-28T20:10:12.435Z"
+        }
+      ],
+      "review": {
+        "observation": "Final land14, 1×, 4× and eastbound. The near eave reaches y330 against y332 in the source. The ridge still lies around 14 pixels below the reference. The stepped lamp heads, grey rooflight strips and olive gable now read clearly. The fence looks dense at oblique angles but lacks the obvious dark waves in the first capture. These are static views, with no measurement of aliasing while moving. Opposite buildings, trees and the distant Faculty block remain outside this pass."
+      }
+    },
+    "heldout-100/r-s09": {
+      "name": "Harrison Drive",
+      "targets": [
+        "w4235898",
+        "w43210211",
+        "w1054171495",
+        "w143732859"
+      ],
+      "cameraBlock": "B784-06",
+      "note": "Close comparison. Both views look east-northeast past Homerton on the right towards the angled Faculty of Education block on the left. The photo is a little farther along the drive. The college is more shaded in game. Overcast 2019 and sunny 2022 views help distinguish the brick colours from differences in sun. The listed building IDs are likely wall positions from the original plan projection, not surveyed identifications.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "candidateBuildings": [
+        "w43210211",
+        "w1054171495",
+        "w143732859"
+      ],
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1161.22,1997.19],
+        "view": [1171.64,1993.68],
+        "heading": 71.38,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.087703290581715
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "598e95e6ce0a7dd6cd9baee4a49ce6d6cac976c3d84e70f3ab2fefdb29f94525",
+          "elevation": 9.467703290581714,
+          "when": "2026-12-27T18:48:51.651Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "The college brick lacks its varied bands and stone surrounds, while the sports hall has ribbed cladding in the 2022 reverse view. The grey asphalt fits but the game adds jointed slabs in place of a verge and continuous path. The Faculty block is pale buff in both 2017 and 2022 but deep red in game. The college also loses much of its brown and buff variation, and the visible roof above it looks blue-grey instead of reddish brown.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mismatch"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "mismatch"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

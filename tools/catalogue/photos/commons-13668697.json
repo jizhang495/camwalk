@@ -1,0 +1,53 @@
+{
+  "id": "commons-13668697",
+  "url": "https://commons.wikimedia.org/wiki/File:Fenners_Lawn_-_geograph.org.uk_-_971657.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/971657"
+  ],
+  "page": 13668697,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-07-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "15064d2fa6734343b79a4262bc5403d5df80717142428420cf9c7885f5dc135c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Fenners_Lawn_-_geograph.org.uk_-_971657.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "heldout-100/r-e15-support-1": {
+      "name": "Drosier Road footway",
+      "targets": [
+        "w171234474"
+      ],
+      "cameraBlock": "B609-06-U4",
+      "note": "Supporting citation for Drosier Road footway (r-e15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [820.19,505.63],
+        "view": [829.22,499.35],
+        "heading": 55.18,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.209277640581139
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "d71fb99e8825c6ef50d0801e0b545e772810d5b0f45d553f276aea636df163d9",
+          "elevation": 6.589277640581138,
+          "when": "2026-12-27T18:46:42.275Z"
+        }
+      ]
+    }
+  }
+}

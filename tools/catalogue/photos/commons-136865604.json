@@ -1,0 +1,312 @@
+{
+  "id": "commons-136865604",
+  "url": "https://commons.wikimedia.org/wiki/File:Robinson_College_-_geograph.org.uk_-_5377314.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5377314"
+  ],
+  "page": 136865604,
+  "photographer": "N Chadwick",
+  "date": "2017-01-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [640,426],
+  "sha256": "3d5527f02ec4c068031605350c367b492d0871fc6331b911c2d09545907cf9b0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Robinson_College_-_geograph.org.uk_-_5377314.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "finishes/ni-robinson": {
+      "name": "Robinson College, Crausaz Wordsworth Building",
+      "targets": [
+        "w371339432",
+        "w3997909"
+      ],
+      "cameraBlock": "B524",
+      "fit": "partial",
+      "note": "Archived p076-fit8. The original pin falls about 133 m away. The college sign, cylindrical stair drum and projecting frame identify this building at the corrected position.",
+      "archivePos": [-843.348,-204.823],
+      "latitude": 52.205840758060035,
+      "longitude": 0.10516411146508207,
+      "recordedHeading": "157",
+      "geotagShiftMetres": 133.24,
+      "authoringOverlap": "Previously reviewed with p076-fit8 and used for the entrance and mortar.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-969.6,-247.4],
+        "view": [-971.1879182110107,-236.51521632024134],
+        "heading": 188.3,
+        "pitch": 0.08,
+        "vfov": 33.4,
+        "zoom": 2.557634049286,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 7.643762298822402
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "c5a2f6ac8b6824251568fb9c862afe45b59febf4557805d2f2f4d3c0431b1e10",
+          "elevation": 6.023762298822402,
+          "at": "2026-12-29T02:35:43.860Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "822ef6319dbc080ba1796acfe1bc6d0c7f440a7a9dc3c0e3056510f4147d0766",
+          "elevation": 6.023762298822402,
+          "at": "2026-12-29T02:58:37.810Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "8fd9e7cfa7c9aa834f3d090ee74b7121a9b207321712e6f888410646246dc51a",
+          "elevation": 6.023762298822402,
+          "at": "2026-12-29T03:19:49.696Z"
+        }
+      ],
+      "review": "ni-robinson"
+    },
+    "finishes/ni-robinson-4x": {
+      "name": "Robinson College, Crausaz Wordsworth Building · inspection",
+      "targets": [
+        "w371339432",
+        "w3997909"
+      ],
+      "cameraBlock": "B524",
+      "fit": "control",
+      "note": "Only a context photograph. This angle inspects the join or approach.",
+      "control": true,
+      "archivePos": [-843.348,-204.823],
+      "latitude": 52.205840758060035,
+      "longitude": 0.10516411146508207,
+      "recordedHeading": "157",
+      "authoringOverlap": "Previously reviewed with p076-fit8 and used for the entrance and mortar.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-969.6,-247.4],
+        "view": [-971.5101299543362,-236.56711471686572],
+        "heading": 190,
+        "pitch": 0.05,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.643762298822402
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "1fed6e30348f891e6a0fc0cb229e8b406ec347ee27b11a2c9c1cd7f8bb03cb6b",
+          "elevation": 6.023762298822402,
+          "at": "2026-12-29T02:51:18.707Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "e871faa29e1a86c2dd2fd3f5983ba0e630a3a54b833913ebf4627b783908bb01",
+          "elevation": 6.023762298822402,
+          "at": "2026-12-29T02:58:36.840Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "5a75b47f1e27791bec7b96425f2e026ea10df0cc3b77ed3e423032c4496d50c4",
+          "elevation": 6.023762298822402,
+          "at": "2026-12-29T03:19:48.719Z"
+        }
+      ],
+      "review": "ni-robinson"
+    },
+    "photo-first/p076": {
+      "name": "Robinson College",
+      "targets": [
+        "w143413294",
+        "w371339432"
+      ],
+      "cameraBlock": "B488",
+      "fit": "unverified",
+      "note": "Step back to the opposite side of Adams Road. Estimate the lens from the north entrance width and kerb. The Robinson footprint does not resolve the rounded brick tower or glazed stair.",
+      "crop": "contain",
+      "alignment": "The boxed window, sign, glazed stair and brick drum identify the Crausaz Wordsworth Building, w371339432. The game faces w12390499 about 140 m east on Adams Road.",
+      "light": "January 2017 sunlight grazes the drum. The different building and later road resurfacing prevent a like-for-like comparison.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 2
+      },
+      "camera": {
+        "pos": [-829.9,-221.55],
+        "view": [-830.6673212111854,-210.57679544714193],
+        "heading": 184,
+        "pitch": 0.047,
+        "vfov": 47.6,
+        "zoom": 1.7397631750373839,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 5.67405442014337
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "7de47396b70fa12465a4d7ca5089c32de8103b3836f1da0cd85710b84a21821b",
+          "elevation": 4.05405442014337,
+          "when": "2026-12-27T21:58:35.159Z",
+          "optics": "Optics",
+          "key": "72c68da610354e961d97bddb7c56c241281d66dc7bb253733b882548c81d9096",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "a9b0cc85ba01d1ab39caf31746b37aa5f4bd3b1a20fdc790ef5416f6d223f143",
+          "elevation": 4.05405442014337,
+          "when": "2026-12-28T00:53:14.323Z",
+          "optics": "Optics",
+          "key": "72c68da610354e961d97bddb7c56c241281d66dc7bb253733b882548c81d9096",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "6d8b744c04ab6b803a0f4cb908a98ee63409dc1e84bf0431a7b66e0334ec9379",
+          "elevation": 4.05405442014337,
+          "when": "2026-12-28T05:34:09.137Z",
+          "optics": "Optics",
+          "key": "72c68da610354e961d97bddb7c56c241281d66dc7bb253733b882548c81d9096",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "1bcbaeaf9b9ffb15b27499751b93beca6519f361a0a14cc86eb89395ec89c871",
+          "elevation": 4.05405442014337,
+          "when": "2026-12-28T06:18:20.703Z",
+          "optics": "Optics",
+          "key": "72c68da610354e961d97bddb7c56c241281d66dc7bb253733b882548c81d9096",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "unverified",
+        "colour": "unverified",
+        "observation": "The boxed window, sign, glazed stair and brick drum identify the Crausaz Wordsworth Building, w371339432. The game faces w12390499 about 140 m east on Adams Road. January 2017 sunlight grazes the drum. The different building and later road resurfacing prevent a like-for-like comparison. The campus uses red brick at both positions but the photographed frontage and paved entrance are outside the fitted view. The revised road surface is visible below the same unrelated entrance, leaving the photographed brick drum and forecourt unverified. The different entrances provide no shared brick, glazing or paving patch. The road strip also predates the 2026 Greenway finish. The red strip and adjacent footway are darker now, but the displaced camera and later resurfacing preclude a colour comparison.",
+        "before": {
+          "material": "unverified",
+          "colour": "unverified",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "For a separate corrected comparison, start near x −972.9 and z −240 facing the authored north entrance of w371339432. Retain the frozen sample.",
+        "changed": true,
+        "fit": "unverified"
+      }
+    },
+    "photo-first/p076-fit8": {
+      "name": "Robinson College • Crausaz Wordsworth Building",
+      "targets": [
+        "w3997909",
+        "w371339432"
+      ],
+      "cameraBlock": "B524",
+      "fit": "partial",
+      "control": true,
+      "crop": "contain",
+      "publishedId": "crausaz-wordsworth",
+      "alignment": "Supplementary match west of the original pin. The college sign, cylindrical stair drum and projecting frame identify this building. The first position remains in the random draw and is excluded from this reshoot.",
+      "light": "Cold winter sun and a bright sky in January 2017. Sunlight hits the right return of the drum. The rendered forecourt has much more direct light.",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-969.6,-247.4],
+        "view": [-971.1879182110107,-236.51521632024134],
+        "heading": 188.3,
+        "pitch": 0.08,
+        "vfov": 33.4,
+        "zoom": 2.557634049286,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 7.643762298822402
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "cd21c43794c9e8bfd85de20ba685aa2bb42c3c8169684ade580601bd9e55940e",
+          "elevation": 6.023762298822402,
+          "when": "2026-12-27T22:42:53.816Z",
+          "optics": "Optics",
+          "key": "d5d0e51c94d08c19373b3ab23b30d66537aa4817ef39f44bde112afba37a700e",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "a7f6fd3c65a1b8d53e8ef16d4efca771104608b2986a943a4a383da34b9b2e25",
+          "elevation": 6.023762298822402,
+          "when": "2026-12-28T00:54:14.500Z",
+          "optics": "Optics",
+          "key": "d5d0e51c94d08c19373b3ab23b30d66537aa4817ef39f44bde112afba37a700e",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "36c240ae2a5ec83ae569813ac64da5f8427770e635caff48fc1a04883400c0b8",
+          "elevation": 6.023762298822402,
+          "when": "2026-12-28T05:35:09.082Z",
+          "optics": "Optics",
+          "key": "d5d0e51c94d08c19373b3ab23b30d66537aa4817ef39f44bde112afba37a700e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "7b3bfff63bc1282201aafc9b122e22f5f31523112747adffdaab87d1c7e7a6d2",
+          "elevation": 6.023762298822402,
+          "when": "2026-12-28T06:19:20.634Z",
+          "optics": "Optics",
+          "key": "d5d0e51c94d08c19373b3ab23b30d66537aa4817ef39f44bde112afba37a700e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Supplementary match west of the original pin. The college sign, cylindrical stair drum and projecting frame identify this building. The first position remains in the random draw and is excluded from this reshoot. Cold winter sun and a bright sky in January 2017. Sunlight hits the right return of the drum. The rendered forecourt has much more direct light. The revised metal reveal and horizontal glazing divisions separate the stair from the main window. The model lacks the reflected trees, shrubs and part of the entrance screen. Brick courses remain cleaner than the photograph. The blue-grey glass replaces nearly black panes and the brick is less red. The window is still flat and the upper left reveal lacks the pale sky reflection.",
+        "before": {
+          "material": "mixed",
+          "colour": "mismatch"
+        },
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

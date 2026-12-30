@@ -1,0 +1,92 @@
+{
+  "id": "commons-109638305",
+  "url": "https://commons.wikimedia.org/wiki/File:-2021-09-01_Shops_on_Sidney_Street%2C_Cambridge%2C_Cambridgeshire.jpg",
+  "page": 109638305,
+  "photographer": "John Sutton",
+  "date": "2021-09-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "84470f073697fdc50e2b761074119b3884e3e4c3a20dd1d8d7542171a2c2ec86",
+  "repoPath": "client/public/sidney-north/green.jpg",
+  "width": 960,
+  "height": 1200,
+  "views": {
+    "finishes/fr-wool": {
+      "name": "The Edinburgh Woollen Mill, 47–48 Sidney Street and Green Street return",
+      "targets": [
+        "w1288648576",
+        "w1288648579"
+      ],
+      "cameraBlock": "B473",
+      "optics": "Optics",
+      "camera": {
+        "pos": [172.4,-342.68],
+        "view": [172.5708608624796,-331.6813270543364],
+        "heading": 179.11,
+        "pitch": 0.1171,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,1200],
+        "eyeHeight": 1.62,
+        "eyeY": 5.738461463749409
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "bcda38413ecba5a2cbc55d8ce01607db802e531a87bee641b5d959c5981723eb",
+          "elevation": 4.118461463749409,
+          "at": "2026-12-29T01:28:16.858Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "5c2ab37343be39044a0376525193604c24a4f958602a508a5b6e761bdae431a9",
+          "elevation": 4.118461463749409,
+          "at": "2026-12-29T01:45:48.457Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "142a202cd451fc2ecc8bf07734342ce801b3605962b8622407ba29816b2ed0c0",
+          "elevation": 4.118461463749409,
+          "at": "2026-12-29T02:03:18.103Z"
+        }
+      ],
+      "review": "fr-wool"
+    },
+    "finishes/fr-wool-4x": {
+      "name": "The Edinburgh Woollen Mill, 47–48 Sidney Street and Green Street return",
+      "targets": [
+        "w1288648576",
+        "w1288648579"
+      ],
+      "cameraBlock": "B473",
+      "note": "Walking camera, retargeted 4× detail. Same photograph for orientation only.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [172.4,-342.68],
+        "view": [172.5708608624796,-331.6813270543364],
+        "heading": 179.11,
+        "pitch": 0.18,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.738461463749409
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "0bd1bf081727ff8a10536f8bf243e72b1818ad9dea13011a2559abf80f9dc50a",
+          "elevation": 4.118461463749409,
+          "at": "2026-12-29T02:08:22.190Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "c718d2dca712fadc7a4bedcb48a72a135d5e173811d8077341eb48b0d229f2c0",
+          "elevation": 4.118461463749409,
+          "at": "2026-12-29T02:11:22.538Z"
+        }
+      ],
+      "review": "fr-wool"
+    }
+  }
+}

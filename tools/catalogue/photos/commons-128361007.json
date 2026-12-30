@@ -1,0 +1,404 @@
+{
+  "id": "commons-128361007",
+  "url": "https://commons.wikimedia.org/wiki/File:Chesterton_Road_-_geograph.org.uk_-_4368648.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4368648"
+  ],
+  "page": 128361007,
+  "photographer": "Hugh Venables",
+  "date": "2015-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "32d86fdc855d53291114c325899063f6fe7af9d5fd3ebe1bc502e65b8fba4939",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Chesterton_Road_-_geograph.org.uk_-_4368648.jpg/1280px-Chesterton_Road_-_geograph.org.uk_-_4368648.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "collegelanes/ix-chesterton": {
+      "name": "Chesterton Road, riverside pavement opposite Henry Giles House",
+      "targets": [
+        "w49062879",
+        "w1416242908"
+      ],
+      "cameraBlock": "G067",
+      "note": "Supplemental repeat of p004 with the camera farther east on the south pavement. Use the two ends of the office and the riverside lime at [292,-1052.2] to align the kerb, walking surface and rail. The winter source shows parked cars. Preserve the earlier score.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [306.2,-1058.1],
+        "view": [295.2301058528979,-1057.2867212031686],
+        "heading": 265.76,
+        "pitch": -0.0858,
+        "vfov": 59.72,
+        "zoom": 1.336580953649982,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.54448192991235
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "56b93f62ff2cb22bd04cee42fcb2450690621af03b6552c4d517f67731371f22",
+          "elevation": 2.92448192991235,
+          "at": "2026-12-29T07:56:50.338Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "c36dac2404041b43b51a5553c672a167415dc6effc4a2d56d316ddf90026dc97",
+          "elevation": 2.92448192991235,
+          "at": "2026-12-29T08:28:37.913Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 4.54448192991235
+        },
+        {
+          "version": "land138",
+          "sha256": "e4ce584047c52cd1bfdbc1b43ef02a63b7a21c6cce7efcbdd05c6921dda7a956",
+          "elevation": 2.92448192991235,
+          "at": "2026-12-29T08:53:13.047Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 4.54448192991235
+        },
+        {
+          "version": "land139",
+          "sha256": "cf269d02066e315b1e435749d483092ec8f5ab9e8272106f16a0743694d43680",
+          "elevation": 2.92448192991235,
+          "at": "2026-12-29T09:09:07.183Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 4.54448192991235
+        }
+      ],
+      "review": "ix-chesterton"
+    },
+    "collegelanes/ix-chesterton-4x": {
+      "name": "Chesterton Road, riverside pavement opposite Henry Giles House · 4×",
+      "targets": [
+        "w49062879",
+        "w1416242908"
+      ],
+      "cameraBlock": "G067",
+      "note": "Fixed eye, turn left and down to the pavement at the foot of the retained lime. Compare the path, rail and road kerb together. Keep the street and asphalt path clear without touching the opposite office or houses.",
+      "parent": "ix-chesterton",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [306.2,-1058.1],
+        "view": [296.16825332479436,-1053.587344612703],
+        "heading": 245.78,
+        "pitch": -0.115,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.54448192991235
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "e74fb1dadd337c531cc77a6e9b0be23f72001269ceb92a015e3b3431aaaa14d3",
+          "elevation": 2.92448192991235,
+          "at": "2026-12-29T07:57:06.302Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "d530091cf6910ba7bace74a64d14a6922c7e6efaec5d50ee6c7909f3824f396c",
+          "elevation": 2.92448192991235,
+          "at": "2026-12-29T08:28:52.089Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 4.54448192991235
+        },
+        {
+          "version": "land138",
+          "sha256": "227c26ef9e916af4c9e3488a18e5b9b34d86ba48de5c5fc8df47aa3ca52cc1bd",
+          "elevation": 2.92448192991235,
+          "at": "2026-12-29T08:53:26.652Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 4.54448192991235
+        },
+        {
+          "version": "land139",
+          "sha256": "85d43d8a6b5cfbc94986ec067aed24f8cdc7c0509c325f45787fb47831c96a98",
+          "elevation": 2.92448192991235,
+          "at": "2026-12-29T09:09:08.203Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 4.54448192991235
+        }
+      ],
+      "review": "ix-chesterton"
+    },
+    "landmarks/p004": {
+      "name": "Chesterton Road",
+      "targets": [
+        "w96443894",
+        "w49062879"
+      ],
+      "cameraBlock": "G067",
+      "status": "Photo reference",
+      "reference": "p004",
+      "fit": "close",
+      "note": "Move toward the river footway and turn toward the road bend. Use the two ends of Henry Giles House and the adjacent terrace to keep the office just right of centre.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [301.4,-1055.1],
+        "view": [290.4205172173594,-1054.4284660651165],
+        "heading": 266.5,
+        "pitch": -0.057,
+        "vfov": 49,
+        "zoom": 1.6837454034379111,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 4.449710557758804
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "d6079153d01af0427967301295955bcbc1470cf16993809f85f6cd96f3c3b102",
+          "elevation": 2.829710557758804,
+          "at": "2026-12-28T20:18:24.939Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "ce3b64ef5a23162b5ba7b7ce0973e0ddd1acd9a08257df4790f069347ad68536",
+          "elevation": 2.829710557758804,
+          "at": "2026-12-28T20:23:50.494Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "42a12310256c769828cf5cee181771a670b3276886b5b391f8bd1f4be6cc7203",
+          "elevation": 2.829710557758804,
+          "at": "2026-12-28T20:58:47.533Z"
+        }
+      ],
+      "review": {
+        "observation": "Land17 matched and 1× against land0 and 15 retain the ten intervals, pale second floor and blank east end. The shaded head now grades to pale glazing behind the open guard, while the roof edge reads as the darker concrete strip in the photograph. At 4× only the lower rows are in frame. The three-light rhythm, shallow transoms and narrower spandrels remain visible there. The windows still look more uniform than the winter photograph with bare branches reflected or in front. No clear component regression. The photograph has tighter perspective and different obstructions, and neither the survey nor the photograph resolves further dimensional changes. Signed off."
+      }
+    },
+    "landmarks/p004-1x": {
+      "name": "Chesterton Road",
+      "targets": [
+        "w96443894",
+        "w49062879"
+      ],
+      "cameraBlock": "G067",
+      "status": "Walking control",
+      "reference": "p004",
+      "fit": "close",
+      "note": "Move toward the river footway and turn toward the road bend. Use the two ends of Henry Giles House and the adjacent terrace to keep the office just right of centre.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [301.4,-1055.1],
+        "view": [290.4205172173594,-1054.4284660651165],
+        "heading": 266.5,
+        "pitch": -0.057,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.449710557758804
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "e64e35b2a51789998b575872991f5c2ea33ce0ef9d674b495cd0b5171ab6e1fa",
+          "elevation": 2.829710557758804,
+          "at": "2026-12-28T20:18:26.023Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "89e867a60a286494de936813b2f6df6956b3af99a2c2ea7e342ce9a8ef36fa18",
+          "elevation": 2.829710557758804,
+          "at": "2026-12-28T20:23:51.551Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "93bc81d826746ed5ad6a7f3f9db528d73fbabf83e3634b8360cdaefac35b2c8e",
+          "elevation": 2.829710557758804,
+          "at": "2026-12-28T20:58:48.515Z"
+        }
+      ]
+    },
+    "landmarks/p004-4x": {
+      "name": "Chesterton Road",
+      "targets": [
+        "w96443894",
+        "w49062879"
+      ],
+      "cameraBlock": "G067",
+      "status": "Zoom control",
+      "reference": "p004",
+      "fit": "close",
+      "note": "Move toward the river footway and turn toward the road bend. Use the two ends of Henry Giles House and the adjacent terrace to keep the office just right of centre.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [301.4,-1055.1],
+        "view": [290.4205172173594,-1054.4284660651165],
+        "heading": 266.5,
+        "pitch": -0.057,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.449710557758804
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "6da02596aca6f45c038a8a5e1999c4e661d88d5af947eb5c50ecdff8a1baa681",
+          "elevation": 2.829710557758804,
+          "at": "2026-12-28T20:18:26.680Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "448a9ccdb38ffbd0df0892cada95bb114015990cd13ffd448630a0d84e5a8506",
+          "elevation": 2.829710557758804,
+          "at": "2026-12-28T20:23:52.208Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "078640e52d4195d233b701fe174de65537319c4aaa1a584bd29882e7018de927",
+          "elevation": 2.829710557758804,
+          "at": "2026-12-28T20:58:49.365Z"
+        }
+      ]
+    },
+    "photo-first/p004": {
+      "name": "Chesterton Road",
+      "targets": [
+        "w49062879",
+        "w96443894"
+      ],
+      "cameraBlock": "G067",
+      "fit": "close",
+      "note": "Move toward the river footway and turn toward the road bend. Use the two ends of Henry Giles House and the adjacent terrace to keep the office just right of centre.",
+      "crop": "contain",
+      "alignment": "The riverside rail, mature tree, office block and first terrace bays establish the same stretch. The tree sits a little closer in game.",
+      "light": "Bare trees and damp patches at the kerb in February 2015 darken the reference. The game has dry surfaces and stronger sun.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 6
+      },
+      "camera": {
+        "pos": [301.4,-1055.1],
+        "view": [290.4205172173594,-1054.4284660651165],
+        "heading": 266.5,
+        "pitch": -0.057,
+        "vfov": 49,
+        "zoom": 1.6837454034379111,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 4.449710557758804
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "e3d5db089af7e98e8943f481d9d3edb230165f1c6870db3bcf31010e246e90d4",
+          "elevation": 2.829710557758804,
+          "when": "2026-12-27T21:55:30.147Z",
+          "optics": "Optics",
+          "key": "6a68e651801e40ec0b3b0c7e84097cae75ac3fd1672e39578fc5c0d0bc129ab1",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "abc4bc2a3609e9aa7ddd8faac11e9dc2f93aca54fd04b142a865a303e95dddcb",
+          "elevation": 2.829710557758804,
+          "when": "2026-12-28T00:50:21.173Z",
+          "optics": "Optics",
+          "key": "6a68e651801e40ec0b3b0c7e84097cae75ac3fd1672e39578fc5c0d0bc129ab1",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "17d37cea6bcaaeed7b0805eb463dfd8644b78c69b5a4249b51b59b74fd05c36d",
+          "elevation": 2.829710557758804,
+          "when": "2026-12-28T05:31:18.788Z",
+          "optics": "Optics",
+          "key": "6a68e651801e40ec0b3b0c7e84097cae75ac3fd1672e39578fc5c0d0bc129ab1",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "ff127bc0cc0b4f63957c21af35f396f7a07499b5113f3302d9c8c44ed6247fcf",
+          "elevation": 2.829710557758804,
+          "when": "2026-12-28T06:15:25.981Z",
+          "optics": "Optics",
+          "key": "6a68e651801e40ec0b3b0c7e84097cae75ac3fd1672e39578fc5c0d0bc129ab1",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The riverside rail, mature tree, office block and first terrace bays establish the same stretch. The tree sits a little closer in game. Bare trees and damp patches at the kerb in February 2015 darken the reference. The game has dry surfaces and stronger sun. Stock brick and slate read well. Office glazing loses the fine divisions. A strip of grass and rectangular flags split the broad, patched asphalt walk by the rail. The revised path still splits into grass and flags around the tree where the photo shows patched asphalt. The terrace brick and white bays are credible. Window bands look uniformly dark blue. The game path and road appear pale pink-grey beside the deep grey reference. The road and path have lost much of their pink cast but remain lighter than the damp February surfaces.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "mixed"
+            ],
+            "ground": [
+              "mismatch",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "mixed"
+          ],
+          "ground": [
+            "mismatch",
+            "mixed"
+          ]
+        },
+        "priority": "Restore continuous asphalt between the riverside rail and kerb around the trees, including the narrow reddish repair strip.",
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Cold winter morning with damp patched asphalt. Kerb contrast unreliable.",
+            "light": "damp",
+            "photo": {
+              "frames": [
+                [1096,634,1241,787]
+              ],
+              "rgb": [85,87,89]
+            },
+            "clean": {
+              "frames": [
+                [836,575,1092,685]
+              ],
+              "rgb": [154,147,145],
+              "de00": 25.02
+            },
+            "paced": {
+              "frames": [
+                [836,575,1092,685]
+              ],
+              "rgb": [126,124,127],
+              "de00": 14.7
+            }
+          }
+        ]
+      }
+    }
+  }
+}

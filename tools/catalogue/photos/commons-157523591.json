@@ -1,0 +1,183 @@
+{
+  "id": "commons-157523591",
+  "url": "https://commons.wikimedia.org/wiki/File:Hills_Road_sports_%5E_tennis_centre_-_geograph.org.uk_-_7172056.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7172056"
+  ],
+  "page": 157523591,
+  "photographer": "Mr Ignavy",
+  "date": "2022-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8a0109281e9326722fb680209445b4d5db1b47ce57aec5ca1cba8fd2582a67ed",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Hills_Road_sports_%5E_tennis_centre_-_geograph.org.uk_-_7172056.jpg/960px-Hills_Road_sports_%5E_tennis_centre_-_geograph.org.uk_-_7172056.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "landmarks/harrisonhall": {
+      "name": "Hills Road Sports and Tennis Centre, Harrison Drive",
+      "targets": [
+        "w143732859",
+        "w4235898"
+      ],
+      "cameraBlock": "B784-02",
+      "status": "Photo reference",
+      "reference": "harrisonhall",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1207.05,1985.27],
+        "view": [1196.1287493153775,1983.95611892333],
+        "heading": 276.86,
+        "pitch": 0.0459,
+        "vfov": 54.7,
+        "zoom": 1.4834909616881096,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.583685311423345
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "68e2f2425510bc9bf19ed11677ea2651f4ff1ab76084df671c42a6ae0703c0f1",
+          "elevation": 9.963685311423344,
+          "at": "2026-12-28T19:38:06.148Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "b07ff4cee334cbfe6060a1c901b4f8639f8a8cf3618387c1354ae94f06f41d00",
+          "elevation": 9.963685311423344,
+          "at": "2026-12-28T19:53:59.491Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "f86937415786e23fa1ef6239c79ff65dc3b2fcb1814f12a6ed0f520456178388",
+          "elevation": 9.963685311423344,
+          "at": "2026-12-28T20:09:56.181Z"
+        }
+      ],
+      "review": {
+        "observation": "Final land14, 1×, 4× and eastbound. The near eave reaches y330 against y332 in the source. The ridge still lies around 14 pixels below the reference. The stepped lamp heads, grey rooflight strips and olive gable now read clearly. The fence looks dense at oblique angles but lacks the obvious dark waves in the first capture. These are static views, with no measurement of aliasing while moving. Opposite buildings, trees and the distant Faculty block remain outside this pass."
+      }
+    },
+    "landmarks/harrisonhall-1x": {
+      "name": "Hills Road Sports and Tennis Centre, Harrison Drive",
+      "targets": [
+        "w143732859",
+        "w4235898"
+      ],
+      "cameraBlock": "B784-02",
+      "status": "Walking control",
+      "reference": "harrisonhall",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1207.05,1985.27],
+        "view": [1196.1287493153775,1983.95611892333],
+        "heading": 276.86,
+        "pitch": 0.0459,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 11.583685311423345
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "caaf841d1875b3e980973cb6788fbe4a74393bd1b5f50eff0196dcdab7526ccd",
+          "elevation": 9.963685311423344,
+          "at": "2026-12-28T19:38:06.870Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "fd92130a96ab2d26fc6c3144747951ae2a3aa2813da11e06a2cbbce3cb6b96f4",
+          "elevation": 9.963685311423344,
+          "at": "2026-12-28T19:54:00.190Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "c97a68e319195c2cbb5d4a98b60761805e039df84e1c6807a1b296ae8fa0fd6b",
+          "elevation": 9.963685311423344,
+          "at": "2026-12-28T20:09:57.114Z"
+        }
+      ]
+    },
+    "landmarks/harrisonhall-4x": {
+      "name": "Hills Road Sports and Tennis Centre, Harrison Drive",
+      "targets": [
+        "w143732859",
+        "w4235898"
+      ],
+      "cameraBlock": "B784-02",
+      "status": "Zoom control",
+      "reference": "harrisonhall",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1207.05,1985.27],
+        "view": [1196.1287493153775,1983.95611892333],
+        "heading": 276.86,
+        "pitch": 0.0459,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 11.583685311423345
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "6909e2d0ddc49e72ce5885b7289eb011e031e5471be309a0f6182e26a2a89ad9",
+          "elevation": 9.963685311423344,
+          "at": "2026-12-28T19:38:07.533Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "4b1f4278269a2f361e3cac04f0f0777475b26bb5267d5eddb6f22b9596b12a43",
+          "elevation": 9.963685311423344,
+          "at": "2026-12-28T19:54:00.829Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "010bbb303417fe68faf3d54e35d7d8d18d688c85de75e6164665730a8e120f20",
+          "elevation": 9.963685311423344,
+          "at": "2026-12-28T20:10:11.434Z"
+        }
+      ]
+    },
+    "heldout-100/r-s09-support-3": {
+      "name": "Harrison Drive",
+      "targets": [
+        "w4235898"
+      ],
+      "cameraBlock": "B784-06",
+      "note": "Supporting citation for Harrison Drive (r-s09). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s09",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1161.22,1997.19],
+        "view": [1171.64,1993.68],
+        "heading": 71.38,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.087703290581715
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "598e95e6ce0a7dd6cd9baee4a49ce6d6cac976c3d84e70f3ab2fefdb29f94525",
+          "elevation": 9.467703290581714,
+          "when": "2026-12-27T18:48:51.651Z"
+        }
+      ]
+    }
+  }
+}

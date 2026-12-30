@@ -1,0 +1,53 @@
+{
+  "id": "commons-153264232",
+  "url": "https://commons.wikimedia.org/wiki/File:Angus_Close_-_geograph.org.uk_-_6774855.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6774855"
+  ],
+  "page": 153264232,
+  "photographer": "N Chadwick",
+  "date": "2019-12-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "abecac641e2f94a09460424feca434494e62dc5d3a7ef4ff801a4fad63d73cd6",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Angus_Close_-_geograph.org.uk_-_6774855.jpg/960px-Angus_Close_-_geograph.org.uk_-_6774855.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "heldout-100/r-e11-support-2": {
+      "name": "Angus Close",
+      "targets": [
+        "w4235444"
+      ],
+      "cameraBlock": "B690",
+      "note": "Supporting citation for Angus Close (r-e11). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e11",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1440.22,732.3],
+        "view": [1450.73,735.55],
+        "heading": 107.18,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.809810835123066
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "ab177fcce5380b8db65fc29bc5d5e1b2e13b90d7794a51136f2c6ae8ba108e6e",
+          "elevation": 10.189810835123065,
+          "when": "2026-12-27T18:45:00.871Z"
+        }
+      ]
+    }
+  }
+}

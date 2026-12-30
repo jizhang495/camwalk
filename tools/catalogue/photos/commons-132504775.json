@@ -1,0 +1,65 @@
+{
+  "id": "commons-132504775",
+  "url": "https://commons.wikimedia.org/wiki/File:Coleridge_Road,_work_on_the_gas_network_-_geograph.org.uk_-_4857812.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4857812"
+  ],
+  "page": 132504775,
+  "photographer": "John Sutton",
+  "date": "2016-03-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "60b9724068995185aabb5a294314dc36b21d760cfa6e32a111dd137f5d3b9b18",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Coleridge_Road%2C_work_on_the_gas_network_-_geograph.org.uk_-_4857812.jpg",
+  "inferred": true,
+  "width": 640,
+  "height": 458,
+  "views": {
+    "horizon/coleridge-plain-support": {
+      "name": "Coleridge Road · plain clay on Nos 119–121 · coleridge-plain",
+      "targets": [
+        "w3301612",
+        "w170450270"
+      ],
+      "cameraBlock": "B720",
+      "fit": "context",
+      "note": "Oblique view of Nos 119–129 with varied red and dark pitched covers.",
+      "role": "support",
+      "primary": "coleridge-plain",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/4857812"
+      },
+      "camera": {
+        "pos": [1983.4,1270.2],
+        "view": [2005.1,1275.9],
+        "heading": 104.71756656805837,
+        "pitch": 0.243,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 11.869382824897773,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "194318df1d242a4855625e9b96771c35cff76e8e734bc26bd680ab59ba42fd57",
+          "elevation": 10.249382824897772,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "c019fc882cd59394c4d8d77e1e6ca3cfd57c1bfd6637924bf568d0be2fca06df",
+          "elevation": 10.249382824897772,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    }
+  }
+}

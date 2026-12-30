@@ -1,0 +1,32 @@
+{
+  "id": "commons-142932545",
+  "url": "https://commons.wikimedia.org/wiki/File:Parkside_Pool_-_geograph.org.uk_-_6003620.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6003620"
+  ],
+  "page": 142932545,
+  "photographer": "N Chadwick",
+  "date": "2018-08-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.201971001112,
+  "lon": 0.13044472825964,
+  "recordedHeading": 157,
+  "sha256": "d8a72cd256613109bf51e070f4f7b24abd72826fca3551436bdf282cc4430ba0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Parkside_Pool_-_geograph.org.uk_-_6003620.jpg",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "context/gonville-142932545": {
+      "name": "Parkside Pool",
+      "targets": [
+        "w52614856",
+        "w3986794",
+        "w3986795"
+      ],
+      "note": "The reverse angle from the Parker’s Piece side shows a continuous dark walking surface between two sets of rails and another path beyond the rear rail.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

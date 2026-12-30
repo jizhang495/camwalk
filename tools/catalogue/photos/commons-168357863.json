@@ -1,0 +1,216 @@
+{
+  "id": "commons-168357863",
+  "url": "https://commons.wikimedia.org/wiki/File:Pembroke_St_-_geograph.org.uk_-_7818439.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7818439"
+  ],
+  "page": 168357863,
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [960,641],
+  "sha256": "e30ab254963ce2a5013f3dc6b78d2049213a4f0ea07927d076d7c52d25237e9f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Pembroke_St_-_geograph.org.uk_-_7818439.jpg/960px-Pembroke_St_-_geograph.org.uk_-_7818439.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "finishes/nc-botolph-west": {
+      "name": "Corpus Christi, Botolph Court from western Pembroke Street",
+      "targets": [
+        "r919869"
+      ],
+      "cameraBlock": "B590-01",
+      "fit": "partial",
+      "note": "Primary view. Left of the street bend, between yellow No. 5A and the lane junction, compare the white painted brick, display, sashes and red eaves below the dormers. Pembroke buildings on the right are context.",
+      "archivePos": [84.993,212.445],
+      "latitude": 52.20209075,
+      "longitude": 0.11874321,
+      "recordedHeading": "",
+      "geotagShiftMetres": 2.21,
+      "authoringOverlap": "Reused archived landmarks/land21 camera chimney-west for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [84.81,210.24],
+        "view": [93.17571234493995,203.0975314518215],
+        "heading": 49.51,
+        "pitch": 0.0043,
+        "vfov": 39.26,
+        "zoom": 2.1513393524481472,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 5.692396007776259
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "9836f709ceb20c2a8f43102dc87a86732d929ce859f065d5547b18e998e461cd",
+          "elevation": 4.072396007776259,
+          "at": "2026-12-29T02:34:27.610Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "4534a2f0fa735129b3cf871bff3bc1c1ab6ab6f3156ba14b1b0fe215e0571a2d",
+          "elevation": 4.072396007776259,
+          "at": "2026-12-29T02:52:29.471Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "62467bf5652b9bda9e9888cc4a55906bdd8ccb4e7f96bb8e231f883295578a23",
+          "elevation": 4.072396007776259,
+          "at": "2026-12-29T03:15:21.594Z"
+        }
+      ],
+      "review": "nc-botolph"
+    },
+    "finishes/nc-west-fit": {
+      "name": "Botolph Court and the No. 5A join from the Old Library pavement",
+      "targets": [
+        "r919869",
+        "w149032876",
+        "r1840656",
+        "w136601297",
+        "w3993065"
+      ],
+      "cameraBlock": "B578",
+      "fit": "partial",
+      "note": "Longer lens from the Old Library side of Pembroke Street. Check No. 5A against the painted range at left, then the three upper sashes, the display, the bend, and the Pitt Building gate opposite. Estimated street-level fit. The join should fall near x220 of 960, but the bend will remain about 23 pixels right of the photographic estimate. The near eaves and gratings have uncertain vertical alignment.",
+      "archivePos": [84.993,212.445],
+      "latitude": 52.20209075,
+      "longitude": 0.11874321,
+      "recordedHeading": "",
+      "geotagShiftMetres": 20.53,
+      "authoringOverlap": "Reuses the N Chadwick 2023 source of nc-botolph-west. Refitted to both street frontages. Keep the original pose for the bend.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [66.58,221.52],
+        "view": [75.42470888357248,214.98003633306317],
+        "heading": 53.52,
+        "pitch": 0.0172,
+        "vfov": 23.14,
+        "zoom": 3.7480879045128543,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 5.436470169283743
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "fb9e309712ce1e1b0a4305bd1ce07b318cfa2201304a10478bc3b1c40e890674",
+          "elevation": 3.8164701692837433,
+          "at": "2026-12-29T02:49:06.106Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "5c1e79a427e1402e8e9f95a663437befaaaee91425129051768bb3dbff9e6e17",
+          "elevation": 3.8164701692837433,
+          "at": "2026-12-29T02:52:53.523Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "7cce6a06401cd3cc2e9e3ffa760e5beea26c5ce8f18c4430d866adc6f9436e0f",
+          "elevation": 3.8164701692837433,
+          "at": "2026-12-29T03:15:46.915Z"
+        }
+      ],
+      "review": "nc-botolph"
+    },
+    "landmarks/chimney-west": {
+      "name": "Pembroke College, Chimney Court from the western approach",
+      "targets": [
+        "r1840656"
+      ],
+      "cameraBlock": "B590-01",
+      "status": "Photo reference",
+      "reference": "chimney-west",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [84.81,210.24],
+        "view": [93.17571234493995,203.0975314518215],
+        "heading": 49.51,
+        "pitch": 0.0043,
+        "vfov": 39.26,
+        "zoom": 2.1513393524481472,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 5.692396007776259
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "1a7b52cb4e1c177033c6121aefb486d84c369d297a299442cff635ac0d1993bd",
+          "elevation": 4.072396007776259,
+          "at": "2026-12-28T20:53:41.357Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "9a936c8b1e3966196f7f3a4d9c5d5c16478663437238faf6d3f87ed33eb86e07",
+          "elevation": 4.072396007776259,
+          "at": "2026-12-28T21:16:55.534Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "9836f709ceb20c2a8f43102dc87a86732d929ce859f065d5547b18e998e461cd",
+          "elevation": 4.072396007776259,
+          "at": "2026-12-28T21:31:51.586Z"
+        }
+      ],
+      "review": {
+        "observation": "At zoom the grey slate appeared to run downhill, the upper lights were almost as dark as the ground floor and the near stack was too narrow. Oriented the upper pitches along the ridge, lightened the upper lights with more sky reflections and added the raised lead/stone edge and gutter lip. The visible left edge of the near stack was around x488 in land20/chimney-detail and x451 in Kidd’s image. Broadened the three shafts and slightly adjusted the group over its wall, keeping the height. The lower lock plate is an estimate. The adjacent walls obscure some of the photographed arcade from this eye position."
+      }
+    },
+    "heldout-100/h-s13": {
+      "name": "Pembroke Street",
+      "targets": [
+        "w3993065"
+      ],
+      "cameraBlock": "B578",
+      "note": "Partial overlap. The photo looks northeast back over the game position. Ivy Court's paired lights opposite the painted terrace and the transition to rough college masonry identify the same stretch. Cloud softens the July photo. The game shades the college and lights the terrace, so pale painted window frames help judge the adjacent wall.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [98.06,200.13],
+        "view": [89.14,206.57],
+        "heading": 234.17,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.8336334323883055
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "021a5936e679b0ef73d932dfb99f4670983b2c7d64b74d30ba56b0c81beafb4d",
+          "elevation": 4.213633432388305,
+          "when": "2026-12-27T18:46:00.792Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Ivy Court has the right brick courses, but the model smooths the rough stone beyond and substitutes large plain blocks for painted brick opposite. Flagged paths and asphalt agree in broad texture. The college brick is redder and more uniform in game. The terrace looks tan beside the white shop instead of pale off-white, while grey asphalt and yellow lines broadly agree.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

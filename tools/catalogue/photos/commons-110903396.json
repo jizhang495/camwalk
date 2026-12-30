@@ -1,0 +1,51 @@
+{
+  "id": "commons-110903396",
+  "url": "https://commons.wikimedia.org/wiki/File:Akeman_Street_from_Histon_Road.jpg",
+  "page": 110903396,
+  "photographer": "Smb1001",
+  "date": "2021-09-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "dateSource": "original",
+  "dateOriginal": "2021-09-16 14:45:46",
+  "credit": "Own work",
+  "sha256": "51ab0d9943772e5fab92cb7bae31694b03e4630b9fa9498a3922f23e5ab270bb",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Akeman_Street_from_Histon_Road.jpg/960px-Akeman_Street_from_Histon_Road.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/r-n25-support-2": {
+      "name": "Akeman Street footpath",
+      "targets": [
+        "w1443061536"
+      ],
+      "cameraBlock": "B260",
+      "note": "Supporting citation for Akeman Street footpath (r-n25). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n25",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-311.79,-1754.58],
+        "view": [-322.58,-1756.7],
+        "heading": 281.12,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 15.369612174664262
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "3b4b5d7126447df8a445c7e3bc7864619d5f92e4c0d44d09c6acc95328fb5143",
+          "elevation": 13.74961217466426,
+          "when": "2026-12-27T18:44:31.813Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "id": "commons-116446479",
+  "url": "https://commons.wikimedia.org/wiki/File:Institute_for_Manufacturing,_Alan_Reece_Building,_Charles_Babbage_Road,_Cambridge.jpg",
+  "page": 116446479,
+  "photographer": "Smb1001",
+  "date": "2022-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "7b166213769753b5f7c6437a9094e78918069556f945a39c1090d8adc30ba9ae",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Institute_for_Manufacturing%2C_Alan_Reece_Building%2C_Charles_Babbage_Road%2C_Cambridge.jpg/960px-Institute_for_Manufacturing%2C_Alan_Reece_Building%2C_Charles_Babbage_Road%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "architecture/u-ifm": {
+      "name": "Institute for Manufacturing, Alan Reece Building south elevation across IfM Pond",
+      "targets": [
+        "r2192008"
+      ],
+      "cameraBlock": "B449",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2073.13,-537.15],
+        "view": [-2070.0352961793246,-547.7057002734208],
+        "heading": 16.34,
+        "pitch": -0.0022,
+        "vfov": 42.08,
+        "zoom": 1.9947915315547466,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.662842530012135
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "5c5cba1590070610c0b1418edb333bfb5ea2033fc2ac82a8c26f8137eb5551b0",
+          "elevation": 10.042842530012134,
+          "at": "2026-12-28T23:10:37.556Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "72d31d63c2b981f374d189022e4bc7b2569f2082ab62e9d8f3bb1acb0ca684cc",
+          "elevation": 10.042842530012134,
+          "at": "2026-12-28T23:25:01.130Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "f59dca7a0fb201341be7f29a1479e46dad1bef30bb93c1e83b862a93b1ea40ea",
+          "elevation": 10.042842530012134,
+          "at": "2026-12-28T23:32:35.664Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "0b0b996d832de5cb8bff0678a54e4025c84692166f147536944a5c5a3c9cfd8f",
+          "elevation": 10.042842530012134,
+          "at": "2026-12-28T23:58:24.666Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "44e92e64baf912a5e554f81c1b2a213117b69c40bee3be21210a9f6e79cad4aa",
+          "elevation": 10.042842530012134,
+          "at": "2026-12-29T00:12:47.827Z"
+        }
+      ],
+      "review": "u-ifm"
+    },
+    "heldout-100/r-w07": {
+      "name": "Philippa Fawcett Drive",
+      "targets": [
+        "w230238089"
+      ],
+      "cameraBlock": "B449",
+      "note": "Partial overlap. The photo looks roughly north across the pond at the Alan Reece south wall, seen obliquely at far left in the eastward game view. A second view east along Canal Path confirms the striped Forster Court block beyond. March sun makes the photographed lower wall very bright. The game is hazier and the 2020 path view has softer light, so fine differences in value are uncertain.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-2141.74,-506.01],
+        "view": [-2130.82,-504.67],
+        "heading": 97,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.343983905911443
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "a5e04246d13d707ef7efaa6fd9167b90c980336a1e508c1048278ea7cb5fdaf9",
+          "elevation": 10.723983905911442,
+          "when": "2026-12-27T18:45:52.168Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The two cladding bands are present, but repeated pairs of windows replace the long recessed glazing and narrow lower openings. The distant path joints, road bend and central shed cannot be checked. The blue-grey Forster Court bands and pale path look plausible. At left the game spreads orange-brown across most of the upper wall, where the photo shows dark brown with small yellow accents above a white base.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "unverified",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

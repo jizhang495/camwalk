@@ -1,0 +1,147 @@
+{
+  "id": "commons-28408676",
+  "url": "https://commons.wikimedia.org/wiki/File:Clare_College_Memorial_Court_03.JPG",
+  "page": 28408676,
+  "photographer": "The wub",
+  "date": "2013-09-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "d5a338a83497d92a25ad1c8109d12f9f89e4418f84870ad0fdb27a687115f8c0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Clare_College_Memorial_Court_03.JPG",
+  "inferred": true,
+  "width": 5184,
+  "height": 3456,
+  "views": {
+    "masonry/clare": {
+      "name": "Memorial Court · Southwest corner",
+      "targets": [
+        "w139285981",
+        "w98523434"
+      ],
+      "cameraBlock": "B538-01",
+      "note": "The game puts the far wall in deeper shadow. The real window spacing widens near the corner. The steps and planting also differ.",
+      "crop": {
+        "detailCentre": [0.298,0.549],
+        "detailZoom": 3.05,
+        "detailAspectAt1440": 1.63
+      },
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-531.93,-110.49],
+        "view": [-532.0041737723707,-105.49055020512333],
+        "heading": 180.8500000000004,
+        "pitch": 0.130201562198777,
+        "vfov": 44.07,
+        "zoom": 1.8958657625692241,
+        "viewSize": [1920,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.782283892929554,
+        "rollDeg": 2.3
+      },
+      "captures": [
+        {
+          "version": "scan",
+          "sha256": "6eaa21e8bb8a74f5719974db7fbf417dbb914e9b82979975d2a4464b252fab9d",
+          "elevation": 4.162283892929554,
+          "status": "local"
+        },
+        {
+          "version": "first",
+          "sha256": "de385ee0a50cb32946d299a7ef51927e1240e43044d86feb5e7984b3bfc19fbf",
+          "elevation": 4.162283892929554,
+          "status": "local"
+        },
+        {
+          "version": "calibrated",
+          "sha256": "5a71eed12b32d658c7f5c4adfa29b5612a2b98dec95989eadc2dd66cab612339",
+          "elevation": 4.162283892929554,
+          "status": "local"
+        },
+        {
+          "version": "repacked",
+          "sha256": "e8f22182a62fc4161fd0b9aab481ec3dcce2d6794825fe94380c4ed7d0c0593b",
+          "elevation": 4.162283892929554,
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "The first pass looks closest. The white window frames stand out against a quiet grey-buff wall in the photograph. The first pass keeps that balance. Both the scan and the calibrated brick make each joint conspicuous across the court.",
+        "materialRank": {
+          "scan": 3,
+          "first": 1,
+          "calibrated": 2,
+          "repacked": 3
+        },
+        "wallContrast": {
+          "percent": {
+            "scan": 19.7,
+            "first": 9,
+            "calibrated": 18.3,
+            "photo": 8.1
+          },
+          "normalisedPatches": [
+            [0.05520833333333333,0.4703125,0.029166666666666667,0.0984375],
+            [0.14270833333333333,0.484375,0.030208333333333334,0.0828125],
+            [0.228125,0.48125,0.03229166666666667,0.0890625],
+            [0.315625,0.4828125,0.030208333333333334,0.084375],
+            [0.8333333333333334,0.4234375,0.027083333333333334,0.165625]
+          ],
+          "resolution": "960 × 640"
+        }
+      }
+    },
+    "horizon/clare": {
+      "name": "Clare Memorial Court southwest corner · clare",
+      "targets": [
+        "w139285981",
+        "w98523434"
+      ],
+      "cameraBlock": "B538-01",
+      "fit": "approximate",
+      "note": "View into shade at the south range. A separate local brick bond and mortar were used.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-531.93,-110.49],
+        "view": [-532.0041737723707,-105.49055020512333],
+        "heading": 180.8500000000004,
+        "pitch": 0.130201562198777,
+        "vfov": 44.07,
+        "zoom": 1.8958657625692241,
+        "viewSize": [1920,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.782283892929554,
+        "rollDeg": 2.3
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "5a71eed12b32d658c7f5c4adfa29b5612a2b98dec95989eadc2dd66cab612339",
+          "elevation": 4.162283892929554,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "ca317d980a8f40d603793b18627787cc7ce6a8cb164acb350e46b0b59f957de8",
+          "elevation": 4.162283892929554,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        },
+        {
+          "version": "courtgrey",
+          "sha256": "ca317d980a8f40d603793b18627787cc7ce6a8cb164acb350e46b0b59f957de8",
+          "elevation": 4.162283892929554,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ],
+      "review": {
+        "observation": "The south range was too dark in shade, sRGB 99/92/90 against 118/114/110. ΔE₀₀ 8.19 fell to 2.49 relative to sash paint."
+      }
+    }
+  }
+}

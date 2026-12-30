@@ -1,0 +1,260 @@
+{
+  "id": "commons-149914349",
+  "url": "https://commons.wikimedia.org/wiki/File:Decorative_brickwork,_Grange_Rd_-_geograph.org.uk_-_6437838.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6437838"
+  ],
+  "page": 149914349,
+  "photographer": "N Chadwick",
+  "date": "2018-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7f403aafb102305e1d0b3c6921efa2e7ea8aa362efb29d0c55f97f5722503025",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Decorative_brickwork%2C_Grange_Rd_-_geograph.org.uk_-_6437838.jpg",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "landmarks/p091": {
+      "name": "Decorative brickwork, Grange Rd",
+      "targets": [
+        "w117934924",
+        "w143413260"
+      ],
+      "cameraBlock": "B524",
+      "status": "Photo reference",
+      "reference": "p091",
+      "fit": "close",
+      "note": "The north end of the tennis court and the first four rainwater pipes fix the view along Grange Road. A narrower lens brings the gable spacing closer. The ridge heights still look uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-805,-124.6],
+        "view": [-795.9893275128211,-130.9093407998615],
+        "heading": 55,
+        "pitch": 0.106,
+        "vfov": 37.99999999999999,
+        "zoom": 2.2284793852227223,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 4.901228454113009
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "8d64e546a26e264dfd71b28eb9cdaacafe73bc226fd9e9f07d29fd647dda966f",
+          "elevation": 3.281228454113009,
+          "at": "2026-12-28T18:25:19.162Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "32499aa26579548112557ebd70920de32dfca6421cc48899e0d7f9aa994ed303",
+          "elevation": 3.281228454113009,
+          "at": "2026-12-28T19:09:45.478Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "fcf3fec23325796a23630559b7d3284330ef384de3bf32161f15783f0ed4ac97",
+          "elevation": 3.281228454113009,
+          "at": "2026-12-28T19:21:26.005Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "36a438b6133d42db31b721c6f76c8921b053ba759a1e8b32c36eb45c781c850b",
+          "elevation": 3.281228454113009,
+          "at": "2026-12-28T19:34:48.378Z"
+        }
+      ],
+      "review": {
+        "observation": "land11 preservation review. Pale stock, shallow heads, glazing bars and rainwater details improved. Missing banners and cars predate the revision.\nThe wall is still slightly darker and grainier in game, with more uniform glass and less broken ground vegetation. The difference in daylight, the photo's partial occlusions and the tighter framing limit further tuning. The surrounding tree screen is sparser in game and falls outside this building and its gravel footprint. No more geometry or colour changes proposed. These checks cover still images, not temporal aliasing, walking or device performance."
+      }
+    },
+    "photo-first/p091": {
+      "name": "Decorative brickwork, Grange Rd",
+      "targets": [
+        "w143413260",
+        "w117934924"
+      ],
+      "cameraBlock": "B524",
+      "fit": "close",
+      "note": "The north end of the tennis court and the first four rainwater pipes fix the view along Grange Road. A narrower lens brings the gable spacing closer. The ridge heights still look uncertain.",
+      "crop": "contain",
+      "publishedId": "grange-road",
+      "alignment": "The Grange Road tennis court’s single end window, paired bays, gables and downpipes align. The near bay is cropped more tightly in game.",
+      "light": "The October 2018 wall is diffusely lit. Reflections differ, so the brick and ground carry more weight than the panes.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 36
+      },
+      "camera": {
+        "pos": [-805,-124.6],
+        "view": [-795.9893275128211,-130.9093407998615],
+        "heading": 55,
+        "pitch": 0.106,
+        "vfov": 38,
+        "zoom": 2.2284793852227223,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 4.901228454113009
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "06036632aa533590a1d5ff8a30d35b61e3723bf2cad50de908ce93ead915ce47",
+          "elevation": 3.281228454113009,
+          "when": "2026-12-27T21:59:04.611Z",
+          "optics": "Optics",
+          "key": "e0b9158412216a11bd1e718354266d29b3dbafa69d9f7b62095f6f02580c4fd8",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "38dc03a89e50d86e1706a09adb3e5e6e599cbb484a021828a4e821cf8a3d39fa",
+          "elevation": 3.281228454113009,
+          "when": "2026-12-28T00:53:45.879Z",
+          "optics": "Optics",
+          "key": "e0b9158412216a11bd1e718354266d29b3dbafa69d9f7b62095f6f02580c4fd8",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "3e0c124e608aca5f30f01b6ebe941255d62b849ddcba8f712224c5921e11d18f",
+          "elevation": 3.281228454113009,
+          "when": "2026-12-28T05:34:40.767Z",
+          "optics": "Optics",
+          "key": "e0b9158412216a11bd1e718354266d29b3dbafa69d9f7b62095f6f02580c4fd8",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "4956ed476078993fa2c9dbc2cd0f833dddfcc1ba9427b474270bb07c7e2c228d",
+          "elevation": 3.281228454113009,
+          "when": "2026-12-28T06:18:51.831Z",
+          "optics": "Optics",
+          "key": "e0b9158412216a11bd1e718354266d29b3dbafa69d9f7b62095f6f02580c4fd8",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "match",
+        "colour": "match",
+        "observation": "The Grange Road tennis court’s single end window, paired bays, gables and downpipes align. The near bay is cropped more tightly in game. The October 2018 wall is diffusely lit. Reflections differ, so the brick and ground carry more weight than the panes. The buff brick and slate courses read well, but the stepped diamond band becomes solid diagonal strips above a bare base. Grass and flags replace gravel parking and a smooth pavement. The revised stepped diamonds, crosses and upper frieze follow the tennis court brickwork closely, though the parking strip still looks too smooth for gravel. The stock brick sits near the photographed buff. The decorative brick is dark burgundy against the lighter orange-red original. Grass and pale flags lose the tan and charcoal verge contrast. The warmer red motifs and light panes now sit convincingly against buff stock brick, with the parking strip still greyer than the photographed tan.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "mismatch",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "match"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Rebuild the lower band on w117934924 with stepped orange-red bricks, central crosses and thin bounding courses.",
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "tennis court, buff wall between piers",
+            "note": "Diffuse light on high wall. Exclude banner, dark band, glass, ornament and rainwater pipe.",
+            "photo": {
+              "frames": [
+                [578,265,724,317]
+              ],
+              "rgb": [144,133,112]
+            },
+            "clean": {
+              "frames": [
+                [661,284,816,346]
+              ],
+              "rgb": [136,124,104],
+              "de00": 3.36
+            },
+            "paced": {
+              "frames": [
+                [661,284,816,346]
+              ],
+              "rgb": [136,124,104],
+              "de00": 3.36
+            }
+          },
+          {
+            "surface": "tennis court, translucent glazing",
+            "note": "The sample includes slim muntins. The real lights are diffuse, with pale glazing.",
+            "photo": {
+              "frames": [
+                [585,126,618,218]
+              ],
+              "rgb": [153,165,176]
+            },
+            "clean": {
+              "frames": [
+                [658,159,696,232]
+              ],
+              "rgb": [35,35,42],
+              "de00": 47.47
+            },
+            "paced": {
+              "frames": [
+                [658,159,696,232]
+              ],
+              "rgb": [118,116,122],
+              "de00": 17.52
+            }
+          },
+          {
+            "surface": "tennis court, gravel strip",
+            "note": "Flint and gravel against the kerb. Cars and dry grass hide its full extent.",
+            "photo": {
+              "frames": [
+                [514,567,661,584]
+              ],
+              "rgb": [136,114,91]
+            },
+            "clean": {
+              "frames": [
+                [593,610,761,632]
+              ],
+              "rgb": [50,60,41],
+              "de00": 27.19
+            },
+            "paced": {
+              "frames": [
+                [593,610,761,632]
+              ],
+              "rgb": [118,111,109],
+              "de00": 10.37
+            }
+          }
+        ]
+      }
+    }
+  }
+}

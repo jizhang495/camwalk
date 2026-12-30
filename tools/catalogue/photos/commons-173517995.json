@@ -1,0 +1,268 @@
+{
+  "id": "commons-173517995",
+  "url": "https://commons.wikimedia.org/wiki/File:Brooklands_Court_-_geograph.org.uk_-_1648294.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1648294"
+  ],
+  "page": 173517995,
+  "photographer": "Mr Ignavy",
+  "date": "2009-02-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6702fd4cf775a47c65b7ff3573350348cc0dc410399418655eb25185aafa2b49",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/91/Brooklands_Court_-_geograph.org.uk_-_1648294.jpg",
+  "width": 640,
+  "height": 457,
+  "views": {
+    "landmarks/p052": {
+      "name": "Brooklands Court",
+      "targets": [
+        "w171042095",
+        "w4040812"
+      ],
+      "cameraBlock": "B759-U12",
+      "status": "Photo reference",
+      "reference": "p052",
+      "fit": "partial",
+      "note": "Return towards the south side of Brooklands Avenue near the pin. The entrance bends in at left and the two ends of Brooklands Court span the frame. The hedge hides the base.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [721.8,1369.3],
+        "view": [718.0377784234176,1358.963381171355],
+        "heading": 340,
+        "pitch": -0.001,
+        "vfov": 48,
+        "zoom": 1.7234446326099035,
+        "viewSize": [1180,843],
+        "eyeHeight": 1.62,
+        "eyeY": 8.489372497200968
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4e8fd62183c31f382b07f8526f4d119262fec2ced1b2a78fd17acd7ca0d9ff2c",
+          "elevation": 6.869372497200968,
+          "at": "2026-12-28T20:02:50.703Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "e0b7859f01e7ae6a2dbae5b18120d1bcd5cb4b89409d663bcd26c2a8281b8250",
+          "elevation": 6.869372497200968,
+          "at": "2026-12-28T20:08:04.009Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "73e48ec169752dcc8e282eaeb2588a50e9c0cc979c81292980e1491748783706",
+          "elevation": 6.869372497200968,
+          "at": "2026-12-28T20:30:35.649Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. No clear loss. The earlier clear view of the upper façade is partly lost to trees, also present bare in February. The oblique photo limits alignment. Retain the arched stair glazing, hedge and hipped link roof.\nThe land14 matched, 1× and 4× views against land0 show the continuous stair glazing, projected curved hood, grouped lights and hipped link. The missing foreground hedge, iron railing and two avenue trees left the service road and grass exposed. Added those three details based on the winter photograph. Retain a 6.6 m gap at the mapped drive. Heights, hedge extent and summer foliage are estimates."
+      }
+    },
+    "landmarks/p052-1x": {
+      "name": "Brooklands Court",
+      "targets": [
+        "w171042095",
+        "w4040812"
+      ],
+      "cameraBlock": "B759-U12",
+      "status": "Walking control",
+      "reference": "p052",
+      "fit": "partial",
+      "note": "Return towards the south side of Brooklands Avenue near the pin. The entrance bends in at left and the two ends of Brooklands Court span the frame. The hedge hides the base.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [721.8,1369.3],
+        "view": [718.0377784234176,1358.963381171355],
+        "heading": 340,
+        "pitch": -0.001,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 8.489372497200968
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "202d3febda1ff8e245b04865686981a879e82f9cd56acd96577634724a37574d",
+          "elevation": 6.869372497200968,
+          "at": "2026-12-28T20:03:00.378Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "3c7b338e900352f404a138382aca523422cddd5b160ec91afef37d930b26fafc",
+          "elevation": 6.869372497200968,
+          "at": "2026-12-28T20:08:05.017Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "ea9eec7fc76b46780086d3aba30c6ee6b4df3a95ace8a1881df96bb7bb3676d8",
+          "elevation": 6.869372497200968,
+          "at": "2026-12-28T20:30:36.480Z"
+        }
+      ]
+    },
+    "landmarks/p052-4x": {
+      "name": "Brooklands Court",
+      "targets": [
+        "w171042095",
+        "w4040812"
+      ],
+      "cameraBlock": "B759-U12",
+      "status": "Zoom control",
+      "reference": "p052",
+      "fit": "partial",
+      "note": "Return towards the south side of Brooklands Avenue near the pin. The entrance bends in at left and the two ends of Brooklands Court span the frame. The hedge hides the base.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [721.8,1369.3],
+        "view": [718.0377784234176,1358.963381171355],
+        "heading": 340,
+        "pitch": -0.001,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 8.489372497200968
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f1322167eb3df7f569f04b06bad970f61462667892254a5d3db1e4542ec8eee8",
+          "elevation": 6.869372497200968,
+          "at": "2026-12-28T20:03:01.052Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "9327f7ecd92988fc77a4d768e8d8378b0015cc4323b683e1791edd1d688ef4ad",
+          "elevation": 6.869372497200968,
+          "at": "2026-12-28T20:08:05.868Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "c707e9af8260e69d5cb74f5ed222859b53d31422766521bb4f24be37afa3670e",
+          "elevation": 6.869372497200968,
+          "at": "2026-12-28T20:30:37.214Z"
+        }
+      ]
+    },
+    "photo-first/p052": {
+      "name": "Brooklands Court",
+      "targets": [
+        "w4040812",
+        "w171042095",
+        "w4040813"
+      ],
+      "cameraBlock": "B759-U12",
+      "fit": "partial",
+      "note": "Return towards the south side of Brooklands Avenue near the pin. The entrance bends in at left and the two ends of Brooklands Court span the frame. The hedge hides the base.",
+      "crop": "contain",
+      "alignment": "The entrance gable, long range and lower link identify the court. At 340° the entrance sits farther right and the foreground junction falls outside the view.",
+      "light": "Low February 2009 sun washes out parts of the cream front and casts a deep shadow across the road. The game has softer light.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 4
+      },
+      "camera": {
+        "pos": [721.8,1369.3],
+        "view": [718.0377784234176,1358.963381171355],
+        "heading": 340,
+        "pitch": -0.001,
+        "vfov": 48,
+        "zoom": 1.7234446326099035,
+        "viewSize": [1180,843],
+        "eyeHeight": 1.62,
+        "eyeY": 8.489372497200968
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "d51402302582ed992033cb7870c6a9ad5a28796b56b676840f2a168c57f0e928",
+          "elevation": 6.869372497200968,
+          "when": "2026-12-27T21:57:09.823Z",
+          "optics": "Optics",
+          "key": "cf1237e23520751926b8b726360b943bc03ddda30f5e0c83c6ae34e327ecbd67",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "e3a666ae7c931e83f05c0d23514b5b473ce09722e068e6e5384e4b5db64beec1",
+          "elevation": 6.869372497200968,
+          "when": "2026-12-28T00:52:24.853Z",
+          "optics": "Optics",
+          "key": "cf1237e23520751926b8b726360b943bc03ddda30f5e0c83c6ae34e327ecbd67",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "d16fc21e1c3f1c075a9fd025f9d9a5fcf561993b1660ae5ece68674b2a1cb895",
+          "elevation": 6.869372497200968,
+          "when": "2026-12-28T05:33:18.851Z",
+          "optics": "Optics",
+          "key": "cf1237e23520751926b8b726360b943bc03ddda30f5e0c83c6ae34e327ecbd67",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "f8892411a11c1990223627abef9725c4cdcf69fb2b38d426e6fbe3a78dd0af53",
+          "elevation": 6.869372497200968,
+          "when": "2026-12-28T06:17:30.391Z",
+          "optics": "Optics",
+          "key": "cf1237e23520751926b8b726360b943bc03ddda30f5e0c83c6ae34e327ecbd67",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The entrance gable, long range and lower link identify the court. At 340° the entrance sits farther right and the foreground junction falls outside the view. Low February 2009 sun washes out parts of the cream front and casts a deep shadow across the road. The game has softer light. Fine pale masonry is plausible, but the entrance loses its tall arched glazing. A flat cap replaces the prominent hipped roof of the low link. Both carriageways show fine asphalt. The revised glazing catches more light but the entrance still divides the tall arched opening into rectangular windows. The pale warm front and honey trim agree. The left roof keeps its red tone, but the right roof repeats that red where the photo shows muted brown. The grey road looks cooler in game. The paler reflections reduce the contrast with the cream front, while the darker road resembles the shaded stretch better than the sunlit centre.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "match"
+            ],
+            "roof": [
+              "mismatch",
+              "mixed"
+            ],
+            "ground": [
+              "match",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "match"
+          ],
+          "roof": [
+            "mismatch",
+            "mixed"
+          ],
+          "ground": [
+            "match",
+            "mixed"
+          ]
+        },
+        "priority": "Restore the broad brown hipped roof over the low link on the right.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

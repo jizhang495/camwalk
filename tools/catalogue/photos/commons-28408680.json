@@ -1,0 +1,155 @@
+{
+  "id": "commons-28408680",
+  "url": "https://commons.wikimedia.org/wiki/File:Clare_College_Memorial_Court_05.JPG",
+  "page": 28408680,
+  "photographer": "The wub",
+  "date": "2013-09-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "8638f0816c106848476fe4176b1193086624e7c1029a4613d679a1bbae8cc8e9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Clare_College_Memorial_Court_05.JPG",
+  "inferred": true,
+  "width": 5184,
+  "height": 3456,
+  "views": {
+    "masonry/library": {
+      "name": "Forbes Mellon Library · Facing the north range",
+      "targets": [
+        "w98523431",
+        "w98523435",
+        "w98523436"
+      ],
+      "cameraBlock": "B538-01",
+      "note": "The pine sits farther right in the game when the sculpture and doors line up. Light on the distant range is stronger in the render.",
+      "crop": {
+        "detailCentre": [0.096,0.294],
+        "detailZoom": 5.25,
+        "detailAspectAt1440": 1.63
+      },
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-508.7,-117.43],
+        "view": [-510.90361339569284,-121.91821657257344],
+        "heading": 333.85000000000025,
+        "pitch": -0.07487462491055674,
+        "vfov": 46.2,
+        "zoom": 1.7989729473680371,
+        "viewSize": [1920,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.683305056095124,
+        "rollDeg": 1.5
+      },
+      "captures": [
+        {
+          "version": "scan",
+          "sha256": "8813e4b3ceb49c11e73b7207be30518d68c5ed678ae7fa02f3cfc66bee3146a2",
+          "elevation": 4.063305056095124,
+          "status": "local"
+        },
+        {
+          "version": "first",
+          "sha256": "6c65fe7fa322e763acfcffc5908ef13fbd3e631275ec01b64d733478b530c127",
+          "elevation": 4.063305056095124,
+          "status": "local"
+        },
+        {
+          "version": "calibrated",
+          "sha256": "26955ad905cd62371a48d8d57ba5305d3cd50217d89fef5211fbe9fd67fea773",
+          "elevation": 4.063305056095124,
+          "status": "local"
+        },
+        {
+          "version": "repacked",
+          "sha256": "dbce2885224f4eed64039f1b83f69e77bc0a84c570bca2d7b8a620499f9fbf29",
+          "elevation": 4.063305056095124,
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "The first pass is closest at this distance. On the near library wall, the photograph shows fine pale joints, subdued brick faces and a much darker corner. The first pass gets the overall contrast closest. Its mortar is too dark. The calibrated version gets the lighter mortar right, but makes it too bright.",
+        "materialRank": {
+          "scan": 3,
+          "first": 1,
+          "calibrated": 2,
+          "repacked": 3
+        },
+        "wallContrast": {
+          "percent": {
+            "scan": 28.9,
+            "first": 14,
+            "calibrated": 26.9,
+            "photo": 13.6
+          },
+          "normalisedPatches": [
+            [0.005208333333333333,0.0984375,0.05416666666666667,0.090625],
+            [0.005208333333333333,0.196875,0.05416666666666667,0.1015625],
+            [0.005208333333333333,0.3078125,0.05416666666666667,0.10625]
+          ],
+          "resolution": "960 × 640"
+        }
+      }
+    },
+    "horizon/library": {
+      "name": "Forbes Mellon Library towards the north range · library",
+      "targets": [
+        "w98523431",
+        "w98523435",
+        "w98523436"
+      ],
+      "cameraBlock": "B538-01",
+      "fit": "approximate",
+      "note": "Three sunlit piers to the right of the second doorway. The clipped sash whites are unsuitable exposure references.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-508.7,-117.43],
+        "view": [-510.90361339569284,-121.91821657257346],
+        "heading": 333.8500000000003,
+        "pitch": -0.07487462491055674,
+        "vfov": 46.2,
+        "zoom": 1.7989729473680371,
+        "viewSize": [1920,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.683305056095124,
+        "rollDeg": 1.5
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "c9ca0f52863876043b2c58b00991d561495fc91e61f385d7c5d558629110b06d",
+          "elevation": 4.063305056095124,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "4ea250f97e87e40064ced0e6eef58e1e91f583ab85661d2e4607387d91c6ed20",
+          "elevation": 4.063305056095124,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        },
+        {
+          "version": "tint1",
+          "sha256": "091b6fcc497486c1aca2968adcb29320dc4c4f8f0a308a1ebd929ecab700a42d",
+          "elevation": 4.063305056095124,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        },
+        {
+          "version": "courtgrey",
+          "sha256": "ba8f8f16867514f2b8a12cc84fdc5a540f1ab18daf9b94771d968f422cdeb8c3",
+          "elevation": 4.063305056095124,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ],
+      "review": {
+        "observation": "North range ΔE₀₀ fell from 12.44 to 2.41, or from 12.71 to 6.44 with white balance based on the stone door jamb. Wall variation remained 6.76% versus 5.04% in the photograph. The roof was warmer and the grass greener in game."
+      }
+    }
+  }
+}

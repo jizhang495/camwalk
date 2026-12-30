@@ -1,0 +1,201 @@
+{
+  "id": "commons-13734548",
+  "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_the_Department_of_Pathology_-_geograph.org.uk_-_1037550.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1037550"
+  ],
+  "page": 13734548,
+  "photographer": "Ben Harris",
+  "date": "2008-11-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "e7dc3973bed046d4875e9bc38c5a5fd3cfe76cc34aa5c48fb064e83d8ce3aa40",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Entrance_to_the_Department_of_Pathology_-_geograph.org.uk_-_1037550.jpg/960px-Entrance_to_the_Department_of_Pathology_-_geograph.org.uk_-_1037550.jpg",
+  "width": 960,
+  "height": 1444,
+  "views": {
+    "frontages/fr-path-control": {
+      "name": "Department of Pathology entrance tower, Tennis Court Road",
+      "targets": [
+        "w28364196"
+      ],
+      "cameraBlock": "B600-02",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [280.33,311.79],
+        "view": [284.6986267969826,301.6946991174762],
+        "heading": 23.4,
+        "pitch": 0.5152,
+        "vfov": 101.17,
+        "zoom": 0.6306259921472362,
+        "viewSize": [850,1279],
+        "eyeHeight": 1.62,
+        "eyeY": 6.453071155895872
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "f9367f40fd8015b1361f965d3df1f11b3c15f0019144b5805a9d69a640486fe0",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-29T04:53:15.369Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "ae8512fb6c39a0be88bd0acb4704b4fae2f9456d966a478597410becb390a292",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-29T05:10:14.081Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.453071155895872
+        }
+      ],
+      "review": "fr-path-control"
+    },
+    "landmarks/pathology": {
+      "name": "Department of Pathology entrance tower, Tennis Court Road",
+      "targets": [
+        "w28364196"
+      ],
+      "cameraBlock": "B600-02",
+      "status": "Photo reference",
+      "reference": "pathology",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [280.33,311.79],
+        "view": [284.6986267969826,301.6946991174762],
+        "heading": 23.4,
+        "pitch": 0.5152,
+        "vfov": 101.17,
+        "zoom": 0.6306259921472362,
+        "viewSize": [960,1444],
+        "eyeHeight": 1.62,
+        "eyeY": 6.453071155895872
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "eaf861525b22c1d291f77dae14e9a43cb6f45e63b8d63cb9c04d23d4ec2784f7",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-28T20:48:17.186Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "28b70937f796b085011ea10a2c84d5ecc7fc76a14321fe0c4d651f66659da2c3",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-28T20:57:20.250Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "b94e4b6ffb32deb0fabdb35e710f0962ab44605c417356763ef9332f756251c3",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-28T21:18:19.294Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "62645820ccf9747d3027c09c2e75b12794dbbd35e9f6ae0873bef56c015881cd",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-28T21:30:16.891Z"
+        }
+      ],
+      "review": {
+        "observation": "The matched triptych and zoom confirm a clean crest, deeper porch and legible date. The foreground planting now conceals the bases at this angle. At 4× the upper light has doubled bars, a spare row and a silver sky reflection which overwhelms the joinery. The timber leaves look nearly flat. The frozen frontal check also shows an oversized metallic disc on the oculus. The 2024 record identifies a round light and the 2008 photo shows radial bars, with no clear evidence for a clock."
+      }
+    },
+    "landmarks/pathology-1x": {
+      "name": "Department of Pathology entrance tower, Tennis Court Road",
+      "targets": [
+        "w28364196"
+      ],
+      "cameraBlock": "B600-02",
+      "status": "Walking control",
+      "reference": "pathology",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [280.33,311.79],
+        "view": [284.6986267969826,301.6946991174762],
+        "heading": 23.4,
+        "pitch": 0.5152,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.453071155895872
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "830421cd39cb1c3437256b2eaa2d369c0186ac7ccd5347fa39a5e1b81713fa51",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-28T20:48:18.312Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "5cfe8b8aa4da12c47122755e6dbf9b629e3028a8c015761f387aafcfa3ca6d8c",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-28T20:57:21.371Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "09db3708cb247d38a6a64674efcd7285e80700b67e7336b0db29303a80f06b7b",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-28T21:18:30.333Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "91800d739a18dfbe0725920a0c2c4d7cea46d42185c51696a1e286594e11dadc",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-28T21:30:17.705Z"
+        }
+      ]
+    },
+    "landmarks/pathology-4x": {
+      "name": "Department of Pathology entrance tower, Tennis Court Road",
+      "targets": [
+        "w28364196"
+      ],
+      "cameraBlock": "B600-02",
+      "status": "Zoom control",
+      "reference": "pathology",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [280.33,311.79],
+        "view": [284.6986267969826,301.6946991174762],
+        "heading": 23.4,
+        "pitch": 0.5152,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.453071155895872
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2d2b45c89c284ecfc3375c041a5c97881c8f5cc51dc4df33c6418fe84729bbf2",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-28T20:48:18.984Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "dcc108c82c2ef931fc6cea4799a8ba04d8b1db523a30554883d5a5b8c8cbf667",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-28T20:57:34.679Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "6cde0a0354298ed9c4f9823ab39b984e58d100cbeede891b68a242848e24f54a",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-28T21:18:31.003Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "dceb3e29375af42fbaacd9008cad3f67249b34d77b0bf0159d65f47e3d0d4b51",
+          "elevation": 4.833071155895872,
+          "at": "2026-12-28T21:30:18.378Z"
+        }
+      ]
+    }
+  }
+}

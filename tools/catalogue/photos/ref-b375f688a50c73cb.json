@@ -1,0 +1,160 @@
+{
+  "id": "ref-b375f688a50c73cb",
+  "url": "https://panoramax.openstreetmap.fr/#focus=pic&pic=6d6cba24-be4b-4b0d-90d8-00df60a24e84&seq=bdca537a-e1e3-4484-8ddb-7e729a7c7a20",
+  "photographer": "kkbbxym",
+  "date": "2025-12-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "b9979d53851ab146f1d3db1966483893c5a5f7ec8441999d268ae7bcc4135f3f",
+  "repoPath": "client/public/market-photo/stmary.jpg",
+  "width": 2048,
+  "height": 917,
+  "views": {
+    "landmarks/stmarysouth": {
+      "name": "Great St Mary’s, south porch from St Mary’s Passage",
+      "targets": [
+        "w26344507"
+      ],
+      "cameraBlock": "B523",
+      "status": "Photo reference",
+      "reference": "stmarysouth",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [45.6,-126.82],
+        "view": [44.930382356582115,-137.79959982019489],
+        "heading": 356.51,
+        "pitch": 0.166,
+        "vfov": 49.52,
+        "zoom": 1.6636971215339307,
+        "viewSize": [1600,716],
+        "eyeHeight": 1.62,
+        "eyeY": 5.809492948055268
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "1d63e32e4eb757e5cf3a1bb03728649d3a8dfc864a56ca3b605525829a77c111",
+          "elevation": 4.189492948055268,
+          "at": "2026-12-28T20:16:24.874Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "ce2dc88174805725f153f4a65c0f97f8c6cdb54b06ae39fed9ed7f81b1752d77",
+          "elevation": 4.189492948055268,
+          "at": "2026-12-28T20:22:05.242Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "4d6adda51e696c51d9b3ab06d98cf4b3fab3ac9ffd34019aa3051cad3669400a",
+          "elevation": 4.189492948055268,
+          "at": "2026-12-28T20:46:06.740Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "229b3ac44d3b705909bcd6f4e470fc79b198d59d446d79249130c9f7fd2c32dc",
+          "elevation": 4.189492948055268,
+          "at": "2026-12-28T21:07:06.747Z"
+        }
+      ],
+      "review": {
+        "observation": "The later capture preserves the height of the two side lights and the irregular stone. The earlier image retained several local features that the geometry simplified, notably the upper opening frames in the broad western bay, the different divisions in the roundels, and the draped figures within the niche. The entrance at 4× showed overly deep slots and an angular arch, whereas the 2025 stone has shallow, rounded orders."
+      }
+    },
+    "landmarks/stmarysouth-1x": {
+      "name": "Great St Mary’s, south porch from St Mary’s Passage",
+      "targets": [
+        "w26344507"
+      ],
+      "cameraBlock": "B523",
+      "status": "Walking control",
+      "reference": "stmarysouth",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [45.6,-126.82],
+        "view": [44.930382356582115,-137.79959982019489],
+        "heading": 356.51,
+        "pitch": 0.166,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.809492948055268
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "442e681e4102fedf7b00715afb72a05224d48b958dc6208d86696db5649b0ec2",
+          "elevation": 4.189492948055268,
+          "at": "2026-12-28T20:16:26.101Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "2b16e25029dd8d08888af268d65afaa69aa2db3eff460e0ada0180d79125aba5",
+          "elevation": 4.189492948055268,
+          "at": "2026-12-28T20:22:06.314Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "e8c9d4def26866dae36b745b7a437c6928a90ff6028c6d95dd88e480009abca8",
+          "elevation": 4.189492948055268,
+          "at": "2026-12-28T20:46:07.876Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "97cc703b8522bb226d5e30a330822184f4aeabaee3049926db3c5ba71c8b722c",
+          "elevation": 4.189492948055268,
+          "at": "2026-12-28T21:07:07.905Z"
+        }
+      ]
+    },
+    "landmarks/stmarysouth-4x": {
+      "name": "Great St Mary’s, south porch from St Mary’s Passage",
+      "targets": [
+        "w26344507"
+      ],
+      "cameraBlock": "B523",
+      "status": "Zoom control",
+      "reference": "stmarysouth",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [45.6,-126.82],
+        "view": [44.930382356582115,-137.79959982019489],
+        "heading": 356.51,
+        "pitch": 0.166,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.809492948055268
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "84447b2715a065454eb284aa095df85793e7858e402ba7ae956d49e4b39fd4f5",
+          "elevation": 4.189492948055268,
+          "at": "2026-12-28T20:16:26.991Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "d7e835ed9a38d3e5ec25690262e747fc9ad19cc1dd121e597c135e811d7841f6",
+          "elevation": 4.189492948055268,
+          "at": "2026-12-28T20:22:07.184Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "500d68b307338676e510bcc27a679510932030bfc2179dd467ffcf9109b2d4e0",
+          "elevation": 4.189492948055268,
+          "at": "2026-12-28T20:46:18.053Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "2e32079be29738ccf0d75857747d2830c674b0cd5cbf74a2a3fa5d15bd34973c",
+          "elevation": 4.189492948055268,
+          "at": "2026-12-28T21:07:20.352Z"
+        }
+      ]
+    }
+  }
+}

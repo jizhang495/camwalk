@@ -1,0 +1,242 @@
+{
+  "id": "commons-126545986",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_University_Sports_Hall_-_geograph.org.uk_-_4124424.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4124424"
+  ],
+  "page": 126545986,
+  "photographer": "Hugh Venables",
+  "date": "2014-06-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [960,720],
+  "sha256": "976f6e4217ef07a1b3064b1a9ff38ed1b77bb3fcb0442f56cd009370749a0a8b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Cambridge_University_Sports_Hall_-_geograph.org.uk_-_4124424.jpg/960px-Cambridge_University_Sports_Hall_-_geograph.org.uk_-_4124424.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "architecture/a04": {
+      "name": "Cambridge University Sports Hall",
+      "targets": [
+        "w225277280",
+        "w230238089"
+      ],
+      "cameraBlock": "B449",
+      "fit": "partial",
+      "note": "Estimate the north-east corner from the timber fins on the right and pale sports hall end to their left. Geotag and optical solution disagree. The field has since changed and a low utility building can obscure the approach. Align the curved roof and front corner in the right third before grading.",
+      "archivePos": [-2105.774,-491.333],
+      "geotagShiftMetres": 49.99,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2114.8,-540.5],
+        "view": [-2114.732805241703,-529.5002052353484],
+        "heading": 179.65,
+        "pitch": -0.005,
+        "vfov": 55.5,
+        "zoom": 1.45844871371059,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.93904612898827
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "4ae2cb4aa6a675a8b67cf209f57f2617c04445f934b4f43929dd31e2e8ee56e7",
+          "elevation": 10.31904612898827,
+          "at": "2026-12-28T23:12:12.618Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "4ae2cb4aa6a675a8b67cf209f57f2617c04445f934b4f43929dd31e2e8ee56e7",
+          "elevation": 10.31904612898827,
+          "at": "2026-12-29T00:09:29.198Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "4ae2cb4aa6a675a8b67cf209f57f2617c04445f934b4f43929dd31e2e8ee56e7",
+          "elevation": 10.31904612898827,
+          "at": "2026-12-29T00:29:21.028Z"
+        }
+      ],
+      "review": "a04"
+    },
+    "architecture/a04-b": {
+      "name": "Cambridge University Sports Hall",
+      "targets": [
+        "w225277280",
+        "w230238089"
+      ],
+      "cameraBlock": "B449",
+      "fit": "partial",
+      "note": "Move 3.5 m across the north-east approach and tighten the field to bring the junction of the timber screen and curved hall nearer the right fifth. The field in the 2014 photograph has since changed. Keep the low foreground building even where it obscures the view.",
+      "archivePos": [-2105.774,-491.333],
+      "geotagShiftMetres": 46.58,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2112,-537.5],
+        "view": [-2112.460632191021,-526.5096488689126],
+        "heading": 182.4,
+        "pitch": -0.019,
+        "vfov": 52,
+        "zoom": 1.573253471200733,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.837175389528277
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "8187912c5e1c230be617380aefeb3d3316757f9e7f47d2143917d0260f0a1529",
+          "elevation": 10.217175389528276,
+          "at": "2026-12-28T23:22:41.065Z"
+        }
+      ],
+      "review": "a04-b"
+    },
+    "finishes/fs-sports": {
+      "name": "Cambridge University Sports Hall",
+      "targets": [
+        "w225277280"
+      ],
+      "cameraBlock": "B449",
+      "fit": "partial",
+      "note": "Refit of a04 from the grass south of IfM Pond. Match the east end between x630 and x805 and eaves around y280. Site coordinates are approximate. The intervening workshop is absent in 2014.",
+      "archivePos": [-2105.774,-491.333],
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2093.85,-544.67],
+        "view": [-2095.344773373336,-533.7720344759966],
+        "heading": 187.81,
+        "pitch": -0.014,
+        "vfov": 63.215,
+        "zoom": 1.2469064649853712,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.044344975352288
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "3061f044224d74bac06397858becb4b7bb268a3349183f3847065d7bc3edd298",
+          "elevation": 10.424344975352287,
+          "at": "2026-12-29T01:24:34.580Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "fabad69310a47ce864c9e74f17d5c70e36e4e8d5bebcd815367903941bcec3e0",
+          "elevation": 10.424344975352287,
+          "at": "2026-12-29T02:29:40.701Z"
+        }
+      ],
+      "review": "fs-sports"
+    },
+    "finishes/a04": {
+      "name": "Cambridge University Sports Hall",
+      "targets": [
+        "w225277280",
+        "w230238089"
+      ],
+      "cameraBlock": "B449",
+      "fit": "partial",
+      "note": "Estimate the north-east corner from the timber fins on the right and pale sports hall end to their left. Geotag and optical solution disagree. The field has since changed and a low utility building can obscure the approach. Align the curved roof and front corner in the right third before grading.",
+      "archivePos": [-2105.774,-491.333],
+      "geotagShiftMetres": 49.99,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2114.8,-540.5],
+        "view": [-2114.732805241703,-529.5002052353484],
+        "heading": 179.65,
+        "pitch": -0.005,
+        "vfov": 55.5,
+        "zoom": 1.45844871371059,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.93904612898827
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "4ae2cb4aa6a675a8b67cf209f57f2617c04445f934b4f43929dd31e2e8ee56e7",
+          "elevation": 10.31904612898827,
+          "at": "2026-12-29T01:25:50.600Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "e3ef5945e696b319f2ac8b9a24d3f00a02b8bf5cde73dfe5c84bd322376e6e09",
+          "elevation": 10.31904612898827,
+          "at": "2026-12-29T01:36:33.556Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "77ca91de0000b9b5c223cfc4c7734ceb04ee97de4b5d25358931f8e08fefdf67",
+          "elevation": 10.31904612898827,
+          "at": "2026-12-29T01:50:39.821Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "77ca91de0000b9b5c223cfc4c7734ceb04ee97de4b5d25358931f8e08fefdf67",
+          "elevation": 10.31904612898827,
+          "at": "2026-12-29T02:07:34.135Z"
+        }
+      ],
+      "review": "fs-sports"
+    },
+    "finishes/fs-end": {
+      "name": "Cambridge University Sports Hall · north-east corner",
+      "targets": [
+        "w225277280"
+      ],
+      "cameraBlock": "B449",
+      "fit": "partial",
+      "note": "Detail check from beside the newer workshop w1056582517. Compare with the right third of Venables (2014). Closer than the photograph, with stronger perspective.",
+      "archivePos": [-2105.774,-491.333],
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2118.4,-512.5],
+        "view": [-2124.5112725632157,-503.353834264672],
+        "heading": 213.75,
+        "pitch": 0.126,
+        "vfov": 36.8,
+        "zoom": 2.306670025109811,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.15121417284012
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "68322ce9f9a7c847afd66d2164319e1cacc6dee751fcaaab259a369f37a431d3",
+          "elevation": 10.53121417284012,
+          "at": "2026-12-29T01:25:51.454Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "fec34e0da0ac771458ea29ed1a6bf590c5df367993d06f73e22f4f428792d710",
+          "elevation": 10.53121417284012,
+          "at": "2026-12-29T01:36:34.442Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "d3da8ed16ccfb9bc27add9da71b30ae008970d31f52e38ba8812baf5abd62329",
+          "elevation": 10.53121417284012,
+          "at": "2026-12-29T01:50:40.454Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "d3da8ed16ccfb9bc27add9da71b30ae008970d31f52e38ba8812baf5abd62329",
+          "elevation": 10.53121417284012,
+          "at": "2026-12-29T02:07:34.792Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "d3da8ed16ccfb9bc27add9da71b30ae008970d31f52e38ba8812baf5abd62329",
+          "elevation": 10.53121417284012,
+          "at": "2026-12-29T02:29:41.510Z"
+        }
+      ],
+      "review": "fs-sports"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "commons-170436369",
+  "url": "https://commons.wikimedia.org/wiki/File:At_the_corner_of_Perne_Road_and_Langham_Road_-_geograph.org.uk_-_7929514.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7929514"
+  ],
+  "page": 170436369,
+  "photographer": "John Sutton",
+  "date": "2024-11-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "6db283e44f6d0ca82ebc588191b350a2443d87adbca200e1d4943004ae6cbbfc",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/At_the_corner_of_Perne_Road_and_Langham_Road_-_geograph.org.uk_-_7929514.jpg/960px-At_the_corner_of_Perne_Road_and_Langham_Road_-_geograph.org.uk_-_7929514.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/r-e03-support-2": {
+      "name": "Langham Road",
+      "targets": [
+        "w4196885"
+      ],
+      "cameraBlock": "B726",
+      "note": "Supporting citation for Langham Road (r-e03). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e03",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [2438.11,1460.82],
+        "view": [2448.81,1463.37],
+        "heading": 103.4,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.9700000190734865
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "e50581fe4d23d4133ae3eceba222e5a36c3baa56060ef12e94faaf0c0f1ec82a",
+          "elevation": 3.3500000190734864,
+          "when": "2026-12-27T18:47:23.451Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "e50581fe4d23d4133ae3eceba222e5a36c3baa56060ef12e94faaf0c0f1ec82a",
+          "elevation": 3.3500000190734864,
+          "when": "2026-12-27T19:18:48.648Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

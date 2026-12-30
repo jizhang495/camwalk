@@ -1,0 +1,116 @@
+{
+  "id": "commons-196079263",
+  "url": "https://commons.wikimedia.org/wiki/File:Queens%E2%80%99_College,_Cambridge_-_geograph.org.uk_-_8347368.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8347368"
+  ],
+  "page": 196079263,
+  "photographer": "Alan Hughes",
+  "date": "2026-06-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "806f8cfc321a234fffdd8e8cc15013e9ae2e8f47a4a87fc69efbf6f4bcae61a8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Queens%E2%80%99_College%2C_Cambridge_-_geograph.org.uk_-_8347368.jpg/960px-Queens%E2%80%99_College%2C_Cambridge_-_geograph.org.uk_-_8347368.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "courts/ct03": {
+      "name": "Queens’ College, Fisher Gate and tower from Silver Street",
+      "targets": [
+        "w148215558",
+        "n2315743613",
+        "n1613188373",
+        "w148215658",
+        "w143469263"
+      ],
+      "cameraBlock": "B620",
+      "note": "From the Darwin side of Silver Street about 4.7 m west-northwest of the pin. Fit Fisher Gate at the left, the tower just left of centre and four stepped gables. The tower depth, lamp and planting conceal parts of the lower floors. The actual gate and projecting tower have different axes.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-198.51,305.24],
+        "view": [-204.9211554395106,296.30148301280167],
+        "heading": 324.35,
+        "pitch": 0.1821,
+        "vfov": 51.7,
+        "zoom": 1.5837634927954878,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.1940794362669527
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "28509804f272ef3fd8e7decf092ea828b11a375b58d6bd0f16278bcb7a734515",
+          "elevation": 1.5740794362669526,
+          "at": "2026-12-29T05:21:09.672Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "183e0f22923366b05d625f24a09869003ea18b4235dd88b6d9cbd899d262bc0a",
+          "elevation": 1.5740794362669526,
+          "at": "2026-12-29T05:43:04.539Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 3.1940794362669527
+        },
+        {
+          "version": "land130",
+          "sha256": "e377fcb7e36d6fdb76771c260eb35002b520242b95495790fec27b5e0ae69857",
+          "elevation": 1.5740794362669526,
+          "at": "2026-12-29T06:01:39.645Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 3.1940794362669527
+        }
+      ],
+      "review": "ct03"
+    },
+    "courts/ct03-4x": {
+      "name": "Queens’ College, Fisher Gate and the tower arch · 4×",
+      "targets": [
+        "w148215558",
+        "n2315743613",
+        "n1613188373",
+        "w148215658"
+      ],
+      "cameraBlock": "B620",
+      "fit": "control",
+      "note": "Same eye as ct03. Aim near (267, 460) in the 960 × 720 photograph. Check the brick piers, gilt silhouettes, iron leaves, green plate, side gate and plinth join. The tower’s dark round-headed light is visible above the railings at right.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-198.51,305.24],
+        "view": [-207.12227397206905,298.39684743484247],
+        "heading": 308.47,
+        "pitch": 0.0465,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.1940794362669527
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "3929b6e121a78710dd5fba9732aa099d0aeafb6b974b43e193718d9e14b04c32",
+          "elevation": 1.5740794362669526,
+          "at": "2026-12-29T05:21:10.647Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "fc84c199b60797e2d94a0f0faab6e68bbdaa53204e4e8bb448e6df8fbebd23c0",
+          "elevation": 1.5740794362669526,
+          "at": "2026-12-29T05:43:17.513Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 3.1940794362669527
+        },
+        {
+          "version": "land130",
+          "sha256": "00f16280297c4138e5fc1daa0000452f6141932ffc91640da9f6c38699501aa0",
+          "elevation": 1.5740794362669526,
+          "at": "2026-12-29T06:01:52.247Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 3.1940794362669527
+        }
+      ],
+      "review": "ct03"
+    }
+  }
+}

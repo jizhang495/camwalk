@@ -1,0 +1,340 @@
+{
+  "id": "commons-71488564",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Sidney_Street_-_View_ENE_on_the_Wisteria_of_Sidney_Sussex_College_-_Buildings_altered_in_early_19th_Century_to_the_designs_of_Sir_Jeffrey_Wyattville.jpg",
+  "page": 71488564,
+  "photographer": "Txllxt TxllxT",
+  "date": "2010-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "4354998aec171b942dc20fac98033593128bdf038fc4fe9cc48b3337ccae2035",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Cambridge_-_Sidney_Street_-_View_ENE_on_the_Wisteria_of_Sidney_Sussex_College_-_Buildings_altered_in_early_19th_Century_to_the_designs_of_Sir_Jeffrey_Wyattville.jpg/960px-thumbnail.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "landmarks/sidneywall": {
+      "name": "Sidney Sussex, Chapel Court from Sidney Street",
+      "targets": [
+        "w147458665",
+        "w147456522",
+        "w147456529"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "reference": "sidneywall",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [170.4,-331.38],
+        "view": [180.30934817893967,-336.1554391074062],
+        "heading": 64.27,
+        "pitch": 0.34,
+        "vfov": 61.199999999999996,
+        "zoom": 1.2974790784640775,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.665544016354405
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "142c30a5c83240df1b77549e80ef43197cc5186496a9df57330bbd098c915a99",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T18:56:01.576Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "efd623aaed912af5fa1e5189732a3bc4cf336027facd5f1671af4b4e3fdce0cc",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T19:01:11.696Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "dee207d9ec2e3a8b5d7735ed32764f2dc2a2690759cffd030268f83c311df41c",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T19:12:18.354Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "feb4a7522823a5cc9f6c8cf3c01e3c66e80308526fdf214af0278d13edce790d",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T19:33:55.524Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "0fc238676bdc56c970e015cf19abebe5a5ceebbf3b5fd3fe60ebde5ddae66fe9",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T20:25:50.626Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. Minor. The old planting broke the skyline more unevenly. The new broad canopy has a level lower fringe. Keep the muted bloom density and revised clock tower, vary a few trailing lengths. Bicycles obscure the photographed wall base.\nChecked sidneywall, its 1× and 4× views, sidney-low and sidney-low-4x. The clock remains visible. The low 4× now shows small attached flowers, trailing leaflets crossing the coping and less conspicuous mortar at the foot. In the matched view, mid-wall and lower-course medians are 94 / 87 / 77 and 145 / 138 / 124. The lower band's 10th–90th percentile luma range narrowed from 103–167 to 109–163, close to 115–164 in the oblique reference. Different camera angles and sunlight limit the precision of these comparisons. The stronger leaf shadows of 2010 and the simpler parapet and existing photo-projected bellcote are the main remaining differences outside the screen itself. Keep this revision."
+      }
+    },
+    "landmarks/sidneywall-1x": {
+      "name": "Sidney Sussex, Chapel Court from Sidney Street",
+      "targets": [
+        "w147458665",
+        "w147456522",
+        "w147456529"
+      ],
+      "cameraBlock": "B484",
+      "status": "Walking control",
+      "reference": "sidneywall",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [170.4,-331.38],
+        "view": [180.30934817893967,-336.1554391074062],
+        "heading": 64.27,
+        "pitch": 0.34,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.665544016354405
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5b550dee8bec74d1abaa29a446fb9877d0e25141c5736f8fcb03e7254c90fec5",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T18:56:15.402Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "ac8ccdb4d59028021bec74986984b668f3e7c3d31eb628798e99c8b128742aec",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T19:01:12.409Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "a1722613480e48de48599605cbaa7a9b586bd0c8e45572de51238a64f4fc6219",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T19:12:19.131Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "1109a39c1f608d23230d4b1315dc211ffe77804715743e5bc76e9ceed65d6b1a",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T19:33:56.301Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "680f09e1bfbd686dc8955b146937f0fb1d0db2b0fe6cb69e8327f27b20fbfa0e",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T20:25:51.936Z"
+        }
+      ]
+    },
+    "landmarks/sidneywall-4x": {
+      "name": "Sidney Sussex, Chapel Court from Sidney Street",
+      "targets": [
+        "w147458665",
+        "w147456522",
+        "w147456529"
+      ],
+      "cameraBlock": "B484",
+      "status": "Zoom control",
+      "reference": "sidneywall",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [170.4,-331.38],
+        "view": [180.30934817893967,-336.1554391074062],
+        "heading": 64.27,
+        "pitch": 0.34,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.665544016354405
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "59f3ebfadcfe14b087aa75e982cd2646028b57dbdad9fb39a664e11137ced314",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T18:56:16.083Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "e1702d8d10bbba2375b2785d5da1254d699e10fd0437e1b5580f964542a476c3",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T19:01:24.055Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "767d0b89afea53e5f7bfbc0abc663791f21d3ce281b661a5610048bc7c587738",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T19:12:30.278Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "767d0b89afea53e5f7bfbc0abc663791f21d3ce281b661a5610048bc7c587738",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T19:34:11.161Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "d046ec1056ea70c7e29513305e8916f2006588cfffe1737fe57bc13753151176",
+          "elevation": 4.0455440163544045,
+          "at": "2026-12-28T20:25:52.894Z"
+        }
+      ]
+    },
+    "landmarks/sidney-low": {
+      "name": "Sidney Sussex, Chapel Court from Sidney Street",
+      "targets": [
+        "w147458665",
+        "w147456522",
+        "w147456529"
+      ],
+      "cameraBlock": "B495",
+      "status": "Supporting angle",
+      "reference": "sidneywall",
+      "fit": "estimated",
+      "note": "Supplementary street check, not the photo lens",
+      "optics": "Optics",
+      "camera": {
+        "pos": [172.68,-332.19],
+        "view": [182.12560841599597,-337.8274179951168],
+        "heading": 59.17,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.567007251884788
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5d6459c14fadc84637a74458a24df4b2cddd1eb153e49203c5f64ba06db61fa2",
+          "elevation": 3.947007251884788,
+          "at": "2026-12-28T19:08:46.115Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "a54580cb1caa160c54013ab5b399cc2c8b19052c3b04eaf08907d821b92eda41",
+          "elevation": 3.947007251884788,
+          "at": "2026-12-28T19:13:15.487Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "15adfeaf8277d1f3a16f171f64211efc39c4104696deb5e632b5ed6b0a92d4ac",
+          "elevation": 3.947007251884788,
+          "at": "2026-12-28T19:34:12.558Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "1ec0e93a7a1593e4e5c1708ce464d15be553b0ee1f794f3fa34d938f98c09c27",
+          "elevation": 3.947007251884788,
+          "at": "2026-12-28T20:26:08.226Z"
+        }
+      ]
+    },
+    "landmarks/sidney-low-4x": {
+      "name": "Sidney Sussex, Chapel Court from Sidney Street",
+      "targets": [
+        "w147458665",
+        "w147456522",
+        "w147456529"
+      ],
+      "cameraBlock": "B495",
+      "status": "Zoom control",
+      "reference": "sidneywall",
+      "fit": "estimated",
+      "note": "Supplementary street check, not the photo lens",
+      "optics": "Optics",
+      "camera": {
+        "pos": [172.68,-332.19],
+        "view": [182.12560841599597,-337.8274179951168],
+        "heading": 59.17,
+        "pitch": 0.002,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.567007251884788
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2e3d916712c162e93cef186bc4e3c6bc3f5ab8280985371960cd4ee2792d32c0",
+          "elevation": 3.947007251884788,
+          "at": "2026-12-28T19:08:46.908Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "e1439677d8e83442c2e3b6c3e1143f407a90c350f6c08568a276c358485d312d",
+          "elevation": 3.947007251884788,
+          "at": "2026-12-28T19:13:16.287Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "278cf38b1570e20c3d24b034d13129d0d0c4c9e92a265f34c8ef5cbf54505d58",
+          "elevation": 3.947007251884788,
+          "at": "2026-12-28T19:34:13.408Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "e04d1ac96d8a106c9828041c11c1b447267c94b93fff1cd94b41f150013f357a",
+          "elevation": 3.947007251884788,
+          "at": "2026-12-28T20:26:09.432Z"
+        }
+      ]
+    },
+    "heldout-100/h-e04": {
+      "name": "Green Street",
+      "targets": [
+        "w3993026"
+      ],
+      "cameraBlock": "B495",
+      "note": "Close comparison. The game faces east-northeast across Sidney Street from the mouth of Green Street. The photo tilts up towards the same bell, stepped gables and wisteria wall, while the 2024 view looks along the paving. Strong sun and leaf shadows complicate the 2010 wall colour. The 2023 view in softer light confirms the grey-buff brick, while backlighting in 2024 makes the road reflective.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [172.68,-332.19],
+        "view": [182.13,-337.83],
+        "heading": 59.17,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.567007251884788
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "a52ca5783300332027eae271bb304ec4fe2de93ad8c0f0970ad1fa5d17c97f5a",
+          "elevation": 3.947007251884788,
+          "when": "2026-12-27T18:44:43.999Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The wall has brick courses but lacks the distinct pale joints, mottling and substantial weathered plinth. The 2024 view confirms the herringbone blocks, linear drain and rectangular paving slabs. The bright red-orange boundary wall is a clear mismatch for the weathered grey-buff masonry. Pale paving beside darker purplish blocks is plausible, though the game road looks warmer in shade.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mismatch"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

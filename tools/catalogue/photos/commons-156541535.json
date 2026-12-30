@@ -1,0 +1,228 @@
+{
+  "id": "commons-156541535",
+  "url": "https://commons.wikimedia.org/wiki/File:Histon_Rd_-_geograph.org.uk_-_7068425.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7068425"
+  ],
+  "page": 156541535,
+  "photographer": "N Chadwick",
+  "date": "2021-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.21427584271995,
+  "lon": 0.1111257373234183,
+  "recordedHeading": 292,
+  "sha256": "b0bee80c0f78568d33063668c192913a10bcd2f9f40cdf90090187948c12eeba",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Histon_Rd_-_geograph.org.uk_-_7068425.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "photo-first/p021": {
+      "name": "Histon Rd",
+      "targets": [
+        "w665264597",
+        "w363147744",
+        "w136178529"
+      ],
+      "cameraBlock": "B400-04",
+      "fit": "partial",
+      "note": "Sight across Victoria Road towards the step from Castle Hill student housing to Cranwell Court. Prince Henry Court and the 2021 traffic works leave the exact crossing point uncertain.",
+      "crop": "contain",
+      "alignment": "The paired bays of the taller Castle Hill block step down to the long range across Histon Road. The crossing is offset and the main roof planes are hidden.",
+      "light": "The bright June 2021 sky leaves the real buildings and road in deep shade. Roadworks make the exact marking layout uncertain.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 43
+      },
+      "camera": {
+        "pos": [-432.8,-1146.75],
+        "view": [-439.6701750077166,-1155.3407331097728],
+        "heading": 321.35,
+        "pitch": 0.021,
+        "vfov": 40.582,
+        "zoom": 2.0753562018365583,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 16.629524937899454
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "7f28e2d04a4951ef843dfe4ab545e6b474552b2c578f74fd5ac8b62e87965f7e",
+          "elevation": 15.009524937899453,
+          "when": "2026-12-27T21:56:02.826Z",
+          "optics": "Optics",
+          "key": "c0233347bd5a46dc89aa29eb5eb24d1207ea6017523e96f9998c0c12af63b463",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "cc6cacf01ec7b116f184143bbc534c6f3569269b55dacf25a227a72af049374c",
+          "elevation": 15.009524937899453,
+          "when": "2026-12-28T00:51:07.703Z",
+          "optics": "Optics",
+          "key": "c0233347bd5a46dc89aa29eb5eb24d1207ea6017523e96f9998c0c12af63b463",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "7f28e2d04a4951ef843dfe4ab545e6b474552b2c578f74fd5ac8b62e87965f7e",
+          "elevation": 15.009524937899453,
+          "when": "2026-12-28T05:32:04.356Z",
+          "optics": "Optics",
+          "key": "c0233347bd5a46dc89aa29eb5eb24d1207ea6017523e96f9998c0c12af63b463",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "cc6cacf01ec7b116f184143bbc534c6f3569269b55dacf25a227a72af049374c",
+          "elevation": 15.009524937899453,
+          "when": "2026-12-28T06:16:14.406Z",
+          "optics": "Optics",
+          "key": "c0233347bd5a46dc89aa29eb5eb24d1207ea6017523e96f9998c0c12af63b463",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "The paired bays of the taller Castle Hill block step down to the long range across Histon Road. The crossing is offset and the main roof planes are hidden. The bright June 2021 sky leaves the real buildings and road in deep shade. Roadworks make the exact marking layout uncertain. Brick piers and a pale base read correctly, but wide vertical panels replace brick around and between paired windows. The asphalt lacks the aggregate contrast and painted junction pattern. The revised junction still lacks the coarse aggregate and yellow box visible below the roadworks. The lower range reads golden buff in game. It is distinctly red-brown and darker than the taller block in the same light in the photograph. The road also looks pale, partly from exposure. The darker grey asphalt is closer in shade, but the lower block remains golden where the photograph shows deep red-brown beside the taller range.",
+        "before": {
+          "material": "mixed",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mismatch"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mismatch"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Give the lower range beside Castle Hill its own darker red-brown brick finish, retaining the lighter adjoining block.",
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p021": {
+      "name": "Histon Rd",
+      "targets": [
+        "w665264597",
+        "w363147744",
+        "w136178529"
+      ],
+      "cameraBlock": "B400-04",
+      "fit": "partial",
+      "note": "Sight across Victoria Road towards the step from Castle Hill student housing to Cranwell Court. Prince Henry Court and the 2021 traffic works leave the exact crossing point uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-432.8,-1146.75],
+        "view": [-439.6701750077166,-1155.3407331097728],
+        "heading": 321.35,
+        "pitch": 0.021,
+        "vfov": 40.582,
+        "zoom": 2.0753562018365583,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 16.629524937899454
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "f358a009093221f2ca76cdf71fb4438fb9cf25fcaa4f9dc11f9e40d29fdf6e9b",
+          "elevation": 15.009524937899453,
+          "when": "2026-12-28T16:00:04.433Z",
+          "optics": "Optics",
+          "key": "c0233347bd5a46dc89aa29eb5eb24d1207ea6017523e96f9998c0c12af63b463",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "f358a009093221f2ca76cdf71fb4438fb9cf25fcaa4f9dc11f9e40d29fdf6e9b",
+          "elevation": 15.009524937899453,
+          "when": "2026-12-28T16:14:48.762Z",
+          "optics": "Optics",
+          "key": "c0233347bd5a46dc89aa29eb5eb24d1207ea6017523e96f9998c0c12af63b463",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p021-close": {
+      "name": "Histon Rd",
+      "targets": [
+        "w665264597",
+        "w363147744",
+        "w136178529"
+      ],
+      "cameraBlock": "B356",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-444.05,-1197.35],
+        "view": [-455.05,-1197.35],
+        "heading": 270,
+        "pitch": 0.14,
+        "vfov": 40,
+        "zoom": 2.108213572810322,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 15.681874995827673
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "67b349d82a3042fa460239f2280cc11bcc1647f572d40fc49e4917e026912b8b",
+          "elevation": 14.061874995827672,
+          "when": "2026-12-28T16:08:45.832Z",
+          "optics": "Optics",
+          "key": "f0906e4285400dfabf436a8ecd775e4209ba3390bed6d41071a6a371d613eca0",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "67b349d82a3042fa460239f2280cc11bcc1647f572d40fc49e4917e026912b8b",
+          "elevation": 14.061874995827672,
+          "when": "2026-12-28T16:14:49.618Z",
+          "optics": "Optics",
+          "key": "f0906e4285400dfabf436a8ecd775e4209ba3390bed6d41071a6a371d613eca0",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

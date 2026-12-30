@@ -1,0 +1,197 @@
+{
+  "id": "commons-199952110",
+  "url": "https://commons.wikimedia.org/wiki/File:1331913_II_35-37,_TRINITY_STREET_Cambridge_20260523_0004.jpg",
+  "page": 199952110,
+  "photographer": "Tilman2007",
+  "date": "2026-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "bc4ffd51d95c91c4d38a725bde1fa219336756593e8644c43174fcab5904e432",
+  "repoPath": "client/public/trinity/rohan.jpg",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "landmarks/trinity37": {
+      "name": "35–37 Trinity Street, Rohan and Up & Running",
+      "targets": [
+        "w1288738592"
+      ],
+      "cameraBlock": "B495",
+      "status": "Photo reference",
+      "reference": "trinity37",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.08,-269.29],
+        "view": [42.342455575342996,-264.17333814114795],
+        "heading": 242.28,
+        "pitch": 0.4934,
+        "vfov": 80.39,
+        "zoom": 0.9081696155268979,
+        "viewSize": [640,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.74182731948793
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "8bd4b774b6770f91f0a9bc1820d17ca8368b1f2942881995d4d2f2d07db0fb3a",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T19:28:17.393Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "bb389ae269b0ecbd81d73c1c272ee1ba6204a4e29ac6ad65392922d2f1e05d79",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T19:41:22.234Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "b974520452a611cee2f53afb6552749874deb9d65b7bb9f832d798d6ec793080",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T19:55:59.809Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "945ae872b06463e1fa86de2de3047ca4ee9791a56b7e54abae722a98d09ccf0f",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T20:12:49.474Z"
+        }
+      ],
+      "review": {
+        "observation": "land14 preservation review. At 4× the dark fired-brick pattern reads as isolated clean diamonds on a pale red field. Before retained the more irregular, spreading dark brickwork. The new paired figures and shoe racks repeat, and the coats behind the arched entrance no longer show. Keep the dormer glazing.\nThe seven Land14 captures, including trinity37-gables, show the stepped panels, finials and distinct third head without a visible interruption at the verges. The 1× and 4× views from both ends show no new clipping, duplicated joinery or displacement. The gables read shallower than in the photographs. Their original centres and roof slopes are retained, and the tiny plaques remain approximate. Accepted for this batch."
+      }
+    },
+    "landmarks/trinity37-1x": {
+      "name": "35–37 Trinity Street, Rohan and Up & Running",
+      "targets": [
+        "w1288738592"
+      ],
+      "cameraBlock": "B495",
+      "status": "Walking control",
+      "reference": "trinity37",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.08,-269.29],
+        "view": [42.342455575342996,-264.17333814114795],
+        "heading": 242.28,
+        "pitch": 0.4934,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.74182731948793
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "bd3fb8fcc023256dc9402c90c428939627eee7e354f76c91cdbd1c71f5369f25",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T19:28:18.234Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "2a9824e42c3bd0875833089d124824c52f6b8e38b5eb5b9111e9de9d5733fa30",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T19:41:23.129Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "668ba39fccfa58a889ab18bf9ad1d13dabe3a4f1c8603f44c9e25b6eadba5eba",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T19:56:13.902Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "afdd2b4ef8afac54ae042cbed1fa16a9035f1b5f66e276bb6b51a0c1a6896bca",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T20:13:03.204Z"
+        }
+      ]
+    },
+    "landmarks/trinity37-4x": {
+      "name": "35–37 Trinity Street, Rohan and Up & Running",
+      "targets": [
+        "w1288738592"
+      ],
+      "cameraBlock": "B495",
+      "status": "Zoom control",
+      "reference": "trinity37",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.08,-269.29],
+        "view": [42.342455575342996,-264.17333814114795],
+        "heading": 242.28,
+        "pitch": 0.4934,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.74182731948793
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "78c18ed1e9ab613d6709e33dc7108ad8396916f31c2980371423d9a40a97c2ce",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T19:28:18.906Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "b8cdc955c2125a3add0bce1fa5c19042f793a158f6649d32bc8777bb198a33c7",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T19:41:23.846Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "4dcccedaa31bf2e5ed162f76b57e02167650904658f50c96c4fb8a82ba123fcc",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T19:56:14.605Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "4dcccedaa31bf2e5ed162f76b57e02167650904658f50c96c4fb8a82ba123fcc",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T20:13:04.198Z"
+        }
+      ]
+    },
+    "landmarks/trinity37-gables": {
+      "name": "35–37 Trinity Street, Rohan and Up & Running",
+      "targets": [
+        "w1288738592"
+      ],
+      "cameraBlock": "B495",
+      "status": "Supporting angle",
+      "reference": "trinity37",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.08,-269.29],
+        "view": [43.06932751282109,-262.9806592001385],
+        "heading": 235,
+        "pitch": 0.974,
+        "vfov": 25,
+        "zoom": 3.46118836976609,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.74182731948793
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4e8205624637eab2fe202d3f2729b91af21f41e493e1b5afbd11c6cbc1cc00c9",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T20:03:49.190Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "388eb0e59130ea12ac5828fcc67498c65c06e7cb3a5bc4ecfd4f1b43a54b5499",
+          "elevation": 4.12182731948793,
+          "at": "2026-12-28T20:13:34.057Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "commons-173040783",
+  "url": "https://commons.wikimedia.org/wiki/File:1125495_II_SIDNEY_SUSSEX_COLLEGE,_WALLS_FRONTING_SIDNEY_STREET_Cambridge_20250614_0005.jpg",
+  "page": 173040783,
+  "photographer": "Tilman2007",
+  "date": "2025-06-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "5d8c99d0af49a34912a94df430153ed7998b4aa25c06b01337a5f1506b1e10a2",
+  "repoPath": "client/public/sidney-college/range.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "architecture/c-hallrange": {
+      "name": "Sidney Sussex College, Hall Court north range above the screen from Sidney Street",
+      "targets": [
+        "w147456527"
+      ],
+      "cameraBlock": "B484",
+      "optics": "Optics",
+      "camera": {
+        "pos": [164,-347],
+        "view": [162.209096909089,-357.85323298003715],
+        "heading": 350.63,
+        "pitch": 0.3652,
+        "vfov": 20.85,
+        "zoom": 4.170586050635,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.8454023294709625
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "0d3e99f5d7985e49a65d83389bf990bc0633eff280aec1a063da8a71bfef5fff",
+          "elevation": 4.225402329470962,
+          "at": "2026-12-28T23:38:05.068Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "2e415b52387982ae1afd358098b237842f271a6d41e43b29a41bd4d92a4e8792",
+          "elevation": 4.225402329470962,
+          "at": "2026-12-28T23:52:07.500Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "e2629eb5dac545e8e7b0c6547a2f78eeb5b0626dd54d071e23a066cd339887da",
+          "elevation": 4.225402329470962,
+          "at": "2026-12-29T00:11:27.517Z"
+        }
+      ],
+      "review": "c-hallrange"
+    }
+  }
+}

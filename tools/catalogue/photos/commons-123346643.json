@@ -1,0 +1,53 @@
+{
+  "id": "commons-123346643",
+  "url": "https://commons.wikimedia.org/wiki/File:Cycle_path_-_geograph.org.uk_-_3841495.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3841495"
+  ],
+  "page": 123346643,
+  "photographer": "N Chadwick",
+  "date": "2013-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "aaab303f8d7121240fdc719d5607c248ea741159ecd1585c7dccfb02d338f1e7",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Cycle_path_-_geograph.org.uk_-_3841495.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "heldout-100/r-e10-support-1": {
+      "name": "Cycle path behind Tesco",
+      "targets": [
+        "w3875402"
+      ],
+      "cameraBlock": "B414",
+      "note": "Supporting citation for Cycle path behind Tesco (r-e10). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e10",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1750.52,-918.49],
+        "view": [1760.36,-913.57],
+        "heading": 116.57,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.992989226877715
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "75dbeca20a5d311de29948614b0d0a2a0170b7976db984c42e5ca965bef6e484",
+          "elevation": 3.3729892268777153,
+          "when": "2026-12-27T18:47:35.577Z"
+        }
+      ]
+    }
+  }
+}

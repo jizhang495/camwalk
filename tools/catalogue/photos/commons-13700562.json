@@ -1,0 +1,72 @@
+{
+  "id": "commons-13700562",
+  "url": "https://commons.wikimedia.org/wiki/File:Derelict_K6_on_Queen%27s_Road_-_geograph.org.uk_-_1006224.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1006224"
+  ],
+  "page": 13700562,
+  "photographer": "Keith Edkins",
+  "date": "2008-10-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "4e15c84ddb0b513e18f74db2545d2507d3fb02757ba42961dac2f4429d67a1be",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/25/Derelict_K6_on_Queen%27s_Road_-_geograph.org.uk_-_1006224.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "heldout-100/h-w13": {
+      "name": "Queen's Road (shared-use path)",
+      "targets": [
+        "w80993449"
+      ],
+      "cameraBlock": "B538-05",
+      "note": "Partial overlap. The photo looks north from the Burrell’s Walk crossing, back up the west path that the game follows south. The red phone box beside the crossing pins down the shared stretch. Autumn light is softer and warmer in the photo. The game has deeper tree shadows and greener leaves, so the shaded path is a poor exposure reference.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-437.43,-249.66],
+        "view": [-436.25,-238.72],
+        "heading": 173.84,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.0242570943385365
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "02eb407705ec7da6cf2253f1c3257125109ffe90213a04e5bc3a2fef38e41eee",
+          "elevation": 2.4042570943385364,
+          "when": "2026-12-27T18:45:44.492Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "match",
+        "colour": "match",
+        "observation": "Both show continuous fine asphalt on the road and shared path, with a grassy strip and leaf litter. The game omits the low rail on this side and opens up the clipped hedge seen again in 2017. The muted grey road and path, green verge and red kiosk agree broadly, with a slightly cooler path in game shade. No college buildings were assessed.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

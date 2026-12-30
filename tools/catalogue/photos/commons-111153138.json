@@ -1,0 +1,176 @@
+{
+  "id": "commons-111153138",
+  "url": "https://commons.wikimedia.org/wiki/File:3_Clarkson_Road,_Cambridge.jpg",
+  "page": 111153138,
+  "photographer": "Smb1001",
+  "date": "2021-10-16 16:51:24",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "originalSize": [960,720],
+  "sha256": "efb8d4618b6b5eea4f47763b4d873385c3aec59b67cb2923970a46d6a5ddcf2e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/3_Clarkson_Road%2C_Cambridge.jpg/960px-3_Clarkson_Road%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "finishes/f09": {
+      "name": "3 Clarkson Road, Cambridge",
+      "targets": [
+        "w113148068",
+        "w3997929"
+      ],
+      "cameraBlock": "B469",
+      "fit": "close",
+      "note": "Southwest at the opening between the roadside hedges, looking over the gravel drive. The narrow vertical slit, projecting boarded corner, horizontal upper window, white screen marked 3 and dark entrance identify the 1958 house. Late sun and canopy change the exposure.",
+      "archivePos": [-900.509,-544.895],
+      "latitude": 52.208897,
+      "longitude": 0.104328,
+      "recordedHeading": "",
+      "geotagShiftMetres": 1.75,
+      "authoringOverlap": "client/src/three/regional/places/clarkson.ts",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-899.04,-545.85],
+        "view": [-906.5546095850824,-537.8169032880347],
+        "heading": 223.09,
+        "pitch": 0.0423,
+        "vfov": 52.26,
+        "zoom": 1.5642356345911257,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.330783842802047
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "4ce09ad1587e373f7807b307b1801d1ce913acc88047207e3a490dfad9703f0a",
+          "elevation": 5.710783842802047,
+          "at": "2026-12-29T01:33:00.115Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "b9ee602b5f8d61318ac21aa938b8dad3a5ef1c9d1f6bea53b9a0febb9f403633",
+          "elevation": 5.710783842802047,
+          "at": "2026-12-29T01:44:53.051Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "1bca9ce31dce03903a77afbfefe4a0a6b3b0957bef7a907f5b427ef521f25c47",
+          "elevation": 5.710783842802047,
+          "at": "2026-12-29T02:00:11.229Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "d4cb7b53485aa48b0e6fd3630d887526554c21c199567419d1f47fce9dd23003",
+          "elevation": 5.710783842802047,
+          "at": "2026-12-29T02:20:20.619Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "a14c52fbf8989e05634ce8838b28f0870f9878726c55b96853e29ff2114cdefe",
+          "elevation": 5.710783842802047,
+          "at": "2026-12-29T02:40:11.383Z"
+        }
+      ],
+      "review": "f09"
+    },
+    "finishes/f09-4x": {
+      "name": "3 Clarkson Road, Cambridge",
+      "targets": [
+        "w113148068",
+        "w3997929"
+      ],
+      "cameraBlock": "B469",
+      "fit": "close",
+      "note": "Walking camera, retargeted 4× detail. Same photograph for orientation only.",
+      "control": true,
+      "archivePos": [-900.509,-544.895],
+      "latitude": 52.208897,
+      "longitude": 0.104328,
+      "recordedHeading": "",
+      "geotagShiftMetres": 1.75,
+      "authoringOverlap": "client/src/three/regional/places/clarkson.ts",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-899.04,-545.85],
+        "view": [-906.693661942412,-537.9492747882695],
+        "heading": 224.09,
+        "pitch": -0.246,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.330783842802047
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "02d76932b4c7afc0a5162e25a6b0570663670c82439f146509b95d09bf75865a",
+          "elevation": 5.710783842802047,
+          "at": "2026-12-29T01:53:13.003Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "02e5305a931d05948910ac0c3f52b2852f61574374edad039e3a8717db24ea2f",
+          "elevation": 5.710783842802047,
+          "at": "2026-12-29T01:57:39.909Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "4844c68da27dd33943edf60e8bc3d2d1a77d8c29ffc3946bf9f012c232728678",
+          "elevation": 5.710783842802047,
+          "at": "2026-12-29T02:01:50.662Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "fe49ec86c497509dfae127428c4859bae9a56393d258642b8c85c9e31f7cb070",
+          "elevation": 5.710783842802047,
+          "at": "2026-12-29T02:20:19.527Z"
+        }
+      ],
+      "review": "f09-4x"
+    },
+    "finishes/fcl-gate": {
+      "name": "3 Clarkson Road, Cambridge",
+      "targets": [
+        "w113148068",
+        "w3997929"
+      ],
+      "cameraBlock": "B469",
+      "fit": "close",
+      "note": "Walking control only. West edge of the garden entrance, checking the new branches and drive. Original image for context.",
+      "control": true,
+      "archivePos": [-900.509,-544.895],
+      "latitude": 52.208897,
+      "longitude": 0.104328,
+      "recordedHeading": "",
+      "geotagShiftMetres": 1.75,
+      "authoringOverlap": "client/src/three/regional/places/clarkson.ts",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-900.44,-546.02],
+        "view": [-904.3820474449983,-535.7506153085308],
+        "heading": 201,
+        "pitch": -0.032,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.29565909385681
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "8cfc872028beec211c9c82d43195791f4e63a5ea131e09dfe40ba4b02dbbde24",
+          "elevation": 5.67565909385681,
+          "at": "2026-12-29T02:30:30.849Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "01cf6d0d76fb606f0c4a22746c536748d1c2532b7091f8382a3a75d9f11f3ade",
+          "elevation": 5.67565909385681,
+          "at": "2026-12-29T02:32:37.663Z"
+        }
+      ],
+      "review": "f09-4x"
+    }
+  }
+}

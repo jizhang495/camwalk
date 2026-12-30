@@ -1,0 +1,72 @@
+{
+  "id": "commons-142891548",
+  "url": "https://commons.wikimedia.org/wiki/File:Trinity_College_Bridge_and_The_Avenue_-_geograph.org.uk_-_5997944.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5997944"
+  ],
+  "page": 142891548,
+  "photographer": "John Sutton",
+  "date": "2018-12-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "9b805946acdbaacfc76cfa5b101b259a969332083fc058f5765ab94326b881b7",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/72/Trinity_College_Bridge_and_The_Avenue_-_geograph.org.uk_-_5997944.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "heldout-100/h-w18": {
+      "name": "The Avenue",
+      "targets": [
+        "w218221811"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "Partial overlap. The camera looks northwest across the lawn south of the westbound approach. The branching bank path, bridge parapets and double row of trees locate the shared stretch. Low December sun brightens the stone through bare branches. In game the trees are in leaf and most of the approach is shaded.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-219.5,-293.21],
+        "view": [-230.43,-294.48],
+        "heading": 276.63,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.8503125776350506
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "b09e9ebdeac3d11ba8e7a391d882d78d34e38564fb50de2cfc149fa3fa09ad25",
+          "elevation": 2.2303125776350505,
+          "when": "2026-12-27T18:48:34.673Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "match",
+        "colour": "match",
+        "observation": "The pale stone parapets, smooth dark bridge deck and close-cut turf are convincing at this distance. The side path has more obvious slab joints in game, and the photo hides most of the near road. Both show creamy stone well above the grey deck in brightness and green lawn beside it. The real grass looks yellower in direct sun.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

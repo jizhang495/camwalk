@@ -1,0 +1,29 @@
+{
+  "id": "commons-152824493",
+  "url": "https://commons.wikimedia.org/wiki/File:Royal_Albert_Homes_-_geograph.org.uk_-_6729488.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6729488"
+  ],
+  "page": 152824493,
+  "photographer": "N Chadwick",
+  "date": "2019-11-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.192931445978,
+  "lon": 0.13308606369519,
+  "sha256": "f926482713d16b2eefe49b61aaf95a5d11f52c10e021b8f3f525dee92455d024",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/12/Royal_Albert_Homes_-_geograph.org.uk_-_6729488.jpg",
+  "width": 1024,
+  "height": 685,
+  "views": {
+    "context/albert-6729488": {
+      "name": "Royal Albert Homes",
+      "targets": [
+        "w105301820"
+      ],
+      "note": "End of the main range and pale masonry.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "commons-106074561",
+  "url": "https://commons.wikimedia.org/wiki/File:Madingley_Road_-_geograph.org.uk_-_2076288.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2076288"
+  ],
+  "page": 106074561,
+  "photographer": "John Firth",
+  "date": "2010-09-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.2104817162006,
+  "lon": 0.11226305854675298,
+  "recordedHeading": 90,
+  "sha256": "8bf88d652bd1831e706440391dd9bfc3aa09bff84c28da8f60ab0a3fc1094b50",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Madingley_Road_-_geograph.org.uk_-_2076288.jpg",
+  "width": 640,
+  "height": 477,
+  "views": {
+    "photo-first/p005": {
+      "name": "Madingley Road",
+      "targets": [
+        "w1133599739"
+      ],
+      "cameraBlock": "B430",
+      "fit": "unverified",
+      "note": "The pin faces Westminster College at close range. Try the north verge of Madingley Road looking along the traffic lanes toward the bend. The hedge, crossing island and striped gate piers do not locate the exact stretch.",
+      "crop": "contain",
+      "alignment": "The striped gateposts, signal island and enclosing trees cannot be located in the game view towards the junction. The bearings differ by 42 degrees.",
+      "light": "The hazy 2010 photograph has dense early autumn cover, while the junction is in open daylight.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 8
+      },
+      "camera": {
+        "pos": [-435.7,-710],
+        "view": [-427.52540691974866,-702.6395633300525],
+        "heading": 132,
+        "pitch": 0.077,
+        "vfov": 19,
+        "zoom": 4.585365270632431,
+        "viewSize": [1180,879],
+        "eyeHeight": 1.62,
+        "eyeY": 5.913873513373098
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "3e4ec3967145e1d9a081994d3012f157d64753f1681f9f89876594b842bcedef",
+          "elevation": 4.293873513373098,
+          "when": "2026-12-27T21:55:32.016Z",
+          "optics": "Optics",
+          "key": "37150cd02fb438428ed2c66db16ac6bd42ffabad3d9906d8036df2d6722a462e",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "a3f87a08159674541a70c8997a4b667e4c9ca2e8cb9de84759ed2407f333706b",
+          "elevation": 4.293873513373098,
+          "when": "2026-12-28T00:50:23.209Z",
+          "optics": "Optics",
+          "key": "37150cd02fb438428ed2c66db16ac6bd42ffabad3d9906d8036df2d6722a462e",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "cd4c4e4c98f032b1b3a5199a6942fc54f61d90ad4357cd1ee87d417bf6997735",
+          "elevation": 4.293873513373098,
+          "when": "2026-12-28T05:31:20.890Z",
+          "optics": "Optics",
+          "key": "37150cd02fb438428ed2c66db16ac6bd42ffabad3d9906d8036df2d6722a462e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "d856e3d6a32d275ca41afda4f053260c0957787c05ba1658d871dec2e2a49649",
+          "elevation": 4.293873513373098,
+          "when": "2026-12-28T06:15:28.322Z",
+          "optics": "Optics",
+          "key": "37150cd02fb438428ed2c66db16ac6bd42ffabad3d9906d8036df2d6722a462e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "unverified",
+        "colour": "unverified",
+        "observation": "The striped gateposts, signal island and enclosing trees cannot be located in the game view towards the junction. The bearings differ by 42 degrees. The hazy 2010 photograph has dense early autumn cover, while the junction is in open daylight. Both show a smooth carriageway, but the crossing and brick boundary cannot establish a common stretch. No shared roof is visible. The revised carriageway still lacks a corresponding signal island to identify the photographed stretch. The shaded brick and narrow glimpses of grey road lack identifiable counterparts for a daylight comparison. The rendered road is darker, but the different junction view prevents a colour comparison.",
+        "before": {
+          "material": "unverified",
+          "colour": "unverified",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "",
+        "changed": true,
+        "fit": "unverified"
+      }
+    }
+  }
+}

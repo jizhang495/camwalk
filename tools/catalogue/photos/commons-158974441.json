@@ -1,0 +1,489 @@
+{
+  "id": "commons-158974441",
+  "url": "https://commons.wikimedia.org/wiki/File:Devonshire_Road,_rain_soon_-_geograph.org.uk_-_7328404.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7328404"
+  ],
+  "page": 158974441,
+  "photographer": "John Sutton",
+  "date": "2022-11-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.196179543718536,
+  "lon": 0.13748523364620696,
+  "recordedHeading": 292,
+  "sha256": "e6335846019ccc00e6337f956195590609275b1e5fc76f4105b3e38185ea8db6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/af/Devonshire_Road%2C_rain_soon_-_geograph.org.uk_-_7328404.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "photo-first/p030": {
+      "name": "Devonshire Road, rain soon",
+      "targets": [
+        "w3217814",
+        "w416387004",
+        "w4276098"
+      ],
+      "cameraBlock": "B690",
+      "fit": "close",
+      "note": "Step back towards the Carter Bridge ramp to show the bend beside the Devonshire Road terrace. Fit the red gable on the left and the receding chimneys on the right.",
+      "crop": "contain",
+      "alignment": "The red end gable, right-hand terrace, chimney row and bend beside the ramp align. The game is set farther back with a different verge and kerb layout.",
+      "light": "Warm low November 2022 sun against storm clouds makes the real street unusually golden. The game has cooler, more even light. Compare differences between neighbouring finishes.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 10
+      },
+      "camera": {
+        "pos": [1365.6,869.7],
+        "view": [1356.8731132567964,863.0036242809041],
+        "heading": 307.5,
+        "pitch": 0.087,
+        "vfov": 49.25,
+        "zoom": 1.674057260897835,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 12.188447883129118
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "10f6bc74000ed593ca79eaff19c99d9173908ad7cb4a54d150813463f70e7f8d",
+          "elevation": 10.568447883129117,
+          "when": "2026-12-27T21:56:27.252Z",
+          "optics": "Optics",
+          "key": "62ea460dca1ab9e62d8f9df9fcf337884321a5488c0bec4471ef79935c89e017",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "e3e2c6a315a9b471853d04256a10f0ad3963559a3fc61367bf4273682b0a310d",
+          "elevation": 10.568447883129117,
+          "when": "2026-12-28T00:51:27.020Z",
+          "optics": "Optics",
+          "key": "62ea460dca1ab9e62d8f9df9fcf337884321a5488c0bec4471ef79935c89e017",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "3289c7dbe0d6986cceb8331d6d0b1aa09e1bb6dc23cf90f13da70e7de529c336",
+          "elevation": 10.568447883129117,
+          "when": "2026-12-28T05:32:23.810Z",
+          "optics": "Optics",
+          "key": "62ea460dca1ab9e62d8f9df9fcf337884321a5488c0bec4471ef79935c89e017",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "ed432ff9544f36371c9c3c6c41d0bba7bc4668427c0437763d0812fde2487ce3",
+          "elevation": 10.568447883129117,
+          "when": "2026-12-28T06:16:33.502Z",
+          "optics": "Optics",
+          "key": "62ea460dca1ab9e62d8f9df9fcf337884321a5488c0bec4471ef79935c89e017",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The red end gable, right-hand terrace, chimney row and bend beside the ramp align. The game is set farther back with a different verge and kerb layout. Warm low November 2022 sun against storm clouds makes the real street unusually golden. The game has cooler, more even light. Compare differences between neighbouring finishes. Brick, painted bays, paired arches and slate courses are present, but the same stock finish repeats across several distinct fronts and the roof lacks patch repairs. The left cycle path loses its dividing line and the adjacent walking strip gains slab joints. The revised cycle strip still runs beside grass and flags where the photograph shows a continuous walking surface separated by a fine line. The red gable is credible. The near terrace lacks the darker brown and cream alternation and the roof is uniformly blue-grey. The reddish cycle strip and lighter walkway become similar pale greys. The darker strip contrasts better with the walkway but still shares the cool road grey and lacks the reddish tone visible even in shade.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "mixed",
+              "mixed"
+            ],
+            "ground": [
+              "mismatch",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "mismatch",
+            "mismatch"
+          ]
+        },
+        "priority": "Separate the muted red cycle surface and continuous walking strip at the Carter Bridge ramp with the thin contrasting line visible beside Devonshire Road.",
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Warm late afternoon with low sun. Away from yellow line and tree shadows.",
+            "light": "sun",
+            "photo": {
+              "frames": [
+                [670,676,896,731]
+              ],
+              "rgb": [160,141,118]
+            },
+            "clean": {
+              "frames": [
+                [687,602,886,656]
+              ],
+              "rgb": [151,144,142],
+              "de00": 9.6
+            },
+            "paced": {
+              "frames": [
+                [687,602,886,656]
+              ],
+              "rgb": [124,122,124],
+              "de00": 14.56
+            }
+          }
+        ]
+      }
+    },
+    "regional-second/p030": {
+      "name": "Devonshire Road, rain soon",
+      "targets": [
+        "w3217814",
+        "w416387004",
+        "w4276098"
+      ],
+      "cameraBlock": "B690",
+      "fit": "close",
+      "note": "Step back towards the Carter Bridge ramp to show the bend beside the Devonshire Road terrace. Fit the red gable on the left and the receding chimneys on the right.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1365.6,869.7],
+        "view": [1356.8731132567964,863.0036242809041],
+        "heading": 307.5,
+        "pitch": 0.087,
+        "vfov": 49.25,
+        "zoom": 1.674057260897835,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 12.188447883129118
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "218a39faf7bc1ea5218e47127100652f280a44c7b9fab024814277c39067e2fa",
+          "elevation": 10.568447883129117,
+          "when": "2026-12-28T15:42:46.757Z",
+          "optics": "Optics",
+          "key": "62ea460dca1ab9e62d8f9df9fcf337884321a5488c0bec4471ef79935c89e017",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "ec9734667b873d85e3df2a21324147bc865b780037b50c7f847c256630914ce5",
+          "elevation": 10.568447883129117,
+          "when": "2026-12-28T16:14:52.338Z",
+          "optics": "Optics",
+          "key": "62ea460dca1ab9e62d8f9df9fcf337884321a5488c0bec4471ef79935c89e017",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p030-1x": {
+      "name": "Devonshire Road, rain soon",
+      "targets": [
+        "w3217814",
+        "w416387004",
+        "w4276098"
+      ],
+      "cameraBlock": "B690",
+      "fit": "close",
+      "note": "Step back towards the Carter Bridge ramp to show the bend beside the Devonshire Road terrace. Fit the red gable on the left and the receding chimneys on the right.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1365.6,869.7],
+        "view": [1356.8731132567964,863.0036242809041],
+        "heading": 307.5,
+        "pitch": 0.087,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.188447883129118
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "b8eb7038ec3b08be64833b5c13b46ed8a49bfe7b9669df837a4d0904982193b1",
+          "elevation": 10.568447883129117,
+          "when": "2026-12-28T15:43:13.720Z",
+          "optics": "Optics",
+          "key": "d9019178fcac38445868470e001a036e1608bdfa32ac649ee38d7b4966d4540c",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "854664daef0f9671063c46d6a9c7f4e7fc496eb0ad0488a2a988d61dfd0d0f38",
+          "elevation": 10.568447883129117,
+          "when": "2026-12-28T16:14:53.180Z",
+          "optics": "Optics",
+          "key": "d9019178fcac38445868470e001a036e1608bdfa32ac649ee38d7b4966d4540c",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p030-4x": {
+      "name": "Devonshire Road, rain soon",
+      "targets": [
+        "w3217814",
+        "w416387004",
+        "w4276098"
+      ],
+      "cameraBlock": "B690",
+      "fit": "close",
+      "note": "Step back towards the Carter Bridge ramp to show the bend beside the Devonshire Road terrace. Fit the red gable on the left and the receding chimneys on the right.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1365.6,869.7],
+        "view": [1356.8731132567964,863.0036242809041],
+        "heading": 307.5,
+        "pitch": 0.087,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.188447883129118
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "5a6b0d0a35d2a3e7c2679456e7c1f8042b3393b3dd209cafe0dd34d57d9269d0",
+          "elevation": 10.568447883129117,
+          "when": "2026-12-28T15:43:14.395Z",
+          "optics": "Optics",
+          "key": "03380833e980df9c1ff0e9e482b36ed4130883efeca17d8258b90010eec33104",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "33d637d3ed0e075c890b258853c07088f669ad81de1e9981dbb2a0f230b03ba7",
+          "elevation": 10.568447883129117,
+          "when": "2026-12-28T16:14:53.847Z",
+          "optics": "Optics",
+          "key": "03380833e980df9c1ff0e9e482b36ed4130883efeca17d8258b90010eec33104",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p030-reverse": {
+      "name": "Devonshire Road, rain soon",
+      "targets": [
+        "w3217814",
+        "w416387004",
+        "w4276098"
+      ],
+      "cameraBlock": "B690",
+      "fit": "close",
+      "note": "Return towards Devonshire Road",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1355.45,867.05],
+        "view": [1366.3680076680546,868.3905627774566],
+        "heading": 97,
+        "pitch": -0.24,
+        "vfov": 65,
+        "zoom": 1.20446210596358,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 12.241261687278751
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "899fc55dcf14bd47414a227f3a74bc0ee38f3c86b5255faedfacab6d41a48cca",
+          "elevation": 10.62126168727875,
+          "when": "2026-12-28T15:48:09.619Z",
+          "optics": "Optics",
+          "key": "2e65687666be1205f62df1bb964116086771eea883a1cf9fec0f705d04e1830a",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "5842420ff5d68bfe577642a65b311e451a1f14ca8305b7b039b4de1b41badabc",
+          "elevation": 10.62126168727875,
+          "when": "2026-12-28T16:14:54.684Z",
+          "optics": "Optics",
+          "key": "2e65687666be1205f62df1bb964116086771eea883a1cf9fec0f705d04e1830a",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p030-walk1": {
+      "name": "Devonshire Road, rain soon",
+      "targets": [
+        "w3217814",
+        "w416387004",
+        "w4276098"
+      ],
+      "cameraBlock": "B690",
+      "fit": "close",
+      "note": "Supplementary angle for qualitative review",
+      "crop": "contain",
+      "groundProbe": {
+        "before": 10.625793552162552,
+        "after": 10.560720168948173
+      },
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1366.85,867.43],
+        "view": [1355.9854282534534,865.7092208845575],
+        "heading": 279,
+        "pitch": -0.275,
+        "vfov": 68,
+        "zoom": 1.137609042464051,
+        "viewSize": [1100,733],
+        "eyeHeight": 1.62,
+        "eyeY": 12.245793552162553
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "98da4d1c01414c6e97d740f8a9a91a0c274fd3f7a33561cb9b8cda1b0d286543",
+          "elevation": 10.625793552162552,
+          "when": "2026-12-28T15:54:58.744Z",
+          "optics": "Optics",
+          "key": "19d08cde457143e14bbaa528399f8393530620b0c9ed97d59e233155a5ac0162",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region4",
+          "sha256": "2b042dc6d4782523371523ae0a04a23c370913ccc1a37f9a565450cd4c183bb5",
+          "elevation": 10.625793552162552,
+          "when": "2026-12-28T16:23:58.238Z",
+          "optics": "Optics",
+          "key": "19d08cde457143e14bbaa528399f8393530620b0c9ed97d59e233155a5ac0162",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p030-walk2": {
+      "name": "Devonshire Road, rain soon",
+      "targets": [
+        "w3217814",
+        "w416387004",
+        "w4276098"
+      ],
+      "cameraBlock": "B690",
+      "fit": "close",
+      "note": "Supplementary angle for qualitative review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1355.73,865.6],
+        "view": [1345.2106476844067,862.3839112480499],
+        "heading": 287,
+        "pitch": -0.284,
+        "vfov": 65,
+        "zoom": 1.20446210596358,
+        "viewSize": [1100,733],
+        "eyeHeight": 1.62,
+        "eyeY": 12.225042740106591
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "deccbdce368752b9ed205cd503bdb1d7a457b43b96ac6d3cb8be8a4e7b698988",
+          "elevation": 10.60504274010659,
+          "when": "2026-12-28T15:54:59.434Z",
+          "optics": "Optics",
+          "key": "9b9f9411995abab8a6023dc1d1fd617975cace4945a928eab4926c1084db55bb",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "5d045bb3db75c881e66b35c6f102fefa8b88f367ef1a565fafc0c6aa3ef5ada2",
+          "elevation": 10.60504274010659,
+          "when": "2026-12-28T16:14:56.973Z",
+          "optics": "Optics",
+          "key": "9b9f9411995abab8a6023dc1d1fd617975cace4945a928eab4926c1084db55bb",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p030-strip": {
+      "name": "Devonshire Road, rain soon",
+      "targets": [
+        "w3217814",
+        "w416387004",
+        "w4276098"
+      ],
+      "cameraBlock": "B690",
+      "fit": "close",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1341.3,862.05],
+        "view": [1352.0180707126376,864.5244615977824],
+        "heading": 103,
+        "pitch": -0.32,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.276405095458035
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "ae826a4626b3bcdbca231a3236cac9b954e99c97e5b9939c37fb49455aa61ea9",
+          "elevation": 10.656405095458034,
+          "when": "2026-12-28T16:08:55.673Z",
+          "optics": "Optics",
+          "key": "8a15d3af720375e1a198671376bf034fa73422ab70fc4ff3cbc75fa8b5d8125b",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "510aa80022f804ee180a898dde32825b0e889768c15782abd8522c6570154717",
+          "elevation": 10.656405095458034,
+          "when": "2026-12-28T16:14:55.465Z",
+          "optics": "Optics",
+          "key": "8a15d3af720375e1a198671376bf034fa73422ab70fc4ff3cbc75fa8b5d8125b",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

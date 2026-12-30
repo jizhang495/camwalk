@@ -1,0 +1,118 @@
+{
+  "id": "commons-151127925",
+  "url": "https://commons.wikimedia.org/wiki/File:Hills_Road_Bridge_-_geograph.org.uk_-_6538019.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6538019"
+  ],
+  "page": 151127925,
+  "photographer": "N Chadwick",
+  "date": "2019-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "66d024a1728bdb74087883f1967718eeabfbb63f7a0862aa9b0ed252f8329553",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/03/Hills_Road_Bridge_-_geograph.org.uk_-_6538019.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-n/nu08": {
+      "name": "Hills Road Bridge",
+      "targets": [
+        "w53664089",
+        "w1558210078",
+        "w89356182",
+        "w89356175",
+        "w507356339",
+        "w45675963"
+      ],
+      "cameraBlock": "B759",
+      "note": "Looking northeast from the shared path beneath Hills Road towards the station. Match the busway opening, dash bend and signal-box gable. Telephoto fit estimated from the signed clearance and surveyed deck. Allow for raised game terrain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1166.7,1515.95],
+        "view": [1172.2878838547538,1506.475003745342],
+        "heading": 30.53,
+        "pitch": 0.0302,
+        "vfov": 16.2,
+        "zoom": 5.3915204349674095,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 11.663751282691955
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "8e335638b930e4d4e7fc587cee39a1923a5a76fa25ba9d32f3e9c7d436c4634d",
+          "elevation": 10.043751282691954,
+          "at": "2026-12-29T14:32:01.345Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "6bcb4705f440b57d9b2d923af35cc2cb34f60cd891e0cc75ae2147bc6b23c425",
+          "elevation": 10.043751282691954,
+          "at": "2026-12-29T14:46:50.452Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 11.663751282691955
+        },
+        {
+          "version": "land163",
+          "sha256": "5fa49eb66680616e60827028c5c5fad5738e653ef99a3b23af53aeb1d06f893c",
+          "elevation": 10.043751282691954,
+          "at": "2026-12-29T15:03:58.029Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 11.663751282691955
+        }
+      ],
+      "review": "nu08"
+    },
+    "streets-n/nu08-4x": {
+      "name": "Hills Road Bridge · 4×",
+      "targets": [
+        "w53664089",
+        "w1558210078",
+        "w89356182",
+        "w89356175",
+        "w507356339",
+        "w45675963"
+      ],
+      "cameraBlock": "B759",
+      "note": "Fixed 4× is wider than the telephoto source. Centre the busway beam, brick parapet, splayed abutments and both mouths from the same path.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1166.7,1515.95],
+        "view": [1171.5565643807092,1506.0801579335825],
+        "heading": 26.2,
+        "pitch": 0.045,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 11.663751282691955
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "15075195c0fe42052a05118dda30540905c7c6c9fb7c5fe6a51ebc299294795d",
+          "elevation": 10.043751282691954,
+          "at": "2026-12-29T14:32:02.219Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "5bdbad0bae68db0b738e5a64bfde11d7f564ffcf5be71c100701883acd409230",
+          "elevation": 10.043751282691954,
+          "at": "2026-12-29T14:46:51.397Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 11.663751282691955
+        },
+        {
+          "version": "land163",
+          "sha256": "1427352763357b1d6e31bc8cedf5a56f57a997e8c3b7ec4878f02d9cd1cca9f5",
+          "elevation": 10.043751282691954,
+          "at": "2026-12-29T15:03:58.958Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 11.663751282691955
+        }
+      ],
+      "review": "nu08"
+    }
+  }
+}

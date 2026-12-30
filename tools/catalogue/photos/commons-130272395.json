@@ -1,0 +1,76 @@
+{
+  "id": "commons-130272395",
+  "url": "https://commons.wikimedia.org/wiki/File:Path_behind_Tesco_-_geograph.org.uk_-_4588815.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4588815"
+  ],
+  "page": 130272395,
+  "photographer": "Hugh Venables",
+  "date": "2015-05-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "b2af1a16fd8fdf3616ee52088f6f085988c3c0d79296a56b5d90700383f7999e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Path_behind_Tesco_-_geograph.org.uk_-_4588815.jpg/960px-Path_behind_Tesco_-_geograph.org.uk_-_4588815.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/r-e10": {
+      "name": "Cycle path behind Tesco",
+      "targets": [
+        "w3875402",
+        "w3875404"
+      ],
+      "cameraBlock": "B414",
+      "note": "Partial overlap. The photo looks southwest along the branch behind Tesco. Its timber corner and long rear elevation face the fork on the right of the east-southeast game view. Direct sun brightens the photographed panels. Even allowing for shade in the game, the difference extends across the whole wall. The listed building IDs are likely wall positions from the original plan projection, not surveyed identifications.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "candidateBuildings": [
+        "w3875404"
+      ],
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1750.52,-918.49],
+        "view": [1760.36,-913.57],
+        "heading": 116.57,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.992989226877715
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "75dbeca20a5d311de29948614b0d0a2a0170b7976db984c42e5ca965bef6e484",
+          "elevation": 3.3729892268777153,
+          "when": "2026-12-27T18:47:35.577Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The 2015 photo shows large smooth panels beside vertical timber boards. The game uses brick bays with high dark openings, and the photographed branch cannot verify the foreground path. The rear wall reads red-brown beneath a pale band in the game. The photo shows a largely white face with grey timber, though a later refit remains possible.",
+        "surfaces": {
+          "wall": {
+            "material": "mismatch",
+            "colour": "mismatch"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "unverified",
+            "colour": "unverified"
+          }
+        }
+      }
+    }
+  }
+}

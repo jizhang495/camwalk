@@ -1,0 +1,53 @@
+{
+  "id": "commons-152588127",
+  "url": "https://commons.wikimedia.org/wiki/File:Hobson_Street_on_a_December_morning_-_geograph.org.uk_-_6699902.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6699902"
+  ],
+  "page": 152588127,
+  "photographer": "John Sutton",
+  "date": "2020-12-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "f98e21b9d93a751c27ff82210e411a98df7286c70e51e3a6ae05fd7cde62e4c8",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Hobson_Street_on_a_December_morning_-_geograph.org.uk_-_6699902.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "heldout-100/h-e06-support-1": {
+      "name": "Hobson Street",
+      "targets": [
+        "w80997314"
+      ],
+      "cameraBlock": "B492",
+      "note": "Supporting citation for Hobson Street (h-e06). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-e06",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [271.99,-290.57],
+        "view": [269.48,-301.28],
+        "heading": 346.81,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.72900589466095
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "9a8b2317a4321640aae051c3ce9c880ce7f083414d24b65c6b4e4a42ae350a4c",
+          "elevation": 3.1090058946609496,
+          "when": "2026-12-27T18:45:13.314Z"
+        }
+      ]
+    }
+  }
+}

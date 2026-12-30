@@ -1,0 +1,66 @@
+{
+  "id": "commons-123451983",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_House_-_geograph.org.uk_-_3854591.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3854591"
+  ],
+  "page": 123451983,
+  "photographer": "N Chadwick",
+  "date": "2013-10-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "bc45abef4a802b1fe5437e146dc268a9f5617b21778c196ca462e3aed9e45dc9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0f/St_Andrew%27s_House_-_geograph.org.uk_-_3854591.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "cambridgewalks/jx11-door": {
+      "name": "St Andrew’s House, No. 59 from the west kerb",
+      "targets": [
+        "w1039073567",
+        "n1618950680",
+        "n301281531",
+        "n20922150"
+      ],
+      "cameraBlock": "B548-U4",
+      "note": "Control only. Photo predates the current bank and Post Office fittings. Compare the office entrance centre, two round plaques and stone piers against the paired window axes. West kerb just in front of the S3 shelter. Closer than the photograph to avoid a canopy across the view.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [355.22,-39.08],
+        "view": [365.437616345184,-43.154348564203836],
+        "heading": 68.26,
+        "pitch": 0.3129,
+        "vfov": 59.44,
+        "zoom": 1.3441769641986483,
+        "viewSize": [640,430],
+        "eyeHeight": 1.62,
+        "eyeY": 6.532594684660435
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "0a6eb1b0daa12b58d7dee928ce1392e034a37a925168ebabff4ce229849c94e9",
+          "elevation": 4.9125946846604345,
+          "at": "2026-12-29T09:30:33.346Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "8e1cd115270a91501a78dfa787b28c7ecfa03eea0e84973f930d0ca3062353f2",
+          "elevation": 4.9125946846604345,
+          "at": "2026-12-29T10:27:47.291Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 6.532594684660435
+        },
+        {
+          "version": "land142",
+          "sha256": "b6e69b60aade74d7f84707b2c6e2b998274f0fbf1fe90137c3316c7de4961b7e",
+          "elevation": 4.9125946846604345,
+          "at": "2026-12-29T10:35:13.769Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 6.532594684660435
+        }
+      ],
+      "review": "jx11-door"
+    }
+  }
+}

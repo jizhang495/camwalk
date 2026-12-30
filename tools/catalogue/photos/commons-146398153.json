@@ -1,0 +1,70 @@
+{
+  "id": "commons-146398153",
+  "url": "https://commons.wikimedia.org/wiki/File:10_and_11,_King%27s_Parade.jpg",
+  "page": 146398153,
+  "photographer": "The wub",
+  "date": "2024-03-14 (upload or metadata)",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "licenceName": "CC BY-SA 3.0",
+  "dateSource": "upload or metadata",
+  "dateOriginal": "2024-03-14 21:42:02",
+  "credit": "Own work",
+  "sha256": "b224489b6a9e3b661aad42bd504368e8f536270d00b165554f808e713c43b68a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/10_and_11%2C_King%27s_Parade.jpg/960px-10_and_11%2C_King%27s_Parade.jpg",
+  "width": 960,
+  "height": 961,
+  "views": {
+    "heldout-100/h-n06": {
+      "name": "King's Parade",
+      "targets": [
+        "w3993048"
+      ],
+      "cameraBlock": "B544",
+      "note": "Partial overlap. The photo looks east at numbers 10 and 11, seen obliquely on the left of the southbound game view. The paired balconies, Fudge Kitchen and blue Primavera frontage line up. Direct sun on the photographed brick and white window frames contrasts with the shaded shop row in the game. The extended awning conceals the real fascia.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "upload or metadata"
+      },
+      "camera": {
+        "pos": [10.63,-58.22],
+        "view": [9.59,-47.27],
+        "heading": 185.43,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.580453958511352
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "6873983fec985e6e0dbdbf54cffa5f548444b8897823f1e9581053a3c5704b72",
+          "elevation": 4.960453958511352,
+          "when": "2026-12-27T18:46:51.446Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "match",
+        "colour": "match",
+        "observation": "Stock brick courses, darker arches, railings and white frames read well at this angle. The rectangular flags have more even joints in the game, and the shop displays look flatter. The buff brick looks cooler in shade, as do the white frames. The blue shopfront, black ironwork and sandy paving are convincing within that light difference.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

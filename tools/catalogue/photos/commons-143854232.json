@@ -1,0 +1,161 @@
+{
+  "id": "commons-143854232",
+  "url": "https://commons.wikimedia.org/wiki/File:On_Rock_Road_-_geograph.org.uk_-_6115880.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6115880"
+  ],
+  "page": 143854232,
+  "photographer": "John Sutton",
+  "date": "2019-04-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.18765507764258,
+  "lon": 0.14146499849118566,
+  "recordedHeading": 180,
+  "sha256": "914551e9302c90192add2849c6ac789a36d16edcedba02da8ba53745bdee5ad7",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0b/On_Rock_Road_-_geograph.org.uk_-_6115880.jpg",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "photo-first/p074": {
+      "name": "On Rock Road",
+      "targets": [
+        "w3993179"
+      ],
+      "cameraBlock": "B762",
+      "fit": "partial",
+      "note": "Look southwest across Rock Road to the west row near the recorded subject. The right gable and receding paired bays constrain the angle. The precise house and driveway remain uncertain.",
+      "crop": "contain",
+      "alignment": "The west row, paired arched doors and bays fit the oblique street view. The projecting gable and driveway do not locate an individual house confidently.",
+      "light": "April 2019 sun catches parts of the roofs while the fronts are shaded. The game roofs reflect much more sky.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 48
+      },
+      "camera": {
+        "pos": [1652.8,1831.5],
+        "view": [1646.5379252422606,1840.5435844513381],
+        "heading": 214.7,
+        "pitch": 0.061,
+        "vfov": 32,
+        "zoom": 2.675987221026766,
+        "viewSize": [1180,787],
+        "eyeHeight": 1.62,
+        "eyeY": 9.482843738198277
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "3819c2e91139532ad092c16b24c5a353e867ab050fb6e150bc567e5ab9caa47a",
+          "elevation": 7.8628437381982765,
+          "when": "2026-12-27T21:58:32.027Z",
+          "optics": "Optics",
+          "key": "067a4e59486700bd952d26b2e2144568a0bd933235cf72f1d289dbd2bd8f77ee",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "f05f71305c4e3df96a4da38b52a47150f2729031fa9cdf9e11a64db17d94a5e3",
+          "elevation": 7.8628437381982765,
+          "when": "2026-12-28T00:53:11.920Z",
+          "optics": "Optics",
+          "key": "067a4e59486700bd952d26b2e2144568a0bd933235cf72f1d289dbd2bd8f77ee",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "3819c2e91139532ad092c16b24c5a353e867ab050fb6e150bc567e5ab9caa47a",
+          "elevation": 7.8628437381982765,
+          "when": "2026-12-28T05:34:06.728Z",
+          "optics": "Optics",
+          "key": "067a4e59486700bd952d26b2e2144568a0bd933235cf72f1d289dbd2bd8f77ee",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "f05f71305c4e3df96a4da38b52a47150f2729031fa9cdf9e11a64db17d94a5e3",
+          "elevation": 7.8628437381982765,
+          "when": "2026-12-28T06:18:18.343Z",
+          "optics": "Optics",
+          "key": "067a4e59486700bd952d26b2e2144568a0bd933235cf72f1d289dbd2bd8f77ee",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The west row, paired arched doors and bays fit the oblique street view. The projecting gable and driveway do not locate an individual house confidently. April 2019 sun catches parts of the roofs while the fronts are shaded. The game roofs reflect much more sky. The paired arches, stock brick and slate courses are plausible at row scale. Repeated tall panelled bays replace the varied low bay roofs. The rendered footway has conspicuous rectangular joints against a continuous-looking grey strip. The revised asphalt still meets jointed flags where the photographed footway reads as a continuous strip beside the bays. The buff pair is warmer and the slate paler in game. The strong red central frontage lacks a clear counterpart, so a house-specific repaint is uncertain. The asphalt is lighter and warmer. The darker carriageway is closer to the grey in front of the parked cars, though the pavement and slate remain pale.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "mixed",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "South check, edge parking between white lines.",
+            "light": "check",
+            "photo": {
+              "frames": [
+                [273,628,460,666]
+              ],
+              "rgb": [112,116,116]
+            },
+            "clean": {
+              "frames": [
+                [396,723,641,769]
+              ],
+              "rgb": [161,153,150],
+              "de00": 15.55
+            },
+            "paced": {
+              "frames": [
+                [396,723,641,769]
+              ],
+              "rgb": [136,133,133],
+              "de00": 8.2
+            }
+          }
+        ]
+      }
+    }
+  }
+}

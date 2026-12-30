@@ -1,0 +1,99 @@
+{
+  "id": "commons-181891374",
+  "url": "https://commons.wikimedia.org/wiki/File:Trading_on_Sidney_Street_-_geograph.org.uk_-_8212138.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8212138"
+  ],
+  "page": 181891374,
+  "photographer": "Mr Ignavy",
+  "date": "2025-10-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "9009fdab63068623914d94d9fb4038fac8da4f8628127d765cdaf3f3ccf495f3",
+  "repoPath": "client/public/sidney-college/bubble.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "finishes/fr-bubble": {
+      "name": "Bubble Pop, Montagu House, 26–27 Sidney Street",
+      "targets": [
+        "w147456518"
+      ],
+      "cameraBlock": "B495",
+      "optics": "Optics",
+      "camera": {
+        "pos": [197.545,-288.595],
+        "view": [206.01942177523966,-295.6081430596662],
+        "heading": 50.39,
+        "pitch": 0.0032,
+        "vfov": 67.1,
+        "zoom": 1.1571094050669624,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.013159465193749
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "99c0319ce0d6f96de71c0b2189559feaff1a7c2144b21c880581a84ddcb7768d",
+          "elevation": 3.393159465193749,
+          "at": "2026-12-29T01:28:35.241Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "441c7781919b62e60953554e92dfd8b82835f6ce6a4a68655d9dbce41fe28b88",
+          "elevation": 3.393159465193749,
+          "at": "2026-12-29T01:40:11.198Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "d983d24eb5743554c53c88125a8a3bb7d1534212d3a21a5bc69324b9b31b4553",
+          "elevation": 3.393159465193749,
+          "at": "2026-12-29T01:45:52.069Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "c78f36bf815ec631a6a16a6ce37960e5fea83f02ca7da1f32056de83a72449f7",
+          "elevation": 3.393159465193749,
+          "at": "2026-12-29T02:03:22.119Z"
+        }
+      ],
+      "review": "fr-bubble"
+    },
+    "finishes/fr-bubble-4x": {
+      "name": "Bubble Pop, Montagu House, 26–27 Sidney Street",
+      "targets": [
+        "w147456518"
+      ],
+      "cameraBlock": "B495",
+      "note": "Walking camera, retargeted 4× detail. Same photograph for orientation only.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [197.545,-288.595],
+        "view": [205.64076832642542,-296.04204875805493],
+        "heading": 47.39,
+        "pitch": 0,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.013159465193749
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "7081fbbd69d3e80a6c8180f30a37e0649e4e9f0109dfde915efeb730a29ae732",
+          "elevation": 3.393159465193749,
+          "at": "2026-12-29T02:08:23.791Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "af96ded4f0a9d6a055e8b1c5bb41b963b3d28e18d754f1e4bd3164bd311ab294",
+          "elevation": 3.393159465193749,
+          "at": "2026-12-29T02:11:24.345Z"
+        }
+      ],
+      "review": "fr-bubble"
+    }
+  }
+}

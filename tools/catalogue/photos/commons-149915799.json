@@ -1,0 +1,168 @@
+{
+  "id": "commons-149915799",
+  "url": "https://commons.wikimedia.org/wiki/File:West_Cambridge_Site_-_Department_of_Materials_Science_-_geograph.org.uk_-_6438069.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6438069"
+  ],
+  "page": 149915799,
+  "photographer": "N Chadwick",
+  "date": "2018-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bf0e1fe5060da4d0f2b992eeb620b6b84ff787dcaa91fcad9506f91ce100ed31",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/West_Cambridge_Site_-_Department_of_Materials_Science_-_geograph.org.uk_-_6438069.jpg/960px-West_Cambridge_Site_-_Department_of_Materials_Science_-_geograph.org.uk_-_6438069.jpg",
+  "width": 960,
+  "height": 638,
+  "views": {
+    "architecture/u-msm": {
+      "name": "Department of Materials Science and Metallurgy, north range from Charles Babbage Road",
+      "targets": [
+        "w269589749"
+      ],
+      "cameraBlock": "B449",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2210.51,-658.82],
+        "view": [-2215.945029760092,-649.2565042214201],
+        "heading": 209.61,
+        "pitch": 0.0819,
+        "vfov": 44,
+        "zoom": 1.899200940218249,
+        "viewSize": [960,638],
+        "eyeHeight": 1.62,
+        "eyeY": 15.580723314881329
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "8e1b0c8e1e672b3af7a1d4e3c9aadbdd4507b15184b5d0a64a6da680019c2247",
+          "elevation": 13.960723314881328,
+          "at": "2026-12-28T23:10:38.313Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "5ddbc26b93932266475996f2590ab941c25726b5df063a1f084b4659054c9b13",
+          "elevation": 13.960723314881328,
+          "at": "2026-12-28T23:25:02.039Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "aa4a56d0c0e4d3d04a732cb311c3d461d929270763cebeaec86149628ea221a0",
+          "elevation": 13.960723314881328,
+          "at": "2026-12-28T23:32:36.625Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "0ae95c87613fc57462476cfc8b96458d7efd51f3490569ae62a8bac086d0b5fb",
+          "elevation": 13.960723314881328,
+          "at": "2026-12-28T23:58:49.028Z"
+        }
+      ],
+      "review": "u-msm"
+    },
+    "architecture/u-msm-b": {
+      "name": "Department of Materials Science and Metallurgy, north range from Charles Babbage Road",
+      "targets": [
+        "w269589749"
+      ],
+      "cameraBlock": "B449",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2216.75,-664.1],
+        "view": [-2222.0829058227096,-654.4791832214667],
+        "heading": 209,
+        "pitch": 0.0819,
+        "vfov": 44,
+        "zoom": 1.899200940218249,
+        "viewSize": [960,638],
+        "eyeHeight": 1.62,
+        "eyeY": 15.6971946978569
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "74af25cd1daa20fecb36f275f3ff8723b8928d41382d2236840231528375482f",
+          "elevation": 14.0771946978569,
+          "at": "2026-12-28T23:30:14.808Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "e088f5125421c0f2145d1c00f07dbfee34a7a8312e8cb04d675930345be3bd1d",
+          "elevation": 14.0771946978569,
+          "at": "2026-12-28T23:33:02.703Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "b5ff2af41bbef09c9de0a054ad0478a1ce904b55aae27e68572304edade22b83",
+          "elevation": 14.0771946978569,
+          "at": "2026-12-28T23:58:50.669Z"
+        }
+      ],
+      "review": "u-msm"
+    },
+    "heldout-100/r-w15": {
+      "name": "Path by Materials Science",
+      "targets": [
+        "w1575394631",
+        "w269589749"
+      ],
+      "cameraBlock": "B449",
+      "note": "Partial overlap. The photo looks south-west over the car park at the long Materials Science wall on the left of the westbound game view. A 2021 photo looks across the Philippa Fawcett Drive junction towards the Innes Building. The autumn photo has diffuse cloud light and brighter sky reflections than the game. Shade might account for some lost brightness but the brick hue changes markedly. The listed building IDs are likely wall positions from the original plan projection, not surveyed identifications.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "candidateBuildings": [
+        "w269589749"
+      ],
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-2131.9,-651.15],
+        "view": [-2142.85,-652.2],
+        "heading": 275.48,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 14.973119171857839
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "03c88ca85c54270c3f0e20df681964f41d62dab22c11c9c0a5c33a60a02cddb0",
+          "elevation": 13.353119171857838,
+          "when": "2026-12-27T18:46:43.470Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "08d42883e03e51b2a285997657a784821bed569dcff1c1aa78e8ed5d9ea02499",
+          "elevation": 13.353119171857838,
+          "when": "2026-12-27T19:18:10.919Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "Tall narrow slots under a high brick band become rows of large windows. April 2026 Street View at the same junction shows missing yellow lines, a planted strip, slab walks and tree screens that conceal the wall. The deep russet game wall differs strongly from the sandy buff brick in the photograph. The charcoal road and pale grey path agree broadly near the junction.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mismatch"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

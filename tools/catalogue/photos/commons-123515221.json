@@ -1,0 +1,53 @@
+{
+  "id": "commons-123515221",
+  "url": "https://commons.wikimedia.org/wiki/File:Tennis_Court_Terrace_-_geograph.org.uk_-_3860513.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3860513"
+  ],
+  "page": 123515221,
+  "photographer": "N Chadwick",
+  "date": "2013-10-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "269b17453f82920fde3bff76a91fab2dca09571ff21b05d7b2ad0899c9a40f58",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Tennis_Court_Terrace_-_geograph.org.uk_-_3860513.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "heldout-100/h-s17-support-1": {
+      "name": "Tennis Court Terrace",
+      "targets": [
+        "w157556181"
+      ],
+      "cameraBlock": "B590-03",
+      "note": "Supporting citation for Tennis Court Terrace (h-s17). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-s17",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [236.07,293.29],
+        "view": [246.27,289.17],
+        "heading": 68.01,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.343736066818237
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "03464accca0df07d92f0f4fb6fed8ded2230d52254b93da5977762daedec32df",
+          "elevation": 4.723736066818237,
+          "when": "2026-12-27T18:47:26.108Z"
+        }
+      ]
+    }
+  }
+}

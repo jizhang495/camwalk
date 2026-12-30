@@ -1,0 +1,60 @@
+{
+  "id": "commons-50916231",
+  "url": "https://commons.wikimedia.org/wiki/File:27_And_28,_Trinity_Street.jpg",
+  "page": 50916231,
+  "photographer": "Magnus Manske",
+  "date": "2016-08-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "0c2ae38b4dc5d55e382d49b3c381019b47da6b1fe32601c8f529d316d42ae27c",
+  "repoPath": "client/public/trinity/27.jpg",
+  "width": 960,
+  "height": 718,
+  "views": {
+    "collegelanes/ix-tr27": {
+      "name": "Jigsaw, 27–28 Trinity Street · former bank frontage",
+      "targets": [
+        "w1288738591"
+      ],
+      "cameraBlock": "B484",
+      "note": "From opposite the two diamond fanlights. Match the pilasters, cornice and two tiers of four shallow iron guards. The lower left edge and threshold clip. Retain Jigsaw, excluding the historical ATM, posters and bank name.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.15,-314.84],
+        "view": [41.17393004396814,-314.1148184225348],
+        "heading": 266.22,
+        "pitch": 0.4648,
+        "vfov": 76.14,
+        "zoom": 0.9796643454759689,
+        "viewSize": [960,718],
+        "eyeHeight": 1.62,
+        "eyeY": 5.689502078188902
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "a59208dbebdaca88b7fa712dd53c00a035d20e9dfb299af6f73e57c6d3469f77",
+          "elevation": 4.0695020781889015,
+          "at": "2026-12-29T08:02:00.967Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "792be3007d99c7d788c5a8141bb26f4021f70a933eeb218f2463b06603a62a67",
+          "elevation": 4.0695020781889015,
+          "at": "2026-12-29T08:33:41.326Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.689502078188902
+        },
+        {
+          "version": "land138",
+          "sha256": "c70e00280ba3856c19712139b3576c2988e3a431f6943cb3892887d0d9ffd64e",
+          "elevation": 4.0695020781889015,
+          "at": "2026-12-29T08:57:18.299Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.689502078188902
+        }
+      ],
+      "review": "ix-tr27"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "commons-201548598",
+  "url": "https://commons.wikimedia.org/wiki/File:Institute_of_Astronomy,_Cambridge_2026_39.jpg",
+  "page": 201548598,
+  "photographer": "Mike Peel (www.mikepeel.net)",
+  "date": "2026-09-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "301242f4b961bf3715d8cc71834bb5d2cae66ef67e75ed03b877ec5f2ff36f31",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Institute_of_Astronomy%2C_Cambridge_2026_39.jpg/960px-Institute_of_Astronomy%2C_Cambridge_2026_39.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "landmarks/observatorygate": {
+      "name": "Cambridge Observatory, portico and west library wing",
+      "targets": [
+        "w23439371"
+      ],
+      "cameraBlock": "B357-02",
+      "status": "Photo reference",
+      "reference": "observatorygate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1517.72,-1123.5],
+        "view": [-1520.0068408077889,-1134.2596635226123],
+        "heading": 348.001,
+        "pitch": -0.1968,
+        "vfov": 60.7,
+        "zoom": 1.310496065824997,
+        "viewSize": [960,1280],
+        "eyeHeight": 20.42,
+        "eyeY": 20.42,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2fe6656ef13fe9ec3c7fac353ab7a52433d4591d278c4dfaf6549be2d8b2c554",
+          "elevation": 0,
+          "at": "2026-12-28T21:23:05.544Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "aed7bf20420deba7c2f3ec107f2d045a9a18efbd3f8ac7dba03c8363b6e9ee70",
+          "elevation": 0,
+          "at": "2026-12-28T21:28:30.548Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "15b6896005585f66a7df26b63de74c75e68c4e16a43d0a51b9ea1001cd85f88f",
+          "elevation": 0,
+          "at": "2026-12-28T21:39:03.408Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "8d9c38340709b5d5f617e427ef40481b01c1fc57c0c4518c1c50818d50d67c1c",
+          "elevation": 0,
+          "at": "2026-12-28T21:49:58.659Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land24",
+          "sha256": "5f96bd7141d1c283138be81d20c555c204ce8c00d472f9a442d1657a205f6cab",
+          "elevation": 0,
+          "at": "2026-12-28T21:55:46.340Z",
+          "script": "a739dd2566d262ebe3d2edbb933151c9644608589a6b851d7ebf607fb0f11440",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": {
+        "observation": "The gate, wide, east and door comparisons and both 1× and 4× pairs preserve the warmer south facing, square upper windows and red entrance. The camera can see the steps meeting the approach and landing without a floating edge or obstruction. The door sill remains legible with finer horizontal grain in the porch paving. The two east stacks match the silhouette better and the rustication runs into the piers. The gate dome matches Peel's portrait more closely than in the wide fit, where the pediment still hides much of it. Daylight is cooler, the recorded vegetation and vehicles differ and the true stair, stack and rear geometry remain uncertain. These are visual checks. Original p094 stays unverified."
+      }
+    }
+  }
+}

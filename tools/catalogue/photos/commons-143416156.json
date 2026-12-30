@@ -1,0 +1,313 @@
+{
+  "id": "commons-143416156",
+  "url": "https://commons.wikimedia.org/wiki/File:At_the_corner_of_Bentinck_Street_and_Coronation_Street_-_geograph.org.uk_-_6046077.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6046077"
+  ],
+  "page": 143416156,
+  "photographer": "John Sutton",
+  "date": "2019-02-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c0d39b1208de6b835b111feffa1974a260a4b26d6e7f03bcbfd1e0240d859dea",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a6/At_the_corner_of_Bentinck_Street_and_Coronation_Street_-_geograph.org.uk_-_6046077.jpg",
+  "width": 1024,
+  "height": 819,
+  "views": {
+    "landmarks/p057": {
+      "name": "At the corner of Bentinck Street and Coronation Street",
+      "targets": [
+        "w151072482",
+        "w513367792"
+      ],
+      "cameraBlock": "B669",
+      "status": "Photo reference",
+      "reference": "p057",
+      "fit": "close",
+      "note": "Step west towards Bentinck Street and turn right. Fit both ends of the near gable, the ridge and the long return along Coronation Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [643.4,807],
+        "view": [633.151396496559,803.0042364647973],
+        "heading": 291.3,
+        "pitch": 0.096,
+        "vfov": 37.9,
+        "zoom": 2.2348129205069216,
+        "viewSize": [1180,944],
+        "eyeHeight": 1.62,
+        "eyeY": 8.108858943626657
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a2b8605036eda7673807f18c4322ec3272f763eaf5c0f40f312e11f4e83073f5",
+          "elevation": 6.488858943626657,
+          "at": "2026-12-28T18:30:16.454Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "7ec39a04f4d16e9ab6ccc604817f247bb0224018e62b0eb78775178b89f64d23",
+          "elevation": 6.488858943626657,
+          "at": "2026-12-28T18:38:13.844Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "55a21a6ad8dab5149dac39b1c62b0945b160ef12db1d3b0f9a0b26ecc96ca281",
+          "elevation": 6.488858943626657,
+          "at": "2026-12-28T18:51:34.526Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "82a96b8f390fcb9e573b9f2f04e201ccbcb919f3008799278460e3c6dfe71e4e",
+          "elevation": 6.488858943626657,
+          "at": "2026-12-28T19:03:05.600Z"
+        }
+      ],
+      "review": {
+        "observation": "land8 preservation review. Minor. The relatively coarse joints on the short right return in Before read closer to the patchy brick in the photo. After blends this return into the gable. Recover local brick variation only. Low winter sun and branch shadows limit a tint comparison. Keep the arched openings and corner entrance.\nThe grass gap on the right runs about 3.7 m from the end of the single-storey wing at [623.77, 793.39] to the adjoining terrace w151074175 at [622.9, 789.8]. The photograph suggests a continuous return including a gate. Its plan and ownership need a separate survey before adding the missing wall or extending a wing."
+      }
+    },
+    "landmarks/p057-1x": {
+      "name": "At the corner of Bentinck Street and Coronation Street",
+      "targets": [
+        "w151072482",
+        "w513367792"
+      ],
+      "cameraBlock": "B669",
+      "status": "Walking control",
+      "reference": "p057",
+      "fit": "close",
+      "note": "Step west towards Bentinck Street and turn right. Fit both ends of the near gable, the ridge and the long return along Coronation Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [643.4,807],
+        "view": [633.151396496559,803.0042364647973],
+        "heading": 291.3,
+        "pitch": 0.096,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 8.108858943626657
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c7c88f619636f4cbb2aa2108660bd9a7c54801006eef852f905bb6b57f6f6895",
+          "elevation": 6.488858943626657,
+          "at": "2026-12-28T18:30:17.267Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "3ddf609524602a8c8345e257762704daa79c9fe271d4fa7e64e25c5bd591ff6a",
+          "elevation": 6.488858943626657,
+          "at": "2026-12-28T18:38:27.746Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "4dbed2e1aa6b5248cd8f11956d5fbf13886e82e526937ce26ee65f74959ed89e",
+          "elevation": 6.488858943626657,
+          "at": "2026-12-28T18:51:35.345Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "98d894fb356fea782014b3d56cc4f21f1aacb4de7e37698763769fe042114d6e",
+          "elevation": 6.488858943626657,
+          "at": "2026-12-28T19:03:17.137Z"
+        }
+      ]
+    },
+    "landmarks/p057-4x": {
+      "name": "At the corner of Bentinck Street and Coronation Street",
+      "targets": [
+        "w151072482",
+        "w513367792"
+      ],
+      "cameraBlock": "B669",
+      "status": "Zoom control",
+      "reference": "p057",
+      "fit": "close",
+      "note": "Step west towards Bentinck Street and turn right. Fit both ends of the near gable, the ridge and the long return along Coronation Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [643.4,807],
+        "view": [633.151396496559,803.0042364647973],
+        "heading": 291.3,
+        "pitch": 0.096,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 8.108858943626657
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "8868f04a64ed7eaecc61e0446501e5d9da1535b7d3619764f1d4e2fce1a9a832",
+          "elevation": 6.488858943626657,
+          "at": "2026-12-28T18:30:17.957Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "8f21aa1ce50fa164e431a01e6bb944b9e5ee045455dadfd6d1f25e56d6169f98",
+          "elevation": 6.488858943626657,
+          "at": "2026-12-28T18:38:28.454Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "0fdc1a1a774d55da8fd2135f993b61e97eb3088e73e38a9d2afd6946d2e9e211",
+          "elevation": 6.488858943626657,
+          "at": "2026-12-28T18:51:45.959Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "6f7a49eab96cd605850f60ed96211e8d637ba97ea822f7cf14a9064beeb23fa7",
+          "elevation": 6.488858943626657,
+          "at": "2026-12-28T19:03:17.839Z"
+        }
+      ]
+    },
+    "photo-first/p057": {
+      "name": "At the corner of Bentinck Street and Coronation Street",
+      "targets": [
+        "w513367792",
+        "w151072482",
+        "w4040779"
+      ],
+      "cameraBlock": "B669",
+      "fit": "close",
+      "note": "Step west towards Bentinck Street and turn right. Fit both ends of the near gable, the ridge and the long return along Coronation Street.",
+      "crop": "contain",
+      "alignment": "The near gable corners, paired stacks, long left return and second roof on the right line up at 291°.",
+      "light": "Warm low February 2019 sun and branch shadows exaggerate yellow tones and mottling. Compare the shaded gable separately from the lit return.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 11
+      },
+      "camera": {
+        "pos": [643.4,807],
+        "view": [633.151396496559,803.0042364647973],
+        "heading": 291.3,
+        "pitch": 0.096,
+        "vfov": 37.9,
+        "zoom": 2.2348129205069216,
+        "viewSize": [1180,944],
+        "eyeHeight": 1.62,
+        "eyeY": 8.108858943626657
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "7b0ffca273c51f0d5595365c1c4c460a7caf3cf7ee4486e9e890b3090c8786e0",
+          "elevation": 6.488858943626657,
+          "when": "2026-12-27T21:57:26.619Z",
+          "optics": "Optics",
+          "key": "7a9a189de0c6a41489e1c0e9add7ccbeb9a2b7efea328ce0d865952a1e0a3032",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "db24fb8f132fb4026bbc1a465f1bca3aef0c0bc69c31e03e14190e9c3c7545ad",
+          "elevation": 6.488858943626657,
+          "when": "2026-12-28T00:52:33.721Z",
+          "optics": "Optics",
+          "key": "7a9a189de0c6a41489e1c0e9add7ccbeb9a2b7efea328ce0d865952a1e0a3032",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "7b0ffca273c51f0d5595365c1c4c460a7caf3cf7ee4486e9e890b3090c8786e0",
+          "elevation": 6.488858943626657,
+          "when": "2026-12-28T05:33:28.150Z",
+          "optics": "Optics",
+          "key": "7a9a189de0c6a41489e1c0e9add7ccbeb9a2b7efea328ce0d865952a1e0a3032",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "db24fb8f132fb4026bbc1a465f1bca3aef0c0bc69c31e03e14190e9c3c7545ad",
+          "elevation": 6.488858943626657,
+          "when": "2026-12-28T06:17:40.181Z",
+          "optics": "Optics",
+          "key": "7a9a189de0c6a41489e1c0e9add7ccbeb9a2b7efea328ce0d865952a1e0a3032",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The near gable corners, paired stacks, long left return and second roof on the right line up at 291°. Warm low February 2019 sun and branch shadows exaggerate yellow tones and mottling. Compare the shaded gable separately from the lit return. The brick scale is credible but pale joints repeat evenly across the gable, losing the dark base courses and corner fascia. The right roof shows fine courses in both. The game street lacks the worn kerb edge and double lines. The revised road still lacks the worn edge and double yellow lines around the corner. The shaded gable retains a brown buff hue. The lit wall is less golden, the right roof bluer and the asphalt lighter and cooler. Winter light limits exact comparisons. The darker asphalt is closer in brightness, though it looks cooler than the surface in low winter sun.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Rebuild the corner frontage with its wraparound painted fascia and two arched ground floor windows.",
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Low, warm winter sun. Keep off tree shadows and patches.",
+            "light": "sun",
+            "photo": {
+              "frames": [
+                [386,702,605,747]
+              ],
+              "rgb": [126,108,76]
+            },
+            "clean": {
+              "frames": [
+                [485,811,780,871]
+              ],
+              "rgb": [153,146,144],
+              "de00": 18.99
+            },
+            "paced": {
+              "frames": [
+                [485,811,780,871]
+              ],
+              "rgb": [125,123,125],
+              "de00": 16.19
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "id": "commons-142066300",
+  "url": "https://commons.wikimedia.org/wiki/File:Dover_Street,_Cambridge_-_geograph.org.uk_-_5915223.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5915223"
+  ],
+  "page": 142066300,
+  "photographer": "David Hallam-Jones",
+  "date": "2018-08-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.20445076244905,
+  "lon": 0.13261280055641442,
+  "recordedHeading": 112,
+  "sha256": "3474ee43feb23d623ea538ccaa37034912c105d7f5f8784c4307613cc769af2b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Dover_Street%2C_Cambridge_-_geograph.org.uk_-_5915223.jpg/1280px-Dover_Street%2C_Cambridge_-_geograph.org.uk_-_5915223.jpg",
+  "width": 1280,
+  "height": 956,
+  "views": {
+    "photo-first/p044": {
+      "name": "Dover Street, Cambridge",
+      "targets": [
+        "w3986849",
+        "w148827006",
+        "w171285878"
+      ],
+      "cameraBlock": "B555",
+      "fit": "partial",
+      "note": "Back toward Adam and Eve Street to include the Tram Depot door, barred windows and drive while retaining the crossing. The hanging sign may be on a different wall.",
+      "crop": "contain",
+      "alignment": "The Tram Depot door, arched window pair, drive and far parapet coincide. The game looks farther along the right side of the street.",
+      "light": "August sun nearly clips the pale front wall. Shaded reveals and the contrast with the next building still distinguish the paint. Check for repainting since 2018.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 36
+      },
+      "camera": {
+        "pos": [1025.4,-59.4],
+        "view": [1035.8639922097789,-56.00811747937954],
+        "heading": 107.96,
+        "pitch": 0.067,
+        "vfov": 29.6,
+        "zoom": 2.904216083603745,
+        "viewSize": [1180,881],
+        "eyeHeight": 1.62,
+        "eyeY": 8.891890802383415
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "dcefac2eeb31dd12ad21dc7eb97c32355ae7acf215161c103d7b73b1df91ccbf",
+          "elevation": 7.271890802383415,
+          "when": "2026-12-27T22:07:31.014Z",
+          "optics": "Optics",
+          "key": "c683d999127c6035c9bf7d1dd59c9173051e3434751cfc59567c2dd5ff1c2c74",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "96290c86717aac7610c0300a78db918e64bc7015d68e2be13c92bb1f11147066",
+          "elevation": 7.271890802383415,
+          "when": "2026-12-28T00:52:08.281Z",
+          "optics": "Optics",
+          "key": "c683d999127c6035c9bf7d1dd59c9173051e3434751cfc59567c2dd5ff1c2c74",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "fc7825a7cf3ce205b43f43d74bbef7f5c2fe020ffc59fd21829f5535c2243581",
+          "elevation": 7.271890802383415,
+          "when": "2026-12-28T05:33:03.775Z",
+          "optics": "Optics",
+          "key": "c683d999127c6035c9bf7d1dd59c9173051e3434751cfc59567c2dd5ff1c2c74",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "89e2bbbc2ca07d888544cb74680eb17688a1858fb623f7b6051163df849ef344",
+          "elevation": 7.271890802383415,
+          "when": "2026-12-28T06:17:13.579Z",
+          "optics": "Optics",
+          "key": "c683d999127c6035c9bf7d1dd59c9173051e3434751cfc59567c2dd5ff1c2c74",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "The Tram Depot door, arched window pair, drive and far parapet coincide. The game looks farther along the right side of the street. August sun nearly clips the pale front wall. Shaded reveals and the contrast with the next building still distinguish the paint. Check for repainting since 2018. The brick courses and arch heads survive, but exposed mottled stock replaces painted brick. The hipped roof behind has smoother courses. Asphalt and double yellows are credible, with the road roundel absent. The revised road still lacks the roundel and the exposed brick courses at the Tram Depot differ from the painted frontage. The dominant wall is speckled ochre instead of near-white, losing its contrast with the adjacent brick. The roof behind looks redder. Shaded asphalt is closer than the sunlit foreground suggests. The cooler road now resembles the blue-grey shade near the far crossing, while the pub wall still reads ochre instead of white.",
+        "before": {
+          "material": "mixed",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mismatch"
+            ],
+            "roof": [
+              "mixed",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "match"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mismatch"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "match"
+          ]
+        },
+        "priority": "Check the current Tram Depot paint and apply an off-white painted brick finish to the street face if retained.",
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p044": {
+      "name": "Dover Street, Cambridge",
+      "targets": [
+        "w3986849",
+        "w148827006",
+        "w171285878"
+      ],
+      "cameraBlock": "B555",
+      "fit": "partial",
+      "note": "Back toward Adam and Eve Street to include the Tram Depot door, barred windows and drive while retaining the crossing. The hanging sign may be on a different wall.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1025.4,-59.4],
+        "view": [1035.8639922097789,-56.00811747937954],
+        "heading": 107.96,
+        "pitch": 0.067,
+        "vfov": 29.6,
+        "zoom": 2.904216083603745,
+        "viewSize": [1180,881],
+        "eyeHeight": 1.62,
+        "eyeY": 8.891890802383415
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "c186400d5d808b871e154437e8d69de91c902ad4bcf70ae84168f7cbbc9567e4",
+          "elevation": 7.271890802383415,
+          "when": "2026-12-28T16:00:09.793Z",
+          "optics": "Optics",
+          "key": "c683d999127c6035c9bf7d1dd59c9173051e3434751cfc59567c2dd5ff1c2c74",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "0c2d336ae448b6bca7411725fe38f0847d393ae698a0662779127d61199c51a5",
+          "elevation": 7.271890802383415,
+          "when": "2026-12-28T16:15:17.782Z",
+          "optics": "Optics",
+          "key": "c683d999127c6035c9bf7d1dd59c9173051e3434751cfc59567c2dd5ff1c2c74",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

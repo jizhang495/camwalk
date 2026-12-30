@@ -1,0 +1,273 @@
+{
+  "id": "commons-106514657",
+  "url": "https://commons.wikimedia.org/wiki/File:Silver_Street,_Cambridge_-_geograph.org.uk_-_2155149.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2155149"
+  ],
+  "page": 106514657,
+  "photographer": "Dave Hitchborne",
+  "date": "2010-10-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "fc536bd36996b1a8b75bef7197724b314e2e7206fcb5bc9021de227fc6e5cd12",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Silver_Street%2C_Cambridge_-_geograph.org.uk_-_2155149.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "frontages/fr-essex-grille": {
+      "name": "Queens’ College, Essex Building grille at the Old Court stair turret",
+      "targets": [
+        "w148215550"
+      ],
+      "cameraBlock": "B614-U3",
+      "note": "Reuses the archived silverarch fit. Only the partial barred window, stone reveal and stock brick left of the drain belong to Essex. Align by the drain and paired arched light of adjacent w148215563. Its turret has already been improved. Sun and shade differ. The Commons location points elsewhere.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-118.6,213.17],
+        "view": [-122.53129121099344,202.8964928376739],
+        "heading": 339.06,
+        "pitch": -0.0006,
+        "vfov": 45.07,
+        "zoom": 1.8492952223359296,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 4.572875145673753
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "ac4da595449f251267fcb73d1e62cdb581e5ea14e37f273f957d0eea07b2078c",
+          "elevation": 2.9528751456737528,
+          "at": "2026-12-29T04:25:17.820Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "27f0bedc4b8b101c2d246dca857714b16d434343e391b738f0b7cecfce432127",
+          "elevation": 2.9528751456737528,
+          "at": "2026-12-29T04:45:53.760Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "a9501c15def5872c719c2b0e7e662306d8670bc709ee6e2891468595d2fe5493",
+          "elevation": 2.9528751456737528,
+          "at": "2026-12-29T05:04:56.006Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 4.572875145673753
+        }
+      ],
+      "review": "fr-essex"
+    },
+    "landmarks/silverarch": {
+      "name": "Queens’ College, Silver Street turret beside the Essex Building",
+      "targets": [
+        "w148215563",
+        "w148215550"
+      ],
+      "cameraBlock": "B614-U3",
+      "status": "Photo reference",
+      "reference": "silverarch",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-118.6,213.17],
+        "view": [-122.53129121099344,202.8964928376739],
+        "heading": 339.06,
+        "pitch": -0.0006,
+        "vfov": 45.07,
+        "zoom": 1.8492952223359296,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 4.572875145673753
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "feaa5233451a12002709ac74664099a0668048d87524ae238dd279403e71f543",
+          "elevation": 2.9528751456737528,
+          "at": "2026-12-28T20:01:41.429Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "6a0680d50f3e04152242426027d30e32c3676e103927d3d998556ac9bb5810cf",
+          "elevation": 2.9528751456737528,
+          "at": "2026-12-28T20:06:44.567Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "c32772b5113e9c46029056d7de2f7adb923a8d9b829df0bb958724739e37c701",
+          "elevation": 2.9528751456737528,
+          "at": "2026-12-28T20:28:54.343Z"
+        }
+      ],
+      "review": {
+        "observation": "Final comparison signed off on land17/silverarch-wide and land15/silverarch matched, 1× and 4×. The lower turret is unchanged between those passes. The third lower casement now sits below the right lancet with a short plinth returning to the neighbouring range. All three relieving arches and the capped crenels are visible. The frame shows continuous paving and wall contact. The paired window, triangular opening, slit and single drain now line up closely with Hitchborne’s photograph. The original crop conveyed broken, mottled brick and stained stone more convincingly at walking distance, while its off-axis projection flattened the recess and displaced the glass. The replacement remains cleaner and more regular, especially the left quoins and joint edges at 4×. Direct sunlight, shadow coverage and the wider source angle differ. The adjoining bright Essex sash and south range retain their own photographic layers."
+      }
+    },
+    "landmarks/silverarch-1x": {
+      "name": "Queens’ College, Silver Street turret beside the Essex Building",
+      "targets": [
+        "w148215563",
+        "w148215550"
+      ],
+      "cameraBlock": "B614-U3",
+      "status": "Walking control",
+      "reference": "silverarch",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-118.6,213.17],
+        "view": [-122.53129121099344,202.8964928376739],
+        "heading": 339.06,
+        "pitch": -0.0006,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.572875145673753
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ee44d1c2bf90926c1423b3692bd37d0b57f7ad1d803eb4f17734798fadb2c5a5",
+          "elevation": 2.9528751456737528,
+          "at": "2026-12-28T20:01:51.472Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "ae8519193f874428f6ca6c9813566567c705e12b7e20c7eded39658810cc03eb",
+          "elevation": 2.9528751456737528,
+          "at": "2026-12-28T20:06:45.896Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "2793d7d66dfa6cd392762a2cbadd74ea6e152d5af7cc83b023b3641ffeb1905a",
+          "elevation": 2.9528751456737528,
+          "at": "2026-12-28T20:28:55.362Z"
+        }
+      ]
+    },
+    "landmarks/silverarch-4x": {
+      "name": "Queens’ College, Silver Street turret beside the Essex Building",
+      "targets": [
+        "w148215563",
+        "w148215550"
+      ],
+      "cameraBlock": "B614-U3",
+      "status": "Zoom control",
+      "reference": "silverarch",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-118.6,213.17],
+        "view": [-122.53129121099344,202.8964928376739],
+        "heading": 339.06,
+        "pitch": -0.0006,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.572875145673753
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "13852d3598a95835171074db3dff20fc76e1bf2ee6a3decc98999570148543fe",
+          "elevation": 2.9528751456737528,
+          "at": "2026-12-28T20:01:52.160Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "83605c4170447bcb75fcbdb6a87d22e1ef2f9a134c00c574038404c5f0da5429",
+          "elevation": 2.9528751456737528,
+          "at": "2026-12-28T20:06:46.629Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "ca3c85e8a9a635fc9d42c4f3ab6e736eb5f3f0a19fb272c308a1082bdd037bc7",
+          "elevation": 2.9528751456737528,
+          "at": "2026-12-28T20:28:56.065Z"
+        }
+      ]
+    },
+    "landmarks/silverarch-gable": {
+      "name": "Queens’ College, Silver Street turret beside the Essex Building",
+      "targets": [
+        "w148215563",
+        "w148215550"
+      ],
+      "cameraBlock": "B582",
+      "status": "Excluded",
+      "reference": "silverarch",
+      "fit": "estimated",
+      "note": "Superseded gable angle. See silverarch-wide",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-109.95,217.62],
+        "view": [-112.85075168811389,207.00936195868013],
+        "heading": 344.71,
+        "pitch": 0.337,
+        "vfov": 56,
+        "zoom": 1.4431321738665175,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.580125387907029
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "606323ba8866ad26d01e00d872d35f17cb0295c63dbf97927bc8ac5bd8ed931e",
+          "elevation": 2.960125387907029,
+          "at": "2026-12-28T20:03:46.334Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "606323ba8866ad26d01e00d872d35f17cb0295c63dbf97927bc8ac5bd8ed931e",
+          "elevation": 2.960125387907029,
+          "at": "2026-12-28T20:08:23.349Z"
+        }
+      ]
+    },
+    "landmarks/silverarch-wide": {
+      "name": "Queens’ College, Silver Street turret beside the Essex Building",
+      "targets": [
+        "w148215563",
+        "w148215550"
+      ],
+      "cameraBlock": "B614-U3",
+      "status": "Supporting angle",
+      "reference": "silverarch",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-114.5,215.3],
+        "view": [-115.343909309395,204.33241972550388],
+        "heading": 355.6,
+        "pitch": 0.386,
+        "vfov": 74,
+        "zoom": 1.018277305887066,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.592329769702912
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "63034d729754e2a06882b95e75dc1f1745247bfa93e16525ccc75b2b8116ab8b",
+          "elevation": 2.9723297697029123,
+          "at": "2026-12-28T20:19:02.681Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "911bc48d4a130e1ddb48c95f1d3b5a189387f598e97bcc1dd118a13c981854f4",
+          "elevation": 2.9723297697029123,
+          "at": "2026-12-28T20:24:29.667Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "de9f901f096b86ac765fd601fc909e27d2c2a948d31d7b2bc08c8dedd0c914e7",
+          "elevation": 2.9723297697029123,
+          "at": "2026-12-28T20:46:33.559Z"
+        }
+      ]
+    }
+  }
+}

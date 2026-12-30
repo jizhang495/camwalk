@@ -1,0 +1,119 @@
+{
+  "id": "commons-136304310",
+  "url": "https://commons.wikimedia.org/wiki/File:Langham_Road,_silver_birch_and_semi-detached_-_geograph.org.uk_-_5302634.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5302634"
+  ],
+  "page": 136304310,
+  "photographer": "John Sutton",
+  "date": "2017-03-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [819,1024],
+  "sha256": "7a31dc121dee2cd631e988c1d555858d134cc4218ada0c31282024c701d5c8e3",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Langham_Road%2C_silver_birch_and_semi-detached_-_geograph.org.uk_-_5302634.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "architecture/a07": {
+      "name": "Langham Road, silver birch and semi-detached",
+      "targets": [
+        "w172788371",
+        "w172927396",
+        "w172788330",
+        "w172927395",
+        "w4196885"
+      ],
+      "context": [
+        "w513366191"
+      ],
+      "cameraBlock": "B726",
+      "fit": "partial",
+      "note": "Look west-northwest along the north side toward the open gravel drives. Use the green-trimmed porch and silver birches as anchors. The survey’s 2.5–3 m north offset affects verge width. The same photo is already cited by regional/streets/w4196885.ts and w513366191.ts. Some later roof changes are documented there.",
+      "archivePos": [2408.782,1471.389],
+      "geotagShiftMetres": 17.29,
+      "authoringOverlap": "client/src/three/regional/streets/w4196885.ts and w513366191.ts",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2417.9,1456.7],
+        "view": [2409.3212706859786,1449.8148418059754],
+        "heading": 308.75,
+        "pitch": -0.005,
+        "vfov": 34.6,
+        "zoom": 2.4636033249104696,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 4.967812759578229
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "83299986e66925f99ced68a2cd10a7fb7de28a7398389ba030ffff5918582532",
+          "elevation": 3.347812759578229,
+          "at": "2026-12-28T23:12:26.171Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "63051e3a5bddabc6c209706e05951486e3ce9686cce119f8b344c478d6818f7e",
+          "elevation": 3.347812759578229,
+          "at": "2026-12-29T00:08:40.959Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "9540692a7053e897018b5969c0ba7165f45a27e97e02d2dfef7e5d9fa29615b9",
+          "elevation": 3.347812759578229,
+          "at": "2026-12-29T00:28:31.066Z"
+        }
+      ],
+      "review": "a07"
+    },
+    "architecture/a07-b": {
+      "name": "Langham Road, silver birch and semi-detached",
+      "targets": [
+        "w172788371",
+        "w172927396",
+        "w172788330",
+        "w172927395",
+        "w4196885"
+      ],
+      "cameraBlock": "B726",
+      "fit": "partial",
+      "note": "Advance 10.8 m west along Langham Road on the same side to get past the nearest birch and centre the green verge-side porch. Use the next tree on the left, low buff walls and open gravel drives as anchors. March foliage differs.",
+      "archivePos": [2408.782,1471.389],
+      "geotagShiftMetres": 18.03,
+      "authoringOverlap": "client/src/three/regional/streets/w4196885.ts and w513366191.ts",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2407.6,1453.4],
+        "view": [2399.821825406948,1445.6218254069481],
+        "heading": 315,
+        "pitch": 0.013,
+        "vfov": 36,
+        "zoom": 2.36158963853312,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 4.9700000190734865
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "47b185b59ebb5130d6ff81c2a5af145575e5b0a52c1ee405777d2006b1c5d74d",
+          "elevation": 3.3500000190734864,
+          "at": "2026-12-28T23:22:44.239Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "51c4ccaca6c3d3eb6bf2cc58751dfe6fcbc2ef0e70ef1b63adba3ab673e4fddb",
+          "elevation": 3.3500000190734864,
+          "at": "2026-12-29T00:09:06.480Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "6acf92a17148aa6f9fb79170cdad9fb33d04e75d42a6946f189a80403aadfa9c",
+          "elevation": 3.3500000190734864,
+          "at": "2026-12-29T00:28:04.985Z"
+        }
+      ],
+      "review": "a07-b"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "commons-125370541",
+  "url": "https://commons.wikimedia.org/wiki/File:Bicycles_on_Green_Street_-_geograph.org.uk_-_3989644.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3989644"
+  ],
+  "page": 125370541,
+  "photographer": "Kim Fyson",
+  "date": "2006-04-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "7d7675ab7bba238a10119f2d8b83fd67eebf7973689044d86bed1a4ebc81eda2",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Bicycles_on_Green_Street_-_geograph.org.uk_-_3989644.jpg/960px-Bicycles_on_Green_Street_-_geograph.org.uk_-_3989644.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "entrances/en-green-door": {
+      "name": "Green Street looking west past the railings and two round-headed shop entrances",
+      "targets": [
+        "w166139209",
+        "w1288644219",
+        "w3993026"
+      ],
+      "cameraBlock": "B495",
+      "optics": "Optics",
+      "camera": {
+        "pos": [166.24,-326.45],
+        "view": [156.27874321087748,-321.78380634980067],
+        "heading": 244.9,
+        "pitch": -0.2989,
+        "vfov": 55.1,
+        "zoom": 1.4708860556458285,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.755190847072155
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "4d9f28514c6b0f27e09b206599eccab045f83481aed3cad37de4a02251d9a744",
+          "elevation": 4.135190847072155,
+          "at": "2026-12-29T03:46:31.091Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "2b663b436b1bf0526f3693270c248facf9ac2699e7df8145a6cc19b45d30200d",
+          "elevation": 4.135190847072155,
+          "at": "2026-12-29T03:53:04.462Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "5122162125cc66f2a0b826e3aecb72068c2e0011a5b8ede81a2f4fd9ae6a64b8",
+          "elevation": 4.135190847072155,
+          "at": "2026-12-29T04:08:02.960Z"
+        }
+      ],
+      "review": "en-green-4x"
+    },
+    "frontages/fr-green-door": {
+      "name": "Green Street looking west past the railings and two round-headed shop entrances",
+      "targets": [
+        "w166139209",
+        "w1288644219",
+        "w3993026"
+      ],
+      "cameraBlock": "B495",
+      "optics": "Optics",
+      "camera": {
+        "pos": [166.24,-326.45],
+        "view": [156.27874321087748,-321.78380634980067],
+        "heading": 244.9,
+        "pitch": -0.2989,
+        "vfov": 55.1,
+        "zoom": 1.4708860556458285,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.755190847072155
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "5122162125cc66f2a0b826e3aecb72068c2e0011a5b8ede81a2f4fd9ae6a64b8",
+          "elevation": 4.135190847072155,
+          "at": "2026-12-29T04:27:29.405Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "077a39a6331383324446ea8d0497e89f32839c889665db648c5afd0866bd15e0",
+          "elevation": 4.135190847072155,
+          "at": "2026-12-29T04:48:29.229Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "c0153ff897a1913ccaf5a29d7f9f1d04abebbbb8d116b1a5a3113bbd2887bf27",
+          "elevation": 4.135190847072155,
+          "at": "2026-12-29T05:07:27.711Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.755190847072155
+        }
+      ],
+      "review": "fr-green"
+    }
+  }
+}

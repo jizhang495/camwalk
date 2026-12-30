@@ -1,0 +1,264 @@
+{
+  "id": "commons-151128445",
+  "url": "https://commons.wikimedia.org/wiki/File:Angus_Close_-_geograph.org.uk_-_6538112.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6538112"
+  ],
+  "page": 151128445,
+  "photographer": "N Chadwick",
+  "date": "2019-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.19733004297116,
+  "lon": 0.13841800893667994,
+  "recordedHeading": 112,
+  "sha256": "140d820a7062025b49679b95f484294cea214b0918cab53c8c23a1298fd2edc9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Angus_Close_-_geograph.org.uk_-_6538112.jpg/960px-Angus_Close_-_geograph.org.uk_-_6538112.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "photo-first/angus": {
+      "name": "Angus Close",
+      "targets": [
+        "w4235444",
+        "w134667519",
+        "w134667524",
+        "w134667518"
+      ],
+      "cameraBlock": "B690",
+      "fit": "partial",
+      "note": "Chadwick, far ends of the two gables",
+      "control": true,
+      "crop": "contain",
+      "publishedId": "angus",
+      "alignment": "Looking into Angus Close between the two end walls. Band heights, hedge and bend identify the returns. The left hedge hides too much of the parking and the bend opens out too early.",
+      "light": "February overcast and bare trees in the photo. Clearer direct light in the model, especially on the left return.",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1440,732.28],
+        "view": [1450.4007043315926,735.8612496990287],
+        "heading": 109,
+        "pitch": -0.035,
+        "vfov": 37.3,
+        "zoom": 2.27350103971692,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 11.808380362987517
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "b3ef1bb88b285f7766e6d551406cc281d0ac795949e069c5d9987000773a9ee6",
+          "elevation": 10.188380362987516,
+          "when": "2026-12-27T21:45:58.583Z",
+          "optics": "Optics",
+          "key": "0b963c2c66f5036fede5cd9305f788517a8b4e5f6157ca6364b6ea0bc008a56a",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "c3ffb5c6421988f0d7ae9bbdf93fbe36b0d2eab4a42f4602a207bb73bfd9e7df",
+          "elevation": 10.188380362987516,
+          "when": "2026-12-28T00:49:45.963Z",
+          "optics": "Optics",
+          "key": "0b963c2c66f5036fede5cd9305f788517a8b4e5f6157ca6364b6ea0bc008a56a",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "b521e8d9f328d8039c0f5374379be7e0002bec1025db56a4d8992fd453fd9355",
+          "elevation": 10.188380362987516,
+          "when": "2026-12-28T05:30:44.723Z",
+          "optics": "Optics",
+          "key": "0b963c2c66f5036fede5cd9305f788517a8b4e5f6157ca6364b6ea0bc008a56a",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "b1441afe5ed2cdbe786aa7bcaecc6e8e87ea210a1a7bef00acf106d7495eb7a9",
+          "elevation": 10.188380362987516,
+          "when": "2026-12-28T06:14:50.403Z",
+          "optics": "Optics",
+          "key": "0b963c2c66f5036fede5cd9305f788517a8b4e5f6157ca6364b6ea0bc008a56a",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "match",
+        "colour": "mixed",
+        "observation": "Looking into Angus Close between the two end walls. Band heights, hedge and bend identify the returns. The left hedge hides too much of the parking and the bend opens out too early. February overcast and bare trees in the photo. Clearer direct light in the model, especially on the left return. Buff masonry with a separate narrow red course wraps the corners. The smoother tarmac path and clipped hedge are visible on both approaches. The wall is cleaner than the reference. The former large red fields are gone. The left buff wall looks too pale in direct sun and the right is a little dark. Shade makes the absolute colour comparison uncertain.",
+        "before": {
+          "material": "mixed",
+          "colour": "mismatch"
+        },
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "buff left return, sunlight",
+            "note": "Below soldier course above hedge, overcast photo versus hard sunlight. No common neutral trim on the same plane.",
+            "photo": {
+              "frames": [
+                [14,92,90,247],
+                [92,192,231,270]
+              ],
+              "rgb": [161.5,131.5,103]
+            },
+            "clean": {
+              "frames": [
+                [98,121,173,297],
+                [176,216,291,346]
+              ],
+              "rgb": [200.5,144.5,114],
+              "de00": 9.95
+            },
+            "paced": {
+              "frames": [
+                [98,121,173,297],
+                [176,216,291,346]
+              ],
+              "rgb": [213,188.5,154.5],
+              "de00": 16.95
+            }
+          },
+          {
+            "surface": "buff right return, shade",
+            "note": "Right gable below soldiers, same face as the utility sign. Camera cuts off most of this gable.",
+            "photo": {
+              "frames": [
+                [888,168,930,252]
+              ],
+              "rgb": [122,100,75]
+            },
+            "clean": {
+              "frames": [
+                [1099,159,1168,277]
+              ],
+              "rgb": [113,92,66],
+              "de00": 3.14
+            },
+            "paced": {
+              "frames": [
+                [1099,159,1168,277]
+              ],
+              "rgb": [111,91,71],
+              "de00": 3.86
+            }
+          },
+          {
+            "surface": "carriageway",
+            "note": "Foreground between yellow lines and out of the lane centre access cover.",
+            "photo": {
+              "frames": [
+                [381,480,591,593]
+              ],
+              "rgb": [100,96,93]
+            },
+            "clean": {
+              "frames": [
+                [476,600,738,741]
+              ],
+              "rgb": [104,105,115],
+              "de00": 7.99
+            },
+            "paced": {
+              "frames": [
+                [476,600,738,741]
+              ],
+              "rgb": [94,90,95],
+              "de00": 5.25
+            }
+          },
+          {
+            "surface": "bend asphalt",
+            "note": "Beyond the gable ends. The road in game has sharp sun and shade.",
+            "photo": {
+              "frames": [
+                [505,362,588,408]
+              ],
+              "rgb": [116,111,110]
+            },
+            "clean": {
+              "frames": [
+                [632,453,736,511]
+              ],
+              "rgb": [108,109,120],
+              "de00": 6.66
+            },
+            "paced": {
+              "frames": [
+                [632,453,736,511]
+              ],
+              "rgb": [97,94,98],
+              "de00": 7.1
+            }
+          }
+        ]
+      }
+    },
+    "heldout-100/r-e11": {
+      "name": "Angus Close",
+      "targets": [
+        "w4235444",
+        "w134667519",
+        "w134667524"
+      ],
+      "cameraBlock": "B690",
+      "note": "Close comparison. Looking east-southeast between the same two end walls. The right bend, parking space on the left and recessed houses beyond the right gable agree with the wider game view. The February sky gives soft light across both walls. The game lights the left flank directly, but the red brick remains evident in shade too. The listed building IDs are likely wall positions from the original plan projection, not surveyed identifications.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "candidateBuildings": [
+        "w134667519",
+        "w134667524"
+      ],
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1440.22,732.3],
+        "view": [1450.73,735.55],
+        "heading": 107.18,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.809810835123066
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "ab177fcce5380b8db65fc29bc5d5e1b2e13b90d7794a51136f2c6ae8ba108e6e",
+          "elevation": 10.189810835123065,
+          "when": "2026-12-27T18:45:00.871Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "Brick courses are convincing in scale, but the red soldier bands disappear and the right wall has much stronger mortar lines. The asphalt bend fits, though flags replace a smooth footway and yellow lines are missing. The real end walls share a pale honey tone with narrow red bands. The game turns the left wall and the next frontage solid red, with a darker gold right wall and cooler grey road.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mismatch"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

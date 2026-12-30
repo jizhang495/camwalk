@@ -1,0 +1,145 @@
+{
+  "id": "commons-164723568",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Royal_Albert_Homes_-_geograph.org.uk_-_7646207.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7646207"
+  ],
+  "page": 164723568,
+  "photographer": "N Chadwick",
+  "date": "2023-03-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "eaf48a7e8ea053a7e49954eb00fa5e7c008ccfa053b20f201207b1dd47fa0fb8",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Royal_Albert_Homes_-_geograph.org.uk_-_7646207.jpg",
+  "width": 1024,
+  "height": 685,
+  "views": {
+    "regional-second/albert": {
+      "name": "Royal Albert Homes",
+      "targets": [
+        "w105301820"
+      ],
+      "cameraBlock": "B709-U2",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1094.2,1244.9],
+        "view": [1083.9306153085308,1248.8420474449983],
+        "heading": 249,
+        "pitch": 0.106,
+        "vfov": 43.6,
+        "zoom": 1.918454332120835,
+        "viewSize": [1024,685],
+        "eyeHeight": 1.62,
+        "eyeY": 11.869999399185179
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "bd6756b0a37306149e7fb1af4af4862d7f3331e5fb1b23d2ec03fc1ed99b0d1d",
+          "elevation": 10.249999399185178,
+          "when": "2026-12-28T15:48:02.490Z",
+          "optics": "Optics",
+          "key": "459a1190b7a3830e2b233a60039d9bc4e5cde788e79cda6ab7d4a4e5ef71a62e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "919c536adaacefd2ae8487172078ebe6c87a91b2afdee59ced72029901d263d2",
+          "elevation": 10.249999399185178,
+          "when": "2026-12-28T16:02:44.906Z",
+          "optics": "Optics",
+          "key": "459a1190b7a3830e2b233a60039d9bc4e5cde788e79cda6ab7d4a4e5ef71a62e",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/albert-4x": {
+      "name": "Royal Albert Homes",
+      "targets": [
+        "w105301820"
+      ],
+      "cameraBlock": "B709-U2",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1094.2,1244.9],
+        "view": [1083.6806476844067,1248.1160887519502],
+        "heading": 253,
+        "pitch": 0.149,
+        "vfov": 21.71845520905751,
+        "zoom": 4.000000000000001,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 11.869999399185179
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "b8b476e701ea63ad0bb92458808169403cf3c0859e7165fe29fd0fc229cfe236",
+          "elevation": 10.249999399185178,
+          "when": "2026-12-28T15:48:20.884Z",
+          "optics": "Optics",
+          "key": "7e823d6c213e64b0abe662a2b1e478a650912d18b0700d8d601f9697e7918fce",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "4a508f4a04464e9b0990e7d68611093da156abb3b563c20aeaaf7effb0adcf54",
+          "elevation": 10.249999399185178,
+          "when": "2026-12-28T16:03:00.481Z",
+          "optics": "Optics",
+          "key": "7e823d6c213e64b0abe662a2b1e478a650912d18b0700d8d601f9697e7918fce",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/albert-clock": {
+      "name": "Royal Albert Homes",
+      "targets": [
+        "w105301820"
+      ],
+      "cameraBlock": "B721",
+      "note": "Supplementary angle for qualitative review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1075.46,1239.33],
+        "view": [1068.708924175849,1248.01464018924],
+        "heading": 217.86,
+        "pitch": 0.371,
+        "vfov": 55,
+        "zoom": 1.4740214294502016,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 11.882096175551414
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "b1edc140959e94670ba23ae8a450b810aba3f4e6d58026c5e5f3e7e72058c941",
+          "elevation": 10.262096175551413,
+          "when": "2026-12-28T15:54:46.065Z",
+          "optics": "Optics",
+          "key": "c4026d2a7645e68f2f6db5f2a20a1743a5a378b8af96481f3b920690613034f4",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "41a591e16cbdb82f206818e4d13acafaa8573c1e95bc9ac5136d7534053d6115",
+          "elevation": 10.262096175551413,
+          "when": "2026-12-28T16:03:01.337Z",
+          "optics": "Optics",
+          "key": "c4026d2a7645e68f2f6db5f2a20a1743a5a378b8af96481f3b920690613034f4",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

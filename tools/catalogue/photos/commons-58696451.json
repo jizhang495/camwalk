@@ -1,0 +1,181 @@
+{
+  "id": "commons-58696451",
+  "url": "https://commons.wikimedia.org/wiki/File:Department_of_Chemical_Engineering_and_Biotechnology,_Philippa_Fawcett_Drive,_West_Cambridge.jpg",
+  "page": 58696451,
+  "photographer": "Curt1us",
+  "date": "2017-05-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "c833fdeee06120cc6892a25af7ba10098313011c66d6467375eb81e26db0f560",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Department_of_Chemical_Engineering_and_Biotechnology%2C_Philippa_Fawcett_Drive%2C_West_Cambridge.jpg/960px-Department_of_Chemical_Engineering_and_Biotechnology%2C_Philippa_Fawcett_Drive%2C_West_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "architecture/u-ceb": {
+      "name": "Department of Chemical Engineering and Biotechnology, southwest drum from Philippa Fawcett Drive",
+      "targets": [
+        "w429862379",
+        "w164369010"
+      ],
+      "cameraBlock": "B449",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2202.33,-532.08],
+        "view": [-2194.5423283813107,-539.8486659575154],
+        "heading": 45.07,
+        "pitch": 0.1555,
+        "vfov": 50.64,
+        "zoom": 1.6218272997102972,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.559886453151705
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "39a584762045f1c316a30eddd92225cde9b79c308e151bbfd9078adb78dad5ef",
+          "elevation": 10.939886453151704,
+          "at": "2026-12-28T23:10:36.805Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "c4a9de5df7b86ee077c68764a2ab10420712265f68312a4c72d8aa11de80b40f",
+          "elevation": 10.939886453151704,
+          "at": "2026-12-28T23:25:00.419Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "3846324ca9c1ce7999eeeaacd789a8de4774e041100debfc8223a6220a693098",
+          "elevation": 10.939886453151704,
+          "at": "2026-12-28T23:32:34.933Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "903119c8646c7e3e40b983e304402530a8102d3ac35b5b5820bbc9c3fc428307",
+          "elevation": 10.939886453151704,
+          "at": "2026-12-28T23:58:23.662Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "53d1a1e44283ebd76e85af40090efc57529b76920f7a6e98cd1c8e59236875a7",
+          "elevation": 10.939886453151704,
+          "at": "2026-12-29T00:13:12.818Z"
+        }
+      ],
+      "review": "u-ceb"
+    },
+    "architecture/u-ceb-4x": {
+      "name": "Department of Chemical Engineering and Biotechnology, southwest drum from Philippa Fawcett Drive",
+      "targets": [
+        "w429862379",
+        "w164369010"
+      ],
+      "cameraBlock": "B449",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2202.33,-532.08],
+        "view": [-2194.5423283813107,-539.8486659575154],
+        "heading": 45.07,
+        "pitch": 0.1555,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.559886453151705
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "e07ae68cf20a57aae5353e10dfc4e0c93c2202338869ea9d44c1e56a9c89ab0f",
+          "elevation": 10.939886453151704,
+          "at": "2026-12-28T23:47:37.907Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "e8d57851da8a3a32221034a127ff1529e3674224a83e5c6190996adeb43ed2f8",
+          "elevation": 10.939886453151704,
+          "at": "2026-12-28T23:58:49.948Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "0bbb0ff5ee09cb2d7b7cb0ad15fa5bfc225942cedbb230decb7e76ce6aa79fa1",
+          "elevation": 10.939886453151704,
+          "at": "2026-12-29T00:13:13.735Z"
+        }
+      ],
+      "review": "u-ceb"
+    },
+    "architecture/u-ceb-step-l": {
+      "name": "Department of Chemical Engineering and Biotechnology, southwest drum from Philippa Fawcett Drive",
+      "targets": [
+        "w429862379",
+        "w164369010"
+      ],
+      "cameraBlock": "B449",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2204.3074786073676,-534.0623164120301],
+        "view": [-2195.9408457395125,-541.2037066446478],
+        "heading": 49.517384850090494,
+        "pitch": 0.1555,
+        "vfov": 25,
+        "zoom": 3.46118836976609,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.541243241773536
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "69717d539ebc03c197ccdad00655e231f234d8eb8f570f2b89acebf0400a9a07",
+          "elevation": 10.921243241773535,
+          "at": "2026-12-29T00:04:47.208Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "efec0fe6a696bc003ed2aec42c737176dd74785aab6dd4b87fff053800d65d46",
+          "elevation": 10.921243241773535,
+          "at": "2026-12-29T00:13:39.298Z"
+        }
+      ],
+      "review": "u-ceb"
+    },
+    "architecture/u-ceb-step-r": {
+      "name": "Department of Chemical Engineering and Biotechnology, southwest drum from Philippa Fawcett Drive",
+      "targets": [
+        "w429862379",
+        "w164369010"
+      ],
+      "cameraBlock": "B449",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2200.3525213926323,-530.09768358797],
+        "view": [-2193.1907089584683,-538.4468417885225],
+        "heading": 40.62261514990951,
+        "pitch": 0.1555,
+        "vfov": 25,
+        "zoom": 3.46118836976609,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.57852894927413
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "b62c69426ae78e163ea27bdb57aea4531fc0d36f0970ac920c1d0089fa4c7f0d",
+          "elevation": 10.958528949274129,
+          "at": "2026-12-29T00:04:47.843Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "a2b83ffd586be25dda784eea1bd7df18de9ce7aa3976cfd42e81a7b0b391fe68",
+          "elevation": 10.958528949274129,
+          "at": "2026-12-29T00:13:14.396Z"
+        }
+      ],
+      "review": "u-ceb"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "commons-155712650",
+  "url": "https://commons.wikimedia.org/wiki/File:Jesus_Lane,_sunlight_and_shadow_-_geograph.org.uk_-_7020105.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7020105"
+  ],
+  "page": 155712650,
+  "photographer": "John Sutton",
+  "date": "2021-11-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "c6f6ccdc8c34aff5e4695e5bf681b797f4d8c01024aad7348a903523f20b59f6",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Jesus_Lane%2C_sunlight_and_shadow_-_geograph.org.uk_-_7020105.jpg/960px-Jesus_Lane%2C_sunlight_and_shadow_-_geograph.org.uk_-_7020105.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/h-e11": {
+      "name": "Jesus Lane",
+      "targets": [
+        "w3993126"
+      ],
+      "cameraBlock": "B465",
+      "note": "Close comparison. Both look southwest past Primo Cycles towards the oriel over the arch at Whewell’s Court. The narrower photo includes more of 7A, and a van hides part of the footway. Low November sun strikes the white shopfront and leaves the road in deep shade. Two overcast 2018 views help separate the asphalt colour from the shadow.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [164.66,-451.53],
+        "view": [156.79,-443.84],
+        "heading": 225.66,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.102608222961426
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "fd9885d3675f615a087ee2e8545f3061394f0c14627d5cd32bc06ff86a9e433b",
+          "elevation": 3.482608222961426,
+          "when": "2026-12-27T18:47:53.390Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The white brick shopfront and red boundary wall read well, though the wall loses its raised coping. The 2018 views show small paving blocks at the bus stop and slabs by the shops farther along, reversed in game. The white frontage and grey asphalt are plausible across the lighting changes. The boundary brick looks brighter red, and the stone over the far arch reads dark brown against the paler buff in both sets of photos.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

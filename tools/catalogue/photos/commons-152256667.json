@@ -1,0 +1,175 @@
+{
+  "id": "commons-152256667",
+  "url": "https://commons.wikimedia.org/wiki/File:Montagu_House_-_geograph.org.uk_-_6671348.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6671348"
+  ],
+  "page": 152256667,
+  "photographer": "N Chadwick",
+  "date": "2019-09-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "392ecfea88fe76f9368dba1e0e9f9158b68eb85b4e68286278560c090dd9ccbb",
+  "repoPath": "client/public/sidney-college/montagu.jpg",
+  "width": 960,
+  "height": 1437,
+  "views": {
+    "cambridgewalks/jx-montagu": {
+      "name": "Montagu House, 25 Sidney Street at the Sussex Street corner",
+      "targets": [
+        "w147456518",
+        "n302362884"
+      ],
+      "cameraBlock": "B498",
+      "note": "Supplemental view from Sidney Street. Compare the central stone window group, crest, balcony, engraved band and stone piers. The two return angles differ in the mapped footprint. Use the 2019 photograph for architecture, retain current ECCO use and disregard the former Costa signs, awning, temporary boards and passers-by.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [204.78,-272.15],
+        "view": [208.86326356402174,-282.36405691518956],
+        "heading": 21.79,
+        "pitch": 0.3078,
+        "vfov": 53.96,
+        "zoom": 1.5072644526566445,
+        "viewSize": [855,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.883522143866867
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "b5dd928a6011408232fdbff777df37ac0b915b93309545a6ddbd2beaae4f8e14",
+          "elevation": 3.263522143866867,
+          "at": "2026-12-29T09:25:47.684Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "6044960a2ff5b605ddc90e6de804205ae71ccf2706429b2f7bf4d642b524102b",
+          "elevation": 3.263522143866867,
+          "at": "2026-12-29T10:26:32.950Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 4.883522143866867
+        }
+      ],
+      "review": "jx-montagu"
+    },
+    "cambridgewalks/jx-montagu-4x": {
+      "name": "Montagu House, projecting balcony, scrolls and armorial, 4×",
+      "targets": [
+        "w147456518",
+        "n302362884"
+      ],
+      "cameraBlock": "B498",
+      "note": "Same eye aimed up the stone bay, centred above the balcony. Check the four-light sashes, balusters, pediment and shield. The source is also used by the earlier corner surface, so it cannot independently validate likeness.",
+      "parent": "jx-montagu",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [204.78,-272.15],
+        "view": [209.2365574545785,-282.2067935075769],
+        "heading": 23.9,
+        "pitch": 0.572,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [855,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.883522143866867
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "2861ca21e1b6ddbad24c0605e071779ee30c40aeecc0e0bf11c89fa7a8081344",
+          "elevation": 3.263522143866867,
+          "at": "2026-12-29T09:26:02.980Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "f0224c0d97be83e300a6751420698624b47f84602d08810910e412cb204b50d6",
+          "elevation": 3.263522143866867,
+          "at": "2026-12-29T10:26:33.953Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 4.883522143866867
+        }
+      ],
+      "review": "jx-montagu"
+    },
+    "cambridgewalks/jx-montagu-b": {
+      "name": "Montagu House, offset view past Sidney Street lantern",
+      "targets": [
+        "w147456518",
+        "n302362884"
+      ],
+      "cameraBlock": "B498",
+      "note": "Approximate alternate control, shifted 1.53 m west-northwest to clear the lamp obscuring the original camera. Compare the stonework and crest against N Chadwick’s earlier source. The Sussex return now appears almost edge-on. Current ECCO replaces the older tenant.",
+      "parent": "jx-montagu",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [203.37,-272.74],
+        "view": [208.64235157882868,-282.39413428688573],
+        "heading": 28.64,
+        "pitch": 0.3082,
+        "vfov": 53.96,
+        "zoom": 1.5072644526566445,
+        "viewSize": [855,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.932629462778569
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "75a636dd6b7cd4d976e590ec0d4b066e8471ae9130924eec6eee8109d2bfd6da",
+          "elevation": 3.3126294627785686,
+          "at": "2026-12-29T09:31:17.839Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "e6b586cbcc34487ce6dfe8b8ccc492671cf90b19c3cdb289106e578a03ec2895",
+          "elevation": 3.3126294627785686,
+          "at": "2026-12-29T10:28:18.256Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 4.932629462778569
+        }
+      ],
+      "review": "jx-montagu"
+    },
+    "cambridgewalks/jx-montagu-b-4x": {
+      "name": "Montagu House, stone crest and balcony clear of lantern, 4×",
+      "targets": [
+        "w147456518",
+        "n302362884"
+      ],
+      "cameraBlock": "B498",
+      "note": "Approximate alternate control, shifted 1.53 m west-northwest to clear the lamp obscuring the original camera. Compare the stonework and crest against N Chadwick’s earlier source. The Sussex return now appears almost edge-on. Current ECCO replaces the older tenant.",
+      "parent": "jx-montagu",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [203.37,-272.74],
+        "view": [209.05022261621232,-282.1599294599413],
+        "heading": 31.09,
+        "pitch": 0.5667,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [855,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.932629462778569
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "fd0d6b7b25bdbaaa6fea8894f34420a617aacca989c86dcb00c75825aba3084f",
+          "elevation": 3.3126294627785686,
+          "at": "2026-12-29T09:31:31.890Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "f99fee9a2c7b02f5909ec06ae3cf0db1a50d99a374402424873a3404ebb3285f",
+          "elevation": 3.3126294627785686,
+          "at": "2026-12-29T10:28:19.279Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 4.932629462778569
+        }
+      ],
+      "review": "jx-montagu"
+    }
+  }
+}

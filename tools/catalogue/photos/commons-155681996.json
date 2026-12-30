@@ -1,0 +1,164 @@
+{
+  "id": "commons-155681996",
+  "url": "https://commons.wikimedia.org/wiki/File:View_of_King%27s_College_Cambridge_from_King%27s_Parade_-_geograph.org.uk_-_7017885.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7017885"
+  ],
+  "page": 155681996,
+  "photographer": "Robert Lamb",
+  "date": "2021-11-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "b67e28cbe3a4384ff22347253c6f5765169d25aa7278978e408b0d6dbb06b862",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/View_of_King%27s_College_Cambridge_from_King%27s_Parade_-_geograph.org.uk_-_7017885.jpg/960px-View_of_King%27s_College_Cambridge_from_King%27s_Parade_-_geograph.org.uk_-_7017885.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "landmarks/kingseast": {
+      "name": "King’s College Chapel east window from King’s Parade",
+      "targets": [
+        "w164848633"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "reference": "kingseast",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [18.62,-95.91],
+        "view": [7.680459997812823,-94.75827757660684],
+        "heading": 263.99,
+        "pitch": 0.5194,
+        "vfov": 44.81,
+        "zoom": 1.8612137910512698,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.29611766934395
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "1ace27000c6606c99012413bb4fd29b974abf4251e532b0180c4b2af7d844e34",
+          "elevation": 4.67611766934395,
+          "at": "2026-12-28T18:40:13.610Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "a499fe484455526b7bc9694b0723d28518de112661d87c52361d9c494f9d18f9",
+          "elevation": 4.67611766934395,
+          "at": "2026-12-28T18:53:13.513Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "9d2106425f1fbb361b86656032ad1682b89bc457bef8db2bbf3c14f66d8e08c1",
+          "elevation": 4.67611766934395,
+          "at": "2026-12-28T19:04:31.046Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "c020fb212abbcf385e9c20399258b23651f567afad2ad99591e782fa238cf077",
+          "elevation": 4.67611766934395,
+          "at": "2026-12-28T19:11:34.105Z"
+        }
+      ],
+      "review": {
+        "observation": "land9 preservation review. The old upper tracery was easier to read but much too bright and wide. The new 4× view retains the curved eyes. Keep the corrected aperture and dark glass. If refining, separate a few edges of the outer arch from its infill.\nThe upper glazing 90th percentile decreased from 147/136/123 to 34/32/34 against 31/31/33 in the photo. The same pixel rectangles include different bars and numbers of lights in land0 because the aperture changed. Some bright highlights remain on the right mullions. The rendered stone is warmer and brighter in direct daylight, most evidently on the finials. Lamb’s backlit photograph cannot isolate surface colour or establish exact tower height. The cross tip is about 7 px lower, carving and stained glass are approximations, and the stair masonry repeats. A closer survey in comparable light would be needed to justify more adjustment. No live motion, night, phone or off-axis render was reviewed in this pass."
+      }
+    },
+    "landmarks/kingseast-1x": {
+      "name": "King’s College Chapel east window from King’s Parade",
+      "targets": [
+        "w164848633"
+      ],
+      "cameraBlock": "B544",
+      "status": "Walking control",
+      "reference": "kingseast",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [18.62,-95.91],
+        "view": [7.680459997812823,-94.75827757660684],
+        "heading": 263.99,
+        "pitch": 0.5194,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.29611766934395
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "549b0b3a5c1a615df10d5e377b11a46480b2425e78ddd8132643586ff5543ac2",
+          "elevation": 4.67611766934395,
+          "at": "2026-12-28T18:44:39.575Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "1e3071ffb5fc548b019953ee4c020207e77d27c829da22f5e65355b64fe2c22a",
+          "elevation": 4.67611766934395,
+          "at": "2026-12-28T18:53:14.226Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "6ca266e7e6d9cd1fdd86974e837bff52a9a66f93436b819cd7fc356588f6c380",
+          "elevation": 4.67611766934395,
+          "at": "2026-12-28T19:04:40.155Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "ccd9b62a3ece7110291b10628835315d6a1b0e2591a02a88fdeebe41a4202f5a",
+          "elevation": 4.67611766934395,
+          "at": "2026-12-28T19:11:34.795Z"
+        }
+      ]
+    },
+    "landmarks/kingseast-4x": {
+      "name": "King’s College Chapel east window from King’s Parade",
+      "targets": [
+        "w164848633"
+      ],
+      "cameraBlock": "B544",
+      "status": "Zoom control",
+      "reference": "kingseast",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [18.62,-95.91],
+        "view": [7.680459997812823,-94.75827757660684],
+        "heading": 263.99,
+        "pitch": 0.5194,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.29611766934395
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "3ee1913349196c90dbd26ba5a773a7e87e2d3a22b1bf4c50ac1db0db471a74bb",
+          "elevation": 4.67611766934395,
+          "at": "2026-12-28T18:44:51.921Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "5bd600d9c383977d4b9897acf3db530a35e6694ba9ca779d9ed94dbf4304a345",
+          "elevation": 4.67611766934395,
+          "at": "2026-12-28T18:53:14.901Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "c2b850a451f7af2a17dd85a6ec986e04773ab6b8919b88455369d169fb700dfc",
+          "elevation": 4.67611766934395,
+          "at": "2026-12-28T19:04:40.825Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "729f61b1501f7a87f637cb6e550ce7ca81f67699db21f39d9ca9ee4f1782f02d",
+          "elevation": 4.67611766934395,
+          "at": "2026-12-28T19:11:35.459Z"
+        }
+      ]
+    }
+  }
+}

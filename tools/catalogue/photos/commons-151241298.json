@@ -1,0 +1,53 @@
+{
+  "id": "commons-151241298",
+  "url": "https://commons.wikimedia.org/wiki/File:Victoria_Road,_several_junctions_-_geograph.org.uk_-_6557342.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6557342"
+  ],
+  "page": 151241298,
+  "photographer": "John Sutton",
+  "date": "2020-08-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "d38d3a292775a7399bed19e33eb8bb5eb5bc83b976e74435a59d82068c7bdc19",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Victoria_Road%2C_several_junctions_-_geograph.org.uk_-_6557342.jpg/960px-Victoria_Road%2C_several_junctions_-_geograph.org.uk_-_6557342.jpg",
+  "width": 960,
+  "height": 685,
+  "views": {
+    "heldout-100/r-n14-support-2": {
+      "name": "Victoria Road",
+      "targets": [
+        "w386808585"
+      ],
+      "cameraBlock": "B355",
+      "note": "Supporting citation for Victoria Road (r-n14). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n14",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-244.45,-1294.65],
+        "view": [-233.83,-1297.51],
+        "heading": 74.93,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.720157712101937
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "2006701c7005506885eaffa26037128da415232cbe3dcd80c74a33174bf0125b",
+          "elevation": 11.100157712101936,
+          "when": "2026-12-27T18:48:25.427Z"
+        }
+      ]
+    }
+  }
+}

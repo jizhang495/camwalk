@@ -1,0 +1,57 @@
+{
+  "id": "ref-1fe9b74bba77b9d1",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.2201379,0.116687&heading=64.65&pitch=-6.30&fov=90&pano=i34zA5iBTmG5xSB8oXBDlQ",
+  "photographer": "Google Street View · Erasmus Close",
+  "date": "2024-10",
+  "views": {
+    "heldout-100/r-n22": {
+      "name": "Erasmus Close",
+      "targets": [
+        "w4076008"
+      ],
+      "cameraBlock": "B260",
+      "note": "Close comparison. Both cameras look east-northeast through the neck of the close. Look for the two low bungalows and tree in front of the end flats. The panorama is about 3.5 m away. The left gable catches October sun. The view under the eaves at right retains brick colour. Tree shadows lower the street brightness.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-55.58,-1795.68],
+        "view": [-45.64,-1800.39],
+        "heading": 64.65,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 14.367375462055207
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "3251a7a62da5f375bbd306904c341cee4256dcb9500672548ef97c0d04ea6f04",
+          "elevation": 12.747375462055206,
+          "when": "2026-12-27T18:47:31.601Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Brick and asphalt are plausible. The bungalow roofs have conspicuous mossy tile courses and projecting porches. The game uses much smoother slopes, broad slab paths and open grass in place of hedges and fences. The light yellow brick fits. The roof is too warm and even against the cool charcoal tiles. Lighter road colour owes something to the missing canopy.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

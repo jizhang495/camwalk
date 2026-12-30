@@ -1,0 +1,90 @@
+{
+  "id": "commons-28408762",
+  "url": "https://commons.wikimedia.org/wiki/File:13_Trinity_Street,_Cambridge.JPG",
+  "page": 28408762,
+  "photographer": "The wub",
+  "date": "2013-09-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "68a280d5fd5305b1f7d3be631e25948da3c3c29ff51f936ff7abdcc8c9628efd",
+  "repoPath": "client/public/trinity/13.jpg",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "cambridgewalks/jx-tr13": {
+      "name": "13 Trinity Street at Green Street",
+      "targets": [
+        "w1288648583"
+      ],
+      "cameraBlock": "B495",
+      "note": "Northeast from the west pavement. Match the four aligned sash axes, red gauged heads, projecting guards and corner downpipe. The near upper corner is cropped. Joules belongs to 2013. Keep Space NK.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [47.22,-273.19],
+        "view": [54.55185717274398,-281.3902359965115],
+        "heading": 41.8,
+        "pitch": 0.362,
+        "vfov": 69.909,
+        "zoom": 1.097710806492155,
+        "viewSize": [854,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.647516783547466
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "a0b8714c585336db45f0155a943049f5635609251469feeb749532f4c9668e62",
+          "elevation": 4.0275167835474655,
+          "at": "2026-12-29T09:23:49.037Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "fa456d3b130f33acba53b4947fb862dfa461d4e8556fe145864975c02b7bc6b2",
+          "elevation": 4.0275167835474655,
+          "at": "2026-12-29T10:25:32.706Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 5.647516783547466
+        }
+      ],
+      "review": "jx-tr13"
+    },
+    "cambridgewalks/jx-tr13-4x": {
+      "name": "13 Trinity Street at Green Street · southern guard and tall sash · 4×",
+      "targets": [
+        "w1288648583"
+      ],
+      "cameraBlock": "B495",
+      "note": "Same eye, rightmost sash nearest Green Street. Match the tall lights, red gauged head, dark pointed iron loops and projecting stone sill, source around x500–690, y438–814.",
+      "parent": "jx-tr13",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [47.22,-273.19],
+        "view": [54.957205266034535,-281.0089292535006],
+        "heading": 44.699,
+        "pitch": 0.52433,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [854,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.647516783547466
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "e67c36b0b14ffce569cbea9363b2646ed4e36238b1a222163881523368c5797a",
+          "elevation": 4.0275167835474655,
+          "at": "2026-12-29T09:24:03.894Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "e91e5f0e5d5656c5ee5d9bf2075875565d80af68058660e2fb9dc24164dc5b32",
+          "elevation": 4.0275167835474655,
+          "at": "2026-12-29T10:25:33.813Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 5.647516783547466
+        }
+      ],
+      "review": "jx-tr13"
+    }
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "id": "commons-144041499",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_housing_-_geograph.org.uk_-_6136329.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6136329"
+  ],
+  "page": 144041499,
+  "photographer": "Ibn Musa",
+  "date": "2015-12-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "53a8af87ce9ee22d67f6aa63db1c7903113b903badba21537568ec41f7810137",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Cambridge_housing_-_geograph.org.uk_-_6136329.jpg/1280px-Cambridge_housing_-_geograph.org.uk_-_6136329.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "landmarks/p041": {
+      "name": "Cambridge housing",
+      "targets": [
+        "w134670107",
+        "w884948924",
+        "w884948925",
+        "w134670097",
+        "w43666137"
+      ],
+      "cameraBlock": "B651",
+      "status": "Photo reference",
+      "reference": "p041",
+      "fit": "partial",
+      "note": "The photograph looks down from above street level over the Devonshire Road court. Shift east along the hotel frontage to align the nearest projecting gable and the far dormer range. Eye height cannot reproduce the view over the lawn.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1244.4,819.9],
+        "view": [1247.981249699029,830.3007043315924],
+        "heading": 161,
+        "pitch": 0.234,
+        "vfov": 42.943,
+        "zoom": 1.9508181636077375,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 11.66154766578525
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5ae3b4ad8c72b3ca39ebab87af94fe26abd12be3c2c37a4fcf7c15baa8e505e7",
+          "elevation": 10.041547665785249,
+          "at": "2026-12-28T20:02:37.984Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "82d3d68031fb13744ae0c83fb558e9e3058aff5b5b9c91572f0f3df0d3c9ae22",
+          "elevation": 10.041547665785249,
+          "at": "2026-12-28T20:07:48.603Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "ee68f7e2cb31526a23e795589578bb13d0e8e5f5347c6f7c08644aa6e2ae7455",
+          "elevation": 10.041547665785249,
+          "at": "2026-12-28T20:30:23.715Z"
+        }
+      ],
+      "review": {
+        "observation": "The first pass restored the gable, chimney line and six dormers. At 4× the white cheeks visually filled most of the slope between the windows, while the photograph shows dark returns and narrower white fronts grouped in pairs. The upper windows were uniformly narrow. A further roof room appears immediately above the through passage where a full-height brick wedge remained."
+      }
+    },
+    "landmarks/p041-1x": {
+      "name": "Cambridge housing",
+      "targets": [
+        "w134670107",
+        "w884948924",
+        "w884948925",
+        "w134670097",
+        "w43666137"
+      ],
+      "cameraBlock": "B651",
+      "status": "Walking control",
+      "reference": "p041",
+      "fit": "partial",
+      "note": "The photograph looks down from above street level over the Devonshire Road court. Shift east along the hotel frontage to align the nearest projecting gable and the far dormer range. Eye height cannot reproduce the view over the lawn.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1244.4,819.9],
+        "view": [1247.981249699029,830.3007043315924],
+        "heading": 161,
+        "pitch": 0.234,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 11.66154766578525
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5b5ca3060a7440182e8b221cccb5a8782e648843228b722bddfabd1d8f5e70e3",
+          "elevation": 10.041547665785249,
+          "at": "2026-12-28T20:02:48.763Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "1fd91da2b6486e598d396155e8aaeb3da9f838029c6a7ae136ca0fdc455a6f2e",
+          "elevation": 10.041547665785249,
+          "at": "2026-12-28T20:07:49.648Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "08a3d8b1ec3a99d03c5d54a27aeeee53257e379312f6fbb10659c861bd7b1185",
+          "elevation": 10.041547665785249,
+          "at": "2026-12-28T20:30:24.787Z"
+        }
+      ]
+    },
+    "landmarks/p041-4x": {
+      "name": "Cambridge housing",
+      "targets": [
+        "w134670107",
+        "w884948924",
+        "w884948925",
+        "w134670097",
+        "w43666137"
+      ],
+      "cameraBlock": "B651",
+      "status": "Zoom control",
+      "reference": "p041",
+      "fit": "partial",
+      "note": "The photograph looks down from above street level over the Devonshire Road court. Shift east along the hotel frontage to align the nearest projecting gable and the far dormer range. Eye height cannot reproduce the view over the lawn.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1244.4,819.9],
+        "view": [1247.981249699029,830.3007043315924],
+        "heading": 161,
+        "pitch": 0.234,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 11.66154766578525
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f64d84b808fff07865c393af6b8c99cbad73eecf86e095c1391ee1b3d59f83fe",
+          "elevation": 10.041547665785249,
+          "at": "2026-12-28T20:02:49.405Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "e865b6cdd208a51d56ec405067c60fe945d9cc273e885e279ea69faa99599b22",
+          "elevation": 10.041547665785249,
+          "at": "2026-12-28T20:07:50.316Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "98c1be563d408c8cf0f0d3cbefff305e80c08d138962e7cadd31e1980b4cda72",
+          "elevation": 10.041547665785249,
+          "at": "2026-12-28T20:30:25.440Z"
+        }
+      ]
+    },
+    "photo-first/p041": {
+      "name": "Cambridge housing",
+      "targets": [
+        "w43666137"
+      ],
+      "cameraBlock": "B651",
+      "fit": "partial",
+      "note": "The photograph looks down from above street level over the Devonshire Road court. Shift east along the hotel frontage to align the nearest projecting gable and the far dormer range. Eye height cannot reproduce the view over the lawn.",
+      "crop": "contain",
+      "alignment": "The Devonshire Road court, near gable and far dormers line up. The elevated photograph shows more of the roofs and lawn.",
+      "light": "December twilight silhouettes the court. Only broad surface families are legible against the bright sky.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 28
+      },
+      "camera": {
+        "pos": [1244.4,819.9],
+        "view": [1247.981249699029,830.3007043315924],
+        "heading": 161,
+        "pitch": 0.234,
+        "vfov": 42.943,
+        "zoom": 1.9508181636077375,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 11.66154766578525
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "c05865d9f9282ea96a65635145959b154bd1a027aadaca66bedc87a38e0d2519",
+          "elevation": 10.041547665785249,
+          "when": "2026-12-27T21:56:49.383Z",
+          "optics": "Optics",
+          "key": "238f1e49063ca224eb6434a754cac8a7b089b5a5e0f3f6bfa07ba6f514b83508",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "567a2a6da558a150f55ea4138d2d2c5e36bc71bfc6c85ce0a55fd0cb2bb2e3d7",
+          "elevation": 10.041547665785249,
+          "when": "2026-12-28T00:52:01.966Z",
+          "optics": "Optics",
+          "key": "238f1e49063ca224eb6434a754cac8a7b089b5a5e0f3f6bfa07ba6f514b83508",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "c05865d9f9282ea96a65635145959b154bd1a027aadaca66bedc87a38e0d2519",
+          "elevation": 10.041547665785249,
+          "when": "2026-12-28T05:32:57.747Z",
+          "optics": "Optics",
+          "key": "238f1e49063ca224eb6434a754cac8a7b089b5a5e0f3f6bfa07ba6f514b83508",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "567a2a6da558a150f55ea4138d2d2c5e36bc71bfc6c85ce0a55fd0cb2bb2e3d7",
+          "elevation": 10.041547665785249,
+          "when": "2026-12-28T06:17:07.659Z",
+          "optics": "Optics",
+          "key": "238f1e49063ca224eb6434a754cac8a7b089b5a5e0f3f6bfa07ba6f514b83508",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "unverified",
+        "observation": "The Devonshire Road court, near gable and far dormers line up. The elevated photograph shows more of the roofs and lawn. December twilight silhouettes the court. Only broad surface families are legible against the bright sky. The red masonry and pitched roofs read plausibly, but pale bands cross the gable and a full brick storey replaces the near run of small paired dormers. The dark lawn reveals little paving detail. The revised panes pick up more light, but the brick storey still replaces the run of small dormers beside the first gable. Red walls, cooler roofs and pale frames are distinguishable. Deep shadow and mixed street lighting preclude a daylight grade. The lighter glazing varies across the red wall, but the court is too dark at dusk to check its daylight colours.",
+        "before": {
+          "material": "mixed",
+          "colour": "unverified",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "unverified"
+            ],
+            "roof": [
+              "mixed",
+              "unverified"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "unverified"
+          ],
+          "roof": [
+            "mixed",
+            "unverified"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "Restore the row of small white dormers on the slope between the first gable and the paired gables.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

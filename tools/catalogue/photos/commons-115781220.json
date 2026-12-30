@@ -1,0 +1,60 @@
+{
+  "id": "commons-115781220",
+  "url": "https://commons.wikimedia.org/wiki/File:Queen%27s_College%2C_Cambridge_%28Southwest_Corner%29.jpg",
+  "page": 115781220,
+  "photographer": "Ethan Doyle White",
+  "date": "undated",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "9f806e58d086135555a5d31f600e61c58dc1dc04d8bb492c269b1939ad60131c",
+  "repoPath": "client/public/queens/essex.jpg",
+  "width": 1920,
+  "height": 1469,
+  "views": {
+    "frontages/fr-essex": {
+      "name": "Queens’ College, Essex Building from the southwest",
+      "targets": [
+        "w148215550"
+      ],
+      "context": [
+        "w1488650610"
+      ],
+      "cameraBlock": "B620",
+      "note": "Look NNE from the footway by Silver Street, across the stone bridge parapet. Match the cornice and continuous string at the prominent right-hand corner. Check the narrow Silver Street return for its blind first opening, five grilles and street plate. The river bend and roof may misalign. Shifted about 2 m towards w1488650610 to clear the bench line. No local capture date.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-161.2,254.9],
+        "view": [-156.51816500734517,244.94608513691458],
+        "heading": 25.19,
+        "pitch": 0.158,
+        "vfov": 30.19,
+        "zoom": 2.8448272925837057,
+        "viewSize": [1280,979],
+        "eyeHeight": 1.62,
+        "eyeY": 3.981250216960906
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "41b87e1023df7daad3933d03d4558dc20cea7d5e448842de738f667ce7ccb562",
+          "elevation": 2.3612502169609058,
+          "at": "2026-12-29T04:25:03.278Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "1efa89f5f63a51040f142231bce3acf7a556e476fe91ded17f90ebe9ceb600a8",
+          "elevation": 2.3612502169609058,
+          "at": "2026-12-29T04:45:40.882Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "2e9d5de71ea73761d854aeaf15808fc69b37deb8b1c953bdffae8265cc61d334",
+          "elevation": 2.3612502169609058,
+          "at": "2026-12-29T05:04:43.382Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 3.981250216960906
+        }
+      ],
+      "review": "fr-essex"
+    }
+  }
+}

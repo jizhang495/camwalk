@@ -1,0 +1,250 @@
+{
+  "id": "commons-111149064",
+  "url": "https://commons.wikimedia.org/wiki/File:Gate_to_St_John%27s_on_Queen%27s_Road.jpg",
+  "page": 111149064,
+  "photographer": "Smb1001",
+  "date": "2021-10-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "bdd858810a96fac06ebfd5e5c2a39fb1b27f5fd5eeb8c4725298c81729590763",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Gate_to_St_John%27s_on_Queen%27s_Road.jpg/960px-Gate_to_St_John%27s_on_Queen%27s_Road.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "architecture/johnswest": {
+      "name": "Queen’s Road gate, St John’s College",
+      "targets": [
+        "w3792612",
+        "w1564060119"
+      ],
+      "cameraBlock": "B460",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-442.4,-522.13],
+        "view": [-431.9062309683144,-525.4286075106985],
+        "heading": 72.55,
+        "pitch": 0.026,
+        "vfov": 35.2,
+        "zoom": 2.418921150753303,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.6256001226604004
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "41b3d41435f7ffd35f5767189a29f99866ace229033231c2006f2885ccc3db44",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T23:09:17.581Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "f3237d5cdb8c108f59b8b729fde79479e7b385db44d3fbd73e500e112a1d129a",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T23:14:42.674Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "370c81e4e82517eae183e926a2a9ea4dde989450315b33fc186f908503e56009",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T23:34:55.414Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "b88795fb7f27735f17fbced66c655c39606250fd1f80e308a97355f00fa0305e",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T23:57:51.154Z"
+        }
+      ],
+      "review": "johnswest"
+    },
+    "landmarks/johnswest": {
+      "name": "Queen’s Road gate, St John’s College",
+      "targets": [
+        "w1564060119",
+        "w1564060113",
+        "w169709673"
+      ],
+      "cameraBlock": "B460",
+      "status": "Photo reference",
+      "reference": "johnswest",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-442.4,-522.13],
+        "view": [-431.9062309683144,-525.4286075106985],
+        "heading": 72.55,
+        "pitch": 0.026,
+        "vfov": 35.2,
+        "zoom": 2.418921150753303,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.6256001226604004
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "6b2ffd95a461fabb5068b70c3676a8fc5fa9408a2c8eeca7e8fe14f6d4fb908a",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T19:27:35.331Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "07f913e7508fc51b6b07a7867c7a05616fec340e0002a2eacc4ea0b3c5e73d38",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T19:31:08.754Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "64086ba80164d28951dcc8a7c4a5d1b1b04b23bf1fe39c17f8050fa8924c23f2",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T19:42:12.118Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "8d8d1c09bfd71d3c79ce9d7ef50b7e8f68428614d5abea8b277662185d40b124",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T19:55:09.860Z"
+        }
+      ],
+      "review": {
+        "observation": "land13 preservation review. Removing the continuous roadside rail also removed the impression of short posts. The photo has freestanding bollards. Check for current evidence of side posts, keeping the pedestrian opening clear. Avoid restoring the crossbar or temporary closure.\nLand13 front and back confirm the tactile strip at the kerb, the shield fixings, contained scrolls and a clear approach through both gates. The ironwork and masonry read well at this framing. The game remains more shaded at the wall bases and less wooded in the distance. No extra geometry is indicated by the available sightline."
+      }
+    },
+    "landmarks/johnswest-1x": {
+      "name": "Queen’s Road gate, St John’s College",
+      "targets": [
+        "w1564060119",
+        "w1564060113",
+        "w169709673"
+      ],
+      "cameraBlock": "B460",
+      "status": "Walking control",
+      "reference": "johnswest",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-442.4,-522.13],
+        "view": [-431.9062309683144,-525.4286075106985],
+        "heading": 72.55,
+        "pitch": 0.026,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.6256001226604004
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "45cd4ed9353f8b7cee8a9a31a09103ff4ab3cc3552160375f320decf11adbc82",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T19:27:36.285Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "886f4548741794280800f9eee5072fc0a0750efc4d6c47daa66aea12022907d0",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T19:31:09.618Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "902687f8ec11896517778d3321b9ad7528709ecef24b3615de8d51402b9aa76b",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T19:42:26.481Z"
+        }
+      ]
+    },
+    "landmarks/johnswest-4x": {
+      "name": "Queen’s Road gate, St John’s College",
+      "targets": [
+        "w1564060119",
+        "w1564060113",
+        "w169709673"
+      ],
+      "cameraBlock": "B460",
+      "status": "Zoom control",
+      "reference": "johnswest",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-442.4,-522.13],
+        "view": [-431.9062309683144,-525.4286075106985],
+        "heading": 72.55,
+        "pitch": 0.026,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.6256001226604004
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "adad35d573aac7473df8e9afb9067b79ea9ca48d8325cb57dac88b6c1dadfcae",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T19:27:36.983Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "3c3897b087b3cb70c3658843abcb3586ed8c64db73a1689bb70e1b1e3277a05f",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T19:31:22.357Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "bc39c84e4a8fa00837a12fe5391e66e79bce1806e91815f8630c608639a480e2",
+          "elevation": 2.0056001226604003,
+          "at": "2026-12-28T19:42:27.171Z"
+        }
+      ]
+    },
+    "landmarks/johnswest-back": {
+      "name": "Queen’s Road gate, St John’s College",
+      "targets": [
+        "w1564060119",
+        "w1564060113",
+        "w169709673"
+      ],
+      "cameraBlock": "B457-02",
+      "status": "Supporting angle",
+      "reference": "johnswest",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-424.4,-527.72],
+        "view": [-435.1180707126376,-525.2455384022176],
+        "heading": 257,
+        "pitch": 0.13,
+        "vfov": 68,
+        "zoom": 1.137609042464051,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.4723685833811797
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "18da9ae3d7778a1d80798aeffa6f90b76bf3ea022ff03e8056a80c2894185e98",
+          "elevation": 1.8523685833811796,
+          "at": "2026-12-28T19:39:06.124Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "6101382eb4e9d949cc5d27c87c70d2c0da7374807160a53ab08099da644cba6e",
+          "elevation": 1.8523685833811796,
+          "at": "2026-12-28T19:42:27.948Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "0ca478a3b6e05bb6594cf3c7f7eea032fc4a20ed138e602018849a87de232697",
+          "elevation": 1.8523685833811796,
+          "at": "2026-12-28T19:55:10.937Z"
+        }
+      ],
+      "review": {
+        "observation": "Land13 front and back confirm the tactile strip at the kerb, the shield fixings, contained scrolls and a clear approach through both gates. The ironwork and masonry read well at this framing. The game remains more shaded at the wall bases and less wooded in the distance. No extra geometry is indicated by the available sightline."
+      }
+    }
+  }
+}

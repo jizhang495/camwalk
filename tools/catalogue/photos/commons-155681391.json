@@ -1,0 +1,111 @@
+{
+  "id": "commons-155681391",
+  "url": "https://commons.wikimedia.org/wiki/File:View_of_The_Church_of_Our_Lady_and_the_English_Martyrs_on_the_corner_of_Hills_and_Lensfield_Roads_-_geograph.org.uk_-_7017818.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7017818"
+  ],
+  "page": 155681391,
+  "photographer": "Robert Lamb",
+  "date": "2021-11-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "2ae9732f04f68e2ff70191e0c8391159ed121501093ab13e6f0e490bec81a258",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/View_of_The_Church_of_Our_Lady_and_the_English_Martyrs_on_the_corner_of_Hills_and_Lensfield_Roads_-_geograph.org.uk_-_7017818.jpg/1280px-View_of_The_Church_of_Our_Lady_and_the_English_Martyrs_on_the_corner_of_Hills_and_Lensfield_Roads_-_geograph.org.uk_-_7017818.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "collegelanes/ix03": {
+      "name": "Church of Our Lady and the English Martyrs from Regent Street",
+      "targets": [
+        "w33167535"
+      ],
+      "context": [
+        "w44366388"
+      ],
+      "cameraBlock": "B604",
+      "note": "South down the east side of Regent Street w44366388. The archive pin is on the opposite approach. Fit the vane, tower grid, projecting clock, west front gable and transept. The ground is out of frame.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [668.72,503.15],
+        "view": [669.6595861545111,514.1097982581],
+        "heading": 175.1,
+        "pitch": 0.5033,
+        "vfov": 41.69,
+        "zoom": 2.0152332481333493,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 8.409748716354372
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "4da6ba87f66b04e76fe9cb66bcf4475f12ccbf1faf9e777ce3b4de8bf6571960",
+          "elevation": 6.789748716354372,
+          "at": "2026-12-29T07:49:18.013Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "2d9dfc02ecd07a08e951db27d4835377ea5b9664493b7ef4df6137807e03264a",
+          "elevation": 6.789748716354372,
+          "at": "2026-12-29T08:20:21.229Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 8.409748716354372
+        },
+        {
+          "version": "land138",
+          "sha256": "73fa7ab3670a03bd3011806eaeaddbe1bcfb4890d913286cb42e9d5432c44c08",
+          "elevation": 6.789748716354372,
+          "at": "2026-12-29T08:45:13.626Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 8.409748716354372
+        }
+      ],
+      "review": "ix03"
+    },
+    "collegelanes/ix03-4x": {
+      "name": "OLEM belfry and projecting clock, 4×",
+      "targets": [
+        "w33167535"
+      ],
+      "cameraBlock": "B604",
+      "note": "Same eye. Inspect twin bell openings, recessed grille, buttress shoulders, spire foot and projecting clock. The tip is outside this control.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [668.72,503.15],
+        "view": [670.1367515623532,514.058382786214],
+        "heading": 172.6,
+        "pitch": 0.4636,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 8.409748716354372
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "5f54105754200c031bfc7ab7b304c28b597f67113769456882042d727cd43a09",
+          "elevation": 6.789748716354372,
+          "at": "2026-12-29T07:49:18.923Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "e6ca8bd31e3bff1c6bfbff96fe080778941e2c3a8adf7d8c2aa8c4256360151d",
+          "elevation": 6.789748716354372,
+          "at": "2026-12-29T08:20:34.710Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 8.409748716354372
+        },
+        {
+          "version": "land138",
+          "sha256": "28e28619976ef1c0a401f296c8c1eac97e948500ee6b8d4c7ae35daff94be122",
+          "elevation": 6.789748716354372,
+          "at": "2026-12-29T08:45:26.659Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 8.409748716354372
+        }
+      ],
+      "review": "ix03"
+    }
+  }
+}

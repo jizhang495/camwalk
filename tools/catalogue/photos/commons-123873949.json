@@ -1,0 +1,343 @@
+{
+  "id": "commons-123873949",
+  "url": "https://commons.wikimedia.org/wiki/File:Roundabout_at_the_end_of_Fen_Causeway_-_geograph.org.uk_-_3888575.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3888575"
+  ],
+  "page": 123873949,
+  "photographer": "N Chadwick",
+  "date": "2013-10-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "776a3fc2b1522daefb2726138968945284aa79f0723028790c9cf2de15fbc98f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Roundabout_at_the_end_of_Fen_Causeway_-_geograph.org.uk_-_3888575.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "landmarks/p064": {
+      "name": "Roundabout at the end of Fen Causeway",
+      "targets": [
+        "w192651927",
+        "w430531668",
+        "w87285855"
+      ],
+      "cameraBlock": "B620",
+      "status": "Photo reference",
+      "reference": "p064",
+      "fit": "close",
+      "note": "Keep the left end of Perse Almshouses aligned and widen towards the right to include the full roundabout and space beyond the last chimney. The photographed end gable differs. The Shell canopy w430531668 appears in the source but is absent from the game extract.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-307.3,638],
+        "view": [-317.7007043315925,634.4187503009713],
+        "heading": 289,
+        "pitch": 0.042,
+        "vfov": 38.8,
+        "zoom": 2.178943084074767,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 4.567816836535932
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "1a736b92813ed60d4f4a56784e58ac6160c39835acccf33126fc9791870fd6bf",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T18:30:22.632Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "5a1ec8a3c14f266237d21c7cc55d602c51de4b807472022a2d23e8189a620dd4",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T18:34:02.539Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "9ede05dde040d7c3a16b66d3d2ec30531e0fc99456e186650b2781116b844cc6",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T18:41:55.691Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "1f30a1fbe8f6ebf01a5c2548476280b58f86083383ea567e2ce8615f83d8107b",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T18:54:21.824Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "4322abc3ac07e788aba19ed3327d745cb4d3ebee6d8dbebb2fe5fac5099ba62e",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T18:59:58.035Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "8cb01185e26f15e97c9a80bd48358d551660e4b8328583e175c1200c4cc518f1",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T19:10:31.500Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "f9c1206577ab10e7544f49c9187113569c5d64f3c6e1d432a1d6c6ed17f3168f",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T19:30:38.181Z"
+        }
+      ],
+      "review": {
+        "observation": "land11 preservation review. Minor. Before’s muted island edge was closer in value. The new kerb reads as a white ring where the photo shows a thin weathered grey edge. Check in diffuse light before darkening. Keep the flowers, hedge and improved garage.\nLand8 signed off at matched framing, 1× and 4×. The broad crown, slender evergreen and less uniform planting now screen the front. The far lamp intersects the fifth stack as in the photograph. The kerb, beds and canopy read with the garden at 1×. Brighter ground, fuller summer foliage and more obvious entrance gaps remain. The dark winter backdrop and exact ornaments are unresolved."
+      }
+    },
+    "landmarks/p064-1x": {
+      "name": "Roundabout at the end of Fen Causeway",
+      "targets": [
+        "w192651927",
+        "w430531668",
+        "w87285855"
+      ],
+      "cameraBlock": "B620",
+      "status": "Walking control",
+      "reference": "p064",
+      "fit": "close",
+      "note": "Keep the left end of Perse Almshouses aligned and widen towards the right to include the full roundabout and space beyond the last chimney. The photographed end gable differs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-307.3,638],
+        "view": [-317.7007043315925,634.4187503009713],
+        "heading": 289,
+        "pitch": 0.042,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.567816836535932
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "526a0763f589a1f4e6e3f94aa63456ecbe31eb8d2d39c53bf92c41faefbcaa8a",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T18:30:29.570Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "9d8a642d74c5f847c45741ad7ec37c766d45c308b2ff06f442c3b0689c5281fc",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T18:34:03.701Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "a5490654e8cfd389128a7adfb1d2aa0035c8721e289c74ccab55aeb99608919e",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T18:41:56.754Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "7d90c82ff974ad4c8d0e5d7744d307a3a60009069356b2ff105aac34d401776b",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T18:54:22.761Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "f473a20361cb0c83c2d267b72f586a1b74f827ee611fd7dec7257ef2cde84e81",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T19:00:00.193Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "d453e2e153d5ebb3675f11bf9296381aeac615504037d4eb69499dec60d60376",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T19:10:42.816Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "2cd167e272a9dfa86542400c36b6215b42302cf7139311ccaac58200e2199079",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T19:30:39.004Z"
+        }
+      ]
+    },
+    "landmarks/p064-4x": {
+      "name": "Roundabout at the end of Fen Causeway",
+      "targets": [
+        "w192651927",
+        "w430531668",
+        "w87285855"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "reference": "p064",
+      "fit": "close",
+      "note": "Keep the left end of Perse Almshouses aligned and widen towards the right to include the full roundabout and space beyond the last chimney. The photographed end gable differs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-307.3,638],
+        "view": [-317.7007043315925,634.4187503009713],
+        "heading": 289,
+        "pitch": 0.042,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.567816836535932
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c9579e2110341910231fac25e367f3ae29435f5f1bad72afe055d2b9a5cda5e8",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T18:30:31.212Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "1cff150c2fa193a4994f82b87c5e248506822799561bc8e9839cbe7dca4fc349",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T18:34:04.383Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "0fdc42981200b49690d0f2756a33b1da11e5b73e98956e760178565c670a95c9",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T18:41:57.434Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "bfa039a4f75d5e87a8edd047de5ac8deea5e2845f24eaa98d18a032818266613",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T18:54:34.078Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "00bc494a929bdbd52fe79e3a1a68ae2c77bd572156d263cdbe8124013b494d39",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T19:00:13.859Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "2576e72af2ffb8e6880057d346bdf6131252d351ae1d29dffb345163c07ecf7e",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T19:10:43.495Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "439dffec2e6478d20d362d984d6ed82a0cac2781b48cae76b7af1cb66947c6c2",
+          "elevation": 2.9478168365359316,
+          "at": "2026-12-28T19:30:39.691Z"
+        }
+      ]
+    },
+    "photo-first/p064": {
+      "name": "Roundabout at the end of Fen Causeway",
+      "targets": [
+        "w87285855",
+        "w192651927",
+        "w3993089"
+      ],
+      "cameraBlock": "B620",
+      "fit": "close",
+      "note": "Keep the left end of Perse Almshouses aligned and widen towards the right to include the full roundabout and space beyond the last chimney. The photographed end gable differs.",
+      "crop": "contain",
+      "alignment": "The island, long almshouse roof and garage to the right align. The end gable and chimney arrangement differ.",
+      "light": "The October 2013 photo is overcast and shrubs shade much of the wall. The game exposes more brick to direct sunlight. Bedding plants may vary by season.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 29
+      },
+      "camera": {
+        "pos": [-307.3,638],
+        "view": [-317.7007043315925,634.4187503009713],
+        "heading": 289,
+        "pitch": 0.042,
+        "vfov": 38.8,
+        "zoom": 2.178943084074767,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 4.567816836535932
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "b576c4a0025e1e1f16981f9bcdef6777fa23f4a4e83f3e32c78dd2c482f7fb3c",
+          "elevation": 2.9478168365359316,
+          "when": "2026-12-27T22:07:37.024Z",
+          "optics": "Optics",
+          "key": "9b703389f4b982d04504505accfc504ed87a3753ac91b208d50884e0f9115a79",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "9af8ec3439ca142d9dcee5c34741c0de1b46102faa4db21a05fb37795a04fff7",
+          "elevation": 2.9478168365359316,
+          "when": "2026-12-28T00:52:52.771Z",
+          "optics": "Optics",
+          "key": "9b703389f4b982d04504505accfc504ed87a3753ac91b208d50884e0f9115a79",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "b576c4a0025e1e1f16981f9bcdef6777fa23f4a4e83f3e32c78dd2c482f7fb3c",
+          "elevation": 2.9478168365359316,
+          "when": "2026-12-28T05:33:48.404Z",
+          "optics": "Optics",
+          "key": "9b703389f4b982d04504505accfc504ed87a3753ac91b208d50884e0f9115a79",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "9af8ec3439ca142d9dcee5c34741c0de1b46102faa4db21a05fb37795a04fff7",
+          "elevation": 2.9478168365359316,
+          "when": "2026-12-28T06:17:59.952Z",
+          "optics": "Optics",
+          "key": "9b703389f4b982d04504505accfc504ed87a3753ac91b208d50884e0f9115a79",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The island, long almshouse roof and garage to the right align. The end gable and chimney arrangement differ. The October 2013 photo is overcast and shrubs shade much of the wall. The game exposes more brick to direct sunlight. Bedding plants may vary by season. The brick has little of the mottling at the right end. The fine dark roof courses look convincing. A wide ring of pale slabs surrounds the island where the photo shows a narrow raised kerb, grass and planted beds. The revised road still meets a broad ring of slabs where the photograph shows grass behind a narrow raised kerb. The roof stays slate grey. The exposed wall is more orange and saturated, the island duller green and the paved edge strikingly pale. The darker asphalt brings its brightness closer to the photographed road but looks cooler, and the orange brick still stands out.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "mismatch",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "mismatch",
+            "mixed"
+          ]
+        },
+        "priority": "Replace the wide flagged ring with a narrow raised kerb and carry grass nearly to the edge of the island.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

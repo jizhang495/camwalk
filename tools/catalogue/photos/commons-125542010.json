@@ -1,0 +1,230 @@
+{
+  "id": "commons-125542010",
+  "url": "https://commons.wikimedia.org/wiki/File:Green_Street_-_geograph.org.uk_-_4002176.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4002176"
+  ],
+  "page": 125542010,
+  "photographer": "Kim Fyson",
+  "date": "2002-09-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [960,1280],
+  "sha256": "e4528eda4648b7df24073bdc1aaa65bbd4f9329a270d3a91148243adb0a98d46",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Green_Street_-_geograph.org.uk_-_4002176.jpg/960px-Green_Street_-_geograph.org.uk_-_4002176.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "entrances/en03": {
+      "name": "Green Street shops looking west",
+      "targets": [
+        "w166139209",
+        "w1288644219",
+        "w1288644222",
+        "w1288644223",
+        "w1288648576",
+        "w3993026"
+      ],
+      "cameraBlock": "B495",
+      "fit": "partial",
+      "note": "Looking west from the southern edge of Green Street. Align the north side’s tall plain window, paired arched shopfront, drainpipes and the three frontages of 3–5. The 2002 view is evidence for openings, upper brickwork and street layout. Colour schemes, signs, paving and tenancies may have changed.",
+      "archivePos": [166.898,-328.315],
+      "latitude": 52.20695058,
+      "longitude": 0.11994127,
+      "recordedHeading": "",
+      "geotagShiftMetres": 3.85,
+      "authoringOverlap": "No exact Geograph number found in block sources. The near Blue Boar return in NorthSidney.tsx uses another photographic treatment.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [164.4,-325.39],
+        "view": [153.68365939923464,-322.9080563809007],
+        "heading": 256.96,
+        "pitch": -0.0599,
+        "vfov": 48.08,
+        "zoom": 1.7202115943097616,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.7620580118071905
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "27e5251a353f494bf1e354f9edfa695445de72e87527b8a35c296d6b10638a9e",
+          "elevation": 4.14205801180719,
+          "at": "2026-12-29T03:44:37.401Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "45bb9ef721d6398c32747b807997ee14153dd3fbb8b33dd1fff2cececce65759",
+          "elevation": 4.14205801180719,
+          "at": "2026-12-29T03:52:45.687Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "1b67db4332083a0624734148bef9cb5bb5d00825b7763ff326f55810f8646037",
+          "elevation": 4.14205801180719,
+          "at": "2026-12-29T04:07:47.880Z"
+        }
+      ],
+      "review": "en03"
+    },
+    "entrances/en-green-4x": {
+      "name": "Green Street shops looking west · 4×",
+      "targets": [
+        "w166139209",
+        "w1288644219",
+        "w1288644222",
+        "w1288644223",
+        "w1288648576",
+        "w3993026"
+      ],
+      "cameraBlock": "B495",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "archivePos": [166.898,-328.315],
+      "latitude": 52.20695058,
+      "longitude": 0.11994127,
+      "recordedHeading": "",
+      "geotagShiftMetres": 3.85,
+      "authoringOverlap": "No exact Geograph number found in block sources. The near Blue Boar return in NorthSidney.tsx uses another photographic treatment.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [164.4,-325.39],
+        "view": [153.4,-325.39],
+        "heading": 270,
+        "pitch": 0.011,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 5.7620580118071905
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "4fd4877547e70ea430343795af08878be381be2bfab97d7c3bbfa01675337fb0",
+          "elevation": 4.14205801180719,
+          "at": "2026-12-29T03:58:37.469Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "a9ef9015a97abd23ea2e27dc9802e6079f87c96f07d1ff8246cb39df3629e136",
+          "elevation": 4.14205801180719,
+          "at": "2026-12-29T04:08:17.478Z"
+        }
+      ],
+      "review": "en-green-4x"
+    },
+    "frontages/fr-green": {
+      "name": "Green Street shops looking west",
+      "targets": [
+        "w166139209",
+        "w1288644219",
+        "w1288644222",
+        "w1288644223",
+        "w1288648576",
+        "w3993026"
+      ],
+      "cameraBlock": "B495",
+      "fit": "partial",
+      "note": "Looking west from the southern edge of Green Street. Align the north side’s tall plain window, paired arched shopfront, drainpipes and the three frontages of 3–5. The 2002 view is evidence for openings, upper brickwork and street layout. Colour schemes, signs, paving and tenancies may have changed.",
+      "archivePos": [166.898,-328.315],
+      "latitude": 52.20695058,
+      "longitude": 0.11994127,
+      "recordedHeading": "",
+      "geotagShiftMetres": 3.85,
+      "authoringOverlap": "No exact Geograph number found in block sources. The near Blue Boar return in NorthSidney.tsx uses another photographic treatment.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [164.4,-325.39],
+        "view": [153.68365939923464,-322.9080563809007],
+        "heading": 256.96,
+        "pitch": -0.0599,
+        "vfov": 48.08,
+        "zoom": 1.7202115943097616,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.7620580118071905
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "1b67db4332083a0624734148bef9cb5bb5d00825b7763ff326f55810f8646037",
+          "elevation": 4.14205801180719,
+          "at": "2026-12-29T04:26:53.653Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "5c197ad891d66a2f4b007e6ba255e2903099e7f58f363deff1d2f66f4d26f210",
+          "elevation": 4.14205801180719,
+          "at": "2026-12-29T04:47:44.119Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "5788a77295fdd8e10c66e82c9d32e89251b266dc3ba61fedfaa7159fc972320c",
+          "elevation": 4.14205801180719,
+          "at": "2026-12-29T05:06:43.994Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.7620580118071905
+        }
+      ],
+      "review": "fr-green"
+    },
+    "frontages/fr-green-4x": {
+      "name": "Green Street shops looking west · 4×",
+      "targets": [
+        "w166139209",
+        "w1288644219",
+        "w1288644222",
+        "w1288644223",
+        "w1288648576",
+        "w3993026"
+      ],
+      "cameraBlock": "B495",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "archivePos": [166.898,-328.315],
+      "latitude": 52.20695058,
+      "longitude": 0.11994127,
+      "recordedHeading": "",
+      "geotagShiftMetres": 3.85,
+      "authoringOverlap": "No exact Geograph number found in block sources. The near Blue Boar return in NorthSidney.tsx uses another photographic treatment.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [164.4,-325.39],
+        "view": [153.4,-325.39],
+        "heading": 270,
+        "pitch": 0.011,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 5.7620580118071905
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "a9ef9015a97abd23ea2e27dc9802e6079f87c96f07d1ff8246cb39df3629e136",
+          "elevation": 4.14205801180719,
+          "at": "2026-12-29T04:28:01.352Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "8437953748e446b13d96ef753a53a44744e87d341c7953316fec0efe2a1e9f07",
+          "elevation": 4.14205801180719,
+          "at": "2026-12-29T04:48:59.107Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "04e9a6ca2b7bf9c8baf765938042d5311686a4a58e124409dd19573339f87ff9",
+          "elevation": 4.14205801180719,
+          "at": "2026-12-29T05:07:55.465Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.7620580118071905
+        }
+      ],
+      "review": "fr-green"
+    }
+  }
+}

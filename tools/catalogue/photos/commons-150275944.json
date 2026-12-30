@@ -1,0 +1,53 @@
+{
+  "id": "commons-150275944",
+  "url": "https://commons.wikimedia.org/wiki/File:Rear_view_of_the_Double_Tree_by_Hilton_-_geograph.org.uk_-_6482705.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6482705"
+  ],
+  "page": 150275944,
+  "photographer": "Mr Ignavy",
+  "date": "2017-12-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "2812e8deecffd3e09c2136653e92ef4cd0530b0a5c8755473736ba7506aedcbe",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/50/Rear_view_of_the_Double_Tree_by_Hilton_-_geograph.org.uk_-_6482705.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "heldout-100/r-s15-support-3": {
+      "name": "Coe Fen path",
+      "targets": [
+        "w356576063"
+      ],
+      "cameraBlock": "B626",
+      "note": "Supporting citation for Coe Fen path (r-s15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-7.37,441.62],
+        "view": [-12.47,431.88],
+        "heading": 332.36,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.7991877716779774
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "f8a3af13521f4a5548bf6d96d86ede17e6ec631a7f2c97cbbeee06b3b42f716d",
+          "elevation": 2.1791877716779773,
+          "when": "2026-12-27T18:45:54.102Z"
+        }
+      ]
+    }
+  }
+}

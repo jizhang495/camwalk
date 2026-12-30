@@ -1,0 +1,132 @@
+{
+  "id": "commons-156748512",
+  "url": "https://commons.wikimedia.org/wiki/File:Towards_King%27s_College_from_The_Backs_-_geograph.org.uk_-_7102775.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7102775"
+  ],
+  "page": 156748512,
+  "photographer": "John Sutton",
+  "date": "2022-02-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "4ce2b215231d43f4de86e4e6f0f79f3b353482eae825ec1470dbc656031ff816",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/54/Towards_King%27s_College_from_The_Backs_-_geograph.org.uk_-_7102775.jpg",
+  "width": 1024,
+  "height": 1280,
+  "views": {
+    "collegelanes/ix01": {
+      "name": "King’s College Chapel and Gibbs’ Building from the Backs",
+      "targets": [
+        "w164848633",
+        "w12688565",
+        "w139308031",
+        "w23502313",
+        "w23502314"
+      ],
+      "cameraBlock": "G013",
+      "note": "East from the meadow verge by Queen’s Road. Fit the two west towers, Gibbs’ northern corner and central arch. View independent of the Queen’s Road gate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-396.36,-40.76],
+        "view": [-385.4289815651803,-41.98997397437207],
+        "heading": 83.58,
+        "pitch": -0.0288,
+        "vfov": 68.33,
+        "zoom": 1.1305723362717148,
+        "viewSize": [1024,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.483753128051759
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "72e822c5ccddde65d4c52ab0e6f57f75353a99f347c0f21a19b99880be66fb9f",
+          "elevation": 2.8637531280517585,
+          "at": "2026-12-29T07:48:47.569Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "11980c6dd51ec1f7b541c4c479bf157b3359f30de6e78c87582984956ddf3eb1",
+          "elevation": 2.8637531280517585,
+          "at": "2026-12-29T08:19:24.597Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 4.483753128051759
+        },
+        {
+          "version": "land138",
+          "sha256": "589c4b75588ce3f798f3bc6f40eb86a1c186e427f66ef26399fc9bd3240a6a32",
+          "elevation": 2.8637531280517585,
+          "at": "2026-12-29T08:44:17.256Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 4.483753128051759
+        },
+        {
+          "version": "land139",
+          "sha256": "696a1c8a7b495744c109bdfe69b800bc68ec7938c5813becf4395d57ca2999b4",
+          "elevation": 2.8637531280517585,
+          "at": "2026-12-29T09:03:45.558Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 4.483753128051759
+        }
+      ],
+      "review": "ix01"
+    },
+    "collegelanes/ix01-4x": {
+      "name": "King’s College Chapel and Gibbs’ Building from the Backs, 4×",
+      "targets": [
+        "w164848633",
+        "w12688565",
+        "w139308031",
+        "w23502313",
+        "w23502314"
+      ],
+      "cameraBlock": "G013",
+      "note": "West window, paired towers and Gibbs’ arch. Same source and stance, separate framing control.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-396.36,-40.76],
+        "view": [-385.37824001724573,-41.39320429655524],
+        "heading": 86.7,
+        "pitch": 0.045,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.483753128051759
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "76f1b85b3972f047eee3f60cfc26652e2ef9924ca900d7dc3d19a262e0c1d0bc",
+          "elevation": 2.8637531280517585,
+          "at": "2026-12-29T07:48:48.495Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "b9cf97764286435a35a9bfd55af55479804833c517077d9ae3f9e6eea622a312",
+          "elevation": 2.8637531280517585,
+          "at": "2026-12-29T08:19:37.287Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 4.483753128051759
+        },
+        {
+          "version": "land138",
+          "sha256": "291ef63c78959f3d6f9cbbf43667eaa8cdc14ec748473b2257327be1cbee2521",
+          "elevation": 2.8637531280517585,
+          "at": "2026-12-29T08:44:29.944Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 4.483753128051759
+        },
+        {
+          "version": "land139",
+          "sha256": "8d6438951fd409edcbebebb80d86d5bc6ba092f2a2665a911dfe4922a8ee8c47",
+          "elevation": 2.8637531280517585,
+          "at": "2026-12-29T09:03:57.473Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 4.483753128051759
+        }
+      ],
+      "review": "ix01"
+    }
+  }
+}

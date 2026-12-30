@@ -1,0 +1,113 @@
+{
+  "id": "commons-159001468",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Museum_of_Technology_-_Pye_Building_-_geograph.org.uk_-_7330149.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7330149"
+  ],
+  "page": 159001468,
+  "photographer": "Chris Allen",
+  "date": "2022-10-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "bbe0bc6b684b61cdcfe4c5a8d89b76fa31d4799e0c1544996072614a5acd01e9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/32/Cambridge_Museum_of_Technology_-_Pye_Building_-_geograph.org.uk_-_7330149.jpg",
+  "width": 640,
+  "height": 421,
+  "views": {
+    "highstreets/hu06": {
+      "name": "Cambridge Museum of Technology, Pye Building",
+      "targets": [
+        "w115607112",
+        "w115607111",
+        "w136004552"
+      ],
+      "cameraBlock": "B414",
+      "note": "Across the yard towards the west face of w115607112, with the brick gable of w115607111 on the left. The two near ranges are offset from the EA profiles. Fit to mapped corners and the right end of the rear hall. The private service lane is a location cue only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1784.41,-940.02],
+        "view": [1795.409057603314,-939.8760144487152],
+        "heading": 90.75,
+        "pitch": 0,
+        "vfov": 32.55,
+        "zoom": 2.6283102733683457,
+        "viewSize": [640,421],
+        "eyeHeight": 1.62,
+        "eyeY": 8.054037549197663
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "fe3eddbdabf661b976393e1fd9196b263ef5cc32a409ad371f54aa712f3f24f7",
+          "elevation": 6.4340375491976625,
+          "at": "2026-12-29T06:27:04.842Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "ff14695eda2d042a59dd8d390ed94d7f3ab788dd7b06390d749d7bb9c05b38c8",
+          "elevation": 6.4340375491976625,
+          "at": "2026-12-29T06:55:28.195Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 8.054037549197663
+        },
+        {
+          "version": "land133",
+          "sha256": "a7d5a115702f04743dc799162137138f29660d6c4b01532f4a2bbdf08f6ea53b",
+          "elevation": 6.4340375491976625,
+          "at": "2026-12-29T07:18:19.606Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 8.054037549197663
+        }
+      ],
+      "review": "hu06"
+    },
+    "highstreets/hu06-4x": {
+      "name": "Museum of Technology, Pye entrance and left gable, 4×",
+      "targets": [
+        "w115607112",
+        "w115607111",
+        "w136004552"
+      ],
+      "cameraBlock": "B414",
+      "note": "Same yard position looking toward the pair of door leaves on edge 2 of w115607112 and the near gable of w115607111. Inspect the timber courses, threshold and small Pye Building plaque. Same Allen photo, narrower framing.",
+      "parent": "hu06",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1784.41,-940.02],
+        "view": [1795.358433959774,-941.0838579926236],
+        "heading": 84.45,
+        "pitch": 0.008,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,421],
+        "eyeHeight": 1.62,
+        "eyeY": 8.054037549197663
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "6b4dde2e39adf7a85d8bdeffff347219f7219a68f369ef147c9b03891514dcda",
+          "elevation": 6.4340375491976625,
+          "at": "2026-12-29T06:27:05.677Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "ab19f8f148b94f27683fbef8873a446b97d767777b84f9d049f6a59af86a2bd6",
+          "elevation": 6.4340375491976625,
+          "at": "2026-12-29T06:55:41.933Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 8.054037549197663
+        },
+        {
+          "version": "land133",
+          "sha256": "3944d4ee88948a91d516ac144bd14cae9d72edbf1f81447c68d4f1d7d5583392",
+          "elevation": 6.4340375491976625,
+          "at": "2026-12-29T07:18:20.627Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 8.054037549197663
+        }
+      ],
+      "review": "hu06"
+    }
+  }
+}

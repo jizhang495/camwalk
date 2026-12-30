@@ -1,0 +1,244 @@
+{
+  "id": "commons-156642043",
+  "url": "https://commons.wikimedia.org/wiki/File:Towards_Silver_Street_Bridge_-_geograph.org.uk_-_7084412.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7084412"
+  ],
+  "page": 156642043,
+  "photographer": "John Sutton",
+  "date": "2022-01-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "d3a2c3df69066688e55b83e37a5e7dd09e0677f32735b7e028c9d18845358a87",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/78/Towards_Silver_Street_Bridge_-_geograph.org.uk_-_7084412.jpg",
+  "width": 1280,
+  "height": 1280,
+  "views": {
+    "collegelanes/ix04": {
+      "name": "Silver Street Bridge from Laundress Green",
+      "targets": [
+        "w13488289",
+        "w148215550",
+        "w136330945",
+        "w136330938",
+        "w640051892"
+      ],
+      "cameraBlock": "G089",
+      "note": "North over the green. Fit the vault tablet below Queens’ Essex Building, the pink and white Laundress Lane Buildings and the two mapped foreground trunks.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-134.17,338.21],
+        "view": [-133.3031221118858,327.2442112583226],
+        "heading": 4.52,
+        "pitch": 0.194,
+        "vfov": 47.75,
+        "zoom": 1.7336135626692848,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 3.094374771118164
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "8a65745e9e680eb09e2fb8f8fa1eb420f31ffccb166210aab57ea29500bb0fde",
+          "elevation": 1.474374771118164,
+          "at": "2026-12-29T07:49:32.722Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "2f5dc41f9fd188447814530bc6d3f762625c48489b394563741d060e42e14c59",
+          "elevation": 1.474374771118164,
+          "at": "2026-12-29T08:20:48.639Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 3.094374771118164
+        },
+        {
+          "version": "land138",
+          "sha256": "5a53331e710071cc3b13e934dd26b17d7c7fc1361a4ab875b8103dd5a13b7183",
+          "elevation": 1.474374771118164,
+          "at": "2026-12-29T08:45:40.489Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 3.094374771118164
+        },
+        {
+          "version": "land139",
+          "sha256": "9e88fa492958b4b1591c00999f6560653e2853d683b3badcda5b67d779506416",
+          "elevation": 1.474374771118164,
+          "at": "2026-12-29T09:04:10.327Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 3.094374771118164
+        }
+      ],
+      "review": "ix04"
+    },
+    "collegelanes/ix04-4x": {
+      "name": "Silver Street Bridge from Laundress Green, 4×",
+      "targets": [
+        "w13488289",
+        "w148215550",
+        "w136330945",
+        "w136330938",
+        "w640051892"
+      ],
+      "cameraBlock": "G089",
+      "note": "Mill Pond parapet, arch and Queens’ Essex Building. Same source and stance, separate framing control.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-134.17,338.21],
+        "view": [-133.96842575464285,327.21184707218487],
+        "heading": 1.05,
+        "pitch": 0.056,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 3.094374771118164
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "d23bca0a33769d4811cfeaf4178c4a296e1e989c634a32ecda49a08ed398f80f",
+          "elevation": 1.474374771118164,
+          "at": "2026-12-29T07:49:47.219Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "f47fd3e0605dc3a77a26e3f6f6a713581556c6cf7c452ecc2700bef51accf0f8",
+          "elevation": 1.474374771118164,
+          "at": "2026-12-29T08:21:02.090Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 3.094374771118164
+        },
+        {
+          "version": "land138",
+          "sha256": "f6fd1ba72d0774bb1b0ce7a0b6eb1b56d8698e18c5b57f20a029165caaf752e6",
+          "elevation": 1.474374771118164,
+          "at": "2026-12-29T08:45:53.559Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 3.094374771118164
+        },
+        {
+          "version": "land139",
+          "sha256": "3177448693f7c4062b13937a6326e20cfa1617ad66c22553c8ab2c7bfa928277",
+          "elevation": 1.474374771118164,
+          "at": "2026-12-29T09:04:22.701Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 3.094374771118164
+        }
+      ],
+      "review": "ix04"
+    },
+    "collegelanes/ix-green": {
+      "name": "Laundress Green standing control",
+      "targets": [
+        "w13488289",
+        "w148215550",
+        "w136330945",
+        "w136330938",
+        "w640051892"
+      ],
+      "cameraBlock": "G089",
+      "note": "Separate standing control 10.45 m north-northwest of ix04 on the green. Check the two measured stems, timber bins, bench, water edge, Silver Street Bridge and pale pink wall. Different perspective from the photograph.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-136.4,328],
+        "view": [-134.80258362915035,317.1166061847353],
+        "heading": 8.35,
+        "pitch": 0.09,
+        "vfov": 49,
+        "zoom": 1.6837454034379111,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 3.160000195503235
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "93c48c77e4c3ca259d52fea7be1ff19d5502c39d7de72de53d1d10be9359b2fd",
+          "elevation": 1.540000195503235,
+          "at": "2026-12-29T08:04:20.131Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "b1098982b5621304aa3ea0c6c73ae320e990f4ede67b86f041ef8e1ab24cdf10",
+          "elevation": 1.540000195503235,
+          "at": "2026-12-29T08:36:44.035Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 3.160000195503235
+        },
+        {
+          "version": "land138",
+          "sha256": "9fc4b3734ddb446aa4f793d0fa8b317ba12b8b9378fddfc972e10f36d2fa698d",
+          "elevation": 1.540000195503235,
+          "at": "2026-12-29T08:58:41.485Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 3.160000195503235
+        },
+        {
+          "version": "land139",
+          "sha256": "a124fe0b154cf33b150b5405a0af3e3390fa37d81e525dd7658d4e2ee4c15136",
+          "elevation": 1.540000195503235,
+          "at": "2026-12-29T09:05:02.569Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 3.160000195503235
+        }
+      ],
+      "review": "ix-green"
+    },
+    "collegelanes/ix-pink": {
+      "name": "Laundress Lane Buildings from the north bank of Laundress Green",
+      "targets": [
+        "w136330938"
+      ],
+      "cameraBlock": "G089",
+      "note": "Separate standing control on Laundress Green. The water-facing west and white south return of w136330938 are on the right of the reference. Inspect the stepped wall, bay rhythm and casements without the distant foreground trees. Perspective differs from the original photograph.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-131.65,299.4],
+        "view": [-126.57587476607985,289.6402226915521],
+        "heading": 27.47,
+        "pitch": 0.077,
+        "vfov": 28.8,
+        "zoom": 2.988541303825906,
+        "viewSize": [1280,850],
+        "eyeHeight": 1.62,
+        "eyeY": 2.9268747860193245
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "411f482ccf5a010107f77722ab2e466420d2de9987df719dba4117167a35ccb5",
+          "elevation": 1.3068747860193244,
+          "at": "2026-12-29T08:04:33.283Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "b9a719ae479374a7247216d9086ca122e4858354303fdcc576ea1b0f826fc0cf",
+          "elevation": 1.3068747860193244,
+          "at": "2026-12-29T08:36:57.437Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 2.9268747860193245
+        },
+        {
+          "version": "land138",
+          "sha256": "a7987b2a14e76fbccda01677452639cc5c7aa9c291603aee1a1e6cb2aae8a6c7",
+          "elevation": 1.3068747860193244,
+          "at": "2026-12-29T08:58:55.176Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 2.9268747860193245
+        },
+        {
+          "version": "land139",
+          "sha256": "6ecb0f59826b3b80bea278977968bbbafde8e56c2f4bd639929d2c95cf514aaa",
+          "elevation": 1.3068747860193244,
+          "at": "2026-12-29T09:05:15.035Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 2.9268747860193245
+        }
+      ],
+      "review": "ix-green"
+    }
+  }
+}

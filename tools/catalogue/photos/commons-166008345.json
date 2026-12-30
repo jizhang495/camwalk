@@ -1,0 +1,158 @@
+{
+  "id": "commons-166008345",
+  "url": "https://commons.wikimedia.org/wiki/File:Civil_Engineering_Building,_West_Cambridge_Site_-_geograph.org.uk_-_7723378.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7723378"
+  ],
+  "page": 166008345,
+  "photographer": "Hugh Venables",
+  "date": "2024-03-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "aa5b95454323f3fa265802b56975decbe8f0d072676dffc08b4b16d5a1a37396",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Civil_Engineering_Building%2C_West_Cambridge_Site_-_geograph.org.uk_-_7723378.jpg/1280px-Civil_Engineering_Building%2C_West_Cambridge_Site_-_geograph.org.uk_-_7723378.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-l/lu05": {
+      "name": "Civil Engineering Building across Car Park 2, West Cambridge",
+      "targets": [
+        "r9133710"
+      ],
+      "cameraBlock": "B449",
+      "note": "From The Green beside the Car Park 2 exit. Align the west return, south projections and narrow blue slots. The Electrical Engineering and Roger Needham wings on the left constrain the bearing. The photograph includes a raised barrier and parked cars.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1619.15,-666.24],
+        "view": [-1613.5588090881217,-675.7130451380181],
+        "heading": 30.55,
+        "pitch": 0.0825,
+        "vfov": 54.2,
+        "zoom": 1.4994884130543131,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 11.937530639767644
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "104e1f21fab98655bc90b641f8354b72087833bc983584989cb9faf954ba72a1",
+          "elevation": 10.317530639767643,
+          "at": "2026-12-29T12:56:55.933Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "e7ead781a3093541e79c2a780dc137788c8fbd7f1687020872e3af42aed2cd7f",
+          "elevation": 10.317530639767643,
+          "at": "2026-12-29T13:18:51.292Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 11.937530639767644
+        },
+        {
+          "version": "land152",
+          "sha256": "b1d893df9f6922dcbef8b769c0b0eb9c17eac7b13d925744db263c2249289fb9",
+          "elevation": 10.317530639767643,
+          "at": "2026-12-29T13:37:34.766Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 11.937530639767644
+        }
+      ],
+      "review": "lu05"
+    },
+    "streets-l/lu05-4x": {
+      "name": "Civil Engineering south cladding, roof plant and glazing, 4×",
+      "targets": [
+        "r9133710"
+      ],
+      "cameraBlock": "B449",
+      "note": "Same eye, aimed at about (694, 460) in the normal view. Check the stepped parapets, flue groups, narrow blue lights, panel joints and shadowed lower west corner. The original photograph is a wider view.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1619.15,-666.24],
+        "view": [-1613.0243682186301,-675.376554891154],
+        "heading": 33.84,
+        "pitch": 0.103,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 11.937530639767644
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "8056b7c58221dcf6724d9b5e38e5aae91efe96557a738dd7ea8a403a047c676d",
+          "elevation": 10.317530639767643,
+          "at": "2026-12-29T12:56:56.837Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "2bd9446b379a087a29163b85ed2d12778bf740e37ad353fa0f7c6e41228cdff5",
+          "elevation": 10.317530639767643,
+          "at": "2026-12-29T13:18:52.245Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 11.937530639767644
+        },
+        {
+          "version": "land152",
+          "sha256": "612bbf24ef44deb8a65274e455f66eecae925da387c6db4dd93674178695b83f",
+          "elevation": 10.317530639767643,
+          "at": "2026-12-29T13:37:35.645Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 11.937530639767644
+        }
+      ],
+      "review": "lu05"
+    },
+    "streets-l/lu05-exit": {
+      "name": "West Cambridge · Car Park 2 exit from the aisle",
+      "targets": [
+        "r9133710"
+      ],
+      "context": [
+        "w502369625",
+        "w242601994"
+      ],
+      "cameraBlock": "B449",
+      "note": "South from inside Car Park 2 on w502369625 towards the w242601994 exit. Check the painted bay ends on the left, the raised gate and clear passage past the island and reader on the right.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1611.39,-692.32],
+        "view": [-1610.240186904056,-681.3802591509491],
+        "heading": 174,
+        "pitch": -0.085,
+        "vfov": 55,
+        "zoom": 1.4740214294502016,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 12.318182446360591
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "e744f68f6a6fc70571c4ac281fd8571b432f8c1e27e38cc0a4e8e2f4dffd7626",
+          "elevation": 10.69818244636059,
+          "at": "2026-12-29T13:15:12.470Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "b4ed6dea528bf086eacb89936a3a418758701c74a0c5662fc8805869421f4d0e",
+          "elevation": 10.69818244636059,
+          "at": "2026-12-29T13:24:10.455Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 12.318182446360591
+        },
+        {
+          "version": "land152",
+          "sha256": "514ff4ca3c4537bb17874e826e2e9908dc1c91b5215673c28f40a828dbf129ac",
+          "elevation": 10.69818244636059,
+          "at": "2026-12-29T13:41:33.830Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 12.318182446360591
+        }
+      ],
+      "review": "lu05"
+    }
+  }
+}

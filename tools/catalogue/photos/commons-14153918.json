@@ -1,0 +1,162 @@
+{
+  "id": "commons-14153918",
+  "url": "https://commons.wikimedia.org/wiki/File:Cowper_Road_-_geograph.org.uk_-_1410797.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1410797"
+  ],
+  "page": 14153918,
+  "photographer": "John Sutton",
+  "date": "2009-07-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.18981,
+  "lon": 0.1488,
+  "recordedHeading": 202,
+  "sha256": "bae7a00e996c2a5eb52d050cd9a6101afe86c971e8fdceb9d7f619e0cdd10472",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/02/Cowper_Road_-_geograph.org.uk_-_1410797.jpg",
+  "width": 640,
+  "height": 471,
+  "views": {
+    "photo-first/p029": {
+      "name": "Cowper Road",
+      "targets": [
+        "w3995583"
+      ],
+      "cameraBlock": "B752",
+      "fit": "partial",
+      "note": "Move towards Lichfield Road on the east side of Cowper Road. Fit the road vanishing point and the first hipped pair beyond the right garden. Hedges obscure the exact corner.",
+      "crop": "contain",
+      "publishedId": "cowper-road",
+      "alignment": "Cowper Road recedes between the same hipped pairs with projecting bays. The pole shifts across the view and the garden hedge conceals much of the nearest right wall in the photograph.",
+      "light": "The July 2009 photo looks towards bright clouds and exposes the houses more darkly. The road centre is clear in both views. Leave the obscured garden frontage unscored.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 9
+      },
+      "camera": {
+        "pos": [2144.1,1574.9],
+        "view": [2138.3688940497536,1584.2890587700288],
+        "heading": 211.4,
+        "pitch": 0.069,
+        "vfov": 50.399,
+        "zoom": 1.6306897910812852,
+        "viewSize": [1180,868],
+        "eyeHeight": 1.62,
+        "eyeY": 5.341561330258846
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "bbb20ba25c4b0a93eaa8aa5f9132644379498398240869da64fa242565a739b7",
+          "elevation": 3.7215613302588455,
+          "when": "2026-12-27T21:56:24.907Z",
+          "optics": "Optics",
+          "key": "44c3df6ac611085358cbc06775b6801ede810f2017fc0843f9acdef6aced945d",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "07190b618bff171126102cf5ef34b15d950a2d0af00d3d2365b583f2c9d27183",
+          "elevation": 3.7215613302588455,
+          "when": "2026-12-28T00:51:24.581Z",
+          "optics": "Optics",
+          "key": "44c3df6ac611085358cbc06775b6801ede810f2017fc0843f9acdef6aced945d",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "3b203d7ad518fa85a7b2092dca33b558787414bb15b1ea92117574b85829cba8",
+          "elevation": 3.7215613302588455,
+          "when": "2026-12-28T05:32:21.309Z",
+          "optics": "Optics",
+          "key": "44c3df6ac611085358cbc06775b6801ede810f2017fc0843f9acdef6aced945d",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "51cfe84a0584db1ded9410168e1ab968a9ba7d832e81c7fc195db6274d3baf64",
+          "elevation": 3.7215613302588455,
+          "when": "2026-12-28T06:16:31.016Z",
+          "optics": "Optics",
+          "key": "44c3df6ac611085358cbc06775b6801ede810f2017fc0843f9acdef6aced945d",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Cowper Road recedes between the same hipped pairs with projecting bays. The pole shifts across the view and the garden hedge conceals much of the nearest right wall in the photograph. The July 2009 photo looks towards bright clouds and exposes the houses more darkly. The road centre is clear in both views. Leave the obscured garden frontage unscored. Brick, light bay panels and hipped roofs with stacks are convincing where visible. The unmarked asphalt has broad repeated mottling in place of finer grain and lengthwise wear. The revised asphalt still shows broad mottling where the photograph has fine grain and lengthwise wear. The visible brick and warm brown roof tones are plausible despite exposure. The carriageway is a pale pink-grey in game and nearly as light as the white bays, unlike the dark neutral road in the photograph. The road is now visibly darker than the pale bays and less pink, though the photographed carriageway is darker still under bright clouds.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "match"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "mixed",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "match"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Darken and neutralise the Cowper Road carriageway near Lichfield Road, checking the change against the white bays under the same light.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Mixed cloud but direct sunlight on the road, similar shadows from parked cars. Includes a faded join.",
+            "light": "sun",
+            "photo": {
+              "frames": [
+                [137,360,361,433]
+              ],
+              "rgb": [105,104,101]
+            },
+            "clean": {
+              "frames": [
+                [261,667,685,801]
+              ],
+              "rgb": [162,155,151],
+              "de00": 19.83
+            },
+            "paced": {
+              "frames": [
+                [261,667,685,801]
+              ],
+              "rgb": [138,135,135],
+              "de00": 12.78
+            }
+          }
+        ]
+      }
+    }
+  }
+}

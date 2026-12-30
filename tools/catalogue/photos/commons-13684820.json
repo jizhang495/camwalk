@@ -1,0 +1,60 @@
+{
+  "id": "commons-13684820",
+  "url": "https://commons.wikimedia.org/wiki/File:Signs_of_autumn_in_Cliveden_Close_-_geograph.org.uk_-_988720.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/988720"
+  ],
+  "page": 13684820,
+  "photographer": "Keith Edkins",
+  "date": "2008-10-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "0f52f20c85562615f1e22ed787db0b3a5e3993201f46840a9d9dc5b4e30ddb39",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Signs_of_autumn_in_Cliveden_Close_-_geograph.org.uk_-_988720.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "heldout-100/r-n04-support-1": {
+      "name": "Cliveden Close",
+      "targets": [
+        "w4076116"
+      ],
+      "cameraBlock": "B168",
+      "note": "Supporting citation for Cliveden Close (r-n04). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n04",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-743.12,-2145.79],
+        "view": [-750.01,-2137.22],
+        "heading": 218.8,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.103626070618628
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "6cae4c92fb05dff4cde4d030df6d92efc85a75c7f6b7477ceaa5ef7e28c1e9c1",
+          "elevation": 10.483626070618627,
+          "when": "2026-12-27T18:44:54.968Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "6253291cde1338065e0456b202749b0e14a4176e8bd2c7db83b41786e2dd18b9",
+          "elevation": 10.483626070618627,
+          "when": "2026-12-27T19:17:46.115Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

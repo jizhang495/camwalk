@@ -1,0 +1,129 @@
+{
+  "id": "commons-164670326",
+  "url": "https://commons.wikimedia.org/wiki/File:Milne_Avenue,_Eddington_-_geograph.org.uk_-_7642592.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7642592"
+  ],
+  "page": 164670326,
+  "photographer": "Hugh Venables",
+  "date": "2023-06-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "29e69b68d73927ed14f41ebb8ca16d648aa64f5a4f3c2ef756456fbad61cb452",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Milne_Avenue%2C_Eddington_-_geograph.org.uk_-_7642592.jpg/960px-Milne_Avenue%2C_Eddington_-_geograph.org.uk_-_7642592.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "finishes/fm-milne-b": {
+      "name": "Milne Avenue towards Aston Terrace and Stickfast Place",
+      "targets": [
+        "w1127507073",
+        "w1127507074",
+        "w1127507075",
+        "w993665359",
+        "w777140734"
+      ],
+      "cameraBlock": "B250",
+      "fit": "partial",
+      "note": "Reverse SE view of this four-house row. The near corner is cropped. Compare the paired dormers at x307–459, the gap towards Stickfast Place and the right-hand Aston Terrace opening. Ignore the temporary wire fence. Pose and individual plot divisions are estimates.",
+      "archivePos": [-2094.1,-1941.793],
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2084.642,-1951.803],
+        "view": [-2074.110210102844,-1948.6278777090997],
+        "heading": 106.777,
+        "pitch": 0.054,
+        "vfov": 41.438,
+        "zoom": 2.0286371895569273,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 19.80023775708675
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "afca9ebf83920b4d0a6ee64767a6f0a4c2886e327aa7dced4392ad06dfadf920",
+          "elevation": 18.18023775708675,
+          "at": "2026-12-29T01:36:09.750Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "7f9303d44c85bcc6e74fde2e8033964d50a0f1decf014d9e30b784e3385f82ed",
+          "elevation": 18.18023775708675,
+          "at": "2026-12-29T01:49:22.282Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "8b4b943dc8f27be68fb8d6477b9c6df8d7138a94dcd02355e26aeb7ad418c508",
+          "elevation": 18.18023775708675,
+          "at": "2026-12-29T02:03:47.248Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "9d2e7c4bc1821bfffd48581af9bb0ad4c817d52c7dbde6991bd23ed80e295e9b",
+          "elevation": 18.18023775708675,
+          "at": "2026-12-29T02:26:46.536Z"
+        }
+      ],
+      "review": "fm-milne"
+    },
+    "streets-k/fm-milne-b": {
+      "name": "Milne Avenue towards Aston Terrace and Stickfast Place",
+      "targets": [
+        "w1127507073",
+        "w1127507074",
+        "w1127507075",
+        "w993665359",
+        "w777140734"
+      ],
+      "cameraBlock": "B250",
+      "fit": "partial",
+      "note": "Reverse SE view of this four-house row. The near corner is cropped. Compare the paired dormers at x307–459, the gap towards Stickfast Place and the right-hand Aston Terrace opening. Ignore the temporary wire fence. Pose and individual plot divisions are estimates.",
+      "archivePos": [-2094.1,-1941.793],
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2084.642,-1951.803],
+        "view": [-2074.110210102844,-1948.6278777090997],
+        "heading": 106.777,
+        "pitch": 0.054,
+        "vfov": 41.438,
+        "zoom": 2.0286371895569273,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 19.80023775708675
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "29d61b2ef73feaa10fb396f1911ea6957b538a9713d7465a74c8618acf220e99",
+          "elevation": 18.18023775708675,
+          "at": "2026-12-29T12:19:52.744Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "204b4bfdd723f594682f993270001cdb29a374fd1527dc3aa45e8d2fdc34d7fc",
+          "elevation": 18.18023775708675,
+          "at": "2026-12-29T12:27:15.082Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 19.80023775708675
+        },
+        {
+          "version": "land146",
+          "sha256": "4012a285ed423f9de4072c08453883ba32881d4fd23978df73df37d507cc8f40",
+          "elevation": 18.18023775708675,
+          "at": "2026-12-29T12:43:35.596Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 19.80023775708675
+        },
+        {
+          "version": "land147",
+          "sha256": "66f8e5548b3c9d9f184ac096aa2cacca92e287009225a4487d68203913d0a159",
+          "elevation": 18.18023775708675,
+          "at": "2026-12-29T12:53:12.641Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 19.80023775708675
+        }
+      ],
+      "review": "fm-milne-b"
+    }
+  }
+}

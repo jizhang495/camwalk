@@ -1,0 +1,105 @@
+{
+  "id": "geograph-4630971",
+  "url": "https://www.geograph.org.uk/photo/4630971",
+  "photographer": "Hugh Venables",
+  "date": "2015-08-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "73485722b9562c03c5da4fae97d103036a8282aa6bb3c724810d0c80effc4c5c",
+  "repoPath": "client/public/sidney-south/82.jpg",
+  "width": 960,
+  "height": 840,
+  "views": {
+    "highstreets/hu-market16": {
+      "name": "16–17 Sidney Street beside Next",
+      "targets": [
+        "w1047150808"
+      ],
+      "cameraBlock": "B498",
+      "note": "From the pavement by 2 Market Street, facing the taller left gable at 16–17. Check crest, four-light stone oriel, the white shopfront and its junction with the lower gable on Next. The photograph shows itsu. Date and optical pose unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [199.56,-241.52],
+        "view": [210.1102829218117,-238.4068777297176],
+        "heading": 106.44,
+        "pitch": 0.103,
+        "vfov": 41.95,
+        "zoom": 2.0015651032565467,
+        "viewSize": [960,840],
+        "eyeHeight": 1.62,
+        "eyeY": 4.860043058842421
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "e46989bf7f8273864ed142e25fa324090cd62b51a3208742c2a83fd05745979a",
+          "elevation": 3.2400430588424207,
+          "at": "2026-12-29T06:34:24.666Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "5c67573c32d271f7fa66e08555a5ebffde1ff3e7d93d9cf95cf3267b46be9d0c",
+          "elevation": 3.2400430588424207,
+          "at": "2026-12-29T07:02:26.750Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.860043058842421
+        },
+        {
+          "version": "land133",
+          "sha256": "8a54561fb822aad7019d8742f2b4b461561327df6f105de9759dedac8d06b120",
+          "elevation": 3.2400430588424207,
+          "at": "2026-12-29T07:24:16.084Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.860043058842421
+        }
+      ],
+      "review": "hu-market16"
+    },
+    "highstreets/hu-market16-4x": {
+      "name": "16–17 Sidney Street beside Next · 4×",
+      "targets": [
+        "w1047150808"
+      ],
+      "cameraBlock": "B498",
+      "note": "Turn to the oriel, fascia and entrance beneath it. The photo includes a different neighbouring Next sign. Preserve the lower gable and compare material and depth across the join.",
+      "parent": "hu-market16",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [199.56,-241.52],
+        "view": [210.48687959168825,-240.25378422504414],
+        "heading": 96.61,
+        "pitch": 0.1396,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,840],
+        "eyeHeight": 1.62,
+        "eyeY": 4.860043058842421
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "019e00ae370777b496813843aadc7fde229cd4699044cbe08fadbe5de35dbd4d",
+          "elevation": 3.2400430588424207,
+          "at": "2026-12-29T06:34:41.037Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "b969729066854db9d90f255be3ab15d96b719ae44d4cabc8126309357849ea9e",
+          "elevation": 3.2400430588424207,
+          "at": "2026-12-29T07:02:41.801Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.860043058842421
+        },
+        {
+          "version": "land133",
+          "sha256": "f819d2da26e28faf4937e15e1c74f43999895c693eee4a5cfb2184337c70058b",
+          "elevation": 3.2400430588424207,
+          "at": "2026-12-29T07:24:30.801Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.860043058842421
+        }
+      ],
+      "review": "hu-market16"
+    }
+  }
+}

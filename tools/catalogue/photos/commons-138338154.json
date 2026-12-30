@@ -1,0 +1,317 @@
+{
+  "id": "commons-138338154",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_12_And_12A,_King%27s_Parade_-_20230930072340.jpg",
+  "page": 138338154,
+  "photographer": "Whn64",
+  "date": "2023-09-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "2d2c03427758c4b718fe4c35398cf6f910be5284691d35e0199c111f554a2e11",
+  "repoPath": "client/public/parade-photo/12.jpg",
+  "width": 960,
+  "height": 1443,
+  "views": {
+    "pilot/campkins-upper": {
+      "name": "Campkins Cameras · Elevation",
+      "targets": [
+        "w134519873",
+        "w3993048"
+      ],
+      "cameraBlock": "B544",
+      "note": "Aligned by eye using the photographed façade. Coordinates in each panel are x, y, width, height in pixels.",
+      "crop": {
+        "game": [420,35,462,685],
+        "photo": [0,19,960,1423.3766233766235]
+      },
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [9.5,-60],
+        "view": [18.8,-58.3],
+        "heading": 100.35905248808376,
+        "pitch": 0.5,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.5481414699554445,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c7ddcdef1af8e27b51a26e0477f2f5ef2c477112770c7ac8990ef1d3c97d686a",
+          "elevation": 4.928141469955444,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "88b16b39b9ac1dcdd0002b789a10120cc28eb85b28ffac715342ab3f48e2f5a2",
+          "elevation": 4.928141469955444,
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "Start with the red shopfront beside St Edward’s Passage. Two rows of sash windows rise above it. The game picks up the unequal widths of the top pair and the positions of the sills. The photograph shows a pitched tile roof, two dormers and a chimney. The game silhouette stops at the eaves from here. The steeper game camera also narrows the upper floors."
+      }
+    },
+    "pilot/campkins": {
+      "name": "Campkins Cameras · Street level",
+      "targets": [
+        "w134519873",
+        "w3993048"
+      ],
+      "cameraBlock": "B544",
+      "note": "Aligned by eye using the photographed façade. Coordinates in each panel are x, y, width, height in pixels.",
+      "crop": {
+        "game": [456,0,390,438],
+        "photo": [0,364,960,1078.1538461538462]
+      },
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [9.5,-60],
+        "view": [18.8,-58.3],
+        "heading": 100.35905248808376,
+        "pitch": -0.075,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.5481414699554445,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "66129add63657e918c4901f14a7d835e8222b17426f9e79c97c7b6e133888877",
+          "elevation": 4.928141469955444,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "cd9d7242aa4f882d5951a8049b6dfe3878ab35b348fb2c533edf4e983d91e00c",
+          "elevation": 4.928141469955444,
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "From across the road, the deep red frame and narrow doorway beside the passage make the shop easy to find. The new display has separate shelves behind three panes of glass. The two signs above the entrance and display are closer together in the game. The real entrance is more recessed and the pale pavement has more irregular joints. The photo shows less of the pavement."
+      }
+    },
+    "pilot/campkins-4": {
+      "name": "Campkins Cameras · Shopfront",
+      "targets": [
+        "w134519873",
+        "w3993048"
+      ],
+      "cameraBlock": "B544",
+      "note": "Aligned by eye using the photographed façade. Coordinates in each panel are x, y, width, height in pixels.",
+      "crop": {
+        "game": [0,0,1280,720],
+        "photo": [46,944,850,478.125]
+      },
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [9.5,-60],
+        "view": [18.8,-58.3],
+        "heading": 100.35905248808376,
+        "pitch": 0.05,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.5481414699554445,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1c65092bd43e395e784c8474d887b368cac2ac535c0fcf75b52bf28825d4bd19",
+          "elevation": 4.928141469955444,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "85944a41c81766853b77ab3bf65a5ab2dec2e7050da01fbcb55f79c3ffc99236",
+          "elevation": 4.928141469955444,
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "The inscription, 1952 camera emblem and three display bays give a useful check on spacing. The pilot adds depth to the cases and keeps the lettering readable at 4×. Whn64 photographed the shop with the grille closed. The open display, shelf depths and stock are estimates. The iron panels beside the door have more ornament in the photo. The game uses simpler lettering."
+      }
+    },
+    "pilot/campkins-first": {
+      "name": "Campkins Cameras · First-floor windows",
+      "targets": [
+        "w134519873",
+        "w3993048"
+      ],
+      "cameraBlock": "B544",
+      "note": "Aligned by eye using the photographed façade. Coordinates in each panel are x, y, width, height in pixels.",
+      "crop": {
+        "game": [0,0,1280,720],
+        "photo": [89,593,810,455.625]
+      },
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [9.5,-60],
+        "view": [18.8,-58.3],
+        "heading": 100.35905248808376,
+        "pitch": 0.418,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.5481414699554445,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e9b4dbe4fae0f4d52b59146c84e240d1d46673a2c98a9c1b1e89872b6fd92837",
+          "elevation": 4.928141469955444,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "631751bcfb418f153f22f2c417cf3153c187cb1b7cb78af9f644e0f539e51f73",
+          "elevation": 4.928141469955444,
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "Look immediately above the shop sign. The new window frames sit in recesses and project over the pale render. The right window has four panes across each row, as in the photograph. Count the panes in the left window. The photo shows four across, with vertical blinds behind them. The pilot repeats the narrower three-pane pattern from the floor above and leaves out the blinds."
+      }
+    },
+    "pilot/campkins-paving": {
+      "name": "12 Kings Parade flags",
+      "targets": [
+        "w134519873",
+        "w3993048"
+      ],
+      "cameraBlock": "B544",
+      "fit": "approximate",
+      "note": "Photo shows only part of the pavement and one inset plate outside 12A.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [9.5,-60],
+        "view": [18.8,-58.3],
+        "heading": 100.35905248808376,
+        "pitch": -0.445,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.5481414699554445,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eee24a8ccf9fc244f45bfe47c971dc3f965d9b26536679fe70c86328c93dd2ae",
+          "elevation": 4.928141469955444,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "a05e7e5c7856f05a281cbc6897ed106b32792c7670ac6ff6c0911a304d323d75",
+          "elevation": 4.928141469955444,
+          "status": "local"
+        }
+      ]
+    },
+    "horizon/campkins": {
+      "name": "Campkins Cameras, King’s Parade · campkins",
+      "targets": [
+        "w134519873",
+        "w3993048"
+      ],
+      "cameraBlock": "B544",
+      "fit": "context",
+      "note": "Only the nearest row of flags appears in this taller photo. The game estimates the ironwork clearances.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [9.5,-60],
+        "view": [18.8,-58.3],
+        "heading": 100.35905248808376,
+        "pitch": -0.075,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1600,900],
+        "eyeHeight": 1.62,
+        "eyeY": 6.5481414699554445,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "c0b64124869039ecd1755a4531d16acb69a19d60d53631a4a8e0f4be51dca81d",
+          "elevation": 4.928141469955444,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "8b97e71e25545b8d96345fc830cd7f38fdd696a36139b030636c83027b4c705b",
+          "elevation": 4.928141469955444,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/campkins-lid": {
+      "name": "Campkins Cameras, King’s Parade · campkins-lid",
+      "targets": [
+        "w134519873",
+        "w3993048"
+      ],
+      "cameraBlock": "B544",
+      "fit": "context",
+      "note": "Only the nearest row of flags appears in this taller photo. The game estimates the ironwork clearances.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [9.5,-60],
+        "view": [17.86,-59.03],
+        "heading": 96.61836090819344,
+        "pitch": -0.174,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1600,900],
+        "eyeHeight": 1.62,
+        "eyeY": 6.5481414699554445,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "e326bdb6531f23e75f68b89169204c070085775be939b041ead65d056866ea0a",
+          "elevation": 4.928141469955444,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "34ac57d321edeb06bf5025c3b44e9bf9723bc6001b93ddc34ed0d77f45b50338",
+          "elevation": 4.928141469955444,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    }
+  }
+}

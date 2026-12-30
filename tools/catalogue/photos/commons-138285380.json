@@ -1,0 +1,310 @@
+{
+  "id": "commons-138285380",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Newmarket_Road_-_geograph.org.uk_-_5505859.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5505859"
+  ],
+  "page": 138285380,
+  "photographer": "Mr Ignavy",
+  "date": "2017-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e17c31fa4f865bae45d116d02131343c77b79955d4e322aa203e035de1e621a9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Houses_on_Newmarket_Road_-_geograph.org.uk_-_5505859.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "landmarks/p037": {
+      "name": "Houses on Newmarket Road",
+      "targets": [
+        "w137331187",
+        "w834716408"
+      ],
+      "cameraBlock": "B444",
+      "status": "Photo reference",
+      "reference": "p037",
+      "fit": "partial",
+      "note": "Move from the B&Q side onto the footway nearer Newmarket Road. Fit the right end of the terrace and the window spacing using a tighter lens. The central tree and crossing island are missing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2123.3,-874.35],
+        "view": [2116.4975076510673,-882.9944258249294],
+        "heading": 321.8,
+        "pitch": 0.031,
+        "vfov": 39.5,
+        "zoom": 2.1371826798388844,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 7.275663323104373
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "516b3c7912b8d8ddd305c6ddecbb7823ece86b25c7d6ab335c8c20d7bcaa6556",
+          "elevation": 5.655663323104373,
+          "at": "2026-12-28T20:02:09.273Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "e340c9447e34b6ecbfb11b2c7843f7a9be03137474bd2aeca3f411616f2b0da0",
+          "elevation": 5.655663323104373,
+          "at": "2026-12-28T20:07:16.912Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "c1637138e83fd51140be80e7d2a9c1b3493b61f029d87bdda67fd084a88f156d",
+          "elevation": 5.655663323104373,
+          "at": "2026-12-28T20:29:22.445Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. Minor. Before’s flatter heads are closer on the red and adjacent white doors left of centre. After repeats a more conspicuous segmental arch. Reduce that rise locally if revisited. Keep the improved door colours and brick continuity. The tree masks the middle roof in the photo, so a missing stack is uncertain. End view.\nThe green-channel 90th–10th percentile spans of the two brick patches are now 33 and 30, close to 34 and 32 in the photograph. The roof is still cooler and smoother. Bare branches in the reference and different sky reflection make a closer match uncertain. The crossing, missing tree and signals remain the larger scene differences. No more changes to the assigned row are warranted on this evidence."
+      }
+    },
+    "landmarks/p037-1x": {
+      "name": "Houses on Newmarket Road",
+      "targets": [
+        "w137331187",
+        "w834716408"
+      ],
+      "cameraBlock": "B444",
+      "status": "Walking control",
+      "reference": "p037",
+      "fit": "partial",
+      "note": "Move from the B&Q side onto the footway nearer Newmarket Road. Fit the right end of the terrace and the window spacing using a tighter lens. The central tree and crossing island are missing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2123.3,-874.35],
+        "view": [2116.4975076510673,-882.9944258249294],
+        "heading": 321.8,
+        "pitch": 0.031,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.275663323104373
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "893c24bfe179a057056158beb989f64ad07d3dc9afa9eccd98f3adcf56234d10",
+          "elevation": 5.655663323104373,
+          "at": "2026-12-28T20:02:19.429Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "05d08484e21e2387a299eb00f8254c732c06167f31b2ac18b19280acdf1d07ce",
+          "elevation": 5.655663323104373,
+          "at": "2026-12-28T20:07:17.636Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "57d8c8b7f5e33c3a3bcf02478b69a498b6d8df613189d30a860577901e3090c4",
+          "elevation": 5.655663323104373,
+          "at": "2026-12-28T20:29:23.165Z"
+        }
+      ]
+    },
+    "landmarks/p037-4x": {
+      "name": "Houses on Newmarket Road",
+      "targets": [
+        "w137331187",
+        "w834716408"
+      ],
+      "cameraBlock": "B444",
+      "status": "Zoom control",
+      "reference": "p037",
+      "fit": "partial",
+      "note": "Move from the B&Q side onto the footway nearer Newmarket Road. Fit the right end of the terrace and the window spacing using a tighter lens. The central tree and crossing island are missing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2123.3,-874.35],
+        "view": [2116.4975076510673,-882.9944258249294],
+        "heading": 321.8,
+        "pitch": 0.031,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.275663323104373
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "dd73346abc128e62f00685f3618a0d5e482954bd3630651f7bc21b0036123575",
+          "elevation": 5.655663323104373,
+          "at": "2026-12-28T20:02:20.090Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "6d2d9b737db9576d34ed01aa770a1649a7404a87b404e1b9cce18348794d61f7",
+          "elevation": 5.655663323104373,
+          "at": "2026-12-28T20:07:18.484Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "2b76db87226484bbaba27772d3168c2ff71b6ca649fea0e6e4ea9fe134044fca",
+          "elevation": 5.655663323104373,
+          "at": "2026-12-28T20:29:23.813Z"
+        }
+      ]
+    },
+    "landmarks/p037-end": {
+      "name": "Houses on Newmarket Road",
+      "targets": [
+        "w137331187",
+        "w834716408"
+      ],
+      "cameraBlock": "B444",
+      "status": "Supporting angle",
+      "reference": "p037",
+      "fit": "partial",
+      "note": "Move from the B&Q side onto the footway nearer Newmarket Road. Fit the right end of the terrace and the window spacing using a tighter lens. The central tree and crossing island are missing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2131.42,-883.13],
+        "view": [2122.0863876352037,-888.9509690107161],
+        "heading": 301.95,
+        "pitch": 0.028,
+        "vfov": 41.86,
+        "zoom": 2.00627803043891,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 7.385047915875913
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f8be6aaf611b7e4c3b5bffea9064c6e392616827e6045aca804d05faf109c708",
+          "elevation": 5.765047915875913,
+          "at": "2026-12-28T20:03:02.486Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "68e43774b035eb27d95c3b39fa70aad9dfb0eaac11801217aadf85e8e3e8c3e7",
+          "elevation": 5.765047915875913,
+          "at": "2026-12-28T20:08:20.601Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "1f1756d52bd08c2fdaf08708205a9fc3ba473176f5c2e2729138f8dbfa4b1326",
+          "elevation": 5.765047915875913,
+          "at": "2026-12-28T20:29:34.523Z"
+        }
+      ]
+    },
+    "photo-first/p037": {
+      "name": "Houses on Newmarket Road",
+      "targets": [
+        "w834716408"
+      ],
+      "cameraBlock": "B444",
+      "fit": "partial",
+      "note": "Move from the B&Q side onto the footway nearer Newmarket Road. Fit the right end of the terrace and the window spacing using a tighter lens. The central tree and crossing island are missing.",
+      "crop": "contain",
+      "alignment": "The right terrace end, side street and straight eaves line up. The crossing island, tree and signals are missing, and the door rhythm differs.",
+      "light": "The February 2017 photograph has flat winter light. Stronger daylight can lift the rendered brick and slate but cannot explain a red end house.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 22
+      },
+      "camera": {
+        "pos": [2123.3,-874.35],
+        "view": [2116.4975076510673,-882.9944258249294],
+        "heading": 321.8,
+        "pitch": 0.031,
+        "vfov": 39.5,
+        "zoom": 2.1371826798388844,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 7.275663323104373
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "28184e5eeb095e947ed86f5a1d8de5678b737acf74cba9921898d1cd5a6bb534",
+          "elevation": 5.655663323104373,
+          "when": "2026-12-27T21:56:41.217Z",
+          "optics": "Optics",
+          "key": "b2cc1fd62f772e95d4595175347a0646d2d0c019e2dcf7f641deb220606c7095",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "eaa8cee4793e678644dc1be8291c92b8769142707e0c067c96752d65a1ea56c0",
+          "elevation": 5.655663323104373,
+          "when": "2026-12-28T00:51:51.219Z",
+          "optics": "Optics",
+          "key": "b2cc1fd62f772e95d4595175347a0646d2d0c019e2dcf7f641deb220606c7095",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "28184e5eeb095e947ed86f5a1d8de5678b737acf74cba9921898d1cd5a6bb534",
+          "elevation": 5.655663323104373,
+          "when": "2026-12-28T05:32:48.195Z",
+          "optics": "Optics",
+          "key": "b2cc1fd62f772e95d4595175347a0646d2d0c019e2dcf7f641deb220606c7095",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "eaa8cee4793e678644dc1be8291c92b8769142707e0c067c96752d65a1ea56c0",
+          "elevation": 5.655663323104373,
+          "when": "2026-12-28T06:16:57.008Z",
+          "optics": "Optics",
+          "key": "b2cc1fd62f772e95d4595175347a0646d2d0c019e2dcf7f641deb220606c7095",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The right terrace end, side street and straight eaves line up. The crossing island, tree and signals are missing, and the door rhythm differs. The February 2017 photograph has flat winter light. Stronger daylight can lift the rendered brick and slate but cannot explain a red end house. The middle has plausible brick scale and the roof has fine slate courses. The row loses varied lintels and gains a smooth white section. The asphalt is credible but the paved refuge reads as grass. The revised foreground still lacks the asphalt seams and the crossing refuge remains grass instead of paving. The real terrace is consistently muted yellow-grey with small red accents. The orange end and large white section break that continuity. Roof and road are lighter and less weathered. The cooler road is closer to the winter grey, but the orange and white houses still interrupt the buff terrace.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mismatch"
+            ],
+            "roof": [
+              "match",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mismatch"
+          ],
+          "roof": [
+            "match",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Use continuous weathered buff brick at the right end of w137331187 and confine the red accents to individual window and door heads.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "id": "commons-123086206",
+  "url": "https://commons.wikimedia.org/wiki/File:13_Bene%27t_Street,_Cambridge.jpg",
+  "page": 123086206,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "81932a6e7350e31719bf4a3c44abdbe71ef4680d5cc0e5f89b0f4002fa6a26d5",
+  "repoPath": "client/public/benet/friar.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "landmarks/friarhouse": {
+      "name": "Friar House, 13 Bene’t Street and the Free School Lane return",
+      "targets": [
+        "w134521110"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "reference": "friarhouse",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [48.42,2.77],
+        "view": [59.17722273813794,5.068294794426531],
+        "heading": 102.06,
+        "pitch": 0.2432,
+        "vfov": 55.349999999999994,
+        "zoom": 1.4630933123477718,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.613156423190933
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "6842cec3aa4ec0cfec123df2dd2bc8a055535a7aa61f96df7289148750e651eb",
+          "elevation": 4.993156423190933,
+          "at": "2026-12-28T20:32:05.689Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "0002739b763368ff7b008b05d00dfb91e8a76064ff272c6be6a244efaf2db6b6",
+          "elevation": 4.993156423190933,
+          "at": "2026-12-28T20:37:56.483Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "6349a4860c20684a5113908c6ca4fd09294b6bc045425fbd5aa3b851c6b0ae8c",
+          "elevation": 4.993156423190933,
+          "at": "2026-12-28T21:05:22.866Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "6f089f00cacf398697f1b9d150b7b5f7882562861aac4df780439045d82699d6",
+          "elevation": 4.993156423190933,
+          "at": "2026-12-28T21:15:55.699Z"
+        }
+      ],
+      "review": {
+        "observation": "The revised rails now meet across the two properties. Check the Free School Lane return with friar-near. The earlier friar-lane angle was superseded."
+      }
+    },
+    "landmarks/friarhouse-1x": {
+      "name": "Friar House, 13 Bene’t Street and the Free School Lane return",
+      "targets": [
+        "w134521110"
+      ],
+      "cameraBlock": "B544",
+      "status": "Walking control",
+      "reference": "friarhouse",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [48.42,2.77],
+        "view": [59.17722273813794,5.068294794426531],
+        "heading": 102.06,
+        "pitch": 0.2432,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.613156423190933
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fbe57b76b13334e35b8118b2d346756aba3a315f3c6ed30486df34b804209b6c",
+          "elevation": 4.993156423190933,
+          "at": "2026-12-28T20:32:06.519Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "282a87b226e860fcf6f9276b366bce60edd05981cb4e753331476a0b83c477f7",
+          "elevation": 4.993156423190933,
+          "at": "2026-12-28T20:37:57.588Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "d4300e8651a55802d45b5b6f24a4de69623d8d61bfb5c48134b587e1a4ad2c3e",
+          "elevation": 4.993156423190933,
+          "at": "2026-12-28T21:05:23.876Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "13a5a19fb34d3b933fedf525d19c5521c22530a620bd6afc48c3029727de4232",
+          "elevation": 4.993156423190933,
+          "at": "2026-12-28T21:16:07.278Z"
+        }
+      ]
+    },
+    "landmarks/friarhouse-4x": {
+      "name": "Friar House, 13 Bene’t Street and the Free School Lane return",
+      "targets": [
+        "w134521110"
+      ],
+      "cameraBlock": "B544",
+      "status": "Zoom control",
+      "reference": "friarhouse",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [48.42,2.77],
+        "view": [59.17722273813794,5.068294794426531],
+        "heading": 102.06,
+        "pitch": 0.2432,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.613156423190933
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2e75250f945075d156c19dfef8e0b9101a11a6773301c78f20ca7a4376e16510",
+          "elevation": 4.993156423190933,
+          "at": "2026-12-28T20:32:07.177Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "d533f01b3b8dca14d66793fc51ba79f81c864845d3f30c0728db15094b187c7e",
+          "elevation": 4.993156423190933,
+          "at": "2026-12-28T20:37:58.270Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "6f1b3804546c5f90875a4856ae1d359ac0d93aef5ec9387e58784cee272e57e2",
+          "elevation": 4.993156423190933,
+          "at": "2026-12-28T21:05:24.707Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "e6cb9ab7d19909b9a3e7d5bbbe680d2f7122d20b2372baffec14d32bf5bc9f83",
+          "elevation": 4.993156423190933,
+          "at": "2026-12-28T21:16:08.185Z"
+        }
+      ]
+    },
+    "landmarks/friar-lane": {
+      "name": "Friar House, 13 Bene’t Street and the Free School Lane return",
+      "targets": [
+        "w134521110"
+      ],
+      "cameraBlock": "B565",
+      "status": "Excluded",
+      "reference": "friarhouse",
+      "fit": "estimated",
+      "note": "Superseded lane angle. See friar-near",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [55.65,10.1],
+        "view": [65.47708527160621,5.157491015225138],
+        "heading": 63.3,
+        "pitch": 0.432,
+        "vfov": 66.99999999999999,
+        "zoom": 1.1593046184491316,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.293413134813308
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "73dc42c8c42b18dce21c7e335dfa2d4778b53d101abfb9a6607644aabbdd463a",
+          "elevation": 4.673413134813308,
+          "at": "2026-12-28T20:32:59.413Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "59fcd3fc06beb82ce9c67dc13d4430fe59ca3b4998813cc244173390518bc906",
+          "elevation": 4.673413134813308,
+          "at": "2026-12-28T20:39:00.535Z"
+        }
+      ]
+    },
+    "landmarks/friar-near": {
+      "name": "Friar House, 13 Bene’t Street and the Free School Lane return",
+      "targets": [
+        "w134521110"
+      ],
+      "cameraBlock": "B565",
+      "status": "Supporting angle",
+      "reference": "friarhouse",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [59,13.2],
+        "view": [66.24269455408765,4.920907320473505],
+        "heading": 41.18,
+        "pitch": 0.423,
+        "vfov": 78,
+        "zoom": 0.9475699155878239,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.201238408088683
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "543d0b13629bbcf3a3591522e424babe09b736f84eb8c5f517eb7caed81f6ea9",
+          "elevation": 4.581238408088683,
+          "at": "2026-12-28T20:42:31.510Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "ff939e0a9ab20e442583e2cb4db1e4b96a68f837c3f45cd5e8011bebb2b6a5c7",
+          "elevation": 4.581238408088683,
+          "at": "2026-12-28T21:05:56.506Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "2b73ba1809677948077807ce387e0c45fb63d49cd5608f8eea68c396b7f727e5",
+          "elevation": 4.581238408088683,
+          "at": "2026-12-28T21:16:09.799Z"
+        }
+      ]
+    }
+  }
+}

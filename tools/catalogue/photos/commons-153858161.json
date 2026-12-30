@@ -1,0 +1,133 @@
+{
+  "id": "commons-153858161",
+  "url": "https://commons.wikimedia.org/wiki/File:Rock_Road_Library_-_geograph.org.uk_-_6848087.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6848087"
+  ],
+  "page": 153858161,
+  "photographer": "John Sutton",
+  "date": "2021-05-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9b315838803734836c0eb297c84b1c486171f29767c67f365ccb62b6fc9d3d31",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Rock_Road_Library_-_geograph.org.uk_-_6848087.jpg/960px-Rock_Road_Library_-_geograph.org.uk_-_6848087.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "architecture/public-rock": {
+      "name": "Rock Road Library, west front and side of reading room from Rock Road",
+      "targets": [
+        "w171422730",
+        "w172167186",
+        "w172167283",
+        "w58073482"
+      ],
+      "cameraBlock": "B769",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1668.73,1997.67],
+        "view": [1673.2671540727936,1987.6493097583184],
+        "heading": 24.36,
+        "pitch": 0.0322,
+        "vfov": 26.6,
+        "zoom": 3.246021587941272,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 8.474257251024255
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "5472c21c3d41ebf9082d11a0efd05bc84b3ecf94da90cb421e357bd234c943c9",
+          "elevation": 6.854257251024255,
+          "at": "2026-12-28T23:38:35.918Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "622edcc9da1cb2731ec5723fed2b2e6af67cc53b22fd77aea1bde67baff9fc7f",
+          "elevation": 6.854257251024255,
+          "at": "2026-12-28T23:52:58.042Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "40fa7fe82101a26c3200a5f517541887d01fb42812655a3151c494a099ea2f49",
+          "elevation": 6.854257251024255,
+          "at": "2026-12-29T00:10:24.346Z"
+        }
+      ],
+      "review": "public-rock"
+    },
+    "architecture/public-rock-entrance": {
+      "name": "Rock Road Library, west front and side of reading room from Rock Road",
+      "targets": [
+        "w171422730",
+        "w172167186",
+        "w172167283",
+        "w58073482"
+      ],
+      "cameraBlock": "B769",
+      "note": "Additional doorway view from regional camera, does not reproduce the 2021 photograph.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1668.4,1972.83],
+        "view": [1679.0111441563856,1969.9311002617533],
+        "heading": 74.72,
+        "pitch": 0.085,
+        "vfov": 45,
+        "zoom": 1.852491221153703,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.332571082444275
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "27646d1520661401c53316edf97d7563b11287fb0e2c9b31c3e4ba94e3689a5c",
+          "elevation": 6.712571082444275,
+          "at": "2026-12-29T00:04:22.369Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "6e16ef314fb4d25d641e21b71915f8e7780c184bff86ff775df626acc779537f",
+          "elevation": 6.712571082444275,
+          "at": "2026-12-29T00:10:25.116Z"
+        }
+      ],
+      "review": "public-rock"
+    },
+    "heldout-100/r-s23-support-1": {
+      "name": "Rock Road",
+      "targets": [
+        "w58073482"
+      ],
+      "cameraBlock": "B769",
+      "note": "Supporting citation for Rock Road (r-s23). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s23",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1678.26,2005.05],
+        "view": [1676.3,1994.23],
+        "heading": 349.73,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.362981727719305
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "268d2c1876ead850616b6610707a622524beb8442e273811e759654e13306651",
+          "elevation": 6.742981727719305,
+          "when": "2026-12-27T18:47:42.806Z"
+        }
+      ]
+    }
+  }
+}

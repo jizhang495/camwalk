@@ -1,0 +1,53 @@
+{
+  "id": "commons-170455141",
+  "url": "https://commons.wikimedia.org/wiki/File:Thursday_morning_on_Sidney_Street_-_geograph.org.uk_-_7931342.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7931342"
+  ],
+  "page": 170455141,
+  "photographer": "John Sutton",
+  "date": "2024-11-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "9b06ad54be74ff35d3b95c710452ffbbf25bf2aada3f20cd53b23805786805d2",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Thursday_morning_on_Sidney_Street_-_geograph.org.uk_-_7931342.jpg/960px-Thursday_morning_on_Sidney_Street_-_geograph.org.uk_-_7931342.jpg",
+  "width": 960,
+  "height": 1200,
+  "views": {
+    "heldout-100/h-e04-support-2": {
+      "name": "Green Street",
+      "targets": [
+        "w3993026"
+      ],
+      "cameraBlock": "B495",
+      "note": "Supporting citation for Green Street (h-e04). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-e04",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [172.68,-332.19],
+        "view": [182.13,-337.83],
+        "heading": 59.17,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.567007251884788
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "a52ca5783300332027eae271bb304ec4fe2de93ad8c0f0970ad1fa5d17c97f5a",
+          "elevation": 3.947007251884788,
+          "when": "2026-12-27T18:44:43.999Z"
+        }
+      ]
+    }
+  }
+}

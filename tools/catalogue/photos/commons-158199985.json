@@ -1,0 +1,108 @@
+{
+  "id": "commons-158199985",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Victoria_Avenue_-_geograph.org.uk_-_7239997.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7239997"
+  ],
+  "page": 158199985,
+  "photographer": "Martin Tester",
+  "date": "2022-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "681236851cc8bbd93f7c5fc8b3dfad927f16c1dd6f73db9ed0415ff83dcc2fe0",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Shops_on_Victoria_Avenue_-_geograph.org.uk_-_7239997.jpg/1280px-Shops_on_Victoria_Avenue_-_geograph.org.uk_-_7239997.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-m/mu02": {
+      "name": "Shops on Victoria Avenue",
+      "targets": [
+        "w166374937"
+      ],
+      "cameraBlock": "B411-02-U4",
+      "note": "North along Victoria Avenue from beside Christ’s boathouse. Fit the No. 15 corner, gable and change to No. 9. Near lamp and Cloughmore crop differ. Existing model used this photo.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [555.9,-1081.35],
+        "view": [559.7864272987463,-1091.6405628053842],
+        "heading": 20.69,
+        "pitch": 0.1583,
+        "vfov": 42.95,
+        "zoom": 1.950468375364699,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 3.8821990871429417
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "75aad178af9c5251761d4534c4fa80bb281d9ca3860e34e959589412a93d43cd",
+          "elevation": 2.2621990871429416,
+          "at": "2026-12-29T13:28:22.949Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "089b287357f7efb0fb85255b090c8cb01088e7406b3e188cae3b281394f73271",
+          "elevation": 2.2621990871429416,
+          "at": "2026-12-29T14:00:29.428Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 3.8821990871429417
+        },
+        {
+          "version": "land159",
+          "sha256": "81922191ac6dc4dfbbea8e0cc50fd1332452369f16be99e745127fd749693e20",
+          "elevation": 2.2621990871429416,
+          "at": "2026-12-29T14:18:32.628Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 3.8821990871429417
+        }
+      ],
+      "review": "mu02"
+    },
+    "streets-m/mu02-4x": {
+      "name": "Shops on Victoria Avenue · 4×",
+      "targets": [
+        "w166374937"
+      ],
+      "cameraBlock": "B411-02-U4",
+      "note": "Same west pavement. Check No. 15’s blue tiles, cut door, fascia, side display, the adjacent glazing and balcony rails.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [555.9,-1081.35],
+        "view": [561.0895965295383,-1091.0488704425104],
+        "heading": 28.15,
+        "pitch": 0.072,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 3.8821990871429417
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "3031e4ecc38bd957e74e1d5364bb001521992802d6afbcf2f36930c436d3771c",
+          "elevation": 2.2621990871429416,
+          "at": "2026-12-29T13:28:23.902Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "0213512f8e3c795b4df6f12e0128154cdf7ba9e6e944309327b39e1ad5307ae5",
+          "elevation": 2.2621990871429416,
+          "at": "2026-12-29T14:00:30.344Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 3.8821990871429417
+        },
+        {
+          "version": "land159",
+          "sha256": "a2458765150050151fb9e3c63e5a1c3ab4a261990892cef4845b039fda3a63e9",
+          "elevation": 2.2621990871429416,
+          "at": "2026-12-29T14:18:33.567Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 3.8821990871429417
+        }
+      ],
+      "review": "mu02"
+    }
+  }
+}

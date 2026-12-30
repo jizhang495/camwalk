@@ -1,0 +1,105 @@
+{
+  "id": "commons-71347641",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Bene%27t_Street_-_View_ENE.jpg",
+  "page": 71347641,
+  "photographer": "Txllxt TxllxT",
+  "date": "undated",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "03b59dc89490c92ee317db17d6d0a1bbc94b8891c46b609076adc07282bc405f",
+  "repoPath": "client/public/benet/bath.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "frontages/fr-bath": {
+      "name": "The Bath House, 3 Bene’t Street, looking along the north frontage",
+      "targets": [
+        "w149032883"
+      ],
+      "context": [
+        "w3993043"
+      ],
+      "cameraBlock": "B557",
+      "note": "On w3993043 looking northeast along the north side. Register the pale two-storey wall between the iron gate and taller building, especially the dark fascia, entrance and right corner. The pub occupies roughly x250–518 in the original. Perspective and unknown grade leave the eaves approximate. The nearest scrollwork belongs to the neighbour. No local date or geotag. Same source as the existing projected panels.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [62.93,0.12],
+        "view": [70.42917330707786,-7.927508913347714],
+        "heading": 42.98,
+        "pitch": 0.1662,
+        "vfov": 61.79,
+        "zoom": 1.2823639161315799,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.55319591999054
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "d69b42474477432268030fd982e4271ff6f902f789a46d204328d0d8aea235bc",
+          "elevation": 4.93319591999054,
+          "at": "2026-12-29T04:23:49.207Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "b6d4e2cc77acc041fb2b965b43030378b7067a4997ef73d6878fff5d5ecfb71c",
+          "elevation": 4.93319591999054,
+          "at": "2026-12-29T04:44:30.043Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "88471266cf0d4fa547bc1ea5efc2f81918cc6cd71b885cde67e38424410b2a11",
+          "elevation": 4.93319591999054,
+          "at": "2026-12-29T05:03:36.241Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.55319591999054
+        }
+      ],
+      "review": "fr-bath"
+    },
+    "frontages/fr-bath-4x": {
+      "name": "The Bath House, door surround and hanging sign at 4×",
+      "targets": [
+        "w149032883"
+      ],
+      "cameraBlock": "B557",
+      "note": "Same position as fr-bath. Aim near x410 y334 of the original. Compare the two different lower sashes, pale door hood, gold name, projecting guards and single double-sided sign. The far jamb is partly obscured by people in the undated original. The pub and crest are modelled as an approximation.",
+      "parent": "fr-bath",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [62.93,0.12],
+        "view": [69.29583161133922,-8.85085212764508],
+        "heading": 35.36,
+        "pitch": 0.1382,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.55319591999054
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "541cd67851ed5e73289b97b0f8078f6acf429fc05feb4ae994e2aee4e9b0fc2d",
+          "elevation": 4.93319591999054,
+          "at": "2026-12-29T04:31:53.421Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "5049618ed8572ab9da24e16b4c38a84add7a0f1c2725f1b36bbd5164c6a790c1",
+          "elevation": 4.93319591999054,
+          "at": "2026-12-29T04:49:49.945Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "24f54d90f0c6ae5187a5230d843132e50799d75e91399cdc20fe3d626e36a777",
+          "elevation": 4.93319591999054,
+          "at": "2026-12-29T05:08:46.085Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.55319591999054
+        }
+      ],
+      "review": "fr-bath"
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "commons-50916324",
+  "url": "https://commons.wikimedia.org/wiki/File:16_And_16A,_Trinity_Street.jpg",
+  "page": 50916324,
+  "photographer": "Magnus Manske",
+  "date": "2016-08-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "49707f31d0d327c6d15c4c4e4cc009b5f35a00da9b3ada5fbb3b328344a135fc",
+  "repoPath": "client/public/trinity/16.jpg",
+  "width": 960,
+  "height": 1283,
+  "views": {
+    "highstreets/hu-tr16": {
+      "name": "16 and 16A Trinity Street looking northeast",
+      "targets": [
+        "w1288648581"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "Match the two peaks and four casement axes. The nearer right threshold may clip. Jaeger is historical and cannot establish the present glazing at The Ivy.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [49.27,-300.7],
+        "view": [57.74564567053368,-307.7116638872356],
+        "heading": 50.4,
+        "pitch": 0.454,
+        "vfov": 81.01,
+        "zoom": 0.8982657279202326,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.642623165889416
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "64bf1d1f54b75440a01f0b4d8608dea2d4927fa7ee017b6c7c18893b470d6b74",
+          "elevation": 4.022623165889416,
+          "at": "2026-12-29T06:32:22.356Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "151403c2935167b43dc60c65ead345cdab8d35d5d797d55a5f7ffbcbb2944177",
+          "elevation": 4.022623165889416,
+          "at": "2026-12-29T07:00:44.991Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.642623165889416
+        },
+        {
+          "version": "land133",
+          "sha256": "1f968fb3efee529ec32160cce41c109a5345c68fa3b79f0ca4298ef391596e64",
+          "elevation": 4.022623165889416,
+          "at": "2026-12-29T07:22:14.611Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.642623165889416
+        },
+        {
+          "version": "land134",
+          "sha256": "fcdf55b435892f61f690a09426e25b7a068e4ae3193d7d24f47d54a6e28a9307",
+          "elevation": 4.022623165889416,
+          "at": "2026-12-29T07:38:25.896Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 5.642623165889416
+        }
+      ],
+      "review": "hu-tr16"
+    },
+    "highstreets/hu-tr16-4x": {
+      "name": "Trinity Street 16 · Third casement and loop guard · 4×",
+      "targets": [
+        "w1288648581"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "Check pale reveals, tall transomed lights and loop-topped ironwork above the old shop. The thin bars should still separate from the sill.",
+      "parent": "hu-tr16",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [49.27,-300.7],
+        "view": [57.01007053352522,-308.5160928945385],
+        "heading": 44.72,
+        "pitch": 0.564,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.642623165889416
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "4984bdbd64aca7680fad95d64e49525f8b042aa86187403f3d3d8e80a6f318a1",
+          "elevation": 4.022623165889416,
+          "at": "2026-12-29T06:32:37.638Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "27e40be5fe83ec0777121a3c9b57b8c980466175e152c7537d8a1cebd9dfc636",
+          "elevation": 4.022623165889416,
+          "at": "2026-12-29T07:01:00.101Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.642623165889416
+        },
+        {
+          "version": "land133",
+          "sha256": "ea69108748d1dfd7af509939203dcf0c9c3b42f37743931a6f21747d756e856c",
+          "elevation": 4.022623165889416,
+          "at": "2026-12-29T07:22:27.452Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.642623165889416
+        },
+        {
+          "version": "land134",
+          "sha256": "9760bcb08bfc90d4beea8693f8003d448864f7410643d6ce7eba31397f87944e",
+          "elevation": 4.022623165889416,
+          "at": "2026-12-29T07:38:40.364Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 5.642623165889416
+        }
+      ],
+      "review": "hu-tr16"
+    }
+  }
+}

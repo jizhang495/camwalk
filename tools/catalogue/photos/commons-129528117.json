@@ -1,0 +1,370 @@
+{
+  "id": "commons-129528117",
+  "url": "https://commons.wikimedia.org/wiki/File:Magdalene_College_(with_an_%22e%22)_-_geograph.org.uk_-_4512653.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4512653"
+  ],
+  "page": 129528117,
+  "photographer": "Keith Edkins",
+  "date": "2015-06-04",
+  "licence": "CC BY-SA 2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c5ef3cbbebd01f8976d23becf079f30f90f5a40c5494728da7edc8e983816270",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/30/Magdalene_College_%28with_an_%22e%22%29_-_geograph.org.uk_-_4512653.jpg",
+  "width": 1024,
+  "height": 939,
+  "views": {
+    "architecture/p020": {
+      "name": "Magdalene College (with an \"e\")",
+      "targets": [
+        "w137983106",
+        "w137975134"
+      ],
+      "cameraBlock": "B457-01",
+      "fit": "close",
+      "note": "Kept the Magdalene Street viewpoint. A tighter lens and lower pitch lift the gable peak, eaves and chimneys while retaining the near doorway and foot of the college range. The far end may sit slightly right.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-143.2,-718.4],
+        "view": [-132.90334510687128,-714.5297418675483],
+        "heading": 110.6,
+        "pitch": 0.12,
+        "vfov": 34.7,
+        "zoom": 2.456052327759119,
+        "viewSize": [1180,1082],
+        "eyeHeight": 1.62,
+        "eyeY": 4.232498767375948
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "bfda984f18070d641ab631e4535f7d8ed13ca21680da16a8699aefc85a77950b",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T23:08:45.832Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "b06aecd94586cb9590d274a3c1c4e2e12f73df4b74df4acec8476f6d9befb7cb",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T23:14:04.696Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "3ef5416a6fa79e199fa1e17ec4d5c6756a48473a4b967d89d90f8e5d05578c28",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T23:34:16.288Z"
+        }
+      ],
+      "review": "p020"
+    },
+    "architecture/p020-4x": {
+      "name": "Magdalene College (with an \"e\")",
+      "targets": [
+        "w137983106",
+        "w137975134"
+      ],
+      "cameraBlock": "B457-01",
+      "fit": "close",
+      "note": "Kept the Magdalene Street viewpoint. A tighter lens and lower pitch lift the gable peak, eaves and chimneys while retaining the near doorway and foot of the college range. The far end may sit slightly right.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-143.2,-718.4],
+        "view": [-132.90334510687128,-714.5297418675483],
+        "heading": 110.6,
+        "pitch": 0.12,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.232498767375948
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "f0ee3e93cf7f4490dd6dd8d39e5bbc09402f5de3496a6fc195e14247ce1b5959",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T23:40:08.212Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "3fb223143a82265a04ce89a52fd4a71836b3a2548396fc5630c6d968750ed6b7",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-29T00:02:24.588Z"
+        }
+      ],
+      "review": "p020"
+    },
+    "landmarks/p020": {
+      "name": "Magdalene College (with an \"e\")",
+      "targets": [
+        "w137975128",
+        "w137975134",
+        "w137983106"
+      ],
+      "cameraBlock": "B457-01",
+      "status": "Photo reference",
+      "reference": "p020",
+      "fit": "close",
+      "note": "Kept the Magdalene Street viewpoint. A tighter lens and lower pitch lift the gable peak, eaves and chimneys while retaining the near doorway and foot of the college range. The far end may sit slightly right.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-143.2,-718.4],
+        "view": [-132.90334510687128,-714.5297418675483],
+        "heading": 110.6,
+        "pitch": 0.12,
+        "vfov": 34.7,
+        "zoom": 2.456052327759119,
+        "viewSize": [1180,1082],
+        "eyeHeight": 1.62,
+        "eyeY": 4.232498767375948
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "9e344f6d979b2eae5386d68d59e7e437b02b166d5d65dea6a0a36ef339525c2c",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T18:22:20.515Z"
+        },
+        {
+          "version": "land1",
+          "sha256": "de901af9aebc7c3073df9aaa8b0d1375c8c09571be1690896fafccb9f9871857",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T18:28:21.745Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "51feb78270dbf4e65ab3146a1964afd510c582da18c587f80b2eb783cc63addc",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T18:37:37.585Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "9db34af51a39422cfcc6e4faa7e49e92deba583150eb19674a8ca76794ac9368",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T18:51:05.456Z"
+        }
+      ],
+      "review": {
+        "observation": "land7 preservation review. The closed red gable, quoins and dormer are supported. Earlier roof warmth alone is inconclusive.\nLand7 shows the small dormer against the tiled roof, the narrow wicket, a mix of pale and warm bricks and the darker patch under the blind gable. The garden now breaks up the line of the eaves. Its crowns remain more pointed than the photographed shrubs. The roof behind the dormer looks a little cool and the courses stand out more regularly at 4× than in the sunlit photograph. I found no further group of three substantial local changes supported by the two photographs."
+      }
+    },
+    "landmarks/p020-1x": {
+      "name": "Magdalene College (with an \"e\")",
+      "targets": [
+        "w137975128",
+        "w137975134",
+        "w137983106"
+      ],
+      "cameraBlock": "B457-01",
+      "status": "Walking control",
+      "reference": "p020",
+      "fit": "close",
+      "note": "Kept the Magdalene Street viewpoint. A tighter lens and lower pitch lift the gable peak, eaves and chimneys while retaining the near doorway and foot of the college range. The far end may sit slightly right.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-143.2,-718.4],
+        "view": [-132.90334510687128,-714.5297418675483],
+        "heading": 110.6,
+        "pitch": 0.12,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.232498767375948
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c88a14fc2899f2138a1304fc6373e0b19a4e12dd8c478e494442b33c9e8676cd",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T18:22:58.204Z"
+        },
+        {
+          "version": "land1",
+          "sha256": "401f331b7043f398e3e147005579db19c93112470dd2d691d5035206178fad09",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T18:28:35.375Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "3abf60526e7c30220facb31ac6ea24f341d2784dd2e4ef6602fe154b3abed0fe",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T18:37:38.991Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "2acd4cc5e2aa19760774c7fd2dccbba282d92de7318aaede93b8beb7a9e939d7",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T18:51:06.648Z"
+        }
+      ]
+    },
+    "landmarks/p020-4x": {
+      "name": "Magdalene College (with an \"e\")",
+      "targets": [
+        "w137975128",
+        "w137975134",
+        "w137983106"
+      ],
+      "cameraBlock": "B457-01",
+      "status": "Zoom control",
+      "reference": "p020",
+      "fit": "close",
+      "note": "Kept the Magdalene Street viewpoint. A tighter lens and lower pitch lift the gable peak, eaves and chimneys while retaining the near doorway and foot of the college range. The far end may sit slightly right.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-143.2,-718.4],
+        "view": [-132.90334510687128,-714.5297418675483],
+        "heading": 110.6,
+        "pitch": 0.12,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.232498767375948
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "0402fd95bc1547d485e46f8aa0ef38206bc01d644566b4bf6189a0fad70703c8",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T18:22:58.968Z"
+        },
+        {
+          "version": "land1",
+          "sha256": "2a2a6b925703c857480bcda97d10f047e4f85dc0cd23bfc20eff0bf2d3bfee17",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T18:28:36.081Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "67a118f25890c1ba9e5ea585d805d7493fc1ee0a31946f108ee5c5ba40676482",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T18:37:53.498Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "f0ee3e93cf7f4490dd6dd8d39e5bbc09402f5de3496a6fc195e14247ce1b5959",
+          "elevation": 2.612498767375948,
+          "at": "2026-12-28T18:51:07.362Z"
+        }
+      ]
+    },
+    "photo-first/p020": {
+      "name": "Magdalene College (with an \"e\")",
+      "targets": [
+        "w137983106",
+        "w137975128",
+        "w137975134"
+      ],
+      "cameraBlock": "B457-01",
+      "fit": "close",
+      "note": "Kept the Magdalene Street viewpoint. A tighter lens and lower pitch lift the gable peak, eaves and chimneys while retaining the near doorway and foot of the college range. The far end may sit slightly right.",
+      "crop": "contain",
+      "alignment": "The small gate, sign, gable and long street range line up. The near wall fills more of the game frame and there is an extra upper gable window.",
+      "light": "Strong June sun picks out the real boundary wall and street range. The game has softer light and the gable faces away from the sun. Compare variation within each face.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 42
+      },
+      "camera": {
+        "pos": [-143.2,-718.4],
+        "view": [-132.90334510687128,-714.5297418675483],
+        "heading": 110.6,
+        "pitch": 0.12,
+        "vfov": 34.7,
+        "zoom": 2.456052327759119,
+        "viewSize": [1180,1082],
+        "eyeHeight": 1.62,
+        "eyeY": 4.232498767375948
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "83c2bef1da28dd3d67a5062c85e1c81eb41d540ab3bff940b0308db3d9942ce7",
+          "elevation": 2.612498767375948,
+          "when": "2026-12-27T22:07:18.636Z",
+          "optics": "Optics",
+          "key": "6b3040e9d195ee92e7543a9ebe6e79cd047b885d567fe5ed3ecb894666a532f4",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "49e9b826ba63cc9bb16999f2b55af798244eaa088f86bcf79bf2b06f10e5c824",
+          "elevation": 2.612498767375948,
+          "when": "2026-12-28T00:51:05.845Z",
+          "optics": "Optics",
+          "key": "6b3040e9d195ee92e7543a9ebe6e79cd047b885d567fe5ed3ecb894666a532f4",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "83c2bef1da28dd3d67a5062c85e1c81eb41d540ab3bff940b0308db3d9942ce7",
+          "elevation": 2.612498767375948,
+          "when": "2026-12-28T05:32:02.525Z",
+          "optics": "Optics",
+          "key": "6b3040e9d195ee92e7543a9ebe6e79cd047b885d567fe5ed3ecb894666a532f4",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "49e9b826ba63cc9bb16999f2b55af798244eaa088f86bcf79bf2b06f10e5c824",
+          "elevation": 2.612498767375948,
+          "when": "2026-12-28T06:16:12.252Z",
+          "optics": "Optics",
+          "key": "6b3040e9d195ee92e7543a9ebe6e79cd047b885d567fe5ed3ecb894666a532f4",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The small gate, sign, gable and long street range line up. The near wall fills more of the game frame and there is an extra upper gable window. Strong June sun picks out the real boundary wall and street range. The game has softer light and the gable faces away from the sun. Compare variation within each face. The long brick range and flagged walk read well. The garden wall repeats small, strongly outlined bricks and the gable loses its patch of darker, strongly jointed brick around the lower windows. The low roof at left lacks the varied plain tile courses. The revised asphalt beside the flagged walk still shows broader patches than the photo, and the near brickwork retains its regular joints. The long range retains its warm red. The near wall is consistently brown, losing the mix of pale grey, buff and rose. The low roof looks grey against mottled reds. The asphalt is light and the red kerb line is missing. The darker road is closer in the sunlit strip, but the red kerb line is absent and the boundary wall still lacks pale buff and rose variation.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "mixed",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Vary the boundary wall bricks between pale buff, grey and muted red with softer mortar contrast and a worn base.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

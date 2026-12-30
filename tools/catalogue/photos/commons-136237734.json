@@ -1,0 +1,60 @@
+{
+  "id": "commons-136237734",
+  "url": "https://commons.wikimedia.org/wiki/File:Next_in_Cambridge_-_geograph.org.uk_-_5293057.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5293057"
+  ],
+  "page": 136237734,
+  "photographer": "Mr Ignavy",
+  "date": "undated",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "b4059eb93a76d301dc71c9111ccf09d0ffddd4b7b01711b519e8e0b20b90d600",
+  "repoPath": "client/public/sidney-south/110.jpg",
+  "width": 500,
+  "height": 375,
+  "views": {
+    "frontages/fr-next": {
+      "name": "Next, 13–15 Sidney Street from the Market Street approach",
+      "targets": [
+        "w1047150807"
+      ],
+      "cameraBlock": "B498",
+      "note": "Look ESE across Sidney Street towards the recessed entrance and shallow stone bay. Align the dark fascia, left display sill and brick jambs. The photo crops the gable and has brightly lit stock. Keep daylight exposure independent. The existing geometry follows this sign design. No local capture date.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [206.73,-240.21],
+        "view": [216.0989962755735,-234.44615503432914],
+        "heading": 121.6,
+        "pitch": -0.01,
+        "vfov": 23.58,
+        "zoom": 3.676192291922906,
+        "viewSize": [500,375],
+        "eyeHeight": 1.62,
+        "eyeY": 4.833538592293631
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "61a614bd21184266e02c11cd4c60c545f0619bf3b9f0c9ac164fc6223d18bdf9",
+          "elevation": 3.213538592293631,
+          "at": "2026-12-29T04:25:33.863Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "e47c3cca5b11636e3da1f1676f6a3165bd4e33d2cb33d6b7eac93a2129889649",
+          "elevation": 3.213538592293631,
+          "at": "2026-12-29T04:46:08.242Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "c0b0822a4fe49432d662e04ccdc7fdafe806d6aa5453e928a44d629622efa0ce",
+          "elevation": 3.213538592293631,
+          "at": "2026-12-29T05:05:10.125Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 4.833538592293631
+        }
+      ],
+      "review": "fr-next"
+    }
+  }
+}

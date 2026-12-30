@@ -1,0 +1,144 @@
+{
+  "id": "commons-28408675",
+  "url": "https://commons.wikimedia.org/wiki/File:Clare_College_Memorial_Court_02.JPG",
+  "page": 28408675,
+  "photographer": "The wub",
+  "date": "2013-09-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "bbc228d2b2c8cfe3380d2bc5165369e1f16d22d436691e323f613b19e7928882",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Clare_College_Memorial_Court_02.JPG",
+  "inferred": true,
+  "width": 5184,
+  "height": 3456,
+  "views": {
+    "masonry/lawn": {
+      "name": "The south range · Across Memorial Court",
+      "targets": [
+        "w139285981"
+      ],
+      "cameraBlock": "B538-01",
+      "note": "The roof, door and pine give the camera alignment. The tree canopy and path shape differ. Use the library view to judge masonry at closer range.",
+      "crop": {
+        "detailCentre": [0.188,0.596],
+        "detailZoom": 3.3,
+        "detailAspectAt1440": 1.63
+      },
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-497.45,-119.69],
+        "view": [-501.127530605974,-116.30240961122445],
+        "heading": 227.3500000000002,
+        "pitch": 0.12740903539558607,
+        "vfov": 43.21,
+        "zoom": 1.9375527254034204,
+        "viewSize": [1920,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.623878109455109,
+        "rollDeg": 1.18
+      },
+      "captures": [
+        {
+          "version": "scan",
+          "sha256": "1f6363f1d78a310502e7efa049ca0fb60b9a9359053fa2f46f7162aea66ba0c4",
+          "elevation": 4.003878109455109,
+          "status": "local"
+        },
+        {
+          "version": "first",
+          "sha256": "cc5d19dd97ef68f2f3fe5a7d21827e336a21748400839399a4737d20a669ffe5",
+          "elevation": 4.003878109455109,
+          "status": "local"
+        },
+        {
+          "version": "calibrated",
+          "sha256": "ed4b516b6f1a62b69c770941fcf4c56c15ce29f3ec0437ac45bbf3367535a858",
+          "elevation": 4.003878109455109,
+          "status": "local"
+        },
+        {
+          "version": "repacked",
+          "sha256": "30e978ad3d416c1846e0a686569a120b951f3b8e2bfaf0e19ebeb211c1dd6aaa",
+          "elevation": 4.003878109455109,
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "The first pass holds up best from the lawn. Across this much grass the courses almost disappear into the buff-grey wall. The first pass leaves the windows and stone doorway as the strongest edges. The other versions make the shaded wall look busier and darker.",
+        "materialRank": {
+          "scan": 3,
+          "first": 1,
+          "calibrated": 2,
+          "repacked": 3
+        },
+        "wallContrast": {
+          "percent": {
+            "scan": 15.9,
+            "first": 7.9,
+            "calibrated": 14.8,
+            "photo": 6
+          },
+          "normalisedPatches": [
+            [0.04583333333333333,0.5203125,0.01875,0.0890625],
+            [0.11041666666666666,0.5265625,0.016666666666666666,0.0734375],
+            [0.16979166666666667,0.546875,0.022916666666666665,0.053125],
+            [0.07083333333333333,0.5734375,0.08125,0.0203125]
+          ],
+          "resolution": "960 × 640"
+        }
+      }
+    },
+    "horizon/lawn": {
+      "name": "Clare Memorial Court from the lawn · lawn",
+      "targets": [
+        "w139285981"
+      ],
+      "cameraBlock": "B538-01",
+      "fit": "approximate",
+      "note": "Compare the south wall in shade. Some sash samples clip.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-497.45,-119.69],
+        "view": [-501.127530605974,-116.30240961122445],
+        "heading": 227.3500000000002,
+        "pitch": 0.12740903539558607,
+        "vfov": 43.21,
+        "zoom": 1.9375527254034204,
+        "viewSize": [1920,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.623878109455109,
+        "rollDeg": 1.18
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "ed4b516b6f1a62b69c770941fcf4c56c15ce29f3ec0437ac45bbf3367535a858",
+          "elevation": 4.003878109455109,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "d0a8fdc50572417db7f8576ee608b5781f05a955c4e4cddc25c5e8568f6d40c0",
+          "elevation": 4.003878109455109,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        },
+        {
+          "version": "courtgrey",
+          "sha256": "d0a8fdc50572417db7f8576ee608b5781f05a955c4e4cddc25c5e8568f6d40c0",
+          "elevation": 4.003878109455109,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ],
+      "review": {
+        "observation": "The south wall registered ΔE₀₀ 18.16, or 3.15 relative to sash paint with clipping. The roof was darker and warmer. The lawn was brighter and yellower."
+      }
+    }
+  }
+}

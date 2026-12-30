@@ -1,0 +1,107 @@
+{
+  "id": "commons-116446475",
+  "url": "https://commons.wikimedia.org/wiki/File:Fence_and_gates_to_Downing_Site,_Tennis_Court_Road,_Cambridge.jpg",
+  "page": 116446475,
+  "photographer": "Smb1001",
+  "date": "2022-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "477fc357c558cb73e1d191edd7787cbfc01b043e31ac70a13cedebbc7c8683e1",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Fence_and_gates_to_Downing_Site%2C_Tennis_Court_Road%2C_Cambridge.jpg/960px-Fence_and_gates_to_Downing_Site%2C_Tennis_Court_Road%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "frontages/fr06": {
+      "name": "Downing Site, Pathology garden gate and porch on Tennis Court Road",
+      "targets": [
+        "w28364196",
+        "n1448452948",
+        "w131625113",
+        "w131625086",
+        "w3993098"
+      ],
+      "cameraBlock": "B590-03",
+      "note": "Across Tennis Court Road from the west pavement. The twin columns, lower pediment, date and six-light stair identify D017-A. Fit the centred porch and foreground kerb. Estimate the inset gate on the mapped private footway. The archive position lies too far east and south to reproduce this axial view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [269.74,311.58],
+        "view": [280.05611205496535,307.7619072733368],
+        "heading": 69.69,
+        "pitch": -0.0183,
+        "vfov": 47.85,
+        "zoom": 1.729533990275125,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.374199744223672
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "c7520732c81ba59a0fd4325100f25b54ac48ee1f3e873ffcd5fa1c2a34ca0f1a",
+          "elevation": 4.754199744223672,
+          "at": "2026-12-29T04:19:30.485Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "03d09008b528e55b7628c70b5045bfa8b668fae5f81202fcf8381290330014ce",
+          "elevation": 4.754199744223672,
+          "at": "2026-12-29T04:39:20.599Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "8704ddcd30d6cb901bd3fe2befe3120b64bfff820204bc1835100827b266329c",
+          "elevation": 4.754199744223672,
+          "at": "2026-12-29T04:58:42.359Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.374199744223672
+        }
+      ],
+      "review": "fr06"
+    },
+    "frontages/fr-pathology-4x": {
+      "name": "Pathology garden gate, scrollwork and porch at 4×",
+      "targets": [
+        "w28364196",
+        "n1448452948",
+        "w131625113"
+      ],
+      "cameraBlock": "B590-03",
+      "note": "From fr06, frame both openwork standards, the lantern arch, lower rail and capped piers against the glazed doors. Check gaps in the ironwork and sight through to the porch. The photographed leaves are closed.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [269.74,311.58],
+        "view": [279.97107119198944,307.53955667476396],
+        "heading": 68.45,
+        "pitch": -0.0155,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.374199744223672
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "b65dddd0a6406f61353c1ae48dbdea90dadfe1a552910a40ecf734428718b342",
+          "elevation": 4.754199744223672,
+          "at": "2026-12-29T04:19:42.726Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "9e5849daf8efd86137ecd478c6d6d8177192254097745b7ef0f00d8e5ac9c4fa",
+          "elevation": 4.754199744223672,
+          "at": "2026-12-29T04:39:34.524Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "203291f2286fcc5b89ce5cdf6a3bb1dc6c351786481c33c806062ae30392d0b2",
+          "elevation": 4.754199744223672,
+          "at": "2026-12-29T04:58:56.371Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.374199744223672
+        }
+      ],
+      "review": "fr06"
+    }
+  }
+}

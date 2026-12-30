@@ -1,0 +1,335 @@
+{
+  "id": "commons-102470562",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_University_Delivery_Office_-_geograph.org.uk_-_1837891.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1837891"
+  ],
+  "page": 102470562,
+  "photographer": "M J Richardson",
+  "date": "2010-04-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "07a92f6a2d0efb27c365b110d467d287a9f1a20b652a19b9389f1d101dd53ba4",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/75/Cambridge_University_Delivery_Office_-_geograph.org.uk_-_1837891.jpg",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "architecture/p066": {
+      "name": "Castle Building, Judge Business School, lane from Tennis Court Road",
+      "targets": [
+        "w169433251"
+      ],
+      "cameraBlock": "B600-01",
+      "optics": "Optics",
+      "camera": {
+        "pos": [340.7,447.2],
+        "view": [334.7897043081849,456.4773059039417],
+        "heading": 212.5,
+        "pitch": 0.305,
+        "vfov": 51,
+        "zoom": 1.6087344850548981,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 7.251874881386756
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "b29449bacffab36cf1fed50ea3b7e362fbe9f3ef529dd5a4d00d5acaeb7c2cb6",
+          "elevation": 5.631874881386756,
+          "at": "2026-12-29T00:14:46.391Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "e9394ecdf9805621462e06d904723cb766da664febb30fdbf61ff4a38bf40035",
+          "elevation": 5.631874881386756,
+          "at": "2026-12-29T00:25:40.011Z"
+        }
+      ],
+      "review": "p066"
+    },
+    "architecture/p066-4x": {
+      "name": "Castle Building, Judge Business School, lane from Tennis Court Road (4× detail control)",
+      "targets": [
+        "w169433251"
+      ],
+      "cameraBlock": "B600-01",
+      "optics": "Optics",
+      "camera": {
+        "pos": [340.7,447.2],
+        "view": [334.7897043081849,456.4773059039417],
+        "heading": 212.5,
+        "pitch": 0.305,
+        "vfov": 21.71845520905751,
+        "zoom": 4.000000000000001,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.251874881386756
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "012526a55997cde39f1d169031097d14e69dffab811d7da7aff1a2927a6bfdb4",
+          "elevation": 5.631874881386756,
+          "at": "2026-12-29T00:14:47.415Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "b918f0568ede7a782d24b0718a7813a4a32698e429d08dca780ccaf53eae6a1e",
+          "elevation": 5.631874881386756,
+          "at": "2026-12-29T00:25:40.923Z"
+        }
+      ],
+      "review": "p066"
+    },
+    "photo-first/p066": {
+      "name": "Cambridge University Delivery Office",
+      "targets": [
+        "w134022552",
+        "w169433251"
+      ],
+      "cameraBlock": "B600-01",
+      "fit": "close",
+      "note": "Move farther up Tennis Court Road and tilt up to include both loading doors and the circular windows above. The first pass clipped the upper storey and right bay. Window spacing is approximate.",
+      "crop": "contain",
+      "alignment": "The round windows, cream piers and two loading bays identify the same frontage. The game crops the right side and nearly all the street.",
+      "light": "The April 2010 image has bright sky reflections and brighter stone trim. The simulated wall is in deeper shade, particularly around the doors.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 33
+      },
+      "camera": {
+        "pos": [340.7,447.2],
+        "view": [334.7897043081849,456.4773059039417],
+        "heading": 212.5,
+        "pitch": 0.305,
+        "vfov": 51,
+        "zoom": 1.6087344850548981,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 7.251874881386756
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "850f95ca13b73c94873018993d4faeadf5f54da0ded67006012b4ce0590b5407",
+          "elevation": 5.631874881386756,
+          "when": "2026-12-27T22:07:38.671Z",
+          "optics": "Optics",
+          "key": "13ac2d8c4b2c5692e92230882f728285cb6320c36cbf87bc37975bd23a6963fd",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "7476cbf39f626a0a7594b23baf5195a362aeb9643a0437b7b02a2de3fa5d433a",
+          "elevation": 5.631874881386756,
+          "when": "2026-12-28T00:52:57.012Z",
+          "optics": "Optics",
+          "key": "13ac2d8c4b2c5692e92230882f728285cb6320c36cbf87bc37975bd23a6963fd",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "850f95ca13b73c94873018993d4faeadf5f54da0ded67006012b4ce0590b5407",
+          "elevation": 5.631874881386756,
+          "when": "2026-12-28T05:33:51.969Z",
+          "optics": "Optics",
+          "key": "13ac2d8c4b2c5692e92230882f728285cb6320c36cbf87bc37975bd23a6963fd",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "7476cbf39f626a0a7594b23baf5195a362aeb9643a0437b7b02a2de3fa5d433a",
+          "elevation": 5.631874881386756,
+          "when": "2026-12-28T06:18:03.921Z",
+          "optics": "Optics",
+          "key": "13ac2d8c4b2c5692e92230882f728285cb6320c36cbf87bc37975bd23a6963fd",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The round windows, cream piers and two loading bays identify the same frontage. The game crops the right side and nearly all the street. The April 2010 image has bright sky reflections and brighter stone trim. The simulated wall is in deeper shade, particularly around the doors. The two brick finishes and projecting trim are recognisable. The lower courses almost disappear, and straight joints cross the round surrounds where the photo shows radial brickwork. Only a sliver of grey paving is shared. The revised strip by the bollards is still too narrow to assess the paving, and straight joints still cross the round brick surrounds. The upper brick has the right warm family but leans orange. The plinth is nearly black beside the white trim, losing the photographed blue-grey. Too little paving is visible to grade. The sliver of road now appears cooler and darker, while the loading bay brick remains almost black beside the photographed blue-grey.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "Lift the dark brick around the loading bays towards charcoal grey and make its mortar courses visible in shade.",
+        "changed": true,
+        "fit": "close"
+      }
+    },
+    "regional-second/p066": {
+      "name": "Cambridge University Delivery Office",
+      "targets": [
+        "w134022552",
+        "w169433251"
+      ],
+      "cameraBlock": "B600-01",
+      "fit": "close",
+      "note": "Move farther up Tennis Court Road and tilt up to include both loading doors and the circular windows above. The first pass clipped the upper storey and right bay. Window spacing is approximate.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [340.7,447.2],
+        "view": [334.7897043081849,456.4773059039417],
+        "heading": 212.5,
+        "pitch": 0.305,
+        "vfov": 51,
+        "zoom": 1.6087344850548981,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 7.251874881386756
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "36689c0f4f8d92744e77cb0e3f94c922ff73030bfe975cfcdcc38cff007d3ebd",
+          "elevation": 5.631874881386756,
+          "when": "2026-12-28T15:42:55.693Z",
+          "optics": "Optics",
+          "key": "13ac2d8c4b2c5692e92230882f728285cb6320c36cbf87bc37975bd23a6963fd",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "b29449bacffab36cf1fed50ea3b7e362fbe9f3ef529dd5a4d00d5acaeb7c2cb6",
+          "elevation": 5.631874881386756,
+          "when": "2026-12-28T16:01:53.365Z",
+          "optics": "Optics",
+          "key": "13ac2d8c4b2c5692e92230882f728285cb6320c36cbf87bc37975bd23a6963fd",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p066-1x": {
+      "name": "Cambridge University Delivery Office",
+      "targets": [
+        "w134022552",
+        "w169433251"
+      ],
+      "cameraBlock": "B600-01",
+      "fit": "close",
+      "note": "Move farther up Tennis Court Road and tilt up to include both loading doors and the circular windows above. The first pass clipped the upper storey and right bay. Window spacing is approximate.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [340.7,447.2],
+        "view": [334.7897043081849,456.4773059039417],
+        "heading": 212.5,
+        "pitch": 0.305,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.251874881386756
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "9526ea8289d1a28c5044eed4febd254cf12bc39c2528c8a3d4519c8cd8b7b13b",
+          "elevation": 5.631874881386756,
+          "when": "2026-12-28T15:43:17.577Z",
+          "optics": "Optics",
+          "key": "479008ca6a2c510e4bb97bb15395626b85717da27dc6c45c7677e94dd342614a",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "5648757c9a097fd507c61bced6f75ba6be34e0341150d345d5cacdfda5df1694",
+          "elevation": 5.631874881386756,
+          "when": "2026-12-28T16:02:13.338Z",
+          "optics": "Optics",
+          "key": "479008ca6a2c510e4bb97bb15395626b85717da27dc6c45c7677e94dd342614a",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p066-4x": {
+      "name": "Cambridge University Delivery Office",
+      "targets": [
+        "w134022552",
+        "w169433251"
+      ],
+      "cameraBlock": "B600-01",
+      "fit": "close",
+      "note": "Move farther up Tennis Court Road and tilt up to include both loading doors and the circular windows above. The first pass clipped the upper storey and right bay. Window spacing is approximate.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [340.7,447.2],
+        "view": [334.7897043081849,456.4773059039417],
+        "heading": 212.5,
+        "pitch": 0.305,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.251874881386756
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "6d6bb7ad615cf4bc09db4380d8965f1aea7a984bd040d4af8117c395034cf3dd",
+          "elevation": 5.631874881386756,
+          "when": "2026-12-28T15:43:18.245Z",
+          "optics": "Optics",
+          "key": "485e194abef5acb7e1be508c36d7c5a663e46065b4cbdc09ece110115409ffec",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "012526a55997cde39f1d169031097d14e69dffab811d7da7aff1a2927a6bfdb4",
+          "elevation": 5.631874881386756,
+          "when": "2026-12-28T16:02:13.982Z",
+          "optics": "Optics",
+          "key": "485e194abef5acb7e1be508c36d7c5a663e46065b4cbdc09ece110115409ffec",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

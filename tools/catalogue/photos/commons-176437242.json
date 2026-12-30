@@ -1,0 +1,196 @@
+{
+  "id": "commons-176437242",
+  "url": "https://commons.wikimedia.org/wiki/File:CURUFC_new_entrance,_Grange_Road_-_geograph.org.uk_-_8138668.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8138668"
+  ],
+  "page": 176437242,
+  "photographer": "Stephen Craven",
+  "date": "2025-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "71fce32ed672b38b03dbe597dac07e40020a13b27c478ad781d77b69faa6d5c9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/CURUFC_new_entrance%2C_Grange_Road_-_geograph.org.uk_-_8138668.jpg/960px-CURUFC_new_entrance%2C_Grange_Road_-_geograph.org.uk_-_8138668.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "landmarks/rugbydrive": {
+      "name": "CURUFC, Grange Road entrance and eastern pavilion end",
+      "targets": [
+        "w163615823",
+        "w1298162136",
+        "w163615826"
+      ],
+      "cameraBlock": "B589-02",
+      "status": "Supporting angle",
+      "reference": "rugbydrive-b",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-816.56,165.54],
+        "view": [-826.2406962812024,160.31657971142346],
+        "heading": 298.35,
+        "pitch": 0.0372,
+        "vfov": 38.63999999999999,
+        "zoom": 2.1886924382251034,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.704440962672233
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c8d8d21ea0711ea2f4416ceb01811120d0859d19637542d1b4a1500eaab49efd",
+          "elevation": 5.084440962672233,
+          "at": "2026-12-28T19:38:36.218Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "87e99a2ad5b05127422f30beb6a806343ca02f4815057b166d9cef406121430a",
+          "elevation": 5.084440962672233,
+          "at": "2026-12-28T19:54:15.339Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "b99b49a02e85c72f775a268b0fe7455b3c018c81d98a521d2b72b65daabcdb1a",
+          "elevation": 5.084440962672233,
+          "at": "2026-12-28T20:10:42.004Z"
+        }
+      ]
+    },
+    "landmarks/rugbydrive-1x": {
+      "name": "CURUFC, Grange Road entrance and eastern pavilion end",
+      "targets": [
+        "w163615823",
+        "w1298162136",
+        "w163615826"
+      ],
+      "cameraBlock": "B589-02",
+      "status": "Walking control",
+      "reference": "rugbydrive-b",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-816.56,165.54],
+        "view": [-826.2406962812024,160.31657971142346],
+        "heading": 298.35,
+        "pitch": 0.0372,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.704440962672233
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "0a6e7adacad2aaeaea56d3add09dacceb6cfa105f4c244e070c16b2c2d9e03d1",
+          "elevation": 5.084440962672233,
+          "at": "2026-12-28T19:38:37.039Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "34c89588d32eaddb9775961157f90461e4aceff44bcd2eaffccfbef8a6dd7eef",
+          "elevation": 5.084440962672233,
+          "at": "2026-12-28T19:54:16.283Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "508f3300dcd95c5674adb977eb96287bd6b6648e852e6892e59d96f06acaf714",
+          "elevation": 5.084440962672233,
+          "at": "2026-12-28T20:10:43.068Z"
+        }
+      ]
+    },
+    "landmarks/rugbydrive-4x": {
+      "name": "CURUFC, Grange Road entrance and eastern pavilion end",
+      "targets": [
+        "w163615823",
+        "w1298162136",
+        "w163615826"
+      ],
+      "cameraBlock": "B589-02",
+      "status": "Zoom control",
+      "reference": "rugbydrive-b",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-816.56,165.54],
+        "view": [-826.2406962812024,160.31657971142346],
+        "heading": 298.35,
+        "pitch": 0.0372,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.704440962672233
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "1dde5a31dc38797d088496b60a663103a81d087803f5b12230527e466571962a",
+          "elevation": 5.084440962672233,
+          "at": "2026-12-28T19:38:37.687Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "4795c3db6589d0ce538b0de29e4f11ef7b002b8f5597151ef426a8b8b76b367c",
+          "elevation": 5.084440962672233,
+          "at": "2026-12-28T19:54:28.360Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "68e899f16cbd17308d52692c1ca8b3125f2d40503d0e3d64382f8db73c322f45",
+          "elevation": 5.084440962672233,
+          "at": "2026-12-28T20:10:58.641Z"
+        }
+      ]
+    },
+    "landmarks/rugbydrive-b": {
+      "name": "CURUFC, Grange Road entrance and eastern pavilion end",
+      "targets": [
+        "w163615823",
+        "w1298162136",
+        "w163615826"
+      ],
+      "cameraBlock": "B589-02",
+      "status": "Photo reference",
+      "reference": "rugbydrive-b",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-818.56,164.97],
+        "view": [-828.072811981443,159.44673935019242],
+        "heading": 300.14,
+        "pitch": 0.0443,
+        "vfov": 44.45,
+        "zoom": 1.87793468945926,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.712472941577435
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c776f781b0cced03a371479d02f2d5ed7c9732a6c498142999e6e1ae0565597c",
+          "elevation": 5.092472941577435,
+          "at": "2026-12-28T19:40:46.546Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "10c4f1a2c62f46935c0585b08101be83478b097398c12b3d4a93f522e3713ed7",
+          "elevation": 5.092472941577435,
+          "at": "2026-12-28T19:54:29.121Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "9e09f99d28fb5f68f12e5ce139e9186cbf96322823dc3044e1dbae11559cdf20",
+          "elevation": 5.092472941577435,
+          "at": "2026-12-28T20:10:59.668Z"
+        }
+      ],
+      "review": {
+        "observation": "The mapped hut remains more prominent, the timber less weathered and the birch less drooping. The gallery roof appears around 35 px lower in the matched view. Retained the measured ridge given uncertain heights and lens fit. Small dark marks at the sign support and stair fascia are visible at 4×. The 2025–26 changes still need a newer dated view. Further changes would depend mainly on that evidence or adjacent features. Signed off for this scope."
+      }
+    }
+  }
+}

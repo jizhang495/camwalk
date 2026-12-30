@@ -1,0 +1,122 @@
+{
+  "id": "commons-50916632",
+  "url": "https://commons.wikimedia.org/wiki/File:2,_Market_Street.jpg",
+  "page": 50916632,
+  "photographer": "Magnus Manske",
+  "date": "2016-08-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "9e724c89a25b9b86ddc0347dae96b424a9138cda5c88bc45d03dc2bc4e3357f6",
+  "repoPath": "client/public/sidney-south/804.jpg",
+  "width": 960,
+  "height": 1283,
+  "views": {
+    "highstreets/hu-market2": {
+      "name": "Scribbler, 2 Market Street",
+      "targets": [
+        "w1288730363"
+      ],
+      "cameraBlock": "B516",
+      "note": "From the opposite side of Market Street, face the central door, number, upper sashes and pale painted brick. The photographed shop is proportionally narrower and taller than the mapped face. The left display is partly hidden. Date and optical pose unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [201.47,-231.94],
+        "view": [197.54588200748412,-242.21624921753133],
+        "heading": 339.1,
+        "pitch": 0.296,
+        "vfov": 64.8,
+        "zoom": 1.209113859204038,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.867056320756674
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "704b0b21a398ff2e9586a3bd68866459eacc13bc9fb318102b6f381c3bc676d9",
+          "elevation": 3.2470563207566743,
+          "at": "2026-12-29T06:35:58.799Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "8df66fb41180bc37d787ce2add50fe8b4332dba12f4dd192264f8e50760534da",
+          "elevation": 3.2470563207566743,
+          "at": "2026-12-29T07:03:55.421Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.867056320756674
+        },
+        {
+          "version": "land133",
+          "sha256": "04e0dc4f521f5e7aaa402c366678f5fce9daf40b23c2e22b4c4b7b83fe4280f0",
+          "elevation": 3.2470563207566743,
+          "at": "2026-12-29T07:25:51.781Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.867056320756674
+        },
+        {
+          "version": "land134",
+          "sha256": "be013e232cdb9bf7eb0094ebe6878c6caeff411545e1794f85cabd0033a5a7af",
+          "elevation": 3.2470563207566743,
+          "at": "2026-12-29T07:39:36.891Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 4.867056320756674
+        }
+      ],
+      "review": "hu-market2"
+    },
+    "highstreets/hu-market2-4x": {
+      "name": "Scribbler, 2 Market Street · 4×",
+      "targets": [
+        "w1288730363"
+      ],
+      "cameraBlock": "B516",
+      "note": "Centre the yellow 2 transom, door recess and adjoining cards. The pedestrians hide part of the left display. Compare structural depth and legibility without duplicating the right display.",
+      "parent": "hu-market2",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [201.47,-231.94],
+        "view": [197.40278566998788,-242.16045828687461],
+        "heading": 338.3,
+        "pitch": 0.0423,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.867056320756674
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "566263e4cf84332924a0d94e8ae8e85fc1069720053fe0f5caae067e12307b62",
+          "elevation": 3.2470563207566743,
+          "at": "2026-12-29T06:36:14.003Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "00298a2bcad15e5cb54c32c95f6f131adb3de9389d100ee02ebd0dcb0d657e14",
+          "elevation": 3.2470563207566743,
+          "at": "2026-12-29T07:04:11.480Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.867056320756674
+        },
+        {
+          "version": "land133",
+          "sha256": "b670b66914d8818eca24920d63e7ad3c8aae1a06e9308f1bc260410977e071f5",
+          "elevation": 3.2470563207566743,
+          "at": "2026-12-29T07:26:06.575Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.867056320756674
+        },
+        {
+          "version": "land134",
+          "sha256": "78085223205f5ef36113327adbe30036306d6bdc3b44e5121add1bb84cb64060",
+          "elevation": 3.2470563207566743,
+          "at": "2026-12-29T07:39:51.759Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 4.867056320756674
+        }
+      ],
+      "review": "hu-market2"
+    }
+  }
+}

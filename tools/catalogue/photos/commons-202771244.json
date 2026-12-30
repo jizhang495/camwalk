@@ -1,0 +1,111 @@
+{
+  "id": "commons-202771244",
+  "url": "https://commons.wikimedia.org/wiki/File:Burleigh_Arms_-_Newmarket_Road_-_geograph.org.uk_-_8420152.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8420152"
+  ],
+  "page": 202771244,
+  "photographer": "Mr Addlepated",
+  "date": "2026-08-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "b4090d5a8a164ee84494953c7d5764f7ca1930daa6de9bef44f91b8db6175f95",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Burleigh_Arms_-_Newmarket_Road_-_geograph.org.uk_-_8420152.jpg/1280px-Burleigh_Arms_-_Newmarket_Road_-_geograph.org.uk_-_8420152.jpg",
+  "width": 1280,
+  "height": 914,
+  "views": {
+    "collegelanes/ix13": {
+      "name": "Burleigh Arms from the Christchurch Street corner",
+      "targets": [
+        "w171887754",
+        "w172145683"
+      ],
+      "cameraBlock": "B483",
+      "note": "West footway of Christchurch Street towards the cream pub and its brick neighbours. Fit the five upper sashes, three entrance axes and the parapet step. The far-left cottages and chimneys are a weaker match. Both existing models already cite this photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1053.49,-451.44],
+        "view": [1045.0795669671268,-458.5297543116495],
+        "heading": 310.12993,
+        "pitch": 0.12918,
+        "vfov": 48.61498,
+        "zoom": 1.6988487312576583,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.62,
+        "eyeY": 9.46601863705456
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "735c85ccd11f535b87aba82c4a0d5c4e37dd1fc6fdb849be7f469042a0bc0e3f",
+          "elevation": 7.84601863705456,
+          "at": "2026-12-29T07:53:57.788Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "617b658d4f1f70b2d63faae969111b195c57f1184d8c062edb4b23c29df3ffc3",
+          "elevation": 7.84601863705456,
+          "at": "2026-12-29T08:25:37.771Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 9.46601863705456
+        },
+        {
+          "version": "land138",
+          "sha256": "4e910088536ff1bbf33430b502ec9eb36d52a06d32228b8a1d3dd807dfa995d7",
+          "elevation": 7.84601863705456,
+          "at": "2026-12-29T08:50:26.829Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 9.46601863705456
+        }
+      ],
+      "review": "ix13"
+    },
+    "collegelanes/ix13-4x": {
+      "name": "Burleigh Arms, projecting sign and entrance bays · 4×",
+      "targets": [
+        "w171887754",
+        "w172145683"
+      ],
+      "cameraBlock": "B483",
+      "note": "Same station as ix13. Check the dark hopper, door glazing, baskets, notice boards and projecting blue sign. The large black-and-gold board remains at the right of the full view. This is a detail-retention control.",
+      "parent": "ix13",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1053.49,-451.44],
+        "view": [1045.419962931052,-458.9149248628869],
+        "heading": 312.8076,
+        "pitch": 0.079256,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.62,
+        "eyeY": 9.46601863705456
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "5a2ba42a1d907405881157ce5efa827a98f2fac53a66e03f402321fe2e5e7e1a",
+          "elevation": 7.84601863705456,
+          "at": "2026-12-29T07:53:58.782Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "d08263fdcfdc249f476f59111dea96d0bf4cbb30b7c944a0a0e1dfe0c474f6c4",
+          "elevation": 7.84601863705456,
+          "at": "2026-12-29T08:25:52.707Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 9.46601863705456
+        },
+        {
+          "version": "land138",
+          "sha256": "4e64b41e1337808f6b7a8256cfab07ea6c306b7eddff2960198e023847426878",
+          "elevation": 7.84601863705456,
+          "at": "2026-12-29T08:50:40.307Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 9.46601863705456
+        }
+      ],
+      "review": "ix13"
+    }
+  }
+}

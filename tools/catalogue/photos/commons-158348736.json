@@ -1,0 +1,176 @@
+{
+  "id": "commons-158348736",
+  "url": "https://commons.wikimedia.org/wiki/File:Bus_stop_on_Charles_Babbage_Road_-_geograph.org.uk_-_7254359.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7254359"
+  ],
+  "page": 158348736,
+  "photographer": "Hugh Venables",
+  "date": "2022-08-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [960,640],
+  "sha256": "2866c4aa0f13df72a85046698556d90ef078baf271f2c36a5a8b7e77a941c4f6",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Bus_stop_on_Charles_Babbage_Road_-_geograph.org.uk_-_7254359.jpg/960px-Bus_stop_on_Charles_Babbage_Road_-_geograph.org.uk_-_7254359.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "finishes/fcb-stop": {
+      "name": "Bus stop on Charles Babbage Road, west towards the plaza",
+      "targets": [
+        "w1575393570",
+        "w266636685",
+        "w370853942",
+        "w1575394636",
+        "w269589749",
+        "w53600488"
+      ],
+      "cameraBlock": "B420",
+      "fit": "partial",
+      "note": "Independent control 83 m east of the f10 camera. Stand on the north pavement near the bus stop. Face west along the north kerb with open plaza and paired lamps to the left, car park and shelter to the right. Match the two yellow strokes against the kerb. The 2018 companion repeats the same marking. Stop position, lens and trees are estimates. Never substitute for f10.",
+      "archivePos": [-2230.9,-665.4],
+      "latitude": 52.20997981,
+      "longitude": 0.08486823,
+      "recordedHeading": "",
+      "geotagShiftMetres": 7,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2230.08,-672.35],
+        "view": [-2240.9675385399855,-673.9189182707606],
+        "heading": 278.2,
+        "pitch": -0.004,
+        "vfov": 40.36,
+        "zoom": 2.0877822782383495,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 15.979245849281341
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "aab7156039ca736255319a8c7ddf917d0e26c4674190e2c65acefd058a00f4fc",
+          "elevation": 14.35924584928134,
+          "at": "2026-12-29T01:52:00.299Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "378a344d3a131daf3370740e23471d531116fa1238ef8072b1c84eab7db1ea37",
+          "elevation": 14.35924584928134,
+          "at": "2026-12-29T01:55:47.902Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "83838019cdaa8efe7be387075429e2b9f5c3a7468adf9f29a1522274d39a1fd4",
+          "elevation": 14.35924584928134,
+          "at": "2026-12-29T02:00:59.288Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "3c53972edcedd4ba57ffd4a59001db65f8b732702feb69e31260d3dc4baa4617",
+          "elevation": 14.35924584928134,
+          "at": "2026-12-29T02:24:48.275Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "5e42a09718b1b9d5a19bda9277279c85117b5b9c077f102c3df7860502aba05a",
+          "elevation": 14.35924584928134,
+          "at": "2026-12-29T02:57:48.785Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "0d212e007d6b257907364d91402e6090f4548b1d4a32a04d630f7d2f2ab39cb7",
+          "elevation": 14.35924584928134,
+          "at": "2026-12-29T03:18:59.311Z"
+        }
+      ],
+      "review": "fcb-stop"
+    },
+    "finishes/fcb-reverse": {
+      "name": "Bus stop on Charles Babbage Road, west towards the plaza",
+      "targets": [
+        "w1575393570",
+        "w266636685",
+        "w370853942",
+        "w1575394636",
+        "w269589749",
+        "w53600488"
+      ],
+      "cameraBlock": "B420",
+      "fit": "partial",
+      "note": "Walking control only. Look east from the north pavement to the bus shelter and sign. Original image for context.",
+      "control": true,
+      "archivePos": [-2230.9,-665.4],
+      "latitude": 52.20997981,
+      "longitude": 0.08486823,
+      "recordedHeading": "",
+      "geotagShiftMetres": 7,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2264.95,-679.02],
+        "view": [-2254.0319923319453,-677.6794372225434],
+        "heading": 97,
+        "pitch": -0.045,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 16.34165137052536
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "0fb5c5d0a203ad43cf83c60ba544ca5089d1fcc9d7eaade67ce6daa6d7f2e315",
+          "elevation": 14.721651370525358,
+          "at": "2026-12-29T02:31:24.842Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "9511dfa6cad00465e2ae891037ab22803b5fa31dd77521db65957dc791a7a044",
+          "elevation": 14.721651370525358,
+          "at": "2026-12-29T02:33:36.421Z"
+        }
+      ],
+      "review": "fcb-stop"
+    },
+    "heldout-100/r-w15-support-2": {
+      "name": "Path by Materials Science",
+      "targets": [
+        "w1575394631"
+      ],
+      "cameraBlock": "B449",
+      "note": "Supporting citation for Path by Materials Science (r-w15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-2131.9,-651.15],
+        "view": [-2142.85,-652.2],
+        "heading": 275.48,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 14.973119171857839
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "03c88ca85c54270c3f0e20df681964f41d62dab22c11c9c0a5c33a60a02cddb0",
+          "elevation": 13.353119171857838,
+          "when": "2026-12-27T18:46:43.470Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "08d42883e03e51b2a285997657a784821bed569dcff1c1aa78e8ed5d9ea02499",
+          "elevation": 13.353119171857838,
+          "when": "2026-12-27T19:18:10.919Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

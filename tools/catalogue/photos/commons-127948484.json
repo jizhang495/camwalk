@@ -1,0 +1,53 @@
+{
+  "id": "commons-127948484",
+  "url": "https://commons.wikimedia.org/wiki/File:Traffic_lights_at_Brooklands_Avenue_-_geograph.org.uk_-_4304334.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4304334"
+  ],
+  "page": 127948484,
+  "photographer": "John Sutton",
+  "date": "2015-01-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "56000c23969cc20d90bec8602911b11f4490a9d81a95406502a1c4172ee78476",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Traffic_lights_at_Brooklands_Avenue_-_geograph.org.uk_-_4304334.jpg/960px-Traffic_lights_at_Brooklands_Avenue_-_geograph.org.uk_-_4304334.jpg",
+  "width": 960,
+  "height": 685,
+  "views": {
+    "heldout-100/r-s19-support-1": {
+      "name": "Brooklands Avenue",
+      "targets": [
+        "w826483301"
+      ],
+      "cameraBlock": "B712",
+      "note": "Supporting citation for Brooklands Avenue (r-s19). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s19",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [468.6,1380.05],
+        "view": [458.03,1377.01],
+        "heading": 286.05,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.025779318213463
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "b57b2b7583e138811a5f1e6dd0a2407e6aab55a8568184ced86e6bc4160f2394",
+          "elevation": 5.405779318213463,
+          "when": "2026-12-27T18:45:56.942Z"
+        }
+      ]
+    }
+  }
+}

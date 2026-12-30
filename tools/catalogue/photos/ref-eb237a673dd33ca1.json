@@ -1,0 +1,70 @@
+{
+  "id": "ref-eb237a673dd33ca1",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.219391,0.1164547&heading=11.38&pitch=-6.30&fov=90&pano=vMZS5UKZMULk81ttSD5feg",
+  "photographer": "Google Street View · 121 and 120 Darwin Drive",
+  "date": "2024-10",
+  "views": {
+    "heldout-100/r-n11": {
+      "name": "Darwin Drive",
+      "targets": [
+        "w4076007",
+        "w136865427",
+        "w136865449"
+      ],
+      "cameraBlock": "B273",
+      "note": "Close comparison. Both cameras face north from Akeman Street between the same terrace ends. A second panorama about 16 m ahead shows the long right wall clear of glare. Sun clips the white walls at the junction. Farther along the right wall the pale finish is plain in shade and contrasts with a few bays of exposed buff brick. The listed building IDs are likely wall positions from the original plan projection, not surveyed identifications.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "candidateBuildings": [
+        "w136865427",
+        "w136865449"
+      ],
+      "camera": {
+        "pos": [-71.46,-1712.57],
+        "view": [-69.29,-1723.35],
+        "heading": 11.38,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 14.616625339984896
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "e43f61f5761ae3b7fe684f8ef796446c7470bf46796852d5202e8d8b1ca0cec1",
+          "elevation": 12.996625339984895,
+          "when": "2026-12-27T18:47:11.418Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "1aa97c39c601ca108781add4df7c3783c0eace6359a8064d4f0c3a819061dd4a",
+          "elevation": 12.996625339984895,
+          "when": "2026-12-27T19:18:29.318Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The game gives both rows red brick and gable ends. The real rows have hipped roofs, stretches of smooth pale render and occasional buff brick. The road is asphalt with patched edges and fenced gardens. The orange-red terraces should be predominantly pale cream, even allowing for bright sun. The game road is also light relative to the weathered grey slabs and asphalt.",
+        "surfaces": {
+          "wall": {
+            "material": "mismatch",
+            "colour": "mismatch"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

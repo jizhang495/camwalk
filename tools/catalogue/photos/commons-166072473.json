@@ -1,0 +1,135 @@
+{
+  "id": "commons-166072473",
+  "url": "https://commons.wikimedia.org/wiki/File:Turing_Way,_Eddington_-_geograph.org.uk_-_7729275.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7729275"
+  ],
+  "page": 166072473,
+  "photographer": "Hugh Venables",
+  "date": "2024-03-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "9848c38526036f5d202e3e44879ec8f11ce34fc358971e95c9bc40f0e3528f90",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Turing_Way%2C_Eddington_-_geograph.org.uk_-_7729275.jpg/1280px-Turing_Way%2C_Eddington_-_geograph.org.uk_-_7729275.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "collegelanes/ix10": {
+      "name": "Turing Way from Burkitt Lane towards the northwest",
+      "targets": [
+        "w501347115",
+        "w501347116",
+        "w501347113",
+        "w1215191863",
+        "w1215191864",
+        "r16554690",
+        "w501347124"
+      ],
+      "context": [
+        "w501347172"
+      ],
+      "cameraBlock": "B332",
+      "note": "Look along w501347172 from the mouth of Burkitt Lane. Anchor on the five-storey 3C corner, stepped 3D and 3A at right and rounded Rubicon C across the road. Keep the red cycle track, tactile crossing, arrow, signpost and verge in the comparison. The mapped setback of 3D may hide part of its front.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2112.83,-1409.74],
+        "view": [-2122.017551646242,-1415.7888754944734],
+        "heading": 303.36,
+        "pitch": 0.0391,
+        "vfov": 39.29,
+        "zoom": 2.149560685441431,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 14.344834773540494
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "b645f53952248a823ba4bc17dee28e5ae094df85f815a0cc8c776e972446189c",
+          "elevation": 12.724834773540493,
+          "at": "2026-12-29T07:52:28.194Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "f6ab0873f8fa3cea8a7996247b2d10c8a34232afe097bbc13e8adfbf7ced9871",
+          "elevation": 12.724834773540493,
+          "at": "2026-12-29T08:24:00.985Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 14.344834773540494
+        },
+        {
+          "version": "land138",
+          "sha256": "e5f2bead0dab6d30eb9f3ec4f4c5c4001531ca55f88a20d9f383e9b3a25f687b",
+          "elevation": 12.724834773540493,
+          "at": "2026-12-29T08:48:47.251Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 14.344834773540494
+        },
+        {
+          "version": "land139",
+          "sha256": "9d9a343759983808fac5d3696e92cbfb3ea5f3912f1e0f3d60297221e3060582",
+          "elevation": 12.724834773540493,
+          "at": "2026-12-29T09:07:47.788Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 14.344834773540494
+        }
+      ],
+      "review": "ix10"
+    },
+    "collegelanes/ix10-4x": {
+      "name": "Turing Way, Block 3C entrance and recessed window rhythm, 4×",
+      "targets": [
+        "w501347115",
+        "w501347124"
+      ],
+      "cameraBlock": "B332",
+      "note": "Look into the middle of edge 4, about 14 m along it from the west. Compare the bright deep entrance surround, spaced irregular rows of white recessed reveals, cool glazing and mixed brick on the oblique face. Near warm sunlit return and highest storeys may crop.",
+      "parent": "ix10",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2112.83,-1409.74],
+        "view": [-2120.2459084179777,-1417.8643031908075],
+        "heading": 317.61,
+        "pitch": 0.0846,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 14.344834773540494
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "591716b7e2eaf05ba142255627c4c1723626dc10c66fe542bce78d4d96f23adc",
+          "elevation": 12.724834773540493,
+          "at": "2026-12-29T07:52:29.118Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "7f1ca1472068ec6156fdab71bf000b8965dd0a7fdc6670f27f65aba0e714a3da",
+          "elevation": 12.724834773540493,
+          "at": "2026-12-29T08:24:13.613Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 14.344834773540494
+        },
+        {
+          "version": "land138",
+          "sha256": "a1bf40cc62b22c7e3656a24460f47cb9bd06b74a99d814beace9f891104db976",
+          "elevation": 12.724834773540493,
+          "at": "2026-12-29T08:48:58.760Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 14.344834773540494
+        },
+        {
+          "version": "land139",
+          "sha256": "81d5996ce5fee6f4012621d9ef4b8ef2a8742d2b8b25abbf0ec64fa7a06a5f6d",
+          "elevation": 12.724834773540493,
+          "at": "2026-12-29T09:08:00.516Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 14.344834773540494
+        }
+      ],
+      "review": "ix10"
+    }
+  }
+}

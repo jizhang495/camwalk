@@ -1,0 +1,72 @@
+{
+  "id": "commons-149915819",
+  "url": "https://commons.wikimedia.org/wiki/File:Charles_Babbage_Rd_-_geograph.org.uk_-_6438072.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6438072"
+  ],
+  "page": 149915819,
+  "photographer": "N Chadwick",
+  "date": "2018-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "82b0da4be14e08824e1ae708464ac40fa29d919d7a2f1f5953835c16760c26ba",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Charles_Babbage_Rd_-_geograph.org.uk_-_6438072.jpg/960px-Charles_Babbage_Rd_-_geograph.org.uk_-_6438072.jpg",
+  "width": 960,
+  "height": 638,
+  "views": {
+    "heldout-100/r-w14": {
+      "name": "Charles Babbage Road",
+      "targets": [
+        "w53600514"
+      ],
+      "cameraBlock": "B449",
+      "note": "Partial overlap. The photo appears to look west towards High Cross, back along the straight section of the 97° game view. The separate path and grass verge run opposite the block pavement beside the fenced field. October cloud darkens the road, but the sunny 2015 view towards the junction also shows strong contrast with the paths. Surfacing may have aged since both photographs.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-2407.26,-690.36],
+        "view": [-2396.35,-688.96],
+        "heading": 97.31,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 17.302239626646045
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "5f1b7895551602e188996034ce16dd80b939d19639014b7098427f9c4b4063d8",
+          "elevation": 15.682239626646044,
+          "when": "2026-12-27T18:46:20.834Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "The asphalt and verge are plausible. Large repeated slabs on both sides replace small staggered paving blocks, tree pits and grass reaching the kerb on one side. The game road is a washed-out pinkish grey, close in brightness to the pale paths. The photo shows charcoal asphalt with double yellow edges, a much stronger contrast even in sun.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mismatch"
+          }
+        }
+      }
+    }
+  }
+}

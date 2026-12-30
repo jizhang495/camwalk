@@ -1,0 +1,306 @@
+{
+  "id": "commons-13730176",
+  "url": "https://commons.wikimedia.org/wiki/File:Trinity_Bridge_-_geograph.org.uk_-_1024580.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1024580"
+  ],
+  "page": 13730176,
+  "photographer": "Ben Harris",
+  "date": "2008-10-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "6f982369d072eeaca5c1d97204b078225588b39b0de81ee48fde07c95b3f8a55",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Trinity_Bridge_-_geograph.org.uk_-_1024580.jpg/960px-Trinity_Bridge_-_geograph.org.uk_-_1024580.jpg",
+  "width": 960,
+  "height": 946,
+  "views": {
+    "landmarks/trinitybridge": {
+      "name": "Trinity Bridge, north face from the west bank",
+      "targets": [
+        "w166155996"
+      ],
+      "cameraBlock": "G042",
+      "status": "Supporting angle",
+      "reference": "trinity-waterline",
+      "fit": "estimated",
+      "note": "See trinity-waterline for the deliberately lower eye position",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-258.85,-307.31],
+        "view": [-249.8747058700083,-300.95043277572],
+        "heading": 125.32,
+        "pitch": -0.0292,
+        "vfov": 46.54999999999999,
+        "zoom": 1.7838554591690958,
+        "viewSize": [960,946],
+        "eyeHeight": 1.62,
+        "eyeY": 3.6025003325939178
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "e73c1dc57c2c42fdffde3217c0dea09347224fd0c2417e8498d9dc06dff9136e",
+          "elevation": 1.9825003325939177,
+          "at": "2026-12-28T20:15:57.468Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "b4de38efbc96b554371ef879e80092260fe1a02ec987a7aa8917790b64347164",
+          "elevation": 1.9825003325939177,
+          "at": "2026-12-28T20:21:40.135Z"
+        }
+      ]
+    },
+    "landmarks/trinitybridge-1x": {
+      "name": "Trinity Bridge, north face from the west bank",
+      "targets": [
+        "w166155996"
+      ],
+      "cameraBlock": "G042",
+      "status": "Walking control",
+      "reference": "trinity-waterline",
+      "fit": "estimated",
+      "note": "See trinity-waterline for the deliberately lower eye position",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-258.85,-307.31],
+        "view": [-249.8747058700083,-300.95043277572],
+        "heading": 125.32,
+        "pitch": -0.0292,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.6025003325939178
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fbec0fb945270d05e4363e756eaba6de55ea903c6328715d49e02f95e22942e5",
+          "elevation": 1.9825003325939177,
+          "at": "2026-12-28T20:15:58.632Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "bdf065ba3cafec6180f1a3d46c8b24893e018bcd108d0d1bca957ea149887ceb",
+          "elevation": 1.9825003325939177,
+          "at": "2026-12-28T20:21:40.956Z"
+        }
+      ]
+    },
+    "landmarks/trinitybridge-4x": {
+      "name": "Trinity Bridge, north face from the west bank",
+      "targets": [
+        "w166155996"
+      ],
+      "cameraBlock": "G042",
+      "status": "Zoom control",
+      "reference": "trinity-waterline",
+      "fit": "estimated",
+      "note": "See trinity-waterline for the deliberately lower eye position",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-258.85,-307.31],
+        "view": [-249.8747058700083,-300.95043277572],
+        "heading": 125.32,
+        "pitch": -0.0292,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.6025003325939178
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "543d6da7bd530d3d9443c677a7895209c5471d919f450a247685b21b8861dcc8",
+          "elevation": 1.9825003325939177,
+          "at": "2026-12-28T20:15:59.578Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "038a6498f3fee71934094593f91bbe76c023e7804c6af4ca2fa33a516c1f2aea",
+          "elevation": 1.9825003325939177,
+          "at": "2026-12-28T20:21:41.640Z"
+        }
+      ]
+    },
+    "landmarks/trinity-standing": {
+      "name": "Trinity Bridge, north face from the west bank",
+      "targets": [
+        "w166155996"
+      ],
+      "cameraBlock": "G042",
+      "status": "Supporting angle",
+      "reference": "trinity-waterline",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-258.85,-307.31],
+        "view": [-249.81735869952928,-301.03215075547126],
+        "heading": 124.8,
+        "pitch": -0.1341,
+        "vfov": 54.99,
+        "zoom": 1.4743355450149813,
+        "viewSize": [960,946],
+        "eyeHeight": 1.62,
+        "eyeY": 3.6025003325939178
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "eb05859512117ef6b7b3c6518c13c3e665e2cb8f404d81ea164774d56706195a",
+          "elevation": 1.9825003325939177,
+          "at": "2026-12-28T20:33:15.638Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "572d6da7ee16197d0d5aa7194023ffcdd6401bc7b6d77b11f5cdcdae727f0d95",
+          "elevation": 1.9825003325939177,
+          "at": "2026-12-28T20:39:17.048Z"
+        },
+        {
+          "version": "land18",
+          "sha256": "0260090e11462b0e80d339cf3eb0cf13e498d667a01e461ce49b78ac7be7f82c",
+          "elevation": 1.9825003325939177,
+          "at": "2026-12-28T20:52:29.097Z"
+        }
+      ]
+    },
+    "landmarks/trinity-low": {
+      "name": "Trinity Bridge, north face from the west bank",
+      "targets": [
+        "w166155996"
+      ],
+      "cameraBlock": "G042",
+      "status": "Excluded",
+      "reference": "trinity-waterline",
+      "fit": "estimated",
+      "note": "Superseded low view. See trinity-waterline",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-258.85,-307.31],
+        "view": [-249.81735869952928,-301.03215075547126],
+        "heading": 124.8,
+        "pitch": -0.033,
+        "vfov": 50.2,
+        "zoom": 1.6380677146041531,
+        "viewSize": [960,946],
+        "eyeHeight": 1.82,
+        "eyeY": 1.82,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "492a82ae95bca6d6cd807c25ae15a558c89fe9d5ac328b9917f2057d9da28778",
+          "elevation": 0,
+          "at": "2026-12-28T20:33:16.357Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land16",
+          "sha256": "492a82ae95bca6d6cd807c25ae15a558c89fe9d5ac328b9917f2057d9da28778",
+          "elevation": 0,
+          "at": "2026-12-28T20:39:17.803Z",
+          "script": "e37168ee79a424da832b36bf4a25a6aab6ce5c0ef309db59fd223c1f9e13748c",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "landmarks/trinity-water": {
+      "name": "Trinity Bridge, north face from the west bank",
+      "targets": [
+        "w166155996"
+      ],
+      "cameraBlock": "B504-01",
+      "status": "Supporting angle",
+      "reference": "trinity-waterline",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-249.53,-311],
+        "view": [-249.53,-300],
+        "heading": 180,
+        "pitch": 0.04,
+        "vfov": 57,
+        "zoom": 1.4132405065273945,
+        "viewSize": [960,640],
+        "eyeHeight": 1.5,
+        "eyeY": 1.5,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c83f75aefe39b8586a9aa999424c94f118e653d6da42478f4b9d6fd8cf00c3b4",
+          "elevation": 0,
+          "at": "2026-12-28T20:33:27.321Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land16",
+          "sha256": "d6cf92d00bc600cd30b908c92c7b62a70e606bcc71b58dc5826e908c1ddd1a7a",
+          "elevation": 0,
+          "at": "2026-12-28T20:39:30.612Z",
+          "script": "e37168ee79a424da832b36bf4a25a6aab6ce5c0ef309db59fd223c1f9e13748c",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land18",
+          "sha256": "a76015024cc92dd97192b34ff2be99a83b1c35f875498146d06f5197fd61591a",
+          "elevation": 0,
+          "at": "2026-12-28T20:52:30.179Z",
+          "script": "08d8136d691d5f8b4d03773a786285ccbbaaad9883d88396a1eb2c8ae4b2d5c2",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "landmarks/trinity-waterline": {
+      "name": "Trinity Bridge, north face from the west bank",
+      "targets": [
+        "w166155996"
+      ],
+      "cameraBlock": "B504-01",
+      "status": "Photo reference",
+      "reference": "trinity-waterline",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-256.92,-306],
+        "view": [-247.86332013433974,-299.75687980165816],
+        "heading": 124.58,
+        "pitch": 0.009,
+        "vfov": 72.58,
+        "zoom": 1.0449713197312016,
+        "viewSize": [960,946],
+        "eyeHeight": 1.82,
+        "eyeY": 1.82,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "794cc45ba0007284c85879b246232dbc0cd08798f33688f89c7f586ff8245c76",
+          "elevation": 0,
+          "at": "2026-12-28T20:48:46.516Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land18",
+          "sha256": "8120121fd6b5988d1368869c5b6bd18be0ceaa2bfc85aab1dc8a3a5f39132520",
+          "elevation": 0,
+          "at": "2026-12-28T20:52:44.406Z",
+          "script": "08d8136d691d5f8b4d03773a786285ccbbaaad9883d88396a1eb2c8ae4b2d5c2",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": {
+        "observation": "The single opening became three vaults. The dentil course, shield relief and scale of ashlar needed a further correction. Camera height matters. The 3.60 m river elevation of the standing view reverses the apparent cornice slope relative to the 1.82 m estimate. Sun, willow and foreground still differ."
+      }
+    }
+  }
+}

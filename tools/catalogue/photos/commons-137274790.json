@@ -1,0 +1,442 @@
+{
+  "id": "commons-137274790",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Mill_Road_-_geograph.org.uk_-_5419370.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5419370"
+  ],
+  "page": 137274790,
+  "photographer": "Hugh Venables",
+  "date": "2017-05-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0bd1bacfb2a3914ebafe7178c35f3a55a957d13af21014b6f03f43f8746ad23f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Shops_on_Mill_Road_-_geograph.org.uk_-_5419370.jpg/1280px-Shops_on_Mill_Road_-_geograph.org.uk_-_5419370.jpg",
+  "width": 1280,
+  "height": 1041,
+  "views": {
+    "landmarks/p049": {
+      "name": "Shops on Mill Road",
+      "targets": [
+        "w135028963",
+        "w135029005",
+        "w135028958",
+        "w135028960",
+        "w1530338643"
+      ],
+      "cameraBlock": "B586",
+      "status": "Photo reference",
+      "reference": "p049",
+      "fit": "close",
+      "note": "Move to the opposite pavement on Mill Road. Use the successive shop divisions from International Food Store through Cam Cycles to Bacchanalia and the white end shop to estimate the angle and lens.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1359.54,441.28],
+        "view": [1348.6616783153672,442.91159962173623],
+        "heading": 261.47,
+        "pitch": 0.065,
+        "vfov": 52.64,
+        "zoom": 1.551204745831627,
+        "viewSize": [1180,960],
+        "eyeHeight": 1.62,
+        "eyeY": 11.729430445432662
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "62308e145fc8e40248a6695a8c6dfe01690cde073f0bd9b6e2905e3f2340a8fa",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:25:07.962Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "e2be93882bbc2d8546185917f35cd1d1ff014b0e0ca150450990c6452ac56100",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:33:56.699Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "782190f5d8c749f02cb72e2df470aed7f4ba2e1d979d071c2d7856a953ae3b75",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:41:26.062Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "db8d32713b1197d2793ab6342a99078537088c7275c772f9de090af80670120a",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:54:04.741Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "1306aedb644e2349d0768c494a021a8c8308625e36122885d4f95c6aac4b7ebb",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:59:38.848Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "24c7e825cc8c59f91eb83d986330b8168322bb6ea2d6d8de8659cef8cd0c4e40",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T19:10:14.521Z"
+        }
+      ],
+      "review": {
+        "observation": "land9 preservation review. Lettering, display and crossing improved. The neighbouring tenant discrepancy predates this change.\nThe broad stock colour and grain now hold up at both scales. The game still has more regular joints and less patchy soot, and its slate is slightly cooler and smoother. The curtains behind the shaded glass remain darker than in the photograph, and the exposed net hangs straighter. With differing sunlight, lens, reflection angles and date there is little evidence for further local tint or layout changes. Stopped here."
+      }
+    },
+    "landmarks/p049-1x": {
+      "name": "Shops on Mill Road",
+      "targets": [
+        "w135028963",
+        "w135029005",
+        "w135028958",
+        "w135028960",
+        "w1530338643"
+      ],
+      "cameraBlock": "B586",
+      "status": "Walking control",
+      "reference": "p049",
+      "fit": "close",
+      "note": "Move to the opposite pavement on Mill Road. Use the successive shop divisions from International Food Store through Cam Cycles to Bacchanalia and the white end shop to estimate the angle and lens.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1359.54,441.28],
+        "view": [1348.6616783153672,442.91159962173623],
+        "heading": 261.47,
+        "pitch": 0.065,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 11.729430445432662
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2d122c51ccac7b9aad8f178068b1670c1949eb38a3c9c7ea2109357ca513e3a0",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:27:15.488Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "4cfa5878338885cf85d007d54b171fd3b038e6a37ec2a1831a36f7d0af0fdd2c",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:33:59.061Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "6c31751e9ad34ffc2bd30c78ac79dd50e3d0b15aa48e2af2780ad3825de34d37",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:41:40.773Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "340fa5f79bfd4bfa9011d8fdad2b3b2dd0fe715fe47bfa5840bfe6a843d0364d",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:54:05.977Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "abb8740b7d393fbca22b9bd43205b6ab06b0dd88519a9caeccdcf951180dae1c",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:59:40.136Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "f470f99c34619956f606869479581098cb4ea84b2b7c8e35843d3a9d0554164f",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T19:10:16.636Z"
+        }
+      ]
+    },
+    "landmarks/p049-4x": {
+      "name": "Shops on Mill Road",
+      "targets": [
+        "w135028963",
+        "w135029005",
+        "w135028958",
+        "w135028960",
+        "w1530338643"
+      ],
+      "cameraBlock": "B586",
+      "status": "Zoom control",
+      "reference": "p049",
+      "fit": "close",
+      "note": "Move to the opposite pavement on Mill Road. Use the successive shop divisions from International Food Store through Cam Cycles to Bacchanalia and the white end shop to estimate the angle and lens.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1359.54,441.28],
+        "view": [1348.6616783153672,442.91159962173623],
+        "heading": 261.47,
+        "pitch": 0.065,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 11.729430445432662
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "b05e889da8c10c64809155176be8efce2c6bc640e1693e5a9b3561a8323dd928",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:27:16.182Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "0ebd8703b80e0726c5d2f12aee6b2a279f482d049e540742ca05aca6227711ae",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:33:59.752Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "c06dd1a30f44eab46dbc317715ebaf545bab2fddd27b6ed2153172a5d830d210",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:41:41.459Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "9a6624c53c6f9978a010af6be83d94ce88b08d6b47e661bcb3664285966d3c67",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:54:06.650Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "02ffc37474aee02edbb561fd1a0dcea7e306c2daff0a2398f669d41cfc4af3d6",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:59:40.815Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "cbd57d43990b84c24a54c0eca29f20db527bdc1ee560482b212c2456e6be08e5",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T19:10:28.529Z"
+        }
+      ]
+    },
+    "landmarks/p049-display": {
+      "name": "Shops on Mill Road",
+      "targets": [
+        "w135028963",
+        "w135029005",
+        "w135028958",
+        "w135028960",
+        "w1530338643"
+      ],
+      "cameraBlock": "B586",
+      "status": "Supporting angle",
+      "reference": "p049",
+      "fit": "close",
+      "note": "Separate 4x close view at 96 Mill Road",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1359.54,441.28],
+        "view": [1349.3247332256324,445.3602358667732],
+        "heading": 248.22698286985397,
+        "pitch": 0.022,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 11.729430445432662
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "718777d7c7a0eb57ae0a31ea7958b6972c192e1a89654747a2204464f814ec6b",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:35:19.049Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "5278681e5dda73d80b42bd0fa0cf7f9901de62522ce6e9b44e1a4a0b4379db1e",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:34:14.774Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "365eaf10ca840fbd2730d4276e47376ec4db7723f664c22d2bdc20da3d426dff",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:41:42.133Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "dffe1b5e476d0a2e51f83e7e81647f89dec77a084f13b4318607da9495a3f51e",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:54:19.861Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "884437080f04d3b95f6ad7f63ac51f669f02551e359257acc210664150f9ec36",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T18:59:55.918Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "9848d8129e8539ea9a89ddfa5d3248b02bd21d4ba41b5ab3ec49e42d1a7c9df7",
+          "elevation": 10.109430445432661,
+          "at": "2026-12-28T19:10:29.206Z"
+        }
+      ]
+    },
+    "landmarks/p049-west": {
+      "name": "Shops on Mill Road",
+      "targets": [
+        "w135028963",
+        "w135029005",
+        "w135028958",
+        "w135028960",
+        "w1530338643"
+      ],
+      "cameraBlock": "B633",
+      "status": "Supporting angle",
+      "reference": "p049",
+      "fit": "close",
+      "note": "Reverse look at joint west of crossing",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1330.4,431.4],
+        "view": [1339.19435334769,438.0075221676493],
+        "heading": 126.91888932224396,
+        "pitch": -0.093,
+        "vfov": 70,
+        "zoom": 1.0958565084015828,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 11.677501883506775
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4607d0a4ac38946102fb7f0f897077dba830c3ffab3d81a17b2b942aa78a5d37",
+          "elevation": 10.057501883506774,
+          "at": "2026-12-28T18:58:40.672Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "96548adb394955bf8faf995808a1ab3fa71fd535003c7aa24e61e827f1eeed6e",
+          "elevation": 10.057501883506774,
+          "at": "2026-12-28T19:00:55.026Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "d19fbb0a0f470fbe2d25bd29a3cc6d67588b9175d8ad1b48d03c212465818b64",
+          "elevation": 10.057501883506774,
+          "at": "2026-12-28T19:11:09.131Z"
+        }
+      ]
+    },
+    "photo-first/p049": {
+      "name": "Shops on Mill Road",
+      "targets": [
+        "w1530338643",
+        "w135028963"
+      ],
+      "cameraBlock": "B586",
+      "fit": "close",
+      "note": "Move to the opposite pavement on Mill Road. Use the successive shop divisions from International Food Store through Cam Cycles to Bacchanalia and the white end shop to estimate the angle and lens.",
+      "crop": "contain",
+      "alignment": "The food store, cycle shop, red shop, white corner and sequence of dormers correspond. The game looks a little more squarely at the row.",
+      "light": "The May 2017 photograph has diffuse light. The nearer game frontage is shaded. The changed second shop is weak evidence for colour.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 45
+      },
+      "camera": {
+        "pos": [1359.54,441.28],
+        "view": [1348.6616783153672,442.91159962173623],
+        "heading": 261.47,
+        "pitch": 0.065,
+        "vfov": 52.64,
+        "zoom": 1.551204745831627,
+        "viewSize": [1180,960],
+        "eyeHeight": 1.62,
+        "eyeY": 11.729430445432662
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "9389097072188b5f80578a07aceabb68a6317cb89c454987583b477c026ece7d",
+          "elevation": 10.109430445432661,
+          "when": "2026-12-27T21:57:05.610Z",
+          "optics": "Optics",
+          "key": "1592ddbd89e2d2265289037a6a45d6044e8bf1d4526735037e6b4af40476ea98",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "e438da4ffcfa2826e5239c464a36d41f4f933de57ef83e805fe500f708dd890c",
+          "elevation": 10.109430445432661,
+          "when": "2026-12-28T00:52:20.080Z",
+          "optics": "Optics",
+          "key": "1592ddbd89e2d2265289037a6a45d6044e8bf1d4526735037e6b4af40476ea98",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "9389097072188b5f80578a07aceabb68a6317cb89c454987583b477c026ece7d",
+          "elevation": 10.109430445432661,
+          "when": "2026-12-28T05:33:14.504Z",
+          "optics": "Optics",
+          "key": "1592ddbd89e2d2265289037a6a45d6044e8bf1d4526735037e6b4af40476ea98",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "e438da4ffcfa2826e5239c464a36d41f4f933de57ef83e805fe500f708dd890c",
+          "elevation": 10.109430445432661,
+          "when": "2026-12-28T06:17:25.570Z",
+          "optics": "Optics",
+          "key": "1592ddbd89e2d2265289037a6a45d6044e8bf1d4526735037e6b4af40476ea98",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The food store, cycle shop, red shop, white corner and sequence of dormers correspond. The game looks a little more squarely at the row. The May 2017 photograph has diffuse light. The nearer game frontage is shaded. The changed second shop is weak evidence for colour. Stock brick, red arches, divided windows and dormer slopes are well identified. Mortar repeats more evenly and signs of age are sparse. The pavement has oversized diagonal joints and little kerb relief. The crossing bars are missing. The revised road still lacks crossing bars beside the oversized diagonal slabs outside the food store. The buff and red trim and green and blue food store fascia are close. The slate appears darker and bluer. Pavement and asphalt are cooler than the brown-grey street in the photograph. The darker asphalt is closer in brightness but looks even bluer beside the photographed brown-grey surface.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "match"
+            ],
+            "roof": [
+              "match",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "match"
+          ],
+          "roof": [
+            "match",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Align the shop pavement slabs with the kerb and keep a distinct raised edge along the store row.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

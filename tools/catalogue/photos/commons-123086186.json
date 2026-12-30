@@ -1,0 +1,213 @@
+{
+  "id": "commons-123086186",
+  "url": "https://commons.wikimedia.org/wiki/File:6-8_Bene%27t_Street%2C_Cambridge.jpg",
+  "page": 123086186,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "4cdae667618a0bd88d70c8aff2db2daedcd07f95beadc465b10aeb9757f5fbd4",
+  "repoPath": "client/public/benet/eagle.jpg",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "landmarks/eagle": {
+      "name": "The Eagle and Jack’s Gelato, Bene’t Street",
+      "targets": [
+        "w149032866",
+        "w134519866"
+      ],
+      "cameraBlock": "B565",
+      "status": "Photo reference",
+      "reference": "eagle",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.25,7.65],
+        "view": [42.134978927683676,3.3272290476366075],
+        "heading": 293.14,
+        "pitch": 0.2717,
+        "vfov": 56.39,
+        "zoom": 1.4313587022338907,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.4550560548650875
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "52bcaea62f2774225ab0f3af8cf87734a6a7fbaf359374c081765480f7db685e",
+          "elevation": 4.835056054865087,
+          "at": "2026-12-28T19:15:00.220Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "ef12f760bfb91e09c81f1d3c3c6d0060125075ab36e9405b41a809e8ec41123a",
+          "elevation": 4.835056054865087,
+          "at": "2026-12-28T19:19:34.373Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "c9b2c014448ab6761ddcf0479c928fd344554f0ec2edf8a48ecf7089832926f9",
+          "elevation": 4.835056054865087,
+          "at": "2026-12-28T19:32:09.771Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "b108d57a178ca367dda837abbc5c8ab2c40efca2cd81e9536cbc88976af41989",
+          "elevation": 4.835056054865087,
+          "at": "2026-12-28T19:43:45.074Z"
+        }
+      ],
+      "review": {
+        "observation": "land12 preservation review. Much of the streaked staining below the render line and the contrast between ashlar courses has gone. The blue shopfront and pipe improve. Some of the old variation was tree shadow, so use restrained runoff alone.\nThe wear on the ashlar is subtler than in the photo. The sunlight, tree shadows and perspective differ, especially on No. 6. The gate lettering and crest simplify the photographed artwork, and the retained projecting pub sign uses the existing separate reference. The folded gate, dark back wall and side rail model an exterior recess, without an onward route. The next shop to the east still shows a photographic frontage. These frames support the appearance check, not a physical movement or device performance result."
+      }
+    },
+    "landmarks/eagle-1x": {
+      "name": "The Eagle and Jack’s Gelato, Bene’t Street",
+      "targets": [
+        "w149032866",
+        "w134519866"
+      ],
+      "cameraBlock": "B565",
+      "status": "Walking control",
+      "reference": "eagle",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.25,7.65],
+        "view": [42.134978927683676,3.3272290476366075],
+        "heading": 293.14,
+        "pitch": 0.2717,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.4550560548650875
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "464ae06837fdae20382dc83320fbec36d2cfab19216c8d49198a6a55956bd6f3",
+          "elevation": 4.835056054865087,
+          "at": "2026-12-28T19:15:01.137Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "7a8148bacb01738f7a457538fe10c74da52e807894b2c4ac45cf635e3fab9d9b",
+          "elevation": 4.835056054865087,
+          "at": "2026-12-28T19:19:46.576Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "d3a7735d997033404415822098e2c6d233e2bc7c81a78ba66ef13c55d17bbbd6",
+          "elevation": 4.835056054865087,
+          "at": "2026-12-28T19:32:21.205Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "d8b327503d779423135091f34ed5fea74e397c7b15c1dc5576117f41dbed25b9",
+          "elevation": 4.835056054865087,
+          "at": "2026-12-28T19:43:56.516Z"
+        }
+      ]
+    },
+    "landmarks/eagle-4x": {
+      "name": "The Eagle and Jack’s Gelato, Bene’t Street",
+      "targets": [
+        "w149032866",
+        "w134519866"
+      ],
+      "cameraBlock": "B565",
+      "status": "Zoom control",
+      "reference": "eagle",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.25,7.65],
+        "view": [42.134978927683676,3.3272290476366075],
+        "heading": 293.14,
+        "pitch": 0.2717,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.4550560548650875
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5ef6c2796c0edbda4e78d651fbcbd427ba63082347e2436f18512c976eee4edd",
+          "elevation": 4.835056054865087,
+          "at": "2026-12-28T19:15:01.791Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "412903a0186c04b6b436aeef88761e61b6333f8826e8ac98c5cb9b212ed8376f",
+          "elevation": 4.835056054865087,
+          "at": "2026-12-28T19:19:47.264Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "f5d4104323ab8c72868ea9439868aaf499a8352c6e1c53ebf7ecfdea68de688a",
+          "elevation": 4.835056054865087,
+          "at": "2026-12-28T19:32:21.892Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "ea45ba1c0e1269ba005056c72a699e7287d803cd016f095262f656a0cfcda1d9",
+          "elevation": 4.835056054865087,
+          "at": "2026-12-28T19:43:57.361Z"
+        }
+      ]
+    },
+    "landmarks/eagle-west": {
+      "name": "The Eagle and Jack’s Gelato, Bene’t Street",
+      "targets": [
+        "w149032866",
+        "w134519866"
+      ],
+      "cameraBlock": "B565",
+      "status": "Supporting angle",
+      "reference": "eagle",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [38.6,14.9],
+        "view": [41.999186938124424,4.438378320753312],
+        "heading": 18,
+        "pitch": 0.218,
+        "vfov": 57,
+        "zoom": 1.4132405065273945,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.412895927472766
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "6c8375141c3b7fcb3f7b876aec6a599c771fd6a7b4315f4589dd27ad6315c7e7",
+          "elevation": 4.792895927472766,
+          "at": "2026-12-28T19:18:07.492Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "0c6aeba2feee9204c4eefca19aa5270696a8bd9ce202f25dddc598d3f9a68c3b",
+          "elevation": 4.792895927472766,
+          "at": "2026-12-28T19:19:32.488Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "0542cd429253c3547fab51a322179d5379afbf6f5ead83ef6aa80a3ac31424db",
+          "elevation": 4.792895927472766,
+          "at": "2026-12-28T19:32:22.870Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "a7bd6e86bb7ac41d0547591881370547ae220109237a0a61b927fad02a03108d",
+          "elevation": 4.792895927472766,
+          "at": "2026-12-28T19:43:58.480Z"
+        }
+      ]
+    }
+  }
+}

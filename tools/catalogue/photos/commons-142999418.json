@@ -1,0 +1,167 @@
+{
+  "id": "commons-142999418",
+  "url": "https://commons.wikimedia.org/wiki/File:A_round_the_colleges_route_to_Downing_Street_(134)_-_geograph.org.uk_-_6011918.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6011918"
+  ],
+  "page": 142999418,
+  "photographer": "Basher Eyre",
+  "date": "2018-12-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [640,480],
+  "sha256": "4f71bf8331efc1d01f70c4277f9c5fa71489e5d35dcd89cbf9035ef2e3b190c9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/de/A_round_the_colleges_route_to_Downing_Street_%28134%29_-_geograph.org.uk_-_6011918.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "finishes/f02": {
+      "name": "A round the colleges route to Downing Street (134)",
+      "targets": [
+        "w4273290",
+        "w1039414785"
+      ],
+      "cameraBlock": "B548",
+      "fit": "partial",
+      "note": "The title describes a route. The actual view is across St Andrew’s Street at Christ’s Lane. Fit the four upper Metro Bank panes and five H&M panes on the next step, with Zara cut off at the right. The archive pin is behind the church. Dusk, illuminated windows and the mobile cart limit daylight colour comparison.",
+      "archivePos": [294.046,-91.533],
+      "latitude": 52.20482261,
+      "longitude": 0.12180109,
+      "recordedHeading": "",
+      "geotagShiftMetres": 25.14,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [317.22,-101.28],
+        "view": [328.0875585234633,-99.57818575070586],
+        "heading": 98.9,
+        "pitch": 0.1573,
+        "vfov": 50.5,
+        "zoom": 1.6269660141619768,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 5.687986221313477
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "8a9f2150d24761162a3db365a5047e3fe090912c1f45d394d6dea58927829936",
+          "elevation": 4.067986221313477,
+          "at": "2026-12-29T01:29:33.118Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "bc81f96036acdb24df86cc4dbf3de475b8a043a7100dbbdf420791bd7bc17f91",
+          "elevation": 4.067986221313477,
+          "at": "2026-12-29T01:46:18.376Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "94107a18477f6b073ee2264dbdc70d1b8ac231887ad3850d15db43d5a33edfb0",
+          "elevation": 4.067986221313477,
+          "at": "2026-12-29T02:06:18.897Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "94107a18477f6b073ee2264dbdc70d1b8ac231887ad3850d15db43d5a33edfb0",
+          "elevation": 4.067986221313477,
+          "at": "2026-12-29T02:21:59.386Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "94107a18477f6b073ee2264dbdc70d1b8ac231887ad3850d15db43d5a33edfb0",
+          "elevation": 4.067986221313477,
+          "at": "2026-12-29T02:38:50.502Z"
+        }
+      ],
+      "review": "f02"
+    },
+    "finishes/f02-4x": {
+      "name": "A round the colleges route to Downing Street (134)",
+      "targets": [
+        "w4273290",
+        "w1039414785"
+      ],
+      "cameraBlock": "B548",
+      "fit": "partial",
+      "note": "Walking camera, retargeted 4× detail. Same photograph for orientation only.",
+      "control": true,
+      "archivePos": [294.046,-91.533],
+      "latitude": 52.20482261,
+      "longitude": 0.12180109,
+      "recordedHeading": "",
+      "geotagShiftMetres": 25.14,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [317.22,-101.28],
+        "view": [328.0875585234633,-99.57818575070586],
+        "heading": 98.9,
+        "pitch": 0.22,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.687986221313477
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "5a2536f535507361784ef04bf04b7148e01126b4beab2b800721e6abc916c370",
+          "elevation": 4.067986221313477,
+          "at": "2026-12-29T02:10:07.260Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "9449c68d44df580df28bc34b1b947c71540e73f1e786a696a96c6bfa1e991076",
+          "elevation": 4.067986221313477,
+          "at": "2026-12-29T02:13:03.626Z"
+        }
+      ],
+      "review": "f02-4x"
+    },
+    "finishes/fst-bank": {
+      "name": "A round the colleges route to Downing Street (134)",
+      "targets": [
+        "w4273290",
+        "w1039414785"
+      ],
+      "cameraBlock": "B548",
+      "fit": "partial",
+      "note": "Walking control only. Wider look at the light outside Christ’s Lane. Original image for context.",
+      "control": true,
+      "archivePos": [294.046,-91.533],
+      "latitude": 52.20482261,
+      "longitude": 0.12180109,
+      "recordedHeading": "",
+      "geotagShiftMetres": 25.14,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [317.22,-101.28],
+        "view": [328.0875585234633,-99.57818575070586],
+        "heading": 98.9,
+        "pitch": 0,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.687986221313477
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "935f54a32f4d1e9a91991537da3722733dae8e50f96afca8a27be603ca608743",
+          "elevation": 4.067986221313477,
+          "at": "2026-12-29T02:31:27.724Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "3f23868cdb6346d297cb1cd1cd17e28f389899b0764314594852fc3b96d46b8a",
+          "elevation": 4.067986221313477,
+          "at": "2026-12-29T02:33:39.864Z"
+        }
+      ],
+      "review": "f02-4x"
+    }
+  }
+}

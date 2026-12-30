@@ -1,0 +1,115 @@
+{
+  "id": "commons-155686455",
+  "url": "https://commons.wikimedia.org/wiki/File:View_of_the_University_of_Cambridge_Downing_Site_%5E5_-_geograph.org.uk_-_7018284.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7018284"
+  ],
+  "page": 155686455,
+  "photographer": "Robert Lamb",
+  "date": "2021-11-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "3980e38c9e7829fd561f218be5773380798b326ccd67297bcf22820d75ad4cc2",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/View_of_the_University_of_Cambridge_Downing_Site_%5E5_-_geograph.org.uk_-_7018284.jpg/1280px-View_of_the_University_of_Cambridge_Downing_Site_%5E5_-_geograph.org.uk_-_7018284.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "collegelanes/ix11": {
+      "name": "Downing Site, Genetics and cycle shelters from the north-east",
+      "targets": [
+        "w28342943",
+        "w131625130",
+        "w131625131"
+      ],
+      "context": [
+        "w754508667"
+      ],
+      "cameraBlock": "B600-02",
+      "note": "From the Mineralogy side of service way w754508667, about 12.3 m north of the pin. Frame Genetics’ east return at left, main north range, first segmental pediment and two cycle shelters. The cupola and roof hips are weaker fits.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [326.32,157.15],
+        "view": [323.019561031346,167.64319315624132],
+        "heading": 197.46,
+        "pitch": 0.2723,
+        "vfov": 48.77,
+        "zoom": 1.6927407792463403,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 6.827189835309983
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "78795b842b8cecc46a61b1ec23ce4758459cef1a27ca6aaf2505880e1cc45a09",
+          "elevation": 5.207189835309983,
+          "at": "2026-12-29T07:52:42.161Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "580b4302da1f859554f7371b66b8bb5be6e9de199d95c50865bd9e63932c7a64",
+          "elevation": 5.207189835309983,
+          "at": "2026-12-29T08:24:26.339Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.827189835309983
+        },
+        {
+          "version": "land138",
+          "sha256": "ccbae3ac19025770628d0f5ce3fa34d73817b66dd9df29ce02499f17243f77c4",
+          "elevation": 5.207189835309983,
+          "at": "2026-12-29T08:49:11.681Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.827189835309983
+        }
+      ],
+      "review": "ix11"
+    },
+    "collegelanes/ix11-4x": {
+      "name": "Genetics north pediment and cupola, 4×",
+      "targets": [
+        "w28342943",
+        "w131625130",
+        "w131625131"
+      ],
+      "cameraBlock": "B600-02",
+      "note": "Same eye. Isolate the north range’s eastern segmental pediment, the triangular hood below, cross windows and copper cupola.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [326.32,157.15],
+        "view": [322.16375134499685,167.33457643290996],
+        "heading": 202.2,
+        "pitch": 0.286,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 6.827189835309983
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "acf546f70d7781db854ce730f73e07e36418e732a7bcdffa3c516b4f9a77ef43",
+          "elevation": 5.207189835309983,
+          "at": "2026-12-29T07:52:56.354Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "3f7c241784bd15ea61a0e940a874dc62b9ab26a157459ce1ef333f0600877c64",
+          "elevation": 5.207189835309983,
+          "at": "2026-12-29T08:24:38.941Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.827189835309983
+        },
+        {
+          "version": "land138",
+          "sha256": "faa0b3d4a9a1242736851532c63999e139bdfd657e5a6f80ca9a65c32a26ac0a",
+          "elevation": 5.207189835309983,
+          "at": "2026-12-29T08:49:24.731Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.827189835309983
+        }
+      ],
+      "review": "ix11"
+    }
+  }
+}

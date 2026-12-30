@@ -1,0 +1,116 @@
+{
+  "id": "commons-166134747",
+  "url": "https://commons.wikimedia.org/wiki/File:The_River_Cam_and_Clare_College_-_geograph.org.uk_-_7734769.jpg",
+  "aliases": [
+    "https://commons.wikimedia.org/?curid=166134747",
+    "https://www.geograph.org.uk/photo/7734769"
+  ],
+  "page": 166134747,
+  "photographer": "Richard Humphrey",
+  "date": "2024-03-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "26d079d3673516fc87a72e38c615f1efa80933feefff4607e6b539eafcc17ed5",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/The_River_Cam_and_Clare_College_-_geograph.org.uk_-_7734769.jpg/960px-The_River_Cam_and_Clare_College_-_geograph.org.uk_-_7734769.jpg",
+  "width": 960,
+  "height": 723,
+  "views": {
+    "architecture/oldcourt-sun": {
+      "name": "Old Court from Garret Hostel Bridge, east bank and garden wall",
+      "targets": [
+        "w139308032",
+        "w139308035",
+        "w165739955"
+      ],
+      "cameraBlock": "B504-08",
+      "fit": "estimated",
+      "note": "Different season. Punt, crew and sunlight differ",
+      "optics": "Optics",
+      "source": {
+        "url": "https://commons.wikimedia.org/?curid=166134747"
+      },
+      "camera": {
+        "pos": [-253,-197.41],
+        "view": [-244.41646602975274,-190.53083256624674],
+        "heading": 128.71,
+        "pitch": -0.1744,
+        "vfov": 57.06,
+        "zoom": 1.4114775779311153,
+        "viewSize": [960,723],
+        "eyeHeight": 1.62,
+        "eyeY": 4.113736245368656
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "f4b3b60b6f1f1a41c62c58b80bb931f025b2707336c8b82156b7f0a3410c4840",
+          "elevation": 2.4937362453686562,
+          "at": "2026-12-28T23:09:44.291Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "b27443822bca1dbee496a74680bcd6f5cd0637be7d52faa6bf10f3f04018e80d",
+          "elevation": 2.4937362453686562,
+          "at": "2026-12-28T23:19:55.283Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "3e4690d92c221192257c7cea4636cc1d83efb46bf73659850e1724fc6cf01e77",
+          "elevation": 2.4937362453686562,
+          "at": "2026-12-28T23:35:48.371Z"
+        }
+      ],
+      "review": "clarebank"
+    },
+    "landmarks/oldcourt-sun": {
+      "name": "Old Court from Garret Hostel Bridge, east bank and garden wall",
+      "targets": [
+        "w139308035",
+        "w139308031",
+        "w165739955"
+      ],
+      "cameraBlock": "B504-08",
+      "status": "Photo reference",
+      "reference": "oldcourt-sun",
+      "fit": "estimated",
+      "note": "Different season. Punt, crew and sunlight differ",
+      "optics": "Optics",
+      "source": {
+        "url": "https://commons.wikimedia.org/?curid=166134747"
+      },
+      "camera": {
+        "pos": [-253,-197.41],
+        "view": [-244.41646602975274,-190.53083256624674],
+        "heading": 128.71,
+        "pitch": -0.1744,
+        "vfov": 57.06,
+        "zoom": 1.4114775779311153,
+        "viewSize": [960,723],
+        "eyeHeight": 1.62,
+        "eyeY": 4.113736245368656
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "65dc2e96423573cc0251882a01d96f48e0a67cda4739bbddffbe4190bca13e88",
+          "elevation": 2.4937362453686562,
+          "at": "2026-12-28T21:22:28.207Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "919421d80d28fe5534a7396e97fb058ff2807da7afdbf9267ae70f40d32b20a2",
+          "elevation": 2.4937362453686562,
+          "at": "2026-12-28T21:27:39.025Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "a22b4ca0da0c9dfcbb61ef2dcfa6ad8acdb78917cce1700ef6c1768019ae846f",
+          "elevation": 2.4937362453686562,
+          "at": "2026-12-28T21:45:05.316Z"
+        }
+      ],
+      "review": {
+        "observation": "Matched the bank walls and range, tower crowns and sashes under different lighting. Planting remains cooler and denser than the winter views. Corrected the square w165739955 return and linked wall in the landing and clearance checks."
+      }
+    }
+  }
+}

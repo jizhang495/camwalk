@@ -1,0 +1,53 @@
+{
+  "id": "commons-134285691",
+  "url": "https://commons.wikimedia.org/wiki/File:Spring_Terrace,_Saxon_Road_-_geograph.org.uk_-_5099896.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5099896"
+  ],
+  "page": 134285691,
+  "photographer": "N Chadwick",
+  "date": "2016-04-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "8d70d12faaf0418a826fca20cde12c138cbdddeddfb608e72d1e44969c19cdc1",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Spring_Terrace%2C_Saxon_Road_-_geograph.org.uk_-_5099896.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "heldout-100/r-e24-support-2": {
+      "name": "Saxon Road",
+      "targets": [
+        "w3875506"
+      ],
+      "cameraBlock": "B431",
+      "note": "Supporting citation for Saxon Road (r-e24). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e24",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1588.58,-673.1],
+        "view": [1583.21,-682.7],
+        "heading": 330.78,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.435234436690808
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "6a3c7d23f2078154bec06410aac31cc794bba99428fe79bb3f1f19fb21d1bfda",
+          "elevation": 3.815234436690808,
+          "when": "2026-12-27T18:44:38.128Z"
+        }
+      ]
+    }
+  }
+}

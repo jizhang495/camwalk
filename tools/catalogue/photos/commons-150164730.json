@@ -1,0 +1,29 @@
+{
+  "id": "commons-150164730",
+  "url": "https://commons.wikimedia.org/wiki/File:Royal_Albert_Homes_-_geograph.org.uk_-_6462947.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6462947"
+  ],
+  "page": 150164730,
+  "photographer": "N Chadwick",
+  "date": "2018-10-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.19265814511,
+  "lon": 0.13321898990366,
+  "sha256": "ed7ad20a44ee08ee0ee46f072a5d58f7a31b6cf8c48ad36eac20b241c6c00b0e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/86/Royal_Albert_Homes_-_geograph.org.uk_-_6462947.jpg",
+  "width": 1024,
+  "height": 680,
+  "views": {
+    "context/albert-6462947": {
+      "name": "Royal Albert Homes",
+      "targets": [
+        "w105301820"
+      ],
+      "note": "Close view of polychrome arches, clock face and projecting oriel.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

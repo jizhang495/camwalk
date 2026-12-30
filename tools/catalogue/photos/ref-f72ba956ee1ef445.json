@@ -1,0 +1,64 @@
+{
+  "id": "ref-f72ba956ee1ef445",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.1997432,0.0956003&heading=100.27&pitch=-6.30&fov=90&pano=14Z7VCUvcbeSVw5nGjJPUA",
+  "photographer": "Google Street View · 31 Gough Way",
+  "date": "2026-04",
+  "views": {
+    "heldout-100/r-w01": {
+      "name": "Gough Way",
+      "targets": [
+        "w3997858"
+      ],
+      "cameraBlock": "B628-R1",
+      "note": "Close comparison. Both cameras look east-southeast towards the left bend at the grass strip and the drive crossings. The 2022 photo looks back along the same stretch. The April view has a bright sky but soft shadows. Road and roof values depend on exposure. The division between brick and white paint is clearer.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-1497.18,473.66],
+        "view": [-1486.36,475.62],
+        "heading": 100.27,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.878872287273407
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "6a9541e44dd4530e4a39648327da6875a2dc22c95d2335cee294adeb36df2bcf",
+          "elevation": 4.258872287273407,
+          "when": "2026-12-27T18:47:54.812Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "d64366e72190bb962195214868515cd0137940d16ba1489d9daebb5988a0ec35",
+          "elevation": 4.258872287273407,
+          "when": "2026-12-27T19:18:56.848Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The kerbs, grass strips, peaked roofs and asphalt fit. The game continues a light upper storey along much of the right side where brick actually reaches the eaves around shorter white panels. The real hedge and drive interrupt the left verge sooner. The road and paths look pale and pink in game. White upper walls dominate the right instead of the mix of tan brick and small white panels. Both have dark grey roofs.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

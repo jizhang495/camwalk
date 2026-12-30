@@ -1,0 +1,57 @@
+{
+  "id": "ref-85c61381abf129f7",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.1991002,0.1478142&heading=25.45&pitch=-6.57&fov=75&pano=7Q6FKxZJ1QM5iwR_njAwOQ",
+  "photographer": "Google Street View · 1 St Philip’s Road",
+  "date": "2021-04",
+  "views": {
+    "heldout-100/r-e07": {
+      "name": "Tom Amey Court",
+      "targets": [
+        "w3959620"
+      ],
+      "cameraBlock": "B599",
+      "note": "Partial overlap. The view northeast into the signed entrance shows the end of the left-hand block seen from inside the court. The red wall belongs to the Empress. Neither the main court nor the backs opposite can be checked. April sun falls across the corner. The gable in shade and pale brick at the front give a range of exposures for the left building.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [2072.44,545.21],
+        "view": [2061.89,542.08],
+        "heading": 286.52,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 10.613960370421395
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "cb038bbbd5be321509e268e43df2de344adbe9da3848aa883b2e43d5ada82f3e",
+          "elevation": 8.993960370421394,
+          "when": "2026-12-27T18:46:34.634Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The brick scale and arched heads fit the view from the approach. Red painted brick at the entrance has a clearer bond than the flat red surfaces inside. The ground comparison stops at the entrance. Pale brown stock brick with a dark blue door and an intense red pub wall fits. The brown brick beside the camera appears darker in game shadow.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "unverified",
+            "colour": "unverified"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "ref-a4089d053d1deda7",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.2085873,0.0950676&heading=204.72&pitch=-6.30&fov=90&pano=pT8nEdG4OXx9dYi-LZ6KTQ",
+  "photographer": "Google Street View · 15 Perry Court",
+  "date": "2022-11",
+  "views": {
+    "heldout-100/r-w17": {
+      "name": "Perry Court",
+      "targets": [
+        "w1262957102"
+      ],
+      "cameraBlock": "B438",
+      "note": "Close comparison. Both look south-southwest towards the double garage. The panorama is within about 3 m of the camera. Hedges and the freestanding right garage obscure some brickwork. The November shot is backlit. Use the left wall under the eaves and the red trim relative to it. Darker roofs may be due in part to sky exposure.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-1533.6,-510.44],
+        "view": [-1538.2,-500.45],
+        "heading": 204.72,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.345240482091903
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "640cae34b3dd212bae75e82b4e6ae5493ce02344d43877ed54dc8116c53c2d33",
+          "elevation": 7.725240482091903,
+          "when": "2026-12-27T18:45:55.649Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "e3903ae70642444f6cd4957420e7a981fb1d82197c83994e269b9813a5433969",
+          "elevation": 7.725240482091903,
+          "when": "2026-12-27T19:17:54.485Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Buff brick and red lintels read well. The real drive has small herringbone blocks and clipped hedges. The game substitutes asphalt, straight slab pavements and open grass. The buff, red and white walls fit, but the red gables in the photo are missing. The drive is too pale and grey against the real brown blocks.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "match",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mismatch",
+            "colour": "mismatch"
+          }
+        }
+      }
+    }
+  }
+}

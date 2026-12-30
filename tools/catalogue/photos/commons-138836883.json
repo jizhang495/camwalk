@@ -1,0 +1,457 @@
+{
+  "id": "commons-138836883",
+  "url": "https://commons.wikimedia.org/wiki/File:Market_Square,_Eddington_-_geograph.org.uk_-_5530848.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5530848"
+  ],
+  "page": 138836883,
+  "photographer": "Keith Edkins",
+  "date": "2017-09-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [1000,750],
+  "sha256": "bc40abf58abe82586f9c661eeb0a76f9c354a93d8e0796c533aa165dc6e34957",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Market_Square%2C_Eddington_-_geograph.org.uk_-_5530848.jpg",
+  "width": 1000,
+  "height": 750,
+  "views": {
+    "finishes/ni-eddington": {
+      "name": "Eddington Market Square and Block 2A",
+      "targets": [
+        "w501347148",
+        "w501347103",
+        "w1153597157"
+      ],
+      "cameraBlock": "B299",
+      "fit": "partial",
+      "note": "Archived p086. The canopy, far range and right corner frame the same square. Trees overlap the elevation and September 2017 hoardings conceal the lower shopfronts.",
+      "archivePos": [-2024.456,-1579.672],
+      "latitude": 52.21819659291203,
+      "longitude": 0.08788771506850236,
+      "recordedHeading": "292",
+      "geotagShiftMetres": 9.97,
+      "authoringOverlap": "Previously reviewed with p086 and used for the paving.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2014.6,-1578.2],
+        "view": [-2024.569385657403,-1582.8488008791478],
+        "heading": 295,
+        "pitch": 0.047,
+        "vfov": 47.859,
+        "zoom": 1.7291676159029068,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 16.822482802867885
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "157a9398f81c02167c3e77ccfb1ebc9c9f48cc4e222e18deebcd7ab7815fb5b5",
+          "elevation": 15.202482802867884,
+          "at": "2026-12-29T02:35:45.763Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "d609826364b49e91f4a390ba51d066791789d52dbd7a237cc244f11f44b278c3",
+          "elevation": 15.202482802867884,
+          "at": "2026-12-29T02:59:27.743Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "1a3f992afb28caa910a5fe0f0bde4d2327343b226a26adf27979190cb5c74d31",
+          "elevation": 15.202482802867884,
+          "at": "2026-12-29T03:20:34.618Z"
+        }
+      ],
+      "review": "ni-eddington"
+    },
+    "finishes/ni-seat": {
+      "name": "Eddington, street furniture · walking control",
+      "targets": [
+        "w501347148",
+        "w501347103",
+        "w1153597157"
+      ],
+      "cameraBlock": "B299-U2",
+      "fit": "control",
+      "note": "Same photograph for orientation only. Different camera.",
+      "control": true,
+      "archivePos": [-2024.456,-1579.672],
+      "latitude": 52.21819659291203,
+      "longitude": 0.08788771506850236,
+      "recordedHeading": "292",
+      "authoringOverlap": "Previously reviewed with p086 and used for the paving.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2019.58,-1578.53],
+        "view": [-2026.5025243015482,-1587.0786055760266],
+        "heading": 321,
+        "pitch": -0.126,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 16.940471153259274
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "35bf32efeba0005fb0d4552cf97f671bef31277f66dbe1dbe907627a6787793c",
+          "elevation": 15.320471153259273,
+          "at": "2026-12-29T02:42:58.315Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "d20cf0cce6d9e7a6ddecf1dae7712d25fc4e17d49f4bd33cc73a2494bd2b6492",
+          "elevation": 15.320471153259273,
+          "at": "2026-12-29T02:59:51.180Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "ed98c1b4415c428f1f6c2977b311c513a2b477469ec96759b748160028b5d69e",
+          "elevation": 15.320471153259273,
+          "at": "2026-12-29T03:20:56.116Z"
+        }
+      ],
+      "review": "ni-eddington"
+    },
+    "finishes/ni-seat-4x": {
+      "name": "Eddington, timber seats · walking control",
+      "targets": [
+        "w501347148",
+        "w501347103",
+        "w1153597157"
+      ],
+      "cameraBlock": "B299-U2",
+      "fit": "control",
+      "note": "Same photograph for orientation only. Different camera.",
+      "control": true,
+      "archivePos": [-2024.456,-1579.672],
+      "latitude": 52.21819659291203,
+      "longitude": 0.08788771506850236,
+      "recordedHeading": "292",
+      "authoringOverlap": "Previously reviewed with p086 and used for the paving.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2019.58,-1578.53],
+        "view": [-2027.358174593052,-1586.308174593052],
+        "heading": 315,
+        "pitch": -0.177,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 16.940471153259274
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "bcb07cda71e84e5ce5f3d7c218d7cfc56c0e6e846510be07672053ebc15e72fe",
+          "elevation": 15.320471153259273,
+          "at": "2026-12-29T02:42:59.172Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "f3a9a7c99b9b17064ac47e9006cf16b6d874f4a3079de40e92d9495856240550",
+          "elevation": 15.320471153259273,
+          "at": "2026-12-29T02:59:52.034Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "19e1ef0e80186ac5912d3828923df0ad602e597d68ef93dfac1158279ef5c7c2",
+          "elevation": 15.320471153259273,
+          "at": "2026-12-29T03:20:56.960Z"
+        }
+      ],
+      "review": "ni-eddington"
+    },
+    "finishes/ni-link": {
+      "name": "Eddington, cross path · walking control",
+      "targets": [
+        "w501347148",
+        "w501347103",
+        "w1153597157"
+      ],
+      "cameraBlock": "B299",
+      "fit": "control",
+      "note": "Same photograph for orientation only. Different camera.",
+      "control": true,
+      "archivePos": [-2024.456,-1579.672],
+      "latitude": 52.21819659291203,
+      "longitude": 0.08788771506850236,
+      "recordedHeading": "292",
+      "authoringOverlap": "Previously reviewed with p086 and used for the paving.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2030.1,-1591.9],
+        "view": [-2021.089327512821,-1585.5906592001386],
+        "heading": 125,
+        "pitch": -0.102,
+        "vfov": 71,
+        "zoom": 1.0757527621027676,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 17.289061113595963
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "04cdae146e8de940abc05e599014dfb75508c44ff891b7564f68e2156e113d08",
+          "elevation": 15.669061113595962,
+          "at": "2026-12-29T02:43:22.509Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "46028895c7bd869ab272097dc22536314e18e576f9710747a7899c34443c96c8",
+          "elevation": 15.669061113595962,
+          "at": "2026-12-29T03:00:14.539Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "a841d1fa681110edbed046cc1a0867bab60d0cfc81a5aa1f91f0d5dcdad7ae64",
+          "elevation": 15.669061113595962,
+          "at": "2026-12-29T03:21:18.075Z"
+        }
+      ],
+      "review": "ni-eddington"
+    },
+    "finishes/ni-slots": {
+      "name": "Eddington Market Square and Block 2A · inspection",
+      "targets": [
+        "w501347148",
+        "w501347103",
+        "w1153597157"
+      ],
+      "cameraBlock": "B299",
+      "fit": "control",
+      "note": "Only a context photograph. This angle inspects the join or approach.",
+      "control": true,
+      "archivePos": [-2024.456,-1579.672],
+      "latitude": 52.21819659291203,
+      "longitude": 0.08788771506850236,
+      "recordedHeading": "292",
+      "authoringOverlap": "Previously reviewed with p086 and used for the paving.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2014.6,-1578.2],
+        "view": [-2021.8166493188955,-1586.5018053824506],
+        "heading": 319,
+        "pitch": 0.289,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 16.822482802867885
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "55674455a1d6d2c78983fc5608b0d231523058228016f3352061d48f757f6654",
+          "elevation": 15.202482802867884,
+          "at": "2026-12-29T02:51:42.209Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "e76dc43f8895f24fd3ba02542f61b42f4ecdead3266cac2ddec0aeb81c30baa1",
+          "elevation": 15.202482802867884,
+          "at": "2026-12-29T02:59:26.745Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "cd91b8f06dfeeeb67f5be41286d220c397b5671e0342d102814e9fec63849aab",
+          "elevation": 15.202482802867884,
+          "at": "2026-12-29T03:20:33.635Z"
+        }
+      ],
+      "review": "ni-eddington"
+    },
+    "finishes/ni-slot-end": {
+      "name": "Eddington Market Square and Block 2A · inspection",
+      "targets": [
+        "w501347148",
+        "w501347103",
+        "w1153597157"
+      ],
+      "cameraBlock": "B299",
+      "fit": "control",
+      "note": "Use the reference for visible joins only. Alternate inspection angle, not a new photographic match.",
+      "control": true,
+      "archivePos": [-2024.456,-1579.672],
+      "latitude": 52.21819659291203,
+      "longitude": 0.08788771506850236,
+      "recordedHeading": "292",
+      "authoringOverlap": "Previously reviewed with p086 and used for the paving.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2038.9,-1595.7],
+        "view": [-2045.970663706552,-1604.1264888743087],
+        "heading": 320,
+        "pitch": 0.68,
+        "vfov": 60,
+        "zoom": 1.3290493291983525,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 17.366261800527575
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "80ba63e192d8402f5827efbf8058284f9570d215048720e9c775e1f3c7ea998d",
+          "elevation": 15.746261800527574,
+          "at": "2026-12-29T03:10:18.658Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "6d6fca7034d696818dffc8c13e2d58b33265a9a9cef3311c779a6b63d295e333",
+          "elevation": 15.746261800527574,
+          "at": "2026-12-29T03:14:29.646Z"
+        }
+      ],
+      "review": "ni-eddington"
+    },
+    "photo-first/p086": {
+      "name": "Market Square, Eddington",
+      "targets": [
+        "w501347148",
+        "w501347103"
+      ],
+      "cameraBlock": "B299",
+      "fit": "partial",
+      "note": "Stepped east to include the canopy posts on the left and the Block 2A corner on the right. The rear elevation constrains the bearing. Hoardings obscure the 2017 frontage.",
+      "crop": "contain",
+      "publishedId": "eddington-square",
+      "alignment": "The canopy, far range and right corner frame the same square. Trees overlap the elevation and September 2017 hoardings conceal the lower shopfronts.",
+      "light": "Both show sunlit foreground paving and canopy shade. Compare the bright areas separately.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 23
+      },
+      "camera": {
+        "pos": [-2014.6,-1578.2],
+        "view": [-2024.569385657403,-1582.8488008791478],
+        "heading": 295,
+        "pitch": 0.047,
+        "vfov": 47.859,
+        "zoom": 1.7291676159029068,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 16.822482802867885
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "7cf75fde317300f5afaad0bb8411cdd53d97d08005ba3200e5a03b969e70e537",
+          "elevation": 15.202482802867884,
+          "when": "2026-12-27T21:58:56.677Z",
+          "optics": "Optics",
+          "key": "fcf0fb2f2d66c59f0acb6a3264036b00a719ee0c6e13a52e255d4b117eb278b1",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "855de7e5818ac2dc0bece351ad07ce5e5e53d798c4d4c4110fc6e5f4a7bf4467",
+          "elevation": 15.202482802867884,
+          "when": "2026-12-28T00:53:30.348Z",
+          "optics": "Optics",
+          "key": "fcf0fb2f2d66c59f0acb6a3264036b00a719ee0c6e13a52e255d4b117eb278b1",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "00d9f699ce8ec5c9258a9c57a14e688cd84aa150eea702d26d11f3377650ef7b",
+          "elevation": 15.202482802867884,
+          "when": "2026-12-28T05:34:25.167Z",
+          "optics": "Optics",
+          "key": "fcf0fb2f2d66c59f0acb6a3264036b00a719ee0c6e13a52e255d4b117eb278b1",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "be9130d17b5553a01bf3ab4459dee2bd6f9f700e7b6b16a8e836452cdf4f7097",
+          "elevation": 15.202482802867884,
+          "when": "2026-12-28T06:18:36.324Z",
+          "optics": "Optics",
+          "key": "fcf0fb2f2d66c59f0acb6a3264036b00a719ee0c6e13a52e255d4b117eb278b1",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The canopy, far range and right corner frame the same square. Trees overlap the elevation and September 2017 hoardings conceal the lower shopfronts. Both show sunlit foreground paving and canopy shade. Compare the bright areas separately. Jointed rectangular paving is credible but repeats a regular grid where the photograph mixes lengths, widths and narrow courses. Pale upper masonry has shorter, squarer openings. The revised foreground convincingly mixes wide and narrow runs of staggered flags, although the joints look darker and sharper than in the photo. The dominant pink-grey paving loses both the blue-grey stones and ochre accents in comparable sun. The upper walls are pale but less golden. The blue-grey and ochre mix now closely matches the sunlit square, while the upper masonry still lacks some warmth.",
+        "before": {
+          "material": "mixed",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "match",
+            "match"
+          ]
+        },
+        "priority": "Mix cool grey and ochre flags in variable-width runs across Eddington Market Square.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "Eddington Market Square, foreground flags",
+            "note": "Mixed paving in an open part of the square away from trees and benches. The real flags are worn and less regular.",
+            "photo": {
+              "frames": [
+                [532,610,892,721],
+                [41,566,154,716]
+              ],
+              "rgb": [144.5,145,141]
+            },
+            "clean": {
+              "frames": [
+                [628,720,1052,850],
+                [49,668,182,845]
+              ],
+              "rgb": [150,139,138],
+              "de00": 6.9
+            },
+            "paced": {
+              "frames": [
+                [628,720,1052,850],
+                [49,668,182,845]
+              ],
+              "rgb": [139,141.5,142.5],
+              "de00": 3.07
+            }
+          }
+        ]
+      }
+    }
+  }
+}

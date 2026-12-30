@@ -1,0 +1,214 @@
+{
+  "id": "commons-134600852",
+  "url": "https://commons.wikimedia.org/wiki/File:Trinity_Hall_-_geograph.org.uk_-_5145224.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5145224"
+  ],
+  "page": 134600852,
+  "photographer": "N Chadwick",
+  "date": "2016-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "646433eb95f22f083f735fd932e37d10060af3608fbf224034f39d3e5ef7180e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/64/Trinity_Hall_-_geograph.org.uk_-_5145224.jpg",
+  "width": 640,
+  "height": 467,
+  "views": {
+    "landmarks/latham": {
+      "name": "Trinity Hall, Latham Lawn stair and upper oriels",
+      "targets": [
+        "w165737340",
+        "w165737328"
+      ],
+      "cameraBlock": "B504-03",
+      "status": "Photo reference",
+      "reference": "latham",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-168.27,-201],
+        "view": [-171.39969076846768,-211.54537982690846],
+        "heading": 343.47,
+        "pitch": 0.1774,
+        "vfov": 35.29,
+        "zoom": 2.412345792473246,
+        "viewSize": [640,467],
+        "eyeHeight": 1.62,
+        "eyeY": 3.699062292575837
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "10c45002095bc95898a7f74d9acd8fd9d1d94246505ddde2eec021674ebde76d",
+          "elevation": 2.079062292575837,
+          "at": "2026-12-28T20:48:31.695Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "b4cef03aced4e39fb0fde81cf46f5db8bb6eb12f23029bb6fd69e11b7778ba06",
+          "elevation": 2.079062292575837,
+          "at": "2026-12-28T20:57:37.478Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "eb46e8ad14217806b12e3b88c72540ced3265ab529b6761029daeea7639dcb83",
+          "elevation": 2.079062292575837,
+          "at": "2026-12-28T21:17:48.680Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "6b272c0e2739ac00e7e47dbab33ee765abb3e6e6c11c9bcafb07ca6b5abb7643",
+          "elevation": 2.079062292575837,
+          "at": "2026-12-28T21:30:32.459Z"
+        }
+      ],
+      "review": {
+        "observation": "At the two shared downpipes the adjoining ranges now meet with the right cadence of windows and gables. The lower east lights were too dark, the sill climber formed a stiff strip, and the pale mortar stood out too strongly in all three ranges. Two rows below the second western gable, visible beyond the stair in the photograph, disappeared in the oblique render. The independent western range is owned by w165737326."
+      }
+    },
+    "landmarks/latham-1x": {
+      "name": "Trinity Hall, Latham Lawn stair and upper oriels",
+      "targets": [
+        "w165737340",
+        "w165737328"
+      ],
+      "cameraBlock": "B504-03",
+      "status": "Walking control",
+      "reference": "latham",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-168.27,-201],
+        "view": [-171.39969076846768,-211.54537982690846],
+        "heading": 343.47,
+        "pitch": 0.1774,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.699062292575837
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c7a8b4b6a0f56d9f0a7658d3411b554e256ac564b32f58fa6fd9e8cb7a5a9f03",
+          "elevation": 2.079062292575837,
+          "at": "2026-12-28T20:48:32.815Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "597e96895c0202915944492bd9d89c37134da7d2edb32445b191f84b69cdfb5e",
+          "elevation": 2.079062292575837,
+          "at": "2026-12-28T20:57:38.829Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "b04d470bf0c81978a03981334ae44567ccc303848348705b79b89eb00e5d63da",
+          "elevation": 2.079062292575837,
+          "at": "2026-12-28T21:17:49.817Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "8cf5dfe628129ab4ac842ce144dbed65279559c2ed32f02d28d2f974cfa3f16d",
+          "elevation": 2.079062292575837,
+          "at": "2026-12-28T21:30:33.632Z"
+        }
+      ]
+    },
+    "landmarks/latham-4x": {
+      "name": "Trinity Hall, Latham Lawn stair and upper oriels",
+      "targets": [
+        "w165737340",
+        "w165737328"
+      ],
+      "cameraBlock": "B504-03",
+      "status": "Zoom control",
+      "reference": "latham",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-168.27,-201],
+        "view": [-171.39969076846768,-211.54537982690846],
+        "heading": 343.47,
+        "pitch": 0.1774,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.699062292575837
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2154d8df11b2a51e1b9506a1baf9e7c04e4de544261fa475855a501cfd70d84e",
+          "elevation": 2.079062292575837,
+          "at": "2026-12-28T20:48:33.755Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "67c131da87fa29d54eec40c2067f544d36f4121236ad0d9ef95aa48c23a3a8a9",
+          "elevation": 2.079062292575837,
+          "at": "2026-12-28T20:57:51.386Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "69f2e89af2a0580353cd596a3a67b8192fc855d1c212dd38f4273fa1c79578c2",
+          "elevation": 2.079062292575837,
+          "at": "2026-12-28T21:17:50.723Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "960c3495b72c9acd34790af98db343bd218005892a996bc7d62fb9b5d801a359",
+          "elevation": 2.079062292575837,
+          "at": "2026-12-28T21:30:44.697Z"
+        }
+      ]
+    },
+    "landmarks/latham-west": {
+      "name": "Trinity Hall, Latham Lawn stair and upper oriels",
+      "targets": [
+        "w165737340",
+        "w165737326"
+      ],
+      "cameraBlock": "B504-03",
+      "status": "Supporting angle",
+      "reference": "latham",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-190.28,-218.65],
+        "view": [-183.68305645694218,-227.452291513561],
+        "heading": 36.85,
+        "pitch": 0.275,
+        "vfov": 65,
+        "zoom": 1.20446210596358,
+        "viewSize": [960,800],
+        "eyeHeight": 1.62,
+        "eyeY": 3.271124742925168
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4f8a20371a11278413e585420fe7ca1fb76d8a491d49803fcfab7720bd1fb6a2",
+          "elevation": 1.6511247429251679,
+          "at": "2026-12-28T21:01:28.472Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "2fb532c6dd9aadedfa4910f60e3853e8e488d1fd0ec6e704ff1fb9a74c245326",
+          "elevation": 1.6511247429251679,
+          "at": "2026-12-28T21:18:02.060Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "70f5272a926254362b7dd842cf289dc62bacd43e4a2f74151e9f289fc00499a7",
+          "elevation": 1.6511247429251679,
+          "at": "2026-12-28T21:30:47.751Z"
+        }
+      ],
+      "review": {
+        "observation": "The conical shrub hid a ground-floor light. Replaced it with trained foliage over the opening and a small terracotta pot by its sill. The trained outline and pot are based on 2016 evidence."
+      }
+    }
+  }
+}

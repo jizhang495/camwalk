@@ -1,0 +1,90 @@
+{
+  "id": "commons-28408757",
+  "url": "https://commons.wikimedia.org/wiki/File:14_Trinity_Street,_Cambridge.JPG",
+  "page": 28408757,
+  "photographer": "The wub",
+  "date": "2013-09-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "0a052abce1ba8f531c1af2f76577be2e5f4bef80b69cbd14a786acb7666c87c7",
+  "repoPath": "client/public/trinity/14.jpg",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "cambridgewalks/jx-tr14": {
+      "name": "14 and 14A Trinity Street beside No. 15",
+      "targets": [
+        "w1288648571"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "Southeast from the west pavement. Match the two gables, dark projecting bays, pale pargetting and stepped jetty. Narrow lane requires a wide lens. Expect the near shop base to clip. Keep the Free People display and separate 14A arrival. Jigsaw is historical here.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [49.54,-297.47],
+        "view": [57.18124207504897,-289.55726219627485],
+        "heading": 136,
+        "pitch": 0.427,
+        "vfov": 88.585,
+        "zoom": 0.7865151233317194,
+        "viewSize": [854,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.656125678339876
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "c52fd7a2763907345d530ec92e1e78bdcf81077177358a51df898330e0d544e9",
+          "elevation": 4.036125678339876,
+          "at": "2026-12-29T09:24:19.214Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "125c870d80164adc0d5a50636c6397639b355d318f2ae126813ba78427c54c4b",
+          "elevation": 4.036125678339876,
+          "at": "2026-12-29T10:25:47.485Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 5.656125678339876
+        }
+      ],
+      "review": "jx-tr14"
+    },
+    "cambridgewalks/jx-tr14-4x": {
+      "name": "14 and 14A Trinity Street beside No. 15 · north bay and pargetting · 4×",
+      "targets": [
+        "w1288648571"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "Same eye, left bay facing the viewer. Match the canted glazing returns, relief panel, dark stepped rail and underside over the first-floor window, source around x252–534, y360–822.",
+      "parent": "jx-tr14",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [49.54,-297.47],
+        "view": [56.93134396991012,-289.32334213812356],
+        "heading": 137.783,
+        "pitch": 0.68612,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [854,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.656125678339876
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "66f742f87202784317075cbc63b4c4912092eeb1d279d1259fc29df6e0e46668",
+          "elevation": 4.036125678339876,
+          "at": "2026-12-29T09:24:33.593Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "962c90bdb40dce7ebb0652779695903e2d26e664b7e8a648bf60ff21cc44e5bc",
+          "elevation": 4.036125678339876,
+          "at": "2026-12-29T10:25:48.433Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 5.656125678339876
+        }
+      ],
+      "review": "jx-tr14"
+    }
+  }
+}

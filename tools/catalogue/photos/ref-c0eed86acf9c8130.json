@@ -1,0 +1,45 @@
+{
+  "id": "ref-c0eed86acf9c8130",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.1908715,0.1531629&heading=103.4&pitch=-6.30&fov=90&pano=jZ_HAjmKpJmqXqoDTSee0w",
+  "photographer": "Google Street View",
+  "date": "2019-04",
+  "views": {
+    "heldout-100/r-e03-support-1": {
+      "name": "Langham Road",
+      "targets": [
+        "w4196885"
+      ],
+      "cameraBlock": "B726",
+      "note": "Supporting citation for Langham Road (r-e03). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e03",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [2438.11,1460.82],
+        "view": [2448.81,1463.37],
+        "heading": 103.4,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.9700000190734865
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "e50581fe4d23d4133ae3eceba222e5a36c3baa56060ef12e94faaf0c0f1ec82a",
+          "elevation": 3.3500000190734864,
+          "when": "2026-12-27T18:47:23.451Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "e50581fe4d23d4133ae3eceba222e5a36c3baa56060ef12e94faaf0c0f1ec82a",
+          "elevation": 3.3500000190734864,
+          "when": "2026-12-27T19:18:48.648Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

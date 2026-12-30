@@ -1,0 +1,29 @@
+{
+  "id": "commons-170119157",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Royal_Albert_Homes_-_geograph.org.uk_-_7915166.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7915166"
+  ],
+  "page": 170119157,
+  "photographer": "N Chadwick",
+  "date": "2023-07-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.192381979452,
+  "lon": 0.13364527050324,
+  "sha256": "e2fa76e2beb72215f48611254bb80299e483146350b54635f04c77d52f3a4fcc",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/55/The_Royal_Albert_Homes_-_geograph.org.uk_-_7915166.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "context/albert-7915166": {
+      "name": "Royal Albert Homes",
+      "targets": [
+        "w105301820"
+      ],
+      "note": "Oblique summer light and southern stacks.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "commons-148925625",
+  "url": "https://commons.wikimedia.org/wiki/File:Cranes_on_the_West_Cambridge_Site_-_geograph.org.uk_-_6402262.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6402262"
+  ],
+  "page": 148925625,
+  "photographer": "John Sutton",
+  "date": "2020-03-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "e1af9bb6b9d26792fd4244d4b1ae20d1244455651d744abab0d487b40eaf6797",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Cranes_on_the_West_Cambridge_Site_-_geograph.org.uk_-_6402262.jpg/960px-Cranes_on_the_West_Cambridge_Site_-_geograph.org.uk_-_6402262.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/r-w02": {
+      "name": "JJ Thomson Avenue",
+      "targets": [
+        "w1388399071"
+      ],
+      "cameraBlock": "B449",
+      "note": "Partial overlap. The photo looks south across Madingley Road into JJ Thomson Avenue, opposite the game view. The refuge islands, crossing and red cycle strip identify the junction, with a second view from the east in 2024. The March view has strong sun and hard shadows, while the game and January view have softer daylight. Six years of possible resurfacing limit comparison of individual marks.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-1768.01,-948.39],
+        "view": [-1765.41,-959.08],
+        "heading": 13.67,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.747443799376487
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "4776ddabc007643076f85d9ad91df9caeb91f4d402ed4cf4239463364790c2bc",
+          "elevation": 12.127443799376486,
+          "when": "2026-12-27T18:45:16.552Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The asphalt and raised refuges read correctly, but the game has much more even surfacing. The worn turn arrows, hatching and patches along the cycle strip are largely absent. The grey carriageway, muted red cycle surfacing and yellow bollards are broadly consistent. The game asphalt looks a little lighter, and the reverse view only supports a ground comparison.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

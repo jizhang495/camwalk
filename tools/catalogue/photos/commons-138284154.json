@@ -1,0 +1,31 @@
+{
+  "id": "commons-138284154",
+  "url": "https://commons.wikimedia.org/wiki/File:Pedestrian_crossing_-_Gonville_Place_-_geograph.org.uk_-_5505704.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5505704"
+  ],
+  "page": 138284154,
+  "photographer": "Mr Ignavy",
+  "date": "2017-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.202056371823,
+  "lon": 0.13059598911755,
+  "recordedHeading": 22,
+  "sha256": "9ed19892a075d1ba3d997979634f58e6ff2852db75c4958470fe7508a7782254",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Pedestrian_crossing_-_Gonville_Place_-_geograph.org.uk_-_5505704.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "context/gonville-138284154": {
+      "name": "Pedestrian crossing - Gonville Place",
+      "targets": [
+        "w52614856",
+        "w3986795"
+      ],
+      "note": "A second dated view of the crossing on Gonville Place.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

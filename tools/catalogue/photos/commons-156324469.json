@@ -1,0 +1,300 @@
+{
+  "id": "commons-156324469",
+  "url": "https://commons.wikimedia.org/wiki/File:At_Coleridge_Road_crossroads_-_geograph.org.uk_-_7038082.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7038082"
+  ],
+  "page": 156324469,
+  "photographer": "John Sutton",
+  "date": "2021-12-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "c09947fb46012697ba1f70bf8dbd4e9348fecfb54d8052e8850f33251feb1243",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/95/At_Coleridge_Road_crossroads_-_geograph.org.uk_-_7038082.jpg",
+  "inferred": true,
+  "width": 640,
+  "height": 427,
+  "views": {
+    "horizon/coleridge-sutton": {
+      "name": "Coleridge Road · Sutton 7038082, Dec 2021 · coleridge-sutton",
+      "targets": [
+        "w3301612",
+        "w170461020",
+        "w170461001"
+      ],
+      "cameraBlock": "B707",
+      "fit": "approximate",
+      "note": "Compare roof finishes. No. 115 was being rebuilt. This view uses the 2019 profile. The photograph has overcast winter light. Fit uses a 16:9 centre crop of the 640 px wide source.",
+      "crop": {
+        "photo": {
+          "centre": true,
+          "aspect": [16,9]
+        }
+      },
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/7038082"
+      },
+      "camera": {
+        "pos": [1989.21,1219.66],
+        "view": [2006.36,1237.85],
+        "heading": 136.68563718301363,
+        "pitch": 0.0895,
+        "vfov": 33.24817912631453,
+        "zoom": 2.57,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 12.207300960645284,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "a5a4ddcb76deafdb8406db81286c5407fda4e7ae3314af95897eeba4464b242c",
+          "elevation": 10.587300960645283,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "6d71356b1d89796f2c9ba079993f9528df7159fa5defb82b3da9e38ec21a06d9",
+          "elevation": 10.587300960645283,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ],
+      "review": {
+        "observation": "The photographed front roof of No. 115 had changed after the survey. The model retained the earlier profile without scaffolding or the small north dormer."
+      }
+    },
+    "horizon/coleridge": {
+      "name": "Coleridge Road · Nos 115–121 · coleridge",
+      "targets": [
+        "w3301612",
+        "w170461001",
+        "w170461020"
+      ],
+      "cameraBlock": "B720",
+      "fit": "context",
+      "note": "Compare roof finishes. No. 115 was being rebuilt. This view uses the 2019 profile. The photograph has overcast winter light.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/7038082"
+      },
+      "camera": {
+        "pos": [1988.3,1259.5],
+        "view": [2009,1260.4],
+        "heading": 92.4895529219994,
+        "pitch": 0.245,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 11.999490302160964,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "c8af3cd0d5c675e6e487496b94c0a1aa3bd9997c65302225d47ae86a2d27890d",
+          "elevation": 10.379490302160963,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "6708080005ff5cf4d440c1855feb1c1c4a9b4a7cd72e242a450083f77b2b43b9",
+          "elevation": 10.379490302160963,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/coleridge-2x": {
+      "name": "Coleridge Road · Nos 115–121, west pavement · coleridge-2x",
+      "targets": [
+        "w3301612",
+        "w170461001",
+        "w170461020"
+      ],
+      "cameraBlock": "B720",
+      "fit": "context",
+      "note": "Compare roof finishes. No. 115 was being rebuilt. This view uses the 2019 profile. The photograph has overcast winter light.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/7038082"
+      },
+      "camera": {
+        "pos": [1988.3,1259.5],
+        "view": [2009,1260.4],
+        "heading": 92.4895529219994,
+        "pitch": 0.245,
+        "vfov": 41.97996965109315,
+        "zoom": 2,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 11.999490302160964,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "7fb82924cc60715a0a343f89843fd874b3e61f4a655b6ac8eabf2fec3cbfa8b1",
+          "elevation": 10.379490302160963,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "4b02fb3bcacb1680c0f250b44780bd091154dba77c81c51e94a67c871c14ef65",
+          "elevation": 10.379490302160963,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/coleridge-concrete": {
+      "name": "Coleridge Road · concrete on Nos 135–137 · coleridge-concrete",
+      "targets": [
+        "w3301612",
+        "w170450272"
+      ],
+      "cameraBlock": "B720",
+      "fit": "context",
+      "note": "Compare roof finishes. No. 115 was being rebuilt. This view uses the 2019 profile. The photograph has overcast winter light.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/7038082"
+      },
+      "camera": {
+        "pos": [1972,1332],
+        "view": [1993,1336.6],
+        "heading": 102.3553598650833,
+        "pitch": 0.25,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 11.24500798225403,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "92af2deafa257eedf145cd0050d436cc5fbd594a98fefeef51c85c77b6a1bcba",
+          "elevation": 9.62500798225403,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "84fc715147709a8a262dd6b5cc61b0ff37cffea21c9c961f75830efdbe978093",
+          "elevation": 9.62500798225403,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/coleridge-pantiles": {
+      "name": "Coleridge Road · No 115 · coleridge-pantiles",
+      "targets": [
+        "w3301612",
+        "w170461020"
+      ],
+      "cameraBlock": "B720",
+      "fit": "context",
+      "note": "Compare roof finishes. No. 115 was being rebuilt. This view uses the 2019 profile. The photograph has overcast winter light.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/7038082"
+      },
+      "camera": {
+        "pos": [1989.8,1246.8],
+        "view": [2012.2,1249.9],
+        "heading": 97.87927815496539,
+        "pitch": 0.211,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 12.019382348060606,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "b5d62a008459c5d74474e472d08c2f3b1a638b005089f74f948d90cdc6ab1b97",
+          "elevation": 10.399382348060605,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "d96d836a9a2c092e8b4e4e8c8521dbfc02015b068ef5728476e01b1a313a427b",
+          "elevation": 10.399382348060605,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    },
+    "horizon/coleridge-plain": {
+      "name": "Coleridge Road · plain clay on Nos 119–121 · coleridge-plain",
+      "targets": [
+        "w3301612",
+        "w170450270"
+      ],
+      "cameraBlock": "B720",
+      "fit": "context",
+      "note": "Compare roof finishes. No. 115 was being rebuilt. This view uses the 2019 profile. The photograph has overcast winter light.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/7038082"
+      },
+      "camera": {
+        "pos": [1983.4,1270.2],
+        "view": [2005.1,1275.9],
+        "heading": 104.71756656805837,
+        "pitch": 0.243,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 11.869382824897773,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "194318df1d242a4855625e9b96771c35cff76e8e734bc26bd680ab59ba42fd57",
+          "elevation": 10.249382824897772,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "c019fc882cd59394c4d8d77e1e6ca3cfd57c1bfd6637924bf568d0be2fca06df",
+          "elevation": 10.249382824897772,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    }
+  }
+}

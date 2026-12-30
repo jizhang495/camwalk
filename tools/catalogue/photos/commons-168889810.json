@@ -1,0 +1,113 @@
+{
+  "id": "commons-168889810",
+  "url": "https://commons.wikimedia.org/wiki/File:Downing_Site_-_geograph.org.uk_-_7857158.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7857158"
+  ],
+  "page": 168889810,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "7137914e41e1e5d6d7a6d851a20781d09f72a14ec7cee51a6703168596dafbec",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Downing_Site_-_geograph.org.uk_-_7857158.jpg/960px-Downing_Site_-_geograph.org.uk_-_7857158.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "frontages/fr07": {
+      "name": "Downing Site, Botany School extension beside the west vehicle gate",
+      "targets": [
+        "w40900612",
+        "n1448453287",
+        "n281450167",
+        "w131625069",
+        "w131625091",
+        "w3993098",
+        "w131636314"
+      ],
+      "cameraBlock": "B590-01",
+      "note": "North from the west footway at The Avenue. Fit the five-bay Botany corner and West Building join. The D013-A door is on the south face beside D-J. The source has straighter verticals and wider apparent returns than a single perspective fit. The south door and distant museum are approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [241.26,210.22],
+        "view": [242.42890478469855,199.28228261453475],
+        "heading": 6.1,
+        "pitch": 0.2739,
+        "vfov": 48.55,
+        "zoom": 1.7014199069787683,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 6.698261969801413
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "0ed4674a6c4f6bc21f7c322f80a80c1205158b8726db5b385ab6a566edb77d2b",
+          "elevation": 5.078261969801413,
+          "at": "2026-12-29T04:19:55.555Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "51c2daad502cf336346634cc484cb4bbe5a10ae375adab1ac37b0153303ea7ef",
+          "elevation": 5.078261969801413,
+          "at": "2026-12-29T04:39:48.481Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "7c1830fe1f7bd537fd6de4366223b9e88cde0eab329ea3f80f81479427bb36ce",
+          "elevation": 5.078261969801413,
+          "at": "2026-12-29T04:59:10.742Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.698261969801413
+        }
+      ],
+      "review": "fr07"
+    },
+    "frontages/fr-botany-4x": {
+      "name": "Botany extension, south door and stepped stone surround at 4×",
+      "targets": [
+        "w40900612",
+        "n1448453287",
+        "w131625091",
+        "n281450167"
+      ],
+      "cameraBlock": "B590-01",
+      "note": "Turn right from fr07 to D013-A. Check the broad stair and planters, depth of the stone portal and the three lights above it. Keep the open vehicle gate on the left for context. The photo shows this doorway near the right edge.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [241.26,210.22],
+        "view": [246.50874636285567,200.5530117607184],
+        "heading": 28.5,
+        "pitch": 0.071,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 6.698261969801413
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "a1d8a195f5da7d305d13cf87c1cd32f4d72064692629440816c97abaffac57d1",
+          "elevation": 5.078261969801413,
+          "at": "2026-12-29T04:20:08.355Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "a2ffcbf0c3e0ef58ffb303ef9e983be434d743c6de0cb0d83ab5c852d0f93ea0",
+          "elevation": 5.078261969801413,
+          "at": "2026-12-29T04:40:02.684Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "573ae055d56f37f7547dfc0c2d58d82653d1aafac7b7a0911eb74fe04cc548f2",
+          "elevation": 5.078261969801413,
+          "at": "2026-12-29T04:59:25.241Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.698261969801413
+        }
+      ],
+      "review": "fr07"
+    }
+  }
+}

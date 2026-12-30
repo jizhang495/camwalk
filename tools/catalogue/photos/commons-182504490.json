@@ -1,0 +1,193 @@
+{
+  "id": "commons-182504490",
+  "url": "https://commons.wikimedia.org/wiki/File:Jesus_Green,_Cambridge_-_geograph.org.uk_-_8219008.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8219008"
+  ],
+  "page": 182504490,
+  "photographer": "Alan Murray-Rust",
+  "date": "2025-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "f95d3dc702d54ec74e500c418905b5920e4264a49de9975fb9f8cb4fa2881f17",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Jesus_Green%2C_Cambridge_-_geograph.org.uk_-_8219008.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-k/kx01": {
+      "name": "Jesus Green toward Jesus Lock",
+      "targets": [
+        "w58535168",
+        "w143760224",
+        "w158220597",
+        "w3993002",
+        "w30335817",
+        "w242629373"
+      ],
+      "cameraBlock": "B417",
+      "note": "Northwest from the left grass verge. EXIF lens and GPS, adjusted for path edges, r474, r477 and the approach to Jesus Lock. Nearest stem r464 may be offset.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [415.37,-863.19],
+        "view": [405.25309372597394,-867.5083570304657],
+        "heading": 293.115,
+        "pitch": -0.052,
+        "vfov": 17.17,
+        "zoom": 5.082712671739617,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 2.7705662915855642
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "800e280033210ea7a262357305e778c7466d078fcae830a261e145124d9f1f7e",
+          "elevation": 1.1505662915855641,
+          "at": "2026-12-29T12:07:25.046Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "0e8ad8c9d597d0d9cea4c2e45855339c1ec0f9ec468bac285251ca83a3fe28f0",
+          "elevation": 1.1505662915855641,
+          "at": "2026-12-29T12:22:45.516Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 2.7705662915855642
+        },
+        {
+          "version": "land146",
+          "sha256": "f5a8db75682f072733128b2f727a7cf5995df212f4615df1da8b249e24743d10",
+          "elevation": 1.1505662915855641,
+          "at": "2026-12-29T12:38:24.505Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 2.7705662915855642
+        },
+        {
+          "version": "land147",
+          "sha256": "a82ee10213f39b302d84fc4a78f9fa7c9aa34ddabe45b2e1b8ba361987a4b5c5",
+          "elevation": 1.1505662915855641,
+          "at": "2026-12-29T12:51:32.834Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 2.7705662915855642
+        }
+      ],
+      "review": "kx01"
+    },
+    "streets-k/kx01-4x": {
+      "name": "Jesus Green toward Jesus Lock, 4×",
+      "targets": [
+        "w58535168",
+        "w143760224",
+        "w158220597",
+        "w3993002",
+        "w30335817",
+        "w242629373"
+      ],
+      "cameraBlock": "B417",
+      "note": "Same eye and direction. The 4× control is wider than this 86 mm-equivalent photograph. Compare the trunk flare, lanterns and distant bridge approach.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [415.37,-863.19],
+        "view": [405.25309372597394,-867.5083570304657],
+        "heading": 293.115,
+        "pitch": -0.052,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 2.7705662915855642
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "4e2ebbe3dd82564e927b40faa76e8451b9fc55bdb7012fd209112dbb85b56fd5",
+          "elevation": 1.1505662915855641,
+          "at": "2026-12-29T12:07:26.022Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "d9dc5d78a7bf3303b30d4cc7c5f38e363ab2272b257c9112fb0c99e0ab4f14ed",
+          "elevation": 1.1505662915855641,
+          "at": "2026-12-29T12:22:46.835Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 2.7705662915855642
+        },
+        {
+          "version": "land146",
+          "sha256": "0a30b204bf56f6fe553c805e199c5c9b9a47f6aa168a8cb3ca2b9cdf348ac0cd",
+          "elevation": 1.1505662915855641,
+          "at": "2026-12-29T12:38:25.460Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 2.7705662915855642
+        },
+        {
+          "version": "land147",
+          "sha256": "40065f269b7e9a9d9380623bc021a95df59d1e987789c211171d482123e51aaf",
+          "elevation": 1.1505662915855641,
+          "at": "2026-12-29T12:51:33.867Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 2.7705662915855642
+        }
+      ],
+      "review": "kx01"
+    },
+    "streets-k/kx01-step": {
+      "name": "Jesus Green toward Jesus Lock (approach)",
+      "targets": [
+        "w58535168",
+        "w143760224",
+        "w158220597",
+        "w3993002",
+        "w30335817",
+        "w242629373"
+      ],
+      "cameraBlock": "B417",
+      "note": "Northwest from the left grass verge. EXIF lens and GPS, adjusted for path edges, r474, r477 and the approach to Jesus Lock. Nearest stem r464 may be offset.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [414,-866.4],
+        "view": [404.1057031814327,-871.2065466258103],
+        "heading": 295.91,
+        "pitch": 0.136,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1120,660],
+        "eyeHeight": 1.62,
+        "eyeY": 2.7624969983100893
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "6babb3769e20b59c7434a97fcce7b8f5c13205ce846cb73af9721fdb391ce8ac",
+          "elevation": 1.1424969983100892,
+          "at": "2026-12-29T12:19:02.352Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "9cd10b1ff62fafbdecc16dc099a4867a4604a03a2ddad5040ae0fdd07130cd58",
+          "elevation": 1.1424969983100892,
+          "at": "2026-12-29T12:25:52.379Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 2.7624969983100893
+        },
+        {
+          "version": "land146",
+          "sha256": "db69d58911f27db0248e5823bcff5cfb3105366ce0a98009af163865104e7c97",
+          "elevation": 1.1424969983100892,
+          "at": "2026-12-29T12:42:06.051Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 2.7624969983100893
+        },
+        {
+          "version": "land147",
+          "sha256": "e9fb1593e45583aab0caeb289287691cfb19e16b97076e1bc953d95a5684d91c",
+          "elevation": 1.1424969983100892,
+          "at": "2026-12-29T12:52:45.983Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 2.7624969983100893
+        }
+      ],
+      "review": "kx01"
+    }
+  }
+}

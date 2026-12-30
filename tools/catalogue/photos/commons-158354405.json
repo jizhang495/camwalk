@@ -1,0 +1,186 @@
+{
+  "id": "commons-158354405",
+  "url": "https://commons.wikimedia.org/wiki/File:Gonville_and_Caius_College_-_The_Gate_of_Honour_and_Flanking_Walls_-_geograph.org.uk_-_7254894.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7254894"
+  ],
+  "page": 158354405,
+  "photographer": "Andrew Abbott",
+  "date": "2022-06-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "e081e095f037244ab736448db96da7ad1df999c741bd520c6e14d98564f24d6c",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Gonville_and_Caius_College_-_The_Gate_of_Honour_and_Flanking_Walls_-_geograph.org.uk_-_7254894.jpg/960px-Gonville_and_Caius_College_-_The_Gate_of_Honour_and_Flanking_Walls_-_geograph.org.uk_-_7254894.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "architecture/honour-east": {
+      "name": "Gonville and Caius College, Gate of Honour from east",
+      "targets": [
+        "w137017447",
+        "w137017535",
+        "w3993019",
+        "w28344989"
+      ],
+      "cameraBlock": "B504-06",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-29.25,-178.23],
+        "view": [-38.71816229704338,-183.82945557325408],
+        "heading": 300.6,
+        "pitch": 0.25,
+        "vfov": 77,
+        "zoom": 0.9646622335000666,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.57773380935192
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "59581dc75ccfff6ee3b561f429797dc80f2596b564d6b52858778e39ee98b5ed",
+          "elevation": 3.95773380935192,
+          "at": "2026-12-28T23:09:37.440Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "19bd68ee3a23c81ee15f2b1270c1555f9fc56f518ed85e7435cd10e7621317e9",
+          "elevation": 3.95773380935192,
+          "at": "2026-12-28T23:16:34.432Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "f710d894b6d36b27dca9d12cd6d26db0511d39de270736529de15a04b6108564",
+          "elevation": 3.95773380935192,
+          "at": "2026-12-28T23:35:22.998Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "02e692d205644d16b104430fec26dbe149863bea435632f60a7aa7c49e8a79df",
+          "elevation": 3.95773380935192,
+          "at": "2026-12-29T00:01:57.304Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "08617a1246792823bbae35173dc7aeec7282a6da5cb84acb87025f5d9e96821d",
+          "elevation": 3.95773380935192,
+          "at": "2026-12-29T00:27:42.040Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "7961732dc99384fa617293081cefc9a249a14d68cefdfcdc96c6ef2afaf5b879",
+          "elevation": 3.95773380935192,
+          "at": "2026-12-29T00:33:15.612Z"
+        }
+      ],
+      "review": "honour"
+    },
+    "architecture/honour-wide": {
+      "name": "Gonville and Caius College, Gate of Honour from east",
+      "targets": [
+        "w137017447",
+        "w137017535",
+        "w3993019",
+        "w28344989"
+      ],
+      "cameraBlock": "B504-06",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-28,-176.6],
+        "view": [-36.66811828967394,-183.37227622858225],
+        "heading": 308,
+        "pitch": 0.14,
+        "vfov": 73,
+        "zoom": 1.0369829087961406,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.699970915317534
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "7f09b830ae32db0dacc7b978844c5534fd07190c7ab2620171fd6ddd4413b941",
+          "elevation": 4.079970915317534,
+          "at": "2026-12-28T23:46:43.940Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "dc973a9354df8713fead3a9fd1a76d219f3d88eb865842a4e263c41e7658793c",
+          "elevation": 4.079970915317534,
+          "at": "2026-12-29T00:02:26.785Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "cfa2c873aec3148fa0e0ab10d6c4ba86499c1fe1dcfadb91419398926346f0ec",
+          "elevation": 4.079970915317534,
+          "at": "2026-12-29T00:27:43.057Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "c4e3eeae812a173ce3a3801d9bf159a96851e4e87a30300b89fea39b4b2369e4",
+          "elevation": 4.079970915317534,
+          "at": "2026-12-29T00:32:47.850Z"
+        }
+      ],
+      "review": "honour"
+    },
+    "landmarks/honour-east": {
+      "name": "Gonville and Caius College, Gate of Honour from east",
+      "targets": [
+        "w137017447"
+      ],
+      "cameraBlock": "B504-06",
+      "status": "Photo reference",
+      "reference": "honour-east",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-29.25,-178.23],
+        "view": [-38.71816229704338,-183.82945557325408],
+        "heading": 300.6,
+        "pitch": 0.25,
+        "vfov": 77,
+        "zoom": 0.9646622335000666,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.57773380935192
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "78516c3c6991fdb12619761fd178510859eb86a3d2ce831983e402695fbafe72",
+          "elevation": 3.95773380935192,
+          "at": "2026-12-28T20:53:44.206Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "47dd7f76a85ec8515cae4ab867bbe573704f01a5e61b00d966df20a85f02962c",
+          "elevation": 3.95773380935192,
+          "at": "2026-12-28T20:57:16.198Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "99a28aa6ab5b2e274f96db98df6bb0e1982730f08841f0c7277029aa2dae39b9",
+          "elevation": 3.95773380935192,
+          "at": "2026-12-28T21:18:16.503Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "15350698a8236e2d818782b23e783198ab1e4d4331434dedaab1f4d6b1f73ae7",
+          "elevation": 3.95773380935192,
+          "at": "2026-12-28T21:31:02.623Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "59581dc75ccfff6ee3b561f429797dc80f2596b564d6b52858778e39ee98b5ed",
+          "elevation": 3.95773380935192,
+          "at": "2026-12-28T21:45:37.382Z"
+        }
+      ],
+      "review": {
+        "observation": "The scooped niches, incised slopes, fluted capitals and curved cap now read distinctly at 1×. The east view confirms better shading and the absence of the earlier UV streak. Small structures remain more regular than the weathered carvings. The 4× crop revealed two triangular patches immediately above the arch where the spandrels ended short of the centre line."
+      }
+    }
+  }
+}

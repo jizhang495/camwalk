@@ -1,0 +1,134 @@
+{
+  "id": "commons-50916155",
+  "url": "https://commons.wikimedia.org/wiki/File:19,_Trinity_Street.jpg",
+  "page": 50916155,
+  "photographer": "Magnus Manske",
+  "date": "2016-08-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "c3f511c46e86fa14f148430e9c2ed0d569fb56d79639c40495b91f4ad528b815",
+  "repoPath": "client/public/trinity/19.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "cambridgewalks/jx-tr19": {
+      "name": "TOAST and the Heffers passage, 19 Trinity Street",
+      "targets": [
+        "w1288648573"
+      ],
+      "cameraBlock": "B484",
+      "note": "Supplemental, east side. The free fit was inside Reiss. From the facing pavement the lower edges clip and the dormers sit lower. Compare the central pediment, red dressings and both tiers of sashes. Preserve the later TOAST glazing and the closed passage.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [44.1,-324.7],
+        "view": [55.06061402841445,-325.6300215697092],
+        "heading": 85.15,
+        "pitch": 0.4613,
+        "vfov": 81.24,
+        "zoom": 0.8946235642730905,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.671306506450681
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "27446b672ecfb5b4596c86c80947031520943dd2cc42f98fd9b80201796d954a",
+          "elevation": 4.051306506450681,
+          "at": "2026-12-29T09:24:49.227Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "379ef3079870cba6b995046a91d300833a63f1b3dbaec2e9bb23bd3fa953f3c2",
+          "elevation": 4.051306506450681,
+          "at": "2026-12-29T10:26:02.634Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 5.671306506450681
+        }
+      ],
+      "review": "jx-tr19"
+    },
+    "cambridgewalks/jx-tr19-4x": {
+      "name": "TOAST, 19 Trinity Street · central dormer and scalloped parapet, 4×",
+      "targets": [
+        "w1288648573"
+      ],
+      "cameraBlock": "B484",
+      "note": "Same feet. Aim at the estimated central dormer foot and parapet curve 11 m above the shop datum. Check the sash, stonework, roof junction and daylight between stacks. The crown is above the existing upper photo crop.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [44.1,-324.7],
+        "view": [55.091892080516836,-325.1222658999627],
+        "heading": 87.8,
+        "pitch": 0.8702,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.671306506450681
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "0a53141ef858a040038e6ed3d0c9292b285a2e6d1a39708084e1e0ad86ba0e50",
+          "elevation": 4.051306506450681,
+          "at": "2026-12-29T09:25:03.873Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "62421d071201ac32fa023ceff0af2311bf760af18443d7d21d9b9bcd2c0a0c15",
+          "elevation": 4.051306506450681,
+          "at": "2026-12-29T10:26:03.669Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 5.671306506450681
+        }
+      ],
+      "review": "jx-tr19"
+    },
+    "entrances/en-toast-door": {
+      "name": "TOAST, 19 Trinity Street, existing approach control",
+      "targets": [
+        "w1288648573"
+      ],
+      "cameraBlock": "B484",
+      "control": true,
+      "optics": "Optics",
+      "source": {
+        "date": "unknown"
+      },
+      "camera": {
+        "pos": [47.43,-324.25],
+        "view": [58.22366451054625,-326.3705674791844],
+        "heading": 78.885,
+        "pitch": 0.1,
+        "vfov": 68,
+        "zoom": 1.137609042464051,
+        "viewSize": [1152,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.621104845351005
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "2819a9c945ebcd8cc5ea0dab5e77df3cdd9c17cf79de5686b0bb28f959ff211b",
+          "elevation": 4.001104845351005,
+          "at": "2026-12-29T03:37:40.099Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "16189906655b6fcfd4ebb7d7cf2f204ab1824a9d1138beb0078f68e98f976f85",
+          "elevation": 4.001104845351005,
+          "at": "2026-12-29T03:50:50.224Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "f29f930c46638c8aae2d9d3b0ef350849569104b15d8c9f98781d612b3f3dc34",
+          "elevation": 4.001104845351005,
+          "at": "2026-12-29T04:07:04.867Z"
+        }
+      ],
+      "review": "en-toast"
+    }
+  }
+}
