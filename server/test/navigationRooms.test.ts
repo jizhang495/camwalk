@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import R from '@dimforge/rapier3d-compat'
-import { city } from '../../client/src/geo'
+import { city, type Vec2 } from '../../client/src/geo'
 import { entranceViews, sharedEntrances } from '../../client/src/geo/indoorStops'
 import { crippsApproach, landmarkSites } from '../../client/src/geo/landmarkSites'
 import { addressLabels, physicalPosition, sites } from '../../client/src/geo/mapLabels'
@@ -27,12 +27,20 @@ test('Indoor destinations keep their pins and face the shared gate without inher
   for (const { entrance, rooms } of sharedEntrances) {
     for (const [id] of rooms) assert.equal(exteriorStops.find((s) => s.id === id)?.gate.name, entrance, id)
   }
+  // Several rooms and aliases lead to the same gate from King's Parade.
+  const walked = new Set<string>()
+  function walkToGate(pos: Vec2, name: string) {
+    const key = pos.join(',')
+    if (walked.has(key)) return
+    assertGuidedWalk(destinations.parade, pos, 5.5, name)
+    walked.add(key)
+  }
   for (const { name, pos, aliases } of entranceViews) {
     const gate = resolveWaypoint(name)!
     assert.deepEqual(gate.pos, pos, name)
     assert.deepEqual(streetViews.find((v) => v.name === name)?.pos, pos, name)
     for (const alias of aliases) assert.deepEqual(resolveWaypoint(alias), gate, alias)
-    assertGuidedWalk(destinations.parade, pos, 5.5, name)
+    walkToGate(pos, name)
   }
   for (const { name, aliases, pin, gate } of exteriorStops) {
     const place = resolveWaypoint(name)!
@@ -77,7 +85,7 @@ test('Indoor destinations keep their pins and face the shared gate without inher
     const gate = resolveWaypoint(entrance)!
     assert.deepEqual(place.pos, gate.pos, room)
     assert.deepEqual(publicApproach(physicalPosition(gate)), gate.pos, entrance)
-    assertGuidedWalk(destinations.parade, gate.pos, 5.5, room)
+    walkToGate(gate.pos, room)
   }
   assert.notDeepEqual(resolveWaypoint('Blue Boar Court')?.pos, resolveWaypoint('Trinity Great Gate')?.pos)
   assert.notDeepEqual(
