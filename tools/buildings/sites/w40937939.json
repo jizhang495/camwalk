@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "accessible", "priority": "destination" },
   "frontages": [
     {
       "name": "John Lewis & Partners",

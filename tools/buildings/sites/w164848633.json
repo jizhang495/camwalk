@@ -1,4 +1,5 @@
 {
+  "assessment": { "exterior": "detailed", "priority": "landmark" },
   "frontages": [
     {
       "name": "King’s College Chapel · east window",

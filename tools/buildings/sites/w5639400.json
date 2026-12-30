@@ -1,4 +1,5 @@
 {
+  "assessment": { "exterior": "detailed", "materials": "customised", "priority": "destination" },
   "frontages": [
     {
       "name": "Cambridge Railway Station",

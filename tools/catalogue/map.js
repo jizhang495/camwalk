@@ -27,13 +27,14 @@ function shape(rings, closed = true) {
 for (const d of ds) Object.assign(d, shape(d.rings))
 const byId = Object.fromEntries(ds.map((d) => [d.id, d]))
 // A survey footprint remains discoverable by ID even without an imported outline.
-const houses = data.records.map(([id, block, name, uses, source, evidence, rings]) => ({
+const houses = data.records.map(([id, block, name, uses, source, evidence, rings, progress]) => ({
   id,
   block,
   name,
   labels: uses.length ? uses : ['unknown'],
   source,
   evidence,
+  progress,
   ...(rings ? shape(rings) : {}),
 }))
 const footprints = new Map(houses.map((g) => [g.id, g]))
@@ -265,6 +266,22 @@ function legend(district) {
     )
     .join('')
 }
+function coverage(g) {
+  const t = data.coverage[g?.id ?? 'all']
+  if (!t.game) return t.survey ? '<small>All footprints here are survey only.</small>' : ''
+  const scope = !g ? 'Citywide' : g.district ? 'Block' : 'District'
+  const ratio = (n) => num(n) + ' / ' + num(t.game)
+  return `<div class="summary">
+    <div class="tag">${scope} · game footprints</div>
+    <dl class="uses">
+      <dt>Dedicated modules</dt><dd>${ratio(t.modules)}</dd>
+      <dt>Matched photos</dt><dd>${ratio(t.matched)}</dd>
+      <dt>Assessed</dt><dd>${ratio(t.assessed)}</dd>
+      <dt>Verified exteriors</dt><dd>${ratio(t.verified)}</dd>
+    </dl>
+    ${t.survey ? '<small>Excluded from coverage · ' + count(t.survey) + ' (survey only)</small>' : ''}
+  </div>`
+}
 function breakdown(g) {
   if (!g.members.length) return ''
   const totals = new Map()
@@ -307,6 +324,27 @@ function reservation(block, feature) {
   }
   return `<small>${links.join(' · ')}</small>`
 }
+function buildingProgress([dedicated, measured, siteRecord, evidence, assessment]) {
+  const source = {
+    'camera-matched': 'Camera-matched photo',
+    sourced: 'Source linked',
+    missing: 'No linked evidence',
+  }
+  const rating = (key) => {
+    const value = assessment?.[key]
+    return value ? esc(value[0].toUpperCase() + value.slice(1)) : 'Unassessed'
+  }
+  return `<dl class="uses">
+    <dt>Model</dt><dd>${dedicated ? 'Dedicated module' : 'No dedicated module'}</dd>
+    <dt>LiDAR height</dt><dd>${measured ? 'Available' : 'Unavailable'}</dd>
+    <dt>Site record</dt><dd>${siteRecord ? 'Present' : 'None'}</dd>
+    <dt>Evidence</dt><dd>${source[evidence]}</dd>
+    <dt>Exterior</dt><dd>${rating('exterior')}</dd>
+    <dt>Interior</dt><dd>${rating('interior')}</dd>
+    <dt>Materials</dt><dd>${rating('materials')}</dd>
+    <dt>Priority</dt><dd>${rating('priority')}</dd>
+  </dl>`
+}
 function building(g) {
   const type = g.id.startsWith('w') ? 'way' : 'relation'
   const osm = 'https://www.openstreetmap.org/' + type + '/' + g.id.slice(1).split('.')[0]
@@ -316,6 +354,7 @@ function building(g) {
     ${g.labels.map((key) => esc(useName(key))).join(' · ')}
     ${g.evidence ? '<small>' + esc(g.evidence) + '</small>' : ''}
     <small>${g.source === 'survey' ? 'Survey only' : 'Game footprint'} · ${link(osm, 'OpenStreetMap')}</small>
+    ${g.progress ? buildingProgress(g.progress) : ''}
     ${g.p ? '' : '<small>Showing the parent block. No outline loaded for this footprint.</small>'}
   </div>`
 }
@@ -328,8 +367,7 @@ function description(g) {
     ${house ? building(house) : ''}
     ${reservation(g, house)}
     ${g.description ? '<p>' + esc(g.description) + '</p>' : ''}
-    ${g.review ? '<p class="review"><strong>Needs review</strong> · ' + esc(g.review) + '</p>' : ''}
-    ${breakdown(g)}`
+    ${g.review ? '<p class="review"><strong>Needs review</strong> · ' + esc(g.review) + '</p>' : ''}`
 }
 function select(g, fly = false, hash = g?.id || '') {
   house = g?.block ? g : null
@@ -340,13 +378,15 @@ function select(g, fly = false, hash = g?.id || '') {
   const intro =
     '<div class="tag">Contributor map</div><h2>Explore the blocks</h2><p>Click a block for its primary use and district. Zoom in and click a building to see its own uses. Try <a href="#barton">Barton Road</a> or <a href="#D01">City Centre</a>.</p>'
   let details = intro
-  if (g) {
-    details = b
-      ? description(g)
-      : `<div class="tag">${esc(g.id)} · ${(g.hectares / 100).toFixed(2)} km²</div>
+  if (b) details = description(g)
+  else if (g)
+    details = `<div class="tag">${esc(g.id)} · ${(g.hectares / 100).toFixed(2)} km²</div>
          <h2>${esc(g.name)}</h2>
          <small>${blocks.filter((u) => u.district === g.id).length} blocks · ${count(g.footprints)}</small>
          <p>${esc(g.note)}</p>`
+  details += coverage(g)
+  if (b) details += breakdown(g)
+  if (g) {
     details += `<div class="row"><button id="fit">Fit ${b ? 'block' : 'district'}</button>
       <button id="back">Full map</button></div>`
   }

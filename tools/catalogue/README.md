@@ -13,9 +13,24 @@ Use [photographs and matched cameras](PHOTOS.md) to review earlier work. For exa
 | `npm run districts -- --category college` | Blocks whose primary use is college |
 | `npm run districts -- --find "Mill Road"` | Matching places, footprints and ways |
 | `npm run districts -- --find r1735863.2` | One exact part of Roman Courts |
+| `npm run districts -- --progress` | Citywide coverage and one row per district |
+| `npm run districts -- --progress D02` | District totals and its blocks |
+| `npm run districts -- --progress B395-03` | St Edmund’s College and its individual footprints |
+| `npm run districts -- --progress --category college` | Compare college blocks |
+| `npm run districts -- --progress w147318813` | Assessment and source coverage for one building |
 | `npm run catalogue:check` | Check IDs, categories, area totals and game footprint assignments |
 
-The map and both tables (`blocks.tsv` and `buildings.tsv`) work offline. Each footprint has one row. Check the `Source` column before starting a model. Only `game` IDs can have a building module and site record. For a `survey` ID, coordinate the map import first. Keep generated outputs in ignored `test-results/`.
+The map and tables work offline. Check the `Source` column in `buildings.tsv` before starting a model. Only `game` IDs can have a building module and site record. For a `survey` ID, coordinate the map import first. Keep generated outputs in ignored `test-results/`.
+
+## Track progress
+
+Run `npm run districts` to update the map, `blocks.tsv`, `buildings.tsv` and `progress.tsv`. The last file summarises the city, districts and blocks. Each game footprint counts once, even with several uses or camera angles. Survey-only footprints are listed separately. Percentages use the game count and stay blank where it is zero.
+
+- **Dedicated module** comes from the model camera inventory checked against `blocks/<id>.ts`. Some landmarks and streets use shared renderers. **LiDAR** means a height estimate is available.
+- **Site record** indicates an individual JSON file. **Sourced** counts records with a frontage source, photographic reference or linked view. **Matched** is the subset with a camera targeting this footprint. Context, reused supporting citations, excluded angles and walking or zoom controls alone do not qualify.
+- **Assessed** counts footprints with an explicit exterior, interior or materials rating. Priority alone does not count. **Exterior verified** requires a contributor’s judgement. A model, a photograph and a verification date alone never imply a pass.
+
+For example, filter `buildings.tsv` for `Source = game`, a college use and a blank `Exterior` to find unassessed college buildings. Record [only the attributes you checked](../buildings/README.md#assess-a-building). The map shows missing ratings as unassessed. There is no combined completion score.
 
 ## Edit the catalogue
 

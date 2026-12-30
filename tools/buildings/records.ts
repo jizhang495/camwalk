@@ -8,16 +8,24 @@ import { regionalHeight } from '../../client/src/geo/regionalHeights'
 import heights from '../../client/src/geo/heights.json'
 import { views } from '../blocks/views'
 import { buildingOwners } from '../catalogue/catalogue.mjs'
-import { photoIndex, viewKey } from '../catalogue/photos.mjs'
+import { photoIndex } from '../catalogue/photos.mjs'
 import { landmarks } from '../../client/src/geo/walkingRoute'
 import { streetPreview } from '../../client/src/geo/previews'
 import { nearest } from '../../client/src/three/streetPlan'
 import { normalize } from './search'
+import {
+  readSiteNotes,
+  siteEvidence,
+  validSource,
+  type Assessment,
+  type Frontage,
+  type Photo,
+} from './siteNotes'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 export { normalize, searchBuildings } from './search'
+export { parseSiteNotes, type Frontage } from './siteNotes'
 
 const blockDir = new URL('../../client/src/three/blocks/', import.meta.url)
-const sitesDir = new URL('./sites/', import.meta.url)
 const sources = {
   osm: {
     url: city.source,
@@ -39,15 +47,6 @@ const sources = {
   },
 }
 
-export type Frontage = { name: string; source: string; windows?: string; address?: string }
-type Photo = { url: string; photographer?: string; date?: string; description?: string }
-type SiteNotes = {
-  frontages?: Frontage[]
-  references?: Photo[]
-  photoViews?: string[]
-  issues?: string[]
-  lastVerified?: string
-}
 type Block = {
   path: string
   pos: Vec2
@@ -72,6 +71,7 @@ export type BuildingRecord = Feature & {
   model: Block | null
   references: string[]
   photos?: Photo[]
+  assessment?: Assessment
   confidence: {
     footprint: 'mapped'
     address: 'mapped' | 'unknown'
@@ -82,76 +82,6 @@ export type BuildingRecord = Feature & {
   approaches: { name: string; address?: string; image?: string; pos: Vec2; view: Vec2; pitch: number }[]
   issues: string[]
   lastVerified: string | null
-}
-
-function validSource(url: string) {
-  const source = new URL(url)
-  return ['https:', 'http:'].includes(source.protocol) && !source.username && !source.password
-}
-
-function nonempty(value: unknown): value is string {
-  return typeof value === 'string' && value.trim().length > 0
-}
-
-function validDate(date: string) {
-  return (
-    nonempty(date) &&
-    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-    Number.isFinite(Date.parse(date)) &&
-    new Date(date).toISOString().slice(0, 10) === date
-  )
-}
-
-// A contributor can describe a single building without replacing any map or survey fields.
-export function parseSiteNotes(text: string): SiteNotes {
-  const notes: SiteNotes = JSON.parse(text)
-  const allowed = ['frontages', 'references', 'photoViews', 'issues', 'lastVerified']
-  assert(
-    Object.keys(notes).every((field) => allowed.includes(field)),
-    'Unexpected building field'
-  )
-  if (notes.photoViews !== undefined) {
-    const links = notes.photoViews
-    assert(
-      Array.isArray(links) && links.length && links.every((id) => typeof id === 'string' && viewKey.test(id)),
-      'Invalid photo view'
-    )
-    assert.equal(new Set(links).size, links.length, 'Duplicate photo view')
-  }
-  // A street view can document several buildings without establishing a tenant.
-  if (notes.frontages !== undefined || !notes.photoViews)
-    assert(Array.isArray(notes.frontages) && notes.frontages.length, 'Include at least one sourced frontage')
-  for (const f of notes.frontages ?? []) {
-    assert(
-      Object.keys(f).every((field) => ['name', 'source', 'windows', 'address'].includes(field)),
-      'Unexpected frontage field'
-    )
-    assert(
-      nonempty(f.name) && nonempty(f.source) && validSource(f.source),
-      'Invalid frontage name or source URL'
-    )
-    if (f.windows !== undefined) assert(nonempty(f.windows), 'Invalid window description')
-    if (f.address !== undefined) assert(nonempty(f.address), 'Invalid frontage address')
-  }
-  if (notes.references !== undefined) {
-    assert(Array.isArray(notes.references), 'Expected an array of photographic references')
-    for (const photo of notes.references) {
-      assert(
-        Object.keys(photo).every((key) => ['url', 'photographer', 'date', 'description'].includes(key)),
-        'Unexpected photograph field'
-      )
-      assert(nonempty(photo.url) && validSource(photo.url), 'Invalid photograph URL')
-      if (photo.photographer !== undefined) assert(nonempty(photo.photographer), 'Invalid photographer')
-      if (photo.description !== undefined) assert(nonempty(photo.description), 'Invalid photograph description')
-      if (photo.date !== undefined)
-        assert(validDate(photo.date), 'Expected a real photograph date (YYYY-MM-DD)')
-    }
-  }
-  if (notes.issues !== undefined)
-    assert(Array.isArray(notes.issues) && notes.issues.every(nonempty), 'Invalid issues')
-  if (notes.lastVerified !== undefined)
-    assert(validDate(notes.lastVerified), 'Expected a real verification date (YYYY-MM-DD)')
-  return notes
 }
 
 // Preserve the one-metre roof profile, including its map origin. A missing profile
@@ -229,17 +159,8 @@ export async function loadCatalogue({ includeRegion = false } = {}) {
   const surveys = new Map(Object.entries(heights))
   const files = (await readdir(blockDir)).filter(blockFile)
   assert.deepEqual(files.sort(), views.map((v) => v.id + '.ts').sort(), 'Run npm run blocks -- --write')
-  const notes = new Map<string, SiteNotes>()
-  for (const filename of await readdir(sitesDir)) {
-    if (!filename.endsWith('.json')) continue
-    const id = filename.slice(0, -5)
-    assert(buildingFootprints.has(id), 'Unmapped building ' + filename)
-    try {
-      notes.set(id, parseSiteNotes(await readFile(new URL(filename, sitesDir), 'utf8')))
-    } catch (error) {
-      throw new Error(filename + ': ' + error)
-    }
-  }
+  const notes = await readSiteNotes()
+  for (const id of notes.keys()) assert(buildingFootprints.has(id), 'Unmapped building ' + id + '.json')
   for (const id of [...surveys.keys(), ...views.map((v) => v.id)])
     assert(buildingFootprints.has(id), 'Unmapped ID ' + id)
   // Bound peak memory when importing thousands of models and reading their source.
@@ -280,16 +201,13 @@ export async function loadCatalogue({ includeRegion = false } = {}) {
       return [{ name, address, image: streetPreview(shot.name)?.src, pos, view, pitch }]
     })
     const photos = evidence?.references?.slice() ?? []
-    for (const ref of evidence?.photoViews ?? []) {
-      const match = photographs.get(ref)
-      assert(match && match.view.targets.includes(id), 'Missing or misassigned photo ' + ref + ' for ' + id)
-      const { photo } = match
+    for (const { photo, view } of siteEvidence(id, evidence, photographs).views) {
       if (!photos.some((p) => p.url === photo.url))
         photos.push({
           url: photo.url,
           photographer: photo.photographer,
           date: photo.date,
-          description: match.view.name,
+          description: view.name,
         })
     }
     const references = [
@@ -325,6 +243,7 @@ export async function loadCatalogue({ includeRegion = false } = {}) {
       model: block?.model ?? null,
       references,
       photos: photos.length ? photos : undefined,
+      assessment: evidence?.assessment,
       frontages,
       approaches,
       confidence: {
