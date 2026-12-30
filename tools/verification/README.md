@@ -1,5 +1,8 @@
 # Independent street review
 
+For historical comparisons, [recover a photograph and its game camera](../catalogue/PHOTOS.md).
+Replayed development views stay separate from the independent sample.
+
 Use a fresh set of cameras to check street details at eye level. The [fixed survey](../streets/README.md) remains a separate regression check with its original 66° camera, grades and output directory.
 
 ## Capture

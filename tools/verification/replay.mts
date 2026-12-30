@@ -45,8 +45,11 @@ export async function writeComparison(
     archive.sites.map(async ({ id, lat, lon, heading }, index) => {
       const shot = archive.frames.find((f) => f.id === id)!
       assert.equal(frames[index].id, id)
-      for (const key of ['fov', 'aspect', 'eyeHeight'] as const)
-        assert(Math.abs(shot.camera[key] - frames[index].camera[key]) < 0.001, id + ' mismatched ' + key)
+      for (const key of ['fov', 'aspect', 'eyeHeight'] as const) {
+        const before = shot.camera[key]
+        const after = frames[index].camera[key]
+        assert(before !== null && after !== null && Math.abs(before - after) < 0.001, id + ' mismatched ' + key)
+      }
       const rows: { id: string; source: string; notes: string }[] = JSON.parse(
         await read('baseline/' + regions[id[2]] + '.json')
       )

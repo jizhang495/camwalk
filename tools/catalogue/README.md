@@ -4,6 +4,8 @@ Use the catalogue to find a place, reserve its full footprint IDs and coordinate
 
 Run `npm run districts` and open `test-results/districts/index.html`. Select a district, block or building, or search by name or full ID. A link ending in `#w147318813` opens St Edmund’s College Chapel. **Draft reservation** prepares an issue for you to review. See [Contributing](../../docs/contributing.md#reserve-your-work).
 
+Use [photographs and matched cameras](PHOTOS.md) to review earlier work. For example, `npm run photos -- B212` lists the views associated with the block around Walton Way.
+
 | Command | Result |
 | --- | --- |
 | `npm run districts -- D02` | Blocks in Eddington & the Hill Colleges |
