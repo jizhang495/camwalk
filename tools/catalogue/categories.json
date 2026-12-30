@@ -1,0 +1,66 @@
+{
+  "residential": {
+    "name": "Residential",
+    "colour": "#edc797"
+  },
+  "college": {
+    "name": "College",
+    "colour": "#8c88ce"
+  },
+  "university": {
+    "name": "University",
+    "colour": "#759fd6"
+  },
+  "school": {
+    "name": "School",
+    "colour": "#a5c5e2"
+  },
+  "retail": {
+    "name": "Retail & food",
+    "colour": "#de8278"
+  },
+  "office": {
+    "name": "Offices",
+    "colour": "#a78b76"
+  },
+  "industry": {
+    "name": "Industrial",
+    "colour": "#a39dad"
+  },
+  "civic": {
+    "name": "Civic & culture",
+    "colour": "#d593bd"
+  },
+  "faith": {
+    "name": "Worship",
+    "colour": "#b06899"
+  },
+  "health": {
+    "name": "Health",
+    "colour": "#c97b50"
+  },
+  "leisure": {
+    "name": "Leisure & hotels",
+    "colour": "#c591b9"
+  },
+  "sportsground": {
+    "name": "Sports ground",
+    "colour": "#43ada1"
+  },
+  "green": {
+    "name": "Green space",
+    "colour": "#90be83"
+  },
+  "transport": {
+    "name": "Transport",
+    "colour": "#829ca4"
+  },
+  "farm": {
+    "name": "Farm",
+    "colour": "#c8bb59"
+  },
+  "utilities": {
+    "name": "Utilities",
+    "colour": "#deac4e"
+  }
+}
