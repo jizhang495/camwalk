@@ -21,7 +21,7 @@ Export one GLB and JSON manifest per building to test-results/building-export/.
 Use --material-colors for engines without vertex colours (separate material-colors/ directory).
 Use --check-all to validate every bespoke building without saving the GLBs.
 Without arguments, export ${demo.join(', ')}. Keep part suffixes such as r10603420.2.
-Find IDs with npm run areas. Requires Chrome and the installed project dependencies.`
+Find IDs with npm run districts -- --find <name>. Requires Chrome and the installed project dependencies.`
 
 function selection(args) {
   if (!args.length) return demo
