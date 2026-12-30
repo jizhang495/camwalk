@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Modish",
@@ -33,6 +34,9 @@
     "commons-125542010#frontages/fr-green",
     "commons-125542010#frontages/fr-green-4x",
     "commons-155826779#entrances/en-modish",
-    "commons-155826779#frontages/fr-modish"
+    "commons-155826779#frontages/fr-modish",
+    "ref-0a0bb689f738fe4c#shop-windows/modish",
+    "ref-a37632c18819f16a#shop-windows/laird-hatters",
+    "ref-da8c23b312bab496#shop-windows/oliver-brown"
   ]
 }

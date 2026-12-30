@@ -1,0 +1,48 @@
+{
+  "id": "ref-0a0bb689f738fe4c",
+  "url": "https://www.modishonline.co.uk/img/modish-cambridge.webp",
+  "photographer": "Modish",
+  "sha256": "2287aacada3a93245ca8b222ee881c5c8a73ed5b7b9b7a05313e7af30033f3f0",
+  "width": 700,
+  "height": 525,
+  "views": {
+    "shop-windows/modish": {
+      "name": "Modish, 3 Green Street",
+      "targets": [
+        "w1288644219"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Original comparison framed at 900 × 654 against a 700 × 525 source.",
+      "camera": {
+        "pos": [149.97525,-318.73369],
+        "view": [148.33794,-321.52955],
+        "heading": 329.64593038672893,
+        "pitch": -0.029,
+        "vfov": 54.31203516522182,
+        "zoom": 1.4958802098359691,
+        "viewSize": [900,654],
+        "eyeHeight": 1.68,
+        "eyeY": 6.021861317205567
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "85b1d590378835ebbcb59f2b883c1a5323638d1880c672e71514af8c9daf39fa",
+          "elevation": 4.341861317205567,
+          "at": "2026-12-29T23:08:28.653Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "203de05e05fda36d47b6b0f1b3e40e2e5e69952f1be96cbe48e5daa66a10fdcc",
+          "elevation": 4.341861317205567,
+          "at": "2026-12-29T23:17:04.609Z"
+        }
+      ],
+      "review": {
+        "observation": "The shoe displays and white shelving follow the retailer’s photography. The till and bench positions are estimated. The lettering remains on the window."
+      }
+    }
+  }
+}

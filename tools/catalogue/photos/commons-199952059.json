@@ -156,6 +156,119 @@
           "at": "2026-12-28T20:12:48.507Z"
         }
       ]
+    },
+    "shop-windows/aesop": {
+      "name": "Aēsop, 35 Trinity Street",
+      "targets": [
+        "w1288738592"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [53.09,-276],
+        "view": [46.12,-272.14],
+        "heading": 241.02222793760063,
+        "pitch": 0.424,
+        "vfov": 72.72767305335339,
+        "zoom": 1.04215351111795,
+        "viewSize": [640,960],
+        "eyeHeight": 1.68,
+        "eyeY": 5.8406250518560405
+      },
+      "captures": [
+        {
+          "version": "five-base",
+          "sha256": "37bcd10df29d0d810b038ca42de25f4fb9a9b86c53cd9921293d39ec2e74ad04",
+          "elevation": 4.160625051856041,
+          "at": "2026-12-29T22:42:13.150Z"
+        },
+        {
+          "version": "nine",
+          "sha256": "e1c292f78086a48397515123f014365e490e2b9062cc7ba5439d8f95da87d154",
+          "elevation": 4.160625051856041,
+          "at": "2026-12-29T22:41:27.152Z"
+        }
+      ],
+      "review": {
+        "observation": "Look past the planted window seat towards the tester table, bottle shelves and washbasins."
+      }
+    },
+    "shop-windows/angel-court": {
+      "name": "Angel Court, shared wall behind 35–37 Trinity Street",
+      "targets": [
+        "w680923107"
+      ],
+      "cameraBlock": "B484",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Reuses the Aēsop camera to check the shared wall. This photograph does not document the college interior.",
+      "camera": {
+        "pos": [53.09,-276],
+        "view": [46.12,-272.14],
+        "heading": 241.02222793760063,
+        "pitch": 0.424,
+        "vfov": 72.72767305335339,
+        "zoom": 1.04215351111795,
+        "viewSize": [640,960],
+        "eyeHeight": 1.68,
+        "eyeY": 5.8406250518560405
+      },
+      "captures": [
+        {
+          "version": "five-base",
+          "sha256": "37bcd10df29d0d810b038ca42de25f4fb9a9b86c53cd9921293d39ec2e74ad04",
+          "elevation": 4.160625051856041,
+          "at": "2026-12-29T22:42:13.150Z"
+        },
+        {
+          "version": "nine",
+          "sha256": "e1c292f78086a48397515123f014365e490e2b9062cc7ba5439d8f95da87d154",
+          "elevation": 4.160625051856041,
+          "at": "2026-12-29T22:41:27.152Z"
+        }
+      ],
+      "review": {
+        "observation": "The college footprint overlaps the street wall. The opening is filled by the shopfronts and display rooms of w1288738592."
+      }
+    },
+    "shop-windows/up-running": {
+      "name": "Up & Running, 36 Trinity Street",
+      "targets": [
+        "w1288738592"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [52.04,-275.51],
+        "view": [46.05,-272.25],
+        "heading": 241.44318177372872,
+        "pitch": 0.446,
+        "vfov": 62.50905215356006,
+        "zoom": 1.2642905406986469,
+        "viewSize": [640,960],
+        "eyeHeight": 1.68,
+        "eyeY": 5.817500002011656
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "4f98e1ee3ff53e46f8a931471d5fdd0532a78420dd356a533d52edd29e663565",
+          "elevation": 4.137500002011656,
+          "at": "2026-12-29T23:08:15.509Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "c9d69f93d9600d949b25812c08e424adb532d000d66772c31265db878b98078c",
+          "elevation": 4.137500002011656,
+          "at": "2026-12-29T23:11:05.958Z"
+        }
+      ],
+      "review": {
+        "observation": "The May views show the narrow arch, shoe wall and square ceiling lights. Room depth, bench and treadmill positions are estimated."
+      }
     }
   }
 }

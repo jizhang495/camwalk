@@ -1,0 +1,47 @@
+{
+  "id": "ref-70ea1ba3b5ff561d",
+  "url": "https://www.fitzbillies.com/cdn/shop/files/trumpington.jpg",
+  "photographer": "Fitzbillies",
+  "sha256": "792ffb94e97f8761c3bc4cdd335f9bc644bc6ce2446fd4d03299b9b2f3c1b41d",
+  "width": 1200,
+  "height": 628,
+  "views": {
+    "shop-windows/fitzbillies": {
+      "name": "Fitzbillies, 52 Trumpington Street",
+      "targets": [
+        "w149032878"
+      ],
+      "cameraBlock": "B578",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [33.5424,216.0608],
+        "view": [39.09,213.775],
+        "heading": 67.60667198808665,
+        "pitch": 0.069,
+        "vfov": 37.556474797115555,
+        "zoom": 2.2568176941443134,
+        "viewSize": [1100,576],
+        "eyeHeight": 1.68,
+        "eyeY": 5.014259994697571
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "51674bf666c8ca86945584cc406cfd80027bceba5fe58aaca9e5a90a01bf479c",
+          "elevation": 3.3342599946975717,
+          "at": "2026-12-29T23:08:03.957Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "7635a95a28900710e0c457ab00b7559b89db924805dd0e1c6ac9926ae8f620f7",
+          "elevation": 3.3342599946975717,
+          "at": "2026-12-29T23:12:35.226Z"
+        }
+      ],
+      "review": {
+        "observation": "The window displays follow Fitzbillies’ street photograph. The 2026 café view informs the seating, cabinet and ramp. Room depth and furniture spacing are estimates."
+      }
+    }
+  }
+}

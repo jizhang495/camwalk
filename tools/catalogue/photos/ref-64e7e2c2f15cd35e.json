@@ -1,0 +1,49 @@
+{
+  "id": "ref-64e7e2c2f15cd35e",
+  "url": "https://taank.co.uk/a-warm-welcome-to-your-new-taank-practice/",
+  "photographer": "Ian Olsson for Taank Optometrists",
+  "date": "2021-03",
+  "sha256": "636a4b2b85379823899a0f456deed3c41e25be89d80f40ff2bbaa72826d8830c",
+  "width": 640,
+  "height": 400,
+  "views": {
+    "shop-windows/taank": {
+      "name": "Taank Optometrists, 92A Mill Road",
+      "targets": [
+        "w134995431"
+      ],
+      "cameraBlock": "B651",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Original comparison framed at 900 × 680 against a 640 × 400 source.",
+      "camera": {
+        "pos": [1437.3374,500.8121],
+        "view": [1435.85,504.2],
+        "heading": 203.7030609445614,
+        "pitch": 0.053,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,680],
+        "eyeHeight": 1.68,
+        "eyeY": 12.064962035489081
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "8d0b7eb4f3482cc4b22d5659cc1cdc9b87bda85b79c14ed210f92fa11645db16",
+          "elevation": 10.384962035489082,
+          "at": "2026-12-29T23:08:52.735Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "c965071b42cad3ed1f0d05a389b6eb22ad6b4714d113edf1a513f2fff1560bfe",
+          "elevation": 10.384962035489082,
+          "at": "2026-12-29T23:12:45.403Z"
+        }
+      ],
+      "review": {
+        "observation": "The refurbishment photographs guide the navy shopfront, displays, yellow seats and stair. The taper follows the mapped footprint. Depth and fixture spacing are estimates."
+      }
+    }
+  }
+}

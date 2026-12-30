@@ -1,0 +1,48 @@
+{
+  "id": "ref-affd32d1685c59ce",
+  "url": "https://www.birdandblendtea.com/cdn/shop/files/cambridge-tea-shop-store-front.jpg?v=1731346374&width=3200",
+  "photographer": "Bird & Blend Tea Co.",
+  "sha256": "6e13e2152c06e60f626d752f0859be078db1a4072b5f174cf220e584bd07dc95",
+  "width": 600,
+  "height": 600,
+  "views": {
+    "shop-windows/bird-blend": {
+      "name": "Bird & Blend Tea Co., 8–9 Green Street",
+      "targets": [
+        "w1288644223"
+      ],
+      "cameraBlock": "B495",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Bird & Blend Tea Co., November 2024 (image version).",
+      "camera": {
+        "pos": [131.075,-304.0886],
+        "view": [127.6618,-309.7958],
+        "heading": 329.1183993380524,
+        "pitch": 0.076,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [720,720],
+        "eyeHeight": 1.68,
+        "eyeY": 6.132227610850334
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "49192c0cac84a4491a66c8c103015dd4434f424f6af6eef676e19090f8a18973",
+          "elevation": 4.4522276108503345,
+          "at": "2026-12-29T23:15:21.299Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "d6ef560d20691180959c7718a16171a55c161a4bee166c3e4f71147dd1cc3bd5",
+          "elevation": 4.4522276108503345,
+          "at": "2026-12-29T23:17:00.612Z"
+        }
+      ],
+      "review": {
+        "observation": "The left display and tea wall follow the operator’s shopfront photo. Room depth and shelving positions are estimates."
+      }
+    }
+  }
+}

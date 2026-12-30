@@ -156,6 +156,43 @@
           "at": "2026-12-28T21:03:32.935Z"
         }
       ]
+    },
+    "shop-windows/primavera": {
+      "name": "Primavera, 10 King’s Parade",
+      "targets": [
+        "w134519862"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [8.5,-45.1],
+        "view": [16.94,-44.04],
+        "heading": 97.15843470586645,
+        "pitch": 0.336,
+        "vfov": 65.8433038458573,
+        "zoom": 1.185124684411909,
+        "viewSize": [640,962],
+        "eyeHeight": 1.68,
+        "eyeY": 6.627500085830689
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "46278b284b8bf714e17903fa6e06c77745e6cda3cc88a85d517e92b35024dcd6",
+          "elevation": 4.947500085830689,
+          "at": "2026-12-29T23:07:48.990Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "c8604fc2df8521c1ae04418ead13ab4b58e1b7a48d96639d30cd3a63f7446baf",
+          "elevation": 4.947500085830689,
+          "at": "2026-12-29T23:12:09.247Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2023 photograph sets the period for this frontage. The canted window and grille follow it. The room depth and the positions of pottery and jewellery cabinets are estimates."
+      }
     }
   }
 }

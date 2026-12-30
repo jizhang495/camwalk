@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Cambridge Gin Laboratory",
@@ -21,6 +22,8 @@
     "commons-125542010#entrances/en-green-4x",
     "commons-125542010#entrances/en03",
     "commons-125542010#frontages/fr-green",
-    "commons-125542010#frontages/fr-green-4x"
+    "commons-125542010#frontages/fr-green-4x",
+    "ref-affd32d1685c59ce#shop-windows/bird-blend",
+    "ref-d97ec2c9ef548285#shop-windows/gin-lab"
   ]
 }

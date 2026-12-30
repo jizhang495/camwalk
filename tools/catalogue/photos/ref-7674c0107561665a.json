@@ -1,0 +1,48 @@
+{
+  "id": "ref-7674c0107561665a",
+  "url": "https://archive.varsity.co.uk/853.pdf#page=19",
+  "photographer": "Lui’s Barbershop via Varsity",
+  "sha256": "69d5c9729f2f5116fd7e4dffecdf700125c2ba689d7b105bb814bbdc8b6a8738",
+  "width": 420,
+  "height": 320,
+  "views": {
+    "shop-windows/luis-barber": {
+      "name": "Lui’s Barbershop, 5A Pembroke Street",
+      "targets": [
+        "w149032876"
+      ],
+      "cameraBlock": "B590-01",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Lui’s Barbershop advert, Varsity, 26 October 2018, p. 19. The image hash identifies the photograph extracted from the advert on page 19.",
+      "camera": {
+        "pos": [82.7648,210.7139],
+        "view": [79.8348,204.6086],
+        "heading": 334.3631435565274,
+        "pitch": 0.141,
+        "vfov": 52.564564855939956,
+        "zoom": 1.5537776271202997,
+        "viewSize": [966,736],
+        "eyeHeight": 1.68,
+        "eyeY": 5.715445510315894
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "3263a275f29d3c8510835d649a76d18dd54dcf423811459527123fba5bacf26e",
+          "elevation": 4.035445510315895,
+          "at": "2026-12-29T23:41:18.254Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "578d755f64f15d2357ca512441c54dd525516226d491ab4a452e22b8a9e3bc0f",
+          "elevation": 4.035445510315895,
+          "at": "2026-12-29T23:42:42.047Z"
+        }
+      ],
+      "review": {
+        "observation": "The advert shows the blind down. Here it is raised so the salon remains visible through the same glass. The barber’s 2025 photos guide the fittings. Chair positions and the shared lobby depth are estimates."
+      }
+    }
+  }
+}

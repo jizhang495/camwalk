@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Haunted Book Shop",
@@ -30,5 +31,8 @@
     "Only the front room is modelled. Its 5.4 m depth, the desk position and the arrangement of the bookcases relative to the entrance are estimates. The glazed door stays closed.",
     "The bindings and jackets are illustrative. The temporary trestle of books is omitted to keep the passage clear."
   ],
-  "lastVerified": "2026-12-29"
+  "lastVerified": "2026-12-29",
+  "photoViews": [
+    "ref-0cf227fa7e575267#shop-windows/haunted"
+  ]
 }

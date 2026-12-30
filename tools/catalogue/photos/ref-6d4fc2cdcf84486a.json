@@ -1,0 +1,47 @@
+{
+  "id": "ref-6d4fc2cdcf84486a",
+  "url": "https://static.wixstatic.com/media/bf8f28_c8941082d3954807939f0f058954c5f9~mv2.jpeg",
+  "photographer": "G. David Bookseller",
+  "sha256": "d1e32917b55ced090f32ccaea5f853205be8a4dde580a5d8aed7906ef1a2515f",
+  "width": 656,
+  "height": 432,
+  "views": {
+    "shop-windows/g-david-awning": {
+      "name": "G. David Bookseller, extended awning",
+      "targets": [
+        "r2196957"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The reference is a crop from the shop gallery at https://www.gdavidbookseller.com/.",
+      "camera": {
+        "pos": [58.7118,-86.8607],
+        "view": [59.4971,-89.7098],
+        "heading": 15.409852299334489,
+        "pitch": 0.061,
+        "vfov": 56.44495427991507,
+        "zoom": 1.4297117329395914,
+        "viewSize": [970,640],
+        "eyeY": 6.5
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "af8cb13521faf4e6b41eea5eda766d4b4be78bc543780c2ae4431087aaf953fd",
+          "absoluteEye": 6.5,
+          "at": "2026-12-29T23:41:15.004Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "6ca765086d6a81f861013b225e10e80f0a97451410a1edef638b69d5b554018c",
+          "absoluteEye": 6.5,
+          "at": "2026-12-29T23:45:02.065Z"
+        }
+      ],
+      "review": {
+        "observation": "The shop’s photograph shows the awning extended above the open bookcases. The street photograph from 2012 shows them closed."
+      }
+    }
+  }
+}

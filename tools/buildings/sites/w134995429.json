@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Al-Amin",
@@ -12,5 +13,8 @@
     "The model retains the cash machine and withdrawal sign shown in the retailer’s May 2020 photograph. The bay was covered by October 2024. Cabinet depth, controls and small signs are estimated. The machine is decorative. Awning extension varies and movable footway displays are omitted.",
     "The store plan photographed in May 2020 (https://www.alamin.co.uk/wp-content/uploads/2020/05/abdul-kayum-arain-3-alamin.png) places two runs between the right entrance and left exit, a rice and spice return to the left, dairy on the right, and deli, butcher and seafood counters along the back. The glazing and signs follow https://www.alamin.co.uk/wp-content/uploads/2020/05/abdul-kayum-arain-1-alamin.png. Customer-area measurements, aisle spacing, produce baskets, counter shapes and present stock are estimates. The closed doors and windows face one continuous room."
   ],
-  "lastVerified": "2026-12-29"
+  "lastVerified": "2026-12-29",
+  "photoViews": [
+    "ref-a95b33fd9689c6f7#shop-windows/al-amin"
+  ]
 }

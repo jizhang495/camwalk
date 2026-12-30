@@ -193,6 +193,43 @@
           "at": "2026-12-28T21:03:49.459Z"
         }
       ]
+    },
+    "shop-windows/fudge": {
+      "name": "Fudge Kitchen, 11 King’s Parade",
+      "targets": [
+        "w134519862"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [8.87,-49.26],
+        "view": [17.48,-48.61],
+        "heading": 94.31727598432656,
+        "pitch": 0.336,
+        "vfov": 65.8433038458573,
+        "zoom": 1.185124684411909,
+        "viewSize": [640,962],
+        "eyeHeight": 1.68,
+        "eyeY": 6.646312371492385
+      },
+      "captures": [
+        {
+          "version": "five-base",
+          "sha256": "c3a89654c059673b19a9a849327c02e10ff9c94b72b738865f2a73c43d3ff8e0",
+          "elevation": 4.966312371492386,
+          "at": "2026-12-29T22:42:14.786Z"
+        },
+        {
+          "version": "nine",
+          "sha256": "2973f82a874eb87f5f4581705949d0426c5751eee204791898f937ba913a7ec0",
+          "elevation": 4.966312371492386,
+          "at": "2026-12-29T22:41:28.642Z"
+        }
+      ],
+      "review": {
+        "observation": "The copper pan and marble slab are behind the left window. The adjacent bay belongs to Primavera."
+      }
     }
   }
 }

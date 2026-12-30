@@ -1,0 +1,55 @@
+{
+  "id": "commons-116661582",
+  "url": "https://commons.wikimedia.org/wiki/File:New_bike_racks_outside_Sainsbury%27s_-_geograph.org.uk_-_3363338.jpg",
+  "page": 116661582,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3363338"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2013-02-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "1a48dfc4dbb280577a29c20d49503fddaa1530627cf6f4972cfa42ee3bd32469",
+  "repoPath": "client/public/sidney-north/grocer-corner.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows/sainsburys": {
+      "name": "Sainsbury’s, Sidney Street and Green Street",
+      "targets": [
+        "w166139209",
+        "w13864475"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [178.42,-332.06],
+        "view": [170.12,-337.64],
+        "heading": 303.9125125850343,
+        "pitch": 0,
+        "vfov": 58.06486170345184,
+        "zoom": 1.3824485351564642,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 5.613750094473362
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "7ea34951796d8cf1598874b6d04cdc22ac16d3dc4316ad296cd0578107c543ac",
+          "elevation": 3.9337500944733623,
+          "at": "2026-12-29T21:46:08.699Z"
+        },
+        {
+          "version": "corner",
+          "sha256": "d1d7f232cf3ef3922c3b3343abb7b6e47d0dbe77c5e530264c18592165135cb4",
+          "elevation": 3.9337500944733623,
+          "at": "2026-12-29T22:19:36.929Z"
+        }
+      ],
+      "review": {
+        "observation": "The diagonal exit, curved fascia and checkout screen meet at the corner. The main entrance is on the adjoining footprint."
+      }
+    }
+  }
+}

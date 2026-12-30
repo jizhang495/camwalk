@@ -1,0 +1,51 @@
+{
+  "id": "commons-123086200",
+  "url": "https://commons.wikimedia.org/wiki/File:10_Peas_Hill,_Cambridge.jpg",
+  "page": 123086200,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "a4811ffbaa6e60d5d48a507eb14fe8a2fe1b0493020e75f5ee65032ebe2b8ed2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/04/10_Peas_Hill%2C_Cambridge.jpg",
+  "width": 3024,
+  "height": 4032,
+  "views": {
+    "shop-windows/pint-shop": {
+      "name": "The Pint Shop, 10 Peas Hill",
+      "targets": [
+        "w151527568"
+      ],
+      "cameraBlock": "B539",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [104.51,-35.85],
+        "view": [107.94,-26.36],
+        "heading": 160.12846754151963,
+        "pitch": 0.32,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [720,960],
+        "eyeHeight": 1.68,
+        "eyeY": 6.155629469173882
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "bf432779a2571c73595030ec279363525e0897cc1905db2be42d09f0253a8c36",
+          "elevation": 4.4756294691738825,
+          "at": "2026-12-29T23:07:57.464Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "177ec1460977224d0830ca2277ca04d8a6f01827230e13c08b4eed88ae5e5c51",
+          "elevation": 4.4756294691738825,
+          "at": "2026-12-29T23:12:28.237Z"
+        }
+      ],
+      "review": {
+        "observation": "The unequal windows and green double doors follow the photograph. The bar, glazed screen and seating are based on interior photographs and visitor accounts, with distances estimated."
+      }
+    }
+  }
+}

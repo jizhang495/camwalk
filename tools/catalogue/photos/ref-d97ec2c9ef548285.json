@@ -1,0 +1,48 @@
+{
+  "id": "ref-d97ec2c9ef548285",
+  "url": "https://www.love-cambridge.com/hidden-gems/wp-content/uploads/sites/2/2020/10/Cambridgerginlab-3-scaled.jpg",
+  "photographer": "Love Cambridge",
+  "sha256": "e7b36e524886539e59320f62b0ee6a1fd6e3a3bacf2519a53850c7a564c0dbf6",
+  "width": 2560,
+  "height": 2560,
+  "views": {
+    "shop-windows/gin-lab": {
+      "name": "Cambridge Gin Laboratory, 10 Green Street",
+      "targets": [
+        "w1288644223"
+      ],
+      "cameraBlock": "B495",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Love Cambridge, October 2020.",
+      "camera": {
+        "pos": [123.1036,-302.2344],
+        "view": [120.9736,-305.7961],
+        "heading": 329.11935111718185,
+        "pitch": 0.065,
+        "vfov": 63.47220800000531,
+        "zoom": 1.2406589418070835,
+        "viewSize": [720,720],
+        "eyeHeight": 1.68,
+        "eyeY": 6.137306359367587
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "b76775cfa38d9143bbf6a792bc58bbc1e3aeea558e4ac3cba06a170507cee0ee",
+          "elevation": 4.457306359367587,
+          "at": "2026-12-29T23:09:16.743Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "61891f9b708caecd816323e3dda712eab1064268222b13b806f8980bc0735f47",
+          "elevation": 4.457306359367587,
+          "at": "2026-12-29T23:16:57.348Z"
+        }
+      ],
+      "review": {
+        "observation": "The still, arched panes and flask rack follow the photos. Counter position and room depth are estimated."
+      }
+    }
+  }
+}

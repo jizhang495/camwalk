@@ -1,0 +1,51 @@
+{
+  "id": "commons-84168974",
+  "url": "https://commons.wikimedia.org/wiki/File:Relevant_Record_Mill_Road_Cambridge.jpg",
+  "page": 84168974,
+  "photographer": "Charles Matthews",
+  "date": "2019-11-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "f15bb94fec2838fb211cae15936541f77e9933afcd0fe1405adc0f115ed3ead1",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Relevant_Record_Mill_Road_Cambridge.jpg/960px-Relevant_Record_Mill_Road_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows/relevant-record": {
+      "name": "Relevant Record Café, 260 Mill Road",
+      "targets": [
+        "w129695128"
+      ],
+      "cameraBlock": "B673",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1990.69,760.53],
+        "view": [1986.53,763.15],
+        "heading": 237.7969607255954,
+        "pitch": -0.03,
+        "vfov": 51.0494717115967,
+        "zoom": 1.6069487246263177,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 12.227256312696495
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "d6923f107a36747cbee94bf7ca6cdcb8e5b0a50f659c477e5e056ff1020ebf81",
+          "elevation": 10.547256312696495,
+          "at": "2026-12-29T21:40:43.512Z"
+        },
+        {
+          "version": "five",
+          "sha256": "31991bbcadcaa11e372c427d9389d8d679308ecab8670fa47cd11d77655b1ad0",
+          "elevation": 10.547256312696495,
+          "at": "2026-12-29T22:04:14.893Z"
+        }
+      ],
+      "review": {
+        "observation": "Compare the wood ledge, window seating and notices."
+      }
+    }
+  }
+}

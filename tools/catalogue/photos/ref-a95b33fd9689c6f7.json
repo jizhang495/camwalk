@@ -1,0 +1,48 @@
+{
+  "id": "ref-a95b33fd9689c6f7",
+  "url": "https://www.alamin.co.uk/wp-content/uploads/2020/05/abdul-kayum-arain-1-alamin.png",
+  "photographer": "Al-Amin",
+  "date": "2020-05",
+  "sha256": "fb9c51ab572c8832d63f01254756d32def3468cef5fd5dac7e2bfc2af982753e",
+  "width": 700,
+  "height": 503,
+  "views": {
+    "shop-windows/al-amin": {
+      "name": "Al-Amin, 100A–102A Mill Road",
+      "targets": [
+        "w134995429"
+      ],
+      "cameraBlock": "B651",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1464.2,515.1],
+        "view": [1459.5,518.65],
+        "heading": 232.93555037008943,
+        "pitch": -0.054,
+        "vfov": 48.25209461499984,
+        "zoom": 1.7132909196383532,
+        "viewSize": [960,690],
+        "eyeHeight": 1.68,
+        "eyeY": 12.205625097751618
+      },
+      "captures": [
+        {
+          "version": "five-base",
+          "sha256": "932cbcb7ae6af0959f2cd8686883c764d1d209229422a0417e565c4369a9c1a1",
+          "elevation": 10.525625097751618,
+          "at": "2026-12-29T22:42:18.559Z"
+        },
+        {
+          "version": "nine",
+          "sha256": "04e115a7dc6b53ae42c7fb26b46744a22dac134fb68d6849b76bef0cdda48350",
+          "elevation": 10.525625097751618,
+          "at": "2026-12-29T22:49:21.241Z"
+        }
+      ],
+      "review": {
+        "observation": "Both doors look into the same shop. The cash machine follows this 2020 photograph. Its bay was covered by 2024."
+      }
+    }
+  }
+}

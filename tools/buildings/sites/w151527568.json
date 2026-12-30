@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Pint Shop",
@@ -12,5 +13,8 @@
     "Taylor’s Classics shows leather stools, charcoal bench backs, bentwood chairs, steel-framed glazed partitions, pale-topped tables and black pendant shades at https://www.taylorsclassics.com/portfolio/pubs/pint-shop-cambridge/ . The timber counter, brass swan-neck taps, high windows and bottle shelves follow the September 2014 photograph at https://www.movingfoodie.com/2014/09/review-pint-shop-cambridge.html .",
     "The September 2014 account at https://www.pubsgalore.co.uk/pubreviews/81023/ places the glazed entrance passage and drinking shelf on the right, seating at the front and the servery along the left wall. The 8.5 m room depth, furniture positions, lettering and artwork are estimates. The solid green doors remain closed. The rear bar, dining rooms and garden are outside this model."
   ],
-  "lastVerified": "2026-12-29"
+  "lastVerified": "2026-12-29",
+  "photoViews": [
+    "commons-123086200#shop-windows/pint-shop"
+  ]
 }

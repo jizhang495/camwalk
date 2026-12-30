@@ -120,6 +120,43 @@
         }
       ],
       "review": "ct-benet"
+    },
+    "shop-windows/meat": {
+      "name": "Bread & Meat, 4 Bene’t Street",
+      "targets": [
+        "w134519866"
+      ],
+      "cameraBlock": "B557",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [57.199,5.0217],
+        "view": [55.88961,-1.71323],
+        "heading": 348.9979323974526,
+        "pitch": 0.311,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [744,992],
+        "eyeHeight": 1.68,
+        "eyeY": 6.589302948875429
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "15632f627298111458fdc41caf4cc5b73378cc1137c912737ff08243f80fde75",
+          "elevation": 4.909302948875429,
+          "at": "2026-12-29T23:08:39.056Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "855383f0ad16602abc0e39fcfc60adbcbf9711c1f5512bdb13f78922f8d591e4",
+          "elevation": 4.909302948875429,
+          "at": "2026-12-29T23:12:23.930Z"
+        }
+      ],
+      "review": {
+        "observation": "Window seats face the street and the communal table faces a tiled pass. Depth and kitchen position are estimated."
+      }
     }
   }
 }

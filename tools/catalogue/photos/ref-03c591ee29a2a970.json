@@ -1,0 +1,47 @@
+{
+  "id": "ref-03c591ee29a2a970",
+  "url": "https://www.fresha.com/a/the-powder-room-cambridge-5a-pembroke-street-2hwgcbmd",
+  "photographer": "The Powder Room via Fresha",
+  "sha256": "8b28997920f1ad24453e444ef2a6fe8f9b2ad579cb8e50de3003f54ed326b23c",
+  "width": 1392,
+  "height": 999,
+  "views": {
+    "shop-windows/powder-room": {
+      "name": "The Powder Room, 5A Pembroke Street",
+      "targets": [
+        "w149032876"
+      ],
+      "cameraBlock": "B578",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [85.543,205.295],
+        "view": [84.191,202.512],
+        "heading": 334.0892087020557,
+        "pitch": 0.204,
+        "vfov": 36.92685015880538,
+        "zoom": 2.2981729922045497,
+        "viewSize": [965,690],
+        "eyeHeight": 1.68,
+        "eyeY": 5.759993607878684
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "8fbaf6b469c5ddb4a955410d679f35aff20479c3ca986230a2a9040b641e80c3",
+          "elevation": 4.079993607878684,
+          "at": "2026-12-29T23:43:20.856Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "f23033bfa02c213da54a0625ed495cd7eba80aa454792f20af5eecc991e7607d",
+          "elevation": 4.079993607878684,
+          "at": "2026-12-29T23:42:44.894Z"
+        }
+      ],
+      "review": {
+        "observation": "The salon occupies the right bay beside Lui’s. The white sign and privacy film follow the gallery photograph. Table and shelf positions are estimates."
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "commons-48351281",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_University_Press_shop,_March_2016.jpg",
+  "page": 48351281,
+  "photographer": "The wub",
+  "date": "2016-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "fa7ab0c78b87f6e46147af010fae20f226195d7afae8c7d46716cc8ea8a83010",
+  "repoPath": "client/public/senate/shop.jpg",
+  "width": 4142,
+  "height": 3314,
+  "views": {
+    "shop-windows/cup": {
+      "name": "Cambridge University Press Bookshop, 1 Trinity Street",
+      "targets": [
+        "w1099847939"
+      ],
+      "cameraBlock": "B523",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [29.1,-166.45],
+        "view": [36.5,-173.25],
+        "heading": 47.41950921665625,
+        "pitch": 0.301,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,720],
+        "eyeHeight": 1.68,
+        "eyeY": 5.954124973267317
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "41e691e6ffd645c210788af23d144860a66c9af49ea7311155823d8a2743b8e5",
+          "elevation": 4.274124973267317,
+          "at": "2026-12-29T23:07:38.358Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "95ceed44cb1f90467b9f815f18037333f28c6b6458d47bea01f74cfc911122d1",
+          "elevation": 4.274124973267317,
+          "at": "2026-12-29T23:16:50.628Z"
+        }
+      ],
+      "review": {
+        "observation": "The photographs show seven arched display windows and a postcard rack by the door. The shelving, room levels and locations of the cast-iron columns are estimates."
+      }
+    }
+  }
+}

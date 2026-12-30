@@ -1,0 +1,54 @@
+{
+  "id": "commons-142284739",
+  "url": "https://commons.wikimedia.org/wiki/File:Caff%C3%A8_Nero_-_geograph.org.uk_-_5941828.jpg",
+  "page": 142284739,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5941828"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "6fae3ea3c35f9c03a98e0d06563053f261679705f431dae0bfb40cf96853a609",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/89/Caff%C3%A8_Nero_-_geograph.org.uk_-_5941828.jpg",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "shop-windows/nero": {
+      "name": "Caffè Nero, Eden Street Backway",
+      "targets": [
+        "w104589293"
+      ],
+      "cameraBlock": "B505",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [869.883,-298.367],
+        "view": [878.391,-293.112],
+        "heading": 121.70171641579441,
+        "pitch": 0.2139,
+        "vfov": 63.71224782215405,
+        "zoom": 1.23486920007865,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.68,
+        "eyeY": 7.590306335538622
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "a75bc01cf3272d9b72d72257249f2148401ec44292745c7dc7444cf21b052edf",
+          "elevation": 5.910306335538622,
+          "at": "2026-12-29T21:40:38.735Z"
+        },
+        {
+          "version": "five",
+          "sha256": "029015a253a5c46bb140463561855f2300b5be2bb117c833e7b0f33cff081763",
+          "elevation": 5.910306335538622,
+          "at": "2026-12-29T22:04:11.058Z"
+        }
+      ],
+      "review": {
+        "observation": "Compare the corner entrance and the glazed returns on both sides."
+      }
+    }
+  }
+}

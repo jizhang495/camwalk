@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Primavera",
@@ -25,9 +26,11 @@
     "commons-138338109#landmarks/primavera",
     "commons-138338109#landmarks/primavera-1x",
     "commons-138338109#landmarks/primavera-4x",
+    "commons-138338109#shop-windows/primavera",
     "commons-138338117#landmarks/fudge",
     "commons-138338117#landmarks/fudge-1x",
     "commons-138338117#landmarks/fudge-4x",
-    "commons-138338117#landmarks/fudge-plate"
+    "commons-138338117#landmarks/fudge-plate",
+    "commons-138338117#shop-windows/fudge"
   ]
 }

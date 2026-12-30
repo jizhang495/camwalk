@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Indigo Coffee House",
@@ -29,5 +30,8 @@
     "Dimensions of the parapet and attic window, sash opening, sign lettering, basket and entrance recess are estimated from the oblique photograph. The roof follows the survey with a dark tile tint.",
     "The entry screen angle, partition, 5.4 m depth, rear counter and stair position are inferred from limited views. Only the ground floor and beginning of the stairwell are modelled. The pavement table, folding chairs and sandwich board follow the 2022 photograph. Their dimensions and the width of the clear passage are estimates."
   ],
-  "lastVerified": "2026-12-29"
+  "lastVerified": "2026-12-29",
+  "photoViews": [
+    "commons-123086188#shop-windows/indigo"
+  ]
 }

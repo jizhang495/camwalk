@@ -1,0 +1,49 @@
+{
+  "id": "ref-fd8631e165588bed",
+  "url": "https://perfyi.wordpress.com/2018/10/14/monarch-coin-laundry-cambridge-the-shabbiest-laundrette-ive-been-in/",
+  "photographer": "PEr FYI",
+  "date": "2017-12-19",
+  "sha256": "28404859025de6efcc940000078774f57737f6c77384dc33cc624dac9d9fe929",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "shop-windows/monarch": {
+      "name": "Monarch Coin Laundry, 161 Mill Road",
+      "targets": [
+        "w133502080"
+      ],
+      "cameraBlock": "B631",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Published by PEr FYI on 14 October 2018.",
+      "camera": {
+        "pos": [1834.3595,691.9284],
+        "view": [1835.5815,689.268],
+        "heading": 24.670711057615733,
+        "pitch": -0.047,
+        "vfov": 54.90610633362529,
+        "zoom": 1.4769749307227182,
+        "viewSize": [900,675],
+        "eyeHeight": 1.68,
+        "eyeY": 12.270494348112852
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "d35517f958821caf728c7c9272e2e706a30cdf8eb07f2caace415bce98d9fe98",
+          "elevation": 10.590494348112852,
+          "at": "2026-12-29T23:08:57.185Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "ad463fb93f1de7b7d85eac64a11dfa9fc7474b9614481df708d6b1bc9907bb2c",
+          "elevation": 10.590494348112852,
+          "at": "2026-12-29T23:12:50.814Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2025 plan and operator diagram locate the washers, stacked dryers and stair. Machine sizes, bench and rear fittings are estimates."
+      }
+    }
+  }
+}

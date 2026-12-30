@@ -1026,7 +1026,7 @@
     "type": "Feature",
     "id": "B651",
     "properties": {
-      "photoViews": ["commons-144041499#landmarks/p041","commons-144041499#landmarks/p041-1x","commons-144041499#landmarks/p041-4x","commons-144041499#photo-first/p041","commons-168714047#courts/ct14","commons-168714047#courts/ct14-4x","commons-168714047#courts/ct14-fit"],
+      "photoViews": ["commons-144041499#landmarks/p041","commons-144041499#landmarks/p041-1x","commons-144041499#landmarks/p041-4x","commons-144041499#photo-first/p041","commons-168714047#courts/ct14","commons-168714047#courts/ct14-4x","commons-168714047#courts/ct14-fit","ref-64e7e2c2f15cd35e#shop-windows/taank","ref-a95b33fd9689c6f7#shop-windows/al-amin"],
       "name": "Devonshire Road · St Barnabas Court",
       "category": "residential",
       "buildings": {
@@ -1629,7 +1629,7 @@
     "type": "Feature",
     "id": "B673",
     "properties": {
-      "photoViews": ["commons-168608014#highstreets/hu13","commons-168608014#highstreets/hu13-4x","commons-200241890#streets-m/mu08","commons-200241890#streets-m/mu08-4x"],
+      "photoViews": ["commons-168608014#highstreets/hu13","commons-168608014#highstreets/hu13-4x","commons-200241890#streets-m/mu08","commons-200241890#streets-m/mu08-4x","commons-84168974#shop-windows/relevant-record","geograph-7830706#shop-windows/salon-262"],
       "name": "Argyle Street · Coleridge Road",
       "category": "residential",
       "buildings": {

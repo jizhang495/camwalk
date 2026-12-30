@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Campkins Cameras",
@@ -26,8 +27,10 @@
     "commons-138338154#pilot/campkins-first",
     "commons-138338154#pilot/campkins-paving",
     "commons-138338154#pilot/campkins-upper",
+    "commons-138338154#shop-windows/campkins",
     "commons-138338166#landmarks/paradeshoppe",
     "commons-138338166#landmarks/paradeshoppe-1x",
-    "commons-138338166#landmarks/paradeshoppe-4x"
+    "commons-138338166#landmarks/paradeshoppe-4x",
+    "commons-138338166#shop-windows/parade-shoppe"
   ]
 }

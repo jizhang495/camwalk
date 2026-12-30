@@ -1,0 +1,48 @@
+{
+  "id": "ref-d928a9e997bca119",
+  "url": "https://camra.org.uk/pubs/king-street-brew-house-cambridge-131202",
+  "photographer": "CAMRA",
+  "sha256": "369bec60868f4b022722fb069e6e53a94fa9cec965ac6160eecbc84b0ba9bdf8",
+  "width": 2000,
+  "height": 1500,
+  "views": {
+    "shop-windows/brew": {
+      "name": "King Street Brew House, 1 King Street",
+      "targets": [
+        "w93900090"
+      ],
+      "cameraBlock": "B492",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "CAMRA, published 29 March 2026.",
+      "camera": {
+        "pos": [303.6,-368.05],
+        "view": [315.67,-376.96],
+        "heading": 53.56548384629144,
+        "pitch": 0.11,
+        "vfov": 35.15475713230691,
+        "zoom": 2.4222388863852578,
+        "viewSize": [900,675],
+        "eyeHeight": 1.68,
+        "eyeY": 4.856000095903873
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "440118ec770902af275fce8d0bde7cd0e6a23dd69c54540e7f24cf6a514ecad5",
+          "elevation": 3.1760000959038734,
+          "at": "2026-12-29T23:09:01.364Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "ad09a0faf6700c02f7a6d48cfcc8bd7396687708192276a93ff28c757c650d69",
+          "elevation": 3.1760000959038734,
+          "at": "2026-12-29T23:17:09.142Z"
+        }
+      ],
+      "review": {
+        "observation": "Corner doors, brewery and dining booths follow the licensing plan and April pub photos. Rear depths and painted artwork are estimates."
+      }
+    }
+  }
+}

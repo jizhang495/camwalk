@@ -97,6 +97,43 @@
         }
       ],
       "review": "fr-wine"
+    },
+    "shop-windows/wine": {
+      "name": "Cambridge Wine Merchants, 2 King’s Parade",
+      "targets": [
+        "w134519864"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [-2.68,2.72],
+        "view": [8.99,3.1],
+        "heading": 91.86501337396817,
+        "pitch": 0.287,
+        "vfov": 50.723788119788054,
+        "zoom": 1.6187645240720994,
+        "viewSize": [640,962],
+        "eyeHeight": 1.68,
+        "eyeY": 6.454749937057494
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "b659047e254139d9693ba53b62b49b1f70a4566f12a8dcf9b9fb61c5169d71c1",
+          "elevation": 4.774749937057495,
+          "at": "2026-12-29T23:08:42.777Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "ce2c564190810b5e289d4228c97acd4c37f0ac6722f06ecad0b4a91681a397c0",
+          "elevation": 4.774749937057495,
+          "at": "2026-12-29T23:12:15.691Z"
+        }
+      ],
+      "review": {
+        "observation": "The operator’s interior photo shows raised blinds, bentwood chairs and hanging glasses. The front room depth and counter position are estimates."
+      }
     }
   }
 }

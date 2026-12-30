@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "258 to 268 Mill Road",
@@ -18,6 +19,8 @@
   ],
   "photoViews": [
     "commons-200241890#streets-m/mu08",
-    "commons-200241890#streets-m/mu08-4x"
+    "commons-200241890#streets-m/mu08-4x",
+    "commons-84168974#shop-windows/relevant-record",
+    "geograph-7830706#shop-windows/salon-262"
   ]
 }

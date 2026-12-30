@@ -1,0 +1,51 @@
+{
+  "id": "commons-23351531",
+  "url": "https://commons.wikimedia.org/wiki/File:David%27s_bookshop,_St_Edward%27s_Passage,_Cambridge.JPG",
+  "page": 23351531,
+  "photographer": "Unnamed photographer, © SlimVirgin",
+  "date": "2012-05-02",
+  "licence": "https://creativecommons.org/licenses/by/3.0/",
+  "sha256": "abf7ef89fb33e437b9361e6593541d0eba236c30c4974e3b8dfcfdb397e81157",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4a/David%27s_bookshop%2C_St_Edward%27s_Passage%2C_Cambridge.JPG",
+  "width": 1500,
+  "height": 1125,
+  "views": {
+    "shop-windows/g-david": {
+      "name": "G. David Bookseller, 16 St Edward’s Passage",
+      "targets": [
+        "r2196957"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [55.51,-84.99],
+        "view": [58.473,-89.861],
+        "heading": 31.311897701180385,
+        "pitch": 0.021,
+        "vfov": 59.903397169738255,
+        "zoom": 1.3316405975396026,
+        "viewSize": [900,675],
+        "eyeHeight": 1.68,
+        "eyeY": 6.833062607049942
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "ab1e36cad2493d55e3619fe31836780897c323ee8a0d9f0ac851608f77874179",
+          "elevation": 5.153062607049942,
+          "at": "2026-12-29T23:41:13.753Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "f8e86276e97fd0d5b13668fa56cbd34343aaba17f8e581d38998436279fb0183",
+          "elevation": 5.153062607049942,
+          "at": "2026-12-29T23:45:00.607Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2012 street photograph shows the awning folded. The close-up follows the shop’s own view with the awning extended. The solid door and paired sash follow the listed building record. Counter and room depth are estimated."
+      }
+    }
+  }
+}

@@ -5112,6 +5112,7 @@
     "type": "Feature",
     "id": "B631",
     "properties": {
+      "photoViews": ["ref-fd8631e165588bed#shop-windows/monarch"],
       "name": "Sedgwick Street near Cavendish Road",
       "category": "residential",
       "description": "Terraced rows are common around Sedgwick Street. Median house footprints range from 36 to 47 m² across the original blocks.",
@@ -5277,7 +5278,7 @@
     "type": "Feature",
     "id": "B640",
     "properties": {
-      "photoViews": ["commons-200241890#streets-m/mu08","commons-200241890#streets-m/mu08-4x"],
+      "photoViews": ["commons-200241890#streets-m/mu08","commons-200241890#streets-m/mu08-4x","geograph-7830706#shop-windows/salon-262"],
       "name": "Ross Street near Mill Road",
       "category": "residential",
       "description": "Terraced rows are common around Ross Street. Median house footprints range from 42 to 48 m² across the original blocks.",

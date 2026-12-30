@@ -312,6 +312,44 @@
           "fog": 1540
         }
       ]
+    },
+    "shop-windows/campkins": {
+      "name": "Campkins Cameras, 12A King’s Parade",
+      "targets": [
+        "w134519873"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The model omits the dormers and chimneys above the shop. Original comparison framed at 646 × 960 against a 960 × 1443 source.",
+      "camera": {
+        "pos": [8.4,-59.55],
+        "view": [18.81,-58.09],
+        "heading": 97.98364500991477,
+        "pitch": 0.311,
+        "vfov": 63.96381588969621,
+        "zoom": 1.2288431423613018,
+        "viewSize": [646,960],
+        "eyeHeight": 1.68,
+        "eyeY": 6.59062508225441
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "5c590c56a3014e6c122a84c3b259433062b49bd650df74bdb2a9dc16ebc06bf6",
+          "elevation": 4.91062508225441,
+          "at": "2026-12-29T23:15:11.810Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "8500344a4bc37b16cb3ac60f220a40e1793f76ba29fe152fe59138be135ae2f9",
+          "elevation": 4.91062508225441,
+          "at": "2026-12-29T23:17:13.741Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2023 photo shows the grille across three display bays. The open display, camera counter and shelving layout are estimates."
+      }
     }
   }
 }

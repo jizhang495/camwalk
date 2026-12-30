@@ -1,0 +1,43 @@
+{
+  "id": "ref-f714cdb826432176",
+  "url": "https://static.wixstatic.com/media/bf8f28_20b7f3a824b2430da11a99857fd8ac41~mv2.jpg",
+  "photographer": "G. David Bookseller",
+  "date": "2020-10",
+  "sha256": "d8181a01891704af32e8f3a61353e443d7a8147c93a7ab00e87c8fbaca7d5fbb",
+  "width": 656,
+  "height": 432,
+  "views": {
+    "shop-windows/g-david-inside": {
+      "name": "G. David Bookseller, looking out through the paired sash",
+      "targets": [
+        "r2196957"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Inspection camera inside the closed shop. The reference is a gallery crop from https://www.gdavidbookseller.com/.",
+      "camera": {
+        "pos": [61.8323,-93.4036],
+        "view": [63.3365,-90.8921],
+        "heading": 149.0815561996717,
+        "pitch": -0.045,
+        "vfov": 49.67607151830016,
+        "zoom": 1.657756662243179,
+        "viewSize": [900,620],
+        "eyeY": 6.703
+      },
+      "captures": [
+        {
+          "version": "forty-one",
+          "sha256": "a01091a431a1177b9f93b0a65a763e971a0643c9593997aabc06ab4cdbeba12c",
+          "absoluteEye": 6.703,
+          "at": "2026-12-29T23:45:03.356Z"
+        }
+      ],
+      "review": {
+        "observation": "The shelf layout, counter and depth are estimates. The earlier inspection used a different angle."
+      }
+    }
+  }
+}

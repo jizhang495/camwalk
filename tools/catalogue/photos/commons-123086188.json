@@ -1,0 +1,51 @@
+{
+  "id": "commons-123086188",
+  "url": "https://commons.wikimedia.org/wiki/File:8_St_Edward%27s_Passage,_Cambridge.jpg",
+  "page": 123086188,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "b1dda7a3e86c85b19ca080e19fba10f7743767eab9556f9ee0ff7370bd31f3d9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/16/8_St_Edward%27s_Passage%2C_Cambridge.jpg",
+  "width": 2217,
+  "height": 4031,
+  "views": {
+    "shop-windows/indigo": {
+      "name": "Indigo Coffee House, 8 St Edward’s Passage",
+      "targets": [
+        "w1095394772"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [48.678,-65.101],
+        "view": [43.586,-56.495],
+        "heading": 210.61196372676176,
+        "pitch": 0.2074,
+        "vfov": 82.86241676268497,
+        "zoom": 0.8694065232206208,
+        "viewSize": [572,1040],
+        "eyeHeight": 1.68,
+        "eyeY": 6.710287484288216
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "e4265f734e9b6927e4e6a54b96662c7748e72d7dba81059a33977618e9060b9f",
+          "elevation": 5.030287484288216,
+          "at": "2026-12-29T23:07:54.261Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "cd98e860098b5184f3c9681eb05ad4f43acb14756761ff7cc06f2ffab197761d",
+          "elevation": 5.030287484288216,
+          "at": "2026-12-29T23:44:06.615Z"
+        }
+      ],
+      "review": {
+        "observation": "Visitors confirm steep stairs to upstairs seating. Their precise route is unknown. The glazed purple screen, menu and tables follow the window photograph. The staircase is set behind the partition."
+      }
+    }
+  }
+}

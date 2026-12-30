@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Fitzbillies",
@@ -11,5 +12,8 @@
     "https://www.fitzbillies.com/pages/trumpington-street identifies No. 52 as the restaurant and tearoom. https://www.fitzbillies.com/pages/our-story dates the opening of the adjoining cake shop to October 2023.",
     "The March 2026 view by c27pritchard at https://www.euansguide.com/venues/fitzbillies-cambridge-51-53 shows the left-hand tables, grey tiled floor, short ramp, blue splashback, cake stands, box shelves and pendant lights. The display arrangement follows the undated street view. The 8.9 m room depth, ramp dimensions, rear seating and right-hand layout are estimates. The door stays closed."
   ],
-  "lastVerified": "2026-12-29"
+  "lastVerified": "2026-12-29",
+  "photoViews": [
+    "ref-70ea1ba3b5ff561d#shop-windows/fitzbillies"
+  ]
 }

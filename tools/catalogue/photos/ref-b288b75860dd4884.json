@@ -1,0 +1,47 @@
+{
+  "id": "ref-b288b75860dd4884",
+  "url": "https://www.primocycles.co.uk/primo-cycles-jesus-lane-store/",
+  "photographer": "Primo Cycles",
+  "sha256": "4ce4889b50db8a65aea3936bac69f89466aa8d885b7ebfa6d337f8d57984436e",
+  "width": 3071,
+  "height": 1903,
+  "views": {
+    "shop-windows/primo": {
+      "name": "Primo Cycles, 5–7 Jesus Lane",
+      "targets": [
+        "w965378227"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [147.9851,-429.4832],
+        "view": [151.35,-445.4312],
+        "heading": 11.914203567105403,
+        "pitch": -0.009,
+        "vfov": 18.30827594502407,
+        "zoom": 4.761767176650044,
+        "viewSize": [1098,680],
+        "eyeHeight": 1.68,
+        "eyeY": 5.822237447213614
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "20259918470303b72164c110262349bf4a95ae258896237f276c0221b0b0bf06",
+          "elevation": 4.142237447213614,
+          "at": "2026-12-29T23:08:32.157Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "7d07dda1cd92981e9df272b906cb2376ac4cbec10808e161a75a01c219d5d884",
+          "elevation": 4.142237447213614,
+          "at": "2026-12-29T23:11:38.354Z"
+        }
+      ],
+      "review": {
+        "observation": "The raised bicycle and separate mannequin bay follow the local street photograph. The showroom photograph used to estimate the layout does not identify the branch."
+      }
+    }
+  }
+}

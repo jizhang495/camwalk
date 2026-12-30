@@ -120,6 +120,43 @@
         }
       ],
       "review": "ct-benet"
+    },
+    "shop-windows/crafts": {
+      "name": "Cambridge Contemporary Crafts, 5 Bene’t Street",
+      "targets": [
+        "w134519866"
+      ],
+      "cameraBlock": "B565",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [54.31,7.1],
+        "view": [50.75,1.31],
+        "heading": 328.41458769174596,
+        "pitch": 0.368,
+        "vfov": 77.02853993867544,
+        "zoom": 0.9641692347757904,
+        "viewSize": [744,992],
+        "eyeHeight": 1.68,
+        "eyeY": 6.513440482393409
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "31d247c3b86d0fa98ad0fc0e8d8c4b6fddb7f317eae754ea5c6bcd113e91bdfa",
+          "elevation": 4.833440482393409,
+          "at": "2026-12-29T23:15:15.159Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "dc405efd89989ed771a1c75b9beea746f95bd277bf5888af4755533cb6a12ea0",
+          "elevation": 4.833440482393409,
+          "at": "2026-12-29T23:17:16.327Z"
+        }
+      ],
+      "review": {
+        "observation": "Splayed blue displays and a white trestle follow the street portrait. Gallery depth and stock are estimated."
+      }
     }
   }
 }

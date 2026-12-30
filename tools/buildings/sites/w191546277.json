@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Harvey Jones",
@@ -11,5 +12,8 @@
     "The operator's 25 November 2025 refit account at https://www.harveyjones.com/blog/showrooms/cambridge-kitchen-showroom-relaunch specifies a 130 mm stone worktop and shows the black cabinetry and rear displays.",
     "The 725 square feet reported by Insight DIY guided the estimated public depth of 13.7 m. The frontage is fitted to the first structural bay. The line behind the neighbouring case, exact appliance positions, consultation area and ceiling grid are estimates. The door remains closed."
   ],
-  "lastVerified": "2026-12-29"
+  "lastVerified": "2026-12-29",
+  "photoViews": [
+    "ref-b4d11c119207c4c2#shop-windows/harvey-jones"
+  ]
 }

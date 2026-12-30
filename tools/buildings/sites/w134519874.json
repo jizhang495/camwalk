@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Cambridge Chop House",
@@ -28,6 +29,7 @@
   "photoViews": [
     "commons-199925006#entrances/en-chop-detail",
     "commons-199925041#entrances/en-chop-4x",
-    "commons-199925041#entrances/en01"
+    "commons-199925041#entrances/en01",
+    "commons-199925041#shop-windows/chop"
   ]
 }
