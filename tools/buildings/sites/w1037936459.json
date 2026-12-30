@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Forbidden Planet",
@@ -9,6 +12,8 @@
   ],
   "issues": [
     "Tenants after November 2021 were not checked.",
-    "The number of bays follows the three finials in both street views. The right-hand shop window and the rear are estimates."
-  ]
+    "The number of bays follows the three finials in both street views. The right-hand shop window and the rear are estimates.",
+    "Forbidden Planet — Retains the white surround and recessed pair of doors. Stepped face-out comic display, open cartons of figures and departmental shelving are estimates based on the Cambridge shop range. Original abstract covers, no licensed character artwork. The right-hand window is estimated."
+  ],
+  "photoViews": ["commons-156200522#shop-windows-05/forbidden-planet-68"]
 }

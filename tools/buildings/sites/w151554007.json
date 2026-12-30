@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "34 Trumpington Street",
@@ -16,13 +19,28 @@
       "name": "Tunwell's Court",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331903",
       "windows": "The 1950 listing locates the central passage to Tunwell’s Court between the shop windows at Nos. 33 and 34. It records a tiled roof and two hipped dormers."
+    },
+    {
+      "name": "Norfolk Natural Living",
+      "address": "34 Trumpington Street",
+      "source": "https://www.norfolknaturalliving.com/blogs/journal/cambridge-perfumery-opening",
+      "windows": "The opening photographs show the dresser and shades. The door and four street lights retain their earlier positions."
     }
   ],
   "issues": [
-    "No tenant is named. The last dated view of the shop signs is from 2022.",
+    "Both fascia boards are unlettered. The perfumery at No. 34 postdates the antiques shop in the 2022 view.",
     "The survey gives 7.2 m for the ridge. The model uses 7.6 m, because 1 m cells round off a steep ridge.",
     "The courts and the backs of the ranges follow the survey in outline. Their openings are estimated.",
-    "The street numbers follow the listing. The gate colour and closed position follow the 2022 photograph. Earlier site notes date the rear gable views to 1 November 2018."
+    "The street numbers follow the listing. The gate colour and closed position follow the 2022 photograph. Earlier site notes date the rear gable views to 1 November 2018.",
+    "Norfolk Natural Living — No. 34’s four display lights and panelled door are also visible in a January 2025 view of the vacant shop. Later perfumery photos inform the walnut dresser, burgundy shades, tester table and hearth. Depth and stock positions are estimates."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7965419",
+      "date": "2025-01-27",
+      "description": "No. 34 before the perfumery opened. The panelled door is beside four tall panes."
+    }
+  ],
+  "photoViews": ["commons-116446495#shop-windows-05/norfolk-natural-living-482"]
 }

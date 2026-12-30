@@ -38,6 +38,8 @@ export type Front = {
   bays: Bay[]
   /** Below the glass. */
   stall?: string
+  /** Replace the painted backing when a room occupies the shop. */
+  glass?: string
   deep?: number
 }
 
@@ -56,13 +58,13 @@ export function shopHole(o: Front): Light {
 }
 function paintFront(
   k: Kit,
-  { l, foot, top, paint, bays, stall: riser = paint }: Front,
+  { l, foot, top, paint, bays, stall: riser = paint, glass = dim }: Front,
   w: number,
   deep: number
 ) {
   const z = -deep,
     high = top - foot
-  k.box(l + w / 2, (foot + top) / 2, z - 0.035, w, high, 0.02, dim)
+  k.box(l + w / 2, (foot + top) / 2, z - 0.035, w, high, 0.02, glass)
   k.box(l + w / 2, foot + 0.02, z + 0.06, w, 0.05, 0.16, 'stone:#a8a092')
   let a = l
   for (const bay of bays) {

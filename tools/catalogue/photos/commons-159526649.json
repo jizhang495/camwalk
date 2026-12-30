@@ -1,0 +1,62 @@
+{
+  "id": "commons-159526649",
+  "url": "https://commons.wikimedia.org/wiki/File:The_journey_stops_here_-_geograph.org.uk_-_7366459.jpg",
+  "page": 159526649,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7366459"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2022-08-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "436e9cf6677ccd981dace510bd4702cfe6524c124cea8303b1263cf9d8d121c6",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/The_journey_stops_here_-_geograph.org.uk_-_7366459.jpg/960px-The_journey_stops_here_-_geograph.org.uk_-_7366459.jpg",
+  "width": 960,
+  "height": 1249,
+  "views": {
+    "shop-windows-05/soctopus-546": {
+      "name": "Socktopus, 41 Sidney Street",
+      "targets": [
+        "w13864475"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The 2022 photograph shows the previous shoe shop beside a travel agency. The revised capture uses the same framing with the later blue shopfront.",
+      "camera": {
+        "pos": [156.9401,-368.2777],
+        "view": [152.6,-360.05],
+        "heading": 207.81158285720386,
+        "pitch": 0.28,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [800,1041],
+        "eyeHeight": 1.68,
+        "eyeY": 6.047346719741821
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d975bee8f5e1e4cd93e15ed51461e8ae4305f718ac92d40096ccfe2698181de3",
+          "elevation": 4.367346719741821,
+          "at": "2026-12-30T22:52:23.743Z"
+        },
+        {
+          "version": "first-pass",
+          "sha256": "e5ec46d46e643149d856648be5fee624e41993df575fc1858d4d414c8b7fd975",
+          "elevation": 4.367346719741821,
+          "at": "2026-12-30T22:53:50.227Z"
+        },
+        {
+          "version": "after",
+          "sha256": "eb4e4ae77b5ebfd5ab7dc3723345e6357b42cf93f57d01159094ee971d10da96",
+          "elevation": 4.367346719741821,
+          "at": "2026-12-30T23:06:08.844Z"
+        }
+      ],
+      "review": {
+        "observation": "The former shoe shop’s double doors and paired windows inform the opening positions. See the separate Christmas view for the Socktopus joinery, lettering and display."
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "commons-170862667",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Cromwell_Road_-_geograph.org.uk_-_7960360.jpg",
+  "page": 170862667,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7960360"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2025-01-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b7bfc8f106154708c3ab3e9f32479a6744f9b39887c9a43878eea8e8b17526a1",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Shops_on_Cromwell_Road_-_geograph.org.uk_-_7960360.jpg/960px-Shops_on_Cromwell_Road_-_geograph.org.uk_-_7960360.jpg",
+  "width": 960,
+  "height": 652,
+  "views": {
+    "shop-windows-05/cromwell-newsagents-522": {
+      "name": "Cromwell Newsagents, 23 Cromwell Road",
+      "targets": [
+        "w132620052"
+      ],
+      "cameraBlock": "B576",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1998.8387,256.4339],
+        "view": [1989.4054,243.9366],
+        "heading": 322.9535078114004,
+        "pitch": 0.062,
+        "vfov": 55.665746906965666,
+        "zoom": 1.4533433318311548,
+        "viewSize": [960,652],
+        "eyeHeight": 1.68,
+        "eyeY": 8.496749868726729
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8445b36655a1717a3ad317ab9ab0fd2c568c75ecfd3d8da48bdd8d5e3cddce53",
+          "elevation": 6.816749868726729,
+          "at": "2026-12-30T22:35:53.101Z"
+        },
+        {
+          "version": "after",
+          "sha256": "08077a5a12cbc0d1aa1e7edc8f67af17d99d8369d47e46c335b75691eb5e0641",
+          "elevation": 6.816749868726729,
+          "at": "2026-12-30T22:51:02.298Z"
+        }
+      ],
+      "review": {
+        "observation": "A freestanding newspaper rack with folded papers, confectionery shelves and blue till counter. Keep the left-hand parcel lockers. Merchandise and aisle plan inferred."
+      }
+    }
+  }
+}

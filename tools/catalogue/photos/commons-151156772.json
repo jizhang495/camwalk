@@ -1,0 +1,56 @@
+{
+  "id": "commons-151156772",
+  "url": "https://commons.wikimedia.org/wiki/File:International_Food_Store_-_geograph.org.uk_-_6544135.jpg",
+  "page": 151156772,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6544135"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2019-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6f342a3d721d19cecaa4d8f1701de2a8a455e6512634e7821874c96d11c094d7",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/International_Food_Store_-_geograph.org.uk_-_6544135.jpg/960px-International_Food_Store_-_geograph.org.uk_-_6544135.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-05/international-food-store-334": {
+      "name": "International Food Store, 96 Mill Road",
+      "targets": [
+        "w135028963"
+      ],
+      "cameraBlock": "B586",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1357.24,436.06],
+        "view": [1347.92,445.88],
+        "heading": 223.50358538523423,
+        "pitch": 0.137,
+        "vfov": 36.146682888585,
+        "zoom": 2.3513440897105675,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 11.764000078439713
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e5b10c691ea35e9ba36901fce52d26b62d5f4301ed47cae51c33aea22f82f9c6",
+          "elevation": 10.084000078439713,
+          "at": "2026-12-30T22:42:48.542Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9957e086e64dcee2f31b6e55f60d61517e8721857e622bf2e68d7afbd06fccd2",
+          "elevation": 10.084000078439713,
+          "at": "2026-12-30T22:50:35.110Z"
+        }
+      ],
+      "review": {
+        "observation": "The blue-framed bays retain produce and posters on the left and four rows of bottles on the right. Open-backed shelving and the clear double doors reveal a deeper central aisle. The till, tins on the end stand and side shelves are estimated. The doors remain shut in the model."
+      }
+    }
+  }
+}

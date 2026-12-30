@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Barclays",
@@ -6,5 +9,9 @@
       "source": "https://www.geograph.org.uk/photo/4221126",
       "windows": "The former Post Office retains the centre arches, dormers and red brick window surrounds."
     }
-  ]
+  ],
+  "issues": [
+    "Barclays — The two end entrances and three former Post Office arches now look through to a common bank hall. Central help counter, blue pendant shades, timber dividers and paired self-service terminals are estimates. Geograph documents the former Post Office exterior."
+  ],
+  "photoViews": ["commons-122270711#shop-windows-05/barclays-16"]
 }

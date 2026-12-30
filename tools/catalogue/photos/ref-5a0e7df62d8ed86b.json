@@ -1,0 +1,45 @@
+{
+  "id": "ref-5a0e7df62d8ed86b",
+  "url": "https://capturingcambridge.org/sturton-town/ainsworth-street/79-ainsworth-street/",
+  "views": {
+    "shop-windows-05/annet-nails-with-soul-394": {
+      "name": "Annet Nails With Soul, 79 Ainsworth Street",
+      "targets": [
+        "w37799369"
+      ],
+      "cameraBlock": "B563",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The photographs record an earlier tenant. The game camera is an inspection view.",
+      "camera": {
+        "pos": [1677.72,223.24],
+        "view": [1673.2,223.05],
+        "heading": 272.4070338534956,
+        "pitch": 0.03,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.334749636650084
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "28c1fbb60b5aea8af0f97054401ee4edf250e43918850dd10d203c746f3a83f9",
+          "elevation": 8.654749636650084,
+          "at": "2026-12-30T22:43:08.974Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e640c22b2a11b94e364589257e671ca9d347d97abc360b198913ccb4cd69bfb3",
+          "elevation": 8.654749636650084,
+          "at": "2026-12-30T22:50:56.124Z"
+        }
+      ],
+      "review": {
+        "observation": "Two manicure stations, adjustable lights, chairs, polish racks and a reception desk behind the retained older blinds and brown door. Furnishings inferred from the booking listing. The exterior source is historical."
+      }
+    }
+  }
+}

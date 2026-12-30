@@ -1,13 +1,24 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "79 Ainsworth Street",
       "address": "79 Ainsworth Street, Cambridge",
       "source": "https://capturingcambridge.org/sturton-town/ainsworth-street/79-ainsworth-street/",
       "windows": "Old photographs show the green shopfront with two windows and a door between them under a white upper floor with two sashes. https://capturingcambridge.org/sturton-town/ainsworth-street/81-ainsworth-street/ shows the rendered south gable, online since March 2021."
+    },
+    {
+      "name": "Annet Nails With Soul",
+      "address": "79 Ainsworth Street",
+      "source": "https://annet-nails-with-soul.book.app/book-now/customer",
+      "windows": "The salon equipment reflects the listed services. The booking page does not establish the layout."
     }
   ],
   "issues": [
-    "The present tenant is not confirmed and the fascia is blank. The colours of the shopfront follow the old photographs. The rear is an estimate."
-  ]
+    "The historical photographs guide the shopfront colours. The fascia is unlettered and the rear is estimated. The photographs predate the nail salon.",
+    "Annet Nails With Soul — Two manicure stations, adjustable lights, chairs, polish racks and a reception desk behind the retained older blinds and brown door. Furnishings inferred from the booking listing. The exterior source is historical."
+  ],
+  "photoViews": ["ref-5a0e7df62d8ed86b#shop-windows-05/annet-nails-with-soul-394"]
 }

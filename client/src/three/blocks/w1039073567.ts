@@ -1,6 +1,7 @@
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { foldedPane } from './collegeGlazing'
+import { santanderHall } from './andrewHouseRooms'
 import type { BuildingDetail } from './types'
 
 // St Andrew’s House, 56–64 St Andrew’s Street. 18 windows above nine
@@ -164,8 +165,8 @@ function plinth(k: Kit, x: number, w: number) {
   k.box(x, 0.291, 0.137, w, 0.548, 0.305, footing)
 }
 
-function bay(k: Kit, w: number, colour: string, room: string, depth = 0.073) {
-  k.box(0, 1.559, depth, w - 0.388, 3.091, 0.086, room)
+function bay(k: Kit, w: number, colour: string, room?: string, depth = 0.073) {
+  if (room) k.box(0, 1.559, depth, w - 0.388, 3.091, 0.086, room)
   k.box(0, 3.551, 0.155, w - 0.401, 0.981, 0.183, colour)
   k.box(0, 3.016, 0.208, w - 0.366, 0.107, 0.201, dark)
   k.box(0, 4.103, 0.126, w, 0.156, 0.203, cream)
@@ -268,7 +269,7 @@ function bankDisplay(k: Kit, x: number, span: number) {
 }
 
 function santander(k: Kit, w: number, entrance: boolean) {
-  bay(k, w, '#d20b15', 'glass:#343c41', 0.089)
+  bay(k, w, '#d20b15')
   k.sign(0.296, 3.534, 0.254, 3.508, 0.583, 'Santander', 'transparent', white, 0, {
     height: 0.931,
     weight: 400,
@@ -278,12 +279,14 @@ function santander(k: Kit, w: number, entrance: boolean) {
     k.box(-1.581 + j * 0.091, 3.597, 0.285, 0.074, j === 0 ? 0.394 : 0.26, 0.025, white, 0, 0, 0.43)
   if (entrance) {
     const door = 0.104
+    panel(k, door, 1.516, 0.146, 2.27, 2.908, 'plateGlass:#929ca2')
     doors(k, door, 2.25, steel)
     for (const s of [-1, 1]) {
       const span = w / 2 - 0.286 - 1.154 - s * door
       bankDisplay(k, door + s * (1.154 + span / 2), span)
     }
   } else {
+    panel(k, 0, 1.718, 0.147, w - 0.519, 2.496, 'plateGlass:#929ca2')
     const machine = -1.548
     const grey = 'enamel:#586162'
     atm(k, machine, red)
@@ -448,6 +451,14 @@ export default {
   // Eaves are at the soffit beneath the leaded dormers, below the
   // survey reading which includes the slopes of the mansard.
   eaves: 11.934,
+  // Santander spans two bays on the straightened façade and three
+  // original wall segments. Keep the pier between the two bays.
+  shopOpenings: [
+    { from: [352.23, -68.26], to: [361.4, -51.89], head: 3.005, span: [0.8956, 1] },
+    { from: [361.4, -51.89], to: [365.06, -45.35], head: 3.005, span: [0, 0.41] },
+    { from: [361.4, -51.89], to: [365.06, -45.35], head: 3.005, span: [0.4753, 1] },
+    { from: [365.06, -45.35], to: [370.08, -36.39], head: 3.005, span: [0, 0.107] },
+  ],
   facade(k, { x, z, w, h, yaw }) {
     if (x > 376 && x < 384 && z > -26 && z < -22 && Math.cos(yaw) > 0.96) {
       house(k, w, h, true)
@@ -457,6 +468,8 @@ export default {
     if (w < 48 || Math.sin(yaw) > -0.85) return false
     house(k, w, h, false)
     const pitch = w / 9
+    const width = 2 * pitch - 0.442
+    k.at(-0.5 * pitch, 0.144, 0.124, 0, () => santanderHall(k, width))
     for (let i = 0; i < 9; i++) {
       k.at((i - 4) * pitch, 0, 0, 0, () => {
         if (i < 2) hsbc(k, pitch, i === 1)

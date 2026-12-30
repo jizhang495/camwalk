@@ -1,0 +1,53 @@
+{
+  "id": "commons-116446495",
+  "url": "https://commons.wikimedia.org/wiki/File:39-40_Trumpington_Street,_Cambridge.jpg",
+  "page": 116446495,
+  "photographer": "Smb1001",
+  "date": "2022-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "dc9862def65d0ebb5069e85dcb055aa1e2181cdb7d353228ea88bfc79959a98f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/39-40_Trumpington_Street%2C_Cambridge.jpg/960px-39-40_Trumpington_Street%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/norfolk-natural-living-482": {
+      "name": "Norfolk Natural Living, 34 Trumpington Street",
+      "targets": [
+        "w151554007"
+      ],
+      "cameraBlock": "B624-03",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The shop on the left has an antiques display in March 2022. The file title gives the wrong street numbers.",
+      "camera": {
+        "pos": [154.85,399.9],
+        "view": [163.45,392.36],
+        "heading": 48.75752366379436,
+        "pitch": 0.145,
+        "vfov": 47.099383786455675,
+        "zoom": 1.7605541174214803,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 6.513067565554469
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "945076127c384a6197dccb637363d92444b59055a55a9f275fb2cda6cd26a39e",
+          "elevation": 4.83306756555447,
+          "at": "2026-12-30T22:45:35.470Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d58d49cf83038e6d07fc8dfe7aabcafd66120495bb659f0d96441d36fed4aa38",
+          "elevation": 4.83306756555447,
+          "at": "2026-12-30T22:49:06.037Z"
+        }
+      ],
+      "review": {
+        "observation": "No. 34’s four display lights and panelled door are also visible in a January 2025 view of the vacant shop. Later perfumery photos inform the walnut dresser, burgundy shades, tester table and hearth. Depth and stock positions are estimates."
+      }
+    }
+  }
+}

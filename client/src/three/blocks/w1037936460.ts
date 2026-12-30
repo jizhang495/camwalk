@@ -5,10 +5,12 @@ import { coat, dim, sheet } from '../regional/homeFinish'
 import { lid } from '../regional/sixSixParts'
 import { blind, scrollSign, shopDoor, shopWindow } from '../regional/burleighRowParts'
 import type { BuildingDetail } from './types'
+import { scopeDisplay } from './burleighCornerDisplays'
 
 // 31 to 39 Burleigh Street, two storeys of about 1960 with a flat roof, round the corner into Burleigh
-// Place. Five shops under pale walls with tall narrow windows, in the colours of 2014 to 2018. Tenants
-// change, so every board stays blank.
+// Place. Five shops under pale walls with tall narrow windows. Scope’s fascia and
+// undivided display light follow https://www.geograph.org.uk/photo/7036341 (2021).
+// Other boards stay blank, in the colours of 2014 to 2018.
 // https://www.geograph.org.uk/photo/4312679 (N Chadwick, 30 October 2014) and
 // https://www.geograph.org.uk/photo/5337061 (N Chadwick, 27 October 2016): the two shops beside No. 30
 // https://www.geograph.org.uk/photo/5997111 (N Chadwick, 28 August 2018): the row from the north-west
@@ -20,7 +22,7 @@ const roof = 5.72,
 type Unit = { l: number; r: number; wall: string; fascia: string; frame: string; windows: number[]; door: number; panes: number }
 const units: Unit[] = [
   { l: 0, r: 3.9, wall: '#dcdbd6', fascia: '#a33328', frame: '#26365c', windows: [0.75, 1.7], door: 0.85, panes: 2 },
-  { l: 3.9, r: 10.4, wall: '#dcdbd6', fascia: '#5a2b62', frame: '#d9d8d2', windows: [7.95, 9.5], door: 9.6, panes: 3 },
+  { l: 3.9, r: 10.4, wall: '#ecdeca', fascia: '#963475', frame: '#e2d6bd', windows: [7.95, 9.5], door: 9.6, panes: 1 },
   { l: 10.4, r: 16.9, wall: '#bfd0dc', fascia: '#e6e7e6', frame: '#dfe0dd', windows: [12.3, 14.9], door: 11.3, panes: 3 },
   { l: 16.9, r: 23.4, wall: '#dedbd1', fascia: '#2a2c30', frame: '#2f3236', windows: [18.7, 21.5], door: 22.5, panes: 3 },
   { l: 23.4, r: 29.85, wall: '#e4e2db', fascia: '#e4e5e0', frame: '#6a9c44', windows: [25.2, 27.9], door: 24.3, panes: 3 },
@@ -39,7 +41,8 @@ function strip(k: Kit, o: Opening, wallTint: string) {
 
 function shops(k: Kit, s: Site) {
   for (const u of units) {
-    const w = u.r - u.l,
+    const scope = u.l === 3.9,
+      w = u.r - u.l,
       ops = u.windows.map((x) => tall(x - u.l))
     const bands: Bands = [[99, coat('painted:' + u.wall)]]
     wall(k, s, [u.l, 0], [u.r, 0], { tops: roof, bands, ops, base: 2.55 }, () => {
@@ -59,15 +62,28 @@ function shops(k: Kit, s: Site) {
           continue
         }
         k.box((a + b) / 2, (0.42 + foot) / 2, -0.06, b - a, 0.42 - foot, 0.16, dim(u.frame, 0.85))
-        shopWindow(k, [a, b], [0.42, 2.62], { frame: u.frame, panes: Math.max(1, Math.round((b - a) / 1.7)), seed: u.l + i, back: '#77716a' })
+        shopWindow(k, [a, b], [0.42, 2.62], {
+          frame: u.frame,
+          panes: scope ? u.panes : Math.max(1, Math.round((b - a) / 1.7)),
+          seed: u.l + i,
+          back: '#77716a',
+          clear: scope,
+        })
       }
       k.box(door, foot / 2 + 0.02, -0.2, wide, -foot, 0.4, '#a39d92')
-      shopDoor(k, door, wide, [0.04, 2.62], u.frame)
+      shopDoor(k, door, wide, [0.04, 2.62], u.frame, -0.12, scope)
+      if (scope)
+        for (const s of [-1, 1]) k.box(door + s * 0.499, 1.33, -0.076, 0.028, 2.58, 0.144, u.frame)
     })
   }
   k.box(14.95, roof - 0.04, 0.02, 29.95, 0.16, 0.14, '#4c4f52')
+  const type = { font: 'Arial', weight: 400, height: 0.86 }
+  k.sign(7.15, 2.93, 0.151, 1.37, 0.43, 'Scope', 'transparent', '#fffbf4', 0, type)
+  k.sign(9.82, 2.783, 0.151, 0.906, 0.156, 'Cambridge', 'transparent', '#fffbf4', 0, type)
   scrollSign(k, 1.35, 4.2, [0.62, 0.72], '#b32a22')
-  scrollSign(k, 5.2, 4.35, [0.7, 0.72], '#6a2f73')
+  scrollSign(k, 5.2, 4.35, [0.7, 0.72], '#802662')
+  for (const side of [-1, 1])
+    k.sign(5.2 + side * 0.032, 4.158, 0.57, 0.568, 0.184, 'Scope', 'transparent', '#fffbf4', side * Math.PI / 2, type)
   scrollSign(k, 13.6, 4.2, [0.66, 0.5], '#e3e4e2')
   scrollSign(k, 26.6, 4.25, [0.6, 0.6], '#5d9440')
   blind(k, [10.7, 16.6], 2.66, 1.05, 0.5, '#2d4f9e')
@@ -183,6 +199,7 @@ const model: BuildingDetail = {
     onFront(k, site, 8, (s) => {
       shops(k, s)
       side(k, s)
+      k.at(0, 0.04, -0.06, 0, () => scopeDisplay(k))
       rear(k, s)
     })
     return true

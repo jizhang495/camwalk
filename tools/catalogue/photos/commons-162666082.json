@@ -1,0 +1,56 @@
+{
+  "id": "commons-162666082",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Street,_Cambridge_-_geograph.org.uk_-_7481462.jpg",
+  "page": 162666082,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7481462"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2023-05-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "818fc3db5f411ddd25d3fd205c39841224aedb6119df31a2f3d9f92b1e595452",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/St_Andrew%27s_Street%2C_Cambridge_-_geograph.org.uk_-_7481462.jpg/960px-St_Andrew%27s_Street%2C_Cambridge_-_geograph.org.uk_-_7481462.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-05/zara-24": {
+      "name": "Zara, 66 St Andrew’s Street",
+      "targets": [
+        "w4273290"
+      ],
+      "cameraBlock": "B548-U4",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The 2023 view predates the fitted display. Part of the glazing is covered.",
+      "camera": {
+        "pos": [349.62,-54.35],
+        "view": [345.22,-76.34],
+        "heading": 348.6850569637265,
+        "pitch": 0.112,
+        "vfov": 51.180840116334856,
+        "zoom": 1.602222404848005,
+        "viewSize": [960,640],
+        "eyeHeight": 1.68,
+        "eyeY": 6.3609375166893
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3264e3b3af4a92574ebd3f38d5920a395935043f8680a2dfdba582e5d6fd15ab",
+          "elevation": 4.6809375166893,
+          "at": "2026-12-30T22:45:38.494Z"
+        },
+        {
+          "version": "after",
+          "sha256": "28ca5bdeee79b0653a2867f88de95af0e8f78794d85044bf6d76c0f60841e8e4",
+          "elevation": 4.6809375166893,
+          "at": "2026-12-30T22:53:34.768Z"
+        }
+      ],
+      "review": {
+        "observation": "The May 2023 image shows the St Andrew’s Street bays during a period of covered glazing. The model keeps the dressed windows in trading condition. A tapered room follows the angled return, with dark rails, neutral long coats, folded stock and oak tables. Contents and camera position are estimates."
+      }
+    }
+  }
+}

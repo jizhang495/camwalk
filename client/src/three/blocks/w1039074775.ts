@@ -1,5 +1,7 @@
 import type { BuildingDetail } from './types'
 import type { Kit } from '../kit'
+import { adviceDesk, brochures, terminal } from './andrewDisplays'
+import { counter, lining } from './displayJoinery'
 import { arch, ivory, lead, pale, rainPipe, sans, sash } from '../AndrewWest'
 
 // The former Post Office at 9–11. The five dormers and contrasting red
@@ -22,6 +24,32 @@ function badge(k: Kit, x: number, y: number, z: number, yaw: number) {
     }
   })
 }
+// A single branch hall runs underneath the three arches, with a seated
+// advice area either side of the help point and self-service by the ends.
+function bankingHall(k: Kit, w: number) {
+  const blue = '#277aab'
+  const oak = '#b78b60'
+  lining(k, w - 1.22, 3.486, 5.74, '#e5e1d6', '#767b7c')
+  k.box(0, 1.71, -5.638, w - 1.48, 3.396, 0.111, ink)
+  k.box(0, 2.607, -5.557, w - 1.47, 0.08, 0.053, blue)
+  badge(k, -0.905, 2.062, -5.543, 0)
+  k.sign(0.202, 2.062, -5.548, 1.664, 0.327, 'BARCLAYS', 'transparent', ivory, 0, sans)
+  k.at(0, 0, -3.98, 0, () => counter(k, 2.701, blue, ivory))
+  for (const side of [-1, 1]) {
+    const x = (side * w) / 5
+    k.at(x, 0, -2.222, -side * 0.287, () => adviceDesk(k, oak, ink))
+    k.at(side * 1.39, 0, -1.795, side * 0.132, () => brochures(k, blue, ink))
+    for (const offset of [-0.54, 0.54]) k.at(x * 1.84 + offset, 0, -3.76, 0, () => terminal(k, ivory, blue))
+    // Timber acoustic screens divide the consultation tables from the ATMs.
+    for (let i = 0; i < 7; i++) k.box(x * 1.457, 1.211, -4.963 + i * 0.311, 0.077, 2.422, 0.159, oak)
+    k.box(x, 1.633, -5.491, 2.64, 2.048, 0.118, blue)
+    k.box(x, 1.616, -5.418, 1.992, 1.627, 0.041, '#bdcfcf')
+    k.cyl(x, 2.776, -2.222, 0.011, 0.011, 1.419, lead, 6)
+    k.cyl(x, 2.081, -2.222, 0.192, 0.33, 0.178, blue, 12)
+    k.cyl(x, 1.991, -2.222, 0.299, 0.299, 0.009, '!#fff6de', 12)
+  }
+}
+
 export default {
   id: 'w1039074775',
   name: 'Barclays',
@@ -35,26 +63,29 @@ export default {
     'Former Head Post Office',
   ],
   view: [347.42, -65.26, 338.38, -60.57, 4.74],
+  shopOpenings: [{ from: [342.13, -53.35], to: [334.62, -67.81], head: 3.602, span: [0.038, 0.962] }],
   wall: brick,
   roof: 'slate:#924f39',
   facade(k, { w, h, yaw }) {
     if (Math.sin(yaw) < 0.85 || w < 15) return false
     const bay = w / 5
     const office = 'metal:#624c37'
-    k.box(0, 2.166, 0.037, w, 4.332, 0.098, limestone)
+    k.at(0, 0.119, 0.122, 0, () => bankingHall(k, w))
+    k.box(0, 3.967, 0.037, w, 0.73, 0.098, limestone)
     for (let i = -2; i <= 2; i++) {
       const x = i * bay
       // Rusticated stone piers continue across both side bays above doors.
       const end = Math.abs(i) === 2
+      const width = end ? (bay - 1.958) / 2 : 0.473
       for (const side of [-1, 1]) {
-        const width = end ? 0.654 : 0.473
         const px = x + (side * (bay - width)) / 2
+        k.box(px, 1.801, 0.037, width, 3.602, 0.098, limestone)
         for (let j = 0; j < 9; j++) k.box(px, 0.627 + 0.386 * j, 0.147, width, 0.359, 0.213, limestone)
         k.box(px, 0.196, 0.156, width, 0.395, 0.259, 'stone:#898173')
         k.box(px, 2.636, 0.198, width, 0.123, 0.273, pale)
       }
       if (end) {
-        k.box(x, 1.32, 0.114, 1.958, 2.648, 0.048, 'cafeWindow:#574f44')
+        k.box(x, 3.132, 0.037, 1.958, 0.94, 0.098, limestone)
         k.box(x, 1.32, 0.151, 1.958, 2.648, 0.011, 'plateGlass:#5a7072')
         for (const s of [-1, 0, 1]) k.box(x + s * 0.948, 1.27, 0.159, 0.062, 2.531, 0.062, office)
         for (const s of [-1, 1]) {
@@ -71,10 +102,8 @@ export default {
         k.ball(x, 3.764, 0.322, 0.117, 0.143, 0.066, 'stone:#b5a98d')
       } else {
         const r = (bay - 0.937) / 2
-        // Carry the same room into the arch head. Small wayfinding decals
-        // and a second pane pick up the reflections of the passing street.
-        k.box(x, 1.991, 0.119, r * 2, 3.149, 0.043, 'cafeWindow:#51504d')
-        k.box(x, 1.991, 0.151, r * 2, 3.149, 0.011, 'plateGlass:#5a7072')
+        // Carry the hall view through to the arch head and retain the decals.
+        k.box(x, 2.012, 0.151, r * 2, 3.18, 0.011, 'plateGlass:#5a7072')
         for (const y of [0.959, 1.435]) {
           for (let j = -7; j <= 7; j++) k.box(x + j * 0.142, y, 0.166, 0.044, 0.044, 0.013, '#aeb9b6')
         }

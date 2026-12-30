@@ -124,6 +124,9 @@ function on(k: Kit, wall: Wall, run: (w: number) => void) {
 // The hostel's upper-floor outline overlaps the individual ground-floor
 // premises. Its south elevation is hidden behind the measured frontages.
 export const benetShopOpenings: Record<string, ShopOpening[]> = {
+  w134521108: [
+    { from: smokeworks[0], to: smokeworks[1], span: [0.093, 0.951], head: 3.393, districtOnly: true },
+  ],
   w134521107: [{ from: gifts[0], to: gifts[1], span: [0.282, 0.976], head: 2.53, districtOnly: true }],
   w134521110: [
     { from: friar[0], to: friar[1], span: [0.032, 0.97], head: 3.39, districtOnly: true },
@@ -563,7 +566,6 @@ function decoration(k: Kit) {
   on(k, smokeworks, (w) => {
     // Close the sides of the shopfront over the generic ground-floor sill.
     // Black jambs frame the single-width opening and low stone step.
-    k.box(w / 4, 1.82, 0.138, w / 2, 3.58, 0.28, 'render:#f6f4ef')
     for (const x of [0.62, 1.49]) k.box(x, 1.82, 0.288, 0.11, 3.49, 0.056, lead)
     k.box(1.055, 0.13, 0.293, 0.76, 0.1, 0.063, lintel)
     for (const x of [0.29, 0.5]) k.box(w * x, 2.23, 0.282, 0.084, 2.73, 0.058, lead)

@@ -1,0 +1,55 @@
+{
+  "id": "commons-156200537",
+  "url": "https://commons.wikimedia.org/wiki/File:Scope_-_Burleigh_Street_-_geograph.org.uk_-_7036341.jpg",
+  "page": 156200537,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7036341"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b8df85ab7e9ceb82c3e064c34900d9f0ed7ce802dde781c051aeef1aa899f214",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Scope_-_Burleigh_Street_-_geograph.org.uk_-_7036341.jpg/960px-Scope_-_Burleigh_Street_-_geograph.org.uk_-_7036341.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/scope-57": {
+      "name": "Scope, 33 Burleigh Street",
+      "targets": [
+        "w1037936460"
+      ],
+      "cameraBlock": "B507",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1085.578,-184.456],
+        "view": [1087.121,-190.958],
+        "heading": 13.349999661572099,
+        "pitch": 0.039,
+        "vfov": 56.72242653890149,
+        "zoom": 1.4214406733275442,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 9.99600650179386
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6441dabf69a2c35772ac9520fcef7a5299d43c1781b8ae2af2094aa2b256ff06",
+          "elevation": 8.31600650179386,
+          "at": "2026-12-30T22:41:56.811Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d0306d9acaa309f03665229a5542715366b698a06c9748b28041e67a1adee93f",
+          "elevation": 8.31600650179386,
+          "at": "2026-12-30T22:54:00.718Z"
+        }
+      ],
+      "review": {
+        "observation": "The purple fascia, hanging sign, full-width window, three dress forms and handbags follow the 2021 photograph. The counter and rear bookcase are estimates."
+      }
+    }
+  }
+}

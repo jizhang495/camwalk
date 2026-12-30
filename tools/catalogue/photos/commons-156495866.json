@@ -1,0 +1,55 @@
+{
+  "id": "commons-156495866",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Street_-_geograph.org.uk_-_7061696.jpg",
+  "page": 156495866,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7061696"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2021-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "236ac8d1ecba01be07ff207a17fca14cbd9b69570201ae8d2c9a88753ac4e8bb",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/St_Andrew%27s_Street_-_geograph.org.uk_-_7061696.jpg/960px-St_Andrew%27s_Street_-_geograph.org.uk_-_7061696.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-05/sainsburys-local-417": {
+      "name": "Sainsbury’s Local, 52–54 St Andrew’s Street",
+      "targets": [
+        "w148828383"
+      ],
+      "cameraBlock": "B600-03",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [482.8772,186.216],
+        "view": [474.1172,149.0893],
+        "heading": 346.7239429640752,
+        "pitch": 0.027,
+        "vfov": 38.49266993821529,
+        "zoom": 2.1977386969154047,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 8.136403662514686
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5f71d78c9fa5cc93891eebcf5aeb2c55de4e2fb6c87995973b1c02664d0a478d",
+          "elevation": 6.456403662514687,
+          "at": "2026-12-30T22:35:02.713Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5f250b71272c76a98941def542360d15e43c29804252b89375873f99cc1a8e01",
+          "elevation": 6.456403662514687,
+          "at": "2026-12-30T22:48:38.970Z"
+        }
+      ],
+      "review": {
+        "observation": "The right-hand cash machine follows the June 2021 photo. The darker fascia follows April 2025 Janus House letting particulars. The grocery kiosk, fresh produce and self-checkout are estimated. Low window graphics retain the view into both bays."
+      }
+    }
+  }
+}

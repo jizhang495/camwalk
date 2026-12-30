@@ -1,0 +1,55 @@
+{
+  "id": "commons-144757785",
+  "url": "https://commons.wikimedia.org/wiki/File:Burleigh_Street_-_geograph.org.uk_-_6221764.jpg",
+  "page": 144757785,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6221764"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2019-05-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d7ed33e46ef442cd449af63cd570919ab6b1f676e6d5c5010c4662236d2e5e13",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Burleigh_Street_-_geograph.org.uk_-_6221764.jpg/960px-Burleigh_Street_-_geograph.org.uk_-_6221764.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-05/marc-jason-81": {
+      "name": "Marc Jason, 49 Burleigh Street",
+      "targets": [
+        "w1037936461"
+      ],
+      "cameraBlock": "B483",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1088.6003,-183.8578],
+        "view": [1074.1233,-188.8062],
+        "heading": 288.8710000909117,
+        "pitch": 0.028,
+        "vfov": 53.44289763133599,
+        "zoom": 1.5242381285058453,
+        "viewSize": [960,640],
+        "eyeHeight": 1.68,
+        "eyeY": 10.007320571672917
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "010410ffe9edfc30dde99e9d5ae459af07cfcbc7e4cc7b70bb26d09ad4a7f78c",
+          "elevation": 8.327320571672917,
+          "at": "2026-12-30T22:35:37.520Z"
+        },
+        {
+          "version": "after",
+          "sha256": "108f2f9a3bf1aed07a657edb9578358eaec9c5fa4770282a2ec389a13ad215bd",
+          "elevation": 8.327320571672917,
+          "at": "2026-12-30T22:49:43.908Z"
+        }
+      ],
+      "review": {
+        "observation": "Recessed entrance and the grey-framed window from the 2019 view. The waiting bench, paired styling chairs and ceramic washbasin are estimated."
+      }
+    }
+  }
+}

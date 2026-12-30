@@ -19,7 +19,7 @@ import { surveyHeight, surveyLift } from '../geo/heights'
 import { trinityFront, trinityHeight } from './TrinityPhoto'
 import { benetEaves, benetFront, benetShopOpenings, paintEagle } from './BenetStreet'
 import { northSidneyHeight, northSidneyFront, northSidneyOpenings } from './NorthSidney'
-import { southSidneyFront, southSidneyHeight } from './SouthernSidney'
+import { southSidneyFront, southSidneyHeight, southSidneyOpenings } from './SouthernSidney'
 import { senateHouse } from './Senate'
 import { hillDetail, replacesHillWall } from './SenateHill'
 import { guildBacking, guildReturn, guildRoofOutline } from './Guildhall'
@@ -348,6 +348,7 @@ const districtOpenings: Record<string, ShopOpening[]> = {
   ...benetShopOpenings,
   ...paradeShopOpenings,
   ...northSidneyOpenings,
+  ...southSidneyOpenings,
   ...trinityOpenings,
   w136330946: millShopOpenings,
   w1211951052: wasabiOpenings,
@@ -532,7 +533,7 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
     for (let i = 0; i < outline.length; i++) {
       const v = outline[(i + 1) % outline.length]
       // The grocer replaces the first part of the closing wall with a recessed entrance.
-      // Keep the full backing behind the two neighbouring shops.
+      // Measure the neighbouring shop openings from the end of the grocer.
       const a =
         b.id === 'w13864475' && outline[i] === b.points[0] && v === b.points[16] ? grocerEnd : outline[i]
       if (ref === 'SID010' && a[0] < 172.6 && v[0] < 172.6) continue

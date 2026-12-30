@@ -16,6 +16,7 @@ import {
   walling,
   type Light,
 } from '../regional/tramYardParts'
+import { peppy } from './eastRoadStudios'
 import type { BuildingDetail } from './types'
 
 // Batim House, 178 to 180 East Road: student rooms above shops. Black-framed
@@ -121,6 +122,7 @@ const model: BuildingDetail = {
         walling(k, box(0, base, w, eaves), gault, [
           ...[1.7, end - 1.55].flatMap((x) => [pane(x, g + 3.95, 1.05, 1.45), pane(x, g + 6.65, 1.05, 1.4)]),
           shopHole({
+            glass: 'plateGlass:#b6cccb',
             l: 0.7,
             foot: ground(3) + 0.03,
             top: g + 2.65,
@@ -160,6 +162,7 @@ const model: BuildingDetail = {
             bays: [{ w: 3.6, stall: 0.05, transom: 1.15, lights: 3 }],
           }),
         ])
+        k.at(2.9, ground(3) + 0.075, -0.17, 0, () => peppy(k))
         fascia(k, [0.6, 5.2], [g + 2.67, g + 3.18], 'enamel:#5a2027')
         fascia(k, [8.2, 11.6], [g + 2.67, g + 3.18], 'enamel:#2a2d30')
         // Upper lights that tilt out, and a brick trough below, as in 2024.

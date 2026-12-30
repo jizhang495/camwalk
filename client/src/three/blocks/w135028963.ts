@@ -1,7 +1,8 @@
 import type { Kit } from '../kit'
 import { foodStorePrint } from '../regional/millFoodStorePrint'
-import { doorway, goods, glazing, panel, quad, room, run, threshold } from '../regional/millTenisonShops'
+import { doorway, glazing, panel, quad, room, run, threshold } from '../regional/millTenisonShops'
 import { terraceShop } from '../regional/millTenisonTerrace'
+import { counter, shelves } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // 96 Mill Road. Keith Edkins' 2020 record identifies the blue frames,
@@ -12,14 +13,15 @@ import type { BuildingDetail } from './types'
 const blue = 'enamel:#2465ae',
   tile = 'paintedStock:#dfd6bf',
   head = 2.29,
-  grocery = ['#583c31', '#635436', '#48503a', '#877864', '#42382f', '#394048']
+  grocery = ['#b45b39', '#c59b3b', '#558351', '#d6bd99', '#944232', '#476688']
 
 // Four rows of bottles, close behind the right pane. Keep the pale labels
 // on the glass bodies and the narrow necks above the shelf-edge tickets.
 function offLicence(k: Kit, x: number) {
   const bottles = ['#4c3927', '#384534', '#683e23', '#383b30', '#6c6349']
   const labels = ['#f4e8cb', '#412f1f', '#f8f6ec', '#ac4933', '#d3b67e']
-  k.box(x, 1.39, -0.37, 1.53, 1.64, 0.035, '#352f28')
+  // Open-backed shelving lets the aisles and ceiling lights show through.
+  for (const s of [-1, 1]) k.box(x + s * 0.75, 1.36, -0.34, 0.03, 1.72, 0.064, '#554431')
   for (let row = 0; row < 4; row++) {
     const shelf = 0.63 + row * 0.39
     k.box(x, shelf - 0.02, -0.2, 1.53, 0.04, 0.31, '#725238')
@@ -46,10 +48,33 @@ function offLicence(k: Kit, x: number) {
   }
 }
 
-function shelves(k: Kit, leftBay: number, rightBay: number) {
-  goods(k, -1.72, -1.28, 1.6, 4, grocery)
+// N Chadwick, 16 February 2019. The view through the centre doors goes
+// well beyond both windows. The shelf runs and till positions are inferred.
+// https://www.geograph.org.uk/photo/6544135
+function aisles(k: Kit, left: number, right: number) {
+  const frame = '#675a49'
+  k.at(left + 0.19, 0.025, -2.72, Math.PI / 2, () => shelves(k, 4.12, frame, grocery, 5))
+  k.at(right - 0.19, 0.025, -3.81, -Math.PI / 2, () => shelves(k, 1.94, frame, grocery, 4))
+  k.at(right - 0.42, 0.025, -1.66, -Math.PI / 2, () => counter(k, 1.95, '#664333', '#a3885f'))
+  for (const x of [-1.25, 1.25]) k.at(x, 0.025, -5.12, 0, () => shelves(k, 2.48, frame, grocery, 5))
+  // Display tins on the end of a low island, leaving a clear central aisle.
+  k.at(-0.92, 0.025, -3.1, 0, () => {
+    k.box(0, 0.61, 0, 0.81, 1.22, 1.4, '#9e7950')
+    for (const y of [0.58, 0.84, 1.1]) {
+      k.box(0, y, 0.8, 0.81, 0.034, 0.21, frame)
+      for (let i = 0; i < 5; i++) {
+        const x = (i - 2) * 0.149
+        k.cyl(x, y + 0.115, 0.795, 0.063, 0.063, 0.196, grocery[i], 8)
+        k.cyl(x, y + 0.219, 0.795, 0.064, 0.064, 0.012, 'metal:#bbb9a5', 8)
+        panel(k, x, y + 0.13, 0.86, 0.079, 0.066, '#eadbb7')
+      }
+    }
+  })
+  for (const x of [-1.9, 1.9]) k.box(x, head - 0.065, -2.95, 0.084, 0.045, 3.72, 'light:#fff6df')
+}
+
+function display(k: Kit, leftBay: number, rightBay: number) {
   offLicence(k, rightBay)
-  goods(k, 0.2, -2.45, 4.6, 5, grocery, 7)
   // Produce stacked above the lower papers in the left window.
   k.box(leftBay, 0.85, -0.3, 1.54, 0.85, 0.4, '#624931')
   for (let i = 0; i < 3; i++) {
@@ -126,7 +151,7 @@ const model: BuildingDetail = {
         r = w / 2 - 0.2
       const left = l + 0.6,
         right = r - 0.42
-      room(k, { l: left, r: right, depth: 2.7, head, tint: '#565047', floor: '#968e7f' })
+      room(k, { l: left, r: right, depth: 5.35, head, tint: '#aca593', floor: '#968e7f' })
       for (const [a, b] of [
         [l + 0.02, left],
         [right, r],
@@ -147,7 +172,8 @@ const model: BuildingDetail = {
       ]
       const leftBay = (left + lobby[0][0]) / 2,
         rightBay = (right + lobby[3][0]) / 2
-      shelves(k, leftBay, rightBay)
+      aisles(k, left, right)
+      display(k, leftBay, rightBay)
       fruitStand(k)
       run(k, [left, 0], lobby[0], light)
       run(k, lobby[0], lobby[1], light)

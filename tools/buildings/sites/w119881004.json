@@ -1,20 +1,26 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Cambridge Satchel",
       "address": "2 St Mary’s Passage",
       "source": "https://www.cambridgesatchel.com/pages/our-stores",
-      "windows": "Three arched display lights, blue joinery, brass lettering and suspended shop sign. Pale sash windows rise to a parapet above the shop."
+      "windows": "Three arched display lights and a recessed pair of glazed doors under a square panel. Pale blue joinery, a stepped cornice, brass lettering and a hanging sign. The paired sashes have flat hoods on the first floor and curved pediments on the second. A blank stone panel sits below the roof cornice."
     }
   ],
   "lastVerified": "2026-12-19",
   "issues": [
-    "The 2016 council schedule records four storeys with a parapet. The upper bays and height are estimated from the surrounding frontages and the 11.3 m survey ridge.",
-    "The blue frontage follows the shop directory. The 23 March 2019 photograph is used for the building massing only. Displays and satchel colours are illustrative."
+    "The council schedule records four storeys. The roof plane at 11.55 m and the parapet top at 12.92 m are estimates from the 11.3 m survey ridge and the upper windows in Mr Ignavy’s photograph of 29 July 2023. The mapped frontage still looks wider than the photograph.",
+    "The blue finish and stepped cornice follow the shop directory and the 2023 photograph. Hugh Venables’ June 2016 view shows the closed double doors and the seasonal display before the repaint. The model keeps the doors closed.",
+    "The depth of the recess, room layout, stock and satchel colours are estimates."
   ],
   "photoViews": [
+    "commons-133545279#shop-windows-05/cambridge-satchel-385",
     "commons-143707888#entrances/en-passage-4x",
     "commons-143707888#entrances/en02",
-    "commons-143707888#entrances/en02-east"
+    "commons-143707888#entrances/en02-east",
+    "commons-163849812#shop-windows-05/cambridge-satchel-385-blue"
   ]
 }

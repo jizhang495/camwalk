@@ -100,6 +100,49 @@
         }
       ],
       "review": "hu-market16"
+    },
+    "shop-windows-05/itsu-534": {
+      "name": "Former itsu, 16–17 Sidney Street",
+      "targets": [
+        "w1047150808"
+      ],
+      "cameraBlock": "B498",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [199.56,-241.52],
+        "view": [210.1102829218117,-238.4068777297176],
+        "heading": 106.44,
+        "pitch": 0.103,
+        "vfov": 41.95,
+        "zoom": 2.0015651032565467,
+        "viewSize": [960,840],
+        "eyeY": 4.860043058842421
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eb415c5bc843bc8a6f8be98242425bb254c112a4db751a7e55768a11f9290f9d",
+          "absoluteEye": 4.860043058842421,
+          "at": "2026-12-30T22:35:19.874Z"
+        },
+        {
+          "version": "first-pass",
+          "sha256": "e2c0b6381346478b7537554afcd6d711f5a254daf757fcfe123bb900650903e4",
+          "absoluteEye": 4.860043058842421,
+          "at": "2026-12-30T22:46:53.277Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8addec0d755412415b2d364cc6691020a0817a2459f514ac8dd786dc05df8891",
+          "absoluteEye": 4.860043058842421,
+          "at": "2026-12-30T23:06:02.008Z"
+        }
+      ],
+      "review": {
+        "observation": "The doors are closed, the fascia is blank and the food displays are gone. The remaining pale counter, bench, screens and shelves are estimates."
+      },
+      "note": "The 2015 photograph records the former restaurant. The revised view shows the unit vacant after the September 2026 closure."
     }
   }
 }

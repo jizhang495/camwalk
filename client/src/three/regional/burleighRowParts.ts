@@ -11,8 +11,17 @@ export function shopWindow(
   k: Kit,
   [l, r]: Vec2,
   [low, top]: Vec2,
-  { frame, panes = 2, deep = 0.5, seed = 0, back = '#8d8577', stock = true, sill = frame }: { frame: string; panes?: number; deep?: number; seed?: number; back?: string; stock?: boolean; sill?: string }
+  { frame, panes = 2, clear = false, deep = 0.5, seed = 0, back = '#8d8577', stock = true, sill = frame }: { frame: string; panes?: number; clear?: boolean; deep?: number; seed?: number; back?: string; stock?: boolean; sill?: string }
 ) {
+  const w = r - l, x = (l + r) / 2
+  if (!clear) shallowCase(k, l, r, low, top, deep, seed, back, stock)
+  k.box(x, (low + top) / 2, -0.035, w, top - low, 0.01, 'plateGlass:#9db0b6')
+  for (let i = 0; i <= panes; i++) k.box(l + 0.03 + (i * (w - 0.06)) / panes, (low + top) / 2, -0.02, 0.06, top - low, 0.08, frame)
+  k.box(x, top - 0.03, -0.02, w, 0.06, 0.08, frame)
+  k.box(x, low + 0.03, -0.005, w + 0.02, 0.07, 0.12, sill)
+}
+
+function shallowCase(k: Kit, l: number, r: number, low: number, top: number, deep: number, seed: number, back: string, stock: boolean) {
   const w = r - l,
     x = (l + r) / 2,
     z = -deep
@@ -41,15 +50,11 @@ export function shopWindow(
       u += wide + 0.13
     }
   k.box(x, low + 1, z + 0.12, w - 0.1, 0.03, 0.22, '#c8c0ae')
-  k.box(x, (low + top) / 2, -0.035, w, top - low, 0.01, 'plateGlass:#9db0b6')
-  for (let i = 0; i <= panes; i++) k.box(l + 0.03 + (i * (w - 0.06)) / panes, (low + top) / 2, -0.02, 0.06, top - low, 0.08, frame)
-  k.box(x, top - 0.03, -0.02, w, 0.06, 0.08, frame)
-  k.box(x, low + 0.03, -0.005, w + 0.02, 0.07, 0.12, sill)
 }
 
 /** Glazed shop door in its frame, `low` to `top`. */
-export function shopDoor(k: Kit, x: number, w: number, [low, top]: Vec2, frame: string, z = -0.12) {
-  sheet(k, x - w / 2, x + w / 2, low, top, z - 0.02, 'glass:#39424a')
+export function shopDoor(k: Kit, x: number, w: number, [low, top]: Vec2, frame: string, z = -0.12, clear = false) {
+  sheet(k, x - w / 2, x + w / 2, low, top, z - 0.02, clear ? 'plateGlass:#9db0b6' : 'glass:#39424a')
   const head = Math.min(top - 0.06, low + 2.12)
   for (const s of [-1, 1]) {
     k.box(x + s * (w / 2 - 0.035), (low + top) / 2, z + 0.02, 0.07, top - low, 0.09, frame)

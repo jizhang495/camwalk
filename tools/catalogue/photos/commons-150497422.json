@@ -1,0 +1,55 @@
+{
+  "id": "commons-150497422",
+  "url": "https://commons.wikimedia.org/wiki/File:Santander_-_St_Andrew%27s_Street_-_geograph.org.uk_-_6499372.jpg",
+  "page": 150497422,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6499372"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2017-08-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2ff4fe6a466d2022d7de473a50d0d95a2ff64202255ece42ad9f2178ec5fd034",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/70/Santander_-_St_Andrew%27s_Street_-_geograph.org.uk_-_6499372.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-05/santander-11": {
+      "name": "Santander, 60 St Andrew’s Street",
+      "targets": [
+        "w1039073567"
+      ],
+      "cameraBlock": "B548-U4",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [350.3,-48.83],
+        "view": [366.4,-43.41],
+        "heading": 108.60559844344976,
+        "pitch": 0.136,
+        "vfov": 44.943439320284526,
+        "zoom": 1.8550805129877341,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 6.456250001490116
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3663f4ba8892190096e7a9dd3533bb45d81ce6935f875d9d84ff583d203ab9ab",
+          "elevation": 4.776250001490117,
+          "at": "2026-12-30T22:40:51.154Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fbb0978d86c56a148eeaebce84db6f37a0c0f073e73874374d4144221899f18c",
+          "elevation": 4.776250001490117,
+          "at": "2026-12-30T22:48:26.363Z"
+        }
+      ],
+      "review": {
+        "observation": "Retained the grey ATM surround and two portrait displays. Added twin service desks under a downlit red canopy, a seated advice area and low round stools. The photograph records the exterior. Interior and panel spacing are estimates."
+      }
+    }
+  }
+}

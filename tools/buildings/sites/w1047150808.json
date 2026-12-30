@@ -1,20 +1,31 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Gabled shop opposite Market Street",
       "address": "16–17 Sidney Street",
       "source": "https://www.geograph.org.uk/photo/4630971",
       "windows": "Hugh Venables, 19 August 2015. The taller of the two red gables has a ball finial and carved stone shield. Four leaded lights sit above a canted four-light oriel with a dentilled hood. A narrow pair of windows rises to the left. White rainwater pipes flank the pale quoins. The broad shop window has a white fascia with a yellow end."
+    },
+    {
+      "name": "Former itsu",
+      "address": "16–17 Sidney Street",
+      "source": "https://www.geograph.org.uk/photo/4630971",
+      "windows": "The 2015 photograph shows the former sushi restaurant. The model keeps the shop vacant after closure."
     }
   ],
   "lastVerified": "2026-12-29",
   "issues": [
-    "Mr Ignavy, https://www.geograph.org.uk/photo/6702665 shows the yellow blade sign, pale timber screen, lamps and entrance from the opposite side. Its capture date is unconfirmed. The photographs show the former itsu frontage. The present tenant is unconfirmed, so the shop has no trading name or advertising.",
+    "The view at https://www.geograph.org.uk/photo/6702665 shows the yellow blade sign, pale timber screen, lamps and entrance from the other side. Its capture date is unknown. The signs predate closure.",
     "EA 1 m heights over the front range support a cross-ridge about 5.3 m behind the eaves and a 14.85 m high return on the Next side. The valleys and capped stack are estimates. The lower neighbouring gable belongs to Next, w1047150807.",
-    "The projecting bay depth, lead divisions, finial, shield relief, interior finishes and door positions are estimated. The former shop fittings may have changed. The lower rear roof remains separate."
+    "The projecting bay, lead divisions, finial, shield relief and door positions are estimates. The lower rear roof remains separate.",
+    "Varsity reported on 27 November 2026 that itsu closed in September and that Lloyds proposed moving to the vacant unit. See https://www.varsity.co.uk/news/32507. The model shows the shop before any conversion. The blank fascia, empty counter and remaining timber fittings are estimates."
   ],
   "photoViews": [
     "geograph-4630971#highstreets/hu-market16",
-    "geograph-4630971#highstreets/hu-market16-4x"
+    "geograph-4630971#highstreets/hu-market16-4x",
+    "geograph-4630971#shop-windows-05/itsu-534"
   ]
 }

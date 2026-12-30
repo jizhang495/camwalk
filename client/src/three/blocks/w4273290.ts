@@ -2,6 +2,7 @@ import { streetThreshold } from '../coreFrontage'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { panel, windowGlass } from '../wallPanel'
+import { streetRoom } from './christsLaneRooms'
 import { dressForm } from './displayForms'
 import { mannequin } from './shopDisplays'
 import type { BuildingDetail, Elevation } from './types'
@@ -164,18 +165,16 @@ function frontage(k: Kit, w: number, shop: Unit, rise: number) {
   const frame = bank ? satin : zara ? dark : 'metal:#827f76'
   const fascia = bank ? navy : zara ? '#393837' : '#edebe1'
   const run = (w - 2.436) / 2
-  k.box(0, 1.87 + (rise - bury) / 2, 0.047, w, 3.73 + rise + bury, 0.119, frame)
+  if (bank) k.box(0, 1.87 + (rise - bury) / 2, 0.047, w, 3.73 + rise + bury, 0.119, frame)
+  else {
+    k.box(0, 3.27 + rise, 0.047, w, 0.917, 0.119, frame)
+    k.box(0, 0.014 - bury / 2, 0.047, w, 0.137 + bury, 0.119, frame)
+    k.at(0, 0.081, 0.098, 0, () => streetRoom(k, w, 2.836 + rise, shop))
+  }
   for (const s of [-1, 1]) {
     const x = s * (1.218 + run / 2)
-    k.box(
-      x,
-      1.514 + rise / 2,
-      0.137,
-      run - 0.061,
-      2.708 + rise,
-      0.058,
-      bank ? 'cafeWindow:#56667b' : zara ? 'shopWindow:#605952' : 'shopWindow:#766b60'
-    )
+    if (bank) k.box(x, 1.514 + rise / 2, 0.137, run - 0.061, 2.708 + rise, 0.058, 'cafeWindow:#56667b')
+    else panel(k, x, 1.515 + rise / 2, 0.513, run - 0.06, 2.633 + rise, 'plateGlass:#a3b4b7')
     k.box(x, 0.115 - bury / 2, 0.24, run, 0.167 + bury, 0.373, 'stone:#848383')
     k.box(x, 0.217, 0.255, run, 0.046, 0.36, frame)
     k.box(x, 2.836 + rise, 0.23, run, 0.084, 0.38, dark)
@@ -195,7 +194,8 @@ function frontage(k: Kit, w: number, shop: Unit, rise: number) {
       k.box(x, 2.135, 0.254, 0.596, 0.566, 0.038, navy)
       k.sign(x, 2.135, 0.278, 0.548, 0.543, 'M', 'transparent', red, 0, { ...sans, height: 1.25, weight: 900 })
     } else {
-      k.box(x, 1.513 + rise / 2, 0.513, run - 0.061, 2.629 + rise, 0.008, 'plateGlass:#797f84')
+      k.box(x, 0.206, 0.293, run - 0.119, 0.059, 0.436, frame)
+      k.box(x, 2.835 + rise, 0.462, run, 0.084, 0.113, dark)
       const tones = zara ? ['#312c28', '#ccc3aa', '#74665c'] : ['#a44939', '#525a5e', '#d4bf9e']
       const n = s < 0 ? 2 : 3
       for (let i = 0; i < n; i++) {
@@ -214,17 +214,14 @@ function frontage(k: Kit, w: number, shop: Unit, rise: number) {
         k.box(u + 0.244, 0.337 + riser, 0.483, 0.158, 0.133, 0.012, white, 0.121)
       }
     }
-    k.box(x - s * (run / 2 - 0.034), 1.46 + rise / 2, 0.262, 0.088, 2.856 + rise, 0.349, frame)
+    if (bank) k.box(x - s * (run / 2 - 0.034), 1.46 + rise / 2, 0.262, 0.088, 2.856 + rise, 0.349, frame)
+    else k.box(s * 1.214, 1.46 + rise / 2, 0.262, 0.129, 2.856 + rise, 0.521, frame)
     k.box(x + s * (run / 2 - 0.043), 1.868 + (rise - bury) / 2, 0.214, 0.094, 3.728 + rise + bury, 0.277, frame)
-    k.box(
-      s * 0.591,
-      1.419 + rise / 2,
-      0.14,
-      1.146,
-      2.762 + rise,
-      0.046,
-      bank ? 'cafeWindow:#576371' : 'shopWindow:#524d49'
-    )
+    if (bank) k.box(s * 0.591, 1.419 + rise / 2, 0.14, 1.146, 2.762 + rise, 0.046, 'cafeWindow:#576371')
+    else {
+      k.box(s * (w / 2 - 0.043), 1.481 + rise / 2, 0.432, 0.094, 2.83 + rise, 0.185, frame)
+      panel(k, s * 0.591, 1.436 + rise / 2, 0.157, 1.169, 2.785 + rise, 'plateGlass:#adbfc1')
+    }
     k.box(s * 0.024, 1.125, 0.197, 0.043, 2.169, 0.085, frame)
     k.box(s * 0.598, 0.145, 0.19, 1.18, 0.154, 0.071, frame)
     for (const y of [0.935, 1.02]) k.box(s * 0.603, y, 0.219, 1.145, 0.022, 0.015, white)
@@ -447,6 +444,10 @@ export default {
   // https://www.zara.com/uk/en/stores-locator/zara-cambridge-bradswells-s3478
   aliases: ['66 St Andrew’s Street', '65 St Andrew’s Street', 'Zara Cambridge'],
   view: [341.44, -71.62, 348.69, -75.21, 3.62],
+  shopOpenings: [
+    { from: [340.86, -95.6], to: [347, -83.08], head: 2.86 },
+    { from: [345.16, -82.16], to: [352.23, -68.26], head: 2.86 },
+  ],
   extra(k, site, h) {
     // From Christ’s Pieces towards St Andrew’s Street, one window on
     // each shoulder. The raw vertices include the 1.50 m return.
