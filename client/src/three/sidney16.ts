@@ -1,6 +1,5 @@
 import type { Kit } from './kit'
 import { masonry, opening, panel, sheet, type Opening, type Point } from './blocks/botolphMasonry'
-import { marketBlind } from './blocks/marketJoinery'
 import { windowGlass } from './wallPanel'
 
 // 16–17 Sidney Street, w1047150808, from No. 18 towards Next. The higher
@@ -281,14 +280,13 @@ function shop(k: Kit, w: number) {
   k.box(w / 2, 4.282, 0.112, w, 0.086, 0.263, darkStone)
   k.box(w / 2, 4.362, 0.119, w, 0.088, 0.322, stone)
 
-  // The lights and joinery sit in the shallow space behind the glazing.
+  // Retain the pendant lights, screens and pale counter at the windows.
   for (const [lo, hi] of [
     [left, a],
     [b, right],
   ]) {
     const x = (lo + hi) / 2,
       width = hi - lo
-    marketBlind(k, x, 0.09, 3.21, width, 0.012, lo === left ? '!#342e2a' : '!#302b25')
     k.box(x, 1.092, 0.068, width, 0.078, 0.087, 'matte:#99704f')
     // Pale lattice partitions at the two outer jambs. Leave a dark
     // central space behind the lights, as seen from Market Street.
@@ -331,8 +329,7 @@ function shop(k: Kit, w: number) {
   for (let j = 0; j < 14; j++)
     panel(k, b + screen / 2, 0.156 + j * 0.066, 0.094, screen, 0.033, '#c8a97e', 0.71, 1.18)
 
-  // A dark inner pair behind the clear outer leaves and transom.
-  windowGlass(k, mid, 1.65, 0.018, b - a, 3.12, 0, true, 'glass:#363e45')
+  // Closed glass leaves under the original transom.
   for (const x of [left, a, b, right]) k.box(x, 1.651, 0.123, 0.064, 3.129, 0.057, iron)
   k.box(mid, 1.134, 0.123, 0.026, 2.109, 0.057, iron)
   k.box(mid, 2.246, 0.097, b - a, 0.124, 0.107, iron)
@@ -345,8 +342,47 @@ function shop(k: Kit, w: number) {
   }
 }
 
+// The branch closed in September 2026. Keep the fixed joinery as an
+// estimate of the vacant unit. https://www.varsity.co.uk/news/32507
+function formerRestaurant(k: Kit, w: number) {
+  const timber = '#c69b6e',
+    pale = '#ded1b7'
+  const left = 1.96,
+    right = w * 0.936
+  // Notch back at the change of party wall on the No. 18 side.
+  const c = (right + left) / 2
+  for (const [lo, hi, depth] of [
+    [w * 0.069, left, 4.073],
+    [left, right, 8.34],
+  ]) {
+    const x = (hi + lo) / 2
+    k.box(x, 0.078, -depth / 2, hi - lo, 0.054, depth, '#936f54')
+    k.box(x, 3.216, -depth / 2, hi - lo, 0.042, depth, pale)
+    k.box(x, 1.65, -depth, hi - lo, 3.1, 0.056, pale)
+    const start = lo === left ? 4.073 : 0
+    k.box(lo, 1.65, -(start + depth) / 2, 0.06, 3.1, depth - start, pale)
+  }
+  k.box(right, 1.65, -4.17, 0.06, 3.1, 8.34, pale)
+  for (const x of [3.1, 5.49, 7.88]) k.box(x, 3.164, -4.174, 0.114, 0.064, 6.62, '#c2c0b6')
+  // Empty service counter, unlit shelves and a separate staff door.
+  const mid = c + 0.514
+  k.box(mid, 0.183, -6.468, 4.26, 0.156, 0.55, iron)
+  k.box(mid, 0.638, -6.468, 4.38, 0.755, 0.636, 'weatheredOak:#b89165')
+  k.box(mid, 1.038, -6.468, 4.43, 0.052, 0.697, pale)
+  for (let j = -3; j <= 3; j++) k.box(mid + j * 0.698, 0.638, -6.139, 0.034, 0.755, 0.028, timber)
+  for (const x of [2.468, 4.4, 6.332]) k.box(x, 1.256, -7.818, 0.047, 2.302, 0.704, timber)
+  for (let j = 0; j < 5; j++) k.box(4.4, 0.621 + j * 0.44, -7.801, 3.932, 0.047, 0.739, timber)
+  k.box(7.388, 1.183, -8.292, 1.125, 2.156, 0.04, iron)
+  k.box(7.388, 1.155, -8.265, 1.024, 2.1, 0.036, '#7f6b54')
+  k.box(7.784, 1.113, -8.221, 0.042, 0.323, 0.052, lead)
+  // Retained wall bench beneath the short return.
+  k.box(1.194, 0.325, -2.089, 0.613, 0.44, 3.767, timber)
+  k.box(1.194, 0.551, -2.089, 0.645, 0.041, 3.796, '#906f52')
+}
+
 export function sidney16(k: Kit, w: number) {
   roof(k, w)
   shop(k, w)
+  formerRestaurant(k, w)
   k.at(w / 2, 0, face, 0, () => upper(k, w))
 }

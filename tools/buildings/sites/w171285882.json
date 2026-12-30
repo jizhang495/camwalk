@@ -1,13 +1,23 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Batim House",
       "address": "Batim House, 178–180 East Road, Cambridge CB1 1BG",
       "source": "https://www.geograph.org.uk/photo/7783932",
       "windows": "John Sutton’s view of 28 May 2024 and N Chadwick’s of 19 April 2015 show stacked bays of black-framed glass, one long black dormer above them, gault brick at both ends and shops below. https://www.geograph.org.uk/photo/4813193"
+    },
+    {
+      "name": "Peppy's",
+      "address": "180 East Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Along_East_Road_-_geograph.org.uk_-_7783932.jpg"
     }
   ],
   "issues": [
-    "Both photographs look along the street, so the number of bays, their panes, the shops and the back are estimates. The heights and the open court follow the Environment Agency survey of 2019."
-  ]
+    "Both photographs look along the street, so the number of bays, their panes, the shops and the back are estimates. The heights and the open court follow the Environment Agency survey of 2019.",
+    "Peppy's — Two mirrored cutting stations and wash basins behind the wine-red plinth at the southern end of Batim House. The waiting bench sits below the window. The source shows the building obliquely. Bay attribution and layout are estimates."
+  ],
+  "photoViews": ["commons-166796769#shop-windows-05/peppys-180"]
 }

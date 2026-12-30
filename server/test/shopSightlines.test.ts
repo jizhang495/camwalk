@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { terrainHeight } from '@camwalk/shared'
 import { test, type TestContext } from 'node:test'
 import { DataTexture, Mesh, Raycaster, Texture, TextureLoader, Vector3 } from 'three'
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
@@ -9,6 +10,7 @@ import mill from '../../client/src/three/blocks/w129695128'
 import { surveyHeight } from '../../client/src/geo/heights'
 import { clearLanding } from '../../client/src/three/navigation'
 import { shopBacking, type ShopOpening } from '../../client/src/three/blocks/shopBacking'
+import satchel from '../../client/src/three/blocks/w119881004'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 import iolla from '../../client/src/three/blocks/w1288648578'
 import aesop from '../../client/src/three/blocks/w1288738592'
@@ -21,7 +23,7 @@ import david from '../../client/src/three/blocks/r2196957'
 import { indigoFront, indigoBoard, indigoTable } from '../../client/src/three/blocks/indigoPlan'
 import { frameOf } from '../../client/src/three/regional/solidSpans'
 import cex from '../../client/src/three/blocks/w972910235'
-import { buildingLevel, foundationLevel } from '../../client/src/three/foundations'
+import { buildingLevel, foundationLevel, wallFooting } from '../../client/src/three/foundations'
 import { disposeGroup, Kit } from '../../client/src/three/kit'
 import { cuts, toward } from '../../client/src/three/regional/fitzroySouthPlan'
 import { axes } from '../../client/src/three/regional/quaysidePlan'
@@ -47,15 +49,22 @@ function sightlines(t: TestContext, paint: (k: Kit) => void) {
   group.updateMatrixWorld(true)
   t.after(() => disposeGroup(group))
 
-  return (a: Vec2, b: Vec2, y: number, openAir = false) => {
+  return (a: Vec2, b: Vec2, y: number, expected: 'glass' | 'clear' | 'solid' = 'glass') => {
     const eye = ([x, z]: Vec2) => new Vector3(x, y, z)
     const sight = (from: Vector3, to: Vector3) => {
       const direction = to.clone().sub(from)
       const ray = new Raycaster(from, direction.clone().normalize(), 0, direction.length())
       const hits = ray.intersectObject(group)
       const label = 'at ' + from.toArray().map(Math.round).join(', ')
-      if (openAir) {
+      if (expected === 'clear') {
         assert.equal(hits.length, 0, 'shop fittings in the street ' + label)
+        return
+      }
+      if (expected === 'solid') {
+        assert.ok(
+          hits.some(({ object }) => object instanceof Mesh && !object.material.transparent),
+          'gap under shopfront ' + label
+        )
         return
       }
       assert.ok(hits.length, 'missing glass ' + label)
@@ -64,8 +73,9 @@ function sightlines(t: TestContext, paint: (k: Kit) => void) {
       return hits[0]
     }
     const outside = sight(eye(a), eye(b))
+    if (expected === 'solid') return
     const inside = sight(eye(b), eye(a))
-    if (openAir) return
+    if (expected === 'clear') return
     assert.ok(outside && inside)
     assert.ok(
       outside.object === inside.object && outside.instanceId === inside.instanceId,
@@ -169,8 +179,49 @@ test('Waterstones has a shared window through the lower wall and leaves Hobson�
     })
   })
   through(map([4.73, -1.3]), map([4.73, 1.6]), floor + 1.42)
-  through(mouth, exit, floor + 1.6, true)
+  through(mouth, exit, floor + 1.6, 'clear')
   assert.ok(streetClear((mouth[0] + exit[0]) / 2, (mouth[1] + exit[1]) / 2, 0.33))
+})
+
+test('Cambridge Satchel’s three windows and double doors stay glazed and meet the sloping pavement', (t) => {
+  const { id, shopOpenings, eaves: h } = satchel
+  const floor = buildingLevel(id)
+  // Two surveyed wall segments support one straight run of joinery.
+  const { points } = city.buildings.find((site) => site.id === id)!
+  const [a, joint, b] = [points[6], points[7], points[0]]
+  const { w, map } = axes(a, b)
+  const [x, z] = map([w / 2, 0])
+  const yaw = yawOf(a, b)
+  const through = sightlines(t, (k) => {
+    k.place(floor, () => {
+      for (const [from, to] of [
+        [a, joint],
+        [joint, b],
+      ]) {
+        const base = wallFooting(from, to, floor, 0)
+        k.at((from[0] + to[0]) / 2, 0, (from[1] + to[1]) / 2, yawOf(from, to), () => {
+          assert.ok(shopBacking(k, shopOpenings, from, to, base, h, satchel.wall))
+        })
+      }
+      k.at(x, 0, z, yaw, () => assert.ok(satchel.facade(k, { a, b, w, h, x, z, yaw })))
+    })
+  })
+  const bays = [1.04, 2.51, 3.99]
+  const leaves = [5.39, 6.16]
+  // Look to the side of the suspended bags and balls.
+  for (const u of bays) through(map([u + 0.33, -1]), map([u + 0.33, 0.42]), floor + 1.43)
+  for (const u of leaves) {
+    through(map([u, -1]), map([u, 1]), floor + 1.43)
+    assert.ok(streetClear(...map([u, -0.75]), 0.33))
+    assert.ok(!streetClear(...map([u, 0.45]), 0.33))
+    assert.ok(!streetClear(...map([u, 0.45]), 0.12, true))
+    assert.ok(!clearLanding(map([u, 1]), undefined, floor))
+  }
+  // A level sill must still reach the sloping pavement, including at the door.
+  for (const u of [...bays, ...leaves]) {
+    const grade = terrainHeight(...map([u, -0.3]))
+    through(map([u, -0.75]), map([u, 0.15]), grade + 0.02, 'solid')
+  }
 })
 
 test('Two shops on one wall retain their dividing pier and separate lintels', (t) => {
@@ -260,7 +311,7 @@ test('The café and salon on Mill Road have views into both shops from the pavem
   const s = site(mill.id)
   const through = sightlines(t, (k) => k.place(foundationLevel(s), () => mill.mass(k, s)))
   // Posters on a return wall must stop before the glass.
-  through(place(gaultRange, [15, -0.95]), place(gaultRange, [26, -0.95]), gaultRange.level + 1.75, true)
+  through(place(gaultRange, [15, -0.95]), place(gaultRange, [26, -0.95]), gaultRange.level + 1.75, 'clear')
   // Look above the small blackboard in the last pane.
   for (const u of [15.86, 17.2, 18.9, 20.8, 21.6, 23.1, 24.76])
     through(

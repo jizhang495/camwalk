@@ -1,0 +1,55 @@
+{
+  "id": "commons-152696718",
+  "url": "https://commons.wikimedia.org/wiki/File:Espresso_Lane_in_Botolph_Lane_-_geograph.org.uk_-_6714536.jpg",
+  "page": 152696718,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6714536"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2020-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "98618ad8d03366dc4d8c954dac354a11edac94ef7d0102938d6240fe6fe73b1c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/be/Espresso_Lane_in_Botolph_Lane_-_geograph.org.uk_-_6714536.jpg",
+  "width": 768,
+  "height": 1024,
+  "views": {
+    "shop-windows-05/espresso-lane-508": {
+      "name": "Espresso Lane, 1 Botolph Lane",
+      "targets": [
+        "w149032875"
+      ],
+      "cameraBlock": "B578",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [45.32,190.64],
+        "view": [38.23,195.71],
+        "heading": 234.43175631094488,
+        "pitch": 0.083,
+        "vfov": 63.569987558424735,
+        "zoom": 1.238295781917927,
+        "viewSize": [768,1024],
+        "eyeHeight": 1.68,
+        "eyeY": 5.496250095367433
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f3b52770263e07737dc1d6348402ddbc4ddbd04367405d4660ac5e49e7d3b651",
+          "elevation": 3.816250095367433,
+          "at": "2026-12-30T22:41:14.997Z"
+        },
+        {
+          "version": "after",
+          "sha256": "560aa5801576fe7112c727f9c801165f473742ff82b718e6c0ab82a62d148e3e",
+          "elevation": 3.816250095367433,
+          "at": "2026-12-30T22:53:27.835Z"
+        }
+      ],
+      "review": {
+        "observation": "White surround, dark fascia, left glazed door, right window notice and exposed bulbs follow the July 2020 view. The March 2022 view shows darker trim. Counter, cakes, cups and grinder are illustrative. Loose tables on the pavement are omitted."
+      }
+    }
+  }
+}

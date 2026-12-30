@@ -1,0 +1,56 @@
+{
+  "id": "commons-122270711",
+  "url": "https://commons.wikimedia.org/wiki/File:Former_Post_Office,_now_Barclays_-_geograph.org.uk_-_3722145.jpg",
+  "page": 122270711,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3722145"
+  ],
+  "photographer": "Tiger",
+  "date": "2013-10-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5c1e0b8b063e0b845940dfa088785dfcaf68916c8361031be177a72110e741c6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/82/Former_Post_Office%2C_now_Barclays_-_geograph.org.uk_-_3722145.jpg",
+  "width": 800,
+  "height": 532,
+  "views": {
+    "shop-windows-05/barclays-16": {
+      "name": "Barclays, 9–11 St Andrew’s Street",
+      "targets": [
+        "w1039074775"
+      ],
+      "cameraBlock": "B531",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [351.45,-62.36],
+        "view": [338.7,-59.75],
+        "heading": 258.4310467791959,
+        "pitch": 0.162,
+        "vfov": 44.585251276154324,
+        "zoom": 1.8716226322118286,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 6.379636698427571
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9b9127bdd59212e4e35ad353c0f8986a3915b8ebfff5b53dc4f8c88aa4630c6f",
+          "elevation": 4.699636698427572,
+          "at": "2026-12-30T22:45:39.530Z"
+        },
+        {
+          "version": "after",
+          "sha256": "1419cd1fb35dc7899038c8964baa96eab04c52730b450175565a0fdf01dfbf67",
+          "elevation": 4.699636698427572,
+          "at": "2026-12-30T22:48:22.177Z"
+        }
+      ],
+      "review": {
+        "observation": "The two end entrances and three former Post Office arches now look through to a common bank hall. Central help counter, blue pendant shades, timber dividers and paired self-service terminals are estimates. Geograph documents the former Post Office exterior."
+      }
+    }
+  }
+}

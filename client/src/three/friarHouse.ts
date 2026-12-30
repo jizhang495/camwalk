@@ -2,7 +2,9 @@ import type { Kit } from './kit'
 import { buildingLevel } from './foundations'
 import { panel, windowGlass } from './wallPanel'
 import { sashWindow } from './blocks/sashWindow'
-import { sheet } from './blocks/botolphMasonry'
+import { taperedRoom } from './blocks/benetCounters'
+import { bistro } from './blocks/displayJoinery'
+import { masonry, opening, sheet } from './blocks/botolphMasonry'
 
 // w134521110. The separate Tap and restaurant doors follow the wall axes in
 // BenetStreet. Smb1001's 17 Sep 2022 view (benet/friar.jpg) shows the corner.
@@ -149,8 +151,6 @@ function barWindow(k: Kit, x: number, w: number, sill: number, panes: number, z 
   const middle = sill + h / 2
   const gable = panes === 5
   if (z) {
-    // The adjacent restaurant retains its shallow display on a projecting wall.
-    k.box(x, middle, z + 0.054, w, h, 0.07, '#241f20')
     for (const s of sides) k.box(x + s * w * 0.435, middle, z + 0.099, 0.112 * w, h, 0.018, '#705344')
   }
   for (const s of sides) k.box(x + (s * w) / 2, middle, z + 0.142, 0.109, h, z ? 0.14 : 0.224, frame)
@@ -466,16 +466,66 @@ export function friarLane(k: Kit, w: number) {
 // the surveyed 9 m eaves and the shell, step and jambs in BenetStreet.
 export function smokeEntrance(k: Kit, w: number) {
   upper(k, w, 'restaurant')
-  k.box(w * 0.75, 1.82, 0.138, w / 2, 3.58, 0.28, lime)
-  k.box(1.055, 1.848, 0.285, 0.76, 3.333, 0.014, ink)
-  panel(k, 1.055, 2.091, 0.3, 0.635, 2.395, 'glass:#383333')
+  const bays = [
+    opening(w * 0.395, w * 0.21 - 0.202, 0.922, 3.373, 0.291),
+    opening(w * 0.742, w * 0.414, 0.922, 3.373, 0.291),
+  ]
+  k.at(w / 2, 0, 0.278, 0, () =>
+    masonry(
+      k,
+      w,
+      -0.51,
+      3.61,
+      lime,
+      [opening(1.055, 0.76, 0.18, 3.515, 0.291), ...bays].map((o) => ({ ...o, x: o.x - w / 2 })),
+      frame
+    )
+  )
+  k.at(1.055, 0, 0.292, 0, () =>
+    masonry(k, 0.76, 0.18, 3.515, ink, [opening(0, 0.635, 0.894, 3.288, 0.081)], frame)
+  )
+  panel(k, 1.055, 2.091, 0.243, 0.635, 2.395, 'plateGlass:#a4b0b2')
+  // The September 2022 portrait shows an inset board above the entrance
+  // and a narrow pale canopy with dark lettering above the larger light.
+  k.box(1.055, 2.981, 0.262, 0.599, 0.31, 0.044, frame)
+  k.sign(1.055, 2.981, 0.286, 0.553, 0.222, 'BBQ', '#d0b48d', ink, 0, { border: false })
+  k.box(w * 0.742, 3.512, 0.328, w * 0.423, 0.139, 0.451, '#d1c6aa')
+  k.sign(w * 0.742, 3.509, 0.561, 1.51, 0.124, 'SMOKEWORKS', 'transparent', ink, 0, { border: false })
+  smokeDining(k)
   k.box(1.337, 1.306, 0.329, 0.033, 0.405, 0.051, brass)
   badge(k, 0.291, 2.626, 0.307, 0.254)
   for (const x of [0.313, 1.841]) k.at(x, 0, 0.12, 0, () => bracket(k, 0))
-  // The neighbouring shell comes further forward than the Tap wall.
-  // Keep the shelf contents outside its 278 mm face.
-  barWindow(k, w * 0.395, w * 0.21 - 0.202, 0.922, 3, 0.196)
+  barWindow(k, bays[0].x, bays[0].w, bays[0].sill, 3, 0.196)
   // Far end largely hidden by the churchyard tree. Continue the dark
   // timber grid without copying temporary advertising onto the low plinth.
-  barWindow(k, w * 0.742, w * 0.414, 0.922, 4, 0.196)
+  barWindow(k, bays[1].x, bays[1].w, bays[1].sill, 4, 0.196)
+}
+
+// The lane and party wall meet at an acute angle. Keep the restaurant
+// separate from the neighbouring Tap room and its own window seats.
+function smokeDining(k: Kit) {
+  taperedRoom(k, [0.443, 6.881, 0.024], [1.692, 6.881, -5.811], 0.18, 3.423, 'brick:#924d36', '#61564c')
+  k.box(4.119, 0.664, -4.118, 4.556, 0.974, 0.769, iron)
+  k.box(4.119, 1.189, -4.118, 4.657, 0.079, 0.826, oak)
+  for (let i = 0; i < 8; i++) bottle(k, 2.192 + i * 0.156, 1.229, -4.082, i)
+  k.box(4.353, 2.651, -5.007, 4.857, 0.563, 1.466, 'metal:#767878')
+  k.cyl(4.353, 3.161, -5.031, 0.415, 0.428, 0.456, iron, 9)
+  for (const x of [2.825, 5.152]) {
+    k.at(x, 0.18, -1.364, 0, () => bistro(k, oak, ink))
+    // Ribs and sauce on a metal tray below the industrial shades.
+    k.box(x - 0.068, 0.951, -1.434, 0.383, 0.036, 0.214, iron)
+    for (let i = -2; i <= 2; i++)
+      k.box(x - 0.068 + i * 0.063, 1.004, -1.434, 0.059, 0.07, 0.179, i % 2 ? '#8e4526' : '#b9592a', 0, 0.12)
+    bottle(k, x - 0.153, 0.932, -1.192, 1)
+    k.cyl(x, 2.876, -1.364, 0.017, 0.017, 1.096, ink, 6)
+    k.cyl(x, 2.223, -1.364, 0.105, 0.329, 0.227, iron, 10)
+    k.cyl(x, 2.102, -1.364, 0.286, 0.286, 0.031, '!#ffcf81', 10)
+    k.box(x, 1.294, -5.302, 1.844, 2.225, 0.818, frame)
+    for (const y of [0.813, 1.771]) {
+      k.box(x, y, -4.876, 1.456, 0.776, 0.103, ink)
+      k.box(x, y + 0.181, -4.806, 1.117, 0.046, 0.069, 'metal:#b28d6c')
+      k.cyl(x + 0.483, y - 0.079, -4.812, 0.084, 0.084, 0.033, white, 8, Math.PI / 2)
+    }
+  }
+  badge(k, 4.1, 2.655, -4.239, 0.243)
 }

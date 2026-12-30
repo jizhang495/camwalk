@@ -1,0 +1,56 @@
+{
+  "id": "commons-168363680",
+  "url": "https://commons.wikimedia.org/wiki/File:Vinery_Store_-_geograph.org.uk_-_7818869.jpg",
+  "page": 168363680,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7818869"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2017-12-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d636987ab4ff742efe27ca035af60279a8154bef8e560c4bc383b320dacf3e10",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Vinery_Store_-_geograph.org.uk_-_7818869.jpg/960px-Vinery_Store_-_geograph.org.uk_-_7818869.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/vinery-road-post-office-526": {
+      "name": "Vinery Road Post Office, 4 Vinery Way",
+      "targets": [
+        "w133033449"
+      ],
+      "cameraBlock": "B562",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The corner store has an earlier fascia in the photograph.",
+      "camera": {
+        "pos": [2431,280],
+        "view": [2447.74,284],
+        "heading": 103.4387612250286,
+        "pitch": 0.051,
+        "vfov": 62.272355401060004,
+        "zoom": 1.2701984404215376,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 6.0393749105930326
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c7e34ac66dc01f080be69f583fe9e70e6f7e578b2d48b9572db8d20af6fb625c",
+          "elevation": 4.359374910593033,
+          "at": "2026-12-30T22:43:18.827Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b747aa8c95e2a98c9f6b5582a61b3bb35fb751e69a8729131c0c3fc3fdb58fc9",
+          "elevation": 4.359374910593033,
+          "at": "2026-12-30T22:51:06.991Z"
+        }
+      ],
+      "review": {
+        "observation": "Two stocked aisles lead to a postal counter with a parcel on the scale, a glazed screen and mail sorting shelves. The 2017 front, ATM and post signs remain. Shop layout inferred."
+      }
+    }
+  }
+}

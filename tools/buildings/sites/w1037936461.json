@@ -1,14 +1,24 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "48–49 Burleigh Street",
       "address": "48–49 Burleigh Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/7036314",
       "windows": "Two brown sashes on the left, one wide window on the right and a gabled dormer over each, photographed on 29 October 2021 and 3 May 2019. https://www.geograph.org.uk/photo/6221764"
+    },
+    {
+      "name": "Marc Jason",
+      "address": "49 Burleigh Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Burleigh_Street_-_geograph.org.uk_-_6221764.jpg"
     }
   ],
   "issues": [
     "Tokoko is on the photograph of 29 October 2021 and Marc Jason on that of 28 August 2018.",
-    "The rear wall is an estimate. Its flat dormers follow the 2019 survey."
-  ]
+    "The rear wall is an estimate. Its flat dormers follow the 2019 survey.",
+    "Marc Jason — Recessed entrance and the grey-framed window from the 2019 view. The waiting bench, paired styling chairs and ceramic washbasin are estimated."
+  ],
+  "photoViews": ["commons-144757785#shop-windows-05/marc-jason-81"]
 }

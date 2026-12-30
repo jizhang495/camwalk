@@ -2,13 +2,16 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { deck, onEdge, pane, pierced, lining, type Hole } from '../regional/regentRoad'
 import { length } from '../streetPlan'
+import { counter, lining as room, shelves } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // Janus House, 1964 to 1966 by Fitzroy Robinson, reclad in 2012. Panels, fins,
 // shopfronts and the glazed top: geograph.org.uk/photo/7061696 (2021) and
 // 7135391 (April 2022), history: cambridge2000.com/cambridge2000/html/0010/
 // PA042658.html. Heights: 1 m survey of the Environment Agency. The rear, the
-// podium and the split into shops are estimates, and the shops stay unnamed.
+// podium and individual window divisions are estimates. The April 2025
+// letting particulars show two retail bays either side of the offices.
+// https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/83b7f96297bcf65c7f75d64cb2088fd9-50-st-andrews-street-april-2025.pdf
 const panel = 'matte:#e6e7e7',
   fin = 'matte:#3e434a',
   rail = 'matte:#8f9599',
@@ -22,13 +25,52 @@ const foot = -0.6,
   band = 11.9,
   loft = 16
 // Fascia and door position of each bay, from north to south
-const bays: [fascia: string, door: number, poster?: string][] = [
+const bays: [fascia: string, door: number][] = [
   ['matte:#2f3337', 3.6],
   ['matte:#1f5f66', 0.9],
   ['matte:#2f3337', 3.4],
-  ['matte:#8d2f31', 1.7, 'matte:#98343a'],
-  ['matte:#c4622d', 3.5, 'matte:#98343a'],
+  ['matte:#343638', 1.7],
+  ['matte:#343638', 3.5],
 ]
+const orange = '#ec8029'
+const clear = 'plateGlass:#a1b7be'
+
+// The sawtooth runs back between bays. Fit each section to its own
+// survey edge to avoid carrying a window or cabinet into a neighbour.
+function salesFloor(k: Kit, w: number, checkout: boolean) {
+  const stock = checkout
+    ? ['#bd5c39', '#eae2cc', '#839d5c', '#b38142']
+    : ['#7a9848', '#bc5542', '#9cbc7a', '#e1a949']
+  room(k, w - 0.613, 2.97, 4.363, '#d9cbb8', '#ad9889')
+  k.at(0, 0, -4.129, 0, () => shelves(k, w - 1.041, '#413d3f', stock, 4))
+  k.sign(0, 2.324, -4.016, 2.73, 0.367, checkout ? 'Meal deal' : 'Fresh food', '#503546', '#fffbe3')
+  if (checkout) {
+    k.at(0.655, 0, -1.756, 0, () => counter(k, 2.482, '#494447', dark))
+    k.box(0.655, 0.732, -1.432, 2.437, 0.124, 0.021, orange)
+    // Stack of hand baskets beside the till.
+    for (let j = 0; j < 7; j++) k.box(-1.53, 0.047 + 0.09 * j, -1.596, 0.598, 0.079, 0.458, orange)
+    k.box(-1.53, 0.637, -1.596, 0.498, 0.037, 0.364, dark)
+  } else {
+    // Sloping wooden crates of fruit beside the grocery entrance.
+    k.box(-0.774, 0.292, -1.451, 1.963, 0.584, 1.257, '#503e2b')
+    for (let j = 0; j < 3; j++) {
+      const y = 0.631 + 0.185 * j
+      const z = -1.011 - j * 0.433
+      k.box(-0.774, y, z, 2.001, 0.113 + j * 0.37, 0.419, '#865131')
+      const top = y + 0.057 + j * 0.185
+      k.box(-0.774, top + 0.041, z + 0.202, 2.021, 0.109, 0.041, '#bc8b57')
+      for (let n = 0; n < 10; n++) {
+        const x = -1.628 + n * 0.188
+        k.ball(x, top + 0.084, z, 0.092, 0.092, 0.086, ['#c54927', '#87a44b', '#ef962f'][j])
+      }
+    }
+    // Self-checkout screen and bagging platform.
+    k.box(1.468, 0.453, -2.127, 0.782, 0.906, 0.534, '#605963')
+    k.box(1.468, 0.926, -2.127, 0.811, 0.063, 0.578, rail)
+    k.box(1.468, 1.148, -2.212, 0.386, 0.383, 0.115, dark, -0.143)
+    k.box(1.468, 1.17, -2.132, 0.307, 0.244, 0.027, '#9db9b8', -0.143)
+  }
+}
 
 /** One tooth of the street front, white on the left and finned glass on the right. */
 function tooth(k: Kit, w: number, i: number) {
@@ -53,10 +95,33 @@ function tooth(k: Kit, w: number, i: number) {
   }
   k.box(w / 2, shop - 0.04, 0.02, w + 0.02, 0.22, 0.4, dark)
 
-  const [fascia, door, poster] = bays[i]
-  k.box(w / 2, (foot + 3) / 2, -0.6, w, 3 - foot, 0.1, 'matte:#514f4c')
+  const [fascia, door] = bays[i]
+  const grocery = i === 3 || i === 4
+  if (!grocery) k.box(w / 2, (foot + 3) / 2, -0.6, w, 3 - foot, 0.1, 'matte:#514f4c')
+  else k.at(w / 2, 0.028, -0.055, 0, () => salesFloor(k, w, i === 3))
   for (const x of [0.2, w - 0.2]) k.box(x, (foot + 3) / 2, -0.25, 0.4, 3 - foot, 0.6, dark)
   k.box(w / 2, 3.44, -0.02, w, 0.9, 0.24, fascia)
+  if (i === 4) {
+    const lettering = { font: 'Arial,sans-serif', weight: 700, border: false }
+    k.sign(w * 0.382, 3.44, 0.111, w * 0.687, 0.643, 'Sainsbury’s', 'transparent', orange, 0, lettering)
+    k.sign(w * 0.847, 3.44, 0.111, w * 0.217, 0.625, 'Local', 'transparent', '#fcf2de', 0, lettering)
+
+    // N Chadwick, 5 June 2021. The cash machine is immediately right of
+    // the door, inset in the end panel beneath a small projecting sign.
+    const x = w - 0.489
+    k.box(x, 1.352, 0.064, 0.743, 2.422, 0.095, '#b95025')
+    k.sign(x, 2.124, 0.128, 0.661, 0.244, 'Cash machine', '#f8f2db', dark)
+    k.box(x, 1.358, 0.145, 0.651, 0.887, 0.116, dark)
+    k.box(x, 1.493, 0.21, 0.523, 0.456, 0.083, rail)
+    k.box(x, 1.511, 0.258, 0.384, 0.274, 0.022, '#49616b')
+    k.box(x, 1.199, 0.254, 0.507, 0.064, 0.173, rail, -0.293)
+    k.box(x, 1.05, 0.207, 0.376, 0.047, 0.026, 'metal:#b9b7ac')
+    k.box(x, 2.688, 0.419, 0.124, 0.541, 0.787, dark)
+    for (const s of [-1, 1])
+      k.at(x + 0.074 * s, 2.688, 0.419, (s * Math.PI) / 2, () =>
+        k.sign(0, 0, 0, 0.711, 0.306, 'Local', 'transparent', orange, 0, lettering)
+      )
+  }
   // Ceiling from the board back over the doorway
   k.box(w / 2, 3.025, -0.38, w, 0.06, 0.54, dark)
   // Windows either side of a doorway that is set back behind them
@@ -67,12 +132,34 @@ function tooth(k: Kit, w: number, i: number) {
   spans.forEach(([l, r], j) => {
     if (r - l < 0.3) return
     k.box((l + r) / 2, (foot + 0.35) / 2, -0.12, r - l, 0.35 - foot, 0.2, dark)
-    k.at(0, 0, -0.06, 0, () => pierced(k, [l, r], [0.35, 2.98], [], j && poster ? poster : 'glass:#5c6a70'))
+    k.at(0, 0, -0.06, 0, () => pierced(k, [l, r], [0.35, 2.98], [], grocery ? clear : 'glass:#5c6a70'))
     for (const x of [l, (l + r) / 2, r]) k.box(x, 1.65, -0.03, 0.06, 2.7, 0.09, dark)
-    if (j && poster) k.box((l + r) / 2, 1.75, -0.03, (r - l) * 0.55, 1.5, 0.03, 'glass:#6f7d82')
+    // Retain the colour blocks of the photographed window graphics as
+    // low bands so the sales areas can be seen through the glass.
+    if (j && i === 3) {
+      k.box((l + r) / 2, 0.721, -0.098, r - l, 0.744, 0.012, '#59445b')
+      for (let n = 0; n < 5; n++)
+        k.cyl(
+          l + 0.352 + 0.516 * n,
+          n % 2 ? 0.789 : 0.656,
+          -0.084,
+          0.215,
+          0.215,
+          0.016,
+          ['#b66e31', '#c9a348', '#924439', '#6e8b44', '#d48236'][n],
+          10,
+          Math.PI / 2
+        )
+    }
     k.box((l + r) / 2, 2.6, -0.03, r - l, 0.05, 0.07, dark)
   })
-  k.box(door, 1.4, -0.5, 1.1, 3.1, 0.06, 'glass:#4a565c')
+  if (!grocery) k.box(door, 1.4, -0.5, 1.1, 3.1, 0.06, 'glass:#4a565c')
+  else {
+    k.box(door, 1.504, -0.476, 1.1, 2.965, 0.012, clear)
+    for (const s of [-1, 1]) k.box(door + 0.517 * s, 1.497, -0.261, 0.067, 2.994, 0.491, dark)
+    k.box(door, 0.062, -0.469, 1.1, 0.124, 0.045, rail)
+    k.box(door, 2.95, -0.465, 1.1, 0.084, 0.061, dark)
+  }
   k.box(door, 2.3, -0.45, 1.1, 0.07, 0.06, dark)
   k.box(door + 0.36, 1.15, -0.43, 0.03, 0.7, 0.05, 'metal:#b6baba')
 }

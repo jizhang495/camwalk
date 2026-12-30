@@ -1,0 +1,62 @@
+{
+  "id": "commons-133545279",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Cambridge_Satchel_Company_-_geograph.org.uk_-_4994976.jpg",
+  "page": 133545279,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4994976"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2016-06-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2ba23d97f87ebb24b522582009f20085e01ba98ab90c90d8571560b0063ed588",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/The_Cambridge_Satchel_Company_-_geograph.org.uk_-_4994976.jpg/960px-The_Cambridge_Satchel_Company_-_geograph.org.uk_-_4994976.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/cambridge-satchel-385": {
+      "name": "Cambridge Satchel, 2 St Mary’s Passage",
+      "targets": [
+        "w119881004"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [44.45,-124.38],
+        "view": [44.34,-118],
+        "heading": 180.9877603996398,
+        "pitch": 0.126,
+        "vfov": 63.47220800000531,
+        "zoom": 1.2406589418070835,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 5.9431250953674315
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7470ce58cbefa9f403191ee7a8d0f0936fceaa8775146bd8633eb83e36dfdd08",
+          "elevation": 4.263125095367432,
+          "at": "2026-12-30T22:39:53.277Z"
+        },
+        {
+          "version": "satchel-first",
+          "sha256": "a2ad5d0b8a1d9a89ce5b2a4492fe17543a724c9b981564ec78f38fd0ccc1fbdc",
+          "elevation": 4.263125095367432,
+          "at": "2026-12-30T22:53:19.847Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9bcf2d1ebe0c60d90d8e45cec87b7117d23af975ae6fd4bb4a69bc29912e5b57",
+          "elevation": 4.263125095367432,
+          "at": "2026-12-30T23:17:41.491Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2016 photograph guides the broad recessed entrance, hanging satchels, striped beach balls, stepped stands and golden shelves. The glazed double doors remain closed. The blue paint follows the 2023 view. Shelf spacing and room depth are estimated."
+      },
+      "note": "The 2016 view records the earlier dark joinery and window displays. The second view from 2023 records the blue finish."
+    }
+  }
+}

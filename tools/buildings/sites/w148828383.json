@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Janus House",
@@ -20,11 +23,24 @@
       "address": "50 St Andrew’s Street, Cambridge CB2 3AH",
       "source": "https://find-and-update.company-information.service.gov.uk/company/04978210/filing-history?page=2",
       "windows": "A change of registered office on 6 January 2022 records the former office address here."
+    },
+    {
+      "name": "Sainsbury’s Local",
+      "address": "52–54 St Andrew’s Street",
+      "source": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Street_-_geograph.org.uk_-_7061696.jpg"
     }
   ],
   "issues": [
-    "No. 50 is an office address. The individual shop numbers and tenants remain unconfirmed, so every fascia stays blank.",
-    "The rear wall, the podium and the split of each shopfront are estimates."
+    "The central entrance at No. 50 serves the offices. The Sainsbury’s Local sign follows the April 2025 particulars. Its lettering and the entrance recesses are approximate. The other fascias stay blank.",
+    "The rear wall, the podium and the split of each shopfront are estimates.",
+    "Sainsbury’s Local — The right-hand cash machine follows the June 2021 photo. The darker fascia follows April 2025 Janus House letting particulars. The grocery kiosk, fresh produce and self-checkout are estimated. Low window graphics retain the view into both bays."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "references": [
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/83b7f96297bcf65c7f75d64cb2088fd9-50-st-andrews-street-april-2025.pdf#page=1",
+      "description": "The cover photograph of the April 2025 office particulars shows Sainsbury’s Local on the right corner by the passage."
+    }
+  ],
+  "photoViews": ["commons-156495866#shop-windows-05/sainsburys-local-417"]
 }

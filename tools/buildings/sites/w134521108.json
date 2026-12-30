@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Smokeworks",
@@ -7,6 +10,10 @@
       "windows": "The restaurant entrance is on Free School Lane beside the return of 13 Bene’t Street."
     }
   ],
-  "issues": ["The exact position of the entrance at the join of the two outlines is estimated."],
-  "lastVerified": "2026-12-18"
+  "issues": [
+    "The exact position of the entrance at the join of the two outlines is estimated.",
+    "Smokeworks — The 2022 Free School Lane photo shows the round badge, dark entrance, narrow canopy and dining windows behind the churchyard railings. Retained the door and two gridded windows. The tapered room, sauce bottles, trays of ribs and black smokers beneath a metal hood are estimates. The adjacent Tap room is separate."
+  ],
+  "lastVerified": "2026-12-18",
+  "photoViews": ["commons-123086167#shop-windows-05/smokeworks-28"]
 }

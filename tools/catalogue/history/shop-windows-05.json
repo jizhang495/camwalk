@@ -1,0 +1,30 @@
+{
+  "batch": "shop-windows-05",
+  "note": "Closed street displays. Camera fits and rear layouts are estimates. The 66° street lens and zoom use the equivalent field of view and 75° verifier zoom. Paired images use the same daylight street camera. Supporting views record frontage context only.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
+      "snapshotHead": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
+      "note": "Baseline with the first 73 displays."
+    },
+    "first-pass": {
+      "status": "local",
+      "comparisonRevision": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
+      "snapshotHead": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
+      "note": "Initial displays before the Socktopus and former itsu revisions."
+    },
+    "satchel-first": {
+      "status": "local",
+      "comparisonRevision": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
+      "snapshotHead": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
+      "note": "Original street views before the Cambridge Satchel entrance and upper floors were revised."
+    },
+    "after": {
+      "status": "local",
+      "comparisonRevision": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
+      "snapshotHead": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
+      "note": "Working tree with the fifth group of closed displays. The comparison revision identifies the baseline."
+    }
+  }
+}

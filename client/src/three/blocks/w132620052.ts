@@ -22,6 +22,7 @@ import {
 } from '../regional/cromwellShops'
 import { rearRooms } from '../regional/cromwellShopsPlan'
 import { facing, slope } from '../regional/planBlocks'
+import { newsagents } from './cromwellDisplays'
 import type { BuildingDetail } from './types'
 
 // 23 to 29 Cromwell Road. Signs, colours and windows as on 17 January 2025, see cromwellShops.ts.
@@ -44,6 +45,7 @@ const windows: Pane[] = [
 const shops: Shop[] = [
   {
     from: 0.06,
+    room: newsagents,
     to: 6.02,
     pier: '#e4e4df',
     board: '#1d52b0',
@@ -156,7 +158,10 @@ const parade: BuildingDetail = {
         openings: holes(windows),
         detail: () => {
           for (const one of windows) pane(k, one)
-          k.box(wide / 2, 1.3 + base / 2, -0.55, wide - 0.04, 2.6 - base, 0.3, '#3b3734')
+          // Open only the newsagent’s two cases and the door between them.
+          k.box(wide / 2, base / 2, -0.55, wide - 0.04, -base, 0.3, '#3b3734')
+          for (const [a, b] of [[0.02, 2.4], [5.9, wide - 0.02]])
+            k.box((a + b) / 2, 1.3, -0.55, b - a, 2.6, 0.3, '#3b3734')
           for (const x of [0.045, 6.05, 12.09, 18.13, 24.19]) k.box(x, (2.62 + base) / 2, -0.17, 0.06, 2.62 - base, 0.38, '#8d8f8c')
           for (const x of [6.05, 18.13]) pipe(k, x, e - 0.2)
           shops.forEach((shop, i) => shopFront(k, shop, i * 3))

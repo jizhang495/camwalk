@@ -1,5 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
+import { postOffice } from '../blocks/vineryDisplays'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import { holes, pane, pipe, shopFront, type Pane, type Shop } from './cromwellShops'
@@ -57,6 +58,7 @@ function oval(k: Kit, x: number, y: number, z: number, r: number) {
 }
 
 const front: Shop = {
+  room: postOffice,
   from: 0.1,
   to: 9.8,
   pier: '#2b2d2f',

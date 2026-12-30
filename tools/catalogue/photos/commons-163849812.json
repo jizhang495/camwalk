@@ -1,0 +1,62 @@
+{
+  "id": "commons-163849812",
+  "page": 163849812,
+  "url": "https://commons.wikimedia.org/wiki/File:The_Cambridge_Satchel_Company_-_geograph.org.uk_-_7561310.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/The_Cambridge_Satchel_Company_-_geograph.org.uk_-_7561310.jpg/960px-The_Cambridge_Satchel_Company_-_geograph.org.uk_-_7561310.jpg",
+  "photographer": "Mr Ignavy",
+  "date": "2023-07-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 1224,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7561310"
+  ],
+  "sha256": "6bcd65f657c411785451a7f3e51e762fc62d22f1f47afff9526e93fb028a064c",
+  "views": {
+    "shop-windows-05/cambridge-satchel-385-blue": {
+      "name": "Cambridge Satchel, 2 St Mary’s Passage",
+      "targets": [
+        "w119881004"
+      ],
+      "cameraBlock": "B523",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The view across the garden records the blue shopfront in July 2023. Planting hides part of the display.",
+      "camera": {
+        "pos": [41.6,-133.5],
+        "view": [44.94,-118.12],
+        "heading": 167.74759983406034,
+        "pitch": 0.243,
+        "vfov": 63.52106408608041,
+        "zoom": 1.2394773618625052,
+        "viewSize": [768,979],
+        "eyeHeight": 1.68,
+        "eyeY": 5.84500015258789
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4b80af8e148c7288da7cd34b5e845b13cf9e983763b47af2f7cf02c23adc73cf",
+          "elevation": 4.16500015258789,
+          "at": "2026-12-30T23:05:03.198Z"
+        },
+        {
+          "version": "satchel-first",
+          "sha256": "f63ed695fafcb0f600aeeca25bd03d585908fc41c3afbab5ea9514942a1f5b65",
+          "elevation": 4.16500015258789,
+          "at": "2026-12-30T23:05:58.265Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0bb1b4317ee46a8d249c18b3cb7e4de70eec52954a7e6aea223a20bd2e3315d5",
+          "elevation": 4.16500015258789,
+          "at": "2026-12-30T23:17:39.829Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2023 photograph guides the blue fascia, brass lettering, stepped cornice, arched window hoods and taller parapet. The shop retains the mapped frontage width. The building height and depth of the mouldings are estimates."
+      }
+    }
+  }
+}

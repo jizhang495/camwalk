@@ -22,6 +22,7 @@ import { rymanFront } from './rymanFront'
 import { woollenMill } from './woollenMill'
 import { greenStreetReturn } from './greenStreetReturn'
 import { sidneyCafe, sidneyCafeBlade, sidneyCafeMenu } from './sidneyCafe'
+import { socktopus, socktopusPaint } from './blueBoarShops'
 import { greenStreetStart, grocerCorner, grocerEnd, grocerRow } from './sidneyGrocerPlan'
 
 // OSM outlines in street-facing order. Split walls at the actual changes
@@ -45,6 +46,9 @@ const cafe = span(block, 0, 0.39),
   ryman = span(block, 0.39, 1)
 export const northSidneyOpenings: Record<string, ShopOpening[]> = {
   w135595983: waterstonesOpenings,
+  // The grocer replaces the first 69.6% of the wall. No. 41 occupies
+  // the first 37.5% of the remainder, including the blue jambs.
+  w13864475: [{ from: grocerEnd, to: grocerRow[1], span: [0.012, 0.363], head: 3.12, districtOnly: true }],
   w1288648590: [{ from: block[0], to: block[1], span: [0.394, 0.996], head: 2.62, districtOnly: true }],
   // Montagu House. Keep the pier between Bubble Pop and ECCO,
   // then follow ECCO around the chamfer into Sussex Street.
@@ -348,7 +352,6 @@ export const northSidneyPlates: Plate[] = [
     height: 720,
     gain: 1.04,
     paint(p) {
-      p.patch(shoe, 0, 1, 0, 4, [2, 175, 294, 194, 289, 507, 2, 552])
       p.patch(travel, 0, 1, 0, 4, [302, 197, 896, 230, 894, 459, 299, 474])
     },
   },
@@ -685,10 +688,11 @@ function details(k: Kit) {
   })
   for (const wall of [shoe, travel, fopp, hobbs, barclays])
     at(wall, (w) => {
-      const fascia = [travel, barclays].includes(wall) ? ivory : iron
+      const fascia = wall === shoe ? socktopusPaint : [travel, barclays].includes(wall) ? ivory : iron
       pipes(w, 12.3)
       cap(w, 4, fascia, 0.344)
-      cap(w, 3.149, fascia)
+      if (wall === shoe) socktopus(k, w)
+      else cap(w, 3.149, fascia)
       posts(w, [0.016, 0.986], 3.2, fascia)
       if (wall === travel) bikes(wall, w, 6)
       if (wall === hobbs || wall === barclays || wall === fopp)

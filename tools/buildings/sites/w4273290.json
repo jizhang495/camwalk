@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Christ’s Lane · St Andrew’s Street corner",
@@ -68,12 +71,16 @@
   ],
   "issues": [
     "Check the depth of the entrance recesses from both ends of Christ’s Lane. The displays and threshold lips are estimates. Five doorways meet the local pavement beneath a level upper elevation.",
-    "Verify the inner unit divisions, stone reveal depths and northeast approach. The three inner doors follow the local street level. Only the 7–21 entrance has a mapped position."
+    "Verify the inner unit divisions, stone reveal depths and northeast approach. The three inner doors follow the local street level. Only the 7–21 entrance has a mapped position.",
+    "H&M — H&M is the second stepped bay in the dusk view. Warm lighting, steel trestles, stacks of folded clothes and colourful jacket rails continue the existing mannequin group and first-floor display. The checkout position is estimated.",
+    "Zara — The May 2023 image shows the St Andrew’s Street bays during a period of covered glazing. The model keeps the dressed windows in trading condition. A tapered room follows the angled return, with dark rails, neutral long coats, folded stock and oak tables. Contents and camera position are estimates."
   ],
   "photoViews": [
     "commons-142999418#finishes/f02",
     "commons-142999418#finishes/f02-4x",
     "commons-142999418#finishes/fst-bank",
-    "commons-154662822#streets-m/mu05"
+    "commons-142999418#shop-windows-05/h-m-23",
+    "commons-154662822#streets-m/mu05",
+    "commons-162666082#shop-windows-05/zara-24"
   ]
 }

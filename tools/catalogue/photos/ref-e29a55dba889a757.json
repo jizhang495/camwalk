@@ -1,0 +1,45 @@
+{
+  "id": "ref-e29a55dba889a757",
+  "url": "https://socktopus.com/cdn/shop/files/cambridgexmas.jpg?v=1796121185&width=1445",
+  "licenceName": "Proprietary. Link only.",
+  "views": {
+    "shop-windows-05/socktopus-546-christmas": {
+      "name": "Socktopus, 41 Sidney Street",
+      "targets": [
+        "w13864475"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Undated Christmas photograph published by Socktopus at https://socktopus.com/. No photographer is credited. The model retains the narrower existing shop bay.",
+      "camera": {
+        "pos": [158.23,-359.36],
+        "view": [154.425,-356.921],
+        "heading": 237.34018191040312,
+        "pitch": 0.085,
+        "vfov": 58.73682148701216,
+        "zoom": 1.3635432560432135,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 5.969062637593597
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "77924b1a96f733aa06253c0bd11a7a6634b3e4af875c3dd3d21b217aeed7fe7e",
+          "elevation": 4.289062637593597,
+          "at": "2026-12-30T23:05:08.127Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8022bae620f5630aac0731f25edf552342cb107b3c844286a0c770378c8fd136",
+          "elevation": 4.289062637593597,
+          "at": "2026-12-30T23:06:07.820Z"
+        }
+      ],
+      "review": {
+        "observation": "The central script sign, pastel blue framing, brick plinths, window racks and illuminated lettering follow the retailer’s view. The double doors stay closed. The punt and wall displays are estimated."
+      }
+    }
+  }
+}

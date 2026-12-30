@@ -1,0 +1,55 @@
+{
+  "id": "commons-156200585",
+  "url": "https://commons.wikimedia.org/wiki/File:British_Heart_Foundation_-_Burleigh_Street_-_geograph.org.uk_-_7036345.jpg",
+  "page": 156200585,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7036345"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2f357aaa26722df9613d512c4d42cbb0080586d7a1492eb301537139114aa3d2",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/British_Heart_Foundation_-_Burleigh_Street_-_geograph.org.uk_-_7036345.jpg/960px-British_Heart_Foundation_-_Burleigh_Street_-_geograph.org.uk_-_7036345.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/british-heart-foundation-52": {
+      "name": "British Heart Foundation, 10 Burleigh Street",
+      "targets": [
+        "w1037936457"
+      ],
+      "cameraBlock": "B507",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1015.874,-247.419],
+        "view": [1016.787,-257.341],
+        "heading": 5.257422742886888,
+        "pitch": 0.115,
+        "vfov": 45.46470107136964,
+        "zoom": 1.8314489140961707,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 9.580000095367431
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bdeb9781f36daffe26870d5aeb27424ce074e6200a43781fe7a41de3cff72e5e",
+          "elevation": 7.900000095367432,
+          "at": "2026-12-30T22:35:30.845Z"
+        },
+        {
+          "version": "after",
+          "sha256": "32f85b247ac94edbbd09f02ff36ccbbfce43b6d3ff4bbffb0276778e3627594e",
+          "elevation": 7.900000095367432,
+          "at": "2026-12-30T22:49:24.426Z"
+        }
+      ],
+      "review": {
+        "observation": "Bags and clothing to the left and toys and gifts to the right follow Mr Ignavy’s October 2021 photograph. Retained the central door and added garment rails, a mannequin and a donations counter. Individual stock and depth are estimates."
+      }
+    }
+  }
+}

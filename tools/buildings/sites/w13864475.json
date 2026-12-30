@@ -1,18 +1,27 @@
 {
-  "assessment": { "interior": "partial" },
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Sainsbury’s",
       "address": "42–45 Sidney Street",
       "source": "https://stores.sainsburys.co.uk/0728/sidney-street",
       "windows": "West side of Sidney Street. Seven tall white arched sashes have recessed brick heads, shield keystones and low sill guards. The upper row has smaller segmental arches under a corbelled cornice. Three white louvred dormers rise above it. The short red brick range towards Green Street has two pairs of square-headed sashes."
+    },
+    {
+      "name": "Socktopus",
+      "address": "41 Sidney Street",
+      "source": "https://socktopus.com/pages/socktopus-cambridge",
+      "windows": "The Cambridge store directory confirms the Socktopus spelling and the punt display. The shop tour at https://retailrevealed.com/exhibitors/socktopus shows the blue fascia, low brick panels and central doors."
     }
   ],
   "issues": [
     "The supermarket is on the Sidney Street side of the Blue Boar range. The upper college accommodation has separate access.",
     "Barry Lawson, 9 June 2013, https://www.geograph.org.uk/photo/3524777 shows the arched range, dormers and white shop piers. Hugh Venables, https://www.geograph.org.uk/photo/3363338 shows the return towards Green Street. The corner building is w166139209. A wall behind the self-checkouts screens the aisles from the corner. The exact checkout positions and the route around that wall are estimates.",
     "John Sutton, https://www.geograph.org.uk/photo/7135365 shows the raised orange lettering, fruit panel and glazed entrance. The splay, 1.26 m recess, shop contents and level of the upper windows are estimates. The displays and signs may have changed.",
-    "A single modelled sales room continues into w166139209 behind the Sidney and Green Street glass. The aisle rhythm draws on the historical drawing at https://theses.gla.ac.uk/74211/1/10800603.pdf#page=31. The seven runs are shortened to fit the two street buildings, about 318 square metres. The much larger area beneath Blue Boar Court is outside these shells. Today's layout, tills, lighting and stock are estimates. Both doors stay shut."
+    "A single modelled sales room continues into w166139209 behind the Sidney and Green Street glass. The aisle rhythm draws on the historical drawing at https://theses.gla.ac.uk/74211/1/10800603.pdf#page=31. The seven runs are shortened to fit the two street buildings, about 318 square metres. The much larger area beneath Blue Boar Court is outside these shells. Today's layout, tills, lighting and stock are estimates. Both doors stay shut.",
+    "Socktopus — The 2022 view shows the former shoe shop. The retailer’s Christmas photograph guides the blue joinery, script sign and lit window display. The inherited shop bay is narrower than it appears in that view. The aisle, rack spacing and punt position are estimates."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
@@ -20,6 +29,8 @@
     "commons-118039977#landmarks/grocer",
     "commons-118039977#landmarks/grocer-1x",
     "commons-118039977#landmarks/grocer-4x",
-    "commons-118039977#landmarks/grocer-door"
+    "commons-118039977#landmarks/grocer-door",
+    "commons-159526649#shop-windows-05/soctopus-546",
+    "ref-e29a55dba889a757#shop-windows-05/socktopus-546-christmas"
   ]
 }

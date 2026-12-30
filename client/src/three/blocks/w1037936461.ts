@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import { pipe, plot } from '../regional/fitzroyParts'
 import { cover, light, Roof, wall } from '../regional/fitzroySouthParts'
 import { dormer, fronts, hanging, iron, lead, opening, pale, pane, sash, slates, solid, sooty, white } from '../regional/burleighParts'
+import { marcJason } from './burleighReturnDisplays'
 import type { BuildingDetail } from './types'
 
 // 48 and 49 Burleigh Street: two brick houses under one slate roof with a gabled
@@ -69,9 +70,10 @@ const model: BuildingDetail = {
       }
       const slate = 'enamel:#5d6368'
       fronts(k, p, [
-        { l: 4.45, r: 6.75, goods: 'fashion', trim: slate, board: { low: 2.6, high: 3.42, tint: '#33373b' } },
-        { l: 6.75, r: 7.95, goods: 'fashion', trim: slate, door: [7.35, 1], board: { low: 2.62, high: 3.4, tint: '#33373b', text: 'MARC JASON', ink: '#c9cdd0', at: [6.2, 3.03, 2.6, 0.42], font: 'Georgia,serif' }, over: [6.75, 7.96], deep: 0.75 },
+        { l: 4.45, r: 6.75, goods: 'clear', trim: slate, board: { low: 2.6, high: 3.42, tint: '#33373b' } },
+        { l: 6.75, r: 7.95, goods: 'clear', trim: slate, clearDoor: true, door: [7.35, 1], board: { low: 2.62, high: 3.4, tint: '#33373b', text: 'MARC JASON', ink: '#c9cdd0', at: [6.2, 3.03, 2.6, 0.42], font: 'Georgia,serif' }, over: [6.75, 7.96], deep: 0.75 },
       ], head, slate, split, w)
+      k.at(6.15, p.grade(7.35) + 0.031, -0.36, 0, () => marcJason(k))
       hanging(k, split + 0.05, 3.95, 0.62, 0.62, 'enamel:#232326')
       hanging(k, w - 0.15, 3.9, 0.7, 0.62, 'enamel:#26282b', 'MARC JASON', '#cfd2d4')
       pipe(k, split + 0.02, base, eaves - 0.12, 0.09, iron)

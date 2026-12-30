@@ -85,7 +85,15 @@ export const sidneyApproaches = [
     [151.67, -361.21],
     'House of Cavani'
   ),
-  shop('w13864475', 'n2382422539', 'Soctopus', '41 Sidney Street', [158.33, -358.35], [154.92, -356.16]),
+  shop(
+    'w13864475',
+    'n2382422539',
+    'Socktopus',
+    '41 Sidney Street',
+    [158.33, -358.35],
+    [154.92, -356.16],
+    'Soctopus'
+  ),
   shop(
     'w1288648576',
     'n1937767001',

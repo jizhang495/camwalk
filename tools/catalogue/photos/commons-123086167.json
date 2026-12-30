@@ -1,0 +1,52 @@
+{
+  "id": "commons-123086167",
+  "url": "https://commons.wikimedia.org/wiki/File:2_Free_School_Lane,_Cambridge.jpg",
+  "page": 123086167,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "1a47d619b6deceb62578e0d13174a5702ee8a2bab20ab464b8d4e4221c8e72dc",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/2_Free_School_Lane%2C_Cambridge.jpg/960px-2_Free_School_Lane%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/smokeworks-28": {
+      "name": "Smokeworks, 2 Free School Lane",
+      "targets": [
+        "w134521108"
+      ],
+      "cameraBlock": "B565",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [55.93,19.45],
+        "view": [65.07,13.35],
+        "heading": 56.28100982149806,
+        "pitch": 0.307,
+        "vfov": 61.66443186522,
+        "zoom": 1.285558979701054,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 6.004875162839885
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e67d39fd1656c030e50bf307da6f1029ae0c7e72d84512ed4cca49e367de2508",
+          "elevation": 4.324875162839885,
+          "at": "2026-12-30T22:45:30.364Z"
+        },
+        {
+          "version": "after",
+          "sha256": "240c978aba733cb9799b718d218cb8a09dd0135b1069ff973ab36538b6c2df12",
+          "elevation": 4.324875162839885,
+          "at": "2026-12-30T22:53:24.598Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2022 Free School Lane photo shows the round badge, dark entrance, narrow canopy and dining windows behind the churchyard railings. Retained the door and two gridded windows. The tapered room, sauce bottles, trays of ribs and black smokers beneath a metal hood are estimates. The adjacent Tap room is separate."
+      }
+    }
+  }
+}

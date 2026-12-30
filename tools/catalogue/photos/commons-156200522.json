@@ -1,0 +1,55 @@
+{
+  "id": "commons-156200522",
+  "url": "https://commons.wikimedia.org/wiki/File:British_Red_Cross_-_Burleigh_Street_-_geograph.org.uk_-_7036340.jpg",
+  "page": 156200522,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7036340"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4dc3da7ea1fd935dbbb9601483a286281b2ec915c4aa567944b47ef67e3a7bb5",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/British_Red_Cross_-_Burleigh_Street_-_geograph.org.uk_-_7036340.jpg/960px-British_Red_Cross_-_Burleigh_Street_-_geograph.org.uk_-_7036340.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/forbidden-planet-68": {
+      "name": "Forbidden Planet, 28–30 Burleigh Street",
+      "targets": [
+        "w1037936459"
+      ],
+      "cameraBlock": "B507",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1071.65,-193.62],
+        "view": [1074.15,-202.07],
+        "heading": 16.48127221132927,
+        "pitch": 0.046,
+        "vfov": 57.52915034230605,
+        "zoom": 1.3978090744359806,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 9.928906245827674
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "42609fbb1fa6dd5359f4fe1d5564e4bf0ec07d640626b97754a1c549f7a2c757",
+          "elevation": 8.248906245827675,
+          "at": "2026-12-30T22:45:46.362Z"
+        },
+        {
+          "version": "after",
+          "sha256": "627f7dfc52390d4ac0c15a7cd6c1205a6c93e6b3cd2dc97493be77ba814b5638",
+          "elevation": 8.248906245827675,
+          "at": "2026-12-30T22:49:37.878Z"
+        }
+      ],
+      "review": {
+        "observation": "Retains the white surround and recessed pair of doors. Stepped face-out comic display, open cartons of figures and departmental shelving are estimates based on the Cambridge shop range. Original abstract covers, no licensed character artwork. The right-hand window is estimated."
+      }
+    }
+  }
+}

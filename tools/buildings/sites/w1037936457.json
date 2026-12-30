@@ -1,15 +1,25 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "8–12 Burleigh Street",
       "address": "8–12 Burleigh Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/7826231",
       "windows": "Eight bays: a plain bay at each end and six windows in a band of dark brick between them. Photographed in 2009 and in July 2023. https://www.geograph.org.uk/photo/1570060 https://greatercambridgeplanning.org/media/al1b4arq/cd1019a-grafton-centre-redevelopment-daylight-sunlight-report-part-1.pdf"
+    },
+    {
+      "name": "British Heart Foundation",
+      "address": "10 Burleigh Street",
+      "source": "https://commons.wikimedia.org/wiki/File:British_Heart_Foundation_-_Burleigh_Street_-_geograph.org.uk_-_7036345.jpg"
     }
   ],
   "issues": [
     "British Heart Foundation is on a photograph of July 2023 and on the map in August 2026. The fish and chip shop Catch, which was at no. 12 in July 2023, has closed, and OpenStreetMap has nos 11 and 12 empty. The boards of nos 8, 9, 11 and 12 are blank.",
     "Nos 11 and 12 belong to the site of the Grafton Centre redevelopment. No photograph after 2023 was found.",
-    "The front of no. 8 and the rear are estimates."
-  ]
+    "The front of no. 8 and the rear are estimates.",
+    "British Heart Foundation — Bags and clothing to the left and toys and gifts to the right follow Mr Ignavy’s October 2021 photograph. Retained the central door and added garment rails, a mannequin and a donations counter. Individual stock and depth are estimates."
+  ],
+  "photoViews": ["commons-156200585#shop-windows-05/british-heart-foundation-52"]
 }

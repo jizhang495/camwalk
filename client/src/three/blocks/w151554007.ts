@@ -19,6 +19,7 @@ import {
   wall,
 } from '../regional/trumpingtonRowParts'
 import { panel, type Opening } from './botolphMasonry'
+import { lining } from './displayJoinery'
 import { shallowDisplay } from './shopDisplays'
 import type { BuildingDetail } from './types'
 
@@ -100,11 +101,13 @@ function streetRoof(k: Kit) {
 const lift = ([x, y, z]: P3): P3 => [x, y + 0.01, z]
 
 /** Shop window of tall lights with a pale blind along the top, set back in its opening. */
-function lights(k: Kit, [a, b]: Vec2, [low, high]: Vec2, n: number, stock: number) {
+function lights(k: Kit, [a, b]: Vec2, [low, high]: Vec2, n: number, stock?: number) {
   const x = (a + b) / 2,
     w = b - a
-  k.at(x, low, -0.3, 0, () => shallowDisplay(k, w, high - low, stock))
+  if (stock === undefined) panel(k, x, (low + high) / 2, -0.201, w, high - low, 'plateGlass:#a1b7be')
+  else k.at(x, low, -0.3, 0, () => shallowDisplay(k, w, high - low, stock))
   panel(k, x, high - 0.2, -0.186, w, 0.4, '#dcd8ca')
+  if (stock === undefined) k.box(x, 1.79, -0.15, w, 0.039, 0.068, olive)
   for (let i = 0; i <= n; i++)
     k.box(a + (i * w) / n, (low + high) / 2, -0.15, i % n ? 0.045 : 0.09, high - low, 0.08, olive)
   k.box(x, high - 0.4, -0.15, w, 0.045, 0.07, olive)
@@ -114,16 +117,95 @@ function lights(k: Kit, [a, b]: Vec2, [low, high]: Vec2, n: number, stock: numbe
 
 /** Half-glazed door with a light over it. */
 function shopDoor(k: Kit, x: number, top: number) {
-  leaf(k, x, 0.02, -0.14, 0.86, 2, olive, [0.32, 0.6], true)
+  if (top > 2.3) {
+    // Six lights, one raised lower field and a brass letterplate.
+    // https://www.geograph.org.uk/photo/7965419 (27 January 2025)
+    k.box(x, 0.425, -0.14, 0.86, 0.81, 0.05, olive)
+    panel(k, x, 0.352, -0.113, 0.709, 0.464, shade)
+    k.box(x, 0.352, -0.109, 0.654, 0.409, 0.022, olive)
+    k.box(x, 0.702, -0.102, 0.281, 0.075, 0.031, 'metal:#987449')
+    panel(k, x, 1.365, -0.14, 0.68, 1.07, 'plateGlass:#a1b7be')
+    for (const s of [-1, 1]) {
+      k.box(x + s * 0.385, 1.365, -0.14, 0.09, 1.07, 0.05, olive)
+      k.box(x, 1.365 + s * 0.179, -0.119, 0.68, 0.025, 0.024, olive)
+    }
+    k.box(x, 1.365, -0.114, 0.034, 1.07, 0.034, olive)
+    k.box(x, 1.96, -0.14, 0.86, 0.12, 0.05, olive)
+    k.box(x - 0.381, 1.162, -0.09, 0.05, 0.091, 0.06, 'metal:#745838')
+  } else leaf(k, x, 0.02, -0.14, 0.86, 2, olive, [0.32, 0.6], true)
   for (const s of [-1, 1]) k.box(x + s * 0.48, top / 2, -0.12, 0.11, top + 0.1, 0.12, olive)
   k.box(x, 2.06, -0.12, 0.9, 0.08, 0.12, olive)
-  if (top > 2.3) panel(k, x, (2.1 + top) / 2, -0.14, 0.86, top - 2.1, '#dcd8ca')
+  if (top > 2.3) {
+    panel(k, x, (2.1 + top) / 2, -0.14, 0.86, top - 2.1, '#dcd8ca')
+    k.box(x, (2.1 + top) / 2, -0.114, 0.036, top - 2.1, 0.038, olive)
+  }
   k.box(x, -0.06, -0.1, 0.98, 0.14, 0.4, 'stone:#c1b7a3')
+}
+
+// No. 34. Walnut perfume dresser, small burgundy shades, testers on
+// books and the hearth follow the perfumery's opening photos.
+// https://www.norfolknaturalliving.com/blogs/journal/cambridge-perfumery-opening
+function perfumery(k: Kit) {
+  const walnut = '#734833',
+    berry = '#812f3a',
+    linen = '#f3ebd3'
+  lining(k, 3.9, 2.47, 4.08, '#e5dcc7', '#886246')
+  const perfume = (x: number, y: number, z: number, dark: boolean) => {
+    k.box(x, y + 0.069, z, 0.096, 0.138, 0.059, dark ? '#7f4826' : linen)
+    k.cyl(x, y + 0.16, z, 0.027, 0.027, 0.044, '#a97247', 8)
+    k.box(x, y + 0.068, z + 0.033, 0.067, 0.078, 0.007, dark ? linen : '#ceb98e')
+  }
+  k.box(-0.86, 1.039, -3.815, 1.86, 2.078, 0.397, walnut)
+  k.box(-0.86, 1.454, -3.591, 1.72, 1.112, 0.063, '#9f7956')
+  for (const s of [-1, 1]) {
+    k.box(-0.86 + s * 0.443, 0.489, -3.547, 0.84, 0.636, 0.251, '#8c5d3c')
+    k.box(-0.86 + s * 0.443, 0.701, -3.401, 0.142, 0.032, 0.041, 'metal:#bf9c65')
+    k.cyl(-0.86 + s * 0.712, 1.033, -3.375, 0.021, 0.057, 0.266, olive, 8)
+    k.cyl(-0.86 + s * 0.712, 1.156, -3.375, 0.073, 0.119, 0.126, berry, 10)
+  }
+  for (const y of [0.9, 1.278, 1.652, 2.031]) {
+    k.box(-0.86, y - 0.034, -3.436, 1.88, 0.068, 0.353, walnut)
+    if (y < 2) for (let j = -2; j <= 2; j++) perfume(-0.86 + j * 0.21, y, -3.435, j % 2 === 0)
+  }
+  // Brick cheeks, mantel and wreath.
+  for (const s of [-1, 1]) k.box(0.958 + s * 0.638, 0.598, -3.779, 0.208, 1.196, 0.459, worn)
+  k.box(0.958, 0.598, -4.011, 1.066, 1.196, 0.042, 'brick:#81583f')
+  k.box(0.958, 1.242, -3.704, 1.594, 0.092, 0.591, walnut)
+  for (let i = 0; i < 14; i++) {
+    const a = (Math.PI * i) / 7
+    k.box(
+      0.958 + Math.sin(a) * 0.304,
+      1.798 + Math.cos(a) * 0.304,
+      -3.977,
+      0.164,
+      0.118,
+      0.092,
+      [olive, shade, '#a97b57'][i % 3],
+      0,
+      0,
+      -a
+    )
+  }
+  // A narrow console behind the display glass, under the blind.
+  k.box(-1.501, 0.367, -1.257, 0.563, 0.734, 1.919, walnut)
+  for (const z of [-0.467, -0.791, -1.115, -1.439, -1.763]) {
+    k.cyl(-1.537, 0.804, z, 0.067, 0.067, 0.14, linen, 8)
+    k.cyl(-1.537, 0.879, z, 0.066, 0.066, 0.011, '#ad7c50', 8)
+  }
+  k.cyl(-0.61, 0.409, -1.131, 0.112, 0.171, 0.818, walnut, 10)
+  k.cyl(-0.61, 0.848, -1.131, 0.551, 0.551, 0.06, oak, 14)
+  for (let i = 0; i < 4; i++) {
+    const x = -0.976 + i * 0.244,
+      z = i % 2 ? -1.217 : -1.036
+    for (let j = 0; j < i % 3; j++) k.box(x, 0.906 + j * 0.056, z, 0.207, 0.056, 0.169, j ? olive : berry)
+    perfume(x, 0.878 + (i % 3) * 0.056, z, i % 2 === 0)
+  }
 }
 
 function shops(k: Kit) {
   // No. 34, with its door on the right.
-  lights(k, [0.42, 3.05], [0.55, 2.5], 4, 1)
+  lights(k, [0.42, 3.05], [0.55, 2.5], 4)
+  k.at(2.404, 0.14, -0.139, 0, () => perfumery(k))
   shopDoor(k, 3.76, 2.5)
   // Board between the window and the door frame
   k.box(3.16, 1.2, -0.13, 0.18, 2.62, 0.08, olive)

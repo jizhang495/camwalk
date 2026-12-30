@@ -4,6 +4,7 @@ import { board, onEdge, onFront, opening, pipe, pitch, ridge, sash, slope, wall,
 import { coat, sheet } from '../regional/homeFinish'
 import { lid } from '../regional/sixSixParts'
 import { quoins, shopDoor, shopWindow } from '../regional/burleighRowParts'
+import { comicStore } from './burleighComics'
 import type { BuildingDetail } from './types'
 
 // 26 to 30 Burleigh Street, a red brick shop of about 1900: buff quoins and window dressings, three
@@ -129,7 +130,7 @@ function gable(k: Kit, s: Site) {
   wall(k, s, [0, -back], [0, 0], { tops: line.map(([x, y]): Vec2 => [back - x, y - up + 0.04]).reverse(), bands: brick })
 }
 
-/** White surround with two cornices, a shop on each side and the recessed doors between them. */
+/** White surround with two cornices, displays on each side and the recessed doors between them. */
 function shopfront(k: Kit) {
   const w = right + 0.28,
     foot = -0.35
@@ -153,21 +154,22 @@ function shopfront(k: Kit) {
   k.box(w / 2, 4.05, 0.0, w, 0.76, 0.16, '#dcdbd6')
   k.box(w / 2, 4.47, 0.09, w + 0.1, 0.09, 0.4, white)
   k.box(w / 2, 4.54, 0.09, w + 0.12, 0.03, 0.44, 'metal:#777c80')
-  for (const [l, r, seed] of [
-    [0.55, 5.02, 1],
-    [7.1, w - 0.5, 4],
+  for (const [l, r] of [
+    [0.55, 5.02],
+    [7.1, w - 0.5],
   ]) {
     k.box((l + r) / 2, (0.5 + foot) / 2, 0, r - l, 0.5 - foot, 0.2, white)
-    shopWindow(k, [l, r], [0.5, 2.97], { frame: '#dfe0dd', panes: 2, deep: 0.62, seed, back: '#c9c7be' })
+    shopWindow(k, [l, r], [0.5, 2.97], { frame: '#dfe0dd', panes: 2, clear: true })
   }
   // Doors stand back between the windows.
-  sheet(k, 5.52, 7.1, foot, 2.97, -0.98, '#7c7f80')
+  k.at(0, 0.035, 0, 0, () => comicStore(k))
+  k.box(6.31, 2.939, -0.926, 1.581, 0.093, 0.094, white)
   k.box(6.31, 3.0, -0.5, 1.58, 0.05, 1, '#d0cec6')
   k.box(6.31, foot / 2 + 0.02, -0.5, 1.58, -foot, 1, '#a39d92')
   k.box(5.5, 1.3, -0.5, 0.06, 3.35, 0.98, white)
   k.box(7.12, 1.3, -0.5, 0.06, 3.35, 0.98, white)
-  shopDoor(k, 5.93, 0.8, [0.04, 2.9], '#3c4147', -0.92)
-  shopDoor(k, 6.7, 0.8, [0.04, 2.9], '#3c4147', -0.92)
+  shopDoor(k, 5.93, 0.8, [0.04, 2.9], '#3c4147', -0.92, true)
+  shopDoor(k, 6.7, 0.8, [0.04, 2.9], '#3c4147', -0.92, true)
   board(k, 2.8, 3.28, 0.126, 2.5, 0.54, (c, W, H) => {
     c.fillStyle = '#e8e7e2'
     c.fillRect(0, 0, W, H)

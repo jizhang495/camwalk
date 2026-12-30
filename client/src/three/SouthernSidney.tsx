@@ -4,6 +4,7 @@ import { usePhoto } from './usePhoto'
 import * as T from 'three'
 import type { Vec2 } from '../geo'
 import type { Kit } from './kit'
+import type { ShopOpening } from './blocks/shopBacking'
 import { SidneyBoots, bootsFront } from './SidneyBoots'
 import { WasabiCorner } from './WasabiCorner'
 import { TrinityChambers } from './TrinityChambers'
@@ -112,6 +113,11 @@ const walls: Record<string, Wall[]> = {
   w1099846442: [taylor, market, [taylor[1], [179.55, -266.92]]],
   w1288730363: [scribbler],
   w26269190: nave,
+}
+// The street district supplies these closed shopfronts and their rooms.
+// Retain the survey wall when the building is exported on its own.
+export const southSidneyOpenings: Record<string, ShopOpening[]> = {
+  w1047150808: [{ from: no16[0], to: no16[1], span: [0.069, 0.936], head: 3.2, districtOnly: true }],
 }
 const railing: Wall = [
   [206.203, -231.44],

@@ -67,6 +67,7 @@ export type Front = {
   goods: Display
   trim: string
   door?: [x: number, w: number]
+  clearDoor?: boolean
   board: Board
   /** The board alone can run on over the piers. */
   over?: [number, number]

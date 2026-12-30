@@ -1,0 +1,57 @@
+{
+  "id": "commons-166796769",
+  "url": "https://commons.wikimedia.org/wiki/File:Along_East_Road_-_geograph.org.uk_-_7783932.jpg",
+  "page": 166796769,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7783932"
+  ],
+  "photographer": "John Sutton",
+  "date": "2024-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "736c45ab79706d410d3162665df6403b8a2ea3e1471fdd89fdf6240e735b7602",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Along_East_Road_-_geograph.org.uk_-_7783932.jpg/960px-Along_East_Road_-_geograph.org.uk_-_7783932.jpg",
+  "width": 960,
+  "height": 685,
+  "views": {
+    "shop-windows-05/peppys-180": {
+      "name": "Peppy's, 180 East Road",
+      "targets": [
+        "w171285882"
+      ],
+      "cameraBlock": "B529",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Only the edge of the East Road shop row is visible past KFC. The photograph cannot confirm the barber’s window arrangement.",
+      "camera": {
+        "pos": [1116.8274,-120.4188],
+        "view": [1112.5074,-111.3688],
+        "heading": 205.51738608118526,
+        "pitch": 0.033,
+        "vfov": 30.770901212342235,
+        "zoom": 2.788528669204492,
+        "viewSize": [960,685],
+        "eyeHeight": 1.68,
+        "eyeY": 10.259837101315963
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7ba2392caac5b3d26e59f61a608f8e4796e940f22efdfa032ca03a271cf14395",
+          "elevation": 8.579837101315963,
+          "at": "2026-12-30T22:42:11.078Z"
+        },
+        {
+          "version": "after",
+          "sha256": "46f381a95fbd1bea461d212a0c30ef1a2ea25eb8c1e822c4a182dd05d183cc1c",
+          "elevation": 8.579837101315963,
+          "at": "2026-12-30T22:54:54.257Z"
+        }
+      ],
+      "review": {
+        "observation": "Two mirrored cutting stations and wash basins behind the wine-red plinth at the southern end of Batim House. The waiting bench sits below the window. The source shows the building obliquely. Bay attribution and layout are estimates."
+      }
+    }
+  }
+}
