@@ -3,10 +3,13 @@ import type { Vec2 } from '../../client/src/geo'
 
 // A photo can be upright or cropped. Keep the vertical lens and image
 // shape independent so that a portrait frame has the right horizontal FOV.
+// For historical --photos replays, set eyeY to the original world-space Y
+// in metres (capture.elevation + capture.eyeHeight). Omit to follow the floor.
 export function photoSites(input: unknown) {
   assert(Array.isArray(input) && input.length, 'Supply an array of matched photo views')
   const ids = new Set<string>()
-  return input.map(({ id, name, pos, heading, pitch, vfov, viewSize, source, date, credit }) => {
+  return input.map((site) => {
+    const { id, name, pos, eyeY, heading, pitch, rollDeg, vfov, viewSize, source, date, credit } = site
     assert(
       typeof id === 'string' &&
         /^[a-z0-9][a-z0-9_-]*$/.test(id) &&
@@ -25,11 +28,13 @@ export function photoSites(input: unknown) {
       id + ' needs a date and credit'
     )
     assert(Array.isArray(pos) && pos.length === 2 && pos.every(Number.isFinite), id + ' needs a local [x, z]')
+    assert(eyeY === undefined || Number.isFinite(eyeY), id + ' needs a finite eyeY in metres')
     assert(
       Number.isFinite(heading) && heading >= 0 && heading < 360,
       id + ' needs a compass bearing in degrees'
     )
     assert(Number.isFinite(pitch) && Math.abs(pitch) < Math.PI / 2, id + ' needs a pitch in radians')
+    assert(rollDeg === undefined || Number.isFinite(rollDeg), id + ' needs a finite roll in degrees')
     assert(Number.isFinite(vfov) && vfov > 0 && vfov < 180, id + ' needs a vertical field of view in degrees')
     assert(
       Array.isArray(viewSize) &&
@@ -44,9 +49,11 @@ export function photoSites(input: unknown) {
       id,
       name,
       pos: pos as Vec2,
+      ...(eyeY === undefined ? {} : { eyeY: eyeY as number }),
       view,
       heading,
       pitch,
+      ...(rollDeg === undefined ? {} : { rollDeg: rollDeg as number }),
       vfov,
       zoom,
       viewport: { width: viewSize[0], height: viewSize[1] },

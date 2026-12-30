@@ -6,7 +6,6 @@ import { promisify } from 'node:util'
 
 type Source = { id: string; url: string; sha256?: string; download?: string; repoPath?: string }
 const maxBytes = 16 * 1024 * 1024
-const hosts = new Set(['https://upload.wikimedia.org', 'https://thumb.wikimedia.org'])
 
 async function sourceBytes({ repoPath, download }: Source) {
   if (repoPath) {
@@ -22,14 +21,14 @@ async function sourceBytes({ repoPath, download }: Source) {
   }
   if (!download) throw Error('Only a source link was preserved')
   const url = new URL(download)
-  if (
-    url.protocol !== 'https:' ||
-    !hosts.has(url.origin) ||
-    url.username ||
-    url.password ||
-    !/^\/wikipedia\/commons\/.+\.(?:jpe?g|png|webp)$/i.test(url.pathname)
-  )
-    throw Error('Expected a direct Wikimedia Commons image')
+  const commons =
+    /^https:\/\/(upload|thumb)\.wikimedia\.org$/.test(url.origin) &&
+    /^\/wikipedia\/commons\/.+\.(?:jpe?g|png|webp)$/i.test(url.pathname)
+  const geograph =
+    /^https:\/\/s[0-9]\.geograph\.org\.uk$/.test(url.origin) &&
+    /^\/geophotos\/\d{2}\/\d{2}\/\d{2}\/\d+_[a-f0-9]+\.jpg$/.test(url.pathname)
+  if (url.username || url.password || !(commons || geograph))
+    throw Error('Expected a direct Commons or Geograph image')
   const response = await fetch(url, {
     headers: { 'User-Agent': 'CamWalkPhotoReview/1.0 (https://github.com/jizhang495/camwalk)' },
     redirect: 'error',

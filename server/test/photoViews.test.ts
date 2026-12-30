@@ -31,6 +31,24 @@ test('a matched photo keeps its aspect, vertical lens and clockwise bearing', ()
   assert.equal(site.source, reference.source)
 })
 
+test('only an explicit historical eye elevation pins the camera in world metres', () => {
+  const [walking] = photoSites([reference])
+  assert.ok(!('eyeY' in walking))
+  for (const eyeY of [0, -0.4, 6.329567]) {
+    const [fixed] = photoSites([{ ...reference, eyeY }])
+    assert.deepEqual(fixed, { ...walking, eyeY })
+  }
+})
+
+test('optional photo roll preserves the signed local tilt in degrees', () => {
+  const [level] = photoSites([reference])
+  assert.ok(!('rollDeg' in level))
+  for (const rollDeg of [-1.2, 0, 3.4]) {
+    const [tilted] = photoSites([{ ...reference, rollDeg }])
+    assert.deepEqual(tilted, { ...level, rollDeg })
+  }
+})
+
 test('the shared camera catalogue contains valid credited views of all four surveyed streets', () => {
   const file = new URL('../../tools/verification/regional-photos.json', import.meta.url)
   const sites = photoSites(JSON.parse(readFileSync(file, 'utf8')))
@@ -51,6 +69,13 @@ test('invalid photo data fails before writing a view or starting a browser', () 
     { credit: '' },
     { date: '' },
     { pos: [1] },
+    { eyeY: null },
+    { eyeY: '4' },
+    { eyeY: Infinity },
+    { eyeY: NaN },
+    { rollDeg: '2' },
+    { rollDeg: Infinity },
+    { rollDeg: null },
     { pitch: 45 },
     { heading: -20 },
     { vfov: 0 },

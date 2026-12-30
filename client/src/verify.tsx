@@ -12,13 +12,15 @@ import { probeFloor } from './three/navigation'
 import { buildingDetails } from './three/blocks'
 import type { Vec2 } from './geo'
 
-type Pose = { pos: Vec2; view: Vec2; pitch: number; zoom?: number }
+type Pose = { pos: Vec2; view: Vec2; pitch: number; zoom?: number; eyeY?: number; rollDeg?: number }
 export type Capture = {
   image: string
   fov: number
   aspect: number
-  eyeHeight: number
-  elevation: number
+  // Absolute photo poses over water may have no walkable floor to measure.
+  eyeY?: number
+  eyeHeight: number | null
+  elevation: number | null
   optics: 'Optics' | 'direct'
 }
 declare global {
@@ -30,21 +32,27 @@ declare global {
 function Camera() {
   const camera = useThree((s) => s.camera)
   const { world, rapier } = useRapier()
-  const pending = useRef<ReturnType<typeof surveyReady> | null>(null)
+  const pending = useRef<{
+    ready: ReturnType<typeof surveyReady>
+    eyeY?: number
+    floor?: number
+  } | null>(null)
   const horizonUntil = useRef(0)
   useLayoutEffect(() => {
-    window.verifyAt = ({ pos: [x, z], view, pitch, zoom = 1 }) => {
-      // Use the same fixed collision surface as teleportation without
-      // snapping elsewhere and silently grading a different view.
+    window.verifyAt = ({ pos: [x, z], view, pitch, zoom = 1, eyeY, rollDeg }) => {
+      // Ordinary views need walkable ground. Only a recorded absolute photo
+      // elevation can replay a camera above water or a changed surface.
       const floor = probeFloor(world, rapier, x, z)
-      if (!floor) return false
-      camera.position.set(x, standingEyeHeight + floor.y, z)
+      const y = eyeY ?? (floor && standingEyeHeight + floor.y)
+      if (y === undefined || !Number.isFinite(y)) return false
+      camera.position.set(x, y, z)
       camera.rotation.set(pitch, Math.atan2(x - view[0], z - view[1]), 0, 'YXZ')
+      if (rollDeg) camera.rotateZ((rollDeg * Math.PI) / 180)
       camera.zoom = zoom
       camera.updateProjectionMatrix()
       camera.updateMatrixWorld()
       window.verifiedFrame = undefined
-      pending.current = surveyReady()
+      pending.current = { ready: surveyReady(), eyeY, floor: floor?.y }
       horizonUntil.current = performance.now() + 6500
       return true
     }
@@ -56,14 +64,16 @@ function Camera() {
   // Priority 2 reads the finished colour pass in the same frame as Optics.
   // No preserveDrawingBuffer override, even on the direct WebGL fallback.
   useFrame(({ gl, scene }) => {
-    if (!pending.current || !('fov' in camera) || !scene.environment || !pending.current()) return
+    if (!pending.current || !('fov' in camera) || !scene.environment || !pending.current.ready()) return
     if (drawingHorizon.has(camera) && performance.now() < horizonUntil.current) return
+    const { eyeY, floor } = pending.current
     pending.current = null
     window.verifiedFrame = {
       fov: camera.getEffectiveFOV(),
       aspect: camera.aspect,
-      eyeHeight: standingEyeHeight,
-      elevation: camera.position.y - standingEyeHeight,
+      ...(eyeY === undefined
+        ? { eyeHeight: standingEyeHeight, elevation: camera.position.y - standingEyeHeight }
+        : { eyeY, eyeHeight: floor === undefined ? null : eyeY - floor, elevation: floor ?? null }),
       optics: gl.extensions.has('EXT_color_buffer_float') && !gl.xr.isPresenting ? 'Optics' : 'direct',
       image: gl.domElement.toDataURL('image/webp', 0.95),
     }

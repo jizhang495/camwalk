@@ -44,7 +44,10 @@ In TypeScript, call `await loadCatalogue()` from [records.ts](records.ts) and
    Use a game footprint. Survey-only IDs need a map import before they can have site records.
    Shops on either side of a party wall can have very close map pins.
 2. Add a file named `sites/<id>.json`. See [7–21 King Street](sites/w1037990951.json)
-   for multiple shops sharing a footprint. Give each frontage a name and source
+   for multiple shops sharing a footprint. For shared photographs with matched
+   game cameras, link [photo views](../catalogue/PHOTOS.md) by stable ID.
+   A record with just `photoViews` can document a place with no known frontage.
+   Give each known frontage a name and source
    URL. Add an address, window notes and outstanding issues when known. Only set
    `lastVerified` (`YYYY-MM-DD`) after checking the site against dated evidence.
    Optionally add a `references` array for the whole site, as in [Cambridge Cyclepoint](sites/w317744426.json).
