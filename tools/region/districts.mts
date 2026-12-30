@@ -87,11 +87,11 @@ if (street !== undefined) {
   if (!find.trim()) throw Error('Expected a full ID or place name')
   const match = featureFilter(find)
   const matches = assignmentsById.filter((entry) => match(entry.feature.id, labels(entry)))
-  if (!matches.length) throw Error('No regional match. Use npm run areas to include core.')
+  if (!matches.length) throw Error('No grid match. Try npm run districts -- --find <name> for citywide results.')
   console.log([header, ...matches.map(row)].join('\n'))
 } else if (batch !== undefined) {
   if (!groups.some((b) => b.id === batch))
-    throw Error('Unknown batch. Use npm run districts to list valid batches.')
+    throw Error('Unknown batch. Use npm run districts:grid to list valid batches.')
   const owned = assignmentsById.filter((e) => e.owner === batch)
   const central = assignments(city).map((e) => ({ ...e, owner: 'core' }))
   const review = neighbours(owned, [...assignmentsById, ...central])
@@ -138,7 +138,7 @@ if (street !== undefined) {
   const search = await browserSearch()
   const page = template.replace('/* SEARCH */', () => search).replace(/\/\*\s*MAP\s*\*\/\s*null/, () => data)
   if (!page.includes(search) || !page.includes(data)) throw Error('Missing map placeholder')
-  await writeFile(new URL('index.html', directory), page)
-  console.log('test-results/districts/index.html · batches.tsv · owners.tsv')
+  await writeFile(new URL('grid.html', directory), page)
+  console.log('test-results/districts/grid.html · batches.tsv · owners.tsv')
   console.log('Search with --find "Mill Road", list one owner with --batch <id> or inspect --street <way ID>')
 }
