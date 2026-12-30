@@ -1,5 +1,4 @@
 import { opening, panel, sheet, stroke, type Opening } from './blocks/botolphMasonry'
-import { marketBlind } from './blocks/marketJoinery'
 import type { Kit } from './kit'
 import { sash, wall } from './regional/trumpingtonRowParts'
 
@@ -263,27 +262,17 @@ function chalkboard(k: Kit, x: number) {
   panel(k, x, 0.483, 0.251, 0.129, 0.015, '#f3ebd0')
 }
 
-// Narrow, glazed cases of gifts. All the pieces lie between the building
-// shell and one pane. The hanging shades sit forward of the rear shelving.
+// Pendant lamps and open-backed display cubes over the two louvred bases.
 const colours = ['#276965', '#944044', '#6f947e', '#315674', '#d0a05b', '#d5c2a5', '#562842']
 
 function shade(k: Kit, x: number, y: number, w: number, silk: string, floral = false) {
   const h = w * 0.96
   const top = y + h / 2
   const bottom = y - h / 2
-  panel(k, x, (2.49 + top) / 2, 0.063, 0.012, 2.49 - top, '#be9857')
-  sheet(
-    k,
-    [x - w / 2, bottom, 0.051],
-    [x + w / 2, bottom, 0.051],
-    [x + w * 0.44, top, 0.051],
-    [x - w * 0.44, top, 0.051],
-    silk,
-    0.82,
-    1
-  )
-  k.box(x, bottom, 0.075, w, 0.016, 0.074, '!#f7bb68')
-  panel(k, x, top, 0.063, w * 0.91, 0.012, '#a68558')
+  k.box(x, (2.54 + top) / 2, -0.063, 0.012, 2.54 - top, 0.012, '#be9857')
+  k.cyl(x, y, -0.063, w * 0.47, w * 0.5, h, silk, 10)
+  k.cyl(x, bottom, -0.063, w * 0.5, w * 0.5, 0.014, '!#ffcf8b', 10)
+  k.cyl(x, top, -0.063, w * 0.47, w * 0.47, 0.012, '#a68558', 10)
   if (floral) {
     for (let i = 0; i < 7; i++) {
       const a = (2 * Math.PI * i) / 7
@@ -320,7 +309,8 @@ function handbag(k: Kit, x: number, sill: number, tint: string) {
 function display(k: Kit, x: number, w: number, right: boolean) {
   const side = right ? 1 : -1
   counter(k, x, w)
-  marketBlind(k, x, 0.83, 2.492, w, 0.012, right ? '#815133' : '#795433')
+  k.box(x, 0.438, -0.226, w - 0.052, 0.723, 0.47, '#a68d6e')
+  k.box(x, 0.81, -0.23, w - 0.034, 0.042, 0.464, moulding)
   pennants(k, x, w - 0.04, right ? 5 : 4)
   if (!right) {
     chalkboard(k, x + 0.115)
@@ -331,97 +321,65 @@ function display(k: Kit, x: number, w: number, right: boolean) {
       border: false,
     })
   }
-  // A rail of folded scarves near the door, on the back wall of each case.
-  const rail = x - side * 0.412
-  panel(k, rail, 1.785, 0.026, 0.405, 0.022, '#b39060')
-  for (let j = 0; j < 4; j++) {
-    const u = rail + (j - 1.5) * 0.091
-    const h = 0.337 + 0.052 * ((j * 3 + (right ? 0 : 1)) % 4)
-    panel(k, u, 1.78 - h / 2, 0.035, 0.079, h, colours[(j + (right ? 2 : 5)) % 7], 0.43, 1.31)
-    for (const dy of [0.036, 0.067, 0.264]) panel(k, u, 1.78 - h + dy, 0.039, 0.079, 0.012, '#c7b080')
-  }
-  // Recessed cream shelving and little glazed ceramics.
-  const shelf = x + side * 0.38
-  for (const edge of [-1, 1]) k.box(shelf + edge * 0.198, 1.472, 0.036, 0.02, 0.708, 0.04, '#d5b890')
-  for (let row = 0; row < 3; row++) {
-    const y = 1.13 + row * 0.226
-    k.box(shelf, y, 0.046, 0.41, 0.018, 0.068, '#c8ad88')
-    for (let j = 0; j < 3; j++) {
-      const u = shelf + 0.119 * (j - 1)
-      const h = 0.085 + ((j * 2 + row) % 3) * 0.017
-      const tint = (j + row) % 2 ? '#ece0c6' : colours[(row + j + (right ? 2 : 1)) % 7]
-      k.cyl(u, y + 0.009 + h / 2, 0.063, 0.046, 0.046, h, tint, 8)
-      panel(k, u, y + h, 0.112, 0.077, 0.01, '#b3926b')
+  // Keep the tall shelving and folded scarves behind the little open cubes.
+  k.at(0, 0, -0.424, 0, () => {
+    const rail = x - side * 0.412
+    k.box(rail, 1.785, 0.026, 0.405, 0.022, 0.023, '#b39060')
+    for (const dx of [-0.19, 0.19]) k.box(rail + dx, 1.31, 0.022, 0.021, 0.958, 0.024, iron)
+    for (let j = 0; j < 4; j++) {
+      const u = rail + (j - 1.5) * 0.091
+      const h = 0.337 + 0.052 * ((j * 3 + (right ? 0 : 1)) % 4)
+      k.box(u, 1.78 - h / 2, 0.024, 0.079, h, 0.023, colours[(j + (right ? 2 : 5)) % 7])
+      for (const dy of [0.036, 0.067, 0.264]) panel(k, u, 1.78 - h + dy, 0.039, 0.079, 0.012, '#c7b080')
     }
-  }
-  const cube = x - side * 0.087
-  for (const s of [-1, 1]) k.box(cube + s * 0.225, 1.036, 0.076, 0.021, 0.42, 0.113, moulding)
-  k.box(cube, 1.241, 0.076, 0.471, 0.025, 0.113, moulding)
-  handbag(k, cube - 0.084, 1.254, right ? '#24334b' : '#732737')
-  handbag(k, cube + 0.078, 0.833, right ? '#578980' : '#51233c')
-  k.box(x - side * 0.47, 1.047, 0.073, 0.264, 0.018, 0.103, '#b9986c')
-  handbag(k, x - side * 0.47, 1.056, right ? '#976532' : '#a04c36')
-  // Upright boxes and folded gift cards. Break the rows around the cube.
-  for (const [i, dx] of [-0.553, -0.419, -0.257, 0.067, 0.196, 0.333, 0.442, 0.542].entries()) {
-    const u = x + side * dx
-    const y = i === 3 || i === 4 ? 1.254 : 0.833
-    const h = 0.121 + ((i * 3 + (right ? 1 : 0)) % 5) * 0.038
-    const tint = colours[(i * 2 + (right ? 0 : 3)) % 7]
-    k.box(u, y + h / 2, 0.093, 0.097, h, 0.059, tint)
-    panel(k, u, y + h * 0.67, 0.125, 0.065, 0.039, '#ebdcb3')
-    panel(k, u, y + h * 0.21, 0.127, 0.086, 0.012, '#c3924d')
-  }
+    // Recessed cream shelving and little glazed ceramics.
+    const shelf = x + side * 0.38
+    for (const edge of [-1, 1]) k.box(shelf + edge * 0.198, 1.33, 0.055, 0.02, 1, 0.127, '#d5b890')
+    for (let row = 0; row < 3; row++) {
+      const y = 1.13 + row * 0.226
+      k.box(shelf, y, 0.055, 0.41, 0.018, 0.125, '#c8ad88')
+      for (let j = 0; j < 3; j++) {
+        const u = shelf + 0.119 * (j - 1)
+        const h = 0.085 + ((j * 2 + row) % 3) * 0.017
+        const tint = (j + row) % 2 ? '#ece0c6' : colours[(row + j + (right ? 2 : 1)) % 7]
+        k.cyl(u, y + 0.009 + h / 2, 0.063, 0.046, 0.046, h, tint, 8)
+        panel(k, u, y + h, 0.112, 0.077, 0.01, '#b3926b')
+      }
+    }
+  })
+  k.at(0, 0, -0.108, 0, () => {
+    const cube = x - side * 0.087
+    for (const s of [-1, 1]) k.box(cube + s * 0.225, 1.036, 0.01, 0.021, 0.42, 0.257, moulding)
+    k.box(cube, 1.241, 0.01, 0.471, 0.025, 0.257, moulding)
+    handbag(k, cube - 0.084, 1.254, right ? '#24334b' : '#732737')
+    handbag(k, cube + 0.078, 0.833, right ? '#578980' : '#51233c')
+    k.box(x - side * 0.47, 1.047, 0.073, 0.264, 0.018, 0.103, '#b9986c')
+    k.box(x - side * 0.47, 0.935, 0.053, 0.177, 0.209, 0.095, '#705447')
+    handbag(k, x - side * 0.47, 1.056, right ? '#976532' : '#a04c36')
+    // Upright boxes and folded gift cards. Break the rows around the cube.
+    for (const [i, dx] of [-0.553, -0.419, -0.257, 0.067, 0.196, 0.333, 0.442, 0.542].entries()) {
+      const u = x + side * dx
+      const y = i === 3 || i === 4 ? 1.254 : 0.833
+      const h = 0.121 + ((i * 3 + (right ? 1 : 0)) % 5) * 0.038
+      const tint = colours[(i * 2 + (right ? 0 : 3)) % 7]
+      k.box(u, y + h / 2, 0.093, 0.097, h, 0.059, tint)
+      panel(k, u, y + h * 0.67, 0.125, 0.065, 0.039, '#ebdcb3')
+      panel(k, u, y + h * 0.21, 0.127, 0.086, 0.012, '#c3924d')
+    }
+  })
   shade(k, x - 0.317, 2.122, 0.219, right ? '#343b51' : '!#d3997a')
   shade(k, x - 0.014, 2.061, 0.242, right ? '#258374' : '!#f1be74', true)
   shade(k, x + 0.306, 2.164, 0.235, right ? '!#d4ac66' : '#983931', !right)
   if (right) shade(k, x + 0.173, 1.822, 0.163, '!#eaa657')
-  panel(k, x, 1.661, 0.15, w, 1.662, 'plateGlass:#9fadae')
+  k.box(x, 1.661, 0.15, w, 1.662, 0.007, 'plateGlass:#9fadae')
   for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.023), 1.661, 0.151, 0.046, 1.672, 0.061, moulding)
 }
 
 // The historical photo catches the door open. Keep a recessed closed
 // leaf at the mapped arrival and show the warm cabinet through its glass.
 function entrance(k: Kit, x: number) {
-  marketBlind(k, x, 0.044, 2.493, 0.877, 0.008, '#56311c')
   pennants(k, x, 0.852, 3)
-  const shelf = x - 0.041
-  const oak = '#c8894d'
-  // The warm pool inside the doorway is local to the shelf. Its end panel
-  // and the low stack of wares show against the darker recessed aisle.
-  panel(k, shelf, 1.353, 0.016, 0.364, 0.979, '#ae5e24', 0.24, 1.34)
-  panel(k, x - 0.283, 1.031, 0.021, 0.118, 1.648, '#ac6d39', 0.43, 1.4)
-  shade(k, x + 0.216, 1.916, 0.166, '#166143', true)
-  k.box(shelf, 0.53, 0.027, 0.367, 0.696, 0.033, oak)
-  for (const s of [-1, 1]) {
-    k.box(shelf + s * 0.177, 1.367, 0.027, 0.019, 0.966, 0.037, oak)
-    panel(k, shelf + s * 0.083, 0.557, 0.048, 0.14, 0.582, '#96643b', 0.54, 1.14)
-    panel(k, shelf + s * 0.04, 0.774, 0.052, 0.033, 0.017, '#563721')
-  }
-  for (let i = 0; i < 4; i++) {
-    const y = 0.88 + i * 0.239
-    k.box(shelf, y, 0.034, 0.374, 0.024, 0.042, '#d6a961')
-    panel(k, shelf, y + 0.01, 0.062, 0.367, 0.008, '!#c1843c')
-    for (let j = 0; j < 3; j++) {
-      const h = 0.078 + ((j + i) % 3) * 0.029
-      const u = shelf + 0.101 * (j - 1)
-      const tint = colours[(i * 3 + j) % 7]
-      if ((i + j) % 3 === 0) {
-        k.cyl(u, y + 0.012 + h / 2, 0.056, 0.029, 0.029, h, tint, 8)
-        k.cyl(u, y + 0.031 + h, 0.056, 0.012, 0.012, 0.04, '#dea666', 8)
-      } else {
-        k.box(u, y + 0.012 + h / 2, 0.035, 0.077, h, 0.036, tint)
-        panel(k, u, y + h * 0.641, 0.055, 0.035, 0.036, '#f4c993')
-      }
-    }
-  }
-  panel(k, shelf, 1.843, 0.038, 0.338, 0.02, '!#e3a059')
-  for (let i = 0; i < 4; i++) {
-    const y = 0.409 + 0.185 * i
-    const u = x - 0.271 - (i % 2) * 0.016
-    k.box(u, y, 0.063, 0.173, 0.17, 0.051, i % 2 ? '#38282c' : '#79252d', 0, 0, 0.072)
-    panel(k, u, y + 0.042, 0.094, 0.172, 0.014, '#a07755')
-  }
-  panel(k, x, 1.211, 0.124, 0.872, 1.806, 'plateGlass:#989e92')
+  k.box(x, 1.211, 0.107, 0.72, 1.806, 0.008, 'plateGlass:#989e92')
   for (const s of [-1, 1]) {
     k.box(x + s * 0.466, 1.122, 0.108, 0.106, 2.763, 0.216, mint)
     k.box(x + s * 0.386, 1.217, 0.11, 0.065, 1.92, 0.06, shaded)
@@ -430,18 +388,123 @@ function entrance(k: Kit, x: number) {
   k.box(x, 0.268, 0.088, 0.853, 0.098, 0.078, mint)
   k.box(x, 2.115, 0.099, 0.86, 0.094, 0.162, mint)
   for (const y of [2.082, 2.121, 2.156]) k.box(x, y, 0.177, 0.837, 0.022, 0.036, moulding)
-  panel(k, x, 2.32, 0.023, 0.839, 0.334, '#79503c', 1, 0.42)
   for (const s of [-1, 1]) panel(k, x + s * 0.377, 2.314, 0.082, 0.031, 0.309, '#c1b49b')
-  panel(k, x, 2.324, 0.145, 0.852, 0.329, 'plateGlass:#8b9899')
-  k.box(x + 0.361, 1.094, 0.156, 0.027, 0.307, 0.038, 'metal:#c6965d')
-  for (const y of [0.961, 1.22]) k.box(x + 0.376, y, 0.125, 0.058, 0.022, 0.065, iron)
+  k.box(x, 2.324, 0.145, 0.852, 0.329, 0.007, 'plateGlass:#8b9899')
+  for (const z of [0.038, 0.178]) k.box(x + 0.369, 1.094, z, 0.027, 0.307, 0.038, 'metal:#c6965d')
+  for (const y of [0.961, 1.22]) k.box(x + 0.376, y, 0.108, 0.058, 0.022, 0.14, iron)
   k.box(x, -0.078, 0.107, 0.881, 0.294, 0.229, 'stone:#a59379')
+}
+
+// Cream cupboards, warm shelf edges and small ceramics are visible through
+// the open door in the 2022 view. Continue them down the two side walls.
+function dresser(k: Kit, index: number) {
+  const paint = '#e4d1ab'
+  k.box(0, 0.482, 0.209, 1.52, 0.778, 0.418, paint)
+  for (const side of [-1, 1]) {
+    k.box(side * 0.368, 0.482, 0.426, 0.706, 0.682, 0.027, '#c7ac83')
+    k.box(side * 0.368, 0.482, 0.438, 0.642, 0.611, 0.019, paint)
+    k.ball(side * 0.069, 0.716, 0.459, 0.022, 0.022, 0.025, 'metal:#976d3e')
+    k.box(side * 0.744, 1.506, 0.168, 0.036, 1.277, 0.335, paint)
+  }
+  k.box(0, 1.493, 0.036, 1.46, 1.274, 0.052, '#946b4d')
+  for (let row = 0; row <= 4; row++) {
+    const y = 0.884 + row * 0.309
+    k.box(0, y, 0.193, 1.545, 0.038, row === 0 ? 0.495 : 0.363, paint)
+    if (row === 4) break
+    if (row === 1 || row === 3) k.box(0, y + 0.275, 0.279, 1.409, 0.018, 0.053, '!#ffd492')
+    for (let i = 0; i < 5; i++) {
+      const x = (i - 2) * 0.275
+      const tint = colours[(i + 2 * row + index) % 7]
+      const h = 0.127 + 0.023 * ((i + index + row) % 4)
+      if ((index + row) % 3 === 1) k.at(x, 0, 0.159, 0, () => handbag(k, 0, y + 0.019, tint))
+      else if ((row + index) % 3 === 2) {
+        k.box(x, y + 0.125, 0.198, 0.182, 0.212, 0.167, tint)
+        k.box(x, y + 0.219, 0.198, 0.192, 0.039, 0.178, '#f5dfb9')
+        panel(k, x, y + 0.117, 0.284, 0.036, 0.197, '#e7b161')
+      } else {
+        k.cyl(x, y + 0.019 + h / 2, 0.209, 0.073, 0.052, h, tint, 8)
+        k.cyl(x, y + 0.016 + h, 0.209, 0.074, 0.074, 0.014, '#ffebca', 8)
+        k.cyl(x, y + 0.024 + h, 0.209, 0.061, 0.061, 0.004, '#6e5543', 8)
+      }
+    }
+  }
+}
+
+// The west party wall moves 1.53 m east across the building depth.
+// Follow its rake, leaving a separate passage beside the dark side door.
+function giftRoom(k: Kit) {
+  const left = 1.562,
+    right = 5.317,
+    depth = 6.48,
+    shift = 1.25
+  const angle = Math.atan2(shift, depth)
+  const wall = 'render:#edd2a8'
+  const width = right - left
+  const head = 2.525
+  const sideLength = Math.hypot(shift, depth)
+  for (const x of [left, right]) {
+    k.box(x - shift / 2, 1.285, -depth / 2, 0.087, 2.55, sideLength + 0.049, wall, 0, angle)
+    k.box(x - shift / 2, 0.131, -depth / 2, 0.12, 0.093, sideLength, '#967458', 0, angle)
+  }
+  // Oak boards run the length of the shop.
+  for (let i = 0; i < 18; i++) {
+    const a = left + (i * width) / 18,
+      b = a + width / 18
+    sheet(
+      k,
+      [a, 0.104, 0.022],
+      [b, 0.104, 0.022],
+      [b - shift, 0.104, -depth],
+      [a - shift, 0.104, -depth],
+      ['weatheredOak:#ba8852', 'weatheredOak:#a87c54', 'weatheredOak:#bf915e'][i % 3]
+    )
+  }
+  sheet(
+    k,
+    [left, head, 0.109],
+    [left - shift, head, -depth],
+    [right - shift, head, -depth],
+    [right, head, 0.109],
+    wall
+  )
+  const centre = (left + right) / 2
+  k.box(centre - shift, 1.292, -depth, width + 0.052, 2.56, 0.106, '#a97754')
+  k.box(centre, 2.501, 0.06, width, 0.054, 0.189, mint)
+  k.box(3.412, 0.108, -0.369, 0.818, 0.012, 0.746, '#564737')
+  for (const side of [-1, 1]) {
+    const start = side === 1 ? right : left
+    for (const [i, z] of [-1.551, -3.355, -5.158].entries()) {
+      const x = start + (z * shift) / depth
+      k.at(x, 0, z, angle - (side * Math.PI) / 2, () => dresser(k, i + (side > 0 ? 2 : 0)))
+    }
+  }
+  // A card stand on the back wall, behind the till.
+  for (let row = 0; row < 3; row++) {
+    const y = 1.278 + row * 0.267
+    k.box(2.218, y, -6.322, 2.365, 0.039, 0.206, moulding)
+    for (let j = 0; j < 9; j++) {
+      const x = 1.207 + j * 0.253
+      k.box(x, y + 0.128, -6.353, 0.173, 0.218, 0.055, '#ffe7c7')
+      panel(k, x, y + 0.138, -6.323, 0.129, 0.126, colours[(row * 3 + j) % 7])
+    }
+  }
+  k.box(2.42, 0.56, -4.714, 1.69, 0.914, 0.63, mint)
+  k.box(2.42, 1.037, -4.714, 1.779, 0.064, 0.727, 'weatheredOak:#956038')
+  k.box(2.753, 1.087, -4.818, 0.28, 0.043, 0.206, iron)
+  k.box(2.753, 1.195, -4.819, 0.273, 0.211, 0.039, iron, -0.27)
+  for (const [i, z] of [-1.495, -3.471, -5.373].entries()) {
+    const x = centre + (shift * z) / depth
+    k.box(x, 2.414, z, 0.015, 0.278, 0.015, iron)
+    k.cyl(x, 2.218, z, 0.156, 0.186, 0.2, i === 1 ? '#2c8068' : '#bb6840', 10)
+    k.cyl(x, 2.118, z, 0.18, 0.18, 0.009, '!#ffcc79', 10)
+  }
 }
 
 export function benetGifts(k: Kit, w: number) {
   const start = 0.264 * w
   const door = 0.62 * w // n301281576
   k.at(0, 0, 0.148, 0, () => upper(k, w))
+  giftRoom(k)
   hanger(k, 0.859)
   residence(k, start)
   cornice(k, w, start)

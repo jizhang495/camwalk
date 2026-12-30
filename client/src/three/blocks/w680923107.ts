@@ -3,6 +3,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { buildingLevel } from '../foundations'
 import { length, yawOf } from '../roadPlan'
+import { trinityOpenings } from '../trinityOpenings'
 import { shopReveal } from '../trinityReveal'
 import { panel } from '../wallPanel'
 import { drain, iron } from './garretWindows'
@@ -227,6 +228,7 @@ export default {
       span: [0.014, 0.976],
       districtOnly: true,
     },
+    ...trinityOpenings.w680923107,
   ],
   name: 'Trinity College · Angel Court, Trinity Lane',
   view: [18.7, -256.1, 13.541, -261.734, 4.016],

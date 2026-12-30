@@ -1,5 +1,6 @@
 import type { Kit } from './kit'
-import { coat, face, flat, panel as wall } from './regional/homeFinish'
+import { cafeFittings } from './ParadeDisplays'
+import { coat, flat } from './regional/homeFinish'
 import { bar, paintWall, type Hole } from './regional/homeFronts'
 import { bevel, ellipse, panel, quad, strip } from './regional/millPanels'
 import { windowGlass } from './wallPanel'
@@ -295,16 +296,12 @@ function privateDoor(k: Kit, x: number) {
 }
 
 function cafeDoor(k: Kit, x: number) {
-  // A pale strip of the return wall shows through the left-hand panes.
-  for (let i = -1; i <= 1; i++) {
-    const u = x + i * 0.295
-    windowGlass(k, u, 1.239, 0.038, 0.295, 1.721, 4, false, i < 0 ? 'glass:#ad936c' : 'glass:#514639')
-    strip(k, u - 0.104, 0.407, u + 0.047, 2.054, 0.043, 0.046, i > 0 ? 'glass:#8b7962' : 'glass:#685a45')
-    if (i < 1) panel(k, u, 0.683, 0.046, 0.278, 0.556, 'glass:#736c60')
-    else {
-      for (let j = 0; j < 4; j++) panel(k, u + j * 0.057 - 0.088, 1.83, 0.046, 0.015, 0.495, 'glass:#b39370')
-    }
-  }
+  k.box(x, 1.239, 0.038, 0.89, 1.721, 0.009, 'plateGlass:#9eaead')
+  for (const side of [-1, 1]) k.box(x + side * 0.477, 1.246, 0.048, 0.079, 1.981, 0.072, navy)
+  k.box(x, 0.253, 0.031, 1.02, 0.279, 0.071, navy)
+  k.box(x, 2.163, 0.045, 1.02, 0.134, 0.083, navy)
+  k.rod(x + 0.37, 0.965, -0.085, x + 0.37, 1.169, -0.085, 0.016, brass, 6)
+  for (const y of [0.973, 1.161]) k.box(x + 0.37, y, 0.035, 0.027, 0.027, 0.245, brass)
   // Individual decals with dark frames, the no-smoking disc and green
   // roundel. Reproduce the shapes without inventing tiny inscriptions.
   for (const [u, y, tint] of [
@@ -338,9 +335,6 @@ function cafeDoor(k: Kit, x: number) {
   k.box(x + 0.37, 1.065, 0.109, 0.057, 0.315, 0.021, '#a17e50')
   for (const v of [0.968, 1.171]) ellipse(k, x + 0.37, v, 0.123, 0.031, 0.033, brass, 8)
   k.box(x + 0.37, 1.064, 0.166, 0.021, 0.205, 0.017, '#e5b980')
-  windowGlass(k, x, 2.547, 0.056, 0.954, 0.664, 4, true, 'glass:#b29977')
-  strip(k, x - 0.329, 2.254, x - 0.248, 2.876, 0.059, 0.077, 'glass:#7b613e')
-  strip(k, x + 0.136, 2.254, x + 0.212, 2.876, 0.059, 0.051, 'glass:#997956')
   panel(k, x, 2.742, 0.065, 0.865, 0.162, '#dbc6a1')
   k.sign(x, 2.742, 0.078, 0.112, 0.162, '4', 'transparent', navy, 0, { border: false, height: 1 })
   for (let i = 0; i < 15; i++) {
@@ -352,34 +346,45 @@ function cafeDoor(k: Kit, x: number) {
   k.box(x, 3.103, 0.14, 0.891, 0.126, 0.156, moulding)
 }
 
-function chair(k: Kit, x: number, y: number, z: number, stain: string, turn: number) {
-  const post = (y - 0.462) / 2
-  for (const s of [-1, 1]) {
-    const u = x + s * 0.178,
-      d = z + s * turn
-    k.box(u, y - post, d, 0.037, post * 2, 0.035, stain, 0, 0, -s * 0.084)
-    k.box(u + s * 0.019, y - 0.015, d, 0.039, 0.026, 0.038, '#dca363')
-  }
-  for (let i = 0; i < 4; i++) {
-    const v = y - i * 0.103 - 0.062
-    for (const s of [-1, 1]) {
-      const u = x + s * 0.087
-      k.box(u, v, z + (s * turn) / 2, 0.18, 0.052, 0.027, stain, 0, -turn / 0.178, s * 0.153)
-      k.box(
-        u,
-        v + 0.019,
-        z + (s * turn) / 2 + 0.013,
-        0.177,
-        0.009,
-        0.007,
-        '#edb478',
-        0,
-        -turn / 0.178,
-        s * 0.153
-      )
+function cup(k: Kit, x: number, y: number) {
+  k.cyl(x, y + 0.007, 0.118, 0.065, 0.065, 0.014, ivory, 8)
+  k.cyl(x, y + 0.052, 0.118, 0.046, 0.046, 0.08, '#f3ecdc', 8)
+  k.cyl(x, y + 0.093, 0.118, 0.038, 0.038, 0.004, '#542d16', 8)
+  k.box(x + 0.071, y + 0.051, 0.118, 0.009, 0.044, 0.012, ivory)
+  for (const dy of [0.034, 0.069]) k.box(x + 0.056, y + dy, 0.118, 0.028, 0.009, 0.012, ivory)
+}
+
+function sugar(k: Kit, x: number, y: number) {
+  k.box(x, y + 0.038, 0.12, 0.111, 0.076, 0.092, '#6d4d39')
+  for (const s of [-1, 1])
+    k.box(x + 0.024 * s, y + 0.089, 0.12, 0.042, 0.052, 0.023, s < 0 ? ivory : '#ca8955', 0, 0, -s * 0.15)
+}
+
+function table(k: Kit, x: number, z: number, yaw: number, paired = true) {
+  k.at(x, 0, z, yaw, () => {
+    k.box(0, 0.168, 0, 0.471, 0.036, 0.412, iron)
+    k.box(0, 0.502, 0, 0.088, 0.651, 0.088, iron)
+    k.box(0, 0.827, 0, 0.774, 0.039, 0.706, '#66432d')
+    k.box(0, 0.864, 0, 0.794, 0.037, 0.721, 'weatheredOak:#c7a27f')
+    cup(k, 0.138, 0.883)
+    sugar(k, -0.139, 0.883)
+    for (const side of paired ? [-1, 1] : [1]) {
+      k.at(0, 0, 0.504 * side, side > 0 ? 0.089 : Math.PI - 0.117, () => {
+        const stain = side > 0 ? '#c8894a' : '#a56432'
+        for (const post of [-0.171, 0.171]) {
+          k.box(post, 0.621, 0.151, 0.034, 0.966, 0.039, stain, -0.073)
+          k.box(post, 0.355, -0.162, 0.036, 0.43, 0.035, stain)
+        }
+        k.box(0, 0.55, 0, 0.395, 0.058, 0.37, stain)
+        k.box(0, 0.599, 0, 0.386, 0.055, 0.361, '#382f2c')
+        for (let j = 0; j < 4; j++) {
+          const v = 1.071 - 0.103 * j
+          for (const s of [-1, 1])
+            k.box(s * 0.088, v, 0.183 - j * 0.008, 0.181, 0.055, 0.024, stain, 0, 0, s * 0.135)
+        }
+      })
     }
-  }
-  k.box(x, 0.553, z, 0.345, 0.056, 0.075, '#352e32')
+  })
 }
 
 // Whn64's adjoining view (4.jpg) shows a trailing plant, shelves and
@@ -425,52 +430,9 @@ function fittings(k: Kit, w: number) {
   }
 }
 
-// What is visible through the reflections is a row of framed prints,
-// a padded bench to the left, panelling and two groups of wooden chairs.
-// Keep this shallow enough to fit in front of the surveyed wall.
-function diningRoom(k: Kit, w: number) {
-  const l = 0.247 * w,
-    r = 0.784 * w,
-    bench = w * 0.459,
-    corner = w * 0.565
-  // Dark central recess with returns either side, taper the illumination
-  // off towards the outside edges and the underside of the lintel.
-  wall(k, bench, corner, 0.46, 2.665, 0.025, flat('#4a3930'), 0, 0.264, 0.805)
-  for (const [a, b, start, end] of [
-    [l, l + 0.545, 0.28, 0.866],
-    [l + 0.545, bench, 0.866, 0.171],
-    [corner, corner + 0.793, 0.19, 1.02],
-    [corner + 0.793, r, 1.02, 0.504],
-  ]) {
-    const tint = coat(a < bench ? 'render:#c49369' : 'render:#d2b794')
-    for (const [lo, hi, bottom, top] of [
-      [1.117, 1.782, 0.847, 1],
-      [1.782, 2.665, 1, 0.221],
-    ]) {
-      const points: [number, number][] = [
-        [a, lo],
-        [b, lo],
-        [b, hi],
-        [a, hi],
-      ]
-      face(
-        k,
-        points.map(([x, y]) => [x, y, 0.027]),
-        tint,
-        points,
-        [start * bottom, end * bottom, end * top, start * top]
-      )
-    }
-  }
-  for (const x of [bench, corner]) {
-    k.box(x, 1.563, 0.059, 0.073, 2.216, 0.073, '#4b3227')
-    k.box(x, 1.562, 0.099, 0.027, 2.212, 0.012, '#805638')
-  }
-  wall(k, corner, r, 0.46, 1.118, 0.026, flat('#aaa495'), 0, 0.213, 0.925)
-  k.box((corner + r) / 2, 1.123, 0.048, r - corner, 0.042, 0.059, '#d5c9ad')
-  for (let x = corner; x < r; x += 0.117) panel(k, x, 0.791, 0.03, 0.009, 0.634, '#64594c')
-  k.box((bench + l) / 2, 0.819, 0.057, bench - l, 0.806, 0.058, '#623328')
-  for (let x = l + 0.05; x < bench; x += 0.16) ellipse(k, x, 1.125, 0.089, 0.057, 0.085, '#8a5040', 6)
+// The framed prints are the clearest landmark behind the reflections in
+// the white building. Keep the banquette and pictures on the far wall.
+function pictures(k: Kit, w: number) {
   fittings(k, w)
   for (const [i, [u, y, width, h]] of [
     [0.278, 1.846, 0.241, 0.347],
@@ -496,13 +458,112 @@ function diningRoom(k: Kit, w: number) {
     ellipse(k, x, y + h * 0.092, 0.062, width * 0.132, h * 0.116, i % 3 ? '#594431' : '#dcac6f', 7)
     ellipse(k, x, y - h * 0.121, 0.064, width * 0.212, h * 0.112, i % 2 ? '#453b30' : '#8a623d', 6)
   }
-  chair(k, w * 0.292, 1.007, 0.244, '#bb783d', -0.018)
-  chair(k, w * 0.41, 1.061, 0.239, '#d4934b', 0.013)
-  chair(k, w * 0.496, 1.152, 0.095, '#985d32', -0.017)
-  chair(k, w * 0.601, 1.152, 0.066, '#a96a37', 0.012)
-  chair(k, w * 0.715, 1.106, 0.066, '#b27842', -0.012)
-  chair(k, w * 0.631, 1.036, 0.244, '#d18f49', -0.014)
-  chair(k, w * 0.732, 1.014, 0.242, '#c48143', 0.011)
+}
+
+// Same floor level in both bays. Set out the skew party wall in local
+// coordinates from the surveyed edge between [9.51,-7.5] and [20.5,-9.83].
+const floor = 0.14
+const depth = 5.7
+
+function dado(k: Kit, w: number) {
+  k.box(0, 1.614, 0, w, 2.95, 0.068, 'render:#cbb798')
+  k.box(0, 0.642, 0.054, w, 1.001, 0.049, '#b8b5a3')
+  k.box(0, 1.153, 0.062, w, 0.041, 0.084, '#ece1c8')
+  for (let x = 0.071 - w / 2; x < w / 2; x += 0.132) panel(k, x, 0.644, 0.081, 0.008, 0.986, '#948977')
+}
+
+function shell(k: Kit, w: number, north: boolean) {
+  const party = north ? w : 0
+  const slope = north ? 0.313703 : 0.263292
+  const left = north ? 0.342 : party
+  const right = north ? party : 5.562
+  const end = party - depth * slope
+  const rearLeft = north ? left : end
+  const rearRight = north ? end : 4.806
+  for (const [y, tint] of [
+    [floor, 'weatheredOak:#855f44'],
+    [3.047, '#dfd2b9'],
+  ] as const)
+    quad(k, [left, y, 0], [right, y, 0], [rearRight, y, -depth], [rearLeft, y, -depth], tint)
+  k.at((rearLeft + rearRight) / 2, 0, -depth, 0, () => dado(k, rearRight - rearLeft))
+  const dx = north ? 0 : right - rearRight
+  k.at(
+    north ? left : right - dx / 2,
+    0,
+    -depth / 2,
+    north ? Math.PI / 2 : -Math.PI / 2 + Math.atan2(dx, depth),
+    () => {
+      dado(k, Math.hypot(dx, depth))
+      k.at(-3.361, 0, 0.011, 0, () => fittings(k, 7))
+    }
+  )
+  // Line the masonry around the opening between the two dining rooms.
+  k.at(party, 0, 0, Math.atan2(1, -slope), () => {
+    const total = Math.hypot(depth, depth * slope)
+    const y = north ? Math.PI : 0
+    const side = north ? -1 : 1
+    for (const [a, b] of [
+      [0, 1.24],
+      [4.37, total],
+    ])
+      k.at((a + b) / 2, 0, 0.241 * side, y, () => dado(k, b - a))
+    k.box(2.802, 2.736, 0.222 * side, 3.21, 0.664, 0.088, '#d6c7ae')
+    if (!north) {
+      for (const x of [1.239, 4.37]) k.box(x, 1.295, 0, 0.102, 2.38, 0.553, '#986d4b')
+      k.box(2.802, 2.4, 0, 3.232, 0.137, 0.558, '#684230')
+    }
+  })
+}
+
+function pendant(k: Kit, x: number, z: number) {
+  k.rod(x, 2.294, z, x, 3.055, z, 0.01, iron, 5)
+  k.cyl(x, 2.26, z, 0.052, 0.146, 0.149, 'metal:#d09865', 9)
+  k.cyl(x, 2.184, z, 0.136, 0.131, 0.014, 'light:#ffe5ad', 9)
+}
+
+export function kettleDining(k: Kit, w: number) {
+  shell(k, w, true)
+  cafeFittings(k, w)
+  k.box(1.76, 1.673, -5.578, 1.588, 1.375, 0.053, '#624536')
+  k.box(1.913, 0.59, -4.126, 2.85, 0.898, 0.684, 'weatheredOak:#815231')
+  k.box(1.913, 1.064, -4.126, 2.936, 0.06, 0.772, 'stone:#deceb1')
+  // Coffee machine, drip tray and cups at the serving end.
+  k.box(2.465, 1.371, -4.11, 0.714, 0.53, 0.394, 'metal:#555654')
+  k.box(2.465, 1.469, -3.871, 0.756, 0.191, 0.153, 'metal:#cfbfaa')
+  k.box(2.465, 1.129, -3.87, 0.756, 0.043, 0.222, iron)
+  k.at(2.465, 0, -3.957, 0, () => {
+    for (const x of [-0.144, 0.144]) cup(k, x, 1.15)
+  })
+  for (const [x, z] of [
+    [1.69, -1.014],
+    [5.398, -0.962],
+    [7.121, -0.996],
+    [5.023, -3.597],
+    [1.837, -4.13],
+  ]) {
+    if (z > -4) table(k, x, z, Math.PI / 2)
+    pendant(k, x, z)
+  }
+  k.at(-1.05, 0, -5.64, 0, () => fittings(k, w))
+}
+
+function diningRoom(k: Kit, w: number) {
+  shell(k, w, false)
+  k.at(-0.881, 0, -depth + 0.037, 0, () => pictures(k, w))
+  k.box(1.497, 0.68, -5.466, 2.149, 1.068, 0.228, '#703d31')
+  k.box(1.497, 0.379, -5.168, 2.14, 0.473, 0.481, '#865140')
+  for (let i = 0; i < 12; i++) k.box(0.542 + i * 0.174, 0.932, -5.332, 0.157, 0.571, 0.068, '#8b5342')
+  for (const [x, z] of [
+    [2.465, -1.012],
+    [4.354, -1.068],
+    [1.039, -4.511],
+    [2.164, -4.511],
+    [3.963, -3.952],
+  ]) {
+    table(k, x, z, 0, z > -4.45)
+    pendant(k, x, z)
+  }
+  const l = 0.247 * w
   // Small menu cards sit on the glass at the left edge.
   for (const [x, y, width, h] of [
     [l + 0.17, 0.911, 0.248, 0.203],
@@ -517,7 +578,15 @@ function diningRoom(k: Kit, w: number) {
 
 export function copperKettle(k: Kit, w: number) {
   rooms(k, w)
-  k.box(w * 0.4, base / 2, 0.009, 0.8 * w, base, 0.018, navy)
+  for (const [a, b, low] of [
+    [0, 0.072, 0],
+    [0.072, 0.219, 2.87],
+    [0.219, 0.247, 0],
+    [0.247, 0.784, 2.656],
+    [0.784, 0.8, 0],
+  ])
+    k.box((w * (a + b)) / 2, (base + low) / 2, 0.009, (b - a) * w, base - low, 0.018, navy)
+  k.box(w * 0.5155, 0.209, 0.027, w * 0.537, 0.494, 0.083, navy)
   k.box(w * 0.9, base / 2, 0.009, 0.2 * w, base, 0.018, ivory)
   privateDoor(k, 0.89 * w)
   cafeDoor(k, 0.1455 * w)

@@ -181,6 +181,42 @@
           "at": "2026-12-28T20:27:37.147Z"
         }
       ]
+    },
+    "shop-windows-04/market-house": {
+      "name": "Market House, 12 Market Hill",
+      "targets": [
+        "w1211951054"
+      ],
+      "cameraBlock": "B521",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [112.94,-190.27],
+        "view": [123.78046573375914,-192.13662869237402],
+        "heading": 80.23000000000008,
+        "pitch": 0.2236,
+        "vfov": 51.9,
+        "zoom": 1.576744245583512,
+        "viewSize": [780,1040],
+        "eyeY": 5.312907838672401
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ef8cf00318ec422b838260f63b53ae76b963af73eedbfb677677084411c867b9",
+          "absoluteEye": 5.312907838672401,
+          "at": "2026-12-30T21:38:33.134Z"
+        },
+        {
+          "version": "after",
+          "sha256": "16be5a4c3e9422974acaa7bc8a1947853dca69485c773ece4e24693e466916aa",
+          "absoluteEye": 5.312907838672401,
+          "at": "2026-12-30T21:43:07.589Z"
+        }
+      ],
+      "review": {
+        "observation": "The second arch serves the public, beside a raised serving hatch. The kitchen pass, window seating and closed glazed leaves are estimated."
+      }
     }
   }
 }

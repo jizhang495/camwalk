@@ -143,6 +143,43 @@
         }
       ],
       "review": "fr-wine"
+    },
+    "shop-windows-04/copper-kettle": {
+      "name": "The Copper Kettle, 3–4 King’s Parade",
+      "targets": [
+        "w134519859",
+        "w134519868"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [-5.6,-5.05],
+        "view": [5.381203226289841,-4.407212552299291],
+        "heading": 93.35000000000002,
+        "pitch": 0.2503,
+        "vfov": 49.16117048708275,
+        "zoom": 1.6774890473176343,
+        "viewSize": [692,1040],
+        "eyeY": 6.340016522407531
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e719098e7c58dac5452e76c6c43371fc822647074cead9eac849c71df70d68bc",
+          "absoluteEye": 6.340016522407531,
+          "at": "2026-12-30T21:39:58.702Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9fa4d03ade5f4dce13174eaf12cc33522a7a1c128351f9dc72fa649e39b5709a",
+          "absoluteEye": 6.340016522407531,
+          "at": "2026-12-30T21:44:27.960Z"
+        }
+      ],
+      "review": {
+        "observation": "The door numbered 4, banquette, wooden chairs and framed pictures follow Whn64’s views of Nos. 3 and 4. Dining room depth and service layout are estimates."
+      }
     }
   }
 }

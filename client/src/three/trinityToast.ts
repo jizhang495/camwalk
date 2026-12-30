@@ -1,12 +1,13 @@
 import { panel, sheet, stroke } from './blocks/botolphMasonry'
-import { mannequin } from './blocks/shopDisplays'
+import { dressForm } from './blocks/displayForms'
+import { knitTable, wardrobe } from './trinityTailoring'
 import type { Kit } from './kit'
 import { sheetSign } from './regional/kingStreetEast'
 import { shadedReveal } from './trinityReveal'
 
 // 19 Trinity Street. Tilman2007, Commons 199924475 (23 May 2026) for
 // the hanging sign and displays. Manske's 19.jpg gives the front proportions.
-// The mapped wall is shared with Blue Boar, so keep the cases shallow.
+// The shop occupies both skins of the shared Blue Boar wall.
 const wood = '#522f27',
   lip = '#925f44',
   dark = '#301f20',
@@ -35,7 +36,7 @@ function arch(k: Kit, x: number, middle: boolean) {
     sheet(k, [l, a, back], [r, b, back], [r, b, 0.312], [l, a, 0.312], dark, 0.49, 1)
     stroke(k, l, a + 0.071, r, b + 0.071, 0.316, 0.016, lip)
     sheet(k, [l, a + 0.053, 0.267], [r, b + 0.053, 0.267], [r, 3.32, 0.267], [l, 3.32, 0.267], 'glass:#675d54')
-    k.tri([x, spring, back], [r, b, back], [l, a, back], middle ? 'glass:#5c5248' : plate)
+    k.tri([x, spring, back], [r, b, back], [l, a, back], plate)
   }
   for (let i = 1; i < 10; i++) {
     const u = start + (bay * i) / 10,
@@ -63,24 +64,16 @@ function display(k: Kit, x: number) {
     k.box(x + (s * w) / 2, 1.656, 0.143, 0.043, 2.198, 0.267, wood)
   }
   for (const v of [0.123, 0.538, 0.61]) k.box(x, v, 0.232, w, 0.041, 0.157, v === 0.61 ? lip : dark)
-  // Sheltered rear wall under the arch, with a rail and smaller shelf
-  // lights. Leave the display open behind the merchandise.
-  panel(k, x, 1.776, 0.016, w, 2.399, '!#896747', 0.063, 0.46)
-  panel(k, x, 2.598, 0.022, w, 0.513, '!#60432e', 0.54, 0.085)
-  k.box(x, 2.547, 0.066, w, 0.035, 0.142, dark)
-  for (const u of [-0.637, -0.24, 0.342, 0.736]) {
-    k.box(x + u, 1.63, 0.046, 0.024, 1.955, 0.047, '#996c48')
-    panel(k, x + u, 1.927, 0.071, 0.01, 1.108, '!#ba905a', 0.08, 0.89)
-  }
-  for (const v of [1.647, 2.117, 2.341]) {
-    k.box(x, v, 0.044, w, 0.034, 0.052, '#784529')
-    panel(k, x, v, 0.072, w, 0.015, '!#bc9465', 0.31, 0.68)
-  }
+  // Continue the panelled base back as a display platform. No back
+  // panels behind the stock, so the two windows overlook the same room.
+  k.box(x, 0.337, -0.37, w, 0.542, 0.728, wood)
+  k.box(x, 0.607, -0.315, w, 0.052, 0.891, '#ad8058')
+  k.box(x, 2.547, -0.212, w, 0.035, 0.855, dark)
   for (const u of [-0.574, 0.496]) {
     k.box(x + u, 2.537, 0.113, 0.078, 0.068, 0.081, dark)
     k.box(x + u, 2.501, 0.126, 0.06, 0.016, 0.068, '!#ffecba')
   }
-  panel(k, x, (spring + 0.623) / 2, 0.278, w, spring - 0.623, plate)
+  k.box(x, (spring + 0.623) / 2, 0.278, w, spring - 0.623, 0.004, plate)
   for (const u of [-0.59, 0.59]) {
     panel(k, x + u, 1.598, 0.281, 0.014, 1.949, dark)
     panel(k, x + u + 0.009, 1.598, 0.282, 0.005, 1.949, '#b1a182')
@@ -102,6 +95,8 @@ function shoulderBag(k: Kit, x: number, y: number, z: number, colour: string) {
 
 function stock(k: Kit) {
   // Folded linen and bags on a stepped stand beside the north rail.
+  shoulderBag(k, 0.909, 1.706, 0.153, '#635144')
+  k.box(0.909, 2.325, 0.153, 0.013, 0.514, 0.013, brass)
   k.box(1.687, 2.073, 0.144, 0.828, 0.023, 0.026, brass)
   for (const x of [1.315, 2.035]) k.box(x, 2.32, 0.144, 0.014, 0.492, 0.014, brass)
   shoulderBag(k, 1.462, 1.706, 0.165, '#e2c89e')
@@ -124,7 +119,7 @@ function stock(k: Kit) {
     }
   }
   // The May window has pale blue and ivory garments hanging beside a form.
-  k.at(0, 0, -0.11, 0, () => mannequin(k, 4.317, '#9e906f', true, 0.633))
+  k.at(0, 0, -0.193, 0, () => dressForm(k, 4.317, 0.633, '#9e906f', 'skirt'))
   shoulderBag(k, 4.323, 1.453, 0.187, '#734429')
   k.box(5.101, 2.357, 0.129, 1.109, 0.024, 0.026, brass)
   for (const x of [4.607, 5.593]) k.box(x, 2.528, 0.126, 0.016, 0.343, 0.016, brass)
@@ -168,38 +163,94 @@ function stock(k: Kit) {
 }
 
 function entrance(k: Kit) {
-  shadedReveal(k, door, [0.55, 0.093], [0.831, 0.274], spring, wood, 0.32)
-  panel(k, door, 1.31, 0.013, 1.152, 2.562, '!#835938', 0.032, 0.56)
-  panel(k, door - 0.204, 1.984, 0.021, 0.418, 0.815, '!#ab8254', 0.17, 0.91)
-  for (const v of [1.597, 1.978, 2.325]) k.box(door - 0.204, v, 0.044, 0.412, 0.028, 0.058, '#c39252')
-  k.box(door - 0.193, 2.291, 0.048, 0.168, 0.025, 0.037, '!#ffe4a0')
-  for (let i = 0; i < 5; i++)
-    k.box(door - 0.344 + i * 0.072, 1.685, 0.056, 0.057, 0.141, 0.043, i % 2 ? '#b37a50' : '#ded3b9')
+  const inset = -0.367
+  shadedReveal(k, door, [0.57, inset], [0.831, 0.274], spring, wood, 0.38)
   for (const s of [-1, 1]) {
-    k.box(door + s * 0.46, 1.307, 0.058, 0.069, 2.54, 0.098, dark)
-    k.at(door + s * 0.667, 0, 0.177, -s * 0.572, () => {
-      for (let i = 0; i < 4; i++) panel(k, 0, 1.83 + 0.177 * i, 0, 0.138, 0.137, 'glass:#62554b')
+    k.box(door + s * 0.537, 1.307, inset, 0.084, 2.54, 0.115, dark)
+    k.box(door + s * 0.461, 1.27, inset, 0.082, 2.372, 0.083, wood)
+    k.at(door + s * 0.7, 0, -0.046, -s * 1.184, () => {
+      k.box(0, 1.281, 0, 0.704, 2.562, 0.035, wood)
+      for (let i = 0; i < 4; i++) k.box(0, 1.836 + 0.177 * i, 0.022, 0.332, 0.138, 0.013, 'glass:#62554b')
     })
-    k.box(door - 0.193 + s * 0.146, 0.444, 0.046, 0.027, 0.792, 0.042, dark)
+    k.cyl(door - 0.435, 1.164, inset + s * 0.11, 0.015, 0.015, 0.347, brass, 8)
+    for (const y of [1.02, 1.308]) k.box(door - 0.435, y, inset + s * 0.073, 0.027, 0.021, 0.077, brass)
   }
-  k.box(door - 0.193, 0.85, 0.042, 0.392, 0.049, 0.072, '#ac835a')
-  for (let j = 0; j < 3; j++) {
-    const tint = j === 1 ? '#664137' : '#dccaa5'
-    k.box(door - 0.236, 0.907 + j * 0.064, 0.052, 0.202 - j * 0.02, 0.061, 0.054, tint)
-  }
-  k.box(door + 0.21, 1.886, 0.051, 0.4, 0.023, 0.039, brass)
-  for (let j = 0; j < 4; j++) {
-    const x = door + 0.064 + j * 0.09
-    k.box(x, 1.83, 0.045, 0.008, 0.114, 0.013, brass)
-    k.box(x, 1.311 - 0.054 * j, 0.042, 0.082, 0.931 + 0.108 * j, 0.043, j === 2 ? '#905e43' : '#4a3d38')
-  }
-  for (const y of [0.143, 2.427]) k.box(door, y, 0.078, 1.108, 0.104, 0.068, wood)
-  panel(k, door, 1.31, 0.092, 0.877, 2.257, plate)
-  k.cyl(door - 0.41, 1.164, 0.138, 0.013, 0.014, 0.347, brass, 8)
-  for (const y of [1.02, 1.308]) k.box(door - 0.41, y, 0.118, 0.027, 0.021, 0.055, brass)
+  k.box(door, 0.184, inset, 0.878, 0.199, 0.073, wood)
+  k.box(door, 2.475, inset, 1.117, 0.184, 0.104, wood)
+  k.box(door, 1.333, inset, 0.853, 2.114, 0.006, plate)
+  k.box(door, 0.034, -0.211, bay - 0.075, 0.072, 0.43, 'honedStone:#d5c7b2')
+  for (let i = -2; i <= 2; i++) k.box(door + 0.248 * i, 0.071, -0.173, 0.009, 0.004, 0.372, '#8c7766')
   k.box(door, 0.008, 0.18, bay - 0.075, 0.124, 0.365, 'honedStone:#d5c7b2')
   k.box(door, 0.076, 0.229, 1.05, 0.012, 0.245, '#69594c')
   for (let j = 0; j < 6; j++) k.box(door, 0.085, 0.127 + j * 0.041, 1.042, 0.007, 0.015, 'metal:#b1ac9c')
+}
+
+// Depth inferred from the northern party wall. The tiled reveal opens
+// onto oak boards, with a long high shelf on either side of the aisle.
+function salesFloor(k: Kit) {
+  const oak = 'weatheredOak:#ae8059'
+  const linen = [
+    '#724d39',
+    '#5c4738',
+    '#e6ded1',
+    '#e6ded1',
+    '#a49776',
+    '#748997',
+    '#748997',
+    '#526477',
+    '#413437',
+    '#d1a078',
+  ]
+  const plaster = 'plaster:#eadabe'
+  const ceiling = 3.19
+  k.box(door, -0.042, -3.419, 5.4, 0.214, 6.86, 'weatheredOak:#986c51')
+  k.box(door, ceiling, -3.419, 5.4, 0.112, 6.86, '#d9ccba')
+  k.box(door, 1.586, -6.791, 5.4, 3.172, 0.12, plaster)
+  for (const s of [-1, 1]) {
+    const side = door + s * 2.665
+    k.box(side, 1.588, -3.37, 0.092, 3.176, 6.847, plaster)
+    k.box(side - s * 0.056, 0.165, -3.39, 0.043, 0.2, 6.718, wood)
+    k.box(side - s * 0.233, 2.56, -3.39, 0.532, 0.076, 6.7, oak)
+    for (const z of [-1.855, -4.064]) {
+      k.at(side - s * 0.366, 0.065, z, (-s * Math.PI) / 2, () =>
+        wardrobe(k, oak, z < -3 ? linen.slice().reverse() : linen)
+      )
+    }
+    // Grey and blue fitting curtains flank the till.
+    const x = door + s * 1.84
+    k.box(x, 2.492, -6.018, 1.253, 0.037, 0.037, brass)
+    for (const dx of [-0.607, 0.607]) k.box(x + dx, 1.295, -6.314, 0.072, 2.46, 0.8, oak)
+    for (let i = 0; i < 9; i++)
+      k.box(
+        x + (i - 4) * 0.127,
+        1.329,
+        -6.045 + (i % 2) * 0.064,
+        0.154,
+        2.309,
+        0.064,
+        s < 0 ? '#897e72' : '#567280',
+        0,
+        i % 2 ? 0.354 : -0.354
+      )
+  }
+  k.at(door - 0.324, 0.065, -3.644, 0, () => knitTable(k, oak, linen))
+  k.box(door, 0.534, -5.58, 1.824, 0.938, 0.578, wood)
+  k.box(door, 1.052, -5.58, 1.936, 0.098, 0.674, oak)
+  k.box(door + 0.426, 1.259, -5.58, 0.302, 0.276, 0.069, charcoal, -0.206)
+  shoulderBag(k, door - 0.436, 1.214, -5.488, '#b86641')
+  k.sign(door, 2.058, -6.719, 1.208, 0.366, 'TOAST', 'transparent', '#442e25', 0, {
+    font: 'Arial',
+    weight: 700,
+  })
+  for (const z of [-1.453, -3.659, -5.502]) {
+    k.box(door, 3.07, z, 5.26, 0.134, 0.158, oak)
+    for (const s of [-1, 1]) {
+      const x = door + s * 1.132
+      k.box(x, 2.828, z, 0.012, 0.362, 0.012, dark)
+      k.cyl(x, 2.55, z, 0.11, 0.2, 0.206, '#d4ac76', 12)
+      k.cyl(x, 2.444, z, 0.178, 0.178, 0.012, '!#fff1cc', 12)
+    }
+  }
 }
 
 // The separately signed bookshop passage stays closed at the mapped wall.
@@ -320,7 +371,8 @@ export function toastFront(k: Kit, w: number, top: number) {
     if (i) display(k, x)
     arch(k, x, !i)
   }
-  stock(k)
+  salesFloor(k)
+  k.at(0, 0, -0.2, 0, () => stock(k))
   entrance(k)
   passage(k, w)
   for (const i of [-1.5, -0.5, 0.5, 1.5]) {

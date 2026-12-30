@@ -1,19 +1,21 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Bath House",
       "address": "3 Bene’t Street, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Bene%27t_Street_-_View_ENE.jpg",
-      "windows": "Txllxt TxllxT’s View ENE shows three upper windows with dark surrounds, pale divided lights and projecting iron guards. Two lower windows flank a pale moulded entrance with a dark inset over the door. The render looks mottled below the sills. A cream board with a green strip hangs to the west of the gold lettering. Lanterns project near both ends. The gate and scrolled baskets beyond the west drain belong to the adjoining building."
+      "windows": "Txllxt TxllxT’s View ENE shows three upper windows with dark surrounds, pale divided lights and projecting iron guards. Two lower windows flank a pale moulded entrance with a dark inset over the door. The render looks mottled below the sills. A cream board with a green strip hangs to the west of the gold lettering. Lanterns project near both ends. The gate and scrolled baskets beyond the west drain belong to the adjoining building. CAMRA describes the open room, timber beams, wood panelling and brickwork at https://camra.org.uk/pubs/bath-house-cambridge-131215. The placement of the rear bar, six hand pumps, high oak tables and smaller seating areas follows visitors’ descriptions at https://www.pubsgalore.co.uk/pubreviews/2529/ (2012 to 2021)."
     }
   ],
   "issues": [
     "The credited photograph in client/public/benet/bath.jpg lacks a local capture date. It also supplied the previous photographic frontage. The condition and sign design today are unconfirmed.",
     "The oblique view and shadows limit estimates of the sash divisions, reveal depths, lamp brackets, precise sign position and render tint. The green motif on the hanging board and two small pale wall fittings are simplified. People obscure part of the door, so the leaf and threshold are estimates.",
-    "BenetStreet.tsx and bathHouse.ts dress the street face of w149032883 only. The existing 6.92 m eaves, building shell and exterior arrival remain in place. The door is closed."
+    "The street room extends 7.8 m behind the closed entrance. Its exact depth, door glazing, furniture layout, bar fittings and stock are estimates. The rear extension is omitted. The 6.92 m eaves, exterior arrival and collision remain in place."
   ],
   "photoViews": [
     "commons-71347641#frontages/fr-bath",
-    "commons-71347641#frontages/fr-bath-4x"
+    "commons-71347641#frontages/fr-bath-4x",
+    "commons-71347641#shop-windows-04/bath-house"
   ]
 }

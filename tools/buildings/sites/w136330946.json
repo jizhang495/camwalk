@@ -1,10 +1,23 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Mill",
       "address": "14 Mill Lane",
       "source": "https://commons.wikimedia.org/wiki/File:The_Mill_Public_House.jpg",
       "windows": "From the Granta Place corner east along Mill Lane, the 3 September 2017 view shows a dark sash, a framed menu, the recessed doorway under THE MILL and another sash. The dark plinth breaks at the step. Five white six-over-six sashes with dark sills sit below three projecting dormers. The lower wall is painted brick, with a smoother pale upper storey."
+    },
+    {
+      "name": "The Mill bar",
+      "address": "14 Mill Lane",
+      "source": "https://camra.org.uk/pubs/mill-cambridge-131219",
+      "windows": "CAMRA’s survey of 31 January 2026 describes a wood-block counter with eight handpumps and a panelled room. The pub’s booking photograph shows a blue counter with upholstered stools, timber tables and a chalkboard. See https://www.themillpubcambridge.com/book."
+    },
+    {
+      "name": "The Snug",
+      "address": "14 Mill Lane",
+      "source": "https://www.themillpubcambridge.com/parties-events",
+      "windows": "The operator places the twelve-seat wood-panelled snug at the rear. The private hire imagery shows a cast-iron stove beneath a framed map and picture light, tables, chairs and pendant lamps."
     }
   ],
   "issues": [
@@ -13,10 +26,12 @@
     "The reveal depth, threshold height and bay widths are estimates. The two freestanding boards in the 2017 photograph obscure the base of the wall.",
     "The two dark doors farther east have no confirmed use. The 2015 view supplies the positions of the two windows and lintel on Granta Place. In the 2026 image the menu case is left of that door. The shape of the hidden lower panels and the far eastern bay are estimates.",
     "The upper return has one tall sash and a smaller light. The wall emblem, lettering and gutter lights are simplified. The September flower colours and coverage vary in the July 2015 and May 2026 photographs.",
-    "The street pitches meet at the corner hip between the survey eaves at 6.6 m and ridge at 8.8 m. Dormer cheeks, ridge run and stack details are estimated from the two elevations."
+    "The street pitches meet at the corner hip between the survey eaves at 6.6 m and ridge at 8.8 m. Dormer cheeks, ridge run and stack details are estimated from the two elevations.",
+    "The six lower dark sashes and both glazed pub doors look into one estimated ground-floor layout. Glazing on Granta Place, the extent of the eastern seating area and the positions of the radiogram, bar, raised floors, stove and partitions are inferred. The closed doors, the two separate unlettered leaves, upper floors and service spaces remain inaccessible."
   ],
-  "lastVerified": "2026-12-28",
+  "lastVerified": "2026-12-30",
   "photoViews": [
-    "commons-62148259#architecture/v-mill"
+    "commons-62148259#architecture/v-mill",
+    "commons-62148259#shop-windows-04/the-mill"
   ]
 }

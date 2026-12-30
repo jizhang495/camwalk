@@ -1,4 +1,7 @@
-import { shopBacking } from './blocks/shopBacking'
+import { millShopOpenings } from './millPub'
+import { wasabiOpenings } from './WasabiCorner'
+import { trinityOpenings } from './trinityOpenings'
+import { shopBacking, type ShopOpening } from './blocks/shopBacking'
 import type { RoofSampler } from '../surveyMesh'
 import { buildingDetails } from './blocks'
 import { blueBoarShells } from './BlueBoar'
@@ -15,7 +18,7 @@ import { eastFacade } from './EastFrontages'
 import { surveyHeight, surveyLift } from '../geo/heights'
 import { trinityFront, trinityHeight } from './TrinityPhoto'
 import { benetEaves, benetFront, benetShopOpenings, paintEagle } from './BenetStreet'
-import { northSidneyHeight, northSidneyFront } from './NorthSidney'
+import { northSidneyHeight, northSidneyFront, northSidneyOpenings } from './NorthSidney'
 import { southSidneyFront, southSidneyHeight } from './SouthernSidney'
 import { senateHouse } from './Senate'
 import { hillDetail, replacesHillWall } from './SenateHill'
@@ -340,9 +343,19 @@ const photoEaves: Record<string, number> = {
 // Shared construction details used by the outer layer's default buildings.
 export { blocks, clay, doorway, paints, roof, stone }
 
+// These frontages are drawn by street groups, outside the individual building modules.
+const districtOpenings: Record<string, ShopOpening[]> = {
+  ...benetShopOpenings,
+  ...paradeShopOpenings,
+  ...northSidneyOpenings,
+  ...trinityOpenings,
+  w136330946: millShopOpenings,
+  w1211951052: wasabiOpenings,
+}
+
 function building(k: Kit, b: Feature, sample?: RoofSampler) {
   const model = buildingDetails.get(b.id)
-  const shopOpenings = model?.shopOpenings ?? benetShopOpenings[b.id] ?? paradeShopOpenings[b.id]
+  const shopOpenings = model?.shopOpenings ?? districtOpenings[b.id]
   // Existing hand-built sites (including bridges and Pembroke) still accept
   // independent map-space additions without producing another shell.
   const addition = () => {
@@ -500,7 +513,7 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
   // returns and the lobby replace both copies of the original wall.
   const bookshop = heffersStart(b.id)
   const frontage = bookshop === undefined ? undefined : b.points.slice(bookshop, bookshop + 4)
-  coveredWalk(k, b.id, wall)
+  coveredWalk(k, b.id, wall, shopOpenings)
   if (lodge) queens(k, k.scope === 'district' ? foundationLevel(footprint) : undefined)
   const entrances = b.points.filter((p) => doors.has(p.join(',')))
   // The Cavendish arch spans two buildings and has a single painter in the street.

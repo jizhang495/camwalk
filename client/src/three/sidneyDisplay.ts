@@ -46,7 +46,7 @@ function packets(k: Kit, x: number, y: number, z: number, width: number, count: 
     const h = height * (0.41 + random(0.57))
     const front = z - random(0.022)
     const ink = colour()
-    const depth = Math.min(front - 0.029, 0.074)
+    const depth = Math.min(0.19, w * 0.92)
     k.box(u, y + h / 2, front - depth / 2, w, h, depth, ink.slice(1))
     panel(k, u, y + h / 2, front + 0.002, w, h, ink, 0.46, 1.11)
     const mark = front + 0.005
@@ -74,13 +74,12 @@ function rack(k: Kit, x: number, w: number, z: number, top: number, rows: Shelf[
     k.box(x + (side * w) / 2, (top + 0.34) / 2, z, 0.022, top - 0.34, 0.022, '#cececa')
     panel(k, x + (side * w) / 2, (top + 0.34) / 2, z + 0.013, 0.014, top - 0.34, white)
   }
+  k.box(x, 0.215, z - 0.134, w, 0.27, 0.278, '!#dfdeda')
   for (const [i, [y, count]] of rows.entries()) {
     const gap = rows[i + 1] ? rows[i + 1][0] - y : 0.222
-    const depth = Math.min(z - 0.028, 0.115)
-    k.box(x, y, z - depth / 2, w, 0.023, depth, '#eae8e5')
+    k.box(x, y, z - 0.136, w, 0.023, 0.272, '#eae8e5')
     panel(k, x, y, z + 0.005, w, 0.023, white)
     if (!count) continue
-    panel(k, x, y + gap / 2, 0.016, w, gap, '!#eee7df', 0.8, 0.28 + (i % 3) * 0.11)
     packets(k, x, y + 0.012, z - 0.006, w - 0.025, count, gap - 0.029)
   }
 }
@@ -119,16 +118,14 @@ function windowCase(k: Kit, w: number, right: boolean) {
   const bottom = 0.286,
     top = 2.921,
     mid = (bottom + top) / 2
-  panel(k, 0, 1.306, 0.011, w, 2.04, '!#faf7f4', 0.35, 0.98)
-  panel(k, 0, 2.626, 0.011, w, 0.6, '!#ebedec', 0.59, 0.92)
-  k.box(0, 2.348, 0.049, w, 0.026, 0.071, white)
-  k.box(0, 0.318, 0.126, w, 0.064, 0.232, white)
+  k.box(0, 0.178, 0.119, w, 0.283, 0.235, '!#dfdeda')
+  k.box(0, 0.318, 0.104, w, 0.064, 0.272, white)
   k.box(0, 2.856, 0.126, w, 0.114, 0.232, '!#efece9')
   if (right) {
     track(k, -0.94, 0.783)
     track(k, 0.757, 0.857)
     baffle(k, -0.222, 0.512, 2.393)
-    rack(k, -0.832, 1.034, 0.203, 2.038, [
+    rack(k, -0.832, 1.034, -0.614, 2.038, [
       [0.397, 4],
       [0.677, 3],
       [0.966, 5],
@@ -136,50 +133,51 @@ function windowCase(k: Kit, w: number, right: boolean) {
       [1.49, 6],
       [1.772, 3],
     ])
-    rack(k, 0.112, 0.784, 0.133, 1.851, [
+    rack(k, 0.112, 0.784, -0.905, 1.851, [
       [0.877, 4],
       [1.15, 5],
       [1.433, 4],
       [1.71, 4],
     ])
-    rack(k, 0.942, 0.801, 0.174, 1.878, [
+    rack(k, 0.942, 0.801, -0.855, 1.878, [
       [0.424, 3],
       [0.799, 4],
       [1.117, 3],
       [1.407, 4],
       [1.7, 3],
     ])
-    k.at(-0.012, 0, 0, 0, () => toy(k))
+    k.at(-0.012, 0, -0.465, 0, () => toy(k))
+    k.box(-0.012, 0.212, -0.355, 0.37, 0.274, 0.334, white)
     k.box(0.213, mid, 0.237, 0.032, top - bottom, 0.033, bronze)
     panel(k, 0.204, mid, 0.256, 0.013, top - bottom, alloy)
   } else {
     track(k, -0.565, 1.015)
     track(k, 1.042, 0.904)
     baffle(k, 0.25, 0.483, 2.453)
-    rack(k, -1.2, 0.74, 0.153, 2.8, [
+    rack(k, -1.2, 0.74, -0.258, 2.8, [
       [0.423, 3],
       [0.721, 4],
       [1.061, 5],
       [1.431, 4],
       [1.748, 0],
     ])
-    rack(k, -0.216, 1.174, 0.196, 2.8, [
+    rack(k, -0.216, 1.174, -0.315, 2.8, [
       [0.423, 6],
       [0.69, 4],
       [1.061, 5],
       [1.431, 6],
       [1.748, 3],
     ])
-    rack(k, 0.993, 1.178, 0.164, 2.8, [
+    rack(k, 0.993, 1.178, -0.283, 2.8, [
       [0.399, 4],
       [0.756, 6],
       [1.061, 4],
       [1.431, 5],
       [1.748, 2],
     ])
-    for (const x of [-0.214, 0.973]) k.box(x, 1.574, 0.214, 0.019, 2.459, 0.014, white)
+    for (const x of [-0.214, 0.973]) k.box(x, 1.574, -0.572, 0.019, 2.459, 0.014, white)
   }
-  panel(k, 0, mid, 0.231, w, top - bottom, pane)
+  k.box(0, mid, 0.231, w, top - bottom, 0.004, pane)
 
   // Flat metal spandrels follow the four tight quarter rounds. Keep the
   // glazing on a single plane so the reflection continues across the curve.
@@ -207,48 +205,29 @@ function windowCase(k: Kit, w: number, right: boolean) {
 function entrance(k: Kit, w: number) {
   const leaf = w * 0.54,
     x = leaf - w / 2
-  // The left leaf stands ajar. Keep a clear strip of lit floor between
-  // the two end caps, visible through the fixed pane and the open door.
-  panel(k, 0, 1.47, 0.012, w, 2.9, '!#eeeae1', 0.64, 0.98)
-  panel(k, 0, 0.304, 0.018, w, 0.55, '!#c9c7c0', 0.58, 1.1)
-  k.box(0, 0.602, 0.029, w, 0.046, 0.024, white)
+  // The photographed left leaf sits flush here to match the closed threshold.
   k.box(0, 2.856, 0.126, w, 0.114, 0.232, '!#efece9')
   k.box(0, 0.045, 0.164, w, 0.066, 0.318, 'honedStone:#aaa79f')
   k.box(0, 0.081, 0.156, w - 0.079, 0.013, 0.224, '#696969')
-  k.box(-0.49, 0.224, 0.068, 0.449, 0.28, 0.092, '!#dfddd5')
-  k.box(0.47, 0.471, 0.067, 0.411, 0.764, 0.084, '!#e5e2d6')
-  rack(k, -0.49, 0.449, 0.092, 1.874, [
-    [0.37, 2],
-    [0.657, 3],
-    [0.98, 2],
-    [1.262, 3],
-    [1.583, 2],
-  ])
-  rack(k, 0.47, 0.411, 0.137, 1.962, [
-    [0.851, 3],
-    [1.089, 2],
-    [1.362, 3],
-    [1.608, 4],
-  ])
   for (const s of sides) k.box(s * (w / 2 - 0.027), 1.487, 0.224, 0.054, 2.87, 0.067, bronze)
   track(k, 0.307, 0.56)
   baffle(k, -0.322, 0.549, 2.536)
   for (const y of [2.066, 2.892]) k.box(0, y, 0.224, w, 0.057, 0.068, bronze)
-  panel(k, 0, 2.479, 0.218, w - 0.091, 0.783, pane)
-  panel(k, leaf / 2, 1.06, 0.219, w - leaf, 1.945, pane)
+  k.box(0, 2.479, 0.218, w - 0.091, 0.783, 0.004, pane)
+  k.box(leaf / 2, 1.06, 0.219, w - leaf, 1.945, 0.004, pane)
   k.cyl(0.438, 1.451, 0.23, 0.049, 0.049, 0.018, '#252525', 10, Math.PI / 2)
   k.box(x, 1.058, 0.221, 0.05, 1.97, 0.06, bronze)
   k.box(leaf / 2, 0.093, 0.221, w - leaf, 0.057, 0.056, bronze)
-  k.at(-w / 2 + 0.054, 0, 0.233, 0.247, () => {
+  k.at(-w / 2 + 0.054, 0, 0.223, 0, () => {
     const span = leaf - 0.092
-    panel(k, span / 2, 1.054, 0, span, 1.938, pane)
+    k.box(span / 2, 1.054, 0, span, 1.938, 0.004, pane)
     for (const u of [0, span]) {
       k.box(u, 1.054, 0.003, 0.038, 1.94, 0.036, alloy)
       panel(k, u - 0.011, 1.055, 0.023, 0.012, 1.938, white)
     }
     for (const y of [0.144, 1.98]) k.box(span / 2, y, 0.003, span, 0.088, 0.049, alloy)
-    k.box(span - 0.123, 1.113, 0.074, 0.026, 0.54, 0.031, alloy)
-    for (const y of [0.864, 1.362]) k.box(span - 0.123, y, 0.043, 0.027, 0.025, 0.081, alloy)
+    for (const s of sides) k.box(span - 0.123, 1.113, s * 0.074, 0.026, 0.54, 0.031, alloy)
+    for (const y of [0.864, 1.362]) k.box(span - 0.123, y, 0, 0.027, 0.025, 0.151, alloy)
     k.box(span * 0.71, 1.984, 0.038, 0.241, 0.05, 0.043, '#474242')
   })
 }
@@ -265,6 +244,78 @@ function cabinet(k: Kit, o: Opening, door = false) {
     if (door) entrance(k, o.w)
     else windowCase(k, o.w, o.x > 0)
   })
+}
+
+// The centre aisle runs between the short end displays. Continue the
+// white metal runs around the walls, behind the freestanding units.
+function bubbleRoom(k: Kit, width: number) {
+  const wall = '!#e3e2de'
+  k.box(0, 0.023, -3.24, width, 0.114, 6.48, '#cfcdc4')
+  k.box(0, 2.934, -3.23, width, 0.114, 6.55, '!#dedfdd')
+  k.box(0, 1.483, -6.455, width, 2.9, 0.114, wall)
+  k.box(0.208, 0.083, -0.591, 1.425, 0.006, 1.13, '#6c6864')
+  for (const x of [-3.25, -1.49, 0.27, 2.03, 3.55]) {
+    k.box(x, 2.858, -3.21, 0.085, 0.043, 5.99, white)
+    for (const z of [-1.65, -4.66]) k.box(x, 2.856, z, 0.712, 0.05, 0.795, 'light:#fffff2')
+  }
+
+  // Shelf edges, coloured cartons and the larger illustrated boxes on top.
+  function gifts(w: number, seed: number) {
+    k.box(0, 0.219, -0.155, w, 0.278, 0.326, wall)
+    for (const s of sides) k.box(s * (w / 2 - 0.022), 1.28, -0.14, 0.04, 2.28, 0.302, white)
+    for (let i = 0; i < 5; i++) {
+      const y = 0.372 + i * 0.414
+      k.box(0, y, -0.162, w, 0.034, 0.324, white)
+      for (let j = 0; j < 6; j++) {
+        const style = (seed + 5 * i + 3 * j) % inks.length
+        const x = ((j - 2.5) * (w - 0.08)) / 6,
+          h = 0.182 + 0.056 * (style % 4)
+        const span = (w - 0.08) * 0.142
+        k.box(x, y + 0.017 + h / 2, -0.142, span, h, 0.212, '!' + inks[style])
+        panel(k, x, y + h * 0.65, -0.032, span * 0.67, h * 0.33, '!' + inks[(style + 5) % inks.length])
+      }
+    }
+  }
+
+  for (const s of sides) {
+    k.box(s * (width / 2 - 0.063), 1.483, -3.19, 0.124, 2.91, 6.49, wall)
+    for (let i = 0; i < 2; i++) {
+      k.at(s * 3.99, 0, -2.408 - i * 2.48, (-s * Math.PI) / 2, () => gifts(2.405, i + 2 + s))
+      k.at(s * (1.12 + i * 2.02), 0, -6.012, 0, () => gifts(1.97, 4 * i + 5 + s))
+    }
+    // Double-sided gondolas with low, stocked end caps.
+    k.at(s * 1.906 + 0.195, 0, -3.23, 0, () => {
+      k.box(0, 0.684, 0, 0.82, 1.209, 2.16, wall)
+      for (const d of sides) {
+        for (let i = 0; i < 3; i++) {
+          const y = 0.49 + i * 0.362
+          k.box(d * 0.48, y, 0, 0.274, 0.038, 2.16, white)
+          for (let j = 0; j < 7; j++)
+            k.box(
+              d * 0.501,
+              y + 0.138,
+              (j - 3) * 0.294,
+              0.204,
+              0.235,
+              0.256,
+              '!' + inks[(j * 5 + 3 * i + 2 + s + d) % inks.length]
+            )
+        }
+      }
+      rack(k, 0, 0.98, 1.37, 1.79, [
+        [0.37, 4],
+        [0.738, 5],
+        [1.092, 4],
+        [1.442, 3],
+      ])
+    })
+  }
+
+  // Small checkout and a register tucked behind the right display.
+  k.box(2.593, 0.54, -5.15, 1.712, 0.92, 0.633, wall)
+  k.box(2.593, 1.013, -5.15, 1.772, 0.058, 0.684, white)
+  k.box(2.145, 1.103, -5.143, 0.114, 0.135, 0.145, bronze)
+  k.box(2.145, 1.293, -5.143, 0.427, 0.273, 0.052, bronze, -0.192)
 }
 
 export function sidneyDisplay(k: Kit, step: number, low: number) {
@@ -293,6 +344,15 @@ export function sidneyDisplay(k: Kit, step: number, low: number) {
       sash(k, o, ['#443f42', '#354357', '#514c44', '#313946'][i % 4])
       gauged(k, o.x, o.head - 0.056, o.w - 0.11, '#645548', '#988878')
     }
+    // Give the masonry piers solid interior returns between the glazing.
+    k.at(0, 0, -0.276, 0, () => {
+      bubbleRoom(k, w)
+      for (const [x, span] of [
+        [-0.882, 0.204],
+        [0.912, 0.262],
+      ])
+        k.box(x + 6.97 - centre, 1.48, 0.112, span, 2.917, 0.232, '!#e7e3d9')
+    })
     cabinet(k, left)
     cabinet(k, door, true)
     cabinet(k, right)

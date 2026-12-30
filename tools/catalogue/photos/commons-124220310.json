@@ -149,6 +149,42 @@
         }
       ],
       "review": "ix-b12"
+    },
+    "shop-windows-04/podarok": {
+      "name": "Podarok, 12 Bene’t Street",
+      "targets": [
+        "w134521107"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [63.35,-4.45],
+        "view": [70.93998487155437,3.51191746061059],
+        "heading": 136.37,
+        "pitch": 0.354,
+        "vfov": 73.74022668082151,
+        "zoom": 1.023094626611904,
+        "viewSize": [744,992],
+        "eyeY": 6.602925341293362
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "38e1e2f7d149ad19c8c478f8a4972fc0d8a637a28675ed9f831cf77668d0a348",
+          "absoluteEye": 6.602925341293362,
+          "at": "2026-12-30T21:39:30.484Z"
+        },
+        {
+          "version": "after",
+          "sha256": "dcd2bc6ad27f01e7c78dba6dd8a29c63085c68b9a42946b8f88ac06d5b777586",
+          "absoluteEye": 6.602925341293362,
+          "at": "2026-12-30T21:44:38.001Z"
+        }
+      ],
+      "review": {
+        "observation": "Two mint display cases, pendant shades, a cream dresser and the strip floor follow the 2022 photograph. The glazed leaf, shop depth and rear stock are estimates."
+      }
     }
   }
 }

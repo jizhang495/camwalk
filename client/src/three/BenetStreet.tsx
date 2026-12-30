@@ -124,9 +124,20 @@ function on(k: Kit, wall: Wall, run: (w: number) => void) {
 // The hostel's upper-floor outline overlaps the individual ground-floor
 // premises. Its south elevation is hidden behind the measured frontages.
 export const benetShopOpenings: Record<string, ShopOpening[]> = {
+  w134521107: [{ from: gifts[0], to: gifts[1], span: [0.282, 0.976], head: 2.53, districtOnly: true }],
+  w134521110: [
+    { from: friar[0], to: friar[1], span: [0.032, 0.97], head: 3.39, districtOnly: true },
+    { from: lane[0], to: lane[1], span: [0.124, 0.912], head: 3.39, districtOnly: true },
+  ],
   w134519874: chopOpenings,
+  w134519867: [{ from: nine[0], to: nine[1], span: [0.1, 0.9], head: 3.23, districtOnly: true }],
+  w149032883: [{ from: bath[0], to: bath[1], span: [0.13, 0.84], head: 2.7, districtOnly: true }],
   w134519866: [
     ...benetOpenings,
+    // The hostel crosses the salon 1.13 m behind its windows.
+    { from: [13.92, 15.54], to: [53.48, -0.43], head: 3.34, span: [0.292, 0.477], districtOnly: true },
+    // The Eagle's two front rooms end at the west jamb of the coaching passage.
+    { from: [13.92, 15.54], to: [53.48, -0.43], head: 3.34, span: [0.49, 0.702], districtOnly: true },
     // The west end of the hostel crosses the Chop House dining room.
     { from: [13.92, 15.54], to: [53.48, -0.43], head: 3.05, span: [0, 0.166], districtOnly: true },
     { from: [12.68, 11.73], to: [13.92, 15.54], head: 3.05, districtOnly: true },

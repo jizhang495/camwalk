@@ -1,15 +1,19 @@
+import type { Vec2 } from '../geo'
+import { walks } from './coveredWalks'
+import { length } from './roadPlan'
 import type { Kit } from './kit'
-import { opening, panel, sheet, stroke, type Point } from './blocks/botolphMasonry'
-import { book, bookcase } from './blocks/pressDisplay'
+import { panel, sheet, stroke, type Point } from './blocks/botolphMasonry'
+import type { ShopOpening } from './blocks/shopBacking'
+import { waterstonesFloor } from './waterstonesFloor'
 import { BookPrints } from './blocks/pressPrints'
 import { windowGlass } from './wallPanel'
 
 // The west entrance of Hobson's Passage at Waterstones, 22 Sidney St.
 // Local X is measured from the north end of w135595983. The surveyed
-// passage below the building remains open; this is only the outer joinery.
+// passage below the building remains open beside the swept shopfront.
 // https://theedkins.co.uk/jo/walks/lahobson1b.jpg
 // Mr Ignavy, 4 April 2018, https://www.geograph.org.uk/photo/5737489
-// The angled returns and chequered apron are compressed to the surveyed shop line.
+// Curved windows and paired doors: https://flipflopsincluded.com/best-bookshops-in-cambridge/
 // https://www.geograph.org.uk/photo/4899873 shows the projecting blade.
 const ashlar = 'portland:#d8c6ad',
   pale = 'portland:#ede0c9'
@@ -22,9 +26,28 @@ const bronze = 'metal:#b69157'
 const lettering = { font: 'Arial,sans-serif', weight: 400, border: false, pixelsPerMetre: 520 }
 const pane = 'plateGlass:#a1b7be'
 const leftJamb = 0.233,
-  northDoor = 0.405,
-  southDoor = 0.571,
   rightJamb = 0.722
+const door = 1.62
+export const waterstonesWall: [Vec2, Vec2] = [
+  [212.12, -267.6],
+  [217.18, -253.39],
+]
+const [from, to] = waterstonesWall
+const passageJamb = walks.w135595983.lower[0]
+const shortEdge = length(from, to) / length(from, passageJamb)
+
+// Hobson's Passage runs under the south bay. The same jambs therefore
+// fall at different fractions of the lower wall and upper transom wall.
+export const waterstonesOpenings: ShopOpening[] = [
+  {
+    from,
+    to: passageJamb,
+    head: 3.1,
+    span: [leftJamb * shortEdge, rightJamb * shortEdge],
+    districtOnly: true,
+  },
+  { from, to, head: 3.1, span: [leftJamb, rightJamb], districtOnly: true },
+]
 
 // Drape the black and ivory diamonds just above the 33 mm Sidney flags.
 // The apron remains in the shop bay, clear of the slab by Hobson's Passage.
@@ -35,16 +58,16 @@ export function waterstonesThreshold(k: Kit, w: number) {
   k.place(true, () => {
     for (let i = 0; i < count; i++) {
       const x = w * leftJamb + i * step
-      for (let j = 0; j < 3; j++) {
+      for (let j = -4; j < 3; j++) {
         const z = 0.086 + j * step
         const point = (u: number, v: number): [number, number, number] => [x + u * half, 0.041, z + v * half]
         const a = point(0, 1),
           b = point(1, 2),
           c = point(2, 1),
           d = point(1, 0)
-        // The first course catches the warm shop light under the sill.
-        const dark = j === 0 ? '#554945' : '#565056',
-          ivory = j === 0 ? '#bca68d' : '#c8beb0'
+        // The recessed tiles catch the warm shop light.
+        const dark = j <= 0 ? '#554945' : '#565056',
+          ivory = j <= 0 ? '#bca68d' : '#c8beb0'
         k.tri(a, b, c, dark)
         k.tri(a, c, d, dark)
         k.tri(a, point(0, 2), b, ivory)
@@ -56,7 +79,7 @@ export function waterstonesThreshold(k: Kit, w: number) {
   })
   // Keep the folding board against the north reveal, inside the 32 cm
   // walking radius. The lettering changes, so sketch an open book in chalk.
-  const x = w * northDoor
+  const x = (w * (leftJamb + rightJamb)) / 2 - door
   k.at(x, k.ground(x, 0.294) + 0.041, 0.294, 0, () => {
     k.box(0, 0.625, 0, 0.469, 0.891, 0.022, '#253035')
     for (const s of [-1, 1]) {
@@ -121,118 +144,49 @@ function consoleStone(k: Kit) {
   }
 }
 
-const jackets = ['#8f4434', '#deac54', '#426475', '#ecd8a4', '#347578', '#c05337', '#4e3648']
-
-function display(k: Kit, prints: BookPrints, centre: number, width: number, south: boolean) {
-  k.box(centre, 0.225, 0.139, width, 0.381, 0.125, oak)
-  for (const y of [0.073, 0.388, 2.305]) k.box(centre, y, 0.187, width, 0.064, 0.158, mould)
-  for (const s of [-1, 1]) {
-    const x = centre + s * width * 0.249
-    k.box(x, 0.219, 0.207, width * 0.444, 0.218, 0.021, walnut)
-    k.box(x, 0.219, 0.221, width * 0.423, 0.184, 0.013, '#daa67a')
-    k.box(centre + s * width * 0.417, 1.35, 0.112, 0.017, 1.86, 0.044, bronze)
-  }
-  // Five ledges on the north side. The partly obscured south case
-  // gets deeper gaps between the ledges above the low stacks.
-  panel(k, centre, 1.35, 0.065, width, 1.92, south ? 'light:#774c2d' : 'light:#886036', 0.34, 0.93)
-  // Look past the low stacks to a narrow bookcase. Its top shelf sits
-  // behind the tilted jackets, with the spines facing towards the glass.
-  if (south) bookcase(k, opening(centre - width * 0.107, width * 0.437, 0.068, 2.233, -0.071), 1, 5)
-  const levels = south ? [0.446, 0.817, 1.259, 1.809] : [0.446, 0.789, 1.145, 1.518, 1.888]
-  const counts = south ? [5, 6, 4, 5] : [5, 5, 5, 4, 6]
-  const length = width * 0.84
-  for (const [i, y] of levels.entries()) {
-    const count = counts[i]
-    k.box(centre, y, 0.141, length, 0.026, 0.144, oak)
-    k.box(centre, y, 0.214, length, 0.013, 0.005, bronze)
-    for (let j = 0; j < count; j++) {
-      const index = 7 * i + 5 * j + (south ? 13 : 0)
-      const x = centre + length * ((j + 0.5) / count - 0.5) + 0.027 * Math.sin(index)
-      const base = y + 0.013
-      if ((south && i === 0 && j % 2 === 0) || index % 11 === 4) {
-        for (let n = 0; n < 3 + (index % 3); n++) {
-          const cover = jackets[(index + n) % jackets.length]
-          k.box(x + n * 0.006, y + 0.039 + n * 0.052, 0.15, 0.231, 0.052, 0.117, cover)
-        }
-      } else if ((index + 3 * i) % 8 === 2) {
-        for (let n = 0; n < 5; n++) {
-          const h = 0.214 + 0.031 * ((i + n) % 3)
-          k.box(x + (n - 2) * 0.047, base + h / 2, 0.145, 0.045, h, 0.115, jackets[(i + n) % jackets.length])
-        }
-      } else {
-        const h = 0.246 + (index % 4) * 0.019
-        book(k, prints, x, base, 0.174 + (index % 3) * 0.015, h * 0.71, h, index)
-      }
-    }
-  }
-  for (const s of [-1, 1]) {
-    const x = centre + width * 0.28 * s
-    k.box(x, 2.233, 0.152, 0.134, 0.092, 0.106, walnut)
-    k.box(x, 2.199, 0.207, 0.092, 0.038, 0.012, 'light:#ffda93')
-  }
-  k.box(centre, 1.345, 0.228, width - 0.124, 1.86, 0.007, pane)
-}
-
-function entrance(k: Kit, half: number) {
-  // The solid surveyed wall sits just behind the doors. Bring the cases
-  // forward and splay their end panels back to the two door leaves.
-  const splay = 0.307,
-    recess = 0.119
-  const leaf = half - splay
-  const end = Math.hypot(splay, recess)
-  // The photo shows a warm stack on the left and a darker aisle behind
-  // the right door. Keep these layers clear of the handles and glazing.
-  panel(k, 0, 1.18, 0.062, 2 * half, 2.36, 'light:#87502d', 0.26, 0.89)
-  panel(k, 0.372, 1.162, 0.068, 0.489, 1.704, '#35251f', 0.39, 1)
-  panel(k, 0.668, 1.051, 0.073, 0.109, 2.083, '#774229')
-  panel(k, 0.73, 1.061, 0.076, 0.022, 2.098, mould)
-  panel(k, 0.139, 2.084, 0.083, 0.083, 0.042, 'light:#ffd283')
-  for (let i = 0; i < 3; i++) {
-    const y = 1.144 + i * 0.302
-    k.box(-0.477, y, 0.081, 0.794, 0.035, 0.028, mould)
-    for (let j = 0; j < 11; j++) {
-      const h = 0.166 + ((i + j) % 3) * 0.039
-      panel(k, -0.821 + 0.069 * j, y + h / 2 + 0.017, 0.081, 0.062, h, jackets[(i + 3 * j) % jackets.length])
-    }
-    panel(k, 0.419, 0.435 + 0.18 * i, 0.071, 0.393, 0.038, '#805132')
-  }
-  k.box(-0.572, 0.563, 0.079, 0.686, 0.759, 0.027, '#543423')
-  k.box(-0.548, 0.933, 0.083, 0.729, 0.049, 0.031, mould)
-  k.box(0, 0.063, 0.13, 2 * leaf, 0.068, 0.181, bronze)
-  k.box(0, 1.184, 0.124, 0.072, 2.252, 0.079, oak)
-  for (const s of [-1, 1]) {
-    k.at(s * (leaf + splay / 2), 0, 0.109 + recess / 2, -s * Math.atan2(recess, splay), () => {
-      k.box(0, 0.206, 0, end, 0.412, 0.085, oak)
-      panel(k, 0, 1.352, -0.03, end, 1.896, 'light:#a96833', 0.45, 0.94)
-      for (let i = 0; i < 4; i++) {
-        const y = 0.686 + i * 0.422
-        panel(k, 0, y, -0.019, end, 0.044, '#5f3c24')
-        panel(k, s * 0.039, y + 0.062, -0.017, 0.032, 0.034, 'light:#ffda87')
-      }
-      k.box(0, 1.352, 0, end, 1.896, 0.007, pane)
-      for (const y of [0.399, 2.273]) k.box(0, y, 0.019, end, 0.055, 0.08, mould)
+// Smooth swept stalls turn towards two angled pairs of doors. Leave
+// the curved fanlights clear all the way up to the carved oak frieze.
+function windowBow(k: Kit, side: number, half: number) {
+  const curve = (t: number) => 0.12 - 0.96 * t * t * (3 - 2 * t)
+  const width = (half - door) / 7
+  for (let i = 0; i < 7; i++) {
+    const a = curve(i / 7),
+      b = curve((i + 1) / 7)
+    const x = side * (half - (i + 0.5) * width)
+    const span = Math.hypot(width, a - b)
+    k.at(x, 0, (a + b) / 2, -side * Math.atan2(a - b, width), () => {
+      panel(k, 0, 1.75, 0, span, 2.66, pane)
+      k.box(0, 0.213, 0, span + 0.012, 0.43, 0.116, oak)
+      for (const y of [0.079, 0.422, 2.342, 3.073])
+        k.box(0, y, 0, span + 0.016, 0.058, 0.139, y > 2 ? walnut : mould)
     })
-    const x = s * leaf * 0.5
-    k.box(x, 1.178, 0.109, leaf - 0.062, 2.165, 0.007, pane)
-    k.box(s * leaf, 1.183, 0.121, 0.102, 2.32, 0.099, oak)
-    for (const y of [0.193, 1.021, 2.238]) k.box(x, y, 0.132, leaf - 0.064, 0.098, 0.084, oak)
-    k.box(x, 0.118, 0.17, leaf - 0.097, 0.091, 0.023, bronze)
-    k.box(s * 0.13, 1.099, 0.204, 0.025, 0.46, 0.036, bronze)
-    for (const y of [0.889, 1.311]) k.box(s * 0.13, y, 0.154, 0.032, 0.03, 0.092, bronze)
   }
+  k.box(side * half, 1.544, 0.109, 0.135, 3.1, 0.208, oak)
+  k.box(side * half, 1.54, 0.217, 0.034, 3.08, 0.038, mould)
 }
 
-// The first Joshua Taylor sash in MarketPassage.tsx sits at 7.92 m
-// along this wall frame. Its frontage turns gently away towards Market
-// Street, from 8.5 to 8.9 m across. The reflected bay spacing is approximate.
-function transom(k: Kit, left: number, right: number, tint: string) {
-  const lo = 2.343,
-    hi = 3.077,
-    z = 0.083
-  const l: [number, number] = [left - 7.92, 8.35 + left * 0.047]
-  const r: [number, number] = [right - 7.92, 8.35 + right * 0.047]
-  k.tri([left, lo, z], [right, lo, z], [right, hi, z], tint, [l, r, r], [1.14, 1.1, 0.62])
-  k.tri([left, lo, z], [right, hi, z], [left, hi, z], tint, [l, r, l], [1.14, 0.62, 0.67])
+// Paired timber leaves have high arched corners, raised lower panels
+// and long brass pulls on both faces of the meeting stiles.
+function doorPair(k: Kit, w: number) {
+  panel(k, 0, 2.704, 0, w, 0.746, pane)
+  for (const y of [2.336, 3.079]) k.box(0, y, 0, w, 0.09, 0.157, walnut)
+  k.box(0, 0.093, 0, w, 0.044, 0.174, bronze)
+  for (const s of [-1, 1]) {
+    const x = (s * w) / 4
+    k.box(2 * x, 1.583, 0, 0.127, 3.046, 0.148, oak)
+    k.box(s * 0.044, 1.2, 0, 0.082, 2.195, 0.082, oak)
+    k.box(x, 0.319, 0, w / 2, 0.441, 0.085, oak)
+    k.box(x, 0.315, 0, w / 2 - 0.226, 0.291, 0.103, walnut)
+    k.box(x, 0.315, 0, w / 2 - 0.253, 0.268, 0.117, mould)
+    k.box(x, 2.229, 0, w / 2, 0.136, 0.105, oak)
+    panel(k, x, 1.35, 0, w / 2 - 0.13, 1.644, pane)
+    for (const t of [-1, 1]) {
+      const edge = x + t * (w / 4 - 0.059)
+      k.tri([edge, 1.938, 0.017], [edge, 2.178, 0.017], [edge - t * 0.26, 2.178, 0.017], oak)
+      k.rod(s * 0.132, 1.007, t * 0.097, s * 0.132, 1.418, t * 0.097, 0.014, bronze, 8)
+    }
+    for (const y of [1.007, 1.418]) k.box(s * 0.132, y, 0, 0.026, 0.03, 0.209, bronze)
+  }
 }
 
 function bookshop(k: Kit, w: number) {
@@ -240,40 +194,24 @@ function bookshop(k: Kit, w: number) {
     right = w * rightJamb,
     wide = right - left,
     c = (left + right) * 0.5
-  const north = w * northDoor,
-    south = w * southDoor
-  // One sheet of the Press bookshop's original illustrations serves both cases.
-  const prints = new BookPrints()
-  display(k, prints, (left + north) / 2, north - left, false)
-  display(k, prints, (south + right) / 2, right - south, true)
-  prints.hang(k)
-  k.at((north + south) / 2, 0, 0, 0, () => entrance(k, (south - north) / 2))
-  for (const x of [left, north, south, right]) {
-    k.box(x, 1.196, 0.144, 0.133, 2.392, 0.202, oak)
-    k.box(x, 1.196, 0.246, 0.034, 2.392, 0.041, mould)
-  }
-  // White lettering mounted in front of the continuous glazed transom.
-  // Only the two major mullions carry through from the lower cases.
-  transom(k, left, north, 'streetWindow:#cda566')
-  transom(k, north, south, 'streetWindow:#a9947d')
-  transom(k, south, right, 'streetWindow:#b58952')
-  for (const x of [left, north, south, right]) k.box(x, 2.722, 0.189, 0.071, 0.73, 0.091, walnut)
-  for (const s of [-1, 1]) {
-    const jamb = c + s * wide * 0.293
-    k.box(jamb, 2.716, 0.101, 0.091, 0.681, 0.029, oak)
-    k.box(jamb - s * 0.246, 2.417, 0.124, 0.049, 0.054, 0.032, 'light:#f1b35f')
-    const x = c + s * wide * 0.453
-    k.box(x, 2.941, 0.137, 0.154, 0.137, 0.103, walnut, -0.35)
-    k.box(x, 2.884, 0.174, 0.117, 0.046, 0.068, 'light:#ffe3ad', -0.35)
-  }
-  for (const y of [2.343, 3.077, 3.51]) k.box(c, y, 0.168, wide, 0.067, 0.168, oak)
-  k.sign(c, 2.731, 0.261, wide * 0.681, 0.631, 'WATERSTONES', 'transparent', '#fffdf7', 0, {
-    ...lettering,
-    height: 0.87,
-    raised: true,
-    tracking: 0.17,
+  k.at(c, 0, 0, 0, () => {
+    const prints = new BookPrints()
+    waterstonesFloor(k, prints, wide)
+    prints.hang(k)
+    for (const s of [-1, 1]) {
+      windowBow(k, s, wide / 2)
+      k.at((s * door) / 2, 0, -1.015, -s * Math.atan2(0.35, door), () => doorPair(k, Math.hypot(door, 0.35)))
+      k.box(1.61 * s, 2.958, 0.235, 0.022, 0.295, 0.036, bronze)
+    }
+    k.sign(0, 2.619, -1.129, 0.529, 0.151, 'No. 22', 'transparent', '#af8352', 0, lettering)
+    k.sign(0, 2.731, 0.261, wide * 0.681, 0.631, 'WATERSTONES', 'transparent', '#fffdf7', 0, {
+      ...lettering,
+      height: 0.87,
+      raised: true,
+      tracking: 0.17,
+    })
+    k.box(0, 3.301, -0.54, wide, 0.391, 1.47, oak)
   })
-  k.box(c, 3.301, 0.128, wide, 0.391, 0.127, oak)
   for (let j = 0; j < 10; j++) {
     const x = left + (wide * (j + 0.5)) / 10
     k.cyl(x, 3.298, 0.201, 0.161, 0.161, 0.029, walnut, 16, Math.PI / 2)

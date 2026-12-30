@@ -1,18 +1,21 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Jigsaw",
       "address": "27–28 Trinity Street",
       "source": "https://www.jigsaw-online.com/blogs/news/jigsaw-visits-cambridge",
-      "windows": "Three gridded displays between grey pilasters. The two recessed doors have diamond fanlights. A dentil cornice runs over the numbered fascia. Two rows of four white six-over-six sashes have red heads and shallow iron guards. The darker cornice has a short brick parapet above it."
+      "windows": "Three four-by-four display windows between grey pilasters. The two recessed glazed leaves have diamond fanlights. A pale brass Jigsaw sign hangs from a pole over the left capital. A dentil cornice runs over the numbered fascia. Two rows of four white six-over-six sashes have red heads and shallow iron guards. The darker cornice has a short brick parapet above it."
     }
   ],
   "issues": [
     "Magnus Manske’s photograph of 27 August 2016 at https://commons.wikimedia.org/wiki/File:27_And_28,_Trinity_Street.jpg (CC BY-SA 3.0) shows the earlier bank, Nos. 28 and 27 from left to right. It establishes the historic window layout, ironwork, pilasters and the offset pipe at No. 29. The upper openings, masonry colours, moulding sizes and cylindrical fitting are estimates within the surveyed shell.",
-    "Jigsaw confirms the address and ironwork. Paul Farmer's record of 10 July 2022 at https://www.geograph.org.uk/photo/7782902 names Jigsaw. Its picture could not be checked here. The later shop colours, doors, lettering, lighting and merchandise are estimates. The address and approach follow n2379150454 and docs/places/trinity-approaches.md."
+    "Jigsaw confirms the address and ironwork. Paul Farmer’s photograph of 10 July 2022 at https://www.geograph.org.uk/photo/7782902 shows Jigsaw in a different, twin-gabled building. It is excluded from the geometry for Nos. 27–28. The address and approach follow n2379150454 and docs/places/trinity-approaches.md.",
+    "Jigsaw’s Cambridge photographs show the brass blade sign (https://i.shgcdn.com/e4a31710-b026-4fa9-ba0a-0e9c1a5c6986/-/format/auto/-/preview/3000x3000/-/quality/lighter/) and pale floorboards, brass shelving, timber till, white column, two dresses, ceiling lights and suspended tracks (https://i.shgcdn.com/33ee39ba-6eda-4e12-8bce-068bc1f1ad96/-/format/auto/-/preview/3000x3000/-/quality/lighter/). The closed shop models the front 7.18 m. Depth, layout relative to the street, both door leaves, window stock and fascia lettering are estimates. The matching Angel Court wall (w680923107) shares this opening."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
-    "commons-50916231#collegelanes/ix-tr27"
+    "commons-50916231#collegelanes/ix-tr27",
+    "commons-50916231#shop-windows-04/jigsaw"
   ]
 }

@@ -55,6 +55,42 @@
         }
       ],
       "review": "v-mill"
+    },
+    "shop-windows-04/the-mill": {
+      "name": "The Mill, 14 Mill Lane",
+      "targets": [
+        "w136330946"
+      ],
+      "cameraBlock": "B614-U2",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [-102.74,268.12],
+        "view": [-94.75031733283457,275.680752004794],
+        "heading": 133.41999999999996,
+        "pitch": 0.1769,
+        "vfov": 58.59000000000001,
+        "zoom": 1.3676402503270204,
+        "viewSize": [960,720],
+        "eyeY": 3.1443311953911186
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bbb092e7305a074b2bb0e32233ce290a20f5c34d6e49b01fb9b14332102ae5c9",
+          "absoluteEye": 3.1443311953911186,
+          "at": "2026-12-30T21:40:13.037Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5233dfdc9f4beabcb237f047fa359355f1d1e17500453a68fcbf68c2dfbd4893",
+          "absoluteEye": 3.1443311953911186,
+          "at": "2026-12-30T21:44:49.298Z"
+        }
+      ],
+      "review": {
+        "observation": "The dark sashes and glazed leaf follow Manske’s Mill Lane view. The bar and panelled snug follow CAMRA and the pub’s descriptions. The room layout and Granta Place door glazing are estimates."
+      }
     }
   }
 }

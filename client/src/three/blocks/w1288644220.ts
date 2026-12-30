@@ -1,6 +1,9 @@
+import type { ShopOpening } from './shopBacking'
 import type { BuildingDetail } from './types'
 import type { Kit } from '../kit'
 import { marketSash } from './marketJoinery'
+import { glazedEntrance } from './shopDisplays'
+import { boardsY, checkout, coatStand, knitTable, pendant, salesFloor } from './trinityOutfitters'
 import { dressForm } from './displayForms'
 import { dormer } from './andrewArcadeRow'
 import { panel } from './botolphMasonry'
@@ -24,9 +27,8 @@ const gault = 'stock:#ffefc8:#ad997a:0.75'
 function sideDisplay(k: Kit, x: number, bay: number) {
   k.at(x, 0, 0, 0, () => {
     k.box(0, 0.546, 0.087, 1.71, 0.294, 0.234, limestone)
-    // Each display is fitted directly into the shallow reveal. Keep the
-    // opposite street reflected in the glass behind the clothed forms.
-    k.box(0, 1.846, 0.036, 1.387, 2.359, 0.058, 'glass:#494849')
+    k.box(0, 1.846, 0.09, 1.34, 2.359, 0.008, pane)
+    k.box(0, 0.319, -0.372, 1.43, 0.86, 0.805, '#b99671')
     k.box(0, 3.145, 0.073, 1.739, 0.278, 0.134, 'stone:#a1856a')
     for (let i = -4; i <= 4; i++) {
       k.box(i * 0.191, 3.147, 0.147, 0.181, 0.267, 0.097, i % 2 ? warm : limestone, 0, 0, -i * 0.032)
@@ -43,32 +45,46 @@ function sideDisplay(k: Kit, x: number, bay: number) {
     k.box(0, 2.973, 0.133, 0.714, 0.033, 0.071, '!#f8d391')
     k.box(0, 0.258, 0.13, 0.66, 0.161, 0.051, '#39332d')
     for (const j of [-1, 0, 1]) k.box(0, 0.259 + j * 0.049, 0.162, 0.68, 0.013, 0.025, iron)
-    if (bay === 1) {
-      dressForm(k, -0.089, 0.749, '#365667', 'skirt')
-      return
-    }
-    k.rod(-0.644, 2.472, 0.134, 0.644, 2.472, 0.134, 0.018, 'metal:#ab936b')
-    for (const side of [-1, 1]) {
-      const fabric = bay === 0 ? (side === 1 ? '#738079' : '#b77959') : side === 1 ? '#657c91' : '#d6be94'
-      const u = side * 0.296
-      k.rod(u, 2.472, 0.142, u, 2.349, 0.142, 0.009, iron)
-      for (const d of [-1, 1]) {
-        k.rod(u, 2.351, 0.142, u + d * 0.207, 2.243, 0.142, 0.018, '#ad8867')
-        k.box(u + d * 0.194, 2.006, 0.136, 0.111, 0.546, 0.067, fabric, 0, 0, d * 0.179)
+    k.at(0, 0, -0.589, 0, () => {
+      if (bay === 1) {
+        dressForm(k, -0.089, 0.749, '#365667', 'skirt')
+        return
       }
-      const length = side === 1 ? 0.896 : 1.056
-      k.box(u, 2.243 - length / 2, 0.135, 0.346, length, 0.094, fabric)
-      k.box(u, 2.238, 0.184, 0.103, 0.051, 0.016, '#e5ddcb')
-      k.box(u, 2.243 - length / 2, 0.186, 0.018, length, 0.017, '#d9cebd')
-      for (let j = 0; j < 5; j++) k.ball(u, 2.13 - j * 0.159, 0.201, 0.013, 0.013, 0.008, '#523a28')
-    }
+      for (const side of [-1, 1]) k.box(side * 0.616, 2.745, 0.134, 0.02, 0.56, 0.02, iron)
+      k.rod(-0.644, 2.472, 0.134, 0.644, 2.472, 0.134, 0.018, 'metal:#ab936b')
+      for (const side of [-1, 1]) {
+        const fabric = bay === 0 ? (side === 1 ? '#738079' : '#b77959') : side === 1 ? '#657c91' : '#d6be94'
+        const u = side * 0.296
+        k.rod(u, 2.472, 0.142, u, 2.349, 0.142, 0.009, iron)
+        for (const d of [-1, 1]) {
+          k.rod(u, 2.351, 0.142, u + d * 0.207, 2.243, 0.142, 0.018, '#ad8867')
+          k.box(u + d * 0.194, 2.006, 0.136, 0.111, 0.546, 0.067, fabric, 0, 0, d * 0.179)
+        }
+        const length = side === 1 ? 0.896 : 1.056
+        k.box(u, 2.243 - length / 2, 0.135, 0.346, length, 0.094, fabric)
+        k.box(u, 2.238, 0.184, 0.103, 0.051, 0.016, '#e5ddcb')
+        k.box(u, 2.243 - length / 2, 0.186, 0.018, length, 0.017, '#d9cebd')
+        for (let j = 0; j < 5; j++) k.ball(u, 2.13 - j * 0.159, 0.201, 0.013, 0.013, 0.008, '#523a28')
+      }
+    })
   })
 }
 function lancet(k: Kit, x: number, base: number, w: number, h: number, material: string, pointed: boolean) {
   const r = w / 2,
-    shoulder = base + h - r * (pointed ? 1.34 : 1)
+    shoulder = base + h - r * (pointed ? Math.sqrt(1.81) : 1)
   const z = 0.115
-  panel(k, x, (base + shoulder) / 2, z, w, shoulder - base, material, 1, 0.72)
+  if (pointed) {
+    if (base > 0.1) {
+      k.box(x, (base + shoulder) / 2, z, w, shoulder - base, 0.008, material)
+      k.box(x, (base - 0.16) / 2, -0.089, w, base + 0.16, 0.216, gault)
+      k.box(x, base / 2, -0.382, w + 0.12, base + 0.14, 0.907, '#b99671')
+      for (const side of [-1, 1])
+        k.box(x + side * (r - 0.025), (base + shoulder) / 2, 0.032, 0.051, shoulder - base, 0.234, light)
+    } else {
+      k.box(x, boardsY / 2, 0, w, boardsY, 0.22, '#947451')
+      k.at(x, 0, 0, 0, () => glazedEntrance(k, w, shoulder, '#442e21', true, true))
+    }
+  } else panel(k, x, (base + shoulder) / 2, z, w, shoulder - base, material, 1, 0.72)
   k.box(x, base - 0.05, z, w + 0.35, 0.123, 0.28, limestone)
   for (const s of [-1, 1]) {
     for (const [dx, depth, tint] of [
@@ -87,7 +103,14 @@ function lancet(k: Kit, x: number, base: number, w: number, h: number, material:
       ]
     }
     for (let i = 0; i < 9; i++) {
-      k.tri([x, shoulder, z], arc(i), arc(i + 1), material.startsWith('glass:') ? material : 'glass:#333232')
+      k.tri([x, shoulder, z], arc(i), arc(i + 1), material)
+      // Fill only the spandrels of the rectangular wall cut.
+      if (pointed) {
+        const a = arc(i),
+          b = arc(i + 1)
+        a[2] = b[2] = 0
+        k.tri([x + s * r, base + h, 0], a, b, gault)
+      }
       for (const d of [0.043, 0.136]) {
         const a = arc(i, d),
           b = arc(i + 1, d)
@@ -179,25 +202,73 @@ function oriel(k: Kit) {
   })
 }
 
+const pane = 'plateGlass:#adbdc0'
+const width = Math.hypot(0.48, 6.47)
+const flank = Math.hypot(17.4, 1.51)
+const cases = [-1.559, 0.269]
+const greenCases = [5.44, 10.44, 14.565]
+
+// White Stuff's narrow room extends the length of the Green Street cases.
+// Keep the entrance aisle and both sets of window plinths clear.
+function whiteStuff(k: Kit) {
+  const knit = ['#b35147', '#da9855', '#36576a', '#f1d8ae', '#697859']
+  const denim = ['#8baba7', '#3c535c', '#556079', '#d6bc93', '#8c4a43']
+  k.box(2.938, 1.81, -8.31, 0.11, 3.42, 16.62, '#e2d2b6')
+  k.box(-0.195, 1.81, -16.56, 6.42, 3.42, 0.104, '#60716b')
+  for (const [i, z] of [-2.55, -5.24, -10.59, -13.98].entries())
+    coatStand(k, 2.53, z, -Math.PI / 2, i % 2 ? knit : denim)
+  for (const [i, z] of [-3.46, -8.02, -12.19].entries()) {
+    knitTable(k, -0.47, z, i % 2 ? Math.PI / 2 : 0, i % 2 ? denim : knit)
+    for (const x of [-1.59, 1.12]) pendant(k, x, z, 3.52, i % 2 ? '#d6a45e' : '#4e7775')
+  }
+  checkout(k, 0.12, -14.92, 0, '#516c6a')
+  k.sign(0.12, 2.227, -16.49, 2.87, 0.447, 'WHITE STUFF', 'transparent', '#fff6dc', 0, {
+    font: 'Georgia',
+    weight: 700,
+    tracking: 0.08,
+  })
+  // Low rug below the first table and a darker coir mat behind the pair.
+  k.box(-0.47, boardsY + 0.009, -3.46, 2.71, 0.018, 1.89, '#42606a')
+  for (const s of [-1, 1]) k.box(-0.47 + s * 1.22, boardsY + 0.02, -3.46, 0.062, 0.007, 1.89, '#e8cd98')
+  k.box(2.043, boardsY + 0.009, -0.71, 1.366, 0.018, 1.153, '#826249')
+}
+
 export default {
   id: 'w1288644220',
   name: 'White Stuff',
+  shopOpenings: [
+    ...[...cases, 2.078].map((x): ShopOpening => {
+      const r = x === 2.078 ? 0.66 : 0.59
+      return {
+        from: [52.54, -272.04],
+        to: [53.02, -265.57],
+        span: [0.5 + (x - r) / width, 0.5 + (x + r) / width],
+        head: x === 2.078 ? 3.139 : 2.999,
+      }
+    }),
+    ...[2.058, ...greenCases].map((d): ShopOpening => {
+      const r = d === 2.058 ? 0.5635 : 0.67
+      return {
+        from: [69.94, -273.55],
+        to: [52.54, -272.04],
+        span: [1 - (d + r) / flank, 1 - (d - r) / flank],
+        head: d === 2.058 ? 3.471 : 3.01,
+      }
+    }),
+  ],
   aliases: ['10 Trinity Street'],
   view: [48.14, -275.48, 52.86, -270.88, 3.625],
   wall: gault,
   facade(k, { x, z, w, yaw, h }) {
     if (x < 54 && Math.sin(yaw) < -0.9) {
-      k.box(0, 0.215, 0.031, w, 0.394, 0.129, 'stock:#c2ad90')
-      for (const u of [-1.559, 0.269]) {
-        lancet(k, u, 0.558, 1.18, 2.441, u < 0 ? 'glass:#645b52' : 'glass:#535455', true)
-        k.at(u, 0.631, 0.019, 0, () => dressForm(k, 0, 0, u < 0 ? '#982e2f' : '#6a7457', 'breton'))
+      whiteStuff(k)
+      k.box(-0.914, 0.215, 0.031, w - 1.828, 0.394, 0.129, 'stock:#c2ad90')
+      k.box(2.99, 0.215, 0.031, 0.505, 0.394, 0.129, 'stock:#c2ad90')
+      for (const u of cases) {
+        lancet(k, u, 0.558, 1.18, 2.441, pane, true)
+        k.at(u, 0.628, -0.634, 0, () => dressForm(k, 0, 0, u < 0 ? '#982e2f' : '#6a7457', 'breton'))
       }
-      lancet(k, 2.078, 0.036, 1.32, 3.103, '#34271b', true)
-      for (const s of [-1, 1]) {
-        const u = 2.078 + 0.321 * s
-        for (const y of [0.565, 1.64]) k.box(u, y, 0.13, 0.552, 0.926, 0.043, '#442e21')
-        k.box(u, 1.125, 0.174, 0.314, 0.073, 0.042, 'metal:#bb9157')
-      }
+      lancet(k, 2.078, 0.036, 1.32, 3.103, pane, true)
       return true
     }
     if (z > -271 || Math.cos(yaw) > -0.8 || w < 17) return false
@@ -208,8 +279,8 @@ export default {
     k.box(0, h - 0.11, 0.093, w, 0.236, 0.25, limestone)
     k.box(0, h - 0.017, 0.119, w, 0.066, 0.299, iron)
     for (let i = 0; i < 58; i++) k.box(0.296 * i - end + 0.201, h - 0.323, 0.14, 0.135, 0.193, 0.176, warm)
-    lancet(k, end - 2.058, 0.861, 1.127, 2.61, 'glass:#555753', true)
-    k.at(end - 2.058, 1.019, 0.017, 0, () => dressForm(k, 0, 0, '#536c62', 'breton'))
+    lancet(k, end - 2.058, 0.861, 1.127, 2.61, pane, true)
+    k.at(end - 2.058, 0.931, -0.634, 0, () => dressForm(k, 0, 0, '#536c62', 'breton'))
     k.box(end - 2.058, 1.012, 0.136, 1.04, 0.242, 0.039, '#3b3942')
     k.box(end - 2.058, 1.166, 0.151, 0.824, 0.022, 0.033, '#ddc385')
     // The street name is above the arch. Both cable eyes are on the
@@ -227,7 +298,7 @@ export default {
       k.box(end - 1.194, y, 0.119, 0.178, 0.184, 0.037, 'metal:#555865')
       k.ball(end - 1.194, y, 0.149, 0.029, 0.029, 0.044, iron)
     }
-    for (const [bay, u] of [5.44, 10.44, 14.565].entries()) {
+    for (const [bay, u] of greenCases.entries()) {
       const x = end - u
       sideDisplay(k, x, bay)
       if (u === 5.44) {
@@ -248,7 +319,8 @@ export default {
     k.box(end - 0.945, 2.464, 0.36, 0.431, 0.103, 0.015, '#f5f4ee')
     return true
   },
-  extra(k) {
+  extra(k, site) {
+    salesFloor(k, site, 3.52, '#bd9777')
     k.at(52.54, 0, -272.04, -Math.PI / 2, () => oriel(k))
   },
 } satisfies BuildingDetail

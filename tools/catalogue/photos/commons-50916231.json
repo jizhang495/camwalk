@@ -55,6 +55,80 @@
         }
       ],
       "review": "ix-tr27"
+    },
+    "shop-windows-04/jigsaw": {
+      "name": "Jigsaw, 27–28 Trinity Street",
+      "targets": [
+        "w1288738591"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [52.15,-314.84],
+        "view": [41.17393004396814,-314.1148184225348],
+        "heading": 266.22,
+        "pitch": 0.4648,
+        "vfov": 76.14,
+        "zoom": 0.9796643454759689,
+        "viewSize": [960,718],
+        "eyeY": 5.689502078188902
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a890a881cfbbfed47b6782598a735ab0600026b974a27db3a1a8c6d794cdfb24",
+          "absoluteEye": 5.689502078188902,
+          "at": "2026-12-30T21:39:12.873Z"
+        },
+        {
+          "version": "after",
+          "sha256": "eb26181f0e481f58e84fa49dd6dedc00e95dab2f75703b4a53a2a0893472da86",
+          "absoluteEye": 5.689502078188902,
+          "at": "2026-12-30T21:48:24.087Z"
+        }
+      ],
+      "review": {
+        "observation": "Former bank photograph for the three grid windows and diamond lights. Jigsaw’s Cambridge boutique photographs show the hanging brass sign, timber till, rails and dress forms. Room depth and display stock are estimates."
+      }
+    },
+    "shop-windows-04/jigsaw-wall": {
+      "name": "Angel Court, shared wall behind Jigsaw",
+      "targets": [
+        "w680923107"
+      ],
+      "cameraBlock": "B484",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Reuses the Jigsaw view as a check on the shared wall only.",
+      "camera": {
+        "pos": [52.15,-314.84],
+        "view": [41.17393004396814,-314.1148184225348],
+        "heading": 266.22,
+        "pitch": 0.4648,
+        "vfov": 76.14,
+        "zoom": 0.9796643454759689,
+        "viewSize": [960,718],
+        "eyeY": 5.689502078188902
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a890a881cfbbfed47b6782598a735ab0600026b974a27db3a1a8c6d794cdfb24",
+          "absoluteEye": 5.689502078188902,
+          "at": "2026-12-30T21:39:12.873Z"
+        },
+        {
+          "version": "after",
+          "sha256": "eb26181f0e481f58e84fa49dd6dedc00e95dab2f75703b4a53a2a0893472da86",
+          "absoluteEye": 5.689502078188902,
+          "at": "2026-12-30T21:48:24.087Z"
+        }
+      ],
+      "review": {
+        "observation": "The overlapping footprint must leave the glazing visible through both wall layers. The room belongs to w1288738591."
+      }
     }
   }
 }

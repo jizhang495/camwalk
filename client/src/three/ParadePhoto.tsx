@@ -6,7 +6,7 @@ import { buildingLevel } from './foundations'
 import { paradeBalcony as balcony, paradeJoinery } from './ParadeShops'
 import { paradeRange } from './ParadeRange'
 import { campkins } from './Campkins'
-import { copperKettle } from './CopperKettle'
+import { copperKettle, kettleDining } from './CopperKettle'
 import { innerSpace } from './InnerSpace'
 import { paradeShoppe } from './ParadeShoppe'
 import { wineMerchants } from './WineMerchants'
@@ -46,14 +46,31 @@ const wineFront: Front = {
   site: 'w134519864',
   wall: [wine, chopHouse],
 }
+const cafeFront: Front = { site: 'w134519868', wall: [bend, copper] }
+const party: Vec2 = [20.5, -9.83]
 // ParadePhoto supplies these glazed frontages in the district only.
 export const paradeShopOpenings: Record<string, ShopOpening[]> = {
   [campkinsFront.site]: [{ from: lane, to: news, head: 3.04, span: [0.016, 0.958], districtOnly: true }],
+  [innerFront.site]: [
+    { from: innerspace, to: bend, head: 2.669, span: [0.034, 0.627], districtOnly: true },
+    { from: innerspace, to: bend, head: 3.023, span: [0.682, 0.976], districtOnly: true },
+  ],
+  // The two halves of the café meet behind the door numbered 4.
+  // Cut through both skins of the party wall only within the dining area.
+  [kettleFront.site]: [
+    { from: copper, to: wine, head: 2.87, span: [0.072, 0.219], districtOnly: true },
+    { from: copper, to: wine, head: 2.66, span: [0.247, 0.784], districtOnly: true },
+    { from: party, to: copper, head: 2.46, span: [0.61, 0.89], districtOnly: true },
+  ],
+  [cafeFront.site]: [
+    { from: bend, to: copper, head: 2.635, span: [0.049, 0.356], districtOnly: true },
+    { from: bend, to: copper, head: 2.995, span: [0.427, 0.971], districtOnly: true },
+    { from: copper, to: party, head: 2.46, span: [0.11, 0.39], districtOnly: true },
+  ],
   [wineFront.site]: [{ from: wine, to: chopHouse, head: 3.155, span: [0.09, 0.86], districtOnly: true }],
 }
 // The four-bay range turns at the footprint boundary. The last third
 // of No. 6's mapped wall carries the narrower shop and first-floor guard.
-const cafeFront: Front = { site: 'w134519868', wall: [bend, copper] }
 const nomadsFront: Front = { site: 'w134519870', wall: [elbow, bend] }
 export const paradeFronts = [cafeFront, nomadsFront]
 
@@ -95,6 +112,7 @@ function details(k: Kit) {
     const w = length(...cafeFront.wall)
     paradeJoinery(k, 4, w)
     paradeRange(k, w, 4)
+    k.at(0, buildingLevel(kettleFront.site) - buildingLevel(cafeFront.site), 0, 0, () => kettleDining(k, w))
   })
   onFacade(k, nomadsFront, () => {
     const w = length(...nomadsFront.wall)

@@ -175,36 +175,7 @@ function attic(k: Kit, top: number) {
   for (const t of [-0.478, 0, 0.478]) chimneyPot(k, x, top + 2.658, z + t)
 }
 
-// The facing wall of Nos. 35–37 runs from (42.92,-259.35) to
-// (46.88,-275.33). On Rose Crescent the opposite frontage runs from
-// (50.13,-252.64) to (76.58,-248.42). U is measured from a facing bay.
-// The diagonal door looks across the open junction, so its gap is an
-// estimate between the two corners rather than a continuation of either.
-function reflection(
-  k: Kit,
-  x: number,
-  w: number,
-  base: number,
-  top: number,
-  plane: 'trinity' | 'rose' | 'door',
-  finish: string,
-  z: number
-) {
-  const uv = (u: number): [number, number] => {
-    if (plane === 'trinity') return [u - 2.72, 8.31 - 0.0098 * u]
-    if (plane === 'rose') return [u - 1.27, 4.14 + 0.04 * u]
-    return [u - 0.22, 8.2]
-  }
-  const l = x - w / 2,
-    r = x + w / 2
-  const a = uv(l),
-    b = uv(r)
-  k.tri([l, base, z], [r, base, z], [r, top, z], finish, [a, b, b], [0.55, 0.78, 0.98])
-  k.tri([l, base, z], [r, top, z], [l, top, z], finish, [a, b, a], [0.55, 0.98, 0.68])
-}
-
-// Shallow jeweller's cases. The pieces and stands sit between the
-// moving reflection at the back of the bay and a single outer pane.
+// The same necklace busts stand in the windows and on the island.
 function necklace(k: Kit, x: number, base: number, dark: boolean) {
   const fabric = dark ? '#895a4a' : '#fff3e7'
   sheet(
@@ -238,19 +209,9 @@ function necklace(k: Kit, x: number, base: number, dark: boolean) {
     }
 }
 
-function showcase(k: Kit, x: number, w: number, i: number) {
+function jewellery(k: Kit, x: number, w: number, i: number) {
   const wide = w > 1.26
   const shelf = [1.024, 1.23, 0.908, 1.135, 1.2, 0.967][i % 6]
-  reflection(
-    k,
-    x,
-    w,
-    0.5,
-    2.93,
-    i < 4 ? 'trinity' : 'rose',
-    i % 2 ? 'streetWindow:#876648' : 'streetWindow:#67504a',
-    0.014
-  )
   const s = i % 3 === 1 ? -1 : 1
   // Brass-backed risers, a shallow counter and small spotlights
   // behind the transom. The stepped heights vary between bays.
@@ -258,7 +219,7 @@ function showcase(k: Kit, x: number, w: number, i: number) {
   panel(k, edge, 1.386, 0.023, 0.14, 1.72, '#ecccb0', 0.96, 0.52)
   panel(k, edge - s * 0.074, 1.386, 0.031, 0.014, 1.72, brass)
   const rail = 0.805 + 0.105 * (i % 4)
-  k.box(x, rail, 0.048, w - 0.12, 0.068, 0.055, '#e3ccb2')
+  k.box(x, rail, 0.048, w - 0.098, 0.068, 0.055, '#e3ccb2')
   panel(k, x, rail + 0.026, 0.078, w - 0.12, 0.013, brass)
   k.box(x, 2.809, 0.049, w - 0.126, 0.042, 0.058, '#46332a')
   for (const t of wide ? [-0.225, 0.241] : [0.08]) {
@@ -284,6 +245,18 @@ function showcase(k: Kit, x: number, w: number, i: number) {
       panel(k, u + d * 0.051, rail + 0.312, 0.097, 0.01, 0.08, '#eac681')
       k.ball(u + d * 0.051, rail + 0.266, 0.095, 0.016, 0.024, 0.012, '#f1d8af')
     }
+  }
+}
+
+function showcase(k: Kit, x: number, w: number, i: number) {
+  const wide = w > 1.26
+  k.at(0, 0, -0.314, 0, () => jewellery(k, x, w, i))
+  k.box(x, 0.406, -0.189, w, 0.19, 0.389, paint)
+  k.box(x, 0.494, -0.165, w, 0.042, 0.434, bead)
+  k.box(x, 2.862, -0.164, w, 0.109, 0.502, bead)
+  for (const s of [-1, 1]) {
+    k.box(x + s * (w / 2 - 0.047), 1.713, -0.105, 0.073, 2.42, 0.351, paint)
+    k.box(x + s * (w / 2 - 0.083), 1.717, -0.238, 0.018, 2.39, 0.027, brass)
   }
   panel(k, x, 1.713, 0.141, w, 2.42, plate)
   k.box(x, 0.269, 0.064, w, 0.454, 0.124, 'paintedStock:#efdfd6')
@@ -363,9 +336,11 @@ function entrance(k: Kit, w: number) {
   k.box(x, 0.167, 0.149, 1.555, 0.035, 0.309, 'honedStone:#cac6c4')
   k.box(x, 0.25, 0.076, 1.399, 0.142, 0.155, iron)
   k.box(x, 0.32, 0.093, 1.376, 0.029, 0.194, bead)
-  k.box(x, 1.623, 0.029, 1.247, 2.61, 0.054, paint)
+  k.box(x, 0.832, 0.029, 1.247, 1.028, 0.054, paint)
+  k.box(x, 2.603, 0.029, 1.247, 0.652, 0.054, paint)
+  for (const s of [-1, 1]) k.box(x + s * 0.498, 1.812, 0.029, 0.251, 0.944, 0.054, paint)
+  panel(k, x, 1.812, 0.029, 0.751, 0.937, plate)
   k.box(x, 2.429, 0.106, 1.23, 0.084, 0.108, bead)
-  reflection(k, x, 0.751, 1.344, 2.281, 'door', 'streetWindow:#9b7653', 0.071)
   k.sign(x, 2.678, 0.066, 0.941, 0.176, 'ASTRID & MIYU', 'transparent', '#79512c', 0, {
     font: 'Arial',
     border: false,
@@ -396,6 +371,142 @@ function entrance(k: Kit, w: number) {
   }
   k.rod(x - 0.44, 1.226, 0.052, x - 0.44, 1.226, 0.114, 0.02, brass)
   k.ball(x - 0.44, 1.226, 0.124, 0.041, 0.041, 0.046, brass)
+  k.rod(x - 0.44, 1.226, 0.003, x - 0.44, 1.226, -0.061, 0.02, brass)
+  k.ball(x - 0.44, 1.226, -0.069, 0.041, 0.041, 0.046, brass)
+}
+
+const rosewood = '#ab7163'
+const marble = 'honedStone:#f5e6d2'
+const lining = 'render:#f9ddcb'
+
+// A gilded round looking glass over the fitted drawers. The rows of
+// raised pads below it hold pairs of earrings and small pendants.
+function mirrorBay(k: Kit, dark: boolean) {
+  k.box(0, 0.47, 0.265, 1.57, 0.922, 0.523, dark ? rosewood : paint)
+  k.box(0, 0.958, 0.264, 1.61, 0.062, 0.597, marble)
+  for (const y of [0.244, 0.53, 0.816]) {
+    k.box(0, y, 0.534, 1.47, 0.227, 0.028, dark ? '#c3897c' : '#f4c7b9')
+    k.box(0, y + 0.038, 0.568, 0.188, 0.024, 0.036, brass)
+  }
+  k.cyl(0, 1.779, 0.036, 0.507, 0.507, 0.075, brass, 32, Math.PI / 2)
+  k.cyl(0, 1.779, 0.081, 0.476, 0.476, 0.021, 'glass:#a5acae', 32, Math.PI / 2)
+  for (const s of [-1, 1]) {
+    k.box(s * 0.622, 1.763, 0.056, 0.033, 0.677, 0.051, brass)
+    for (const t of [-1, 1]) k.ball(s * 0.622, 1.763 + t * 0.319, 0.093, 0.066, 0.066, 0.066, '!#ffebbd')
+    k.box(s * 0.34, 1.019, 0.302, 0.58, 0.064, 0.383, bead)
+    for (let i = 0; i < 4; i++) {
+      const x = s * 0.34 + (i - 1.5) * 0.132
+      k.box(x, 1.082, 0.276, 0.116, 0.075, 0.222, dark ? '#935e57' : '#edd0b9', 0.22)
+      for (const t of [-1, 1])
+        k.cyl(x + t * 0.024, 1.135, 0.243, 0.012, 0.013, 0.014, dark || i % 2 ? brass : lead, 6)
+    }
+  }
+}
+
+function island(k: Kit) {
+  // Radius ends on a recessed plinth, with low suede stands above.
+  for (const s of [-1, 1]) {
+    k.cyl(s * 0.813, 0.477, 0, 0.481, 0.481, 0.808, '#cf9889', 16)
+    k.cyl(s * 0.813, 0.052, 0, 0.429, 0.429, 0.104, brass, 16)
+    k.cyl(s * 0.813, 0.913, 0, 0.51, 0.51, 0.083, marble, 16)
+  }
+  k.box(0, 0.072, 0, 1.626, 0.144, 0.856, brass)
+  k.box(0, 0.474, 0, 1.626, 0.821, 0.965, '#cf9889')
+  k.box(0, 0.913, 0, 1.626, 0.084, 1.028, marble)
+  for (const s of [-1, 1]) {
+    k.at(0, 0.955, 0, s > 0 ? 0 : Math.PI, () => {
+      k.box(0, 0.035, 0.154, 1.981, 0.071, 0.274, '#f5d9bd')
+      for (let i = 0; i < 4; i++) {
+        const x = (i - 1.5) * 0.465
+        const h = i % 2 ? 0.164 : 0.109
+        k.box(x, (h + 0.071) / 2, 0.149, 0.363, h - 0.071, 0.193, paint)
+        necklace(k, x, h, i % 2 === 1)
+      }
+      for (let i = 0; i < 9; i++) {
+        const x = (i - 4) * 0.19
+        k.box(x, 0.039, 0.391, 0.138, 0.078, 0.131, '#955d55')
+        k.box(x, 0.067, 0.391, 0.142, 0.025, 0.137, i % 3 ? '#e3a997' : brass)
+      }
+    })
+  }
+}
+
+// Consultation table at the far end of Rose Crescent.
+function consultation(k: Kit) {
+  k.cyl(0, 0.384, 0, 0.107, 0.187, 0.768, brass, 12)
+  k.cyl(0, 0.792, 0, 0.587, 0.587, 0.062, marble, 24)
+  k.box(0, 0.841, 0, 0.434, 0.039, 0.363, rosewood)
+  for (let i = 0; i < 5; i++) k.box(0, 0.864, (i - 2) * 0.061, 0.353, 0.009, 0.012, i % 2 ? lead : brass)
+  for (const s of [-1, 1]) {
+    k.cyl(s * 0.905, 0.221, 0, 0.203, 0.222, 0.442, '#b47762', 12)
+    k.cyl(s * 0.905, 0.463, 0, 0.241, 0.241, 0.098, '#efb9ac', 12)
+    k.cyl(s * 0.905, 0.055, 0, 0.232, 0.232, 0.108, brass, 12)
+  }
+}
+
+function boutique(k: Kit) {
+  // In the coordinate system of Rose Crescent the rear party line
+  // steps in by 3.35 m. Close off the narrow tail beyond the last bay.
+  // Fan the floor and ceiling from the inside corner of that L.
+  const outline = [
+    [4.284, -5.402],
+    [4.159, -8.75],
+    [-0.426, -9.113],
+    [-1.436, -1.663],
+    [0, 0],
+    [11.47, 0],
+    [11.322, -3.799],
+  ]
+  const floor = 0.334
+  for (let i = 1; i + 1 < outline.length; i++) {
+    const [a, b] = outline[0],
+      [x, z] = outline[i],
+      [u, v] = outline[i + 1]
+    k.tri([a, floor, b], [x, floor, z], [u, floor, v], 'honedStone:#debea0')
+    k.tri([a, soffit, b], [u, soffit, v], [x, soffit, z], '#f5e9dd')
+  }
+  for (const i of [0, 1, 5, 6]) {
+    const [x, z] = outline[i],
+      [u, v] = outline[(i + 1) % outline.length]
+    const w = Math.hypot(u - x, v - z)
+    k.at((x + u) / 2, floor, (z + v) / 2, Math.atan2(v - z, x - u), () => {
+      // The room lining stands just in front of the shared party wall.
+      k.box(0, 1.299, 0.239, w, 2.611, 0.101, lining)
+      k.box(0, 0.071, 0.292, w, 0.142, 0.046, rosewood)
+      if (i === 1 || i === 6) {
+        for (const s of [-1, 1]) k.at(s * (i === 1 ? 0.932 : 2.172), 0, 0.289, 0, () => mirrorBay(k, s > 0))
+      }
+      if (i === 6) {
+        k.sign(0, 1.873, 0.312, 2.156, 0.227, 'ASTRID & MIYU', 'transparent', '#875238', 0, {
+          font: 'Arial',
+          weight: 700,
+          tracking: 0.093,
+          border: false,
+        })
+        k.box(0, 0.488, 1.74, 2.079, 0.976, 0.619, rosewood)
+        k.box(0, 1.003, 1.74, 2.139, 0.065, 0.695, marble)
+        k.box(-0.437, 1.209, 1.711, 0.375, 0.301, 0.067, lead, 0.184)
+        for (let j = 0; j < 3; j++) {
+          const a = 0.294 + j * 0.217
+          k.box(a, 1.169, 1.704, 0.198, 0.267, 0.143, j === 1 ? white : paint)
+          for (const d of [-1, 1]) k.rod(a + d * 0.053, 1.302, 1.738, a, 1.37, 1.738, 0.007, brass, 5)
+        }
+      }
+    })
+  }
+  k.at(1.615, floor, -5.126, Math.PI / 2, () => island(k))
+  k.at(9.247, floor, -1.844, -0.184, () => consultation(k))
+  for (const [x, z] of [
+    [1.61, -4.129],
+    [1.61, -6.223],
+    [4.33, -1.916],
+    [6.31, -1.948],
+    [9.24, -1.844],
+  ]) {
+    k.rod(x, soffit, z, x, 2.565, z, 0.012, brass, 6)
+    k.cyl(x, 2.521, z, 0.065, 0.13, 0.121, brass, 12)
+    k.ball(x, 2.418, z, 0.113, 0.117, 0.113, '!#ffebc2')
+  }
 }
 
 function rainwater(k: Kit, top: number) {
@@ -438,7 +549,10 @@ export function trinity9(k: Kit, w: number, top: number) {
   k.at(tip, 0, 0, turn, () => {
     upper(k, rose + after, top, true)
     rainwater(k, top)
-    k.at(after, 0, 0, 0, () => cases(k, rose, true))
+    k.at(after, 0, 0, 0, () => {
+      cases(k, rose, true)
+      boutique(k)
+    })
     blade(k, rose + after - 0.737, 4.689)
   })
 }

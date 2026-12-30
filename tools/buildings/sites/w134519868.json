@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Copper Kettle",
@@ -7,12 +8,14 @@
       "windows": "Whn64, 30 September 2023. A narrow bay and a larger window with four divided transoms sit beneath separate scalloped blue blinds. Tables, chairs, shelves and brass fittings show through the glass. Three tall sashes with splayed brick heads sit below a row of shorter sashes and a pale attic. A square hopper marks the south end."
     }
   ],
-  "lastVerified": "2026-12-29",
+  "lastVerified": "2026-12-30",
   "issues": [
     "The café entrance marked 4 is on the adjoining white range w134519859. The model places Nomads on the angled southern end of w134519870. The wub’s photograph of 14 March 2024 shows one more window axis over that shop and a continuous cornice above the two businesses (https://commons.wikimedia.org/wiki/File:4,_4A_And_5,_King%27s_Parade.jpg).",
-    "The bay widths, contrasts in the weathered stock, stack position, scroll bracket, window reveals and degree of opening of the blinds are estimates. Reflections and seated visitors obscure much of the interior. The shallow furnishings are illustrative and the signs reflect the dates of the photographs."
+    "The bay widths, contrasts in the weathered stock, stack position, scroll bracket, window reveals and degree of opening of the blinds are estimates. Reflections and seated visitors obscure much of the interior. The signs reflect the dates of the photographs.",
+    "The smaller window looks toward a serving counter and shelves, with a tall planter and additional tables in the wider bay. The room depth of 5.7 m, layout, coffee machine and width of the opening into the adjoining dining room on w134519859 are estimates."
   ],
   "photoViews": [
+    "commons-138337812#shop-windows-04/copper-kettle",
     "commons-146383276#finishes/xb-join",
     "commons-146383276#highstreets/hu-parade",
     "commons-146383276#highstreets/hu-parade-4x"

@@ -239,6 +239,42 @@
         }
       ],
       "review": "s-waterstones"
+    },
+    "shop-windows-04/waterstones": {
+      "name": "Waterstones, 22 Sidney Street",
+      "targets": [
+        "w135595983"
+      ],
+      "cameraBlock": "B498",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [208.6,-253.18],
+        "view": [217.4991869381244,-259.6456377752172],
+        "heading": 54,
+        "pitch": 0.162,
+        "vfov": 71.81999999999998,
+        "zoom": 1.0596312499951195,
+        "viewSize": [960,720],
+        "eyeY": 4.847103561460972
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "58a7e2909a458031bf0c3dda0bb7b83d658272caaa341838fd692efe7d5fdb8c",
+          "absoluteEye": 4.847103561460972,
+          "at": "2026-12-30T21:38:44.181Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9762f8a34b89a887d6752fd8f59dd05bd73818475c3daebcb9d198b6825e553f",
+          "absoluteEye": 4.847103561460972,
+          "at": "2026-12-30T21:43:20.169Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2018 street view shows the chequered tiles and timber shopfront. The closer Flip Flops Included photos show the curved windows, glazed door pairs and New & Reviewed display. Recess depth, fittings and extent of the sales floor are estimates."
+      }
     }
   }
 }

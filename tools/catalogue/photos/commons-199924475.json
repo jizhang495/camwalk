@@ -236,6 +236,42 @@
           "at": "2026-12-28T21:41:58.454Z"
         }
       ]
+    },
+    "shop-windows-04/toast-trinity": {
+      "name": "TOAST, 19 Trinity Street",
+      "targets": [
+        "w1288648573"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [45.02,-320.81],
+        "view": [50.87676451073719,-330.121192698348],
+        "heading": 32.170000000000016,
+        "pitch": 0.3158,
+        "vfov": 60.60999999999999,
+        "zoom": 1.312859740160293,
+        "viewSize": [960,640],
+        "eyeY": 5.686295892377498
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b91c9881d3e37e59d645456c5e4f914c584297ee982bd5e6b02ca90ca97105b8",
+          "absoluteEye": 5.686295892377498,
+          "at": "2026-12-30T21:39:14.906Z"
+        },
+        {
+          "version": "after",
+          "sha256": "063a63eb28a70e54d3497464fc6d2c9bf59f4a101c8dd01f802bf91e0f540c00",
+          "absoluteEye": 5.686295892377498,
+          "at": "2026-12-30T21:44:03.149Z"
+        }
+      ],
+      "review": {
+        "observation": "Three timber arches, folded stock on the left, hanging pale garments on the right and a tiled threshold. The closed leaf, room plan, lamps and stock are estimates."
+      }
     }
   }
 }

@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Copper Kettle",
@@ -10,12 +11,14 @@
   "issues": [
     "The camera looks at no. 3, near the join with no. 4 on w134519868. The café spans both numbers.",
     "Frontage follows Whn64’s photograph of 30 September 2023 (https://commons.wikimedia.org/wiki/File:Cambridge_-_3,_King%27s_Parade_-_20230930072902.jpg). The depth of the ironwork and mouldings, paint colours, chairs and pictures behind the reflections are estimates.",
-    "The adjacent café bay in Whn64’s photograph of the same date (https://commons.wikimedia.org/wiki/File:Cambridge_-_4,_4A_And_5,_King%27s_Parade_-_20230930072832.jpg) informs the interior fittings. Placement of the brass light, trailing plant and shelves in this bay is approximate."
+    "The adjacent café bay in Whn64’s photograph of the same date (https://commons.wikimedia.org/wiki/File:Cambridge_-_4,_4A_And_5,_King%27s_Parade_-_20230930072832.jpg) informs the interior fittings. Placement of the brass light, trailing plant and shelves in this bay is approximate.",
+    "The glazed door and broad window now look into a dining room with framed pictures, banquette seating and timber chairs. The 5.7 m depth, table spacing and opening into the adjoining café bay on w134519868 are estimated. The private green door is separate."
   ],
-  "lastVerified": "2026-12-28",
+  "lastVerified": "2026-12-30",
   "photoViews": [
     "commons-138337812#architecture/r-kettle",
     "commons-138337812#architecture/r-kettle-step-r",
-    "commons-138337812#finishes/r-kettle-step-r"
+    "commons-138337812#finishes/r-kettle-step-r",
+    "commons-138337812#shop-windows-04/copper-kettle"
   ]
 }

@@ -1,10 +1,11 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Sweaty Betty",
       "address": "38 Trinity Street, Cambridge",
       "source": "https://www.sweatybetty.com/eu/shop-details/cambridge-024",
-      "windows": "Smb1001’s 17 September 2022 view shows the south display turning towards Trinity Lane, the recessed shop entrance and three leaded fanlights. The light above the door has a stepped motif. Two rows of three six-over-six sashes sit under splayed red brick heads. The lower iron guards have crossed bars. The upper guards have parallel bars. The photograph is a modelling reference credited in client/public/trinity/credits.html."
+      "windows": "Smb1001’s 17 September 2022 view shows the south display turning towards Trinity Lane, the recessed shop entrance and three leaded fanlights. The light above the door has a stepped motif. The tiled entry separates a large pink and navy campaign display from the dressed figures on the right. Two rows of three six-over-six sashes sit under splayed red brick heads. The lower iron guards have crossed bars. The upper guards have parallel bars. The photograph is a modelling reference credited in client/public/trinity/credits.html."
     },
     {
       "name": "Richardson Candle",
@@ -14,12 +15,13 @@
     }
   ],
   "issues": [
-    "The offsets, lobby depth, profiles, lamp projection and colours are estimates. The 2022 view has strong sunlight above and shadow below. The shallow running kit displays are illustrative.",
+    "The offsets, lobby depth, profiles, lamp projection and colours are estimates. The 2022 view has strong sunlight above and shadow below. The closed glazed leaf, 5.88 m room depth, wall rails, island and till are estimates. A dressed mannequin and pink fabric stand in for the photographed campaign.",
     "The doorway on Trinity Lane is built on the coincident edge of w680923107, using Jo Edkins’ view from 23 July 2019."
   ],
   "lastVerified": "2026-12-21",
   "photoViews": [
     "commons-123086208#cambridgewalks/jx-tr38",
-    "commons-123086208#cambridgewalks/jx-tr38-4x"
+    "commons-123086208#cambridgewalks/jx-tr38-4x",
+    "commons-123086208#shop-windows-04/sweaty-betty"
   ]
 }

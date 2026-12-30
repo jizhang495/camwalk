@@ -172,6 +172,42 @@
         }
       ],
       "review": "hu-tr33"
+    },
+    "shop-windows-04/jacks-trinity": {
+      "name": "Jacks On Trinity, 33–34 Trinity Street",
+      "targets": [
+        "w1288738595"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [52.72,-283.32],
+        "view": [43.51559255195142,-277.29680454158193],
+        "heading": 236.79999999999995,
+        "pitch": 0.542,
+        "vfov": 89.16,
+        "zoom": 0.7786598665059812,
+        "viewSize": [778,1040],
+        "eyeY": 5.769949264209745
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aa6fd093b01e4f205933ef4a164685f2c42eaf7abd5bf9c94fbaf5326be23258",
+          "absoluteEye": 5.769949264209745,
+          "at": "2026-12-30T21:38:55.675Z"
+        },
+        {
+          "version": "after",
+          "sha256": "48c35519c33955afab050039ad712f57b518f46669e1b8ee72453bd67c42530e",
+          "absoluteEye": 5.769949264209745,
+          "at": "2026-12-30T21:43:45.753Z"
+        }
+      ],
+      "review": {
+        "observation": "Both display bays flank a single recessed entrance at No. 34. Glass leaf, furnishings beyond the bunting and room depth are estimated."
+      }
     }
   }
 }

@@ -1,17 +1,26 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Wasabi",
       "address": "23–23A Petty Cury",
       "source": "https://www.wasabi.uk.com/locations/"
+    },
+    {
+      "name": "Wasabi corner entrance and ground floor",
+      "address": "23–23A Petty Cury",
+      "source": "https://commons.wikimedia.org/wiki/File:Wasabi_sushi_%5E_bento_-_geograph.org.uk_-_4630959.jpg",
+      "windows": "Hugh Venables’ 19 August 2015 photograph shows a glass entrance across the chamfer, five broad panes on Sidney Street and a separate arched timber door on the right. Five pendants hang over the window bar, with the circular sushi sign at the far end. An illuminated wordmark flanked by green dots, stocked cases and a suspended menu are visible beyond the bar."
     }
   ],
   "issues": [
-    "The corner is modelled as one opening across the two numbers. The shop at Station Square has a separate address."
+    "The corner is modelled as one opening across the two numbers. The shop at Station Square has a separate address.",
+    "The glass door hardware, four Petty Cury panes, stool count, stock and service layout are estimates. The back wall follows the party line about 7–10 m behind Sidney Street. Only the ground-floor sales room is modelled. The shop remains closed to players."
   ],
-  "lastVerified": "2026-12-18",
+  "lastVerified": "2026-12-30",
   "photoViews": [
     "commons-130675477#architecture/r-wasabi",
-    "commons-130675477#architecture/r-wasabi-step-r"
+    "commons-130675477#architecture/r-wasabi-step-r",
+    "commons-130675477#shop-windows-04/wasabi"
   ]
 }

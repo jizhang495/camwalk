@@ -1,7 +1,9 @@
 import { rng } from '../art/pixel'
 import { masonry, opening, panel, stroke, type Opening, type Point } from './blocks/botolphMasonry'
 import { collegeGlazing } from './blocks/collegeGlazing'
+import type { ShopOpening } from './blocks/shopBacking'
 import type { Kit } from './kit'
+import { millRoom } from './millRoom'
 import { leafCard } from './plants'
 import { windowGlass } from './wallPanel'
 
@@ -17,26 +19,14 @@ const reveal = 0.091
 const glass = front - reveal
 const sides = [-1, 1]
 
-// Warm points visible beyond the dark lower sashes, especially in the
-// corner bay. The lamps, timber rail and side lining are shallow estimates.
-function barWindow(k: Kit, o: Opening, seed: number) {
-  const { x, w, sill, head } = o
-  const y = (sill + head) / 2,
-    h = head - sill
-  panel(k, x, y, 0.008, w, h, seed % 2 ? '#29221d' : '#282526', 0.56, 1)
-  const jamb = x + (seed % 2 ? 1 : -1) * w * 0.377
-  k.box(jamb, y, 0.019, 0.043, h, 0.013, '#615549')
-  k.box(x, sill + 0.284, 0.023, w - 0.067, 0.041, 0.025, '#614735')
-  if (seed % 2) {
-    const u = x + w * (seed === 3 ? 0.195 : -0.252)
-    const centre = head - 0.542
-    k.box(u, (head + centre) / 2, 0.02, 0.012, head - centre, 0.016, '#73604e')
-    k.box(u, centre, 0.024, 0.141, 0.03, 0.023, '#826742')
-    for (const s of sides) k.box(u + s * 0.049, centre + 0.032, 0.026, 0.026, 0.055, 0.021, '!#efb77c')
-    k.box(u, y - 0.114, 0.026, 0.024, 0.072, 0.018, '!#84512b')
-  }
-  panel(k, x, y, 0.046, w, h, 'plateGlass:#756d64')
-}
+const pane = 'plateGlass:#9badaf'
+
+// Keep the eastern neighbour and the stand-alone shell opaque. MillLane
+// paints both faces in the district, from the same datum as the building.
+export const millShopOpenings: ShopOpening[] = [
+  { from: [-72.54, 270.6], to: [-98.64, 277.88], span: [0.457, 0.962], head: 3.07, districtOnly: true },
+  { from: [-98.64, 277.88], to: [-95.23, 288.52], span: [0.14, 0.806], head: 3.07, districtOnly: true },
+]
 
 function sash(k: Kit, o: Opening, seed: number, light: boolean, small = false) {
   const { x, sill, head, w } = o
@@ -49,7 +39,11 @@ function sash(k: Kit, o: Opening, seed: number, light: boolean, small = false) {
       seed,
       curtain: small ? 'none' : seed % 3 ? 'open' : 'parted',
     })
-  } else barWindow(k, o, seed)
+  } else {
+    panel(k, x, y, 0.046, w - 0.08, h - 0.081, pane)
+    k.box(x, sill + 0.014, -0.121, w + 0.123, 0.059, 0.323, '#613e2c')
+    for (const s of sides) k.box(x + (s * (w - 0.043)) / 2, y, -0.108, 0.05, h, 0.269, '#4e4137')
+  }
   for (const s of sides) {
     const z = glass + (s > 0 ? 0.027 : 0.009) + (light ? 0 : 0.019)
     const mid = y + (s * (h - 0.08)) / 4
@@ -205,6 +199,23 @@ export function millFront(k: Kit, w: number, north: boolean, door: Opening) {
       finish
     )
   })
+  // Give the exterior masonry a plaster face and deep reveals inside.
+  // The wall across the corner follows Granta Place's slightly oblique plan.
+  const start = north ? w * 0.457 : 0.21
+  const end = north ? w - 0.21 : 10.81
+  const centre = (start + end) / 2
+  const openings = [...low, ...doors]
+    .filter((o) => o.x > start)
+    .map((o) => ({
+      ...o,
+      x: centre - o.x,
+      sill: o === door ? 0.275 : o.sill,
+      depth: 0.248,
+    }))
+  k.at(centre, 0, -0.224, Math.PI, () =>
+    masonry(k, end - start, 0.275, 3.18, 'render:#d6bd9c', openings, '#8c755f')
+  )
+  if (north) k.at(door.x, 0.275, 0, 0, () => millRoom(k))
   low.forEach((o, i) => sash(k, o, i, false))
   high.forEach((o, i) => sash(k, o, i + 3, true, o.w < 0.8))
 
@@ -297,7 +308,10 @@ export function millBoard(k: Kit) {
 // of the entrance are left plain, with no assumed use or lettering.
 export function millDoor(k: Kit, x: number, w: number, base: number, head: number, glazed = true) {
   const h = head - base
-  k.box(x, base + h / 2, 0.029, w, h, 0.039, '#464442')
+  const a = base + h * 0.33,
+    b = head - 0.428
+  const lower = glazed ? a : head
+  k.box(x, (base + lower) / 2, 0.029, w, lower - base, 0.039, '#464442')
   for (const s of sides) {
     panel(k, x + s * w * 0.215, base + h * 0.145, 0.053, w * 0.36, h * 0.204, '#302f31')
     k.box(x + s * w * 0.215, base + h * 0.252, 0.064, w * 0.37, 0.022, 0.03, '#605c54')
@@ -307,12 +321,19 @@ export function millDoor(k: Kit, x: number, w: number, base: number, head: numbe
     k.box(x, base + 0.94, 0.065, 0.264, 0.044, 0.044, 'metal:#877252')
     return
   }
-  const a = base + h * 0.33,
-    b = head - 0.428
-  windowGlass(k, x, head - 0.154, 0.061, w - 0.088, 0.305, 0, true, 'glass:#302c29')
-  windowGlass(k, x, (a + b) / 2, 0.063, w - 0.225, b - a, 0, true, 'glass:#333438')
-  for (const s of sides) k.box(x + s * w * 0.131, (a + b) / 2, 0.076, 0.023, b - a, 0.021, '#645e54')
-  for (let i = 1; i < 4; i++) k.box(x, a + ((b - a) * i) / 4, 0.078, w - 0.212, 0.022, 0.025, '#645e54')
+  for (const s of sides) {
+    k.box(x + s * (w / 2 - 0.056), (a + b) / 2, 0.029, 0.113, b - a, 0.062, '#464442')
+    k.box(x + s * (w / 2 - 0.022), head - 0.153, 0.029, 0.045, 0.307, 0.063, '#393638')
+    k.box(x + s * (w / 2 - 0.014), (head + base) / 2, -0.106, 0.033, h, 0.231, '#554436')
+  }
+  k.box(x, b + 0.061, 0.028, w, 0.122, 0.065, '#464442')
+  k.box(x, head - 0.018, 0.032, w, 0.038, 0.068, '#343033')
+  k.box(x, a - 0.021, 0.032, w, 0.059, 0.069, '#655746')
+  k.rod(x - w / 2 + 0.103, 1.21, -0.035, x - w / 2 + 0.103, 1.44, -0.035, 0.019, 'metal:#b68953')
+  panel(k, x, head - 0.154, 0.035, w - 0.088, 0.305, pane)
+  panel(k, x, (a + b) / 2, 0.044, w - 0.225, b - a, pane)
+  for (const s of sides) k.box(x + s * w * 0.131, (a + b) / 2, 0.053, 0.023, b - a, 0.055, '#645e54')
+  for (let i = 1; i < 4; i++) k.box(x, a + ((b - a) * i) / 4, 0.053, w - 0.212, 0.022, 0.059, '#645e54')
 }
 
 // Cup petals towards the viewer along a short trumpet. The shaded throat

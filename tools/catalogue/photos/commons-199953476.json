@@ -1,0 +1,51 @@
+{
+  "id": "commons-199953476",
+  "url": "https://commons.wikimedia.org/wiki/File:1356545_II_32,_TRINITY_STREET_Cambridge_20260523_0003.jpg",
+  "page": 199953476,
+  "photographer": "Tilman2007",
+  "date": "2026-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "cadda6333ef6d032aeefc43a8d6aa0c9f1bca10292d588007084695748ec468f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/1356545_II_32%2C_TRINITY_STREET_Cambridge_20260523_0003.jpg/960px-1356545_II_32%2C_TRINITY_STREET_Cambridge_20260523_0003.jpg",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "shop-windows-04/monsoon": {
+      "name": "Monsoon, 32 Trinity Street",
+      "targets": [
+        "w1288738586"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "This is the 960 px Commons version of the same uncropped source used for the original review.",
+      "camera": {
+        "pos": [53.53,-291.45],
+        "view": [48.58,-288.55],
+        "heading": 239.63572899983987,
+        "pitch": 0.47,
+        "vfov": 88.21167890794507,
+        "zoom": 0.791658562867377,
+        "viewSize": [694,1040],
+        "eyeY": 5.76
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "296d03db224080d7268382607d1073ffe891fbd3d90c8f412bdb4dc488da72e0",
+          "absoluteEye": 5.76,
+          "at": "2026-12-30T21:47:25.422Z"
+        },
+        {
+          "version": "after",
+          "sha256": "15f0b6f00317698e479dfbc841e93894e87fce7aaf7173f1c426b72b6bfa1046",
+          "absoluteEye": 5.76,
+          "at": "2026-12-30T21:48:22.119Z"
+        }
+      ],
+      "review": {
+        "observation": "The two glass cases, lit arches, orange recess, sign and rails follow the May 2026 photograph. Glazed leaves, stock and rear layout are estimates. Street framing approximates the corrected verticals."
+      }
+    }
+  }
+}

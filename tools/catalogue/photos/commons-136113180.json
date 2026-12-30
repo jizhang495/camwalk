@@ -233,6 +233,42 @@
           "at": "2026-12-28T21:42:13.741Z"
         }
       ]
+    },
+    "shop-windows-04/heffers": {
+      "name": "Heffers Bookshop, 20 Trinity Street",
+      "targets": [
+        "w1288648577"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [44.9,-324.73],
+        "view": [50.351712922529565,-334.2839953009369],
+        "heading": 29.70999999999998,
+        "pitch": 0.04,
+        "vfov": 47.03,
+        "zoom": 1.7634685890309933,
+        "viewSize": [960,710],
+        "eyeY": 5.656445962719274
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1ceb5ca181575c6ceaca5ee9c829fc645b9d4c48c0bb790f1d5d93121340df44",
+          "absoluteEye": 5.656445962719274,
+          "at": "2026-12-30T21:39:17.033Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b43f1a9091c11ea6308c478edfacdd45f3691cac41c7f981630fedeba74efa16",
+          "absoluteEye": 5.656445962719274,
+          "at": "2026-12-30T21:44:05.236Z"
+        }
+      ],
+      "review": {
+        "observation": "The two north windows, recessed glazed doorway and three south windows follow the photograph. The blue fascia, low stands and plants follow Tilman2007’s May 2026 views. The front room, table placement, section signs and changing titles are estimates."
+      }
     }
   }
 }

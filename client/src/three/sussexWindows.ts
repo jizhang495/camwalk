@@ -15,7 +15,104 @@ const brass = 'metal:#caa365',
 const bronze = 'enamel:#493e38',
   ecco = { border: false, font: 'Arial, sans-serif', weight: 600, height: 1.02, pixelsPerMetre: 360 }
 
+// Leather and trainer profiles share a sole. A sloping vamp and the
+// contrasting heel collar make the pairs legible through the bronze frames.
+function shoe(k: Kit, x: number, y: number, z: number, facing: number, style: number) {
+  const tone = ['#b87848', '#494343', '#eee3ce', '#9b5b46', '#41516a', '#c49e76'][style % 6]
+  const sole = style % 3 ? '#efebe0' : '#372b24'
+  k.box(x, y + 0.018, z, 0.302, 0.036, 0.116, sole)
+  k.box(x, y + 0.056, z, 0.288, 0.057, 0.107, tone)
+  k.box(x - facing * 0.047, y + 0.097, z, 0.173, 0.056, 0.101, tone, 0, 0, -facing * 0.235)
+  k.box(x - facing * 0.106, y + 0.136, z, 0.079, 0.021, 0.087, '#423933')
+}
+
+// The chamfer and its two long glazed returns enclose a single showroom.
+// In entrance space the party line follows the end of Bubble Pop and
+// cuts back to meet the final pier on Sussex Street.
+function eccoRoom(k: Kit) {
+  const cream = '!#e2d1b7',
+    ash = '#aa7955'
+  const outline = [
+    [-2.847, 0],
+    [2.847, 0],
+    [12.005, -4.412],
+    [10.66, -6.93],
+    [-2.575, -7.42],
+  ]
+  for (let i = 0; i < outline.length; i++) {
+    const [x, z] = outline[i],
+      [u, v] = outline[(i + 1) % outline.length]
+    k.tri([3, 0.057, -3.62], [x, 0.057, z], [u, 0.057, v], 'honedStone:#c6b49b')
+    k.tri([3, 3.09, -3.62], [u, 3.09, v], [x, 3.09, z], '!#d7c5aa')
+  }
+  k.box(11.309, 1.557, -5.683, 2.866, 3.101, 0.095, cream, 0, -1.08)
+  k.box(0, 0.063, -0.623, 2.807, 0.012, 1.244, '#625747')
+  k.box(0, 0.051, 0.102, 3.015, 0.025, 0.211, bronze)
+
+  // Backlit display bays alternate with shoe boxes and an ash till surround.
+  k.at(4.045, 0, -7.152, -0.037, () => {
+    k.box(0, 1.555, 0, 13.273, 3.11, 0.135, cream)
+    k.box(0, 0.324, 0.23, 13.16, 0.539, 0.375, ash)
+    k.box(-0.52, 1.782, 0.115, 2.958, 2.543, 0.131, ink)
+    k.sign(-0.52, 2.053, 0.188, 1.573, 0.56, 'ecco', 'transparent', '#fff3db', 0, ecco)
+    k.box(-0.52, 0.535, 1.571, 2.28, 0.959, 0.702, ash)
+    k.box(-0.52, 1.025, 1.571, 2.36, 0.069, 0.766, '#ece2cd')
+    k.box(-0.987, 1.143, 1.584, 0.103, 0.176, 0.156, ink)
+    k.box(-0.987, 1.342, 1.584, 0.391, 0.247, 0.061, ink, -0.137)
+    for (const [i, x] of [-5.445, -3.198, 2.141, 4.45].entries()) {
+      k.box(x, 1.53, 0.096, 2.157, 2.818, 0.049, i % 2 ? '!#c2a17d' : '!#dac0a0')
+      for (let j = 0; j < 5; j++) {
+        const y = 0.618 + 0.399 * j
+        k.box(x, y, 0.278, 2.115, 0.044, 0.333, ash)
+        k.box(x, y - 0.025, 0.428, 2.045, 0.016, 0.018, 'light:#ffda99')
+        if (j === 0) {
+          for (let n = 0; n < 5; n++) {
+            const u = x + (n - 2) * 0.392
+            k.box(u, y + 0.108, 0.291, 0.376, 0.172, 0.247, (n + i) % 2 ? '#746150' : '#d7c4ae')
+            k.box(u, y + 0.108, 0.416, 0.109, 0.064, 0.009, '#f1e3d2')
+          }
+        } else {
+          for (const n of [-1, 0, 1]) shoe(k, x + n * 0.626, y + 0.022, 0.322, i % 2 ? 1 : -1, j + i * 3 + n)
+        }
+      }
+    }
+  })
+  // Short benches to try on shoes, with the low feature table towards Sussex.
+  for (const [x, z, r] of [
+    [-0.91, -4.48, -0.32],
+    [1.24, -3.41, 1.07],
+    [7.12, -5.176, 0.27],
+  ]) {
+    k.at(x, 0.057, z, r, () => {
+      for (const side of [-1, 1]) k.box(side * 0.603, 0.19, 0, 0.064, 0.38, 0.465, oak)
+      k.box(0, 0.372, 0, 1.49, 0.073, 0.567, ash)
+      k.box(0, 0.457, 0, 1.463, 0.111, 0.561, '#91614e')
+    })
+  }
+  k.at(4.108, 0.057, -3.417, 0.397, () => {
+    k.box(0, 0.368, 0, 1.886, 0.736, 0.793, ash)
+    k.box(0, 0.751, 0, 2.018, 0.081, 0.878, cream)
+    k.box(0, 0.87, -0.202, 1.88, 0.16, 0.37, oak)
+    for (const d of [-1, 1])
+      for (const i of [-1, 0, 1]) shoe(k, i * 0.58, d > 0 ? 0.792 : 0.951, d * 0.201, d, 3 + d + i)
+  })
+  for (const [x, z, w] of [
+    [0.12, -1.99, 4.496],
+    [1.452, -5.677, 7.213],
+    [6.882, -5.83, 3.242],
+    [5.658, -2.862, 2.16],
+  ]) {
+    k.box(x, 3.042, z, w, 0.106, 0.107, ink)
+    for (let i = 0; i < 4; i++) {
+      const u = x + (i - 1.5) * w * 0.279
+      k.cyl(u, 2.916, z, 0.065, 0.084, 0.174, ink, 8, 0.37)
+      k.cyl(u, 2.835, z - 0.032, 0.08, 0.08, 0.012, 'light:#ffebc5', 8, 0.37)
+    }
+  }
+}
+
 export function montaguEntrance(k: Kit, w: number) {
+  eccoRoom(k)
   const opening = w * 0.529,
     pier = (w - opening) / 2
   k.box(0, 3.918, 0.125, w, 0.737, 0.284, stone)
@@ -34,9 +131,7 @@ export function montaguEntrance(k: Kit, w: number) {
   // behind the fascia are estimates, without the former café's posters.
   k.box(0, 3.022, 0.073, opening, 1.084, 0.098, ink)
   k.sign(0, 3.024, 0.128, 1.667, 0.607, 'ecco', 'transparent', '#fcfaf0', 0, ecco)
-  k.box(0, 1.264, 0.036, opening, 2.448, 0.042, '#4c3630')
-  k.box(0, 1.389, 0.067, 0.853, 2.041, 0.016, '#271f21')
-  k.box(0, 2.319, 0.109, opening - 0.274, 0.041, 0.072, 'light:#ffdaa0')
+  k.box(0, 2.461, -0.074, opening - 0.274, 0.041, 0.166, 'light:#ffdaa0')
   for (const s of [-1, 1]) {
     const x = (s * (opening + pier)) / 2,
       u = s * opening * 0.25
@@ -49,37 +144,13 @@ export function montaguEntrance(k: Kit, w: number) {
     k.box(x, 3.48, 0.155, pier + 0.092, 0.144, 0.365, stone)
     k.box(x, 3.586, 0.174, pier + 0.178, 0.089, 0.393, shadow)
     k.box(s * (w / 2 - 0.088), 3.991, 0.231, 0.192, 0.373, 0.182, stone)
-    // A glimpse of the lit display racks beyond the two door leaves.
-    k.box(s * 0.489, 1.348, 0.089, 0.045, 1.853, 0.052, oak)
-    for (let i = 0; i < 4; i++) {
-      const v = 0.598 + i * 0.413,
-        p = u + s * 0.173
-      k.box(p, v, 0.101, 0.854, 0.032, 0.081, oak)
-      k.box(p, v - 0.026, 0.124, 0.76, 0.014, 0.019, 'light:#d4a163')
-      for (const d of [-1, 1]) {
-        const t = p + d * 0.193
-        k.box(t, v + 0.032, 0.102, 0.302, 0.032, 0.071, '#e7d7b9')
-        k.box(
-          t + 0.021 * s,
-          v + 0.079,
-          0.1,
-          0.267,
-          0.062,
-          0.064,
-          (i + d + s) % 3 ? '#b2724c' : '#463331',
-          0,
-          0,
-          0.138 * s
-        )
-      }
-    }
     k.box(u, 0.236, 0.155, opening / 2, 0.399, 0.072, bronze)
     k.box(u, 0.127, 0.195, opening / 2 - 0.042, 0.132, 0.022, brass)
     for (const d of [-1, 1]) k.box(u + d * (opening / 4 - 0.05), 1.317, 0.162, 0.102, 2.376, 0.101, bronze)
     k.box(u, 2.458, 0.154, opening / 2, 0.092, 0.114, bronze)
     k.box(u, 1.421, 0.179, opening / 2 - 0.2, 1.981, 0.004, 'plateGlass:#b9c0bb')
-    k.rod(s * 0.13, 0.797, 0.247, s * 0.13, 1.373, 0.247, 0.017, brass)
-    for (const y of [0.837, 1.333]) k.box(s * 0.13, y, 0.203, 0.082, 0.023, 0.097, brass)
+    for (const z of [0.071, 0.247]) k.rod(s * 0.13, 0.797, z, s * 0.13, 1.373, z, 0.017, brass)
+    for (const y of [0.837, 1.333]) k.box(s * 0.13, y, 0.16, 0.082, 0.023, 0.18, brass)
   }
 }
 
@@ -102,7 +173,8 @@ export function montaguWindows(k: Kit, w: number, sussex: boolean) {
     k.box(s * 1.028, 3.893, 0.432, 0.029, 0.038, 0.529, ink)
     k.box(s * 1.028, 3.859, 0.679, 0.115, 0.075, 0.142, ink, -0.537)
   }
-  k.box(0, 1.783, 0.046, width, 2.611, 0.053, 'glass:#826e59')
+  k.box(0, 0.293, -0.206, width, 0.494, 0.513, '#9b7353')
+  k.box(0, 0.542, -0.198, width, 0.042, 0.607, '#d1b18b')
   k.box(0, 0.285, 0.132, width, 0.51, 0.185, bronze)
   for (let i = 0; i <= n; i++) k.box(i * step - width / 2, 1.566, 0.197, 0.079, 3.053, 0.171, bronze)
   for (const y of [0.543, 2.368]) k.box(0, y, 0.205, width, 0.087, 0.17, bronze)
@@ -116,18 +188,24 @@ export function montaguWindows(k: Kit, w: number, sussex: boolean) {
       k.box(x, 0.277 + s * 0.052, 0.24, step - 0.223, 0.021, 0.019, metal)
     }
     k.box(x, 2.824, 0.104, step * 0.79, 0.025, 0.042, 'light:#ffdeb0')
-    // Stepped plinths, shoes in profile and concealed strips under the racks.
-    for (let j = 0; j < 3; j++) {
-      const y = 0.765 + j * 0.439 + (i % 2) * 0.217
-      k.box(x, y, 0.158, step * 0.805, 0.045, 0.158, '#c4996c')
-      k.box(x, y - 0.019, 0.234, step * 0.775, 0.014, 0.016, 'light:#ffd098')
-      for (const s of [-1, 1]) {
-        const u = x + s * step * 0.184,
-          tone = ['#c5895a', '#373239', '#f1e6d5', '#9e5842'][(i + j + s + 1) % 4]
-        k.box(u, y + 0.037, 0.156, 0.303, 0.031, 0.103, j === 1 ? bronze : '#f4ede2')
-        k.box(u - s * 0.029, y + 0.079, 0.156, 0.241, 0.061, 0.094, tone)
-        k.box(u + s * 0.052, y + 0.117, 0.156, 0.173, 0.067, 0.091, tone, 0, 0, 0.291 * s)
-      }
+    // Give the glass a clear gap to the pairs and the end piers.
+    const count = i % 3 === 1 ? 1 : 3
+    const spacing = step * 0.3
+    for (const s of [-1, 1])
+      k.box(
+        x + s * spacing,
+        0.689 + (count - 1) * 0.208,
+        -0.354,
+        0.026,
+        0.267 + (count - 1) * 0.416,
+        0.035,
+        bronze
+      )
+    for (let j = 0; j < count; j++) {
+      const y = 0.8 + j * 0.416
+      k.box(x, y, -0.176, step * 0.805, 0.045, 0.421, '#c4996c')
+      k.box(x, y - 0.019, 0.037, step * 0.775, 0.014, 0.016, 'light:#ffd098')
+      for (const s of [-1, 1]) shoe(k, x + s * step * 0.184, y + 0.0225, -0.109, -s, i + j * 2 + s + 1)
     }
   }
   if (sussex) {

@@ -29,6 +29,10 @@ import { gaultRange, place } from '../../client/src/three/regional/romseyShopsPl
 import { paintGrocerWall, paintSidneyGrocer } from '../../client/src/three/sidneyGrocer'
 import { grocerEntry, grocerExit, grocerRow, grocerYaw } from '../../client/src/three/sidneyGrocerPlan'
 import { supermarket } from '../../client/src/three/sidneySupermarket'
+import { coveredWalk, walks } from '../../client/src/three/coveredWalks'
+import { waterstonesFront, waterstonesOpenings, waterstonesWall } from '../../client/src/three/WaterstonesFront'
+import { trinity27 } from '../../client/src/three/trinity27'
+import { trinityOpenings } from '../../client/src/three/trinityOpenings'
 import { outfitters } from '../../client/src/three/trinityOutfitters'
 import { streetClear, yawOf } from '../../client/src/three/streetPlan'
 
@@ -130,6 +134,43 @@ test('Rohan hangs coats behind its window and leaves the recessed doorway clear'
 test('Angel Court retains its wall when exported without the adjoining Trinity Street shops', () => {
   const { from, to } = angel.shopOpenings[0]
   assert.equal(shopBacking(new Kit('building'), angel.shopOpenings, from, to, 0, 10, '#987654'), false)
+})
+
+test('Jigsaw’s glazed entrances clear both copies of the Angel Court wall', (t) => {
+  const id = 'w1288738591'
+  const openings = trinityOpenings[id]
+  const [{ from, to }] = openings
+  const { w, map } = axes(from, to)
+  const [x, z] = map([w / 2, 0])
+  const yaw = yawOf(from, to)
+  const floor = buildingLevel(id)
+  const through = sightlines(t, (k) => {
+    k.at(x, floor, z, yaw, () => assert.ok(shopBacking(k, openings, from, to, 0, 10, '#987654')))
+    k.at(x, buildingLevel(angel.id), z, yaw, () => {
+      assert.ok(shopBacking(k, angel.shopOpenings, from, to, 0, 10, '#987654'))
+    })
+    k.at(from[0], floor, from[1], yaw, () => trinity27(k, w, surveyHeight(id)!.eaves))
+  })
+  // Two recessed glazed leaves, with a display in between.
+  for (const u of [3.27, 5.18, 6.65]) through(map([u, -1.5]), map([u, 1.2]), floor + 1.64)
+  assert.ok(!clearLanding(map([3.27, 2]), undefined, floor))
+})
+
+test('Waterstones has a shared window through the lower wall and leaves Hobson’s Passage clear', (t) => {
+  const id = 'w135595983'
+  const { mouth, exit } = walks[id]
+  const [from, to] = waterstonesWall
+  const { w, map } = axes(from, to)
+  const floor = buildingLevel(id)
+  const through = sightlines(t, (k) => {
+    k.place(floor, () => {
+      coveredWalk(k, id, '#987654', waterstonesOpenings)
+      k.at(from[0], 0, from[1], yawOf(from, to), () => waterstonesFront(k, w))
+    })
+  })
+  through(map([4.73, -1.3]), map([4.73, 1.6]), floor + 1.42)
+  through(mouth, exit, floor + 1.6, true)
+  assert.ok(streetClear((mouth[0] + exit[0]) / 2, (mouth[1] + exit[1]) / 2, 0.33))
 })
 
 test('Two shops on one wall retain their dividing pier and separate lintels', (t) => {

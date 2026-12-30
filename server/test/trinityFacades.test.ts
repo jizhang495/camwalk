@@ -145,23 +145,29 @@ test('The display at 38 sweeps round Trinity Lane and leaves the recessed door c
   const w = length([41.42, -253.42], [42.92, -259.35])
   trinity38(k, w, surveyHeight('w1288738587')!.eaves)
   const corner = new Map<number, number>()
-  const door: number[] = []
+  const door: Vec2[] = []
   let north = false
   k.visitGeometry({
     instance() {},
     triangle(p, q, r, finish) {
       for (const [x, y, z] of [p, q, r]) {
         const t = x / w
-        if (finish === 'glass' && t > 0.48 && t < 0.66 && y > 0 && y < 2) door.push(z)
-        if (finish !== 'plateGlass' || y < 0.6 || y > 2.4) continue
-        assert.ok(t < 0.47 || t > 0.67)
-        if (t < 0.47) corner.set(t, z)
+        if (finish !== 'plateGlass' || y <= 0 || y > 2.4) continue
+        if (t >= 0.47 && t <= 0.67) {
+          // The door now uses the same transparent glass as the displays.
+          // Only the recessed leaf should cross the width of the lobby.
+          assert.ok(z < 0, 'display glass across the entrance')
+          door.push([x, y])
+        } else if (t < 0.47) corner.set(t, z)
         else north = true
       }
     },
   })
-  assert.ok(north && door.length >= 6)
-  assert.ok(door.every((z) => z > 0.04 && z < 0.06))
+  assert.ok(north)
+  const xs = door.map(([x]) => x)
+  const ys = door.map(([, y]) => y)
+  assert.ok(Math.max(...xs) - Math.min(...xs) > 0.8, 'full-width door glazing')
+  assert.ok(Math.min(...ys) < 0.3 && Math.max(...ys) > 2, 'full-height door glazing')
   const run = [...corner].sort(([a], [b]) => a - b)
   assert.ok(run.length >= 4)
   assert.ok(run[0][1] < 0.08 && run.at(-1)![1] - run[0][1] > 0.14)

@@ -166,6 +166,42 @@
         }
       ],
       "review": "hu-parade"
+    },
+    "shop-windows-04/nomads": {
+      "name": "Nomads, 5 King’s Parade",
+      "targets": [
+        "w134519870"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1.92,-8.01],
+        "view": [11.777093801728556,-12.892386894125096],
+        "heading": 63.64999999999998,
+        "pitch": 0.368,
+        "vfov": 82.85005583292822,
+        "zoom": 0.8695955760117533,
+        "viewSize": [782,1040],
+        "eyeY": 6.468089699745178
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd4aaeecb4b01e3412f10c3983d99dbe86443f1e8049873ced29fdbf39e6f6e6",
+          "absoluteEye": 6.468089699745178,
+          "at": "2026-12-30T21:39:45.730Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d222028f212fdc0285a5cdedb32de696e82dba6bb6d6e59748b4a2571e1ccc7e",
+          "absoluteEye": 6.468089699745178,
+          "at": "2026-12-30T21:44:25.250Z"
+        }
+      ],
+      "review": {
+        "observation": "No. 5 has a left-hand glazed door under a divided fanlight and a fringed textile over the gift display. Room depth, clothing racks, colours and till layout are estimates."
+      }
     }
   }
 }

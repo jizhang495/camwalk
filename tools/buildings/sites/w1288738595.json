@@ -1,21 +1,29 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Jacks on Trinity",
       "address": "34 Trinity Street, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:33_And_34,_Trinity_Street.jpg",
       "windows": "Magnus Manske’s 27 August 2016 view shows the recessed centre entrance, divided transoms, tiled stall risers, white consoles and red fascia. Two rows of three six-over-six sashes have splayed red brick heads. Three short dormers rise above a moulded white cornice. His adjoining view https://commons.wikimedia.org/wiki/File:32,_Trinity_Street.jpg shows the projecting sign and roof junction. Tilman2007’s 23 May 2026 view https://commons.wikimedia.org/wiki/File:1331913_II_35-37,_TRINITY_STREET_Cambridge_20260523_0003.jpg confirms the No. 34 disc, fascia edge, white bracket and part of the souvenir display."
+    },
+    {
+      "name": "Jacks on Trinity display and sales floor",
+      "address": "33–34 Trinity Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:1356545_II_32,_TRINITY_STREET_Cambridge_20260523_0003.jpg",
+      "windows": "Tilman2007’s 23 May 2026 view of No. 32 includes the projecting Jacks on Trinity sign, red fascia and north display return. Magnus Manske’s 2016 frontage view shows one recessed door between two displays of satchels, souvenirs and hanging garments. A tall rack of postcards stands just inside the entrance."
     }
   ],
   "issues": [
-    "The shared outline covers 33–34. Jacks on Trinity is listed at 34 by https://www.cambridge.co.uk/listings/60898/ and https://yably.co.uk/reviews/cambridge/jacks-trinity-34-trinity-street with hours dated 20 June 2026. The May photograph crops the shop name. The sign follows 2016 evidence and present occupancy has no direct confirmation from the proprietor.",
-    "The shallow cases and recessed shop door are fitted to the mapped wall. Merchandise, paint, bracket projection, dormer depths and the northern party line are estimates. The dark door beyond the white console is outside the modelled shop.",
+    "The shared outline covers 33–34. Jacks on Trinity is listed at 34 by https://www.cambridge.co.uk/listings/60898/ and https://yably.co.uk/reviews/cambridge/jacks-trinity-34-trinity-street with hours dated 20 June 2026. The projecting sign in the neighbouring May photograph corroborates the trading name.",
+    "The two cases serve a single shop entrance. The closed glazed leaf, splay, 7.3 m sales floor depth, rear counter, side shelves, merchandise, lighting, bracket projection and dormer depths are estimates. The dark private door beyond the white console belongs to No. 32.",
     "Both 2016 views show five pots behind the single dormers. A 16.41 m EA surface return above local terrain at [44.683, −277.083] supports the stack near the south end of this roof. The cap height, depth and pot spacing are estimates. The cornice can conceal the stack at pavement level."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
     "commons-50916359#highstreets/hu-tr33",
     "commons-50916359#highstreets/hu-tr33-4x",
-    "commons-50916359#highstreets/hu-tr33-roof"
+    "commons-50916359#highstreets/hu-tr33-roof",
+    "commons-50916359#shop-windows-04/jacks-trinity"
   ]
 }

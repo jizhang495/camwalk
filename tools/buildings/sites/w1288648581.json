@@ -1,21 +1,24 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Ivy",
       "address": "16 Trinity Street",
       "source": "https://ivycollection.com/restaurants-near-me/the-ivy-south-east/the-ivy-cambridge-brasserie/",
-      "windows": "Two brick gables above three attic lights and two rows of four paired windows. Pale stone surrounds, looped iron guards and a cylindrical lantern face Trinity Street. A single buff chimney pot rises beside the south corner. The mint frontage has curved returns and paired doors with coloured diamond glazing."
+      "windows": "Two brick gables above three attic lights and two rows of four paired windows. Pale stone surrounds, looped iron guards and a cylindrical lantern face Trinity Street. A single buff chimney pot rises beside the south corner. The mint frontage has two fixed lights to the left and one to the right. Each has three circular fanlights. Glazed quadrants with gold lettering turn back towards a pair of inset diamond-glazed doors beneath four circles."
     }
   ],
   "issues": [
     "Magnus Manske, 27 August 2016, https://commons.wikimedia.org/wiki/File:16_And_16A,_Trinity_Street.jpg (CC BY-SA 3.0) shows the earlier Jaeger frontage. The gable heights, guard dimensions and depth of the reveals are estimates.",
     "The same photographer’s view of No. 15 on 27 August 2016, https://commons.wikimedia.org/wiki/File:15,_Trinity_Street.jpg (CC BY-SA 3.0), shows the side of the short stack and the rainwater head. The height of the buff pot and its setback from the coping are estimates.",
     "The launch account https://onetwoculinarystew.com/2018/03/31/the-ivy-cambridge-brasserie-cambridge-uk/ describes the harlequin entrance glass, seating and Cambridge-themed artwork. https://www.squaremeal.co.uk/restaurants/the-ivy-cambridge-brasserie_12264 describes the mint exterior and coloured upholstery.",
-    "The exact refit, fascia lettering, colours and shallow dining fittings are estimates. A current street photograph is needed to check which circular fanlights and mouldings survive."
+    "The 28 March 2018 photograph https://onetwoculinarystew.com/wp-content/uploads/2018/03/the-ivy-cambridge-exterior.jpg shows the paired doors, transoms, two steps, opal pendants and brass palms. The launch photographs show blue panelling, crowded gilt frames, green chairs and russet banquettes. The pavement baskets pictured in 2018 are omitted to keep the footway clear.",
+    "The operator photograph https://ivycollection.com/wp-content/uploads/2025/07/Cambridge-Header-Background-Image.jpg shows the curved red bar, brass ribs and lamps, stemware rack, tan stools and inlaid floor. Its capture date is unknown. The positions of the bar and tables, the nine-metre room depth, door setback and colours are estimates. The artwork is original. This is a closed view of the front room only."
   ],
-  "lastVerified": "2026-12-29",
+  "lastVerified": "2026-12-30",
   "photoViews": [
     "commons-50916324#highstreets/hu-tr16",
-    "commons-50916324#highstreets/hu-tr16-4x"
+    "commons-50916324#highstreets/hu-tr16-4x",
+    "ref-838ff9e6bab65994#shop-windows-04/ivy-brasserie"
   ]
 }

@@ -1,18 +1,27 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Monsoon",
       "address": "32 Trinity Street, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:32,_Trinity_Street.jpg",
       "windows": "Magnus Manske’s 27 August 2016 view shows two tripartite arched lights with radial glazing bars, splayed brick heads, iron guards, two eight-over-eight sashes, six star ties and two paired dormers. His https://commons.wikimedia.org/wiki/File:33_And_34,_Trinity_Street.jpg shows the narrow dark door at the south end. Michael Garlick’s 4 July 2023 adjacent view https://www.geograph.org.uk/photo/7532934 shows the timber return by No. 31. The Monsoon fascia and lighted arches follow the Trinity approaches record and its 18 November 2023 source https://www.geograph.org.uk/photo/7725460."
+    },
+    {
+      "name": "Monsoon display and sales floor",
+      "address": "32 Trinity Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:1356545_II_32,_TRINITY_STREET_Cambridge_20260523_0003.jpg",
+      "windows": "Tilman2007’s 23 May 2026 photograph shows the square glazing, two pairs of figures on wooden drums, four luminous hoops, the orange recess beside the left case and a navy band under the fascia. A projecting orange sign hangs between the first-floor lights. Garment rails, a plant and a dark monogram on a warm wall are visible behind the displays. Monsoon lists this branch at https://www.monsoon.co.uk/stores/?country=GB."
     }
   ],
   "issues": [
-    "The 2016 Arthur Shepherd sign and seasonal flower boxes predate the Monsoon frontage. The current window stock and precise colours are estimates. The public entrance stays on the mapped central axis.",
-    "The reveals, pale aprons behind the guards, private door width and dormer depth are fitted from street photographs. The 1 m EA samples do not resolve the individual dormer cheeks or hidden roof slope. The five pots on the left belong to the roof of Nos. 33–34."
+    "The 2016 Arthur Shepherd sign and seasonal flower boxes predate the Monsoon frontage. The May 2026 view places the public entrance between two cases north of the separate black private door. Its exact position, the closed pair of glazed leaves and the fittings in the left recess are inferred.",
+    "The reveals, pale aprons behind the guards, private door width and dormer depth are fitted from street photographs. The 1 m EA samples do not resolve the individual dormer cheeks or hidden roof slope. The five pots on the left belong to the roof of Nos. 33–34.",
+    "Only the front sales floor is modelled. The back counter, rails, 7.4 m room depth, garment colours and cut are estimates. The temporary promotions, flags and pavement boards are omitted."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
+    "commons-199953476#shop-windows-04/monsoon",
     "commons-50916348#collegelanes/ix-tr32",
     "commons-50916348#collegelanes/ix-tr32-b",
     "commons-50916348#collegelanes/ix-tr32-c"

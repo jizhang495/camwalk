@@ -101,6 +101,42 @@
         }
       ],
       "review": "jx-tr38"
+    },
+    "shop-windows-04/sweaty-betty": {
+      "name": "Sweaty Betty, 38 Trinity Street",
+      "targets": [
+        "w1288738587"
+      ],
+      "cameraBlock": "B509-U1",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [48.55,-252.32],
+        "view": [38.965705756096284,-257.718268597085],
+        "heading": 299.39,
+        "pitch": 0.2794,
+        "vfov": 72.92000000000002,
+        "zoom": 1.0384983972980697,
+        "viewSize": [780,1040],
+        "eyeY": 5.7276997538656
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f62b7a3097a40662c512d9bed63e82aa20ce4dbc4686d9ad4412882cda41cd3d",
+          "absoluteEye": 5.7276997538656,
+          "at": "2026-12-30T21:39:03.615Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f6a376a549a156d9da532e60bbd40d009b87d4ed3ed406e8863272f44539fb1a",
+          "absoluteEye": 5.7276997538656,
+          "at": "2026-12-30T21:43:36.613Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2022 view shows a canted display beside Trinity Lane, a recessed entrance, three leaded lights and mannequins on the right. The closed leaf, room depth and arrangement of stock are estimates."
+      }
     }
   }
 }

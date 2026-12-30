@@ -1,0 +1,18 @@
+{
+  "batch": "shop-windows-04",
+  "note": "Fourth group of closed street displays. Daylight street comparisons with the crowd hidden. The original 66° lens and zoom are expressed as an effective field of view and the equivalent 75° verifier zoom. Rear layouts remain estimates.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "5af31f317ff7f9511fef5768dd694f4abd1bd07e",
+      "snapshotHead": "5af31f317ff7f9511fef5768dd694f4abd1bd07e",
+      "note": "Baseline with the first 41 displays."
+    },
+    "after": {
+      "status": "local",
+      "comparisonRevision": "5af31f317ff7f9511fef5768dd694f4abd1bd07e",
+      "snapshotHead": "5af31f317ff7f9511fef5768dd694f4abd1bd07e",
+      "note": "Local working tree with the fourth group installed. The fallback revision is the baseline. Use the checkout containing these records to see the revised geometry."
+    }
+  }
+}

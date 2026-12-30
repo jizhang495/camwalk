@@ -92,6 +92,42 @@
         }
       ],
       "review": "xb-inner"
+    },
+    "shop-windows-04/inner-space": {
+      "name": "Inner Space, 6 King’s Parade",
+      "targets": [
+        "w134519870"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1.84,-28.14],
+        "view": [11.965553387976843,-23.84195758661799],
+        "heading": 113,
+        "pitch": 0.30875,
+        "vfov": 58.00009583717585,
+        "zoom": 1.3842917998700062,
+        "viewSize": [692,1040],
+        "eyeY": 6.491283145296453
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1a67d034da586d187c4573ed6fa1f4c637bcaf8e43ea0dc522e5368ae3fad113",
+          "absoluteEye": 6.491283145296453,
+          "at": "2026-12-30T21:39:48.570Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9e2652152cdc705a5a35c1820c379ea19a066c9f9b1e6f45bd7f2ffc3fc56e05",
+          "absoluteEye": 6.491283145296453,
+          "at": "2026-12-30T21:44:22.584Z"
+        }
+      ],
+      "review": {
+        "observation": "No. 6 has two display panes with a pale shelf and notices, and a stepped, part-glazed right-hand door. The bookcases, seating and room layout beyond are estimated."
+      }
     }
   }
 }

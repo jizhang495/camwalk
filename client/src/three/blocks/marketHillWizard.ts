@@ -250,8 +250,9 @@ function gifts(k: Kit, x: number, width: number, side: number) {
       main = width * (side ? 0.648 : 0.596)
     const inner = (dir * (main - width)) / 2,
       outer = (dir * main) / 2
-    panel(k, 0, 1.351, 0.038, width, 2.015, '#652037')
-    panel(k, inner, 1.098, 0.056, main, 1.48, side ? '#372424' : '#331c2c')
+    // Open-backed cases share the window with the room. Keep only
+    // the crimson pelmet behind the light fittings.
+    k.box(0, 2.119, 0.008, width, 0.478, 0.053, '#652037')
     // The left case supplies the shared centre return behind the brass mullion.
     const returns = [inner + (dir * main) / 2, dir * (width / 2 - 0.046)]
     if (!side) returns.push(width / 2)
@@ -313,6 +314,85 @@ function doorway(k: Kit, x: number, width: number, step: number, trim: string, d
   })
 }
 
+// Beyond the gilt-edged cases, a clear aisle runs back along the right.
+// The November photo shows warm shelves just inside. The positions of
+// the counter, wall racks and centre table beyond them are inferred.
+function wizardRoom(k: Kit) {
+  const red = 'enamel:#752839',
+    wood = 'weatheredOak:#65372e',
+    paper = '#d4b48c'
+  k.box(0, -0.069, -2.858, 5.382, 0.138, 5.927, 'weatheredOak:#936b51')
+  k.box(0, 2.593, -2.89, 5.382, 0.115, 5.811, 'render:#b79b78')
+  k.box(0, 1.269, -5.766, 5.379, 2.538, 0.116, red)
+  for (const s of sides) {
+    k.box(s * 2.66, 1.269, -2.865, 0.094, 2.538, 5.816, 'render:#dab689')
+    k.box(s * 2.588, 0.333, -2.869, 0.073, 0.665, 5.764, wood)
+    k.box(s * 2.564, 2.306, -2.865, 0.103, 0.096, 5.736, red)
+    k.box(s * 2.552, 2.246, -2.865, 0.096, 0.027, 5.736, gold)
+    for (const z of [-0.965, -3.927]) {
+      const x = s * 1.641
+      k.rod(x, 2.541, z, x, 2.157, z, 0.01, iron, 6)
+      k.cyl(x, 2.153, z, 0.059, 0.107, 0.1, gold, 8)
+      k.cyl(x, 2.003, z, 0.104, 0.069, 0.203, '!#ffd68a', 8)
+      k.cyl(x, 1.893, z, 0.076, 0.035, 0.036, gold, 8)
+    }
+  }
+  // The boxed gifts and flasks repeat the stock in the front cases.
+  const rack = (x: number, z: number, yaw: number, seed: number) => {
+    k.at(x, 0, z, yaw, () => {
+      k.box(0, 1.108, -0.027, 1.503, 2.215, 0.062, wood)
+      k.box(0, 0.268, 0.141, 1.47, 0.536, 0.304, red)
+      for (const s of sides) k.box(s * 0.733, 1.111, 0.138, 0.051, 2.223, 0.299, red)
+      k.box(0, 2.19, 0.152, 1.533, 0.083, 0.352, red)
+      k.box(0, 2.132, 0.173, 1.4, 0.043, 0.188, '!#ffd18b')
+      const items: Stock[] = ['cartons', 'hat', 'folds', 'cartons', 'flasks', 'cartons', 'books']
+      for (let row = 0; row < 4; row++) {
+        const y = 0.542 + row * 0.393
+        k.box(0, y - 0.018, 0.153, 1.459, 0.036, 0.318, red)
+        panel(k, 0, y - 0.018, 0.315, 1.444, 0.014, gold)
+        for (let col = -1; col <= 1; col++) {
+          const i = seed + col + row * 3
+          k.at(col * 0.463, y, 0, 0, () =>
+            cluster(k, items[i % items.length], 0.428, 0.226 + (i % 3) * 0.03, i)
+          )
+        }
+      }
+    })
+  }
+  rack(2.537, -2.055, -Math.PI / 2, 2)
+  rack(-2.537, -1.362, Math.PI / 2, 4)
+  rack(1.493, -5.661, 0, 6)
+
+  // Long striped scarves over the wall rail, behind the island.
+  k.rod(-2.294, 1.979, -2.391, -2.294, 1.979, -4.363, 0.024, gold, 8)
+  for (const z of [-2.391, -4.363]) k.box(-2.453, 1.979, z, 0.322, 0.056, 0.06, wood)
+  for (let i = 0; i < 7; i++) {
+    const z = -2.592 - i * 0.256,
+      len = 0.919 + (i % 3) * 0.127
+    k.box(-2.29, 1.997 - len / 2, z, 0.104, len, 0.218, stock[i])
+    for (const y of [1.352, 1.436, 1.759]) k.box(-2.29, y, z, 0.113, 0.043, 0.219, paper)
+  }
+  // Tiered stock table and a till at the far end of the aisle.
+  k.box(-0.448, 0.427, -2.275, 1.401, 0.854, 1.06, wood)
+  k.box(-0.448, 0.876, -2.275, 1.526, 0.051, 1.243, gold)
+  k.box(-0.448, 1.055, -2.514, 1.178, 0.316, 0.517, red)
+  for (const [i, item] of (['folds', 'flasks', 'cartons'] as const).entries()) {
+    const x = -0.45 + (i - 1) * 0.425
+    k.at(x, 0.901, -2.034, 0, () => cluster(k, item, 0.394, 0.222, i + 2))
+    k.at(x, 1.213, -2.651, 0, () => cluster(k, i === 1 ? 'hat' : 'books', 0.383, 0.32, i + 3))
+  }
+  k.box(-0.579, 0.492, -4.505, 2.28, 0.984, 0.701, red)
+  k.box(-0.579, 0.998, -4.505, 2.335, 0.058, 0.753, wood)
+  k.box(-0.579, 0.957, -4.147, 2.287, 0.026, 0.034, gold)
+  k.box(0.142, 1.134, -4.486, 0.091, 0.216, 0.099, iron)
+  k.box(0.142, 1.29, -4.468, 0.443, 0.292, 0.05, black, -0.192)
+  k.sign(-0.68, 1.876, -5.695, 2.206, 0.374, 'House of Wizard', 'transparent', '#ebc688', 0, {
+    font: 'Georgia',
+    height: 0.81,
+    border: false,
+  })
+}
+
 function wizard(k: Kit, w: number, step: number) {
   const l = -w / 2,
     glass = 0.638 * w,
@@ -344,22 +424,14 @@ function wizard(k: Kit, w: number, step: number) {
   for (const i of [0, 1]) gifts(k, from + ((i + 0.5) * glass) / 2, glass / 2, i)
   for (const x of [from, middle, from + glass]) k.box(x, 1.319, 0.331, 0.061, 2.066, 0.106, gold)
   for (const y of [0.345, 2.313]) k.box(middle, y, 0.337, glass, 0.043, 0.103, gold)
-  // The November view shows light and stock inside the open doorway.
+  k.at(0, step + 0.104, 0, 0, () => wizardRoom(k))
+  // Single glazed door, recessed between a pair of splayed jambs.
+  k.box(entry - 0.0285, 1.132, 0.128, 0.063, 2.407, 0.323, black)
   k.at((entry + right) / 2, step, 0, 0, () => {
     const half = (right - entry) / 2
     shopReveal(k, 0, [half - 0.099, 0.054], [half, 0.388], 2.096 - step, black, 0.25)
-    panel(k, 0, 1.021, 0.048, 2 * half - 0.182, 2.048, '#32201b')
-    panel(k, -0.062, 1.025, 0.064, 0.52, 1.572, '#794532')
-    panel(k, 0.013, 1.768, 0.092, 0.489, 0.047, '!#fbc677')
-    k.box(0.319, 0.864, 0.151, 0.038, 1.728, 0.223, '#733932')
-    const goods: Stock[] = ['cartons', 'books', 'folds', 'flasks']
-    goods.forEach((kind, j) => {
-      const y = 0.484 + j * 0.311
-      k.box(0.121, y, 0.175, 0.389, 0.041, 0.239, '#8e493b')
-      k.at(0.121, y + 0.02, 0, 0, () => cluster(k, kind, 0.37, 0.21, 3 + j))
-    })
-    k.box(-0.331, 1.034, 0.186, 0.078, 1.888, 0.297, '#231b1b')
-    k.box(-0.254, 1.027, 0.302, 0.027, 0.329, 0.035, gold)
+    glazedEntrance(k, 2 * half - 0.198, 2.096 - step, black, false, true)
+    for (const s of sides) k.box(s * (half - 0.05), 1.034, 0.019, 0.107, 2.145, 0.091, black)
   })
   k.box((entry + right) / 2, 2.216, 0.159, right - entry, 0.251, 0.351, black)
 }

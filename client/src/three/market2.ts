@@ -1,12 +1,11 @@
 import { Mesh, MeshStandardMaterial, PlaneGeometry } from 'three'
 import { paintedSheet, type Kit } from './kit'
 import { masonry, opening, panel, sheet, stroke } from './blocks/botolphMasonry'
-import { marketBlind } from './blocks/marketJoinery'
 import { windowGlass } from './wallPanel'
 
 // 2 Market Street, viewed from the south. Heights and clear widths follow
-// the two surveyed panels of Magnus Manske's 2016 view. The solid backing
-// ends at z = 0. Keep the whole display behind a single pane at z = .13.
+// the two surveyed panels of Magnus Manske's 2016 view. One continuous
+// room serves the central pair of doors and both display windows.
 const sage = 'paintedStock:#a6ad94',
   olive = '#7e8443',
   trim = '#949852',
@@ -113,23 +112,6 @@ function blade(k: Kit) {
 
 const papers = ['#79a7b4', '#b45750', '#d6bc80', '#477678', '#d9bd9b', '#833f4a', '#deab5e', '#768ea4']
 
-// Recessed ranks of small packs at the back of the window. The front
-// ledges project a further 6 cm and carry the individual printed cards.
-function rack(k: Kit, x: number, low: number, pitch: number, rows: number, seed: number) {
-  const wraps = ['#775645', '#47615e', '#986e58', '#745353', '#435664', '#a88357']
-  for (let j = 0; j < rows; j++) {
-    const base = low + j * pitch
-    k.box(x, base, 0.023, 0.379, 0.019, 0.027, '#644638')
-    for (let i = 0; i < 2; i++) {
-      const n = seed + 3 * j + i,
-        u = x + (i - 0.5) * 0.177,
-        h = pitch - 0.034 - (n % 3) * 0.016
-      panel(k, u, base + h / 2 + 0.01, 0.026, 0.162, h, wraps[n % wraps.length], 0.59, 0.91)
-      panel(k, u, base + h * 0.75, 0.03, n % 2 ? 0.092 : 0.064, 0.022, '#ba9f7e')
-    }
-  }
-}
-
 // Small folded cards and two larger suspended samples. Use the same
 // print motifs at both sizes, with one plain paper back per card.
 function card(k: Kit, x: number, y: number, z: number, w: number, n: number) {
@@ -161,67 +143,143 @@ function display(k: Kit, w: number, right: boolean) {
   }
   k.box(0, 0.824, 0.101, w, 0.059, 0.216, trim)
   k.box(0, 0.773, 0.146, w, 0.042, 0.057, shade)
-  marketBlind(k, 0, 0.85, 3.49, w, 0.012, '#52372a')
-  for (const side of [-1, 1]) rack(k, side * (w / 2 - 0.225), 1.143, 0.275, 5, start + side)
+  // The backs of the display cabinets are visible from inside.
+  k.box(0, 0.47, -0.217, w, 0.74, 0.437, '#88674b')
+  k.box(0, 0.827, -0.216, w, 0.044, 0.466, '#bda480')
+  for (const side of [-1, 1]) k.box(side * (w / 2 - 0.032), 2.17, -0.018, 0.064, 2.64, 0.223, olive)
   // The lower cards sit on two tiers. Leave a little stock visible behind
   // the suspended sample at the sides of the display.
   for (let row = 0; row < 2; row++) {
     const count = 5 - row,
       foot = 0.861 + 0.19 * row
-    k.box(0, foot, 0.056, 1.108 - row * 0.2, 0.023, 0.091 - row * 0.028, '#987d57')
+    k.box(0, foot, -0.024 - row * 0.12, 1.108 - row * 0.2, 0.023, 0.233 - row * 0.04, '#987d57')
     for (let j = 0; j < count; j++) {
       const n = start + row * 5 + j,
         width = 0.162 + (n % 3) * 0.013
-      card(k, (j - (count - 1) / 2) * 0.214, foot + 0.012 + width * 0.66, 0.095 - row * 0.026, width, n)
+      card(k, (j - (count - 1) / 2) * 0.214, foot + 0.012 + width * 0.66, 0.074 - row * 0.141, width, n)
     }
   }
-  k.box(0, 2.848, 0.064, w - 0.05, 0.029, 0.067, '#635343')
+  k.box(0, 0.951, -0.193, 0.897, 0.18, 0.092, '#a38161')
+  k.box(0, 2.848, -0.136, w - 0.05, 0.029, 0.138, '#635343')
   const shift = right ? -0.065 : 0.048
   for (const s of [-1, 1]) {
     const x = shift + s * 0.323
-    k.box(x, 2.394, 0.066, 0.012, 2.186, 0.013, steel)
-    k.cyl(s * 0.425, 2.802, 0.059, 0.048, 0.048, 0.112, '#392f25', 8, -0.556)
-    k.cyl(s * 0.425, 2.748, 0.092, 0.044, 0.044, 0.013, '!#ffdda1', 8, -0.556)
+    k.box(x, 2.882, -0.239, 0.012, 1.094, 0.013, steel)
+    k.cyl(s * 0.425, 2.802, -0.151, 0.048, 0.048, 0.112, '#392f25', 8, -0.556)
+    k.cyl(s * 0.425, 2.748, -0.118, 0.044, 0.044, 0.013, '!#ffdda1', 8, -0.556)
   }
-  k.box(shift, 1.887, 0.065, 0.659, 0.914, 0.036, '#887a66')
-  panel(k, shift, 1.887, 0.085, 0.62, 0.868, white)
-  card(k, shift, 1.887, 0.089, 0.572, right ? 6 : 5)
+  k.box(shift, 1.887, -0.239, 0.659, 0.914, 0.036, '#887a66')
+  panel(k, shift, 1.887, -0.219, 0.62, 0.868, white)
+  card(k, shift, 1.887, -0.215, 0.572, right ? 6 : 5)
+  // A second sample faces the aisle on the reverse of the board.
+  k.at(shift, 1.887, -0.26, Math.PI, () => card(k, 0, 0, 0, 0.574, right ? 8 : 9))
   panel(k, 0, 2.17, 0.13, w, 2.64, glass)
 }
 
-// Hint at the card spinner and the rolls of gift wrap behind the entrance.
-// There is no traversable interior here. Set the door glass back from the
-// side panes and keep the level threshold centred on n2382449978.
-function entrance(k: Kit, w: number) {
-  marketBlind(k, 0, 0.069, 2.654, w, 0.01, '#3e271c')
-  for (const s of [-1, 1]) {
-    rack(k, s * 0.523, 1.27, 0.273, 5, 4 + s)
-    k.box(s * (w / 2 - 0.076), 1.36, 0.058, 0.112, 2.559, 0.079, shade)
-    k.box(s * (w / 2 - 0.14), 1.36, 0.075, 0.024, 2.559, 0.071, '#413622')
-  }
-  k.box(0, 1.249, 0.03, 0.042, 2.168, 0.034, '#6d5945')
-  for (let j = 0; j < 5; j++) {
-    const y = 1.026 + j * 0.29
-    k.box(0, y, 0.041, 0.694, 0.021, 0.05, '#9a7961')
-    for (let i = 0; i < 3; i++) card(k, (i - 1) * 0.206, y + 0.13, 0.053, 0.18, j * 5 + i)
-  }
+// Wrapping paper at the foot of the spinner in the central sightline.
+// Folded cards face outwards on all four sides.
+function spinner(k: Kit) {
+  k.cyl(0, 0.062, 0, 0.292, 0.348, 0.124, shade, 12)
+  k.cyl(0, 1.216, 0, 0.036, 0.036, 2.23, steel, 6)
+  k.box(0, 1.648, 0, 0.59, 1.41, 0.59, '#604938')
+  for (let side = 0; side < 4; side++)
+    k.at(0, 0, 0, (side * Math.PI) / 2, () => {
+      for (let j = 0; j < 5; j++) {
+        const y = 0.974 + j * 0.275
+        k.box(0, y, 0.332, 0.62, 0.021, 0.081, '#bc9978')
+        for (let i = 0; i < 3; i++) card(k, (i - 1) * 0.195, y + 0.13, 0.342, 0.18, j * 5 + i + side)
+      }
+      k.box(0, 0.193, 0.211, 0.428, 0.226, 0.17, '#76593b')
+      for (let i = 0; i < 6; i++) {
+        const h = 0.58 + ((side + 2 * i) % 3) * 0.061
+        const x = (i - 2.5) * 0.067
+        k.cyl(x, 0.206 + h / 2, 0.241, 0.032, 0.032, h, papers[(i + side) % papers.length], 6)
+        k.cyl(x, 0.415, 0.241, 0.033, 0.033, 0.049, '#e1cda5', 6)
+      }
+    })
+}
+
+// Slim timber ledges and dense face-out rows, visible in perspective
+// beyond the hanging samples. Use flat card stock in the distant racks.
+function shelves(k: Kit, section: number) {
+  const wood = '#815936'
+  k.box(0, 1.292, 0, 1.968, 2.483, 0.156, '#654736')
+  k.box(0, 0.156, 0.102, 1.967, 0.304, 0.248, wood)
+  for (const s of [-1, 1]) k.box(s * 0.967, 1.335, 0.125, 0.039, 2.44, 0.184, wood)
   for (let j = 0; j < 7; j++) {
-    const x = (j - 3) * 0.063,
-      h = 0.634 + (j % 3) * 0.053
-    k.cyl(x, 0.194 + h / 2, 0.044, 0.029, 0.029, h, papers[j], 6)
-    panel(k, x, 0.539 + (j % 3) * 0.024, 0.074, 0.051, 0.071, '#c4b094')
+    const y = 0.329 + j * 0.29
+    k.box(0, y, 0.131, 1.914, 0.026, 0.176, '#bd9265')
+    for (let i = 0; i < 9; i++) {
+      const n = i * 5 + j * 3 + section + ((i * j) % 3)
+      if (n % 23 === 0) continue
+      const x = (i - 4) * 0.209
+      const h = 0.247 - (n % 3) * 0.019
+      panel(k, x, y + 0.012 + h / 2, 0.17, 0.187, h, papers[n % papers.length])
+      if (n % 4 !== 0)
+        panel(
+          k,
+          x,
+          y + h * 0.67,
+          0.175,
+          n % 3 ? 0.107 : 0.052,
+          n % 3 ? 0.029 : 0.067,
+          n % 2 ? white : '#403640'
+        )
+    }
   }
-  k.box(0, 0.216, 0.045, 0.56, 0.109, 0.071, '#715440')
-  k.box(0, 0.093, 0.046, 0.757, 0.134, 0.082, '#493931')
-  k.box(0, -0.02, 0.08, w, 0.238, 0.151, '#383327')
-  panel(k, 0, 1.369, 0.091, w, 2.56, glass)
-  k.box(0, 1.351, 0.103, 0.012, 2.58, 0.023, '#564f45')
+  k.box(0, 2.467, 0.14, 1.96, 0.136, 0.184, wood)
+  k.box(0, 2.397, 0.165, 1.814, 0.014, 0.064, '!#ffdfa2')
+}
+
+function room(k: Kit, width: number) {
+  // Local origin is centred at the threshold. The back wall is short
+  // of the 7.84 m rear party line. The two aisles pass the central rack.
+  const side = width / 2 - 0.291
+  const wall = 'render:#ecd7b0'
+  k.box(0, 0.028, -3.682, side * 2, 0.143, 7.505, 'weatheredOak:#a98362')
+  k.box(0, 3.486, -3.665, side * 2, 0.119, 7.522, wall)
+  k.box(0, 1.756, -7.371, side * 2, 3.442, 0.134, wall)
+  k.box(0, 0.106, -0.532, 1.54, 0.013, 1.043, '#504133')
   for (const s of [-1, 1]) {
-    const x = 0.114 * s
-    k.rod(x, 1.064, 0.179, x, 1.574, 0.179, 0.015, 'enamel:#ada798')
-    for (const y of [1.064, 1.574]) k.rod(x, y, 0.09, x, y, 0.179, 0.015, steel)
+    k.box(s * side, 1.754, -3.686, 0.138, 3.442, 7.439, wall)
+    k.box(s * (side - 0.1), 0.174, -3.69, 0.079, 0.16, 7.33, shade)
+    for (let i = 0; i < (s < 0 ? 3 : 2); i++) {
+      k.at(s * (side - 0.134), 0.1, -1.692 - i * 2.011, (-s * Math.PI) / 2, () => shelves(k, i + 2 + s))
+    }
+    k.at(s * 1.018, 0.1, -7.221, 0, () => shelves(k, 7 + s))
+    k.box(s * 1.26, 3.392, -3.698, 0.055, 0.084, 6.89, '#514138')
+    for (const z of [-1.192, -2.881, -4.45, -6.121]) {
+      k.cyl(s * 1.26, 3.266, z, 0.082, 0.101, 0.189, '#49362f', 8)
+      k.cyl(s * 1.26, 3.171, z, 0.089, 0.089, 0.017, '!#ffebaf', 8)
+    }
   }
-  marketBlind(k, 0, 2.657, 3.49, w, 0.038, '#635c61')
+  k.at(0.096, 0.1, -2.988, 0.183, () => spinner(k))
+  // Till, counter and a little stack of striped paper bags.
+  k.box(1.324, 0.539, -5.356, 2.026, 0.878, 0.626, olive)
+  k.box(1.324, 1.012, -5.356, 2.108, 0.071, 0.713, '#bb8c58')
+  k.box(1.656, 1.079, -5.365, 0.423, 0.058, 0.265, '#382e28')
+  k.box(1.656, 1.245, -5.287, 0.392, 0.292, 0.052, '#393434', 0.218)
+  for (let i = 0; i < 4; i++)
+    k.box(0.727, 1.055 + i * 0.017, -5.261, 0.461, 0.017, 0.31, i % 2 ? '#aab442' : white)
+}
+
+// Paired closed leaves. Recess the glass from the window line and keep
+// the level threshold centred on n2382449978.
+function entrance(k: Kit, w: number) {
+  k.box(0, -0.02, 0.08, w, 0.238, 0.151, '#383327')
+  for (const s of [-1, 1]) {
+    const x = (s * w) / 4
+    k.box(x, 0.339, 0.04, w / 2, 0.489, 0.081, olive)
+    for (const d of [-1, 1]) {
+      k.box(x + d * (w / 4 - 0.041), 1.613, 0.042, 0.082, 2.077, 0.085, trim)
+      k.box(x, 0.335 + 0.139 * d, 0.086, w / 2 - 0.19, 0.026, 0.021, d > 0 ? shade : trim)
+      k.box(x + d * (w / 4 - 0.105), 0.335, 0.086, 0.026, 0.271, 0.021, trim)
+      k.rod(s * 0.063, 1.064, 0.041 + d * 0.127, s * 0.063, 1.574, 0.041 + d * 0.127, 0.015, steel)
+    }
+    for (const y of [1.064, 1.574]) k.rod(s * 0.063, y, -0.087, s * 0.063, y, 0.169, 0.015, steel)
+    k.box(x, 2.602, 0.04, w / 2, 0.088, 0.082, olive)
+    panel(k, x, 1.57, 0.041, w / 2 - 0.153, 1.991, glass)
+  }
   panel(k, 0, 3.071, 0.13, w, 0.827, glass)
   k.cyl(0, 3.071, 0.144, 0.295, 0.295, 0.018, '#d5ad11', 32, Math.PI / 2)
   k.sign(0, 3.071, 0.157, 0.421, 0.437, '2', 'transparent', white, 0, { font: 'Arial', height: 1.08 })
@@ -246,7 +304,10 @@ export function market2(k: Kit, w: number) {
     k.box(centre, -0.005, 0.063, bay, 0.268, 0.155, 'stone:#b1a38a')
     k.at(centre, 0, 0, 0, () => display(k, bay, s > 0))
   }
-  k.at(mid, 0, 0, 0, () => entrance(k, half * 2))
+  k.at(mid, 0, 0, 0, () => {
+    entrance(k, half * 2)
+    room(k, w)
+  })
   k.box(mid, 2.657, 0.147, w - 2 * jamb, 0.072, 0.116, olive)
   k.box(mid, 3.723, 0.075, w - 2 * jamb, 0.476, 0.166, '#8b903f')
   panel(k, w * 0.461, 3.723, 0.16, 0.011, 0.43, '#686d32')

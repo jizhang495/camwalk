@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo } from 'react'
 import { useProjectionCleanup } from './usePhoto'
 import * as T from 'three'
 import type { Vec2 } from '../geo'
+import type { ShopOpening } from './blocks/shopBacking'
 import type { Kit } from './kit'
 import { Model } from './Model'
 import { usePrepareShader } from './Optics'
@@ -11,7 +12,12 @@ import { nightGlow } from './materials'
 import { sidneyPhotos } from './sidneyPhotos'
 import { length, yawOf } from './streetPlan'
 import { bicycle } from './furniture'
-import { waterstonesFront, waterstonesThreshold } from './WaterstonesFront'
+import {
+  waterstonesFront,
+  waterstonesThreshold,
+  waterstonesOpenings,
+  waterstonesWall as books,
+} from './WaterstonesFront'
 import { rymanFront } from './rymanFront'
 import { woollenMill } from './woollenMill'
 import { greenStreetReturn } from './greenStreetReturn'
@@ -25,10 +31,6 @@ function span([a, b]: Wall, start: number, end: number): Wall {
   const at = (f: number): Vec2 => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]
   return [at(start), at(end)]
 }
-const books: Wall = [
-  [212.12, -267.6],
-  [217.18, -253.39],
-]
 const house: Wall = [[208.73, -276.42], books[0]]
 const entrance: Wall = [[209.92, -278.92], house[0]]
 const sussex: Wall = [[219.04, -283.79], entrance[0]]
@@ -41,6 +43,18 @@ const turn: Wall = [coffee[1], [197.99, -282.47]]
 const block: Wall = [turn[1], [193.71, -295.89]]
 const cafe = span(block, 0, 0.39),
   ryman = span(block, 0.39, 1)
+export const northSidneyOpenings: Record<string, ShopOpening[]> = {
+  w135595983: waterstonesOpenings,
+  w1288648590: [{ from: block[0], to: block[1], span: [0.394, 0.996], head: 2.62, districtOnly: true }],
+  // Montagu House. Keep the pier between Bubble Pop and ECCO,
+  // then follow ECCO around the chamfer into Sussex Street.
+  w147456518: [
+    { from: [191.03, -316.6], to: [207.34, -282.95], span: [0.568, 0.794], head: 3.14, districtOnly: true },
+    { from: [191.03, -316.6], to: [207.34, -282.95], span: [0.811, 0.991], head: 3.06, districtOnly: true },
+    { from: [207.34, -282.95], to: [212.37, -285.62], span: [0.23, 0.77], head: 2.5, districtOnly: true },
+    { from: [212.37, -285.62], to: [218.39, -293.81], span: [0.035, 0.965], head: 3.06, districtOnly: true },
+  ],
+}
 // Split the chamfered doorway, pilaster and two windowed shopfronts.
 // Angles of the street-facing and end walls differ by almost a right angle.
 const sideWindow = span(passage, 0.72, 1)

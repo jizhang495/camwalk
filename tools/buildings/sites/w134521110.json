@@ -1,15 +1,23 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "SmokeWorks Tap",
       "address": "13 Bene’t Street",
       "source": "https://camra.org.uk/pubs/smokeworks-tap-cambridge-131434",
       "windows": "Tall sash windows and a small attic light above the dark Tap doorway on Bene’t Street. Projecting black rails divide the white panels on the Free School Lane return. The restaurant entrance is on the next footprint."
+    },
+    {
+      "name": "SmokeWorks Tap ground floor",
+      "address": "13 Bene’t Street",
+      "source": "https://commons.wikimedia.org/wiki/File:13_Bene%27t_Street,_Cambridge.jpg",
+      "windows": "Smb1001’s 17 September 2022 photograph shows a raised glazed entrance between two windows with five lights across. The lower panes of the right window carry white lettering on black below a timber ledge. The glazing continues around the corner in two groups, four lights across and three across, on Free School Lane."
     }
   ],
   "issues": [
     "The wall overlaps the duplicate outline w500921624, which is omitted in the scene.",
-    "The corner follows Smb1001’s 17 September 2022 photograph and Cmglee’s view from the Eagle. Dormer depth, partially hidden return windows, interior stock and chalkboards are estimates."
+    "The corner follows Smb1001’s 17 September 2022 photograph and Cmglee’s view from the Eagle. Dormer depth, partially hidden return windows, interior stock and chalkboards are estimates.",
+    "The 7.43 m front room, back bar, taps, stools, lighting and bench positions are estimates. The room can be seen through both elevations. It ends before the separate restaurant at 2 Free School Lane."
   ],
   "lastVerified": "2026-12-28",
   "photoViews": [
@@ -17,6 +25,7 @@
     "commons-123086206#landmarks/friar-near",
     "commons-123086206#landmarks/friarhouse",
     "commons-123086206#landmarks/friarhouse-1x",
-    "commons-123086206#landmarks/friarhouse-4x"
+    "commons-123086206#landmarks/friarhouse-4x",
+    "commons-123086206#shop-windows-04/smokeworks-tap"
   ]
 }

@@ -1,22 +1,37 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Eagle",
       "address": "8 Bene’t Street",
       "source": "https://www.greeneking.co.uk/pubs/cambridgeshire/eagle/find-us",
       "windows": "North side. The pub and No. 6 share two rows of eight recessed six-over-six sashes in pale render above dressed stone. The pub has three tall windows west of its front door and two east of it, followed by the black-framed passage. No. 6 has blue joinery, a left-hand door and a serving window beneath a six-pane upper light."
+    },
+    {
+      "name": "The Eagle front rooms",
+      "address": "8 Bene’t Street",
+      "source": "https://camra.org.uk/pubs/eagle-cambridge-131472",
+      "windows": "CAMRA identifies the panelled room to the right of the entrance. Its September 2026 front-room photograph shows shields below the sash rails, an oak screen with leaded lights and a high shelf, green walls above wood panelling, pendant lamps, tall settles, tables and chairs."
+    },
+    {
+      "name": "The Eagle street range",
+      "address": "8 Bene’t Street",
+      "source": "https://corpus-christi-college.shorthandstories.com/corpus-christi-and-the-eagle-pub/",
+      "windows": "The college confirms the address, the old yard range behind the street premises, the two plaques in the middle room, the separate RAF bar and the Eagle’s DNA ale. Visitor accounts describe the rooms off the entrance, seven cask ales in April 2024 and the fireplaces at https://www.pubsgalore.co.uk/pubreviews/2586/."
     }
   ],
   "issues": [
     "The pub lists Bene’t Street. The house number comes from the mapped building.",
     "Jack’s Gelato lists 6 Bene’t Street at https://www.jacksgelato.com/opening-times. Its frontage shares this elevation in BenetStreet but its destination remains on the adjoining w134519866.",
-    "Window spacing, colour, curtains, signs and the counter are estimated from Smb1001, 17 September 2022, https://commons.wikimedia.org/wiki/File:6-8_Bene%27t_Street%2C_Cambridge.jpg. The passage is a shallow exterior recess, limited by the overlapping hostel wall. The shop display and notices may have changed."
+    "Window spacing, colour, curtains, signs and the counter are estimated from Smb1001, 17 September 2022, https://commons.wikimedia.org/wiki/File:6-8_Bene%27t_Street%2C_Cambridge.jpg. The passage is a shallow exterior recess, limited by the overlapping hostel wall. The shop display and notices may have changed.",
+    "The two street rooms are estimated to be 4.8 m deep. The inner glazed door, bar position, fireplace, rear door, furniture layout, shields and fittings are interpretations. The yard range and RAF bar beyond are not modelled inside. The pub retains its closed street collision."
   ],
-  "lastVerified": "2026-12-28",
+  "lastVerified": "2026-12-30",
   "photoViews": [
     "commons-123086186#landmarks/eagle",
     "commons-123086186#landmarks/eagle-1x",
     "commons-123086186#landmarks/eagle-4x",
-    "commons-123086186#landmarks/eagle-west"
+    "commons-123086186#landmarks/eagle-west",
+    "commons-123086186#shop-windows-04/eagle-pub"
   ]
 }

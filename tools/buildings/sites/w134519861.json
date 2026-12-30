@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Indelibly Cambridge",
@@ -9,11 +10,13 @@
   ],
   "issues": [
     "The trading name is from the shop’s contact page. Lettering and stock follow Whn64’s 30 September 2023 photograph (https://commons.wikimedia.org/wiki/File:Cambridge_-_7_And_8,_King%27s_Parade_-_20230930072657.jpg). The left end of the shop is outside the frame. The adjoining No. 9 view shows its end pilaster.",
-    "The bicycle wheel also appears beside the print in Whn64’s view of No. 6 (https://commons.wikimedia.org/wiki/File:Cambridge_-_6_And_6A,_King%27s_Parade_-_20230930072736.jpg). The bicycle is interpreted as part of the display. Stock, emblems, reveal depths, chimney position and colours are estimates."
+    "The bicycle wheel also appears beside the print in Whn64’s view of No. 6 (https://commons.wikimedia.org/wiki/File:Cambridge_-_6_And_6A,_King%27s_Parade_-_20230930072736.jpg). The bicycle is interpreted as part of the display. Stock, emblems, reveal depths, chimney position and colours are estimates.",
+    "The shop is modelled behind the two glazed displays and the nine-pane door. The 6.75 m room depth, knitwear shelves, hanging scarves, checkout and lights are estimates based on the window stock. The right-hand wall follows the taper of the footprint."
   ],
-  "lastVerified": "2026-12-28",
+  "lastVerified": "2026-12-30",
   "photoViews": [
     "commons-138338033#architecture/s-indelibly",
-    "commons-138338033#architecture/s-indelibly-step-l"
+    "commons-138338033#architecture/s-indelibly-step-l",
+    "commons-138338033#shop-windows-04/indelibly-cambridge"
   ]
 }

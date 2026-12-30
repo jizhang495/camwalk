@@ -1,22 +1,25 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Astrid & Miyu",
       "address": "9 Trinity Street",
       "source": "https://www.astridandmiyu.com/pages/cambridge-boutique",
-      "windows": "Four alternating wide and narrow display cases face Trinity Street. The glazed, panelled door and short rails turn the corner into Rose Crescent under a continuous fascia. The warm first-floor six-over-six sashes give way to cooler two-over-two lights on the next storey and two low dormers. The current street arrival remains on the west side at map node n2379150441."
+      "windows": "Four alternating wide and narrow display cases face Trinity Street. The glazed, panelled door and short rails turn the corner into Rose Crescent under a continuous fascia. The warm first-floor six-over-six sashes give way to cooler two-over-two lights on the next storey and two low dormers. The current street arrival remains on the west side at map node n2379150441. The operator lists piercing, permanent jewellery and personalised chain consultations at this address."
     }
   ],
   "issues": [
     "Smb1001's 17 September 2022 view at https://commons.wikimedia.org/wiki/File:9_Trinity_Street,_Cambridge.jpg shows Whistles. The oblique view by Magnus Manske at https://commons.wikimedia.org/wiki/File:10,_Trinity_Street.jpg also shows the two dormers and a three-pot stack. The exact roof fittings, projecting upper corner and return beyond the pipe are estimated from these views, the footprint and the 1 m survey.",
     "The official Cambridge boutique page confirms the current name and address. Application 25/03614/LBC at https://plota.co.uk/application/yppl1ur6 describes two fascias and two projecting signs. It does not establish which changes were carried out.",
-    "The pale pink finish, letter colour and jewellery stands are estimates informed by the indexed preview of the company's Cambridge launch post at https://www.linkedin.com/posts/astrid-miyu_last-week-we-celebrated-the-opening-of-our-activity-7441879304050896896-uJqB. A dated photograph of the finished corner is still needed to establish the present joinery, step and access arrangements."
+    "The pale pink finish, letter colour and jewellery stands are estimates informed by the indexed preview of the company's Cambridge launch post at https://www.linkedin.com/posts/astrid-miyu_last-week-we-celebrated-the-opening-of-our-activity-7441879304050896896-uJqB. A dated photograph of the finished corner is still needed to establish the present joinery, step and access arrangements.",
+    "The room follows the measured corner and the step in the party wall, excluding the narrow rear extension. The consultation table, mirrors, paired necklace displays, gift counter and their finishes are estimates. The doorway follows the 2022 joinery. The operator now lists wheelchair access, but its location and the treatment of the photographed steps remain unverified."
   ],
-  "lastVerified": "2026-12-29",
+  "lastVerified": "2026-12-30",
   "photoViews": [
     "commons-123086198#collegelanes/ix-tr9",
     "commons-123086198#collegelanes/ix-tr9-4x",
     "commons-123086198#collegelanes/ix-tr9-side",
-    "commons-123086198#collegelanes/ix-tr9-upper"
+    "commons-123086198#collegelanes/ix-tr9-upper",
+    "commons-123086198#shop-windows-04/astrid-miyu"
   ]
 }
