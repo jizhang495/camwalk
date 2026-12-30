@@ -17,8 +17,8 @@ import {
 } from '../regional/trumpingtonFronts'
 import type { BuildingDetail } from './types'
 
-// The Royal Cambridge Hotel in Nos 7 to 12 Scroope Terrace, 1864, Grade II. It
-// closed in 2020 for rebuilding, and no later state is recorded here. Bays,
+// The former Royal Cambridge Hotel at 6–12 Scroope Terrace, 1864, Grade II.
+// The hotel closed in 2020. See the site record for the 2025 repair plans. Bays,
 // storeys, stucco, balconies and architraves continue the model of Nos 1 to 5
 // next door, w136211520, which names its photographs. No photograph of the hotel
 // itself was compared. The 1 m survey of December 2019 gives the height of
