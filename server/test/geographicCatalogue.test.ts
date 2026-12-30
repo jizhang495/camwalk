@@ -2,8 +2,10 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { buildingFootprints } from '../../client/src/geo/buildingFootprints'
+import { siteEvidence } from '../../tools/buildings/siteNotes'
 import { loadCatalogue } from '../../tools/catalogue/catalogue.mjs'
 import { photoIndex, replaySite } from '../../tools/catalogue/photos.mjs'
+import { progressIndex } from '../../tools/catalogue/progress.mjs'
 import { covers, validate } from '../../tools/catalogue/validate.mjs'
 
 const published = loadCatalogue(false)
@@ -36,6 +38,53 @@ test('a pitch can be a block inside a park while the park still contains its pon
 
 const read = (file: string) => JSON.parse(readFileSync(new URL('../../tools/' + file, import.meta.url), 'utf8'))
 const index = photoIndex()
+
+test('progress counts each game footprint once, independently of its site file and number of views', async () => {
+  const data = await published
+  const part = data.buildings.find((b) => b.id === 'r3240')!
+  const block = data.blocks.find((b) => b.id === part.block)!
+  const ref = 'commons-158280294#streets-k/kx12'
+  const buildings = [
+    part,
+    { ...part, id: 'w640386502', uses: ['retail', 'residential'] },
+    { ...part, id: 'w1', source: 'survey' as const },
+    { ...part, id: 'w2', source: 'game' as const },
+  ]
+  const { byId, totals } = progressIndex(
+    { ...data, buildings },
+    new Map([
+      ['w640386502', { photoViews: [ref, ref + '-4x'], assessment: { priority: 'destination' } }],
+      ['w2', { assessment: { interior: 'partial' } }],
+    ]),
+    index
+  )
+  assert.equal(byId.get(part.id)?.dedicated, true)
+  assert.equal(byId.get(part.id)?.siteRecord, false)
+  assert.equal(byId.get('w2')?.dedicated, false)
+  assert.equal(byId.get('w2')?.evidence, 'missing')
+  assert.equal(byId.has('w1'), false)
+  for (const key of [block.id, block.district, 'all']) {
+    const t = totals.get(key)!
+    assert.equal(t.game, 3)
+    assert.equal(t.survey, 1)
+    assert.equal(t.matched, 1)
+    assert.equal(t.assessed, 1)
+    assert.equal(t.verified, 0)
+  }
+})
+
+test('a camera used only for a control cannot establish a photographic match', () => {
+  const ref = 'commons-158280294#streets-k/kx12'
+  const match = index.get(ref)!
+  const id = 'w640386502'
+  const photos = new Map([[ref, { ...match, view: { ...match.view, status: 'Walking control' } }]])
+  const site = { photoViews: [ref], lastVerified: '2026-12-01' }
+  assert.equal(siteEvidence(id, site, photos).level, 'sourced')
+  const reviewed = { ...site, assessment: { exterior: 'verified' as const } }
+  assert.throws(() => siteEvidence(id, reviewed, photos), /matched view/)
+  assert.equal(siteEvidence(id, reviewed, index).level, 'camera-matched')
+  assert.throws(() => siteEvidence(id, { photoViews: [ref, 'missing#test/later'] }, index), /misassigned/)
+})
 
 test('matched cameras and their historical reviews can be located without a photo cache', () => {
   const history = new Map()

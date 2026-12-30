@@ -1,4 +1,5 @@
 {
+  "assessment": { "exterior": "detailed", "materials": "customised", "priority": "landmark" },
   "frontages": [
     {
       "name": "The Guildhall",

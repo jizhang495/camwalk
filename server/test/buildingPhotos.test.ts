@@ -1,9 +1,50 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { parseSiteNotes } from '../../tools/buildings/records'
+import { parseSiteNotes } from '../../tools/buildings/siteNotes'
 
 const frontages = [{ name: 'Test frontage', source: 'https://example.org/' }]
 const url = 'https://example.org/street'
+
+test('a partial assessment leaves unreviewed attributes and frontages absent', () => {
+  for (const assessment of [
+    { priority: 'landmark' },
+    { exterior: 'basic', materials: 'default' },
+    { interior: 'partial' },
+    { exterior: 'detailed', interior: 'accessible', materials: 'customised', priority: 'destination' },
+  ])
+    assert.deepEqual(parseSiteNotes(JSON.stringify({ assessment })), { assessment })
+  assert.throws(() => parseSiteNotes('{}'))
+  assert.throws(() => parseSiteNotes(JSON.stringify({ assessment: { interior: 'none' }, frontages: [] })))
+})
+
+test('assessments reject unknown fields, empty values and ratings for the wrong attribute', () => {
+  for (const assessment of [
+    null,
+    {},
+    [],
+    { geometry: 'bespoke' },
+    { priority: 'high' },
+    { exterior: 'partial' },
+    { materials: 'detailed' },
+    { interior: 'verified' },
+  ])
+    assert.throws(() => parseSiteNotes(JSON.stringify({ frontages, assessment })))
+})
+
+test('verified exteriors and materials require a dated review and a photograph', () => {
+  const lastVerified = '2026-11-03'
+  const references = [{ url }]
+  const photoViews = ['commons-158280294#streets-k/kx12']
+  for (const assessment of [{ exterior: 'verified' }, { materials: 'verified' }]) {
+    for (const photos of [{ references }, { photoViews }]) {
+      const notes = { assessment, lastVerified, ...photos }
+      assert.deepEqual(parseSiteNotes(JSON.stringify(notes)), notes)
+      assert.throws(() => parseSiteNotes(JSON.stringify({ assessment, ...photos })))
+    }
+    assert.throws(() => parseSiteNotes(JSON.stringify({ assessment, frontages, lastVerified })))
+    assert.throws(() => parseSiteNotes(JSON.stringify({ assessment, lastVerified, references: [] })))
+  }
+})
 
 test('a street photograph can link an unlabelled building without inventing a frontage', () => {
   const ref = 'commons-158280294#streets-k/kx12'

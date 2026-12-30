@@ -58,6 +58,29 @@ In TypeScript, call `await loadCatalogue()` from [records.ts](records.ts) and
    with `npm run blocks -- --write <id>` and inspect the record with
    `npm run buildings -- <id>`.
 
+## Assess a building
+
+Add an optional `assessment` to `sites/<id>.json`. No empty records are needed. This example from [St Edmund’s College Chapel](sites/w147318813.json) leaves the interior unassessed.
+
+```json
+{
+  "assessment": { "exterior": "detailed", "materials": "customised", "priority": "destination" }
+}
+```
+
+| Attribute | Values | What to check |
+| --- | --- | --- |
+| Exterior | `basic`, `detailed`, `verified` | Overall massing, then distinctive elevations, openings and roofline |
+| Interior | `none`, `partial`, `accessible` | No interior, limited rooms, or the main interior reachable during normal play |
+| Materials | `default`, `customised`, `verified` | Standard finishes, then site-specific choices, tints or relief |
+| Priority | `ordinary`, `destination`, `landmark` | Expected player interest, independent of current quality |
+
+Leave unknown fields out. A priority or a partial assessment can be the only entry. Use `verified` only after comparing that attribute with a dated photograph from a matched viewpoint. Record `lastVerified` and link a photograph in `references` or `photoViews`. Describe remaining gaps under `issues`. An accessible interior refers to gameplay, with no implication about real-world access.
+
+Check [coverage by block or district](../catalogue/README.md#track-progress) with `npm run districts -- --progress`. Geometry, heights and evidence links are read from existing files.
+
+## Model the exterior
+
 Build new façades with modelled or procedural windows, glazing bars,
 doors, signs and shallow displays that stay crisp at walking distance
 and zoom. Reuse [shared materials](MATERIALS.md) with individual tints.

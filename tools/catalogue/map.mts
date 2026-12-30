@@ -3,6 +3,7 @@ import { city, type Feature, type Vec2 } from '../../client/src/geo'
 import context from '../../client/src/geo/mapContext.json'
 import { decode, region } from '../../client/src/geo/region'
 import { output, type Catalogue } from './catalogue.mjs'
+import type { ProgressIndex } from './progress.mjs'
 import { area } from './validate.mjs'
 
 // Label anchors in map metres keep text inside concave districts.
@@ -67,12 +68,10 @@ function background() {
   return { roads, water, places }
 }
 
-export async function writeMap(catalogue: Catalogue) {
-  const totals = new Map<string, number>()
+export async function writeMap(catalogue: Catalogue, progress: ProgressIndex) {
   const blocks = catalogue.blocks.map(
     ({ id, name, district, description, category, review, rings, buildings }) => {
       const footprints = Object.keys(buildings).length
-      totals.set(district, (totals.get(district) ?? 0) + footprints)
       return {
         id,
         name,
@@ -88,6 +87,7 @@ export async function writeMap(catalogue: Catalogue) {
   )
   const districts = catalogue.districts.map(({ id, name, description, rings }) => {
     const [pt, col] = labels[id]
+    const { game, survey } = progress.totals.get(id)!
     const label = name.replace(' & ', ' &|').split('|')
     return {
       id,
@@ -97,23 +97,28 @@ export async function writeMap(catalogue: Catalogue) {
       pt,
       col,
       rings: display(rings),
-      footprints: totals.get(id) ?? 0,
+      footprints: game + survey,
       hectares: area(rings) / 10000,
     }
   })
-  const records = catalogue.buildings.map(({ id, block, name, uses, feature, source, evidence }) => [
-    id,
-    block,
-    name,
-    uses,
-    source,
-    evidence,
-    feature ? outline(feature) : null,
-  ])
+  const records = catalogue.buildings.map(({ id, block, name, uses, feature, source, evidence }) => {
+    const p = progress.byId.get(id)
+    return [
+      id,
+      block,
+      name,
+      uses,
+      source,
+      evidence,
+      feature ? outline(feature) : null,
+      p && [p.dedicated, p.measured, p.siteRecord, p.evidence, p.assessment],
+    ]
+  })
   const data = {
     districts,
     blocks,
     records,
+    coverage: Object.fromEntries(progress.totals),
     aliases: catalogue.aliases,
     uses: Object.fromEntries(Object.entries(catalogue.categories).map(([id, c]) => [id, [c.name, c.colour]])),
     ...background(),
