@@ -28,7 +28,7 @@ jobs:
           node-version: 22.24.0
           cache: npm
       - run: npm ci
-      - run: npm run buildings
+      # buildingRecords.test.ts validates the building catalogue, including model cameras.
       - run: npm test
       - run: npm run build
       - name: Test release switching and rollback

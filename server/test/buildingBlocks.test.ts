@@ -1,15 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readdir } from 'node:fs/promises'
 import { city } from '../../client/src/geo'
 import { views } from '../../tools/blocks/views'
-import { blockFile, buildingFootprints } from '../../client/src/geo/buildingFootprints'
+import { buildingFootprints } from '../../client/src/geo/buildingFootprints'
 import { region } from '../../client/src/geo/region'
 import { arrivalViews, distance, inCity, resolveWaypoint, viewpoints } from '../../client/src/geo/walkingRoute'
 import { openGround } from '../../client/src/three/regional/estatePlan'
 import { homePlans, toWorld } from '../../client/src/three/regional/homePlan'
 import { collisionRing, occupies, streetClear } from '../../client/src/three/streetPlan'
-import type { BuildingDetail } from '../../client/src/three/blocks/types'
 
 test('Road and path ownership follows the full feature ID even when a street spans both layers', () => {
   const ids = new Set<string>()
@@ -58,51 +56,43 @@ test('Regional buildings are distinct from the detailed core and block movement 
   }
 })
 
-test('Each building file has a current review camera and a searchable public approach', async () => {
-  const root = new URL('../../client/src/three/blocks/', import.meta.url)
-  const files = (await readdir(root)).filter(blockFile).sort()
-  assert.deepEqual(
-    files,
-    views.map((site) => site.id + '.ts').sort(),
-    'Refresh the map directory with npm run blocks -- --write'
-  )
+// buildingRecords.test.ts checks every model against its generated camera.
+test('Each review camera has a clear view of its footprint and a searchable public approach', () => {
   const core = new Set(city.buildings.map((b) => b.id))
   assert.equal(buildingFootprints.size, core.size + region.buildings.length)
   for (const site of views) {
     const b = buildingFootprints.get(site.id)
     assert.ok(b, site.id)
     assert.equal(site.regional, !core.has(site.id), site.id)
-    const { default: m }: { default: BuildingDetail } = await import(new URL(site.id + '.ts', root).href)
-    assert.equal(m.id, b.id)
-    assert.equal(m.name, site.name)
-    const [x, z, u, v, y] = m.view
-    assert.deepEqual(site.pos, [x, z], m.name)
-    assert.deepEqual(site.view, [u, v], m.name)
-    assert.equal(site.pitch, +Math.atan2(y - 1.68, Math.hypot(x - u, z - v)).toFixed(4), m.name)
-    assert.ok(streetClear(x, z, 0.45), m.name)
-    assert.ok(occupies(u, v, b, 1.6), m.name)
-    assert.equal('partOf' in site ? site.partOf : undefined, m.partOf, m.name)
+    const {
+      name,
+      pos: [x, z],
+      view: [u, v],
+    } = site
+    assert.ok(streetClear(x, z, 0.45), name)
+    assert.ok(occupies(u, v, b, 1.6), name)
+    const partOf = 'partOf' in site ? site.partOf : undefined
     // A satellite camera still needs a clear view of its own footprint.
     // Travel should only offer the public entrance of its parent block.
-    const entrance = m.partOf === undefined ? site : views.find((v) => v.id === m.partOf)
-    assert.ok(entrance, m.name)
-    if (m.partOf !== undefined) {
-      assert.ok(site.regional && entrance.regional && !('partOf' in entrance), m.name)
-      const stops = arrivalViews.filter((v) => v.name === m.name || v.name === entrance.name)
+    const entrance = partOf === undefined ? site : views.find((v) => v.id === partOf)
+    assert.ok(entrance, name)
+    if (partOf !== undefined) {
+      assert.ok(site.regional && entrance.regional && !('partOf' in entrance), name)
+      const stops = arrivalViews.filter((v) => v.name === name || v.name === entrance.name)
       assert.deepEqual(
         stops.map((v) => [v.name, v.pos]),
         [[entrance.name, entrance.pos]],
-        m.name
+        name
       )
     }
-    assert.deepEqual(resolveWaypoint(entrance.name)?.pos, entrance.pos, m.name)
+    assert.deepEqual(resolveWaypoint(entrance.name)?.pos, entrance.pos, name)
     if (site.regional) {
       // The landing chooses a bearing by position, including other
       // public stops outside the building catalogue.
       const [px, pz] = entrance.pos
       const bearing = arrivalViews.find((v) => distance(v.pos, [px, pz]) < 0.01)
-      assert.deepEqual(bearing?.view, entrance.view, m.name + ' shares a pin with ' + bearing?.name)
-      assert.equal(bearing?.pitch, entrance.pitch, m.name)
+      assert.deepEqual(bearing?.view, entrance.view, name + ' shares a pin with ' + bearing?.name)
+      assert.equal(bearing?.pitch, entrance.pitch, name)
     }
   }
 })

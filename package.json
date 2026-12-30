@@ -16,7 +16,7 @@
     "areas": "tsx tools/blocks/areas.mts",
     "districts": "tsx tools/catalogue/lookup.mts",
     "districts:grid": "tsx tools/region/districts.mts",
-    "catalogue:check": "tsx --test server/test/geographicCatalogue.test.ts server/test/photoArchive.test.ts",
+    "catalogue:check": "tsx --test server/test/geographicCatalogue.test.ts",
     "photos": "tsx tools/catalogue/lookupPhoto.mts",
     "blocks": "tsx tools/blocks/catalog.mts",
     "buildings": "tsx tools/buildings/catalog.mts",
