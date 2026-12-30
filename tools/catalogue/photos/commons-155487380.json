@@ -1,0 +1,164 @@
+{
+  "id": "commons-155487380",
+  "url": "https://commons.wikimedia.org/wiki/File:Mathematical_Bridge,_Cambridge_-_geograph.org.uk_-_6999585.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6999585"
+  ],
+  "page": 155487380,
+  "photographer": "Anthony Foster",
+  "date": "2021-08-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "cd0380c7d9729b8465732f59548340cd1d682e2fad4f71ee312c81d27dff3ed2",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Mathematical_Bridge%2C_Cambridge_-_geograph.org.uk_-_6999585.jpg/1280px-Mathematical_Bridge%2C_Cambridge_-_geograph.org.uk_-_6999585.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-l/lu16": {
+      "name": "Queens’ Mathematical Bridge from the Cam below Silver Street",
+      "targets": [
+        "w148215555",
+        "w570076432",
+        "w148215562"
+      ],
+      "cameraBlock": "B504-05",
+      "note": "Downstream from a low punt. Estimate absolute eye from the waterline and near truss. Fit both shoes, finials and top rail. Check the landing against the Lodge, allowing for seasonal shade.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-157.785,210.602],
+        "view": [-164.66806180949592,202.02158858057155],
+        "heading": 321.264,
+        "pitch": 0.2161,
+        "vfov": 48.42,
+        "zoom": 1.7065832990242213,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.115,
+        "eyeY": 1.115
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "cefd6bd98b9efa0f0061df51758495276ec0cf7eab56757a613c58b35ae4a90c",
+          "elevation": 0,
+          "at": "2026-12-29T13:00:54.527Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land151",
+          "sha256": "9839a70a17280d69877633b048f879e171fb27f1c9b0da02871a1106c3d820ad",
+          "elevation": 0,
+          "at": "2026-12-29T13:22:20.676Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land152",
+          "sha256": "cdcd050fe6c88f2aa47af12cc7ac70307ef100ed42651956803445f423ccaa97",
+          "elevation": 0,
+          "at": "2026-12-29T13:40:20.931Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": "lu16"
+    },
+    "streets-l/lu16-4x": {
+      "name": "Mathematical Bridge east shoe and President’s Lodge portal, 4×",
+      "targets": [
+        "w148215555",
+        "w570076432",
+        "w148215562"
+      ],
+      "cameraBlock": "B504-05",
+      "note": "Same river position and eye. Pan right and down to inspect timber laps, fittings, stone courses, wet base and the contact with the Lodge wall.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-157.785,210.602],
+        "view": [-162.0711989530211,200.47142753171764],
+        "heading": 337.067,
+        "pitch": 0.089,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.115,
+        "eyeY": 1.115
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "a924bfc9d4e53ab9adebd115571dad2f3dbc81dcdec5b2ba8389c509d3c6535d",
+          "elevation": 0,
+          "at": "2026-12-29T13:01:09.244Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land151",
+          "sha256": "81a85f7ffde1054b832c28a07316be1a7fca02c2b766716d566ccef9f5752177",
+          "elevation": 0,
+          "at": "2026-12-29T13:22:21.826Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land152",
+          "sha256": "20aff38498fa77893cc3cb9ba897469c081edb19f6d200b25938d3db03641161",
+          "elevation": 0,
+          "at": "2026-12-29T13:40:21.905Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": "lu16"
+    },
+    "streets-l/lu16-cross": {
+      "name": "Queens’ Mathematical Bridge from the deck towards the President’s Lodge",
+      "targets": [
+        "w148215555",
+        "w570076432",
+        "w148215562"
+      ],
+      "cameraBlock": "B504-05",
+      "note": "Walk 6.96 m from the west abutment on w148215555. Look along the centreline from the crown to check both eastern finials, the rail ends, timber threshold and stone gate reveals at the Lodge.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-167.508,198.864],
+        "view": [-158.22760074432503,192.9585627041457],
+        "heading": 57.53,
+        "pitch": -0.08,
+        "vfov": 64,
+        "zoom": 1.2279798739277974,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.955011064974379
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "54e4bf33430593465037cadaa3d48300c9a39f7535bee889b17b014dc3ee0211",
+          "elevation": 3.3350110649743785,
+          "at": "2026-12-29T13:14:32.874Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "54f7676198e649f7092611bc7c61e5f92587a80197c0dae8f5d4ed67e2b25eae",
+          "elevation": 3.3350110649743785,
+          "at": "2026-12-29T13:23:25.542Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 4.955011064974379
+        },
+        {
+          "version": "land152",
+          "sha256": "4b83bd9efe66b58f6ed98525cf37131dd2b21feef17ac19e71ce3f3225f7fbf6",
+          "elevation": 3.3350110649743785,
+          "at": "2026-12-29T13:41:08.685Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 4.955011064974379
+        }
+      ],
+      "review": "lu16"
+    }
+  }
+}

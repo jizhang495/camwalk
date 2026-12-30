@@ -1,0 +1,64 @@
+{
+  "id": "commons-13455699",
+  "url": "https://commons.wikimedia.org/wiki/File:Alpha_Road_meets_St_Luke%27s_Street_-_geograph.org.uk_-_783683.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/783683"
+  ],
+  "page": 13455699,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-04-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "8384840f889c9b3913817a235d965e60ad862970ada25634e7b68b7ff608e23f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Alpha_Road_meets_St_Luke%27s_Street_-_geograph.org.uk_-_783683.jpg",
+  "width": 640,
+  "height": 477,
+  "views": {
+    "landmarks/alpha-day": {
+      "name": "Alpha Road at St Luke’s Street, across to the west terrace by day",
+      "targets": [
+        "w144217610",
+        "w144217599",
+        "w175573304"
+      ],
+      "cameraBlock": "B373",
+      "status": "Photo reference",
+      "reference": "alpha-day",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-148.2,-1186.55],
+        "view": [-157.9106202883768,-1191.7175771513316],
+        "heading": 298.02,
+        "pitch": 0.0666,
+        "vfov": 37.21,
+        "zoom": 2.279407980439587,
+        "viewSize": [640,477],
+        "eyeHeight": 1.62,
+        "eyeY": 12.207165801733769
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "893e50b91c9bb59f0b075fb131fbaa1073cbb21144d32d8d592b24abed9018ae",
+          "elevation": 10.587165801733768,
+          "at": "2026-12-28T20:19:09.389Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "6dfcf6d17642bfd13b3b3988056d40e17a8c50c76705e84d5e59ebca6287a1bf",
+          "elevation": 10.587165801733768,
+          "at": "2026-12-28T20:24:36.482Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "bfb363c4b5ef9dcaa8b1f516fecf01dab8ed22b6ef9de905e061b216f798d869",
+          "elevation": 10.587165801733768,
+          "at": "2026-12-28T20:59:33.853Z"
+        }
+      ],
+      "review": {
+        "observation": "The hipped dormer, angular planting and unbanded garden wall remain simplifications. The garage cannot show the exact oval light or separate soldier heads with this wing preset. A telegraph pole, parked vehicles, centre marks and corner double yellows are outside the four homes. Further changes in this file would have limited visible benefit at p012."
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "id": "commons-135640277",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Sorting_Office_-_geograph.org.uk_-_5224062.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5224062"
+  ],
+  "page": 135640277,
+  "photographer": "N Chadwick",
+  "date": "2016-06-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.19215795295452,
+  "lon": 0.13612102113600047,
+  "recordedHeading": 112,
+  "sha256": "d68e659da00d8cfe81c3db72ecb271ef0e07d73961157eb3c8034f5ea0e97306",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Cambridge_Sorting_Office_-_geograph.org.uk_-_5224062.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "photo-first/p072": {
+      "name": "Cambridge Sorting Office",
+      "targets": [
+        "w329465080",
+        "w143731093"
+      ],
+      "cameraBlock": "B690-U6",
+      "fit": "partial",
+      "note": "Shift north along the tracks to frame the broad Royal Mail wall without its south end. The photographer may be on a raised platform. Rail levels and the sign position are uncertain.",
+      "crop": "contain",
+      "alignment": "The long rail-facing elevation and eaves span both views. The sign and left window band are absent, so the precise bay and rail level are uncertain.",
+      "light": "June 2016 cloud gives the metal a broad pale reflection. The rendered face is shaded, which can darken ribs but cannot account for the red base.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 44
+      },
+      "camera": {
+        "pos": [1282,1297.2],
+        "view": [1292.0876608182364,1301.5862397581777],
+        "heading": 113.5,
+        "pitch": 0.054,
+        "vfov": 38.841,
+        "zoom": 2.1764572446318353,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 11.673750557899478
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "cb65ed9b60607e6ee89b0758a40a43c73c591f7db3c1a4829d81432b9c0048f1",
+          "elevation": 10.053750557899477,
+          "when": "2026-12-27T21:58:26.620Z",
+          "optics": "Optics",
+          "key": "a4400d54fe22c8ff87d16be578804a199c00ec5009aad5e3365be7ba5b0d7fc9",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "c778c8e8c16a0c1bc84ec521f8a20422dc6af5561308435fac6c84d458d4410a",
+          "elevation": 10.053750557899477,
+          "when": "2026-12-28T00:53:07.988Z",
+          "optics": "Optics",
+          "key": "a4400d54fe22c8ff87d16be578804a199c00ec5009aad5e3365be7ba5b0d7fc9",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "cb65ed9b60607e6ee89b0758a40a43c73c591f7db3c1a4829d81432b9c0048f1",
+          "elevation": 10.053750557899477,
+          "when": "2026-12-28T05:34:02.945Z",
+          "optics": "Optics",
+          "key": "a4400d54fe22c8ff87d16be578804a199c00ec5009aad5e3365be7ba5b0d7fc9",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "c778c8e8c16a0c1bc84ec521f8a20422dc6af5561308435fac6c84d458d4410a",
+          "elevation": 10.053750557899477,
+          "when": "2026-12-28T06:18:14.287Z",
+          "optics": "Optics",
+          "key": "a4400d54fe22c8ff87d16be578804a199c00ec5009aad5e3365be7ba5b0d7fc9",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The long rail-facing elevation and eaves span both views. The sign and left window band are absent, so the precise bay and rail level are uncertain. June 2016 cloud gives the metal a broad pale reflection. The rendered face is shaded, which can darken ribs but cannot account for the red base. Fine vertical sheets continue almost to the foot of the photographed wall. The game has coarse high-contrast ribs above a deep brick band with regular vents. Platforms obscure a reliable ballast comparison. The revised foreground brings out sleeper outlines, but the high-contrast ribs and deep vented brick base still differ from the nearly full-height metal sheets. The dominant silver-grey face becomes charcoal above dark red. The photo only has small red accents at the sign and door. The track bed looks darker now while the dominant wall remains charcoal and red against the cloudy silver reference.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mismatch"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mismatch",
+            "mismatch"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "Continue fine, low-contrast silver ribbing down the broad rail-facing sorting office wall in place of the red vent band.",
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p072": {
+      "name": "Cambridge Sorting Office",
+      "targets": [
+        "w329465080",
+        "w143731093"
+      ],
+      "cameraBlock": "B690-U6",
+      "fit": "partial",
+      "note": "Shift north along the tracks to frame the broad Royal Mail wall without its south end. The photographer may be on a raised platform. Rail levels and the sign position are uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1282,1297.2],
+        "view": [1292.0876608182364,1301.5862397581777],
+        "heading": 113.5,
+        "pitch": 0.054,
+        "vfov": 38.841,
+        "zoom": 2.1764572446318353,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 11.673750557899478
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "76330986cada8a7dce673a6258134e82e6adc3a44830efdb7beebc3153f978b8",
+          "elevation": 10.053750557899477,
+          "when": "2026-12-28T15:42:57.479Z",
+          "optics": "Optics",
+          "key": "a4400d54fe22c8ff87d16be578804a199c00ec5009aad5e3365be7ba5b0d7fc9",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "581dd987f6dbebe9eab18299048dfca3ffbddc4572c2e96b90eb47ae68dd5209",
+          "elevation": 10.053750557899477,
+          "when": "2026-12-28T16:01:55.408Z",
+          "optics": "Optics",
+          "key": "a4400d54fe22c8ff87d16be578804a199c00ec5009aad5e3365be7ba5b0d7fc9",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

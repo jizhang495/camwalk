@@ -1,0 +1,198 @@
+{
+  "id": "commons-138338117",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_10_and_11,_King%27s_Parade_-_20230930072434.jpg",
+  "page": 138338117,
+  "photographer": "Whn64",
+  "date": "2023-09-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "7888f0804cc806e860f3327e80dffe282f9a4f434508e1c602b95179c3312bdd",
+  "repoPath": "client/public/parade-photo/10.jpg",
+  "width": 960,
+  "height": 1443,
+  "views": {
+    "landmarks/fudge": {
+      "name": "Fudge Kitchen and upper bays, 10–11 King’s Parade",
+      "targets": [
+        "w134519862"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "reference": "fudge",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.67,-49.85],
+        "view": [16.604410544507417,-48.65055594371184],
+        "heading": 96.26,
+        "pitch": 0.2722,
+        "vfov": 51.18999999999999,
+        "zoom": 1.6018936981001177,
+        "viewSize": [665,1000],
+        "eyeHeight": 1.62,
+        "eyeY": 6.548509039106714
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2c3a10385ddbe9639d5b13bcfcb4d3b693ed4cb36227ad5de71667a0d82237bf",
+          "elevation": 4.9285090391067135,
+          "at": "2026-12-28T20:01:15.992Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "fd8adae27868a7198ee6c74ca97fafea22addfe769a0c77d1cc48ab84f786f91",
+          "elevation": 4.9285090391067135,
+          "at": "2026-12-28T20:05:54.254Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "1c420601bec472176c0b29888fde318b8c223c1ee8f832b8bbdef559e1870edc",
+          "elevation": 4.9285090391067135,
+          "at": "2026-12-28T20:28:26.973Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "91faa4c9d7da86c00f45f8dfe3e093998d17f308c59bfc30ee57f4901be6d75e",
+          "elevation": 4.9285090391067135,
+          "at": "2026-12-28T21:03:33.964Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. The framed tablet to the right of the white pipe and dark plate to the right of the first-floor balcony disappear. Both are present in Before and the reference. Keep the improved purple fascia and crisp rails. The window also lacks the busy, deeper shop behind the sweets.\nCompared both portraits and their 1× and 4× views plus fudge-plate against land0, land15 and both dated originals. The framed tablet measures about 55 × 34 px on the new Fudge Kitchen portrait and 57 × 36 px when scaling the reference to 665 px wide. The dark plate beside the balcony appears once, including from the oblique angle. The shield and both SV markers are clear. There is no repeat of the land0 spurious centre opening, sign blade or ironwork. The corrected pole and copper foot remain on the brick side of the joint. The newer rear cabinet, frame, small packets and pottery are visible without hiding the recessed doors. The two fascias and fine upper rails survive in the street view. The tablet text, stock, reflections and exact depth of the shop are still approximate. No further edit following this review."
+      }
+    },
+    "landmarks/fudge-1x": {
+      "name": "Fudge Kitchen and upper bays, 10–11 King’s Parade",
+      "targets": [
+        "w134519862"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Walking control",
+      "reference": "fudge",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.67,-49.85],
+        "view": [16.604410544507417,-48.65055594371184],
+        "heading": 96.26,
+        "pitch": 0.2722,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.548509039106714
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "60f833526f6ef6dfdd51de51531e0d01ae406cc01aa9e65f52c2b86660d5c7f0",
+          "elevation": 4.9285090391067135,
+          "at": "2026-12-28T20:01:27.143Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "3989a8eff8f062424eac6b57dfd752117df2533b78eed3c6c0636254f7ef750d",
+          "elevation": 4.9285090391067135,
+          "at": "2026-12-28T20:05:55.259Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "ba89e01c47dec563ac8a22c89b1de83e5ce1dd1cdfbe1b0a787eea4fc7a67b1e",
+          "elevation": 4.9285090391067135,
+          "at": "2026-12-28T20:28:28.223Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "e2cffaaa6cb7dd4fac093e83c4cc856501ba089c19926dc6d7a73ca7d13b983e",
+          "elevation": 4.9285090391067135,
+          "at": "2026-12-28T21:03:35.189Z"
+        }
+      ]
+    },
+    "landmarks/fudge-4x": {
+      "name": "Fudge Kitchen and upper bays, 10–11 King’s Parade",
+      "targets": [
+        "w134519862"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Zoom control",
+      "reference": "fudge",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.67,-49.85],
+        "view": [16.604410544507417,-48.65055594371184],
+        "heading": 96.26,
+        "pitch": 0.2722,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.548509039106714
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "13bd54c9e52106daa30c6344f93d42cd23f273f3a26ad39bf68d3ed1508faf0f",
+          "elevation": 4.9285090391067135,
+          "at": "2026-12-28T20:01:27.868Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "dd6b68827fc2ba6c69cdd10fb00f68fbd4c3b88c775a6e3c6def665be29fa26e",
+          "elevation": 4.9285090391067135,
+          "at": "2026-12-28T20:06:04.780Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "6386e69f46a53ec5bb8969d4f5d61fbed74d240c7bf03d75cf4212d7df8b6b72",
+          "elevation": 4.9285090391067135,
+          "at": "2026-12-28T20:28:28.938Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "0086f94e33c957875f53610fb1ed3a9517fa09b29f4fe52f885ba0a0c9f7e1ed",
+          "elevation": 4.9285090391067135,
+          "at": "2026-12-28T21:03:45.796Z"
+        }
+      ]
+    },
+    "landmarks/fudge-plate": {
+      "name": "Fudge Kitchen and upper bays, 10–11 King’s Parade",
+      "targets": [
+        "w134519862"
+      ],
+      "cameraBlock": "B544",
+      "status": "Supporting angle",
+      "reference": "fudge",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [11,-45.8],
+        "view": [21.998324646720306,-45.60802352918988],
+        "heading": 91,
+        "pitch": 0.473,
+        "vfov": 47,
+        "zoom": 1.764731254596657,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.640010085105896
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ae75f178ebd8322765a719e50d148f7cd65f3e6dcad5f3446108d49f86fab5a7",
+          "elevation": 5.020010085105896,
+          "at": "2026-12-28T20:42:43.918Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "149e4cb049bb4fd51e62a7494cc1341a12525ce623576abeffc0fbdc7f87067d",
+          "elevation": 5.020010085105896,
+          "at": "2026-12-28T21:03:49.459Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "commons-176431882",
+  "url": "https://commons.wikimedia.org/wiki/File:Goldie_boathouse_(detail)_-_geograph.org.uk_-_8137504.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8137504"
+  ],
+  "page": 176431882,
+  "photographer": "Stephen Craven",
+  "date": "2025-08-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "b58582ce5b8d19542f3b31a01ee05b4b8826773adefee2653bfb18893c6cddba",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Goldie_boathouse_%28detail%29_-_geograph.org.uk_-_8137504.jpg/960px-Goldie_boathouse_%28detail%29_-_geograph.org.uk_-_8137504.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "highstreets/hu-goldie-b": {
+      "name": "Goldie Boathouse, crest and C.U.B.C. panel",
+      "targets": [
+        "w13989043"
+      ],
+      "cameraBlock": "B441",
+      "note": "Same station, independently matched to Craven’s closer photograph. Fit the two finials, pediment apex and edges of the raised name panel. The 8.04° lens is a photographic control beyond normal 4× play zoom.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [881.46,-766.2],
+        "view": [887.5120821864181,-775.3854396306787],
+        "heading": 33.38,
+        "pitch": 0.16786,
+        "vfov": 8.04,
+        "zoom": 10.91851545905302,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 2.7665045072138317
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "5bfacd9ea70d4f43bec7e803ebba5e9695e3328b78e1b6c87bcd11f9d262c865",
+          "elevation": 1.1465045072138316,
+          "at": "2026-12-29T06:36:58.799Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "42feeadcbd8bc1b2255b20ad086741d25bcc7e349a42a3e68275ad9ca98ef752",
+          "elevation": 1.1465045072138316,
+          "at": "2026-12-29T07:04:54.194Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 2.7665045072138317
+        },
+        {
+          "version": "land133",
+          "sha256": "eb3e4ccaebcceada7dd8fe366d815fe4ce8fa4786aaad3ab88ccdc826f1b4da6",
+          "elevation": 1.1465045072138316,
+          "at": "2026-12-29T07:27:09.140Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 2.7665045072138317
+        }
+      ],
+      "review": "hu-goldie"
+    }
+  }
+}

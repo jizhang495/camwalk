@@ -1,0 +1,127 @@
+{
+  "id": "commons-167242024",
+  "url": "https://commons.wikimedia.org/wiki/File:Arbury_Fast_Fit,_Histon_Road_-_geograph.org.uk_-_7796845.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7796845"
+  ],
+  "page": 167242024,
+  "photographer": "Stephen Craven",
+  "date": "2024-04-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "fe72d503d239e9a6972e961989cf8860e037c7ed39276e293f72300c80e34c2e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Arbury_Fast_Fit%2C_Histon_Road_-_geograph.org.uk_-_7796845.jpg/1280px-Arbury_Fast_Fit%2C_Histon_Road_-_geograph.org.uk_-_7796845.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-m/mu03": {
+      "name": "Arbury Fast Fit, Histon Road",
+      "targets": [
+        "w136196111",
+        "w1211137492",
+        "w136196113",
+        "w42871027"
+      ],
+      "cameraBlock": "B356",
+      "note": "Looking south-west from the east pavement towards 33-35 Histon Road. Fit both parapet ends, amber board, shutter threshold and the west crossing signal. The original is also the model source.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-440.72,-1301.2],
+        "view": [-446.1316455299193,-1291.6232525010573],
+        "heading": 209.47,
+        "pitch": 0.1311,
+        "vfov": 28.333,
+        "zoom": 3.0399195781863058,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 14.910550726590927
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "1215b84139b343febd4761f6061abde2998bd3b9ccbd91e08127de88c3557b60",
+          "elevation": 13.290550726590926,
+          "at": "2026-12-29T13:28:36.022Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "47c5cb39f03f56f1aa4e22d24b7248478bcfb5a489638fe2bca34aa0b6ca1fb7",
+          "elevation": 13.290550726590926,
+          "at": "2026-12-29T14:00:42.242Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 14.910550726590927
+        },
+        {
+          "version": "land158",
+          "sha256": "8e10233d974143e1648f3e8665ee0f961f1f852a3e78281aecffbbef2f6a3bb9",
+          "elevation": 13.290550726590926,
+          "at": "2026-12-29T14:09:58.133Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 14.910550726590927
+        },
+        {
+          "version": "land159",
+          "sha256": "8e10233d974143e1648f3e8665ee0f961f1f852a3e78281aecffbbef2f6a3bb9",
+          "elevation": 13.290550726590926,
+          "at": "2026-12-29T14:18:45.705Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 14.910550726590927
+        }
+      ],
+      "review": "mu03"
+    },
+    "streets-m/mu03-4x": {
+      "name": "Arbury Fast Fit, Histon Road · 4×",
+      "targets": [
+        "w136196111"
+      ],
+      "cameraBlock": "B356",
+      "note": "Same stance, reframed on source pixel (754,413). Compare the curved brick shoulders, coping, sign proportions, concrete lintel and window divisions. Foreground street furniture hides part of the shutter.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-440.72,-1301.2],
+        "view": [-446.70233201337004,-1291.9689814385515],
+        "heading": 212.946,
+        "pitch": 0.16602,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 14.910550726590927
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "3ed08526800ba5db816baf5bc562f664362ae3140f775a8d56caa551dc4b2550",
+          "elevation": 13.290550726590926,
+          "at": "2026-12-29T13:28:36.978Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "25c97513ef1abb22b73e7aa73da53082ea341b7d2f2aa02d488ba33d0ad082bf",
+          "elevation": 13.290550726590926,
+          "at": "2026-12-29T14:00:43.143Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 14.910550726590927
+        },
+        {
+          "version": "land158",
+          "sha256": "1601cfa486c7753a313c1d3f5c893e4e7307b6b3621921ffd07c2c98a623488b",
+          "elevation": 13.290550726590926,
+          "at": "2026-12-29T14:09:59.133Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 14.910550726590927
+        },
+        {
+          "version": "land159",
+          "sha256": "1601cfa486c7753a313c1d3f5c893e4e7307b6b3621921ffd07c2c98a623488b",
+          "elevation": 13.290550726590926,
+          "at": "2026-12-29T14:18:46.611Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 14.910550726590927
+        }
+      ],
+      "review": "mu03"
+    }
+  }
+}

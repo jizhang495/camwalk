@@ -1,0 +1,267 @@
+{
+  "id": "commons-141918019",
+  "url": "https://commons.wikimedia.org/wiki/File:Bridge_and_weir_on_The_River_Cam_-_geograph.org.uk_-_5893991.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5893991"
+  ],
+  "page": 141918019,
+  "photographer": "Richard Humphrey",
+  "date": "2018-08-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [960,720],
+  "sha256": "53b51e1a5a98a0b92e001732a39f731744c8cbde55c0ed446740e3381bb161c3",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Bridge_and_weir_on_The_River_Cam_-_geograph.org.uk_-_5893991.jpg/960px-Bridge_and_weir_on_The_River_Cam_-_geograph.org.uk_-_5893991.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "finishes/xr-jesuslock": {
+      "name": "Jesus Lock Footbridge and weir from the Chesterton Road bank",
+      "targets": [
+        "w30335817",
+        "n612997462",
+        "w144555410",
+        "w304067419",
+        "w1426200767"
+      ],
+      "cameraBlock": "G067",
+      "fit": "approximate",
+      "note": "Look east-southeast towards Jesus Green. Use the central iron piers, island nose, lock mouth and far bank kiosk for alignment. The photo spans a real change of river level, while both game reaches have y=0. The near end, far landing and vertical grades are less certain.",
+      "archivePos": [180.333,-995.56],
+      "latitude": 52.21294715,
+      "longitude": 0.12013779,
+      "recordedHeading": "",
+      "geotagShiftMetres": 5.25,
+      "authoringOverlap": "client/src/three/regional/bridges.ts, bridgeRibbon for w30335817 only. Keep surveyed walking surfaces, navigation and water geometry.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [183.22,-999.95],
+        "view": [193.48800803170678,-996.0043681037374],
+        "heading": 111.02,
+        "pitch": 0.012,
+        "vfov": 55.94,
+        "zoom": 1.4449568611014345,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.860221011787651
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "3b793c241f8798f1d59e48ed9caa2ddb0b8268ef84f66b396ad7b50ec7434e4a",
+          "elevation": 2.240221011787651,
+          "at": "2026-12-29T02:42:14.778Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "8982d5d561cd8e6b26e90d0a345ad09cc7267d14b18864329c2942b842e4ed73",
+          "elevation": 2.240221011787651,
+          "at": "2026-12-29T03:13:11.700Z"
+        },
+        {
+          "version": "land119",
+          "sha256": "c13beb4970f3fbfec3a24ccf8825493c3c763eecda33aeb4a1c975660a697950",
+          "elevation": 2.240221011787651,
+          "at": "2026-12-29T03:23:16.457Z"
+        },
+        {
+          "version": "land120",
+          "sha256": "0e792f0f2783891ef0a5694801f17d2df2e08cb1f03b12c20d42844d971d52c7",
+          "elevation": 2.240221011787651,
+          "at": "2026-12-29T03:25:39.517Z"
+        }
+      ],
+      "review": "xr-jesuslock"
+    },
+    "finishes/xr-lockdeck": {
+      "name": "Jesus Lock Footbridge, walking towards Jesus Green",
+      "targets": [
+        "w30335817"
+      ],
+      "cameraBlock": "G067",
+      "fit": "control",
+      "note": "In-game deck check 39.25 m from the south landing, looking along the lattice towards Jesus Green. No matched lengthwise photograph. The bank reference in xr-jesuslock establishes the exterior ironwork only.",
+      "control": true,
+      "archivePos": [180.333,-995.56],
+      "latitude": 52.21294715,
+      "longitude": 0.12013779,
+      "recordedHeading": "",
+      "geotagShiftMetres": 5.25,
+      "authoringOverlap": "client/src/three/regional/bridges.ts, bridgeRibbon for w30335817 only. Keep surveyed walking surfaces, navigation and water geometry.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [211.144,-1000.402],
+        "view": [215.40667145097314,-990.2615053325266],
+        "heading": 157.2,
+        "pitch": -0.175,
+        "vfov": 63.2,
+        "zoom": 1.2472722176497981,
+        "viewSize": [1180,760],
+        "eyeHeight": 1.62,
+        "eyeY": 6.37803210138678
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "4de8339dc683d731433d613a7c5e131ccde3c8fde73354a927d5e5478c8dbf6c",
+          "elevation": 4.75803210138678,
+          "at": "2026-12-29T02:52:06.903Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "46f40662ac85a34f8cfd638fb4492b69dce950acf693b4b5aca2c6056f857bb2",
+          "elevation": 4.75803210138678,
+          "at": "2026-12-29T03:13:10.673Z"
+        },
+        {
+          "version": "land119",
+          "sha256": "ff7a6df5ee4f5c5346a34f2f384b37ff375dfb36c8a3663008fc9bfe5780a7e5",
+          "elevation": 4.75803210138678,
+          "at": "2026-12-29T03:23:15.512Z"
+        },
+        {
+          "version": "land120",
+          "sha256": "c3d0b4a3c97ba74c18e1e77c8374d5a83307ddcf95ff561847a84795135792d5",
+          "elevation": 4.75803210138678,
+          "at": "2026-12-29T03:25:38.510Z"
+        }
+      ],
+      "review": "xr-jesuslock"
+    },
+    "finishes/xr-weirpath": {
+      "name": "Jesus Lock, looking along the bank beside the weir",
+      "targets": [
+        "w30335817",
+        "n612997462",
+        "w144555410",
+        "w304067419",
+        "w1426200767"
+      ],
+      "cameraBlock": "G067",
+      "fit": "control",
+      "note": "Adjacent control for surfaces, obstructions and weathering. Neither dated photograph resolves the individual boards.",
+      "control": true,
+      "archivePos": [180.333,-995.56],
+      "latitude": 52.21294715,
+      "longitude": 0.12013779,
+      "recordedHeading": "",
+      "geotagShiftMetres": 5.25,
+      "authoringOverlap": "client/src/three/regional/bridges.ts, bridgeRibbon for w30335817 only. Keep surveyed walking surfaces, navigation and water geometry.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [192.6,-994],
+        "view": [203.5581416790092,-993.0412868297758],
+        "heading": 95,
+        "pitch": -0.203,
+        "vfov": 63,
+        "zoom": 1.252163839912919,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.5094436579942734
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "bd1975c2483c051ef3e13857812785199820185a1422f1642f7c5619f2daad23",
+          "elevation": 1.8894436579942733,
+          "at": "2026-12-29T03:22:49.506Z"
+        },
+        {
+          "version": "land119",
+          "sha256": "2610006988d440509c4d3987921adcb23ff38026eaebee0aaffd7d7b5e44671b",
+          "elevation": 1.8894436579942733,
+          "at": "2026-12-29T03:23:39.705Z"
+        },
+        {
+          "version": "land120",
+          "sha256": "6ae3852d346c60263583f70d80102c44dd4e0838e4de2e70351a5c1b77d2d7a5",
+          "elevation": 1.8894436579942733,
+          "at": "2026-12-29T03:25:16.109Z"
+        }
+      ],
+      "review": "xr-jesuslock"
+    },
+    "finishes/xr-board": {
+      "name": "Jesus Lock, further down the crossing toward Jesus Green",
+      "targets": [
+        "w30335817"
+      ],
+      "cameraBlock": "G067",
+      "fit": "control",
+      "note": "Adjacent control for surfaces, obstructions and weathering. Neither dated photograph resolves the individual boards.",
+      "control": true,
+      "archivePos": [180.333,-995.56],
+      "latitude": 52.21294715,
+      "longitude": 0.12013779,
+      "recordedHeading": "",
+      "geotagShiftMetres": 5.25,
+      "authoringOverlap": "client/src/three/regional/bridges.ts, bridgeRibbon for w30335817 only. Keep surveyed walking surfaces, navigation and water geometry.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [212.96,-996.665],
+        "view": [217.77000009404176,-986.772381585479],
+        "heading": 154.07,
+        "pitch": -0.503,
+        "vfov": 58,
+        "zoom": 1.3842945302226262,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.400919096834886
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "e41a1b55449674581cd6ee76f293ba835493e318d5b52310a5c963cfe36ad5ed",
+          "elevation": 4.780919096834886,
+          "at": "2026-12-29T03:22:50.458Z"
+        },
+        {
+          "version": "land119",
+          "sha256": "b44e7d8099377a6e6adff9658bf982ffbc6ff98bc2d4a77d65d2e966cad65291",
+          "elevation": 4.780919096834886,
+          "at": "2026-12-29T03:23:40.574Z"
+        },
+        {
+          "version": "land120",
+          "sha256": "524bf5148443207e92a83b8a77c23f9decd626b03f41e79c6d88b8e8e12e3d3c",
+          "elevation": 4.780919096834886,
+          "at": "2026-12-29T03:25:16.985Z"
+        }
+      ],
+      "review": "xr-jesuslock"
+    },
+    "heldout-100/r-n15-support-4": {
+      "name": "Chesterton Road footpath",
+      "targets": [
+        "w1426200767"
+      ],
+      "cameraBlock": "G067",
+      "note": "Supporting citation for Chesterton Road footpath (r-n15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [161.51,-987.82],
+        "view": [170.83,-993.66],
+        "heading": 57.93,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.966097162365913
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "d7b55ba0bcd5591fd31d82c4c920ed3fac77e87505b797791e27a547054c7010",
+          "elevation": 2.346097162365913,
+          "when": "2026-12-27T18:44:47.019Z"
+        }
+      ]
+    }
+  }
+}

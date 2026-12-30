@@ -1,0 +1,113 @@
+{
+  "id": "commons-170008614",
+  "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Cambridge_-_geograph.org.uk_-_7906708.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7906708"
+  ],
+  "page": 170008614,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "1cd6a080010b79483bea692ca14b126e3173120c056b3accb579e057da3827b5",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Museum_of_Cambridge_-_geograph.org.uk_-_7906708.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "collegelanes/ix02": {
+      "name": "Museum of Cambridge, 2 Castle Street",
+      "targets": [
+        "w146626437"
+      ],
+      "context": [
+        "w431083496",
+        "w1426200050"
+      ],
+      "cameraBlock": "B400-06",
+      "note": "Southwest across Castle Street w431083496 from outside the St Giles’ wall beside footway w1426200050. Fit p3–p4, the three front gables, oval plaque, two cases and green lintel. The archive pin is 24.5 m northwest. The 2023 doors are shut, while the surveyed 2026 passage is open. The upper rear gable clips in the source.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-174.18,-765.8],
+        "view": [-182.61142307490286,-758.7352208150576],
+        "heading": 230.04,
+        "pitch": 0.1727,
+        "vfov": 43.15,
+        "zoom": 1.9405201023313283,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 6.365424796966223
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "f5d93c4ca311001f3f590b2c6600f1efbfeb1ecf7ddfc5e34125596eec8d2447",
+          "elevation": 4.745424796966223,
+          "at": "2026-12-29T07:49:03.427Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "abf8ee46c4e0ac44cf63515a5a21d93ff525af3cc3f78f6ad4e89a52c144adc3",
+          "elevation": 4.745424796966223,
+          "at": "2026-12-29T08:19:53.375Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.365424796966223
+        },
+        {
+          "version": "land138",
+          "sha256": "d999ab5e9118147e5b09e1a9b0f2347205f60eb92e874a6666f4b4a345c52575",
+          "elevation": 4.745424796966223,
+          "at": "2026-12-29T08:44:44.564Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.365424796966223
+        }
+      ],
+      "review": "ix02"
+    },
+    "collegelanes/ix02-4x": {
+      "name": "Museum of Cambridge, 2 Castle Street, White Horse Inn plaque and small display, 4×",
+      "targets": [
+        "w146626437"
+      ],
+      "cameraBlock": "B400-06",
+      "note": "Inspect upper roughcast against the lower painted masonry, the oval inscription, divided lights, CASTLE STREET plate and first case. Same 2023 source centred near (402,380).",
+      "parent": "ix02",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-174.18,-765.8],
+        "view": [-181.6453982891318,-757.7211493153649],
+        "heading": 222.74,
+        "pitch": 0.12776,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 6.365424796966223
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "79faf64fcef75000fa4a12b062637ce6323e014cce22f93412579e743e36a6b4",
+          "elevation": 4.745424796966223,
+          "at": "2026-12-29T07:49:04.367Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "a797b9b8c3299c94969570a4fe79787b8566bbabb0006701c099a0fd8caa71e2",
+          "elevation": 4.745424796966223,
+          "at": "2026-12-29T08:20:07.679Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.365424796966223
+        },
+        {
+          "version": "land138",
+          "sha256": "c13e949919a0e571fa1d6a5a16e0027a0235661587a443f45f65a795afad3bf1",
+          "elevation": 4.745424796966223,
+          "at": "2026-12-29T08:44:58.885Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.365424796966223
+        }
+      ],
+      "review": "ix02"
+    }
+  }
+}

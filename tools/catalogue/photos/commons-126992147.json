@@ -1,0 +1,53 @@
+{
+  "id": "commons-126992147",
+  "url": "https://commons.wikimedia.org/wiki/File:Little_St_Mary%27s_Lane_-_geograph.org.uk_-_4185246.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4185246"
+  ],
+  "page": 126992147,
+  "photographer": "John Sutton",
+  "date": "2014-09-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "28edd582710cd8cf63de2dc9296f7fa348778cb0441e87f6b7bf9309edbb2ebd",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Little_St_Mary%27s_Lane_-_geograph.org.uk_-_4185246.jpg",
+  "width": 716,
+  "height": 1024,
+  "views": {
+    "heldout-100/h-s10-support-1": {
+      "name": "Little St Mary's Lane",
+      "targets": [
+        "w143722827"
+      ],
+      "cameraBlock": "B592",
+      "note": "Supporting citation for Little St Mary's Lane (h-s10). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-s10",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-59.75,335.94],
+        "view": [-49.45,332.08],
+        "heading": 69.46,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.632490684986115
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "588add15b83ac52d09493e475003b67901e0139cdc7ca59fa2ad670fdc64b221",
+          "elevation": 3.0124906849861146,
+          "when": "2026-12-27T18:48:41.638Z"
+        }
+      ]
+    }
+  }
+}

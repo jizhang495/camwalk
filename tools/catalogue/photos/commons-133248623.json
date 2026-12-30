@@ -1,0 +1,72 @@
+{
+  "id": "commons-133248623",
+  "url": "https://commons.wikimedia.org/wiki/File:Akeman_Street_-_geograph.org.uk_-_4954285.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4954285"
+  ],
+  "page": 133248623,
+  "photographer": "Hugh Venables",
+  "date": "2016-05-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "3ea4f6f5751d9093944492bd0751ddb599bd87ac0cd0d7797a700fb3770698ca",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Akeman_Street_-_geograph.org.uk_-_4954285.jpg/960px-Akeman_Street_-_geograph.org.uk_-_4954285.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/r-n25": {
+      "name": "Akeman Street footpath",
+      "targets": [
+        "w1443061536"
+      ],
+      "cameraBlock": "B260",
+      "note": "Partial overlap. Both look west along Akeman Street towards the shops across Histon Road. The photograph is about 45 m closer. The low buff wall and hedge frame the junction. The reverse view confirms the flat-roofed corner block. The grey sky softens the 2016 view. The two pale upper shop fronts are still distinct in March 2024. The crossing changed between photographs.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-311.79,-1754.58],
+        "view": [-322.58,-1756.7],
+        "heading": 281.12,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 15.369612174664262
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "3b4b5d7126447df8a445c7e3bc7864619d5f92e4c0d44d09c6acc95328fb5143",
+          "elevation": 13.74961217466426,
+          "when": "2026-12-27T18:44:31.813Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "The smooth pavement and asphalt are plausible, but the two separate rendered shop fronts read as one continuous brick row. The 2021 reverse view shows a marked and raised crossing at this end. The far shop walls appear dark red instead of grey and cream. The game also gives the road and footway a similar pale cast. Sunlight can explain some of the extra brightness.",
+        "surfaces": {
+          "wall": {
+            "material": "mismatch",
+            "colour": "mismatch"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

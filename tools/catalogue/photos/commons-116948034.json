@@ -1,0 +1,129 @@
+{
+  "id": "commons-116948034",
+  "url": "https://commons.wikimedia.org/wiki/File:End_of_Windsor_Road_-_geograph.org.uk_-_3378980.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3378980"
+  ],
+  "page": 116948034,
+  "photographer": "Hugh Venables",
+  "date": "2013-03-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "4a5fd5099aac079afedcbdca4c068aca7897cfbbb5110fe337889c70a0bfd5a4",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/End_of_Windsor_Road_-_geograph.org.uk_-_3378980.jpg/960px-End_of_Windsor_Road_-_geograph.org.uk_-_3378980.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "entrances/en10": {
+      "name": "End of Windsor Road",
+      "targets": [
+        "w161887780",
+        "w136841242",
+        "w1204501395",
+        "w1543355363",
+        "w161887789",
+        "w161887792",
+        "w886042276",
+        "w4076085"
+      ],
+      "cameraBlock": "B238",
+      "note": "NW from the grass beside the SW walk, towards the former fenced end. Fit kerbs, verge trees and NE roofline. Historic view predates construction beyond the road.",
+      "archivePos": [-829.325,-2065.284],
+      "latitude": 52.22256081,
+      "longitude": 0.10536923,
+      "recordedHeading": "",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-810.54,-2069.4],
+        "view": [-816.9745344248594,-2078.3217020088828],
+        "heading": 324.2,
+        "pitch": -0.037,
+        "vfov": 28.7,
+        "zoom": 2.999405317443612,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.5506478068171
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "c0d5abb94817d144dc4be8b362f274c019135bf37ed07403008b75f61321fd8c",
+          "elevation": 10.930647806817099,
+          "at": "2026-12-29T03:45:21.048Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "e2eff5b7b9f24a884eaf12932e97d4a1da349237c883827a4c2776d4121eee81",
+          "elevation": 10.930647806817099,
+          "at": "2026-12-29T03:53:47.713Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "ae72d2977435ecb1ad73194b9811face8ea75b77aa5ab99e006a33d1e4a00c85",
+          "elevation": 10.930647806817099,
+          "at": "2026-12-29T04:09:33.657Z"
+        },
+        {
+          "version": "land124",
+          "sha256": "aab307f30911363577535fd9ceae96f3263eb80f6c59bdad834c109b2abdb389",
+          "elevation": 10.930647806817099,
+          "at": "2026-12-29T04:16:42.923Z"
+        }
+      ],
+      "review": "en10"
+    },
+    "entrances/en-windsor-4x": {
+      "name": "End of Windsor Road · 4×",
+      "targets": [
+        "w161887780",
+        "w136841242",
+        "w1204501395",
+        "w1543355363",
+        "w161887789",
+        "w161887792",
+        "w886042276",
+        "w4076085"
+      ],
+      "cameraBlock": "B238",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "archivePos": [-829.325,-2065.284],
+      "latitude": 52.22256081,
+      "longitude": 0.10536923,
+      "recordedHeading": "",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-810.54,-2069.4],
+        "view": [-816.2054188240105,-2078.828840307723],
+        "heading": 329,
+        "pitch": 0.064,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 12.5506478068171
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "36ce44cf80feef8e50e83a9fba4984e516ba0e5fa2c6cdcea28e34ac3c14ae10",
+          "elevation": 10.930647806817099,
+          "at": "2026-12-29T04:00:53.254Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "e90d79dccaa8a7dc8abb506cb126833266ba7c1ea4bc9c5b9f94ceea54ed3799",
+          "elevation": 10.930647806817099,
+          "at": "2026-12-29T04:09:34.537Z"
+        },
+        {
+          "version": "land124",
+          "sha256": "f1f1236457f4e3498d5cabbd7e78ac0504c5f7f58551e710fb5b6e91b59d72d3",
+          "elevation": 10.930647806817099,
+          "at": "2026-12-29T04:16:43.819Z"
+        }
+      ],
+      "review": "en-windsor-4x"
+    }
+  }
+}

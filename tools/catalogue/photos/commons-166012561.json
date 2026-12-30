@@ -1,0 +1,53 @@
+{
+  "id": "commons-166012561",
+  "url": "https://commons.wikimedia.org/wiki/File:Wildflower_area,_West_Cambridge_Site_-_geograph.org.uk_-_7723577.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7723577"
+  ],
+  "page": 166012561,
+  "photographer": "Hugh Venables",
+  "date": "2024-03-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "bb1b91766cb085c9869eee6d7886e6f3087af38f62a9931e3a6c85a47b9f29c5",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Wildflower_area%2C_West_Cambridge_Site_-_geograph.org.uk_-_7723577.jpg/960px-Wildflower_area%2C_West_Cambridge_Site_-_geograph.org.uk_-_7723577.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/r-w14-support-2": {
+      "name": "Charles Babbage Road",
+      "targets": [
+        "w53600514"
+      ],
+      "cameraBlock": "B449",
+      "note": "Supporting citation for Charles Babbage Road (r-w14). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w14",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-2407.26,-690.36],
+        "view": [-2396.35,-688.96],
+        "heading": 97.31,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 17.302239626646045
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "5f1b7895551602e188996034ce16dd80b939d19639014b7098427f9c4b4063d8",
+          "elevation": 15.682239626646044,
+          "when": "2026-12-27T18:46:20.834Z"
+        }
+      ]
+    }
+  }
+}

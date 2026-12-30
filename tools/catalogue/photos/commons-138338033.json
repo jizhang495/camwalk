@@ -1,0 +1,101 @@
+{
+  "id": "commons-138338033",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_7_And_8,_King%27s_Parade_-_20230930072657.jpg",
+  "page": 138338033,
+  "photographer": "Whn64",
+  "date": "2023-09-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "4524a2e7d2289ce30e0890d18a0d981df3aa3b0aa1989cf47786b3549c93b6ee",
+  "repoPath": "client/public/parade-photo/7.jpg",
+  "width": 960,
+  "height": 1443,
+  "views": {
+    "architecture/s-indelibly": {
+      "name": "Indelibly Cambridge, 7–8 King’s Parade, east side",
+      "targets": [
+        "w134519861"
+      ],
+      "cameraBlock": "B504-04",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3.21,-31.62],
+        "view": [14.04850506117084,-29.742020224024202],
+        "heading": 99.83,
+        "pitch": 0.319,
+        "vfov": 52.92,
+        "zoom": 1.5417143015914303,
+        "viewSize": [800,1202],
+        "eyeHeight": 1.62,
+        "eyeY": 6.55055225225715
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "a825c626cd2f731ab7a32937b1037ea17b4994cf8d7b70684b0bf88fbe67820e",
+          "elevation": 4.93055225225715,
+          "at": "2026-12-28T23:10:26.844Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "06abca0b7a9b80cfa229d56bbdca6789a304b3aa0102cb360f14512014d8d58d",
+          "elevation": 4.93055225225715,
+          "at": "2026-12-28T23:19:30.976Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "0d5d1383a656dbb6f441a9b3b8b72aabbb1b943e1ecda0f31696d0abda0e4619",
+          "elevation": 4.93055225225715,
+          "at": "2026-12-28T23:34:23.790Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "f77f556ebcc8144be5a808c43030b81b915dd609d52ee21c280685dfa0ed10d7",
+          "elevation": 4.93055225225715,
+          "at": "2026-12-28T23:52:27.639Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "f77f556ebcc8144be5a808c43030b81b915dd609d52ee21c280685dfa0ed10d7",
+          "elevation": 4.93055225225715,
+          "at": "2026-12-29T00:18:05.140Z"
+        }
+      ],
+      "review": "s-indelibly"
+    },
+    "architecture/s-indelibly-step-l": {
+      "name": "Indelibly Cambridge, 7–8 King’s Parade, east side",
+      "targets": [
+        "w134519861"
+      ],
+      "cameraBlock": "B504-04",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [3.6026684986131214,-33.88623287642663],
+        "view": [13.893902362908774,-30.001582885710043],
+        "heading": 110.68010462979737,
+        "pitch": 0.319,
+        "vfov": 62,
+        "zoom": 1.2770465623472063,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.557942679574638
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "4cb0ee609ab0eecf69981ebda1b49e84db1cbe20eb1168d1f0ba923db96ed01e",
+          "elevation": 4.937942679574638,
+          "at": "2026-12-28T23:40:35.364Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "3b4fd9633ab291bcee85322b06b3e56f217a78385a60d0b94250f8f1f4a433ac",
+          "elevation": 4.937942679574638,
+          "at": "2026-12-28T23:57:25.782Z"
+        }
+      ],
+      "review": "s-indelibly"
+    }
+  }
+}

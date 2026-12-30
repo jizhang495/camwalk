@@ -1,0 +1,129 @@
+{
+  "id": "commons-164780932",
+  "url": "https://commons.wikimedia.org/wiki/File:Church_of_St_John_the_Evangelist,_Hills_Road,_Cambridge_-_geograph.org.uk_-_7650524.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7650524"
+  ],
+  "page": 164780932,
+  "photographer": "Tim Heaton",
+  "date": "2023-10-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "f5a623495c1cc091fd8ef78bf3562b5a87f3af00b18f10e7930497933ba98b17",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Church_of_St_John_the_Evangelist%2C_Hills_Road%2C_Cambridge_-_geograph.org.uk_-_7650524.jpg/960px-Church_of_St_John_the_Evangelist%2C_Hills_Road%2C_Cambridge_-_geograph.org.uk_-_7650524.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "highstreets/hu04": {
+      "name": "St John the Evangelist, Hills Road",
+      "targets": [
+        "w172294686",
+        "w1095709045",
+        "w1095709046"
+      ],
+      "cameraBlock": "B771",
+      "note": "Along w1095709045, just inside the Hills Road approach. The original portal and west window are left of centre, with the lower hall, glass entry and second gable on the right. The archive position is across the road and south of the approach.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1443.45,2092.3],
+        "view": [1454.3378122020529,2090.7329819870756],
+        "heading": 81.81,
+        "pitch": 0.1945,
+        "vfov": 43.44,
+        "zoom": 1.926250088745025,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 11.513747155070309
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "2db4d3a6ee3ba51f13913d0f6fa814590e2a6d5cb2344dcf69bd7146cb099a9c",
+          "elevation": 9.893747155070308,
+          "at": "2026-12-29T06:26:21.398Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "a5220fa1d990b66544018d24d90e0a36ccc02150b2bf69a85ef71d67ff1d1d0a",
+          "elevation": 9.893747155070308,
+          "at": "2026-12-29T06:54:29.064Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 11.513747155070309
+        },
+        {
+          "version": "land133",
+          "sha256": "cf234d9dbe97db8315c42d12493baf4c12e1d28fa56add4a0fa62c468fad10ff",
+          "elevation": 9.893747155070308,
+          "at": "2026-12-29T07:17:34.463Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 11.513747155070309
+        },
+        {
+          "version": "land134",
+          "sha256": "2240099904f240ab757ff2a193f64eba045b1bffbd6822abd085fc6085133e8f",
+          "elevation": 9.893747155070308,
+          "at": "2026-12-29T07:36:05.762Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 11.513747155070309
+        }
+      ],
+      "review": "hu04"
+    },
+    "highstreets/hu04-4x": {
+      "name": "St John the Evangelist, west tracery and porch, 4×",
+      "targets": [
+        "w172294686",
+        "w1095709045",
+        "w1095709046"
+      ],
+      "cameraBlock": "B771",
+      "note": "4× control from hu04, same photograph and position. Centre the tall traceried window, the carved figure above the projecting gabled porch and the two flanking buttresses. The top cross and lower steps fall outside the close crop.",
+      "parent": "hu04",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1443.45,2092.3],
+        "view": [1453.8612843167887,2088.7496255303154],
+        "heading": 71.17,
+        "pitch": 0.204,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 11.513747155070309
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "b7a690e9e7506b34826c9e625c6a57e8de370cbe38f718922ca59a02ef87fe61",
+          "elevation": 9.893747155070308,
+          "at": "2026-12-29T06:26:22.259Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "6daf64135068fcd477e6e56c85d09c2d093a017a956d94142a63e24b625a4595",
+          "elevation": 9.893747155070308,
+          "at": "2026-12-29T06:54:43.795Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 11.513747155070309
+        },
+        {
+          "version": "land133",
+          "sha256": "2295c477d6f1a676c1519cf07257a79a124bbf1ba1f84814097f617ab1ad5e2f",
+          "elevation": 9.893747155070308,
+          "at": "2026-12-29T07:17:35.387Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 11.513747155070309
+        },
+        {
+          "version": "land134",
+          "sha256": "2295c477d6f1a676c1519cf07257a79a124bbf1ba1f84814097f617ab1ad5e2f",
+          "elevation": 9.893747155070308,
+          "at": "2026-12-29T07:36:06.610Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 11.513747155070309
+        }
+      ],
+      "review": "hu04"
+    }
+  }
+}

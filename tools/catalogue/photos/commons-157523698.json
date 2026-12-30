@@ -1,0 +1,116 @@
+{
+  "id": "commons-157523698",
+  "url": "https://commons.wikimedia.org/wiki/File:New_homes_along_Harrison_Drive_-_geograph.org.uk_-_7172071.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7172071"
+  ],
+  "page": 157523698,
+  "photographer": "Mr Ignavy",
+  "date": "2022-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "dcee97093d4f259eaf0cf043372492ad0522023ecfce606ce9b5584775f5c657",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/New_homes_along_Harrison_Drive_-_geograph.org.uk_-_7172071.jpg/960px-New_homes_along_Harrison_Drive_-_geograph.org.uk_-_7172071.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "highstreets/hu10": {
+      "name": "Harrison Drive, Scholars Court and Homerton Gardens",
+      "targets": [
+        "w486148001",
+        "w598831851",
+        "w598831852"
+      ],
+      "context": [
+        "w4235898",
+        "w906575189"
+      ],
+      "cameraBlock": "B784-02",
+      "note": "Northeast from the bend of w4235898 near the service lane w906575189. Check the bronze-panelled balconies at left, terrace setback and covered parking, and the approach on the right with black railings and mature trees. The eastward street axis converges near x602.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1050.49,2036.09],
+        "view": [1060.1606501994231,2030.8480037466247],
+        "heading": 61.54,
+        "pitch": 0.041,
+        "vfov": 53.77,
+        "zoom": 1.5134660048891713,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.39833693653345
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "7d93356aa8494c0a5e40bccd192a531c558772bef31c92f70404c78fbad7ea92",
+          "elevation": 7.77833693653345,
+          "at": "2026-12-29T06:28:53.617Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "962a15bc7201615b623796b821bb121e8f6c2b6d6ebac19f80bf24df813c411e",
+          "elevation": 7.77833693653345,
+          "at": "2026-12-29T06:57:47.685Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 9.39833693653345
+        },
+        {
+          "version": "land133",
+          "sha256": "fd5453e3bdd204495433f9e9a750c2b5f77b413bd3243716787f911e89ddc461",
+          "elevation": 7.77833693653345,
+          "at": "2026-12-29T07:19:51.775Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 9.39833693653345
+        }
+      ],
+      "review": "hu10"
+    },
+    "highstreets/hu10-4x": {
+      "name": "Harrison Drive, balcony edge and first terrace bay, 4×",
+      "targets": [
+        "w486148001",
+        "w598831851"
+      ],
+      "cameraBlock": "B784-02",
+      "note": "From hu10, turn left and up to the last stack of bronze balcony panels, openings and brick returns on Scholars Court and the deeper first terrace bay beyond. The lower drive and most of the right rail are outside the crop.",
+      "parent": "hu10",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1050.49,2036.09],
+        "view": [1058.8793516266526,2028.9753124253848],
+        "heading": 49.7,
+        "pitch": 0.184,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.39833693653345
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "86a5d8ca7c103076969868cd0cbcd5b218929af50c5ca0fc25c695f4f8910961",
+          "elevation": 7.77833693653345,
+          "at": "2026-12-29T06:28:54.583Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "c735bf9978dd42940ddeb2f1f01468b4612139fda28ec4a843bb4192bd019ee0",
+          "elevation": 7.77833693653345,
+          "at": "2026-12-29T06:57:48.621Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 9.39833693653345
+        },
+        {
+          "version": "land133",
+          "sha256": "236ebb285d5210ea7f8be480a94ea0fd12d83202f9ba6f1d7a7f6e73cac7dcd6",
+          "elevation": 7.77833693653345,
+          "at": "2026-12-29T07:19:52.651Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 9.39833693653345
+        }
+      ],
+      "review": "hu10"
+    }
+  }
+}

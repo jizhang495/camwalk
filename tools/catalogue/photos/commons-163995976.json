@@ -1,0 +1,71 @@
+{
+  "id": "commons-163995976",
+  "url": "https://commons.wikimedia.org/wiki/File:30_and_31_Trinity_Street_Cambridge_in_1983_-_geograph.org.uk_-_7569985.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7569985"
+  ],
+  "page": 163995976,
+  "photographer": "Julian Paren",
+  "date": "1983",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "d779920be79867843b93cd63ac9ac31309e49925d4e331919474b592a24b436c",
+  "repoPath": "client/public/trinity/past.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "collegelanes/ix-tr30": {
+      "name": "Seasalt and SageBrown, 30–31 Trinity Street · the 1983 frontage",
+      "targets": [
+        "w1288738589"
+      ],
+      "cameraBlock": "B484",
+      "note": "Match the party line and separate panelled door, pointed tracery, basement vents and three low iron guards. Preserve SageBrown left and Seasalt right. The source lacks No. 29 and the higher storeys. No grade for present stock or historical signage.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [53.94,-298.62],
+        "view": [42.958909128536405,-297.9752959805779],
+        "heading": 266.64,
+        "pitch": 0.2006,
+        "vfov": 71.49,
+        "zoom": 1.066080618342235,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.773384396121838
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "30a6885d42bbcccb9033da5ae3a6c68e1e5106910855cba7d9e17e5a9427d47b",
+          "elevation": 4.1533843961218375,
+          "at": "2026-12-29T08:02:15.969Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "877d98ebce7280b618f552403005b8217120c80ff19a8a0ed1ef593be14ebdbf",
+          "elevation": 4.1533843961218375,
+          "at": "2026-12-29T08:33:55.902Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.773384396121838
+        },
+        {
+          "version": "land138",
+          "sha256": "7257b732bb596070281f01d7a900deeabf7f7ff01e0e157e69665ebac130ec2a",
+          "elevation": 4.1533843961218375,
+          "at": "2026-12-29T08:57:31.293Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.773384396121838
+        },
+        {
+          "version": "land139",
+          "sha256": "131ccf945994acf81bda67d3cfbed492a0aab5226e93138cf5fa498af7859b78",
+          "elevation": 4.1533843961218375,
+          "at": "2026-12-29T09:10:26.822Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 5.773384396121838
+        }
+      ],
+      "review": "ix-tr30"
+    }
+  }
+}

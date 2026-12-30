@@ -1,0 +1,168 @@
+{
+  "id": "commons-166183733",
+  "url": "https://commons.wikimedia.org/wiki/File:Spring_green_in_Sussex_Street_-_geograph.org.uk_-_7739795.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7739795"
+  ],
+  "page": 166183733,
+  "photographer": "John Sutton",
+  "date": "2024-04-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f90a5446211d8f10bbc8351fb4f96264f46ab26dca2603fed11dbe7862deacdb",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Spring_green_in_Sussex_Street_-_geograph.org.uk_-_7739795.jpg/960px-Spring_green_in_Sussex_Street_-_geograph.org.uk_-_7739795.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "collegelanes/ix-sussex": {
+      "name": "Sussex Street, leather shop and South Court colonnade",
+      "targets": [
+        "w135595261",
+        "w147456534",
+        "w3993029"
+      ],
+      "context": [
+        "n12051094285"
+      ],
+      "cameraBlock": "B473",
+      "note": "Supplement to h-e20 on the Sidney Street side of the court. Fit the distant arch, first round columns at left, far corner of the right shop and tree n12051094285. Inspect both window displays. Keep the central drain, steps and existing stonework.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [212.64,-283.43],
+        "view": [220.70580880844815,-290.90948716594664],
+        "heading": 47.16,
+        "pitch": 0.0754,
+        "vfov": 51.97,
+        "zoom": 1.5742993909531837,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.887206172347068
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "95ba6cf853c3f1fc92331df8711c161a11648eb3e58aeee478b8a7016c2d96e7",
+          "elevation": 3.267206172347068,
+          "at": "2026-12-29T07:56:01.123Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "4fa6bd79f18eb41149e1aefd048a518cd5eb2579c9b900eaea7125267373acb7",
+          "elevation": 3.267206172347068,
+          "at": "2026-12-29T08:27:44.448Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 4.887206172347068
+        },
+        {
+          "version": "land138",
+          "sha256": "9040cadde7d211be3e08e5bde9a715e4c89ee2c67e2a4821e8948d9abc9cea23",
+          "elevation": 3.267206172347068,
+          "at": "2026-12-29T08:52:31.642Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 4.887206172347068
+        }
+      ],
+      "review": "ix-sussex"
+    },
+    "collegelanes/ix-sussex-4x": {
+      "name": "Sussex Street, right-hand leather display, 4×",
+      "targets": [
+        "w135595261"
+      ],
+      "cameraBlock": "B473",
+      "note": "Turn right from the matched position to inspect the NW-facing glass, fascia, shelves and bag silhouettes near the stair end. This crop uses the right side of the same square source. Neither the stair return nor Sidney Street frontage is assigned.",
+      "parent": "ix-sussex",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [212.64,-283.43],
+        "view": [222.63358995279393,-288.02653781181186],
+        "heading": 65.3,
+        "pitch": -0.019,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.887206172347068
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "3b6a393e240d103e2a61adc9b720aa33a9eefff1466466e09a8b9cdc4faf803b",
+          "elevation": 3.267206172347068,
+          "at": "2026-12-29T07:56:18.740Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "2b5d875eeb6b37241cae9ed568fc25db8fc2915abc05dce9ac2b99ee495338b2",
+          "elevation": 3.267206172347068,
+          "at": "2026-12-29T08:27:59.198Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 4.887206172347068
+        },
+        {
+          "version": "land138",
+          "sha256": "aabf5966137a37a30b1eb7c06c818eaa81709658fdcf2e60514591df370aca77",
+          "elevation": 3.267206172347068,
+          "at": "2026-12-29T08:52:46.522Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 4.887206172347068
+        }
+      ],
+      "review": "ix-sussex"
+    },
+    "heldout-100/h-e20": {
+      "name": "Sussex Street",
+      "targets": [
+        "w3993029"
+      ],
+      "cameraBlock": "B500",
+      "note": "Close comparison. Both look northeast towards the brick arch, past the leather shop on the right and the stone colonnade on the left. The photo takes in a narrower view of the same tree and drainage strip. Both streets are shaded, with a brighter sky in the spring photograph. A winter view looking back past the stairs also shows warmer paving.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [217.74,-286.69],
+        "view": [224.49,-295.37],
+        "heading": 37.87,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.899678953886032
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "dbaffe07605045a7f372ecabcf32cad3873734c89212f5794bbbf0d1c20e67ac",
+          "elevation": 3.279678953886032,
+          "when": "2026-12-27T18:46:24.663Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The red brick, stone columns and lines of setts beside the drain read well. The flags repeat too evenly, with little of the wear at their edges, and both shop windows repeat the same workshop image. The red upper walls, cream stone and white frames are convincing. The grey flags have a violet cast and lose the photograph’s warmer brown and buff patches.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

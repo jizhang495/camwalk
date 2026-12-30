@@ -1,0 +1,166 @@
+{
+  "id": "commons-163163611",
+  "url": "https://commons.wikimedia.org/wiki/File:St_John%27s_College_New_Court_-_geograph.org.uk_-_7513076.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7513076"
+  ],
+  "page": 163163611,
+  "photographer": "Sandy Gerrard",
+  "date": "2023-04-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "de7e72862543b623bcb24dbf5b498d3b65757a5ac3ab989e4db274034ffc1ede",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/St_John%27s_College_New_Court_-_geograph.org.uk_-_7513076.jpg/1280px-St_John%27s_College_New_Court_-_geograph.org.uk_-_7513076.jpg",
+  "width": 1280,
+  "height": 720,
+  "views": {
+    "collegelanes/ix16": {
+      "name": "St John’s College New Court from the south walk",
+      "targets": [
+        "w158913912",
+        "w158913917"
+      ],
+      "context": [
+        "w158932487",
+        "w136443034"
+      ],
+      "cameraBlock": "B457-02",
+      "note": "Look northeast across grass w158932487 from gravel path w136443034. Fit the two pavilion gables, gate and Wedding Cake. The pin is on the lawn about 35 m north of the fitted camera. Ignore passing vehicles and April planting differences.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-232.2,-392.45],
+        "view": [-226.44433321963152,-401.82402261109723],
+        "heading": 31.55,
+        "pitch": 0.0673,
+        "vfov": 38.65,
+        "zoom": 2.188080829460266,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 2.488438110947609
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "29c810cb158cc2f805ef6b521ef18bd39dd75e80fe1c66340bcb2208adbfba00",
+          "elevation": 0.8684381109476087,
+          "at": "2026-12-29T07:55:13.717Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "288baafc433e730a55a6c272fa7d3d873460a0127283cfa82e46bf23331962c7",
+          "elevation": 0.8684381109476087,
+          "at": "2026-12-29T08:27:02.268Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 2.488438110947609
+        },
+        {
+          "version": "land138",
+          "sha256": "4fb0ec00b9d5fb4a7834defdb7950cd28cb55e41759e6c8d34b60a946800a5b9",
+          "elevation": 0.8684381109476087,
+          "at": "2026-12-29T08:51:46.948Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 2.488438110947609
+        }
+      ],
+      "review": "ix16"
+    },
+    "collegelanes/ix16-4x": {
+      "name": "St John’s College New Court from the south walk · 4×",
+      "targets": [
+        "w158913912",
+        "w158913917"
+      ],
+      "cameraBlock": "B457-02",
+      "note": "From ix16, centre the lantern and gate, with the two runs of seven cloister windows beneath the rear ranges. Check stone warmth, traceried reveals, silhouettes, sky gaps and fine detail at distance. Both outside pavilion edges clip.",
+      "parent": "ix16",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-232.2,-392.45],
+        "view": [-227.48171353256538,-402.3866882214963],
+        "heading": 25.4,
+        "pitch": 0.114,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 2.488438110947609
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "0720a8985aea6802b00f2cf9bec940a3119d039bef80ce6775608de52994ef6a",
+          "elevation": 0.8684381109476087,
+          "at": "2026-12-29T07:55:30.140Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "7ad526440834c653a25c5bf8a8f5a93bfdc2cfceb5cfa859d093e335e7d22f23",
+          "elevation": 0.8684381109476087,
+          "at": "2026-12-29T08:27:15.385Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 2.488438110947609
+        },
+        {
+          "version": "land138",
+          "sha256": "d8b42c7bd268f911ac5c10e666b7b4be62632a4029ef33a7abb72ed323de76a1",
+          "elevation": 0.8684381109476087,
+          "at": "2026-12-29T08:52:01.645Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 2.488438110947609
+        }
+      ],
+      "review": "ix16"
+    },
+    "collegelanes/ix-johns": {
+      "name": "New Court gate and cloister from the foot of the steps",
+      "targets": [
+        "w158913912",
+        "w158913917"
+      ],
+      "context": [
+        "w158932455"
+      ],
+      "cameraBlock": "B457-02",
+      "note": "Control only. From the south approach to w158932455 on the axis of the central opening, with the tower door visible through the gate. Check the entrance depth, fan vault and flanking tracery. The long view from North Paddock is the photo match.",
+      "parent": "ix16",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-178,-499.8],
+        "view": [-175.22723705932574,-510.44480087530167],
+        "heading": 14.6,
+        "pitch": 0.35,
+        "vfov": 76,
+        "zoom": 0.9821337574195896,
+        "viewSize": [1280,840],
+        "eyeHeight": 1.62,
+        "eyeY": 3.4874791347980505
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "8a3869baaa912b1a230d86729f8952d5adede3db09b76dc50ba2f3e75d145e56",
+          "elevation": 1.8674791347980504,
+          "at": "2026-12-29T08:04:59.270Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "c338871da6322b6e0e6824cc7f3c611288ee10184fc4133901c0a6619bcd0380",
+          "elevation": 1.8674791347980504,
+          "at": "2026-12-29T08:37:24.244Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 3.4874791347980505
+        },
+        {
+          "version": "land138",
+          "sha256": "7fcf2e2cc05cb1a076f01288a3b5e0b4c098d580c203ec1efa7beb588e6e0380",
+          "elevation": 1.8674791347980504,
+          "at": "2026-12-29T08:59:22.790Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 3.4874791347980505
+        }
+      ],
+      "review": "ix-johns"
+    }
+  }
+}

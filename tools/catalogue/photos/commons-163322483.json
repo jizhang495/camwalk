@@ -1,0 +1,134 @@
+{
+  "id": "commons-163322483",
+  "url": "https://commons.wikimedia.org/wiki/File:Parker%27s_Piece,_Cambridge_-_geograph.org.uk_-_7523208.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7523208"
+  ],
+  "page": 163322483,
+  "photographer": "David Howard",
+  "date": "2023-06-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "097d5e5dea6106aa66f32d99260fd9c557bedc028cec351d02b835e30f856c1d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Parker%27s_Piece%2C_Cambridge_-_geograph.org.uk_-_7523208.jpg/1280px-Parker%27s_Piece%2C_Cambridge_-_geograph.org.uk_-_7523208.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-n/nu06": {
+      "name": "Parker's Piece, Cambridge",
+      "targets": [
+        "w3218253",
+        "w808398886",
+        "w64759007",
+        "w584422380",
+        "w3986751",
+        "w970372393"
+      ],
+      "cameraBlock": "B580",
+      "note": "South-west from the park side of Parkside, between two mature trees. The copper turrets of the University Arms, the line of trees beside Park Terrace and the right foreground trunk constrain the stance. Camera tag lies about 26 m farther into the grass. Rail height and tree growth remain uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [696.3,4.39],
+        "view": [689.0226897049394,12.638682008018321],
+        "heading": 221.42,
+        "pitch": -0.036,
+        "vfov": 33.75,
+        "zoom": 2.5295380811619577,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 8.251608932067
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "64579234aa9cfd4f0aa379a8921b19f551cbedf21d36149c4907ed6706201829",
+          "elevation": 6.631608932067,
+          "at": "2026-12-29T14:31:32.924Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "615e046ef5f216195c8b72aa06a6042350c6c1870399d296911f0e812cfd694d",
+          "elevation": 6.631608932067,
+          "at": "2026-12-29T14:46:20.678Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 8.251608932067
+        },
+        {
+          "version": "land163",
+          "sha256": "60f106aa4882fab5e4bf3dcb7e212e86b090457a2e6213b85cfd2eacfc84669e",
+          "elevation": 6.631608932067,
+          "at": "2026-12-29T15:03:29.798Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 8.251608932067
+        },
+        {
+          "version": "land164",
+          "sha256": "bd62062b24ba0e2dd49cef19b5244e57267da9bda6cd7d54e5ea6ac104f397fc",
+          "elevation": 6.631608932067,
+          "at": "2026-12-29T15:09:36.666Z",
+          "script": "6e74eaaaa1bfe8065d7e3c89efe8bad6fe529083c719664ebe42bc17cc8a0ec5",
+          "lockedEye": 8.251608932067
+        }
+      ],
+      "review": "nu06"
+    },
+    "streets-n/nu06-4x": {
+      "name": "Parker's Piece, Cambridge · 4×",
+      "targets": [
+        "w3218253",
+        "w808398886",
+        "w64759007",
+        "w584422380",
+        "w3986751",
+        "w970372393"
+      ],
+      "cameraBlock": "B580",
+      "note": "Same Parkside footway. Frame the middle rail post, fringe of summer flowers and the staggered trees beside Park Terrace with the University Arms finials above.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [696.3,4.39],
+        "view": [688.8543643334907,12.48706795831708],
+        "heading": 222.6,
+        "pitch": -0.0534,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 8.251608932067
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "30e1972583bcb574d081d97f60f10a5177bbb2768765619879c7ec26b32d50dd",
+          "elevation": 6.631608932067,
+          "at": "2026-12-29T14:31:33.876Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "5a9def30d8f1290d6a2cf5721db7362ae87122c46506e34262d5a34b069ee59d",
+          "elevation": 6.631608932067,
+          "at": "2026-12-29T14:46:21.806Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 8.251608932067
+        },
+        {
+          "version": "land163",
+          "sha256": "8c9b405168765af4ce5966a5ced642bf9e4a698c6c09565377a90fe887a1f108",
+          "elevation": 6.631608932067,
+          "at": "2026-12-29T15:03:30.804Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 8.251608932067
+        },
+        {
+          "version": "land164",
+          "sha256": "47b44989432737762a494e635d5ed8b4251cf66e6e4d5c40a23b4664eec22b7d",
+          "elevation": 6.631608932067,
+          "at": "2026-12-29T15:09:48.844Z",
+          "script": "6e74eaaaa1bfe8065d7e3c89efe8bad6fe529083c719664ebe42bc17cc8a0ec5",
+          "lockedEye": 8.251608932067
+        }
+      ],
+      "review": "nu06"
+    }
+  }
+}

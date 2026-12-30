@@ -1,0 +1,220 @@
+{
+  "id": "commons-13173867",
+  "url": "https://commons.wikimedia.org/wiki/File:Downing_Street_and_Pembroke_Street,_Cambridge_-_geograph.org.uk_-_632924.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/632924"
+  ],
+  "page": 13173867,
+  "photographer": "RichTea",
+  "date": "2007-12-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9a56eab29151c185036dec4547d063c25a8491a3b28a7bd823c6e3e9c71f14f3",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/47/Downing_Street_and_Pembroke_Street%2C_Cambridge_-_geograph.org.uk_-_632924.jpg",
+  "width": 640,
+  "height": 413,
+  "views": {
+    "landmarks/zoologystreet": {
+      "name": "University Museum of Zoology, Downing Street east of Pembroke Arch",
+      "targets": [
+        "w131662340"
+      ],
+      "cameraBlock": "B600-02",
+      "status": "Photo reference",
+      "reference": "zoologystreet",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [254.25,119.6],
+        "view": [243.25184707218486,119.80157424535713],
+        "heading": 268.95,
+        "pitch": 0.082,
+        "vfov": 26.6,
+        "zoom": 3.246021587941272,
+        "viewSize": [640,413],
+        "eyeHeight": 6.75,
+        "eyeY": 6.75,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "598148c4794e9cbf68b78d98a199e5569b355eb9318805aadb45fbbf6a446f0f",
+          "elevation": 0,
+          "at": "2026-12-28T21:20:30.496Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "edae39bae151e0b3d0ef913a5d9efd69dfd1ae6ef5c5c0bab078269b7a5caf12",
+          "elevation": 0,
+          "at": "2026-12-28T21:25:02.937Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "fb8c83020abdadb37c9af3790b86f21db4a6760ce20db38dbe3e66b5b9500a5e",
+          "elevation": 0,
+          "at": "2026-12-28T21:43:24.620Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": {
+        "observation": "Final land22, front, 1× and 4×. The five raised sashes, central ledge, two arched grilles and flanking triplets now align well with the westward view. The two right shaded openings read 56/65/69 and 55/62/71 and the pier 128/125/117 in the same samples. For reproduction the game boxes (x, y, width, height) are (523,149,16,52), (579,127,21,103) and (554,154,14,53). Photo equivalents are (528,149,17,38), (586,118,25,91) and (559,154,15,53). Glazing is still darker and cooler. Nearby lower stone at (550,324,24,29) reads 107/108/105 versus 98/104/103 at (548,320,27,23). Zoom makes the overly regular joints and simplified brackets most apparent. The pavement offset and the different position of the sunlight persist. At this point a closer, less oblique photograph would be needed to justify further changes to the model."
+      }
+    },
+    "landmarks/zoologystreet-1x": {
+      "name": "University Museum of Zoology, Downing Street east of Pembroke Arch",
+      "targets": [
+        "w131662340"
+      ],
+      "cameraBlock": "B600-02",
+      "status": "Walking control",
+      "reference": "zoologystreet",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [254.25,119.6],
+        "view": [243.25184707218486,119.80157424535713],
+        "heading": 268.95,
+        "pitch": 0.082,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 6.75,
+        "eyeY": 6.75,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "d6306fb933cc526cdf0582363bb7c1b6f8791de88a33a04746ec357b7a4c8322",
+          "elevation": 0,
+          "at": "2026-12-28T21:20:33.180Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "23b7c199be7af5d748e6b09888b832454208b4479c09127cd989f4c589885c13",
+          "elevation": 0,
+          "at": "2026-12-28T21:25:05.569Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "f863001f04007871be7daf5d72226254bc3e40510c7d5c0b4819ba4bebbfc626",
+          "elevation": 0,
+          "at": "2026-12-28T21:43:27.257Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "landmarks/zoologystreet-4x": {
+      "name": "University Museum of Zoology, Downing Street east of Pembroke Arch",
+      "targets": [
+        "w131662340"
+      ],
+      "cameraBlock": "B600-02",
+      "status": "Zoom control",
+      "reference": "zoologystreet",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [254.25,119.6],
+        "view": [243.25184707218486,119.80157424535713],
+        "heading": 268.95,
+        "pitch": 0.082,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 6.75,
+        "eyeY": 6.75,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "60b211005264bc6d7a0cc91ddc591277c4ec88868c19fbec42c32f5875d5d3ad",
+          "elevation": 0,
+          "at": "2026-12-28T21:20:34.138Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "8ee759c6ec6cf05ae5eff84bfc28b30c3052915e18c01bf51419c399fade5d39",
+          "elevation": 0,
+          "at": "2026-12-28T21:25:06.517Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "903d164ebd6e38541bd12b91c434ef24cb70ed4336965edde31bfd94f7d74936",
+          "elevation": 0,
+          "at": "2026-12-28T21:43:28.201Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "heldout-100/h-s05": {
+      "name": "Downing Street",
+      "targets": [
+        "w3993066"
+      ],
+      "cameraBlock": "B600-02",
+      "note": "Close comparison. Both look west-southwest towards Pembroke Street. The photo is offset to the south pavement beside the zigzags, facing the long stone range opposite the museum. Low winter sun clips the upper stone in the 2007 view. Compare the shaded courses and the New Court corner in the 2025 photo.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [241.04,118.53],
+        "view": [230.85,122.66],
+        "heading": 247.94,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.5789772963523845
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "eaa3b3048d85a21160cefd3156ae12eceaf525d23d2efbf10ceb680611fe82e8",
+          "elevation": 4.958977296352384,
+          "when": "2026-12-27T18:47:18.009Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The asphalt, rectangular flags and brick beside the museum sign look convincing. The north wall loses the deep horizontal joints, blockwork and grilles at the base. New Court has a credible warm buff tone. The north wall looks browner than the grey stone in shade and the road has a blue cast.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "commons-114807679",
+  "url": "https://commons.wikimedia.org/wiki/File:New_housing_near_Cambridge_-_geograph.org.uk_-_3154134.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3154134"
+  ],
+  "page": 114807679,
+  "photographer": "Hugh Venables",
+  "date": "2012-09-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "40832ffe6fbb85ea64f4bedf417d06fa2e217f647aac98eb19adfb24c2c921c8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/New_housing_near_Cambridge_-_geograph.org.uk_-_3154134.jpg/960px-New_housing_near_Cambridge_-_geograph.org.uk_-_3154134.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/r-n16-support-1": {
+      "name": "Wellbrook Way",
+      "targets": [
+        "w4076046"
+      ],
+      "cameraBlock": "B069",
+      "note": "Supporting citation for Wellbrook Way (r-n16). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n16",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-1816.41,-2896.17],
+        "view": [-1823.21,-2887.53],
+        "heading": 218.2,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 15.32352937459946
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "628b7f56286f3b7d108515588a32f1e8dc93dacdc4fd6bb01cbe42a4a61abbdf",
+          "elevation": 13.703529374599459,
+          "when": "2026-12-27T18:46:04.726Z"
+        }
+      ]
+    }
+  }
+}

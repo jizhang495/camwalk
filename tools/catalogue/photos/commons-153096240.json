@@ -1,0 +1,72 @@
+{
+  "id": "commons-153096240",
+  "url": "https://commons.wikimedia.org/wiki/File:Blinco_Grove_on_a_February_morning_-_geograph.org.uk_-_6753207.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6753207"
+  ],
+  "page": 153096240,
+  "photographer": "John Sutton",
+  "date": "2021-02-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "e79611909e9dec9cb4e82016498423612a2645df8e48540e4afa906fb9e3337b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Blinco_Grove_on_a_February_morning_-_geograph.org.uk_-_6753207.jpg/960px-Blinco_Grove_on_a_February_morning_-_geograph.org.uk_-_6753207.jpg",
+  "width": 960,
+  "height": 639,
+  "views": {
+    "heldout-100/r-s07": {
+      "name": "Blinco Grove",
+      "targets": [
+        "w3811741"
+      ],
+      "cameraBlock": "B771",
+      "note": "Partial overlap. The photo looks back west from about 54 m ahead. The north terrace on its right appears on the left in the game, with the same bend and chimney line visible in the eastbound 2007 photo. Low winter sun lights the north fronts in the 2021 photo while the road is in shade. Use the light bay surrounds to judge brick colour and allow for glare on the roofs.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1505.96,2040.93],
+        "view": [1516.23,2036.99],
+        "heading": 69.01,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 10.66937321841717
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "9e5f46794cb81874b5750d0cc17b7b0dba51dcc721fa3ea65a2e603adc74c0ca",
+          "elevation": 9.04937321841717,
+          "when": "2026-12-27T18:46:58.739Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The sloping grey roofs and brick courses are credible, but the game repeats small pitched bays where the terrace mixes flat tops and two-storey bays. It also replaces the dark continuous footway with slabs. The bright red stretch on the game’s left interrupts what both photos show as mainly buff masonry with white or cream bays. Grey roofs are plausible, but the pale paving loses the contrast with the kerb.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "match",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "id": "commons-199924563",
+  "url": "https://commons.wikimedia.org/wiki/File:1126067_II_26,_TRINITY_STREET_Cambridge_20260523_0002.jpg",
+  "page": 199924563,
+  "photographer": "Tilman2007",
+  "date": "2026-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "43c3edd06d6aed2b5af622ecfd701e06089595cf89a6edaaf71f984871478b83",
+  "repoPath": "client/public/trinity/angel.jpg",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "landmarks/angel26": {
+      "name": "Angel Court Y, 26 Trinity Street and Trinity Lane",
+      "targets": [
+        "w166155959"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "reference": "angel26",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [40.14,-352.85],
+        "view": [38.584384534481,-341.96055279073187],
+        "heading": 188.13,
+        "pitch": 0.245,
+        "vfov": 52.84,
+        "zoom": 1.5444163301083467,
+        "viewSize": [640,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.5009876315545165
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "efd1bbb9050894b41f6db4c8b3e84c25e5e86441600328e273ea743708364069",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T19:28:04.182Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "0606f97a955e8cb53b9e9e42e333afa78ef2ee2bb91d80c65ff9f1491e357159",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T19:31:25.725Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "485b23878ded2de578250241c468dacd79b24e1c1d74acb0296df08dd5fb4d83",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T19:42:41.706Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "fbaa9c2a3273322f70cc5022ee25947286a04318e67968b2692ee24dfd74f90c",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T19:55:14.336Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "1326a9294a8831febecf5b25a8d49525b182aefcf8278862397f3d1f22f18c44",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T21:02:23.216Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "8addf731363e31ca945b7966e88bd71ce32a801dcad3a60ee8e9d0f1d04ec52e",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T21:19:16.287Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "5a428733e69a26bd48ce361ed241e9b800d7b4e3225253fc57951d322d82b75d",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T21:32:52.916Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "2c5146b06200a4d9f9d8b42b6240ca1c813507fd047912820b8dc6450523654b",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T21:42:46.428Z"
+        }
+      ],
+      "review": {
+        "observation": "land13 preservation review. The corner bay loses its roughcast grain, relief at the arcade shoulders and layered moulding beneath the REISS lettering. The opening reads as clothes against a panel in place of the recessed shop seen through the arch. Keep the restored gable and lead lights.\nLand20, matched, 1× and 4×. The new jambs around the pairs, transom, aisle and stone field read better, but the roughcast still showed a fine repeat at zoom and darkened to 133/131/130, spread 22. In the primary photograph and land0 the recessed panels above each end of the corner oriel were distinct. Land20 had a blank parapet, cleaner sills and very little variation in the reflections, with almost no pale margins around the glass. The 2026 view shows an open dark door at left, a broad stone return on the right and warm light behind the stock."
+      }
+    },
+    "landmarks/angel26-1x": {
+      "name": "Angel Court Y, 26 Trinity Street and Trinity Lane",
+      "targets": [
+        "w166155959"
+      ],
+      "cameraBlock": "B484",
+      "status": "Walking control",
+      "reference": "angel26",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [40.14,-352.85],
+        "view": [38.584384534481,-341.96055279073187],
+        "heading": 188.13,
+        "pitch": 0.245,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.5009876315545165
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a428c29f67c567563258b3ce2a593e74ba4c220aa3aa39f312cb27fe0f2c405b",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T19:28:05.209Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "fef124e31149a8276005a48aca67d790c2f7ca7ec54edf01cc7d541183e41b0d",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T19:31:26.824Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "44943fe9fb1fbb063557a8872fc4cc544e87af15b2a2adba03f807a9532fad12",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T19:42:42.800Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "9ce1f8c20b0384dd51417ed2e065b330d6b07493eb66189da8abfbe328f91c83",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T19:55:29.032Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "15ec15bfdf1656c2eb62519c6737400133d48f07a9584b0050c2fbc0e0e77afc",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T21:02:25.409Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "dd2ad68cc01ef30560b5252f33d9f36fea2640124f63edaf4745f3b53db6e735",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T21:19:17.699Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "39ab77266ad5fe0c8c8a09d14f04b025fa5d9f06f188ce011e66b32ac096656b",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T21:32:54.327Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "0ebbbda13e6326e0fa7c3ca42d27f8a68e7d2fd8a985608d11335a3f43d75254",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T21:42:47.936Z"
+        }
+      ]
+    },
+    "landmarks/angel26-4x": {
+      "name": "Angel Court Y, 26 Trinity Street and Trinity Lane",
+      "targets": [
+        "w166155959"
+      ],
+      "cameraBlock": "B484",
+      "status": "Zoom control",
+      "reference": "angel26",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [40.14,-352.85],
+        "view": [38.584384534481,-341.96055279073187],
+        "heading": 188.13,
+        "pitch": 0.245,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.5009876315545165
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f953cd9c28c8a0b0e096b05e7e9da430d57dda6777d653d315c86851934e4f3f",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T19:28:05.895Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "13271a28544e68a8d8475e5fbf898827fc8c8f8a22e1b4193af02efed757db6b",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T19:31:39.571Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "82115bef6cccf851603511201694a6c1fa05f51ee302c277851a6ab8f19194e5",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T19:42:43.507Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "28fbc3b6a91ac3300db730bb0f004403ce7c22a9b6010ca7ea52ce519970ffe7",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T19:55:29.739Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "1fb227bbb33918d5fa97a7d7756fda563b7dadda6c25d9a35f6a75bbe26fcdf5",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T21:02:26.346Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "f1484181ca18a55d274428811df3d7662d2f50b18692156094066dc426f1af1c",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T21:19:18.577Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "16fa1666c8018700263a3956f312ff55ea872ed5828f71924a76f00ae2279014",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T21:32:55.233Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "875365927da92c757f41dbdf9183463f0b80ee5bab569dea4e52952898977d1c",
+          "elevation": 3.8809876315545164,
+          "at": "2026-12-28T21:43:02.233Z"
+        }
+      ]
+    }
+  }
+}

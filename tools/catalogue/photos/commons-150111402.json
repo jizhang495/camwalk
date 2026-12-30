@@ -1,0 +1,458 @@
+{
+  "id": "commons-150111402",
+  "url": "https://commons.wikimedia.org/wiki/File:Empty_Cambridge,_on_Garret_Hostel_Bridge_-_geograph.org.uk_-_6451161.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6451161"
+  ],
+  "page": 150111402,
+  "photographer": "John Sutton",
+  "date": "2020-04-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [819,1024],
+  "sha256": "481d9d8058a3f6014cfc88cc1e0b6647797c5a43367f9a8182fb939383bd1fef",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Empty_Cambridge%2C_on_Garret_Hostel_Bridge_-_geograph.org.uk_-_6451161.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "finishes/nc-thornton": {
+      "name": "Trinity Hall, Thornton Building from Garret Hostel Bridge",
+      "targets": [
+        "w165737342",
+        "w165737327"
+      ],
+      "cameraBlock": "B504-08",
+      "fit": "partial",
+      "note": "Red range beyond the Jerwood Library plaque, around x340-430 of 819. Compare the oriel, eaves and small dormer silhouettes. The oblique shot alone cannot establish stack ownership or setback. Leave the nearest library gable and chimney alone.",
+      "archivePos": [-253.245,-197.555],
+      "latitude": 52.20577544,
+      "longitude": 0.11379572,
+      "recordedHeading": "",
+      "geotagShiftMetres": 16.11,
+      "authoringOverlap": "Reused archived landmarks/land19 camera jerwoodlane for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-241.01,-208.03],
+        "view": [-230.57236387191054,-211.50213940641814],
+        "heading": 71.6,
+        "pitch": 0.1008,
+        "vfov": 71.77,
+        "zoom": 1.0606051251303297,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 5.827350043376825
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "6476593b65d8a6573ab7baca007dd8764fd31e7b06dc5c481701d6d7377d9ff5",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-29T02:35:14.888Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "bafca8d0139e1429fab4df896a0cafab116734d438743adbd1b64d8be70cb425",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-29T02:53:38.651Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "7cb4f5b22c35610cb3f08309821a8d93564c5095bd1aa6e45d63c0f724825641",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-29T03:16:35.120Z"
+        }
+      ],
+      "review": "nc-thornton"
+    },
+    "finishes/ft-thornton": {
+      "name": "Trinity Hall, Thornton Building · closer block control from Garret Hostel Lane",
+      "targets": [
+        "w165737342"
+      ],
+      "cameraBlock": "B504-03",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-224.193,-217.152],
+        "view": [-213.4616580410861,-219.56825738712863],
+        "heading": 77.31095,
+        "pitch": 0.153,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.103081209957599
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "bdeed04ff3d7aa8b6af913d5835dbca1de3c7dda03747f8b29d08e4623403552",
+          "elevation": 2.483081209957599,
+          "at": "2026-12-29T02:41:24.761Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "d9db1b2d007f22b8614552f71e8ea51f24f0570fa1603ac8605cc9adb1ff2799",
+          "elevation": 2.483081209957599,
+          "at": "2026-12-29T02:54:02.805Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "d69f37983e45a7ec14af520b1327a2e939b8382aea3fed927bcca0f3d0d5e5ad",
+          "elevation": 2.483081209957599,
+          "at": "2026-12-29T03:17:01.371Z"
+        }
+      ],
+      "review": "nc-thornton"
+    },
+    "finishes/nc-jerwood": {
+      "name": "Trinity Hall, Thornton Building from Garret Hostel Bridge · inspection",
+      "targets": [
+        "w165737342",
+        "w165737327"
+      ],
+      "cameraBlock": "B504-03",
+      "fit": "control",
+      "note": "Water-side inspection of library. Fixed 1.28 m eye above the Cam at a location without a walking surface. Photo from bridge for context.",
+      "control": true,
+      "archivePos": [-253.245,-197.555],
+      "latitude": 52.20577544,
+      "longitude": 0.11379572,
+      "recordedHeading": "",
+      "authoringOverlap": "Reused archived landmarks/land19 camera jerwoodlane for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-236,-202],
+        "view": [-227.10081306187558,-208.4656377752172],
+        "heading": 54,
+        "pitch": 0.49,
+        "vfov": 67,
+        "zoom": 1.1593046184491316,
+        "viewSize": [960,640],
+        "eyeHeight": 1.28,
+        "eyeY": 1.28
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "fd9479d7d67d723c5f5d0fbbaaa0afb8cec8eba0b504170114761bcc12443456",
+          "elevation": 0,
+          "at": "2026-12-29T02:50:03.782Z",
+          "script": "c504c834235dbc596cbbb8a0884e90bfa5eeee2afc2e1f11aea412a121e8b1bc",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land117",
+          "sha256": "94cbdc347a55e54238cc92d03026afa850e5c0ed6f8e59a4aac777802867da12",
+          "elevation": 0,
+          "at": "2026-12-29T02:54:01.682Z",
+          "script": "abbbdad7a21aa0bfa261c145eae802d601f1ac0e1bb1055cef55f17f35cb822d",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land118",
+          "sha256": "10d8999377f1efce2c8cf5a85d67bd4ea5ce74f52c703f7ecdae5daf11355c5d",
+          "elevation": 0,
+          "at": "2026-12-29T03:17:00.303Z",
+          "script": "10464249c9820549613947fe447540e0108ef7b523181f9845372750c88930b6",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": "nc-thornton"
+    },
+    "finishes/nc-jerwood-4x": {
+      "name": "Trinity Hall, Thornton Building from Garret Hostel Bridge · inspection",
+      "targets": [
+        "w165737342",
+        "w165737327"
+      ],
+      "cameraBlock": "B504-08",
+      "fit": "control",
+      "note": "Only a context photograph. This angle inspects the join or approach.",
+      "control": true,
+      "archivePos": [-253.245,-197.555],
+      "latitude": 52.20577544,
+      "longitude": 0.11379572,
+      "recordedHeading": "",
+      "authoringOverlap": "Reused archived landmarks/land19 camera jerwoodlane for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-241.01,-208.03],
+        "view": [-230.57236387191054,-211.50213940641814],
+        "heading": 71.6,
+        "pitch": 0.1008,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.827350043376825
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "6e669af5d5178a75883ea2fd225ab7c432b18dbaace68d4307c013c824e51cfd",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-29T02:50:27.569Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "78445ac42fab9e97ecbc9f79f2b9fa637e3340d60bb2b8d17a0513f911b444f9",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-29T02:53:39.825Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "c40485af6de2888dc94a524f60d3d9530f15ed4b5fb2a6460bad3cf323836897",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-29T03:16:36.293Z"
+        }
+      ],
+      "review": "nc-thornton"
+    },
+    "finishes/nc-jerwood-river": {
+      "name": "Trinity Hall, Thornton Building from Garret Hostel Bridge · inspection",
+      "targets": [
+        "w165737342",
+        "w165737327"
+      ],
+      "cameraBlock": "B504-08",
+      "fit": "control",
+      "note": "Use the reference for visible joins only. Alternate inspection angle, not a new photographic match.",
+      "control": true,
+      "archivePos": [-253.245,-197.555],
+      "latitude": 52.20577544,
+      "longitude": 0.11379572,
+      "recordedHeading": "",
+      "authoringOverlap": "Reused archived landmarks/land19 camera jerwoodlane for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-246,-199],
+        "view": [-235.9509999659314,-203.47410307383382],
+        "heading": 66,
+        "pitch": 0.379,
+        "vfov": 65,
+        "zoom": 1.20446210596358,
+        "viewSize": [960,640],
+        "eyeHeight": 1.28,
+        "eyeY": 1.28
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "c4352d7ee903651454320b0e8b066722664e35eafeb1b59f999b2c39e759408b",
+          "elevation": 0,
+          "at": "2026-12-29T03:10:16.421Z",
+          "script": "c504c834235dbc596cbbb8a0884e90bfa5eeee2afc2e1f11aea412a121e8b1bc",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land118",
+          "sha256": "e135f85ec9b3774f524d48289720fc8b2af09a7b56ff47c1eefdb395e0210020",
+          "elevation": 0,
+          "at": "2026-12-29T03:14:27.610Z",
+          "script": "10464249c9820549613947fe447540e0108ef7b523181f9845372750c88930b6",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": "nc-thornton"
+    },
+    "landmarks/jerwoodlane": {
+      "name": "Trinity Hall, Jerwood Library lane gable from Garret Hostel Bridge",
+      "targets": [
+        "w165737327"
+      ],
+      "cameraBlock": "B504-08",
+      "status": "Photo reference",
+      "reference": "jerwoodlane",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-241.01,-208.03],
+        "view": [-230.57236387191054,-211.50213940641814],
+        "heading": 71.6,
+        "pitch": 0.1008,
+        "vfov": 71.76999999999998,
+        "zoom": 1.0606051251303297,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 5.827350043376825
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5dfb4016a346b8231b4a409f401450507f95f20c53d27b09c7b7088995468b8e",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-28T20:16:11.074Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "a2d8cdc631c99cfcedd23a6ae9f3affa22755458fa41af466956fdd8c27f6f5d",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-28T20:21:51.640Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "9c598b1ee5271e8aa916a41638e5da24f466d8a62639d13b3ff85ece05fb24b3",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-28T20:45:53.296Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "2ba9cb1d8a4abb1c2e0e25b20e1682c5b787993514294d62847b9e63f9bf153f",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-28T21:06:48.229Z"
+        }
+      ],
+      "review": {
+        "observation": "The upper triangle lost the bars seen in the earlier pass and a black horizontal wedge still separated it from the main bay. The revised gable restored the glazing and lower return. The two-light corner is a better anchor than the rail."
+      }
+    },
+    "landmarks/jerwoodlane-1x": {
+      "name": "Trinity Hall, Jerwood Library lane gable from Garret Hostel Bridge",
+      "targets": [
+        "w165737327"
+      ],
+      "cameraBlock": "B504-08",
+      "status": "Walking control",
+      "reference": "jerwoodlane",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-241.01,-208.03],
+        "view": [-230.57236387191054,-211.50213940641814],
+        "heading": 71.6,
+        "pitch": 0.1008,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.827350043376825
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "94c7a707c94eb3edfbfbb64e5204cc82a54db7c64e068e3c232a7be167ef89f7",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-28T20:16:12.080Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "308ce1a85463dbd05e4edde0fbf24f72e148543fafc373e3c3b8c13067cbfe1f",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-28T20:21:52.721Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "6b00b95137bef01000cf6dee77a3cae6af48e79fd93a95af322c874a876843b1",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-28T20:45:54.478Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "db3a2828a215f37a54a8cbee138a2def1a3cc69ae93dd1be1a58e9f1dd2693bf",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-28T21:06:50.334Z"
+        }
+      ]
+    },
+    "landmarks/jerwoodlane-4x": {
+      "name": "Trinity Hall, Jerwood Library lane gable from Garret Hostel Bridge",
+      "targets": [
+        "w165737327"
+      ],
+      "cameraBlock": "B504-08",
+      "status": "Zoom control",
+      "reference": "jerwoodlane",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-241.01,-208.03],
+        "view": [-230.57236387191054,-211.50213940641814],
+        "heading": 71.6,
+        "pitch": 0.1008,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.827350043376825
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a199ccc37d45cd22dbd78b3658681b16f191b5ae0da26e0aad277a5da305cc8f",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-28T20:16:13.050Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "f1c611cbad29b738a144d2e83d8d41b580acbceaaa4bef8e91bc9dc7649f4c22",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-28T20:21:53.401Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "565bca3083a6ae5cfbcf476a4a467964db3d3f3c19d996cad23e60fa417a053a",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-28T20:46:04.289Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "26e43b35caa92299d5af9a9029dd2e4b465c23effc82bb31a6ea87a1cf4b777c",
+          "elevation": 4.207350043376825,
+          "at": "2026-12-28T21:07:02.562Z"
+        }
+      ]
+    },
+    "heldout-100/h-w05": {
+      "name": "Garret Hostel Lane Bridge",
+      "targets": [
+        "w143623493"
+      ],
+      "cameraBlock": "B504-08",
+      "note": "Partial overlap. The photo looks east-northeast to the Jerwood Library, opposite the game's west-southwest view. Only the deck near the crest between the close-set railings overlaps. Both show dry stone in sunlight, with harder shadows in the April photo. The cameras face opposite directions and there is no shared white reference.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-248.48,-201.99],
+        "view": [-257.85,-196.23],
+        "heading": 238.42,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.876328514762037
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "4e0423b34fad0113ec2819b74bf83886a84e3c88d2e62173b1d0d9b2e78f2700",
+          "elevation": 3.2563285147620373,
+          "when": "2026-12-27T18:48:06.294Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "match",
+        "colour": "mixed",
+        "observation": "Large rectangular flags in staggered courses span the bridge in both views. The game has a more even grain and cleaner joints, but the slab scale is convincing. The pale flags are close in brightness but look sandy beige in the game and closer to neutral grey in the photograph. The railings also read blacker in the game, partly in shadow.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

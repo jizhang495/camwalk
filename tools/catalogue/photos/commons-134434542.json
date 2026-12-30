@@ -1,0 +1,72 @@
+{
+  "id": "commons-134434542",
+  "url": "https://commons.wikimedia.org/wiki/File:Cross_road,_Stretten_Avenue_-_geograph.org.uk_-_5121630.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5121630"
+  ],
+  "page": 134434542,
+  "photographer": "N Chadwick",
+  "date": "2016-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "343d902b2ea0bd3ebcbaeeace0a9231494737a610d610474a80fa4196617e2d0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Cross_road%2C_Stretten_Avenue_-_geograph.org.uk_-_5121630.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "heldout-100/r-n23": {
+      "name": "Stretten Avenue",
+      "targets": [
+        "w4076011"
+      ],
+      "cameraBlock": "B301",
+      "note": "Close comparison. Looking north towards the Akeman Street and Bateson Road crossroads from nearer the junction. The right corner house and trees line up, and the next frame continues past the same parked cars. The overcast April photo is darker, with damp patches at the kerb. The game has brighter, dry paving and stronger light on the walls.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [9.55,-1645.13],
+        "view": [11.86,-1655.88],
+        "heading": 12.13,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.815483371019365
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "c82282acd2049a7ab12fc6ed9078bf9e62b3767e79bb89c17a53b603b0f5226f",
+          "elevation": 11.195483371019364,
+          "when": "2026-12-27T18:48:37.484Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The asphalt approaches are plausible, but the game runs the same surface through the block-paved crossing and omits the planted kerb islands. The cream corner house has a projecting bay in the photo, and the roof is too small to check tile spacing. The right corner has some believable cream render and a brown roof, but considerably more yellow brick in game. The pale pinkish road loses the change from grey asphalt to muted red blocks.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

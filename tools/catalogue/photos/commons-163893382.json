@@ -1,0 +1,130 @@
+{
+  "id": "commons-163893382",
+  "url": "https://commons.wikimedia.org/wiki/File:Fitzwilliam_College,_University_of_Cambridge,_gardens_(5)_-_geograph.org.uk_-_7565860.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7565860"
+  ],
+  "page": 163893382,
+  "photographer": "Chris",
+  "date": "2023-08-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "a03172c5ca7939d59e3e8adecff70288b681dc7e7a7c3a285f7e172137ea2e74",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Fitzwilliam_College%2C_University_of_Cambridge%2C_gardens_%285%29_-_geograph.org.uk_-_7565860.jpg/1280px-Fitzwilliam_College%2C_University_of_Cambridge%2C_gardens_%285%29_-_geograph.org.uk_-_7565860.jpg",
+  "width": 1280,
+  "height": 854,
+  "views": {
+    "streets-n/nu03": {
+      "name": "Fitzwilliam College, University of Cambridge, gardens (5)",
+      "targets": [
+        "w112374510",
+        "w155187244",
+        "w155187283",
+        "w37915851",
+        "w155187277"
+      ],
+      "cameraBlock": "B395-04",
+      "note": "West-south-west across the gravel garden from the lawn by the lime avenue. Fit the bridge, Gatehouse Court garden elevation, two beeches and edge of the Auditorium. Private college grounds. The August 2023 temporary site fencing may be absent.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-813.78,-1172.35],
+        "view": [-824.4248008753017,-1169.5772370593256],
+        "heading": 255.4,
+        "pitch": 0.146,
+        "vfov": 45.03,
+        "zoom": 1.8511203539581906,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 15.223411794304855
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "ff1a52fce334ae83b526e19cff71e0909fb839eb74a1683c577e8e6a9c1334d6",
+          "elevation": 13.603411794304854,
+          "at": "2026-12-29T14:30:47.050Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "66af6a4f9aeb2a0dca5fbfa5529090da972e0655060a322a962e0881c4d9621f",
+          "elevation": 13.603411794304854,
+          "at": "2026-12-29T14:45:34.960Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 15.223411794304855
+        },
+        {
+          "version": "land163",
+          "sha256": "03074183ab561e32dcb7bc455a11a0b676999445aee8ffb7bf478cadd2d1af5d",
+          "elevation": 13.603411794304854,
+          "at": "2026-12-29T15:02:44.067Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 15.223411794304855
+        },
+        {
+          "version": "land164",
+          "sha256": "fffce96ccb68885685b61ec6fb60c885dc273b732369c236e6d40b3c83fd9712",
+          "elevation": 13.603411794304854,
+          "at": "2026-12-29T15:09:23.429Z",
+          "script": "6e74eaaaa1bfe8065d7e3c89efe8bad6fe529083c719664ebe42bc17cc8a0ec5",
+          "lockedEye": 15.223411794304855
+        }
+      ],
+      "review": "nu03"
+    },
+    "streets-n/nu03-4x": {
+      "name": "Fitzwilliam College, University of Cambridge, gardens (5) · 4×",
+      "targets": [
+        "w112374510",
+        "w155187244",
+        "w155187283"
+      ],
+      "cameraBlock": "B395-04",
+      "note": "Same place on the lawn. Check the bridge rails and timber edge, flowers, the first copper beech and the recessed fir and zinc bays of Gatehouse Court.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-813.78,-1172.35],
+        "view": [-823.2870228214907,-1166.8167805870673],
+        "heading": 239.8,
+        "pitch": -0.015,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 15.223411794304855
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "947885e4bd1df21573c81bfd0734a1ef470d306c4c68a81b0958c1e36568d9c2",
+          "elevation": 13.603411794304854,
+          "at": "2026-12-29T14:30:48.004Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "811665ce304a76899aaf392a8148131c45c2c6088b5c6ee57a3a312f52bde30c",
+          "elevation": 13.603411794304854,
+          "at": "2026-12-29T14:45:35.909Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 15.223411794304855
+        },
+        {
+          "version": "land163",
+          "sha256": "ddde78f5fbaa4bb776abaab6ceef7dfa6f20b1444daaa8447f7b6274b7c380a3",
+          "elevation": 13.603411794304854,
+          "at": "2026-12-29T15:02:45.008Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 15.223411794304855
+        },
+        {
+          "version": "land164",
+          "sha256": "20bcfe834e5c9149a82917bc00ad535aeea07a842452529b25608250022ece6c",
+          "elevation": 13.603411794304854,
+          "at": "2026-12-29T15:09:24.413Z",
+          "script": "6e74eaaaa1bfe8065d7e3c89efe8bad6fe529083c719664ebe42bc17cc8a0ec5",
+          "lockedEye": 15.223411794304855
+        }
+      ],
+      "review": "nu03"
+    }
+  }
+}

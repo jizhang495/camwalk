@@ -1,0 +1,112 @@
+{
+  "id": "commons-166814756",
+  "url": "https://commons.wikimedia.org/wiki/File:Eddington,_%27A_new_way_of_life%27_-_geograph.org.uk_-_7784875.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7784875"
+  ],
+  "page": 166814756,
+  "photographer": "John Sutton",
+  "date": "2024-05-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "0c1249471398015e7bd712276dc124d8032c352217895a972e684370fef30c11",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/93/Eddington%2C_%27A_new_way_of_life%27_-_geograph.org.uk_-_7784875.jpg",
+  "width": 1280,
+  "height": 1024,
+  "views": {
+    "cambridgewalks/jx10": {
+      "name": "Eddington, Knights Park Lot 4 from the Ridgeway",
+      "targets": [
+        "w1302322173",
+        "w1301991781",
+        "w1491360025"
+      ],
+      "cameraBlock": "G069",
+      "note": "Southeast from the grass beside the Ridgeway. Fit the Appleton Way slab bend and corner against the path. The May 2024 concrete frame and scaffolding predate the completed exterior. Use for massing and approach only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2237.97,-1892.74],
+        "view": [-2228.456224172612,-1887.21839973321],
+        "heading": 120.13,
+        "pitch": 0.1113,
+        "vfov": 54.74,
+        "zoom": 1.4822228254528185,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 19.020789999961856
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "dbfc9323ed03d9aabf654ba7f67f05dc14b1682ae9f65acc7e14c7a117e67de5",
+          "elevation": 17.400789999961855,
+          "at": "2026-12-29T09:18:18.642Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "e6e18aa992760808298ad3dc715e6075be595526d9abba4947e5e847a37cd4bb",
+          "elevation": 17.400789999961855,
+          "at": "2026-12-29T10:21:35.171Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 19.020789999961856
+        },
+        {
+          "version": "land142",
+          "sha256": "1991040b1f56747cde0f05d41afeb9204595a575a4b6ed4f1767bd18857bb803",
+          "elevation": 17.400789999961855,
+          "at": "2026-12-29T10:33:54.155Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 19.020789999961856
+        }
+      ],
+      "review": "jx10"
+    },
+    "cambridgewalks/jx10-4x": {
+      "name": "Eddington, Knights Park Lot 4 from the Ridgeway, 4×",
+      "targets": [
+        "w1302322173",
+        "w1301991781",
+        "w1491360025"
+      ],
+      "cameraBlock": "G069",
+      "note": "Appleton Way bend and end of the north range beside the Ridgeway. Same source and stance, with the crane and far corner cropped.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2237.97,-1892.74],
+        "view": [-2229.1344312469823,-1886.187693168761],
+        "heading": 126.56,
+        "pitch": 0.094,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 19.020789999961856
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "a5358a6328d01e3e122209763ea066bbe38d0fe8905bc73b5af0bf7d39feaeb6",
+          "elevation": 17.400789999961855,
+          "at": "2026-12-29T09:18:32.032Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "7336603f0086028b738d2372211cd1b1540622b9bb3bae86065d760d11c1fe74",
+          "elevation": 17.400789999961855,
+          "at": "2026-12-29T10:21:36.071Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 19.020789999961856
+        },
+        {
+          "version": "land142",
+          "sha256": "7336603f0086028b738d2372211cd1b1540622b9bb3bae86065d760d11c1fe74",
+          "elevation": 17.400789999961855,
+          "at": "2026-12-29T10:33:55.075Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 19.020789999961856
+        }
+      ],
+      "review": "jx10"
+    }
+  }
+}

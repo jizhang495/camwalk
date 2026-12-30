@@ -1,0 +1,79 @@
+{
+  "id": "commons-13384239",
+  "url": "https://commons.wikimedia.org/wiki/File:Silver_Street_-_geograph.org.uk_-_712901.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/712901"
+  ],
+  "page": 13384239,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-02-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "59bd1d78bab82fa5210fdf1bdb8160021aeb043a9f4c50d525eefc0da64ee93e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Silver_Street_-_geograph.org.uk_-_712901.jpg",
+  "width": 640,
+  "height": 459,
+  "views": {
+    "heldout-100/h-s15": {
+      "name": "Silver Street",
+      "targets": [
+        "w143469263"
+      ],
+      "cameraBlock": "B583",
+      "note": "Close comparison. The northeast view aligns the Fisher gables, the low Darwin window strip and the corner house beyond the bend. The 2018 reverse view confirms the same long wall beneath the glazing. The winter view has diffuse light and bare trees. The game shades the right wall, so compare its brightness with the adjacent flags in both directions and allow for changes to road markings since 2008.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-198.66,300.54],
+        "view": [-190.32,293.37],
+        "heading": 49.31,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.103499772548676
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "cff6df9fa304bd295bcab5104bc1c53370511bd50bf9b60a45eb9dfd61ebbb4a",
+          "elevation": 1.4834997725486758,
+          "when": "2026-12-27T18:48:09.790Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "5604a48cfb7c20181975de438acdd9e9b3307fc7c6487de8e26d78d68047ff19",
+          "elevation": 1.4834997725486758,
+          "when": "2026-12-27T19:19:06.465Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Darwin's varied brick faces and faint joints become a regular high-contrast grid, and the hedge hides the Fisher boundary brick and railings. Flagstones and asphalt are plausible, but the game misses the patched strip and zigzags near the bend. The Darwin wall is dark brown beside lighter flags in game, yet pale buff and almost as light as the flags in both photos. The Fisher brick reads a credible warmer red and the main road a similar cool grey.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mismatch"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

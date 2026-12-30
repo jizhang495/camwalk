@@ -1,0 +1,57 @@
+{
+  "id": "ref-e25cd0a730ffad6e",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.223634,0.1062228&heading=36.49&pitch=-6.30&fov=90&pano=bsUD3vRYMidhYRu90PlIBg",
+  "photographer": "Google Street View · 10 Stratfield Close",
+  "date": "2024-10",
+  "views": {
+    "heldout-100/r-n13": {
+      "name": "Stratfield Close",
+      "targets": [
+        "w4076119"
+      ],
+      "cameraBlock": "B168",
+      "note": "Close comparison. Both face northeast at 36°. Street View sits about four metres behind the game. The wide end gable, paired gables further on and the stepped right-hand terrace align. Broken cloud and a damp, patched carriageway darken the real foreground. The painted panels and the brick contrast are visible under similar open daylight.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-770.97,-2184.7],
+        "view": [-764.43,-2193.54],
+        "heading": 36.49,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.675683358311659
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "79a558f4ecf9913d4d423ea27ee8520610554d4388918f66aaa976b8b350f9c2",
+          "elevation": 11.055683358311658,
+          "when": "2026-12-27T18:44:22.801Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The gabled brick houses and long tiled roof are recognisable. The right-hand row loses its long bands of tile hanging and render, and the asphalt lacks the dark repairs near the junction. The brick reds are broadly plausible, but they dominate where brown tiles, pale render and coloured garage doors break up the real row. The street also looks paler in the game.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "match",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

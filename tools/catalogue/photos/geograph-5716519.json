@@ -1,0 +1,134 @@
+{
+  "id": "geograph-5716519",
+  "url": "https://www.geograph.org.uk/photo/5716519",
+  "photographer": "N Chadwick",
+  "date": "2017-11-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "3951ab49ad8a09924c1dbd7b32c859ec1d8b2128b10456aec33ec12b26a0bc77",
+  "repoPath": "client/public/market-hill/53.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "entrances/en-marks-south": {
+      "name": "Marks & Spencer, 6–11 Market Hill, east side from the market",
+      "targets": [
+        "w229680560"
+      ],
+      "cameraBlock": "B523",
+      "note": "Frontal fit to the three ranges. Camera moved west to clear the stalls. Dated corroboration from Dixon (2013) and the southern join from Mr Ignavy (4 August 2022, Geograph 7366673).",
+      "optics": "Optics",
+      "camera": {
+        "pos": [81.6,-165.4],
+        "view": [92.53144711076655,-166.6261582542696],
+        "heading": 83.6,
+        "pitch": -0.0217,
+        "vfov": 26.71,
+        "zoom": 3.2321598663853495,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 5.684978070259094
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "28daf80e82a0aba19b35dc8fc870c16f72e82f41b224bcc915e6638a7d2b1ee9",
+          "elevation": 4.064978070259094,
+          "at": "2026-12-29T03:40:12.221Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "291ae29ef638106fc76972200dc4326fcd56ccc6b43e6e2068bcfe74792886fa",
+          "elevation": 4.064978070259094,
+          "at": "2026-12-29T03:49:52.784Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "cfe0c73c877c4553385342875387b4f2904bb346ca32bb1076fe4a993f3d9ea2",
+          "elevation": 4.064978070259094,
+          "at": "2026-12-29T04:12:31.699Z"
+        }
+      ],
+      "review": "en-marks-door"
+    },
+    "entrances/en-marks-arch": {
+      "name": "Marks & Spencer, 6–11 Market Hill, street control below the southern arch",
+      "targets": [
+        "w229680560"
+      ],
+      "cameraBlock": "B521",
+      "fit": "control",
+      "note": "Walking view between stalls and the store to check the three ranges and southern join. The photographic viewpoint is farther west.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [126.45,-161.8],
+        "view": [135.34918693812443,-168.26563777521721],
+        "heading": 54,
+        "pitch": 0.426,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,800],
+        "eyeHeight": 1.62,
+        "eyeY": 5.428119629025459
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "4ce292261038cdc0433dbf21d6b4a081edb240216d25f54b76fe2416fc46c598",
+          "elevation": 3.808119629025459,
+          "at": "2026-12-29T03:43:00.207Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "c7fb34e4db49ec11013140f8b82d68040f6be44ac49359c061a184f5add34788",
+          "elevation": 3.808119629025459,
+          "at": "2026-12-29T03:50:09.000Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "2cffc851ff08a8ec66518a04c79365e405eaf481c2d3f0fc825354a0506a126f",
+          "elevation": 3.808119629025459,
+          "at": "2026-12-29T04:12:45.610Z"
+        }
+      ],
+      "review": "en-marks-door"
+    },
+    "entrances/en-arch-4x": {
+      "name": "Marks & Spencer, 6–11 Market Hill, street control below the southern arch · 4×",
+      "targets": [
+        "w229680560"
+      ],
+      "cameraBlock": "B521",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [126.45,-161.8],
+        "view": [135.46067248717893,-168.1093407998615],
+        "heading": 55,
+        "pitch": 0.451,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 5.428119629025459
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "ba9114c4feb84880ae587d8e80fe9b62410bc91b715a8eebe4d5c7eafc473154",
+          "elevation": 3.808119629025459,
+          "at": "2026-12-29T03:59:01.528Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "678347436c03ca890f1b16bd4bd18e12f94d95db3a60a030c2139e22f32533d6",
+          "elevation": 3.808119629025459,
+          "at": "2026-12-29T04:12:58.340Z"
+        }
+      ],
+      "review": "en-marks-door"
+    }
+  }
+}

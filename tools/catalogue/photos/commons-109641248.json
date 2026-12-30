@@ -1,0 +1,252 @@
+{
+  "id": "commons-109641248",
+  "url": "https://commons.wikimedia.org/wiki/File:Huntingdon_Road_-_geograph.org.uk_-_2566225.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2566225"
+  ],
+  "page": 109641248,
+  "photographer": "Hugh Venables",
+  "date": "2011-08-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.21393034916949,
+  "lon": 0.11037688148518231,
+  "recordedHeading": 337,
+  "sha256": "398b4d5fbcaa0a143e2c583da1c007c5c639348684a6f2be262b07fcebbe972f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Huntingdon_Road_-_geograph.org.uk_-_2566225.jpg/1280px-Huntingdon_Road_-_geograph.org.uk_-_2566225.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "photo-first/p017": {
+      "name": "Huntingdon Road",
+      "targets": [
+        "w349325744",
+        "w158291002"
+      ],
+      "cameraBlock": "B395-09",
+      "fit": "partial",
+      "note": "Moved toward the bend on the surgery side and aligned the tall terrace with the lower bays to its left. The 2011 forecourt at right appears replaced by a large block, so the end wall is uncertain.",
+      "crop": "contain",
+      "alignment": "The high terrace with three bays, lower row and distant postbox locate the view. The right forecourt differs substantially and is excluded.",
+      "light": "The August 2011 photograph has flat cloud light. The game is brighter throughout. The old forecourt and cycle markings need current evidence before edits.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 32
+      },
+      "camera": {
+        "pos": [-489.3,-1117.3],
+        "view": [-491.398898949142,-1128.0978990179242],
+        "heading": 349,
+        "pitch": 0.061,
+        "vfov": 47.5,
+        "zoom": 1.7438832348482818,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 16.763886767025596
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "2f47cccb421f7198c175f9e479e5a35c7afa42693db141930a9a0c3362ef1f97",
+          "elevation": 15.143886767025595,
+          "when": "2026-12-27T21:55:56.109Z",
+          "optics": "Optics",
+          "key": "55a6a3d5f64b503e1dcfd93b2c0cf9de25954aee058bd02c736156eeb8c8b146",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "b9364e19bf66096b83747f2deff00c01c95545de8bc95fc8c921624a75b67bad",
+          "elevation": 15.143886767025595,
+          "when": "2026-12-28T00:50:59.509Z",
+          "optics": "Optics",
+          "key": "55a6a3d5f64b503e1dcfd93b2c0cf9de25954aee058bd02c736156eeb8c8b146",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "bf1830a1719bdc9a6f3a35fddfe5360cc2ac56e952853c632e721d8c31d49d22",
+          "elevation": 15.143886767025595,
+          "when": "2026-12-28T05:31:56.970Z",
+          "optics": "Optics",
+          "key": "55a6a3d5f64b503e1dcfd93b2c0cf9de25954aee058bd02c736156eeb8c8b146",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "e9710796b2b2f3102c1fa79f8ed9f75c951a117029d143fb2147d5921e4c5d66",
+          "elevation": 15.143886767025595,
+          "when": "2026-12-28T06:16:06.572Z",
+          "optics": "Optics",
+          "key": "55a6a3d5f64b503e1dcfd93b2c0cf9de25954aee058bd02c736156eeb8c8b146",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "The high terrace with three bays, lower row and distant postbox locate the view. The right forecourt differs substantially and is excluded. The August 2011 photograph has flat cloud light. The game is brighter throughout. The old forecourt and cycle markings need current evidence before edits. Brick, projecting bays and a fine grey roof are recognisable. A smooth central strip interrupts the continuous brick frontage. The broad asphalt has stronger mottling and lacks the visible cycle lane pattern. The revised road has white dashes in the distance but still lacks the foreground cycle marking and shows stronger mottling. Against the pale bay surrounds the terrace should read distinctly darker grey-brown. Bright yellow brick and a white middle flatten this contrast. The grey roof is plausible and the road looks pale and pinkish. The asphalt is now closer to neutral grey, while the yellow brick and pale central strip still lose the dark contrast behind the three bays.",
+        "before": {
+          "material": "mixed",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mismatch"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mismatch"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Use a continuous weathered grey-brown brick finish behind the three tall bays and retain the separate pale bay finishes.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "North end behind bicycle marking. Forecourt has changed.",
+            "light": "diffuse",
+            "photo": {
+              "frames": [
+                [541,794,1058,904]
+              ],
+              "rgb": [106,104,103]
+            },
+            "clean": {
+              "frames": [
+                [475,721,898,824]
+              ],
+              "rgb": [153,145,143],
+              "de00": 16.6
+            },
+            "paced": {
+              "frames": [
+                [475,721,898,824]
+              ],
+              "rgb": [125,123,125],
+              "de00": 7.81
+            }
+          }
+        ]
+      }
+    },
+    "regional-second/p017": {
+      "name": "Huntingdon Road",
+      "targets": [
+        "w349325744",
+        "w158291002"
+      ],
+      "cameraBlock": "B395-09",
+      "fit": "partial",
+      "note": "Moved toward the bend on the surgery side and aligned the tall terrace with the lower bays to its left. The 2011 forecourt at right appears replaced by a large block, so the end wall is uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-489.3,-1117.3],
+        "view": [-491.398898949142,-1128.0978990179242],
+        "heading": 349,
+        "pitch": 0.061,
+        "vfov": 47.5,
+        "zoom": 1.7438832348482818,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 16.763886767025596
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "631d58402a74704abd3841f205b5c9cd8215f82c0a74fcb07abc19c458208227",
+          "elevation": 15.143886767025595,
+          "when": "2026-12-28T16:00:03.300Z",
+          "optics": "Optics",
+          "key": "55a6a3d5f64b503e1dcfd93b2c0cf9de25954aee058bd02c736156eeb8c8b146",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "cb20d10ca427952aeddf4979fb806d95781893a79306de58dc3cced743ca6dd3",
+          "elevation": 15.143886767025595,
+          "when": "2026-12-28T16:14:46.757Z",
+          "optics": "Optics",
+          "key": "55a6a3d5f64b503e1dcfd93b2c0cf9de25954aee058bd02c736156eeb8c8b146",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p017-bays": {
+      "name": "Huntingdon Road",
+      "targets": [
+        "w349325744",
+        "w158291002"
+      ],
+      "cameraBlock": "B395-09",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-515,-1142.2],
+        "view": [-508.5343622247828,-1151.0991869381244],
+        "heading": 36,
+        "pitch": 0.192,
+        "vfov": 47.5,
+        "zoom": 1.7438832348482818,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 16.968126549720765
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "44f4d9e222ffc56b65dcbc52c21220160e4137d9d08a111bc0c0a7249be2e8ec",
+          "elevation": 15.348126549720764,
+          "when": "2026-12-28T16:08:44.085Z",
+          "optics": "Optics",
+          "key": "792407ba1b227606f3bc151cd2d20c5202643ec674d3aa967f7be0fefdc28236",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "44f4d9e222ffc56b65dcbc52c21220160e4137d9d08a111bc0c0a7249be2e8ec",
+          "elevation": 15.348126549720764,
+          "when": "2026-12-28T16:14:47.593Z",
+          "optics": "Optics",
+          "key": "792407ba1b227606f3bc151cd2d20c5202643ec674d3aa967f7be0fefdc28236",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

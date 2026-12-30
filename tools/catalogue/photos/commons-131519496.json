@@ -1,0 +1,244 @@
+{
+  "id": "commons-131519496",
+  "url": "https://commons.wikimedia.org/wiki/File:Peterhouse,_the_new_part_of_Gisborne_Court_-_geograph.org.uk_-_4714664.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4714664"
+  ],
+  "page": 131519496,
+  "photographer": "John Sutton",
+  "date": "2015-10-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "677a6a0b5c9c46f46d208eb5ef6c17dffda6d0f75904ed28cdb326633359b2cc",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Peterhouse%2C_the_new_part_of_Gisborne_Court_-_geograph.org.uk_-_4714664.jpg/960px-Peterhouse%2C_the_new_part_of_Gisborne_Court_-_geograph.org.uk_-_4714664.jpg",
+  "width": 960,
+  "height": 685,
+  "views": {
+    "landmarks/whittle": {
+      "name": "Peterhouse, Whittle Building from Coe Fen",
+      "targets": [
+        "w335049223",
+        "w157556173"
+      ],
+      "cameraBlock": "B626",
+      "status": "Photo reference",
+      "reference": "whittle",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [8.09,431.66],
+        "view": [5.000823555025945,421.10268079047444],
+        "heading": 343.69,
+        "pitch": 0.1725,
+        "vfov": 46.17,
+        "zoom": 1.8002788083957377,
+        "viewSize": [960,685],
+        "eyeHeight": 1.62,
+        "eyeY": 4.508156124949465
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "7fc789842129818607719571c68b9149feeeee2951e978d12ab2f790fd540ff7",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T18:55:55.892Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "8dc19b15b469234aab160282a626e65d7db39b76bfc52835bb65efcc48e72dc8",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T19:00:56.966Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "1af2b5258cfaca4ab51fe42a84f292f489b8dd0a2eb377c647511dfb6f1b0f4a",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T19:12:02.685Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "313f1a766e35e198d03be5815ec9c2889c93d5406d85b622760b89e4a526a7de",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T19:30:08.977Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "cc5f6d3a4e825dc722606a1592bf58350241535fc31574890268c5f86d3b8e2d",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T19:44:32.468Z"
+        }
+      ],
+      "review": {
+        "observation": "land12 preservation review. No clear introduced loss. The wall should mask the lower arches and the front is pale in this sun. The visible straight path and thin grass remain approximate.\nThe same Gisborne samples now read 121/108/88 on the wall versus 124/117/99 in the photo, and 125/116/108 on the coping versus 121/119/115. The game wall is still a little darker and warmer, and the stones show less weathering. On the coping the green channel’s 10th–90th percentiles are 105–128 in game versus 80–170 in the photograph. Light and exposure differ. The meadow is less shaggy than September 2014 and greener than the dry August 2026 view. Individual grass and shrub cards remain visible at zoom. The less extensive ivy follows the later evidence. Further matching a single season or adding more ground geometry has diminishing value for this pass."
+      }
+    },
+    "landmarks/whittle-1x": {
+      "name": "Peterhouse, Whittle Building from Coe Fen",
+      "targets": [
+        "w335049223",
+        "w157556173"
+      ],
+      "cameraBlock": "B626",
+      "status": "Walking control",
+      "reference": "whittle",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [8.09,431.66],
+        "view": [5.000823555025945,421.10268079047444],
+        "heading": 343.69,
+        "pitch": 0.1725,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.508156124949465
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "77b2e39617a5ad99acb181d2a9b536d6c44cbe753f4755401a50fd1a5fe83fde",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T18:55:56.793Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "318654b2b01209a717fab8ba0915455682dab13aebf7235749e5b31e69fabdf4",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T19:00:57.815Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "f6eed89bc3d1ce3a58731edff224a7c071f9b3023542c35c4819630bc2959bfc",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T19:12:03.615Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "93e71078984d838b1109f77cd29ceeb9ea1da6431d99967cf9fd3345001e067d",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T19:30:09.914Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "32216750567ed7b471c2ebe754a826fed66b06e5c0ce84594d7123578375411d",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T19:44:33.359Z"
+        }
+      ]
+    },
+    "landmarks/whittle-4x": {
+      "name": "Peterhouse, Whittle Building from Coe Fen",
+      "targets": [
+        "w335049223",
+        "w157556173"
+      ],
+      "cameraBlock": "B626",
+      "status": "Zoom control",
+      "reference": "whittle",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [8.09,431.66],
+        "view": [5.000823555025945,421.10268079047444],
+        "heading": 343.69,
+        "pitch": 0.1725,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.508156124949465
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4fafc3723b5e96d44d4bf9969527e43ba79d9a3630aa6d048d8a3de4c529eba0",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T18:55:57.469Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "76356965b4188d4bfbc53b12329ec999a00a24c84a45af781b36ca07e193ef0b",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T19:01:07.791Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "bf58942c485555e95cb4b7960b37714794525c1a350bc23a85a8d46a52f5cc35",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T19:12:14.544Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "ede5e240648dab5ed801cdac76141b8ce615c219c321ddafa07971b926b6f171",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T19:30:10.606Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "73a8833415b31591e3caf5fad6b80f54ff66c6965f496f739e86e5254adfa536",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T19:44:34.035Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "583a0773ff0be1652f6ea5017cfd7556025ca1c54f13f7a67c40e8741cfa8cc7",
+          "elevation": 2.8881561249494645,
+          "at": "2026-12-28T19:54:45.198Z"
+        }
+      ]
+    },
+    "heldout-100/r-s15": {
+      "name": "Coe Fen path",
+      "targets": [
+        "w356576063"
+      ],
+      "cameraBlock": "B626",
+      "note": "Close comparison. The photo looks north along the Coe Fen bend, slightly right of the game's north-northwest heading. The Whittle Building arches, dormers and lower hip line up, and a 2017 view shows the hotel on the left. Autumn sun brightens the Whittle brick and the winter hotel view has low side light. The 2014 overcast view helps separate the path colour from direct sunlight.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-7.37,441.62],
+        "view": [-12.47,431.88],
+        "heading": 332.36,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.7991877716779774
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "f8a3af13521f4a5548bf6d96d86ede17e6ec631a7f2c97cbbeee06b3b42f716d",
+          "elevation": 2.1791877716779773,
+          "when": "2026-12-27T18:45:54.102Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The slate hips and fine path surface are convincing, but the mottled perimeter brickwork is missing below the arches. Smooth short turf and sharp path edges replace the rough grass, and the hotel brick bands look unusually uniform. The Whittle brick looks browner than the pale buff in sun, though closer under cloud, and the slate stays dark grey. The hotel keeps its red and buff bands, while the turf is a duller olive beside a plausible tan path.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "match",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

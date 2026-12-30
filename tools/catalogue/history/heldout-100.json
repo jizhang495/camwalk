@@ -1,0 +1,20 @@
+{
+  "batch": "heldout-100",
+  "seed": 1030996442,
+  "buildSha256": "1a8a127eb40a6118c0c08fe8c8f833a7756bad9320252af1868b0b90efaf2d90",
+  "snapshotSha256": "333a3ce6ca80043e6327bb30f718c2cc832ef0e63290100f6c152548d33e8f50",
+  "versions": {
+    "frozen": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    },
+    "settled": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    }
+  }
+}

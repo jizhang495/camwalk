@@ -1,0 +1,112 @@
+{
+  "id": "commons-168813480",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Museum_of_Technology_-_geograph.org.uk_-_7851565.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7851565"
+  ],
+  "page": 168813480,
+  "photographer": "Tim Heaton",
+  "date": "2024-08-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "4a0170e2b59ae96b8f741ee57acac85affa716312dd137dddf6a8889f44bd4d3",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Cambridge_Museum_of_Technology_-_geograph.org.uk_-_7851565.jpg/960px-Cambridge_Museum_of_Technology_-_geograph.org.uk_-_7851565.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "frontages/fr11": {
+      "name": "Cambridge Museum of Technology, engine houses and chimney from Riverside",
+      "targets": [
+        "w115606611",
+        "w115606607",
+        "w115606599",
+        "w115607786",
+        "w1443040468",
+        "w1047528163",
+        "w1047528164",
+        "w115606605"
+      ],
+      "cameraBlock": "B414",
+      "note": "Partial view through Riverside railings. The 1937 corner, three south windows and stack crown fit from the pavement about 18.5 m northeast of the pin. Roof lantern and distant gable positions are less certain. The visitor doorway and Cheddars Lane approach are out of view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1722.17,-964.49],
+        "view": [1731.1040389784487,-970.907394138711],
+        "heading": 54.31,
+        "pitch": 0.3948,
+        "vfov": 58.27,
+        "zoom": 1.376634899829863,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 3.3155278536972492
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "16b6d8048afd673c71dd1934f276a788378d77833111387fbc308606e7953662",
+          "elevation": 1.6955278536972491,
+          "at": "2026-12-29T04:21:19.205Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "1118d6873ccd49194893dc4b1c47cbbd48dc43893767b53a9ab4060d934473ed",
+          "elevation": 1.6955278536972491,
+          "at": "2026-12-29T04:41:59.744Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "0462d2b582d24fbaabde7d3c04006d509159add2aba0f89d8ea7bfb99cdc2c32",
+          "elevation": 1.6955278536972491,
+          "at": "2026-12-29T05:01:13.177Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 3.3155278536972492
+        }
+      ],
+      "review": "fr11"
+    },
+    "frontages/fr-tech-4x": {
+      "name": "Cambridge Museum of Technology, 1937 engine-house corner · 4×",
+      "targets": [
+        "w115606611"
+      ],
+      "cameraBlock": "B414",
+      "fit": "control",
+      "note": "Inspection from the fr11 Riverside position, aimed near (529, 413) in Heaton’s wider photograph. Compare the arched return, stepped brick panels, red lintels, casement bars and downpipe across the three bays. The fence and hedge mask the sills.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1722.17,-964.49],
+        "view": [1731.623470526516,-970.1142239468476],
+        "heading": 59.25,
+        "pitch": 0.2345,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1152,648],
+        "eyeHeight": 1.62,
+        "eyeY": 3.3155278536972492
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "d445fb822afb505b46f031e989a9ec265bb31daae65b183a73e49d1ee5c53f96",
+          "elevation": 1.6955278536972491,
+          "at": "2026-12-29T04:21:31.879Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "7fd56768f02f277fc3effe9c1eb461634275fe84b387c5139de70a5cbb292eaa",
+          "elevation": 1.6955278536972491,
+          "at": "2026-12-29T04:42:13.246Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "4aa86ac0d5f0b5fc56bafcce6a7f52185463379434ae68990b2a2005bff59678",
+          "elevation": 1.6955278536972491,
+          "at": "2026-12-29T05:01:26.194Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 3.3155278536972492
+        }
+      ],
+      "review": "fr11"
+    }
+  }
+}

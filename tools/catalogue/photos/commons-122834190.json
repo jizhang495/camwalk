@@ -1,0 +1,99 @@
+{
+  "id": "commons-122834190",
+  "url": "https://commons.wikimedia.org/wiki/File:Tennis_Court_Rd_-_geograph.org.uk_-_3781011.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3781011"
+  ],
+  "page": 122834190,
+  "photographer": "N Chadwick",
+  "date": "2013-10-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [640,430],
+  "sha256": "e2c458b9e7ffdd6a6f9c567eb8607fc7774eb3ab7aa3df3c438a4d976ecb732a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Tennis_Court_Rd_-_geograph.org.uk_-_3781011.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "finishes/fmu-roundels": {
+      "name": "MAA arcade looking toward the south, three round windows above the arches",
+      "targets": [
+        "w28343062",
+        "w3993098"
+      ],
+      "cameraBlock": "B600-02",
+      "fit": "partial",
+      "note": "A decade before the main view, the photographer aimed farther right. Use the left 150 pixels to check all three round lights. Strong shade and scaffolding obscure the rest of the return. The light on Pembroke College is unsuitable for material calibration.",
+      "archivePos": [216.997,146.332],
+      "latitude": 52.20268491,
+      "longitude": 0.12067408,
+      "geotagShiftMetres": 4.56,
+      "optics": "Optics",
+      "camera": {
+        "pos": [218.87,142.17],
+        "view": [223.0226933140287,152.35602661687182],
+        "heading": 157.82,
+        "pitch": 0.0128,
+        "vfov": 44.01,
+        "zoom": 1.8987238689981052,
+        "viewSize": [640,430],
+        "eyeHeight": 1.62,
+        "eyeY": 6.699823611974716
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "902c75d64870387bc67cebaa93b6a9578f259d5d86857ce2469794e31f0bdf68",
+          "elevation": 5.0798236119747155,
+          "at": "2026-12-29T01:35:42.794Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "c1924e0117e3617dfe685ee6f96a55ec41b7827f31fd7ea6eea002387ec8bf92",
+          "elevation": 5.0798236119747155,
+          "at": "2026-12-29T01:50:16.780Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "31192e462335e950bde10253a6e269c56241883c1e22e35c83e36d81bbaa6cbe",
+          "elevation": 5.0798236119747155,
+          "at": "2026-12-29T02:05:53.860Z"
+        }
+      ],
+      "review": "fu-arcade"
+    },
+    "heldout-100/h-s16-support-1": {
+      "name": "Tennis Court Road",
+      "targets": [
+        "w3993098"
+      ],
+      "cameraBlock": "B600-02",
+      "note": "Supporting citation for Tennis Court Road (h-s16). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-s16",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [223.22,153.24],
+        "view": [227.73,163.27],
+        "heading": 155.79,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.812744767665863
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "c4b1a45a3c836897b5072574ec943cb49b6bac10dd1ac580804de073eda9d3bc",
+          "elevation": 5.192744767665863,
+          "when": "2026-12-27T18:46:02.320Z"
+        }
+      ]
+    }
+  }
+}

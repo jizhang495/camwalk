@@ -1,0 +1,114 @@
+{
+  "id": "commons-198940290",
+  "url": "https://commons.wikimedia.org/wiki/File:Flats_near_Cambridge_railway_station_-_geograph.org.uk_-_8378087.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8378087"
+  ],
+  "page": 198940290,
+  "photographer": "John Sutton",
+  "date": "2026-08-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "1c74d10ef580dde3eb45b984bbfdd7581540eb769cf7a7f85991ff8e468272c6",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Flats_near_Cambridge_railway_station_-_geograph.org.uk_-_8378087.jpg/960px-Flats_near_Cambridge_railway_station_-_geograph.org.uk_-_8378087.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "courts/ct06": {
+      "name": "Mill Park, Watson and Meade Houses",
+      "targets": [
+        "w260097237",
+        "w260097238"
+      ],
+      "context": [
+        "w190852457"
+      ],
+      "cameraBlock": "B690-U2",
+      "note": "Look west across Mill Park w190852457 from the east pavement. Fit the Watson sign, bronze figure, four tree grilles and narrow Meade edge. Near bollards and right crop are less certain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1259.63,1173.41],
+        "view": [1248.6301936751872,1173.475274930927],
+        "heading": 269.66,
+        "pitch": 0.1865,
+        "vfov": 55.4,
+        "zoom": 1.4615425396100832,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 12.154111447334284
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "d70877fd5a7dd88ae0496c4314722e4a8f62552ae287d896cb09a9793e36ebc1",
+          "elevation": 10.534111447334283,
+          "at": "2026-12-29T05:21:55.330Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "dbc6d4e9bc027fbeeeacfce08bd094ea18dca49d2f6a1a2a233bb94f1f63fab2",
+          "elevation": 10.534111447334283,
+          "at": "2026-12-29T05:44:24.907Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 12.154111447334284
+        },
+        {
+          "version": "land130",
+          "sha256": "6a36608f26d3d97a89e6ecbb2f58e17bfb5cde8565b28a60d779e8b68509da5d",
+          "elevation": 10.534111447334283,
+          "at": "2026-12-29T06:03:00.434Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 12.154111447334284
+        }
+      ],
+      "review": "ct06"
+    },
+    "courts/ct06-4x": {
+      "name": "Mill Park, Watson entrance and court sculpture, 4×",
+      "targets": [
+        "w260097237",
+        "w260097238"
+      ],
+      "cameraBlock": "B690-U2",
+      "note": "Same pavement as ct06. Pan left to include the Watson entrance, bronze screen and balconies at left and the sculpture at right. Expect tree occlusion.",
+      "parent": "ct06",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1259.63,1173.41],
+        "view": [1248.809330170243,1175.3881568278027],
+        "heading": 259.64,
+        "pitch": 0.077,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 12.154111447334284
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "3521c2567136d034d033c10ac145e8989f9e2194208cf080ddce46d644653a3b",
+          "elevation": 10.534111447334283,
+          "at": "2026-12-29T05:21:56.252Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "305217ab46d42b85a0b5c2610cac30277b51fd50953fb7825cbbde353a1e95fa",
+          "elevation": 10.534111447334283,
+          "at": "2026-12-29T05:44:37.691Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 12.154111447334284
+        },
+        {
+          "version": "land130",
+          "sha256": "247ab37672ae565457aedae1ba87536f8222a75f83c0b925a762b709ea4c005b",
+          "elevation": 10.534111447334283,
+          "at": "2026-12-29T06:03:13.192Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 12.154111447334284
+        }
+      ],
+      "review": "ct06"
+    }
+  }
+}

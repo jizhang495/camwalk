@@ -1,0 +1,162 @@
+{
+  "id": "commons-168714297",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Earl_of_Derby_-_geograph.org.uk_-_7845229.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7845229"
+  ],
+  "page": 168714297,
+  "photographer": "N Chadwick",
+  "date": "2023-07-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c1681092eddc72def8a8f930438d7202a8579e4a05cd443acef1f9dab95a7356",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/The_Earl_of_Derby_-_geograph.org.uk_-_7845229.jpg/960px-The_Earl_of_Derby_-_geograph.org.uk_-_7845229.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "architecture/v-derby": {
+      "name": "Earl of Derby, north return from Hills Road near Brookgate",
+      "targets": [
+        "w225399270"
+      ],
+      "cameraBlock": "B722",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1126.22,1301.06],
+        "view": [1131.3213598537006,1310.8055696417937],
+        "heading": 152.37,
+        "pitch": 0.148,
+        "vfov": 48.03,
+        "zoom": 1.7222310559508278,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 12.174684541225435
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "651e680cf0a985f618f87c06af9cd14ca547643af667ba41b6e2e43102fa04c2",
+          "elevation": 10.554684541225434,
+          "at": "2026-12-28T23:11:09.860Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "5bd320b6dd3884ace311dbd512fd4f85f0ba43c0093016b323909ab2fb21d3db",
+          "elevation": 10.554684541225434,
+          "at": "2026-12-28T23:52:52.463Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "1daadc019d0c8de2a555f802848d7ebcc4c1b7c17b61d21147f061dd4599aec1",
+          "elevation": 10.554684541225434,
+          "at": "2026-12-29T00:09:55.697Z"
+        }
+      ],
+      "review": "v-derby"
+    },
+    "architecture/v-derby-yard": {
+      "name": "Earl of Derby, north return from Hills Road near Brookgate",
+      "targets": [
+        "w225399270"
+      ],
+      "cameraBlock": "B722",
+      "note": "Access to the open gap between wall and gate, looking southeast, not the photographic angle.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1126.7,1305.25],
+        "view": [1134.6127378037252,1312.891242075049],
+        "heading": 134,
+        "pitch": 0.132,
+        "vfov": 63,
+        "zoom": 1.252163839912919,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 12.206719001531603
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "301210538f2681de78e65028e9744ac3e4c1413fb5b1f9413edbc21978c230f3",
+          "elevation": 10.586719001531602,
+          "at": "2026-12-29T00:04:25.777Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "11b96522860a0bdf8f7742901b1805f2681405f89ed68f117de542821b4110a4",
+          "elevation": 10.586719001531602,
+          "at": "2026-12-29T00:09:59.063Z"
+        }
+      ],
+      "review": "v-derby"
+    },
+    "architecture/v-derby-4x": {
+      "name": "Earl of Derby, north return from Hills Road near Brookgate",
+      "targets": [
+        "w225399270"
+      ],
+      "cameraBlock": "B722",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1126.22,1301.06],
+        "view": [1131.3213598537006,1310.8055696417937],
+        "heading": 152.37,
+        "pitch": 0.148,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.174684541225435
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "5c051eff42eb143acf5334fa562a8e2bba7566411276d6bbbb47670291a15c4c",
+          "elevation": 10.554684541225434,
+          "at": "2026-12-29T00:05:17.401Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "c3d977214230047caeb43e189bf7ecd0a3197dcfa6a924d0c75af17b38990ee1",
+          "elevation": 10.554684541225434,
+          "at": "2026-12-29T00:11:31.867Z"
+        }
+      ],
+      "review": "v-derby"
+    },
+    "heldout-100/r-s01-support-1": {
+      "name": "Hills Road",
+      "targets": [
+        "w1431512971"
+      ],
+      "cameraBlock": "B709",
+      "note": "Supporting citation for Hills Road (r-s01). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s01",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1102.78,1279.2],
+        "view": [1107.43,1289.17],
+        "heading": 155,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.016186575889588
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "8032b8a72d8d101ee20a4c5c53173dedf308a40c7f868339b9c64be30b014c3c",
+          "elevation": 10.396186575889587,
+          "when": "2026-12-27T18:48:44.919Z"
+        }
+      ]
+    }
+  }
+}

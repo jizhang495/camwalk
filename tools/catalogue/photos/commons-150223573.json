@@ -1,0 +1,53 @@
+{
+  "id": "commons-150223573",
+  "url": "https://commons.wikimedia.org/wiki/File:Pembroke_Street_on_a_May_morning_-_geograph.org.uk_-_6474075.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6474075"
+  ],
+  "page": 150223573,
+  "photographer": "John Sutton",
+  "date": "2020-05-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "7d013e7847b807dac323370de8bb89050d71a2467528b4804d582d3c2b9c8222",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Pembroke_Street_on_a_May_morning_-_geograph.org.uk_-_6474075.jpg/960px-Pembroke_Street_on_a_May_morning_-_geograph.org.uk_-_6474075.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/h-s13-support-2": {
+      "name": "Pembroke Street",
+      "targets": [
+        "w3993065"
+      ],
+      "cameraBlock": "B578",
+      "note": "Supporting citation for Pembroke Street (h-s13). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-s13",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [98.06,200.13],
+        "view": [89.14,206.57],
+        "heading": 234.17,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.8336334323883055
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "021a5936e679b0ef73d932dfb99f4670983b2c7d64b74d30ba56b0c81beafb4d",
+          "elevation": 4.213633432388305,
+          "when": "2026-12-27T18:46:00.792Z"
+        }
+      ]
+    }
+  }
+}

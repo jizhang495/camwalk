@@ -1,0 +1,37 @@
+{
+  "id": "ref-eed6f43ffe1726f9",
+  "url": "https://www.christs.cam.ac.uk/sites/default/files/Christ%27s%20Lane-2.png",
+  "photographer": "Christ’s College",
+  "views": {
+    "heldout-100/h-e01-support-1": {
+      "name": "Christ's Lane",
+      "targets": [
+        "w3986778"
+      ],
+      "cameraBlock": "B531",
+      "note": "Supporting citation for Christ's Lane (h-e01). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-e01",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [398.28,-171.64],
+        "view": [405.68,-179.78],
+        "heading": 42.27,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.664105506390333
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "992f7fe373823f9c38c8a55256126a142cc9a3f9a30edf8fa3d78e0706863284",
+          "elevation": 5.044105506390333,
+          "when": "2026-12-27T18:47:09.224Z"
+        }
+      ]
+    }
+  }
+}

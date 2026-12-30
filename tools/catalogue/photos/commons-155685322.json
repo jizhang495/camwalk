@@ -1,0 +1,129 @@
+{
+  "id": "commons-155685322",
+  "url": "https://commons.wikimedia.org/wiki/File:View_of_New_Court_from_the_bottom_of_the_steps_-_geograph.org.uk_-_7018193.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7018193"
+  ],
+  "page": 155685322,
+  "photographer": "Robert Lamb",
+  "date": "2021-11-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "c6d0ebcf8f151c91a8fe4bf6ea0f461023e22dafc84cd87c54b6f15a0654a379",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/View_of_New_Court_from_the_bottom_of_the_steps_-_geograph.org.uk_-_7018193.jpg/1280px-View_of_New_Court_from_the_bottom_of_the_steps_-_geograph.org.uk_-_7018193.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "collegelanes/ix06": {
+      "name": "Christ’s College New Court from the foot of the steps",
+      "targets": [
+        "w13219655",
+        "w147488024",
+        "w147488045"
+      ],
+      "cameraBlock": "B492",
+      "note": "Look north along w147488045 at the low lobby of w13219655, beside w147488024. Fit both white tower heads, dark stepped bands, bright rails and first landing. The tag lies in the Darwin garden. This is the south side of hu09’s footprint, a different view of the same building.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [363.01,-296.62],
+        "view": [364.4019976014084,-307.53156921243107],
+        "heading": 7.27,
+        "pitch": 0.1207,
+        "vfov": 43.09,
+        "zoom": 1.9434953481677684,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 4.9058537197113035
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "6a2e7c32a4b9d5ebfe64959c94e3e94165e9506f8cf1d72f646c5ccfc4257167",
+          "elevation": 3.2858537197113034,
+          "at": "2026-12-29T07:50:29.853Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "1ba98d9b4cd9000691407286182de0798183f34ea51fd38b1c11cfa829e6bddb",
+          "elevation": 3.2858537197113034,
+          "at": "2026-12-29T08:21:58.817Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 4.9058537197113035
+        },
+        {
+          "version": "land138",
+          "sha256": "979d1450a15415b931365e1e71fc1403035f4f6bb04bbba0f2321f84dfa9bbc4",
+          "elevation": 3.2858537197113034,
+          "at": "2026-12-29T08:46:51.778Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 4.9058537197113035
+        },
+        {
+          "version": "land139",
+          "sha256": "31bd41e7f778e6c08c6ffbdfdf241125c8718607a3812f77e94bc4bdc201aa15",
+          "elevation": 3.2858537197113034,
+          "at": "2026-12-29T09:04:36.856Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 4.9058537197113035
+        }
+      ],
+      "review": "ix06"
+    },
+    "collegelanes/ix06-4x": {
+      "name": "Christ’s College New Court from the foot of the steps · 4×",
+      "targets": [
+        "w13219655",
+        "w147488024",
+        "w147488045"
+      ],
+      "cameraBlock": "B492",
+      "note": "From ix06, keep the low double doors, left stair rail, terrace edge and eastern tower. The west tower clips at the left. Check the stepped glazing, rail depth and ground passage without changing the King Street shops.",
+      "parent": "ix06",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [363.01,-296.62],
+        "view": [364.36009002487714,-307.5368336492193],
+        "heading": 7.05,
+        "pitch": 0.1258,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 4.9058537197113035
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "09022a8ad1917df0d2e44eb475fa62ac6deb474c22ba3939c9c775fb4a21c92f",
+          "elevation": 3.2858537197113034,
+          "at": "2026-12-29T07:50:44.820Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "44d41b6e424bbc394e5de3ae652d7754364bcde0bb314561862445f015c99b3a",
+          "elevation": 3.2858537197113034,
+          "at": "2026-12-29T08:22:15.559Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 4.9058537197113035
+        },
+        {
+          "version": "land138",
+          "sha256": "bab092f68146ae50d0f83bc701415e66fb3c6472b04969dbbf01b38f61ff30fb",
+          "elevation": 3.2858537197113034,
+          "at": "2026-12-29T08:47:06.474Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 4.9058537197113035
+        },
+        {
+          "version": "land139",
+          "sha256": "aa29c69c21f7589b8b8754a45ba6a4f167c0458b6e6049c5c052750142e89223",
+          "elevation": 3.2858537197113034,
+          "at": "2026-12-29T09:04:50.156Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 4.9058537197113035
+        }
+      ],
+      "review": "ix06"
+    }
+  }
+}

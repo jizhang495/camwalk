@@ -1,0 +1,134 @@
+{
+  "id": "commons-14230412",
+  "url": "https://commons.wikimedia.org/wiki/File:Grange_Road_-_geograph.org.uk_-_1481604.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1481604"
+  ],
+  "page": 14230412,
+  "photographer": "Hugh Venables",
+  "date": "2009-07-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.20955,
+  "lon": 0.1063,
+  "recordedHeading": 180,
+  "sha256": "6a583861d08ad91d6f6e817195723666ed3b17483d83572bc952854b0055dcc9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/98/Grange_Road_-_geograph.org.uk_-_1481604.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "photo-first/p084": {
+      "name": "Grange Road",
+      "targets": [
+        "w3997905"
+      ],
+      "cameraBlock": "B440",
+      "fit": "partial",
+      "note": "Stepped east and south past the wall that blocked Grange Road. Kept the road vanishing point and used the trial pavement width to estimate the gate edge. The cycle strip is unclear.",
+      "crop": "contain",
+      "alignment": "The road axis, centre dashes and right edge line correspond. The gatepost and opposite boundary cannot be matched securely.",
+      "light": "Rain darkens the July 2009 carriageway and reflects the sky. The game is dry and sunny. The layout may have changed.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 19
+      },
+      "camera": {
+        "pos": [-767.55,-614.5],
+        "view": [-764.059648779544,-604.0684397927319],
+        "heading": 161.5,
+        "pitch": 0.074,
+        "vfov": 46.793,
+        "zoom": 1.773485270343181,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 8.789837832152848
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "a36bba3c367e888ec300827b657199aa63f34da37b97203f3815fe68e9bb9596",
+          "elevation": 7.169837832152848,
+          "when": "2026-12-27T22:07:45.018Z",
+          "optics": "Optics",
+          "key": "b40d70e77fcec13b046245fd8b351fbb07e1e21ac3674e83b50235c80b529560",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "6759d0e2a9a9d060b7c7ae5b2649d5241d88baefb39a942e0d1892238551e376",
+          "elevation": 7.169837832152848,
+          "when": "2026-12-28T00:53:27.288Z",
+          "optics": "Optics",
+          "key": "b40d70e77fcec13b046245fd8b351fbb07e1e21ac3674e83b50235c80b529560",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "1a0348aafb02e5ade5c5dfcd59dde02da2d6f654598acd403265e22be56d0b60",
+          "elevation": 7.169837832152848,
+          "when": "2026-12-28T05:34:21.871Z",
+          "optics": "Optics",
+          "key": "b40d70e77fcec13b046245fd8b351fbb07e1e21ac3674e83b50235c80b529560",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "d8eae53412580ecdc6fd3b1e3ec2b68e1414ca861671ddf345b9d10fe2dc7189",
+          "elevation": 7.169837832152848,
+          "when": "2026-12-28T06:18:33.607Z",
+          "optics": "Optics",
+          "key": "b40d70e77fcec13b046245fd8b351fbb07e1e21ac3674e83b50235c80b529560",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The road axis, centre dashes and right edge line correspond. The gatepost and opposite boundary cannot be matched securely. Rain darkens the July 2009 carriageway and reflects the sky. The game is dry and sunny. The layout may have changed. Both roads read as asphalt. The photograph shows a distinct strip by the kerb and a continuous footway where the game lays regular large flags. The revised road still reads as dry asphalt with large flags alongside, missing the distinct kerb strip and continuous footway. White markings agree. The orange-red edge strip disappears into pale grey paving. Wet reflections preclude a direct asphalt brightness comparison. The darker grey moves toward the wet road in the photo, but reflections limit the comparison and the orange-red strip is still missing.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Check the current right-hand cycle strip and footway before restoring the red band beside the white line.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

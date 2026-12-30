@@ -1,0 +1,273 @@
+{
+  "id": "commons-137358099",
+  "url": "https://commons.wikimedia.org/wiki/File:Cripps_Court,_Selwyn_College_-_geograph.org.uk_-_5426554.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5426554"
+  ],
+  "page": 137358099,
+  "photographer": "JThomas",
+  "date": "2017-06-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.20205980956996,
+  "lon": 0.1053950134565198,
+  "recordedHeading": 292,
+  "sha256": "0947e751dd01d47e6c42a4e8b031cc0fd116293718c1c3be47620aa9e31c95f8",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/14/Cripps_Court%2C_Selwyn_College_-_geograph.org.uk_-_5426554.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "photo-first/p099": {
+      "name": "Cripps Court, Selwyn College",
+      "targets": [
+        "w27421489",
+        "w138996684"
+      ],
+      "cameraBlock": "B589-02",
+      "fit": "partial",
+      "note": "Retain the Grange Road pin and turn towards the southeast corner of the taller court range. Use its height and the path crossing the lawn. Dense foliage in the photo obscures the return.",
+      "crop": "contain",
+      "alignment": "The taller corner, set-back grey storey and diagonal lawn path identify the range. The turn exposes more of the return in game. Trees obscure most middle bays in the photo.",
+      "light": "The June 2017 sun clips part of the pale plinth and path. Deep tree shadow conceals the return, so only the exposed corner and broad ground colours are comparable.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 57
+      },
+      "camera": {
+        "pos": [-827.562,215.887],
+        "view": [-835.2032420750489,207.97426219627485],
+        "heading": 316,
+        "pitch": 0.183,
+        "vfov": 39.6,
+        "zoom": 2.1313327010042937,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 6.964533832728862
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "0972c9712bd9000b59cd073b0ee514794210c2cc20baed7e8930657b79ffc4c4",
+          "elevation": 5.344533832728862,
+          "when": "2026-12-27T21:59:31.789Z",
+          "optics": "Optics",
+          "key": "e07c65a1615da8c6e3a736719a09b5137388ee663f50a88d9563019f0183adad",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "64c86cee665a7a472965c2484d32d84a4bdb66174012ad3962620ffcf9fcf681",
+          "elevation": 5.344533832728862,
+          "when": "2026-12-28T00:53:57.977Z",
+          "optics": "Optics",
+          "key": "e07c65a1615da8c6e3a736719a09b5137388ee663f50a88d9563019f0183adad",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "304634d96038d1d7d75555f20483087ded06e3bfb4649779aaf05d7689c93698",
+          "elevation": 5.344533832728862,
+          "when": "2026-12-28T05:34:52.951Z",
+          "optics": "Optics",
+          "key": "e07c65a1615da8c6e3a736719a09b5137388ee663f50a88d9563019f0183adad",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "3b4f9be1b0b47583bf6250fe7e5497f0c731bdc610bf15c231b397a73516e18e",
+          "elevation": 5.344533832728862,
+          "when": "2026-12-28T06:19:04.503Z",
+          "optics": "Optics",
+          "key": "e07c65a1615da8c6e3a736719a09b5137388ee663f50a88d9563019f0183adad",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The taller corner, set-back grey storey and diagonal lawn path identify the range. The turn exposes more of the return in game. Trees obscure most middle bays in the photo. The June 2017 sun clips part of the pale plinth and path. Deep tree shadow conceals the return, so only the exposed corner and broad ground colours are comparable. At the visible corner the photograph shows a solid pale base with small punched windows and a coarse grey band. Game brick piers alternate with full-height glazed bays. The path crosses grass in both views, but glare hides any joints. The revised panes vary more, but full-height glass and brick piers still replace the solid base with small punched openings at the lawn corner. Grey upper cladding is plausible, but the pale base becomes predominantly dark glazing framed by yellow-buff brick. Exposure cannot account for that reversal. The light path against green lawn is credible. The lighter panes reduce the contrast with the sunlit base in places, but the corner still reads as dark glazing and yellow brick instead of pale masonry.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mismatch"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "unverified",
+              "match"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mismatch",
+            "mismatch"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "unverified",
+            "match"
+          ]
+        },
+        "priority": "Reinstate the solid pale ground storey and small windows on the exposed lawn-facing corner of Cripps Court.",
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p099": {
+      "name": "Cripps Court, Selwyn College",
+      "targets": [
+        "w27421489",
+        "w138996684"
+      ],
+      "cameraBlock": "B589-02",
+      "fit": "partial",
+      "note": "Retain the Grange Road pin and turn towards the southeast corner of the taller court range. Use its height and the path crossing the lawn. Dense foliage in the photo obscures the return.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-827.562,215.887],
+        "view": [-835.2032420750489,207.97426219627485],
+        "heading": 316,
+        "pitch": 0.183,
+        "vfov": 39.6,
+        "zoom": 2.1313327010042937,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 6.964533832728862
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "d2ef9f3c9bb366c9f1e2ceab6b7c2bc72349756fe06e4ec13fbaba3ddbf425fe",
+          "elevation": 5.344533832728862,
+          "when": "2026-12-28T15:43:09.699Z",
+          "optics": "Optics",
+          "key": "e07c65a1615da8c6e3a736719a09b5137388ee663f50a88d9563019f0183adad",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "cd5a8975245bef4b71d1bb096e793b9d2b9cff8af6848ab575d0fa8fe469dc58",
+          "elevation": 5.344533832728862,
+          "when": "2026-12-28T16:15:58.787Z",
+          "optics": "Optics",
+          "key": "e07c65a1615da8c6e3a736719a09b5137388ee663f50a88d9563019f0183adad",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "Flint, band depth and canopy. The reference obscures part of the wall."
+      }
+    },
+    "regional-second/p099-1x": {
+      "name": "Cripps Court, Selwyn College",
+      "targets": [
+        "w27421489",
+        "w138996684"
+      ],
+      "cameraBlock": "B589-02",
+      "fit": "partial",
+      "note": "Retain the Grange Road pin and turn towards the southeast corner of the taller court range. Use its height and the path crossing the lawn. Dense foliage in the photo obscures the return.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-827.562,215.887],
+        "view": [-835.2032420750489,207.97426219627485],
+        "heading": 316,
+        "pitch": 0.183,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.964533832728862
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "6dba61fac3c0d1f9b9f5be6a683cb65ba2340afb4b80b825e4116a9ffa25b5e9",
+          "elevation": 5.344533832728862,
+          "when": "2026-12-28T15:43:38.865Z",
+          "optics": "Optics",
+          "key": "8fcdb14f7870590b1103fecd86f3d76f89bb9668d94bab493f08ceaecf6ab803",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "8145ea9cac247208f0530898732a8639cb98b93d66012fb1e67215206e47b2a0",
+          "elevation": 5.344533832728862,
+          "when": "2026-12-28T16:15:59.564Z",
+          "optics": "Optics",
+          "key": "8fcdb14f7870590b1103fecd86f3d76f89bb9668d94bab493f08ceaecf6ab803",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p099-4x": {
+      "name": "Cripps Court, Selwyn College",
+      "targets": [
+        "w27421489",
+        "w138996684"
+      ],
+      "cameraBlock": "B589-02",
+      "fit": "partial",
+      "note": "Retain the Grange Road pin and turn towards the southeast corner of the taller court range. Use its height and the path crossing the lawn. Dense foliage in the photo obscures the return.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-827.562,215.887],
+        "view": [-835.2032420750489,207.97426219627485],
+        "heading": 316,
+        "pitch": 0.183,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.964533832728862
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "a2309db8d167e0d93538a58d9385fb56e87e57cdf46e8335bfbc02034d64a5a9",
+          "elevation": 5.344533832728862,
+          "when": "2026-12-28T15:43:39.529Z",
+          "optics": "Optics",
+          "key": "3437444cf47a8a83b238e5d7f3397ece1dc31473566074dafb9f19d7e6da1915",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "8dc143b0027c78409d1d1333ba63e5bf6e4d58ce864e66ac4d7f748a11555c52",
+          "elevation": 5.344533832728862,
+          "when": "2026-12-28T16:16:00.230Z",
+          "optics": "Optics",
+          "key": "3437444cf47a8a83b238e5d7f3397ece1dc31473566074dafb9f19d7e6da1915",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

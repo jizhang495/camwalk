@@ -1,0 +1,70 @@
+{
+  "id": "commons-164387588",
+  "url": "https://commons.wikimedia.org/wiki/File:Fossedene,_Mount_Pleasant_-_geograph.org.uk_-_7610587.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7610587"
+  ],
+  "page": 164387588,
+  "photographer": "Hugh Venables",
+  "date": "2023-09-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [960,640],
+  "sha256": "57d737a12ce247d0b36900acf1724ef7e4234a4db4459eb8f2ea47dceb52eb0a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Fossedene%2C_Mount_Pleasant_-_geograph.org.uk_-_7610587.jpg/960px-Fossedene%2C_Mount_Pleasant_-_geograph.org.uk_-_7610587.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "entrances/en06": {
+      "name": "Fossedene, Mount Pleasant",
+      "targets": [
+        "w3792615",
+        "w151911631",
+        "w1587144783",
+        "w1587144782",
+        "w23440048"
+      ],
+      "cameraBlock": "B407",
+      "fit": "unverified",
+      "note": "Historic frontage across Mount Pleasant at the end of w151911631. An EA roof near [−523, −919] fits the scale and driveway. Fossdene was demolished by March 2025. The game extract correctly omits that footprint. The photo cannot verify the current site. Right gable and eye position uncertain.",
+      "archivePos": [-511.574,-945.577],
+      "latitude": 52.21249795,
+      "longitude": 0.11001706,
+      "recordedHeading": "",
+      "geotagShiftMetres": 5.93,
+      "authoringOverlap": "No matching game footprint or prior local Fossedene study located.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-506.5,-942.5],
+        "view": [-513.1505902634862,-933.7381709017338],
+        "heading": 217.2,
+        "pitch": 0.043,
+        "vfov": 48.22,
+        "zoom": 1.7145780600914133,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 13.815354367494585
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "ecd17f11fd2dd00cccf5fa6704dd927f8e46ad535690f3bb1db861e50163a5c4",
+          "elevation": 12.195354367494584,
+          "at": "2026-12-29T03:46:47.920Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "0ab4858db67729c51ab746594978d81808344d14fb4d14c1fa08327da7c578c7",
+          "elevation": 12.195354367494584,
+          "at": "2026-12-29T03:54:04.352Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "930efcaefeada8e14f4e7cd1789dacd5d9b1b7946b69ccc5d018c5b226990c8a",
+          "elevation": 12.195354367494584,
+          "at": "2026-12-29T04:08:47.793Z"
+        }
+      ],
+      "review": "en06"
+    }
+  }
+}

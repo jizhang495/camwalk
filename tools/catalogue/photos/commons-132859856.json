@@ -1,0 +1,310 @@
+{
+  "id": "commons-132859856",
+  "url": "https://commons.wikimedia.org/wiki/File:ADC_Theatre_-_geograph.org.uk_-_4904461.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4904461"
+  ],
+  "page": 132859856,
+  "photographer": "N Chadwick",
+  "date": "2015-10-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "abc506e3600864a880cbe00c1aa1b960f9b0b6d574f32e2a790bb0bd81a2ccac",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/6f/ADC_Theatre_-_geograph.org.uk_-_4904461.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "landmarks/p022": {
+      "name": "ADC Theatre",
+      "targets": [
+        "w151527561",
+        "w965378222",
+        "w3993126"
+      ],
+      "cameraBlock": "B465-U3",
+      "status": "Photo reference",
+      "reference": "p022",
+      "fit": "partial",
+      "note": "Move up Park Street from the Friends Meeting House on Jesus Lane. Use the near party wall and far corner of the ADC Theatre frontage. The entrance recess is uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [184.4,-495.4],
+        "view": [175.85139442397332,-502.3225243015482],
+        "heading": 309,
+        "pitch": 0.124,
+        "vfov": 39.926,
+        "zoom": 2.112457104840752,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 4.556259491443634
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a6ead874aca151cf1901dd5d845a7d9383af9b0a0c2d35cb139b90d94fdb0380",
+          "elevation": 2.936259491443634,
+          "at": "2026-12-28T18:24:55.348Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "5756f664b565be24e9b82d0bcd339b851948debcc6412b7631e2ccf8083b04fa",
+          "elevation": 2.936259491443634,
+          "at": "2026-12-28T21:17:14.049Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "a5a9cca69a51118a3df5a5cb107698627ad18f1cbac78035f0c0016702775f7b",
+          "elevation": 2.936259491443634,
+          "at": "2026-12-28T21:31:37.120Z"
+        }
+      ],
+      "review": {
+        "observation": "Compared all three p022 frames and the integrated adc-alternate at land0 and land20 with the 2015 photo. The new cream brick reads 152/141/123 against 150/149/154 white. Scaling the photo’s meeting-room patch by the game-to-photo white wall ratio, channel by channel, gives roughly 152/139/124. This is a rough local exposure and white balance check. The blue is essentially unchanged. The entrance cheek now goes from 64/68/76 to 120/123/133 and the low glass reads 90/96/100. The splay now looks deep. The fitted shot still exposes a little more of the door than the photo, so its depth is uncertain. Retained the known plan, the sign silhouettes, later cloth colours and poster cases."
+      }
+    },
+    "landmarks/p022-1x": {
+      "name": "ADC Theatre",
+      "targets": [
+        "w151527561",
+        "w965378222",
+        "w3993126"
+      ],
+      "cameraBlock": "B465-U3",
+      "status": "Walking control",
+      "reference": "p022",
+      "fit": "partial",
+      "note": "Move up Park Street from the Friends Meeting House on Jesus Lane. Use the near party wall and far corner of the ADC Theatre frontage. The entrance recess is uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [184.4,-495.4],
+        "view": [175.85139442397332,-502.3225243015482],
+        "heading": 309,
+        "pitch": 0.124,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.556259491443634
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "600a7819272fabf71258b3e543d0dbc7b70de343781ab437725d94b04caa1a06",
+          "elevation": 2.936259491443634,
+          "at": "2026-12-28T18:27:08.129Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "5f5057f65925619ae6e3f2a49cd875c06c97609e379c72c2bd579c85110579d0",
+          "elevation": 2.936259491443634,
+          "at": "2026-12-28T21:17:26.756Z"
+        }
+      ]
+    },
+    "landmarks/p022-4x": {
+      "name": "ADC Theatre",
+      "targets": [
+        "w151527561",
+        "w965378222",
+        "w3993126"
+      ],
+      "cameraBlock": "B465-U3",
+      "status": "Zoom control",
+      "reference": "p022",
+      "fit": "partial",
+      "note": "Move up Park Street from the Friends Meeting House on Jesus Lane. Use the near party wall and far corner of the ADC Theatre frontage. The entrance recess is uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [184.4,-495.4],
+        "view": [175.85139442397332,-502.3225243015482],
+        "heading": 309,
+        "pitch": 0.124,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.556259491443634
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "1ddbe69d9dc9500d75696e8d545d5f680c0c1ff1eddcd7e1bcaae65f3bffb04d",
+          "elevation": 2.936259491443634,
+          "at": "2026-12-28T18:27:08.832Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "dfef649256d193a023fe5d2d2ab96eff68075c13cf6cf0db6b11a1b8fd056346",
+          "elevation": 2.936259491443634,
+          "at": "2026-12-28T21:17:27.929Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "f2051e4c71aa67adcd699ea0f5d30ef70cfdb020f7b197152fbc0f5974a4f60d",
+          "elevation": 2.936259491443634,
+          "at": "2026-12-28T21:31:38.249Z"
+        }
+      ]
+    },
+    "landmarks/adc-alternate": {
+      "name": "ADC Theatre",
+      "targets": [
+        "w151527561",
+        "w965378222",
+        "w3993126"
+      ],
+      "cameraBlock": "B465",
+      "status": "Supporting angle",
+      "reference": "p022",
+      "fit": "partial",
+      "note": "Move up Park Street from the Friends Meeting House on Jesus Lane. Use the near party wall and far corner of the ADC Theatre frontage. The entrance recess is uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [187.6,-493.74],
+        "view": [178.79655723665746,-500.3354071529021],
+        "heading": 306.84,
+        "pitch": 0.1134,
+        "vfov": 35.94,
+        "zoom": 2.3658038354469775,
+        "viewSize": [960,639],
+        "eyeHeight": 1.62,
+        "eyeY": 4.579014446735382
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2a20a5b450cf29acfcbb99dfa09497ea1bbf02ca47caadbf427565b94c2533af",
+          "elevation": 2.959014446735382,
+          "at": "2026-12-28T21:01:24.587Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "c170e350c6d7c0cbd77e178065e725019b66e79478de58acafc39982e5a25cc9",
+          "elevation": 2.959014446735382,
+          "at": "2026-12-28T21:17:28.935Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "5a3a821b1a04d5669c330799c95660a017fe6fe2c0d85587893c33a0da5c3090",
+          "elevation": 2.959014446735382,
+          "at": "2026-12-28T21:31:39.121Z"
+        }
+      ]
+    },
+    "photo-first/p022": {
+      "name": "ADC Theatre",
+      "targets": [
+        "w3993126",
+        "w151527561",
+        "w965378222"
+      ],
+      "cameraBlock": "B465-U3",
+      "fit": "partial",
+      "note": "Move up Park Street from the Friends Meeting House on Jesus Lane. Use the near party wall and far corner of the ADC Theatre frontage. The entrance recess is uncertain.",
+      "crop": "contain",
+      "alignment": "The blue service bay, logo, recessed opening and far theatre corner coincide. The game looks more tightly along the frontage and crops the kerb.",
+      "light": "Soft October 2015 light and tree shade in the photo differ from the sharper game shadows. Banner colours can change between productions.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 50
+      },
+      "camera": {
+        "pos": [184.4,-495.4],
+        "view": [175.85139442397332,-502.3225243015482],
+        "heading": 309,
+        "pitch": 0.124,
+        "vfov": 39.926,
+        "zoom": 2.112457104840752,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 4.556259491443634
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "a438ae7490fb091d9e31771ebe67ce60c0d7c5b36dc8b6d0bf219a11b83e38bf",
+          "elevation": 2.936259491443634,
+          "when": "2026-12-27T21:56:05.091Z",
+          "optics": "Optics",
+          "key": "360fba81e466b4b1e6a3b31bf8bd17e3fb05b713333c8c2a58259fbad9c51485",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "058f6b675fcb9b72226db5d147d172dc185fd07cc980cd356da91d883258b777",
+          "elevation": 2.936259491443634,
+          "when": "2026-12-28T00:51:10.161Z",
+          "optics": "Optics",
+          "key": "360fba81e466b4b1e6a3b31bf8bd17e3fb05b713333c8c2a58259fbad9c51485",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "a438ae7490fb091d9e31771ebe67ce60c0d7c5b36dc8b6d0bf219a11b83e38bf",
+          "elevation": 2.936259491443634,
+          "when": "2026-12-28T05:32:06.795Z",
+          "optics": "Optics",
+          "key": "360fba81e466b4b1e6a3b31bf8bd17e3fb05b713333c8c2a58259fbad9c51485",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "052b0c8abd79ce9990407ffa2fa95e4c0cd9f65edd9407ceed2cd57e105a5121",
+          "elevation": 2.936259491443634,
+          "when": "2026-12-28T06:16:16.907Z",
+          "optics": "Optics",
+          "key": "360fba81e466b4b1e6a3b31bf8bd17e3fb05b713333c8c2a58259fbad9c51485",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The blue service bay, logo, recessed opening and far theatre corner coincide. The game looks more tightly along the frontage and crops the kerb. Soft October 2015 light and tree shade in the photo differ from the sharper game shadows. Banner colours can change between productions. The smooth theatre finish, vent, lettering and recessed entrance are convincing. Painted brick on the left has unusually even joints. The footway uses larger, straighter rows than the smaller staggered blocks in the photo. The revised foreground still shows unusually tidy painted brick and larger paving units than the small staggered blocks outside the theatre. The muted blue strip and white theatre front are close. The neighbouring painted brick loses its cream-yellow tint against the white wall, and the paving looks cooler. Only a sliver of distant road darkens behind the tree, leaving the greyish brick beside the blue bay short of the photographed cream.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Warm the painted brick immediately left of the blue service bay while keeping the ADC frontage white.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

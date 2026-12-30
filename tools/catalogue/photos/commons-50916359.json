@@ -1,0 +1,177 @@
+{
+  "id": "commons-50916359",
+  "url": "https://commons.wikimedia.org/wiki/File:33_And_34,_Trinity_Street.jpg",
+  "page": 50916359,
+  "photographer": "Magnus Manske",
+  "date": "2016-08-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "479542124e06d09b629646ade85e9cc3929c5e0bfb7cadb70ff3f37f2c980cda",
+  "repoPath": "client/public/trinity/33.jpg",
+  "width": 960,
+  "height": 1283,
+  "views": {
+    "highstreets/hu-tr33": {
+      "name": "33–34 Trinity Street facing southwest from the east pavement",
+      "targets": [
+        "w1288738595"
+      ],
+      "cameraBlock": "B484",
+      "note": "Use the return by Aesop, red fascia, three sash axes and dormers. The north edge and lower right jamb are a weaker fit. The 2026 Aesop view confirms the No. 34 marker but crops the shop name.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.72,-283.32],
+        "view": [43.51559255195142,-277.29680454158193],
+        "heading": 236.8,
+        "pitch": 0.542,
+        "vfov": 89.16,
+        "zoom": 0.7786598665059812,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.769949264209745
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "f15a7b8b7543857d80934db16b09a47832eb66a3a19ab1f6dbf22ed8577cc95c",
+          "elevation": 4.149949264209745,
+          "at": "2026-12-29T06:33:24.673Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "0f88f183128ac77c54413a017e6c2c35729b7db97a15b30f26c42c71edef95c4",
+          "elevation": 4.149949264209745,
+          "at": "2026-12-29T07:01:42.202Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.769949264209745
+        },
+        {
+          "version": "land133",
+          "sha256": "55d6c7e5be3126f0c5b70e1dff35ea437476efa3f9dbdcfbf7114a0c966841f3",
+          "elevation": 4.149949264209745,
+          "at": "2026-12-29T07:23:12.679Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.769949264209745
+        },
+        {
+          "version": "land134",
+          "sha256": "4f1c93f20716d04baf53b8c4893b1fbac77122abca5ad372f5d0837561647d23",
+          "elevation": 4.149949264209745,
+          "at": "2026-12-29T07:38:53.183Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 5.769949264209745
+        }
+      ],
+      "review": "hu-tr33"
+    },
+    "highstreets/hu-tr33-4x": {
+      "name": "Trinity Street 33 · No. 34 display and recessed threshold · 4×",
+      "targets": [
+        "w1288738595"
+      ],
+      "cameraBlock": "B484",
+      "note": "Inspect the copied slice of display at the left, its return towards the entrance, the transom and tiled plinth. The number of separately occupied shops is uncertain.",
+      "parent": "hu-tr33",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.72,-283.32],
+        "view": [45.2320704414519,-275.26202811333883],
+        "heading": 222.9,
+        "pitch": 0.03948,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.769949264209745
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "bda3c145db9f09b88aa07548b90b011661f378c5f97dbd2142c9371101d8d840",
+          "elevation": 4.149949264209745,
+          "at": "2026-12-29T06:33:39.502Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "26bd953b312c160f5aa306f139c477e092e2c38968a3af1bb1a89c886c8f06d0",
+          "elevation": 4.149949264209745,
+          "at": "2026-12-29T07:01:57.125Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.769949264209745
+        },
+        {
+          "version": "land133",
+          "sha256": "bf37a4a1225f3cbc9c277a39503a4d0f1ea21f32e10bf90cbe2d622e46f3d5bd",
+          "elevation": 4.149949264209745,
+          "at": "2026-12-29T07:23:27.557Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.769949264209745
+        },
+        {
+          "version": "land134",
+          "sha256": "bf37a4a1225f3cbc9c277a39503a4d0f1ea21f32e10bf90cbe2d622e46f3d5bd",
+          "elevation": 4.149949264209745,
+          "at": "2026-12-29T07:39:06.334Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 5.769949264209745
+        }
+      ],
+      "review": "hu-tr33"
+    },
+    "highstreets/hu-tr33-roof": {
+      "name": "33–34 Trinity Street · upper elevation from the east pavement",
+      "targets": [
+        "w1288738595"
+      ],
+      "cameraBlock": "B484",
+      "note": "Street-level control looking up from the original hu-tr33 station. Fit all three caps and the upper sash axes in the portrait. The shot crops the shop. The unconstrained whole-elevation fit would lie inside the opposite building.",
+      "parent": "hu-tr33",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.72,-283.32],
+        "view": [43.51559255195142,-277.29680454158193],
+        "heading": 236.8,
+        "pitch": 0.883,
+        "vfov": 57,
+        "zoom": 1.4132405065273945,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.769949264209745
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "0d0ed8558805641e09008d77e159bf719dccb36bdfbfd61bd16c20275bf4d5bb",
+          "elevation": 4.149949264209745,
+          "at": "2026-12-29T07:08:39.979Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "ce99e75fcd99f8732405d6cc7bd546fd51031facaa95310c469039fa9ee3006f",
+          "elevation": 4.149949264209745,
+          "at": "2026-12-29T07:11:17.871Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.769949264209745
+        },
+        {
+          "version": "land133",
+          "sha256": "6a0a70f91f156f8a177aa705820cd28c26b2947687c7e94ba967ac00e372caf3",
+          "elevation": 4.149949264209745,
+          "at": "2026-12-29T07:23:42.502Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.769949264209745
+        },
+        {
+          "version": "land134",
+          "sha256": "f1d729e14e05f2d7fd9f6def10b9c0c59efa7b0cb2655dcc76d38c6c1732bbce",
+          "elevation": 4.149949264209745,
+          "at": "2026-12-29T07:40:05.178Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 5.769949264209745
+        }
+      ],
+      "review": "hu-tr33"
+    }
+  }
+}

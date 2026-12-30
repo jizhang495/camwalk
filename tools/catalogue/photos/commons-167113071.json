@@ -1,0 +1,169 @@
+{
+  "id": "commons-167113071",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Carpenters_Arms,_Victoria_Road,_Cambridge_-_geograph.org.uk_-_7785740.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7785740"
+  ],
+  "page": 167113071,
+  "photographer": "Stephen Craven",
+  "date": "2024-04-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7452d33806d962e4425e1e493b52af54c794c2e714ebd39612ce0b2b131e028a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/The_Carpenters_Arms%2C_Victoria_Road%2C_Cambridge_-_geograph.org.uk_-_7785740.jpg/960px-The_Carpenters_Arms%2C_Victoria_Road%2C_Cambridge_-_geograph.org.uk_-_7785740.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "finishes/fv-carpenters": {
+      "name": "Carpenters Arms, Victoria Road at the corner of French’s Road",
+      "targets": [
+        "w136651678"
+      ],
+      "cameraBlock": "B354",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-233.83,-1291.36],
+        "view": [-229.26662740004113,-1301.3687776733198],
+        "heading": 24.51,
+        "pitch": 0.0219,
+        "vfov": 46.88,
+        "zoom": 1.7697971602601132,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.641158829331399
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "da2f986f1c7da44902631df383b4bda9cc2eaaa1f793c923dc8416ef5c61e9eb",
+          "elevation": 11.021158829331398,
+          "at": "2026-12-29T01:29:07.511Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "8c14c61839d23e4d6b2052086d3f3b1f49fe5f6ce549b73885794be6eb376f4d",
+          "elevation": 11.021158829331398,
+          "at": "2026-12-29T01:49:00.159Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "c90cc2f33daca742c064640582924e77c9fbecaf97f1161509671542208f8c86",
+          "elevation": 11.021158829331398,
+          "at": "2026-12-29T02:05:29.530Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "22560996dfb2cf90909e8e78a9178b503e84f57b450a913b26ed8debfb0f3c74",
+          "elevation": 11.021158829331398,
+          "at": "2026-12-29T02:27:12.738Z"
+        }
+      ],
+      "review": "fv-carpenters"
+    },
+    "finishes/fv-french-tree": {
+      "name": "French’s Road, footway beside Histon Road Cemetery",
+      "targets": [
+        "w136651678"
+      ],
+      "cameraBlock": "B343",
+      "note": "Control only. Look along the footway past the new trunk and short hedge towards Victoria Road. Check that the track and pavement stay open. The credited photograph is taken from the other end.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-229.016,-1334.165],
+        "view": [-231.20904727858914,-1323.3858282491708],
+        "heading": 191.5,
+        "pitch": 0.095,
+        "vfov": 71,
+        "zoom": 1.0757527621027676,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.933479488543828
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "d2289c81a1ceb1014f6621466f55dbde11ce1370635303a4c6df3f00252d5d41",
+          "elevation": 11.313479488543827,
+          "at": "2026-12-29T02:31:50.509Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "da0b3348771bed4ced7721688cfb2055cdba1d9a0b822fa6c0ee4070922ec8c8",
+          "elevation": 11.313479488543827,
+          "at": "2026-12-29T02:34:03.856Z"
+        }
+      ],
+      "review": "fv-carpenters"
+    },
+    "finishes/fv-french-west": {
+      "name": "Victoria Road, westbound approach to French’s Road",
+      "targets": [
+        "w136651678"
+      ],
+      "cameraBlock": "B354",
+      "note": "Control only. On the south footway, look northwest towards Histon Road Cemetery and the junction beside the pub. Use fv-carpenters for the matched view of the credited photograph.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-229.96,-1292.42],
+        "view": [-235.12418719064482,-1302.1324235214483],
+        "heading": 332,
+        "pitch": 0.125,
+        "vfov": 71,
+        "zoom": 1.0757527621027676,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.598251938819885
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "c159c9e11e4333723889ffdea86f1f7aaa44a51294188b70118f965683641cb3",
+          "elevation": 10.978251938819884,
+          "at": "2026-12-29T02:31:51.514Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "2956701897e3e18ef49c50c31b7da0f24a89fab4eb8d35fd2300dc547ef90eb7",
+          "elevation": 10.978251938819884,
+          "at": "2026-12-29T02:34:05.364Z"
+        }
+      ],
+      "review": "fv-carpenters"
+    },
+    "heldout-100/r-n14-support-1": {
+      "name": "Victoria Road",
+      "targets": [
+        "w386808585"
+      ],
+      "cameraBlock": "B355",
+      "note": "Supporting citation for Victoria Road (r-n14). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n14",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-244.45,-1294.65],
+        "view": [-233.83,-1297.51],
+        "heading": 74.93,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.720157712101937
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "2006701c7005506885eaffa26037128da415232cbe3dcd80c74a33174bf0125b",
+          "elevation": 11.100157712101936,
+          "when": "2026-12-27T18:48:25.427Z"
+        }
+      ]
+    }
+  }
+}

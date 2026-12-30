@@ -1,0 +1,53 @@
+{
+  "id": "commons-114118714",
+  "url": "https://commons.wikimedia.org/wiki/File:Corn_Exchange_Street_walkway_-_geograph.org.uk_-_3022938.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3022938"
+  ],
+  "page": 114118714,
+  "photographer": "Keith Edkins",
+  "date": "2012-07-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "ea3c2a359c4b42ec789be469f44768aa3f2e693f08c2d898a019c893dc92317a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Corn_Exchange_Street_walkway_-_geograph.org.uk_-_3022938.jpg/960px-Corn_Exchange_Street_walkway_-_geograph.org.uk_-_3022938.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/h-m02-support-1": {
+      "name": "Corn Exchange Street",
+      "targets": [
+        "w1366627903"
+      ],
+      "cameraBlock": "B557",
+      "note": "Supporting citation for Corn Exchange Street (h-m02). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-m02",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [184.64,-11.64],
+        "view": [177.83,-20.27],
+        "heading": 321.72,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.152748045921327
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "54131088ea6a870a6060fca0f27308d7bc1a4e0ce90f6c373925dc37bb19335d",
+          "elevation": 3.532748045921327,
+          "when": "2026-12-27T18:45:08.885Z"
+        }
+      ]
+    }
+  }
+}

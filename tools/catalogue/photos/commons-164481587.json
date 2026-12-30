@@ -1,0 +1,134 @@
+{
+  "id": "commons-164481587",
+  "url": "https://commons.wikimedia.org/wiki/File:Montreal_Square_in_early_autumn_-_geograph.org.uk_-_7620152.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7620152"
+  ],
+  "page": 164481587,
+  "photographer": "John Sutton",
+  "date": "2023-10-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.195345890126625,
+  "lon": 0.15354008402356775,
+  "recordedHeading": 315,
+  "sha256": "474ec7c53728ee8a664ad5e85b91c02c80e389e45cc6c977e6001fcfeb766de8",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Montreal_Square_in_early_autumn_-_geograph.org.uk_-_7620152.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "photo-first/p035": {
+      "name": "Montreal Square in early autumn",
+      "targets": [
+        "w132851734"
+      ],
+      "cameraBlock": "B681",
+      "fit": "close",
+      "note": "Move towards the grass to bring the drive edge into the foreground. The hipped pair across the square, the next house at right and the bend at left constrain the wider lens.",
+      "crop": "contain",
+      "alignment": "The diagonal kerb, green, bend and paired windows beneath the right hip line up. The trees are narrower and the bench has shifted.",
+      "light": "The October 2023 view predates insulation works. The w132851734 study cites December 2024 scaffolding and pale render elsewhere. The finish of these pairs remains an estimate.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 18
+      },
+      "camera": {
+        "pos": [2466.5,953],
+        "view": [2458.9420373811513,945.0076786193192],
+        "heading": 316.6,
+        "pitch": 0.049,
+        "vfov": 46.5,
+        "zoom": 1.7860019363513442,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 6.396571850180626
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "99dd6ca7759f5fcea7085cb7da6cc09ad22530274bbf86f4514deadc9366411e",
+          "elevation": 4.776571850180626,
+          "when": "2026-12-27T21:56:37.615Z",
+          "optics": "Optics",
+          "key": "dab180b414f69ea41712dc1bc5cee940cb717f380ff3a90683acb32cad744d32",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "9927f44172a71f6b089b9fb694c97d7817b3866e7bfe2ffa4bea1a3b2c783b44",
+          "elevation": 4.776571850180626,
+          "when": "2026-12-28T00:51:46.452Z",
+          "optics": "Optics",
+          "key": "dab180b414f69ea41712dc1bc5cee940cb717f380ff3a90683acb32cad744d32",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "1fc1e57f57bdef91d180d20258a95c339ee12d362e3c8af6d7728a7ba0663d0c",
+          "elevation": 4.776571850180626,
+          "when": "2026-12-28T05:32:43.407Z",
+          "optics": "Optics",
+          "key": "dab180b414f69ea41712dc1bc5cee940cb717f380ff3a90683acb32cad744d32",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "6fdd99f6d25a64c4d6e43469453de07b3fef762173fc8dbf2c1950de1ed9ac37",
+          "elevation": 4.776571850180626,
+          "when": "2026-12-28T06:16:52.891Z",
+          "optics": "Optics",
+          "key": "dab180b414f69ea41712dc1bc5cee940cb717f380ff3a90683acb32cad744d32",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The diagonal kerb, green, bend and paired windows beneath the right hip line up. The trees are narrower and the bench has shifted. The October 2023 view predates insulation works. The w132851734 study cites December 2024 scaffolding and pale render elsewhere. The finish of these pairs remains an estimate. The photographed yellow brick is now represented by smooth render. Leave the replacement finish unverified. The hip lacks pronounced horizontal tile courses. Slab joints beside the green read well. The revised parking strip retains the long concrete joint beside the green but lacks the irregular repairs behind the car. Cream walls are paler than the former brick. The concrete is close, the green darker and cooler, and the roof more uniformly pink-brown than the weathered grey-brown tiles. The darker, cooler finish takes the exposed parking strip farther from the pale concrete in the autumn photo.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "mixed",
+              "mixed"
+            ],
+            "ground": [
+              "match",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "match",
+            "mixed"
+          ]
+        },
+        "priority": "Bring out the rows and worn edges of the hip tiles. Confirm the post-insulation finish before revisiting the walls.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

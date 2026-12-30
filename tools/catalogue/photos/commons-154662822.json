@@ -1,0 +1,131 @@
+{
+  "id": "commons-154662822",
+  "url": "https://commons.wikimedia.org/wiki/File:Drummer_Street_Bus_Station_-_geograph.org.uk_-_6922945.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6922945"
+  ],
+  "page": 154662822,
+  "photographer": "N Chadwick",
+  "date": "2020-10-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "ff2d21280d90b25d614858437589d18780c56056158cd56699f5d326efd0dfc8",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Drummer_Street_Bus_Station_-_geograph.org.uk_-_6922945.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-m/mu05": {
+      "name": "Drummer Street Bus Station",
+      "targets": [
+        "w3986786",
+        "w465404852",
+        "w465404855",
+        "w147488008",
+        "w4273290",
+        "w147487959"
+      ],
+      "cameraBlock": "B531",
+      "note": "From the pedestrian apron beside North Court, across the station towards the northwestern end. Match the two canopy corners, end railings, paving drain and Christ’s Lane / Second Court skyline.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [464.13,-118.39],
+        "view": [460.1528457120714,-128.645839496112],
+        "heading": 338.804,
+        "pitch": 0.0056,
+        "vfov": 55.1415,
+        "zoom": 1.4695879535762508,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 7.650441064536572
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "9a6b42cc4efc97cd05c00ecca9966480a7891f4bcb5823df3e02dd609a1399c0",
+          "elevation": 6.030441064536572,
+          "at": "2026-12-29T13:29:04.666Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "1a3efab9dd19410cd7c9bee2167925b6c9a30e8d1042ee7b2b78232fff9cc96a",
+          "elevation": 6.030441064536572,
+          "at": "2026-12-29T14:01:07.620Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 7.650441064536572
+        },
+        {
+          "version": "land158",
+          "sha256": "72123368d70755fbb227de76d4233f8f6f28c650fac9dc5f56e195c64691a0be",
+          "elevation": 6.030441064536572,
+          "at": "2026-12-29T14:10:27.494Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 7.650441064536572
+        },
+        {
+          "version": "land159",
+          "sha256": "0d7953d7325c05799c930c17b285fa4f391fff3998999999efa457b598b14587",
+          "elevation": 6.030441064536572,
+          "at": "2026-12-29T14:19:10.990Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 7.650441064536572
+        }
+      ],
+      "review": "mu05"
+    },
+    "streets-m/mu05-4x": {
+      "name": "Drummer Street Bus Station · 4×",
+      "targets": [
+        "w3986786",
+        "w465404852",
+        "w147488008"
+      ],
+      "cameraBlock": "B531",
+      "note": "From the same North Court apron, towards the cantilever, curved glazing ribs, front mast and bay railings. Aim at source pixel (835,316). The 2020 vehicles are temporary.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [464.13,-118.39],
+        "view": [465.09980550494475,-129.34716556790937],
+        "heading": 5.058,
+        "pitch": 0.04061,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 7.650441064536572
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "1aaa012615626f083d9a08426ec62c48c23ad4bf262c2e2beb878f39e224b6d3",
+          "elevation": 6.030441064536572,
+          "at": "2026-12-29T13:29:05.615Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "9143d1502043cd55a2c78a8432c9a31940155cbb13870b8c7cd93e74a35feed8",
+          "elevation": 6.030441064536572,
+          "at": "2026-12-29T14:01:08.531Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 7.650441064536572
+        },
+        {
+          "version": "land158",
+          "sha256": "adf819156ccdc832b5035ba70a29824b7dfcca7507b590a952a6e25899e9db39",
+          "elevation": 6.030441064536572,
+          "at": "2026-12-29T14:10:28.460Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 7.650441064536572
+        },
+        {
+          "version": "land159",
+          "sha256": "bb632ce44eb03c16365e3f86147ca245aaf9f0eb25036355a0c8f3e089b9548b",
+          "elevation": 6.030441064536572,
+          "at": "2026-12-29T14:19:11.893Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 7.650441064536572
+        }
+      ],
+      "review": "mu05"
+    }
+  }
+}

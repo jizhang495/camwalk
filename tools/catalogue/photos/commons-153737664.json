@@ -1,0 +1,60 @@
+{
+  "id": "commons-153737664",
+  "url": "https://commons.wikimedia.org/wiki/File:Silver_Street,_Cambridge_-_geograph.org.uk_-_6829497.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6829497"
+  ],
+  "page": 153737664,
+  "photographer": "David Howard",
+  "date": "2021-05-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "d0354b6e30172720cad0c8de7ac2abb312d13f4b6b9bac0318ecb1d2a60b777b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Silver_Street%2C_Cambridge_-_geograph.org.uk_-_6829497.jpg/960px-Silver_Street%2C_Cambridge_-_geograph.org.uk_-_6829497.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/h-s15-support-3": {
+      "name": "Silver Street",
+      "targets": [
+        "w143469263"
+      ],
+      "cameraBlock": "B583",
+      "note": "Supporting citation for Silver Street (h-s15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-s15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-198.66,300.54],
+        "view": [-190.32,293.37],
+        "heading": 49.31,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.103499772548676
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "cff6df9fa304bd295bcab5104bc1c53370511bd50bf9b60a45eb9dfd61ebbb4a",
+          "elevation": 1.4834997725486758,
+          "when": "2026-12-27T18:48:09.790Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "5604a48cfb7c20181975de438acdd9e9b3307fc7c6487de8e26d78d68047ff19",
+          "elevation": 1.4834997725486758,
+          "when": "2026-12-27T19:19:06.465Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

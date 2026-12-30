@@ -1,0 +1,235 @@
+{
+  "id": "commons-149696998",
+  "url": "https://commons.wikimedia.org/wiki/File:Darwin_College_-_geograph.org.uk_-_6433827.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6433827"
+  ],
+  "page": 149696998,
+  "photographer": "N Chadwick",
+  "date": "2018-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "007167b18e5cda514bbed743e8740e3f5e7808294dc5cf0702630d23cf67178a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/51/Darwin_College_-_geograph.org.uk_-_6433827.jpg",
+  "width": 681,
+  "height": 1024,
+  "views": {
+    "landmarks/darwinbridge": {
+      "name": "Darwin College Study Centre, Silver Street bridge approach",
+      "targets": [
+        "w33181398"
+      ],
+      "cameraBlock": "B620",
+      "status": "Photo reference",
+      "reference": "darwinbridge",
+      "fit": "estimated",
+      "note": "The photographed canopy conflicts with the mapped stair route. Deferred",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-172.06,264.58],
+        "view": [-172.0715191709578,275.57999396857565],
+        "heading": 180.06,
+        "pitch": 0.1756,
+        "vfov": 72.09999999999998,
+        "zoom": 1.054199154241541,
+        "viewSize": [681,1024],
+        "eyeHeight": 3.7,
+        "eyeY": 3.7,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c108c2419142bbd6750d655c0a7f334662e6f53e9962c053d37777bd06f51c4c",
+          "elevation": 0,
+          "at": "2026-12-28T21:20:44.827Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "add4a4c236928e07e0ddb69f2011053862df290f7947713a040f31c24de2467b",
+          "elevation": 0,
+          "at": "2026-12-28T21:25:21.396Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "84a5e792d9fff6d6b06499393cabd7f23eb9d64458fefdb6ddae9b6a055a14a3",
+          "elevation": 0,
+          "at": "2026-12-28T21:43:58.770Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "6e148d3178d404f96ccd703f7cfc4da21f8120285532ba88186d49867ac6cb49",
+          "elevation": 0,
+          "at": "2026-12-28T21:52:12.396Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": {
+        "observation": "Recovered the more irregular, pale masonry, timber box, shield and lantern. Lower brick median 116/108/94 vs 122/113/100. The 2018 and 2021 shelter post estimates fall within 0.1 m of the centreline of the w143469268 steps. Defer until the footprint and entrance are clearer."
+      }
+    },
+    "landmarks/darwinbridge-1x": {
+      "name": "Darwin College Study Centre, Silver Street bridge approach",
+      "targets": [
+        "w33181398"
+      ],
+      "cameraBlock": "B620",
+      "status": "Walking control",
+      "reference": "darwinbridge",
+      "fit": "estimated",
+      "note": "The photographed canopy conflicts with the mapped stair route. Deferred",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-172.06,264.58],
+        "view": [-172.0715191709578,275.57999396857565],
+        "heading": 180.06,
+        "pitch": 0.1756,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 3.7,
+        "eyeY": 3.7,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "40ce23c549634037a10f17433378e90b7c03fd2ab28c9a5d70b6a85e9c596ade",
+          "elevation": 0,
+          "at": "2026-12-28T21:20:45.783Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "f1ef3761309965ee76f5f19211604cc46728fe592dc71bbdd816128a4ac9b659",
+          "elevation": 0,
+          "at": "2026-12-28T21:25:22.657Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "da44c55478b8d612a8e8a5b4f575a87ff1eaa0a6150b781ada0515a8ca69d081",
+          "elevation": 0,
+          "at": "2026-12-28T21:44:12.139Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "0302a587c2df9b51fb6ff58d429f1ed0b0a03e1ce7cecde1b48b8bbaa0ad4eab",
+          "elevation": 0,
+          "at": "2026-12-28T21:52:13.680Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "landmarks/darwinbridge-4x": {
+      "name": "Darwin College Study Centre, Silver Street bridge approach",
+      "targets": [
+        "w33181398"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "reference": "darwinbridge",
+      "fit": "estimated",
+      "note": "The photographed canopy conflicts with the mapped stair route. Deferred",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-172.06,264.58],
+        "view": [-172.0715191709578,275.57999396857565],
+        "heading": 180.06,
+        "pitch": 0.1756,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 3.7,
+        "eyeY": 3.7,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "d18e4508e395ebc209856b4f1ba515179b1e6090e49d16c873770b5222e498cc",
+          "elevation": 0,
+          "at": "2026-12-28T21:20:46.738Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "bbb85d17c0af7afc01a95c0bbac79022e9b18f530f4a228ed1004467736ad575",
+          "elevation": 0,
+          "at": "2026-12-28T21:25:34.860Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "c46ef24c055e5dc0a6f9dc9ba220ebe3dbcd0dcecbc0aa5054cef64fd1f7fb2a",
+          "elevation": 0,
+          "at": "2026-12-28T21:44:12.910Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "5c645f3307f732212ab23e8c57a0b1c3e2f0f6a80ba5a17f8629c4057c2149af",
+          "elevation": 0,
+          "at": "2026-12-28T21:52:27.772Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "heldout-100/h-s15-support-1": {
+      "name": "Silver Street",
+      "targets": [
+        "w143469263"
+      ],
+      "cameraBlock": "B583",
+      "note": "Supporting citation for Silver Street (h-s15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-s15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-198.66,300.54],
+        "view": [-190.32,293.37],
+        "heading": 49.31,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.103499772548676
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "cff6df9fa304bd295bcab5104bc1c53370511bd50bf9b60a45eb9dfd61ebbb4a",
+          "elevation": 1.4834997725486758,
+          "when": "2026-12-27T18:48:09.790Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "5604a48cfb7c20181975de438acdd9e9b3307fc7c6487de8e26d78d68047ff19",
+          "elevation": 1.4834997725486758,
+          "when": "2026-12-27T19:19:06.465Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

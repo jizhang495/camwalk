@@ -1,0 +1,95 @@
+{
+  "id": "commons-71488570",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Sidney_Street_-_View_WSW_on_Holy_Trinity_Church_1834.jpg",
+  "page": 71488570,
+  "photographer": "Txllxt TxllxT",
+  "date": "2010-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "2d7719715680d47655617573686334bbf3221ababea399b3d369199a21f3ec8d",
+  "repoPath": "client/public/sidney-south/41.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "architecture/v-holytrinity": {
+      "name": "Holy Trinity Church, east chancel from Sidney Street",
+      "targets": [
+        "w26269190"
+      ],
+      "cameraBlock": "B516",
+      "optics": "Optics",
+      "camera": {
+        "pos": [222.94,-210.53],
+        "view": [211.95203116905031,-211.04433546453492],
+        "heading": 272.68,
+        "pitch": 0.2799,
+        "vfov": 52.88,
+        "zoom": 1.5430643674950095,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.6780302515625936
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "04a0b5bd49990b949b1ba2869ff1b23cb744c147cc64236aced4d87480f99a20",
+          "elevation": 3.0580302515625934,
+          "at": "2026-12-28T23:10:53.101Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "3c4a1701db327f4173b327fc0affce23a93fe8c3914323fa14779572ffbe848b",
+          "elevation": 3.0580302515625934,
+          "at": "2026-12-28T23:26:42.051Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "4fc8f0fc10b60fdce765f89c5ca70c66f9238f74eb98f1c3e3498a34a92a5ab0",
+          "elevation": 3.0580302515625934,
+          "at": "2026-12-28T23:52:04.144Z"
+        }
+      ],
+      "review": "v-holytrinity"
+    },
+    "architecture/v-holytrinity-4x": {
+      "name": "Holy Trinity Church, east chancel from Sidney Street",
+      "targets": [
+        "w26269190"
+      ],
+      "cameraBlock": "B516",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [222.94,-210.53],
+        "view": [211.95203116905031,-211.04433546453492],
+        "heading": 272.68,
+        "pitch": 0.2799,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.6780302515625936
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "d8041e02474fb5afd9ad85f472b5c8f05f98448bccc5c85d9a81c8e5ce41156b",
+          "elevation": 3.0580302515625934,
+          "at": "2026-12-28T23:22:47.517Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "3b7014f32dc95eebddae166d3b51a833d867139f7d10c75a389915020dd6fe42",
+          "elevation": 3.0580302515625934,
+          "at": "2026-12-28T23:26:42.931Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "421b74816311929298b243830af102643782784805b5b7a418a82056b64b9f1f",
+          "elevation": 3.0580302515625934,
+          "at": "2026-12-28T23:52:05.111Z"
+        }
+      ],
+      "review": "v-holytrinity"
+    }
+  }
+}

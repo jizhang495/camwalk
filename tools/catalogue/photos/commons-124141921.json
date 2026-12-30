@@ -1,0 +1,134 @@
+{
+  "id": "commons-124141921",
+  "url": "https://commons.wikimedia.org/wiki/File:Parkside_Place_-_geograph.org.uk_-_3909457.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3909457"
+  ],
+  "page": 124141921,
+  "photographer": "Keith Edkins",
+  "date": "2014-03-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.197528286368275,
+  "lon": 0.12745274265346623,
+  "recordedHeading": 22,
+  "sha256": "9738093891f04f06580c7902d9a4550b94a3aa5f3cdd7939fee50493403c4789",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Parkside_Place_-_geograph.org.uk_-_3909457.jpg",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "photo-first/p055": {
+      "name": "Parkside Place",
+      "targets": [
+        "w4040780"
+      ],
+      "cameraBlock": "B657",
+      "fit": "unverified",
+      "note": "Elevated telephoto view over intervening roofs. The pin falls in Hanover Court about 630 m from Parkside Place. Estimate the narrow lens from floor spacing and retain the nearby ground position. Street height cannot clear the foreground.",
+      "crop": "contain",
+      "alignment": "The 22° sightline from street level hits a nearby window. The original elevated telephoto view clears the foreground roofs to Parkside Place about 630 m away.",
+      "light": "The March 2014 image has distant haze. No shared surface is available to check exposure.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 7
+      },
+      "camera": {
+        "pos": [701.725,708.899],
+        "view": [705.7743700795315,698.6714586552292],
+        "heading": 21.6,
+        "pitch": 0.011,
+        "vfov": 3.3,
+        "zoom": 26.637844641617704,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 8.237710527635198
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "e0c4b09f024a066e4097a942a2dd6f73393044b846305ba3cfd71f986b3ed6c4",
+          "elevation": 6.6177105276351975,
+          "when": "2026-12-27T21:57:22.972Z",
+          "optics": "Optics",
+          "key": "fc2267a3f8ebacc9c70d2a42b25877f026dc0546532b1c89b835b0ba65ad5065",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "662b3aca091d19de96ddf4c6bb739e63880f7d93b4b56b5b5a1722412336ea18",
+          "elevation": 6.6177105276351975,
+          "when": "2026-12-28T00:52:29.829Z",
+          "optics": "Optics",
+          "key": "fc2267a3f8ebacc9c70d2a42b25877f026dc0546532b1c89b835b0ba65ad5065",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "e0c4b09f024a066e4097a942a2dd6f73393044b846305ba3cfd71f986b3ed6c4",
+          "elevation": 6.6177105276351975,
+          "when": "2026-12-28T05:33:24.083Z",
+          "optics": "Optics",
+          "key": "fc2267a3f8ebacc9c70d2a42b25877f026dc0546532b1c89b835b0ba65ad5065",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "662b3aca091d19de96ddf4c6bb739e63880f7d93b4b56b5b5a1722412336ea18",
+          "elevation": 6.6177105276351975,
+          "when": "2026-12-28T06:17:36.037Z",
+          "optics": "Optics",
+          "key": "fc2267a3f8ebacc9c70d2a42b25877f026dc0546532b1c89b835b0ba65ad5065",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "unverified",
+        "colour": "unverified",
+        "observation": "The 22° sightline from street level hits a nearby window. The original elevated telephoto view clears the foreground roofs to Parkside Place about 630 m away. The March 2014 image has distant haze. No shared surface is available to check exposure. The nearby frame obscures the entire distant frontage and intervening roofscape. No common ground is visible. The revised reflection is on the nearby window that still hides Parkside Place. The visible brick and window belong to a different building from the pale distant range. The lighter grey pane gives no evidence about the distant building’s colour.",
+        "before": {
+          "material": "unverified",
+          "colour": "unverified",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "",
+        "changed": true,
+        "fit": "unverified"
+      }
+    }
+  }
+}

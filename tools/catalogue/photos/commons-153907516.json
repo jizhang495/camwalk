@@ -1,0 +1,53 @@
+{
+  "id": "commons-153907516",
+  "url": "https://commons.wikimedia.org/wiki/File:View_along_Shaftesbury_Road_-_geograph.org.uk_-_6855787.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6855787"
+  ],
+  "page": 153907516,
+  "photographer": "Mr Ignavy",
+  "date": "2021-05-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "973388befe6e3257281026c4c2c738f3ca6263f5d521e76ccfded5c3d88794be",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/View_along_Shaftesbury_Road_-_geograph.org.uk_-_6855787.jpg/960px-View_along_Shaftesbury_Road_-_geograph.org.uk_-_6855787.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/r-s16-support-1": {
+      "name": "Shaftesbury Road",
+      "targets": [
+        "w4040827"
+      ],
+      "cameraBlock": "B733",
+      "note": "Supporting citation for Shaftesbury Road (r-s16). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s16",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [894.54,1475.56],
+        "view": [896.15,1486.44],
+        "heading": 171.58,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.265436261892319
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "c0f9fb60ba2192130131fa510549d22d6cd91d699a59f824baf600e3c07daddc",
+          "elevation": 7.645436261892319,
+          "when": "2026-12-27T18:47:37.498Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "commons-166032590",
+  "url": "https://commons.wikimedia.org/wiki/File:Free_School_Lane_-_geograph.org.uk_-_7725427.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7725427"
+  ],
+  "page": 166032590,
+  "photographer": "Mr Ignavy",
+  "date": "2023-11-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [960,680],
+  "sha256": "685509e7d2a106450f3695297d318b996fce6ff7ba9ed3113265182b3dd35e00",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Free_School_Lane_-_geograph.org.uk_-_7725427.jpg/960px-Free_School_Lane_-_geograph.org.uk_-_7725427.jpg",
+  "width": 960,
+  "height": 680,
+  "views": {
+    "finishes/fu-social": {
+      "name": "Social Anthropology, Free School Lane toward the Phoenix Building",
+      "targets": [
+        "w500707195",
+        "w365877271"
+      ],
+      "cameraBlock": "B557",
+      "fit": "partial",
+      "note": "Mixed stone and brick range on the left. Target the transition near x304, south end near x419, stepped Phoenix gable near x448 and chapel wall at x558. The stone/brick split is a hypothesis to check in the first capture. Exclude the Old Cavendish.",
+      "archivePos": [88.518,92.333],
+      "latitude": 52.2031702,
+      "longitude": 0.11879478,
+      "geotagShiftMetres": 12.94,
+      "optics": "Optics",
+      "camera": {
+        "pos": [92.39,79.99],
+        "view": [97.36335724260266,89.80150945254866],
+        "heading": 153.12,
+        "pitch": -0.0099,
+        "vfov": 41.13,
+        "zoom": 2.0452329746687252,
+        "viewSize": [960,680],
+        "eyeHeight": 1.62,
+        "eyeY": 6.942286116509073
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "a8fcab2cbdeb2f7906c77eac53bb16adf13517a5716b2ee2f80c893e99e4622b",
+          "elevation": 5.322286116509073,
+          "at": "2026-12-29T01:32:04.397Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "28158c60bb56fc137d79f096865614f45e1a96886e4c2c58eefa99ff76adbeba",
+          "elevation": 5.322286116509073,
+          "at": "2026-12-29T01:47:11.168Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "3c8454584cb2affe14acf207c27d5d3c51053f4691fbd539639f38445f0c1270",
+          "elevation": 5.322286116509073,
+          "at": "2026-12-29T02:05:01.801Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "86e8e7de6092137d12e2951942dd05d7283924287f2e5d2ccfcdc1bd72f57fed",
+          "elevation": 5.322286116509073,
+          "at": "2026-12-29T02:26:07.176Z"
+        }
+      ],
+      "review": "fu-social"
+    },
+    "finishes/fu-entrance": {
+      "name": "Social Anthropology, Free School Lane toward the Phoenix Building",
+      "targets": [
+        "w500707195",
+        "w365877271"
+      ],
+      "cameraBlock": "B565",
+      "fit": "partial",
+      "note": "Front approach. Threshold and plaque only.",
+      "control": true,
+      "archivePos": [88.518,92.333],
+      "latitude": 52.2031702,
+      "longitude": 0.11879478,
+      "geotagShiftMetres": 12.94,
+      "optics": "Optics",
+      "camera": {
+        "pos": [98.17,95.25],
+        "view": [108.09942999349275,90.51645798536376],
+        "heading": 64.51200311127285,
+        "pitch": 0.1,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.604786618947983
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "89fbc8b9d5cdffab1c4b3afbefd25bd17f18cad556c76fb849901101712822d8",
+          "elevation": 4.984786618947983,
+          "at": "2026-12-29T02:09:45.301Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "42af8aed0e22153edf0fc1cf1ad0e400563b71ef4ebd40244fdad9d0ed1f5231",
+          "elevation": 4.984786618947983,
+          "at": "2026-12-29T02:12:41.190Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "42af8aed0e22153edf0fc1cf1ad0e400563b71ef4ebd40244fdad9d0ed1f5231",
+          "elevation": 4.984786618947983,
+          "at": "2026-12-29T02:26:04.475Z"
+        }
+      ],
+      "review": "fu-social"
+    },
+    "heldout-100/h-s06": {
+      "name": "Free School Lane",
+      "targets": [
+        "w365877271"
+      ],
+      "cameraBlock": "B565",
+      "note": "Partial overlap. The photo looks back south along the bend. The change from pale stone to red brick with grouped windows identifies the east side, opposite the Corpus wall. The main photo shows wet paving under cloud. The 2014 northward view confirms the dark western wall and narrow kerb in dry conditions, though that side is shaded.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [105.28,104.73],
+        "view": [102.6,94.06],
+        "heading": 345.9,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.391347366571428
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "3ee2086d8637f798b026b3cc66084ff25c9a37c47206f676d6cee9e9e1770885",
+          "elevation": 4.771347366571428,
+          "when": "2026-12-27T18:44:35.128Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The eastern brick courses and pale window surrounds read well. Across the lane, rough recessed panels become flat brick and a strip of flags replaces the narrow gutter. The red brick and pale stone on the east, grey asphalt and yellow lines are convincing. The Corpus wall looks much too red beside them, missing the dark grey and buff variation visible even on the lighter bricks.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

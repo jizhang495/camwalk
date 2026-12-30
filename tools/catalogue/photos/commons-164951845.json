@@ -1,0 +1,128 @@
+{
+  "id": "commons-164951845",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Combined_Colleges_Boathouse,_River_Cam,_Cambridge_-_geograph.org.uk_-_7659637.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7659637"
+  ],
+  "page": 164951845,
+  "photographer": "David Smith",
+  "date": "2023-09-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "d3b4d2acab87118a6b672920aacd9f3ca2e91c98fe5562d92ad8e67649eea81d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/The_Combined_Colleges_Boathouse%2C_River_Cam%2C_Cambridge_-_geograph.org.uk_-_7659637.jpg/960px-The_Combined_Colleges_Boathouse%2C_River_Cam%2C_Cambridge_-_geograph.org.uk_-_7659637.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "highstreets/hu-combined": {
+      "name": "Combined Colleges Boathouse, Logan’s Way, across the Cam",
+      "targets": [
+        "w14022162"
+      ],
+      "context": [
+        "w3875326"
+      ],
+      "cameraBlock": "B431",
+      "note": "From Riverside w3875326 by the Saxon Road junction. Face upstream along edge 0 of w14022162 to frame four bays, workshop and willow. Keep the 2016 structure distinct from the four-college upstream hall.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1541.48,-797.01],
+        "view": [1532.6102447211922,-803.5159542954175],
+        "heading": 306.26,
+        "pitch": 0.029,
+        "vfov": 38.82,
+        "zoom": 2.1777298487885877,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 2.90063060186802
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "e3d4c941c168b3fe21b18fdb78bb61db7b482f91f40da11f024308b86346a18f",
+          "elevation": 1.2806306018680198,
+          "at": "2026-12-29T06:37:54.138Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "109889b98528de2e0cef900b4728e3508015cf1f23442a3957a5c869981f0ea2",
+          "elevation": 1.2806306018680198,
+          "at": "2026-12-29T07:05:49.525Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 2.90063060186802
+        },
+        {
+          "version": "land133",
+          "sha256": "755ec2b6449e50be1c7e1ea6043b48b8101fe7eafa65d9ec8ee382543e4abb3e",
+          "elevation": 1.2806306018680198,
+          "at": "2026-12-29T07:28:08.616Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 2.90063060186802
+        },
+        {
+          "version": "land134",
+          "sha256": "a9499c466c874ff70eb0b0a1db84421d453ee50beefcd9ed16eccd32b2ea78ee",
+          "elevation": 1.2806306018680198,
+          "at": "2026-12-29T07:41:00.378Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 2.90063060186802
+        }
+      ],
+      "review": "hu-combined"
+    },
+    "highstreets/hu-combined-4x": {
+      "name": "Combined Colleges, workshop and forked balcony support, 4×",
+      "targets": [
+        "w14022162"
+      ],
+      "cameraBlock": "B431",
+      "note": "Same bank position as hu-combined. Turn towards the workshop, V support, timber screen and glazing. The westernmost bay may crop.",
+      "parent": "hu-combined",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1541.48,-797.01],
+        "view": [1533.1405223018257,-804.1830824421343],
+        "heading": 310.7,
+        "pitch": 0.049,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 2.90063060186802
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "c99e5f945bad102965c3de089ec383f59b81cbf15d1788bee0549da916101e61",
+          "elevation": 1.2806306018680198,
+          "at": "2026-12-29T06:37:55.031Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "145b5ca9499eedb95031714d76686d349fc29e6463a1c2ee7284dae33ffef6d5",
+          "elevation": 1.2806306018680198,
+          "at": "2026-12-29T07:05:50.414Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 2.90063060186802
+        },
+        {
+          "version": "land133",
+          "sha256": "66adff32610bebf3fbe6698a5002051c101bf7073252720c880723dbd50d978b",
+          "elevation": 1.2806306018680198,
+          "at": "2026-12-29T07:28:09.527Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 2.90063060186802
+        },
+        {
+          "version": "land134",
+          "sha256": "9995f017b5750ff2210d915eb32ee22f146373458cae94432d64b63f566d7820",
+          "elevation": 1.2806306018680198,
+          "at": "2026-12-29T07:41:01.241Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 2.90063060186802
+        }
+      ],
+      "review": "hu-combined"
+    }
+  }
+}

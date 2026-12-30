@@ -1,0 +1,116 @@
+{
+  "id": "commons-104043764",
+  "url": "https://commons.wikimedia.org/wiki/File:-2021-04-19_Victoria_Road,_Cambridge.jpg",
+  "page": 104043764,
+  "photographer": "John Sutton",
+  "date": "2021-04-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "ba84b325a9392c8915f8bc212b1234693e326259878d3386346befab7082d1ee",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a0/-2021-04-19_Victoria_Road%2C_Cambridge.jpg",
+  "width": 1024,
+  "height": 819,
+  "views": {
+    "streets-n/nu02": {
+      "name": "-2021-04-19 Victoria Road, Cambridge",
+      "targets": [
+        "w136647979",
+        "w136023188",
+        "w136632867",
+        "w386808585",
+        "w3994578",
+        "w136651678",
+        "w136651688"
+      ],
+      "cameraBlock": "B356",
+      "note": "From the north pavement looking ENE past the white and gault cottages toward Clare Street. Compare the left blue joinery, pickets and low walls, near kerb and bend, amber Meghna corner at right and St Luke’s spire. Clear April morning with strong shadows on the south side.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-332.82,-1264.44],
+        "view": [-322.4735671325651,-1268.1751475097597],
+        "heading": 70.15,
+        "pitch": 0.0475,
+        "vfov": 35.07,
+        "zoom": 2.428476580913303,
+        "viewSize": [1024,819],
+        "eyeHeight": 1.62,
+        "eyeY": 14.2199616193525
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "a22d57b65c12ea50a0798f3b90b1e961018d0ffcf6904306fccd98a921e66521",
+          "elevation": 12.599961619352499,
+          "at": "2026-12-29T14:30:33.043Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "cef6976072515cddb8c356ccf724a9a92147d58e632e12f09330247506b1cd84",
+          "elevation": 12.599961619352499,
+          "at": "2026-12-29T14:45:20.449Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 14.2199616193525
+        },
+        {
+          "version": "land163",
+          "sha256": "c61f6a6b6b9abd018e6c04b2e9b137d2d2e8637a4998f5c56b341b0990bed6d4",
+          "elevation": 12.599961619352499,
+          "at": "2026-12-29T15:02:29.308Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 14.2199616193525
+        }
+      ],
+      "review": "nu02"
+    },
+    "streets-n/nu02-4x": {
+      "name": "-2021-04-19 Victoria Road, Cambridge · 4×",
+      "targets": [
+        "w136647979",
+        "w430553266",
+        "w136647987",
+        "w430553265",
+        "w136647989",
+        "w386808585"
+      ],
+      "cameraBlock": "B356",
+      "note": "Same stance, centred on (302,418) in the original. Check the blue-trimmed cottage and next porch, boundary finishes, lamp, trees and double yellow lines along the north pavement.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-332.82,-1264.44],
+        "view": [-323.2048663555857,-1269.7831456091008],
+        "heading": 60.939,
+        "pitch": 0.04041,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,819],
+        "eyeHeight": 1.62,
+        "eyeY": 14.2199616193525
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "b9adf52eeb402786adbbf15d6c7803e842d5d880e37a605eb0988c48edc6e883",
+          "elevation": 12.599961619352499,
+          "at": "2026-12-29T14:30:33.923Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "46a2e691fb7c34c143ff6488326ea423b91dcac4285991808939baf93462e6a1",
+          "elevation": 12.599961619352499,
+          "at": "2026-12-29T14:45:21.324Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 14.2199616193525
+        },
+        {
+          "version": "land163",
+          "sha256": "74610ce9daa96c2479f5d5e5288caecdeb9823767bc3366d0f320dfec7b5e74e",
+          "elevation": 12.599961619352499,
+          "at": "2026-12-29T15:02:30.218Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 14.2199616193525
+        }
+      ],
+      "review": "nu02"
+    }
+  }
+}

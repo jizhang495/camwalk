@@ -1,0 +1,277 @@
+{
+  "id": "commons-152691895",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_revisited_(10)_-_geograph.org.uk_-_6713827.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6713827"
+  ],
+  "page": 152691895,
+  "photographer": "Keith Edkins",
+  "date": "2020-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.20100155652236,
+  "lon": 0.13435000859125107,
+  "recordedHeading": 225,
+  "sha256": "9fe6356996570a5ed604b5093d5e1eae5e9f9db406f7bec0c6441c3cd4641885",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Mill_Road_revisited_%2810%29_-_geograph.org.uk_-_6713827.jpg/1280px-Mill_Road_revisited_%2810%29_-_geograph.org.uk_-_6713827.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "photo-first/p033": {
+      "name": "Mill Road revisited (10)",
+      "targets": [
+        "w1530338643",
+        "w135037194",
+        "w135037197"
+      ],
+      "cameraBlock": "B587",
+      "fit": "close",
+      "note": "Face the shops almost squarely from across Mill Road. Put the shared Penguin and Zi's pier just right of centre and fit the outer Zi's corner. The mapped shop widths differ from the signs.",
+      "crop": "contain",
+      "alignment": "The two fascias, shared pier, unequal upper sashes and projecting bay identify both shops. The lamp masks part of Penguin and the roof pitch is barely visible.",
+      "light": "The December 2020 sky is overexposed and the roof reflective. The rendered fronts are in shade with more light inside the displays.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 14
+      },
+      "camera": {
+        "pos": [1166.7,317.9],
+        "view": [1161.100544426746,327.36816229704334],
+        "heading": 210.6,
+        "pitch": 0.085,
+        "vfov": 50.535,
+        "zoom": 1.6256788418517076,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 11.297802569866185
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "adf493354178019ced62fa557bc4b31959f0c5440faa31c7740971cd20b0ba4a",
+          "elevation": 9.677802569866184,
+          "when": "2026-12-27T21:56:33.818Z",
+          "optics": "Optics",
+          "key": "33224148ac7ab7b0176e6863d31908c1deb3927336f99d9cc3a7d07530effe8b",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "3fc85c3cdb97b13640b8a2b6c413b060eca08f617d3a44c2f79048daa153adee",
+          "elevation": 9.677802569866184,
+          "when": "2026-12-28T00:51:33.948Z",
+          "optics": "Optics",
+          "key": "33224148ac7ab7b0176e6863d31908c1deb3927336f99d9cc3a7d07530effe8b",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "adf493354178019ced62fa557bc4b31959f0c5440faa31c7740971cd20b0ba4a",
+          "elevation": 9.677802569866184,
+          "when": "2026-12-28T05:32:31.010Z",
+          "optics": "Optics",
+          "key": "33224148ac7ab7b0176e6863d31908c1deb3927336f99d9cc3a7d07530effe8b",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "3fc85c3cdb97b13640b8a2b6c413b060eca08f617d3a44c2f79048daa153adee",
+          "elevation": 9.677802569866184,
+          "when": "2026-12-28T06:16:40.291Z",
+          "optics": "Optics",
+          "key": "33224148ac7ab7b0176e6863d31908c1deb3927336f99d9cc3a7d07530effe8b",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The two fascias, shared pier, unequal upper sashes and projecting bay identify both shops. The lamp masks part of Penguin and the roof pitch is barely visible. The December 2020 sky is overexposed and the roof reflective. The rendered fronts are in shade with more light inside the displays. The brick, two sign bands, green framing and glazed bays are convincing. Small varied blocks replace large regular flags with narrow inset courses. The central roof is too foreshortened to assess. The revised road remains more uniform than the patched lane outside Penguin and the footway blocks are still too small. White, green and burgundy signage is close. Upper brick is darker brown and shop interiors brighter than in the photo. The pavement is more mauve and mottled. The deeper asphalt is closer to the dark repairs, while the paving beyond the yellow lines remains too mauve.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mismatch",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mismatch",
+            "mixed"
+          ]
+        },
+        "priority": "Check the current pavement at 36 and 36A Mill Road for the larger grey flags and inset bands visible in 2020.",
+        "changed": true,
+        "fit": "close"
+      }
+    },
+    "regional-second/p033": {
+      "name": "Mill Road revisited (10)",
+      "targets": [
+        "w1530338643",
+        "w135037194",
+        "w135037197"
+      ],
+      "cameraBlock": "B587",
+      "fit": "close",
+      "note": "Face the shops almost squarely from across Mill Road. Put the shared Penguin and Zi's pier just right of centre and fit the outer Zi's corner. The mapped shop widths differ from the signs.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1166.7,317.9],
+        "view": [1161.100544426746,327.36816229704334],
+        "heading": 210.6,
+        "pitch": 0.085,
+        "vfov": 50.535,
+        "zoom": 1.6256788418517076,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 11.297802569866185
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "76460bc7b3b4b80b753bb5aa55bd1e77db9ca57963f7c033d22d51b5ddca4bd7",
+          "elevation": 9.677802569866184,
+          "when": "2026-12-28T15:42:48.799Z",
+          "optics": "Optics",
+          "key": "33224148ac7ab7b0176e6863d31908c1deb3927336f99d9cc3a7d07530effe8b",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "c196510092086349d142f2c2e98e02246ced23488335ab48a7ffa056fb972f82",
+          "elevation": 9.677802569866184,
+          "when": "2026-12-28T16:14:59.474Z",
+          "optics": "Optics",
+          "key": "33224148ac7ab7b0176e6863d31908c1deb3927336f99d9cc3a7d07530effe8b",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "Shaded brick median sRGB changed from 61/49/37 to 87/80/75 against 112/109/97 in the photograph. Flags changed from 118/111/113 to 129/127/127 against 153/149/143. The windows remain dark. White paint and lighting preclude absolute calibration."
+      }
+    },
+    "regional-second/p033-shop": {
+      "name": "Mill Road revisited (10)",
+      "targets": [
+        "w1530338643",
+        "w135037194",
+        "w135037197"
+      ],
+      "cameraBlock": "B587",
+      "fit": "close",
+      "note": "Supplementary angle for qualitative review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1167.4,320.3],
+        "view": [1157.7791832214668,325.63290582270974],
+        "heading": 241,
+        "pitch": -0.234,
+        "vfov": 60,
+        "zoom": 1.3290493291983525,
+        "viewSize": [1100,733],
+        "eyeHeight": 1.62,
+        "eyeY": 11.323741098642355
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "7dc3dda42e8d32d4cb5f4b8a68c64aeb5dfc126042e6ceb96ddac2801074c127",
+          "elevation": 9.703741098642354,
+          "when": "2026-12-28T15:55:01.376Z",
+          "optics": "Optics",
+          "key": "c37ce0de5e6107a5e59526b470505368ffa02dc204d24cf0f5ffef1a4f85dd3c",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "87065593099433469796f16ee0a9643ea943e9e0c7aef2bb0b9ee42720d7edcf",
+          "elevation": 9.703741098642354,
+          "when": "2026-12-28T16:15:01.067Z",
+          "optics": "Optics",
+          "key": "c37ce0de5e6107a5e59526b470505368ffa02dc204d24cf0f5ffef1a4f85dd3c",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p033-close": {
+      "name": "Mill Road revisited (10)",
+      "targets": [
+        "w1530338643",
+        "w135037194",
+        "w135037197"
+      ],
+      "cameraBlock": "B587",
+      "fit": "close",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1166.7,317.9],
+        "view": [1161.100544426746,327.36816229704334],
+        "heading": 210.6,
+        "pitch": -0.073,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.297802569866185
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "e5a48892cc816cbe52b476d038ef727d57dcc23d883558a8fe2889dd0add2987",
+          "elevation": 9.677802569866184,
+          "when": "2026-12-28T16:08:57.684Z",
+          "optics": "Optics",
+          "key": "0f69ac880d87bed494b924d9135a197c616f57396b0fccd591ac3b6e9acecbe0",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "d5fd757d5fb088d25a8bc76340c7b41deffd47690181515754347cb66f37be22",
+          "elevation": 9.677802569866184,
+          "when": "2026-12-28T16:15:00.252Z",
+          "optics": "Optics",
+          "key": "0f69ac880d87bed494b924d9135a197c616f57396b0fccd591ac3b6e9acecbe0",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

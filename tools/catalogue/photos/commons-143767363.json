@@ -1,0 +1,53 @@
+{
+  "id": "commons-143767363",
+  "url": "https://commons.wikimedia.org/wiki/File:Garret_Hostel_Lane,_light_and_shade_-_geograph.org.uk_-_6103733.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6103733"
+  ],
+  "page": 143767363,
+  "photographer": "John Sutton",
+  "date": "2019-03-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "30715643242f76923ee9415c64a53e1027d9b3fe57e8c3d72cd14c702d78c813",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Garret_Hostel_Lane%2C_light_and_shade_-_geograph.org.uk_-_6103733.jpg",
+  "width": 731,
+  "height": 1024,
+  "views": {
+    "heldout-100/h-w03-support-1": {
+      "name": "Garret Hostel Lane",
+      "targets": [
+        "w143623494"
+      ],
+      "cameraBlock": "B504-03",
+      "note": "Supporting citation for Garret Hostel Lane (h-w03). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-w03",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-110.76,-233.86],
+        "view": [-121.65,-235.42],
+        "heading": 278.15,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.485500078201294
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "fe064e700c6092b2157454ff92b8c5c6116e3984c140a22c5ce3656316a8779f",
+          "elevation": 2.8655000782012943,
+          "when": "2026-12-27T18:47:39.883Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "commons-128082805",
+  "url": "https://commons.wikimedia.org/wiki/File:Fellows%27_Building,_Christ%27s_College_-_geograph.org.uk_-_4326736.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4326736"
+  ],
+  "page": 128082805,
+  "photographer": "N Chadwick",
+  "date": "2014-12-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "3bd1f7f1e3eeb6a532fd5335f64263d50f5d5058c8ada508e5394bd130febe80",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/82/Fellows%27_Building%2C_Christ%27s_College_-_geograph.org.uk_-_4326736.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "heldout-100/h-e01-support-2": {
+      "name": "Christ's Lane",
+      "targets": [
+        "w3986778"
+      ],
+      "cameraBlock": "B531",
+      "note": "Supporting citation for Christ's Lane (h-e01). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-e01",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [398.28,-171.64],
+        "view": [405.68,-179.78],
+        "heading": 42.27,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.664105506390333
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "992f7fe373823f9c38c8a55256126a142cc9a3f9a30edf8fa3d78e0706863284",
+          "elevation": 5.044105506390333,
+          "when": "2026-12-27T18:47:09.224Z"
+        }
+      ]
+    }
+  }
+}

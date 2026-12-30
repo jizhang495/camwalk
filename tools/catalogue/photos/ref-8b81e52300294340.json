@@ -1,0 +1,37 @@
+{
+  "id": "ref-8b81e52300294340",
+  "url": "https://homes.bidwells.co.uk/properties/cornford-drive-darwin-green/rps_bid-NCA250033/",
+  "photographer": "Bidwells",
+  "views": {
+    "heldout-100/r-n03-support-3": {
+      "name": "Cornford Drive",
+      "targets": [
+        "w1356779688"
+      ],
+      "cameraBlock": "B238",
+      "note": "Supporting citation for Cornford Drive (r-n03). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n03",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-1174.66,-2028.34],
+        "view": [-1167.61,-2036.78],
+        "heading": 39.87,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 16.66635451078415
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "2033c093b3c2f76025e291d49bebddb7eb9f450706f1173e130af8e91a74d00d",
+          "elevation": 15.046354510784148,
+          "when": "2026-12-27T18:45:29.662Z"
+        }
+      ]
+    }
+  }
+}

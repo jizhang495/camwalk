@@ -1,0 +1,37 @@
+{
+  "id": "ref-74a4226d2dd54f65",
+  "url": "https://www.greatercambridgeplanning.org/media/mb3hcw3x/wheeler-street-parson-s-court.pdf#page=1",
+  "photographer": "Greater Cambridge Shared Planning, Wheeler Street and Parson’s Court",
+  "views": {
+    "heldout-100/h-m11-support-1": {
+      "name": "Parsons Court",
+      "targets": [
+        "w3993061"
+      ],
+      "cameraBlock": "B557",
+      "note": "Supporting citation for Parsons Court (h-m11). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-m11",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [150.8,-16.75],
+        "view": [145.01,-26.11],
+        "heading": 328.26,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.100622298717499
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "f71a9808a037d31cb7c13490bb8792949afa9f95da36f78be03571d02f260cc2",
+          "elevation": 4.480622298717499,
+          "when": "2026-12-27T18:48:28.231Z"
+        }
+      ]
+    }
+  }
+}

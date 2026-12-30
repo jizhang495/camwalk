@@ -1,0 +1,211 @@
+{
+  "id": "commons-163350074",
+  "url": "https://commons.wikimedia.org/wiki/File:King%27s_College_Gateway,_Queen%27s_Road_-_geograph.org.uk_-_7527492.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7527492"
+  ],
+  "page": 163350074,
+  "photographer": "Martin Tester",
+  "date": "2023-06-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "db3e61a58d517602267ee3fb0bd1836593b20a2502981aa5060d84b72572e65c",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/King%27s_College_Gateway%2C_Queen%27s_Road_-_geograph.org.uk_-_7527492.jpg/960px-King%27s_College_Gateway%2C_Queen%27s_Road_-_geograph.org.uk_-_7527492.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "courts/ct04": {
+      "name": "King’s College Gateway, Queen’s Road",
+      "targets": [
+        "w37779241",
+        "w164848633",
+        "w12688565"
+      ],
+      "cameraBlock": "G037",
+      "note": "East-north-east from the western Queen’s Road shared path. Align King’s Chapel’s west window, Gibbs’ Building, kerb, the drain crossing and gateway. The archive pin lies too far south. The 1 m height grid suggests the portal near (−365.5,63), slightly south of the path centreline.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-388.07,67.16],
+        "view": [-377.61552050091933,63.738909763934494],
+        "heading": 71.88,
+        "pitch": 0.0897,
+        "vfov": 35.79,
+        "zoom": 2.3763991018506725,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.819122063517571
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "ca87c2b822a9076aad2c6bb27af726c594cd5b7976e77f54e506799015b253aa",
+          "elevation": 2.199122063517571,
+          "at": "2026-12-29T05:21:24.664Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "8408b74452182d2dbb79589b835368a0f2f52dc9dd8943e85ee2f4703939ba18",
+          "elevation": 2.199122063517571,
+          "at": "2026-12-29T05:43:30.764Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 3.819122063517571
+        },
+        {
+          "version": "land130",
+          "sha256": "0cb0b5ed6b404031cc56b7e796a78745557f5a90538ae920ffb7aa4150cea412",
+          "elevation": 2.199122063517571,
+          "at": "2026-12-29T06:02:06.777Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 3.819122063517571
+        }
+      ],
+      "review": "ct04"
+    },
+    "courts/ct04-4x": {
+      "name": "King’s College, Queen’s Road gate, 4×",
+      "targets": [
+        "w37779241",
+        "w164848633",
+        "w12688565"
+      ],
+      "cameraBlock": "G037",
+      "note": "4× control, same photograph and position as ct04. Inspect the raised centre, the three radiating arch heads, alternating ashlar courses, shields and black iron leaves. The gate position and thickness are estimates, retain the path axis.",
+      "parent": "ct04",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-388.07,67.16],
+        "view": [-377.25140762394574,65.17051287996617],
+        "heading": 79.58,
+        "pitch": 0.021,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.819122063517571
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "7f9416ac75212d08a0a747218b67581daf636366d20b3b6488edc11a75eb314d",
+          "elevation": 2.199122063517571,
+          "at": "2026-12-29T05:21:25.629Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "20900fa188f9fb312d8c48026e79badf19dd1f72541fea924d893901c2989d1a",
+          "elevation": 2.199122063517571,
+          "at": "2026-12-29T05:43:43.995Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 3.819122063517571
+        },
+        {
+          "version": "land130",
+          "sha256": "cefef21cb6e7d4ad16cc59a11749b1d325ce68a8a71b6fa70fd513c6397f8028",
+          "elevation": 2.199122063517571,
+          "at": "2026-12-29T06:02:20.117Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 3.819122063517571
+        }
+      ],
+      "review": "ct04"
+    },
+    "courts/ct04-arch": {
+      "name": "King’s meadow gate, bridge approach",
+      "targets": [
+        "w37779241",
+        "w164848633",
+        "w12688565"
+      ],
+      "cameraBlock": "G013",
+      "note": "Supplementary walk or detail control. The credited photo shows the same site from a different angle. Do not count this as a separate reference or grade.",
+      "parent": "ct04",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-374.12,61.99],
+        "view": [-363.16506305301465,62.9846640073789],
+        "heading": 95.188,
+        "pitch": 0.0868,
+        "vfov": 57,
+        "zoom": 1.4132405065273945,
+        "viewSize": [960,600],
+        "eyeHeight": 1.62,
+        "eyeY": 3.5133272069692616
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "ccf4ecf0eb123c2581b8cd5e2bda8e0d75e43e9858f141564e1c90492504c164",
+          "elevation": 1.8933272069692615,
+          "at": "2026-12-29T05:33:21.656Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "3c66863a6afb2d37128cc92a3639116f4dad030c5563f84821c1f2c3ab34d021",
+          "elevation": 1.8933272069692615,
+          "at": "2026-12-29T05:54:54.773Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 3.5133272069692616
+        },
+        {
+          "version": "land130",
+          "sha256": "075e561ba1959a977311a6c6f28b292abcaa13f4fe409d10caf18117d498f26f",
+          "elevation": 1.8933272069692615,
+          "at": "2026-12-29T06:10:57.469Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 3.5133272069692616
+        }
+      ],
+      "review": "ct04-arch"
+    },
+    "courts/ct04-back": {
+      "name": "King’s meadow gate, return to Queen’s Road",
+      "targets": [
+        "w37779241",
+        "w164848633",
+        "w12688565"
+      ],
+      "cameraBlock": "G013",
+      "note": "Supplementary walk or detail control. The credited photo shows the same site from a different angle. Do not count this as a separate reference or grade.",
+      "parent": "ct04",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-360.93,62.33],
+        "view": [-371.88218815970083,63.354487439897866],
+        "heading": 264.656,
+        "pitch": 0.1104,
+        "vfov": 74,
+        "zoom": 1.018277305887066,
+        "viewSize": [960,600],
+        "eyeHeight": 1.62,
+        "eyeY": 3.21720315873623
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "753a728649c121b8368470bedbc9d0699324676576db2e461d3d7f565c8206b7",
+          "elevation": 1.5972031587362299,
+          "at": "2026-12-29T05:33:34.596Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "a5e06a7896fb32901b330b5a123b541c1625d20b64b066193fc03a1491bcc171",
+          "elevation": 1.5972031587362299,
+          "at": "2026-12-29T05:55:08.521Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 3.21720315873623
+        },
+        {
+          "version": "land130",
+          "sha256": "e4be3b51817a245b865a166065f7117018713c0ca9169ce42e88a46d24aa934b",
+          "elevation": 1.5972031587362299,
+          "at": "2026-12-29T06:11:11.510Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 3.21720315873623
+        }
+      ],
+      "review": "ct04-arch"
+    }
+  }
+}

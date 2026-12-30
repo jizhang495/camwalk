@@ -1,0 +1,53 @@
+{
+  "id": "commons-163449768",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge,_Cycles_in_St._Mary%27s_Street_-_geograph.org.uk_-_7534035.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7534035"
+  ],
+  "page": 163449768,
+  "photographer": "Michael Garlick",
+  "date": "2023-07-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "e1bf1fc753e42d68fb8340ba617d4c8258bce59cce2a8d6c8df75df6af63160c",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Cambridge%2C_Cycles_in_St._Mary%27s_Street_-_geograph.org.uk_-_7534035.jpg/960px-Cambridge%2C_Cycles_in_St._Mary%27s_Street_-_geograph.org.uk_-_7534035.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/h-m19-support-2": {
+      "name": "St Mary's Street",
+      "targets": [
+        "w147493298"
+      ],
+      "cameraBlock": "B523",
+      "note": "Supporting citation for St Mary's Street (h-m19). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-m19",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [41.58,-166.91],
+        "view": [52.57,-167.41],
+        "heading": 87.4,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.775241527557373
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "d48288feeb3c3c7bb26c53227692af4eb79ceec2d6af4e0a5616458450e2925a",
+          "elevation": 4.155241527557373,
+          "when": "2026-12-27T18:45:24.360Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "id": "commons-132795057",
+  "url": "https://commons.wikimedia.org/wiki/File:Cranmer_Road_and_the_Selwyn_Diamond_-_geograph.org.uk_-_4893521.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4893521"
+  ],
+  "page": 132795057,
+  "photographer": "HelenK",
+  "date": "2016-04-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.20189823547174,
+  "lon": 0.104392910272836,
+  "recordedHeading": 90,
+  "sha256": "a88e26e3717ab77595ffbdd106c8e4d4627ee1e19ee9666c1d9179b686f9d42a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Cranmer_Road_and_the_Selwyn_Diamond_-_geograph.org.uk_-_4893521.jpg/1280px-Cranmer_Road_and_the_Selwyn_Diamond_-_geograph.org.uk_-_4893521.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "photo-first/p078": {
+      "name": "Cranmer Road and the Selwyn Diamond",
+      "targets": [
+        "w3997772",
+        "w120124328"
+      ],
+      "cameraBlock": "B617-03",
+      "fit": "partial",
+      "note": "Look west from the south kerb near the recorded target. The Diamond and the taller Selwyn range must be on the right. The footpath opening and trees make the distance approximate.",
+      "crop": "contain",
+      "alignment": "The low Diamond, taller rear ranges and path opening on its right give a plausible view despite the recorded bearing conflict. Trees mask the roof.",
+      "light": "April 2016 tree shade darkens the low wall. The game exposes it to direct light. The later Cripps Court addition is outside this comparison.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 4
+      },
+      "camera": {
+        "pos": [-837.3,236.85],
+        "view": [-846.1708906469422,230.3455938680006],
+        "heading": 306.25,
+        "pitch": -0.023,
+        "vfov": 52.192,
+        "zoom": 1.5665860763798691,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 6.972912792785163
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "264974bf7cbe0046134aba55ed296a7b16f58c1169dddb95e6812a0cd72715b3",
+          "elevation": 5.352912792785163,
+          "when": "2026-12-27T21:58:40.025Z",
+          "optics": "Optics",
+          "key": "e8ff959e411c13c361f220df7b1fcd14ac711bda632087afbffb6c7ee987b7fb",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "ddd78c5900eb5a6184ecbbdbd7dfbdefaf0e4c1d5ef1e6991cce9898589314d6",
+          "elevation": 5.352912792785163,
+          "when": "2026-12-28T00:53:17.705Z",
+          "optics": "Optics",
+          "key": "e8ff959e411c13c361f220df7b1fcd14ac711bda632087afbffb6c7ee987b7fb",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "522499a0177958cc6723bdde781bdf00709b54d9a594e9ae5931ba4b0a70cd8d",
+          "elevation": 5.352912792785163,
+          "when": "2026-12-28T05:34:11.758Z",
+          "optics": "Optics",
+          "key": "e8ff959e411c13c361f220df7b1fcd14ac711bda632087afbffb6c7ee987b7fb",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "d540741fde4a1cc1da09dc4ad82c9de67ce86fbb459a118704340e089db33e6b",
+          "elevation": 5.352912792785163,
+          "when": "2026-12-28T06:18:23.394Z",
+          "optics": "Optics",
+          "key": "e8ff959e411c13c361f220df7b1fcd14ac711bda632087afbffb6c7ee987b7fb",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The low Diamond, taller rear ranges and path opening on its right give a plausible view despite the recorded bearing conflict. Trees mask the roof. April 2016 tree shade darkens the low wall. The game exposes it to direct light. The later Cripps Court addition is outside this comparison. The visible Diamond wall has broad, sharply mottled panels with narrow upright windows. The game reverses the pattern with thin brick piers and broad glazing. Asphalt is plausible but lacks broken centre paint and the worn kerb channel. The revised panes vary in reflectivity but remain much wider than the narrow lights between mottled panels in the photo. The low wall's black and pale flecks become buff against dark blue glazing. The grey road reads slightly pinker in game and the crossing path looks much paler. The asphalt is less pink but now darker than the sunlit road, and the brighter reflections still lack the wall’s black and pale flecking.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mismatch"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mismatch",
+            "mismatch"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Check the Cranmer Road face of w120124328 against the narrow windows and mottled solid panels between the trees before repeating glazed bays.",
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p078": {
+      "name": "Cranmer Road and the Selwyn Diamond",
+      "targets": [
+        "w3997772",
+        "w120124328"
+      ],
+      "cameraBlock": "B617-03",
+      "fit": "partial",
+      "note": "Look west from the south kerb near the recorded target. The Diamond and the taller Selwyn range must be on the right. The footpath opening and trees make the distance approximate.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-837.3,236.85],
+        "view": [-846.1708906469422,230.3455938680006],
+        "heading": 306.25,
+        "pitch": -0.023,
+        "vfov": 52.192,
+        "zoom": 1.5665860763798691,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 6.972912792785163
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "94f3602caaa0e54749b34a951a7a008901156ca1c2a814fc2ae983f59e539887",
+          "elevation": 5.352912792785163,
+          "when": "2026-12-28T15:43:02.460Z",
+          "optics": "Optics",
+          "key": "e8ff959e411c13c361f220df7b1fcd14ac711bda632087afbffb6c7ee987b7fb",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "d32e602d522a268cbcc7b74f286e408f4446d09b5d2dd4d5b2a8f9796fd91ee1",
+          "elevation": 5.352912792785163,
+          "when": "2026-12-28T16:15:50.155Z",
+          "optics": "Optics",
+          "key": "e8ff959e411c13c361f220df7b1fcd14ac711bda632087afbffb6c7ee987b7fb",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p078-1x": {
+      "name": "Cranmer Road and the Selwyn Diamond",
+      "targets": [
+        "w3997772",
+        "w120124328"
+      ],
+      "cameraBlock": "B617-03",
+      "fit": "partial",
+      "note": "Look west from the south kerb near the recorded target. The Diamond and the taller Selwyn range must be on the right. The footpath opening and trees make the distance approximate.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-837.3,236.85],
+        "view": [-846.1708906469422,230.3455938680006],
+        "heading": 306.25,
+        "pitch": -0.023,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.972912792785163
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "f5a437b00e51aa4bf53ec6eddbeb22cc8bee0e82876f27bca4098ceb029104ff",
+          "elevation": 5.352912792785163,
+          "when": "2026-12-28T15:43:19.898Z",
+          "optics": "Optics",
+          "key": "dec04b385410433538191dd5453d5d76e385818243d83413473d163f7e9f7595",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "aec5275cc2fca98ff5439c0b369967f8ef5a6dfd34e5e14936e8aaeed2ae3b7e",
+          "elevation": 5.352912792785163,
+          "when": "2026-12-28T16:15:50.892Z",
+          "optics": "Optics",
+          "key": "dec04b385410433538191dd5453d5d76e385818243d83413473d163f7e9f7595",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p078-4x": {
+      "name": "Cranmer Road and the Selwyn Diamond",
+      "targets": [
+        "w3997772",
+        "w120124328"
+      ],
+      "cameraBlock": "B617-03",
+      "fit": "partial",
+      "note": "Look west from the south kerb near the recorded target. The Diamond and the taller Selwyn range must be on the right. The footpath opening and trees make the distance approximate.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-837.3,236.85],
+        "view": [-846.1708906469422,230.3455938680006],
+        "heading": 306.25,
+        "pitch": -0.023,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.972912792785163
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "769cd0e53dbd9dca115077bb09410e16993e21d380dd11a7e14b3bd98d667d60",
+          "elevation": 5.352912792785163,
+          "when": "2026-12-28T15:43:20.540Z",
+          "optics": "Optics",
+          "key": "6c4886ce57e267fc76b5bb655405ebc23b545f6d92ce9ced3a0b425265f166c0",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "928e7903c1ed004fdd8d4929c484edeb7c5b0928b9859e36dce214c62ca108c0",
+          "elevation": 5.352912792785163,
+          "when": "2026-12-28T16:15:51.557Z",
+          "optics": "Optics",
+          "key": "6c4886ce57e267fc76b5bb655405ebc23b545f6d92ce9ced3a0b425265f166c0",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p078-path": {
+      "name": "Cranmer Road and the Selwyn Diamond",
+      "targets": [
+        "w3997772",
+        "w120124328"
+      ],
+      "cameraBlock": "B561-02",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-844.58,227.66],
+        "view": [-853.9085290577207,221.83088809343474],
+        "heading": 302,
+        "pitch": 0.058,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.99712821185589
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "4914f026a35f4cb8b64461e5daaacfdb595eed12d1b4d51c39403b212f8df2a9",
+          "elevation": 5.37712821185589,
+          "when": "2026-12-28T16:09:08.107Z",
+          "optics": "Optics",
+          "key": "faae537176183240051e50a0fedefcd8507f3fd380a7d67378942e6458843579",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "17204ec417c17161df49cc8a9bd7f0994acb9e52186424e7850f881faf4c557a",
+          "elevation": 5.37712821185589,
+          "when": "2026-12-28T16:15:52.286Z",
+          "optics": "Optics",
+          "key": "faae537176183240051e50a0fedefcd8507f3fd380a7d67378942e6458843579",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

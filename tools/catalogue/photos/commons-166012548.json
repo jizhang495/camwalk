@@ -1,0 +1,680 @@
+{
+  "id": "commons-166012548",
+  "url": "https://commons.wikimedia.org/wiki/File:Electrical_Engineering_Division_Building,_West_Cambridge_Site_-_geograph.org.uk_-_7723576.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7723576"
+  ],
+  "page": 166012548,
+  "photographer": "Hugh Venables",
+  "date": "2024-03-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [1280,960],
+  "sha256": "b523ea57d48bffe1970a944f2990b4fdd2a5f51306cdb32d47c43a16c2006d67",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Electrical_Engineering_Division_Building%2C_West_Cambridge_Site_-_geograph.org.uk_-_7723576.jpg/1280px-Electrical_Engineering_Division_Building%2C_West_Cambridge_Site_-_geograph.org.uk_-_7723576.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "entrances/en-graph": {
+      "name": "Cambridge Graphene Centre, west entrance and cycle shelter",
+      "targets": [
+        "w4195927",
+        "w161871538"
+      ],
+      "cameraBlock": "B449",
+      "fit": "partial",
+      "note": "Repeat of p100-fit. Match the signed pier, laboratory and bowed office wing. The vehicles hide part of the threshold.",
+      "authoringOverlap": "The full frontage used this photograph in the earlier p100-fit review. These changes focus on the left entrance and shelter.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1713,-707],
+        "view": [-1702.4806476844067,-710.2160887519501],
+        "heading": 73,
+        "pitch": 0.107,
+        "vfov": 56.7,
+        "zoom": 1.4221064185165369,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 13.673119356632235
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "0667740450fa194c9d8630f381cc604dbb1ae6455c735aa7c187165c84d4423f",
+          "elevation": 12.053119356632234,
+          "at": "2026-12-29T03:36:44.339Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "7f3dbde0b9aa2615ee622944ee9aa97b6d91fe2e275f7a569224836a59bed2e7",
+          "elevation": 12.053119356632234,
+          "at": "2026-12-29T03:48:58.428Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "5e20b04491483022d7036bcd49c94586332d9b940d29e3b5d85cc2cfcc90f6b3",
+          "elevation": 12.053119356632234,
+          "at": "2026-12-29T04:14:13.906Z"
+        }
+      ],
+      "review": "en-graph"
+    },
+    "entrances/en-graph-door": {
+      "name": "Cambridge Graphene Centre, entrance detail",
+      "targets": [
+        "w4195927",
+        "w161871538"
+      ],
+      "cameraBlock": "B449",
+      "fit": "control",
+      "note": "Detail inspection in the forecourt looking at the centre of edge 27. The photograph gives wider context only.",
+      "control": true,
+      "authoringOverlap": "The full frontage used this photograph in the earlier p100-fit review. These changes focus on the left entrance and shelter.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1682.7,-731.8],
+        "view": [-1671.7115865106496,-731.2952535418027],
+        "heading": 92.63,
+        "pitch": 0.033,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 13.114979758262638
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "e9f476dcb85f6bc0e3805a59cb0bc0e022a659219642153ff53f557dffd179d9",
+          "elevation": 11.494979758262637,
+          "at": "2026-12-29T03:36:57.737Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "0e3ddf1f11223f4cb28234572e6f07d0911fb12c3b0fb80b3940a33718c88c7c",
+          "elevation": 11.494979758262637,
+          "at": "2026-12-29T03:48:59.606Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "04faa3ff36fe048e2bae21a8fbc956e4d61977e7d8a4420521803456bc55d083",
+          "elevation": 11.494979758262637,
+          "at": "2026-12-29T04:14:14.802Z"
+        }
+      ],
+      "review": "en-graph"
+    },
+    "entrances/en-graph-cycle": {
+      "name": "Graphene Centre, west cycle shelter and forecourt",
+      "targets": [
+        "w161871538",
+        "w4195927",
+        "w4195855"
+      ],
+      "cameraBlock": "B449",
+      "fit": "control",
+      "note": "Turn left and zoom from en-graph to inspect both measured canopy peaks, their saddle and the hedge. Compare the left edge of the original photograph.",
+      "control": true,
+      "archivePos": [-1709.564,-700.317],
+      "latitude": 52.21029378604379,
+      "longitude": 0.09249372278355905,
+      "recordedHeading": "67",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1713,-707],
+        "view": [-1704.9682149571718,-714.5160115104887],
+        "heading": 46.9,
+        "pitch": 0.018,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 13.673119356632235
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "4b4d88f24cafa1af36804b1b3d7f024e1bb9500f85a446fe68030b211030a3ee",
+          "elevation": 12.053119356632234,
+          "at": "2026-12-29T03:37:19.427Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "c03817393225a953b5c0964270cac5951580aae29af48b6b9a25529f5baa72b5",
+          "elevation": 12.053119356632234,
+          "at": "2026-12-29T03:49:16.236Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "4e34f00517cf0b88f14cf51e2bd4218809f3bef7835905cdf70c39c54f04f660",
+          "elevation": 12.053119356632234,
+          "at": "2026-12-29T04:14:26.975Z"
+        }
+      ],
+      "review": "en-graph"
+    },
+    "streets-k/en-graph": {
+      "name": "Electrical Engineering Division and Cambridge Graphene Centre from J J Thomson Avenue",
+      "targets": [
+        "w4195927"
+      ],
+      "cameraBlock": "B449",
+      "note": "Repeat the land123 west forecourt camera. Partial match on the signed pier, mast and office corner. Check the plant skyline and office band under the canopy.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1713,-707],
+        "view": [-1702.4806476844067,-710.2160887519501],
+        "heading": 73,
+        "pitch": 0.107,
+        "vfov": 56.7,
+        "zoom": 1.4221064185165369,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 13.673115661144259
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "80cbfe600dc56a331fd3f39f9a6cb26d54704ff153fc838ef658027c19df6a28",
+          "elevation": 12.053115661144258,
+          "at": "2026-12-29T12:04:37.259Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "0a80c3a2e6f79ad88589dc8c5fbe08ec20a39fc5477a9e2be47cd9ce371df214",
+          "elevation": 12.053115661144258,
+          "at": "2026-12-29T12:29:56.402Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 13.673115661144259
+        },
+        {
+          "version": "land146",
+          "sha256": "10b42630386e8308fb2b335c8b4c6552840a58059fb5ef69315444a74a74e362",
+          "elevation": 12.053115661144258,
+          "at": "2026-12-29T12:46:35.348Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 13.673115661144259
+        }
+      ],
+      "review": "en-graph"
+    },
+    "streets-k/en-graph-4x": {
+      "name": "Electrical Engineering Division, poolside office and entrance, 4×",
+      "targets": [
+        "w4195927"
+      ],
+      "cameraBlock": "B449",
+      "note": "Same eye, turn towards pixel 880,460 in land123 en-graph. Inspect the two office floors, the W048-A gallery on edge 31 and the canopy opening.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1713,-707],
+        "view": [-1702.0108072135022,-706.5125147169568],
+        "heading": 92.54,
+        "pitch": 0.0808,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 13.673115661144259
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "075edad6fd0ad641d1c878d8be6b269cb8d53cd4b8bd39077907c299e77e903b",
+          "elevation": 12.053115661144258,
+          "at": "2026-12-29T12:04:38.116Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "363286096e8ece7702bbbd465d5a0144607d0f3d40d3a84a8d0cfa06fbcef192",
+          "elevation": 12.053115661144258,
+          "at": "2026-12-29T12:29:57.319Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 13.673115661144259
+        },
+        {
+          "version": "land146",
+          "sha256": "dc50d462929485dfa9c50e978f1c9d45fb40a0a3d3d819c8bb66bcd22df4c8bb",
+          "elevation": 12.053115661144258,
+          "at": "2026-12-29T12:46:36.260Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 13.673115661144259
+        }
+      ],
+      "review": "en-graph"
+    },
+    "photo-first/p100": {
+      "name": "Electrical Engineering Division Building, West Cambridge Site",
+      "targets": [
+        "w624053065",
+        "w4195927"
+      ],
+      "cameraBlock": "B449",
+      "fit": "partial",
+      "note": "Face the mapped west entrance across the service road, with the tall laboratory wing to the left and the office wing returning on the right. The photographed canopy and glazing make the exact entrance uncertain.",
+      "crop": "contain",
+      "alignment": "The shelter at left, taller lab range, glazed link and lower return identify the west forecourt. The camera is farther north in game. The Graphene Centre sign and entrance canopy have no exact counterparts.",
+      "light": "March 2024 sunshine catches the piers while the game frontage is mostly shaded. The comparison concerns the broad opaque surfaces, excluding reflected sky and the uncertain doorway.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 58
+      },
+      "camera": {
+        "pos": [-1708,-721],
+        "view": [-1697.00670090279,-720.6161055362725],
+        "heading": 92,
+        "pitch": 0.078,
+        "vfov": 45,
+        "zoom": 1.852491221153703,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 13.901227822303774
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "1f7afd5ef675e7222c576e65b98838004b3192bdf6ddfa7e5ecb2e02ae7fa98d",
+          "elevation": 12.281227822303773,
+          "when": "2026-12-27T21:59:33.235Z",
+          "optics": "Optics",
+          "key": "e49019f32cbc2cf63096e4473912ef18bad48bafbd9480831ebff3d4061c5692",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "8d3a84de4883fb9b7c195f08ba435290299179851fc1e26cee2ccd9f51e6535a",
+          "elevation": 12.281227822303773,
+          "when": "2026-12-28T00:53:59.950Z",
+          "optics": "Optics",
+          "key": "e49019f32cbc2cf63096e4473912ef18bad48bafbd9480831ebff3d4061c5692",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "1f7afd5ef675e7222c576e65b98838004b3192bdf6ddfa7e5ecb2e02ae7fa98d",
+          "elevation": 12.281227822303773,
+          "when": "2026-12-28T05:34:54.473Z",
+          "optics": "Optics",
+          "key": "e49019f32cbc2cf63096e4473912ef18bad48bafbd9480831ebff3d4061c5692",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "8d3a84de4883fb9b7c195f08ba435290299179851fc1e26cee2ccd9f51e6535a",
+          "elevation": 12.281227822303773,
+          "when": "2026-12-28T06:19:05.701Z",
+          "optics": "Optics",
+          "key": "e49019f32cbc2cf63096e4473912ef18bad48bafbd9480831ebff3d4061c5692",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The shelter at left, taller lab range, glazed link and lower return identify the west forecourt. The camera is farther north in game. The Graphene Centre sign and entrance canopy have no exact counterparts. March 2024 sunshine catches the piers while the game frontage is mostly shaded. The comparison concerns the broad opaque surfaces, excluding reflected sky and the uncertain doorway. The west range has visible brick piers separating panels and glazing. The rendered elevation has uninterrupted horizontal window strips and smooth bands, with fins across the return. The camera shift prevents matching forecourt patches. The revised forecourt strip still lacks an exact counterpart at this angle and the west frontage retains uninterrupted glazing bands in place of the brick piers. Warm yellow brick around blue-grey glazing becomes a nearly uniform cool grey and navy frontage. Shade could darken the elevation but does not explain the loss of warm piers. The darker foreground grey is hard to assess across the camera shift and the shaded frontage still lacks the warm yellow divisions in the photo.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mismatch"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mismatch",
+            "mismatch"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "Check the west range of w4195927 for its yellow-brick piers and glazed divisions. Resolve the canopy location separately from the mapped door.",
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p100": {
+      "name": "Electrical Engineering Division Building, West Cambridge Site",
+      "targets": [
+        "w624053065",
+        "w4195927"
+      ],
+      "cameraBlock": "B449",
+      "fit": "unverified",
+      "note": "Face the mapped west entrance across the service road, with the tall laboratory wing to the left and the office wing returning on the right. The photographed canopy and glazing make the exact entrance uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1708,-721],
+        "view": [-1697.00670090279,-720.6161055362725],
+        "heading": 92,
+        "pitch": 0.078,
+        "vfov": 45,
+        "zoom": 1.852491221153703,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 13.901227822303774
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "7fcc27bcb8142567275008a6dbf8f3ddb8cd6ec13b7493a9d348b29fee8da4a6",
+          "elevation": 12.281227822303773,
+          "when": "2026-12-28T15:43:10.864Z",
+          "optics": "Optics",
+          "key": "e49019f32cbc2cf63096e4473912ef18bad48bafbd9480831ebff3d4061c5692",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "93259af90f846b16c0929eff0f91ce16a01d6597f94f78c283b1cd3bc3d84b11",
+          "elevation": 12.281227822303773,
+          "when": "2026-12-28T16:30:09.334Z",
+          "optics": "Optics",
+          "key": "e49019f32cbc2cf63096e4473912ef18bad48bafbd9480831ebff3d4061c5692",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p100-pool": {
+      "name": "Electrical Engineering Division Building, West Cambridge Site",
+      "targets": [
+        "w624053065",
+        "w4195927"
+      ],
+      "cameraBlock": "B449",
+      "fit": "unverified",
+      "note": "Alternative at original photograph pin for uncertain pool outline",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1709.564,-700.317],
+        "view": [-1699.4384466120232,-704.6150424133821],
+        "heading": 67,
+        "pitch": 0.078,
+        "vfov": 45,
+        "zoom": 1.852491221153703,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 13.566280350625515
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "dd0ca932d84d18ba86fedb994081983aad98e125c6de984be3b27973da15fefd",
+          "elevation": 11.946280350625514,
+          "when": "2026-12-28T15:43:11.544Z",
+          "optics": "Optics",
+          "key": "d7b60f36525f80520d47a31a75ee2bc7f0a8ef506184577fabcf845b47d19f29",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "2deed5e6cfbdd1401a3e2670d9a589ba23da688a1dd2f37edcf72d7bbcb0dbd5",
+          "elevation": 11.946280350625514,
+          "when": "2026-12-28T16:30:10.026Z",
+          "optics": "Optics",
+          "key": "d7b60f36525f80520d47a31a75ee2bc7f0a8ef506184577fabcf845b47d19f29",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p100-1x": {
+      "name": "Electrical Engineering Division Building, West Cambridge Site",
+      "targets": [
+        "w624053065",
+        "w4195927"
+      ],
+      "cameraBlock": "B449",
+      "fit": "unverified",
+      "note": "Face the mapped west entrance across the service road, with the tall laboratory wing to the left and the office wing returning on the right. The photographed canopy and glazing make the exact entrance uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1708,-721],
+        "view": [-1697.00670090279,-720.6161055362725],
+        "heading": 92,
+        "pitch": 0.078,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 13.901227822303774
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "509a0a56705c37134c0ae954808998e73e5bdb9c2fba4acf0102163d78d98aa7",
+          "elevation": 12.281227822303773,
+          "when": "2026-12-28T15:43:40.736Z",
+          "optics": "Optics",
+          "key": "3486c3e1651de266e2a94fc382e6f1f15e748250661b13542211ba8f1cdfaed0",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "13df664989d0a87757ca53bfcfa4b52898d6f91fda85bf90031faacc39714d60",
+          "elevation": 12.281227822303773,
+          "when": "2026-12-28T16:30:10.740Z",
+          "optics": "Optics",
+          "key": "3486c3e1651de266e2a94fc382e6f1f15e748250661b13542211ba8f1cdfaed0",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p100-4x": {
+      "name": "Electrical Engineering Division Building, West Cambridge Site",
+      "targets": [
+        "w624053065",
+        "w4195927"
+      ],
+      "cameraBlock": "B449",
+      "fit": "unverified",
+      "note": "Face the mapped west entrance across the service road, with the tall laboratory wing to the left and the office wing returning on the right. The photographed canopy and glazing make the exact entrance uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1708,-721],
+        "view": [-1697.00670090279,-720.6161055362725],
+        "heading": 92,
+        "pitch": 0.078,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 13.901227822303774
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "d301b87b6bcc3e50e6f0c10c36e0e6dca3411740a7161d65229bbd99f9744fb7",
+          "elevation": 12.281227822303773,
+          "when": "2026-12-28T15:43:41.385Z",
+          "optics": "Optics",
+          "key": "80700bef41f5c584cae27086811765b2ff009b69125d9d1a0c0508da139cfc08",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "fb5089c04c9f2d7e24060d45138ef342033b3d3c85f93002dc6fe3c1ad0960d6",
+          "elevation": 12.281227822303773,
+          "when": "2026-12-28T16:30:11.374Z",
+          "optics": "Optics",
+          "key": "80700bef41f5c584cae27086811765b2ff009b69125d9d1a0c0508da139cfc08",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p100-fit": {
+      "name": "Electrical Engineering Division Building, West Cambridge Site",
+      "targets": [
+        "w624053065",
+        "w4195927"
+      ],
+      "cameraBlock": "B449",
+      "fit": "unverified",
+      "note": "Geometric estimate based on west entrance, lab and triangle.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1713,-707],
+        "view": [-1702.4806476844067,-710.2160887519501],
+        "heading": 73,
+        "pitch": 0.107,
+        "vfov": 56.7,
+        "zoom": 1.4221064185165369,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 13.673119356632235
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "253a3927aaa8c503c2df621466be5ba39aa371564de4cbce1d122c0b8991f278",
+          "elevation": 12.053119356632234,
+          "when": "2026-12-28T15:43:42.218Z",
+          "optics": "Optics",
+          "key": "7f9419b99bfbf86a6badb7ac356497b6bfb1d91b5919e73170ac8eaece18019f",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "10662928542ee735189461988546e058390d2cec5a248d32f5fd796dd3cbd2aa",
+          "elevation": 12.053119356632234,
+          "when": "2026-12-28T16:30:12.110Z",
+          "optics": "Optics",
+          "key": "7f9419b99bfbf86a6badb7ac356497b6bfb1d91b5919e73170ac8eaece18019f",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "Entry canopy and columns, glazing and flower bed. The pose is inferred from the facade."
+      }
+    },
+    "regional-second/p100-door": {
+      "name": "Electrical Engineering Division Building, West Cambridge Site",
+      "targets": [
+        "w624053065",
+        "w4195927"
+      ],
+      "cameraBlock": "B449",
+      "fit": "unverified",
+      "note": "Supplementary angle for qualitative review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1684,-707.7],
+        "view": [-1673.2021009820758,-709.7988989491421],
+        "heading": 79,
+        "pitch": 0.184,
+        "vfov": 60,
+        "zoom": 1.3290493291983525,
+        "viewSize": [1100,733],
+        "eyeHeight": 1.62,
+        "eyeY": 12.99217605829239
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "c52c75571d634cbfc870aa51e47b80a0a710308c345a605f38bf151ccc5e6688",
+          "elevation": 11.37217605829239,
+          "when": "2026-12-28T15:54:53.517Z",
+          "optics": "Optics",
+          "key": "49ee326e3c372f1618792d5ced16aaf2b3b1cf7897cd298f73394d069575b26c",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "23bad1c31acf131a8f7f99266d469a8142b0ff3d28991316f381abe812d3e492",
+          "elevation": 11.37217605829239,
+          "when": "2026-12-28T16:30:12.828Z",
+          "optics": "Optics",
+          "key": "49ee326e3c372f1618792d5ced16aaf2b3b1cf7897cd298f73394d069575b26c",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p100-corner": {
+      "name": "Electrical Engineering Division Building, West Cambridge Site",
+      "targets": [
+        "w624053065",
+        "w4195927"
+      ],
+      "cameraBlock": "B449",
+      "fit": "unverified",
+      "note": "Supplementary angle for qualitative review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-1685,-701],
+        "view": [-1675.989327512821,-707.3093407998615],
+        "heading": 55,
+        "pitch": 0.04,
+        "vfov": 64,
+        "zoom": 1.2279798739277974,
+        "viewSize": [1100,733],
+        "eyeHeight": 1.62,
+        "eyeY": 12.960614790916445
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "a5d5b4a269a4ac378970058f23cadc9b77520cd11b35e866a69a1084fe4b36f7",
+          "elevation": 11.340614790916444,
+          "when": "2026-12-28T15:54:54.184Z",
+          "optics": "Optics",
+          "key": "ceeab5e5cb12edef289a15a811069716c4a9b85c0fd6dee69e3205b9d32f16e9",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "a80fe579c0edba6a478e256570ae44827a61d1bcbe2494a2f4ec58fa53acb87c",
+          "elevation": 11.340614790916444,
+          "when": "2026-12-28T16:30:13.508Z",
+          "optics": "Optics",
+          "key": "ceeab5e5cb12edef289a15a811069716c4a9b85c0fd6dee69e3205b9d32f16e9",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

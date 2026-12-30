@@ -1,0 +1,53 @@
+{
+  "id": "commons-125244218",
+  "url": "https://commons.wikimedia.org/wiki/File:St_John%27s_St_-_geograph.org.uk_-_3977506.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3977506"
+  ],
+  "page": 125244218,
+  "photographer": "N Chadwick",
+  "date": "2014-03-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "89426233cd9121bc060dd7bfede25969d45ec7cd7b3432611c880562663331ba",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/17/St_John%27s_St_-_geograph.org.uk_-_3977506.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "heldout-100/h-n10-support-1": {
+      "name": "St John's Street",
+      "targets": [
+        "w169496345"
+      ],
+      "cameraBlock": "B471",
+      "note": "Supporting citation for St John's Street (h-n10). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-n10",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [55.5,-469.98],
+        "view": [50.02,-460.44],
+        "heading": 209.87,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.944540016638801
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "b8fa5a1c934ff772baf771d5275e05c87153a48398e96e792d098a6b4ee1cba9",
+          "elevation": 3.3245400166388013,
+          "when": "2026-12-27T18:47:59.534Z"
+        }
+      ]
+    }
+  }
+}

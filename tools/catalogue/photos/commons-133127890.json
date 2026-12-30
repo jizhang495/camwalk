@@ -1,0 +1,132 @@
+{
+  "id": "commons-133127890",
+  "url": "https://commons.wikimedia.org/wiki/File:Former_National_Westminster_Bank_-_geograph.org.uk_-_4935544.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4935544"
+  ],
+  "page": 133127890,
+  "photographer": "N Chadwick",
+  "date": "2016-01-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "originalSize": [250,376],
+  "dateSource": "page 133127890 DateTimeOriginal",
+  "sha256": "62adf27ae4ecdf9cad7c74ea1a4722020b740c8e0d951b2d00b9a47604694679",
+  "repoPath": "client/public/benet/taylor.jpg",
+  "width": 250,
+  "height": 376,
+  "views": {
+    "frontages/fr-taylor": {
+      "name": "Corpus Christi College, Taylor Library corner from King’s Parade",
+      "targets": [
+        "w148880401"
+      ],
+      "cameraBlock": "B504-04",
+      "fit": "partial",
+      "note": "Look southeast. Fit the chamfered portal on the right, the adjacent segmental opening, left-hand cropped bay and string above. Estimated position 4.6 m north-northwest of the undirected archive pin. The blue panel covers the clock in this photograph. Retain the current clock and already modelled Bene’t Street bays. Only a narrow strip of Trumpington Street is visible. The tiny source and differences in arch heights limit the vertical fit.",
+      "archivePos": [0.62,19.78],
+      "optics": "Optics",
+      "source": {
+        "dateSource": "page 133127890 DateTimeOriginal"
+      },
+      "camera": {
+        "pos": [-0.5,15.3],
+        "view": [8.498542823773317,21.626628410829717],
+        "heading": 125.11,
+        "pitch": 0.1634,
+        "vfov": 45.72,
+        "zoom": 1.8200611184757245,
+        "viewSize": [750,1128],
+        "eyeHeight": 1.62,
+        "eyeY": 6.399108999624697
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "1507e36e7e64901640a51ac345a095f22ec1ceeb8b287cea91341557055690a1",
+          "elevation": 4.779108999624697,
+          "at": "2026-12-29T04:24:01.494Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "d002316c9d99173802a2885d018137ebd37af18718468683cd63ac75bddc81ec",
+          "elevation": 4.779108999624697,
+          "at": "2026-12-29T04:44:42.257Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "14bc2d96de8468849a22ec9db97c3d1f10857f80061e9aa58efc5ee5cc815023",
+          "elevation": 4.779108999624697,
+          "at": "2026-12-29T05:03:48.339Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.399108999624697
+        },
+        {
+          "version": "land127",
+          "sha256": "23f6dd34f0b633d0ef83732578c524786eb8f6c7308c869359b8ed784f3db017",
+          "elevation": 4.779108999624697,
+          "at": "2026-12-29T05:13:59.281Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 6.399108999624697
+        }
+      ],
+      "review": "fr-taylor"
+    },
+    "frontages/fr-taylor-light": {
+      "name": "Taylor Library, Trumpington Street second bay at 4×",
+      "targets": [
+        "w148880401"
+      ],
+      "cameraBlock": "B504-04",
+      "fit": "control",
+      "note": "Inspection only. Across Trumpington Street from the west side, centre the second bay south of the clock at (11.64, 34.24). Check the lower glass reflections, arch depth and join at 5.23 m to the pixelated upper lights in BenetStreet.tsx. The 2016 image dates only the corner reference. No direct dated photograph establishes this bay’s design, spacing or colour.",
+      "control": true,
+      "archivePos": [0.62,19.78],
+      "optics": "Optics",
+      "source": {
+        "dateSource": "page 133127890 DateTimeOriginal"
+      },
+      "camera": {
+        "pos": [-4.52,30.11],
+        "view": [6.136797966752871,32.83628998747599],
+        "heading": 104.35,
+        "pitch": 0.1554,
+        "vfov": 21.718455,
+        "zoom": 4.000000039440954,
+        "viewSize": [750,1128],
+        "eyeHeight": 1.62,
+        "eyeY": 6.367812102635984
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "81bf9d445f1a34736a1e93648546f49e70b15dd7f7a076669ee3d70616e172e8",
+          "elevation": 4.747812102635984,
+          "at": "2026-12-29T04:24:14.222Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "4caf526af346f3df7b2740869141392ddaa8b1c1101189b4a8ea97380fd06ee0",
+          "elevation": 4.747812102635984,
+          "at": "2026-12-29T04:44:54.603Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "309753224411cd28831804e8577ae61e1ce7036022c9514e129afe6e0b51aa63",
+          "elevation": 4.747812102635984,
+          "at": "2026-12-29T05:03:59.258Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.367812102635984
+        },
+        {
+          "version": "land127",
+          "sha256": "cbf911138cb7bda3b9cd4ed8a22f005803ff94f418ed1bd0e2b047434f0cd839",
+          "elevation": 4.747812102635984,
+          "at": "2026-12-29T05:14:09.846Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 6.367812102635984
+        }
+      ],
+      "review": "fr-taylor"
+    }
+  }
+}

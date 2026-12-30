@@ -1,0 +1,114 @@
+{
+  "id": "commons-163849793",
+  "url": "https://commons.wikimedia.org/wiki/File:Footpath_by_A1134_-_geograph.org.uk_-_7561306.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7561306"
+  ],
+  "page": 163849793,
+  "photographer": "Mr Ignavy",
+  "date": "2023-07-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "10dd051f43f90f70d78397d7289564392bbbb373e539b457517d1204de201946",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Footpath_by_A1134_-_geograph.org.uk_-_7561306.jpg/1280px-Footpath_by_A1134_-_geograph.org.uk_-_7561306.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "cambridgewalks/jx06": {
+      "name": "Footpath by the A1134, Queen’s Road",
+      "targets": [
+        "w23502314",
+        "w862944906",
+        "w95406729",
+        "w26251128"
+      ],
+      "cameraBlock": "G013",
+      "note": "South from just below Garret Hostel Lane. Match the east edge of the flags, the low roadside posts and the canopy over the path. The west shared path is across Queen’s Road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-412.26,-183.37],
+        "view": [-410.90990997512284,-172.4531663507807],
+        "heading": 172.95,
+        "pitch": 0.0418,
+        "vfov": 53.44,
+        "zoom": 1.524334098843135,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.051077488660812
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "2e3e357b6b12b771ca38deffbe0c769d0720a665626d43a2bd175cf999cefa57",
+          "elevation": 2.4310774886608115,
+          "at": "2026-12-29T09:16:10.298Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "2b11c0e1e4b2265648e0ec1b222f525797cb95e85c74c24e519421e8d039f7b6",
+          "elevation": 2.4310774886608115,
+          "at": "2026-12-29T10:20:33.551Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 4.051077488660812
+        },
+        {
+          "version": "land142",
+          "sha256": "f8829062a0022b0fa7d41f041e4147ff1d2830aa420abf91cda2e80a92bed6b4",
+          "elevation": 2.4310774886608115,
+          "at": "2026-12-29T10:33:02.804Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 4.051077488660812
+        }
+      ],
+      "review": "jx06"
+    },
+    "cambridgewalks/jx06-4x": {
+      "name": "Footpath by the A1134, Queen’s Road, 4×",
+      "targets": [
+        "w23502314",
+        "w862944906",
+        "w95406729",
+        "w26251128"
+      ],
+      "cameraBlock": "G013",
+      "note": "Two verges, receding stone path and timber rail. Same stance and photograph, tighter control.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-412.26,-183.37],
+        "view": [-411.7993678089788,-172.37964886891257],
+        "heading": 177.6,
+        "pitch": 0.0039,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.051077488660812
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "fe1a5cc10d6451ef11b1cf1e70f8548cfa81e41f7b94252e6aa1911f0efec697",
+          "elevation": 2.4310774886608115,
+          "at": "2026-12-29T09:16:23.560Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "be8010d8394d51d3356a2be93f361d823c7519840a73116a6d8101e316feb3f7",
+          "elevation": 2.4310774886608115,
+          "at": "2026-12-29T10:20:34.569Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 4.051077488660812
+        },
+        {
+          "version": "land142",
+          "sha256": "8b5a0f2d12a8a2cbad3f9de4801742f9aad54f0f7072f2bf7641b3d704ab56b9",
+          "elevation": 2.4310774886608115,
+          "at": "2026-12-29T10:33:03.867Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 4.051077488660812
+        }
+      ],
+      "review": "jx06"
+    }
+  }
+}

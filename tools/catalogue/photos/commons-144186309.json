@@ -1,0 +1,228 @@
+{
+  "id": "commons-144186309",
+  "url": "https://commons.wikimedia.org/wiki/File:Access_to_an_island_in_the_grounds_of_Darwin_College,_Cambridge_-_geograph.org.uk_-_6151534.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6151534"
+  ],
+  "page": 144186309,
+  "photographer": "Julian Paren",
+  "date": "2019-05-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.200287651109626,
+  "lon": 0.11412116067636223,
+  "recordedHeading": 157,
+  "sha256": "e2d733ba63bd2977d179d965a391c0df4aebf3c7cf89afa54784dc716621e2f5",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Access_to_an_island_in_the_grounds_of_Darwin_College%2C_Cambridge_-_geograph.org.uk_-_6151534.jpg/1280px-Access_to_an_island_in_the_grounds_of_Darwin_College%2C_Cambridge_-_geograph.org.uk_-_6151534.jpg",
+  "width": 1280,
+  "height": 972,
+  "views": {
+    "photo-first/p067": {
+      "name": "Access to an island in the grounds of Darwin College, Cambridge",
+      "targets": [
+        "w740998416",
+        "w143469267"
+      ],
+      "cameraBlock": "B620",
+      "fit": "unverified",
+      "note": "Centre the mapped island footway and tilt down towards the narrow path and stump. The trial shows open water and no comparable sign or canopy. The bank position is uncertain.",
+      "crop": "contain",
+      "alignment": "The nearby island path follows the recorded bearing of 157 degrees. The photo shows no bank, and the stump and sign are absent in the game. Only the path type can be compared, with the exact segment uncertain.",
+      "light": "Deep canopy shade in May 2019 darkens the photographed soil. The game path is in open daylight, which exaggerates the difference.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 35
+      },
+      "camera": {
+        "pos": [-226.2,409.6],
+        "view": [-221.90195758661798,419.72555338797684],
+        "heading": 157,
+        "pitch": -0.105,
+        "vfov": 66.382,
+        "zoom": 1.1730006489183882,
+        "viewSize": [1180,896],
+        "eyeHeight": 1.62,
+        "eyeY": 2.618749740123743
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "fc7353e7d942380eb61f9b24407833669f407acf81376802a2b5df148107cce0",
+          "elevation": 0.9987497401237428,
+          "when": "2026-12-27T21:57:43.754Z",
+          "optics": "Optics",
+          "key": "a53579af0e9ff5b15eb05b31c55f01aa7b2346a55de99dda07fa72afc56e2c10",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "316b81bd5a8286f6c03de85438e78bf9921d72f82fbc136318b7e540739403ba",
+          "elevation": 0.9987497401237428,
+          "when": "2026-12-28T00:52:58.889Z",
+          "optics": "Optics",
+          "key": "a53579af0e9ff5b15eb05b31c55f01aa7b2346a55de99dda07fa72afc56e2c10",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "2e0a21bff7d7f4f83e5c2d81ac20b9c6dd1fe2886a4fd40174ebab14f7848187",
+          "elevation": 0.9987497401237428,
+          "when": "2026-12-28T05:33:55.053Z",
+          "optics": "Optics",
+          "key": "a53579af0e9ff5b15eb05b31c55f01aa7b2346a55de99dda07fa72afc56e2c10",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "7535b797afb38dad90285f9d58d08ff9de900d08419e9e3a2508a26513e8c892",
+          "elevation": 0.9987497401237428,
+          "when": "2026-12-28T06:18:05.934Z",
+          "optics": "Optics",
+          "key": "a53579af0e9ff5b15eb05b31c55f01aa7b2346a55de99dda07fa72afc56e2c10",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The nearby island path follows the recorded bearing of 157 degrees. The photo shows no bank, and the stump and sign are absent in the game. Only the path type can be compared, with the exact segment uncertain. Deep canopy shade in May 2019 darkens the photographed soil. The game path is in open daylight, which exaggerates the difference. The visible approach is a narrow worn earth trail scattered with leaves. The mapped approach has large regular stone flags with straight edges through cut grass. The pale grey-beige flags differ sharply from brown earth even allowing for shade. No buildings are visible in the reference.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mismatch",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mismatch",
+            "mismatch"
+          ]
+        },
+        "priority": "Check the current extent of the island trail on w740998416 before replacing the flags with earth and irregular leafy edges.",
+        "changed": false,
+        "fit": "unverified"
+      }
+    },
+    "regional-second/p067": {
+      "name": "Access to an island in the grounds of Darwin College, Cambridge",
+      "targets": [
+        "w740998416",
+        "w143469267"
+      ],
+      "cameraBlock": "B620",
+      "fit": "unverified",
+      "note": "Centre the mapped island footway and tilt down towards the narrow path and stump. The trial shows open water and no comparable sign or canopy. The bank position is uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-226.2,409.6],
+        "view": [-221.90195758661798,419.72555338797684],
+        "heading": 157,
+        "pitch": -0.105,
+        "vfov": 66.382,
+        "zoom": 1.1730006489183882,
+        "viewSize": [1180,896],
+        "eyeHeight": 1.62,
+        "eyeY": 2.618749740123743
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "a1ca25dfa01cd02d29384d74fa52f0ff40662a3950d1947cd90af440be1d7cec",
+          "elevation": 0.9987497401237428,
+          "when": "2026-12-28T16:00:16.971Z",
+          "optics": "Optics",
+          "key": "a53579af0e9ff5b15eb05b31c55f01aa7b2346a55de99dda07fa72afc56e2c10",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region6",
+          "sha256": "7301680fe7a5c4e38bb71a72b4aa2e8ebca0617d371ebbe21aaa6d242fe92462",
+          "elevation": 0.9987497401237428,
+          "when": "2026-12-28T16:33:36.357Z",
+          "optics": "Optics",
+          "key": "a53579af0e9ff5b15eb05b31c55f01aa7b2346a55de99dda07fa72afc56e2c10",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "Woodland and trail. The field of view opens into the glade sooner than in the photograph."
+      }
+    },
+    "regional-second/p067-turn": {
+      "name": "Access to an island in the grounds of Darwin College, Cambridge",
+      "targets": [
+        "w740998416",
+        "w143469267"
+      ],
+      "cameraBlock": "B620",
+      "fit": "unverified",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-221,421.2],
+        "view": [-225.12067252757504,411.00097759976535],
+        "heading": 338,
+        "pitch": -0.17,
+        "vfov": 69,
+        "zoom": 1.11646769545342,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 2.564999985098838
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "ea3a64e0333f634187d4e2732339c1ecad92116c46d4cd6fbe21552ca00b1da0",
+          "elevation": 0.9449999850988378,
+          "when": "2026-12-28T16:09:02.648Z",
+          "optics": "Optics",
+          "key": "7230ab6c7b1ceb7f58700be934d633eaa30ba654ee56fdc880998a8b90655277",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region6",
+          "sha256": "e8d88a2981431b03338483c7e96214cc1a7be4b23c67f06352c700f14cec67a5",
+          "elevation": 0.9449999850988378,
+          "when": "2026-12-28T16:33:38.025Z",
+          "optics": "Optics",
+          "key": "7230ab6c7b1ceb7f58700be934d633eaa30ba654ee56fdc880998a8b90655277",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

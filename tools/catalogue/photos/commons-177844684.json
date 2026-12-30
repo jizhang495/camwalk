@@ -1,0 +1,72 @@
+{
+  "id": "commons-177844684",
+  "url": "https://commons.wikimedia.org/wiki/File:Bridge_Street,_Cambridge_-_geograph.org.uk_-_8163463.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8163463"
+  ],
+  "page": 177844684,
+  "photographer": "Hugh Venables",
+  "date": "2022-01-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "2edb2616f448caf5142938fcaea953cf5ef1c2e14bb0d370b69b8caf77cfcff6",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Bridge_Street%2C_Cambridge_-_geograph.org.uk_-_8163463.jpg/960px-Bridge_Street%2C_Cambridge_-_geograph.org.uk_-_8163463.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/h-n04": {
+      "name": "Bridge Street",
+      "targets": [
+        "w9042753"
+      ],
+      "cameraBlock": "B471",
+      "note": "Close comparison. Looking northwest from slightly farther back on the left, past No. 66 to the curved corner and crossing. The church and shop corner are clearer in the 2021 and 2026 side views. The shops are in cool shade in the January photograph and in the game. Strong June sun brightens the church in the separate view.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [86.05,-470.85],
+        "view": [79.78,-479.89],
+        "heading": 325.26,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.1771861636638645
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "4e43b10a8b27ede6c766fd21a8eb6e0bee49fd5007a69168975dfc32fdbdf277",
+          "elevation": 3.5571861636638644,
+          "when": "2026-12-27T18:48:33.330Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The lined stucco, sash hoods and courses on the lower church roof read well. Grey asphalt is plausible, but double yellow lines continue across the spot where the photographs show white zigzags and a zebra crossing. The blue-grey café, dusty pink stucco and later mint-green corner agree well. The road is a little blue, and the shaded church roof still reads as muted grey-brown.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "match",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

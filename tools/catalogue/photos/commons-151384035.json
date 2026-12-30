@@ -1,0 +1,53 @@
+{
+  "id": "commons-151384035",
+  "url": "https://commons.wikimedia.org/wiki/File:Down_Saxon_Road_-_geograph.org.uk_-_6583605.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6583605"
+  ],
+  "page": 151384035,
+  "photographer": "John Sutton",
+  "date": "2020-08-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "f0848cfe85c1fa4434a403156d63a1862e05da85de377cf72609804c84de59f0",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Down_Saxon_Road_-_geograph.org.uk_-_6583605.jpg/960px-Down_Saxon_Road_-_geograph.org.uk_-_6583605.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/r-e24-support-1": {
+      "name": "Saxon Road",
+      "targets": [
+        "w3875506"
+      ],
+      "cameraBlock": "B431",
+      "note": "Supporting citation for Saxon Road (r-e24). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e24",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1588.58,-673.1],
+        "view": [1583.21,-682.7],
+        "heading": 330.78,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.435234436690808
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "6a3c7d23f2078154bec06410aac31cc794bba99428fe79bb3f1f19fb21d1bfda",
+          "elevation": 3.815234436690808,
+          "when": "2026-12-27T18:44:38.128Z"
+        }
+      ]
+    }
+  }
+}

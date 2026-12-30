@@ -1,0 +1,269 @@
+{
+  "id": "commons-156941154",
+  "url": "https://commons.wikimedia.org/wiki/File:Lichfield_Road,_scaffolding_coming_down_-_geograph.org.uk_-_7125296.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7125296"
+  ],
+  "page": 156941154,
+  "photographer": "John Sutton",
+  "date": "2022-03-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f1996e3ab329117de202c3805fd64ec9ce321aa06073a4fbcaa356d8732b1336",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Lichfield_Road%2C_scaffolding_coming_down_-_geograph.org.uk_-_7125296.jpg",
+  "width": 1280,
+  "height": 1024,
+  "views": {
+    "landmarks/p045": {
+      "name": "Lichfield Road, scaffolding coming down",
+      "targets": [
+        "w172660692",
+        "w173043303",
+        "w3374384"
+      ],
+      "cameraBlock": "B752",
+      "status": "Photo reference",
+      "reference": "p045",
+      "fit": "close",
+      "note": "Step toward the carriageway to clear the foreground pole and keep the two arched entrances, bay windows and bend aligned. The scaffolding is temporary. The kerb was unavailable so step back slightly.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2058.03,1591.59],
+        "view": [2047.5333563863212,1594.8794487148168],
+        "heading": 252.6,
+        "pitch": 0.043,
+        "vfov": 33,
+        "zoom": 2.590452498044323,
+        "viewSize": [1180,944],
+        "eyeHeight": 1.62,
+        "eyeY": 5.759382666220592
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c118e7874c14229135914d4577094a2425432c1299614db1334f09777860b718",
+          "elevation": 4.139382666220592,
+          "at": "2026-12-28T20:18:11.613Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "43f5059c635814bdc05f46d72798ae497591d0fd55b011538aca1b665439d3e7",
+          "elevation": 4.139382666220592,
+          "at": "2026-12-28T20:23:35.989Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "2bff7f1dc56838786e48fde4b1cf264895c1e65b4dcfe7e0b1536e458023efa6",
+          "elevation": 4.139382666220592,
+          "at": "2026-12-28T20:58:32.434Z"
+        }
+      ],
+      "review": {
+        "observation": "The hip still has less texture than the reference. Both bays lack the photographed curtains, and the entrance arches have a single ring. Those details need shared kit options or bespoke geometry. The older model had similar limitations. No further pair-level changes warranted. These checks cover still frames only."
+      }
+    },
+    "landmarks/p045-1x": {
+      "name": "Lichfield Road, scaffolding coming down",
+      "targets": [
+        "w172660692",
+        "w173043303",
+        "w3374384"
+      ],
+      "cameraBlock": "B752",
+      "status": "Walking control",
+      "reference": "p045",
+      "fit": "close",
+      "note": "Step toward the carriageway to clear the foreground pole and keep the two arched entrances, bay windows and bend aligned. The scaffolding is temporary. The kerb was unavailable so step back slightly.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2058.03,1591.59],
+        "view": [2047.5333563863212,1594.8794487148168],
+        "heading": 252.6,
+        "pitch": 0.043,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.759382666220592
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f89e5cbc928777f8959ab53042225f6f0d510afb57fd0b05c39e84a0c91dd577",
+          "elevation": 4.139382666220592,
+          "at": "2026-12-28T20:18:12.578Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "fa4ab6fe9bcb67e59df656af15eacd0a83be1b2dd5e9290fdda94cfd9edcb69d",
+          "elevation": 4.139382666220592,
+          "at": "2026-12-28T20:23:37.009Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "a80d4c0737d534a65d69bec480ed809c8896bef7536315512aab1b8d705885ff",
+          "elevation": 4.139382666220592,
+          "at": "2026-12-28T20:58:33.481Z"
+        }
+      ]
+    },
+    "landmarks/p045-4x": {
+      "name": "Lichfield Road, scaffolding coming down",
+      "targets": [
+        "w172660692",
+        "w173043303",
+        "w3374384"
+      ],
+      "cameraBlock": "B752",
+      "status": "Zoom control",
+      "reference": "p045",
+      "fit": "close",
+      "note": "Step toward the carriageway to clear the foreground pole and keep the two arched entrances, bay windows and bend aligned. The scaffolding is temporary. The kerb was unavailable so step back slightly.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2058.03,1591.59],
+        "view": [2047.5333563863212,1594.8794487148168],
+        "heading": 252.6,
+        "pitch": 0.043,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.759382666220592
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "866a57fb9c2bef6f60cd3866d7738bf07eee823bfec7e4b4a2b73556e303ac3c",
+          "elevation": 4.139382666220592,
+          "at": "2026-12-28T20:18:13.380Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "0afb1b032351d044f164ee06fa4534b80323535a6472f6c4f863753c7990426b",
+          "elevation": 4.139382666220592,
+          "at": "2026-12-28T20:23:37.939Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "527c77847ceeccb54fa19d9c6fb0d90e79bedfd764294add2621d7a17f815f19",
+          "elevation": 4.139382666220592,
+          "at": "2026-12-28T20:58:34.358Z"
+        }
+      ]
+    },
+    "photo-first/p045": {
+      "name": "Lichfield Road, scaffolding coming down",
+      "targets": [
+        "w3374384"
+      ],
+      "cameraBlock": "B752",
+      "fit": "close",
+      "note": "Step toward the carriageway to clear the foreground pole and keep the two arched entrances, bay windows and bend aligned. The scaffolding is temporary. The kerb was unavailable so step back slightly.",
+      "crop": "contain",
+      "alignment": "The two arched entries, paired bays, hipped corner and bend identify the same houses. Ignore the temporary scaffold.",
+      "light": "Both views light the fronts and shade the return. March has fewer leaves and the game has softer shadows.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 37
+      },
+      "camera": {
+        "pos": [2058.03,1591.59],
+        "view": [2047.5333563863212,1594.8794487148168],
+        "heading": 252.6,
+        "pitch": 0.043,
+        "vfov": 33,
+        "zoom": 2.590452498044323,
+        "viewSize": [1180,944],
+        "eyeHeight": 1.62,
+        "eyeY": 5.759382666220592
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "157ef519b4f9de1fddd301d96463993a734a80997cd57cbc56e31ecbeb2e037b",
+          "elevation": 4.139382666220592,
+          "when": "2026-12-27T22:08:31.851Z",
+          "optics": "Optics",
+          "key": "f9b57359c7d890bab08befb024b46ab2787eb27ffe35f49bccd8cefeb0436251",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "0eecc9491b0f0e478ed308e5437870299e0a4be4360e340a33ccb3e35ee8c2fb",
+          "elevation": 4.139382666220592,
+          "when": "2026-12-28T00:52:10.477Z",
+          "optics": "Optics",
+          "key": "f9b57359c7d890bab08befb024b46ab2787eb27ffe35f49bccd8cefeb0436251",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "55763ebbafea7471840d0d79b553303dbfe981395a4884454100b57c0fe72ecb",
+          "elevation": 4.139382666220592,
+          "when": "2026-12-28T05:33:05.970Z",
+          "optics": "Optics",
+          "key": "f9b57359c7d890bab08befb024b46ab2787eb27ffe35f49bccd8cefeb0436251",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "27508baf5ae45a80a452e310e0866416ce1101390a33037f16e9e1ca5a9a38f8",
+          "elevation": 4.139382666220592,
+          "when": "2026-12-28T06:17:16.628Z",
+          "optics": "Optics",
+          "key": "f9b57359c7d890bab08befb024b46ab2787eb27ffe35f49bccd8cefeb0436251",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The two arched entries, paired bays, hipped corner and bend identify the same houses. Ignore the temporary scaffold. Both views light the fronts and shade the return. March has fewer leaves and the game has softer shadows. The arches and brick scale are credible, though the joints are softer. The hip appears almost smooth with long dark seams in place of fine overlapping tile courses. The asphalt is more mottled. The revised asphalt retains larger mottled patches than the photograph and the hip still lacks the fine rows of tiles. Warm brick and contrasting bay panels read well, though the right panel is less ochre. The roof is paler and pinker. The road is lighter than the footway, reversing their contrast in the photograph. The darker asphalt comes closer to the photographed road but remains cooler and lighter than the adjoining footway.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "mismatch",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "mismatch",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Restore fine horizontal tile courses across the nearest hip and remove the conspicuous long seams.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

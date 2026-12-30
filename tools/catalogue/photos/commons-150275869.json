@@ -1,0 +1,53 @@
+{
+  "id": "commons-150275869",
+  "url": "https://commons.wikimedia.org/wiki/File:Whitte_Building_-_Peterhouse_-_geograph.org.uk_-_6482686.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6482686"
+  ],
+  "page": 150275869,
+  "photographer": "Mr Ignavy",
+  "date": "2017-12-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "667c6be16278646126c99000d6bc1b6da436299cbdfbde310a7e80f9ad62daf2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Whitte_Building_-_Peterhouse_-_geograph.org.uk_-_6482686.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "heldout-100/r-s15-support-1": {
+      "name": "Coe Fen path",
+      "targets": [
+        "w356576063"
+      ],
+      "cameraBlock": "B626",
+      "note": "Supporting citation for Coe Fen path (r-s15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-7.37,441.62],
+        "view": [-12.47,431.88],
+        "heading": 332.36,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.7991877716779774
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "f8a3af13521f4a5548bf6d96d86ede17e6ec631a7f2c97cbbeee06b3b42f716d",
+          "elevation": 2.1791877716779773,
+          "when": "2026-12-27T18:45:54.102Z"
+        }
+      ]
+    }
+  }
+}

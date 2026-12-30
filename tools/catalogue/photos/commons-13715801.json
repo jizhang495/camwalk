@@ -1,0 +1,153 @@
+{
+  "id": "commons-13715801",
+  "url": "https://commons.wikimedia.org/wiki/File:Portugal_Place_-_geograph.org.uk_-_1012119.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1012119"
+  ],
+  "page": 13715801,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-10-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8176a66593c6cbf9d4c0812c895adbbb353d7864ac81761fa42520b2e53bdc39",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Portugal_Place_-_geograph.org.uk_-_1012119.jpg",
+  "width": 483,
+  "height": 640,
+  "views": {
+    "regional-second/hythe": {
+      "name": "Portugal Place",
+      "targets": [
+        "w172401327",
+        "w172401329",
+        "w172401330"
+      ],
+      "cameraBlock": "B454",
+      "note": "Estimated from the white corner at 23, windows and dormers of 22 and 21, and the end of the red brick row. Camera pin is about 17 m too far north. 22A is obscured beyond 23. Strong sun clips white highlights.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [80.5,-615.96],
+        "view": [82.78515065558909,-626.7200226059829],
+        "heading": 11.99,
+        "pitch": 0.1,
+        "vfov": 44.15,
+        "zoom": 1.8920664371470561,
+        "viewSize": [483,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.135999495685101
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "a0b96d049c3bbe0f515c910937f696f7121d6c92c98fd0924cfeb15270e15b61",
+          "elevation": 2.515999495685101,
+          "when": "2026-12-28T15:48:00.209Z",
+          "optics": "Optics",
+          "key": "35f89b25c517209dda591196eea48adaedc14e0d4ebe8fffb6339a8b451f3746",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "b9f5f8516bc12c2ac11ba48160634cc6f11883956065ebefb9da43f4cd01a55d",
+          "elevation": 2.515999495685101,
+          "when": "2026-12-28T16:02:42.654Z",
+          "optics": "Optics",
+          "key": "35f89b25c517209dda591196eea48adaedc14e0d4ebe8fffb6339a8b451f3746",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/hythe-4x": {
+      "name": "Portugal Place",
+      "targets": [
+        "w172401327",
+        "w172401329",
+        "w172401330"
+      ],
+      "cameraBlock": "B454",
+      "note": "Estimated from the white corner at 23, windows and dormers of 22 and 21, and the end of the red brick row. Camera pin is about 17 m too far north. 22A is obscured beyond 23. Strong sun clips white highlights.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [80.5,-615.96],
+        "view": [74.67088809343474,-625.2885290577207],
+        "heading": 328,
+        "pitch": 0.24,
+        "vfov": 21.71845520905751,
+        "zoom": 4.000000000000001,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.135999495685101
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "e32484cc806de6a82c2638fe92420e9de7fb83c5429b82d0b39c169197a81ca3",
+          "elevation": 2.515999495685101,
+          "when": "2026-12-28T15:48:19.042Z",
+          "optics": "Optics",
+          "key": "57b356e6503ea2d5783d61c14995fd965ce7ea941371c2a6de10a19b90299edf",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "e32484cc806de6a82c2638fe92420e9de7fb83c5429b82d0b39c169197a81ca3",
+          "elevation": 2.515999495685101,
+          "when": "2026-12-28T16:02:58.988Z",
+          "optics": "Optics",
+          "key": "57b356e6503ea2d5783d61c14995fd965ce7ea941371c2a6de10a19b90299edf",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/hythe-bay": {
+      "name": "Portugal Place",
+      "targets": [
+        "w172401327",
+        "w172401329",
+        "w172401330"
+      ],
+      "cameraBlock": "B454",
+      "note": "Supplementary angle for qualitative review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [80.5,-615.96],
+        "view": [81.26732121118538,-626.9332045528581],
+        "heading": 4,
+        "pitch": 0.11,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [820,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.135999495685101
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "119d3614fa7e1f10d2494832d7d2994c734a03fc6ab89b336e1c12de35d46355",
+          "elevation": 2.515999495685101,
+          "when": "2026-12-28T15:54:49.837Z",
+          "optics": "Optics",
+          "key": "ace646e178ca8a1dbe661d03fa0828b2fcc43e1ed464fd7a314442c4fcd41ee2",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "608317dcd2cc62a1090f71357a33ab8e2de6e7e400a69f6dc57b58264bfff0ae",
+          "elevation": 2.515999495685101,
+          "when": "2026-12-28T16:03:04.021Z",
+          "optics": "Optics",
+          "key": "ace646e178ca8a1dbe661d03fa0828b2fcc43e1ed464fd7a314442c4fcd41ee2",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "commons-119676276",
+  "url": "https://commons.wikimedia.org/wiki/File:Botanic_House_-_geograph.org.uk_-_3609785.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3609785"
+  ],
+  "page": 119676276,
+  "photographer": "Keith Evans",
+  "date": "2013-08-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "a90fc1532da3d9cf79e13305a8b64b816bc3772b99aecb0da37e87faa401f07d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Botanic_House_-_geograph.org.uk_-_3609785.jpg/960px-Botanic_House_-_geograph.org.uk_-_3609785.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/r-s24": {
+      "name": "Station Road",
+      "targets": [
+        "w134578407"
+      ],
+      "cameraBlock": "B679",
+      "note": "Partial overlap. The photo looks southwest across Hills Road at Botanic House, seen obliquely through trees on the left of the westbound game view. The 2016 junction view also shows the traffic islands and glazed office beyond the signals. August sun and bright clouds reflect strongly in the real glass. The game sees it from farther away at a shallower angle, and the 2016 road view is in winter shade.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [999.3,1002],
+        "view": [988.59,999.48],
+        "heading": 283.24,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.998742541074755
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "7513ef599cb63f2c7908e7acf2e0b1d1154a2a5a8b9cd895ff93870e4d810c3a",
+          "elevation": 8.378742541074754,
+          "when": "2026-12-27T18:45:36.214Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The curved glass grid, narrow vertical strips and silver floor bands are clear, but the panes lose much of the variation from reflections and interiors. Asphalt at the junction looks plausible at this distance. The blue-grey glazing, yellow-green strips and pale bands agree broadly despite more subdued blues in game. The lighting difference prevents a reliable colour check of the road.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "unverified"
+          }
+        }
+      }
+    }
+  }
+}

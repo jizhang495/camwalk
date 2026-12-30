@@ -1,0 +1,149 @@
+{
+  "id": "commons-155491961",
+  "url": "https://commons.wikimedia.org/wiki/File:Petrol_station_on_Histon_Road,_Cambridge_-_geograph.org.uk_-_7000149.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7000149"
+  ],
+  "page": 155491961,
+  "photographer": "David Howard",
+  "date": "2021-10-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "a4e2d097befaff240c4a113d270c5cc11994aa1a338e224134a4061890c35bc9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Petrol_station_on_Histon_Road%2C_Cambridge_-_geograph.org.uk_-_7000149.jpg/1280px-Petrol_station_on_Histon_Road%2C_Cambridge_-_geograph.org.uk_-_7000149.jpg",
+  "width": 1280,
+  "height": 926,
+  "views": {
+    "streets-m/mu01": {
+      "name": "Petrol station on Histon Road, Cambridge",
+      "targets": [
+        "w122106970",
+        "w991563242",
+        "w991563243",
+        "w991563244",
+        "w991563245",
+        "w29208203",
+        "w42871027"
+      ],
+      "cameraBlock": "B301",
+      "note": "Northwest from the paved workshop apron just east of the Histon Road footway. Align the entrance tree, near red-and-white canopy corner and both ends of the low south-facing shopfront. The original camera tag is about 47 m south-southwest. The supermarket corner and the far-right sliver of No. 184 are less certain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-404.35,-1677.1],
+        "view": [-409.7967097152075,-1686.6568485013765],
+        "heading": 330.32,
+        "pitch": 0.078,
+        "vfov": 50.04,
+        "zoom": 1.644039502862524,
+        "viewSize": [1280,926],
+        "eyeHeight": 1.62,
+        "eyeY": 14.933593987822533
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "4dad1818bd4d8f307e8d9eb2a3915df9b993bfcae54bd6428fa2ffdbd40e721e",
+          "elevation": 13.313593987822532,
+          "at": "2026-12-29T13:28:09.762Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "8c04be44580f5f94717e091ec0b9a8d70c10bd687213a8e2614653b28c0fddbc",
+          "elevation": 13.313593987822532,
+          "at": "2026-12-29T14:00:17.172Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 14.933593987822533
+        },
+        {
+          "version": "land158",
+          "sha256": "398648417672737f1fa6a89a6943ffde7fef337a0e9490cb664dcbbd8065d108",
+          "elevation": 13.313593987822532,
+          "at": "2026-12-29T14:09:43.132Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 14.933593987822533
+        },
+        {
+          "version": "land159",
+          "sha256": "97b92ffd26868c3dcc87c87d0a391a22bcb3318a66aba232dfb60f892858e472",
+          "elevation": 13.313593987822532,
+          "at": "2026-12-29T14:18:20.339Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 14.933593987822533
+        },
+        {
+          "version": "land160",
+          "sha256": "c6b161cb061e0c1aa34c05173bbae851670d1085041e0e401923bbdd6b5ae421",
+          "elevation": 13.313593987822532,
+          "at": "2026-12-29T14:26:00.255Z",
+          "script": "0db90032ae83d6b8e3befe5d802dbfe826c8a55c32a049b35b5e17f358855f4c",
+          "lockedEye": 14.933593987822533
+        }
+      ],
+      "review": "mu01"
+    },
+    "streets-m/mu01-4x": {
+      "name": "Petrol station on Histon Road, Cambridge · 4×",
+      "targets": [
+        "w122106970",
+        "w991563242",
+        "w991563243",
+        "w991563244"
+      ],
+      "cameraBlock": "B301",
+      "note": "Same stance. Inspect the fascia return, white columns and soffit above the two pump islands, the openings through the lanes and the dark shopfront beyond. The price pylon lies beyond the right crop.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-404.35,-1677.1],
+        "view": [-408.9900991799137,-1687.0734387049083],
+        "heading": 335.05,
+        "pitch": 0.048,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,926],
+        "eyeHeight": 1.62,
+        "eyeY": 14.933593987822533
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "da94714ec0e89f192bb39089258875c9f7e9567ef5304f0c1373e02d3363d279",
+          "elevation": 13.313593987822532,
+          "at": "2026-12-29T13:28:10.667Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "eb3304aef9961180fbefa7a59e95aa525db7d83553602c5ed290456ba7c7c92b",
+          "elevation": 13.313593987822532,
+          "at": "2026-12-29T14:00:18.160Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 14.933593987822533
+        },
+        {
+          "version": "land158",
+          "sha256": "687ad9c7fd81e4ece160a003f130a171d0b5e104ce6a51ab29296c26a97f2001",
+          "elevation": 13.313593987822532,
+          "at": "2026-12-29T14:09:44.036Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 14.933593987822533
+        },
+        {
+          "version": "land159",
+          "sha256": "734b348dcbdab2eb77310d6bae84f30ad9fdc62dea66cd7f7946ae197a1b802c",
+          "elevation": 13.313593987822532,
+          "at": "2026-12-29T14:18:21.261Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 14.933593987822533
+        },
+        {
+          "version": "land160",
+          "sha256": "320f072f33c42c6098e8515e994a4eaae3c5379badd85f456306e9fd8f89a254",
+          "elevation": 13.313593987822532,
+          "at": "2026-12-29T14:26:01.214Z",
+          "script": "0db90032ae83d6b8e3befe5d802dbfe826c8a55c32a049b35b5e17f358855f4c",
+          "lockedEye": 14.933593987822533
+        }
+      ],
+      "review": "mu01"
+    }
+  }
+}

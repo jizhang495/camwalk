@@ -1,0 +1,70 @@
+{
+  "id": "commons-116446488",
+  "url": "https://commons.wikimedia.org/wiki/File:Wall_to_Tennis_Court_Terrace,_Pembroke_College,_Cambridge.jpg",
+  "page": 116446488,
+  "photographer": "Smb1001",
+  "date": "2022-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "dateSource": "original",
+  "dateOriginal": "2022-03-19 10:32:43",
+  "credit": "Own work",
+  "sha256": "139a5f0d346dfd5e1585748e8f387849b8c97144c14146bc87d244059287276d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Wall_to_Tennis_Court_Terrace%2C_Pembroke_College%2C_Cambridge.jpg/960px-Wall_to_Tennis_Court_Terrace%2C_Pembroke_College%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/h-s17": {
+      "name": "Tennis Court Terrace",
+      "targets": [
+        "w157556181"
+      ],
+      "cameraBlock": "B590-03",
+      "note": "Partial overlap. The photo looks back westwards along the Foundress Court boundary. Its capped brick wall below pale stone is on the left in the eastbound game view. Both views show the sun on the brick and sharp shadows across the asphalt. A cloudy 2019 view confirms the pale wall at the sundial corner.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [236.07,293.29],
+        "view": [246.27,289.17],
+        "heading": 68.01,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.343736066818237
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "03464accca0df07d92f0f4fb6fed8ded2230d52254b93da5977762daedec32df",
+          "elevation": 4.723736066818237,
+          "when": "2026-12-27T18:47:26.108Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The brick courses look plausible but the wall stops early in game, exposing large windows. The reverse view shows yellow lines close to the wall, with paving slabs only at the corner. The pale stone, grey asphalt and yellow lines are close. The game brick looks browner with much brighter mortar and lacks the dark weathering below the coping.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

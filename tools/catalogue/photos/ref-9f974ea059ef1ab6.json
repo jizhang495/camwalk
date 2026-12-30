@@ -1,0 +1,37 @@
+{
+  "id": "ref-9f974ea059ef1ab6",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.2086907,0.1051569&heading=187.52&pitch=-6.30&fov=90&pano=IINoFY8jQO47Crq9GO8M0g",
+  "photographer": "Google Street View",
+  "views": {
+    "heldout-100/r-w24-support-1": {
+      "name": "Cockcroft Place",
+      "targets": [
+        "w3997931"
+      ],
+      "cameraBlock": "B469",
+      "note": "Supporting citation for Cockcroft Place (r-w24). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w24",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-843.84,-521.94],
+        "view": [-845.28,-511.03],
+        "heading": 187.52,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.682386556863785
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "844115fa66e4d611c38a4aacbd229129fa8fa33a4a9da879344bc6c111a0e6c6",
+          "elevation": 6.0623865568637845,
+          "when": "2026-12-27T18:45:45.897Z"
+        }
+      ]
+    }
+  }
+}

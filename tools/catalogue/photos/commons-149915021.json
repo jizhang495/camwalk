@@ -1,0 +1,134 @@
+{
+  "id": "commons-149915021",
+  "url": "https://commons.wikimedia.org/wiki/File:Adams_Rd_-_geograph.org.uk_-_6438003.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6438003"
+  ],
+  "page": 149915021,
+  "photographer": "N Chadwick",
+  "date": "2018-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.206161614425305,
+  "lon": 0.10239901714578073,
+  "recordedHeading": 292,
+  "sha256": "98f5f2ea3424b9a09ca501559b8f4e342338982e5fdb846a71b1e51d39976dcf",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Adams_Rd_-_geograph.org.uk_-_6438003.jpg",
+  "width": 1024,
+  "height": 680,
+  "views": {
+    "photo-first/p077": {
+      "name": "Adams Rd",
+      "targets": [
+        "w143413288"
+      ],
+      "cameraBlock": "B488",
+      "fit": "partial",
+      "note": "Step about 0.6 m toward the carriageway to make the north kerb nearly vertical at the right edge. The Adams Road vanishing point already fits. Hedges conceal the driveways.",
+      "crop": "contain",
+      "alignment": "The Adams Road sightline and right kerb agree. Hedges, parked cars and tree cover prevent dependable house or roof pairing.",
+      "light": "Wet asphalt reflects an overcast October sky in 2018. The game is dry and shows the later Greenway treatment documented in adamsCycleStreet.ts.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 3
+      },
+      "camera": {
+        "pos": [-1027.51,-262.96],
+        "view": [-1038.3494868833184,-261.0876955091736],
+        "heading": 260.2,
+        "pitch": -0.015,
+        "vfov": 44.163,
+        "zoom": 1.8914502820275645,
+        "viewSize": [1180,784],
+        "eyeHeight": 1.62,
+        "eyeY": 8.292325801551346
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "1771f25367bc5ed30f8dbd2e67f94595b66240e8ef9336e74244206495f1f180",
+          "elevation": 6.672325801551346,
+          "when": "2026-12-27T22:07:41.027Z",
+          "optics": "Optics",
+          "key": "887926e1d963049264d19721d4500357c5c2ccc1b605d1fb3fb28b04b36c0e29",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "443c3da489fb486f57a3b9f3f1da0276c86b301e7327dfca764eeddf53491cbc",
+          "elevation": 6.672325801551346,
+          "when": "2026-12-28T00:53:15.192Z",
+          "optics": "Optics",
+          "key": "887926e1d963049264d19721d4500357c5c2ccc1b605d1fb3fb28b04b36c0e29",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "aebd6dd4a50a3bc71a36a10d4178aae279593bc468f7e13912904de796cf9573",
+          "elevation": 6.672325801551346,
+          "when": "2026-12-28T05:34:10.013Z",
+          "optics": "Optics",
+          "key": "887926e1d963049264d19721d4500357c5c2ccc1b605d1fb3fb28b04b36c0e29",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "077994931864196cc627207ce6658b627b628c1c0b891fd692b80b5762e5da69",
+          "elevation": 6.672325801551346,
+          "when": "2026-12-28T06:18:21.656Z",
+          "optics": "Optics",
+          "key": "887926e1d963049264d19721d4500357c5c2ccc1b605d1fb3fb28b04b36c0e29",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "The Adams Road sightline and right kerb agree. Hedges, parked cars and tree cover prevent dependable house or roof pairing. Wet asphalt reflects an overcast October sky in 2018. The game is dry and shows the later Greenway treatment documented in adamsCycleStreet.ts. Both show fine asphalt along road and footways. The continuous new surface and double lines lack the earlier patching, parking bays and jointed kerb edge. The revised asphalt keeps its even grain and continuous edge lines, unlike the patched surface and parking bays in 2018. The vivid red carriageway differs from the photograph's neutral grey even away from wet highlights. This is a historical difference consistent with 2026 resurfacing, with no evidence to revert the red. The darker red is less vivid but still differs from the wet grey road photographed before resurfacing.",
+        "before": {
+          "material": "mixed",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mismatch"
+          ]
+        },
+        "priority": "",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

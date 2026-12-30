@@ -1,0 +1,53 @@
+{
+  "id": "commons-13172415",
+  "url": "https://commons.wikimedia.org/wiki/File:Blinco_Grove_-_geograph.org.uk_-_631647.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/631647"
+  ],
+  "page": 13172415,
+  "photographer": "RichTea",
+  "date": "2007-12-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "863ca81ab223fc7954fdc0c307c40a8ded0167ad53f678fe3c64937a55c5947c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Blinco_Grove_-_geograph.org.uk_-_631647.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "heldout-100/r-s07-support-1": {
+      "name": "Blinco Grove",
+      "targets": [
+        "w3811741"
+      ],
+      "cameraBlock": "B771",
+      "note": "Supporting citation for Blinco Grove (r-s07). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s07",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1505.96,2040.93],
+        "view": [1516.23,2036.99],
+        "heading": 69.01,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 10.66937321841717
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "9e5f46794cb81874b5750d0cc17b7b0dba51dcc721fa3ea65a2e603adc74c0ca",
+          "elevation": 9.04937321841717,
+          "when": "2026-12-27T18:46:58.739Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "commons-13748317",
+  "url": "https://commons.wikimedia.org/wiki/File:Looking_north_along_Gough_Way_-_geograph.org.uk_-_1049318.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1049318"
+  ],
+  "page": 13748317,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-10-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "992fbb43e8f90a289f2ae9eef17498d6388fd5dc60167bbc4800e137e01dbde2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Looking_north_along_Gough_Way_-_geograph.org.uk_-_1049318.jpg",
+  "width": 640,
+  "height": 466,
+  "views": {
+    "heldout-100/r-w13-support-3": {
+      "name": "Penarth Place",
+      "targets": [
+        "w3997851"
+      ],
+      "cameraBlock": "B607",
+      "note": "Supporting citation for Penarth Place (r-w13). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w13",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-1571.01,354.2],
+        "view": [-1581.59,351.19],
+        "heading": 285.88,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.213855946362021
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "2e2166358c85082d0219b40bb73350a622d32ce1ca603ceacdd65d629592b5fa",
+          "elevation": 5.593855946362021,
+          "when": "2026-12-27T18:48:42.794Z"
+        }
+      ]
+    }
+  }
+}

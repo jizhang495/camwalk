@@ -1,0 +1,72 @@
+{
+  "id": "commons-163108004",
+  "url": "https://commons.wikimedia.org/wiki/File:New_houses_in_Darwin_Green_-_geograph.org.uk_-_7507381.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7507381"
+  ],
+  "page": 163108004,
+  "photographer": "Hugh Venables",
+  "date": "2023-06-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "2bbf314ee30e7f0fad24f68d6bcce9eb1a9ceb575a819654608c6dc508a53cae",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/New_houses_in_Darwin_Green_-_geograph.org.uk_-_7507381.jpg/960px-New_houses_in_Darwin_Green_-_geograph.org.uk_-_7507381.jpg",
+  "width": 960,
+  "height": 662,
+  "views": {
+    "heldout-100/r-n03": {
+      "name": "Cornford Drive",
+      "targets": [
+        "w1356779688"
+      ],
+      "cameraBlock": "B238",
+      "note": "No verified common surface. The game faces northeast towards Henslow Crescent. All three construction views are tagged about 85 m northwest, with no identifiable common corner or reliable heading. The June images show clear sun and hard shadows. The December view shows an unfinished row with empty windows.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-1174.66,-2028.34],
+        "view": [-1167.61,-2036.78],
+        "heading": 39.87,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 16.66635451078415
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "2033c093b3c2f76025e291d49bebddb7eb9f450706f1173e130af8e91a74d00d",
+          "elevation": 15.046354510784148,
+          "when": "2026-12-27T18:45:29.662Z"
+        }
+      ],
+      "review": {
+        "fit": "none",
+        "material": "unverified",
+        "colour": "unverified",
+        "observation": "The photos show a run of street-facing gables and an unfinished road. The game has long eaves on the left and asphalt between kerbs, with no confirmed plot in common. The game and the Bidwells listing both have buff and red brick under dark roofs. The advertised house has dormers, green windows and a view over allotments. Its position on this stretch is uncertain, so I cannot verify the colour of the sampled façades.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "unverified",
+            "colour": "unverified"
+          }
+        }
+      }
+    }
+  }
+}

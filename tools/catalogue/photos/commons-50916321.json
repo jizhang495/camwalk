@@ -1,0 +1,122 @@
+{
+  "id": "commons-50916321",
+  "url": "https://commons.wikimedia.org/wiki/File:15,_Trinity_Street.jpg",
+  "page": 50916321,
+  "photographer": "Magnus Manske",
+  "date": "2016-08-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "69600c5beebae384573a3973293cea8262bfc075ef8ccb8b33d802a00fbf5868",
+  "repoPath": "client/public/trinity/15.jpg",
+  "width": 960,
+  "height": 1283,
+  "views": {
+    "highstreets/hu-tr15": {
+      "name": "15 Trinity Street from the west pavement",
+      "targets": [
+        "w1288648582"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "Fit the two sash tiers, three lower arches and left entrance. The street is narrow, so the bottom corners may clip. Coast is historical. The Hobbsons arrival does not date the shopfront.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [49.4,-298.17],
+        "view": [60.341730988288916,-299.30071790465973],
+        "heading": 84.1,
+        "pitch": 0.484,
+        "vfov": 94.6,
+        "zoom": 0.7080689651325958,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.648046327293345
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "884d4fbc5fcf6ad1a66b30a60b94a3043472cff275a344d845dde18832c2b32f",
+          "elevation": 4.028046327293345,
+          "at": "2026-12-29T06:31:45.948Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "36222b1eaa871455dff2898af6f7905d5840e10931da452da5482a6de8299ca2",
+          "elevation": 4.028046327293345,
+          "at": "2026-12-29T07:00:15.175Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.648046327293345
+        },
+        {
+          "version": "land133",
+          "sha256": "d3c842485d1e42be9371e4d13a61e6a0d5666b2b49dd04491b9428671dc7c663",
+          "elevation": 4.028046327293345,
+          "at": "2026-12-29T07:21:48.529Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.648046327293345
+        },
+        {
+          "version": "land134",
+          "sha256": "2ce297443f586f39c2106a0ee7220f5fc0e1944db5bc2e090d292c5c1d0ba2ae",
+          "elevation": 4.028046327293345,
+          "at": "2026-12-29T07:37:59.702Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 5.648046327293345
+        }
+      ],
+      "review": "hu-tr15"
+    },
+    "highstreets/hu-tr15-4x": {
+      "name": "Trinity Street 15 · Left pediment and fanlight · 4×",
+      "targets": [
+        "w1288648582"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "Check the fanlight, projecting hood and doorway reveal just south of No. 16. The cream lamp on the neighbouring façade is a separate feature.",
+      "parent": "hu-tr15",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [49.4,-298.17],
+        "view": [58.968235094681866,-303.5966819671783],
+        "heading": 60.44,
+        "pitch": 0.29061,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.648046327293345
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "07fed0a44615a57baf5480af89334389b78c91e3e0393fd8977fc377f0f5bd83",
+          "elevation": 4.028046327293345,
+          "at": "2026-12-29T06:32:04.719Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "e90907a903cc9385951cc3b749d6d06acfd806fef79f90673714fa11c5e5edcb",
+          "elevation": 4.028046327293345,
+          "at": "2026-12-29T07:00:30.078Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.648046327293345
+        },
+        {
+          "version": "land133",
+          "sha256": "cdd2d7334c2175ca1fd62899798f68dbe52dfe4992f2dae20545428740a68485",
+          "elevation": 4.028046327293345,
+          "at": "2026-12-29T07:22:01.330Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.648046327293345
+        },
+        {
+          "version": "land134",
+          "sha256": "9d713b70546c2628739d848f4b99f037fb802012a29354554e4aeba84647d6fa",
+          "elevation": 4.028046327293345,
+          "at": "2026-12-29T07:38:12.877Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 5.648046327293345
+        }
+      ],
+      "review": "hu-tr15"
+    }
+  }
+}

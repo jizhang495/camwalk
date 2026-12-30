@@ -1,0 +1,273 @@
+{
+  "id": "commons-136929923",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_University_Library_-_geograph.org.uk_-_5382272.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5382272"
+  ],
+  "page": 136929923,
+  "photographer": "N Chadwick",
+  "date": "2017-01-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.20562246114009,
+  "lon": 0.10734879953791591,
+  "recordedHeading": 157,
+  "sha256": "bd458d6e72a5da3d4b25004fb77dd8685d78c4db000d540f9addac19b5de1ba6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/96/Cambridge_University_Library_-_geograph.org.uk_-_5382272.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "photo-first/p093": {
+      "name": "Cambridge University Library",
+      "targets": [
+        "w133762462",
+        "r1950099"
+      ],
+      "cameraBlock": "B538-05",
+      "fit": "partial",
+      "note": "Face the north wall of the library extension from near Burrell’s Walk. The spacing of the barred windows and the cornice set the distance. The exact bay behind the trees is uncertain.",
+      "crop": "contain",
+      "alignment": "The library’s barred basement row, twin upper rows and continuous cornice register. Winter branches prevent an exact bay match.",
+      "light": "Both north faces are shaded. The January 2017 sky is much brighter and the pale stone bands also look cooler, limiting a direct tint correction.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 42
+      },
+      "camera": {
+        "pos": [-699.35,-192.6],
+        "view": [-699.4459918904821,-181.6004188462941],
+        "heading": 180.5,
+        "pitch": 0.237,
+        "vfov": 42.1,
+        "zoom": 1.9937529886027405,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 4.605749697387226
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "eebc2eb4e52a87dbc5e9b3fac55ed7f2f08242f403a0704d1f63f51b8354bcc8",
+          "elevation": 2.9857496973872255,
+          "when": "2026-12-27T21:59:07.990Z",
+          "optics": "Optics",
+          "key": "7eb5b63bab5de75aa9b2e3aff0553d5d98c3020b11df45398efe12fb999e01c2",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "39aa58ff90fe58b9cac2da6c6984207fff833d43b475bf6fb6a956768d55675d",
+          "elevation": 2.9857496973872255,
+          "when": "2026-12-28T00:53:49.203Z",
+          "optics": "Optics",
+          "key": "7eb5b63bab5de75aa9b2e3aff0553d5d98c3020b11df45398efe12fb999e01c2",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "eebc2eb4e52a87dbc5e9b3fac55ed7f2f08242f403a0704d1f63f51b8354bcc8",
+          "elevation": 2.9857496973872255,
+          "when": "2026-12-28T05:34:43.796Z",
+          "optics": "Optics",
+          "key": "7eb5b63bab5de75aa9b2e3aff0553d5d98c3020b11df45398efe12fb999e01c2",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "39aa58ff90fe58b9cac2da6c6984207fff833d43b475bf6fb6a956768d55675d",
+          "elevation": 2.9857496973872255,
+          "when": "2026-12-28T06:18:55.803Z",
+          "optics": "Optics",
+          "key": "7eb5b63bab5de75aa9b2e3aff0553d5d98c3020b11df45398efe12fb999e01c2",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The library’s barred basement row, twin upper rows and continuous cornice register. Winter branches prevent an exact bay match. Both north faces are shaded. The January 2017 sky is much brighter and the pale stone bands also look cooler, limiting a direct tint correction. Brick piers, stone courses and fine lower grilles are convincing at this distance. The photographed recessed panels between window rows have finer patterned work and a more strongly articulated base. The revised path beneath the library darkens without changing the brick piers or restoring the finer panels between window rows. The rendered brick reads red-brown against a muted grey-mauve wall in the photograph. Cornice and plinth also look darker and more tan. The narrow verge is too obstructed to judge. The cooler strip below the plinth is largely hidden in the photo and the shaded wall remains redder than the photographed grey-mauve.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "Check the north elevation of r1950099 against another shaded reference before adjusting the brick and stone together.",
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p093": {
+      "name": "Cambridge University Library",
+      "targets": [
+        "w133762462",
+        "r1950099"
+      ],
+      "cameraBlock": "B538-05",
+      "fit": "partial",
+      "note": "Face the north wall of the library extension from near Burrell’s Walk. The spacing of the barred windows and the cornice set the distance. The exact bay behind the trees is uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-699.35,-192.6],
+        "view": [-699.4459918904821,-181.6004188462941],
+        "heading": 180.5,
+        "pitch": 0.237,
+        "vfov": 42.1,
+        "zoom": 1.9937529886027405,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 4.605749697387226
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "65758978150d7e00db0ced5c4fb128da9d9ffeb2ff2d74217e7ffd43593442bd",
+          "elevation": 2.9857496973872255,
+          "when": "2026-12-28T15:43:06.427Z",
+          "optics": "Optics",
+          "key": "7eb5b63bab5de75aa9b2e3aff0553d5d98c3020b11df45398efe12fb999e01c2",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "d25d2367fcbdf3ceaaa907e50d6d70a65ea56508da4101c5637ef6edf801c647",
+          "elevation": 2.9857496973872255,
+          "when": "2026-12-28T16:02:02.229Z",
+          "optics": "Optics",
+          "key": "7eb5b63bab5de75aa9b2e3aff0553d5d98c3020b11df45398efe12fb999e01c2",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "On five shaded library piers the screen-space CIEDE2000 difference fell from 12.89 to 6.42, or from 5.46 to 2.67 using the stone as a local control. The wall remains darker than the photographed winter view. Tree cover differs."
+      }
+    },
+    "regional-second/p093-1x": {
+      "name": "Cambridge University Library",
+      "targets": [
+        "w133762462",
+        "r1950099"
+      ],
+      "cameraBlock": "B538-05",
+      "fit": "partial",
+      "note": "Face the north wall of the library extension from near Burrell’s Walk. The spacing of the barred windows and the cornice set the distance. The exact bay behind the trees is uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-699.35,-192.6],
+        "view": [-699.4459918904821,-181.6004188462941],
+        "heading": 180.5,
+        "pitch": 0.237,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.605749697387226
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "22caddbce1270d62c2715f705e4cb1688bdf2aaabe6f19c9af9f99b065cfd31e",
+          "elevation": 2.9857496973872255,
+          "when": "2026-12-28T15:43:33.987Z",
+          "optics": "Optics",
+          "key": "f6eefe5236bdab4f91a71e04c247bd9805c56b4b6e67d6afd58b735d3d620a55",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "54ed0ec627e35005594853382bf57b64f14246554311af48b892ada2e51dc288",
+          "elevation": 2.9857496973872255,
+          "when": "2026-12-28T16:02:30.116Z",
+          "optics": "Optics",
+          "key": "f6eefe5236bdab4f91a71e04c247bd9805c56b4b6e67d6afd58b735d3d620a55",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p093-4x": {
+      "name": "Cambridge University Library",
+      "targets": [
+        "w133762462",
+        "r1950099"
+      ],
+      "cameraBlock": "B538-05",
+      "fit": "partial",
+      "note": "Face the north wall of the library extension from near Burrell’s Walk. The spacing of the barred windows and the cornice set the distance. The exact bay behind the trees is uncertain.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-699.35,-192.6],
+        "view": [-699.4459918904821,-181.6004188462941],
+        "heading": 180.5,
+        "pitch": 0.237,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.605749697387226
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "84bf019d84ca79024e0076bbfc6e46ddea93b9f428d065da08491f136e1a3a56",
+          "elevation": 2.9857496973872255,
+          "when": "2026-12-28T15:43:34.653Z",
+          "optics": "Optics",
+          "key": "55d1866ed8226a698fe425fb234f2a45878d777b628629edec786ff4c995d88e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "b471fa5fb71244807bfe18c37c5f5d304fa45186d5a0f1df5ceb2f9165d5321c",
+          "elevation": 2.9857496973872255,
+          "when": "2026-12-28T16:02:30.785Z",
+          "optics": "Optics",
+          "key": "55d1866ed8226a698fe425fb234f2a45878d777b628629edec786ff4c995d88e",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

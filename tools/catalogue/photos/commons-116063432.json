@@ -1,0 +1,67 @@
+{
+  "id": "commons-116063432",
+  "url": "https://commons.wikimedia.org/wiki/File:Willow_House,_Conduit_Head_Road,_Cambridge.jpg",
+  "page": 116063432,
+  "photographer": "Smb1001",
+  "date": "2022-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "originalSize": [960,720],
+  "sha256": "23ead722051f2c83adccf80d54c7840a79b5a3ff6ebdc86400ab174f0a191921",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Willow_House%2C_Conduit_Head_Road%2C_Cambridge.jpg/960px-Willow_House%2C_Conduit_Head_Road%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "architecture/a10": {
+      "name": "Willow House, Conduit Head Road, Cambridge",
+      "targets": [
+        "w334571165",
+        "w4195877"
+      ],
+      "cameraBlock": "B357-04",
+      "fit": "close",
+      "note": "Looking southwest from the road side at the black-framed north entrance. Align five narrow upper casements, the flat parapet and entrance behind the Willow House sign. The photo geotag is across the street at an unrelated house. Use regional/places/conduitWest.ts for this subject.",
+      "archivePos": [-1863.914,-1175.135],
+      "geotagShiftMetres": 24.17,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1884.38,-1162.27],
+        "view": [-1890.5819581503379,-1153.1850830988137],
+        "heading": 214.32,
+        "pitch": 0.0236,
+        "vfov": 44.33,
+        "zoom": 1.8835655910119093,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.268130692839623
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "f8802db97d59df143472a0f4a5e1a501c574ac5d3bd86439a8684bade95b378f",
+          "elevation": 11.648130692839622,
+          "at": "2026-12-28T23:12:43.217Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "0db016df9db4f5d23c6fc0464ff5b520440f787a6bcad84b5d99d1db5775fb84",
+          "elevation": 11.648130692839622,
+          "at": "2026-12-28T23:25:52.235Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "5d8e6ff3639070da8de9c02beecc6067d941ff556ba85f7f276e0782ca53d183",
+          "elevation": 11.648130692839622,
+          "at": "2026-12-28T23:33:01.423Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "d810107f7ab345e27a5f0efa7fd8debf49d6976d5fc7bd3973d265fb7772f0f1",
+          "elevation": 11.648130692839622,
+          "at": "2026-12-29T00:29:48.639Z"
+        }
+      ],
+      "review": "a10"
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "commons-166749621",
+  "url": "https://commons.wikimedia.org/wiki/File:Bridge_over_Hobson%27s_Conduit_-_geograph.org.uk_-_7780696.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7780696"
+  ],
+  "page": 166749621,
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "c0a8a495eb016abab77ad57ae56d29e68aef924e6f871a808eba075472af9107",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Bridge_over_Hobson%27s_Conduit_-_geograph.org.uk_-_7780696.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-n/nu09": {
+      "name": "Bridge over Hobson's Conduit",
+      "targets": [
+        "w682249275",
+        "w682249274",
+        "w138142288",
+        "w784275647",
+        "w27048297",
+        "w3998385"
+      ],
+      "cameraBlock": "B712",
+      "note": "Looking just east of north from the public west-bank footway at the private Main Walk crossing. Check the receding pointed fence on the left, iron deck and east-bank brick pier. Lens and rail dimensions estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [409.08,1198.4],
+        "view": [410.4110345091392,1187.4808266276482],
+        "heading": 6.95,
+        "pitch": -0.115,
+        "vfov": 27.8,
+        "zoom": 3.1006244995790775,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 7.015238230228428
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "32496b44050cc3fd44101298254dad790ac9fbc84f8d37690652b2ee9e6365ed",
+          "elevation": 5.395238230228428,
+          "at": "2026-12-29T14:32:16.128Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "fdf7eaea44836174ab87e56437579e84e8f58282492b08f8d4b3d0aa8118c3e0",
+          "elevation": 5.395238230228428,
+          "at": "2026-12-29T14:47:05.126Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 7.015238230228428
+        },
+        {
+          "version": "land163",
+          "sha256": "882b5891ab2ab9b22b82132ea7a369572d9338a958079120ef9c4b5636feca86",
+          "elevation": 5.395238230228428,
+          "at": "2026-12-29T15:04:12.345Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 7.015238230228428
+        },
+        {
+          "version": "land164",
+          "sha256": "4115a4e21fea48bddde68aa9c13670486f7d7503298be73bd036a382990bda27",
+          "elevation": 5.395238230228428,
+          "at": "2026-12-29T15:09:59.440Z",
+          "script": "6e74eaaaa1bfe8065d7e3c89efe8bad6fe529083c719664ebe42bc17cc8a0ec5",
+          "lockedEye": 7.015238230228428
+        }
+      ],
+      "review": "nu09"
+    },
+    "streets-n/nu09-4x": {
+      "name": "Bridge over Hobson's Conduit · 4×",
+      "targets": [
+        "w682249275",
+        "w682249274",
+        "w138142288",
+        "w784275647",
+        "w27048297",
+        "w3998385"
+      ],
+      "cameraBlock": "B712",
+      "note": "Same west-bank footway, aimed at the eastern iron spandrel, paired parapets, garden pier and channel edge. The source lens is already fairly narrow.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [409.08,1198.4],
+        "view": [411.32945657025965,1187.6324587236215],
+        "heading": 11.8,
+        "pitch": -0.118,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 7.015238230228428
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "96abb7f57bd09d2ca1829b189aebf0612cdfd2bffbd9bc481a5b294282ca01a6",
+          "elevation": 5.395238230228428,
+          "at": "2026-12-29T14:32:17.043Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "ed9b7e104ba82f6fd07270c021243a406c6ee4319cb2d63d87715e2b2fbff3cb",
+          "elevation": 5.395238230228428,
+          "at": "2026-12-29T14:47:05.978Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 7.015238230228428
+        },
+        {
+          "version": "land163",
+          "sha256": "d0df9e0ed2bef71ee971cb495edb94a8a75da361f000d100d0041225e5164523",
+          "elevation": 5.395238230228428,
+          "at": "2026-12-29T15:04:13.218Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 7.015238230228428
+        },
+        {
+          "version": "land164",
+          "sha256": "bdc51a44e5c2a26c51bbaf39d5513a59d8294181960fe7097341d1ac73f8464b",
+          "elevation": 5.395238230228428,
+          "at": "2026-12-29T15:10:00.330Z",
+          "script": "6e74eaaaa1bfe8065d7e3c89efe8bad6fe529083c719664ebe42bc17cc8a0ec5",
+          "lockedEye": 7.015238230228428
+        }
+      ],
+      "review": "nu09"
+    }
+  }
+}

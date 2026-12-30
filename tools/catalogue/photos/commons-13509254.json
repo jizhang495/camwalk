@@ -1,0 +1,60 @@
+{
+  "id": "commons-13509254",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Cross_Keys,_Saxon_Street_-_geograph.org.uk_-_829510.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/829510"
+  ],
+  "page": 13509254,
+  "photographer": "Keith Edkins",
+  "date": "2008-06-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "b9bf95b0cde0e15c0378167fbdead4e9e0c183fd0e9b5f1b71a37af96953c9b4",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/fb/The_Cross_Keys%2C_Saxon_Street_-_geograph.org.uk_-_829510.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "heldout-100/r-s18-support-3": {
+      "name": "Saxon Street",
+      "targets": [
+        "w4040788"
+      ],
+      "cameraBlock": "B656",
+      "note": "Supporting citation for Saxon Street (r-s18). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s18",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [353.93,698.56],
+        "view": [364.89,697.68],
+        "heading": 85.41,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.730967437922956
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "14ce86792aec7b39e855f341cb6b4c7332264676c7f39a065652ad4e67e60ca5",
+          "elevation": 6.110967437922956,
+          "when": "2026-12-27T18:48:49.579Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "14ce86792aec7b39e855f341cb6b4c7332264676c7f39a065652ad4e67e60ca5",
+          "elevation": 6.110967437922956,
+          "when": "2026-12-27T19:19:33.322Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "commons-150266258",
+  "url": "https://commons.wikimedia.org/wiki/File:On_Saxon_Street_-_geograph.org.uk_-_6481161.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6481161"
+  ],
+  "page": 150266258,
+  "photographer": "John Sutton",
+  "date": "2020-05-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.197688714550914,
+  "lon": 0.12350907414958077,
+  "recordedHeading": 90,
+  "sha256": "54ae4f676c9011ed56a3af1afc29ec3de30ab9aa7ca3756996ee91e488e82cc2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a6/On_Saxon_Street_-_geograph.org.uk_-_6481161.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "photo-first/saxon-cottages": {
+      "name": "Saxon Street · Cottages",
+      "targets": [
+        "w4040788",
+        "w159707524",
+        "w159705519"
+      ],
+      "cameraBlock": "B643",
+      "fit": "partial",
+      "note": "2020 early cottages and the chemistry lab",
+      "control": true,
+      "crop": "contain",
+      "publishedId": "saxon-cottages",
+      "alignment": "Looking east along the cottage row. Sash rhythm and the large background building agree. The camera sees a wider road and more return at right.",
+      "light": "Strong sun on the left. The reference keeps almost the entire right side in shade.",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [406.98,692.7],
+        "view": [417.9236877971167,693.8116192690125],
+        "heading": 95.8,
+        "pitch": 0.095,
+        "vfov": 57.8,
+        "zoom": 1.3900104408128051,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.320894374847409
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "68c7d240f5bf614b9b1738374c9b2d6948a1da4b0dffeb52f933194a0e498b48",
+          "elevation": 5.700894374847409,
+          "when": "2026-12-27T22:08:28.595Z",
+          "optics": "Optics",
+          "key": "7498f076b0c7633ecea94b499c577a4abfa2eab3444d82bda992e546a56c79b6",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "b0d739134564762d1140a75009bc619a0f53781d1d5d4fb0b1b594c966f96155",
+          "elevation": 5.700894374847409,
+          "when": "2026-12-28T00:49:43.211Z",
+          "optics": "Optics",
+          "key": "7498f076b0c7633ecea94b499c577a4abfa2eab3444d82bda992e546a56c79b6",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "68c7d240f5bf614b9b1738374c9b2d6948a1da4b0dffeb52f933194a0e498b48",
+          "elevation": 5.700894374847409,
+          "when": "2026-12-28T05:30:41.886Z",
+          "optics": "Optics",
+          "key": "7498f076b0c7633ecea94b499c577a4abfa2eab3444d82bda992e546a56c79b6",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "b0d739134564762d1140a75009bc619a0f53781d1d5d4fb0b1b594c966f96155",
+          "elevation": 5.700894374847409,
+          "when": "2026-12-28T06:14:47.553Z",
+          "optics": "Optics",
+          "key": "7498f076b0c7633ecea94b499c577a4abfa2eab3444d82bda992e546a56c79b6",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Looking east along the cottage row. Sash rhythm and the large background building agree. The camera sees a wider road and more return at right. Strong sun on the left. The reference keeps almost the entire right side in shade. Small grey setts and the continuous kerb replace a uniform lane. The wall retains regular sashes and brick courses. Missing thresholds, pipes and surface wear reduce depth. Quieter mortar and warmer brick are plausible but the near right return looks pink and the bright side of the street lacks the photographed contrast.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mixed"
+        },
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

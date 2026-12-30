@@ -1,0 +1,53 @@
+{
+  "id": "commons-167158795",
+  "url": "https://commons.wikimedia.org/wiki/File:Along_Guildhall_Place_-_geograph.org.uk_-_7789894.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7789894"
+  ],
+  "page": 167158795,
+  "photographer": "John Sutton",
+  "date": "2024-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "fdf705914d5479347cb27b476647b64b23d7d909ebb40e248d6a25bd867b6d4b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Along_Guildhall_Place_-_geograph.org.uk_-_7789894.jpg/960px-Along_Guildhall_Place_-_geograph.org.uk_-_7789894.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/h-m06-support-1": {
+      "name": "Guildhall Place",
+      "targets": [
+        "w3993056"
+      ],
+      "cameraBlock": "B548",
+      "note": "Supporting citation for Guildhall Place (h-m06). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-m06",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [183.27,-50.21],
+        "view": [189.95,-41.47],
+        "heading": 142.61,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.903563959598542
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "0e28cebda473b2ede7cbd1ad52b58682e75ccca758e96653b0b3d5ed62e43d91",
+          "elevation": 4.283563959598542,
+          "when": "2026-12-27T18:45:27.686Z"
+        }
+      ]
+    }
+  }
+}

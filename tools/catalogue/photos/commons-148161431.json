@@ -1,0 +1,164 @@
+{
+  "id": "commons-148161431",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Peter%27s_Church_and_Kettle%27s_Yard_-_geograph.org.uk_-_6308667.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6308667"
+  ],
+  "page": 148161431,
+  "photographer": "John Sutton",
+  "date": "2019-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "2aa6328d76134d0e98e2cb2d27c77c50aff288f6f199538ed499aa696cac1d7a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/41/St_Peter%27s_Church_and_Kettle%27s_Yard_-_geograph.org.uk_-_6308667.jpg",
+  "width": 1024,
+  "height": 1024,
+  "views": {
+    "streets-l/lu02": {
+      "name": "St Peter’s Church and Kettle’s Yard House across the green",
+      "targets": [
+        "w146626438",
+        "w127812958",
+        "w146626439",
+        "w192235931"
+      ],
+      "cameraBlock": "B425",
+      "note": "North-north-east from the green above Northampton Street. Fit the spire, bungalow gable, House dormer and conical stair turret. The foreground cherry is uncertain and may block the House.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-255.15,-741.15],
+        "view": [-250.90149150115263,-751.296436592973],
+        "heading": 22.72,
+        "pitch": 0.075,
+        "vfov": 50.8,
+        "zoom": 1.6159868833976123,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.4740459540486395
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "25ad53563b6cd297c9f022925674ddeeb95c9a06283aa81cc370b69e56b13f98",
+          "elevation": 5.854045954048639,
+          "at": "2026-12-29T12:55:47.671Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "66d8f230a2eb10acaa353bd478d64af56e0259bbda80327774734f404caab1b1",
+          "elevation": 5.854045954048639,
+          "at": "2026-12-29T13:17:49.079Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 7.4740459540486395
+        },
+        {
+          "version": "land152",
+          "sha256": "6606c454bcf7cae71caa99ed691efcf2424ad862bc7f652e6aaf13b3685eae0f",
+          "elevation": 5.854045954048639,
+          "at": "2026-12-29T13:36:47.602Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 7.4740459540486395
+        }
+      ],
+      "review": "lu02"
+    },
+    "streets-l/lu02-4x": {
+      "name": "Kettle’s Yard House, south front from the green, 4×",
+      "targets": [
+        "w146626438"
+      ],
+      "cameraBlock": "B425",
+      "note": "Same lawn position. Inspect the House’s double-pitched roof, stepped white fascia, chimney, dormer, casements and bow. Check the foreground cherry before assessing the east end.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-255.15,-741.15],
+        "view": [-249.09471185906506,-750.3333264958975],
+        "heading": 33.4,
+        "pitch": 0.138,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.4740459540486395
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "4c021ba22adec5917d5affffd7ad2b39572f8ce873b2aeec202b5069a7518cbf",
+          "elevation": 5.854045954048639,
+          "at": "2026-12-29T12:56:02.009Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "f91884c5fae2bcddbfdcc07b2e0cfcfd8245c2002ac4c5eb4ca6554b5111285f",
+          "elevation": 5.854045954048639,
+          "at": "2026-12-29T13:17:50.014Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 7.4740459540486395
+        },
+        {
+          "version": "land152",
+          "sha256": "94944bc9958bccf7c4a5ed2477353aa8361fadd278b5b3b2580ef877a35b7c3c",
+          "elevation": 5.854045954048639,
+          "at": "2026-12-29T13:36:48.747Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 7.4740459540486395
+        }
+      ],
+      "review": "lu02"
+    },
+    "streets-l/lu02-gate": {
+      "name": "Kettle’s Yard House · gate from the green",
+      "targets": [
+        "w146626438",
+        "w127812958",
+        "w146626439",
+        "w192235931"
+      ],
+      "context": [
+        "w146623240",
+        "w146623250"
+      ],
+      "cameraBlock": "B425",
+      "note": "Reverse approach on w146623240 towards w146623250. Check the moved cherry against the gate pier and rail return, with the path turn clear of the planting.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-241.8,-760.69],
+        "view": [-231.67444661202316,-756.391957586618],
+        "heading": 113,
+        "pitch": -0.055,
+        "vfov": 61,
+        "zoom": 1.3026627279554543,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 8.28067486047745
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "707f0e7d12e808d6168fc7e3b75ff7af9dc52980c290666787b45102b1511b70",
+          "elevation": 6.66067486047745,
+          "at": "2026-12-29T13:14:47.651Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "28b9db50a38a1ca80cae1d27a21e6d4fb483bd0e2cc0bd9490fb649a5a9b099e",
+          "elevation": 6.66067486047745,
+          "at": "2026-12-29T13:23:42.380Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 8.28067486047745
+        },
+        {
+          "version": "land152",
+          "sha256": "1a97214cd45a77ceab7b254e754965fb79d30696d73835d48744f4d77a8794f5",
+          "elevation": 6.66067486047745,
+          "at": "2026-12-29T13:41:21.360Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 8.28067486047745
+        }
+      ],
+      "review": "lu02"
+    }
+  }
+}

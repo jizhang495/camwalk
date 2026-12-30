@@ -1,0 +1,129 @@
+{
+  "id": "commons-169025581",
+  "url": "https://commons.wikimedia.org/wiki/File:Christ%27s_Pieces_-_geograph.org.uk_-_7866473.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7866473"
+  ],
+  "page": 169025581,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "6338fead4e071084a121cc767ad0f46ecdfdbd1fbc48de2d8c9883d3bc331da9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Christ%27s_Pieces_-_geograph.org.uk_-_7866473.jpg/960px-Christ%27s_Pieces_-_geograph.org.uk_-_7866473.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "frontages/fr14": {
+      "name": "Christ's Pieces",
+      "targets": [
+        "w147488008",
+        "w37779395",
+        "w1039574068",
+        "w1039574069",
+        "w147488057"
+      ],
+      "cameraBlock": "B501",
+      "note": "North-east across the lawn from the park side of Milton’s Walk. The archive pin is south of the diagonal path. The path enters at lower right in the photo, requiring a position to its north-west. Aim at the near arch of the Diana Memorial Garden. Match the triangular lawn, black bin, two flanking trees, dark copper foliage and distant courts. Estimated long lens and location, with little detail to fix the range.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [414.6,-194.1],
+        "view": [423.5284353444738,-200.52518811394276],
+        "heading": 54.26,
+        "pitch": 0.0332,
+        "vfov": 30.89,
+        "zoom": 2.7772414586920746,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 5.814992644786834
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "dff2b6d75a0ea96352dbea5de6a79a4cf44f46aae3d727cc73ff929dbdeacdd9",
+          "elevation": 4.194992644786834,
+          "at": "2026-12-29T04:22:41.244Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "93b88d1fc877005648ef63b7fd44041f3503a0ac096167c77c01c4c987a6fcee",
+          "elevation": 4.194992644786834,
+          "at": "2026-12-29T04:43:22.071Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "2227fa38f46bbafbdc0985e087de9e244ec467a300b056e03c92ce9fc34a17d1",
+          "elevation": 4.194992644786834,
+          "at": "2026-12-29T05:02:31.251Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.814992644786834
+        },
+        {
+          "version": "land127",
+          "sha256": "35e2b5406adb76cc1c3f1328a6b626221715b98e2da61a47fcd605448f7af7bf",
+          "elevation": 4.194992644786834,
+          "at": "2026-12-29T05:13:47.827Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 5.814992644786834
+        }
+      ],
+      "review": "fr14"
+    },
+    "frontages/fr-pieces-4x": {
+      "name": "Christ’s Pieces, Diana Memorial Garden approach, 4×",
+      "targets": [
+        "w147488008",
+        "w37779395",
+        "w1039574068",
+        "w1039574069",
+        "w147488057"
+      ],
+      "cameraBlock": "B501",
+      "note": "4× from fr14, aimed down the sightline to the near garden arch at the end of the diagonal path. Inspect the opening against the dark tree belt, pale planted beds on both sides, path edges and bin to the right. N Chadwick’s view already uses a relatively narrow lens, so this control gives about 1.45× its image scale. The distant photograph cannot resolve individual flowers or arch fixings.",
+      "parent": "fr14",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [414.6,-194.1],
+        "view": [423.6227689384203,-200.39202993348553],
+        "heading": 55.11,
+        "pitch": -0.0055,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 5.814992644786834
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "d4c7bac5160bd9935d3baf3042804eb19822cba8db17731a01f0367fb225abc6",
+          "elevation": 4.194992644786834,
+          "at": "2026-12-29T04:22:55.809Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "1bf9ea0985cf3f4908beeaf888e06f9f276016e85a557ea7ab2bece4e51a59ff",
+          "elevation": 4.194992644786834,
+          "at": "2026-12-29T04:43:36.703Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "2d75f308ecec2da32ce92ed291f73a9f541cbc9ffab4d2b534b0603f266e1f43",
+          "elevation": 4.194992644786834,
+          "at": "2026-12-29T05:02:43.980Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.814992644786834
+        },
+        {
+          "version": "land127",
+          "sha256": "9ae7f36987e01252d4a443a7e797e23e6658638cbb54051c713acfd558bddafd",
+          "elevation": 4.194992644786834,
+          "at": "2026-12-29T05:13:48.728Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 5.814992644786834
+        }
+      ],
+      "review": "fr14"
+    }
+  }
+}

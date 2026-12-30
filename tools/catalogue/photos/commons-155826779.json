@@ -1,0 +1,95 @@
+{
+  "id": "commons-155826779",
+  "url": "https://commons.wikimedia.org/wiki/File:Modish_-_Green_Street_-_geograph.org.uk_-_7023920.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7023920"
+  ],
+  "page": 155826779,
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "5edd84eac1aa181ee1fd7dde2db90a8979e4207a16a029e038919a7d07c14aaa",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Modish_-_Green_Street_-_geograph.org.uk_-_7023920.jpg/960px-Modish_-_Green_Street_-_geograph.org.uk_-_7023920.jpg",
+  "width": 960,
+  "height": 1233,
+  "views": {
+    "entrances/en-modish": {
+      "name": "Modish, No. 3 Green Street, looking across the street from the west",
+      "targets": [
+        "w1288644219",
+        "w3993026"
+      ],
+      "cameraBlock": "B495",
+      "optics": "Optics",
+      "camera": {
+        "pos": [147.92,-315.51],
+        "view": [148.48802645471062,-326.49532411659976],
+        "heading": 2.96,
+        "pitch": 0.173,
+        "vfov": 59.65,
+        "zoom": 1.338473884406774,
+        "viewSize": [960,1233],
+        "eyeHeight": 1.62,
+        "eyeY": 5.972441547410908
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "b2b2ff67e9f9252449f597706759d2e1839709b311b09af80fb8d1e1900b07f4",
+          "elevation": 4.3524415474109075,
+          "at": "2026-12-29T03:57:59.613Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "f496403c862de2695ea7bd2dbe180fa19381b72620bf4da7fc8f540281877c8c",
+          "elevation": 4.3524415474109075,
+          "at": "2026-12-29T04:08:31.922Z"
+        }
+      ],
+      "review": "en-green-4x"
+    },
+    "frontages/fr-modish": {
+      "name": "Modish, No. 3 Green Street, looking across the street from the west",
+      "targets": [
+        "w1288644219",
+        "w3993026"
+      ],
+      "cameraBlock": "B495",
+      "optics": "Optics",
+      "camera": {
+        "pos": [147.92,-315.51],
+        "view": [148.48802645471062,-326.49532411659976],
+        "heading": 2.96,
+        "pitch": 0.173,
+        "vfov": 59.65,
+        "zoom": 1.338473884406774,
+        "viewSize": [960,1233],
+        "eyeHeight": 1.62,
+        "eyeY": 5.972441547410908
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "f496403c862de2695ea7bd2dbe180fa19381b72620bf4da7fc8f540281877c8c",
+          "elevation": 4.3524415474109075,
+          "at": "2026-12-29T04:27:45.602Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "904c95b24073c928327007171a4a67c0a3606d308ee9eabe1e22485a3ad80aad",
+          "elevation": 4.3524415474109075,
+          "at": "2026-12-29T04:48:44.399Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "f0df1185a1b76fc5b2757654db580c83aa1cf9fdb921c168524480521efe4c40",
+          "elevation": 4.3524415474109075,
+          "at": "2026-12-29T05:07:41.840Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.972441547410908
+        }
+      ],
+      "review": "fr-green"
+    }
+  }
+}

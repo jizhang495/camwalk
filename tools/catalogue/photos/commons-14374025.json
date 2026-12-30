@@ -1,0 +1,261 @@
+{
+  "id": "commons-14374025",
+  "url": "https://commons.wikimedia.org/wiki/File:Saxon_Street_-_geograph.org.uk_-_1615910.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1615910"
+  ],
+  "page": 14374025,
+  "photographer": "Sebastian Ballard",
+  "date": "2009-02-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.19748,
+  "lon": 0.1228,
+  "recordedHeading": 90,
+  "sha256": "ea9f1b74e83bb72cce44d19a0fc4a96f0cb9d31c61c5017eccd83b433ef1f743",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/09/Saxon_Street_-_geograph.org.uk_-_1615910.jpg",
+  "width": 478,
+  "height": 640,
+  "views": {
+    "photo-first/saxon": {
+      "name": "Saxon Street",
+      "targets": [
+        "w4040788",
+        "w159707524",
+        "w159705519"
+      ],
+      "cameraBlock": "B656",
+      "fit": "partial",
+      "note": "Ballard, far block and winding road axis",
+      "control": true,
+      "crop": "contain",
+      "publishedId": "saxon",
+      "alignment": "East along the lane. The near left wall, drain and line of cottages locate the shot. The rendered yard is too open and the lane appears wider.",
+      "light": "Bright sky in the 2009 photograph, flat light below. The game has direct sun on the left wall. The former pub had a different finish then.",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [357.87,698.74],
+        "view": [368.2893130552063,695.2132571035576],
+        "heading": 71.3,
+        "pitch": 0.014,
+        "vfov": 61.25728,
+        "zoom": 1.2960001140151405,
+        "viewSize": [717,960],
+        "eyeHeight": 1.62,
+        "eyeY": 7.718092744648457
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "be2d12a69ddcc395ef112562ee83127a66c9f98954cd4d23f5a8f0851afbeb77",
+          "elevation": 6.098092744648457,
+          "when": "2026-12-27T21:45:53.428Z",
+          "optics": "Optics",
+          "key": "a3eb48e37b8a71a5e4f6a2a8a6bb0404c34046f99f2113de70db7f4e2ffb00b7",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "d540afbcef0b35900bc5c41b8b819cbd85e15c99c6d7c91749716bb0a7843521",
+          "elevation": 6.098092744648457,
+          "when": "2026-12-28T00:49:39.910Z",
+          "optics": "Optics",
+          "key": "a3eb48e37b8a71a5e4f6a2a8a6bb0404c34046f99f2113de70db7f4e2ffb00b7",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "be2d12a69ddcc395ef112562ee83127a66c9f98954cd4d23f5a8f0851afbeb77",
+          "elevation": 6.098092744648457,
+          "when": "2026-12-28T05:30:38.635Z",
+          "optics": "Optics",
+          "key": "a3eb48e37b8a71a5e4f6a2a8a6bb0404c34046f99f2113de70db7f4e2ffb00b7",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "d540afbcef0b35900bc5c41b8b819cbd85e15c99c6d7c91749716bb0a7843521",
+          "elevation": 6.098092744648457,
+          "when": "2026-12-28T06:14:44.135Z",
+          "optics": "Optics",
+          "key": "a3eb48e37b8a71a5e4f6a2a8a6bb0404c34046f99f2113de70db7f4e2ffb00b7",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "East along the lane. The near left wall, drain and line of cottages locate the shot. The rendered yard is too open and the lane appears wider. Bright sky in the 2009 photograph, flat light below. The game has direct sun on the left wall. The former pub had a different finish then. Asphalt has given way to small laid blocks, longitudinal gutters, a grate and a separate dark pavement. The photographed setts are rounder, more irregular and more worn at the edges. The right path now reads darker than the setts. The blocks still look a little cool. The plum base at left follows later photographs of Japas, while the 2009 wall was yellow.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mixed"
+        },
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "setts, inner wheel track",
+            "note": "Horizontal lanes above the near shade. Avoid cover, line and edge. The game patch includes direct sunlight.",
+            "photo": {
+              "frames": [
+                [162,453,275,478]
+              ],
+              "rgb": [116,109,109]
+            },
+            "clean": {
+              "frames": [
+                [243,679,412,717]
+              ],
+              "rgb": [155,149,146],
+              "de00": 14.92
+            },
+            "paced": {
+              "frames": [
+                [243,679,412,717]
+              ],
+              "rgb": [123,115,115],
+              "de00": 2.5
+            }
+          },
+          {
+            "surface": "setts, shaded mouth",
+            "note": "Below the main shadow line, clear of grating. The original game has a darker road seam.",
+            "photo": {
+              "frames": [
+                [92,586,224,627]
+              ],
+              "rgb": [86,80,78]
+            },
+            "clean": {
+              "frames": [
+                [138,879,336,941]
+              ],
+              "rgb": [103,104,114],
+              "de00": 10.95
+            },
+            "paced": {
+              "frames": [
+                [138,879,336,941]
+              ],
+              "rgb": [86,83,91],
+              "de00": 5.85
+            }
+          },
+          {
+            "surface": "south walk",
+            "note": "The old road runs over this location. The new walk is in partial shade, so the raw colour change includes illumination.",
+            "photo": {
+              "frames": [
+                [390,452,421,507]
+              ],
+              "rgb": [67,61,61]
+            },
+            "clean": {
+              "frames": [
+                [657,691,689,736]
+              ],
+              "rgb": [149.5,142,140],
+              "de00": 30.55
+            },
+            "paced": {
+              "frames": [
+                [657,691,689,736]
+              ],
+              "rgb": [63,68,81],
+              "de00": 8.59
+            }
+          },
+          {
+            "surface": "south gable",
+            "note": "East facing return, bright cloud versus game shade.",
+            "photo": {
+              "frames": [
+                [440,188,469,262]
+              ],
+              "rgb": [127,104,84]
+            },
+            "clean": {
+              "frames": [
+                [639,265,691,405]
+              ],
+              "rgb": [123,107,77],
+              "de00": 6.28
+            },
+            "paced": {
+              "frames": [
+                [639,265,691,405]
+              ],
+              "rgb": [127,108,97],
+              "de00": 4.2
+            }
+          }
+        ]
+      }
+    },
+    "heldout-100/r-s18": {
+      "name": "Saxon Street",
+      "targets": [
+        "w4040788"
+      ],
+      "cameraBlock": "B656",
+      "note": "Close comparison. Both views look east from Brookside along the narrow lane. The former pub on the left, the terrace stepping out on the right and the tall window grid at the far end identify it. The February photo has soft overcast light and the game casts deep shadows across the lane. The corner changed paint by 2010, so the 2014 view is better for colour.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [353.93,698.56],
+        "view": [364.89,697.68],
+        "heading": 85.41,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.730967437922956
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "14ce86792aec7b39e855f341cb6b4c7332264676c7f39a065652ad4e67e60ca5",
+          "elevation": 6.110967437922956,
+          "when": "2026-12-27T18:48:49.579Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "14ce86792aec7b39e855f341cb6b4c7332264676c7f39a065652ad4e67e60ca5",
+          "elevation": 6.110967437922956,
+          "when": "2026-12-27T19:19:33.322Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mismatch",
+        "colour": "mixed",
+        "observation": "In both 2009 and 2014 there are stone setts where the game has flat asphalt. The 2009 view also shows a separate footway. A few courses remain visible at the bottom of the heavily obscured September 2021 panorama. The game exaggerates mortar contrast on the right. The 2014 dark base and lime upper wall are broadly placed but the game makes the green pale and the right brick more golden. The setts look brown-grey against the cooler shaded game road.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mismatch",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

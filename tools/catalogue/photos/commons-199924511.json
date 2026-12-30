@@ -1,0 +1,66 @@
+{
+  "id": "commons-199924511",
+  "url": "https://commons.wikimedia.org/wiki/File:1126066_II_20_AND_21,_TRINITY_STREET_Cambridge_20260523_0002.jpg",
+  "aliases": [
+    "https://commons.wikimedia.org/?curid=199924511"
+  ],
+  "page": 199924511,
+  "photographer": "Tilman2007",
+  "date": "2026-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "27030e4ed41c252c7d6bf5bc8e34fd6ca6ce8aba13002c2d5da6f9a9072b2f4d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/1126066_II_20_AND_21%2C_TRINITY_STREET_Cambridge_20260523_0002.jpg/960px-1126066_II_20_AND_21%2C_TRINITY_STREET_Cambridge_20260523_0002.jpg",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "landmarks/heffers-2026-detail": {
+      "name": "Heffers, 20–21 Trinity Street, looking north",
+      "targets": [
+        "w1288648577",
+        "w13864467"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "reference": "heffers-2026-detail",
+      "fit": "estimated",
+      "optics": "Optics",
+      "source": {
+        "url": "https://commons.wikimedia.org/?curid=199924511"
+      },
+      "camera": {
+        "pos": [42.05,-330.22],
+        "view": [48.76159680291394,-338.93518607690714],
+        "heading": 37.6,
+        "pitch": 0.3508,
+        "vfov": 61.63999999999999,
+        "zoom": 1.2861820086793276,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.639078135602537
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "59d7acc3353da5f5dc24d14b879e7af8fef4d7a957f5bcedd159e2f9abe15992",
+          "elevation": 4.019078135602537,
+          "at": "2026-12-28T21:22:01.674Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "564b716d5fe0c30d9e2846eee12b4a3b8dbdf73c15d2271edf9997935826f4e0",
+          "elevation": 4.019078135602537,
+          "at": "2026-12-28T21:26:46.538Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "43588fa1d60934845fe916c8b1848945fe36f4ac7a33e38a28e0cb4bee2e3f53",
+          "elevation": 4.019078135602537,
+          "at": "2026-12-28T21:42:12.021Z"
+        }
+      ],
+      "review": {
+        "observation": "Land21 retained the turned sign, five-piece glazing rhythm, hanging light and cobalt entrance. The brighter book covers and varied brickwork in the old build looked livelier. The 2017 and undated pre-refit views are historical controls for windows and brick. Use the 23 May 2026 photographs for signs, door and stock."
+      }
+    }
+  }
+}

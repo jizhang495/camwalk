@@ -1,0 +1,248 @@
+{
+  "id": "commons-136770694",
+  "url": "https://commons.wikimedia.org/wiki/File:Peterhouse,_the_Ward_Library_-_geograph.org.uk_-_5367952.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5367952"
+  ],
+  "page": 136770694,
+  "photographer": "John Sutton",
+  "date": "2017-04-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "3f95248dce69d8188ef0e2e606d6172d3ceb3e927e1b867c6281b806987a95fc",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Peterhouse%2C_the_Ward_Library_-_geograph.org.uk_-_5367952.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "landmarks/ward": {
+      "name": "Peterhouse Ward Library, college entrance from Little St Mary’s Lane",
+      "targets": [
+        "w107708973"
+      ],
+      "cameraBlock": "B624-01",
+      "status": "Photo reference",
+      "reference": "ward",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-9.57,320.87],
+        "view": [-11.047653052058712,331.7703000627387],
+        "heading": 187.72,
+        "pitch": 0.1972,
+        "vfov": 69.5,
+        "zoom": 1.1060972823802235,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 6.180868328809739
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "76848e2cf56a34e555642b92cd19f98cd85610d5fc868380447452e2b50d2e94",
+          "elevation": 4.560868328809739,
+          "at": "2026-12-28T19:27:20.136Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "22bbf9ccecfcdff52e19cef6dd96eb16a8a6a6e0bb0169d175d2318f7afe19b9",
+          "elevation": 4.560868328809739,
+          "at": "2026-12-28T19:30:51.544Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "072f3447e387ba62cc38d7058b25fbe2ad6b9c2cca43acd361526a72de825e34",
+          "elevation": 4.560868328809739,
+          "at": "2026-12-28T19:41:52.675Z"
+        }
+      ],
+      "review": {
+        "observation": "land12 preservation review. No clear introduced loss. The foreground fence predates the changes. The lane view confirms projecting sills, brick heads and recesses in the new model. Roof ornaments and the blind colonnade are closer.\nThe raised shield edges read continuously at 4×. The two gault red-to-green ratios moved close to the reference, but shade remains stronger than the diffuse light in the photograph. Lion carving, weathering and court beyond the arch remain simplified."
+      }
+    },
+    "landmarks/ward-1x": {
+      "name": "Peterhouse Ward Library, college entrance from Little St Mary’s Lane",
+      "targets": [
+        "w107708973"
+      ],
+      "cameraBlock": "B624-01",
+      "status": "Walking control",
+      "reference": "ward",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-9.57,320.87],
+        "view": [-11.047653052058712,331.7703000627387],
+        "heading": 187.72,
+        "pitch": 0.1972,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.180868328809739
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "53be6f73200c059f674e4a57395b286b5e406f0c76bfef4ac87d557b2c319bcf",
+          "elevation": 4.560868328809739,
+          "at": "2026-12-28T19:27:21.245Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "b3546cde58b2ebf4f616113b77a7188126c9c84aceb443428412e1e84f3da38f",
+          "elevation": 4.560868328809739,
+          "at": "2026-12-28T19:30:52.420Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "3ff8e7c0582ad0444a3d3f04394f3b3c3675afda958d210492d1db799711c947",
+          "elevation": 4.560868328809739,
+          "at": "2026-12-28T19:41:53.849Z"
+        }
+      ]
+    },
+    "landmarks/ward-4x": {
+      "name": "Peterhouse Ward Library, college entrance from Little St Mary’s Lane",
+      "targets": [
+        "w107708973"
+      ],
+      "cameraBlock": "B624-01",
+      "status": "Zoom control",
+      "reference": "ward",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-9.57,320.87],
+        "view": [-11.047653052058712,331.7703000627387],
+        "heading": 187.72,
+        "pitch": 0.1972,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.180868328809739
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fc4683f3f08fad847a83d0849a99c65b4c8d72be3cba16e1d05dbbafc8bcaea6",
+          "elevation": 4.560868328809739,
+          "at": "2026-12-28T19:27:21.909Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "bb0609063e9ba2d01cf99c443b21836892bd77175037b4229e0e072944a25cc2",
+          "elevation": 4.560868328809739,
+          "at": "2026-12-28T19:30:53.102Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "13910dd8f9496925861861bab6d5f0b90964de6df01039739324e7c028de99b9",
+          "elevation": 4.560868328809739,
+          "at": "2026-12-28T19:41:54.540Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "32286c493346c5635bb3dd7dd6e5813a9c52f05c2b4551c6bb652330350befdf",
+          "elevation": 4.560868328809739,
+          "at": "2026-12-28T19:54:57.781Z"
+        }
+      ]
+    },
+    "landmarks/ward-door": {
+      "name": "Peterhouse Ward Library, college entrance from Little St Mary’s Lane",
+      "targets": [
+        "w107708973"
+      ],
+      "cameraBlock": "B624-01",
+      "status": "Supporting angle",
+      "reference": "ward",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-9.616,327.686],
+        "view": [-11.205817939951476,338.57050636996496],
+        "heading": 188.31,
+        "pitch": 0.269,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.343297631978986
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "9c2f07c2bdc1e5ac7157cb60af01cc4f53b5d845e2c31f863abd03c10d527a22",
+          "elevation": 4.723297631978986,
+          "at": "2026-12-28T19:29:05.765Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "5cb483bc92db8cc55b4cbaeb747569d73d054641ac73566bc20f7cde565eca1c",
+          "elevation": 4.723297631978986,
+          "at": "2026-12-28T19:31:06.041Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "0bc30216b2a1df7142d6d984a3148f0b295a85365a15ab09e31f20f7de925f2f",
+          "elevation": 4.723297631978986,
+          "at": "2026-12-28T19:42:07.618Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "4eb12843067ceaa1855caf7b7a8d2417a1b9bc9e409f01540964fea4056797fc",
+          "elevation": 4.723297631978986,
+          "at": "2026-12-28T19:54:57.109Z"
+        }
+      ],
+      "review": {
+        "observation": "The lion carving, weathering and court beyond the arch remain simplified. The photograph does not confirm the reverse side or every sash bay. No walk in motion or physical phone was tested for this final visual pass. No further changes warranted from the available views."
+      }
+    },
+    "landmarks/ward-lane": {
+      "name": "Peterhouse Ward Library, college entrance from Little St Mary’s Lane",
+      "targets": [
+        "w107708973"
+      ],
+      "cameraBlock": "B624-01",
+      "status": "Supporting angle",
+      "reference": "ward",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-11.15,323.58],
+        "view": [-11.629813261018699,334.56953043740043],
+        "heading": 182.5,
+        "pitch": 0.241,
+        "vfov": 81,
+        "zoom": 0.8984244709416074,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 6.214743134975433
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "58757b448196ef76d182e493ed49d292507c98d7f5b8846ba9e9c6035075c280",
+          "elevation": 4.594743134975433,
+          "at": "2026-12-28T19:39:10.721Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "53269d75367c66d892cf6d70b05a9f30a66ffa80d42b4aff906d48953fcaf890",
+          "elevation": 4.594743134975433,
+          "at": "2026-12-28T19:42:08.446Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "6499bda5a57efda3f6a683a34c99728a0aba62b7321eadd9978c81d1358749a0",
+          "elevation": 4.594743134975433,
+          "at": "2026-12-28T19:54:56.127Z"
+        }
+      ],
+      "review": {
+        "observation": "The same two Gault patches now read 91/77/68 and 90/77/67. Their red-to-green ratios remain 1.18 and 1.17 versus 1.06 and 1.05 in the reference. A clear upper sill reads 147/146/149 in the game. The red patch reads 97/51/35. Adjusted the two local tints to account for the shade. Added the sloping shoulders and side returns visible on the low feet, and continuous chamfered stone rims to the reliefs that looked flat at 4×. No change to ground extent, arch or guards. Used a low-memory photograph sample and Prettier only for this pass."
+      }
+    }
+  }
+}

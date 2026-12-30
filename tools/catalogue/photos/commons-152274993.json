@@ -1,0 +1,293 @@
+{
+  "id": "commons-152274993",
+  "url": "https://commons.wikimedia.org/wiki/File:Murray_Edwards_College_-_geograph.org.uk_-_6674885.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6674885"
+  ],
+  "page": 152274993,
+  "photographer": "N Chadwick",
+  "date": "2019-09-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "19c80b5f8436a535d40dd194f81d186b51cd8af4930300ae8eff9b4a7e155594",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/72/Murray_Edwards_College_-_geograph.org.uk_-_6674885.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "landmarks/p003": {
+      "name": "Murray Edwards College",
+      "targets": [
+        "w155165981",
+        "w139485554",
+        "w155165980",
+        "w1539062231"
+      ],
+      "cameraBlock": "B366",
+      "status": "Photo reference",
+      "reference": "p003",
+      "fit": "partial",
+      "note": "Move across Huntingdon Road and narrow the lens using the white gateway piers and the dome behind. The entrance width and dome diameter suggest a much longer lens than the line estimate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-535.9,-1179.35],
+        "view": [-545.2081248274031,-1173.4883609632218],
+        "heading": 237.8,
+        "pitch": 0.075,
+        "vfov": 21.400000000000002,
+        "zoom": 4.060963334499206,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 17.107809766531
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "0877ead7d6fcc6ef5764fd3e78cfcb05252ba53eb53ae2e3dd6f7b966a9a3265",
+          "elevation": 15.487809766530997,
+          "at": "2026-12-28T18:22:02.784Z"
+        },
+        {
+          "version": "land2",
+          "sha256": "73ff13226f2b7561e64831aba2b05a80f3374a793746028300bbe0dcf7906f4a",
+          "elevation": 15.487809766530997,
+          "at": "2026-12-28T18:29:34.216Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "f181f9754fecb02027618d59211a214a4f67506c2ceba8e56a7c9efa4b1a8bea",
+          "elevation": 15.487809766530997,
+          "at": "2026-12-28T18:37:00.494Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "2edb2b98253996fea4ba863020f68e4e61fbff92f6605e185c78778eec18cd4b",
+          "elevation": 15.487809766530997,
+          "at": "2026-12-28T21:09:35.409Z"
+        }
+      ],
+      "review": {
+        "observation": "land4 preservation review. N Chadwick, 2019-09-24. The concrete fascia immediately below the small dome and its right return have lost the old surface mottling. The photo shows dark, rain-marked concrete with seams. Keep the new vertical joints, gate, plants and smoother dome. Restore some irregular grain and broad streaking on both concrete faces. The shade difference alone is inconclusive.\nA second side-by-side review found less mottling on the land4 fascia and its shaded return than in the photograph and land0. The cast-concrete finish retained relief alone. Pass 3 reuses the little tower's mottled plaster map on both fascia faces, with wider patches of rain staining and narrower trails descending from the coping. It keeps the land4 joints. Both painted brick gate piers and their short adjoining walls now have darkened feet and coping stains. The growth and damp pattern are estimates. No dome, route, gate opening or wall dimension changes."
+      }
+    },
+    "landmarks/p003-1x": {
+      "name": "Murray Edwards College",
+      "targets": [
+        "w155165981",
+        "w139485554",
+        "w155165980",
+        "w1539062231"
+      ],
+      "cameraBlock": "B366",
+      "status": "Walking control",
+      "reference": "p003",
+      "fit": "partial",
+      "note": "Move across Huntingdon Road and narrow the lens using the white gateway piers and the dome behind. The entrance width and dome diameter suggest a much longer lens than the line estimate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-535.9,-1179.35],
+        "view": [-545.2081248274031,-1173.4883609632218],
+        "heading": 237.8,
+        "pitch": 0.075,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 17.107809766531
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "930cf5f0ea151e8d7b323b948b7e2b41cd085ec25aa56d922096c5b66036bd99",
+          "elevation": 15.487809766530997,
+          "at": "2026-12-28T18:22:41.946Z"
+        },
+        {
+          "version": "land2",
+          "sha256": "420301709585cdbb9e34fa7a46d396ef32ea0a52cd0799a362654d1bb8fa6ddc",
+          "elevation": 15.487809766530997,
+          "at": "2026-12-28T18:29:35.035Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "36ad75d0f30150abbc9bc99e02248dafcaac14c1c2dad9c5c2e983aff9c6a7d8",
+          "elevation": 15.487809766530997,
+          "at": "2026-12-28T18:37:01.332Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "0f74b2934d24b003131a82aeab6667779ca4012c1f49c2546fd6fe1c96574325",
+          "elevation": 15.487809766530997,
+          "at": "2026-12-28T21:09:36.446Z"
+        }
+      ]
+    },
+    "landmarks/p003-4x": {
+      "name": "Murray Edwards College",
+      "targets": [
+        "w155165981",
+        "w139485554",
+        "w155165980",
+        "w1539062231"
+      ],
+      "cameraBlock": "B366",
+      "status": "Zoom control",
+      "reference": "p003",
+      "fit": "partial",
+      "note": "Move across Huntingdon Road and narrow the lens using the white gateway piers and the dome behind. The entrance width and dome diameter suggest a much longer lens than the line estimate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-535.9,-1179.35],
+        "view": [-545.2081248274031,-1173.4883609632218],
+        "heading": 237.8,
+        "pitch": 0.075,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 17.107809766531
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "d14ba646cdd659042af23b98979fb127e365f5108e3675039ae34f27f12c119f",
+          "elevation": 15.487809766530997,
+          "at": "2026-12-28T18:22:42.718Z"
+        },
+        {
+          "version": "land2",
+          "sha256": "b3e85dbcba79fa4d40bbe1fa4ccd63d71b075138bcb7e3cd356f74a345b307f1",
+          "elevation": 15.487809766530997,
+          "at": "2026-12-28T18:29:35.698Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "05bebf447f1f92f198966aa7fbd092fd95a5d5742c90bd0adb9182278ec32e4a",
+          "elevation": 15.487809766530997,
+          "at": "2026-12-28T18:37:02.016Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "45acc8ccf199d535cd1a6f6d9efb6df6430b21adbae08f222aa77a751d98ddf6",
+          "elevation": 15.487809766530997,
+          "at": "2026-12-28T21:09:37.108Z"
+        }
+      ]
+    },
+    "photo-first/p003": {
+      "name": "Murray Edwards College",
+      "targets": [
+        "w1539062231",
+        "w139485554",
+        "w155165980",
+        "w155165981"
+      ],
+      "cameraBlock": "B366",
+      "fit": "partial",
+      "note": "Move across Huntingdon Road and narrow the lens using the white gateway piers and the dome behind. The entrance width and dome diameter suggest a much longer lens than the line estimate.",
+      "crop": "contain",
+      "alignment": "The domed roof, small drum, entrance and louvres correspond. The game sees further through the gates and lacks the screening hedge.",
+      "light": "September cloud and foliage soften the photographed shadows. Direct game light catches the inside wall and dome.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 3
+      },
+      "camera": {
+        "pos": [-535.9,-1179.35],
+        "view": [-545.2081248274031,-1173.4883609632218],
+        "heading": 237.8,
+        "pitch": 0.075,
+        "vfov": 21.4,
+        "zoom": 4.060963334499206,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 17.107809766531
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "93c09b769a558d34ad2ea6346cd50ea365dddace91ca8d60233717bcb3d00fb4",
+          "elevation": 15.487809766530997,
+          "when": "2026-12-27T21:55:28.112Z",
+          "optics": "Optics",
+          "key": "3d87b9e99f169babcc0e56f2d14a7b498c51d6b233978ff2915cc283fb4f6462",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "53ab31e94cd5b2574f0c3ce4d578fc7e74152200bfe90e3347a7061aefa28865",
+          "elevation": 15.487809766530997,
+          "when": "2026-12-28T00:50:19.320Z",
+          "optics": "Optics",
+          "key": "3d87b9e99f169babcc0e56f2d14a7b498c51d6b233978ff2915cc283fb4f6462",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "65ef6e87bacd2819cd1708a4ebfc3c5a3c8ce6fe93a23e480c16335d93687eb0",
+          "elevation": 15.487809766530997,
+          "when": "2026-12-28T05:31:16.446Z",
+          "optics": "Optics",
+          "key": "3d87b9e99f169babcc0e56f2d14a7b498c51d6b233978ff2915cc283fb4f6462",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "138ab20aec5c3997227c13ea05d980af84f3e95b257f442e1b0b39e925f05175",
+          "elevation": 15.487809766530997,
+          "when": "2026-12-28T06:15:23.757Z",
+          "optics": "Optics",
+          "key": "3d87b9e99f169babcc0e56f2d14a7b498c51d6b233978ff2915cc283fb4f6462",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The domed roof, small drum, entrance and louvres correspond. The game sees further through the gates and lacks the screening hedge. September cloud and foliage soften the photographed shadows. Direct game light catches the inside wall and dome. Painted brick courses, concrete fascia and paved threshold are recognisable. The walls lack runoff and staining at the base. Flat facets and broad seams interrupt the smooth curved shells. The revised footway retains the smooth strip beside the paved gateway, with no change to the faceted dome. Pale grey masonry, darker concrete, black ironwork and near-white dome retain the photographed tonal order. The sunlit return is brighter. The darker strip in front of the bollards now looks slightly cooler than the damp path under cloud.",
+        "before": {
+          "material": "mixed",
+          "colour": "match",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "match"
+            ],
+            "roof": [
+              "mixed",
+              "match"
+            ],
+            "ground": [
+              "match",
+              "match"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "match"
+          ],
+          "roof": [
+            "mixed",
+            "match"
+          ],
+          "ground": [
+            "match",
+            "match"
+          ]
+        },
+        "priority": "Smooth the visible facets on the small concrete drum and the large white dome.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

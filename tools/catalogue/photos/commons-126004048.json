@@ -1,0 +1,271 @@
+{
+  "id": "commons-126004048",
+  "url": "https://commons.wikimedia.org/wiki/File:Ridley_Hall_-_geograph.org.uk_-_4055317.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4055317"
+  ],
+  "page": 126004048,
+  "photographer": "N Chadwick",
+  "date": "2014-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4d4ecd1e9ed55524cdeee29456b8e36435ca89a0047b6d0bc5cd4d16f40f0823",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Ridley_Hall_-_geograph.org.uk_-_4055317.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "landmarks/p096": {
+      "name": "Ridley Hall",
+      "targets": [
+        "w26987102",
+        "w138157375",
+        "w1590428804"
+      ],
+      "cameraBlock": "B630-02",
+      "status": "Photo reference",
+      "reference": "p096",
+      "fit": "close",
+      "note": "Move east along Sidgwick Avenue to the entrance gate. The sign, east chapel gable and start of the high garden wall constrain the sightline. The nearby tree may obscure the gateway.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-409.1,401.65],
+        "view": [-419.0693856574032,406.2988008791477],
+        "heading": 245,
+        "pitch": 0.143,
+        "vfov": 40.446000000000005,
+        "zoom": 2.082953065470692,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 5.43546870738268
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "d51c04e4ceb779a970a0aa9d8a5210fd63c9ae72b16ea378b7609f7b90f55b99",
+          "elevation": 3.8154687073826796,
+          "at": "2026-12-28T18:25:22.975Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "75a825809d2834efa9699a6d257356843deedd69e9c0d3ba7cc8db030f99a7af",
+          "elevation": 3.8154687073826796,
+          "at": "2026-12-28T18:34:10.181Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "eeb2f3ebdae96a9f6b4782fae35e08534426ac9f4efde407d351828594cf5421",
+          "elevation": 3.8154687073826796,
+          "at": "2026-12-28T18:42:41.513Z"
+        }
+      ],
+      "review": {
+        "observation": "land5 preservation review. Ironwork, arrow, wall and doorway improved. The gate angle mismatch predates the revision.\nCompared the fitted frame with land0, land3 and the photograph, then checked the second revision at 1× and 4×. The flame is now a single stroke at zoom. The scrolls read as open ironwork and the sign remains legible at walking distance. The base now grades from warm brown brick to the darker area under the ledge. The stair looks less orange, with distinct greened string courses."
+      }
+    },
+    "landmarks/p096-1x": {
+      "name": "Ridley Hall",
+      "targets": [
+        "w26987102",
+        "w138157375",
+        "w1590428804"
+      ],
+      "cameraBlock": "B630-02",
+      "status": "Walking control",
+      "reference": "p096",
+      "fit": "close",
+      "note": "Move east along Sidgwick Avenue to the entrance gate. The sign, east chapel gable and start of the high garden wall constrain the sightline. The nearby tree may obscure the gateway.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-409.1,401.65],
+        "view": [-419.0693856574032,406.2988008791477],
+        "heading": 245,
+        "pitch": 0.143,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.43546870738268
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4b6671295ad06d01e75b228123cc2dd77baf4142e6554a96f522a1c18b73d764",
+          "elevation": 3.8154687073826796,
+          "at": "2026-12-28T18:25:29.361Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "8a2b0ecc2faffca89c26d7418e068cf74d4b3885c2402bd2770fd63c0e949433",
+          "elevation": 3.8154687073826796,
+          "at": "2026-12-28T18:34:11.373Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "ed8aaac410590655b6c240b65ef7a646a68e6a21d4bc30e39d64939dd2cf6f6e",
+          "elevation": 3.8154687073826796,
+          "at": "2026-12-28T18:42:42.628Z"
+        }
+      ]
+    },
+    "landmarks/p096-4x": {
+      "name": "Ridley Hall",
+      "targets": [
+        "w26987102",
+        "w138157375",
+        "w1590428804"
+      ],
+      "cameraBlock": "B630-02",
+      "status": "Zoom control",
+      "reference": "p096",
+      "fit": "close",
+      "note": "Move east along Sidgwick Avenue to the entrance gate. The sign, east chapel gable and start of the high garden wall constrain the sightline. The nearby tree may obscure the gateway.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-409.1,401.65],
+        "view": [-419.0693856574032,406.2988008791477],
+        "heading": 245,
+        "pitch": 0.143,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.43546870738268
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4bd4d8c4b5123d60638d5dd396cc37ccad24dfdaa7af46c6192b78109e3cf55f",
+          "elevation": 3.8154687073826796,
+          "at": "2026-12-28T18:25:30.026Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "af44531310a2470b5050f8c9fbd79fd19b27b880c7ee29f8bc5b68512210d574",
+          "elevation": 3.8154687073826796,
+          "at": "2026-12-28T18:34:12.062Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "3ec5c2bebce132095d97e7469adbf5b253b7fb13a017d51453ccc7212a054739",
+          "elevation": 3.8154687073826796,
+          "at": "2026-12-28T18:42:43.326Z"
+        }
+      ]
+    },
+    "photo-first/p096": {
+      "name": "Ridley Hall",
+      "targets": [
+        "w1590428804",
+        "w138157375",
+        "w26987102"
+      ],
+      "cameraBlock": "B630-02",
+      "fit": "close",
+      "note": "Move east along Sidgwick Avenue to the entrance gate. The sign, east chapel gable and start of the high garden wall constrain the sightline. The nearby tree may obscure the gateway.",
+      "crop": "contain",
+      "alignment": "The gate sign, projecting tower, arched side door and chapel tracery identify the same frontages. The gate sits farther left in game.",
+      "light": "The May 2014 view is backlit with deep shade and dark, possibly damp paving. The game exposes more of the entrance. Only a roof sliver is visible.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 54
+      },
+      "camera": {
+        "pos": [-409.1,401.65],
+        "view": [-419.0693856574032,406.2988008791477],
+        "heading": 245,
+        "pitch": 0.143,
+        "vfov": 40.446,
+        "zoom": 2.082953065470692,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 5.43546870738268
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "e47fbdc1ea5027548531a4a55251ca25fb20bcc4bc2012215ebec23c8f185a90",
+          "elevation": 3.8154687073826796,
+          "when": "2026-12-27T21:59:12.640Z",
+          "optics": "Optics",
+          "key": "cfad4ea1907b46de20868881f4b474f02b97a1a6ea42aa3721b10bf726be6158",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "8a811c90cbcf5b59b6800a82140562baf7ae4735e7ca919c087cd032617a7236",
+          "elevation": 3.8154687073826796,
+          "when": "2026-12-28T00:53:53.794Z",
+          "optics": "Optics",
+          "key": "cfad4ea1907b46de20868881f4b474f02b97a1a6ea42aa3721b10bf726be6158",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "2ef1d7f7f705fb20c651581d4d6ff9a4e65e7f34c9be9d79595d2430358ddcb4",
+          "elevation": 3.8154687073826796,
+          "when": "2026-12-28T05:34:48.876Z",
+          "optics": "Optics",
+          "key": "cfad4ea1907b46de20868881f4b474f02b97a1a6ea42aa3721b10bf726be6158",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "6b63cc42aed96e30729a7db64482d06c7948a68afe5f24a42d934380aa3f8f66",
+          "elevation": 3.8154687073826796,
+          "when": "2026-12-28T06:19:00.419Z",
+          "optics": "Optics",
+          "key": "cfad4ea1907b46de20868881f4b474f02b97a1a6ea42aa3721b10bf726be6158",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The gate sign, projecting tower, arched side door and chapel tracery identify the same frontages. The gate sits farther left in game. The May 2014 view is backlit with deep shade and dark, possibly damp paving. The game exposes more of the entrance. Only a roof sliver is visible. Brick courses, dressed stone openings and continuous grey paving are credible. The low boundary wall and door surround lack the rough, stained lower courses and mossy coping visible by the gate. The revised gate apron retains its continuous surface, with the brickwork and coping still missing the rough stained courses in the photo. The red brick and contrasting trim are recognisable. The game carries clean, saturated red down to ground level where the original fades to brown-green. The grey apron also looks brighter in the lighter exposure. The darker grey apron is closer to the backlit entrance, but the red boundary brick remains too clean and saturated at its base.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "match",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "match",
+            "mixed"
+          ]
+        },
+        "priority": "Localise darker weathering to the entrance wall base and coping beside the Ridley Hall gate.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

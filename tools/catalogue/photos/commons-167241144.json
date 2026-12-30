@@ -1,0 +1,156 @@
+{
+  "id": "commons-167241144",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Avenue,_Trinity_College_-_geograph.org.uk_-_7796788.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7796788"
+  ],
+  "page": 167241144,
+  "photographer": "Stephen Craven",
+  "date": "2024-04-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "f05ef937883c023b0595a6f5e3eac88b79169e444fe5b1ecb8db8c333c811a25",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/The_Avenue%2C_Trinity_College_-_geograph.org.uk_-_7796788.jpg/960px-The_Avenue%2C_Trinity_College_-_geograph.org.uk_-_7796788.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "frontages/fr05": {
+      "name": "The Avenue, Trinity College",
+      "targets": [
+        "n1808730866",
+        "w12373797",
+        "w26446036",
+        "n289809096",
+        "n7276100115"
+      ],
+      "cameraBlock": "G042",
+      "note": "Looking east from the approach to the Avenue Main Gate. The archive pin is southwest of the entrance. The left fork, open land and close rows of tall trees begin beyond this gate. The outer TRIN-G opens into a separate fenced approach. Fit the crest above the gate, six timber posts and right-hand sentry shelter. Camera and field of view estimated from the gate and successive trunks.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-383.03,-310.61],
+        "view": [-372.03112651691345,-310.4525766756308],
+        "heading": 90.82,
+        "pitch": 0.1327,
+        "vfov": 54.17,
+        "zoom": 1.5004569338730227,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.5251708851754673
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "fbbec75148bdf36c34831e0ea5dfc025f68e826b3919fa3597961372c0d5d3f3",
+          "elevation": 1.9051708851754672,
+          "at": "2026-12-29T04:19:27.043Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "f6cfe81f206b4360fd4e6bcaf4c6b79d118b39675dcc50f5cc0567c323236825",
+          "elevation": 1.9041630898416049,
+          "at": "2026-12-29T04:38:52.381Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "4f0166731c9be35bae9fa9ae17b45495f0d1166467f0e15e46128d6beaebe80f",
+          "elevation": 1.9051708851754672,
+          "at": "2026-12-29T04:58:14.370Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 3.5251708851754673
+        }
+      ],
+      "review": "fr05"
+    },
+    "frontages/fr-avenue-4x": {
+      "name": "Trinity College, Avenue Main Gate crest and scrollwork, 4×",
+      "targets": [
+        "n1808730866",
+        "w12373797",
+        "w26446036",
+        "n289809096",
+        "n7276100115"
+      ],
+      "cameraBlock": "G042",
+      "note": "4× from fr05, aimed above the open passage at n1808730866. Inspect the coloured shield, central finial, paired scrolls, iron crossbar and heads of the flanking piers against the bright April tree canopy. Compare cut-through gaps and silhouette with the upper centre of Stephen Craven’s frame. The lower signs, booth and bollards remain in the wider view.",
+      "parent": "fr05",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-383.03,-310.61],
+        "view": [-372.0367680724508,-310.22418684948025],
+        "heading": 92.01,
+        "pitch": 0.35,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.5251708851754673
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "6d78e2341200dbd78eaec2ab9ab31eac2f1f4453544eb287b8b84862816996ba",
+          "elevation": 1.9051708851754672,
+          "at": "2026-12-29T04:19:27.946Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "dbbd7efa32809cd894e8b324e08cabe2adf5942fc0dc1e4bd6a981954a83b65c",
+          "elevation": 1.9041630898416049,
+          "at": "2026-12-29T04:39:06.166Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "85ce5a25769b80023a584ea710dc0654faa42dc681408731f147988e6b398acf",
+          "elevation": 1.9051708851754672,
+          "at": "2026-12-29T04:58:27.913Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 3.5251708851754673
+        }
+      ],
+      "review": "fr05"
+    },
+    "frontages/fr-avenue-bridge": {
+      "name": "The Avenue, join with the western bridge landing",
+      "targets": [
+        "n1808730866",
+        "w12373797",
+        "w26446036",
+        "n289809096",
+        "n7276100115"
+      ],
+      "cameraBlock": "G042",
+      "note": "Physical transition check, outside the frame at the gate. The source shows the plain aggregate extending into the distance without channels.",
+      "parent": "fr05",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-268.79,-298.37],
+        "view": [-257.86070958755755,-297.124764648553],
+        "heading": 96.5,
+        "pitch": -0.255,
+        "vfov": 65,
+        "zoom": 1.20446210596358,
+        "viewSize": [1088,670],
+        "eyeHeight": 1.62,
+        "eyeY": 3.839228634983301
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "05dd84ed07577d76c696b4a2131763fd1bf51b4059d6db25f5a92a03b2c9f8ce",
+          "elevation": 2.219228634983301,
+          "at": "2026-12-29T05:11:36.031Z"
+        },
+        {
+          "version": "land127",
+          "sha256": "a123b91f783dc0724f6728ed6a7d8538423638d8966b5c53dd21ebc0ea1eac0a",
+          "elevation": 2.219228634983301,
+          "at": "2026-12-29T05:15:20.691Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 3.839228634983301
+        }
+      ],
+      "review": "fr-avenue-bridge"
+    }
+  }
+}

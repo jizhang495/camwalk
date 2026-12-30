@@ -1,0 +1,233 @@
+{
+  "id": "commons-114846863",
+  "url": "https://commons.wikimedia.org/wiki/File:Elizabeth_Way_-_geograph.org.uk_-_3160625.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3160625"
+  ],
+  "page": 114846863,
+  "photographer": "Hugh Venables",
+  "date": "2012-10-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.215368473235266,
+  "lon": 0.1354781624898637,
+  "recordedHeading": 225,
+  "sha256": "595a2fe9d190bd9947560a1a3ee1fa15c0cb765df492d3e8b367ed4729ecef42",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Elizabeth_Way_-_geograph.org.uk_-_3160625.jpg/1280px-Elizabeth_Way_-_geograph.org.uk_-_3160625.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "photo-first/p014": {
+      "name": "Elizabeth Way",
+      "targets": [
+        "w3994624",
+        "w192957188",
+        "w192957187"
+      ],
+      "cameraBlock": "B375",
+      "fit": "close",
+      "note": "Moved to the opposite side of Elizabeth Way to take in the paired houses, their central garages and the next frontage at right. Used the width of the double frontage to estimate distance.",
+      "crop": "contain",
+      "publishedId": "elizabeth-way",
+      "alignment": "The paired projections, central recess and neighbouring brick flank agree across Elizabeth Way. The garage roofs and chimneys are absent.",
+      "light": "The October 2012 photo has soft light and a bright sky. The game has sun on the road and a shaded frontage. Paint and road markings may have changed since then.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 23
+      },
+      "camera": {
+        "pos": [1239,-1271.2],
+        "view": [1232.6906592001385,-1262.1893275128211],
+        "heading": 215,
+        "pitch": 0.021,
+        "vfov": 57,
+        "zoom": 1.4132405065273945,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 4.120000114440918
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "40b147316da41399cf914c8dd21c46bc091103944e69f895a5d4836944ffb607",
+          "elevation": 2.500000114440918,
+          "when": "2026-12-27T21:55:50.350Z",
+          "optics": "Optics",
+          "key": "66cb60ed67a466fcf360ce3edb006321d389d60c3ebb856614871bde0106dde5",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "08344be4174f8e1037064779cbb5a99997ac1e5e8b2cb49586ec8e812fd2a507",
+          "elevation": 2.500000114440918,
+          "when": "2026-12-28T00:50:53.276Z",
+          "optics": "Optics",
+          "key": "66cb60ed67a466fcf360ce3edb006321d389d60c3ebb856614871bde0106dde5",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "40b147316da41399cf914c8dd21c46bc091103944e69f895a5d4836944ffb607",
+          "elevation": 2.500000114440918,
+          "when": "2026-12-28T05:31:50.881Z",
+          "optics": "Optics",
+          "key": "66cb60ed67a466fcf360ce3edb006321d389d60c3ebb856614871bde0106dde5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "08344be4174f8e1037064779cbb5a99997ac1e5e8b2cb49586ec8e812fd2a507",
+          "elevation": 2.500000114440918,
+          "when": "2026-12-28T06:15:59.083Z",
+          "optics": "Optics",
+          "key": "66cb60ed67a466fcf360ce3edb006321d389d60c3ebb856614871bde0106dde5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The paired projections, central recess and neighbouring brick flank agree across Elizabeth Way. The garage roofs and chimneys are absent. The October 2012 photo has soft light and a bright sky. The game has sun on the road and a shaded frontage. Paint and road markings may have changed since then. Exposed coursed brick replaces roughcast across both projections. Steep tiled hips and the low garage slope are reduced to shallow roof strips. Asphalt and dashed lines are credible but the footway shows conspicuous flags. The revised roughcast and brick bases suit the paired fronts, but the grain repeats and the garage roof lacks the pronounced tile rows. Brown brick loses the grey-white and pale cream fronts with blue and maroon joinery. The roof is less richly red and the road is paler. Cool white and cream now distinguish the houses with blue and maroon frames as photographed, though the glazing is dark and the roofs more uniformly red.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mismatch"
+            ],
+            "roof": [
+              "mixed",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "match"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Restore pale roughcast to both projections, cooler on the left and cream on the right, retaining brick plinths.",
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "Cool roughcast between floors, left projection",
+            "light": "Soft overcast photograph. Game gives cooler indirect light to the left wing.",
+            "photo": {
+              "frames": [
+                [463,394,546,421]
+              ],
+              "rgb": [198,192,183]
+            },
+            "clean": {
+              "frames": [
+                [405,383,500,407]
+              ],
+              "rgb": [118,101,74],
+              "de00": 30.92
+            },
+            "paced": {
+              "frames": [
+                [405,383,500,407]
+              ],
+              "rgb": [154,158,165],
+              "de00": 13.07
+            }
+          },
+          {
+            "surface": "Cream roughcast between floors, right projection",
+            "light": "Soft overcast photograph. Right projection is brighter than the left in both versions.",
+            "photo": {
+              "frames": [
+                [885,371,1012,406]
+              ],
+              "rgb": [215,203,178]
+            },
+            "clean": {
+              "frames": [
+                [832,350,952,375]
+              ],
+              "rgb": [114,98,71],
+              "de00": 33.96
+            },
+            "paced": {
+              "frames": [
+                [832,350,952,375]
+              ],
+              "rgb": [162,159,148.5],
+              "de00": 13.58
+            }
+          }
+        ]
+      }
+    },
+    "regional-second/p014": {
+      "name": "Elizabeth Way",
+      "targets": [
+        "w3994624",
+        "w192957188",
+        "w192957187"
+      ],
+      "cameraBlock": "B375",
+      "fit": "close",
+      "note": "Moved to the opposite side of Elizabeth Way to take in the paired houses, their central garages and the next frontage at right. Used the width of the double frontage to estimate distance.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1239,-1271.2],
+        "view": [1232.6906592001385,-1262.1893275128211],
+        "heading": 215,
+        "pitch": 0.021,
+        "vfov": 57,
+        "zoom": 1.4132405065273945,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 4.120000114440918
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "c3f03a6c5de89e78e7a6e2a4fbbd0dcbb77e4a7f79dc221c071db6f73b38cef2",
+          "elevation": 2.500000114440918,
+          "when": "2026-12-28T15:48:14.897Z",
+          "optics": "Optics",
+          "key": "66cb60ed67a466fcf360ce3edb006321d389d60c3ebb856614871bde0106dde5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "b8002a3ed2b8ded404f5b921491297dc2efb654e9eb2c8348e488f4ca94451b2",
+          "elevation": 2.500000114440918,
+          "when": "2026-12-28T16:02:55.405Z",
+          "optics": "Optics",
+          "key": "66cb60ed67a466fcf360ce3edb006321d389d60c3ebb856614871bde0106dde5",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

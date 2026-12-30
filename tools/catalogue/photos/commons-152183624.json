@@ -1,0 +1,156 @@
+{
+  "id": "commons-152183624",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Newmarket_Road_-_geograph.org.uk_-_6660596.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6660596"
+  ],
+  "page": 152183624,
+  "photographer": "Mr Ignavy",
+  "date": "2020-10-27",
+  "licence": "CC BY-SA 2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0d1a35c4ba49847474e59649506d41bc474f95e939fcc20828016fef361ca554",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Houses_on_Newmarket_Road_-_geograph.org.uk_-_6660596.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "landmarks/caseys": {
+      "name": "Casey’s Yard and neighbours, Newmarket Road",
+      "targets": [
+        "w171906799",
+        "w171906783",
+        "w4188078"
+      ],
+      "cameraBlock": "B462",
+      "status": "Photo reference",
+      "reference": "caseys",
+      "fit": "estimated",
+      "note": "Camera estimated from 2020 gable and eaves. The signal follows mapped paths even where projected position differs Estimated using the large western gable, neighbouring right wall and outer bounds of the pale façade. Approximate perspective.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1500.76,-509.52],
+        "view": [1496.4125263177525,-519.6244283649381],
+        "heading": 336.72,
+        "pitch": 0.1046,
+        "vfov": 51.08,
+        "zoom": 1.6058483675705895,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.821747858524326
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "7fbac4acf76b935d073ffc7f57a4d1913e2df9c93bf837a16ec7090320ea07c0",
+          "elevation": 7.2017478585243255,
+          "at": "2026-12-28T22:02:07.001Z"
+        },
+        {
+          "version": "land27",
+          "sha256": "e200abd94bf37c83ae80881f961399ec759f85da15a2db453b6d753607b0e031",
+          "elevation": 7.2017478585243255,
+          "at": "2026-12-28T22:06:30.800Z"
+        },
+        {
+          "version": "land29",
+          "sha256": "d651490503108a8cd78f4e03d4489952ba42be43a21316e8507d5423461fa129",
+          "elevation": 7.2017478585243255,
+          "at": "2026-12-28T22:12:01.956Z"
+        }
+      ],
+      "review": {
+        "observation": "Restored the terrace, paired dormers, projecting bay, Casey’s different gable and dormer, porch, hedge and crossing. The 2020 photo supersedes part of the 2015 roof evidence. The pole now clears the garden wall by 1.12 m. Static traffic signals, a more visible entrance, bright glazing and a dry road in a scene photographed in the rain remain."
+      }
+    },
+    "landmarks/caseys-1x": {
+      "name": "Casey’s Yard and neighbours, Newmarket Road",
+      "targets": [
+        "w171906799",
+        "w171906783",
+        "w4188078"
+      ],
+      "cameraBlock": "B462",
+      "status": "Walking control",
+      "reference": "caseys",
+      "fit": "estimated",
+      "note": "Camera estimated from 2020 gable and eaves. The signal follows mapped paths even where projected position differs Estimated using the large western gable, neighbouring right wall and outer bounds of the pale façade. Approximate perspective.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1500.76,-509.52],
+        "view": [1496.4125263177525,-519.6244283649381],
+        "heading": 336.72,
+        "pitch": 0.1046,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 8.821747858524326
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "7bb8690bc312fb0be0dee63aadbc7173ffd21abbd1f1570edd1948a2b3c3f57c",
+          "elevation": 7.2017478585243255,
+          "at": "2026-12-28T22:02:08.066Z"
+        },
+        {
+          "version": "land27",
+          "sha256": "3be1c399500660ea46e4a7f7844c438a0b909325a99538773bd114094e183188",
+          "elevation": 7.2017478585243255,
+          "at": "2026-12-28T22:06:31.873Z"
+        },
+        {
+          "version": "land29",
+          "sha256": "407860a53e190f4f3232bd3cdebcd299275e55b5e5ccf67f31f5040c35f6cb27",
+          "elevation": 7.2017478585243255,
+          "at": "2026-12-28T22:12:02.971Z"
+        }
+      ]
+    },
+    "landmarks/caseys-4x": {
+      "name": "Casey’s Yard and neighbours, Newmarket Road",
+      "targets": [
+        "w171906799",
+        "w171906783",
+        "w4188078"
+      ],
+      "cameraBlock": "B462",
+      "status": "Zoom control",
+      "reference": "caseys",
+      "fit": "estimated",
+      "note": "Camera estimated from 2020 gable and eaves. The signal follows mapped paths even where projected position differs Estimated using the large western gable, neighbouring right wall and outer bounds of the pale façade. Approximate perspective.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1500.76,-509.52],
+        "view": [1496.4125263177525,-519.6244283649381],
+        "heading": 336.72,
+        "pitch": 0.1046,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 8.821747858524326
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2fe1c9bb6b3f52c45c76a78956ae796b72b7471ee9af2dfc79d494635d5e75f6",
+          "elevation": 7.2017478585243255,
+          "at": "2026-12-28T22:02:08.730Z"
+        },
+        {
+          "version": "land27",
+          "sha256": "60cad73f23681620f55ac7f6ab39f425fb03c2f16bfa4564d32599230018bc46",
+          "elevation": 7.2017478585243255,
+          "at": "2026-12-28T22:06:32.527Z"
+        },
+        {
+          "version": "land29",
+          "sha256": "4d28deaae568639494b1a8696c5beb9fd6bbf9ed6b9a1c90466eef0a561f816d",
+          "elevation": 7.2017478585243255,
+          "at": "2026-12-28T22:12:03.828Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "commons-158354441",
+  "url": "https://commons.wikimedia.org/wiki/File:North_Range_of_New_Court,_Jesus_College,_Cambridge_-_geograph.org.uk_-_7254897.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7254897"
+  ],
+  "page": 158354441,
+  "photographer": "Andrew Abbott",
+  "date": "2022-06-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "71066685a7e8e81c2c5d449c3596255ff5451f4e81180997368d247f1e38557e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/North_Range_of_New_Court%2C_Jesus_College%2C_Cambridge_-_geograph.org.uk_-_7254897.jpg/1280px-North_Range_of_New_Court%2C_Jesus_College%2C_Cambridge_-_geograph.org.uk_-_7254897.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-l/lu07": {
+      "name": "Jesus College, Waterhouse Building from Second Court",
+      "targets": [
+        "w161063754"
+      ],
+      "context": [
+        "w86332936"
+      ],
+      "cameraBlock": "B448",
+      "note": "North-east across the lawn west of w86332936. Fit the west gable, two shield pairs, turret, yews and diagonal path. Geograph 7254897 was used during modelling. The Commons title calls this New Court.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [379.12,-627.41],
+        "view": [386.51745588591194,-635.5511084267431],
+        "heading": 42.26,
+        "pitch": 0.125,
+        "vfov": 35.78,
+        "zoom": 2.3771085077750564,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.050155455470084
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "5b2cf50f4f9cb0aa30a6abd64dc70e403c664f687ec04ef08cbde16104e06da7",
+          "elevation": 2.430155455470084,
+          "at": "2026-12-29T12:57:23.820Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "2eb776b8ce1ea372dedb383e21d6f5272f011240b1329e16c350c11b1c1cb932",
+          "elevation": 2.430155455470084,
+          "at": "2026-12-29T13:19:23.992Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 4.050155455470084
+        },
+        {
+          "version": "land152",
+          "sha256": "6bb4d5216784806f22888cb3e9cd66fdb5643481d384f343558c2843d481a95f",
+          "elevation": 2.430155455470084,
+          "at": "2026-12-29T13:37:59.181Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 4.050155455470084
+        },
+        {
+          "version": "land155",
+          "sha256": "80c43f564ee4d03c6ae1e47d37242cfd1484ba0db998923b51a6b495998a8fbb",
+          "elevation": 2.430155455470084,
+          "at": "2026-12-29T13:49:16.529Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 4.050155455470084
+        }
+      ],
+      "review": "lu07"
+    },
+    "streets-l/lu07-4x": {
+      "name": "Waterhouse Building, stair glazing and turret, 4×",
+      "targets": [
+        "w161063754"
+      ],
+      "cameraBlock": "B448",
+      "note": "Same stance, looking up to retain both shield pairs and the roof vane. Check red brick, arched heads, leaded lights, parapets, pot rows and slate.",
+      "parent": "lu07",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [379.12,-627.41],
+        "view": [386.73357491257445,-635.349362509082],
+        "heading": 43.8,
+        "pitch": 0.204,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.050155455470084
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "d6033cb9bf096213c60a683a0b782c7bb2b9f125364bbd782083ecd5c61a93b5",
+          "elevation": 2.430155455470084,
+          "at": "2026-12-29T12:57:37.161Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "d6da9139c4f634af8532dff50e48b4b3fb51287b407b82717663fe6168751aae",
+          "elevation": 2.430155455470084,
+          "at": "2026-12-29T13:19:24.904Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 4.050155455470084
+        },
+        {
+          "version": "land152",
+          "sha256": "8e0604681c5398118b8dfddb65b5303ad8d79b85c9ac595b015bc1c85f2867cd",
+          "elevation": 2.430155455470084,
+          "at": "2026-12-29T13:38:00.187Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 4.050155455470084
+        },
+        {
+          "version": "land155",
+          "sha256": "fc71ff9f838db0e415ba57b9a4cf89e27b3672941cf5446b2eaa49999b1d0c96",
+          "elevation": 2.430155455470084,
+          "at": "2026-12-29T13:49:17.532Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 4.050155455470084
+        }
+      ],
+      "review": "lu07"
+    }
+  }
+}

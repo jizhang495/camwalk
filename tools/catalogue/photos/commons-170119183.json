@@ -1,0 +1,30 @@
+{
+  "id": "commons-170119183",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Royal_Albert_Homes_-_geograph.org.uk_-_7915168.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7915168"
+  ],
+  "page": 170119183,
+  "photographer": "N Chadwick",
+  "date": "2023-07-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.192128732107,
+  "lon": 0.13275489408961,
+  "sha256": "20cc84449bcee619d236b0521a6b7b2df24baaf6f09cd194bea1990184b4ac9f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b3/The_Royal_Albert_Homes_-_geograph.org.uk_-_7915168.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "context/albert-7915168": {
+      "name": "Royal Albert Homes",
+      "targets": [
+        "w105301820",
+        "w171038691"
+      ],
+      "note": "Brooklands Avenue, two gables on the end of the Hills Road range.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

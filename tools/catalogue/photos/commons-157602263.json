@@ -1,0 +1,128 @@
+{
+  "id": "commons-157602263",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Fen_Causeway_bridge_Cambridge_-_geograph.org.uk_-_7179880.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7179880"
+  ],
+  "page": 157602263,
+  "photographer": "Roy Hughes",
+  "date": "2022-05-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "1d140763107bc5813e42c144774ceca6348dc3650e190f0066a782a2086d3b00",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/23/The_Fen_Causeway_bridge_Cambridge_-_geograph.org.uk_-_7179880.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-m/mu10": {
+      "name": "The Fen Causeway bridge Cambridge",
+      "targets": [
+        "w3993075",
+        "w87285860",
+        "w1430230230"
+      ],
+      "cameraBlock": "B666",
+      "note": "Across the Cam from Sheep’s Green towards the southern parapet. Match the central relief, repeated piers and shoulders. Allow for the game’s lower water datum and seasonal foliage.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [41.45,760.55],
+        "view": [47.98224271311315,751.6995872900197],
+        "heading": 36.43,
+        "pitch": 0.0236,
+        "vfov": 55.52,
+        "zoom": 1.4578311798602392,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 3.400162121430041
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "ba2826724d8a38e187599d8e192c908a75d3911889cfabf56df05197b4ba08cb",
+          "elevation": 1.780162121430041,
+          "at": "2026-12-29T13:30:27.839Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "bc10e520a1ebd2eb71f88057fd0edc93c8ed767dd7f589951e812d92dacf6c88",
+          "elevation": 1.780162121430041,
+          "at": "2026-12-29T14:02:23.458Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 3.400162121430041
+        },
+        {
+          "version": "land158",
+          "sha256": "81269721ea77afc3b95565501a59f55b3b3f293350f0da3c7d8fa1ceb10b31a9",
+          "elevation": 1.780162121430041,
+          "at": "2026-12-29T14:11:08.639Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 3.400162121430041
+        },
+        {
+          "version": "land159",
+          "sha256": "b796eba2106f9ec33e5820236024a1e1e0e0abe78775bd51337eda01a2a633b4",
+          "elevation": 1.780162121430041,
+          "at": "2026-12-29T14:20:22.295Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 3.400162121430041
+        }
+      ],
+      "review": "mu10"
+    },
+    "streets-m/mu10-4x": {
+      "name": "The Fen Causeway bridge Cambridge · 4×",
+      "targets": [
+        "w3993075",
+        "w87285860",
+        "w1430230230"
+      ],
+      "cameraBlock": "B666",
+      "note": "Same dry bank, turned towards the central plaque, tapered balusters and right springing. The 640 × 480 photograph limits fine detail.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [41.45,760.55],
+        "view": [48.267569349746545,751.9174599241361],
+        "heading": 38.3,
+        "pitch": 0.012,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 3.400162121430041
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "f63934577f986e0e18b2ca5fd0aace7b51c5dd9d36309ab1fb50218c90d8758d",
+          "elevation": 1.780162121430041,
+          "at": "2026-12-29T13:30:28.769Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "f4224437e41557b5f6240f697523e22fe01d5d49d864e92dfd3f92445a64e44c",
+          "elevation": 1.780162121430041,
+          "at": "2026-12-29T14:02:24.404Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 3.400162121430041
+        },
+        {
+          "version": "land158",
+          "sha256": "13de10aa19707f4a2ab7107f5f51b8fffba3ba72d893ae671b43bd0347780d20",
+          "elevation": 1.780162121430041,
+          "at": "2026-12-29T14:11:09.593Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 3.400162121430041
+        },
+        {
+          "version": "land159",
+          "sha256": "d2498f9d4a9f15c92617891ad415e3dd940b55929c37d4271e6476598671bf21",
+          "elevation": 1.780162121430041,
+          "at": "2026-12-29T14:20:23.381Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 3.400162121430041
+        }
+      ],
+      "review": "mu10"
+    }
+  }
+}

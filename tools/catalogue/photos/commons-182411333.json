@@ -1,0 +1,51 @@
+{
+  "id": "commons-182411333",
+  "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(UrgF5c7aoRnZg5F8WvL6gA)_(cyclestreets)_2018-04-29_12H16M25S340.jpg",
+  "page": 182411333,
+  "photographer": "cyclestreets",
+  "date": "2018-04-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "dateSource": "original",
+  "dateOriginal": "Taken on 29 April 2018, 12:16:25",
+  "credit": "This file comes from Mapillary , a service for sharing geotagged photos. All photos are under a CC BY-SA 4.0 license meaning the individual photographer must be credited for each image.",
+  "sha256": "97f6345107702db9045bb2dd89bca1bbe6a855c804bc710dbe36ff09bb5cc85f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Mapillary_%28UrgF5c7aoRnZg5F8WvL6gA%29_%28cyclestreets%29_2018-04-29_12H16M25S340.jpg/960px-Mapillary_%28UrgF5c7aoRnZg5F8WvL6gA%29_%28cyclestreets%29_2018-04-29_12H16M25S340.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/h-e11-support-2": {
+      "name": "Jesus Lane",
+      "targets": [
+        "w3993126"
+      ],
+      "cameraBlock": "B465",
+      "note": "Supporting citation for Jesus Lane (h-e11). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-e11",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [164.66,-451.53],
+        "view": [156.79,-443.84],
+        "heading": 225.66,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.102608222961426
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "fd9885d3675f615a087ee2e8545f3061394f0c14627d5cd32bc06ff86a9e433b",
+          "elevation": 3.482608222961426,
+          "when": "2026-12-27T18:47:53.390Z"
+        }
+      ]
+    }
+  }
+}

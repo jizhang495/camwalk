@@ -1,0 +1,53 @@
+{
+  "id": "commons-133179982",
+  "url": "https://commons.wikimedia.org/wiki/File:Junction_of_Hills_Rd_and_Station_Rd_-_geograph.org.uk_-_4942366.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4942366"
+  ],
+  "page": 133179982,
+  "photographer": "N Chadwick",
+  "date": "2016-02-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "8be2911a893c94754b8f809659cc1adca7edcc9c7875d2fd920470b0f07dc17b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Junction_of_Hills_Rd_and_Station_Rd_-_geograph.org.uk_-_4942366.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "heldout-100/r-s24-support-1": {
+      "name": "Station Road",
+      "targets": [
+        "w134578407"
+      ],
+      "cameraBlock": "B679",
+      "note": "Supporting citation for Station Road (r-s24). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s24",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [999.3,1002],
+        "view": [988.59,999.48],
+        "heading": 283.24,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.998742541074755
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "7513ef599cb63f2c7908e7acf2e0b1d1154a2a5a8b9cd895ff93870e4d810c3a",
+          "elevation": 8.378742541074754,
+          "when": "2026-12-27T18:45:36.214Z"
+        }
+      ]
+    }
+  }
+}

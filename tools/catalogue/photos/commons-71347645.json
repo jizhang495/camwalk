@@ -1,0 +1,434 @@
+{
+  "id": "commons-71347645",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Bene%27t_Street_-_View_South.jpg",
+  "page": 71347645,
+  "photographer": "Txllxt TxllxT",
+  "date": "2010-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "a1f5e39652626ccd435410333e53e8782fdf3c61c251767ddbd7142860d383f8",
+  "repoPath": "client/public/benet/library.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "architecture/taylorlibrary": {
+      "name": "Taylor Library, Bene’t Street, two arched bays and corbel",
+      "targets": [
+        "w148880401"
+      ],
+      "cameraBlock": "B544",
+      "fit": "estimated",
+      "note": "The glazing cannot reproduce the same reflected street",
+      "optics": "Optics",
+      "camera": {
+        "pos": [20.78,14.93],
+        "view": [24.882865608333898,25.13619879288812],
+        "heading": 158.1,
+        "pitch": 0.2272,
+        "vfov": 39.28,
+        "zoom": 2.1501532844795768,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.53730264429882
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "f5efc727462f07d9aa84ebb139769d2eada8144d0d6c99ae16cb610cb0844f83",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T23:04:52.884Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "b399046694da97d4f33fb8a4fc60991bf80fdcc003646344685337db5f789962",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T23:13:38.672Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "2b11aadbf46b03a67e8d3fa9f403ba9ede0565c74ca0536300e9647bb9cac239",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T23:27:02.438Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "2d9cda90993b759ddb84770769ef614c9d6727f1a7842f737ec9d484fd1aa24b",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T23:59:11.251Z"
+        }
+      ],
+      "review": "taylorlibrary"
+    },
+    "architecture/taylorlibrary-1x": {
+      "name": "Taylor Library, Bene’t Street, two arched bays and corbel",
+      "targets": [
+        "w148880401"
+      ],
+      "cameraBlock": "B544",
+      "fit": "estimated",
+      "note": "The glazing cannot reproduce the same reflected street",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [20.78,14.93],
+        "view": [24.882865608333898,25.13619879288812],
+        "heading": 158.1,
+        "pitch": 0.2272,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.53730264429882
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "0e67e6bd7a1dff4031100eeb33b9ea23e8501b8365b994c34698e3899714d64c",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T23:05:04.484Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "9d03684f553788307fd7dde71dfd024378cae097f0f484baa602b2fba587357a",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T23:13:39.657Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "50ae9b17462258307e08c16782387f291b0637c43bebc1073c9932230229b20d",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T23:27:03.187Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "674274377cdcf42361e96a7c10bcf87c4d225fab2f6be5003a75a0717a2b0f6a",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-29T00:00:09.952Z"
+        }
+      ],
+      "review": "taylorlibrary"
+    },
+    "architecture/taylorlibrary-4x": {
+      "name": "Taylor Library, Bene’t Street, two arched bays and corbel",
+      "targets": [
+        "w148880401"
+      ],
+      "cameraBlock": "B544",
+      "fit": "estimated",
+      "note": "The glazing cannot reproduce the same reflected street",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [20.78,14.93],
+        "view": [24.882865608333898,25.13619879288812],
+        "heading": 158.1,
+        "pitch": 0.2272,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.53730264429882
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "7dbbb8cc49510f8c047ba39c808e7aa06a67acb8c6955e01ccc374acab60943b",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T23:05:05.357Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "046bb867378638910e3fc360f46c58c5e99eae2fbbb900acd4cd37602bcd1812",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T23:13:40.505Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "12237c1214dca26ea2baca68ab4fdb044ac37e754487fc18b7bbeb1f1d2659b1",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T23:27:03.846Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "4081ded4be17c232d87ec5d0f81c2179a77949569752bdc75de0149813e33257",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-29T00:00:10.835Z"
+        }
+      ],
+      "review": "taylorlibrary"
+    },
+    "architecture/taylorlibrary-step-l": {
+      "name": "Taylor Library, Bene’t Street, two arched bays and corbel",
+      "targets": [
+        "w148880401"
+      ],
+      "cameraBlock": "B544",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [22.264538006238272,14.333219547878706],
+        "view": [23.809005647982282,25.22425346131437],
+        "heading": 171.92865097228014,
+        "pitch": 0.2272,
+        "vfov": 48,
+        "zoom": 1.7234446326099035,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.5654920410859665
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "7d2721c432db16660eadc34a5db636343cd0ecfdc7742b32882213d0215ba6a5",
+          "elevation": 4.945492041085966,
+          "at": "2026-12-28T23:47:08.224Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "cfd7c4e27fd3aa061e31d4410c6ff8636d5466999a50430753252a18f6d10f8a",
+          "elevation": 4.945492041085966,
+          "at": "2026-12-28T23:59:11.958Z"
+        }
+      ],
+      "review": "taylorlibrary"
+    },
+    "architecture/taylorlibrary-step-r": {
+      "name": "Taylor Library, Bene’t Street, two arched bays and corbel",
+      "targets": [
+        "w148880401"
+      ],
+      "cameraBlock": "B544",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [19.29546199376173,15.526780452121294],
+        "view": [25.71888145594163,24.456488309206456],
+        "heading": 144.27134902771985,
+        "pitch": 0.2272,
+        "vfov": 48,
+        "zoom": 1.7234446326099035,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.519742950714087
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "7fb59f9a9d599afb29cabc50496b81a4430c79ca4a015ca5eff56a877e5a1bbf",
+          "elevation": 4.899742950714087,
+          "at": "2026-12-28T23:47:09.170Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "4464837d67d3eec2e40f91c0f5643f984ba3d49e1310687056088458ecc04fba",
+          "elevation": 4.899742950714087,
+          "at": "2026-12-28T23:59:12.685Z"
+        }
+      ],
+      "review": "taylorlibrary"
+    },
+    "landmarks/taylorlibrary": {
+      "name": "Taylor Library, Bene’t Street, two arched bays and corbel",
+      "targets": [
+        "w148880401"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "reference": "taylorlibrary",
+      "fit": "estimated",
+      "note": "The glazing cannot reproduce the same reflected street",
+      "optics": "Optics",
+      "camera": {
+        "pos": [20.78,14.93],
+        "view": [24.882865608333898,25.13619879288812],
+        "heading": 158.1,
+        "pitch": 0.2272,
+        "vfov": 39.28,
+        "zoom": 2.1501532844795768,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.53730264429882
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "9b207b64ba4275c1f03f28b04924e57200538b7cb099930953f8b1eb91d21d2b",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T20:32:17.222Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "b0f71294bf54b090bdbb4b618c459ee413e1f993ebc3660e6f1f15d39a5d4c65",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T20:38:10.870Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "cde5c83d7d69b9aef7be98db45f24a970245220e5b938dbbfdb2a4bb4a3aceae",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:05:09.840Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "75c32a4811e6e633343e045bf2875411ead4e44265a1cfba5d6ca9ba18d29cf2",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:16:19.863Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "ba875331f7f2808bd0f755b23adec9889432d603a681ed291ec0336cd130c4c9",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:31:12.349Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "ab2c07a9535114dc28f035f2d604f70427c299fc03bd5fe661316918636040ef",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:45:38.827Z"
+        },
+        {
+          "version": "land24",
+          "sha256": "f5efc727462f07d9aa84ebb139769d2eada8144d0d6c99ae16cb610cb0844f83",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:54:10.314Z"
+        }
+      ],
+      "review": {
+        "observation": "Restored the central glazing bar from about 8 px to 11 px. Reference approximately 11–13 px. Local brick pier median sRGB moved from 103/82/59 to 92/73/53 against 94/76/55. Reflected images lack street detail. The old projection repeated the same photographer."
+      }
+    },
+    "landmarks/taylorlibrary-1x": {
+      "name": "Taylor Library, Bene’t Street, two arched bays and corbel",
+      "targets": [
+        "w148880401"
+      ],
+      "cameraBlock": "B544",
+      "status": "Walking control",
+      "reference": "taylorlibrary",
+      "fit": "estimated",
+      "note": "The glazing cannot reproduce the same reflected street",
+      "optics": "Optics",
+      "camera": {
+        "pos": [20.78,14.93],
+        "view": [24.882865608333898,25.13619879288812],
+        "heading": 158.1,
+        "pitch": 0.2272,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.53730264429882
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "29cf9ce7788ec1f4e72de4dc78954c5b79936cc4e6dcf7317ad3d334c2880ac9",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T20:32:17.963Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "2402fb65485ecd7f240cf2a5822e01c49b335b63bbdb22657111103a246d73e1",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T20:38:11.669Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "cd391e129bb0109bb9cfcc0dcfffc1e7d0d3a85a90a40993f06906b9ef2ede32",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:05:10.823Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "1bb7b17690e8a7e174290fdecf57e05832d3756ad19595aa2f901cfd656d78ca",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:16:20.852Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "2e46ebfe1a21b35664d425a53c1a7469cacf8849e5799ff9d0815a05ff45b3cc",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:31:13.112Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "a9b4edf457d643c6cb9307824f1a7045414710250ec64c53a5b168f3198d2084",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:45:50.253Z"
+        },
+        {
+          "version": "land24",
+          "sha256": "653221ebf57b5afd88ec44e176c28747bf2e2ed6543ecd30a42f80d3762455db",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:54:21.492Z"
+        }
+      ]
+    },
+    "landmarks/taylorlibrary-4x": {
+      "name": "Taylor Library, Bene’t Street, two arched bays and corbel",
+      "targets": [
+        "w148880401"
+      ],
+      "cameraBlock": "B544",
+      "status": "Zoom control",
+      "reference": "taylorlibrary",
+      "fit": "estimated",
+      "note": "The glazing cannot reproduce the same reflected street",
+      "optics": "Optics",
+      "camera": {
+        "pos": [20.78,14.93],
+        "view": [24.882865608333898,25.13619879288812],
+        "heading": 158.1,
+        "pitch": 0.2272,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.53730264429882
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ab3c2bb54d595eaf4bfcf012264f21a148f422f47a854a99362c34d39f0242fe",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T20:32:18.628Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "144dc68133c02448f1378cf2afff620323480706b644a582929ace3f9aff53c7",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T20:38:12.369Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "23f2e571084a30ffaa170cdff0abf56c15e4ad660c4d8e00902e02e0204602d6",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:05:11.693Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "6d528c9d74f993f28f5fd5554f84072838c3833e1b4453bdfcf06daca1ca75ce",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:16:21.736Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "13dd861901a2ce42f50ff2c1d62b55abaf01385de83eef72c6497cd8ba4f53b5",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:31:13.792Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "702ff3127d60fc20ee2338f799f1a8f1fd6568b0ea7e9709ce6adce72a126c81",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:45:50.943Z"
+        },
+        {
+          "version": "land24",
+          "sha256": "7dbbb8cc49510f8c047ba39c808e7aa06a67acb8c6955e01ccc374acab60943b",
+          "elevation": 4.91730264429882,
+          "at": "2026-12-28T21:54:22.362Z"
+        }
+      ]
+    }
+  }
+}

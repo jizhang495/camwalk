@@ -1,0 +1,183 @@
+{
+  "id": "commons-157523536",
+  "url": "https://commons.wikimedia.org/wiki/File:Abbey_College_%5E_Scholar%27s_Walk_Park_-_geograph.org.uk_-_7172044.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7172044"
+  ],
+  "page": 157523536,
+  "photographer": "Mr Ignavy",
+  "date": "2022-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "f9968150441c436eb56447f745dc41cfb8409b1dbd6b47c601abbabecfe8457f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Abbey_College_%5E_Scholar%27s_Walk_Park_-_geograph.org.uk_-_7172044.jpg/960px-Abbey_College_%5E_Scholar%27s_Walk_Park_-_geograph.org.uk_-_7172044.jpg",
+  "width": 960,
+  "height": 700,
+  "views": {
+    "frontages/fr09": {
+      "name": "Abbey College and Scholar’s Walk Park, view from the southern footway",
+      "targets": [
+        "w193384096",
+        "w598828837",
+        "w4196842",
+        "w386241001"
+      ],
+      "cameraBlock": "B784-08-U3",
+      "note": "Move 5.24 m southeast of the pin onto the paved continuation of the service lane. The park is to the left. Fit the southeast corner and short return of the teaching wing, low fence and vanishing direction of the lane. The exact wall carrying the distant blue sign remains uncertain. This is the opposite side from the guided busway.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1107.82,1986.13],
+        "view": [1100.2899818347844,1978.1113450983646],
+        "heading": 316.8,
+        "pitch": 0.073,
+        "vfov": 50.8,
+        "zoom": 1.6159868833976123,
+        "viewSize": [960,700],
+        "eyeHeight": 1.62,
+        "eyeY": 10.756691123843193
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "2bc0e24a38ae320ad778a1992510da0d58e0282e24ef579b334dd0422bc265d0",
+          "elevation": 9.136691123843192,
+          "at": "2026-12-29T04:20:47.497Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "1bfa4949decffcb23164dbfdcea4be28ec4240194e53e3f5e15a5f0249402d0e",
+          "elevation": 9.136691123843192,
+          "at": "2026-12-29T04:40:59.344Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "38752c3e021fcd0938d8a26e6077e45873c19de309018be4c06f18aae13a7926",
+          "elevation": 9.136691123843192,
+          "at": "2026-12-29T05:00:19.242Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 10.756691123843193
+        },
+        {
+          "version": "land127",
+          "sha256": "7542534c48adb1f913077658ec40d8e91c9aa9af4001c3f0f706e56571070004",
+          "elevation": 9.136691123843192,
+          "at": "2026-12-29T05:13:20.478Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 10.756691123843193
+        }
+      ],
+      "review": "fr09"
+    },
+    "frontages/fr-scholar-4x": {
+      "name": "Abbey College, southeast corner from Scholar’s Walk, 4×",
+      "targets": [
+        "w193384096",
+        "w598828837",
+        "w4196842",
+        "w386241001"
+      ],
+      "cameraBlock": "B784-08-U3",
+      "note": "4× from fr09 over the park towards edges 0 and 1 of w193384096. Check the buff corner, paired lights, pale dividers, horizontal timber panels and dark setback in the same Mr Ignavy photo. The low fence and ground-level entrance are outside this tighter view.",
+      "parent": "fr09",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1107.82,1986.13],
+        "view": [1100.6469175578657,1977.7905223018258],
+        "heading": 319.3,
+        "pitch": 0.224,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,700],
+        "eyeHeight": 1.62,
+        "eyeY": 10.756691123843193
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "53ee23fd8d3b4f311d11c4f5a07a25f536161d24404342c1072fb5aa967fb739",
+          "elevation": 9.136691123843192,
+          "at": "2026-12-29T04:20:48.337Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "0730c01091c81e16bd3b1d06a3dbe3a54025da0495c6772f7e4c3302d85f2750",
+          "elevation": 9.136691123843192,
+          "at": "2026-12-29T04:41:13.292Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "346e73f9d159929ae268100262255139ed5ee656099a5de4e5b62c0e424d37df",
+          "elevation": 9.136691123843192,
+          "at": "2026-12-29T05:00:31.772Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 10.756691123843193
+        },
+        {
+          "version": "land127",
+          "sha256": "d2b8f764bb0fcc0d446e3a89ffe46ae14b3c45e50863c17546cb171160ee1c93",
+          "elevation": 9.136691123843192,
+          "at": "2026-12-29T05:13:21.316Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 10.756691123843193
+        }
+      ],
+      "review": "fr09"
+    },
+    "frontages/fr-scholar-fit": {
+      "name": "Abbey College from the south end of the service lane, lower ledge fit",
+      "targets": [
+        "w193384096",
+        "w598828837",
+        "w4196842",
+        "w386241001"
+      ],
+      "cameraBlock": "B784-08-U3",
+      "note": "Original fr09 aligned the old 13.15 m front with the photographed buff parapet. EA 1 m returns put that ledge at 10.1 m, with the 13.4 m roof set back. A closer estimate from w4196842 fits the two corners of the lower ledge and the higher dark roof. Retain both original cameras. This additional fit is approximate, particularly at the west end.",
+      "parent": "fr09",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1104.99,1977.66],
+        "view": [1096.9228858976337,1970.1819206971709],
+        "heading": 312.83,
+        "pitch": 0.0596,
+        "vfov": 51.89,
+        "zoom": 1.5770940116188579,
+        "viewSize": [960,700],
+        "eyeHeight": 1.62,
+        "eyeY": 10.849257545471193
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "97caa45baad019e094074d8383392a4155b557647f3afc5d0f01109140396775",
+          "elevation": 9.229257545471192,
+          "at": "2026-12-29T04:31:41.447Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "cbd4cf50638c01b6db0479633cfb39d60030d5f76ef46cabb74b74ffb1ad54eb",
+          "elevation": 9.229257545471192,
+          "at": "2026-12-29T04:49:37.183Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "4b8fd7b7b4e9a2e895db46ca25da6fad3bf1dc7fe44ea91d7ac1edc7aeaa19de",
+          "elevation": 9.229257545471192,
+          "at": "2026-12-29T05:08:33.539Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 10.849257545471193
+        },
+        {
+          "version": "land127",
+          "sha256": "e5aca03cc19954d9cb6aafff1dc2f29c3b28caf87f6fc04b9965d495c330adaf",
+          "elevation": 9.229257545471192,
+          "at": "2026-12-29T05:14:21.810Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 10.849257545471193
+        }
+      ],
+      "review": "fr-scholar-fit"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "commons-165869037",
+  "url": "https://commons.wikimedia.org/wiki/File:British_Heart_Foundation_moved_from_East_Road_-_geograph.org.uk_-_7711005.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7711005"
+  ],
+  "page": 165869037,
+  "photographer": "Hugh Venables",
+  "date": "2024-01-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "cb49e70215bbe06cd512804a34081fd04e5330277997e728ffef707b10202ad3",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/British_Heart_Foundation_moved_from_East_Road_-_geograph.org.uk_-_7711005.jpg/960px-British_Heart_Foundation_moved_from_East_Road_-_geograph.org.uk_-_7711005.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/r-e09-support-2": {
+      "name": "East Road",
+      "targets": [
+        "w272542810"
+      ],
+      "cameraBlock": "B483",
+      "note": "Supporting citation for East Road (r-e09). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e09",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1175.19,-186.66],
+        "view": [1182.32,-195.04],
+        "heading": 40.39,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.400165953338124
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "6dad087958e52672d549f72aa675073318efc419ff8a1597d613bd7536b2d6fe",
+          "elevation": 7.780165953338124,
+          "when": "2026-12-27T18:46:16.355Z"
+        }
+      ]
+    }
+  }
+}

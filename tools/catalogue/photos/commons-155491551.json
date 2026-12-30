@@ -1,0 +1,72 @@
+{
+  "id": "commons-155491551",
+  "url": "https://commons.wikimedia.org/wiki/File:Mount_Pleasant,_Cambridge_-_geograph.org.uk_-_7000114.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7000114"
+  ],
+  "page": 155491551,
+  "photographer": "David Howard",
+  "date": "2021-10-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "2312f398ac102f0b9884c36919b8bfee2e07c9b0b8a1d198384e1087db0efcd9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Mount_Pleasant%2C_Cambridge_-_geograph.org.uk_-_7000114.jpg/960px-Mount_Pleasant%2C_Cambridge_-_geograph.org.uk_-_7000114.jpg",
+  "width": 960,
+  "height": 709,
+  "views": {
+    "heldout-100/r-n18": {
+      "name": "Mount Pleasant",
+      "targets": [
+        "w3792615"
+      ],
+      "cameraBlock": "B395-06",
+      "note": "Close comparison. Looking northwest from the left side of Mount Pleasant. The hedge across the right bend, raised grass on the inside and tower peeking through trees locate the road, but foliage hides the buildings. The October view has diffuse light and deep tree shade on the right. The open bend is a better comparison than the shaded verge, with no common white trim to check exposure.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-473.1,-895.8],
+        "view": [-480.74,-903.72],
+        "heading": 316.03,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.767794444561016
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "4547f36ec8e507f43c3c87915131d5ec14cd46c07553eaa04ae184a708fc5020",
+          "elevation": 11.147794444561015,
+          "when": "2026-12-27T18:48:04.056Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Both show asphalt, but the game adds a strip of flags where the bank meets the kerb. It misses the double yellow lines, dashed edge and patch seams on this approach. The grey road is paler and pinker in game and the grass is dull olive beside the vivid green bank in the photo. Season and shade limit the grass comparison.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

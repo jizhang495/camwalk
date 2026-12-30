@@ -1,0 +1,146 @@
+{
+  "id": "commons-136930229",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_University_Library_-_geograph.org.uk_-_5382301.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5382301"
+  ],
+  "page": 136930229,
+  "photographer": "N Chadwick",
+  "date": "2017-01-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [640,426],
+  "sha256": "911f980b2d2d3048a752e207df0761f279d809af1a422663d12cead26ba9751d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/34/Cambridge_University_Library_-_geograph.org.uk_-_5382301.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "finishes/xp-northwing": {
+      "name": "Cambridge University Library, north wing from Burrell’s Walk",
+      "targets": [
+        "r1950099",
+        "w42691276"
+      ],
+      "cameraBlock": "B538-02",
+      "fit": "partial",
+      "note": "Estimated from the four complete lower grilles and four upper windows. The geotag lies inside the wing. Look south from Burrell’s Walk, matching the repeated 3.05 m bays 9–12 from the east. The exact bay index, eye height relative to the foundation and tree occlusion are uncertain. Do not use for the single-arched east end or three-storey west extension.",
+      "archivePos": [-644.01,-178.94],
+      "latitude": 52.20560814,
+      "longitude": 0.10807989,
+      "geotagShiftMetres": 18.52,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-644.8,-197.44],
+        "view": [-644.8249581868891,-186.44002831417703],
+        "heading": 180.13,
+        "pitch": 0.2931,
+        "vfov": 51.68,
+        "zoom": 1.5844681992579972,
+        "viewSize": [640,426],
+        "eyeHeight": 1.62,
+        "eyeY": 5.340673196762796
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "2a4665a1414b13febb12677c7e17edf05cca3da30c89bacbcce3b39baacc1838",
+          "elevation": 3.720673196762796,
+          "at": "2026-12-29T02:42:11.444Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "c0c02b9263d58022dc48a52c1dd17926cf6a95592a3dd4f12bc7d91adc921ef1",
+          "elevation": 3.720673196762796,
+          "at": "2026-12-29T02:59:04.379Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "4021691365fd7c1bf2d28394195b587cecb2f49121948bfbd138f237b1d7d084",
+          "elevation": 3.720673196762796,
+          "at": "2026-12-29T03:20:12.475Z"
+        }
+      ],
+      "review": "xp-northwing"
+    },
+    "finishes/xp-grille": {
+      "name": "Cambridge University Library, north wing from Burrell’s Walk · inspection",
+      "targets": [
+        "r1950099",
+        "w42691276"
+      ],
+      "cameraBlock": "B538-02",
+      "fit": "control",
+      "note": "Only a context photograph. This angle inspects the join or approach.",
+      "control": true,
+      "archivePos": [-644.01,-178.94],
+      "latitude": 52.20560814,
+      "longitude": 0.10807989,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-644.8,-197.44],
+        "view": [-644.8,-186.44],
+        "heading": 180,
+        "pitch": -0.011,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.340673196762796
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "759ae43153e69aa3de1026692ed646a54e092cbe754905ec9a8c689dccdf97b3",
+          "elevation": 3.720673196762796,
+          "at": "2026-12-29T02:51:40.630Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "2b7d4e30484743f9ce4bf455204e7e81400ed12329c20526b96cc6edf77f74db",
+          "elevation": 3.720673196762796,
+          "at": "2026-12-29T02:59:03.443Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "7e9aed59d755f027eebcfd5d0ef8d6730c283d31ded1f7fa2d4db79ce27088f1",
+          "elevation": 3.720673196762796,
+          "at": "2026-12-29T03:20:11.509Z"
+        }
+      ],
+      "review": "xp-northwing"
+    },
+    "heldout-100/h-w01-support-1": {
+      "name": "Burrell's Walk",
+      "targets": [
+        "w42691276"
+      ],
+      "cameraBlock": "B538-02",
+      "note": "Supporting citation for Burrell's Walk (h-w01). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-w01",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-649.95,-197.38],
+        "view": [-660.91,-198.32],
+        "heading": 274.9,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.249424086958172
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "9444a32cbd1b469214da6d6cc0c1870dd3f846b266ec673a09ffe7ce1003c4bc",
+          "elevation": 3.6294240869581715,
+          "when": "2026-12-27T18:45:42.254Z"
+        }
+      ]
+    }
+  }
+}

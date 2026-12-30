@@ -1,0 +1,243 @@
+{
+  "id": "commons-199920241",
+  "url": "https://commons.wikimedia.org/wiki/File:1125532_I_KING%27S_COLLEGE%2C_SCREENS_AND_ENTRANCE_GATEWAY_ON_KING%27S_PARADE_Cambridge_20260523_0005-Pano.jpg",
+  "page": 199920241,
+  "photographer": "Tilman2007",
+  "date": "2026-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "75bca1f219f2acc0d7525df052be8bd2ddf3d9106aeee31c5f0ed463ee96ff11",
+  "repoPath": "client/public/chapel/porters.jpg",
+  "width": 1920,
+  "height": 2527,
+  "views": {
+    "architecture/c-wilkins-east": {
+      "name": "King’s gatehouse facing the Parade",
+      "targets": [
+        "w164708972"
+      ],
+      "cameraBlock": "B544",
+      "note": "Reference is a vertically corrected panorama.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [12,-41.6],
+        "view": [1.0506418179610346,-40.54569672227753],
+        "heading": 264.5,
+        "pitch": 0.259,
+        "vfov": 46.4,
+        "zoom": 1.7903079978163847,
+        "viewSize": [960,1264],
+        "eyeHeight": 1.62,
+        "eyeY": 6.716000186055899
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "4d0850ecdd82e89ff8dccf10ea2731cbb32db729d7a2b4a53c837fd667eea39f",
+          "elevation": 5.096000186055899,
+          "at": "2026-12-28T23:30:43.362Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "31c0c2cd40b8537088205aeb5914a4d49cb0456f755ea87d7bc4675af2e46ab8",
+          "elevation": 5.096000186055899,
+          "at": "2026-12-28T23:31:43.966Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "573f231d95eca4d84909afb4b90a51f33f59d8ce1e8d2255e83f010d062bf2c5",
+          "elevation": 5.096000186055899,
+          "at": "2026-12-29T00:01:30.654Z"
+        }
+      ],
+      "review": "c-wilkins-b"
+    },
+    "streets-k/kg-wilkins": {
+      "name": "King’s gatehouse facing the Parade",
+      "targets": [
+        "w164708972"
+      ],
+      "cameraBlock": "B544",
+      "note": "Archived c-wilkins-east. Front elevation from the Parade. The photograph has corrected verticals. Align four piers and parapet rather than gate closure or sky.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [12,-41.6],
+        "view": [1.0506418179610346,-40.54569672227753],
+        "heading": 264.5,
+        "pitch": 0.259,
+        "vfov": 46.4,
+        "zoom": 1.7903079978163847,
+        "viewSize": [960,1264],
+        "eyeHeight": 1.62,
+        "eyeY": 6.716000186055899
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "9c298f9f0684941030f8128dafd53d237ceed7f2f5d463470b83962966fe8177",
+          "elevation": 5.096000186055899,
+          "at": "2026-12-29T12:03:14.358Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "8306fd064add8fcc5dea1e0dabbd37fde8dfea39c12ca78c58bd415aa98176d9",
+          "elevation": 5.096000186055899,
+          "at": "2026-12-29T12:29:17.641Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 6.716000186055899
+        },
+        {
+          "version": "land146",
+          "sha256": "de52345958ca56c9b687455cff60ca3b51859274aed2f11e47bd29834ec2854d",
+          "elevation": 5.096000186055899,
+          "at": "2026-12-29T12:45:57.149Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 6.716000186055899
+        }
+      ],
+      "review": "kg-wilkins"
+    },
+    "streets-k/kg-wilkins-4x": {
+      "name": "Wilkins’ Gatehouse, Parade crown and clock, 4×",
+      "targets": [
+        "w164708972"
+      ],
+      "cameraBlock": "B544",
+      "note": "Same Parade station, pitched up to include both pairs of pinnacles, connecting arches and clock. The archived Wilkins 4× looked at the opposite face.",
+      "parent": "kg-wilkins",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [12,-41.6],
+        "view": [1.0506418179610346,-40.54569672227753],
+        "heading": 264.5,
+        "pitch": 0.449,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.716000186055899
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "72ab5189fafdb88829c3723ef9b0c395c0f17c0a9cd73ea7fbafbc112df1532a",
+          "elevation": 5.096000186055899,
+          "at": "2026-12-29T12:03:15.260Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "4cd4ee0d6af31d474ac8a0300df61e2aba1e227530a40d1db0b3a6b358449f5b",
+          "elevation": 5.096000186055899,
+          "at": "2026-12-29T12:29:18.602Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 6.716000186055899
+        },
+        {
+          "version": "land146",
+          "sha256": "3b765beae160cd8fc325cfa862c034e650d35475c2092a6d3942fef443e5bcf6",
+          "elevation": 5.096000186055899,
+          "at": "2026-12-29T12:45:58.082Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 6.716000186055899
+        }
+      ],
+      "review": "kg-wilkins"
+    },
+    "streets-k/kg-wilkins-step": {
+      "name": "Wilkins’ Gatehouse, approach from the south",
+      "targets": [
+        "w164708972"
+      ],
+      "cameraBlock": "B504-04",
+      "note": "Oblique approach from the s-indelibly station looking back at the gate. Check open arch, fluted returns and clock depth. Framing and perspective differ from the photo.",
+      "parent": "kg-wilkins",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [3.21,-31.62],
+        "view": [-6.843679793014675,-36.0835773343282],
+        "heading": 293.94,
+        "pitch": 0.46,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.55055225225715
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "3078170d708e77303c75d200f116df7c4f81bacaffbac841d764714f057aa6fa",
+          "elevation": 4.93055225225715,
+          "at": "2026-12-29T12:03:25.943Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "ca6b3adb38595be24f77dc1b045dfffb79813a8e549b4ff89ed9c49b132f7cf5",
+          "elevation": 4.93055225225715,
+          "at": "2026-12-29T12:29:30.677Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 6.55055225225715
+        },
+        {
+          "version": "land146",
+          "sha256": "252dc30ca18c1f27165d3334284a26566e7abf6d0f09314bb017e956c375fe26",
+          "elevation": 4.93055225225715,
+          "at": "2026-12-29T12:46:09.749Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 6.55055225225715
+        }
+      ],
+      "review": "kg-wilkins"
+    },
+    "streets-k/kg-wilkins-fit": {
+      "name": "Wilkins’ Gatehouse, east clock and crown fit",
+      "targets": [
+        "w164708972"
+      ],
+      "cameraBlock": "B544",
+      "note": "Same standing station. Fitted to the dial and four flanking finials by reprojection. The panorama has corrected verticals. Use kg-wilkins for the central tip and threshold.",
+      "parent": "kg-wilkins",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [12,-41.6],
+        "view": [1.0506418179610346,-40.54569672227753],
+        "heading": 264.5,
+        "pitch": 0.31,
+        "vfov": 47.9,
+        "zoom": 1.727500216826678,
+        "viewSize": [960,1264],
+        "eyeHeight": 1.62,
+        "eyeY": 6.716000186055899
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "cf45cd055619958ee42584de99e96e1a2c33d2f3870fbea002eabc6321e34608",
+          "elevation": 5.096000186055899,
+          "at": "2026-12-29T12:07:11.395Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "cf70d9ee2f0a107c0c71657b00a9d6e45c7b330e4f887e6c31dfdeca2af25688",
+          "elevation": 5.096000186055899,
+          "at": "2026-12-29T12:29:42.437Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 6.716000186055899
+        },
+        {
+          "version": "land146",
+          "sha256": "5efac56fbd6750772e0e19025a8020ba48ef63f4f9f8c0b854027ff0ee027f3f",
+          "elevation": 5.096000186055899,
+          "at": "2026-12-29T12:46:21.387Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 6.716000186055899
+        }
+      ],
+      "review": "kg-wilkins"
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "commons-123086180",
+  "url": "https://commons.wikimedia.org/wiki/File:5_Bene%27t_Street%2C_Cambridge.jpg",
+  "page": 123086180,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "82a43aa0a1a59429792f74befc4e1133ac4fc72729fa82a34cca0c2ee2016869",
+  "repoPath": "client/public/benet/crafts.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "courts/ct-benet": {
+      "name": "Cambridge Contemporary Crafts, 5 Bene’t Street",
+      "targets": [
+        "w134519866"
+      ],
+      "context": [
+        "w3993043"
+      ],
+      "cameraBlock": "B565",
+      "note": "Opposite pavement on w3993043 beside the churchyard. Align on the angled blue display fronts, inset door, two sash pairs and eaves. The present 9.68 m face narrows more towards the cornice than the portrait. Tree and sign obscure the left shoulder. No confirmed local capture date.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [54.14,6.83],
+        "view": [48.372884988896736,-2.5369837433779807],
+        "heading": 328.38,
+        "pitch": 0.373,
+        "vfov": 88,
+        "zoom": 0.7945903566418255,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.467704120437977
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "b0f250da79cd9ea864ea1ffa81ea0088cdf8369479f3a66e1b045620ad4d7dd2",
+          "elevation": 4.847704120437977,
+          "at": "2026-12-29T05:28:04.563Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "820dda7c8edfe277286334bad5edf9cc801655eb7febcf6531d65beca523018b",
+          "elevation": 4.847704120437977,
+          "at": "2026-12-29T05:52:21.486Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 6.467704120437977
+        },
+        {
+          "version": "land130",
+          "sha256": "fbe663280a9d47c2ecd005d39ed0ed16853ec50b850ac38c6da121781e18efd8",
+          "elevation": 4.847704120437977,
+          "at": "2026-12-29T06:08:33.720Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 6.467704120437977
+        },
+        {
+          "version": "land131",
+          "sha256": "5568bfe3666579582b7d325b1f8c6e8ba90059653bf0c897537282cc003f21eb",
+          "elevation": 4.847704120437977,
+          "at": "2026-12-29T06:20:07.813Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 6.467704120437977
+        }
+      ],
+      "review": "ct-benet"
+    },
+    "courts/ct-benet-walk": {
+      "name": "Bene’t Street, Crafts shop towards the Bath House",
+      "targets": [
+        "w134519866"
+      ],
+      "cameraBlock": "B565",
+      "note": "Supplementary walk or detail control. The credited photo shows the same site from a different angle. Do not count this as a separate reference or grade.",
+      "parent": "ct-benet",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [48.79,6.59],
+        "view": [56.30236602832112,-1.4451948735874929],
+        "heading": 43.074,
+        "pitch": 0.0685,
+        "vfov": 64,
+        "zoom": 1.2279798739277974,
+        "viewSize": [960,600],
+        "eyeHeight": 1.62,
+        "eyeY": 6.4904104626178745
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "f51a41665dea2b26e166614538d0d56159f2e54964c556829f7efd233cb4b21d",
+          "elevation": 4.870410462617874,
+          "at": "2026-12-29T05:34:14.268Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "255664edf635412a8c2f63649df18f253822e90ed6847582d4793bacc38ed732",
+          "elevation": 4.870410462617874,
+          "at": "2026-12-29T05:55:53.011Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 6.4904104626178745
+        },
+        {
+          "version": "land130",
+          "sha256": "346860125e3dd807883c3af230b1a8ca1f4d55bdde97b1f40c1e8c5b3c1c2475",
+          "elevation": 4.870410462617874,
+          "at": "2026-12-29T06:11:50.258Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 6.4904104626178745
+        },
+        {
+          "version": "land131",
+          "sha256": "2316302d3c5321135eebffaf614476fccde8a79e97b054ac91dcfba6d784fad7",
+          "elevation": 4.870410462617874,
+          "at": "2026-12-29T06:21:19.527Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 6.4904104626178745
+        }
+      ],
+      "review": "ct-benet"
+    }
+  }
+}

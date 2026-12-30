@@ -1,0 +1,151 @@
+{
+  "id": "commons-176437078",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Knott,_Lady_Margaret_Road_-_geograph.org.uk_-_8138634.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8138634"
+  ],
+  "page": 176437078,
+  "photographer": "Stephen Craven",
+  "date": "2025-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "78602e3fce795e79b08d443039825762076e79ef7969fcedfd7353fe420af3b6",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/The_Knott%2C_Lady_Margaret_Road_-_geograph.org.uk_-_8138634.jpg/960px-The_Knott%2C_Lady_Margaret_Road_-_geograph.org.uk_-_8138634.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "frontages/fr13": {
+      "name": "The Knott, Lady Margaret Road",
+      "targets": [
+        "w147985065",
+        "w151911644",
+        "w151911634"
+      ],
+      "context": [
+        "w1587152504",
+        "w3792616"
+      ],
+      "cameraBlock": "B430",
+      "note": "West-northwest from footway w1587152504 across Lady Margaret Road w3792616. Estimated camera 9.2 m from the pin. Align the right gate on w151911644, wall towards w151911634 and the scaffolded red gable. Partial fit only. The 2025 site was being rebuilt and the door is hidden.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-423.96,-823.76],
+        "view": [-434.6139371598331,-826.497448263315],
+        "heading": 284.41,
+        "pitch": 0.1648,
+        "vfov": 47.31,
+        "zoom": 1.7517565475549601,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 10.005115833588569
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "8dca2f2f6ca4ba2b7383230c4d5ab67bdc51bcf5fae81b15be745b934a85b9d8",
+          "elevation": 8.385115833588568,
+          "at": "2026-12-29T04:22:11.491Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "ccfae4a39b817947447c0bdcfe6709c061a3de439cb1c4435c7caa20eddc5b15",
+          "elevation": 8.385115833588568,
+          "at": "2026-12-29T04:42:51.855Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "07b7ecd36aaa716748f7a2af36ffaf28989cdaa8c0cae787017d717262af1219",
+          "elevation": 8.385115833588568,
+          "at": "2026-12-29T05:02:04.204Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 10.005115833588569
+        }
+      ],
+      "review": "fr13"
+    },
+    "frontages/fr-knott-4x": {
+      "name": "The Knott, Lady Margaret Road red villa gable, 4×",
+      "targets": [
+        "w147985065"
+      ],
+      "cameraBlock": "B430",
+      "note": "From fr13 on the east pavement, centre near (338,287) in the photograph. Compare the red front gable, projecting bay, pointed pediment and horizontal brick courses on edge 0. The apex should sit near the upper centre. Scaffolding limits the evidence for individual openings and the final glazing.",
+      "parent": "fr13",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-423.96,-823.76],
+        "view": [-434.928603118719,-824.5905092558346],
+        "heading": 274.33,
+        "pitch": 0.2496,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 10.005115833588569
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "d1da3a7e7c1ef53f06a6121f77a4a3c40010d30d9306e97d736ac2cde1fa8273",
+          "elevation": 8.385115833588568,
+          "at": "2026-12-29T04:22:26.354Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "f964d79105ddbedc25277c2fab805be573257f5d1ed586351d8163af14a1490a",
+          "elevation": 8.385115833588568,
+          "at": "2026-12-29T04:43:06.584Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "64ca06cb130d070cb9bcfaa58a72c484e103e6a6391eb66cc3c7b15846b22b1b",
+          "elevation": 8.385115833588568,
+          "at": "2026-12-29T05:02:17.788Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 10.005115833588569
+        }
+      ],
+      "review": "fr13"
+    },
+    "frontages/fr-knott-rear": {
+      "name": "The Knott, rear junction of villa and lower wing",
+      "targets": [
+        "w147985065"
+      ],
+      "cameraBlock": "B395-06",
+      "fit": "control",
+      "note": "Reverse control from the garden, U 13.75 V 23.25. Check closure at the lower wing, gutter and gable. The street photograph gives no evidence for the rear. Heights use the 2019 EA crop.",
+      "parent": "fr13",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-461.69,-842.37],
+        "view": [-451.27685813872733,-838.8250773524644],
+        "heading": 108.8,
+        "pitch": 0.285,
+        "vfov": 63,
+        "zoom": 1.252163839912919,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 10.242145080566402
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "f6bb89424794abe71295160671320c8211fa80e6a1c7c86fc97b950a864343fb",
+          "elevation": 8.622145080566401,
+          "at": "2026-12-29T04:53:42.386Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "14708cd04d8f0bf01a429564ea989df6a3d20b88455cd811740c6e1d40a9fb12",
+          "elevation": 8.622145080566401,
+          "at": "2026-12-29T05:10:39.463Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 10.242145080566402
+        }
+      ],
+      "review": "fr-knott-rear"
+    }
+  }
+}

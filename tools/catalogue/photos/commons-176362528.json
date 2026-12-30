@@ -1,0 +1,72 @@
+{
+  "id": "commons-176362528",
+  "url": "https://commons.wikimedia.org/wiki/File:On_Hobson_Street_-_geograph.org.uk_-_8128229.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8128229"
+  ],
+  "page": 176362528,
+  "photographer": "John Sutton",
+  "date": "2025-08-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "5cad15396d516f1ffbf33c7124dccdc1573bceaedd5dd6d4882b0d7e6dc2dcc7",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/On_Hobson_Street_-_geograph.org.uk_-_8128229.jpg/960px-On_Hobson_Street_-_geograph.org.uk_-_8128229.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/h-e06": {
+      "name": "Hobson Street",
+      "targets": [
+        "w80997314"
+      ],
+      "cameraBlock": "B492",
+      "note": "Close comparison. Both look north-northwest past the shops towards the curved corner. The photo starts a few metres behind the game and shows the house immediately before the Todd Building and its colonnade. The August photo has diffuse light and dry paving. The game shades the left shops more heavily, and the December photo has a darker, reflective road.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [271.99,-290.57],
+        "view": [269.48,-301.28],
+        "heading": 346.81,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.72900589466095
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "9a8b2317a4321640aae051c3ce9c880ce7f083414d24b65c6b4e4a42ae350a4c",
+          "elevation": 3.1090058946609496,
+          "when": "2026-12-27T18:45:13.314Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The Todd Building has recognisable columns and arches, but the house before it loses its white sash details and iron ties. The game shows continuous asphalt with little of the patching or drain detail in the August view. The red shop block, buff stone and grey asphalt are broadly right. The house on the right has brown brick, a red base and dark windows in game where the photo shows red brick and white joinery.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

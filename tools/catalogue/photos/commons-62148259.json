@@ -1,0 +1,60 @@
+{
+  "id": "commons-62148259",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Mill_Public_House.jpg",
+  "page": 62148259,
+  "photographer": "Magnus Manske",
+  "date": "2017-09-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "dc9e89c3f2a670b1c771c531fe3c1aa59f303a1a9cfdb4785e64b9025eac2525",
+  "repoPath": "client/public/mill-lane/north.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "architecture/v-mill": {
+      "name": "The Mill, 14 Mill Lane at Granta Place",
+      "targets": [
+        "w136330946"
+      ],
+      "cameraBlock": "B614-U2",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-102.74,268.12],
+        "view": [-94.75031733283457,275.680752004794],
+        "heading": 133.42,
+        "pitch": 0.1769,
+        "vfov": 58.59,
+        "zoom": 1.3676402503270206,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.1443311953911186
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "2c93d34e64c0a4e74aafd3c3b5e97a77391e8770b6abc5d395825e7475647da5",
+          "elevation": 1.5243311953911185,
+          "at": "2026-12-28T23:10:55.931Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "0e08bce2bbfce3b2a0514d7e8cb1a51588982bd37f2f12d097ef98764a38c661",
+          "elevation": 1.5243311953911185,
+          "at": "2026-12-28T23:57:54.172Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "fe1a256193121c3cf755980cf4b4b7a6730641c2dab06e0924cf5beade0f1d41",
+          "elevation": 1.5243311953911185,
+          "at": "2026-12-29T00:20:31.479Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "1dc552479679c9183d484be68bf84ea7d668e0920d77d27e62bd37c57770a700",
+          "elevation": 1.5243311953911185,
+          "at": "2026-12-29T00:25:16.381Z"
+        }
+      ],
+      "review": "v-mill"
+    }
+  }
+}

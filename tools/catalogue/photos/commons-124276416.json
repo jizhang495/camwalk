@@ -1,0 +1,72 @@
+{
+  "id": "commons-124276416",
+  "url": "https://commons.wikimedia.org/wiki/File:University_Library_-_geograph.org.uk_-_3922406.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3922406"
+  ],
+  "page": 124276416,
+  "photographer": "N Chadwick",
+  "date": "2014-01-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "4dc4a6def15cfaf15c730791d381626230506e10911cbaa9ec12b3b6aa53e211",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/3d/University_Library_-_geograph.org.uk_-_3922406.jpg",
+  "width": 640,
+  "height": 414,
+  "views": {
+    "heldout-100/h-w01": {
+      "name": "Burrell's Walk",
+      "targets": [
+        "w42691276"
+      ],
+      "cameraBlock": "B538-02",
+      "note": "Partial overlap. The photograph looks back east along the University Library’s two-storey north wing, on the left in the westbound game view. The barred lower windows and stone bands identify the range, though exact bays and the path surface are uncertain. The January photograph has bare trees and brighter diffuse light on the wall than the game. A second January view confirms the pale grilles and dark stains below the ledges.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-649.95,-197.38],
+        "view": [-660.91,-198.32],
+        "heading": 274.9,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.249424086958172
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "9444a32cbd1b469214da6d6cc0c1870dd3f846b266ec673a09ffe7ce1003c4bc",
+          "elevation": 3.6294240869581715,
+          "when": "2026-12-27T18:45:42.254Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The coursed brick, projecting bands and square window grids read well. The game plinth is too smooth, losing the vents and streaks visible through the real fence and trees. The brown brick and lighter stone contrast is plausible. Even allowing for shade, the stone looks more uniformly tan and the grilles much darker against the panes than in both photos.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "unverified",
+            "colour": "unverified"
+          }
+        }
+      }
+    }
+  }
+}

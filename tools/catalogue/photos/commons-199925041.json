@@ -1,0 +1,112 @@
+{
+  "id": "commons-199925041",
+  "url": "https://commons.wikimedia.org/wiki/File:1126171_II_1%2C_KING%27S_PARADE_Cambridge_20260523_0002.jpg",
+  "page": 199925041,
+  "photographer": "Tilman2007",
+  "date": "2026-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "originalSize": [960,741],
+  "sha256": "3a1e0be0b4e039eb7ae9a93d7e27d83209402d3007c795e1abadaae1ea6a3de6",
+  "repoPath": "client/public/benet/chop.jpg",
+  "width": 960,
+  "height": 741,
+  "views": {
+    "entrances/en01": {
+      "name": "1 King’s Parade, Cambridge Chop House",
+      "targets": [
+        "w134519874",
+        "w134519864",
+        "w148880401",
+        "w3993043",
+        "w3993048"
+      ],
+      "cameraBlock": "B504-04",
+      "fit": "partial",
+      "note": "From the west pavement by the low wall at the Bene’t Street corner. Match the three dormers, diagonal corner window, awnings, adjoining green shutters and no-entry sign. Perspective correction in the photograph and the game’s short corner return limit the vertical fit. No source geotag.",
+      "archivePos": null,
+      "latitude": null,
+      "longitude": null,
+      "recordedHeading": "",
+      "authoringOverlap": "The local photograph is credited in client/public/benet/credits.html. The companion 0001 image informed a Taylor Library reflection. The corner model already uses historical photographic references.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1.16,23.66],
+        "view": [7.864964721456632,17.371119990295316],
+        "heading": 55.13,
+        "pitch": 0.2812,
+        "vfov": 51.22,
+        "zoom": 1.600817901537835,
+        "viewSize": [960,741],
+        "eyeHeight": 1.62,
+        "eyeY": 6.381010001500847
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "d24285db15cb54b3640129b5865b72725696ade294119202cca39a80c79dcbdd",
+          "elevation": 4.761010001500847,
+          "at": "2026-12-29T03:44:18.032Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "8fc6f5d3c8a9c4501689ed7b4ee8a33d2f861e2280c70a6436a06890fec2355d",
+          "elevation": 4.761010001500847,
+          "at": "2026-12-29T03:52:28.821Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "962660768a0b8ab5c523f107ca71794766158f32e57ecab6deaff5ca2e739ff7",
+          "elevation": 4.761010001500847,
+          "at": "2026-12-29T04:04:44.663Z"
+        }
+      ],
+      "review": "en01"
+    },
+    "entrances/en-chop-4x": {
+      "name": "1 King’s Parade, Cambridge Chop House · 4×",
+      "targets": [
+        "w134519874",
+        "w134519864",
+        "w148880401",
+        "w3993043",
+        "w3993048"
+      ],
+      "cameraBlock": "B504-04",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "archivePos": null,
+      "latitude": null,
+      "longitude": null,
+      "recordedHeading": "",
+      "authoringOverlap": "The local photograph is credited in client/public/benet/credits.html. The companion 0001 image informed a Taylor Library reflection. The corner model already uses historical photographic references.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1.16,23.66],
+        "view": [7.624990610520221,17.040034745327468],
+        "heading": 53,
+        "pitch": 0.092,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 6.381010001500847
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "4f209f6c01dd812939a12eb8d66851f1bc2c8a6133fe65f87c3fb7e4d1b6a103",
+          "elevation": 4.761010001500847,
+          "at": "2026-12-29T03:58:10.877Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "2197570e05704c169b535add4a66797943940a89de09d674c9613db6b39ce839",
+          "elevation": 4.761010001500847,
+          "at": "2026-12-29T04:05:07.274Z"
+        }
+      ],
+      "review": "en-chop-detail"
+    }
+  }
+}

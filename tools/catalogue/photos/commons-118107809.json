@@ -1,0 +1,134 @@
+{
+  "id": "commons-118107809",
+  "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_Girton_Premier_Inn_-_geograph.org.uk_-_3535415.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3535415"
+  ],
+  "page": 118107809,
+  "photographer": "Stanley Howe",
+  "date": "2013-06-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.22205202591547,
+  "lon": 0.093632189922484,
+  "recordedHeading": 292,
+  "sha256": "355ebca57c2dcae6fc0c0e50ad888e4f03b02eccca4587bb5c28a387f6ebf2df",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Entrance_to_Girton_Premier_Inn_-_geograph.org.uk_-_3535415.jpg/1280px-Entrance_to_Girton_Premier_Inn_-_geograph.org.uk_-_3535415.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "photo-first/p018": {
+      "name": "Entrance to Girton Premier Inn",
+      "targets": [
+        "w119245523"
+      ],
+      "cameraBlock": "B254",
+      "fit": "unverified",
+      "note": "Backed away from the Premier Inn wall using the pin as a possible entrance position and the door height for distance. The plain model has no identifiable entrance or ramp at the pin.",
+      "crop": "contain",
+      "alignment": "The estimated view faces the hotel but no doorway, wall return, canopy or ramp locates the photographed entrance along the rendered elevation.",
+      "light": "The June 2013 photograph shows overcast light and possibly damp paving. A changed entrance or a displaced camera cannot be ruled out.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 36
+      },
+      "camera": {
+        "pos": [-1624.9,-2004.8],
+        "view": [-1635.0990224002348,-2008.9206725275749],
+        "heading": 292,
+        "pitch": -0.07,
+        "vfov": 47.143,
+        "zoom": 1.7587261565232466,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 20.523758020401
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "e310de656513252317f40852117564931798f69ad85fe67eb5a734ca5ad34765",
+          "elevation": 18.903758020401,
+          "when": "2026-12-27T21:55:57.450Z",
+          "optics": "Optics",
+          "key": "ce19fda9277083f8078bab6fe38101860ba9501d65fe0b1a11c22c877df97d19",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "273f716c3556a0b56b369e3cc22f3038b534b7799c2b090c782ad5f94cd13cf4",
+          "elevation": 18.903758020401,
+          "when": "2026-12-28T00:51:01.428Z",
+          "optics": "Optics",
+          "key": "ce19fda9277083f8078bab6fe38101860ba9501d65fe0b1a11c22c877df97d19",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "e310de656513252317f40852117564931798f69ad85fe67eb5a734ca5ad34765",
+          "elevation": 18.903758020401,
+          "when": "2026-12-28T05:31:58.500Z",
+          "optics": "Optics",
+          "key": "ce19fda9277083f8078bab6fe38101860ba9501d65fe0b1a11c22c877df97d19",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "273f716c3556a0b56b369e3cc22f3038b534b7799c2b090c782ad5f94cd13cf4",
+          "elevation": 18.903758020401,
+          "when": "2026-12-28T06:16:08.103Z",
+          "optics": "Optics",
+          "key": "ce19fda9277083f8078bab6fe38101860ba9501d65fe0b1a11c22c877df97d19",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "unverified",
+        "colour": "unverified",
+        "observation": "The estimated view faces the hotel but no doorway, wall return, canopy or ramp locates the photographed entrance along the rendered elevation. The June 2013 photograph shows overcast light and possibly damp paving. A changed entrance or a displaced camera cannot be ruled out. The photo shows horizontal boards, smooth render and a slab ramp with brick edges. The game shows a flat brick wall and level footway. No specific common patch is identifiable. The revised asphalt below the brick wall still offers no identifiable join with the photographed entrance ramp. The black and white frontage and tan ramp have no confirmed counterparts in the buff brick view. The darker road and lighter left panes have no confirmed counterparts at the hotel entrance.",
+        "before": {
+          "material": "unverified",
+          "colour": "unverified",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "Locate the ramp and entrance on the hotel plan using a wider current photograph before assigning finishes.",
+        "changed": true,
+        "fit": "unverified"
+      }
+    }
+  }
+}

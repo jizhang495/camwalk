@@ -1,0 +1,115 @@
+{
+  "id": "commons-13748729",
+  "url": "https://commons.wikimedia.org/wiki/File:Modern_detached_homes_-_Gough_Way_-_geograph.org.uk_-_1049319.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1049319"
+  ],
+  "page": 13748729,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-10-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [640,472],
+  "sha256": "83d88df18737c7d4380035dc3f3ae501a9656b4e924cde9d26ae0d633cf70701",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Modern_detached_homes_-_Gough_Way_-_geograph.org.uk_-_1049319.jpg",
+  "width": 640,
+  "height": 472,
+  "views": {
+    "architecture/a06": {
+      "name": "Modern detached homes - Gough Way",
+      "targets": [
+        "w176195869",
+        "w176195848",
+        "w176195847",
+        "w433457215"
+      ],
+      "cameraBlock": "B607",
+      "fit": "partial",
+      "note": "The west-side garage row looking northwest is inferred from the companion 2008 northbound street photograph and the interrupted hedging. Align the projecting white garage on the left and the lamp on the right. The exact house number remains unconfirmed. Inspect the adjoining plots before local changes.",
+      "archivePos": [-1545.058,410.591],
+      "geotagShiftMetres": 31.65,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1576.64,412.65],
+        "view": [-1584.458794212603,404.91265826908443],
+        "heading": 314.7,
+        "pitch": 0.033,
+        "vfov": 41.3,
+        "zoom": 2.0360436919325604,
+        "viewSize": [640,472],
+        "eyeHeight": 1.62,
+        "eyeY": 6.638886430859565
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "f8fb5b9f31024d0aab087ddbf9cfbb78535ee14a3818efada065b9c893155036",
+          "elevation": 5.018886430859565,
+          "at": "2026-12-28T23:12:23.633Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "53a1766f9c9ccabd97dc65af9bc73af1b3b8557277a40fc90ab7cdff03455c7d",
+          "elevation": 5.018886430859565,
+          "at": "2026-12-28T23:53:19.329Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "37272d16016216fba2976f033757cfea157a29e62a2018eb3d6cc40541fd7539",
+          "elevation": 5.018886430859565,
+          "at": "2026-12-29T00:08:37.690Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "151b59c30db82790d5cf4e34b0ec0f443b1d1949756793c532a04c2087aac6af",
+          "elevation": 5.018886430859565,
+          "at": "2026-12-29T00:29:22.133Z"
+        }
+      ],
+      "review": "a06"
+    },
+    "architecture/a06-b": {
+      "name": "Modern detached homes - Gough Way",
+      "targets": [
+        "w176195869",
+        "w176195848",
+        "w176195847",
+        "w433457215"
+      ],
+      "cameraBlock": "B607",
+      "fit": "partial",
+      "note": "Photo alignment refinement at identical pose both builds. Preserve the original primary.",
+      "control": true,
+      "archivePos": [-1545.058,410.591],
+      "geotagShiftMetres": 31.65,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1575.56,414.93],
+        "view": [-1583.0619819606875,406.88510928218915],
+        "heading": 317,
+        "pitch": 0.0136,
+        "vfov": 35,
+        "zoom": 2.43365028678709,
+        "viewSize": [640,472],
+        "eyeHeight": 1.62,
+        "eyeY": 6.6070115643739715
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "d448ea230539a2842612e563ad1d575faf527b675e4a33e3d3fdcfee9aca71f6",
+          "elevation": 4.987011564373971,
+          "at": "2026-12-29T00:04:23.615Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "f9d2f3f6b313d378f7218cc580dde74cfa92c902f9551c65f70eb8bd58e437cc",
+          "elevation": 4.987011564373971,
+          "at": "2026-12-29T00:08:42.086Z"
+        }
+      ],
+      "review": "a06-b"
+    }
+  }
+}

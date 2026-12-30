@@ -1,0 +1,70 @@
+{
+  "id": "commons-114482462",
+  "url": "https://commons.wikimedia.org/wiki/File:Jesus_College_boathouse_clocktower_-_geograph.org.uk_-_3095298.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3095298"
+  ],
+  "page": 114482462,
+  "photographer": "Keith Edkins",
+  "date": "2012-08-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "1a4311656fba9b474cbff800f8322a21a1fc254a8aeea07d9798baf43292567c",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Jesus_College_boathouse_clocktower_-_geograph.org.uk_-_3095298.jpg/960px-Jesus_College_boathouse_clocktower_-_geograph.org.uk_-_3095298.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "highstreets/hu-jesus-b": {
+      "name": "Jesus College Boat Club, clock faces and weather vane",
+      "targets": [
+        "w13989074"
+      ],
+      "cameraBlock": "B441",
+      "note": "Same station, narrow photographic match to Edkins’s square clocktower detail. Align the twin gable peaks, vane and clock centres. At 3.32° small errors are amplified. The current generic roof may leave only sky here.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [889.4,-753.1],
+        "view": [899.5432452659961,-757.3561221168861],
+        "heading": 67.237,
+        "pitch": 0.1775,
+        "vfov": 3.32,
+        "zoom": 26.477286674463848,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 2.7578168155252962
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "ba43a4a4f17f2a5a29cd03d2485d135f31e2e960050cea82521b35f5feb16c79",
+          "elevation": 1.1378168155252961,
+          "at": "2026-12-29T06:37:27.472Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "98919e0283369e36cf2a5a2e6097aab6f77d0ea4de07ec88f1d5802b5b24c6db",
+          "elevation": 1.1378168155252961,
+          "at": "2026-12-29T07:05:22.957Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 2.7578168155252962
+        },
+        {
+          "version": "land133",
+          "sha256": "9ca7fc4cbc51985d9f6d52bd4dd10b5e5e75f7c39aea23aef04bf90479e1fccc",
+          "elevation": 1.1378168155252961,
+          "at": "2026-12-29T07:27:40.006Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 2.7578168155252962
+        },
+        {
+          "version": "land134",
+          "sha256": "9ca7fc4cbc51985d9f6d52bd4dd10b5e5e75f7c39aea23aef04bf90479e1fccc",
+          "elevation": 1.1378168155252961,
+          "at": "2026-12-29T07:40:47.449Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 2.7578168155252962
+        }
+      ],
+      "review": "hu-jesus"
+    }
+  }
+}

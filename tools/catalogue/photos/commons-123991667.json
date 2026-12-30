@@ -1,0 +1,53 @@
+{
+  "id": "commons-123991667",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Guildhall,_Market_Square_-_geograph.org.uk_-_3901416.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3901416"
+  ],
+  "page": 123991667,
+  "photographer": "N Chadwick",
+  "date": "2013-12-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "c203dd3289406321c5e48cee609fcb29b95f839467daac8ef2a2e9dc055404c5",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/da/The_Guildhall%2C_Market_Square_-_geograph.org.uk_-_3901416.jpg",
+  "width": 430,
+  "height": 640,
+  "views": {
+    "heldout-100/h-m18-support-1": {
+      "name": "St Mary's Passage",
+      "targets": [
+        "w147493297"
+      ],
+      "cameraBlock": "B544",
+      "note": "Supporting citation for St Mary's Passage (h-m18). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-m18",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [84.95,-128.24],
+        "view": [95.92,-129.02],
+        "heading": 85.93,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.009565173387527
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "0c9ea32a60f3ea1e9c24a914d2982a0e2f12d9575b88c07f8701be6446041585",
+          "elevation": 4.389565173387527,
+          "when": "2026-12-27T18:46:19.849Z"
+        }
+      ]
+    }
+  }
+}

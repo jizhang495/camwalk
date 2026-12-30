@@ -1,0 +1,222 @@
+{
+  "id": "commons-127936441",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Station_-_geograph.org.uk_-_4303064.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4303064"
+  ],
+  "page": 127936441,
+  "photographer": "N Chadwick",
+  "date": "2014-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.19401777395751,
+  "lon": 0.13752705956525152,
+  "recordedHeading": 45,
+  "sha256": "7cb4559bf1a9323d698bb414fc4b29a9295e99b8ec4cd648450beedd0ec918b1",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/73/Cambridge_Station_-_geograph.org.uk_-_4303064.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "photo-first/p039": {
+      "name": "Cambridge Station",
+      "targets": [
+        "w1159704447"
+      ],
+      "cameraBlock": "B690-U6",
+      "fit": "partial",
+      "note": "Shift towards the station canopy and use the converging rails to set the bearing. The station platform is raised in the photo. The fixed ground height and missing opposite canopy limit the fit.",
+      "crop": "contain",
+      "alignment": "The near canopy edge and diverging points establish the line of sight. The camera sits lower and closer to the rails. The opposite platform canopy is absent.",
+      "light": "The 2014 image is overcast and shaded beneath the canopy. The game looks into a bright sky. Compare exposed track as well as shaded foreground.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 25
+      },
+      "camera": {
+        "pos": [1368.55,1110.46],
+        "view": [1377.007260152808,1103.4261709782136],
+        "heading": 50.25,
+        "pitch": -0.01,
+        "vfov": 44.829,
+        "zoom": 1.8603383789098604,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 11.889512408375737
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "2460666aeb363e81058118d726b115e2c72ed3ee7eacfd6bb3ccbabfe1dec6aa",
+          "elevation": 10.269512408375736,
+          "when": "2026-12-27T21:56:44.764Z",
+          "optics": "Optics",
+          "key": "eb5b85e72f7b25417a1ac72f977656c1baaff9d0b2428010c08de7fe2d276a30",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "49aab1183a5f478fc59807594f648a6c45aafefcfef89d7fee6e7631b03e3e7d",
+          "elevation": 10.269512408375736,
+          "when": "2026-12-28T00:51:55.906Z",
+          "optics": "Optics",
+          "key": "eb5b85e72f7b25417a1ac72f977656c1baaff9d0b2428010c08de7fe2d276a30",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "04e54fa43199f80924ce666455519da3cdd521ed1cf70f88e836b774951bc467",
+          "elevation": 10.269512408375736,
+          "when": "2026-12-28T05:32:52.621Z",
+          "optics": "Optics",
+          "key": "eb5b85e72f7b25417a1ac72f977656c1baaff9d0b2428010c08de7fe2d276a30",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "49aab1183a5f478fc59807594f648a6c45aafefcfef89d7fee6e7631b03e3e7d",
+          "elevation": 10.269512408375736,
+          "when": "2026-12-28T06:17:01.521Z",
+          "optics": "Optics",
+          "key": "eb5b85e72f7b25417a1ac72f977656c1baaff9d0b2428010c08de7fe2d276a30",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "The near canopy edge and diverging points establish the line of sight. The camera sits lower and closer to the rails. The opposite platform canopy is absent. The 2014 image is overcast and shaded beneath the canopy. The game looks into a bright sky. Compare exposed track as well as shaded foreground. Rails and faint sleepers cross a nearly continuous flat surface. The photo separates angular ballast, dark timbers and raised shiny rail heads. Only a small part of the near canopy grid is comparable. The revised sleepers now separate clearly at the points, though the bed still lacks coarse angular ballast and the rails look flat. The track bed is pale pink-grey with bright white stripes. Even exposed ballast in the photo is darker rusty brown with strong separation from the sleepers and narrow silver rail tops. The darker bed helps, but the sleepers now read lighter than the ballast and the bright rails still overwhelm the rusty browns.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "mixed",
+              "unverified"
+            ],
+            "ground": [
+              "mismatch",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "mixed",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mismatch"
+          ]
+        },
+        "priority": "Separate the Cambridge Station points into grainy brown ballast, dark sleepers and narrow metal rail heads at platform distance.",
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p039": {
+      "name": "Cambridge Station",
+      "targets": [
+        "w1159704447"
+      ],
+      "cameraBlock": "B690-U6",
+      "fit": "partial",
+      "note": "Shift towards the station canopy and use the converging rails to set the bearing. The station platform is raised in the photo. The fixed ground height and missing opposite canopy limit the fit.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1368.55,1110.46],
+        "view": [1377.007260152808,1103.4261709782136],
+        "heading": 50.25,
+        "pitch": -0.01,
+        "vfov": 44.829,
+        "zoom": 1.8603383789098604,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 11.889512408375737
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "2ddda3eaea9ba0ad1293e4686269fa5bb48301d91dccd376a6a3338420fb6bd3",
+          "elevation": 10.269512408375736,
+          "when": "2026-12-28T15:42:50.487Z",
+          "optics": "Optics",
+          "key": "eb5b85e72f7b25417a1ac72f977656c1baaff9d0b2428010c08de7fe2d276a30",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "27be84f47359053106fcff60e96091f8105678a2ba11ca427a79556c9f5d0929",
+          "elevation": 10.269512408375736,
+          "when": "2026-12-28T16:01:47.004Z",
+          "optics": "Optics",
+          "key": "eb5b85e72f7b25417a1ac72f977656c1baaff9d0b2428010c08de7fe2d276a30",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p039-heads": {
+      "name": "Cambridge Station",
+      "targets": [
+        "w1159704447"
+      ],
+      "cameraBlock": "B690-U6",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1368.55,1110.46],
+        "view": [1377.007260152808,1103.4261709782136],
+        "heading": 50.25,
+        "pitch": -0.148,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.889512408375737
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "51c7d762da935910c426d1e243378527573e05fc189521fe5db6290767395503",
+          "elevation": 10.269512408375736,
+          "when": "2026-12-28T16:08:59.702Z",
+          "optics": "Optics",
+          "key": "fe50b7c77e8e53b783b7b9bcb540e166c7ac7f6e52f3487999a029dc9419d068",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "05a74e4e5ad2ea0f1680bb8d1e63fc7903f972a0a3a697ccc0da5f44f2e88792",
+          "elevation": 10.269512408375736,
+          "when": "2026-12-28T16:15:09.713Z",
+          "optics": "Optics",
+          "key": "fe50b7c77e8e53b783b7b9bcb540e166c7ac7f6e52f3487999a029dc9419d068",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

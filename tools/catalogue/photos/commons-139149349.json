@@ -1,0 +1,87 @@
+{
+  "id": "commons-139149349",
+  "url": "https://commons.wikimedia.org/wiki/File:Suez_Road_on_an_October_afternoon_-_geograph.org.uk_-_5566334.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5566334"
+  ],
+  "page": 139149349,
+  "photographer": "John Sutton",
+  "date": "2017-10-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [960,720],
+  "sha256": "4d2ecd15c68cf2c529526284e55c8d9f292a93c11101bc45fb00616538a804d1",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Suez_Road_on_an_October_afternoon_-_geograph.org.uk_-_5566334.jpg/960px-Suez_Road_on_an_October_afternoon_-_geograph.org.uk_-_5566334.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "finishes/f08": {
+      "name": "Suez Road on an October afternoon",
+      "targets": [
+        "w172639994",
+        "w430376564",
+        "w430376575",
+        "w430376582",
+        "w430376588",
+        "w430376594",
+        "w430376555",
+        "w430040918",
+        "w430040908",
+        "w4196805"
+      ],
+      "cameraBlock": "B698",
+      "fit": "partial",
+      "note": "North from the east footway near 81 Suez Road towards Marmora Road. Fit the three stacks on the right at Nos 67–77, then the four stacks and hipped end at 65, with the more distant gables beyond the junction. The bin numbers help but the near frontage and parked vehicles may differ.",
+      "archivePos": [2220.763,1065.916],
+      "latitude": 52.19442056,
+      "longitude": 0.14998373,
+      "recordedHeading": "",
+      "geotagShiftMetres": 15.63,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2234.08,1057.74],
+        "view": [2238.0256318962624,1047.4719919682932],
+        "heading": 21.02,
+        "pitch": 0.0271,
+        "vfov": 33.03,
+        "zoom": 2.5879643178321237,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.378716155948176
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "a8023dab427b6985dd1d5b45bf0413d8650c1b52f20570008617c6d1f1c9f295",
+          "elevation": 7.758716155948176,
+          "at": "2026-12-29T01:32:36.685Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "5073b13ad08b403250edac59cb63e59c2d346f427a90f5cb122c714996a6909a",
+          "elevation": 7.758716155948176,
+          "at": "2026-12-29T01:48:34.193Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "cc1970624fb0d7ede2b49adbefd5f77e8ad1776f87cc991ebb8a6205089b859b",
+          "elevation": 7.758716155948176,
+          "at": "2026-12-29T02:02:43.486Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "18f484911615b19f8a42e9d0607a1442536c7f19981232261134889d2432a702",
+          "elevation": 7.758716155948176,
+          "at": "2026-12-29T02:21:30.456Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "18f484911615b19f8a42e9d0607a1442536c7f19981232261134889d2432a702",
+          "elevation": 7.758716155948176,
+          "at": "2026-12-29T02:40:09.468Z"
+        }
+      ],
+      "review": "f08"
+    }
+  }
+}

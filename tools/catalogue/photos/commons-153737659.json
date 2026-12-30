@@ -1,0 +1,190 @@
+{
+  "id": "commons-153737659",
+  "url": "https://commons.wikimedia.org/wiki/File:Student_flats_on_Silver_Street,_Cambridge_-_geograph.org.uk_-_6829496.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6829496"
+  ],
+  "page": 153737659,
+  "photographer": "David Howard",
+  "date": "2021-05-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a870d736c27ecf079ceab134febb9492c489212f754c159a0f496559313c1e6d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Student_flats_on_Silver_Street%2C_Cambridge_-_geograph.org.uk_-_6829496.jpg/960px-Student_flats_on_Silver_Street%2C_Cambridge_-_geograph.org.uk_-_6829496.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "landmarks/fishergate": {
+      "name": "Queens’ College Fisher Building, Silver Street railings",
+      "targets": [
+        "w148215558",
+        "w148215658"
+      ],
+      "cameraBlock": "B620",
+      "status": "Photo reference",
+      "reference": "fishergate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-175.5,270.6],
+        "view": [-186.1615400067743,273.30768622331897],
+        "heading": 255.75,
+        "pitch": 0.093,
+        "vfov": 32.39999999999999,
+        "zoom": 2.641156816311172,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.623212679269712
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "6d3f848706ed221ffecae87f0de1fc90a8792eb81fc3f01f8dc38c77c64f6126",
+          "elevation": 2.003212679269712,
+          "at": "2026-12-28T20:01:29.935Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "10d40ad2b5a6b968b0b27c62d71495bc641d1947e74dc0a484d94180c27d1880",
+          "elevation": 2.003212679269712,
+          "at": "2026-12-28T20:06:30.361Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "d1c610f6349eadcaec78794bf96fadab38e45ef7626154492811bab38be76c2c",
+          "elevation": 2.003212679269712,
+          "at": "2026-12-28T20:28:40.743Z"
+        }
+      ],
+      "review": {
+        "observation": "Reviewed the fitted land0, land14 and land15 Fisher views alongside both photographs, plus land15 at 1× and 4×. At 1× the gable windows are clear of the eaves, and the plinth and piers follow the street to the turn. At 4× the short iron returns, stays and uneven twig layer are visible through the pointed uprights. The darker bottom courses now read more like the worn wall in the May 2021 photograph. The sunlit coping still looks warmer and more regular, and the dense summer tree crowns obscure more of the façade. Closely spaced bars show some banding at grazing angles. Neither reference supports another round of changes to those elements without a closer seasonal or viewpoint match."
+      }
+    },
+    "landmarks/fishergate-1x": {
+      "name": "Queens’ College Fisher Building, Silver Street railings",
+      "targets": [
+        "w148215558",
+        "w148215658"
+      ],
+      "cameraBlock": "B620",
+      "status": "Walking control",
+      "reference": "fishergate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-175.5,270.6],
+        "view": [-186.1615400067743,273.30768622331897],
+        "heading": 255.75,
+        "pitch": 0.093,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.623212679269712
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "836185f520a6a51e101bc6fc923fddcdc5604a99a84124df595246b7a49c75d7",
+          "elevation": 2.003212679269712,
+          "at": "2026-12-28T20:01:39.754Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "c84142e188e16ea98a363e2cbf50ae94fece7c719bad4ed7093b463caf9347dc",
+          "elevation": 2.003212679269712,
+          "at": "2026-12-28T20:06:31.201Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "957841bb07f34354dc8a8603dc241109040947210421d3ee98f87917d8756847",
+          "elevation": 2.003212679269712,
+          "at": "2026-12-28T20:28:41.501Z"
+        }
+      ]
+    },
+    "landmarks/fishergate-4x": {
+      "name": "Queens’ College Fisher Building, Silver Street railings",
+      "targets": [
+        "w148215558",
+        "w148215658"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "reference": "fishergate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-175.5,270.6],
+        "view": [-186.1615400067743,273.30768622331897],
+        "heading": 255.75,
+        "pitch": 0.093,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.623212679269712
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "117375f2df08cdff406f5916f68e3dab38395343fc3eebfd8b67b2fb1b14f25f",
+          "elevation": 2.003212679269712,
+          "at": "2026-12-28T20:01:40.451Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "063f5af43425f15714da206f0abed77116e69e3de3044b315c52d90e7a4a806c",
+          "elevation": 2.003212679269712,
+          "at": "2026-12-28T20:06:31.943Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "2e2c21d9dba9200ab7c8bb1ee0bed95ddf7ffec3857d111ab459dffbf9e127e0",
+          "elevation": 2.003212679269712,
+          "at": "2026-12-28T20:28:42.187Z"
+        }
+      ]
+    },
+    "heldout-100/h-s15-support-2": {
+      "name": "Silver Street",
+      "targets": [
+        "w143469263"
+      ],
+      "cameraBlock": "B583",
+      "note": "Supporting citation for Silver Street (h-s15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-s15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-198.66,300.54],
+        "view": [-190.32,293.37],
+        "heading": 49.31,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.103499772548676
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "cff6df9fa304bd295bcab5104bc1c53370511bd50bf9b60a45eb9dfd61ebbb4a",
+          "elevation": 1.4834997725486758,
+          "when": "2026-12-27T18:48:09.790Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "5604a48cfb7c20181975de438acdd9e9b3307fc7c6487de8e26d78d68047ff19",
+          "elevation": 1.4834997725486758,
+          "when": "2026-12-27T19:19:06.465Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

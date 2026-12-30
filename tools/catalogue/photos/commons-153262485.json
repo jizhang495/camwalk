@@ -1,0 +1,31 @@
+{
+  "id": "commons-153262485",
+  "url": "https://commons.wikimedia.org/wiki/File:Parkside_Pool_-_geograph.org.uk_-_6774264.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6774264"
+  ],
+  "page": 153262485,
+  "photographer": "N Chadwick",
+  "date": "2019-12-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.202237426486,
+  "lon": 0.13060401052669,
+  "recordedHeading": 135,
+  "sha256": "a4fd27a343d0ad5b0d7a301486749cbfd30303b0bc403ce6945180bcc73d1ed2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/70/Parkside_Pool_-_geograph.org.uk_-_6774264.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "context/gonville-153262485": {
+      "name": "Parkside Pool",
+      "targets": [
+        "w52614856",
+        "w3986794"
+      ],
+      "note": "P034 contextual photograph of Parkside Pools and its approach from Gonville Place.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

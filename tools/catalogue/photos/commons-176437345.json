@@ -1,0 +1,111 @@
+{
+  "id": "commons-176437345",
+  "url": "https://commons.wikimedia.org/wiki/File:Wolfson_College,_library_building_-_geograph.org.uk_-_8138687.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8138687"
+  ],
+  "page": 176437345,
+  "photographer": "Stephen Craven",
+  "date": "2025-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "ca36101514547937b7316fae735f011c187183c32200740438cb3f4655a3318c",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Wolfson_College%2C_library_building_-_geograph.org.uk_-_8138687.jpg/1280px-Wolfson_College%2C_library_building_-_geograph.org.uk_-_8138687.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-l/lu10": {
+      "name": "Lee Seng Tee Library from East Court, Wolfson College",
+      "targets": [
+        "w24620642"
+      ],
+      "context": [
+        "w117302170"
+      ],
+      "cameraBlock": "B617-01",
+      "note": "Original camera tag on w117302170 at the north-west corner of the lawn. Look south-east across the court. Fit both ends of the west front, the bell and both guardians.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1076.76,598.92],
+        "view": [-1068.390549014198,606.0580872925636],
+        "heading": 130.46,
+        "pitch": 0.0483,
+        "vfov": 55.33,
+        "zoom": 1.4637143441623803,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 7.248372504711151
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "e5a82e62cef8b2ce6ceee861d465393fb484836a56cbc0f6668183d2dc58967f",
+          "elevation": 5.628372504711151,
+          "at": "2026-12-29T12:58:31.576Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "34e276da822922661974512502af3544e53e19bdef90c6e2c58b2030145bc321",
+          "elevation": 5.628372504711151,
+          "at": "2026-12-29T13:20:11.641Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 7.248372504711151
+        },
+        {
+          "version": "land152",
+          "sha256": "3b88be893ed9f2a0d801160ca0b32452e90d8d644b81958f1635707862913e97",
+          "elevation": 5.628372504711151,
+          "at": "2026-12-29T13:38:37.880Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 7.248372504711151
+        }
+      ],
+      "review": "lu10"
+    },
+    "streets-l/lu10-4x": {
+      "name": "Lee Seng Tee Library, clock and bell turret, 4×",
+      "targets": [
+        "w24620642"
+      ],
+      "cameraBlock": "B617-01",
+      "note": "Same stance. Inspect the black and gold dial, louvres, lead seams, bell and open ironwork on the finial. The statues are below this crop.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1076.76,598.92],
+        "view": [-1070.6407482294967,608.0608291620176],
+        "heading": 146.2,
+        "pitch": 0.285,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 7.248372504711151
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "d119d47acc9b6cb7de3f845c6a35aa63e5994ea0089426580edbea5f705929a0",
+          "elevation": 5.628372504711151,
+          "at": "2026-12-29T12:58:32.502Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "66ee8b7a8d16f19dcbf322db876249771f254727bacc4e260afb27397e9e8386",
+          "elevation": 5.628372504711151,
+          "at": "2026-12-29T13:20:12.565Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 7.248372504711151
+        },
+        {
+          "version": "land152",
+          "sha256": "cc8a8fb521f71a664a01689561743813d9d02cc639ac4f4a870fb997daf921f7",
+          "elevation": 5.628372504711151,
+          "at": "2026-12-29T13:38:38.773Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 7.248372504711151
+        }
+      ],
+      "review": "lu10"
+    }
+  }
+}

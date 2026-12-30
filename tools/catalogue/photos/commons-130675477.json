@@ -1,0 +1,98 @@
+{
+  "id": "commons-130675477",
+  "url": "https://commons.wikimedia.org/wiki/File:Wasabi_sushi_%5E_bento_-_geograph.org.uk_-_4630959.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4630959"
+  ],
+  "page": 130675477,
+  "photographer": "Hugh Venables",
+  "date": "2015-08-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "678850483527cd61a884006de0d5657cac1b632578ca133921c301d00ba94680",
+  "repoPath": "client/public/sidney-south/wasabi-sidney.jpg",
+  "width": 2560,
+  "height": 1920,
+  "views": {
+    "architecture/r-wasabi": {
+      "name": "Wasabi corner, 23–23A Petty Cury and Sidney Street",
+      "targets": [
+        "w1211951052"
+      ],
+      "cameraBlock": "B500",
+      "optics": "Optics",
+      "camera": {
+        "pos": [268.05,-159.68],
+        "view": [257.4948400150594,-156.58345390922258],
+        "heading": 253.65,
+        "pitch": 0.1403,
+        "vfov": 53.73,
+        "zoom": 1.5147767658650986,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.9774656274914735
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "116c7f0bb78297fce22c2a25f9ee66063dfe530170787880a76e3a1d59055008",
+          "elevation": 3.3574656274914734,
+          "at": "2026-12-28T23:39:08.138Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "a1de8b65c7aa41b9b6be71acaf47615ef0700e2760a17b6051adf0d7fed82959",
+          "elevation": 3.3574656274914734,
+          "at": "2026-12-28T23:56:57.258Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "7fe7b7e8ed63f9aca2798fa33d9c671e9cd58ba742265b5e5e7784abe6675887",
+          "elevation": 3.3574656274914734,
+          "at": "2026-12-29T00:18:33.879Z"
+        }
+      ],
+      "review": "r-wasabi"
+    },
+    "architecture/r-wasabi-step-r": {
+      "name": "Wasabi corner, 23–23A Petty Cury and Sidney Street",
+      "targets": [
+        "w1211951052"
+      ],
+      "cameraBlock": "B500",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [267.5995932958869,-161.21529599780953],
+        "view": [257.60006647686436,-156.63168787803662],
+        "heading": 245.3741071729248,
+        "pitch": 0.1403,
+        "vfov": 62,
+        "zoom": 1.2770465623472063,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.973848979058679
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "2fdd20dab55ddba0c5721a25320905005ace7945ae0d8555b884606081631ae1",
+          "elevation": 3.3538489790586787,
+          "at": "2026-12-28T23:47:43.340Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "1166e62583be7a51d95e52a65b11dd3e5364e2e88fb245e8dbf25499581ef94b",
+          "elevation": 3.3538489790586787,
+          "at": "2026-12-28T23:56:58.381Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "b5845778b56d8df411ab8c305db6f92795996e9ed6a64a8c4eaa4c722bd74156",
+          "elevation": 3.3538489790586787,
+          "at": "2026-12-29T00:18:34.972Z"
+        }
+      ],
+      "review": "r-wasabi"
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "id": "commons-151153108",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_University_Botanic_Garden_,_glasshouse_range_-_geograph.org.uk_-_6543724.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6543724"
+  ],
+  "page": 151153108,
+  "photographer": "Jim Osley",
+  "date": "2020-07-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "86000e112eb651621cc786412606d1c6c9eddab502cd511142f31d5bfb5f67c5",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Cambridge_University_Botanic_Garden_%2C_glasshouse_range_-_geograph.org.uk_-_6543724.jpg",
+  "width": 1024,
+  "height": 678,
+  "views": {
+    "streets-l/lu14": {
+      "name": "Botanic Garden, west glasshouses across the Main Lawn",
+      "targets": [
+        "w23983655",
+        "w375947635",
+        "w375944231"
+      ],
+      "context": [
+        "botanicWest"
+      ],
+      "cameraBlock": "B712",
+      "note": "West-northwest from the Main Lawn inside the ticketed garden. Match the two-tier hip at left, low glazed gables, palms and curving border. The main range is a place plan with no building way. The photo tag is 141 m east-southeast of the inferred stance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [610.46,1091.97],
+        "view": [601.3880923655379,1085.7490280605207],
+        "heading": 304.44,
+        "pitch": 0.01156,
+        "vfov": 29.35,
+        "zoom": 2.9300846360838007,
+        "viewSize": [1024,678],
+        "eyeHeight": 1.62,
+        "eyeY": 8.465279507935048
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "fc8b168aa716b7d2c999f59f7640be5855e400498f80ead2a6931b4b86255769",
+          "elevation": 6.8452795079350475,
+          "at": "2026-12-29T12:59:59.827Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "6343ad54ac090660934be997ffc0d226906732744e4585604e066967ede97b47",
+          "elevation": 6.8452795079350475,
+          "at": "2026-12-29T13:21:34.325Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 8.465279507935048
+        },
+        {
+          "version": "land152",
+          "sha256": "78ca000534c3c58bd07233d08efce07aac62c829bd215c5a39cb809838cca1d9",
+          "elevation": 6.8452795079350475,
+          "at": "2026-12-29T13:39:43.911Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 8.465279507935048
+        }
+      ],
+      "review": "lu14"
+    },
+    "streets-l/lu14-4x": {
+      "name": "Botanic Garden, teak roof and low glazed gables, 4×",
+      "targets": [
+        "w23983655",
+        "w375947635",
+        "w375944231"
+      ],
+      "context": [
+        "botanicWest"
+      ],
+      "cameraBlock": "B712",
+      "note": "Same stance, left and slightly up to keep the west ridge, clerestory, opening ventilators, glazing bars and pale brick plinths together. Control framing only.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [610.46,1091.97],
+        "view": [601.0212860370399,1086.32104622736],
+        "heading": 300.9,
+        "pitch": 0.0215,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,678],
+        "eyeHeight": 1.62,
+        "eyeY": 8.465279507935048
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "2bb52ab1750470e0037a7954eee15712b3e802e91a9f7a60eaf1a4906ee4513b",
+          "elevation": 6.8452795079350475,
+          "at": "2026-12-29T13:00:00.736Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "6b561dec92736db2278490517f8466bcea6280ca02751239735b88049a11b55f",
+          "elevation": 6.8452795079350475,
+          "at": "2026-12-29T13:21:35.249Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 8.465279507935048
+        },
+        {
+          "version": "land152",
+          "sha256": "1c41523166fa03db09c48d5436595c7aa448a3f904167f7502192f97e003f9a0",
+          "elevation": 6.8452795079350475,
+          "at": "2026-12-29T13:39:44.855Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 8.465279507935048
+        }
+      ],
+      "review": "lu14"
+    },
+    "streets-l/lu14-path": {
+      "name": "Along Lynch Walk between the west glasshouses and Bee Borders",
+      "targets": [
+        "w23983655",
+        "w375947635",
+        "w375944231"
+      ],
+      "context": [
+        "botanicWest"
+      ],
+      "cameraBlock": "B712",
+      "note": "On w23983655, 30 m east of the start of the long straight in the walking direction. Look along the path towards the bend to keep glazed gables left, palms ahead and planting close on the right.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [590.282,1077.49],
+        "view": [601.0000707126376,1079.9644615977825],
+        "heading": 103,
+        "pitch": 0.012,
+        "vfov": 72,
+        "zoom": 1.0561349933438426,
+        "viewSize": [1024,678],
+        "eyeHeight": 1.62,
+        "eyeY": 8.364629198193551
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "054a3bc402ca57aa2409f6f8c6965f87bb714db673e36ddd184240765d669e38",
+          "elevation": 6.744629198193551,
+          "at": "2026-12-29T13:14:19.080Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "72dba73bd07293107279fb6f7604c492fc5bc69a291bec0eb3eaeada7552f7a6",
+          "elevation": 6.744629198193551,
+          "at": "2026-12-29T13:23:10.259Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 8.364629198193551
+        },
+        {
+          "version": "land152",
+          "sha256": "c970afcdee8f173b1a772fb2273ddb8e93963b69ec0a4a87afc476127cea706d",
+          "elevation": 6.744629198193551,
+          "at": "2026-12-29T13:40:57.400Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 8.364629198193551
+        }
+      ],
+      "review": "lu14"
+    }
+  }
+}

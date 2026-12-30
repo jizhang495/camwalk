@@ -1,0 +1,53 @@
+{
+  "id": "commons-154664245",
+  "url": "https://commons.wikimedia.org/wiki/File:Malcolm_Street_and_a_crane_over_Christ%27s_-_geograph.org.uk_-_6923045.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6923045"
+  ],
+  "page": 154664245,
+  "photographer": "John Sutton",
+  "date": "2021-08-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "820fa5f9924df0ed0c7f9410f2395b67160bc31b1f2813b7fbeb77746809855b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Malcolm_Street_and_a_crane_over_Christ%27s_-_geograph.org.uk_-_6923045.jpg/960px-Malcolm_Street_and_a_crane_over_Christ%27s_-_geograph.org.uk_-_6923045.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/h-e15-support-1": {
+      "name": "Malcolm Street",
+      "targets": [
+        "w100328270"
+      ],
+      "cameraBlock": "B473",
+      "note": "Supporting citation for Malcolm Street (h-e15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-e15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [310.08,-455.69],
+        "view": [310.72,-444.71],
+        "heading": 176.66,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.881600326299668
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "b9308c893fcf1e6b27ef350d18175a985594ef26631f4f44ba1be8b3a0f8c9f5",
+          "elevation": 2.261600326299668,
+          "when": "2026-12-27T18:48:13.314Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "commons-136260465",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge,_J_J_Thomson_Avenue_-_geograph.org.uk_-_5296398.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5296398"
+  ],
+  "page": 136260465,
+  "photographer": "John Sutton",
+  "date": "2017-02-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.21068683509125,
+  "lon": 0.0906098375531689,
+  "recordedHeading": 22,
+  "sha256": "31e51171b971aa79c490cb7e86039d6e691b35e8f2167c395663e4c274651fd2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Cambridge%2C_J_J_Thomson_Avenue_-_geograph.org.uk_-_5296398.jpg",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "photo-first/p089": {
+      "name": "Cambridge, J J Thomson Avenue",
+      "targets": [
+        "w1302278426"
+      ],
+      "cameraBlock": "B420",
+      "fit": "partial",
+      "note": "Moved closer to the west kerb and back along the avenue so the white canopies should fit beside the right verge. The left vanishing point stays fixed. The 2017 driveway is uncertain.",
+      "crop": "contain",
+      "alignment": "The avenue, glazed upper band, deep eaves and white cycle shelters correspond. The camera sits farther back in game, so the foreground crossing is excluded.",
+      "light": "Bright February 2017 sun reaches the road. Softer sky light and leafy trees affect the game reflections and road value.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 28
+      },
+      "camera": {
+        "pos": [-1826.3,-726.6],
+        "view": [-1820.8633011778036,-736.1625470412819],
+        "heading": 29.62,
+        "pitch": 0.068,
+        "vfov": 35.029,
+        "zoom": 2.431504464261478,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 15.31031608223915
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "34da79291774ba4674afc7c8d31cddd14ce0cd0876e5b4688075bf0890542ecf",
+          "elevation": 13.69031608223915,
+          "when": "2026-12-27T22:07:48.965Z",
+          "optics": "Optics",
+          "key": "0f8ecda09791f496bf74833d8a52a33c7dd410489ca682bf4c3ffb1e2a40a088",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "80389955b76863cf34881cd7813698b9b16d769c118c4b29aa9080119d4d9904",
+          "elevation": 13.69031608223915,
+          "when": "2026-12-28T00:53:43.223Z",
+          "optics": "Optics",
+          "key": "0f8ecda09791f496bf74833d8a52a33c7dd410489ca682bf4c3ffb1e2a40a088",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "e3f6200cbefec2228ce55bf7e385f2ad7fc8787f44b1cff0cc32513293715157",
+          "elevation": 13.69031608223915,
+          "when": "2026-12-28T05:34:38.169Z",
+          "optics": "Optics",
+          "key": "0f8ecda09791f496bf74833d8a52a33c7dd410489ca682bf4c3ffb1e2a40a088",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "74ac8e141c9dd9cf0b198098adc8c1478f61e1bdabe24f730783b3aabe46af43",
+          "elevation": 13.69031608223915,
+          "when": "2026-12-28T06:18:49.164Z",
+          "optics": "Optics",
+          "key": "0f8ecda09791f496bf74833d8a52a33c7dd410489ca682bf4c3ffb1e2a40a088",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The avenue, glazed upper band, deep eaves and white cycle shelters correspond. The camera sits farther back in game, so the foreground crossing is excluded. Bright February 2017 sun reaches the road. Softer sky light and leafy trees affect the game reflections and road value. The long mullioned glass band and taut shelter fabric read well. The asphalt beyond the crossing has additional centre dashes and lacks the worn kerb strip. The revised stretch beyond the crossing still reads as fine asphalt with centre dashes and a cleaner kerb edge than in the photo. The white shelters and blue-grey glazing agree. The eaves are brighter orange in game. The shared asphalt appears darker and cooler than the sunlit road. The darker grey widens the gap with the warm sunlit avenue, although softer light in the game contributes.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Check present lane markings beside the shelters before changing the centre dashes or kerb lines.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

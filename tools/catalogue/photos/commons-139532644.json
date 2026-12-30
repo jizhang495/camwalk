@@ -1,0 +1,72 @@
+{
+  "id": "commons-139532644",
+  "url": "https://commons.wikimedia.org/wiki/File:Garret_Hostel_Lane_-_geograph.org.uk_-_5611632.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5611632"
+  ],
+  "page": 139532644,
+  "photographer": "N Chadwick",
+  "date": "2017-06-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "33a1c54025ca724a7f5ef6b771518efbd4aac4baaa4f220fd39584ac046867c4",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/98/Garret_Hostel_Lane_-_geograph.org.uk_-_5611632.jpg",
+  "width": 640,
+  "height": 425,
+  "views": {
+    "heldout-100/h-w03": {
+      "name": "Garret Hostel Lane",
+      "targets": [
+        "w143623494"
+      ],
+      "cameraBlock": "B504-03",
+      "note": "Close comparison. Both look west along Garret Hostel Lane. The left wall steps out opposite red brick with low basement windows, then the lane passes a gate on the right. The lane is shaded in both views. A second photo in March sun shows the brick colours below the shadow line too.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-110.76,-233.86],
+        "view": [-121.65,-235.42],
+        "heading": 278.15,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.485500078201294
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "fe064e700c6092b2157454ff92b8c5c6116e3984c140a22c5ce3656316a8779f",
+          "elevation": 2.8655000782012943,
+          "when": "2026-12-27T18:47:39.883Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The brick courses and low stone band read well, but the right wall lacks the patchy darkening around the downpipes. The grey lane has a smooth pale strip in place of jointed edging and loses the right pair of yellow lines. The left wall looks brown beside the greyer photographed brick. The red wall lacks dark grey patches, while the shaded asphalt looks close.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

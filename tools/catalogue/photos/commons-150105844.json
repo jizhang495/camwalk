@@ -1,0 +1,112 @@
+{
+  "id": "commons-150105844",
+  "url": "https://commons.wikimedia.org/wiki/File:Corpus_Christi_and_Sidney_Sussex_Colleges_Boathouse_-_geograph.org.uk_-_6450196.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6450196"
+  ],
+  "page": 150105844,
+  "photographer": "N Chadwick",
+  "date": "2018-10-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "e5070db713d29b24dafaebe99f01a87b3339f83dd17514a05c58f7f10ecce967",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Corpus_Christi_and_Sidney_Sussex_Colleges_Boathouse_-_geograph.org.uk_-_6450196.jpg/960px-Corpus_Christi_and_Sidney_Sussex_Colleges_Boathouse_-_geograph.org.uk_-_6450196.jpg",
+  "width": 960,
+  "height": 638,
+  "views": {
+    "highstreets/hu-corpus": {
+      "name": "Corpus Christi, Girton, Sidney Sussex and Wolfson boathouse, river front",
+      "targets": [
+        "w13989501"
+      ],
+      "context": [
+        "w3986909"
+      ],
+      "cameraBlock": "B441",
+      "note": "From the south-bank shared path w3986909. Align the taller centre of w13989501 edge 3, four flagstaffs and the spiral stairs. The central gallery spans part of the mapped frontage.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1011.3,-711.47],
+        "view": [1013.6452100061679,-722.217092166115],
+        "heading": 12.31,
+        "pitch": 0.0778,
+        "vfov": 27.05,
+        "zoom": 3.1900144093990095,
+        "viewSize": [960,638],
+        "eyeHeight": 1.62,
+        "eyeY": 2.372941068261855
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "62f15d3a872ce4a6c294b2b261f7e3350af642335c121e4ee7c7415372807982",
+          "elevation": 0.7529410682618547,
+          "at": "2026-12-29T06:37:40.632Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "fbc8f257072e261fb2d9abe62a75778d15f3bbe473949c7f8868a1945f67fdf7",
+          "elevation": 0.7529410682618547,
+          "at": "2026-12-29T07:05:36.239Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 2.372941068261855
+        },
+        {
+          "version": "land133",
+          "sha256": "45fe7616025652d31f50dc0c1b9ecabaf66ba787b65c6f0a59cd645d974bbfbe",
+          "elevation": 0.7529410682618547,
+          "at": "2026-12-29T07:27:54.298Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 2.372941068261855
+        }
+      ],
+      "review": "hu-corpus"
+    },
+    "highstreets/hu-corpus-4x": {
+      "name": "Corpus group, three central doors and gallery, 4×",
+      "targets": [
+        "w13989501"
+      ],
+      "cameraBlock": "B441",
+      "note": "Same south-bank camera as hu-corpus. Retain all three central folded doors and four brick piers. The tops of the poles and the outer side sheds crop.",
+      "parent": "hu-corpus",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1011.3,-711.47],
+        "view": [1013.6452100061679,-722.217092166115],
+        "heading": 12.31,
+        "pitch": 0.055,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,638],
+        "eyeHeight": 1.62,
+        "eyeY": 2.372941068261855
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "629a12acdcdd204c8e6612bf621bf6860c0214cafa4e6a6d0625c409a672d4dd",
+          "elevation": 0.7529410682618547,
+          "at": "2026-12-29T06:37:41.518Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "ee63cfdfc2317e5867a5ff759d1d634e95ea9749a2823e612f611682670bd10f",
+          "elevation": 0.7529410682618547,
+          "at": "2026-12-29T07:05:37.113Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 2.372941068261855
+        },
+        {
+          "version": "land133",
+          "sha256": "614aa6138e39f989a109bc7b485d087ad918cb6452662aa8cef872677a75b50c",
+          "elevation": 0.7529410682618547,
+          "at": "2026-12-29T07:27:55.216Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 2.372941068261855
+        }
+      ],
+      "review": "hu-corpus"
+    }
+  }
+}

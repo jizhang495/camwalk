@@ -1,0 +1,235 @@
+{
+  "id": "commons-123474587",
+  "url": "https://commons.wikimedia.org/wiki/File:A_February_morning_in_Queens%27_Lane_-_geograph.org.uk_-_3856475.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3856475"
+  ],
+  "page": 123474587,
+  "photographer": "John Sutton",
+  "date": "2014-02-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "24e16c5ad04a39ac6b454a6d4d7444f043755db98f568ba5e688fba4165d4128",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b3/A_February_morning_in_Queens%27_Lane_-_geograph.org.uk_-_3856475.jpg",
+  "width": 608,
+  "height": 640,
+  "views": {
+    "architecture/c-walnut": {
+      "name": "Queens’ College, Walnut Tree Court east range from Queens’ Lane",
+      "targets": [
+        "w148215565"
+      ],
+      "cameraBlock": "B568",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-86.75,100.14],
+        "view": [-87.8940849036781,111.0803413901567],
+        "heading": 185.97,
+        "pitch": 0.1105,
+        "vfov": 33.7,
+        "zoom": 2.5335170889533147,
+        "viewSize": [608,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.329062694907188
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "6a917b27c28c0cf4ef37a7ad1775b20a9b3208bde101cb5c0f748a9ee74baaa3",
+          "elevation": 3.709062694907188,
+          "at": "2026-12-28T23:37:59.549Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "c82fd4b24a67e923bb3a8215dd14086ba11f7a8c87e982a3ea2af92ffaf71ab5",
+          "elevation": 3.709062694907188,
+          "at": "2026-12-28T23:49:37.522Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "19cf7c83fb82891d539905d427b2f5fe05d71d81081a5fa948ae03273b909e24",
+          "elevation": 3.709062694907188,
+          "at": "2026-12-29T00:11:52.508Z"
+        }
+      ],
+      "review": "c-walnut"
+    },
+    "finishes/nc-vestry": {
+      "name": "Queens’ College, chapel vestry from Queens’ Lane",
+      "targets": [
+        "w148215571"
+      ],
+      "cameraBlock": "B568",
+      "fit": "partial",
+      "note": "Primary view. The three low foreground bays on the right show the plinth, pointed forks, buttress caps and parapet. Strong backlighting limits colour comparison. Keep the separate chimney range beyond.",
+      "archivePos": [-82.03,107.57],
+      "latitude": 52.20303326,
+      "longitude": 0.11630012,
+      "recordedHeading": "",
+      "geotagShiftMetres": 8.8,
+      "authoringOverlap": "Reused archived architecture/land106 camera c-walnut for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-86.75,100.14],
+        "view": [-87.8940849036781,111.0803413901567],
+        "heading": 185.97,
+        "pitch": 0.1105,
+        "vfov": 33.7,
+        "zoom": 2.5335170889533147,
+        "viewSize": [608,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.329062694907188
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "c44aade960547c5559ec44f10b64a267b568ca2c93757abce3e14d35212a9d20",
+          "elevation": 3.709062694907188,
+          "at": "2026-12-29T02:34:51.024Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "0a3a3bf093c7dda543b33a7566ce1072be02de5cff9f1a9505279e1b68f15e35",
+          "elevation": 3.709062694907188,
+          "at": "2026-12-29T02:54:23.697Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "9b9f13d44d6fc335dee049ca66deee01844ddba996b99279e135eb9e60b4cc84",
+          "elevation": 3.709062694907188,
+          "at": "2026-12-29T03:17:27.156Z"
+        }
+      ],
+      "review": "nc-vestry"
+    },
+    "finishes/nc-vestry-4x": {
+      "name": "Queens’ College, chapel vestry from Queens’ Lane · inspection",
+      "targets": [
+        "w148215571"
+      ],
+      "cameraBlock": "B568",
+      "fit": "control",
+      "note": "Only a context photograph. This angle inspects the join or approach.",
+      "control": true,
+      "archivePos": [-82.03,107.57],
+      "latitude": 52.20303326,
+      "longitude": 0.11630012,
+      "recordedHeading": "",
+      "authoringOverlap": "Reused archived architecture/land106 camera c-walnut for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-86.75,100.14],
+        "view": [-89.41114085159634,110.81325298903596],
+        "heading": 194,
+        "pitch": 0.08,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.329062694907188
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "a1526b7a14446929d6fba98e9f8bf9fe745549b27302897f0c42de9509334fa7",
+          "elevation": 3.709062694907188,
+          "at": "2026-12-29T02:50:30.409Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "c4620815efd97ceadb38b5c5d7afef074daedd83369e23733a74de5b9c241958",
+          "elevation": 3.709062694907188,
+          "at": "2026-12-29T02:54:46.980Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "4cdcf9d0d8e86b838e0c61257ec05424b7796bbf3faf65bd2db6812948636b8c",
+          "elevation": 3.709062694907188,
+          "at": "2026-12-29T03:17:50.188Z"
+        }
+      ],
+      "review": "nc-vestry"
+    },
+    "finishes/nc-west-gate": {
+      "name": "Queens’ College, chapel vestry from Queens’ Lane · inspection",
+      "targets": [
+        "w148215571"
+      ],
+      "cameraBlock": "B568",
+      "fit": "control",
+      "note": "Only a context photograph. This angle inspects the join or approach.",
+      "control": true,
+      "archivePos": [-82.03,107.57],
+      "latitude": 52.20303326,
+      "longitude": 0.11630012,
+      "recordedHeading": "",
+      "authoringOverlap": "Reused archived architecture/land106 camera c-walnut for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-89.64,106.2],
+        "view": [-92.30114085159634,116.87325298903596],
+        "heading": 194,
+        "pitch": -0.267,
+        "vfov": 69,
+        "zoom": 1.11646769545342,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.481290405890162
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "4a6c58656f6200a183ae15d38fe8a5ca51f73596c62b7eb3bec7b40f16bd7039",
+          "elevation": 3.861290405890162,
+          "at": "2026-12-29T02:50:53.037Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "7be70803883e7aaec15f8847a1cbe028d9b070e5fae1f5a2b9d8e1e8ce4c968a",
+          "elevation": 3.861472666128762,
+          "at": "2026-12-29T02:55:08.418Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "acaaebc5711375f171fe61b5f56a5e39175785e2c8039358331205e3498083e3",
+          "elevation": 3.861472666128762,
+          "at": "2026-12-29T03:18:12.646Z"
+        }
+      ],
+      "review": "nc-vestry"
+    },
+    "heldout-100/h-w14-support-1": {
+      "name": "Queens Lane",
+      "targets": [
+        "w148215570"
+      ],
+      "cameraBlock": "B568",
+      "note": "Supporting citation for Queens Lane (h-w14). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-w14",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-86.83,109.07],
+        "view": [-86.13,120.05],
+        "heading": 176.35,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.584634615182877
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "24444f9d5c0d71a45df6146eb061edb63f8d3b0d4220a07f7bbc2065bff41d39",
+          "elevation": 3.9646346151828773,
+          "when": "2026-12-27T18:44:20.001Z"
+        }
+      ]
+    }
+  }
+}

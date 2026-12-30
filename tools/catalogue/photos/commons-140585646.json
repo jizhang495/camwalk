@@ -1,0 +1,134 @@
+{
+  "id": "commons-140585646",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Storeys_Way_end_of_the_Eddington_Path_-_geograph.org.uk_-_5711601.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5711601"
+  ],
+  "page": 140585646,
+  "photographer": "John Sutton",
+  "date": "2018-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.2158468929942,
+  "lon": 0.09875672444213408,
+  "recordedHeading": 292,
+  "sha256": "81f63b31afd27785d160693bc2c14eef1a2f7d28718506d35a5b9311ded2e1f8",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2f/The_Storeys_Way_end_of_the_Eddington_Path_-_geograph.org.uk_-_5711601.jpg",
+  "width": 1024,
+  "height": 819,
+  "views": {
+    "photo-first/p025": {
+      "name": "The Storeys Way end of the Eddington Path",
+      "targets": [
+        "w4195850"
+      ],
+      "cameraBlock": "B357-01",
+      "fit": "partial",
+      "note": "Look along the Ridgeway from the Storey’s Way access. Estimate the distance to the gates from the path centre line. The gates and close hedges are absent from the trial.",
+      "crop": "contain",
+      "alignment": "The long straight path beyond the access is identifiable. Missing hedges and gates leave the distance to the threshold uncertain. No buildings can be paired.",
+      "light": "Low sun and long hedge shadows in March 2018 darken much of the path. Compare the open sections beyond the gates and allow for subsequent changes at the entrance.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 63
+      },
+      "camera": {
+        "pos": [-1292.85,-1327.92],
+        "view": [-1301.8606724871788,-1334.2293407998616],
+        "heading": 305,
+        "pitch": 0.023,
+        "vfov": 37.549,
+        "zoom": 2.2573008109560515,
+        "viewSize": [1180,944],
+        "eyeHeight": 1.62,
+        "eyeY": 18.9000792658329
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "0e3681ba50a65b89a7643d3a3ec127c2282d7444084190bda76ac660ed7e7d3f",
+          "elevation": 17.2800792658329,
+          "when": "2026-12-27T21:56:08.276Z",
+          "optics": "Optics",
+          "key": "a455d3a527e4333eb13e492fcce2c0033dd053ad3dc6f6a47c52219757b45ff4",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "4c63a2e83cfeefea92285d1a8303f5dc568dea7325326f5f520171dbb5441ece",
+          "elevation": 17.2800792658329,
+          "when": "2026-12-28T00:51:15.387Z",
+          "optics": "Optics",
+          "key": "a455d3a527e4333eb13e492fcce2c0033dd053ad3dc6f6a47c52219757b45ff4",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "0e3681ba50a65b89a7643d3a3ec127c2282d7444084190bda76ac660ed7e7d3f",
+          "elevation": 17.2800792658329,
+          "when": "2026-12-28T05:32:12.221Z",
+          "optics": "Optics",
+          "key": "a455d3a527e4333eb13e492fcce2c0033dd053ad3dc6f6a47c52219757b45ff4",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "4c63a2e83cfeefea92285d1a8303f5dc568dea7325326f5f520171dbb5441ece",
+          "elevation": 17.2800792658329,
+          "when": "2026-12-28T06:16:22.146Z",
+          "optics": "Optics",
+          "key": "a455d3a527e4333eb13e492fcce2c0033dd053ad3dc6f6a47c52219757b45ff4",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The long straight path beyond the access is identifiable. Missing hedges and gates leave the distance to the threshold uncertain. No buildings can be paired. Low sun and long hedge shadows in March 2018 darken much of the path. Compare the open sections beyond the gates and allow for subsequent changes at the entrance. A continuous fine-grained path is plausible, but its long white dividing stripe is missing and the grassy edges have none of the worn margins seen near the entrance. The revised path still has clean straight margins and lacks the white divider extending beyond the gate in the photograph. The game path is pale warm grey throughout. The real surface beyond the gate is darker and cooler, even in patches of sun, though the missing canopy contributes to the difference. The cooler darker grey is closer to the sunlit stretches beyond the gate, though the game lacks the deep hedge shadows.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Restore the white longitudinal divider on the straight section of the Eddington Path if still present.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

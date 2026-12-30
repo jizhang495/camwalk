@@ -1,0 +1,67 @@
+{
+  "id": "commons-124220074",
+  "url": "https://commons.wikimedia.org/wiki/File:House_on_Hobson_Street,_Cambridge.jpg",
+  "page": 124220074,
+  "photographer": "Smb1001",
+  "date": "2022-10-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "originalSize": [960,720],
+  "sha256": "9a6dcdc37ee782dfcb95eb168d1c18e228c876000e0c962c2941f9c0dc9b7d08",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/House_on_Hobson_Street%2C_Cambridge.jpg/960px-House_on_Hobson_Street%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "architecture/a02": {
+      "name": "House on Hobson Street, Cambridge",
+      "targets": [
+        "w135564438",
+        "w80997314"
+      ],
+      "cameraBlock": "B500",
+      "fit": "close",
+      "note": "Face the northern mansard range, using the break in the kerb, S irons, four dormers and stepped frontage at 18. The camera geotag is further north than the actual bay. This is a separate building from the Fellows’ Building in the previous Christ’s College study. Same source already cited in tools/buildings/sites/w135564438.json.",
+      "archivePos": [275.171,-283.408],
+      "geotagShiftMetres": 16.31,
+      "authoringOverlap": "tools/buildings/sites/w135564438.json",
+      "optics": "Optics",
+      "camera": {
+        "pos": [274.18,-267.13],
+        "view": [285.1777066303718,-267.3546082640428],
+        "heading": 88.83,
+        "pitch": 0.1901,
+        "vfov": 48.6,
+        "zoom": 1.6994408979199815,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.785167807638646
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "39f50288bd054d095820f0b3b80c8678d4604c39ac0c13837d507c7dd962e92a",
+          "elevation": 3.165167807638646,
+          "at": "2026-12-28T23:12:00.044Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "4413d0376b1d6738b3fa9f356b7288ff623c5247e0f2a10a49c43277b4ff2077",
+          "elevation": 3.165167807638646,
+          "at": "2026-12-28T23:25:48.758Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "c5707593e7dc690b16ed62200cd9c94b8db9449ced6d2c51b56e6cffb2bcf4f0",
+          "elevation": 3.165167807638646,
+          "at": "2026-12-28T23:36:38.147Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "9f541d35263c40d2d1c76a9cb3742c65a155f91207df565a6a522b7f350e43e4",
+          "elevation": 3.165167807638646,
+          "at": "2026-12-29T00:28:58.696Z"
+        }
+      ],
+      "review": "a02"
+    }
+  }
+}

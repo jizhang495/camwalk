@@ -1,0 +1,71 @@
+{
+  "id": "ref-d05ba291da9e880e",
+  "url": "https://panoramax.openstreetmap.fr/#focus=pic&pic=301583d3-1e79-487b-8be4-64fa16eac19d&seq=0218faff-1940-4e0b-960c-e1995c390769",
+  "photographer": "kkbbxym",
+  "date": "2025-12-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "originalSize": [2048,917],
+  "dateSource": "client/public/market-photo/clock.jpg · EXIF DateTimeOriginal 2025:12:10 17:55:17",
+  "sha256": "d5e018fed49ad9458ca5889bb2573024ef12520e8a8a8857d565f75e741629a4",
+  "repoPath": "client/public/market-photo/clock.jpg",
+  "width": 2048,
+  "height": 917,
+  "views": {
+    "frontages/fr-clock-walk": {
+      "name": "Taylor Library, Corpus Clock and Trumpington Street return",
+      "targets": [
+        "w148880401"
+      ],
+      "cameraBlock": "B504-04",
+      "fit": "control",
+      "note": "Daylight 1× walking control facing southeast from the west footway. View the chamfer to the south return, ironwork and roof join together. The evening close-up only establishes the clock mechanism, shallow segmental openings, dark bars and ironwork at both sides. Its angle, lighting and coverage differ.",
+      "control": true,
+      "optics": "Optics",
+      "source": {
+        "dateSource": "client/public/market-photo/clock.jpg · EXIF DateTimeOriginal 2025:12:10 17:55:17"
+      },
+      "camera": {
+        "pos": [-2.8,23.4],
+        "view": [6.425376247399664,29.391029385165297],
+        "heading": 123,
+        "pitch": 0.22,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 6.348748841285706
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "8dc889cb930e4bbeedc674464535cb094e6f1d75d64a7f58f0ca2b016fe4fb9b",
+          "elevation": 4.7287488412857055,
+          "at": "2026-12-29T04:32:05.182Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "723375f1d52ab68936b3c40c1749c6f9bfefe1547bfb7e332aae54a742a13642",
+          "elevation": 4.7287488412857055,
+          "at": "2026-12-29T04:50:02.665Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "f8e7694fbde1f0e7669426fe6632533393ea22f5f22844f96bf4d3aa1ad6749c",
+          "elevation": 4.7287488412857055,
+          "at": "2026-12-29T05:08:57.187Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 6.348748841285706
+        },
+        {
+          "version": "land127",
+          "sha256": "ce1081b3d24477889f5190d3c6ae3f700beb75931741cacb9b6bdb54216ac4fa",
+          "elevation": 4.7287488412857055,
+          "at": "2026-12-29T05:14:32.701Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 6.348748841285706
+        }
+      ],
+      "review": "fr-taylor"
+    }
+  }
+}

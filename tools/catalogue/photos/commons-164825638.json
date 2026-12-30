@@ -1,0 +1,171 @@
+{
+  "id": "commons-164825638",
+  "url": "https://commons.wikimedia.org/wiki/File:Round_the_roundabout_to_Radegund_Road_-_geograph.org.uk_-_7655892.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7655892"
+  ],
+  "page": 164825638,
+  "photographer": "John Sutton",
+  "date": "2023-11-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "d95df6e8c3490331942afa2ef9fd0edf4aca55448d25abac964c9691e102aa56",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Round_the_roundabout_to_Radegund_Road_-_geograph.org.uk_-_7655892.jpg/960px-Round_the_roundabout_to_Radegund_Road_-_geograph.org.uk_-_7655892.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "highstreets/hu14": {
+      "name": "Round the roundabout to Radegund Road",
+      "targets": [
+        "w941967883",
+        "w941967882",
+        "w941967877",
+        "w941967868",
+        "w941967869",
+        "w172788337",
+        "w172808137",
+        "w172914887"
+      ],
+      "cameraBlock": "B726",
+      "note": "North-northeast from the southwest verge of Perne Road near the southern crossing, 12.1 m from the unheaded pin. Frame the Radegund Road and Birdwood Road island, apartment corner at left, paired red roofs at right and tactile paving in front. Tree height is a photographic estimate. The bicycle and car are transient.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2512.05,1367.9],
+        "view": [2517.1292347455856,1358.1428808350397],
+        "heading": 27.5,
+        "pitch": 0.007,
+        "vfov": 40.18,
+        "zoom": 2.097954052090859,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.095784128606323
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "56bcd6c56910ccf0cfd20c4362a3e445388e05524c768b64f11f6ffefd00d1b4",
+          "elevation": 3.475784128606323,
+          "at": "2026-12-29T06:30:26.773Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "7bfe5bc77d48c10388b7926991f6dedcfe6cd5f761d4958c240cadd331ed71e3",
+          "elevation": 3.475784128606323,
+          "at": "2026-12-29T06:59:16.830Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.095784128606323
+        },
+        {
+          "version": "land133",
+          "sha256": "1721779ac09c9fed2821780b3a11cefbf26a89e00f9378b2ab6ab213e8f4f300",
+          "elevation": 3.475784128606323,
+          "at": "2026-12-29T07:21:04.508Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.095784128606323
+        }
+      ],
+      "review": "hu14"
+    },
+    "highstreets/hu14-4x": {
+      "name": "Radegund Road roundabout, chevrons and silver stems, 4×",
+      "targets": [
+        "w941967883",
+        "w941967882",
+        "w941967877",
+        "w941967868",
+        "w941967869",
+        "w172788337",
+        "w172808137",
+        "w172914887"
+      ],
+      "cameraBlock": "B726",
+      "note": "From hu14 towards the near apron, keep-left sign and centre planting. Check stepped chevrons against the block courses, kerb profile, stems and hedge heights. Foliage at the crown and the outside houses are cropped.",
+      "parent": "hu14",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [2512.05,1367.9],
+        "view": [2517.2734202885767,1358.2193037187976],
+        "heading": 28.35,
+        "pitch": 0.011,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.095784128606323
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "97dad860ec11aa5441076019de7556b2cc7143e1989679793e5f2c19984261fa",
+          "elevation": 3.475784128606323,
+          "at": "2026-12-29T06:30:40.917Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "46522b4324fd0a55af0b3023c430c54adaba2a51bad2febfecd6afdf31d45b21",
+          "elevation": 3.475784128606323,
+          "at": "2026-12-29T06:59:17.686Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.095784128606323
+        },
+        {
+          "version": "land133",
+          "sha256": "1698dbe8390858105fb92f5dd6b3b53e2de6eb87b3649e569bba604f10c140e8",
+          "elevation": 3.475784128606323,
+          "at": "2026-12-29T07:21:05.446Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.095784128606323
+        }
+      ],
+      "review": "hu14"
+    },
+    "highstreets/hu14-houses": {
+      "name": "Perne Road pair east of the Radegund Road roundabout",
+      "targets": [
+        "w172808137",
+        "w172914887"
+      ],
+      "cameraBlock": "B726",
+      "note": "4× inspection of the right edge of Sutton’s hu14 photograph from the same approach, recentered on the shared stack. Check three rooflights, the two white gables, hedge and terrace-end hipped roof. This is a supporting control only.",
+      "parent": "hu14",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [2512.05,1367.9],
+        "view": [2520.729924933182,1361.1428627989117],
+        "heading": 52.1,
+        "pitch": 0.047,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.095784128606323
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "9980963d488c9cbd50247e28c49340272a1740b5204be97649502f149c1cbec8",
+          "elevation": 3.475784128606323,
+          "at": "2026-12-29T06:43:27.024Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "285a4dc0b49f05e1d0879a9f5ea2a9d892e697446b457e54e8b808434fb84ef3",
+          "elevation": 3.475784128606323,
+          "at": "2026-12-29T07:07:29.889Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.095784128606323
+        },
+        {
+          "version": "land133",
+          "sha256": "3b0117d144ff4f4fdaefd00603ee7cb553fa2ec365b3a32caaeccfacc41831b8",
+          "elevation": 3.475784128606323,
+          "at": "2026-12-29T07:29:53.633Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.095784128606323
+        }
+      ],
+      "review": "hu14-houses"
+    }
+  }
+}

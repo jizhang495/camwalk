@@ -1,0 +1,90 @@
+{
+  "id": "commons-50916468",
+  "url": "https://commons.wikimedia.org/wiki/File:10,_Trinity_Street.jpg",
+  "page": 50916468,
+  "photographer": "Magnus Manske",
+  "date": "2016-08-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "2034b20c36c66988cb4f0b13a53db766c54f573ab6d0662d1f7264ac61e3a6cb",
+  "repoPath": "client/public/trinity/10.jpg",
+  "width": 960,
+  "height": 1283,
+  "views": {
+    "cambridgewalks/jx-tr10": {
+      "name": "10 Trinity Street at Green Street",
+      "targets": [
+        "w1288644220"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "Southeast from the west side near Nos 33–34. Compare the round turret, its ribbed support, detached faceted oriel on the right and three pointed shop openings. The photographed Green Street flank is partly hidden. The EXIF pin and bearing disagree with the visible junction.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [48.08,-277.26],
+        "view": [55.39036390376637,-269.0405973699721],
+        "heading": 138.35,
+        "pitch": 0.39,
+        "vfov": 74.279,
+        "zoom": 1.013135615637205,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.668753986148273
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "b3881f2bd10a40f76cacffe6b9ca08bbc43c993af81b417c2b82255a9f6cd558",
+          "elevation": 4.048753986148273,
+          "at": "2026-12-29T09:23:20.645Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "6b1dfa7ac03556dec19849ec6cd9232a343f8a55244ef6b6f76be29e3de74eba",
+          "elevation": 4.048753986148273,
+          "at": "2026-12-29T10:25:18.341Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 5.668753986148273
+        }
+      ],
+      "review": "jx-tr10"
+    },
+    "cambridgewalks/jx-tr10-4x": {
+      "name": "10 Trinity Street at Green Street · faceted west oriel · 4×",
+      "targets": [
+        "w1288644220"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "Same eye. Aim at the stone oriel over the arches, separate from the round corner turret. Compare tracery, angled cheeks, ledge and corbel in the original around x590–782, y513–900.",
+      "parent": "jx-tr10",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [48.08,-277.26],
+        "view": [53.146117535959185,-267.49606364667164],
+        "heading": 152.577,
+        "pitch": 0.36574,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.668753986148273
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "54f725bd7f119e68167bd986dbfd3f60b0bce2b269e368e54357b84be5ec4ec2",
+          "elevation": 4.048753986148273,
+          "at": "2026-12-29T09:23:34.340Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "e8c27d0222009519355ad6212d489fedcf3849b2a07cc9ff32c01832e079c20b",
+          "elevation": 4.048753986148273,
+          "at": "2026-12-29T10:25:19.317Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 5.668753986148273
+        }
+      ],
+      "review": "jx-tr10"
+    }
+  }
+}

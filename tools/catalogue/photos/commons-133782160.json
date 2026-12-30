@@ -1,0 +1,123 @@
+{
+  "id": "commons-133782160",
+  "url": "https://commons.wikimedia.org/wiki/File:Church_of_St_Andrew_the_Great_-_geograph.org.uk_-_5030238.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5030238"
+  ],
+  "page": 133782160,
+  "photographer": "N Chadwick",
+  "date": "2016-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3168caf0e37fa714f531ef27d116f593d922434aff008e1ff17a99d9134fe5a0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Church_of_St_Andrew_the_Great_-_geograph.org.uk_-_5030238.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "architecture/v-standrew": {
+      "name": "St Andrew the Great, east window and south aisle from St Andrew’s Street",
+      "targets": [
+        "w135595981",
+        "w137152218"
+      ],
+      "cameraBlock": "B492",
+      "optics": "Optics",
+      "camera": {
+        "pos": [328.77,-107.02],
+        "view": [317.8945425610961,-108.67058338007809],
+        "heading": 278.63,
+        "pitch": 0.1502,
+        "vfov": 45.86,
+        "zoom": 1.8138672727761236,
+        "viewSize": [640,426],
+        "eyeHeight": 1.62,
+        "eyeY": 5.79377489803219
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "af15d0c61ad3e21f50bba02c906ae6b0dfb4586a864c7b437c9429587f1fc3ab",
+          "elevation": 4.17377489803219,
+          "at": "2026-12-28T23:11:07.939Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "fce308d08031044a3f025b2c8048c8343dfac17179704f7bcaec65b4766286e1",
+          "elevation": 4.17377489803219,
+          "at": "2026-12-28T23:26:14.163Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "67f1e1a4996cb67de2e63b3ed21cb1e00953695b079ad19b3e7106b86cabc67c",
+          "elevation": 4.17377489803219,
+          "at": "2026-12-28T23:56:24.237Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "7373fab77c7c75ff9dfc2bc2d655089f596f199622dde78728f32d02965614eb",
+          "elevation": 4.17377489803219,
+          "at": "2026-12-29T00:08:14.415Z"
+        },
+        {
+          "version": "land109",
+          "sha256": "4f82b6b9a98d4753d636f3413473580cc09167375afaf4ace8348077f5069ee6",
+          "elevation": 4.17377489803219,
+          "at": "2026-12-29T00:41:28.313Z"
+        }
+      ],
+      "review": "v-standrew"
+    },
+    "heldout-100/h-m01": {
+      "name": "Church Walk",
+      "targets": [
+        "w147493263"
+      ],
+      "cameraBlock": "B548",
+      "note": "Partial overlap. From St Andrew’s Street the photo looks west down the passage, opposite the game’s eastward view. The south church wall, repeated buttresses and pointed side doorway identify the shared section. The winter photo has diffuse daylight. The game shades the lower stonework and picks out the upper edges in sun, so brightness varies along each buttress.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [285.58,-98.12],
+        "view": [296.18,-101.08],
+        "heading": 74.4,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.226397671699527
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "178ea085be209c62f17d3252513b05b6df20a12b5f9f27879ef6a830ad1cf41d",
+          "elevation": 4.6063976716995265,
+          "when": "2026-12-27T18:47:45.213Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The dressed stone and projecting buttress courses read well, but the game loses much of the variation between individual blocks. The photo is too oblique to resolve the pavement joints or much of the opposite wall. The muted buff stone, paler doorway surround and grey centre of the path broadly agree. The shaded stone appears browner in game.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "unverified",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

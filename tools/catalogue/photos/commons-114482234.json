@@ -1,0 +1,128 @@
+{
+  "id": "commons-114482234",
+  "url": "https://commons.wikimedia.org/wiki/File:Jesus_College_boathouse_-_geograph.org.uk_-_3095267.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3095267"
+  ],
+  "page": 114482234,
+  "photographer": "Keith Edkins",
+  "date": "2012-08-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "2f04fcfa49ff732b894af1b5c7c4a2f0f756efc947d3c606a634fd8003cb9b23",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Jesus_College_boathouse_-_geograph.org.uk_-_3095267.jpg/960px-Jesus_College_boathouse_-_geograph.org.uk_-_3095267.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "highstreets/hu-jesus": {
+      "name": "Jesus College Boat Club, west side and river frontage",
+      "targets": [
+        "w13989074"
+      ],
+      "context": [
+        "w586667065"
+      ],
+      "cameraBlock": "B441",
+      "note": "On the Midsummer Common side of w586667065, about 5.8 m east of the Edkins pin. Fit the near corner, west eave, clocktower and right edge. Historic 2012 view, with moored boats obscuring the near bank.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [889.4,-753.1],
+        "view": [899.4757579993326,-757.51351342344],
+        "heading": 66.345,
+        "pitch": 0.0613,
+        "vfov": 30.71,
+        "zoom": 2.794333398295596,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 2.7578168155252962
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "8fbf3ec399b495916d93d4930b0700da11bac3ebfbb5316b20775bce79567d05",
+          "elevation": 1.1378168155252961,
+          "at": "2026-12-29T06:37:12.781Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "d06e21f257185033e5a3820403e579d5edb396e7e6370c24e486f481935da226",
+          "elevation": 1.1378168155252961,
+          "at": "2026-12-29T07:05:08.410Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 2.7578168155252962
+        },
+        {
+          "version": "land133",
+          "sha256": "f9e6e0dc85df16ac292a399e4df8694cd03090d08f549de8280af5399a9aa613",
+          "elevation": 1.1378168155252961,
+          "at": "2026-12-29T07:27:24.966Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 2.7578168155252962
+        },
+        {
+          "version": "land134",
+          "sha256": "738ed81bcb40f4aa565692b24c4b90cf0c67085812774aed7a60c52b5cc305e1",
+          "elevation": 1.1378168155252961,
+          "at": "2026-12-29T07:40:33.584Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 2.7578168155252962
+        }
+      ],
+      "review": "hu-jesus"
+    },
+    "highstreets/hu-jesus-4x": {
+      "name": "Jesus College Boat Club, clock and boat doors at 4×",
+      "targets": [
+        "w13989074"
+      ],
+      "cameraBlock": "B441",
+      "note": "Same station as hu-jesus. Inspect the west hip, clock position, recessed gallery, crest and three striped doors against the wider 2012 photograph.",
+      "parent": "hu-jesus",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [889.4,-753.1],
+        "view": [899.5881995656287,-757.2473593539654],
+        "heading": 67.85,
+        "pitch": 0.087,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 2.7578168155252962
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "f4f8e687b08f71760193c64d543c20d3ad153c9936430a260be0fc95a9464a25",
+          "elevation": 1.1378168155252961,
+          "at": "2026-12-29T06:37:26.579Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "37f3d83ad51a31bf3932a0366e71d7f657b609c7e2ed0607e559803dc0e23a41",
+          "elevation": 1.1378168155252961,
+          "at": "2026-12-29T07:05:09.323Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 2.7578168155252962
+        },
+        {
+          "version": "land133",
+          "sha256": "502608b772dc7014eaf093c8f6890a7f0f6c075e1c3bb26d197f11fd4f0743b0",
+          "elevation": 1.1378168155252961,
+          "at": "2026-12-29T07:27:25.905Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 2.7578168155252962
+        },
+        {
+          "version": "land134",
+          "sha256": "5b9d9f5223e2596713e20a50e66bc7d176509396b1496343db90f7f13b6a20dd",
+          "elevation": 1.1378168155252961,
+          "at": "2026-12-29T07:40:34.464Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 2.7578168155252962
+        }
+      ],
+      "review": "hu-jesus"
+    }
+  }
+}

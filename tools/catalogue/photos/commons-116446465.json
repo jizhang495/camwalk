@@ -1,0 +1,159 @@
+{
+  "id": "commons-116446465",
+  "url": "https://commons.wikimedia.org/wiki/File:10-11_Little_St_Mary%27s_Lane,_Cambridge.jpg",
+  "page": 116446465,
+  "photographer": "Smb1001",
+  "date": "2022-03-19 10:44:38",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "originalSize": [960,720],
+  "sha256": "94102101bf7afe97ffaf47c95335f09264e18dbac4ace0a753cf7d2284e7b3db",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/10-11_Little_St_Mary%27s_Lane%2C_Cambridge.jpg/960px-10-11_Little_St_Mary%27s_Lane%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "entrances/en04": {
+      "name": "10–11 Little St Mary’s Lane",
+      "targets": [
+        "w1210815329",
+        "w1210815330",
+        "w3993082",
+        "w107708973",
+        "w1193313883",
+        "w15394834"
+      ],
+      "cameraBlock": "B624-01",
+      "fit": "partial",
+      "note": "From the mapped Peterhouse service approach looking north across Little St Mary’s Lane at 11 and 10. Align the diamond fanlight at left, blue doors, two dormers and middle sashes. The churchyard rail may partly obscure No. 10. The archive pin lies well southwest of both façades. The service way is tagged private.",
+      "archivePos": [-20.715,328.25],
+      "latitude": 52.20105,
+      "longitude": 0.117197,
+      "recordedHeading": "",
+      "geotagShiftMetres": 8.59,
+      "authoringOverlap": "The same Commons photograph is cited directly by blocks w1210815329 and w1210815330. New review subject, previously used modelling evidence.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-13.09,324.3],
+        "view": [-12.21163924218635,313.33512506322427],
+        "heading": 4.58,
+        "pitch": 0.262,
+        "vfov": 69.19,
+        "zoom": 1.1125114856272347,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.224421526193617
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "192684a93b06341763829faeecf72de73f7144dd7bbdd24bea3425e1ede4f2d7",
+          "elevation": 4.604421526193617,
+          "at": "2026-12-29T03:44:42.633Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "06be581a6b8ad77432e0dccb58a962e3f8a5c32f8887c6a06eae01b6483bdcd6",
+          "elevation": 4.604421526193617,
+          "at": "2026-12-29T03:52:49.975Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "0b0eaa1a625a0cd4df1cb1c8117a86fb0fc5a0789b5297f8b373b93e0d8996ea",
+          "elevation": 4.604421526193617,
+          "at": "2026-12-29T04:06:22.431Z"
+        }
+      ],
+      "review": "en04"
+    },
+    "entrances/en-lane-door": {
+      "name": "11 Little St Mary’s Lane, 4× fanlight and threshold",
+      "targets": [
+        "w1210815329"
+      ],
+      "cameraBlock": "B624-01",
+      "fit": "control",
+      "note": "4× from the en04 camera, turned towards No. 11. Only the left-hand threshold, leaf and fanlight in the original are comparable.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-13.09,324.3],
+        "view": [-17.142939918174235,314.0738727751084],
+        "heading": 338.38,
+        "pitch": -0.027,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.224421526193617
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "02fcef3012c97e7a9839132395fd89cea4bddc62cc54ead2d2a9dfc2a9ba424b",
+          "elevation": 4.604421526193617,
+          "at": "2026-12-29T03:44:43.585Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "a12deb4d9f4b6b4cda3690ec3b03920667bdb8a614d55ecf75f1c1867f6b994e",
+          "elevation": 4.604421526193617,
+          "at": "2026-12-29T03:53:07.694Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "3f5d3be942c6499d57cea4f381312ce6f82ae7820ea8b9d8b5af4667d15562fc",
+          "elevation": 4.604421526193617,
+          "at": "2026-12-29T04:06:09.946Z"
+        }
+      ],
+      "review": "en-lane-door"
+    },
+    "entrances/en-tile-4x": {
+      "name": "10–11 Little St Mary’s Lane · 4×",
+      "targets": [
+        "w1210815329",
+        "w1210815330",
+        "w3993082",
+        "w107708973",
+        "w1193313883",
+        "w15394834"
+      ],
+      "cameraBlock": "B624-01",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "archivePos": [-20.715,328.25],
+      "latitude": 52.20105,
+      "longitude": 0.117197,
+      "recordedHeading": "",
+      "geotagShiftMetres": 8.59,
+      "authoringOverlap": "The same Commons photograph is cited directly by blocks w1210815329 and w1210815330. New review subject, previously used modelling evidence.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-13.09,324.3],
+        "view": [-10.991101050858006,313.5021009820757],
+        "heading": 11,
+        "pitch": 0.631,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 6.224421526193617
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "30750a421a81bba4f905f2bf9dc7da72e963cb064b700228bc08a04972698b35",
+          "elevation": 4.604421526193617,
+          "at": "2026-12-29T03:58:49.209Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "9f45a2219be9372f2eb54168797abd2e72e3e88e0627b5ca3caf93579a3c2d0b",
+          "elevation": 4.604421526193617,
+          "at": "2026-12-29T04:06:35.431Z"
+        }
+      ],
+      "review": "en-lane-door"
+    }
+  }
+}

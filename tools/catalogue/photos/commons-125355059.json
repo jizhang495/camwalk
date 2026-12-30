@@ -1,0 +1,169 @@
+{
+  "id": "commons-125355059",
+  "url": "https://commons.wikimedia.org/wiki/File:Japas_Japanese_Restaurant_-_geograph.org.uk_-_3988291.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3988291"
+  ],
+  "page": 125355059,
+  "photographer": "Kim Fyson",
+  "date": "2014-05-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.197688714550914,
+  "lon": 0.12251384645943852,
+  "recordedHeading": 90,
+  "sha256": "e1bb40ad9d2307095057bcb023a193d31c967c8f6ed97f09be1f7cd50e468a04",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Japas_Japanese_Restaurant_-_geograph.org.uk_-_3988291.jpg/960px-Japas_Japanese_Restaurant_-_geograph.org.uk_-_3988291.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "photo-first/japas": {
+      "name": "Brookside at Saxon Street",
+      "targets": [
+        "w4040788",
+        "w159705519"
+      ],
+      "cameraBlock": "B656",
+      "fit": "close",
+      "note": "Fyson, corner and pub gable",
+      "control": true,
+      "crop": "contain",
+      "publishedId": "japas",
+      "alignment": "Brookside corner, looking northeast. The corner, upper gable and edge of Saxon Street line up. The render shows rather more forecourt.",
+      "light": "Diffuse bright sky in 2014. The model shades the shop and lights the upper right return.",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [347.66,700.06],
+        "view": [355.6258904758122,692.4741850189076],
+        "heading": 46.4,
+        "pitch": 0.106,
+        "vfov": 50.58072,
+        "zoom": 1.623999934224258,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 7.705183896422387
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "fe1f8bb3b746f369a3a26ff7124bdc756b80ce7419847c94bb506e022e4d48e4",
+          "elevation": 6.085183896422387,
+          "when": "2026-12-27T21:45:54.612Z",
+          "optics": "Optics",
+          "key": "3f89ff22e4369e47ee16cbe7874b696fbea62820af83fd6d302f67c0e8b2a8e5",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "c8caa1fd9346b3fde84e46b03645396612ba6afe01d1cdd3f96b04945cde7edd",
+          "elevation": 6.085183896422387,
+          "when": "2026-12-28T00:49:40.852Z",
+          "optics": "Optics",
+          "key": "3f89ff22e4369e47ee16cbe7874b696fbea62820af83fd6d302f67c0e8b2a8e5",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "fe1f8bb3b746f369a3a26ff7124bdc756b80ce7419847c94bb506e022e4d48e4",
+          "elevation": 6.085183896422387,
+          "when": "2026-12-28T05:30:39.578Z",
+          "optics": "Optics",
+          "key": "3f89ff22e4369e47ee16cbe7874b696fbea62820af83fd6d302f67c0e8b2a8e5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "c8caa1fd9346b3fde84e46b03645396612ba6afe01d1cdd3f96b04945cde7edd",
+          "elevation": 6.085183896422387,
+          "when": "2026-12-28T06:14:45.075Z",
+          "optics": "Optics",
+          "key": "3f89ff22e4369e47ee16cbe7874b696fbea62820af83fd6d302f67c0e8b2a8e5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "match",
+        "observation": "Brookside corner, looking northeast. The corner, upper gable and edge of Saxon Street line up. The render shows rather more forecourt. Diffuse bright sky in 2014. The model shades the shop and lights the upper right return. The arched sash lights, bracketed bargeboard, fascia, shallow display and chimney now describe the corner. The edge of the pavement and the menu panels are much cleaner and simpler than the photograph. The dark plum ground floor, yellow gable and narrow yellow strip form the right colour grouping. There is a slight warm cast on the fascia and less green in the yellow.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch"
+        },
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "setts at junction",
+            "note": "Look south of the double yellow line. Overcast, partly wet reference and a cast shadow in the game.",
+            "photo": {
+              "frames": [
+                [838,669,912,690]
+              ],
+              "rgb": [118.5,109,108]
+            },
+            "clean": {
+              "frames": [
+                [1092,892,1194,929]
+              ],
+              "rgb": [102,103,112],
+              "de00": 7.44
+            },
+            "paced": {
+              "frames": [
+                [1092,892,1194,929]
+              ],
+              "rgb": [84,84,93],
+              "de00": 11.77
+            }
+          }
+        ]
+      }
+    },
+    "heldout-100/r-s18-support-1": {
+      "name": "Saxon Street",
+      "targets": [
+        "w4040788"
+      ],
+      "cameraBlock": "B656",
+      "note": "Supporting citation for Saxon Street (r-s18). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s18",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [353.93,698.56],
+        "view": [364.89,697.68],
+        "heading": 85.41,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.730967437922956
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "14ce86792aec7b39e855f341cb6b4c7332264676c7f39a065652ad4e67e60ca5",
+          "elevation": 6.110967437922956,
+          "when": "2026-12-27T18:48:49.579Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "14ce86792aec7b39e855f341cb6b4c7332264676c7f39a065652ad4e67e60ca5",
+          "elevation": 6.110967437922956,
+          "when": "2026-12-27T19:19:33.322Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

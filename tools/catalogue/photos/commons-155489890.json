@@ -1,0 +1,96 @@
+{
+  "id": "commons-155489890",
+  "url": "https://commons.wikimedia.org/wiki/File:Lucy_Cavendish_College,_Cambridge_-_geograph.org.uk_-_6999923.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6999923"
+  ],
+  "page": 155489890,
+  "photographer": "David Howard",
+  "date": "2021-10-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "16cd3a594ceb3dcaddf1cdb30d6bf4dd945bda5192ec902f5d8bc5aa225dba3e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Lucy_Cavendish_College%2C_Cambridge_-_geograph.org.uk_-_6999923.jpg/1280px-Lucy_Cavendish_College%2C_Cambridge_-_geograph.org.uk_-_6999923.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "cambridgewalks/jx12": {
+      "name": "Lucy Cavendish College, Oldham Hall and Porters’ Lodge",
+      "targets": [
+        "w130068004",
+        "w151911580",
+        "w151911707"
+      ],
+      "cameraBlock": "B430",
+      "note": "West from the east pavement of Lady Margaret Road. The pin is misplaced near Churchill. Fit the asymmetric white-edged gable and the two lodge canopies, with College House set back to the right across the planting.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-447.18,-786.42],
+        "view": [-458.1798492147217,-786.4775956021456],
+        "heading": 270.3,
+        "pitch": 0.055,
+        "vfov": 47.97,
+        "zoom": 1.7246596373016876,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 8.031102716922767
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "a8cb96c3b6f63a9934d25a55e8dfa1e41d33682e5d281f98234dfb5435e461d2",
+          "elevation": 6.411102716922767,
+          "at": "2026-12-29T09:19:17.264Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "30fe23ba00e9f18f0153bd5babea9bd15164f14d15a72102c281e4bbe1aa0a19",
+          "elevation": 6.411102716922767,
+          "at": "2026-12-29T10:22:06.095Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 8.031102716922767
+        }
+      ],
+      "review": "jx12"
+    },
+    "cambridgewalks/jx12-4x": {
+      "name": "Lucy Cavendish College, lodge canopy and stair glazing, 4×",
+      "targets": [
+        "w130068004",
+        "w151911580",
+        "w151911707"
+      ],
+      "cameraBlock": "B430",
+      "note": "Same pavement, tighter crop on the curved fan, timber screens, planted corner and contrasting stair glass. The summit and chimney may clip. Evaluate the geometry separately from the lit reception at dusk.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-447.18,-786.42],
+        "view": [-458.12465370076006,-785.3179313222671],
+        "heading": 264.25,
+        "pitch": 0.078,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 8.031102716922767
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "2d2add0ba647f6f096057c524696c5712fefc386dbc000e2d9642746a26e18a9",
+          "elevation": 6.411102716922767,
+          "at": "2026-12-29T09:19:31.557Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "9eaf6c8149b11afc8f28109b22e0412d9e67b3a3c9753ebe36e1c6087ef945be",
+          "elevation": 6.411102716922767,
+          "at": "2026-12-29T10:22:07.109Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 8.031102716922767
+        }
+      ],
+      "review": "jx12"
+    }
+  }
+}

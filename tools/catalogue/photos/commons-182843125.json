@@ -1,0 +1,53 @@
+{
+  "id": "commons-182843125",
+  "url": "https://commons.wikimedia.org/wiki/File:Welcome_to_Sussex_Street_-_geograph.org.uk_-_8222292.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8222292"
+  ],
+  "page": 182843125,
+  "photographer": "John Sutton",
+  "date": "2025-12-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "6766273660192109648793c515506b0c23d5e10270436bee5c56b5fcadd5ba6c",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Welcome_to_Sussex_Street_-_geograph.org.uk_-_8222292.jpg/960px-Welcome_to_Sussex_Street_-_geograph.org.uk_-_8222292.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/h-e20-support-2": {
+      "name": "Sussex Street",
+      "targets": [
+        "w3993029"
+      ],
+      "cameraBlock": "B500",
+      "note": "Supporting citation for Sussex Street (h-e20). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-e20",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [217.74,-286.69],
+        "view": [224.49,-295.37],
+        "heading": 37.87,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.899678953886032
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "dbaffe07605045a7f372ecabcf32cad3873734c89212f5794bbbf0d1c20e67ac",
+          "elevation": 3.279678953886032,
+          "when": "2026-12-27T18:46:24.663Z"
+        }
+      ]
+    }
+  }
+}

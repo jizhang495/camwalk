@@ -1,0 +1,295 @@
+{
+  "id": "commons-109950143",
+  "url": "https://commons.wikimedia.org/wiki/File:Homerton_College,_Cambridge_-_geograph.org.uk_-_2608795.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2608795"
+  ],
+  "page": 109950143,
+  "photographer": "Marathon",
+  "date": "2011-09-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4a4ec1e0ddb5aa7003975163fe9a78ceaf8c9d42a2d558ca059bd0ae177f4eaa",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Homerton_College%2C_Cambridge_-_geograph.org.uk_-_2608795.jpg/1280px-Homerton_College%2C_Cambridge_-_geograph.org.uk_-_2608795.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "landmarks/p053": {
+      "name": "Homerton College, Cambridge",
+      "targets": [
+        "w148113986",
+        "w148114004"
+      ],
+      "cameraBlock": "B784-02",
+      "status": "Photo reference",
+      "reference": "p053",
+      "fit": "close",
+      "note": "Move southeast on the lawn and turn right to place the Great Hall gable left of centre, the lantern above it and the projecting Cavendish bays at right. Lantern height is uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1326.6,2048.7],
+        "view": [1318.660637490918,2041.0864250874254],
+        "heading": 313.8,
+        "pitch": 0.062,
+        "vfov": 48.79999999999999,
+        "zoom": 1.6915629559936112,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 10.856882377862934
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c90ac2debb387e865ccd43091867d4aaea695827bae19f3e7bf0d9989ca95f36",
+          "elevation": 9.236882377862933,
+          "at": "2026-12-28T20:17:57.191Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "88e60adaae2ad85df5e6ee249063002038166deb71fc01013a06dcc0aa30e84b",
+          "elevation": 9.236882377862933,
+          "at": "2026-12-28T20:23:21.957Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "c6b5120a765a8fe73279046a2bbd52066a44c6b97022eb4e17e75d1b51406dd3",
+          "elevation": 9.236882377862933,
+          "at": "2026-12-28T20:58:16.651Z"
+        }
+      ],
+      "review": {
+        "observation": "Final land17, 1× and 4×. At matched size the rose centre is within a few pixels of its position in the photograph scaled to 1180 × 885. Its slim radial lights, two banks of transomed glass, brown roof and open lantern read at normal view. The zoom shows the chamfered door, battlements, capped pier and folded lead base. Land0's west-side high lights and rear arch remain on their unobserved faces. Residuals include a lighter, more even tile colour, a lower-looking gable peak, and the porch slightly left of its photographed position. Its alignment follows the mapped path. The exact stone profiles and upper tracery need a closer view to justify further changes. Neighbouring rooflines, strong sunlight on the lawn and tree cover account for larger scene differences and remain outside this single-building pass."
+      }
+    },
+    "landmarks/p053-1x": {
+      "name": "Homerton College, Cambridge",
+      "targets": [
+        "w148113986",
+        "w148114004"
+      ],
+      "cameraBlock": "B784-02",
+      "status": "Walking control",
+      "reference": "p053",
+      "fit": "close",
+      "note": "Move southeast on the lawn and turn right to place the Great Hall gable left of centre, the lantern above it and the projecting Cavendish bays at right. Lantern height is uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1326.6,2048.7],
+        "view": [1318.660637490918,2041.0864250874254],
+        "heading": 313.8,
+        "pitch": 0.062,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 10.856882377862934
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5c3a2ab8e040da346d5c466619c4f8a06d5bd735f47b2e0465749ae7a867f59d",
+          "elevation": 9.236882377862933,
+          "at": "2026-12-28T20:17:58.395Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "c0a35e7fe0a678f37e8de2eb466cdd2b4fc472a66d27a183b187020a2a04a5b3",
+          "elevation": 9.236882377862933,
+          "at": "2026-12-28T20:23:22.961Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "fdabc2bebedfc926340cf7043fffe363571380c13ec6cb64e84317934724d119",
+          "elevation": 9.236882377862933,
+          "at": "2026-12-28T20:58:17.751Z"
+        }
+      ]
+    },
+    "landmarks/p053-4x": {
+      "name": "Homerton College, Cambridge",
+      "targets": [
+        "w148113986",
+        "w148114004"
+      ],
+      "cameraBlock": "B784-02",
+      "status": "Zoom control",
+      "reference": "p053",
+      "fit": "close",
+      "note": "Move southeast on the lawn and turn right to place the Great Hall gable left of centre, the lantern above it and the projecting Cavendish bays at right. Lantern height is uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1326.6,2048.7],
+        "view": [1318.660637490918,2041.0864250874254],
+        "heading": 313.8,
+        "pitch": 0.062,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 10.856882377862934
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4fec6f4b29634c906012927e2eb5a380bb1d9db9051afa574cfd2e65df3e8225",
+          "elevation": 9.236882377862933,
+          "at": "2026-12-28T20:17:59.054Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "29f411c14e93e79345a6d07148d631c580de143d93458be885c3414d60071d16",
+          "elevation": 9.236882377862933,
+          "at": "2026-12-28T20:23:23.617Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "7dbf3d635f1a136e2cf83d0be03971e12e0a334c925dadc6a28a8d056fefbd13",
+          "elevation": 9.236882377862933,
+          "at": "2026-12-28T20:58:18.556Z"
+        }
+      ]
+    },
+    "photo-first/p053": {
+      "name": "Homerton College, Cambridge",
+      "targets": [
+        "w148114004",
+        "w148113981",
+        "w148113986"
+      ],
+      "cameraBlock": "B784-02",
+      "fit": "close",
+      "note": "Move southeast on the lawn and turn right to place the Great Hall gable left of centre, the lantern above it and the projecting Cavendish bays at right. Lantern height is uncertain.",
+      "crop": "contain",
+      "publishedId": "homerton",
+      "alignment": "The Great Hall rose window, lantern, projecting wing and far right gable line up across the lawn at 314°.",
+      "light": "September 2011 light leaves the central range in shade. Compare the brighter right gable too. The photographed grass is in direct sun.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 5
+      },
+      "camera": {
+        "pos": [1326.6,2048.7],
+        "view": [1318.660637490918,2041.0864250874254],
+        "heading": 313.8,
+        "pitch": 0.062,
+        "vfov": 48.8,
+        "zoom": 1.6915629559936112,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 10.856882377862934
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "b84b09819eb7a0874821de4c9aa29b505dd93a5f1d5f9b92161318e244769ed9",
+          "elevation": 9.236882377862933,
+          "when": "2026-12-27T21:57:11.426Z",
+          "optics": "Optics",
+          "key": "e2a273c56439be3e687acf3efc0764ea8826fad5a40b2bd878cacfba6ec74b43",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "e2f40308f239a297c2f61fbf900a0153fc8138803936645588ca0c40d903aa1e",
+          "elevation": 9.236882377862933,
+          "when": "2026-12-28T00:52:26.576Z",
+          "optics": "Optics",
+          "key": "e2a273c56439be3e687acf3efc0764ea8826fad5a40b2bd878cacfba6ec74b43",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "b84b09819eb7a0874821de4c9aa29b505dd93a5f1d5f9b92161318e244769ed9",
+          "elevation": 9.236882377862933,
+          "when": "2026-12-28T05:33:20.846Z",
+          "optics": "Optics",
+          "key": "e2a273c56439be3e687acf3efc0764ea8826fad5a40b2bd878cacfba6ec74b43",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "e2f40308f239a297c2f61fbf900a0153fc8138803936645588ca0c40d903aa1e",
+          "elevation": 9.236882377862933,
+          "when": "2026-12-28T06:17:32.390Z",
+          "optics": "Optics",
+          "key": "e2a273c56439be3e687acf3efc0764ea8826fad5a40b2bd878cacfba6ec74b43",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The Great Hall rose window, lantern, projecting wing and far right gable line up across the lawn at 314°. September 2011 light leaves the central range in shade. Compare the brighter right gable too. The photographed grass is in direct sun. Brick and pale trim survive, but the large mullioned bay on the right becomes a grid of small windows. The roof loses dormers. The lawn has coarser repeating dark patches. The revised right gable recovers the tall four-light bay and its projecting surround, though dormers are still missing along the connecting roof. Even at the lit right gable the rendered brick is salmon against deeper red brown. Blue grey roofs replace warm brown slopes. The lawn is duller and less yellow, partly from lighting. The cream bay and warmer roof bring the right range closer, but its brick is still pale against the deeper red brown beside the photographed trim.",
+        "before": {
+          "material": "mixed",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mismatch"
+            ],
+            "roof": [
+              "mixed",
+              "mismatch"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Restore the tall cream mullioned bay over the right entrance, including its pale projecting surround.",
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "East range left brick pier",
+            "light": "Shaded red brick in photograph, front lit in render. Low confidence.",
+            "photo": {
+              "frames": [
+                [1047,309,1068,380]
+              ],
+              "rgb": [133,85,57]
+            },
+            "clean": {
+              "frames": [
+                [949,285,971,355]
+              ],
+              "rgb": [211,133,107],
+              "de00": 22.76
+            },
+            "paced": {
+              "frames": [
+                [949,285,971,355]
+              ],
+              "rgb": [179,114,88],
+              "de00": 13.82
+            }
+          }
+        ]
+      }
+    }
+  }
+}

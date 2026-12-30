@@ -1,0 +1,44 @@
+{
+  "id": "ref-4531783ecb052565",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.219391,0.1164547&heading=11.38&pitch=-6.30&fov=75&pano=oLxGyHYOI2KRP_Gy2lUP_g",
+  "photographer": "Google Street View",
+  "views": {
+    "heldout-100/r-n11-support-1": {
+      "name": "Darwin Drive",
+      "targets": [
+        "w4076007"
+      ],
+      "cameraBlock": "B273",
+      "note": "Supporting citation for Darwin Drive (r-n11). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n11",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-71.46,-1712.57],
+        "view": [-69.29,-1723.35],
+        "heading": 11.38,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 14.616625339984896
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "e43f61f5761ae3b7fe684f8ef796446c7470bf46796852d5202e8d8b1ca0cec1",
+          "elevation": 12.996625339984895,
+          "when": "2026-12-27T18:47:11.418Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "1aa97c39c601ca108781add4df7c3783c0eace6359a8064d4f0c3a819061dd4a",
+          "elevation": 12.996625339984895,
+          "when": "2026-12-27T19:18:29.318Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

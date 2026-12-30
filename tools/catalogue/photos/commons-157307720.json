@@ -1,0 +1,72 @@
+{
+  "id": "commons-157307720",
+  "url": "https://commons.wikimedia.org/wiki/File:Suez_Rd_-_geograph.org.uk_-_7151801.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7151801"
+  ],
+  "page": 157307720,
+  "photographer": "N Chadwick",
+  "date": "2021-06-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "68467579869fc73eee0cf5f058a8991a686903d51ea5bac587749cb35490b0ec",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Suez_Rd_-_geograph.org.uk_-_7151801.jpg/960px-Suez_Rd_-_geograph.org.uk_-_7151801.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "heldout-100/r-e17": {
+      "name": "Suez Road",
+      "targets": [
+        "w4196806"
+      ],
+      "cameraBlock": "B710",
+      "note": "Partial overlap. The photo looks north from Radegund Road, reversing the game view. The white house behind the fence and the long terrace beyond it appear on the right in the photo and left in the game. The reverse view has softer summer light. The roofs also look dark against white frames in the two Hobart Road views, in both evening shade and October sun.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [2210.99,1149.93],
+        "view": [2208.53,1160.65],
+        "heading": 192.92,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.070721326470377
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "3655d4ce02b83bf00dbcb3594c3f053125faa6cad6a7986990739bd3e3e94cf2",
+          "elevation": 7.450721326470377,
+          "when": "2026-12-27T18:46:30.568Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The repeated buff brick bays and chimney stacks read well, but the roof planes lack the broken rows of tiles visible from Hobart Road. The shared road has a fine asphalt finish with fewer patches in the game. The cream brick, white end house and reddish grey road are plausible, though the road looks pale. The terrace roofs look light taupe beside the chimneys where the photos show deep brown.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "mixed",
+            "colour": "mismatch"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

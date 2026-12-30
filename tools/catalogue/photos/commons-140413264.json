@@ -1,0 +1,53 @@
+{
+  "id": "commons-140413264",
+  "url": "https://commons.wikimedia.org/wiki/File:Charles_Street,_a_snow_shower_-_geograph.org.uk_-_5691990.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5691990"
+  ],
+  "page": 140413264,
+  "photographer": "John Sutton",
+  "date": "2018-02-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "8ae4f0ddc66e249d2da39a6b6c8665de32bccb1abf8cd3f6becbbd71f02fb772",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Charles_Street%2C_a_snow_shower_-_geograph.org.uk_-_5691990.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "heldout-100/r-e06-support-1": {
+      "name": "Charles Street",
+      "targets": [
+        "w4196785"
+      ],
+      "cameraBlock": "B672",
+      "note": "Supporting citation for Charles Street (r-e06). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e06",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1685.39,886.84],
+        "view": [1682.86,897.55],
+        "heading": 193.29,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.649145627617841
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "e0f40c16f679c974e49d017fe6edad29188352635de107c91fe8f18fcbe53fc4",
+          "elevation": 11.02914562761784,
+          "when": "2026-12-27T18:45:20.364Z"
+        }
+      ]
+    }
+  }
+}

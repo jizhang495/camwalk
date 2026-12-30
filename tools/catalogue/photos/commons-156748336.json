@@ -1,0 +1,72 @@
+{
+  "id": "commons-156748336",
+  "url": "https://commons.wikimedia.org/wiki/File:The_north_end_of_Queen%27s_Road_-_geograph.org.uk_-_7102759.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7102759"
+  ],
+  "page": 156748336,
+  "photographer": "John Sutton",
+  "date": "2022-02-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "fc3d6be2562b9de89701d6eee16a68d2ce6f3f332e4b151f48072414d54e8a20",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/The_north_end_of_Queen%27s_Road_-_geograph.org.uk_-_7102759.jpg/960px-The_north_end_of_Queen%27s_Road_-_geograph.org.uk_-_7102759.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/h-w06": {
+      "name": "Queen's Road",
+      "targets": [
+        "w3792612"
+      ],
+      "cameraBlock": "B457-02",
+      "note": "Partial overlap. The photograph looks north from farther along the same right bend towards the roundabout. An October 2021 photo from the north-west confirms the two projecting bays on Merton Cottage at right. Low winter sun casts tree shadows over the road. The game has very little canopy here, so compare the exposed asphalt by the kerb.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-434.34,-556.23],
+        "view": [-433.46,-567.19],
+        "heading": 4.59,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.13707918182016
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "60e9ef0c657e6fe71e5381ee83a756ed3e4dce6089d7b2980745add1ae73dd30",
+          "elevation": 2.5170791818201597,
+          "when": "2026-12-27T18:47:05.722Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The asphalt grain and grass verge read well, but the worn yellow edge lines and irregular gutter are missing. The cottage has the white-framed bays, though it is too distant to judge brick bond. The lit asphalt is a similar mid grey. The cottage front has the muted buff brick and white trim visible from the other direction.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

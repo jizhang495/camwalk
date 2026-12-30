@@ -1,0 +1,77 @@
+{
+  "batch": "horizon",
+  "versions": {
+    "base": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    },
+    "vantage": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    },
+    "courtgrey": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    },
+    "tint1": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    },
+    "base1": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    },
+    "courtplay": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    },
+    "walkbase": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    },
+    "courtjoin": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    },
+    "eastbase": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    },
+    "courteast": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    },
+    "fitbase": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    },
+    "courtref": {
+      "status": "local",
+      "snapshotHead": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+      "comparisonRevision": "1a582281ccad04bfe55a9e2ea90b34d9b68ecf33",
+      "note": "Uncommitted pilot. The comparison revision is the published result."
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "commons-116063431",
+  "url": "https://commons.wikimedia.org/wiki/File:Shawms,_Conduit_Head_Road,_Cambridge.jpg",
+  "page": 116063431,
+  "photographer": "Smb1001",
+  "date": "2022-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "55f6d56e4b3f750d5433ab35ca6ce4c65ea71c3b022677bd9f461462e7373aa1",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Shawms%2C_Conduit_Head_Road%2C_Cambridge.jpg/1280px-Shawms%2C_Conduit_Head_Road%2C_Cambridge.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-k/kx08": {
+      "name": "Shawms from the Conduit Head Road drive",
+      "targets": [
+        "w176206717"
+      ],
+      "cameraBlock": "B357-04",
+      "note": "Look WSW along the drive at the short east end and receding north wall. Align three roof corners. The near hedge masks the lower floor in the photograph. Pose inferred from the drive and measured roof, 22 m east of the tag.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1938.66,-1314.96],
+        "view": [-1948.9998980500209,-1311.2068002564247],
+        "heading": 250.05,
+        "pitch": 0.0889,
+        "vfov": 45.72,
+        "zoom": 1.8200611184757245,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 13.867316520214082
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "8cd9fe53f169500f00659c6ee2d86181a1abf396c7287d61157def0c55042cae",
+          "elevation": 12.247316520214081,
+          "at": "2026-12-29T12:08:31.947Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "c55954088ad2ebaa2d3750eb28abd6b2a28d5d5b55eb8ccfe20629b20ade19ea",
+          "elevation": 12.247316520214081,
+          "at": "2026-12-29T12:24:33.253Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 13.867316520214082
+        },
+        {
+          "version": "land146",
+          "sha256": "43f0573915f2a61045fbff50d39f97c8f607caf6947b75fd7ec8470f275eee8d",
+          "elevation": 12.247316520214081,
+          "at": "2026-12-29T12:40:29.598Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 13.867316520214082
+        }
+      ],
+      "review": "kx08"
+    },
+    "streets-k/kx08-4x": {
+      "name": "Shawms, upper paired window and timber corner, 4×",
+      "targets": [
+        "w176206717"
+      ],
+      "cameraBlock": "B357-04",
+      "note": "Same stance. Reframe on the white two-light slider, horizontal boards, corner stile and first lights on the return.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1938.66,-1314.96],
+        "view": [-1949.3023771302348,-1312.17794877512],
+        "heading": 255.35,
+        "pitch": 0.159,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 13.867316520214082
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "2ad30b1c952457e1c8be73195ce25a4e0151ec91bbe484a42dc1e23aff5ef184",
+          "elevation": 12.247316520214081,
+          "at": "2026-12-29T12:08:32.835Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "d06135eaf33eb8a5817fbf6fbf1ac1255617f2c56786d8e06b079e0bd3dd26e8",
+          "elevation": 12.247316520214081,
+          "at": "2026-12-29T12:24:34.212Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 13.867316520214082
+        },
+        {
+          "version": "land146",
+          "sha256": "fb68c33beee6d2196dafda9cfc297260d40fa6849f538f84e8d386445c0d4e95",
+          "elevation": 12.247316520214081,
+          "at": "2026-12-29T12:40:30.605Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 13.867316520214082
+        }
+      ],
+      "review": "kx08"
+    }
+  }
+}

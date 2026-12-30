@@ -1,0 +1,112 @@
+{
+  "id": "commons-157380622",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_in_Fitzwilliam_Road_-_geograph.org.uk_-_7162011.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7162011"
+  ],
+  "page": 157380622,
+  "photographer": "Mr Ignavy",
+  "date": "2022-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "5692d8716d6bd36215b12e27f9d9ced57a1408471d09ae9bcd9970b8a693f35b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Houses_in_Fitzwilliam_Road_-_geograph.org.uk_-_7162011.jpg/960px-Houses_in_Fitzwilliam_Road_-_geograph.org.uk_-_7162011.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "highstreets/hu11": {
+      "name": "Fitzwilliam Road, north villas toward Clarendon Road",
+      "targets": [
+        "w171046410",
+        "w171045220",
+        "w4040829"
+      ],
+      "cameraBlock": "B759-U11",
+      "note": "From the opposite pavement looking northeast. Match the near triplet gable, first white round arch, seam between the adjacent canted bays, long chimney stack and break to the four houses beyond. The 1 m survey puts the west gable inboard of the mapped corner. Leave temporary works and portable loo out of the permanent scene.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [948.37,1567.8],
+        "view": [954.8914250217716,1558.9416132571776],
+        "heading": 36.36,
+        "pitch": 0.1233,
+        "vfov": 50.96,
+        "zoom": 1.610180714170248,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.868488440910419
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "b55a180981f5d675b659cf29926171df16a32f70b2678bfccf313b25b480e43b",
+          "elevation": 8.248488440910418,
+          "at": "2026-12-29T06:29:08.558Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "11b75afba35b45920fd41c32c98334335b7e03429bd7e709a8655a67041ed8a8",
+          "elevation": 8.248488440910418,
+          "at": "2026-12-29T06:58:01.354Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 9.868488440910419
+        },
+        {
+          "version": "land133",
+          "sha256": "90341bdc6b69df69fb49331ec50c2701dc6f4014f68e911f806994cfa75b857b",
+          "elevation": 8.248488440910418,
+          "at": "2026-12-29T07:20:05.334Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 9.868488440910419
+        }
+      ],
+      "review": "hu11"
+    },
+    "highstreets/hu11-4x": {
+      "name": "Fitzwilliam Road, round entrance and canted bay at No. 15, 4×",
+      "targets": [
+        "w171046410",
+        "w4040829"
+      ],
+      "cameraBlock": "B759-U11",
+      "note": "Keep the near entrance axis between the white arched triplets and the west canted bay. Check the deep open porch, fine railings and basement grilles, inset sashes and pale stock bond in sun. Roof and bottom step may crop. The numbering follows the street study and is less certain than the footprint.",
+      "parent": "hu11",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [948.37,1567.8],
+        "view": [953.2592672534188,1557.9463171491748],
+        "heading": 26.39,
+        "pitch": 0.1375,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.868488440910419
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "1cc59b1afd84c4742012afa423c7882fcf12ea1d5f53ecc2769f4ab620b1ce5c",
+          "elevation": 8.248488440910418,
+          "at": "2026-12-29T06:29:09.481Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "b89d1a6f32d310170b2d9f05df3eb171b33bfab954d30b0aa2275fc6dba4b5b6",
+          "elevation": 8.248488440910418,
+          "at": "2026-12-29T06:58:02.255Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 9.868488440910419
+        },
+        {
+          "version": "land133",
+          "sha256": "43b758d3c40f221dedbcd20c066d2ae62e70cbd98288205ff691ce96f30c9b4f",
+          "elevation": 8.248488440910418,
+          "at": "2026-12-29T07:20:06.753Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 9.868488440910419
+        }
+      ],
+      "review": "hu11"
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "commons-132198112",
+  "url": "https://commons.wikimedia.org/wiki/File:Pembroke_St_-_geograph.org.uk_-_4806998.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4806998"
+  ],
+  "page": 132198112,
+  "photographer": "N Chadwick",
+  "date": "2015-04-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "444a4c5784e5ebe7aa0faebe2e2ce23f9a1e930a1e59d48e7edd5f655c6f31a5",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/76/Pembroke_St_-_geograph.org.uk_-_4806998.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "landmarks/heycockstreet": {
+      "name": "Heycock Wing, Pembroke Street frontage toward Old Metallurgy",
+      "targets": [
+        "w131662301"
+      ],
+      "cameraBlock": "B590-01",
+      "status": "Photo reference",
+      "reference": "heycockstreet",
+      "fit": "estimated",
+      "note": "Sun and exposure differ. The upper lights are estimates",
+      "optics": "Optics",
+      "camera": {
+        "pos": [139.33,169.53],
+        "view": [145.60469587550745,160.49516786708853],
+        "heading": 34.78,
+        "pitch": 0.1686,
+        "vfov": 37.38999999999999,
+        "zoom": 2.267621526594714,
+        "viewSize": [640,426],
+        "eyeHeight": 6.13,
+        "eyeY": 6.13,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "894a38a67d7e99120121784ff02ce33fc94cd6a8d7d1e71dd75e26aa6ab48c74",
+          "elevation": 0,
+          "at": "2026-12-28T21:21:12.651Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "182d47ee2f87eec006e7e4f077a456b444168615bb04e9263288031061d5650f",
+          "elevation": 0,
+          "at": "2026-12-28T21:25:50.988Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "330f97000eda370ab6107d69248b07e840179200b5926474b0aabf74d8b14271",
+          "elevation": 0,
+          "at": "2026-12-28T21:43:42.855Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "0df483a51d80e16f4a96bea88e1c4b91de24bbc0307505a6987c5d89944790cd",
+          "elevation": 0,
+          "at": "2026-12-28T21:51:05.545Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": {
+        "observation": "Restored the curved hall, brick arcade and foreground fittings, and replaced a generic red return with stone and grouped glazing. Removed seam flicker. The 2009 street and modern oblique view have different occlusions."
+      }
+    },
+    "landmarks/heycockstreet-1x": {
+      "name": "Heycock Wing, Pembroke Street frontage toward Old Metallurgy",
+      "targets": [
+        "w131662301"
+      ],
+      "cameraBlock": "B590-01",
+      "status": "Walking control",
+      "reference": "heycockstreet",
+      "fit": "estimated",
+      "note": "Sun and exposure differ. The upper lights are estimates",
+      "optics": "Optics",
+      "camera": {
+        "pos": [139.33,169.53],
+        "view": [145.60469587550745,160.49516786708853],
+        "heading": 34.78,
+        "pitch": 0.1686,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 6.13,
+        "eyeY": 6.13,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ce310d416e6e6d16643c9eeec60a6908b5209c597b3ae2b538e59495a03aa2b0",
+          "elevation": 0,
+          "at": "2026-12-28T21:21:13.760Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "62d76277dddba64495f8c92b4ab5f3a669adea1d54a4c63c5189dc58e595c555",
+          "elevation": 0,
+          "at": "2026-12-28T21:25:51.852Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "ecc9c90495bd1b29042d23c06e78c59a332ee7a82dd8cfb5c13ab28c602ecc14",
+          "elevation": 0,
+          "at": "2026-12-28T21:43:43.651Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "ac4a6c8d1f9c119d8573674232d92e65f678013ef7dd1fac8f77c46279f556a4",
+          "elevation": 0,
+          "at": "2026-12-28T21:51:06.787Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "landmarks/heycockstreet-4x": {
+      "name": "Heycock Wing, Pembroke Street frontage toward Old Metallurgy",
+      "targets": [
+        "w131662301"
+      ],
+      "cameraBlock": "B590-01",
+      "status": "Zoom control",
+      "reference": "heycockstreet",
+      "fit": "estimated",
+      "note": "Sun and exposure differ. The upper lights are estimates",
+      "optics": "Optics",
+      "camera": {
+        "pos": [139.33,169.53],
+        "view": [145.60469587550745,160.49516786708853],
+        "heading": 34.78,
+        "pitch": 0.1686,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 6.13,
+        "eyeY": 6.13,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f5081ca545fd57ef8e8f47d09cdb789bd29219b30faf01a2f177e07dee440f57",
+          "elevation": 0,
+          "at": "2026-12-28T21:21:14.648Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "27cb2dd29de64c5e2d53784da1f5ce303233c173ea7a0b9547dfb34a4a46447d",
+          "elevation": 0,
+          "at": "2026-12-28T21:26:04.744Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "4156d2ac074ea5f5b19c9cb13c9bebc9ddcd490def09ac5a69a82575f8becafd",
+          "elevation": 0,
+          "at": "2026-12-28T21:43:55.696Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "25488f55c33229ce1e425eeabf68b754e7b5ce056faad9da25d884dee4fba0ea",
+          "elevation": 0,
+          "at": "2026-12-28T21:51:19.685Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    }
+  }
+}

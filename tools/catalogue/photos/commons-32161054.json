@@ -1,0 +1,64 @@
+{
+  "id": "commons-32161054",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_skyline_Castle_Mound.jpg",
+  "page": 32161054,
+  "photographer": "Cmglee",
+  "date": "2014-04-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "dateSource": "upload",
+  "sha256": "761e75527c34d4306d6a976d2be609294b0fa43a12812435904ff9535df8a1c1",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Cambridge_skyline_Castle_Mound.jpg",
+  "inferred": true,
+  "width": 4096,
+  "height": 1536,
+  "views": {
+    "horizon/matched-photo-support": {
+      "name": "Castle Mound skyline · matched-photo",
+      "targets": [
+        "w127761106",
+        "w158913949",
+        "w164848633"
+      ],
+      "cameraBlock": "G065",
+      "fit": "context",
+      "note": "Supplementary panorama, uploaded in 2014, shows leafless foreground trees and extra roofs. Different viewpoint and unknown capture date.",
+      "role": "support",
+      "primary": "matched-photo",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "dateSource": "upload"
+      },
+      "camera": {
+        "pos": [-196.2,-886.44],
+        "view": [-194.7655,-881.6505],
+        "heading": 163.32655058247838,
+        "pitch": -0.074203376,
+        "vfov": 16.253895838895566,
+        "zoom": 5.373402,
+        "viewSize": [2048,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 22.58128573894513,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "a8c7c908715d2fe112bf535c84e7f3f00baf3e2181b3fa26ca2e03319e37dc1a",
+          "elevation": 20.96128573894513,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "3957997730e9334f80dbf4b826bd1c152469d7f96f8770a1710c57f5a1a17aee",
+          "elevation": 25.941174550056484,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    }
+  }
+}

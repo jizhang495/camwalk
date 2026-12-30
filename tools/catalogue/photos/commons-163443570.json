@@ -1,0 +1,110 @@
+{
+  "id": "commons-163443570",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge,_31_Trinity_Street,_SageBrown_Handbag_Shop_-_geograph.org.uk_-_7532934.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7532934"
+  ],
+  "page": 163443570,
+  "photographer": "Michael Garlick",
+  "date": "2023-07-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "dc1a98c69245b7c9070d0d818cdba74911a409612b61eebbecca9e6f607a5946",
+  "repoPath": "client/public/trinity/sage.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "architecture/s-sage": {
+      "name": "SageBrown, 31 Trinity Street, west side",
+      "targets": [
+        "w1288738589"
+      ],
+      "cameraBlock": "B484",
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.88,-295.01],
+        "view": [41.892667748665545,-294.4822405862652],
+        "heading": 267.25,
+        "pitch": -0.016,
+        "vfov": 50.3,
+        "zoom": 1.634353393061756,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.747085225364493
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "700f532a7354b35a674a56bf881b4174f9738858fea611479eeb5c8cee8f8b50",
+          "elevation": 4.1270852253644925,
+          "at": "2026-12-28T23:10:22.518Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "fd8d7d86189142693fe7b0c620ca0249f7caca564154b80ed37670811d235e6a",
+          "elevation": 4.1270852253644925,
+          "at": "2026-12-28T23:19:27.117Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "b063b473bdc3c0565b4a07fbb918a6b1ce321fcadb89e24351164c5a76783d66",
+          "elevation": 4.1270852253644925,
+          "at": "2026-12-28T23:26:38.794Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "dc4e3e80eede4806ed23c65f3396f2510c10addd08651d28f6661d33227ad923",
+          "elevation": 4.1270852253644925,
+          "at": "2026-12-28T23:57:22.561Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "abfa1c377eb091620569b812f1489372929b115cbd7cb8cd954c31237cd1bebc",
+          "elevation": 4.1270852253644925,
+          "at": "2026-12-29T00:20:28.857Z"
+        }
+      ],
+      "review": "s-sage"
+    },
+    "architecture/s-sage-step-r": {
+      "name": "SageBrown, 31 Trinity Street, west side",
+      "targets": [
+        "w1288738589"
+      ],
+      "cameraBlock": "B484",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [52.81522952649619,-296.3584453217547],
+        "view": [42.23359563411865,-293.3536118542083],
+        "heading": 254.14721005873756,
+        "pitch": -0.016,
+        "vfov": 62,
+        "zoom": 1.2770465623472063,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.745564856771978
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "b0baf10a586e4ce4cdd8d1b1516532a9422f5524d73fc37aa8a5a3983b4617e5",
+          "elevation": 4.125564856771978,
+          "at": "2026-12-28T23:40:33.770Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "3725b1cc0fca163ade73b6a5704140371f5191dd0b27c4cf5abffeecd19e2b34",
+          "elevation": 4.125564856771978,
+          "at": "2026-12-28T23:57:23.631Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "7ac9b38a7eb283c34021694c347bd50d549ce58ce83b5e722d50dba416872b68",
+          "elevation": 4.125564856771978,
+          "at": "2026-12-29T00:20:33.993Z"
+        }
+      ],
+      "review": "s-sage"
+    }
+  }
+}

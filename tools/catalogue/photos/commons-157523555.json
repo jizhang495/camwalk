@@ -1,0 +1,130 @@
+{
+  "id": "commons-157523555",
+  "url": "https://commons.wikimedia.org/wiki/File:Homerton_College_sports_ground_-_geograph.org.uk_-_7172048.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7172048"
+  ],
+  "page": 157523555,
+  "photographer": "Mr Ignavy",
+  "date": "2022-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "9cf58db3188e9e92d23d7c1f7973c8855129aa1d0ebe3c1abdcf0cc3cbbf58a4",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Homerton_College_sports_ground_-_geograph.org.uk_-_7172048.jpg/1280px-Homerton_College_sports_ground_-_geograph.org.uk_-_7172048.jpg",
+  "width": 1280,
+  "height": 925,
+  "views": {
+    "cambridgewalks/jx04": {
+      "name": "Homerton College sports ground, timber building",
+      "targets": [
+        "w915481010",
+        "w1436200879",
+        "w1444552244",
+        "w915481009"
+      ],
+      "cameraBlock": "B784-02",
+      "note": "Northwest from the grass beside the short Harrison Drive spur. Fit the two exposed gables, elbow in the tiled ridge and inside gutter corner. The timber screen, railings, two lamps and meadow tree are foreground references. The mapped outline and EA peaks are offset. The main Harrison Drive residences are separate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1037.72,2120.59],
+        "view": [1028.8241996816248,2114.1197035079067],
+        "heading": 306.03,
+        "pitch": 0.0484,
+        "vfov": 53.22,
+        "zoom": 1.531648831322698,
+        "viewSize": [1280,925],
+        "eyeHeight": 1.62,
+        "eyeY": 9.8684622502327
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "ecb62497c1edb3565cf1a6228d39cd14a3492826cd9dc8e8eb4ab5e8770bbc87",
+          "elevation": 8.248462250232699,
+          "at": "2026-12-29T09:15:09.672Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "3baa9e236b68653dc17eaf1da0b9601bd9441b95d2f22f139748617c4dfde97d",
+          "elevation": 8.248462250232699,
+          "at": "2026-12-29T10:19:59.098Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 9.8684622502327
+        },
+        {
+          "version": "land142",
+          "sha256": "a904c91d03df18e21c79dac45f125b889c453b850418b60554bc4c1910f5eae7",
+          "elevation": 8.248462250232699,
+          "at": "2026-12-29T10:32:25.952Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 9.8684622502327
+        },
+        {
+          "version": "land143",
+          "sha256": "b60a71d850a3368a25c6710dd34c1a56ab2fa4bf94a194d14ec1daccc506a555",
+          "elevation": 8.248462250232699,
+          "at": "2026-12-29T10:36:49.454Z",
+          "script": "15ffd9fadab3d5a50e7c052f2a69a49ca393e733e4c3adb46f544a230dffd856",
+          "lockedEye": 9.8684622502327
+        }
+      ],
+      "review": "jx04"
+    },
+    "cambridgewalks/jx04-4x": {
+      "name": "Homerton sports ground, gable and rooflights, 4×",
+      "targets": [
+        "w915481010",
+        "w1436200879",
+        "w1444552244",
+        "w915481009"
+      ],
+      "cameraBlock": "B784-02",
+      "note": "Same position as jx04. Compare the left gable and its white paired light, both rooflights, red tiles, narrow weatherboards, pale rainwater goods and the stepped timber boundary up to the elbow. Use the normal frame for the right gable, lamp and rail.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1037.72,2120.59],
+        "view": [1028.7424865091182,2114.2335661317816],
+        "heading": 305.3,
+        "pitch": 0.0493,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,925],
+        "eyeHeight": 1.62,
+        "eyeY": 9.8684622502327
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "1db019c524ffd0d0912f5bfc6a75a8e21c52eef88e77474937f0d3fbde20b0c4",
+          "elevation": 8.248462250232699,
+          "at": "2026-12-29T09:15:21.287Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "d8e15390b695548a3bd4e618e178532129c456e32e3d56cc346a2331032fea78",
+          "elevation": 8.248462250232699,
+          "at": "2026-12-29T10:20:00.021Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 9.8684622502327
+        },
+        {
+          "version": "land142",
+          "sha256": "f0b5f49607985679cb53b05cb177836f44bb7f00ba6ee32ec1458e186a14b9c2",
+          "elevation": 8.248462250232699,
+          "at": "2026-12-29T10:32:26.877Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 9.8684622502327
+        },
+        {
+          "version": "land143",
+          "sha256": "14b50edec647ddccfa623538f125abecfbb05212c8e3fdadbac17d56edd84abe",
+          "elevation": 8.248462250232699,
+          "at": "2026-12-29T10:36:50.368Z",
+          "script": "15ffd9fadab3d5a50e7c052f2a69a49ca393e733e4c3adb46f544a230dffd856",
+          "lockedEye": 9.8684622502327
+        }
+      ],
+      "review": "jx04"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "commons-152636818",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Market_Place_a_week_before_Christmas_-_geograph.org.uk_-_6706929.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6706929"
+  ],
+  "page": 152636818,
+  "photographer": "John Sutton",
+  "date": "2020-12-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "970589f17a22508b92bed2f5bea597575483ba881ab29b629c12d2b69f7808b6",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Cambridge_Market_Place_a_week_before_Christmas_-_geograph.org.uk_-_6706929.jpg/960px-Cambridge_Market_Place_a_week_before_Christmas_-_geograph.org.uk_-_6706929.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "heldout-100/h-m12-support-3": {
+      "name": "Peas Hill",
+      "targets": [
+        "w3993045"
+      ],
+      "cameraBlock": "B544",
+      "note": "Supporting citation for Peas Hill (h-m12). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-m12",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [88.84,-96.47],
+        "view": [88.39,-107.46],
+        "heading": 357.66,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.409494423866271
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "713442befd023ee61834f864a46e2c5026887e9ee027d54093525f4592dad9ec",
+          "elevation": 4.789494423866271,
+          "when": "2026-12-27T18:45:26.270Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "commons-57111401",
+  "url": "https://commons.wikimedia.org/wiki/File:University_of_Cambridge_Primary_School.jpg",
+  "page": 57111401,
+  "photographer": "Smb1001",
+  "date": "2017-03-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "274c3c6cac1b857d9a67f529dea664ad11de257515602ba99c4af1f962216220",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/University_of_Cambridge_Primary_School.jpg/1280px-University_of_Cambridge_Primary_School.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-m/mu11": {
+      "name": "University of Cambridge Primary School",
+      "targets": [
+        "w501347031",
+        "r5507184"
+      ],
+      "cameraBlock": "B270-S1",
+      "note": "East-north-east across the entrance apron to the seam of the tall hall and classroom ring. Fit the diagonal left parapet, 4.3 m canopy, gate and lower right wing. Exterior stance beside the closed school entrance. The 2017 gate and cycle parking may have changed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1989.8,-1751.48],
+        "view": [-1980.5537673615474,-1757.43879031311],
+        "heading": 57.2,
+        "pitch": 0.121,
+        "vfov": 49.55,
+        "zoom": 1.662552527429935,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 19.625255041122436
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "24c76a2c49c8ec35571766c34646e4ad931975325eb1b0f0431ce55936804b81",
+          "elevation": 18.005255041122435,
+          "at": "2026-12-29T13:30:41.164Z"
+        },
+        {
+          "version": "land158",
+          "sha256": "c3de0b38d83a6143855ccbeca37f005101efde381ec8c18e428e3d348f9d4432",
+          "elevation": 18.005255041122435,
+          "at": "2026-12-29T14:11:21.545Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 19.625255041122436
+        },
+        {
+          "version": "land159",
+          "sha256": "9f057a54d8c9cf0e7a897943db0361af44cb03acc57f1fb08d52345fd0d77c2b",
+          "elevation": 18.005255041122435,
+          "at": "2026-12-29T14:20:37.301Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 19.625255041122436
+        }
+      ],
+      "review": "mu11"
+    },
+    "streets-m/mu11-4x": {
+      "name": "University of Cambridge Primary School · 4×",
+      "targets": [
+        "w501347031",
+        "r5507184"
+      ],
+      "cameraBlock": "B270-S1",
+      "note": "Same forecourt. Inspect the raised sign, canopy edge and timber soffit against the upper hall wall at the south-west entrance.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1989.8,-1751.48],
+        "view": [-1980.2498130406193,-1756.9383815404274],
+        "heading": 60.25,
+        "pitch": 0.22,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 19.625255041122436
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "adcb19d0f7acebfa033d0c0539224971e635fcbd053658daa7f7347d6e617874",
+          "elevation": 18.005255041122435,
+          "at": "2026-12-29T13:30:42.153Z"
+        },
+        {
+          "version": "land158",
+          "sha256": "1d15af7f467265bbc5867cdf6508a9ae5900ef70a2726654c576e0dea42a8e10",
+          "elevation": 18.005255041122435,
+          "at": "2026-12-29T14:11:22.409Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 19.625255041122436
+        },
+        {
+          "version": "land159",
+          "sha256": "c5dc9f46bc41b23e0d1d69744f3872d21035d6d9f3ea6ff808d51ad50e74282b",
+          "elevation": 18.005255041122435,
+          "at": "2026-12-29T14:20:38.262Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 19.625255041122436
+        }
+      ],
+      "review": "mu11"
+    }
+  }
+}

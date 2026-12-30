@@ -1,0 +1,53 @@
+{
+  "id": "commons-13432684",
+  "url": "https://commons.wikimedia.org/wiki/File:Accordia_entrance_-_geograph.org.uk_-_769367.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/769367"
+  ],
+  "page": 13432684,
+  "photographer": "Keith Edkins",
+  "date": "2008-04-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "039c2a8893156610999880c447f29e8f2b250d26c8ce1f2adc9064d3945daf67",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Accordia_entrance_-_geograph.org.uk_-_769367.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "heldout-100/r-s05-support-2": {
+      "name": "Brooklands Court cycle path",
+      "targets": [
+        "w1113730544"
+      ],
+      "cameraBlock": "B759-U9",
+      "note": "Supporting citation for Brooklands Court cycle path (r-s05). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s05",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [678.73,1366.78],
+        "view": [689.57,1364.92],
+        "heading": 80.26,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.440025236220453
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "b9ef2bf9593a8855915c360f6f2180ab64b185f048d613a179d2e602eb7c6794",
+          "elevation": 6.820025236220453,
+          "when": "2026-12-27T18:47:33.192Z"
+        }
+      ]
+    }
+  }
+}

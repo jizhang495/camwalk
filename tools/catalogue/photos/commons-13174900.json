@@ -1,0 +1,182 @@
+{
+  "id": "commons-13174900",
+  "url": "https://commons.wikimedia.org/wiki/File:Free_School_Lane_-_geograph.org.uk_-_631829.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/631829"
+  ],
+  "page": 13174900,
+  "photographer": "RichTea",
+  "date": "2007-12-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [640,480],
+  "sha256": "e18c7763331176463ca75920e46bbb6f4d9f92e9ad38fea8f61f578cdaa400d1",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/33/Free_School_Lane_-_geograph.org.uk_-_631829.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "finishes/f01": {
+      "name": "Free School Lane",
+      "targets": [
+        "w131111124",
+        "w149032864",
+        "r2007578",
+        "w59609430",
+        "w365877271"
+      ],
+      "cameraBlock": "B565",
+      "fit": "partial",
+      "note": "Looking south from the Corpus side of Free School Lane. Match the four-light groups, shallow brick arches, tie plates and white dormers at Old Physical Chemistry on the left, with Chris Adams House closing the view. The scaffold, vehicles and bins date from 2007. A 2023 view from farther north confirms this side of the lane. The archive pin falls inside the laboratory.",
+      "archivePos": [123.058,127.962],
+      "latitude": 52.20285,
+      "longitude": 0.1193,
+      "recordedHeading": "",
+      "geotagShiftMetres": 17.77,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [107,120.35],
+        "view": [112.53321941293258,129.85702282149074],
+        "heading": 149.8,
+        "pitch": 0.079,
+        "vfov": 41.8,
+        "zoom": 2.0094307497502077,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 6.4803037369251255
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "6636085b009fddafe8e523b04438810b00dc8cafb7a6d1957599e16ec812fa13",
+          "elevation": 4.860303736925125,
+          "at": "2026-12-29T01:29:30.366Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "302317e739c51f172aef8b5c17e69c5ed8d93560d9c67f03a1c974bb6f309f3c",
+          "elevation": 4.860303736925125,
+          "at": "2026-12-29T01:41:01.662Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "9e9824bbc2ada125bbc058a5300c2a032ca3853da04e794637c2f96aa785d8c3",
+          "elevation": 4.860303736925125,
+          "at": "2026-12-29T01:50:17.979Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "efd5a9ab8158f163b833cc023bb573a5b8955f70aad43f736237fe16614e0520",
+          "elevation": 4.860303736925125,
+          "at": "2026-12-29T02:05:00.534Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "efd5a9ab8158f163b833cc023bb573a5b8955f70aad43f736237fe16614e0520",
+          "elevation": 4.860303736925125,
+          "at": "2026-12-29T02:21:56.921Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "efd5a9ab8158f163b833cc023bb573a5b8955f70aad43f736237fe16614e0520",
+          "elevation": 4.860303736925125,
+          "at": "2026-12-29T02:38:47.913Z"
+        }
+      ],
+      "review": "f01"
+    },
+    "finishes/fw-lane": {
+      "name": "Free School Lane, Old Physical Chemistry from opposite the Phoenix Building",
+      "targets": [
+        "w131111124",
+        "w365877271"
+      ],
+      "cameraBlock": "B565",
+      "fit": "partial",
+      "note": "Look south from 5 m farther north to include the first full group and its tilted upper casement, cropped in f01. Fitted to the window and end-house positions. Low direct sunlight in 2007.",
+      "archivePos": [123.058,127.962],
+      "latitude": 52.20285,
+      "longitude": 0.1193,
+      "geotagShiftMetres": 21.25,
+      "optics": "Optics",
+      "camera": {
+        "pos": [105.84,115.51],
+        "view": [110.82534054805916,125.31542602949393],
+        "heading": 153.05,
+        "pitch": 0.0528,
+        "vfov": 34.36,
+        "zoom": 2.4818995454078654,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 6.462618553638459
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "c47e5d257a3f1f93c93ba33d486e0605ac769739e8426162c936e169f0779ea7",
+          "elevation": 4.8426185536384585,
+          "at": "2026-12-29T01:52:02.808Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "8e6417ee3edc098bbd9337030420878ec47d307fbef397ad1468ec6c2cfea4e5",
+          "elevation": 4.8426185536384585,
+          "at": "2026-12-29T01:56:12.782Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "88ef33f4756e322811ea0f1e35a02ce39c12219e01c4b022f303002af3f35a1a",
+          "elevation": 4.8426185536384585,
+          "at": "2026-12-29T02:05:55.123Z"
+        }
+      ],
+      "review": "fw-lane"
+    },
+    "finishes/f01-4x": {
+      "name": "Free School Lane",
+      "targets": [
+        "w131111124",
+        "w149032864",
+        "r2007578",
+        "w59609430",
+        "w365877271"
+      ],
+      "cameraBlock": "B565",
+      "fit": "partial",
+      "note": "Walking camera, retargeted 4× detail. Same photograph for orientation only.",
+      "control": true,
+      "archivePos": [123.058,127.962],
+      "latitude": 52.20285,
+      "longitude": 0.1193,
+      "recordedHeading": "",
+      "geotagShiftMetres": 17.77,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [107,120.35],
+        "view": [114.10003456496345,128.75175631498107],
+        "heading": 139.8,
+        "pitch": 0.14,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.4803037369251255
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "ea7819cd12e2c0ccf9ed95e89d54955c8729aedf75bbb5095dac9f092ecdfa48",
+          "elevation": 4.860303736925125,
+          "at": "2026-12-29T02:08:51.660Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "71dc990763624870f52626305780c1d51f5f76e203d6f29336c90117b3af7ef5",
+          "elevation": 4.860303736925125,
+          "at": "2026-12-29T02:11:52.610Z"
+        }
+      ],
+      "review": "fw-lane"
+    }
+  }
+}

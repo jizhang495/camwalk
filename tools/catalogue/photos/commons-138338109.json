@@ -1,0 +1,161 @@
+{
+  "id": "commons-138338109",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_10_and_11,_King%27s_Parade_-_20230930072502.jpg",
+  "page": 138338109,
+  "photographer": "Whn64",
+  "date": "2023-09-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "ab421a63e3f5be204dea6fd42309153a1a0b60e6518eecd55af72c603e1f034b",
+  "repoPath": "client/public/parade-photo/11.jpg",
+  "width": 960,
+  "height": 1443,
+  "views": {
+    "landmarks/primavera": {
+      "name": "Primavera and entrance, 10–11 King’s Parade",
+      "targets": [
+        "w134519862"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "reference": "primavera",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.71,-44.34],
+        "view": [16.70716870254968,-44.09043933069941],
+        "heading": 91.3,
+        "pitch": 0.2876,
+        "vfov": 53.13,
+        "zoom": 1.53465740287903,
+        "viewSize": [665,1000],
+        "eyeHeight": 1.62,
+        "eyeY": 6.557255072379929
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f5ea646777b08a8f650afc4d9510d392d3b22200f1a5835ff64a74aa6025f94b",
+          "elevation": 4.937255072379929,
+          "at": "2026-12-28T20:01:02.904Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "1557630df4f66a1e07384dd737a356b96d6f2a721cbfa4a2ea339680f50bb2b2",
+          "elevation": 4.937255072379929,
+          "at": "2026-12-28T20:05:41.564Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "3008bf69b2f42aed0a0795397328bb295f697ace935b37aed84b4c256d57a328",
+          "elevation": 4.937255072379929,
+          "at": "2026-12-28T20:28:15.092Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "86ce6d03237714638b001717d17d2d36bfa57daf793270cd9315363a129e44f3",
+          "elevation": 4.937255072379929,
+          "at": "2026-12-28T21:03:21.409Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. A small blue wall tablet to the lower right and the dark shield beside the iron scroll have disappeared. Ceramic stock is sparser, particularly at the bottom of the left pane. The new basement grille is closer.\nCompared both portraits and their 1× and 4× views plus fudge-plate against land0, land15 and both dated originals. The framed tablet measures about 55 × 34 px on the new Fudge Kitchen portrait and 57 × 36 px when scaling the reference to 665 px wide. The dark plate beside the balcony appears once, including from the oblique angle. The shield and both SV markers are clear. There is no repeat of the land0 spurious centre opening, sign blade or ironwork. The corrected pole and copper foot remain on the brick side of the joint. The newer rear cabinet, frame, small packets and pottery are visible without hiding the recessed doors. The two fascias and fine upper rails survive in the street view. The tablet text, stock, reflections and exact depth of the shop are still approximate. No further edit following this review."
+      }
+    },
+    "landmarks/primavera-1x": {
+      "name": "Primavera and entrance, 10–11 King’s Parade",
+      "targets": [
+        "w134519862"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Walking control",
+      "reference": "primavera",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.71,-44.34],
+        "view": [16.70716870254968,-44.09043933069941],
+        "heading": 91.3,
+        "pitch": 0.2876,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.557255072379929
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "497d6f500ddbf34051e9fba17ecbc250c48012fe373202a8a3de707fa733e7b9",
+          "elevation": 4.937255072379929,
+          "at": "2026-12-28T20:01:14.501Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "28ab81c0421fccb4aab40573b0f41270d7e393466f51b802ccc58f3f5d87fd58",
+          "elevation": 4.937255072379929,
+          "at": "2026-12-28T20:05:42.829Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "aab88a96b058eb5b0085007763a796b3247894eb28b6679b6f338262dd78faa6",
+          "elevation": 4.937255072379929,
+          "at": "2026-12-28T20:28:16.343Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "f20988e1dcc8b888a70588397b58306090372770e732d0909995847b86f5d2e3",
+          "elevation": 4.937255072379929,
+          "at": "2026-12-28T21:03:22.672Z"
+        }
+      ]
+    },
+    "landmarks/primavera-4x": {
+      "name": "Primavera and entrance, 10–11 King’s Parade",
+      "targets": [
+        "w134519862"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Zoom control",
+      "reference": "primavera",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.71,-44.34],
+        "view": [16.70716870254968,-44.09043933069941],
+        "heading": 91.3,
+        "pitch": 0.2876,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.557255072379929
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "8cd12d63eaad7d48f538a086e160ac3874d90b9de256182e05b79adb9c1ce06e",
+          "elevation": 4.937255072379929,
+          "at": "2026-12-28T20:01:15.209Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "35c976fd663f87bd1834dec07245d70fa3fb6b769141e6ca18806295f0e39737",
+          "elevation": 4.937255072379929,
+          "at": "2026-12-28T20:05:53.451Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "25fa90a8a6d6def2ca074c43ed21462549c9d09801a44a91ce7f89a0597f042a",
+          "elevation": 4.937255072379929,
+          "at": "2026-12-28T20:28:17.033Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "1775d1734e705877bc039dfefdd437a008746530a222c9a53ab70a72294546e9",
+          "elevation": 4.937255072379929,
+          "at": "2026-12-28T21:03:32.935Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "commons-182914922",
+  "url": "https://commons.wikimedia.org/wiki/File:9_Jesus_Lane,_Cambridge_-_geograph.org.uk_-_8224266.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8224266"
+  ],
+  "page": 182914922,
+  "photographer": "Alan Murray-Rust",
+  "date": "2025-12-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "083208988556fce291deeea383709a2b3d1270d1861190de9a6d1b61ca080dc2",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/9_Jesus_Lane%2C_Cambridge_-_geograph.org.uk_-_8224266.jpg/960px-9_Jesus_Lane%2C_Cambridge_-_geograph.org.uk_-_8224266.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "highstreets/hu12": {
+      "name": "9 Jesus Lane, between the paired doors and the stucco passage",
+      "targets": [
+        "w965378223",
+        "w3993126"
+      ],
+      "cameraBlock": "B473",
+      "note": "Looking northwest from the opposite footway. Fit the paired fanlights, No. 9 sash and the break to white stucco at No. 10. No. 9 is the right-hand blue door with the brass letter plate. The sale board is transient. The original is slightly rolled and only catches the first-floor sills.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [178.98,-459.27],
+        "view": [169.4865257514668,-464.82643291081934],
+        "heading": 300.34,
+        "pitch": -0.0006,
+        "vfov": 40.55,
+        "zoom": 2.0771393073385185,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.014837765582233
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "5206321284afa9c80759a853358b4ac30bf80333e8496c43182ed015c42096d1",
+          "elevation": 3.394837765582233,
+          "at": "2026-12-29T06:29:26.152Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "90e6d061d3da8621e6c6fe72729ebadf68c5d40fd85fb125572c975d5d143f95",
+          "elevation": 3.394837765582233,
+          "at": "2026-12-29T06:58:18.049Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.014837765582233
+        },
+        {
+          "version": "land133",
+          "sha256": "7ea4f262e4591a09b131b754039a30d680b85c2c6fc6d69ca6bf6356b00a14af",
+          "elevation": 3.394837765582233,
+          "at": "2026-12-29T07:20:20.995Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.014837765582233
+        }
+      ],
+      "review": "hu12"
+    },
+    "highstreets/hu12-4x": {
+      "name": "8 and 9 Jesus Lane, twin arched doors, 4×",
+      "targets": [
+        "w965378223",
+        "w3993126"
+      ],
+      "cameraBlock": "B473",
+      "note": "Same pavement, centred to include both arched doorways and the Sidney Sussex plaque. Check contrasting blue leaves, recessed brick jambs, radial bars, transoms and brass letter plate. Right sash partly cropped.",
+      "parent": "hu12",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [178.98,-459.27],
+        "view": [168.60327598752312,-462.92015051318236],
+        "heading": 289.38,
+        "pitch": 0.0187,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.014837765582233
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "f7e1641abb9b75f5429301b76648761b23b6ad6166ce537ea9b708447ff36477",
+          "elevation": 3.394837765582233,
+          "at": "2026-12-29T06:29:42.061Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "15c7e2f95b09555ad99cd8e68f9d92c6f9f2dc25bcd0e68a41297efbf796bddb",
+          "elevation": 3.394837765582233,
+          "at": "2026-12-29T06:58:32.195Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.014837765582233
+        },
+        {
+          "version": "land133",
+          "sha256": "6723fe6d2ed7f66b0b354de86faf891225201f3462c9d3a5435853fe9a5d42c7",
+          "elevation": 3.394837765582233,
+          "at": "2026-12-29T07:20:35.395Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.014837765582233
+        }
+      ],
+      "review": "hu12"
+    }
+  }
+}

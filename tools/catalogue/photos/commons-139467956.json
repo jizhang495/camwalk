@@ -1,0 +1,53 @@
+{
+  "id": "commons-139467956",
+  "url": "https://commons.wikimedia.org/wiki/File:The_road_to_University_Farm_-_geograph.org.uk_-_5604283.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5604283"
+  ],
+  "page": 139467956,
+  "photographer": "John Sutton",
+  "date": "2017-11-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "03fa0e29b11eea2352e8f636adda894afe64fd4168b51af94b931fc694a4a973",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/58/The_road_to_University_Farm_-_geograph.org.uk_-_5604283.jpg",
+  "width": 768,
+  "height": 1024,
+  "views": {
+    "heldout-100/r-n09-support-1": {
+      "name": "Five Acres",
+      "targets": [
+        "w1547981201"
+      ],
+      "cameraBlock": "B254",
+      "note": "Supporting citation for Five Acres (r-n09). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n09",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-1454.61,-1754.9],
+        "view": [-1446.27,-1747.73],
+        "heading": 130.69,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 18.425796661376953
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "277627584b3a77844dc125fd123a3407c4982d967c8b72cea89fb088490a13d2",
+          "elevation": 16.805796661376952,
+          "when": "2026-12-27T18:45:14.918Z"
+        }
+      ]
+    }
+  }
+}

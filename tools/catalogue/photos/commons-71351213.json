@@ -1,0 +1,262 @@
+{
+  "id": "commons-71351213",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Senate_House_Passage_-_View_ENE_on_Gonville_%26_Caius_College_1876_Alfred_Waterhouse_-_Stephen_Hawking_was_a_fellow_of_this_College.jpg",
+  "page": 71351213,
+  "photographer": "Txllxt TxllxT",
+  "date": "2010-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "94ddc15405f42099860636a1a22018c36892199215c92a9925cb925ffea8ad28",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Cambridge_-_Senate_House_Passage_-_View_ENE_on_Gonville_%26_Caius_College_1876_Alfred_Waterhouse_-_Stephen_Hawking_was_a_fellow_of_this_College.jpg/960px-Cambridge_-_Senate_House_Passage_-_View_ENE_on_Gonville_%26_Caius_College_1876_Alfred_Waterhouse_-_Stephen_Hawking_was_a_fellow_of_this_College.jpg",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "landmarks/caiuswest": {
+      "name": "Gonville & Caius Waterhouse Building, west return from Senate House Passage",
+      "targets": [
+        "w13864058"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Photo reference",
+      "reference": "caiuswest",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-7.36,-178.84],
+        "view": [2.8165782437094693,-183.01579396638041],
+        "heading": 67.69,
+        "pitch": 0.4141,
+        "vfov": 88.59999999999998,
+        "zoom": 0.7863091789756751,
+        "viewSize": [800,1200],
+        "eyeHeight": 1.62,
+        "eyeY": 5.545751957893372
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "13af3f7999edb4fe551a603bd197b38056e54292e70c2ee78bfea06aca09bfcc",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T20:15:42.035Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "722bef5a2cb240b248d915243324878ecee2bf6c42af5af80e763b3497fb37f7",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T20:21:25.427Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "617e7b3c3231602bd961a2814451329d2fc6de81d51aae31dc39c171151fe95e",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T20:45:37.238Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "62f880caa1a94dd345768dd891fff32460fb740d3aa32ae0a6aabd31f5c23654",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T21:06:23.531Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "7691249386dc862840403ecbd207e0befd955d4b9d4da874e739efe3d6710a73",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T21:29:38.640Z"
+        }
+      ],
+      "review": {
+        "observation": "Kept the surveyed corner positions. Modelled the inward cheeks in stone with their bands continuing, the two short pierced runs above the cornice and the double moulding returning around the flue. Raised the transoms in the taller windows to approximate the photographed proportions. TypeScript and site JSON parse, the parapet apertures fit at 114–127 mm and the moulding clears the rainwater pipe. These small changes await the next capture."
+      }
+    },
+    "landmarks/caiuswest-1x": {
+      "name": "Gonville & Caius Waterhouse Building, west return from Senate House Passage",
+      "targets": [
+        "w13864058"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Walking control",
+      "reference": "caiuswest",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-7.36,-178.84],
+        "view": [2.8165782437094693,-183.01579396638041],
+        "heading": 67.69,
+        "pitch": 0.4141,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.545751957893372
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "3adfaf068bcb2caa4cb296e804c04b0c7474b8886c11aa22a3dd59f2378c2d9b",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T20:15:43.531Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "f9ea58ac6ec6fe812957d20a94783fcbe5753314f0fa7a2f2faadf0265134f67",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T20:21:28.557Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "e1b1f74bf5bda6c7956209bffe723682253f3b7c1c7a07175e9e03a3faaa7937",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T20:45:40.076Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "ea8ae3efb7a7f8cc96386ad60a5925e29a6a2c1ce731dc00157639e23bdbec6f",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T21:06:30.534Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "9d1564be4a846e2b81b5160a6d0c6462401dd7f9c169311553e185e6c4748772",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T21:29:41.585Z"
+        }
+      ]
+    },
+    "landmarks/caiuswest-4x": {
+      "name": "Gonville & Caius Waterhouse Building, west return from Senate House Passage",
+      "targets": [
+        "w13864058"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Zoom control",
+      "reference": "caiuswest",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-7.36,-178.84],
+        "view": [2.8165782437094693,-183.01579396638041],
+        "heading": 67.69,
+        "pitch": 0.4141,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.545751957893372
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "3cc028c80cd7e2c103a00a823c683bc17e4a3a12b185dc8c11cf5e4c6dfefc26",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T20:15:44.430Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "4e742015af38f14fb40a54f9f771802f7a1d799fb70d3059ae39f5e44c36763d",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T20:21:29.447Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "bb20ccdd3d8ca6362578f98728759bb3098851180316b4ff27c955c40780d168",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T20:45:40.961Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "0264c6d32b2ae27b1a941a2f34e859ead8c425aeb192f019a4f7f6cb3306cc47",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T21:06:31.545Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "ba0342e6fd6eabfa6f0faaeff111e8ac0a0ee4ef87f6bfea803a66979f6db4d7",
+          "elevation": 3.9257519578933717,
+          "at": "2026-12-28T21:29:52.421Z"
+        }
+      ]
+    },
+    "landmarks/caius-detail": {
+      "name": "Gonville & Caius Waterhouse Building, west return from Senate House Passage",
+      "targets": [
+        "w13864058"
+      ],
+      "cameraBlock": "B504-06",
+      "status": "Supporting angle",
+      "reference": "caiuswest",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [10.4,-180.55],
+        "view": [10.4,-191.55],
+        "heading": 0,
+        "pitch": 1.1,
+        "vfov": 83,
+        "zoom": 0.8673053870164912,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.785005154609681
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "18701a5484dbaf64d90d93fdc5720939953ca04514337e23eabfe0c22eba04f7",
+          "elevation": 4.1650051546096805,
+          "at": "2026-12-28T20:33:01.169Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "c34ecf2be98058a6f2d8345df19d0ac8bdeb2dae57c90ec87724cc6bb13683f1",
+          "elevation": 4.1650051546096805,
+          "at": "2026-12-28T20:39:02.321Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "c34ecf2be98058a6f2d8345df19d0ac8bdeb2dae57c90ec87724cc6bb13683f1",
+          "elevation": 4.1650051546096805,
+          "at": "2026-12-28T20:45:51.045Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "670282308bb3c291c1e0f847d8520692d99fb87f4acb4eab77615eb9e82387ba",
+          "elevation": 4.1650051546096805,
+          "at": "2026-12-28T21:06:44.324Z"
+        }
+      ]
+    },
+    "heldout-100/h-n08-support-1": {
+      "name": "Senate House Passage",
+      "targets": [
+        "w3993019"
+      ],
+      "cameraBlock": "B504-07",
+      "note": "Supporting citation for Senate House Passage (h-n08). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-n08",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-16.31,-179.3],
+        "view": [-5.32,-179.87],
+        "heading": 87.03,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.489441962242126
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "5d14bb91dbb4c26649460095a0042cb3187c890893310b6bcc85579707bfcdad",
+          "elevation": 3.869441962242126,
+          "when": "2026-12-27T18:45:32.690Z"
+        }
+      ]
+    }
+  }
+}

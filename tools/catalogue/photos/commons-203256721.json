@@ -1,0 +1,364 @@
+{
+  "id": "commons-203256721",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Bene%27t%27s%27_Tower%2C_Cambridge.jpg",
+  "page": 203256721,
+  "photographer": "ECetc Church Photos",
+  "date": "2026-08-03",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "edba850b620b14020c69801af50e58e9d80876634edafef27924475ca32a8373",
+  "repoPath": "client/public/benet/tower.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "architecture/benettower": {
+      "name": "St Bene’t’s Church, belfry, west light and porch",
+      "targets": [
+        "w134521042"
+      ],
+      "cameraBlock": "B544",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [33.97,10.1],
+        "view": [41.22424728443659,18.368971903220153],
+        "heading": 138.74,
+        "pitch": 0.2787,
+        "vfov": 64.3,
+        "zoom": 1.2208560213322837,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.6059521972233455
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "05bd02a7c2a6149125d7f1a100359e02e9c60be3c6b8601f179cd41441792e72",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T23:04:22.621Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "78b1837a12750ab10c2cdc9bef2e41edc6cbce219ac3d3db72f97f11e5eb14f7",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T23:14:53.181Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "f4f0d56d86f12c80d9348b26181aa57415eded2bd3e461b4b1df00fb8339dd62",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T23:36:11.390Z"
+        }
+      ],
+      "review": "benettower"
+    },
+    "architecture/benettower-1x": {
+      "name": "St Bene’t’s Church, belfry, west light and porch",
+      "targets": [
+        "w134521042"
+      ],
+      "cameraBlock": "B544",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [33.97,10.1],
+        "view": [41.22424728443659,18.368971903220153],
+        "heading": 138.74,
+        "pitch": 0.2787,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.6059521972233455
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "386cabb5939998f081216ee6843e82df0ee6d2a05d5b0866a2031b6f1967796f",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T23:04:23.778Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "b094feff8193695d7d0f8979e9a9be4239c9eece2dd87724db31aa7818763835",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-29T00:21:15.664Z"
+        }
+      ],
+      "review": "benettower"
+    },
+    "architecture/benettower-4x": {
+      "name": "St Bene’t’s Church, belfry, west light and porch",
+      "targets": [
+        "w134521042"
+      ],
+      "cameraBlock": "B544",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [33.97,10.1],
+        "view": [41.22424728443659,18.368971903220153],
+        "heading": 138.74,
+        "pitch": 0.2787,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.6059521972233455
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "7e984ef150f2191f582f024d4a80f4131a105f47284753cc5680027ca9b16eb0",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T23:04:24.627Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "5d8e8dd9167cef3b6f5df61917d4f8d45e41b0af8780ffedb2cb95d0d57b26e3",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T23:14:54.890Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "52f8f8cc50d413b3e362765ace3cfc5790c8f8c5f09187602a611fbacd997d24",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-29T00:21:16.334Z"
+        }
+      ],
+      "review": "benettower"
+    },
+    "landmarks/benettower": {
+      "name": "St Bene’t’s Church, belfry, west light and porch",
+      "targets": [
+        "w134521042"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "reference": "benettower",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [33.97,10.1],
+        "view": [41.22424728443659,18.368971903220153],
+        "heading": 138.74,
+        "pitch": 0.2787,
+        "vfov": 64.3,
+        "zoom": 1.2208560213322837,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.6059521972233455
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "334c0f44d83197a05df786c495a7c867dcf826cd7512afd1e920e686970eaebe",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T19:49:51.326Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "a6ed8131897e3e48e3c30a1fa44ad042202182d0a97772f440326aa596280bed",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T19:53:35.043Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "01d28344f309df82e50aa471b7876341aebd775f96bd4e51215c43d2abbc7f4e",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T20:10:14.204Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "c75ccbd59208c5b00aec44c5569fcf1d5b37d710e72286f399e9b5f4683e296a",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T20:31:02.796Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "7569438b729818468845758046001e5b58dde5cb7f60686838e3fd6369b57b38",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T20:44:35.610Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "66e5fc8bd3957c47cb448a164669847bea298b86016784c6205ef545a9b25185",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T20:56:26.068Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "1254eef4b065f7629980d25401687fc91481e67bf7b99276b61615c851fb799f",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T21:46:26.350Z"
+        },
+        {
+          "version": "land24",
+          "sha256": "fff62cc73cc963d310c9a1728e5a71a386c0de89f42d369fa0b744a985729de3",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T21:53:57.241Z"
+        },
+        {
+          "version": "land25",
+          "sha256": "8d215c1f2efe58c347e1fb21e6301ea9ae27d4ac29ba193572784ef9b8e97a1c",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T21:59:27.210Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. The earlier irregular rubble and broken shading over the belfry were closer in places. The 4× wall now repeats rounded stones at a consistent scale. Confidence is moderate given cloud and sky differences. The vane, cleared tower and porch remain substantial gains.\nKept the tower openings, new west tracery, porch trefoil and corrected tree placement. Restored lime joints and stone variation after an overly smooth pass, then reduced the alternating stripes on the support. West ashlar local P90−10 was 24.6 vs 25.6 in its reference. The gate viewpoint differs and some rubble is too regular. See church notes."
+      }
+    },
+    "landmarks/benettower-1x": {
+      "name": "St Bene’t’s Church, belfry, west light and porch",
+      "targets": [
+        "w134521042"
+      ],
+      "cameraBlock": "B544",
+      "status": "Walking control",
+      "reference": "benettower",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [33.97,10.1],
+        "view": [41.22424728443659,18.368971903220153],
+        "heading": 138.74,
+        "pitch": 0.2787,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.6059521972233455
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "6f6cfc8fac5ef67c133b707c58dc84ad7f2b608957cfd41645761db95844d045",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T19:50:01.792Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "f4e8f97cb6c0985935592086d8f0fc57839eab4137468a32b128f17549083c9c",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T19:53:36.002Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "59077342ca82c1a017010b1005b14bcc842bef91be0e6f6baa5f75f788e3b216",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T20:10:26.086Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "f6c1953262fb40592838b75bf1801cad94b99603bdaac4f4456b70dab5c7250e",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T20:44:36.396Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "8a88df686733e5510961a3133a2d2d8fe37a732dbaf5d371f4fd77f0dbf1ac73",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T20:56:27.081Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "5fe807cf8f0eea7565d413406c9f7b3aead42274ff1a72eab7a288799ed2b65b",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T21:46:36.750Z"
+        },
+        {
+          "version": "land24",
+          "sha256": "f14f99ea678fdeb327ae96d2003f695a2a59197857cf948c2cf5eae0641cc68f",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T21:53:58.367Z"
+        },
+        {
+          "version": "land25",
+          "sha256": "7ca0e67e286cd142a9d4bbaf449c9860b14662b18fa13aac96a6cad4d28ab991",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T21:59:28.343Z"
+        }
+      ]
+    },
+    "landmarks/benettower-4x": {
+      "name": "St Bene’t’s Church, belfry, west light and porch",
+      "targets": [
+        "w134521042"
+      ],
+      "cameraBlock": "B544",
+      "status": "Zoom control",
+      "reference": "benettower",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [33.97,10.1],
+        "view": [41.22424728443659,18.368971903220153],
+        "heading": 138.74,
+        "pitch": 0.2787,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.6059521972233455
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "7f1a9e34f22bc15ca5be899f35731ee9bc95c74e31d7b02672b3addb8683683e",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T19:50:11.508Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "642cbf78e7fd9cd90bba7d9f5ae076136de1fd6e2cbd1d1d69e73ffb43898b23",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T19:53:47.106Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "70b5fee0c8987f12ca70d72c0f6f3b0f1de338c8344d9f72e6f442be8a6789f0",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T20:10:27.026Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "67b3099190df5314166f30ca58063aea14c8b55994327827f7b1870493937fa4",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T20:31:12.432Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "714f3b93fcbe9b96413b266be0e6968746a10cd6ae667adf4e45ed6fe690d34a",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T20:44:45.601Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "0135882befb90dcc6cdc5c545822df93b969df659e5a0558c79598577c291a55",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T20:56:38.027Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "e3134fbc41c051f098775a27874a813526a1b5d59a8e07c90ff7fb1d05a959bb",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T21:46:37.421Z"
+        },
+        {
+          "version": "land24",
+          "sha256": "3180049db4fcff7d04ad08e50cf2d42dc2cd118fc9eb486cdb7105640125c317",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T21:53:59.041Z"
+        },
+        {
+          "version": "land25",
+          "sha256": "968a11688aa432b4351889bdb79f70ee612860a436bcba0b3ccc36e7dd8b2462",
+          "elevation": 4.985952197223345,
+          "at": "2026-12-28T21:59:37.570Z"
+        }
+      ]
+    }
+  }
+}

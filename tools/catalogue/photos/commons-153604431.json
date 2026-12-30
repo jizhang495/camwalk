@@ -1,0 +1,117 @@
+{
+  "id": "commons-153604431",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Street_-_geograph.org.uk_-_6815499.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6815499"
+  ],
+  "page": 153604431,
+  "photographer": "Mr Ignavy",
+  "date": "2021-04-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "f16c84a26812f47f119302af3a67e9dca1728b442d3dd8ed23d1728d41b452dc",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/St_Andrew%27s_Street_-_geograph.org.uk_-_6815499.jpg/1280px-St_Andrew%27s_Street_-_geograph.org.uk_-_6815499.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "cambridgewalks/jx11": {
+      "name": "St Andrew’s House from the Grand Arcade side of St Andrew’s Street",
+      "targets": [
+        "w1039073567",
+        "n1618950680",
+        "n301281531",
+        "n20922150"
+      ],
+      "context": [
+        "w147493289"
+      ],
+      "cameraBlock": "B548",
+      "note": "Look north-northeast past Santander, No. 59 and the Post Office on w147493289. The original pin is inside No. 21. Fit the exposed window heads between 2021 scaffold lifts. Ignore temporary wrapping and signs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [362.64,-21.68],
+        "view": [364.59360043600617,-32.50513026879753],
+        "heading": 10.23,
+        "pitch": 0.1896,
+        "vfov": 47.37,
+        "zoom": 1.7492638087080385,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.789220639765262
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "eba508ba3feab44f931d5d4c3ded2dccba3415a07ed40608745e64b15ada3e53",
+          "elevation": 5.169220639765262,
+          "at": "2026-12-29T09:18:46.793Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "0fc5eb41d750f53e165c5b3fae425697146af43784b1e8ea112450326dacf5f1",
+          "elevation": 5.169220639765262,
+          "at": "2026-12-29T10:21:49.775Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 6.789220639765262
+        },
+        {
+          "version": "land142",
+          "sha256": "2626f9806171b88a50dd85e02e573ade8ac5bced6d95c5ae354368c12b1aff5a",
+          "elevation": 5.169220639765262,
+          "at": "2026-12-29T10:34:08.044Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 6.789220639765262
+        }
+      ],
+      "review": "jx11"
+    },
+    "cambridgewalks/jx11-4x": {
+      "name": "St Andrew’s House, Santander to the Post Office, 4×",
+      "targets": [
+        "w1039073567",
+        "n1618950680",
+        "n301281531",
+        "n20922150"
+      ],
+      "cameraBlock": "B548",
+      "note": "Same eye on the west pavement. Inspect segmental heads, the surrounds and soffit above No. 59. The photograph obscures the ground floor.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [362.64,-21.68],
+        "view": [364.3228441991244,-32.55051219591208],
+        "heading": 8.8,
+        "pitch": 0.18,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.789220639765262
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "0682176bbf4a47cb4d4a554476f43ac2afd229ce0f94ecfa75e2b7c95e205ce9",
+          "elevation": 5.169220639765262,
+          "at": "2026-12-29T09:19:01.374Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "3028302488636e34350c986e54ba675efe16078da6eda4a547c4df6b2ccb8026",
+          "elevation": 5.169220639765262,
+          "at": "2026-12-29T10:21:50.859Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 6.789220639765262
+        },
+        {
+          "version": "land142",
+          "sha256": "258e6b77bbf028736debc3198ea606e79197ba065d0cc496f15203224b15d8a1",
+          "elevation": 5.169220639765262,
+          "at": "2026-12-29T10:34:09.014Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 6.789220639765262
+        }
+      ],
+      "review": "jx11"
+    }
+  }
+}

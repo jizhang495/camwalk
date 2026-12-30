@@ -1,0 +1,270 @@
+{
+  "id": "commons-159484277",
+  "url": "https://commons.wikimedia.org/wiki/File:Horses_grazing_by_the_Schlumberger_building_-_geograph.org.uk_-_7362881.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7362881"
+  ],
+  "page": 159484277,
+  "photographer": "Hugh Venables",
+  "date": "2022-12-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.21107587343415,
+  "lon": 0.08374809499868216,
+  "recordedHeading": 292,
+  "sha256": "672181207ac375040a604f190df2c8d05e82fa42ea88c45ec225b98f01e791ce",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Horses_grazing_by_the_Schlumberger_building_-_geograph.org.uk_-_7362881.jpg/1280px-Horses_grazing_by_the_Schlumberger_building_-_geograph.org.uk_-_7362881.jpg",
+  "width": 1280,
+  "height": 886,
+  "views": {
+    "photo-first/p090": {
+      "name": "Horses grazing by the Schlumberger building",
+      "targets": [
+        "w511023103",
+        "w164348238"
+      ],
+      "cameraBlock": "B416",
+      "fit": "close",
+      "note": "Retained the field edge pin. Fitted the spacing and height of the front mast pairs across all three Schlumberger roof bays. The snowy foreground lacks matching anchors.",
+      "crop": "contain",
+      "alignment": "The mast groups and three suspended roof bays line up across the field. The low frontage is obscured by winter vegetation in the photo.",
+      "light": "Low December 2022 sun casts strong blue shadows. Snow hides the underlying ground. The game sky produces much softer contrast.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 33
+      },
+      "camera": {
+        "pos": [-2307.462,-787.341],
+        "view": [-2316.3328906469424,-793.8454061319994],
+        "heading": 306.25,
+        "pitch": 0.023,
+        "vfov": 28.92,
+        "zoom": 2.975601571194634,
+        "viewSize": [1180,817],
+        "eyeHeight": 1.62,
+        "eyeY": 17.27294937616587
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "272466203832c56a1d983af72b97b2ab6a28f16696a0d9164ba275128bd90a37",
+          "elevation": 15.652949376165868,
+          "when": "2026-12-27T21:59:02.840Z",
+          "optics": "Optics",
+          "key": "50c314a5d0ea79376e34dbb8f5c80387dbbe7b86c8a4fd8e36dbda8f1ada0235",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "15cd67e9631677abfef0f18a3890b540c61e2c9b1f5806e86aa4eeaa92ec9211",
+          "elevation": 15.652949376165868,
+          "when": "2026-12-28T00:53:44.026Z",
+          "optics": "Optics",
+          "key": "50c314a5d0ea79376e34dbb8f5c80387dbbe7b86c8a4fd8e36dbda8f1ada0235",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "272466203832c56a1d983af72b97b2ab6a28f16696a0d9164ba275128bd90a37",
+          "elevation": 15.652949376165868,
+          "when": "2026-12-28T05:34:38.972Z",
+          "optics": "Optics",
+          "key": "50c314a5d0ea79376e34dbb8f5c80387dbbe7b86c8a4fd8e36dbda8f1ada0235",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "15cd67e9631677abfef0f18a3890b540c61e2c9b1f5806e86aa4eeaa92ec9211",
+          "elevation": 15.652949376165868,
+          "when": "2026-12-28T06:18:49.968Z",
+          "optics": "Optics",
+          "key": "50c314a5d0ea79376e34dbb8f5c80387dbbe7b86c8a4fd8e36dbda8f1ada0235",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The mast groups and three suspended roof bays line up across the field. The low frontage is obscured by winter vegetation in the photo. Low December 2022 sun casts strong blue shadows. Snow hides the underlying ground. The game sky produces much softer contrast. The tensile membrane is recognisable but smooth rounded waves replace the folded facets, seams and dark divisions between bays. The low wall has no clear common patch. The lit roof crests have a convincing near-white colour. Strong blue shade in the photograph follows the low sun and gives little evidence for changing the fabric tint.",
+        "before": {
+          "material": "mixed",
+          "colour": "match",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "mixed",
+              "match"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "mixed",
+            "match"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "Sharpen the membrane folds and visible dark joints at the ends of the three roof bays.",
+        "changed": false,
+        "fit": "close"
+      }
+    },
+    "regional-second/p090": {
+      "name": "Horses grazing by the Schlumberger building",
+      "targets": [
+        "w511023103",
+        "w164348238"
+      ],
+      "cameraBlock": "B416",
+      "fit": "close",
+      "note": "Retained the field edge pin. Fitted the spacing and height of the front mast pairs across all three Schlumberger roof bays. The snowy foreground lacks matching anchors.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-2307.462,-787.341],
+        "view": [-2316.3328906469424,-793.8454061319994],
+        "heading": 306.25,
+        "pitch": 0.023,
+        "vfov": 28.92,
+        "zoom": 2.975601571194634,
+        "viewSize": [1180,817],
+        "eyeHeight": 1.62,
+        "eyeY": 17.27294937616587
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "76e3376e53ea2ad89954b9eb9d368db2fc42a6ab32eb4d8d1739ae2020936a57",
+          "elevation": 15.652949376165868,
+          "when": "2026-12-28T15:43:04.895Z",
+          "optics": "Optics",
+          "key": "50c314a5d0ea79376e34dbb8f5c80387dbbe7b86c8a4fd8e36dbda8f1ada0235",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "ea9b3621ca099f1bccd260dc3cb7c66df60ae61647577d15356ecbfcffe6e790",
+          "elevation": 15.652949376165868,
+          "when": "2026-12-28T16:02:00.510Z",
+          "optics": "Optics",
+          "key": "50c314a5d0ea79376e34dbb8f5c80387dbbe7b86c8a4fd8e36dbda8f1ada0235",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p090-1x": {
+      "name": "Horses grazing by the Schlumberger building",
+      "targets": [
+        "w511023103",
+        "w164348238"
+      ],
+      "cameraBlock": "B416",
+      "fit": "close",
+      "note": "Retained the field edge pin. Fitted the spacing and height of the front mast pairs across all three Schlumberger roof bays. The snowy foreground lacks matching anchors.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-2307.462,-787.341],
+        "view": [-2316.3328906469424,-793.8454061319994],
+        "heading": 306.25,
+        "pitch": 0.023,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 17.27294937616587
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "deefbd68fe7c2cbe9194e54216f19a38784754f4dd3f7e69402abd6b9619b918",
+          "elevation": 15.652949376165868,
+          "when": "2026-12-28T15:43:23.213Z",
+          "optics": "Optics",
+          "key": "52755e46df7c352bb366f688ee681b35b795f120e760a6526f23c8053f78e650",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "adc9f8933f7ff6993e16e08fae62278680be6e5e6f17de4a2344d4931bc4353c",
+          "elevation": 15.652949376165868,
+          "when": "2026-12-28T16:02:19.011Z",
+          "optics": "Optics",
+          "key": "52755e46df7c352bb366f688ee681b35b795f120e760a6526f23c8053f78e650",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p090-4x": {
+      "name": "Horses grazing by the Schlumberger building",
+      "targets": [
+        "w511023103",
+        "w164348238"
+      ],
+      "cameraBlock": "B416",
+      "fit": "close",
+      "note": "Retained the field edge pin. Fitted the spacing and height of the front mast pairs across all three Schlumberger roof bays. The snowy foreground lacks matching anchors.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-2307.462,-787.341],
+        "view": [-2316.3328906469424,-793.8454061319994],
+        "heading": 306.25,
+        "pitch": 0.023,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 17.27294937616587
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "583a3350ccdda3a0a74b54a034aa697e4b4ff525434a93da4adba5830dc1350b",
+          "elevation": 15.652949376165868,
+          "when": "2026-12-28T15:43:31.955Z",
+          "optics": "Optics",
+          "key": "872d2db4ddc67c42b665f4c60000c9b677a72c8652f4279199abdc85c268ada9",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "22f0d0aaed961e5b5d9bf2241aeb7ff94b6de04a9845c5fd7877ffd9d45dd729",
+          "elevation": 15.652949376165868,
+          "when": "2026-12-28T16:02:19.636Z",
+          "optics": "Optics",
+          "key": "872d2db4ddc67c42b665f4c60000c9b677a72c8652f4279199abdc85c268ada9",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

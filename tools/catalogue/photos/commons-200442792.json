@@ -1,0 +1,108 @@
+{
+  "id": "commons-200442792",
+  "url": "https://commons.wikimedia.org/wiki/File:Shed_backing_onto_Emma_Darwin%27s_greenhouse,_Murray_Edwards_College,_Cambridge_2026_-_geograph.org.uk_-_8393370.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8393370"
+  ],
+  "page": 200442792,
+  "photographer": "Chris",
+  "date": "2026-08-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "e946962f30252ce9edeeb09178197ff003f8a73615545231fcec31c51d323c6e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Shed_backing_onto_Emma_Darwin%27s_greenhouse%2C_Murray_Edwards_College%2C_Cambridge_2026_-_geograph.org.uk_-_8393370.jpg/1280px-Shed_backing_onto_Emma_Darwin%27s_greenhouse%2C_Murray_Edwards_College%2C_Cambridge_2026_-_geograph.org.uk_-_8393370.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-n/nu04": {
+      "name": "Shed backing onto Emma Darwin's greenhouse, Murray Edwards College, Cambridge 2026",
+      "targets": [
+        "w155165983"
+      ],
+      "cameraBlock": "B395-02",
+      "note": "South-west across the private garden walk towards the shed behind Emma Darwin’s greenhouse. Fit the two roof heights, the projecting central brick bay and the entrance bollard at left. The geotag lies east beside the low wing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-735.21,-1189.69],
+        "view": [-743.0665124828372,-1181.9909603451454],
+        "heading": 225.58,
+        "pitch": 0.1036,
+        "vfov": 73.57,
+        "zoom": 1.0262671875978953,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 16.283564054369926
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "8db46d719f29b8051da87c05b3bcc848981a361aa20a1a158a22525d6cf4923a",
+          "elevation": 14.663564054369925,
+          "at": "2026-12-29T14:31:00.878Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "63f9469d76506b9d83920ce3a76e08a7bb52a19e36a05f075b156b3e0bb12373",
+          "elevation": 14.663564054369925,
+          "at": "2026-12-29T14:45:49.430Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 16.283564054369926
+        },
+        {
+          "version": "land163",
+          "sha256": "7c305aebf86890920642cfad7d958a09ff0712f18b284ecda16fb0075a966aaa",
+          "elevation": 14.663564054369925,
+          "at": "2026-12-29T15:02:59.101Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 16.283564054369926
+        }
+      ],
+      "review": "nu04"
+    },
+    "streets-n/nu04-4x": {
+      "name": "Shed backing onto Emma Darwin's greenhouse, Murray Edwards College, Cambridge 2026 · 4×",
+      "targets": [
+        "w155165983"
+      ],
+      "cameraBlock": "B395-02",
+      "note": "From the same standing point, frame the tall arched blue doors, the brick arch and the open shutter on the upper sash. The existing estimated low range may hide these features.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-735.21,-1189.69],
+        "view": [-745.2675711704081,-1185.2351978548788],
+        "heading": 246.11,
+        "pitch": 0.3128,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 16.283564054369926
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "a2ca4ca90be54a2db3f99138c3dd059d68fa01ef3d02c33e9d4c6e10b89d01fd",
+          "elevation": 14.663564054369925,
+          "at": "2026-12-29T14:31:01.904Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "a306d69436928fdd5a4ac8afd3b014e9abf168d795e64f3e6f527b57941309e6",
+          "elevation": 14.663564054369925,
+          "at": "2026-12-29T14:45:50.430Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 16.283564054369926
+        },
+        {
+          "version": "land163",
+          "sha256": "b84e84cb73af0dd38b4ba6279e00ad6ddfe6679cd1f6caa360276726f51d9d96",
+          "elevation": 14.663564054369925,
+          "at": "2026-12-29T15:03:00.041Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 16.283564054369926
+        }
+      ],
+      "review": "nu04"
+    }
+  }
+}

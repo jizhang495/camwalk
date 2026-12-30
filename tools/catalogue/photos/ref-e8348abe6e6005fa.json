@@ -1,0 +1,45 @@
+{
+  "id": "ref-e8348abe6e6005fa",
+  "url": "https://www.greatercambridgeplanning.org/media/tf4jodqb/cd247d-appendix-131a-transport-assessment-part-4.pdf#page=27",
+  "photographer": "Waterman",
+  "views": {
+    "pilot/gw-02": {
+      "name": "South from Hooper",
+      "targets": [
+        "w1113762764"
+      ],
+      "cameraBlock": "B586",
+      "fit": "approximate",
+      "note": "August 2024, table 3, photo 1. The camera is 14 m south along the same line from Hooper Street.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1473.46,310.65],
+        "view": [1471.02,321.38],
+        "heading": 192.81118974762418,
+        "pitch": -0.1,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.056994986534118,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "00c4c729346fd4793a041c9b556c136049e3d5539e79151ff831e5f05ca59d9f",
+          "elevation": 9.436994986534117,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "20ac9d096cc18e1d4814b8ad462d3ce2e165f82000a4f392f2d947f3ec86bd2a",
+          "elevation": 9.436994986534117,
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

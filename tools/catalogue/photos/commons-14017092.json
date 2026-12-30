@@ -1,0 +1,204 @@
+{
+  "id": "commons-14017092",
+  "url": "https://commons.wikimedia.org/wiki/File:Corn_Exchange_Street_-_geograph.org.uk_-_1294850.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1294850"
+  ],
+  "page": 14017092,
+  "photographer": "Andrew Tatlow",
+  "date": "2009-02-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b42554b64c11588d4dee73d498c9fd40ba1254e9eaee30c96e06dbcee995f9ed",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Corn_Exchange_Street_-_geograph.org.uk_-_1294850.jpg",
+  "width": 480,
+  "height": 640,
+  "views": {
+    "landmarks/guildhallse": {
+      "name": "Cambridge Guildhall, hall from Corn Exchange Street",
+      "targets": [
+        "w5094872"
+      ],
+      "cameraBlock": "B548",
+      "status": "Photo reference",
+      "reference": "guildhallse",
+      "fit": "estimated",
+      "note": "2009 street layout. See also cornside in 2024",
+      "optics": "Optics",
+      "camera": {
+        "pos": [173.74,-27.1],
+        "view": [166.77548494465972,-35.61443069405926],
+        "heading": 320.718,
+        "pitch": 0.06893,
+        "vfov": 32.3,
+        "zoom": 2.649785681929707,
+        "viewSize": [480,640],
+        "eyeHeight": 5.48,
+        "eyeY": 5.48,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "d32881a616fe967e1f2441ebfeab6733f74bf3b8213fdbba27d9fe476a90d8e8",
+          "elevation": 0,
+          "at": "2026-12-28T21:23:58.350Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "af1b410310d7c5dd597c6008c5a5a94b34f7c824aa848977c65d82ab82dd9e54",
+          "elevation": 0,
+          "at": "2026-12-28T21:39:55.621Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "b7d2ffa9594f1c4c3243c03537bd13ab4a5d80e3d80cb73c5768bd917a1e76d7",
+          "elevation": 0,
+          "at": "2026-12-28T21:50:33.678Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": {
+        "observation": "Restored the curved hall, brick arcade and foreground fittings, and replaced a generic red return with stone and grouped glazing. Removed seam flicker. The 2009 street and modern oblique view have different occlusions."
+      }
+    },
+    "landmarks/guildhallse-1x": {
+      "name": "Cambridge Guildhall, hall from Corn Exchange Street",
+      "targets": [
+        "w5094872"
+      ],
+      "cameraBlock": "B548",
+      "status": "Walking control",
+      "reference": "guildhallse",
+      "fit": "estimated",
+      "note": "2009 street layout. See also cornside in 2024",
+      "optics": "Optics",
+      "camera": {
+        "pos": [173.74,-27.1],
+        "view": [166.77548494465972,-35.61443069405926],
+        "heading": 320.718,
+        "pitch": 0.06893,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 5.48,
+        "eyeY": 5.48,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "b3ee3421db1f0f54011d1f526dd60cc0be2a9cb76c8d1b3f5dc26da31da4094a",
+          "elevation": 0,
+          "at": "2026-12-28T21:24:00.054Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "6514174e54423af5b52e74a66f711cf0312d1e77670a3cf544cba65b83b4e183",
+          "elevation": 0,
+          "at": "2026-12-28T21:39:57.696Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "3b61586c1275a119775c161aba6af05c11fa47689b9a64ba29296ad57a276bbd",
+          "elevation": 0,
+          "at": "2026-12-28T21:50:35.232Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "landmarks/guildhallse-4x": {
+      "name": "Cambridge Guildhall, hall from Corn Exchange Street",
+      "targets": [
+        "w5094872"
+      ],
+      "cameraBlock": "B548",
+      "status": "Zoom control",
+      "reference": "guildhallse",
+      "fit": "estimated",
+      "note": "2009 street layout. See also cornside in 2024",
+      "optics": "Optics",
+      "camera": {
+        "pos": [173.74,-27.1],
+        "view": [166.77548494465972,-35.61443069405926],
+        "heading": 320.718,
+        "pitch": 0.06893,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 5.48,
+        "eyeY": 5.48,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "07a4573e4aa0566c6865f49496704467bec8558b73a111ec0aa87fe6204eac71",
+          "elevation": 0,
+          "at": "2026-12-28T21:24:00.973Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "0b74f24b66ecb3af01fe4fdad5ca4858c0aee838d55465e34e40771b5ca347d1",
+          "elevation": 0,
+          "at": "2026-12-28T21:39:58.391Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "b854303c319f27ddf959066c93f42c6e7d967f498e980db7521af2d545ddca2c",
+          "elevation": 0,
+          "at": "2026-12-28T21:50:35.927Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "heldout-100/h-m02-support-2": {
+      "name": "Corn Exchange Street",
+      "targets": [
+        "w1366627903"
+      ],
+      "cameraBlock": "B557",
+      "note": "Supporting citation for Corn Exchange Street (h-m02). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-m02",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [184.64,-11.64],
+        "view": [177.83,-20.27],
+        "heading": 321.72,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.152748045921327
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "54131088ea6a870a6060fca0f27308d7bc1a4e0ce90f6c373925dc37bb19335d",
+          "elevation": 3.532748045921327,
+          "when": "2026-12-27T18:45:08.885Z"
+        }
+      ]
+    }
+  }
+}

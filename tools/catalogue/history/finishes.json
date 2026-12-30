@@ -1,0 +1,652 @@
+{
+  "batch": "finishes",
+  "versions": {
+    "land110": {
+      "status": "exact",
+      "revision": "e9764669fcc5d037d1d44deaf9e205b6d27d501c",
+      "snapshotHead": "464dbc88686fba49a065d2dee042f87976add84d",
+      "builtAt": "2026-12-29T00:56:32.451Z",
+      "inputCount": 7459,
+      "inputManifestSha256": "0a72d9315c45bf80aabcf18114036e15ad21efd8081f3f05a969a12f73be5265",
+      "verificationSha256": "312e683ccd2b633ce0471a4903e24b5a5194b5be944ae5b78ee024cb575a650c",
+      "surveyScriptSha256": "e9985ecfd9dd96ae8bb048cae21b5556bfccae7c9efb4bbd7a65b64305b86b26",
+      "absoluteEyeScriptSha256": "c504c834235dbc596cbbb8a0884e90bfa5eeee2afc2e1f11aea412a121e8b1bc",
+      "note": "All recorded verifier source hashes match after allowing LF/CRLF."
+    },
+    "land111": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "e9764669fcc5d037d1d44deaf9e205b6d27d501c",
+      "builtAt": "2026-12-29T01:34:54.359Z",
+      "inputCount": 7463,
+      "inputManifestSha256": "936be4bc36466072cf81a8894a8ae3f2f55fb282bd2afad8593e3868ff39ecb0",
+      "verificationSha256": "9b023a4418d07ebfa95f836c92f020f3f3eb987cba0f01e83d96c53553057c70",
+      "surveyScriptSha256": "ff0c5845054e3dfdd5b0a3d353d191f42abe989909e70f57a332d8551d206c87",
+      "changedDuringBuild": [
+        "client/src/three/regional/newnhamGate.ts",
+        "client/src/three/blocks/w137152224.ts"
+      ],
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot. Files changed during bundling."
+    },
+    "land113": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "e9764669fcc5d037d1d44deaf9e205b6d27d501c",
+      "builtAt": "2026-12-29T01:44:17.426Z",
+      "inputCount": 7470,
+      "inputManifestSha256": "57b0a02b75a2d56d76db3b60bf7c82bbb7973f3994e0fa9d4eec52323c12a94b",
+      "verificationSha256": "65ad7644c82e0d48e5283cc4a92d8406f4fe168b2fe802ec2b1c036038292f3f",
+      "surveyScriptSha256": "0d01d9d96c03e3ac360b22a6a05a7d7ccfaf4d15ada004631157df8a264ea082",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land114": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "e9764669fcc5d037d1d44deaf9e205b6d27d501c",
+      "builtAt": "2026-12-29T01:59:49.014Z",
+      "inputCount": 7476,
+      "inputManifestSha256": "27e674fa21bbaa156c17267d12b1b9538eb064e450ed85138172fb21b19a2cbd",
+      "verificationSha256": "8d3b02a002f984f29f959c92f2a3f791bbeebe06da2a7a4f944023eaca0658a2",
+      "surveyScriptSha256": "10ef2b8f7d3e908bec92ed6551ce4b42aad56380f37fcdf217aca4d7137c832f",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land115": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "e9764669fcc5d037d1d44deaf9e205b6d27d501c",
+      "builtAt": "2026-12-29T02:19:30.545Z",
+      "inputCount": 7478,
+      "inputManifestSha256": "c26b634283f97effb5e3f423c14469526b264307f45ccc701a17de37897a0b63",
+      "verificationSha256": "f205e6ce6b114508039ffe77d39945e0038ac0008ee3d1d20c3ead6cb70464fe",
+      "surveyScriptSha256": "84a0d3e22803ad37a825bb3932cd0c975a7aaa1ddbd84c7ecb94a7a4819cf785",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land116": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "e9764669fcc5d037d1d44deaf9e205b6d27d501c",
+      "builtAt": "2026-12-29T02:37:21.015Z",
+      "inputCount": 7478,
+      "inputManifestSha256": "55df7b28e653c75f65cf31fd86f61dce240d400bdad8a926c491a99ade13df53",
+      "verificationSha256": "69255bf8b0a3d4cae367ca680262648cac073ef179fe4e915c33f3bdcba36aea",
+      "surveyScriptSha256": "dff4139b192d0b697c8a4541e1e6ea93ee27c1ad452d220ab7a8a27c7ebb1b5a",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land117": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "e9764669fcc5d037d1d44deaf9e205b6d27d501c",
+      "builtAt": "2026-12-29T02:48:27.583Z",
+      "inputCount": 7488,
+      "inputManifestSha256": "896e5f61806095b8428026732bc143b243331e86514baa55df0f3d5fd95db4eb",
+      "verificationSha256": "6ea9bb7d95bf523dba4525ae01ef2e381eff58ff53336d5b82a2c60ce637cc87",
+      "surveyScriptSha256": "1f556ffa62256738a589050fa9337b0a9d41dca595e1918a4a10b53ba031ef0b",
+      "absoluteEyeScriptSha256": "abbbdad7a21aa0bfa261c145eae802d601f1ac0e1bb1055cef55f17f35cb822d",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land118": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "c9423653dd9f6ca9da5948b27ad99747808a30ce",
+      "builtAt": "2026-12-29T03:12:42.608Z",
+      "inputCount": 7493,
+      "inputManifestSha256": "361e2453a3ccf58c6d95e1d4b47084f8083f77948fc0d9861c40ac237ad2a305",
+      "verificationSha256": "63a61c63a8cec9a7334fab51d379743d89d55b146380dbd23c93ecc03ee0ed4e",
+      "surveyScriptSha256": "e186ca888f113201a19e2b4e831de99a90a643825038a663b864688e0fb9434d",
+      "absoluteEyeScriptSha256": "10464249c9820549613947fe447540e0108ef7b523181f9845372750c88930b6",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land119": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "2001f7ac6c25b162dfee6f059c78d5918caf2cb0",
+      "builtAt": "2026-12-29T03:22:25.880Z",
+      "inputCount": 7493,
+      "inputManifestSha256": "0e9131814c753374ee7f1e696ca26fdbd4e64ef8ee73e0165da38a2ea550646c",
+      "verificationSha256": "a3d403110873a3f58edbb363bfe8711f93a13815545998d5d443ae8fe2c20039",
+      "surveyScriptSha256": "5c914a0c5b287a1f1cb34973465ae1bf931d9c0028dfb8b467cc482fbf5246b1",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "land120": {
+      "status": "local",
+      "comparisonRevision": "14e4e58baf878cd4a0390c6db0777e9d459fd1a4",
+      "snapshotHead": "2001f7ac6c25b162dfee6f059c78d5918caf2cb0",
+      "builtAt": "2026-12-29T03:24:53.923Z",
+      "inputCount": 7493,
+      "inputManifestSha256": "f0161ca3f9721ac6717c8f36333c9bbe6ca4f99433a507c9ff1e6e022c228f91",
+      "verificationSha256": "c6881665ddfd6352778c253e50b2b50c17a5b078ea80dfdd55694aea26cd9a54",
+      "surveyScriptSha256": "f6e58b68e8c89f4e0620e5ca91402113cc395761ab604fa5e2e8f3aabfa56b48",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    }
+  },
+  "reviews": {
+    "f01": {
+      "views": [
+        "f01"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land110",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The red brick coursing, four-light groups and dark plinth are recognisable. The photograph shows substantial pale dressed heads and jambs, a curved brick band over each upper light and iron ties. The rendered brick runs almost to the glass. The smooth bright roof plane is weak evidence for a finish because the dormers and parapet also differ. The pale joinery against red brick and the darker boundary wall read correctly. The sill and head contrast is too weak, and the plinth reads as the same red as the main wall. The photographed brick appears more buff, but it faces low winter sun while most of the rendered elevation is shaded. Avoid retinting the entire wall from this view. The end house and bend line up. Scaffolding in 2007 obscures much of the end house. The right wall turns at a different point."
+      },
+      "snapshot": "land116",
+      "material": "match",
+      "colour": "match",
+      "observation": "The brick arches, dressed surrounds, iron ties and fine metal glazing now read at the right scale. Warm stock brick, cream dressings and a distinctly darker base reproduce the main tonal order. The plinth looks a little redder. Low winter sun on the photographed wall and scaffolding at the bend limit finer judgements. The opposite wall turns too early."
+    },
+    "f02": {
+      "views": [
+        "f02"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land110",
+        "material": "match",
+        "colour": "unverified",
+        "observation": "The stepped upper frontage has large pale stone panels, dark projecting metal surrounds and continuous sills. Four broad panes at the corner and the next five-pane bay give comparable scale. Panel joints look stronger in game. The dark evening source gives little evidence for fine weathering. The source combines blue twilight, warm display lighting and illuminated signage. The pale upper walls and dark frames correspond broadly, but a sunny daytime capture cannot establish a tint error in the glazing or stone. The image title follows the route. The two shopfronts place this corner across St Andrew’s Street. The camera is a little farther back and includes a strip of the opposite pavement. The 2018 cart, signage and side tenants are time-sensitive."
+      },
+      "snapshot": "land116",
+      "material": "match",
+      "colour": "unverified",
+      "observation": "More subdued panel joints, metal surrounds and displays behind transparent upper panes fit the corner. The new pale frontage looks almost blank beside the coarser return. The camera includes more pavement and a near pier on the right. Blue dusk and illuminated stores preclude a daytime colour judgement."
+    },
+    "f03": {
+      "views": [
+        "f03"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land110",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Brick and pale stone dressings on the school, patterned masonry at the gate and dark iron railings are evident. The gate’s contrasting bands look unusually sharp and clean. The open garden surface has substantially less visible granular variation than the coarse reddish gravel in the photograph. The school’s red brick, cream tracery and black fence agree in broad hue. The gate’s bright pink and ivory blocks stand out much more strongly against the adjoining range. The ground appears paler and less red. These differences are tentative under different shadow cover. The gateway aligns at the left third. The school’s south end and garden centre differ, and summer leaves hide the turret and much of the roof against a December view. Upper finishes remain unverified. A separate reviewer is fitting this view."
+      },
+      "snapshot": "land116",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "Red brick, cream school tracery and dark ironwork agree. The ground is browner but still looks fine and smooth against coarse gravel. The pink and ivory gate bands remain conspicuously bright. The monument fills the place of open ground in the source, and the school’s plain flank occupies the photographed gable. Match confidence is limited beyond the gate and lower façade. December foliage differs too."
+    },
+    "f04": {
+      "views": [
+        "f04"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land110",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Asphalt, paired yellow lines, flagged footway, black rail and stone returns agree. The long low aisle appears as small, strongly jointed brown masonry above a straight smooth plinth. The photographed surface is paler and less regular with weathered base courses and heavier surrounds. The road markings lack much of the wear. The dark rail and yellow edge markings read correctly. The lane is cooler and bluer than the almost neutral photographed asphalt. The stone at the left and across the junction is more golden. Viewable road midtones have similar brightness. The eastern end is confirmed by the chapel gate and Red Buildings. The photo predates the auditorium conversion. The first pair of lancets and stair crop differently. The broad wall, kerb and road are visible, so another camera is unnecessary."
+      },
+      "snapshot": "land116",
+      "material": "match",
+      "colour": "mixed",
+      "observation": "Irregular coursed masonry, weathered base, stone reveals, flags and rail now fit. Road paint is unusually clean. Grey-buff walls improved, but the far chapel remains golden and the road retains its blue cast. The same asphalt patch is still 81/87/98 against 93/89/91 in the photograph. The stair and lancets crop differently and the photo predates conversion."
+    },
+    "f05": {
+      "views": [
+        "f05"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land110",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The oriel, timber strip and chapel sign identify a close fit. Course spacing is convincing, while the pale joints and mottled faces form a conspicuous grid. The original has finer variation within muted brick faces. The ribbed gable is very smooth. Large rectangular flags cover the square in game where the source shows bands of small pavers and a radial pattern on the raised area. Yellow-orange brick and a pale tan gable dominate in game. The reference has muted brown brick, a grey-brown gable and a lighter blocked opening. The rendered infill has less separation. The April photograph shows a cream signboard against the wall. The game has white letters directly on the brick. The pink-grey paving bands are missing. The portrait perspective and shadows differ, especially below the projecting bay. The stair and tree are absent or displaced. Neither influenced the grades. Start with mortar and tint, preserve the course scale, then check the paving boundary separately."
+      },
+      "snapshot": "land116",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "The final paving restores visible joints and radial courses on the raised top. Separate stone risers replace the embossed appearance. The drains and inset light align well. Pavers look longer and more mottled than the finer square units in the photograph. The bands and raised top have darkened too far, losing some pink and pale grey separation. The muted wall, pale infill and cream plaque improve on land110. The gable still has regular dark courses. The 4× oriel is unchanged from land115. Its dark frame and metal sill fit, but a black rectangle dominates the warm reflection where the photograph shows fine branches. More shadow covers the lower wall in game."
+    },
+    "f06": {
+      "views": [
+        "f06"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land110",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The brick gable and white sash groups are credible at this distance. The infill and surrounding wall show little differentiation. The real boundary has patches of lighter repair, darkened lower brickwork and a worn coping. The render repeats a uniform course treatment through the gate return. Main wall midtones are close. The photograph’s blind arch rings are dark brown and the elevated belt is pale. The game emphasises light buff rings and a darker belt. The long return is warmer, the timber gate redder and the glazing bluer. Preserve the overall wall value while checking the arches and local variation. The gable, door and stopped arches align. The wall turn, roof behind it and visible chimney differ. Winter cloud versus daylight affects the sashes and glazing. The 2008 image cannot establish current plaque or road marking details."
+      },
+      "snapshot": "land116",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "Dark arch rings, pale belt and repaired brick around the white sashes are much more convincing. The long return still repeats one brick treatment, missing worn coping and lighter patches. Its gate remains too red. The central pier is closer, though the panel below the triplet has become darker than before. The return and rear roof align poorly. Winter cloud limits glass comparisons."
+    },
+    "f07": {
+      "views": [
+        "f07"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land110",
+        "material": "mismatch",
+        "colour": "mixed",
+        "observation": "The gritty lane merges into earth and grass. Narrow wheel tracks lead past vertical boards and an ivy-covered edge. A broad, evenly surfaced asphalt road with kerbs, parallel pavements and clipped hedges occupies the same corridor in game. The centre of the lane also has much less fine variation. Both lane centres are light. The photo has a muted warm cast with darker margins. The game reads closer to neutral grey with pale stone strips. The difference in the middle is modest. April cloud and canopy cover differ, so preserve the general value when correcting the surface. Moderate confidence for the lane. The view ends at St Mark’s across Barton Road. Its windows are too distant to grade, and the exact position along this straight stretch is uncertain. No camera change can establish the present width or whether the lane has been resurfaced since 2008. Check the extent of gravel against more recent evidence before changing the full way."
+      },
+      "snapshot": "land116",
+      "material": "mixed",
+      "colour": "match",
+      "observation": "moderate confidence. Warm gravel and brown boarding fit, a little bright under a more open canopy. The unkerbed edges and boards restore the lane. Angular verge strips and weak wheel tracks remain. Centre spread actually fell from 10.1 to 8.7 against 13.4 in the 2008 photo. Position along the lane and subsequent resurfacing are uncertain."
+    },
+    "f08": {
+      "views": [
+        "f08"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land110",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Buff brick, white frames, hipped roofs and red stack caps fit. The right-hand roof loses the strong, broken rows of interlocking tiles. Joint lines are sharper than the photographed joints in shade. The footway lacks patches and the pale timber garden edge and paved drive barely register. Brick and joinery are broadly plausible. The asphalt looks cool grey against the warmer brown-grey footway, at similar brightness. The roofs have a mauve tint where the photo shows deep brown. The photograph catches strong afternoon sun on the right, where the game has extensive shade. Avoid retinting all the brick from this view. High confidence in the row. The chimneys of Nos. 67–77 and the break at No. 65 align with both distant gables. The front gardens, road edge and one pole differ. Check tile relief and roof tint first, then local footway wear. The October bins, traffic and cyclist are incidental."
+      },
+      "snapshot": "land116",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "row secure, gardens approximate. Softer stock pointing, dark eaves, brown roof and repaired footway help. The footway reads 110/102/88 against 113/101/86 in the photo. Roof tile rows still disappear. The new drive has dark red blocks where pale grey ones are visible. The carriageway stays cool grey. Afternoon sun reaches more of the photographed front."
+    },
+    "f09": {
+      "views": [
+        "f09"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land110",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The plank direction, low white screen and glazed link agree. The model has broad panels with dark rules at large intervals. The photograph shows many more narrow boards with fine vertical streaks. Across the foreground, the smooth beige drive loses most of the coarse gravel grain. The upper front looks dark grey-brown against weathered silver-grey boards. The painted lower floor reads deep navy. The white screen is also darker in the game, but the boards remain dark relative to that screen. The drive is lighter in game. Different sun and backlighting cannot readily explain all three shifts together. High confidence in the board, screen and drive locations. The lower edge of the upper storey sits about 20 pixels lower in the game. Late sun through the canopy limits absolute colour judgement. Keep the slit and horizontal light, refine the vertical timber treatment and give the drive a finer, more irregular lawn edge."
+      },
+      "snapshot": "land116",
+      "material": "mixed",
+      "colour": "match",
+      "observation": "close fit. Narrow silver boards, charcoal paint and warm gravel now agree. Boarding brightness relative to the white screen rose from 0.52 to 0.72 against 0.74 in the backlit photo. The vertical grain varies abruptly across the front. Gravel gains definition but still looks soft, with spread 16.2 against 61.0. Sharpening and debris contribute."
+    },
+    "f10": {
+      "views": [
+        "f10"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land110",
+        "material": "unverified",
+        "colour": "unverified",
+        "observation": "Both views have a straight asphalt arm and two separated paths. The photo has grass up to the rounded kerbs, regular lamps, staked trees and give-way paint. Extra strips of square paving flank the road in game. No fixed building or readable name anchors this orientation. Dark asphalt and light paths agree in relative value. The rendered road looks brighter and more mottled. The different sky and uncertainty about the junction in 2014 leave no secure colour comparison. Low confidence. The north arm remains plausible, but the paired paths alone cannot confirm it. Verify the direction from another dated junction view before requesting a refit or adding markings and furniture. Retain this first view and both unverified grades."
+      },
+      "snapshot": "land116",
+      "material": "unverified",
+      "colour": "unverified",
+      "observation": "weak fit. Little visible change. Pale asphalt, extra paving and missing give-way paint stand out against the 2014 view. Neither the bearing nor the exact junction is secure. fcb-stop lies about 83 m east and contributes no grade."
+    },
+    "f11": {
+      "views": [
+        "f11"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land110",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The stock-brick arch, slate courses, banded planters and boarded store doors are convincing. Pale joints form a much harsher grid on the stores and planters. The courtyard pavers have prominent pale flecks where the photograph shows quieter, closely spaced units. The archway looks shallow and much brighter inside. The navy store door, off-white frames and dark ground fit. At almost identical apparent brightness the paving is brown-red in game and blue-grey in the photograph. Brick looks bright cream and the slate roof lighter blue. The January court is shaded, so check those surfaces separately from the door before correcting their brightness. High confidence. The arch, four dormers and near store corner align despite different foliage. Keep the doors and coping. Try softer mortar and a cooler paving tint with more legible joints. The seasonal birches and lamp position do not determine the scores."
+      },
+      "snapshot": "land116",
+      "material": "match",
+      "colour": "mixed",
+      "observation": "close fit. Herringbone blocks, softer mortar, boarded doors and slate courses read well. Paver joints are slightly strong. Paving shifted from brown to charcoal, 64/65/71 against 55/61/70 in the photo. The store and planters still look warm and bright relative to the navy door. January shade complicates the comparison."
+    },
+    "f12": {
+      "views": [
+        "f12"
+      ],
+      "status": "scored",
+      "before": {
+        "snapshot": "land110",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "On the near studio end, exaggerated pale joints and blotchy faces form a harsh grid. Isolated red rectangles visibly cross the courses. The photographed brick has continuous beds with muted red and green-grey variation. Straight roof ribs lose the rounded overlapping pantiles. Gravel looks nearly smooth in game. The dominant end wall reads dark reddish brown against greyer buff masonry, especially below the windows. The stack has the same bias. The dark canopy and pale door glass are much closer in value. Cloud, glare and shade complicate absolute brightness, but the wall differs more than these nearby controls. High confidence. The stack, entrance and studio corner align. The estimated loggia and absent car affect the left edge. Keep the silhouette and reveal depths. First integrate the odd bricks into the courses and mute the joints. Next restore rolled pantiles and gravel grain."
+      },
+      "snapshot": "land116",
+      "material": "mixed",
+      "colour": "mixed",
+      "observation": "close fit. Varied brick faces now follow the bond. The studio end moved from 88/67/51 to 125/115/103 against 128/118/103 in the photo. The return and stack remain darker under different light. Rounded pantiles improve the profile but lose highlights. Canopy spread fell from 9.7 to 6.3 against 23.5. The gravel gained grain and darkened further."
+    },
+    "fs-sports": {
+      "views": [
+        "fs-sports",
+        "a04",
+        "fs-end"
+      ],
+      "status": "support",
+      "observation": "The first close pass exposed a red corner projecting above the roof. The return now meets the sloping soffit. The former dark rectangular step above the last timber bay is replaced by a continuous fascia easing towards the entrance. The inner return and floor are darker under cover. Venables shows thin uprights on the east curve. The first pass made them too prominent, so their section is now 25 mm and their visible height about 0.7 m. No change to the side crown, northlight level or mapped outline in this pass."
+    },
+    "a03": {
+      "views": [
+        "a03",
+        "a03-4x"
+      ],
+      "status": "support",
+      "observation": "Compared both raw views with Sutton's 2010 photograph. The ribs are visible at the original distance and in the closer crop, without the broad bands in land102. The parapet and white frames separate from the grey upper boards. The centre now reads as broad glazing behind the railings. Decks, open ends and balcony depths remain clear. C is darker than in the photograph. The white handrails, lights and brickwork catch more sun than the reference, but the difference is credible. The 4× view has different framing and no separate high resolution reference. Motion shimmer remains unverified. No further edits recommended."
+    },
+    "greatcourt-b": {
+      "views": [
+        "greatcourt-b",
+        "greatcourt-reverse",
+        "greatcourt-b-4x"
+      ],
+      "status": "support",
+      "observation": "Inspected the full frame, 4×, reverse and the rightmost 267 pixels of both 960 × 641 originals. The new shape holds at the join, but the shaded end lacks the broken pale courses in the photograph. Approximate matching patches below use uncorrected median sRGB. Neither the light nor the dimensions of the visible surface match exactly. The game has direct sun on the longer wall and hard roof shadows, the 2023 photo has diffuse light. No reliable neutral trim spans both exposures. The newly visible red block behind the parapet is consistent with 35–37 Trinity Street, w1288738592. Its corner at (31.14, −262.57) projects to x885, in line with the turn of that red wall. The mapped eaves and ridge are 14.4 and 16.3 m. This part of the skyline remains a mismatch in the 2023 view, but the 2013 photo shows higher rooftops behind the end. No change to that neighbouring model or to the surveyed break. These patch figures refer to land111 before the second pass."
+    },
+    "peashill": {
+      "views": [
+        "peashill",
+        "peashill-4x",
+        "peas-reverse"
+      ],
+      "status": "support",
+      "observation": "Land111 peashill gives 184/175/167 at the centre and 185/155/129 on the apron. The joint is in the right place, but the apron reads too orange, its joints too black and the whole field darker than the centre. The 2017 view fv-edward also shows the more neutral centre, which still looks bright in the game sun. Pass 2 keeps that middle and the straight layout. It substitutes the York finish with a lighter buff tint for the six apron courses. This retains the shared stone maps, reduces normal strength and raises the joint’s minimum diffuse multiplier from 0.22 to 0.41."
+    },
+    "a01": {
+      "views": [
+        "a01",
+        "a01-d"
+      ],
+      "status": "support",
+      "observation": "Land111 a01-d centre is now 141/140/137 in sun, 100/105/113 in shade. The western field is 103/90/81. The pale lamp repair (208,951,76,11) reads 167/159/151 against the photo’s 215/209/199. Kept these changes. The church-side patch (782,1044,58,61) reads 86/68/58 against 210/189/161. The change in shade accounts for much of the brightness gap, but the red-green ratio of 1.26 vs 1.11 also looks too red in a01. Pass 2 uses a paler buff multiplier on just that field."
+    },
+    "senatehouse": {
+      "views": [
+        "senatehouse",
+        "senatehouse-4x",
+        "senatehouse-oblique"
+      ],
+      "status": "support",
+      "observation": "The full frontage and zoom preserve the earlier shafts, mouldings, capitals and sash contrast. At the foot the continuous projection and two courses now read clearly. The upper stones are still more even than the photograph. The buff patch warmth fell to 19.9%, close to the reference 19.2%. The east plinth luma spread rose from 11.0% to 18.7%, compared with 22.4% in the photo."
+    },
+    "fr-wool": {
+      "views": [
+        "fr-wool",
+        "fr-wool-4x"
+      ],
+      "status": "support",
+      "observation": "Both fascias read clearly, the four return lights line up, and the differently shaped garments and folded piles are visible through the glazing. The hanging sign and the shop approach are preserved. Clothing prints and the small fascia medallion remain simplified. The slate has broader courses, lighter edges and about twice the local tonal variation of land113. Median sRGB in a small return patch (601, 220 to 645, 238) rose from 76/82/97 to 99/102/112. Sutton’s corresponding patch (618, 162 to 673, 201) is brighter and more mottled at 130/136/145. The dormer and roof still appear shorter in projection. The survey height and oblique sightline favour retaining the modelled rise. No absolute exposure match, independent zoom or second approach capture was made in this pass."
+    },
+    "fr-wine": {
+      "views": [
+        "fr-wine",
+        "fr-wine-4x",
+        "r-kettle-step-r"
+      ],
+      "status": "support",
+      "observation": "The street and 4× captures retain fine horizontal slats and clear sash relief. The oblique view resolves the shutters to even sage inside the raised frames, eliminating the diagonal bands visible in land113. The join to the Copper Kettle is clean and the door panels and fanlight remain legible."
+    },
+    "fr-bubble": {
+      "views": [
+        "fr-bubble",
+        "fr-bubble-4x"
+      ],
+      "status": "support",
+      "observation": "Daylight capture and evening photograph agree on the central transom within roughly one pixel. The model threshold sits about 13 px lower. No exterior lettering is visible in the reference. The staggered tiers and mixed carton colours break up the repeated pink diagonals. Stock is still tidier than in the photograph. The door leaves and display ends frame a narrow view between the racks. The rear aisle looks shallow and would need an opening in the building shell to recede fully."
+    },
+    "fv-edward": {
+      "views": [
+        "fv-edward",
+        "fv-edward-4x"
+      ],
+      "status": "support",
+      "observation": "The 2017 camera and 2024 camera now show the north gable over its narrow divided opening. In both, its sunlit slope read as a pale triangle and the larger roof looked pink. A small area of the 2017 camera on the main slope (437, 457, 17 × 15 px) had median sRGB 146/134/136 against 96/91/93 in the overcast photograph. Treat this as a direction for correction, not an albedo target. Darkened the plain tiles and used a darker mossy finish on the short roof. Warmed the carved surround, lifted the shaded north rubble and added the narrow underside of the gable copings and an offset downpipe beside the buttress. The 2024 photo shows flatter light and sparser leaves. Ground, access and other buildings remain independent."
+    },
+    "fv-shaftesbury": {
+      "views": [
+        "fv-shaftesbury",
+        "fv-shaftesbury-b"
+      ],
+      "status": "support",
+      "observation": "View B now shows the entrance past the tree, as does the first pose. B keeps the better angle onto the drive. The south garden is still sparser than in the photograph. Land114 measured 6,472 home triangles and 18,486 for the whole Shaftesbury ground painter."
+    },
+    "fv-carpenters": {
+      "views": [
+        "fv-carpenters",
+        "fv-french-tree",
+        "fv-french-west"
+      ],
+      "status": "support",
+      "observation": "The second capture retains the main mass and near-aligned sill heights. The capped stack, lower flues, sign, lantern and plinth read clearly. The repair now measures 178/137/92 vs 177/146/105 in the photograph. The plinth is 36/34/35 vs 41/43/45. The brick patch on the upper range is 200/180/143 vs 194/173/131. The repair is still a little orange and the windows lack some of the reflected street. Keep the model pending stronger evidence for the porch and side walls. The missing hedge and tree are on the west side of French’s Road w4076027, against Histon Road Cemetery w148815872. Static checks against regional map points, westCanopy and the local place plans found no corresponding tree or hedge. The nearest 2019 survey tree in places/plans/frenchRoad.ts is (−246, −1351.5), projecting to x≈−123 in this view. The cemetery tag receives no procedural woodland. The foreground is well inside the 340 m tree loading distance. This is an authoring gap. There was no local 1 m first-return raster for an independent measurement."
+    },
+    "fw-lane": {
+      "views": [
+        "fw-lane",
+        "f01-4x"
+      ],
+      "status": "support",
+      "observation": "Compared land111 with all three photos. The piers, arches, roof and ties now read well. The earlier land110 pale bars were easier to distinguish in the lower lights. Land111's panes were nearly black. The fw-lane camera moves 5 m north to include the first complete bay and its open light, which f01 crops out."
+    },
+    "f02-4x": {
+      "views": [
+        "f02-4x",
+        "fst-bank"
+      ],
+      "status": "support",
+      "observation": "The four and five panes, glazed returns, navy band and visible H&M figure now read in the matched view. H&M remains dimmer than the electrically lit dusk photo and the corner return looks narrower, particularly at Metro. Neither is a reliable reason to move the building or brighten daylight. One further adjustment after land113. The photo has a continuous darker head roughly 6–8 pixels deep above the metal frames at both shops. Added one 0.32 m projecting stone head per group in the same finish as the fins. This adds 12 triangles per group with no additional glass. Exact projection and tint are estimated."
+    },
+    "fj-court": {
+      "views": [
+        "fj-court"
+      ],
+      "status": "support",
+      "observation": "Checked f03 and fj-court against the original photos. The refitted view places the bench, split group of trees, background grass and chain edge convincingly. The game has heavier summer foliage, less low winter sun and smoother, warmer foreground gravel. The original f03 framing puts the bench on the right. The refitted view restores the left foreground. Keep the planting and opening widths. The integrator reports the separate guards passed Rapier."
+    },
+    "f05-4x": {
+      "views": [
+        "f05-4x",
+        "ff-approach",
+        "ff-reverse"
+      ],
+      "status": "support",
+      "observation": "The new bins, open fork and drains held up in the integrated view. The shared concrete-block finish gave pale seams and very little relief in daylight. The same foreground samples gave 159/162/168 for grey and 149/142/144 for pink. The grey 25 × 22 patch averages spanned only 157–164. Although those values are closer to the photo than land114, the paving lost most of its texture. The repeated diagonal chisel marks on the narrow faces also read as horizontal rows. Still uncertain are the colour balance in shade, season of the tree crowns and the geometry of the parapets and steps into Lion Yard. The survey already slopes up to both mall entrances. No new stairs or rails were added across that route."
+    },
+    "f06-4x": {
+      "views": [
+        "f06-4x"
+      ],
+      "status": "support",
+      "observation": "Land113 and comparison. The improved chimney silhouette, dark arches, three-pane slots, lower casements and plaque are worth retaining. Approximate corresponding crops in the native 640 × 480 frames use x, y, width, height. Values are the 5th, 50th and 95th percentiles of Y′ (0.2126 R + 0.7152 G + 0.0722 B on 8-bit sRGB). No exposure correction. In the photo both the front pane and a narrower glazed cheek show on the oriel. In land113 the cheek almost disappears. Gave the oriel two matching slanted cheeks, a narrower face and a closed soffit at the same clearance."
+    },
+    "fc-newnham": {
+      "views": [
+        "fc-newnham"
+      ],
+      "status": "support",
+      "observation": "Keep this pass. In land113 the tiled upper roof, grey lips and pale upper glass now read separately at the approach. The darker ground-floor panes, fanlights and ironwork remain distinct. The shield over the arch is still quieter than in the photograph. Tree cover and the later drive layout differ. The sunlit facet is now slightly pale and the shaded face still darker and redder than the photo. The adjacent front sash reads around 199/192/191 in game at the 94th percentile and 255/253/251 in the photograph. Its highlights clip, so precise white balancing is unreliable. Opposite residuals by facet argue against another uniform tint change."
+    },
+    "fc-selwyn": {
+      "views": [
+        "fc-selwyn",
+        "fc-selwyn-4x"
+      ],
+      "status": "support",
+      "observation": "The same west patch reached 105/74/67. The luma span rose from 16 to 55 and the mean absolute difference between vertically adjacent pixels rose from 4.4 to 23.8, against 73.2 in the photo. The pointing reads clearly in the full frame. Fine joints soften when reduced to gallery size. The tall pane reached 110/120/139 and the stone 157/156/161, a luma ratio of 0.76. The shield now stands proud of the slab and the railings expose the plinth as intended. The hedge remained dark and blocky at 15/20/14. Walk, roof, triangle budget and plinth checks passed for this pass. Increase the brightness of the lower reading-room glazing and warm the slightly violet honed stone. Retain the upper lights, raised shield and bronze bars."
+    },
+    "fc-homerton": {
+      "views": [
+        "fc-homerton",
+        "fc-homerton-stair"
+      ],
+      "status": "support",
+      "observation": "The stair and vent now read clearly. The older paired dormers remain behind the later court building in both poses, as expected. The later wing's pitched heights stay unchanged. Removed the clipped upper windows from the low service strip and kept its Ibberson party wall closed. The north wall in 6136870 has irregular buff faces in markedly darker fired brick above the upper landing. Added seeded runs laid to the stock module with openings and vent kept clear. Tint and placement are approximate. The general brick is slightly warmer on w148113994 only."
+    },
+    "fu-social": {
+      "views": [
+        "fu-social",
+        "fu-entrance"
+      ],
+      "status": "support",
+      "observation": "The wall split, three tall lights, two tilted vents and projecting plinth now read in the right order. In small patches immediately right of the pipe (x120 y234, 8 × 40) the game ashlar was darker at median sRGB 178/167/150 against 222/216/200. The lower middle pane (game x175 y240, 8 × 45, photo x174 y255, 4 × 33) was closer at 145/142/143 against 139/153/153. The dry game and wet photograph have different exposure and shadow. Low separation between frames and panes in the oblique view was a greater concern than the wall colour."
+    },
+    "fu-arcade": {
+      "views": [
+        "fu-arcade",
+        "fu-arcade-4x",
+        "fmu-roundels"
+      ],
+      "status": "support",
+      "observation": "The 2023 fit and 2013 fit place the circular lights and arch centres close to the photographs. Retained their positions and the southern slit. Left the distant West Building, upper-storey geometry and neighbouring street furniture alone."
+    },
+    "f07-4x": {
+      "views": [
+        "f07-4x",
+        "fc-barton-in",
+        "fc-barton-out",
+        "fcr-north"
+      ],
+      "status": "support",
+      "observation": "The same land114 south view patches measured 145/139/135 (green SD 10.0) on gravel and 76/64/61 (12.5) on timber. The road has more grain, the boards are a little brighter and the scattered light on the ground differs from Ballard's cloudy view. Keep the fine compacted finish and avoid tuning the whole lane to a single patch. Break the conspicuous even spacing of the small dark tufts beside the trees. In land114 north, the grey-to-buff break crossed the entire lane under the lamp. The area (63, 455), 95 × 29 px, averaged 119/115/114 vs 158/145/123, though the shadow and puddles differ. Stagger the warmer colour through about 15 m of the existing track faces. Use lighter, finer, more numerous sprays on No. 4's hedge, whose dark end read as a single upright twig. The Barton approach lies outside both frames. Use the lane's world-space gravel UVs through both tapers at Z 810.6 and 808.6 to avoid a texture break at the join."
+    },
+    "f09-4x": {
+      "views": [
+        "f09-4x",
+        "fcl-gate"
+      ],
+      "status": "support",
+      "observation": "In land113 the same front timber patch is 121/122/127 and the white screen 162/161/164. The mean of the three timber channels is about 76% of the corresponding white-screen mean in both images. The lower boards are darker in both. These sRGB ratios give a rough daylight comparison. Kept the silvered front. The east return remained pale brown and the upper lights were absent. Darkened the timber there, separated the upper, main and lower lights with pale projecting frames, and raised the sill clear of the fascia."
+    },
+    "fb-passage": {
+      "views": [
+        "fb-passage"
+      ],
+      "status": "support",
+      "observation": "In the updated camera the door positions, screen, lower dormer sills, planting height and slate read closer to the photo. The same brick sample now measures 124/110/92, with green 85–145. Paving measures 64/65/71. The brighter side of the store and roof, seasonal foliage, blank dormer glass and the lamp position remain different. The source is winter shade, the game shows sun and leaves. Kept the masonry and roofing as seen in land114. The tree points are photo estimates, with no imported tree anchors in the courtyard. The left trunk projected at x262 across the mouth of the passage (x254–307 at eye level). An exact match to x205 would put it on the corner of the split planter. Shifted it 0.39 m within the soil to local [3.94, 2.44], retaining 0.44 m to each nearby planter edge and 1.38 m to the mapped walk centreline. Its new projection is x244, just outside the opening. Positioned the right stem by the hedge at [7.75, 7.2], projecting at x640 versus x624 in the photo. Rounded the end of the hedge, filled the bare patch in the front planter and moved the sign to x523 against x521. These projections are estimates pending capture. No lamp, rail, planter, collision or route changes."
+    },
+    "f12-4x": {
+      "views": [
+        "f12-4x"
+      ],
+      "status": "support",
+      "observation": "The pot, projecting verge, fascia, joints and shading now read more convincingly. The studio end measured 120/106/91 and the foot 102/91/71 in the earlier patches. The green marks looked too broad and saturated. In the lower patch (x670–802, y465–564), median HSV hue/saturation in sRGB were 60°/38% vs 39°/25% in the photo. Olive pixels (hue 55–110°, saturation >15%) occupied 56% vs 14%. The upper patch (x860–954, y245–355) also showed excess olive, 31% vs 12%. These are approximate clues from the same areas, not colour calibration. Reduced the lichen radius and saturation, lifted and slightly cooled the exposed stock, keeping the darker olive foot. The tree above the roof valley is present but leafy. The March photograph shows a larger spread of bare branches, an adjacent crown and reflected branches in the studio glass. Pane colour alone cannot reproduce this. Preserve the glass and trees. The court return is darker, the post positions differ a little and the real front door is more deeply recessed. Further precision would need another view and measured geometry. Keep the current approach. The paving team independently changed the gravel to aggregate."
+    },
+    "fm-milne": {
+      "views": [
+        "fm-milne",
+        "fm-milne-b"
+      ],
+      "status": "support",
+      "observation": "The NW and SE views show two cream panes below the first deck and a cream upstairs stair light. These came from the shared variation for blinds. Neither 2023 view supports opaque pale panels in those positions. The 2026 Stickfast photograph does show pale curtains in another house, so the shared palette is unchanged. The tall upper pair started around x20 in the SE render against x38 in the photo. Moved it about 0.16 m toward the stair light and narrowed it 9 cm. Lowered the shorter stair light 26 cm. The shared tint selection at the adjusted apertures gives cool grey-blue panes on the nearest pair without a second glass layer."
+    },
+    "fcb-stop": {
+      "views": [
+        "fcb-stop",
+        "fcb-reverse"
+      ],
+      "status": "support",
+      "observation": "Integrated land114 places the flag at approximately (893,116) and lamp heads near (260,214) and (327,246), close to the photograph. The mast foot near (893,513) is about 37 pixels higher in frame. Both canopy returns, tree grilles, post footings and open approach appear grounded. Keep their locations. The pavement contributor is adjusting the high-contrast kerb, yellow paint and strip behind the stop. No screenshot can establish complete route clearance or verify the current bus service."
+    },
+    "cavendish": {
+      "views": [
+        "cavendish",
+        "cavendish-bay"
+      ],
+      "status": "rejected",
+      "snapshot": "land113",
+      "observation": "The Old Cavendish ashlar trial was rejected and the land110 plinth retained. The two-course trial removed duplicate bed joints. It improved the dark inside corner (photo 795 589 48 32, game 778 550 50 26, ΔE00 7.0 → 5.2). But the narrow green drip beside the post box became a whole discoloured block (photo 83 555 35 30, game 79 509 35 32, ΔE00 4.2 → 10.8, equal L* 3.1 → 1.6). The angled bay shows smooth slabs and a hard rectangular green edge in place of the previous grain. The arch mouldings, heraldry, upper wall, box and shadowed passage look unchanged. Barton's temporary hoarding is excluded."
+    },
+    "xb-inner": {
+      "views": [
+        "xb-inner",
+        "xb-window",
+        "xb-join"
+      ],
+      "status": "support",
+      "observation": "Shallow lettering, modelled balcony rails, parapet band and roof lights now survive a step to the side. The second pass put back the stronger brick separation, different sash reflections, brighter display cards and the correct weights on the name. The older projection held the original shadows and reflected trees in a front view. Sun, glass and the lower parapet are still approximate. The neighbours at Nos. 4–5 remain projected."
+    },
+    "nc-botolph": {
+      "views": [
+        "nc-botolph",
+        "nc-botolph-west",
+        "nc-5a",
+        "nc-5a-4x",
+        "nc-west-fit"
+      ],
+      "status": "support",
+      "observation": "Painted return, sash rhythm, raised shop display, doors and dormer aprons along the bend distinguish the two sides. The opposing stock wall replaces much redder brick. No exposed dormer cheek in the westward approach. The camera can see more of the far corner than the source, and the road and white paint have different illumination. Shop contents and opening dimensions are estimates."
+    },
+    "nc-thornton": {
+      "views": [
+        "nc-thornton",
+        "ft-thornton",
+        "nc-jerwood",
+        "nc-jerwood-4x",
+        "nc-jerwood-river"
+      ],
+      "status": "support",
+      "observation": "Restored flue, brick pier, oriel and folded glazed return. The seven small lights under the eaves read individually, with a continuous valley on the river side. The second pass reduced the red tint and kept the projecting oriel in the correct bay. Sun strikes the river façade in the photograph but the game view is shaded. Height and heading constrain the flue crop. The river camera is supplemental only."
+    },
+    "nc-vestry": {
+      "views": [
+        "nc-vestry",
+        "nc-vestry-4x",
+        "nc-vestry-side",
+        "nc-vestry-approach",
+        "nc-vestry-level",
+        "nc-east-gate",
+        "nc-west-gate"
+      ],
+      "status": "support",
+      "observation": "Light stone under the old brick, splayed bays, window bars and parapet mouldings. Setts now cross the footway. Multiple-unit paving continues beside the bays. Daylight and a dry road differ from Sutton’s 2022 winter view. Ground-following at the mouth shifts the eye by about 2 mm across the change. Use the fixed-level pair to remove that difference."
+    },
+    "fn-arm": {
+      "views": [
+        "fn-arm",
+        "fn-verge"
+      ],
+      "status": "support",
+      "observation": "Tree rows, paired lamp runs, grass verges and detached paths restore the avenue without moving the carriageway. Check the separate shelter on the east–west approach. The road arm identification, individual lamp positions and age of trees are estimates. No road markings inferred from the ambiguous 2014 location. Both grades remain unverified. The stop has its own dated reference."
+    },
+    "ni-kennedy": {
+      "views": [
+        "ni-kennedy",
+        "ni-kennedy-4x"
+      ],
+      "status": "support",
+      "observation": "Branches span the road and the roots meet the footway. The reduced roof laps and lighter clips at the gutter read against a dark red wall. The asphalt surface ends on the southern side at the bend. Light in the source blows out parts of the road. The game’s trees are still less dense and the painted street lines are different. The side wall and plant room are clearer than the older view."
+    },
+    "ni-robinson": {
+      "views": [
+        "ni-robinson",
+        "ni-robinson-4x"
+      ],
+      "status": "support",
+      "observation": "The stair is set behind the metal folds with a separate outer pane, the oak door is distinct and the raised name plate reads on the brick. The source predates the present access arrangement. The street-side hedge in that view would close a mapped driveway. Reflections in the stair and upper panes are weaker than those of the winter photo."
+    },
+    "xp-northwing": {
+      "views": [
+        "xp-northwing",
+        "xp-grille"
+      ],
+      "status": "support",
+      "observation": "Pale upper glass, several panes, fine cream grilles below and the dark ventilators give the north wing its rhythm. The cooler base looks closer to the photo with fewer exaggerated colour differences. The upper panes still miss reflected bare branches. The two trunks could not be located from the survey, so the photograph's hedge and trees have not been guessed on the walk."
+    },
+    "ni-eddington": {
+      "views": [
+        "ni-eddington",
+        "ni-link",
+        "ni-seat",
+        "ni-seat-4x",
+        "ni-slots",
+        "ni-slot-end"
+      ],
+      "status": "support",
+      "observation": "Recessed upper slots, sill returns and a folded head read from inside the square. The timber back and coarse slats line up with the seating in the matched view. The light bollard matches the exposure more closely on the second pass. The tree obscures the upper slots from the photo viewpoint. The earliest source shows younger trees and temporary activity in the square. Seat lengths, pit extents and trims are estimated."
+    },
+    "xr-jesuslock": {
+      "views": [
+        "xr-jesuslock",
+        "xr-lockdeck",
+        "xr-weirpath",
+        "xr-board"
+      ],
+      "status": "support",
+      "observation": "The high lattice, island, supports and protection boom read from the bank. The calibrated tree on the far bank is visible above them. The new weathered timber has transverse board lines in place of diagonal flagstones. Gentle vertex shading avoids regular white bands over the weir. OSM specifies wood. Species, board width and colour are estimates. The actual fall in water level is absent. The foreground bank is too high and conceals some of the sill, so the omitted bank fence needs a terrain correction first. Crown density, kiosk detail and reflections still differ."
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "id": "commons-126546129",
+  "url": "https://commons.wikimedia.org/wiki/File:Charles_Babbage_Road_-_geograph.org.uk_-_4124452.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4124452"
+  ],
+  "page": 126546129,
+  "photographer": "Hugh Venables",
+  "date": "2014-06-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [960,720],
+  "sha256": "d62856fcd0730c6949c311840cc4ce9771c85ddaad7e712af9dea4a2a6e2fbb4",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Charles_Babbage_Road_-_geograph.org.uk_-_4124452.jpg/960px-Charles_Babbage_Road_-_geograph.org.uk_-_4124452.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "finishes/f10": {
+      "name": "Charles Babbage Road",
+      "targets": [
+        "w53600488",
+        "w53600514",
+        "w511023103",
+        "w527098190",
+        "w53600489"
+      ],
+      "cameraBlock": "B449",
+      "fit": "weak",
+      "note": "Provisional northward fit across Charles Babbage Road into the unnamed arm. The give-way markings span the stem of a T and separate paths run outside grass verges on both sides. The photo has no facing building or readable street name. Road heading and 2014 layout remain uncertain. Do not grade buildings here.",
+      "archivePos": [-2320.036,-697.639],
+      "latitude": 52.21026972,
+      "longitude": 0.08356418,
+      "recordedHeading": "",
+      "geotagShiftMetres": 22.53,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2313.02,-676.23],
+        "view": [-2311.2992208845576,-687.0945717465465],
+        "heading": 9,
+        "pitch": -0.086,
+        "vfov": 44.73,
+        "zoom": 1.8649074746687417,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 16.77811659693718
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "1a00ef57578550556d7f07a618a25fcdd7d696816787db13d3652f60502f2d8f",
+          "elevation": 15.15811659693718,
+          "at": "2026-12-29T01:33:01.307Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "0c8958e658b620cd5afa4358b32517ae406a29716d0c10b9708b4964a93cd5f0",
+          "elevation": 15.15811659693718,
+          "at": "2026-12-29T02:01:00.196Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "d08b38dce1bd54fd9483bf65c8a8952853d5072cdee175576f9ce4f93d1828e9",
+          "elevation": 15.15811659693718,
+          "at": "2026-12-29T02:24:49.284Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "d08b38dce1bd54fd9483bf65c8a8952853d5072cdee175576f9ce4f93d1828e9",
+          "elevation": 15.15811659693718,
+          "at": "2026-12-29T02:40:36.187Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "d6051496d0e66aee23269ed6b74863f4be0ebfa3cb55f98fd6bdf45136f3273f",
+          "elevation": 15.15811659693718,
+          "at": "2026-12-29T02:55:30.727Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "146bb25ec553da23a476c457028afbe57fa44c96561da13e477501cce656d353",
+          "elevation": 15.15811659693718,
+          "at": "2026-12-29T03:18:36.265Z"
+        }
+      ],
+      "review": "f10"
+    },
+    "finishes/fn-verge": {
+      "name": "Charles Babbage Road from north arm · walking control",
+      "targets": [
+        "w53600488",
+        "w53600514",
+        "w511023103",
+        "w527098190",
+        "w53600489"
+      ],
+      "cameraBlock": "B416",
+      "fit": "control",
+      "note": "Same photograph for orientation only. Different camera.",
+      "control": true,
+      "archivePos": [-2320.036,-697.639],
+      "latitude": 52.21026972,
+      "longitude": 0.08356418,
+      "recordedHeading": "",
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2303.2,-728.4],
+        "view": [-2305.110129954336,-717.5671147168657],
+        "heading": 190,
+        "pitch": -0.089,
+        "vfov": 71,
+        "zoom": 1.0757527621027676,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 16.79124509334564
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "d23bcf3ef1ccd375880f92bf77bd05cf6e28c4b30bd5040e42aceb17444fd35b",
+          "elevation": 15.17124509334564,
+          "at": "2026-12-29T02:43:24.250Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "d7b9c223e52bb6e18e5be3bcf3de0803f630ce3e8e95a43e2ef552fbac8a1173",
+          "elevation": 15.17124509334564,
+          "at": "2026-12-29T02:57:50.061Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "ec7c00b0ab38a2d18bc778a1a308522eedca1c5b9dbceb0ead4d04d33d12b73a",
+          "elevation": 15.17124509334564,
+          "at": "2026-12-29T03:19:00.575Z"
+        }
+      ],
+      "review": "fn-arm"
+    },
+    "finishes/fn-arm": {
+      "name": "Charles Babbage Road avenue · walking control",
+      "targets": [
+        "w53600488",
+        "w53600514",
+        "w511023103",
+        "w527098190",
+        "w53600489"
+      ],
+      "cameraBlock": "B449",
+      "fit": "control",
+      "note": "Same photograph for orientation only. Different camera.",
+      "control": true,
+      "archivePos": [-2320.036,-697.639],
+      "latitude": 52.21026972,
+      "longitude": 0.08356418,
+      "recordedHeading": "",
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2313.02,-676.23],
+        "view": [-2311.2992208845576,-687.0945717465465],
+        "heading": 9,
+        "pitch": -0.036,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 16.77811659693718
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "5f4d435088668eb20a94201c30cee63baff34ac37197481483d388182dafdc09",
+          "elevation": 15.15811659693718,
+          "at": "2026-12-29T02:43:44.932Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "fad17bd2ad09333b58c862911e101588e9ede23859a3ac787b7306ec9e95f6c2",
+          "elevation": 15.15811659693718,
+          "at": "2026-12-29T02:55:31.627Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "eed3daf7b983cdfbb0b79efad056b85a199b9571baf07e48b642e1820b41fde1",
+          "elevation": 15.15811659693718,
+          "at": "2026-12-29T03:18:37.160Z"
+        }
+      ],
+      "review": "fn-arm"
+    }
+  }
+}

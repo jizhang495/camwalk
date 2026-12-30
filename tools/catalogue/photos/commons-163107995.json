@@ -1,0 +1,53 @@
+{
+  "id": "commons-163107995",
+  "url": "https://commons.wikimedia.org/wiki/File:New_houses_in_Darwin_Green_-_geograph.org.uk_-_7507380.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7507380"
+  ],
+  "page": 163107995,
+  "photographer": "Hugh Venables",
+  "date": "2023-06-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "f4b88983697acddc9a5f48064338f283f0d5159e2e3492a3a9c4d368332db87b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/New_houses_in_Darwin_Green_-_geograph.org.uk_-_7507380.jpg/960px-New_houses_in_Darwin_Green_-_geograph.org.uk_-_7507380.jpg",
+  "width": 960,
+  "height": 648,
+  "views": {
+    "heldout-100/r-n03-support-1": {
+      "name": "Cornford Drive",
+      "targets": [
+        "w1356779688"
+      ],
+      "cameraBlock": "B238",
+      "note": "Supporting citation for Cornford Drive (r-n03). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n03",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-1174.66,-2028.34],
+        "view": [-1167.61,-2036.78],
+        "heading": 39.87,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 16.66635451078415
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "2033c093b3c2f76025e291d49bebddb7eb9f450706f1173e130af8e91a74d00d",
+          "elevation": 15.046354510784148,
+          "when": "2026-12-27T18:45:29.662Z"
+        }
+      ]
+    }
+  }
+}

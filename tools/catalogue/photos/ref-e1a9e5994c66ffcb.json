@@ -1,0 +1,38 @@
+{
+  "id": "ref-e1a9e5994c66ffcb",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.1972883,0.1084023&heading=181.56&pitch=-6.30&fov=90&pano=rLRtsfO1IuqihQ96jvw4dQ",
+  "photographer": "Google Street View",
+  "date": "2015-08",
+  "views": {
+    "heldout-100/r-s08-support-4": {
+      "name": "Clare Road",
+      "targets": [
+        "w3997876"
+      ],
+      "cameraBlock": "B630-05-U6",
+      "note": "Supporting citation for Clare Road (r-s08). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s08",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-621.97,746.82],
+        "view": [-622.27,757.82],
+        "heading": 181.56,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.569999923706055
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "e65a13afd7790f50bb6e4cf58396698e80af67c57277ef5370f2689a434af225",
+          "elevation": 4.949999923706055,
+          "when": "2026-12-27T18:44:26.978Z"
+        }
+      ]
+    }
+  }
+}

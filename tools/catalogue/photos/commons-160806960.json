@@ -1,0 +1,66 @@
+{
+  "id": "commons-160806960",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Street,_Cambridge_-_geograph.org.uk_-_7414775.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7414775"
+  ],
+  "page": 160806960,
+  "photographer": "Hugh Venables",
+  "date": "2023-02-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "c58e4d2ea5b07886c69b8ff5aec444e505153b0b972c6b2d4ccd666d884f4e0f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/St_Andrew%27s_Street%2C_Cambridge_-_geograph.org.uk_-_7414775.jpg/960px-St_Andrew%27s_Street%2C_Cambridge_-_geograph.org.uk_-_7414775.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "cambridgewalks/jx11-bank": {
+      "name": "St Andrew’s House looking north past Santander towards HSBC",
+      "targets": [
+        "w1039073567",
+        "n1618950680",
+        "n301281531",
+        "n4108167492"
+      ],
+      "cameraBlock": "B548",
+      "note": "Control only. Fit the first eleven window heads, stone piers and bank fascias. Compare the bright guards, red alarm between the sixth and seventh first-floor lights, Santander display pair and north jamb of No. 59. The shelter and street traffic differ.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [360.28,-29.48],
+        "view": [359.0233202072652,-40.4079804126166],
+        "heading": 353.44,
+        "pitch": 0.0896,
+        "vfov": 47.41,
+        "zoom": 1.7476052863029796,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.668846365511417
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "62298e93f8b0d62fcbdbdcc51e9726837f7010dcaf6fda8b3e979f3c3a5198e4",
+          "elevation": 5.048846365511417,
+          "at": "2026-12-29T09:30:47.365Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "adac94595472545bc8f8b3111fb2d8cb82b6048af1a94181d2be0b9b94c861ae",
+          "elevation": 5.048846365511417,
+          "at": "2026-12-29T10:27:49.570Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 6.668846365511417
+        },
+        {
+          "version": "land142",
+          "sha256": "b1ec1df2ba0c075295ccd80f8655b0f215ed95e9862e6142d343e4dc8fe8c942",
+          "elevation": 5.048846365511417,
+          "at": "2026-12-29T10:35:15.811Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 6.668846365511417
+        }
+      ],
+      "review": "jx11-door"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "commons-127937011",
+  "url": "https://commons.wikimedia.org/wiki/File:Pizza_Express,_Regent_Street_-_geograph.org.uk_-_4303155.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4303155"
+  ],
+  "page": 127937011,
+  "photographer": "N Chadwick",
+  "date": "2014-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8d9ecb243ca78c8c2f3484fcb2337a5f4753cc4c01180e398626fdc3bad92b7b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/af/Pizza_Express%2C_Regent_Street_-_geograph.org.uk_-_4303155.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "regional-second/p048-2014": {
+      "name": "Pizza Express, Regent Street",
+      "targets": [
+        "w44366388",
+        "w191546281"
+      ],
+      "cameraBlock": "B604",
+      "fit": "close",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [536.13,266.74],
+        "view": [525.2119923319455,265.3994372225434],
+        "heading": 277,
+        "pitch": 0.1081,
+        "vfov": 54.65,
+        "zoom": 1.4850785410183498,
+        "viewSize": [1280,860],
+        "eyeHeight": 1.62,
+        "eyeY": 8.469182274639607
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "e3eaeb0033f5cd723bedfff854e830e16c78a021d9ed907b1f2040fc6aac9da3",
+          "elevation": 6.849182274639607,
+          "when": "2026-12-28T16:08:39.707Z",
+          "optics": "Optics",
+          "key": "2b395de12098edb89a2fc4f83e023829c2f902aa0f6d6ff1b8ac7a524b4e5760",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "e3eaeb0033f5cd723bedfff854e830e16c78a021d9ed907b1f2040fc6aac9da3",
+          "elevation": 6.849182274639607,
+          "when": "2026-12-28T16:15:33.659Z",
+          "optics": "Optics",
+          "key": "2b395de12098edb89a2fc4f83e023829c2f902aa0f6d6ff1b8ac7a524b4e5760",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "A supplementary 2014 photograph supports the five blue-grey upper bays. This is an estimated alignment for a later review, outside the original draw."
+      }
+    }
+  }
+}

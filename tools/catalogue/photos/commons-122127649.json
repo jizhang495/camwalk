@@ -1,0 +1,105 @@
+{
+  "id": "commons-122127649",
+  "url": "https://commons.wikimedia.org/wiki/File:69_Bridge_Street,_Cambridge.jpg",
+  "page": 122127649,
+  "photographer": "Smb1001",
+  "date": "2022-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "346edbfdcb579c0f278e0611f6d9cc57357cc3cfe16834de9d2b5fb15e39d3fa",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/69_Bridge_Street%2C_Cambridge.jpg/960px-69_Bridge_Street%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "frontages/fr04": {
+      "name": "69 Bridge Street, Scruffs, from the Pearce Hostel arcade",
+      "targets": [
+        "w263621281"
+      ],
+      "context": [
+        "w9042753"
+      ],
+      "cameraBlock": "B465",
+      "note": "The pin falls behind the facing arcade. Shift 13 m south-southwest to just outside its posts on Bridge Street w9042753. Match the third-bay doorway, six sash axes and paired downpipes. Upper-left crop is approximate. The exact source already informed this core block.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [96.36,-461.14],
+        "view": [94.50661682478497,-450.2972618400226],
+        "heading": 189.7,
+        "pitch": 0.25,
+        "vfov": 65.5,
+        "zoom": 1.1929434136860944,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.31917586392498
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "0a5e346956e1773c5315a356f467b00601471ddec7674a635ac32d62150f1ee5",
+          "elevation": 3.69917586392498,
+          "at": "2026-12-29T04:18:59.823Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "6ca4b62d3ccdd0f39a9c6e03b102ac0d81241db8ab55702254f742e2f043f94c",
+          "elevation": 3.69917586392498,
+          "at": "2026-12-29T04:38:21.656Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "74c8d40b14fd7e5ce60b710a16bc34871cc32cc945ba27e441f58a2be0c40a53",
+          "elevation": 3.69917586392498,
+          "at": "2026-12-29T04:57:44.981Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.31917586392498
+        }
+      ],
+      "review": "fr04"
+    },
+    "frontages/fr-bridge-4x": {
+      "name": "69 Bridge Street, Scruffs doorway and adjoining sash · 4×",
+      "targets": [
+        "w263621281"
+      ],
+      "cameraBlock": "B465",
+      "fit": "control",
+      "note": "Same position as fr04. Check the Scruffs board, fanlight, panelled door, threshold, adjoining sash and brick joints for legibility and depth. The original photograph informed this building, so this is a detail regression control.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [96.36,-461.14],
+        "view": [96.90118257518765,-450.1533207282494],
+        "heading": 177.18,
+        "pitch": 0.05135,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.31917586392498
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "7c8c6ca36e9e1dc18a269a1ec16a8a9de1d046f1ff24a2538f395fb4e8c2a16e",
+          "elevation": 3.69917586392498,
+          "at": "2026-12-29T04:19:13.827Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "d6cfb7918d80891dd3c98cd6a97fa06071be68abae90637a6e1dfe0136188231",
+          "elevation": 3.69917586392498,
+          "at": "2026-12-29T04:38:37.181Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "318b4057089d450c1230c458becc5a93ae6ef8aca90a9ac4c208af3012f21a7a",
+          "elevation": 3.69917586392498,
+          "at": "2026-12-29T04:58:00.563Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.31917586392498
+        }
+      ],
+      "review": "fr04"
+    }
+  }
+}

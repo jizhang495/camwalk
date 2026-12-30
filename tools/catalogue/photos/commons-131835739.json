@@ -1,0 +1,72 @@
+{
+  "id": "commons-131835739",
+  "url": "https://commons.wikimedia.org/wiki/File:Marmora_Road,_November_sunlight_-_geograph.org.uk_-_4752679.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4752679"
+  ],
+  "page": 131835739,
+  "photographer": "John Sutton",
+  "date": "2015-11-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "96d723e5cf76a41f06ed8e0ad1c117739f01100250bd36688d50fff1105c8b72",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Marmora_Road%2C_November_sunlight_-_geograph.org.uk_-_4752679.jpg/960px-Marmora_Road%2C_November_sunlight_-_geograph.org.uk_-_4752679.jpg",
+  "width": 960,
+  "height": 686,
+  "views": {
+    "heldout-100/r-e04": {
+      "name": "Marmora Road",
+      "targets": [
+        "w4196801"
+      ],
+      "cameraBlock": "B676",
+      "note": "Partial overlap. The November photo looks east from Suez Road, reversing the game view. The north row runs from the corner gable past two houses sharing a chimney to the setback by scaffolding, on the right in game. Low November sun warms the brick and leaves the road in shade. The July view faces sunset beyond the junction, so neither establishes the daytime asphalt brightness.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [2296.45,954.46],
+        "view": [2285.6,952.63],
+        "heading": 279.57,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.640790397822858
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "481a2feef6046349350016799dcbf485344290f09e1db2abc93e295580eafc40",
+          "elevation": 7.020790397822858,
+          "when": "2026-12-27T18:48:19.759Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The game captures the brick courses and asphalt but repeats a similar brick finish across the older pair and infill. The corner lacks the curved double yellow lines and patched edges, and too little of the same roof slopes is visible. Buff brick and white frames are credible, but the row looks more uniformly pale than the varied tan and yellow fronts beside the scaffold. The yellow kerb markings visible in both junction photos are missing.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "id": "commons-151249306",
+  "url": "https://commons.wikimedia.org/wiki/File:Bateson_Road,_The_2000th_House_-_geograph.org.uk_-_6559228.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6559228"
+  ],
+  "page": 151249306,
+  "photographer": "John Sutton",
+  "date": "2020-08-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "365558b4e69a99918743a56fe13390f994cadc26251dd25bdd4102dbfba6d002",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Bateson_Road%2C_The_2000th_House_-_geograph.org.uk_-_6559228.jpg",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-k/kx05": {
+      "name": "Bateson Road, The 2000th House",
+      "targets": [
+        "w161613793",
+        "w161613791",
+        "w161613789"
+      ],
+      "context": [
+        "w128363775"
+      ],
+      "cameraBlock": "B318",
+      "note": "Northwest from w128363775. Match the front-right corners of three pairs, closest hip and kerb on the bend. Roof survey and mapped fronts diverge by about 2 m.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [99.07,-1650.81],
+        "view": [92.9603238369164,-1659.9572322142956],
+        "heading": 326.26,
+        "pitch": 0.062,
+        "vfov": 50.9,
+        "zoom": 1.6123540348781131,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 11.425623797091724
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "a2617b5a152d2fd30366bfa2c0cfeb888512655eaf88595ce126f47af5e3484e",
+          "elevation": 9.805623797091723,
+          "at": "2026-12-29T12:07:50.994Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "b2ef1d23a65988a4bc5fb7bc45519d53efa69f164e6a552a671be00c03c7bc90",
+          "elevation": 9.805623797091723,
+          "at": "2026-12-29T12:23:46.566Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 11.425623797091724
+        },
+        {
+          "version": "land146",
+          "sha256": "00cad31cc4280694897e77f5dbf445f97eaf6c8ac15ce0d65f50642e5bb618fe",
+          "elevation": 9.805623797091723,
+          "at": "2026-12-29T12:39:23.815Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 11.425623797091724
+        },
+        {
+          "version": "land147",
+          "sha256": "87afc3053f996c620896657d82ab97246ce004740b6f821f34bbbe4293066615",
+          "elevation": 9.805623797091723,
+          "at": "2026-12-29T12:51:46.615Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 11.425623797091724
+        }
+      ],
+      "review": "kx05"
+    },
+    "streets-k/kx05-4x": {
+      "name": "Bateson Road, The 2000th House, 4×",
+      "targets": [
+        "w161613793",
+        "w161613791",
+        "w161613789"
+      ],
+      "cameraBlock": "B318",
+      "note": "Same stance towards the paired doors, low bays, upstairs lights and small plaque on w161613793.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [99.07,-1650.81],
+        "view": [94.1343528188818,-1660.6405333987286],
+        "heading": 333.34,
+        "pitch": 0.084,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 11.425623797091724
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "862a5dd2edafd3edd1fd4d5bfe28c64f3f10a39c9b088ddafa167b261608fc01",
+          "elevation": 9.805623797091723,
+          "at": "2026-12-29T12:07:51.891Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "be8a37ccb944ced2232c70b8f7eb94d20d576b0f7e1e0d115e42e96c57ec3bf4",
+          "elevation": 9.805623797091723,
+          "at": "2026-12-29T12:23:47.479Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 11.425623797091724
+        },
+        {
+          "version": "land146",
+          "sha256": "9c967d10537bf3410484344fe7fc01120f343d23a5dab86da43996c0e8f83319",
+          "elevation": 9.805623797091723,
+          "at": "2026-12-29T12:39:25.002Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 11.425623797091724
+        },
+        {
+          "version": "land147",
+          "sha256": "0640da861a7709ecf69497b5caa151005721829c6157aca32ccebbd451e1b45d",
+          "elevation": 9.805623797091723,
+          "at": "2026-12-29T12:51:47.482Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 11.425623797091724
+        }
+      ],
+      "review": "kx05"
+    },
+    "streets-k/kx05-drive": {
+      "name": "Bateson Road, first driveway and bay",
+      "targets": [
+        "w161613793",
+        "w161613791",
+        "w161613789"
+      ],
+      "cameraBlock": "B322",
+      "note": "A closer pavement control looking across the two boundary treatments and forecourt.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [95.3,-1657.15],
+        "view": [89.96709417729029,-1666.7708167785333],
+        "heading": 331,
+        "pitch": 0.25,
+        "vfov": 62,
+        "zoom": 1.2770465623472063,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 11.492512153983114
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "cab647f84b7f3b2ced1a4a27171884c3813aa10e76663c6de5be764ad727764b",
+          "elevation": 9.872512153983113,
+          "at": "2026-12-29T12:34:08.454Z"
+        },
+        {
+          "version": "land146",
+          "sha256": "158d3347099511590b4754d5d4681fa89a54996f4a7527c77a3ffd8c4a111795",
+          "elevation": 9.872512153983113,
+          "at": "2026-12-29T12:49:02.286Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 11.492512153983114
+        },
+        {
+          "version": "land147",
+          "sha256": "cfbb34e1c7906129b76f51191deb77f076924fe7ab76db09920fdf4cf65f348e",
+          "elevation": 9.872512153983113,
+          "at": "2026-12-29T12:53:26.277Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 11.492512153983114
+        }
+      ],
+      "review": "kx05"
+    }
+  }
+}

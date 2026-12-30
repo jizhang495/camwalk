@@ -1,0 +1,53 @@
+{
+  "id": "commons-168714262",
+  "url": "https://commons.wikimedia.org/wiki/File:Hills_Rd_ahead_-_geograph.org.uk_-_7845225.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7845225"
+  ],
+  "page": 168714262,
+  "photographer": "N Chadwick",
+  "date": "2023-07-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "df20cf6a9901bbece3fce9954613215afa05e2cfb58b18353dd783699e4ce779",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Hills_Rd_ahead_-_geograph.org.uk_-_7845225.jpg/960px-Hills_Rd_ahead_-_geograph.org.uk_-_7845225.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "heldout-100/r-s01-support-2": {
+      "name": "Hills Road",
+      "targets": [
+        "w1431512971"
+      ],
+      "cameraBlock": "B709",
+      "note": "Supporting citation for Hills Road (r-s01). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s01",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1102.78,1279.2],
+        "view": [1107.43,1289.17],
+        "heading": 155,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.016186575889588
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "8032b8a72d8d101ee20a4c5c53173dedf308a40c7f868339b9c64be30b014c3c",
+          "elevation": 10.396186575889587,
+          "when": "2026-12-27T18:48:44.919Z"
+        }
+      ]
+    }
+  }
+}

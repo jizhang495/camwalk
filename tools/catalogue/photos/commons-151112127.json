@@ -1,0 +1,53 @@
+{
+  "id": "commons-151112127",
+  "url": "https://commons.wikimedia.org/wiki/File:On_Chesterton_Road_-_geograph.org.uk_-_6535748.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6535748"
+  ],
+  "page": 151112127,
+  "photographer": "John Sutton",
+  "date": "2020-07-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "c288efc35549894fe20b67153755cd2d52510c1e517fbcb32733c2a8e8bc2ed5",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/On_Chesterton_Road_-_geograph.org.uk_-_6535748.jpg/960px-On_Chesterton_Road_-_geograph.org.uk_-_6535748.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/r-n15-support-1": {
+      "name": "Chesterton Road footpath",
+      "targets": [
+        "w1426200767"
+      ],
+      "cameraBlock": "G067",
+      "note": "Supporting citation for Chesterton Road footpath (r-n15). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n15",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [161.51,-987.82],
+        "view": [170.83,-993.66],
+        "heading": 57.93,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.966097162365913
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "d7b55ba0bcd5591fd31d82c4c920ed3fac77e87505b797791e27a547054c7010",
+          "elevation": 2.346097162365913,
+          "when": "2026-12-27T18:44:47.019Z"
+        }
+      ]
+    }
+  }
+}

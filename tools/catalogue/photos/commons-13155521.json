@@ -1,0 +1,53 @@
+{
+  "id": "commons-13155521",
+  "url": "https://commons.wikimedia.org/wiki/File:Lawn_at_Trinity_College_-_geograph.org.uk_-_615912.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/615912"
+  ],
+  "page": 13155521,
+  "photographer": "Derek Harper",
+  "date": "2007-11-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "ba9016d4354f6b89f037f193cf48b1a8c7d5ae3920cbf56f875f773afaff29ec",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Lawn_at_Trinity_College_-_geograph.org.uk_-_615912.jpg",
+  "width": 640,
+  "height": 428,
+  "views": {
+    "heldout-100/h-w18-support-1": {
+      "name": "The Avenue",
+      "targets": [
+        "w218221811"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "Supporting citation for The Avenue (h-w18). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-w18",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-219.5,-293.21],
+        "view": [-230.43,-294.48],
+        "heading": 276.63,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 3.8503125776350506
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "b09e9ebdeac3d11ba8e7a391d882d78d34e38564fb50de2cfc149fa3fa09ad25",
+          "elevation": 2.2303125776350505,
+          "when": "2026-12-27T18:48:34.673Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "id": "commons-123086198",
+  "url": "https://commons.wikimedia.org/wiki/File:9_Trinity_Street,_Cambridge.jpg",
+  "page": 123086198,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "61857dbf12724b4618936185994aaaf817afae69f7a11f1f6eadc3b9e6ab26ac",
+  "repoPath": "client/public/trinity/9.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "collegelanes/ix-tr9": {
+      "name": "9 Trinity Street at Rose Crescent",
+      "targets": [
+        "w1288730364"
+      ],
+      "cameraBlock": "B495",
+      "note": "From the west pavement near No. 38, match the four window axes, white shop fascia and corner stack. The chamfer and Rose Crescent return spread farther right than in the portrait. Whistles is historical. Preserve the Astrid & Miyu arrival.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [44.15,-256.63],
+        "view": [54.22151668899575,-261.0531834218445],
+        "heading": 66.29,
+        "pitch": 0.2811,
+        "vfov": 68.55,
+        "zoom": 1.125914287089395,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.653402077064883
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "44b14b4cd3f7615f14560143e7f4245ed669cdb5f31083d6cebc33c9ed73d5eb",
+          "elevation": 4.033402077064883,
+          "at": "2026-12-29T08:01:05.336Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "423e6c07197f1a2a6b09deb2e55ee390d4af59ce505d470d1c03b4a5c70877fa",
+          "elevation": 4.033402077064883,
+          "at": "2026-12-29T08:32:45.896Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.653402077064883
+        },
+        {
+          "version": "land138",
+          "sha256": "2efef04e5a90e30c5c34bb1a1cb61f907a4d46365598565014721af15bccc95e",
+          "elevation": 4.033402077064883,
+          "at": "2026-12-29T08:56:28.052Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.653402077064883
+        }
+      ],
+      "review": "ix-tr9"
+    },
+    "collegelanes/ix-tr9-4x": {
+      "name": "9 Trinity Street at Rose Crescent · Corner glazing and entrance · 4×",
+      "targets": [
+        "w1288730364"
+      ],
+      "cameraBlock": "B495",
+      "note": "Check the projecting transom, panelling, dark kickplate, angled reveal and stair rail against the right side of the original. The game’s arrival looks towards the centre of the west wall. Keep its walking approach independent of the historical signage.",
+      "parent": "ix-tr9",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [44.15,-256.63],
+        "view": [54.78407578544626,-259.44361550134084],
+        "heading": 75.18,
+        "pitch": 0.0808,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.653402077064883
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "188b98483a9e1c2b0afede948ad61e42f4d163096d87d0e2dcac03ed40a48fa7",
+          "elevation": 4.033402077064883,
+          "at": "2026-12-29T08:01:21.943Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "eaa31e7489d9e3226b7ba52ec633aa64de7d117c24f1342015b61ea50cab7eff",
+          "elevation": 4.033402077064883,
+          "at": "2026-12-29T08:33:01.197Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.653402077064883
+        },
+        {
+          "version": "land138",
+          "sha256": "bee84ec927f7fbeb51d20f4dfd1b40d998859c744248b07518d6ddc3e88530c0",
+          "elevation": 4.033402077064883,
+          "at": "2026-12-29T08:56:40.735Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.653402077064883
+        }
+      ],
+      "review": "ix-tr9"
+    },
+    "collegelanes/ix-tr9-upper": {
+      "name": "9 Trinity Street at Rose Crescent · First floor third sash from left · 4×",
+      "targets": [
+        "w1288730364"
+      ],
+      "cameraBlock": "B495",
+      "note": "Same eye as ix-tr9. Compare the light bars, stepped meeting rail, worn ledge and warm opposite-wall reflection on the third first-floor sash near (359,575) in 9.jpg. Approximate source crop x214–503, y380–758. The corner sign partly covers the next window.",
+      "parent": "ix-tr9",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [44.15,-256.63],
+        "view": [53.52904180789501,-262.3774842118754],
+        "heading": 58.5,
+        "pitch": 0.3472,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.653402077064883
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "a2da98ac67a2f9df240353aa1df0975946baeddc4826090fae91569e591f11b8",
+          "elevation": 4.033402077064883,
+          "at": "2026-12-29T08:01:46.593Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "cf151c8a1b7f6e8c3e9dbc4fb2307d1abcc36d474fb202d3977b8129f9179108",
+          "elevation": 4.033402077064883,
+          "at": "2026-12-29T08:33:27.053Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.653402077064883
+        },
+        {
+          "version": "land138",
+          "sha256": "e81456565f757c2c702efab036c10ec888b4589ef54500007fc96900df5041df",
+          "elevation": 4.033402077064883,
+          "at": "2026-12-29T08:57:05.091Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.653402077064883
+        }
+      ],
+      "review": "ix-tr9"
+    },
+    "collegelanes/ix-tr9-side": {
+      "name": "9 Trinity Street · Rose Crescent return and corner entrance",
+      "targets": [
+        "w1288730364"
+      ],
+      "cameraBlock": "B509-U1",
+      "note": "Supplementary angle 1.63 m south of ix-tr9 on the same pavement. Fit to the chamfered entrance and square soffit rather than the flat plate. The far end of the return may be lower on screen. Whistles is historical.",
+      "parent": "ix-tr9",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [44.07,-255],
+        "view": [53.891904100944615,-259.95279717249224],
+        "heading": 63.24,
+        "pitch": 0.299,
+        "vfov": 69.62,
+        "zoom": 1.1036277803596188,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.663256620048118
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "86c8d60789d931cdfa853e3586629fdfae6a10666b894c9bdc9d9f14822c1512",
+          "elevation": 4.043256620048118,
+          "at": "2026-12-29T08:06:03.683Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "8417989d7a45e7d623c63de58f9eea95eb0e7ad8523f8b7384298a7fa3e0e845",
+          "elevation": 4.043256620048118,
+          "at": "2026-12-29T08:38:27.930Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.663256620048118
+        },
+        {
+          "version": "land138",
+          "sha256": "076a36a24fac784b248aeaa1852d12f1b9eb3aa4023466692578538c02421a49",
+          "elevation": 4.043256620048118,
+          "at": "2026-12-29T09:00:27.277Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.663256620048118
+        }
+      ],
+      "review": "ix-tr9"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "commons-116937671",
+  "url": "https://commons.wikimedia.org/wiki/File:Coleridge_Road,_signs_of_spring_-_geograph.org.uk_-_3375968.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3375968"
+  ],
+  "page": 116937671,
+  "photographer": "John Sutton",
+  "date": "2013-03-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "4e5dcf21e2c3a78dfa1951f8aca5412b3d001ebbdd79a12368fe67a61f1637f9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Coleridge_Road%2C_signs_of_spring_-_geograph.org.uk_-_3375968.jpg",
+  "inferred": true,
+  "width": 640,
+  "height": 472,
+  "views": {
+    "horizon/coleridge-concrete-support": {
+      "name": "Coleridge Road · concrete on Nos 135–137 · coleridge-concrete",
+      "targets": [
+        "w3301612",
+        "w170450272"
+      ],
+      "cameraBlock": "B720",
+      "fit": "context",
+      "note": "Oblique view of Nos 131–137 at right. Limited concrete roof detail.",
+      "role": "support",
+      "primary": "coleridge-concrete",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/3375968"
+      },
+      "camera": {
+        "pos": [1972,1332],
+        "view": [1993,1336.6],
+        "heading": 102.3553598650833,
+        "pitch": 0.25,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1920,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 11.24500798225403,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "92af2deafa257eedf145cd0050d436cc5fbd594a98fefeef51c85c77b6a1bcba",
+          "elevation": 9.62500798225403,
+          "status": "local",
+          "far": 310,
+          "fog": 308
+        },
+        {
+          "version": "vantage",
+          "sha256": "84fc715147709a8a262dd6b5cc61b0ff37cffea21c9c961f75830efdbe978093",
+          "elevation": 9.62500798225403,
+          "status": "local",
+          "far": 1560,
+          "fog": 1540
+        }
+      ]
+    }
+  }
+}

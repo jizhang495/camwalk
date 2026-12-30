@@ -1,0 +1,232 @@
+{
+  "id": "commons-157750504",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_College_-_geograph.org.uk_-_7199990.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7199990"
+  ],
+  "page": 157750504,
+  "photographer": "N Chadwick",
+  "date": "2021-12-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "fc990322e9613beb075777259073f43b4da988d2c0bb9b6aa56f104acf0c56ab",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/cd/St_Andrew%27s_College_-_geograph.org.uk_-_7199990.jpg",
+  "width": 1024,
+  "height": 685,
+  "views": {
+    "cambridgewalks/jx13": {
+      "name": "Devonshire House, 89 Regent Street, as St Andrew’s College in 2021",
+      "targets": [
+        "w137151173"
+      ],
+      "cameraBlock": "B600-04",
+      "note": "From the west pavement of Regent Street, square to No. 89. Fit the five bays, eaves, arched door and railings. Historical college branding predates the later Cardiff Sixth Form College record. Separate subject from ix03.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [624.5,445.85],
+        "view": [634.2897157582172,440.83387944988215],
+        "heading": 62.87,
+        "pitch": 0.2528,
+        "vfov": 54.24,
+        "zoom": 1.4981985924323868,
+        "viewSize": [1024,685],
+        "eyeHeight": 1.62,
+        "eyeY": 8.21733069062233
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "54a92dc9eed67c49d54a71f3ae9ee5f9d331b76e45ffcad2c292aa3c27f8a6a7",
+          "elevation": 6.5973306906223295,
+          "at": "2026-12-29T09:20:28.398Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "0d3cb34fb1388bf37e6a49fa144f69df77d22d7a9fb369465e38815a817e60c8",
+          "elevation": 6.5973306906223295,
+          "at": "2026-12-29T10:24:06.447Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 8.21733069062233
+        }
+      ],
+      "review": "jx13"
+    },
+    "cambridgewalks/jx13-4x": {
+      "name": "Devonshire House, No. 89 doorway and lower sashes, 4×",
+      "targets": [
+        "w137151173"
+      ],
+      "cameraBlock": "B600-04",
+      "note": "Same stance and photograph. Compare the blue paired leaves, fanlight, jambs, flanking globes, frosted windows and rails. The lowest step may crop. Historic signage is evidence of the 2021 date only.",
+      "parent": "jx13",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [624.5,445.85],
+        "view": [634.3071656442158,440.8680824949712],
+        "heading": 63.07,
+        "pitch": 0.0406,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,685],
+        "eyeHeight": 1.62,
+        "eyeY": 8.21733069062233
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "b4bff01b176081e8182af7e89d7ab043009388e8edbae6d8beff8445fb4ad3b5",
+          "elevation": 6.5973306906223295,
+          "at": "2026-12-29T09:20:42.195Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "8851fad823f5efb5421a6e5c753841d7b25948608b1d063bfdbb2b851353575a",
+          "elevation": 6.5973306906223295,
+          "at": "2026-12-29T10:24:07.341Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 8.21733069062233
+        }
+      ],
+      "review": "jx13"
+    },
+    "streets-k/kx-devon": {
+      "name": "Devonshire House, 89 Regent Street, as St Andrew’s College in 2021",
+      "targets": [
+        "w137151173"
+      ],
+      "cameraBlock": "B600-04",
+      "note": "From the west pavement of Regent Street, square to No. 89. Fit the five bays, eaves, arched door and railings. Historical college branding predates the later Cardiff Sixth Form College record. Separate subject from ix03.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [624.5,445.85],
+        "view": [634.2897157582172,440.83387944988215],
+        "heading": 62.87,
+        "pitch": 0.2528,
+        "vfov": 54.24,
+        "zoom": 1.4981985924323868,
+        "viewSize": [1024,685],
+        "eyeHeight": 1.62,
+        "eyeY": 8.21733069062233
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "0d3cb34fb1388bf37e6a49fa144f69df77d22d7a9fb369465e38815a817e60c8",
+          "elevation": 6.5973306906223295,
+          "at": "2026-12-29T12:02:18.209Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "ab6c86038729864c84b005b49a893a355ff0244874185a5e890e1b4cf833fdc8",
+          "elevation": 6.5973306906223295,
+          "at": "2026-12-29T12:28:23.503Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 8.21733069062233
+        },
+        {
+          "version": "land146",
+          "sha256": "4d40e1cd6ed79b426bcce4bae8c3c7e9c0e8b93eb39e8a23996eba6b97fba01d",
+          "elevation": 6.5973306906223295,
+          "at": "2026-12-29T12:44:48.744Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 8.21733069062233
+        }
+      ],
+      "review": "kx-devon"
+    },
+    "streets-k/kx-devon-4x": {
+      "name": "Devonshire House, No. 89 doorway and lower sashes, 4×",
+      "targets": [
+        "w137151173"
+      ],
+      "cameraBlock": "B600-04",
+      "note": "Same stance and photograph. Compare the blue paired leaves, fanlight, jambs, flanking globes, frosted windows and rails. The lowest step may crop. Historic signage is evidence of the 2021 date only.",
+      "parent": "kx-devon",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [624.5,445.85],
+        "view": [634.3071656442158,440.8680824949712],
+        "heading": 63.07,
+        "pitch": 0.0406,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,685],
+        "eyeHeight": 1.62,
+        "eyeY": 8.21733069062233
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "8851fad823f5efb5421a6e5c753841d7b25948608b1d063bfdbb2b851353575a",
+          "elevation": 6.5973306906223295,
+          "at": "2026-12-29T12:02:19.477Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "b59998f89c6f41bee6b85e83ed69a2c920b21ba1604a0e6a43084ab1fec644e4",
+          "elevation": 6.5973306906223295,
+          "at": "2026-12-29T12:28:24.441Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 8.21733069062233
+        },
+        {
+          "version": "land146",
+          "sha256": "0ba39c9d8589c8962dc8808553647558e106144cb92d6799965dda847699daee",
+          "elevation": 6.5973306906223295,
+          "at": "2026-12-29T12:44:49.688Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 8.21733069062233
+        }
+      ],
+      "review": "kx-devon"
+    },
+    "streets-k/kx-devon-side": {
+      "name": "Devonshire House, oblique view across the area rails",
+      "targets": [
+        "w137151173"
+      ],
+      "cameraBlock": "B604",
+      "note": "Near pavement, looking north across the area railing towards No. 89. Inspect stepped arch profiles, seams and lamp clearance. This angle has no matching photograph.",
+      "parent": "kx-devon",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [635.24,445.25],
+        "view": [636.9607791154425,434.3854282534535],
+        "heading": 9,
+        "pitch": 0.385,
+        "vfov": 29,
+        "zoom": 2.9670333124874526,
+        "viewSize": [1024,685],
+        "eyeHeight": 1.62,
+        "eyeY": 8.065220350694133
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "ce6b2e8576ba3343a46ccd7149fa6dedc8fd04e1e873f2a3572e6093c33e140c",
+          "elevation": 6.445220350694133,
+          "at": "2026-12-29T12:02:32.342Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "4e3bf5ffc177382fa33fae3a8a2f9c9e045be565b2c36484a94993751b06ae1c",
+          "elevation": 6.445220350694133,
+          "at": "2026-12-29T12:28:37.587Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 8.065220350694133
+        },
+        {
+          "version": "land146",
+          "sha256": "bf7b1aa87bbaa89a4a598c837aecfc654bd5cab622c2d6c3deb38f02a08b7b58",
+          "elevation": 6.445220350694133,
+          "at": "2026-12-29T12:45:02.512Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 8.065220350694133
+        }
+      ],
+      "review": "kx-devon"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "geograph-7058834",
+  "url": "https://www.geograph.org.uk/photo/7058834",
+  "photographer": "John Sutton",
+  "date": "2022-01-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "views": {
+    "pilot/parade": {
+      "name": "King’s Parade · starting view",
+      "targets": [
+        "w3993048"
+      ],
+      "cameraBlock": "B504-04",
+      "fit": "approximate",
+      "note": "North from the game spawn, using the approximate camera grid from the 2022 photograph.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.45,-10],
+        "view": [3.5381815206290486,-21.846727400507525],
+        "heading": 350.83267527790684,
+        "pitch": -0.025,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.541568156480789,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f9d352517a6c784d35b36d47580789a4e9eb531dad34edf37957c8c9da72938b",
+          "elevation": 4.921568156480789,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "50267cbc875fd3cadde18e15226b23d475fb9b9d47969c39c9836c940f1b04cf",
+          "elevation": 4.921568156480789,
+          "status": "local"
+        }
+      ]
+    },
+    "pilot/parade-paving": {
+      "name": "Yorkstone",
+      "targets": [
+        "w3993048"
+      ],
+      "cameraBlock": "B504-04",
+      "fit": "approximate",
+      "note": "Downward variant on the spawn sightline for paving.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.45,-10],
+        "view": [3.538,-21.84],
+        "heading": 350.8266989020354,
+        "pitch": -0.6,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.541568156480789,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ce2682a5401d9521ca838dfc1ead3472eb7363fa128db0aa262bf7d12ec0e8a2",
+          "elevation": 4.921568156480789,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "3cfffb4e41beb8d85a801d0be41359c44f9728ecb76c13a2447d2b94c8c4413d",
+          "elevation": 4.921568156480789,
+          "status": "local"
+        }
+      ]
+    },
+    "pilot/parade-4": {
+      "name": "Yorkstone joint",
+      "targets": [
+        "w3993048"
+      ],
+      "cameraBlock": "B504-04",
+      "fit": "approximate",
+      "note": "Detail from the spawn sightline.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [5.45,-10],
+        "view": [3.538,-21.84],
+        "heading": 350.8266989020354,
+        "pitch": -0.68,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.541568156480789,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3a1883e33922d7cc50f6d7937ff9c3b53ecb4f9fee3221296a419f64ddc3dd7a",
+          "elevation": 4.921568156480789,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "3a1883e33922d7cc50f6d7937ff9c3b53ecb4f9fee3221296a419f64ddc3dd7a",
+          "elevation": 4.921568156480789,
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

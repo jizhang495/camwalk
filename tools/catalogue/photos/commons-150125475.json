@@ -1,0 +1,53 @@
+{
+  "id": "commons-150125475",
+  "url": "https://commons.wikimedia.org/wiki/File:Empty_Cambridge,_Tenison_Road_-_geograph.org.uk_-_6456051.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6456051"
+  ],
+  "page": 150125475,
+  "photographer": "John Sutton",
+  "date": "2020-04-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "21bcae42b9876735e607e0e78bcad5db0543d699341e56acaf8acfafb316453d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Empty_Cambridge%2C_Tenison_Road_-_geograph.org.uk_-_6456051.jpg/960px-Empty_Cambridge%2C_Tenison_Road_-_geograph.org.uk_-_6456051.jpg",
+  "width": 960,
+  "height": 768,
+  "views": {
+    "heldout-100/r-e19-support-1": {
+      "name": "Tenison Road",
+      "targets": [
+        "w143954797"
+      ],
+      "cameraBlock": "B633",
+      "note": "Supporting citation for Tenison Road (r-e19). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e19",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1226.26,652.22],
+        "view": [1222.15,662.42],
+        "heading": 201.95,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.432259175777435
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "b51df3c36fb7d1410799930c0d549d6dc44210ee66e9812cf4ef906f1418f223",
+          "elevation": 9.812259175777434,
+          "when": "2026-12-27T18:46:50.002Z"
+        }
+      ]
+    }
+  }
+}

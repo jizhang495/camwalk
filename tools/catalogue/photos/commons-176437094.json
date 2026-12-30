@@ -1,0 +1,105 @@
+{
+  "id": "commons-176437094",
+  "url": "https://commons.wikimedia.org/wiki/File:Oldham_Hall,_Lady_Margaret_Road_-_geograph.org.uk_-_8138637.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8138637"
+  ],
+  "page": 176437094,
+  "photographer": "Stephen Craven",
+  "date": "2025-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "079bdb6178bc9f653279ef82d905f4de00922332b99e650600b38405467429ed",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Oldham_Hall%2C_Lady_Margaret_Road_-_geograph.org.uk_-_8138637.jpg/960px-Oldham_Hall%2C_Lady_Margaret_Road_-_geograph.org.uk_-_8138637.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "cambridgewalks/jx-oldham": {
+      "name": "Lucy Cavendish College, daylight view across Lady Margaret Road",
+      "targets": [
+        "w130068004",
+        "w151911580",
+        "w1587152504",
+        "w3792616",
+        "w3994553",
+        "w151911610",
+        "w151911615"
+      ],
+      "cameraBlock": "B430",
+      "note": "Daylight detail control for jx12, from the east footway. Estimate the view from the offset gable, paired high window, angled stair glass and clerestory. The catalogue pin falls on the carriageway. Check the broad louvred flue, setback of the descending street roof, oak framing and permanent ground features against both dates.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-443.54,-792.62],
+        "view": [-454.25155586449506,-790.1174870706025],
+        "heading": 256.85,
+        "pitch": 0.0681,
+        "vfov": 33.07,
+        "zoom": 2.5846535712027885,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.374662437105947
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "d9f991974e9a0844e0c19b49533c37d53aec4073ee1dbced89cb0a4a327570f5",
+          "elevation": 6.754662437105947,
+          "at": "2026-12-29T09:19:46.553Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "0b973f95b3dada4cec185851f7e876d617dfb3826d96aa884d6514716ad4cb61",
+          "elevation": 6.754662437105947,
+          "at": "2026-12-29T10:22:20.770Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 8.374662437105947
+        }
+      ],
+      "review": "jx-oldham"
+    },
+    "cambridgewalks/jx-oldham-4x": {
+      "name": "Oldham Hall, vented chimney and set-back roof over the reception, 4×",
+      "targets": [
+        "w130068004",
+        "w151911580",
+        "w1587152504",
+        "w3792616",
+        "w3994553",
+        "w151911610",
+        "w151911615"
+      ],
+      "cameraBlock": "B430",
+      "note": "Daylight detail from the same position. Includes the upper stack and white fascia, the recessed street roof joint, pale sill and exposed oak clerestory. The original jx12-4x remains the check on the lower screen and corner planting.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-443.54,-792.62],
+        "view": [-453.83530329090183,-788.7461478928143],
+        "heading": 249.38,
+        "pitch": 0.1312,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.374662437105947
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "8c2e8a25b87ce7f0555d889aa25585282b90fc9439466926ed5718446c9d315b",
+          "elevation": 6.754662437105947,
+          "at": "2026-12-29T09:20:00.539Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "153677a414fe2f81f1af07755dbb61ceb2cd7175205f69be9a56e328d1d6292a",
+          "elevation": 6.754662437105947,
+          "at": "2026-12-29T10:22:21.633Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 8.374662437105947
+        }
+      ],
+      "review": "jx-oldham"
+    }
+  }
+}

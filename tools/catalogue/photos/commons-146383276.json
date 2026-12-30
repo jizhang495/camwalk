@@ -1,0 +1,171 @@
+{
+  "id": "commons-146383276",
+  "url": "https://commons.wikimedia.org/wiki/File:4,_4A_And_5,_King%27s_Parade.jpg",
+  "page": 146383276,
+  "photographer": "The wub",
+  "date": "2024-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "a0822a1dd0ec8444edd530350dc568fb820a7ee47d48601990077c22f19e8c46",
+  "repoPath": "client/public/parade-photo/5.jpg",
+  "width": 960,
+  "height": 1276,
+  "views": {
+    "finishes/xb-join": {
+      "name": "Inner Space and Nomads looking north towards the bend, King’s Parade",
+      "targets": [
+        "w134519870",
+        "w134519868"
+      ],
+      "cameraBlock": "B504-04",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-7,-4.58],
+        "view": [2.99278755339685,-9.178281952281418],
+        "heading": 65.29,
+        "pitch": 0.19536,
+        "vfov": 48.71,
+        "zoom": 1.6951005120413274,
+        "viewSize": [960,1276],
+        "eyeHeight": 1.62,
+        "eyeY": 6.313766827583313
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "7a287c8ba4d3545e86bc98487f11af43a454d008f09abbe2a497057b4264e707",
+          "elevation": 4.693766827583313,
+          "at": "2026-12-29T02:42:36.100Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "5e8793d42ffb4759cfb119efa3422f96f3a97f5173f7c3d4727e419ca42f666f",
+          "elevation": 4.693766827583313,
+          "at": "2026-12-29T03:07:03.550Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "71712e4c350426896ff6ff028aa052de440bdc8ca1b5da737e2b28e493d6aa31",
+          "elevation": 4.693766827583313,
+          "at": "2026-12-29T03:13:35.493Z"
+        }
+      ],
+      "review": "xb-inner"
+    },
+    "highstreets/hu-parade": {
+      "name": "King’s Parade, Nomads and the Copper Kettle windows at the bend",
+      "targets": [
+        "w134519868",
+        "w134519870"
+      ],
+      "cameraBlock": "B504-04",
+      "note": "Supplementary view from the street side of the low lawn wall. Match the blue Nomads fascia, striped blinds and four upper sash axes. The mapped bend compresses the left shop, and the wide lens increases upper convergence. The narrow No. 5 portion of the adjacent No. 6 shell is the only part of w134519870 under review. Compare the pale fourth-storey brick band above the two shops.",
+      "optics": "Optics",
+      "source": {
+        "date": "2024-03-14"
+      },
+      "camera": {
+        "pos": [1.92,-8.01],
+        "view": [11.777093801728556,-12.892386894125096],
+        "heading": 63.65,
+        "pitch": 0.368,
+        "vfov": 82.85,
+        "zoom": 0.8695964300467868,
+        "viewSize": [960,1276],
+        "eyeHeight": 1.62,
+        "eyeY": 6.468089699745178
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "e713bc48416dbe2a9a07e8eebf8c13a0e99a3dbc9af8fe2599e18c98016246ed",
+          "elevation": 4.848089699745178,
+          "at": "2026-12-29T06:31:12.531Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "cc979f6650a3f3b80938955e05871effd8bc588dbe4b554e5cc2a03eb0d3215c",
+          "elevation": 4.848089699745178,
+          "at": "2026-12-29T06:59:46.413Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 6.468089699745178
+        },
+        {
+          "version": "land133",
+          "sha256": "b7259a05422f6024e53414dde7becf811384923fd27f30ca4ee30ebd97b55751",
+          "elevation": 4.848089699745178,
+          "at": "2026-12-29T07:21:32.702Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 6.468089699745178
+        },
+        {
+          "version": "land134",
+          "sha256": "dce123f766449c5ca5a83398479d4e02e18b35163552aefb760158c95f5a6ab6",
+          "elevation": 4.848089699745178,
+          "at": "2026-12-29T07:37:44.345Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 6.468089699745178
+        }
+      ],
+      "review": "hu-parade"
+    },
+    "highstreets/hu-parade-4x": {
+      "name": "King’s Parade, Nomads display and north café window at 4×",
+      "targets": [
+        "w134519868",
+        "w134519870"
+      ],
+      "cameraBlock": "B504-04",
+      "note": "Turn left from hu-parade towards the corner between the two shopfronts. Compare the patterned fringe, blue fascia, guard, painted returns, narrow scalloped blind and glazing. The threshold and the outer café display fall outside this tighter field.",
+      "parent": "hu-parade",
+      "control": true,
+      "optics": "Optics",
+      "source": {
+        "date": "2024-03-14"
+      },
+      "camera": {
+        "pos": [1.92,-8.01],
+        "view": [9.958340941092727,-15.518999594803057],
+        "heading": 46.95,
+        "pitch": 0.113,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1276],
+        "eyeHeight": 1.62,
+        "eyeY": 6.468089699745178
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "5ed140098ee521603e0fc67ec7f34d19b30762b36074ed08e104e733096402ee",
+          "elevation": 4.848089699745178,
+          "at": "2026-12-29T06:31:25.259Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "c05055e10f5f7e16a119d59b9aad715c5e6f62d3b645813a344d9dcdc7f4424e",
+          "elevation": 4.848089699745178,
+          "at": "2026-12-29T06:59:58.268Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 6.468089699745178
+        },
+        {
+          "version": "land133",
+          "sha256": "49bde162c0489bb1aad81c616f7b7f67b03e8326ff05cbd8c132f7c52bb9d6b4",
+          "elevation": 4.848089699745178,
+          "at": "2026-12-29T07:21:33.722Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 6.468089699745178
+        },
+        {
+          "version": "land134",
+          "sha256": "3051833c400f1197bd578d74c6ac6030edbcf9bb9cba8db9d6abb19e1056302c",
+          "elevation": 4.848089699745178,
+          "at": "2026-12-29T07:37:45.345Z",
+          "script": "0dbb4a46b472ae4f2696bbe048d7fa3ecce3516a7d7437ec52f08fe4c2a6f4f2",
+          "lockedEye": 6.468089699745178
+        }
+      ],
+      "review": "hu-parade"
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "id": "commons-168714047",
+  "url": "https://commons.wikimedia.org/wiki/File:Devonshire_Road_-_geograph.org.uk_-_7845198.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7845198"
+  ],
+  "page": 168714047,
+  "photographer": "N Chadwick",
+  "date": "2023-07-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "8643059048599bc9f56ef06896938d69bb473d4d0cf1a11e6d82abc51c98d44e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Devonshire_Road_-_geograph.org.uk_-_7845198.jpg/960px-Devonshire_Road_-_geograph.org.uk_-_7845198.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "courts/ct14": {
+      "name": "Devonshire Road, west terrace opposite Angus Close",
+      "targets": [
+        "w134666152",
+        "w134666137",
+        "w3217814"
+      ],
+      "cameraBlock": "B690",
+      "note": "South-southwest from the east pavement. The pin lies inside a house. Fit the near east kerb, line of paired upstairs windows and white gable break on the far side of the speed cushion. The photograph is already a long-lens view. The north end of w134666152 is the likely foreground, with w134666137 possibly clipping the right edge. The exact white dormer unit remains uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1445.22,710.25],
+        "view": [1440.2689171485883,720.0727683775225],
+        "heading": 206.75,
+        "pitch": -0.0053,
+        "vfov": 23.37,
+        "zoom": 3.7101730921185703,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 11.859527576430168
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "2cb742cf4e8ae31de6ebde3262529cb005c4295e26fc65ef4cf17fd16e5e652e",
+          "elevation": 10.239527576430167,
+          "at": "2026-12-29T05:25:14.827Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "3e6ff9c8598b241780fc3c29105b749a9a4fed9316e20b40a70d75d755ccb663",
+          "elevation": 10.239527576430167,
+          "at": "2026-12-29T05:49:16.746Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 11.859527576430168
+        },
+        {
+          "version": "land130",
+          "sha256": "8a9f5721717fb45e0be2b50c981b1b686b816f35dd17af980818ea4ad718b64c",
+          "elevation": 10.239527576430167,
+          "at": "2026-12-29T06:05:58.357Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 11.859527576430168
+        },
+        {
+          "version": "land131",
+          "sha256": "d9cd3d9e3cf49c12a7801929c9262c9bb9163c63a9f163bc26e60f25072f5761",
+          "elevation": 10.239527576430167,
+          "at": "2026-12-29T06:19:18.491Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 11.859527576430168
+        }
+      ],
+      "review": "ct14"
+    },
+    "courts/ct14-4x": {
+      "name": "Devonshire Road, paired doors and canted bays, 4×",
+      "targets": [
+        "w134666152",
+        "w134666137",
+        "w3217814"
+      ],
+      "cameraBlock": "B690",
+      "note": "Same eye as ct14. Centre the nearer stock-brick houses around (745, 226) in the source. Check the pale lintels, sash pairs, eaves, slate bay roofs and paired red doors above the parked cars. Similar magnification to the original. The control extends to the right of the photograph.",
+      "parent": "ct14",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1445.22,710.25],
+        "view": [1438.6846683080776,719.098131987971],
+        "heading": 216.45,
+        "pitch": 0.0548,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 11.859527576430168
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "49afb8bcb7be51b76dcc20f0f23389b75ab2a1a974526628f31762cca459e043",
+          "elevation": 10.239527576430167,
+          "at": "2026-12-29T05:25:15.843Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "5de7a7bbfb46ead3adccc4f950e509c37691561baa77a26e1e21043d68073779",
+          "elevation": 10.239527576430167,
+          "at": "2026-12-29T05:49:31.818Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 11.859527576430168
+        },
+        {
+          "version": "land130",
+          "sha256": "13425f52434f3843dcde2bd4459b375821eb917a78ede9c66ac2aebd2424bd2c",
+          "elevation": 10.239527576430167,
+          "at": "2026-12-29T06:05:59.287Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 11.859527576430168
+        },
+        {
+          "version": "land131",
+          "sha256": "04d4f44ef54c12efdf65571f3161a5751a51b82801a0620abf97adb1bbbc9f9d",
+          "elevation": 10.239527576430167,
+          "at": "2026-12-29T06:19:19.391Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 11.859527576430168
+        }
+      ],
+      "review": "ct14"
+    },
+    "courts/ct14-fit": {
+      "name": "Devonshire Road, west row and north pair, second fit",
+      "targets": [
+        "w134666152",
+        "w3217814"
+      ],
+      "cameraBlock": "B690",
+      "note": "Keep the original lens, direction and walking height, moving 4.1 m south on the east pavement. Fit the red pair near x840 and x885, white break near x433 and stacks near x600 and x710. Compare the photographed hipped bays, canted splays and paired lintel. Keep ct14 and ct14-4x as the fixed comparisons.",
+      "parent": "ct14",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1444.4,714.29],
+        "view": [1439.4489171485884,724.1127683775225],
+        "heading": 206.75,
+        "pitch": -0.0053,
+        "vfov": 23.37,
+        "zoom": 3.7101730921185703,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 11.864361580406374
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "518d98dcfaa6400bf1b5d45debcd10b3d23df447c52c76c0431a9f70acd720ff",
+          "elevation": 10.244361580406373,
+          "at": "2026-12-29T05:32:56.399Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "3955c29379d73627088afd6b8beb4881bfa40651e47ec9ed839ac7813a5b407a",
+          "elevation": 10.244361580406373,
+          "at": "2026-12-29T05:54:28.067Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 11.864361580406374
+        },
+        {
+          "version": "land130",
+          "sha256": "84cf1fb60b805659c14496974caae55a03e88433504c8acd605387c8d186a402",
+          "elevation": 10.244361580406373,
+          "at": "2026-12-29T06:10:31.523Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 11.864361580406374
+        },
+        {
+          "version": "land131",
+          "sha256": "b9a8c6a1955597fc9fcbe3497523b3ccdcce853248083fcbb4410a404eb67569",
+          "elevation": 10.244361580406373,
+          "at": "2026-12-29T06:19:45.124Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 11.864361580406374
+        }
+      ],
+      "review": "ct14-fit"
+    }
+  }
+}

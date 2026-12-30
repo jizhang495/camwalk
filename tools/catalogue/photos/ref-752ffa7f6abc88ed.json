@@ -1,0 +1,45 @@
+{
+  "id": "ref-752ffa7f6abc88ed",
+  "url": "https://www.theedkins.co.uk/jo/gwydir/tour.htm",
+  "photographer": "Jo Edkins",
+  "views": {
+    "pilot/gw-04": {
+      "name": "Across to south",
+      "targets": [
+        "w1113762764"
+      ],
+      "cameraBlock": "B586",
+      "fit": "approximate",
+      "note": "Fourth southbound street tour view towards Dale’s Brewery. Undated.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1463.98,352.38],
+        "view": [1461.54,363.11],
+        "heading": 192.81118974762418,
+        "pitch": -0.13,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.197432165145877,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e7366c100e89fce35eeb795c1276ff60ae1960ebc7ea8603290f2ca91b25228b",
+          "elevation": 9.577432165145876,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "66714dc41cd4b2515f271221daaa5717f82c82a17753bf318befa8996736bddd",
+          "elevation": 9.577432165145876,
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

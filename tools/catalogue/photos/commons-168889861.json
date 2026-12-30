@@ -1,0 +1,112 @@
+{
+  "id": "commons-168889861",
+  "url": "https://commons.wikimedia.org/wiki/File:New_Museums_Site_-_geograph.org.uk_-_7857163.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7857163"
+  ],
+  "page": 168889861,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "b8a091f5335ca50802a5ae8acf171a89ac9c6bf287f2abee5f9c9bd8443cfe6a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/New_Museums_Site_-_geograph.org.uk_-_7857163.jpg/960px-New_Museums_Site_-_geograph.org.uk_-_7857163.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "courts/ct02": {
+      "name": "New Museums Site, Zoology Building at Corn Exchange Street",
+      "targets": [
+        "w131662340",
+        "w40939407",
+        "w3993066",
+        "w3993051"
+      ],
+      "cameraBlock": "B600-02",
+      "note": "Facing north across Downing Street from the pavement just outside the Haddon gates w131636315. The photograph pin falls inside w28343062 about 45 m away. Fit the two-light chamfer, five bays west of it, high crest and background Hilton arches. The left wall and door position remain uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [266.89,114.61],
+        "view": [265.8299637965234,103.66119535075546],
+        "heading": 354.47,
+        "pitch": 0.3083,
+        "vfov": 58.45,
+        "zoom": 1.3715643598873597,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 6.797777853382001
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "f79efcac803759883c0528f54732990fe5fba3022a7b41e76fd25ed90df260c3",
+          "elevation": 5.1777778533820005,
+          "at": "2026-12-29T05:20:55.446Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "fd189d69bba2739ef090a89c76a4f35e69cc275333169ac841aa18ea51e3ae3c",
+          "elevation": 5.1777778533820005,
+          "at": "2026-12-29T05:42:38.122Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 6.797777853382001
+        },
+        {
+          "version": "land130",
+          "sha256": "2720053675abc37644fc914e9977634b2e7dfd0264e020f1c01ec7a14f95690b",
+          "elevation": 5.1777778533820005,
+          "at": "2026-12-29T06:01:13.867Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 6.797777853382001
+        }
+      ],
+      "review": "ct02"
+    },
+    "courts/ct02-4x": {
+      "name": "Zoology Building, chamfered corner and rusticated lights · 4×",
+      "targets": [
+        "w131662340"
+      ],
+      "cameraBlock": "B600-02",
+      "fit": "control",
+      "note": "Same eye as ct02. Aim near (622, 419) in the 960 × 641 photograph. Inspect the pair of deeply jointed lintels, twin lights, stone mullions, dark glazing bars, sill projection and corner joint against the plainer adjoining bay.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [266.89,114.61],
+        "view": [268.4817176204636,103.7257712713897],
+        "heading": 8.32,
+        "pitch": 0.1341,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 6.797777853382001
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "a2a542a2a2e9462ad6d33473df81465716b14ce297b7cc4a48c8d4a16b89494a",
+          "elevation": 5.1777778533820005,
+          "at": "2026-12-29T05:20:56.356Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "ff1fef8035dc07e1a0a493dc36fd97e97fc9660b9aad83a2f615555d45416944",
+          "elevation": 5.1777778533820005,
+          "at": "2026-12-29T05:42:51.929Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 6.797777853382001
+        },
+        {
+          "version": "land130",
+          "sha256": "40b07d0d920cfaa8a84d5b548699be8ee2f8a6f60295346178a1266292c7bd7a",
+          "elevation": 5.1777778533820005,
+          "at": "2026-12-29T06:01:27.260Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 6.797777853382001
+        }
+      ],
+      "review": "ct02"
+    }
+  }
+}

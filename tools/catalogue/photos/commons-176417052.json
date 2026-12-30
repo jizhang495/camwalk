@@ -1,0 +1,115 @@
+{
+  "id": "commons-176417052",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Cherry_Hinton_Road_end_of_Lichfield_Road_-_geograph.org.uk_-_8136031.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8136031"
+  ],
+  "page": 176417052,
+  "photographer": "John Sutton",
+  "date": "2025-08-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "7459b0f9a3e439762237f1f454b8da5cdc3813e44223729f67f8d99eff014d03",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/51/The_Cherry_Hinton_Road_end_of_Lichfield_Road_-_geograph.org.uk_-_8136031.jpg",
+  "width": 1280,
+  "height": 1280,
+  "views": {
+    "streets-n/nu07": {
+      "name": "The Cherry Hinton Road end of Lichfield Road",
+      "targets": [
+        "w23911352",
+        "w436110096",
+        "w171778347",
+        "w171775689",
+        "w171775696",
+        "w172664180"
+      ],
+      "cameraBlock": "B744",
+      "note": "South-southwest from just inside the east kerb on Lichfield Road, 1.42 m from the tag. Match the east kerb, garage corner, wall step and the two-storey house across Cherry Hinton Road. The playable limit is on the near pavement of that road. The house is mapped beyond it. Treat the two rows of birches and the right rear wing as checks, and the diversion sign and traffic as temporary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2308.07,1840.28],
+        "view": [2304.687250325602,1850.7469482009017],
+        "heading": 197.91,
+        "pitch": 0.15475,
+        "vfov": 54.22,
+        "zoom": 1.4988432828802003,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.255536896586421
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "7b156d7af5035cff9c0bd2efb59a5bf9220da577c4cb42e11cef13993ff939e2",
+          "elevation": 3.635536896586421,
+          "at": "2026-12-29T14:31:47.123Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "99aec3289c9984789f0a65a105f9a75ed3e70a06253b4f0932e440e4910db40a",
+          "elevation": 3.635536896586421,
+          "at": "2026-12-29T14:46:35.300Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 5.255536896586421
+        },
+        {
+          "version": "land163",
+          "sha256": "36630e897dbfd1b93cb348c4173f3d9e65875f848e8bc6e23d8c73edf04a8bab",
+          "elevation": 3.635536896586421,
+          "at": "2026-12-29T15:03:43.998Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 5.255536896586421
+        }
+      ],
+      "review": "nu07"
+    },
+    "streets-n/nu07-4x": {
+      "name": "The Cherry Hinton Road end of Lichfield Road · 4×",
+      "targets": [
+        "w171778347",
+        "w436110096",
+        "w23911352"
+      ],
+      "cameraBlock": "B744",
+      "note": "Same stance, centred on the porch across the junction. Check the canted bay, decorative brick bands and diamonds, upper sashes, tiled roof and clipped hedge against the summer photograph. Keep the foreground verges and sightline clear.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [2308.07,1840.28],
+        "view": [2304.2249128703734,1850.586080970261],
+        "heading": 200.46,
+        "pitch": 0.05,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.255536896586421
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "fb2ce616f63335f02dcb952351b21a564949ee4088f13450cd04317f921dec28",
+          "elevation": 3.635536896586421,
+          "at": "2026-12-29T14:31:48.137Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "12f24a3c5226f391f971184ad1fd087ab1dd503bc585cd3f77c1e07c19f8bc52",
+          "elevation": 3.635536896586421,
+          "at": "2026-12-29T14:46:36.321Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 5.255536896586421
+        },
+        {
+          "version": "land163",
+          "sha256": "44879f51fbb5ed7504bad0618907377b92ed417337ef35e0623e71a918d60433",
+          "elevation": 3.635536896586421,
+          "at": "2026-12-29T15:03:45.142Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 5.255536896586421
+        }
+      ],
+      "review": "nu07"
+    }
+  }
+}

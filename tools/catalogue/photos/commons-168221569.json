@@ -1,0 +1,53 @@
+{
+  "id": "commons-168221569",
+  "url": "https://commons.wikimedia.org/wiki/File:Sidney_Sussex_College_-_geograph.org.uk_-_7807500.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7807500"
+  ],
+  "page": 168221569,
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "64e789f547a2898093d3540dd149c2cb7dd1f0a545a239917cc358fae215fe02",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Sidney_Sussex_College_-_geograph.org.uk_-_7807500.jpg/960px-Sidney_Sussex_College_-_geograph.org.uk_-_7807500.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "heldout-100/h-e04-support-1": {
+      "name": "Green Street",
+      "targets": [
+        "w3993026"
+      ],
+      "cameraBlock": "B495",
+      "note": "Supporting citation for Green Street (h-e04). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-e04",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [172.68,-332.19],
+        "view": [182.13,-337.83],
+        "heading": 59.17,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.567007251884788
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "a52ca5783300332027eae271bb304ec4fe2de93ad8c0f0970ad1fa5d17c97f5a",
+          "elevation": 3.947007251884788,
+          "when": "2026-12-27T18:44:43.999Z"
+        }
+      ]
+    }
+  }
+}

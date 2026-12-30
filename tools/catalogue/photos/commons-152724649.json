@@ -1,0 +1,134 @@
+{
+  "id": "commons-152724649",
+  "url": "https://commons.wikimedia.org/wiki/File:Old_entrance_to_the_vet_school_-_geograph.org.uk_-_6717838.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6717838"
+  ],
+  "page": 152724649,
+  "photographer": "Hugh Venables",
+  "date": "2017-12-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.212769536676554,
+  "lon": 0.08968279184064723,
+  "recordedHeading": 292,
+  "sha256": "2f33baf5c62e8690c6238c7557e9d816b3c577795c99e5463f261ef8b262ba2a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Old_entrance_to_the_vet_school_-_geograph.org.uk_-_6717838.jpg/1280px-Old_entrance_to_the_vet_school_-_geograph.org.uk_-_6717838.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "photo-first/p092": {
+      "name": "Old entrance to the vet school",
+      "targets": [
+        "w1385836043"
+      ],
+      "cameraBlock": "B420",
+      "fit": "partial",
+      "note": "Move north onto the footway to put the service entrance ahead and Madingley Road to the right. The hedge blocked the junction in the first correction. The 2017 refuge and gate remain uncertain.",
+      "crop": "contain",
+      "alignment": "The side road meeting Madingley Road, double yellow return and two refuge bollards locate the junction. The gate and distant buildings cannot be paired.",
+      "light": "The December 2017 road looks wet and blue in shade. The game is dry and partly sunlit. The entrance may have changed.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 39
+      },
+      "camera": {
+        "pos": [-1896.5,-1000.65],
+        "view": [-1907.379174496981,-1002.2759035224257],
+        "heading": 278.5,
+        "pitch": 0.048,
+        "vfov": 42.943,
+        "zoom": 1.9508181636077375,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 14.67264917433262
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "f75ddeb6d1ddedd670d39b612a6e2cac7ab0723c448a445c492416efe5a3162c",
+          "elevation": 13.052649174332618,
+          "when": "2026-12-27T22:07:49.903Z",
+          "optics": "Optics",
+          "key": "0c4ddf810991e0c9ba0261d24623d6af568c8b50ace3305804eb21087396c426",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "4ffa0e3d0fb3ca9fde44437b16bdac5b1dc89046caab7b3a60f0fee08119aa36",
+          "elevation": 13.052649174332618,
+          "when": "2026-12-28T00:53:47.103Z",
+          "optics": "Optics",
+          "key": "0c4ddf810991e0c9ba0261d24623d6af568c8b50ace3305804eb21087396c426",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "e7723fd9e366b427520bf8adb4c740c84e8bb6d4a6286cd54b24203821e765b9",
+          "elevation": 13.052649174332618,
+          "when": "2026-12-28T05:34:42.243Z",
+          "optics": "Optics",
+          "key": "0c4ddf810991e0c9ba0261d24623d6af568c8b50ace3305804eb21087396c426",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "e6b713a07afa2b4bb6400347dae076f169bc16a8a88d55b5ab34971d23955b45",
+          "elevation": 13.052649174332618,
+          "when": "2026-12-28T06:18:53.323Z",
+          "optics": "Optics",
+          "key": "0c4ddf810991e0c9ba0261d24623d6af568c8b50ace3305804eb21087396c426",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The side road meeting Madingley Road, double yellow return and two refuge bollards locate the junction. The gate and distant buildings cannot be paired. The December 2017 road looks wet and blue in shade. The game is dry and partly sunlit. The entrance may have changed. Both have continuous asphalt and a narrow kerb around the turn. The photo has grass close to the lines and a small planted refuge. The game has a broad paved corner and slabbed island. The revised asphalt still reads as a continuous surface around the yellow return, but the broad paved corner and bare island remain. The shaded road retains a plausible grey. The rendered path is markedly pinker than the narrow dark surface visible beside the grass. Wetness limits any brightness judgement. The darker road and footway come closer to the shaded junction, though the path still looks reddish and the wet road reflects blue sky in the photo.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

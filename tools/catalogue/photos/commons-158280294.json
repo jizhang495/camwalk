@@ -1,0 +1,308 @@
+{
+  "id": "commons-158280294",
+  "url": "https://commons.wikimedia.org/wiki/File:Eddington,_along_Milne_Avenue_-_geograph.org.uk_-_7246484.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7246484"
+  ],
+  "page": 158280294,
+  "photographer": "John Sutton",
+  "date": "2022-08-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "7da6d81a232499610bc6622d28d7470f51242bed3790eac3970a650e6f7cbb26",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Eddington%2C_along_Milne_Avenue_-_geograph.org.uk_-_7246484.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-k/kx12": {
+      "name": "Eddington, along Milne Avenue from Walton Way",
+      "targets": [
+        "w777140734",
+        "w640386502",
+        "w906215700",
+        "w906215699",
+        "w906215698",
+        "w640386503",
+        "w906215697",
+        "w906215696",
+        "w906215695",
+        "w1127507077",
+        "w860345161"
+      ],
+      "context": [
+        "w1388501062"
+      ],
+      "cameraBlock": "B212",
+      "note": "NW from w1388501062, looking across Walton Way. Match the far SW roof, the near NE folded corner and both rows of young trees. Ignore temporary construction beyond Stickfast Place.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1982.696,-1868.926],
+        "view": [-1990.6498322659975,-1876.5244572305419],
+        "heading": 313.691,
+        "pitch": 0.05218,
+        "vfov": 27.746,
+        "zoom": 3.1069022204140726,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 20.111844957351686
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "273c870db87b5fb4b909fe54a4f2a3cdd36fd4e2096016aaa9ed7fb7ef149792",
+          "elevation": 18.491844957351685,
+          "at": "2026-12-29T12:09:28.202Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "92bbe39d0ec501b032e60620affa4e7bbe6153025d4912af9e26d277dcca971e",
+          "elevation": 18.491844957351685,
+          "at": "2026-12-29T12:25:36.358Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 20.111844957351686
+        },
+        {
+          "version": "land146",
+          "sha256": "125bff83cef07694948aa933a8e0a03736914c4f3c867bd66526f83867783182",
+          "elevation": 18.491844957351685,
+          "at": "2026-12-29T12:41:48.605Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 20.111844957351686
+        },
+        {
+          "version": "land147",
+          "sha256": "3bc8dda86073875b779d511c58938a8932e187f6a50f14758d8290ffe12ff253",
+          "elevation": 18.491844957351685,
+          "at": "2026-12-29T12:52:30.973Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 20.111844957351686
+        },
+        {
+          "version": "land154",
+          "sha256": "440814570b540b7bd5b91d5be36486cd24e3f20ff1e9a03f78da5e52f6caa52f",
+          "elevation": 18.491844957351685,
+          "at": "2026-12-29T13:43:13.705Z",
+          "script": "053eb750079aba461a567da1e2d789d6157961069fbb3d6db07492a0c8431356",
+          "lockedEye": 20.111844957351686
+        },
+        {
+          "version": "land155",
+          "sha256": "a72caa79a1f2b1f7e06f7e4aa5a1e22dae78b97fd8157873751dbeac960141f2",
+          "elevation": 18.491844957351685,
+          "at": "2026-12-29T13:48:04.368Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 20.111844957351686
+        }
+      ],
+      "review": "kx12"
+    },
+    "streets-k/kx12-4x": {
+      "name": "Milne Avenue, Florey Terrace folds and verge, 4×",
+      "targets": [
+        "w777140734",
+        "w640386502",
+        "w906215700",
+        "w906215699",
+        "w906215698",
+        "w640386503",
+        "w906215697",
+        "w906215696",
+        "w906215695",
+        "w1127507077",
+        "w860345161"
+      ],
+      "cameraBlock": "B212",
+      "note": "Same public approach. Check the NE gable, zinc panels, recessed entrances and young trees. This is a tighter crop of the matched view.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1982.696,-1868.926],
+        "view": [-1989.9576047697176,-1877.1885114927857],
+        "heading": 318.689,
+        "pitch": 0.0778,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 20.111844957351686
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "cb650c2d2accb470d1ff225420d1a626aaf4c12bce12bfaf983266fe5b6af004",
+          "elevation": 18.491844957351685,
+          "at": "2026-12-29T12:09:29.137Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "f70680c8781b395d02b7b1f8948073a7d0230ef274a6f188ad86a5414fe8aa01",
+          "elevation": 18.491844957351685,
+          "at": "2026-12-29T12:25:37.313Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 20.111844957351686
+        },
+        {
+          "version": "land146",
+          "sha256": "0afe3152b565bebe0007fbe42a3f377c41ce191b28cf13c656c80869e3465ecb",
+          "elevation": 18.491844957351685,
+          "at": "2026-12-29T12:41:49.585Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 20.111844957351686
+        },
+        {
+          "version": "land147",
+          "sha256": "ec8cb5f2a61dad9508b5fce2575b8542d57a0c4cd6f6aa3e3fc3fa82c2ffe334",
+          "elevation": 18.491844957351685,
+          "at": "2026-12-29T12:52:31.970Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 20.111844957351686
+        },
+        {
+          "version": "land154",
+          "sha256": "af96b6211a8ea00e057ae7bdb9b7da02e58a1324a4549be55235019da0681a75",
+          "elevation": 18.491844957351685,
+          "at": "2026-12-29T13:43:14.614Z",
+          "script": "053eb750079aba461a567da1e2d789d6157961069fbb3d6db07492a0c8431356",
+          "lockedEye": 20.111844957351686
+        },
+        {
+          "version": "land155",
+          "sha256": "296ff34f7ad695c9e61a4e7642ff6947489c4cf1dcc99726750a02d846aefc19",
+          "elevation": 18.491844957351685,
+          "at": "2026-12-29T13:48:17.075Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 20.111844957351686
+        }
+      ],
+      "review": "kx12"
+    },
+    "streets-k/kx12-turn": {
+      "name": "Milne Avenue, verges across Walton Way",
+      "targets": [
+        "w777140734",
+        "w640386502",
+        "w906215700",
+        "w906215699",
+        "w906215698",
+        "w640386503",
+        "w906215697",
+        "w906215696",
+        "w906215695",
+        "w1127507077",
+        "w860345161"
+      ],
+      "cameraBlock": "B212",
+      "note": "Wide approach for the western return, bollards and planter. Different camera and later season.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1986.08,-1870.16],
+        "view": [-1995.459041807895,-1875.9074842118755],
+        "heading": 301.5,
+        "pitch": 0.015,
+        "vfov": 63,
+        "zoom": 1.252163839912919,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 20.176923702059216
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "4cc1e84b0f309dcfec2f3f65695d653be01d72d641e717afd359d6827e29b3be",
+          "elevation": 18.556923702059215,
+          "at": "2026-12-29T12:34:34.826Z"
+        },
+        {
+          "version": "land146",
+          "sha256": "8adc23e0f0e95ac02b4e7c07fbb8e39ac82aafe31780c6eadfd0c0c2a24add27",
+          "elevation": 18.556923702059215,
+          "at": "2026-12-29T12:49:29.138Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 20.176923702059216
+        },
+        {
+          "version": "land147",
+          "sha256": "a59246320338422dcbf4e4fd0fd38a04f320a984a089c7916def5d041b371b7c",
+          "elevation": 18.556923702059215,
+          "at": "2026-12-29T12:53:53.774Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 20.176923702059216
+        },
+        {
+          "version": "land154",
+          "sha256": "b3b1f0949410eb79a5e75387dfee7940450a98c10778b9465d76c0ad44aa1d8e",
+          "elevation": 18.556923702059215,
+          "at": "2026-12-29T13:43:24.939Z",
+          "script": "053eb750079aba461a567da1e2d789d6157961069fbb3d6db07492a0c8431356",
+          "lockedEye": 20.176923702059216
+        },
+        {
+          "version": "land155",
+          "sha256": "a806ba2ca2433421c59f067f29644e868b959d3330c9d66f6b52d3504e34717f",
+          "elevation": 18.556923702059215,
+          "at": "2026-12-29T13:48:18.029Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 20.176923702059216
+        }
+      ],
+      "review": "kx12"
+    },
+    "streets-k/kx12-aston": {
+      "name": "Florey Terrace to Aston Terrace, south-western row",
+      "targets": [
+        "w906215701",
+        "w906215702",
+        "w906215703",
+        "w640386500"
+      ],
+      "cameraBlock": "B259",
+      "note": "Street-level detail checked from closer to the houses than the photograph. Verify the near and far ends, alongside the normal kx12 view.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2022.646,-1903.649],
+        "view": [-2033.6041416790092,-1904.607713170224],
+        "heading": 275,
+        "pitch": 0.21,
+        "vfov": 44,
+        "zoom": 1.899200940218249,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 19.745147582411768
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "608385d428c0c3ae549bc16968f0d45c788225a31b71b2da9667284a384bbb10",
+          "elevation": 18.125147582411767,
+          "at": "2026-12-29T12:50:09.648Z"
+        },
+        {
+          "version": "land147",
+          "sha256": "037b845e732ee7361581bcd3decd2c208335d4b8e14dafd01fb6802f70af2a12",
+          "elevation": 18.125147582411767,
+          "at": "2026-12-29T12:54:05.809Z",
+          "script": "3c5ca624452a1daa7d48560ec5910cb17e9c93756110add58f652bd8067e75cf",
+          "lockedEye": 19.745147582411768
+        },
+        {
+          "version": "land154",
+          "sha256": "ca57533ad5810bfa9e95d5a527747fb797a53390eac5aee35847ba74fb27e99d",
+          "elevation": 18.125147582411767,
+          "at": "2026-12-29T13:43:03.399Z",
+          "script": "053eb750079aba461a567da1e2d789d6157961069fbb3d6db07492a0c8431356",
+          "lockedEye": 19.745147582411768
+        },
+        {
+          "version": "land155",
+          "sha256": "ca57533ad5810bfa9e95d5a527747fb797a53390eac5aee35847ba74fb27e99d",
+          "elevation": 18.125147582411767,
+          "at": "2026-12-29T13:48:03.394Z",
+          "script": "dfe50961b8622f0b4e442f3535040bbb9b750ca45b4b91d06e497337b0405445",
+          "lockedEye": 19.745147582411768
+        }
+      ],
+      "review": "kx12"
+    }
+  }
+}

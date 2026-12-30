@@ -1,0 +1,219 @@
+{
+  "id": "commons-144870070",
+  "url": "https://commons.wikimedia.org/wiki/File:Tennis_Court_Road_and_Pembroke_College_Foundress_Court_-_geograph.org.uk_-_6236289.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6236289"
+  ],
+  "page": 144870070,
+  "photographer": "John Sutton",
+  "date": "2019-08-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "57275952cedb1603528a4517d2d69474c3960205f56b179b7b1bdd9643c35b87",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Tennis_Court_Road_and_Pembroke_College_Foundress_Court_-_geograph.org.uk_-_6236289.jpg/960px-Tennis_Court_Road_and_Pembroke_College_Foundress_Court_-_geograph.org.uk_-_6236289.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "landmarks/foundress": {
+      "name": "Pembroke College, Foundress Court sundial on Tennis Court Road",
+      "targets": [
+        "w136601353",
+        "w140358944"
+      ],
+      "cameraBlock": "B590-03",
+      "status": "Photo reference",
+      "reference": "foundress",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [263.37,292.08],
+        "view": [259.32062992046855,281.8524586552292],
+        "heading": 338.4,
+        "pitch": 0.0679,
+        "vfov": 42.37,
+        "zoom": 1.9798242645590116,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.356818047761918
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c4b6a1ba97a7b56c6e05eb8dec044f58682550d66ecbc2be0b36bff47ec6eead",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T18:58:47.014Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "2a2c265f9d3650241ea723e52316aa205b1d4b9191daf418c2f5269cb9abe508",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T19:12:47.560Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "36c15f731e9bfea372ee8083829c0fe54ad6dc6583ebaa70b3c89ebe0c73080c",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T19:33:32.371Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "3a71654fe3de8673b3aa51dc895957b0e59b02ddec1e3fe6b1b9101fdd8319bf",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T19:56:42.162Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "71b694f816703ea71cc18260d7115a191ab49de7a75932a4a07246ac0c01ac2b",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T20:12:15.381Z"
+        }
+      ],
+      "review": {
+        "observation": "The game’s main wall is in direct sun and still brighter. At (327,279)–(353,298) the wall measures 219/209/187 against 195/197/177 in Sutton’s cloudy view. Neither metal nor glass is a dependable neutral reference here. The roof edge sits about 14 px lower than in the reference at this pose. Kept the measured main eaves and left lighting alone. The photographed lamp, bins, cars, climbing plants, canopy and opposite street are outside this building’s scope. No further source changes."
+      }
+    },
+    "landmarks/foundress-1x": {
+      "name": "Pembroke College, Foundress Court sundial on Tennis Court Road",
+      "targets": [
+        "w136601353",
+        "w140358944"
+      ],
+      "cameraBlock": "B590-03",
+      "status": "Walking control",
+      "reference": "foundress",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [263.37,292.08],
+        "view": [259.32062992046855,281.8524586552292],
+        "heading": 338.4,
+        "pitch": 0.0679,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.356818047761918
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "b9d11d185fa55cb83c872a44e5582f6959dfe46feb1e63e30e904b2589af4c63",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T18:58:59.148Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "9eb9ff26398e3b36b95cb3c0785da2ee9e3b7f138628544d8452064de4dea251",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T19:12:48.444Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "56e06349e97a87c61b36aa3201e0544708395a246840e6c30db494e9fe092d63",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T19:33:35.555Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "766c05ad10542b3547e7f033451a0869791ce73afab86b72f81dc3c0fe600923",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T19:56:43.108Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "aaaec14c5279ce80561b01d12634577289aface14409dac3d9008bf3a4c5616c",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T20:12:29.536Z"
+        }
+      ]
+    },
+    "landmarks/foundress-4x": {
+      "name": "Pembroke College, Foundress Court sundial on Tennis Court Road",
+      "targets": [
+        "w136601353",
+        "w140358944"
+      ],
+      "cameraBlock": "B590-03",
+      "status": "Zoom control",
+      "reference": "foundress",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [263.37,292.08],
+        "view": [259.32062992046855,281.8524586552292],
+        "heading": 338.4,
+        "pitch": 0.0679,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.356818047761918
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "29a7e05c0821d221ac0b5e1086dbff7602a21feca5e0c73d69a8d810292937f9",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T18:58:59.830Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "2a4701270c875931282cf10b41aac6e9216c858c486ae1f516c329d7b7e753d9",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T19:12:59.723Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "54c84ac5f96407634f2e3ee62a422349f08beff9a84fe775a300ce2d7c2f400b",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T19:33:50.132Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "f38684dda29876fca6fbd0686f56a8dc1a37df5d931ee5954a4c375fba1028a9",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T19:56:43.806Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "43ca8aaebe9f5c834be36b6b996d1533cf65da30e1638209fbfb802658aa9a3d",
+          "elevation": 4.7368180477619175,
+          "at": "2026-12-28T20:12:30.509Z"
+        }
+      ]
+    },
+    "heldout-100/h-s17-support-2": {
+      "name": "Tennis Court Terrace",
+      "targets": [
+        "w157556181"
+      ],
+      "cameraBlock": "B590-03",
+      "note": "Supporting citation for Tennis Court Terrace (h-s17). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-s17",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [236.07,293.29],
+        "view": [246.27,289.17],
+        "heading": 68.01,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.343736066818237
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "03464accca0df07d92f0f4fb6fed8ded2230d52254b93da5977762daedec32df",
+          "elevation": 4.723736066818237,
+          "when": "2026-12-27T18:47:26.108Z"
+        }
+      ]
+    }
+  }
+}

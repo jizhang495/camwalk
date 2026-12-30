@@ -1,0 +1,92 @@
+{
+  "id": "commons-156200561",
+  "url": "https://commons.wikimedia.org/wiki/File:Oxfam_-_Burleigh_Street_-_geograph.org.uk_-_7036343.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7036343"
+  ],
+  "page": 156200561,
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "07725e894d86bb195d84d25951fbca17ae1199ed1dfe087a0d96b002368f0159",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Oxfam_-_Burleigh_Street_-_geograph.org.uk_-_7036343.jpg/1280px-Oxfam_-_Burleigh_Street_-_geograph.org.uk_-_7036343.jpg",
+  "width": 1280,
+  "height": 926,
+  "views": {
+    "cambridgewalks/jx08": {
+      "name": "17–20 Burleigh Street, Oxfam and adjoining deli in 2021",
+      "targets": [
+        "w171152265"
+      ],
+      "cameraBlock": "B507",
+      "note": "From the pedestrian aisle, fit the two fascias, the upper ribbon, and the right pier on edge 4. The 2021 tenants are historical evidence. The 2024 finish is recorded separately.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1049.45,-217.06],
+        "view": [1049.3501685372946,-228.05954697608288],
+        "heading": 359.48,
+        "pitch": 0.024,
+        "vfov": 41.4,
+        "zoom": 2.0306719508668523,
+        "viewSize": [1280,926],
+        "eyeHeight": 1.62,
+        "eyeY": 9.75859800219536
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "0a88203660ac0e43ad7f03433980589b861a105c52d45d442e426e1c396deb53",
+          "elevation": 8.138598002195359,
+          "at": "2026-12-29T09:17:06.079Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "c9994c5b857fb212030ba080a6e91f0a83f2317239136dd149ff4ae2b399fbe0",
+          "elevation": 8.138598002195359,
+          "at": "2026-12-29T10:20:59.176Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 9.75859800219536
+        }
+      ],
+      "review": "jx08"
+    },
+    "cambridgewalks/jx08-4x": {
+      "name": "17–20 Burleigh Street, Oxfam and adjoining deli in 2021, 4×",
+      "targets": [
+        "w171152265"
+      ],
+      "cameraBlock": "B507",
+      "note": "Turn towards the paired shop door, transom and adjacent display bays. Same position on Burleigh Street.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1049.45,-217.06],
+        "view": [1050.1751815774653,-228.03606995603187],
+        "heading": 3.78,
+        "pitch": 0.046,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,926],
+        "eyeHeight": 1.62,
+        "eyeY": 9.75859800219536
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "233c45c3fee42f314f7520831e914fbe73697ecf3e2e8ae17970119cc1a7a9cd",
+          "elevation": 8.138598002195359,
+          "at": "2026-12-29T09:17:22.679Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "071f1a9e86bdc835232c43f631c76419c85de0c66b79032458dfed49b6581292",
+          "elevation": 8.138598002195359,
+          "at": "2026-12-29T10:21:00.134Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 9.75859800219536
+        }
+      ],
+      "review": "jx08"
+    }
+  }
+}

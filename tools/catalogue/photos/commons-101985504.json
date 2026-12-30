@@ -1,0 +1,147 @@
+{
+  "id": "commons-101985504",
+  "url": "https://commons.wikimedia.org/wiki/File:King%27s_Lane,_Cambridge_-_geograph.org.uk_-_1824481.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1824481"
+  ],
+  "page": 101985504,
+  "photographer": "Andrew Abbott",
+  "date": "2010-04-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "4f44d95764a8b9383736816a58130387b3c80964e9f39ea8326412d45edb6caf",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/35/King%27s_Lane%2C_Cambridge_-_geograph.org.uk_-_1824481.jpg",
+  "width": 480,
+  "height": 640,
+  "views": {
+    "architecture/c-webb": {
+      "name": "King’s College, Webb’s Building south gateway from King’s Lane",
+      "targets": [
+        "w164848659"
+      ],
+      "cameraBlock": "B568",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-82.32,71.66],
+        "view": [-88.29169467666767,62.42209641267788],
+        "heading": 327.12,
+        "pitch": 0.2805,
+        "vfov": 53.31,
+        "zoom": 1.5286496782008892,
+        "viewSize": [480,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.0754999876022335
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "68c9c652010b03b91ff3c5453b2c0fb29f3a65be413ad9713489207284ee8f1e",
+          "elevation": 3.4554999876022334,
+          "at": "2026-12-28T23:11:39.741Z"
+        }
+      ],
+      "review": "c-webb"
+    },
+    "architecture/c-webb-b": {
+      "name": "King’s College, Webb’s Building south gateway from King’s Lane",
+      "targets": [
+        "w164848659"
+      ],
+      "cameraBlock": "B568",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-85.45,70.65],
+        "view": [-89.46185706774585,60.40768566836687],
+        "heading": 338.61,
+        "pitch": 0.322,
+        "vfov": 61.14,
+        "zoom": 1.2990309564593152,
+        "viewSize": [480,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.188124691843987
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "50aaa07356d4a8454a264236bab46199991baa410d201fe113e501da52cf32d0",
+          "elevation": 3.5681246918439866,
+          "at": "2026-12-28T23:21:44.107Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "e2b52c2967cf41ee2db55f5aa5477ce76f6ed9993f59fb70ccb9e9a42e2e52d9",
+          "elevation": 3.5681246918439866,
+          "at": "2026-12-28T23:32:10.366Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "7350f08bba5b8785eb6b9fea01c2c1c3b15b6302ff85091d8efbfcb6df8ac911",
+          "elevation": 3.5681246918439866,
+          "at": "2026-12-29T00:01:08.703Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "44aa00006dd6356a87b9bc33ab3ad3e3ade1b298f39cacdf3243f89b9e013e11",
+          "elevation": 3.5681246918439866,
+          "at": "2026-12-29T00:20:53.212Z"
+        }
+      ],
+      "review": "c-webb-b"
+    },
+    "architecture/c-webb-c": {
+      "name": "King’s College, Webb’s Building south gateway from King’s Lane",
+      "targets": [
+        "w164848659"
+      ],
+      "cameraBlock": "B568",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-87.1,72.33],
+        "view": [-89.23092767469956,61.53837606079606],
+        "heading": 348.83,
+        "pitch": 0.2936,
+        "vfov": 55.98,
+        "zoom": 1.4437400034634846,
+        "viewSize": [480,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.266296046455834
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "3f3289996190c406ad64757bd5101e8443bf4e4fc8d919a7184bb58e489a9707",
+          "elevation": 3.6462960464558343,
+          "at": "2026-12-28T23:21:44.757Z"
+        }
+      ],
+      "review": "c-webb-c"
+    },
+    "architecture/c-webb-d": {
+      "name": "King’s College, Webb’s Building south gateway from King’s Lane",
+      "targets": [
+        "w164848659"
+      ],
+      "cameraBlock": "B568",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-85.72,68.03],
+        "view": [-90.54553344222086,58.14494931737788],
+        "heading": 333.98,
+        "pitch": 0.3886,
+        "vfov": 73.9,
+        "zoom": 1.0201283004305663,
+        "viewSize": [480,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.191500165462494
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "15e0e141f9c6134c538860cca21bca3a8ae479081eaa7f8e2a63419e0a07247c",
+          "elevation": 3.571500165462494,
+          "at": "2026-12-28T23:21:45.401Z"
+        }
+      ],
+      "review": "c-webb-d"
+    }
+  }
+}

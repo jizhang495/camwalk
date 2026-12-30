@@ -1,0 +1,116 @@
+{
+  "id": "commons-153582917",
+  "url": "https://commons.wikimedia.org/wiki/File:Stretten_Avenue_and_St_Luke%27s_Church_-_geograph.org.uk_-_6811496.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6811496"
+  ],
+  "page": 153582917,
+  "photographer": "John Sutton",
+  "date": "2021-04-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "ff978778514049a99d8d2629a4a233214860122beb7730ec57917d3e3948aa5b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Stretten_Avenue_and_St_Luke%27s_Church_-_geograph.org.uk_-_6811496.jpg",
+  "width": 1024,
+  "height": 1024,
+  "views": {
+    "streets-l/lu12": {
+      "name": "Stretten Avenue and St Luke’s Church",
+      "targets": [
+        "w4076011",
+        "w169444717",
+        "w169444712",
+        "w175585097",
+        "w169347581",
+        "w175578500",
+        "w166607258",
+        "w136651688"
+      ],
+      "cameraBlock": "B318",
+      "note": "South along the carriageway. Match the narrow left gable, white pair, red flats with pale boards, hip at the turn and St Luke’s spire. Retain both kerbs and parking in frame.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-29.39,-1467.12],
+        "view": [-31.485129643543083,-1456.3213689859895],
+        "heading": 190.98,
+        "pitch": -0.02405,
+        "vfov": 40.93,
+        "zoom": 2.0561373744816382,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 12.323180915713309
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "782fdb5c26942b453517650755d05b957ccebad76c8173d68cec70b69c64ed19",
+          "elevation": 10.703180915713308,
+          "at": "2026-12-29T12:59:00.046Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "fcd57f646582ad6ca1d3fddf42c4f2d3e30a72267fded8e66809ca2591ca37b9",
+          "elevation": 10.703180915713308,
+          "at": "2026-12-29T13:20:43.267Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 12.323180915713309
+        },
+        {
+          "version": "land152",
+          "sha256": "10380ba71ee9babf31141063a0538c0ec79e0106d4f3863a162b4a5d1e1b2cd4",
+          "elevation": 10.703180915713308,
+          "at": "2026-12-29T13:39:04.457Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 12.323180915713309
+        }
+      ],
+      "review": "lu12"
+    },
+    "streets-l/lu12-4x": {
+      "name": "St Luke’s spire above the bend in Stretten Avenue, 4×",
+      "targets": [
+        "w136651688",
+        "w166607258"
+      ],
+      "cameraBlock": "B318",
+      "note": "Same standing point, looking up and right over the low hip to the nave, broaches, belfry and tip of the spire.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-29.39,-1467.12],
+        "view": [-32.53257204145471,-1456.5784516808835],
+        "heading": 196.6,
+        "pitch": 0.093,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 12.323180915713309
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "afe1dcfebe5dab3c14515a01d6036904c58fe1b3d7a7e9bca9761efa22b9b1b2",
+          "elevation": 10.703180915713308,
+          "at": "2026-12-29T12:59:14.429Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "2bfdd3d088cf99cd45998cdc05425a21aaff0cea4ba84d0af7664d72b2d8b1a6",
+          "elevation": 10.703180915713308,
+          "at": "2026-12-29T13:20:44.204Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 12.323180915713309
+        },
+        {
+          "version": "land152",
+          "sha256": "b967dc0fb5aba3cdea614d9dd12cd03db83c85ff85098d90034595d54d916b34",
+          "elevation": 10.703180915713308,
+          "at": "2026-12-29T13:39:05.352Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 12.323180915713309
+        }
+      ],
+      "review": "lu12"
+    }
+  }
+}

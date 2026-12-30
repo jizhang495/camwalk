@@ -1,0 +1,97 @@
+{
+  "id": "commons-118032599",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Christ%27s_College_-_geograph.org.uk_-_3522943.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3522943"
+  ],
+  "page": 118032599,
+  "photographer": "Alan Heardman",
+  "date": "2013-04-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "067ac67f81f472347da2bac78fcb96bbc3b67d93b3d163ef6421c91918efe16f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/27/Cambridge_-_Christ%27s_College_-_geograph.org.uk_-_3522943.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "architecture/c-first": {
+      "name": "Christ’s College, First Court from the lawn towards the chapel and Lodge",
+      "targets": [
+        "w147487949"
+      ],
+      "cameraBlock": "B492",
+      "optics": "Optics",
+      "camera": {
+        "pos": [322.51,-153],
+        "view": [322.51767944808495,-163.99999731936683],
+        "heading": 0.04,
+        "pitch": 0.2124,
+        "vfov": 61.27,
+        "zoom": 1.2956720235748809,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 5.2012521529197695
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "4991f4de9e053bb6bfc60a31b86d582841b3f4213f487550f8b935e051241e32",
+          "elevation": 3.5812521529197694,
+          "at": "2026-12-28T23:11:37.922Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "a03e495c84d6272a53d4bdd14424b6f7ef34a57b7a9c418593404cc1b71f3526",
+          "elevation": 3.5812521529197694,
+          "at": "2026-12-28T23:32:07.991Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "8e100054a6beb8bf762fd1d3bf5f4f799ba4e7d1d4fda302835164a03cfac15d",
+          "elevation": 3.5812521529197694,
+          "at": "2026-12-29T00:01:05.679Z"
+        }
+      ],
+      "review": "c-first"
+    },
+    "architecture/c-first-b": {
+      "name": "Christ’s College, First Court from the lawn towards the chapel and Lodge",
+      "targets": [
+        "w147487949"
+      ],
+      "cameraBlock": "B492",
+      "optics": "Optics",
+      "camera": {
+        "pos": [321.77,-152.81],
+        "view": [322.0617848223427,-163.80612939253857],
+        "heading": 1.52,
+        "pitch": 0.2178,
+        "vfov": 60.44,
+        "zoom": 1.317341836988206,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 5.20006442129612
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "ee4c0cd5ced88c7a161ef6ff59d15e073b7ce1d439ece9b2045ce8e8eaff1a92",
+          "elevation": 3.58006442129612,
+          "at": "2026-12-28T23:21:19.265Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "d56e5524486bd3e1a0b6ee2959da7678a41d8dc5b9bc718fa0d2929b849ec565",
+          "elevation": 3.58006442129612,
+          "at": "2026-12-28T23:31:38.957Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "efdeec1582d5fc6364047be1571402586cf57c9f25a8e74bb224fed70ddf5152",
+          "elevation": 3.58006442129612,
+          "at": "2026-12-29T00:01:06.610Z"
+        }
+      ],
+      "review": "c-first"
+    }
+  }
+}

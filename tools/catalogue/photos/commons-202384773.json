@@ -1,0 +1,32 @@
+{
+  "id": "commons-202384773",
+  "url": "https://commons.wikimedia.org/wiki/File:Donkey%27s_Common_-_geograph.org.uk_-_8414893.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8414893"
+  ],
+  "page": 202384773,
+  "photographer": "Mr Addlepated",
+  "date": "2026-08-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.201606026996,
+  "lon": 0.13072089391689,
+  "recordedHeading": 45,
+  "sha256": "1fee9e896208cb0e0708697097907cbd456af93239a268618137de5c251e8775",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Donkey%27s_Common_-_geograph.org.uk_-_8414893.jpg/1280px-Donkey%27s_Common_-_geograph.org.uk_-_8414893.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "context/gonville-202384773": {
+      "name": "Donkey's Common",
+      "targets": [
+        "w52614856",
+        "w3986794",
+        "w1069011492"
+      ],
+      "note": "A companion view from Donkey’s Common shows the large slab walk beside Parkside Pools.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

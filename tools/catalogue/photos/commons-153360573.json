@@ -1,0 +1,162 @@
+{
+  "id": "commons-153360573",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Augustine%27s_Church,_Cambridge_-_geograph.org.uk_-_6788271.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6788271"
+  ],
+  "page": 153360573,
+  "photographer": "Tiger",
+  "date": "2021-03-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.21963758176678,
+  "lon": 0.10801285762247254,
+  "recordedHeading": 292,
+  "sha256": "0a673bcd8816ad557c339dce3f9293b00f4a6019a6bdaa6139beda45276ea3cb",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/St_Augustine%27s_Church%2C_Cambridge_-_geograph.org.uk_-_6788271.jpg/1280px-St_Augustine%27s_Church%2C_Cambridge_-_geograph.org.uk_-_6788271.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "photo-first/p010": {
+      "name": "St Augustine's Church, Cambridge",
+      "targets": [
+        "w4076083",
+        "w161719302"
+      ],
+      "cameraBlock": "B286",
+      "fit": "close",
+      "note": "Move northeast along Richmond Road and aim at the main hall gable and glazed entrance. Use the neighbouring terrace corner to frame the visible side of the roof.",
+      "crop": "contain",
+      "publishedId": "st-augustines",
+      "alignment": "The cross, front gable and neighbouring brick house identify the entrance. The game faces it more squarely, hiding the church roof slope.",
+      "light": "March sun strongly lights the photographed front beneath a deep eaves shadow. The game uses softer daylight.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 15
+      },
+      "camera": {
+        "pos": [-642,-1746.2],
+        "view": [-651.6208167785334,-1751.5329058227098],
+        "heading": 299,
+        "pitch": 0.127,
+        "vfov": 34,
+        "zoom": 2.5098134878645313,
+        "viewSize": [1180,786],
+        "eyeHeight": 1.62,
+        "eyeY": 12.567519666760916
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "094a28cb25e70186a74297d92ae88d68732c08faadf14b928590e2407aea544f",
+          "elevation": 10.947519666760915,
+          "when": "2026-12-27T21:55:43.932Z",
+          "optics": "Optics",
+          "key": "dc986e157671961036d9ebe15f3d8969ba27f3c7903bdd7ddcbde2385f2e1127",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "7a076468a0312b075a64fdda5b659e5297d4b4f3d38ab77487fa3d5abd2abbe2",
+          "elevation": 10.947519666760915,
+          "when": "2026-12-28T00:50:45.054Z",
+          "optics": "Optics",
+          "key": "dc986e157671961036d9ebe15f3d8969ba27f3c7903bdd7ddcbde2385f2e1127",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "094a28cb25e70186a74297d92ae88d68732c08faadf14b928590e2407aea544f",
+          "elevation": 10.947519666760915,
+          "when": "2026-12-28T05:31:43.196Z",
+          "optics": "Optics",
+          "key": "dc986e157671961036d9ebe15f3d8969ba27f3c7903bdd7ddcbde2385f2e1127",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "7a076468a0312b075a64fdda5b659e5297d4b4f3d38ab77487fa3d5abd2abbe2",
+          "elevation": 10.947519666760915,
+          "when": "2026-12-28T06:15:49.975Z",
+          "optics": "Optics",
+          "key": "dc986e157671961036d9ebe15f3d8969ba27f3c7903bdd7ddcbde2385f2e1127",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The cross, front gable and neighbouring brick house identify the entrance. The game faces it more squarely, hiding the church roof slope. March sun strongly lights the photographed front beneath a deep eaves shadow. The game uses softer daylight. Brick is credible, but the tall arch-headed multipane lights and projecting glass porch become flat opaque panels and a separate row of short windows. Broad flags replace small forecourt units, a pale entry strip and asphalt walk. The revised arched window grids and small forecourt blocks follow the photo closely, though flags still replace the asphalt footway. The church brick is oranger than the pale buff reference. Dark grey glazing loses the white grid and green reflections. Uniform pale paving loses the dark asphalt and contrasting cream approach. Pale buff brick, white frames and dark green glazing now agree with the church front, while the footway remains too light.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mismatch",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "match"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Rebuild the three tall white-framed window groups with curved heads and a transparent projecting entrance under the higher centre light.",
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "Pale gault above central arch",
+            "light": "Strong sun and shadow edge in photograph. In game the gable contributes more warm reflected light.",
+            "photo": {
+              "frames": [
+                [525,238,608,273]
+              ],
+              "rgb": [184,170,128]
+            },
+            "clean": {
+              "frames": [
+                [416,214,465,246]
+              ],
+              "rgb": [169,135,94],
+              "de00": 12.34
+            },
+            "paced": {
+              "frames": [
+                [416,214,465,246]
+              ],
+              "rgb": [189,175,144],
+              "de00": 3.69
+            }
+          }
+        ]
+      }
+    }
+  }
+}

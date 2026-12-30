@@ -1,0 +1,72 @@
+{
+  "id": "commons-143766909",
+  "url": "https://commons.wikimedia.org/wiki/File:Along_All_Saints_Passage_-_geograph.org.uk_-_6103645.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6103645"
+  ],
+  "page": 143766909,
+  "photographer": "John Sutton",
+  "date": "2019-03-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "902bc2a5babbca3429c82153127df06100f6ee80d3ab78d85c57b8f92fe744e2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Along_All_Saints_Passage_-_geograph.org.uk_-_6103645.jpg",
+  "width": 731,
+  "height": 1024,
+  "views": {
+    "heldout-100/h-n02": {
+      "name": "All Saints' Passage",
+      "targets": [
+        "w1025473838"
+      ],
+      "cameraBlock": "B471",
+      "note": "Partial overlap. Both look northeast towards Bridge Street, but the photo starts beyond the garden railings. The surgery fanlight and the projecting shop row identify the middle distance, and a separate garden view confirms the white gable on the left. The March view exposes for the sunny upper floors and leaves the alley dark. Compare the shaded paving and window trim separately from the sunlit brick.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [61.73,-379.11],
+        "view": [70.55,-385.69],
+        "heading": 53.28,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.637116930484773
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "8d6de6c713131f70db8a384c00e49e800c6f1c5809b2ad34da63a2049cc37703",
+          "elevation": 4.0171169304847725,
+          "when": "2026-12-27T18:45:40.023Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The brick frontage with arched glazing and the white gable with paired pointed lights are convincing. The game has correctly staggered rectangular flags but their edges and joints look much more uniform than the worn run by the surgery. The pale gable, dark brick by the surgery and lighter shop row have a convincing contrast. The game brick is a little warmer and the grey paving lighter, consistent with brighter shade.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

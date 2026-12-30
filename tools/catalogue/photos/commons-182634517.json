@@ -1,0 +1,157 @@
+{
+  "id": "commons-182634517",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Fire_Station_-_geograph.org.uk_-_8220138.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8220138"
+  ],
+  "page": 182634517,
+  "photographer": "Mr Ignavy",
+  "date": "2025-10-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "317e85fec850bbb2b4faf95fc15c590664d4ba3093c9ac72f1275b20d7a64353",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Cambridge_Fire_Station_-_geograph.org.uk_-_8220138.jpg/1280px-Cambridge_Fire_Station_-_geograph.org.uk_-_8220138.jpg",
+  "width": 1280,
+  "height": 1707,
+  "views": {
+    "architecture/public-fire": {
+      "name": "Cambridge Fire Station and the Parkside Place corner from Gonville Place",
+      "targets": [
+        "w137012438",
+        "w992027356",
+        "w52614856"
+      ],
+      "cameraBlock": "B580",
+      "optics": "Optics",
+      "camera": {
+        "pos": [909,192.8],
+        "view": [910.2204343941293,181.86791237276128],
+        "heading": 6.37,
+        "pitch": 0.1976,
+        "vfov": 62.86,
+        "zoom": 1.2556045858324685,
+        "viewSize": [900,1200],
+        "eyeHeight": 1.62,
+        "eyeY": 8.945016046762468
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "d845c60217b860ac48546dac7e7f28e487a5bf337b53e06cde268112deedfdfb",
+          "elevation": 7.325016046762468,
+          "at": "2026-12-28T23:38:30.754Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "dce8bca0f95fecfb2dd131cffa6b5ddac72c459494d4bd6c3b65ed0eb1a32d8b",
+          "elevation": 7.325016046762468,
+          "at": "2026-12-28T23:51:37.046Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "8ede2eb96387275962f858282eec154172e35c41ee3cf76e22d06630cedafcaf",
+          "elevation": 7.325016046762468,
+          "at": "2026-12-29T00:12:21.028Z"
+        }
+      ],
+      "review": "public-fire"
+    },
+    "architecture/public-fire-b": {
+      "name": "Cambridge Fire Station and the Parkside Place corner from Gonville Place",
+      "targets": [
+        "w137012438",
+        "w992027356",
+        "w52614856"
+      ],
+      "cameraBlock": "B580",
+      "note": "Sightline over the junction-bound lane, fitted against kerb and tower points, not a public arrival.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [912.49,198.93],
+        "view": [912.9640590908284,187.94021983939612],
+        "heading": 2.47,
+        "pitch": 0.18295,
+        "vfov": 60.17,
+        "zoom": 1.3245075860892739,
+        "viewSize": [900,1200],
+        "eyeHeight": 1.62,
+        "eyeY": 9.027664566040038
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "92f05f3c570b49afea7c33073491b48e39fc2814bbd5227a3a74ae91e7d9d7d3",
+          "elevation": 7.4076645660400375,
+          "at": "2026-12-28T23:46:14.389Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "9a67036f1dcad5fb4b98de7953a2ef457141398cd692026932bf41f81f63d8ad",
+          "elevation": 7.4076645660400375,
+          "at": "2026-12-28T23:51:38.046Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "c9060f227eeddb41ecdf12cb6717202c4b1e233903f3bda504f367f997731d44",
+          "elevation": 7.4076645660400375,
+          "at": "2026-12-29T00:12:21.948Z"
+        }
+      ],
+      "review": "public-fire"
+    },
+    "architecture/public-fire-detail": {
+      "name": "Cambridge Fire Station and the Parkside Place corner from Gonville Place",
+      "targets": [
+        "w137012438",
+        "w992027356",
+        "w52614856"
+      ],
+      "cameraBlock": "B580",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [909,192.8],
+        "view": [908.2901446092175,181.82292819900604],
+        "heading": 356.3,
+        "pitch": 0.081,
+        "vfov": 16,
+        "zoom": 5.459815217433766,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.945016046762468
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "dded360415116081dcee366dff21aafbc5f213fa9038fe2ebcb9cb87b02e4a9c",
+          "elevation": 7.325016046762468,
+          "at": "2026-12-28T23:46:15.623Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "f23bb9ec9e1f31bf47bf15c4bdfcecdd6c99cbd949cc84879b452771605a6b76",
+          "elevation": 7.325016046762468,
+          "at": "2026-12-28T23:51:39.067Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "9f01481f91b50cb61fe239eb698dd1f52d1e1f5ede39a5d853139def15de14a1",
+          "elevation": 7.325016046762468,
+          "at": "2026-12-29T00:12:22.955Z"
+        }
+      ],
+      "review": "public-fire"
+    },
+    "context/gonville-182634517": {
+      "name": "Cambridge Fire Station",
+      "targets": [
+        "w52614856",
+        "w137012438"
+      ],
+      "note": "The appliance bays, fascia lettering and recessed balconies on Cambridge Fire Station are visible from Gonville Place.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

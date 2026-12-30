@@ -1,0 +1,110 @@
+{
+  "id": "commons-157307742",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Community_College_-_geograph.org.uk_-_7151808.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7151808"
+  ],
+  "page": 157307742,
+  "photographer": "N Chadwick",
+  "date": "2021-06-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "b1e84e57d635a6354b9c9ba4dd80c2d62a5feca5820fce3856686c4ff4dbb19b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/24/Cambridge_Community_College_-_geograph.org.uk_-_7151808.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-l/lu08": {
+      "name": "Coleridge Community College from Radegund Road",
+      "targets": [
+        "w44023552",
+        "w3733133"
+      ],
+      "cameraBlock": "B726",
+      "note": "Look northeast over the zebra from the south pavement. Match tower cap, triple west lights and clock. Keep the yellow globe and birch in view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2341.47,1308.73],
+        "view": [2349.820734856676,1301.5700260228484],
+        "heading": 49.39,
+        "pitch": 0.0838,
+        "vfov": 29,
+        "zoom": 2.9670333124874526,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 5.747976622899172
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "68bff374a093609f297ad1cc6c516101d180719cf1d03da9b274329a3f0ac208",
+          "elevation": 4.127976622899172,
+          "at": "2026-12-29T12:57:50.818Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "4ce2425a816d4136cec1f2400165749ac364a424dd5a18edfc0790ed8bceda6f",
+          "elevation": 4.127976622899172,
+          "at": "2026-12-29T13:19:40.624Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 5.747976622899172
+        },
+        {
+          "version": "land152",
+          "sha256": "9eafc12cea2908d82acc4c65d2ff884ffd658f338ee6fc399ad855ca401bc37e",
+          "elevation": 4.127976622899172,
+          "at": "2026-12-29T13:38:12.575Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 5.747976622899172
+        }
+      ],
+      "review": "lu08"
+    },
+    "streets-l/lu08-4x": {
+      "name": "Coleridge clock tower above the crossing, 4×",
+      "targets": [
+        "w44023552",
+        "w3733133"
+      ],
+      "cameraBlock": "B726",
+      "note": "Tilt up from the same stance to compare the west lights, clock recess, pale moulded crown and tree cover. The source shows the full scene.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [2341.47,1308.73],
+        "view": [2349.820734856676,1301.5700260228484],
+        "heading": 49.39,
+        "pitch": 0.184,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 5.747976622899172
+      },
+      "captures": [
+        {
+          "version": "land147",
+          "sha256": "71f53e654643ab2083e49482486c77c4ea28ac6d60177a3f7c31cb703228e6c6",
+          "elevation": 4.127976622899172,
+          "at": "2026-12-29T12:58:04.456Z"
+        },
+        {
+          "version": "land151",
+          "sha256": "833f0dcd051cbbe137421fd585e3e80e138f2f016a6bfd0476b0c0222a9544a7",
+          "elevation": 4.127976622899172,
+          "at": "2026-12-29T13:19:41.548Z",
+          "script": "d978e74305d414d32852a47deb2efb689ea6410ed6c9351e4b25a3f1767e137f",
+          "lockedEye": 5.747976622899172
+        },
+        {
+          "version": "land152",
+          "sha256": "e33204fa7507b86cd6acf2d2a95f94e0298652b77b3a3afecbe407a0714e4d6c",
+          "elevation": 4.127976622899172,
+          "at": "2026-12-29T13:38:13.449Z",
+          "script": "0c40093ba80dbe0f3d8f453894315dd0236132cd70a38acd5734f5999a88996a",
+          "lockedEye": 5.747976622899172
+        }
+      ],
+      "review": "lu08"
+    }
+  }
+}

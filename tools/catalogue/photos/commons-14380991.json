@@ -1,0 +1,134 @@
+{
+  "id": "commons-14380991",
+  "url": "https://commons.wikimedia.org/wiki/File:Former_Coal_Wharf,_Hills_Road_-_geograph.org.uk_-_1620789.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1620789"
+  ],
+  "page": 14380991,
+  "photographer": "Keith Edkins",
+  "date": "2009-12-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.1927,
+  "lon": 0.1334,
+  "recordedHeading": 112,
+  "sha256": "c93cc5c565f88b7057523575602659e23781cc4b30048fa57f4a8eaad9b53d56",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Former_Coal_Wharf%2C_Hills_Road_-_geograph.org.uk_-_1620789.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "photo-first/p063": {
+      "name": "Former Coal Wharf, Hills Road",
+      "targets": [
+        "w1541012997"
+      ],
+      "cameraBlock": "B721",
+      "fit": "partial",
+      "note": "Use the opposite footway to frame the left gable and Hills Road crossing. The 2009 hoarding and low coal wharf predate the taller blocks seen here.",
+      "crop": "contain",
+      "alignment": "The Hills Road carriageway, far kerb and signal crossing agree. The 2009 wharf and hoarding predate the newer blocks, so their walls and roofs have no secure counterpart.",
+      "light": "December backlighting leaves the road dark against bright sky. The game lights the carriageway directly. Resurfacing is possible.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 26
+      },
+      "camera": {
+        "pos": [1083.4,1256.2],
+        "view": [1093.736618828645,1259.9622215765824],
+        "heading": 110,
+        "pitch": 0.035,
+        "vfov": 48.225,
+        "zoom": 1.714377431357935,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 11.935627033710482
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "0727443b5dbb35630929f57a64d757aed1975dd173d92a515dc4a62e00657382",
+          "elevation": 10.31562703371048,
+          "when": "2026-12-27T21:57:37.001Z",
+          "optics": "Optics",
+          "key": "a89a2100087b0967ad572786eb1f706f05bc88f47191401728debaa551c5ee77",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "15a5f704b2fd8bb99b1979f9fdf2abffe6c564e1caaf5509085b9f1ad4465f89",
+          "elevation": 10.31562703371048,
+          "when": "2026-12-28T00:52:51.258Z",
+          "optics": "Optics",
+          "key": "a89a2100087b0967ad572786eb1f706f05bc88f47191401728debaa551c5ee77",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "63751a96f79e11c279bfc5771d23237578d881f55dd11cae1ef9368eda10e61e",
+          "elevation": 10.31562703371048,
+          "when": "2026-12-28T05:33:46.922Z",
+          "optics": "Optics",
+          "key": "a89a2100087b0967ad572786eb1f706f05bc88f47191401728debaa551c5ee77",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "a11b6720e7d567d25b13ad3b87864474dae413da63a245f39cee465867ce8a47",
+          "elevation": 10.31562703371048,
+          "when": "2026-12-28T06:17:57.563Z",
+          "optics": "Optics",
+          "key": "a89a2100087b0967ad572786eb1f706f05bc88f47191401728debaa551c5ee77",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The Hills Road carriageway, far kerb and signal crossing agree. The 2009 wharf and hoarding predate the newer blocks, so their walls and roofs have no secure counterpart. December backlighting leaves the road dark against bright sky. The game lights the carriageway directly. Resurfacing is possible. Both show fine-grained asphalt with dashed white lines. The game lacks the arrow, red crossing approach and visible patch repairs in the photo. The revised carriageway keeps a plausible grain but lacks the photographed turn arrow and patch repairs near the crossing. The road is much paler and warmer, with less contrast against the paint. The lighting and elapsed years limit any tint conclusion. The cooler, darker asphalt comes closer to the charcoal road in the backlit 2009 view, though the sunlit surface remains considerably lighter.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

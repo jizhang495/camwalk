@@ -1,0 +1,72 @@
+{
+  "id": "commons-169120457",
+  "url": "https://commons.wikimedia.org/wiki/File:Tenison_Rd_-_geograph.org.uk_-_7873401.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7873401"
+  ],
+  "page": 169120457,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "f0c5e3493d265c76bf8537dee75765f5daeb465ff4606296f673b5e21494aee6",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Tenison_Rd_-_geograph.org.uk_-_7873401.jpg/960px-Tenison_Rd_-_geograph.org.uk_-_7873401.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "heldout-100/r-e19": {
+      "name": "Tenison Road",
+      "targets": [
+        "w143954797"
+      ],
+      "cameraBlock": "B633",
+      "note": "Partial overlap. The photo looks north-north-east up Tenison Road from the crossing towards the Salisbury Arms. The roundels over the pale bays and the opposite red-banded terrace swap sides in the southbound game view. The overcast photo has softer shadows and more shade from hedges. The white bays still stand out much more clearly against the real road than against the sunny game road.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1226.26,652.22],
+        "view": [1222.15,662.42],
+        "heading": 201.95,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.432259175777435
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "b51df3c36fb7d1410799930c0d549d6dc44210ee66e9812cf4ef906f1418f223",
+          "elevation": 9.812259175777434,
+          "when": "2026-12-27T18:46:50.002Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Buff brick, red bands and white bays are recognisable, with only the dark hipped bay caps visible for the roof check. The asphalt has some grain but lacks the clear edge markings and contrasting pavement strips shown near the crossing. The warm stock brick, terracotta bands and cream joinery agree broadly. The carriageway is noticeably paler and pinker against the kerbs, even compared with the brighter April 2020 view.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "match",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

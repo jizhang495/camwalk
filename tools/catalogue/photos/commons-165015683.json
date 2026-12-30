@@ -1,0 +1,177 @@
+{
+  "id": "commons-165015683",
+  "url": "https://commons.wikimedia.org/wiki/File:Giulio_-_Kings_Street_-_geograph.org.uk_-_7662534.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7662534"
+  ],
+  "page": 165015683,
+  "photographer": "Mr Ignavy",
+  "date": "2023-06-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "aa03dd0aba0a671998d4836d5ca9653f5f2cefc8b48252c7674f2cc8f22a28d9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Giulio_-_Kings_Street_-_geograph.org.uk_-_7662534.jpg/960px-Giulio_-_Kings_Street_-_geograph.org.uk_-_7662534.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "collegelanes/ix-king-shop": {
+      "name": "King Street, Christ’s College New Court shops from the east",
+      "targets": [
+        "w13219655"
+      ],
+      "context": [
+        "w3986777"
+      ],
+      "cameraBlock": "B470",
+      "note": "West-southwest across w3986777. Compare the three projecting signs, buff brick, two tiers of angular windows, sloping clerestory, stone arcade and blue posts. The June 2023 photo shows the former Giulio tenancy. Retain Flannels as shown in November 2024.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [380.29,-375.27],
+        "view": [371.1534451088461,-369.1443682186299],
+        "heading": 236.16,
+        "pitch": 0.074,
+        "vfov": 53.77,
+        "zoom": 1.5134660048891713,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.395000209808349
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "bd911078687e1a1bbcc3327147431d20fa4c34e9b029823f4158898707a8fb8d",
+          "elevation": 2.775000209808349,
+          "at": "2026-12-29T08:05:37.863Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "8d1798d1c234fe986ff9b6b5f14b63850e5119fcd03c99c926702a990f8ec7e8",
+          "elevation": 2.775000209808349,
+          "at": "2026-12-29T08:38:02.705Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 4.395000209808349
+        },
+        {
+          "version": "land138",
+          "sha256": "8d1798d1c234fe986ff9b6b5f14b63850e5119fcd03c99c926702a990f8ec7e8",
+          "elevation": 2.775000209808349,
+          "at": "2026-12-29T09:00:01.813Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 4.395000209808349
+        }
+      ],
+      "review": "ix-king-shop"
+    },
+    "highstreets/hu09": {
+      "name": "King Street, Christ’s College New Court shops from the east",
+      "targets": [
+        "w13219655"
+      ],
+      "context": [
+        "w3986777"
+      ],
+      "cameraBlock": "B470",
+      "note": "West-southwest across w3986777. Compare the three projecting signs, buff brick, two tiers of angular windows, sloping clerestory, stone arcade and blue posts. The June 2023 photo shows the former Giulio tenancy. Retain Flannels as shown in November 2024.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [380.29,-375.27],
+        "view": [371.1534451088461,-369.1443682186299],
+        "heading": 236.16,
+        "pitch": 0.074,
+        "vfov": 53.77,
+        "zoom": 1.5134660048891713,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.395000209808349
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "cd4a132d7a675225a32de32db97fc3c96dae4c0a0da7c1ee1b4e028682fe79a2",
+          "elevation": 2.775000209808349,
+          "at": "2026-12-29T06:28:22.336Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "fedae3eebf54fad031c56376deff27bef85030070ba3e6289ad2967882213370",
+          "elevation": 2.775000209808349,
+          "at": "2026-12-29T06:57:17.716Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.395000209808349
+        },
+        {
+          "version": "land133",
+          "sha256": "ddd0e9e81ab216a1e752777a7da144daf4a5197e90e75499e08e46771d9542fd",
+          "elevation": 2.775000209808349,
+          "at": "2026-12-29T07:19:22.776Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.395000209808349
+        },
+        {
+          "version": "land135",
+          "sha256": "bd911078687e1a1bbcc3327147431d20fa4c34e9b029823f4158898707a8fb8d",
+          "elevation": 2.775000209808349,
+          "at": "2026-12-29T07:44:17.675Z",
+          "script": "6ba12c9de853208c7927f3f0efb5cbf7094088411559c887bc0d517a0be823a9",
+          "lockedEye": 4.395000209808349
+        }
+      ],
+      "review": "hu09"
+    },
+    "highstreets/hu09-4x": {
+      "name": "King Street, projecting window and shopfront, 4×",
+      "targets": [
+        "w13219655"
+      ],
+      "cameraBlock": "B470",
+      "note": "From hu09, turn slightly left to the first angled window return, paired narrow lights, projecting sign, stone piers and dark recessed glass. The highest roof band and much of the kerb sit outside this crop.",
+      "parent": "hu09",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [380.29,-375.27],
+        "view": [371.493468756642,-368.6653775214153],
+        "heading": 233.1,
+        "pitch": 0.088,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.395000209808349
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "ba19dd6d241e23c0bf275590cd0110666a73b1992cb4ff93eaaf83440bf4b704",
+          "elevation": 2.775000209808349,
+          "at": "2026-12-29T06:28:38.834Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "0e323ccc7bff60a360b66c293aaf79b66fa6e3314aa342961020ac554a6796e5",
+          "elevation": 2.775000209808349,
+          "at": "2026-12-29T06:57:33.824Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.395000209808349
+        },
+        {
+          "version": "land133",
+          "sha256": "09b4c855bd404567434eb21ba9f9a02c3f7c66d56dacb968986ff8baf19a408e",
+          "elevation": 2.775000209808349,
+          "at": "2026-12-29T07:19:38.043Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.395000209808349
+        },
+        {
+          "version": "land135",
+          "sha256": "46238a4ad9d249adc43bd077978199fc054933ac1b264a2a90cb27cc51cf722a",
+          "elevation": 2.775000209808349,
+          "at": "2026-12-29T07:44:32.211Z",
+          "script": "6ba12c9de853208c7927f3f0efb5cbf7094088411559c887bc0d517a0be823a9",
+          "lockedEye": 4.395000209808349
+        }
+      ],
+      "review": "hu09"
+    }
+  }
+}

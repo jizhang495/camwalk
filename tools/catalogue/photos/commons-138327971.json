@@ -1,0 +1,303 @@
+{
+  "id": "commons-138327971",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Eligius_Street_-_geograph.org.uk_-_5511493.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5511493"
+  ],
+  "page": 138327971,
+  "photographer": "Mr Ignavy",
+  "date": "2016-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "12a9e99f921344b32e792252f32fe8cfa086a801a7b7fc30f65deaf44da2987f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d6/St_Eligius_Street_-_geograph.org.uk_-_5511493.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "landmarks/p073": {
+      "name": "St Eligius Street",
+      "targets": [
+        "w172026858",
+        "w148699123"
+      ],
+      "cameraBlock": "B702-S1",
+      "status": "Photo reference",
+      "reference": "p073",
+      "fit": "close",
+      "note": "From across Bateman Street the two returns of Freemasons' Hall set the distance. The kerbs on St Eligius Street converge near the right edge. Gables are simplified.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [484.9,990.2],
+        "view": [477.97747569845177,981.6513944239733],
+        "heading": 321,
+        "pitch": 0.098,
+        "vfov": 55.82899999999999,
+        "zoom": 1.448342036461674,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 7.865934711098672
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "16abc951e7a5eb87a58bcf483c8dd90e393bbfd4bafaf857d0d871b10e721877",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T18:30:34.446Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "c4365d325857df2f381b60dc3675c865b4d033a60d6ee243d2c36a9cb755cbc4",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T18:38:46.871Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "4cd4b890c81d86f8d768e661f6e06fa2229a673ba4dbae1e8eeaa7b22abfe5bc",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T18:52:00.998Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "ba081289d8f55bc3db14bae688073492898dbdcf27857aaa2ba1cccdff89dc4e",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T19:03:32.953Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "0dd56ee75588438353565efff9371afbb370fb32fa19bcb7b553cf335f07c835",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T21:10:33.991Z"
+        }
+      ],
+      "review": {
+        "observation": "land8 preservation review. Minor. A few oversized sprigs now interrupt the previously quiet hedge face, a weaker instance of p081. Keep its corrected height, posts, gables and stone window divisions. The missing tall hedge across the road predates this change.\nLand8 matched, 1× and 4× confirm both signs, the road returns and worn paint, pale planting edge and russet shrubs. The verge leaf sprays are regular at this distance and the eastern hedge sits just outside the matched view, visible at 1×. The road reads cooler and the canopy greener in sunshine than under the October cloud. These are minor residuals given the seasonal and framing differences."
+      }
+    },
+    "landmarks/p073-1x": {
+      "name": "St Eligius Street",
+      "targets": [
+        "w172026858",
+        "w148699123"
+      ],
+      "cameraBlock": "B702-S1",
+      "status": "Walking control",
+      "reference": "p073",
+      "fit": "close",
+      "note": "From across Bateman Street the two returns of Freemasons' Hall set the distance. The kerbs on St Eligius Street converge near the right edge. Gables are simplified.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [484.9,990.2],
+        "view": [477.97747569845177,981.6513944239733],
+        "heading": 321,
+        "pitch": 0.098,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.865934711098672
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "451db8d5cda0a837630a7ced5bac26eb68a91e0d2b34c84a3756930a41c8af7e",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T18:30:36.853Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "8e7858288cf9b2c92538c1e067ba58fe7c98ad550b8c6b9153635998add22219",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T18:38:59.305Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "4d960574f4a737d9f6f5b062674512a1d85963af0817ce9fe70799495a369464",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T18:52:01.767Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "6f1a67e51bb57be06e1bf7b94dbef86339bc83ad1ce4132a53dffa67bd7458f7",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T19:03:44.415Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "a44047e00d9074150af6e5ccacf8c7be4d7973b6e2ad2c3ec619c627b19ced60",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T21:10:35.246Z"
+        }
+      ]
+    },
+    "landmarks/p073-4x": {
+      "name": "St Eligius Street",
+      "targets": [
+        "w172026858",
+        "w148699123"
+      ],
+      "cameraBlock": "B702-S1",
+      "status": "Zoom control",
+      "reference": "p073",
+      "fit": "close",
+      "note": "From across Bateman Street the two returns of Freemasons' Hall set the distance. The kerbs on St Eligius Street converge near the right edge. Gables are simplified.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [484.9,990.2],
+        "view": [477.97747569845177,981.6513944239733],
+        "heading": 321,
+        "pitch": 0.098,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.865934711098672
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "3e43f8c31519c157217ec0cd8038b0c9b64d55d49eb9d7ca8af2fd17e0dfd93c",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T18:30:37.940Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "6fad570f4595b9468bdd78129d11429f40c320e01053dcec65cba00794429b59",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T18:38:59.998Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "49454bc19feaf8eb2b73fcfb12df4b2e2daaf8cf10dd348923e1f67eadd682ee",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T18:52:12.441Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "d844878bfa3e12b1cb30ef3cd4eb0cb9573e88073dab3d896b522aa1bbfbe3aa",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T19:03:45.118Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "afd9d3a3a4329cb266386f1ddfcd9e7c64acdfbeb803e6f4944c8854964183cc",
+          "elevation": 6.245934711098672,
+          "at": "2026-12-28T21:10:35.939Z"
+        }
+      ]
+    },
+    "photo-first/p073": {
+      "name": "St Eligius Street",
+      "targets": [
+        "w148699123",
+        "w172026858"
+      ],
+      "cameraBlock": "B702-S1",
+      "fit": "close",
+      "note": "From across Bateman Street the two returns of Freemasons' Hall set the distance. The kerbs on St Eligius Street converge near the right edge. Gables are simplified.",
+      "crop": "contain",
+      "alignment": "Both returns of Freemasons' Hall and the corner at the mouth of St Eligius Street line up. The front gable and entrance recess differ.",
+      "light": "Diffuse October 2016 light flattens the brick. Game sunlight brightens the Bateman Street face while the return is much darker.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 45
+      },
+      "camera": {
+        "pos": [484.9,990.2],
+        "view": [477.97747569845177,981.6513944239733],
+        "heading": 321,
+        "pitch": 0.098,
+        "vfov": 55.829,
+        "zoom": 1.448342036461674,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 7.865934711098672
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "e67056b0c301e2e436240fc2f9e23b6004b3d55828c5cafd8c04e846427a8d9b",
+          "elevation": 6.245934711098672,
+          "when": "2026-12-27T21:58:29.003Z",
+          "optics": "Optics",
+          "key": "fd46ac55b84bc6668ca9071a7c4fca58cc37154a3a1527d669a6b7cb06e090ed",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "49503e40bc22d4ab3764d8a559355e2b95b7c804ee1ee969963c27ad5c643ae4",
+          "elevation": 6.245934711098672,
+          "when": "2026-12-28T00:53:09.606Z",
+          "optics": "Optics",
+          "key": "fd46ac55b84bc6668ca9071a7c4fca58cc37154a3a1527d669a6b7cb06e090ed",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "e67056b0c301e2e436240fc2f9e23b6004b3d55828c5cafd8c04e846427a8d9b",
+          "elevation": 6.245934711098672,
+          "when": "2026-12-28T05:34:04.518Z",
+          "optics": "Optics",
+          "key": "fd46ac55b84bc6668ca9071a7c4fca58cc37154a3a1527d669a6b7cb06e090ed",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "49503e40bc22d4ab3764d8a559355e2b95b7c804ee1ee969963c27ad5c643ae4",
+          "elevation": 6.245934711098672,
+          "when": "2026-12-28T06:18:16.076Z",
+          "optics": "Optics",
+          "key": "fd46ac55b84bc6668ca9071a7c4fca58cc37154a3a1527d669a6b7cb06e090ed",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Both returns of Freemasons' Hall and the corner at the mouth of St Eligius Street line up. The front gable and entrance recess differ. Diffuse October 2016 light flattens the brick. Game sunlight brightens the Bateman Street face while the return is much darker. Buff brick and pale mullions are present but the quoin blocks and fine leaded panes are weak. The pronounced rounded rows of roof tiles read as a smooth sheet. The grey road lacks the worn markings and the footway has conspicuous slab joints. The revised road retains a fine grain but still lacks the worn corner lines, and the roof still loses the rounded tile rows. Pale buff walls and the brown roof are credible overall. The stone trim is brighter than the brick in game and the street has lost its yellow edge contrast. The darker grey is less pink but now looks cooler than the side street under cloud, with the yellow kerb lines still missing.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "mismatch",
+              "match"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "mismatch",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Check how the dark pantiles on w172026858 resolve at this distance. Keep visible rounded rows along the main slope facing Bateman Street.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

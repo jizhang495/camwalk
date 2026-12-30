@@ -1,0 +1,72 @@
+{
+  "id": "commons-123387194",
+  "url": "https://commons.wikimedia.org/wiki/File:King%27s_Lane_(No_Motor_Cycling)_-_geograph.org.uk_-_3846465.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3846465"
+  ],
+  "page": 123387194,
+  "photographer": "Tiger",
+  "date": "2014-02-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "2af8ac22ef9de2e11e2a509b7717607b1854f27512e5079f97ffa0f6f9aa44e0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b8/King%27s_Lane_%28No_Motor_Cycling%29_-_geograph.org.uk_-_3846465.jpg",
+  "width": 600,
+  "height": 891,
+  "views": {
+    "heldout-100/h-s08": {
+      "name": "Kings Lane",
+      "targets": [
+        "w148215553"
+      ],
+      "cameraBlock": "B568",
+      "note": "Partial overlap. The photo looks west from the Bull entrance towards the McGrath passage. The game looks east, so only the short opening between the two covered sections is comparable. The photo exposes for the dark entrance and loses detail on the brighter side of the opening. A van hides part of the distant passage, and the 2014 finishes may have changed.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-49.6,56.33],
+        "view": [-38.65,55.25],
+        "heading": 84.37,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.974124915599823
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "dae1ebcd99bbfe9d5d11e3cb6b17a5ffe530b0e9a05e589afa5619735e4b0aee",
+          "elevation": 4.354124915599823,
+          "when": "2026-12-27T18:46:36.526Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The south wall in the gap shows brick piers and recessed doors in the photo, where the game shows pale panels and a high strip of glazing on the right. The foreground tunnels differ and the shared paving is too distant to resolve. Even allowing for exposure, the warm red brick of that short wall is missing from the grey and cream game frontage. The near tunnel lining and floor colour remain unverified.",
+        "surfaces": {
+          "wall": {
+            "material": "mismatch",
+            "colour": "mismatch"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "unverified",
+            "colour": "unverified"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "id": "commons-134893681",
+  "url": "https://commons.wikimedia.org/wiki/File:New_Abbey_College_building_-_geograph.org.uk_-_5163570.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5163570"
+  ],
+  "page": 134893681,
+  "photographer": "Hugh Venables",
+  "date": "2016-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [1280,961],
+  "sha256": "71640046a50c5c806b78441b89f4595bbcda2522267e35d209b7f13807eca402",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/New_Abbey_College_building_-_geograph.org.uk_-_5163570.jpg/1280px-New_Abbey_College_building_-_geograph.org.uk_-_5163570.jpg",
+  "width": 1280,
+  "height": 961,
+  "views": {
+    "entrances/en-abbey": {
+      "name": "Abbey College Cambridge from the guided busway",
+      "targets": [
+        "w193384096"
+      ],
+      "cameraBlock": "B759-U3",
+      "fit": "partial",
+      "note": "Repeat p059 against the two projecting white faces and recessed link. North end height and southern panel position are estimated.",
+      "authoringOverlap": "The two projecting frames and the coloured cassettes came from this photograph at p059. Revisit the buff wing, link and openings.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [976,1950.3],
+        "view": [986.7308799834044,1947.8816917521187],
+        "heading": 77.3,
+        "pitch": 0.112,
+        "vfov": 42.9,
+        "zoom": 1.952969248767204,
+        "viewSize": [1180,886],
+        "eyeHeight": 1.62,
+        "eyeY": 9.712490012645716
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "0be7645913084f8f50bbe9b2106cb1a6d1073c9ba8e5c71d645057000eecc3d3",
+          "elevation": 8.092490012645715,
+          "at": "2026-12-29T03:42:30.078Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "04de9d4c504b04982fac7d813bdc5a41800eb55248934ba2865737cd566df731",
+          "elevation": 8.092490012645715,
+          "at": "2026-12-29T03:48:12.413Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "94a23d54bc6f730b0627d6bdb21aa31203fe57a0ef190f313bea13b672db8486",
+          "elevation": 8.092490012645715,
+          "at": "2026-12-29T04:13:53.562Z"
+        }
+      ],
+      "review": "en-abbey"
+    },
+    "entrances/en-abbey-detail": {
+      "name": "Abbey College, north wing and projecting frame from public path",
+      "targets": [
+        "w193384096"
+      ],
+      "cameraBlock": "B759-U3",
+      "fit": "control",
+      "note": "Inspect the north end, projecting white face and its return from the public path west of the guideway. The photograph is wider.",
+      "control": true,
+      "authoringOverlap": "The two projecting frames and the coloured cassettes came from this photograph at p059. Revisit the buff wing, link and openings.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [988.75,1951.14],
+        "view": [997.8478863170202,1944.9570828436267],
+        "heading": 55.8,
+        "pitch": 0.115,
+        "vfov": 17.2,
+        "zoom": 5.073713265649322,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 9.930570566058151
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "1ef8407268052d50b0eddd826d607dd63210e70e1cbfe9e685a8abe4c466a1cb",
+          "elevation": 8.31057056605815,
+          "at": "2026-12-29T03:42:31.639Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "cba203bd250f2018b215e67b8e83036a2ec42c750a671c31bd2aa2c4a7de9cc3",
+          "elevation": 8.31057056605815,
+          "at": "2026-12-29T03:48:13.409Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "54e97e4c3f757d6e72a4ef2889971e0bb89cd8fb7dd7cf48983b32d466234025",
+          "elevation": 8.31057056605815,
+          "at": "2026-12-29T04:13:54.626Z"
+        }
+      ],
+      "review": "en-abbey"
+    },
+    "photo-first/p059": {
+      "name": "New Abbey College building",
+      "targets": [
+        "w457227627",
+        "w193384096"
+      ],
+      "cameraBlock": "B759-U3",
+      "fit": "partial",
+      "note": "Move west of the busway and turn left to span the stepped school wing and two projecting upper ranges. The mapped south block is wider than the white panel in the photo, so the bay match is uncertain.",
+      "crop": "contain",
+      "publishedId": "abbey-college",
+      "alignment": "The 77° view across the transport corridor catches the school wing and both projections. The rendered right block is wider and the individual window axes differ.",
+      "light": "June 2016 sun illuminates the white surrounds. The game face is shaded, which can darken it but cannot explain the loss of the panel pattern. The foreground is too dark to compare.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 13
+      },
+      "camera": {
+        "pos": [976,1950.3],
+        "view": [986.7308799834044,1947.8816917521187],
+        "heading": 77.3,
+        "pitch": 0.112,
+        "vfov": 42.9,
+        "zoom": 1.952969248767204,
+        "viewSize": [1180,886],
+        "eyeHeight": 1.62,
+        "eyeY": 9.712490012645716
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "9e09fd1f01d6c31e28a68d45cf66af00468c5c72db32e21b3df7667e09037a77",
+          "elevation": 8.092490012645715,
+          "when": "2026-12-27T21:57:29.907Z",
+          "optics": "Optics",
+          "key": "41258e29bdc762a5bd62e43c5e8e1282035753b06b6728f7186bf60de4f9c757",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "1b444130c7f6f4d40dbc4441c50fdd51f8413e83a64bef7e761699d507270908",
+          "elevation": 8.092490012645715,
+          "when": "2026-12-28T00:52:36.279Z",
+          "optics": "Optics",
+          "key": "41258e29bdc762a5bd62e43c5e8e1282035753b06b6728f7186bf60de4f9c757",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "9e09fd1f01d6c31e28a68d45cf66af00468c5c72db32e21b3df7667e09037a77",
+          "elevation": 8.092490012645715,
+          "when": "2026-12-28T05:33:31.673Z",
+          "optics": "Optics",
+          "key": "41258e29bdc762a5bd62e43c5e8e1282035753b06b6728f7186bf60de4f9c757",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "1b444130c7f6f4d40dbc4441c50fdd51f8413e83a64bef7e761699d507270908",
+          "elevation": 8.092490012645715,
+          "when": "2026-12-28T06:17:42.782Z",
+          "optics": "Optics",
+          "key": "41258e29bdc762a5bd62e43c5e8e1282035753b06b6728f7186bf60de4f9c757",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "match",
+        "colour": "mixed",
+        "observation": "The 77° view across the transport corridor catches the school wing and both projections. The rendered right block is wider and the individual window axes differ. June 2016 sun illuminates the white surrounds. The game face is shaded, which can darken it but cannot explain the loss of the panel pattern. The foreground is too dark to compare. The projecting fronts have smooth white borders around paired grids of coloured panels and glazing. Continuous brick and repeated plain windows cover both projections in game. No roof surface is clear. Both projections now have smooth surrounds framing paired grids of glazing and coloured panels at a convincing scale. Deep red brown dominates the game. The photo separates bright white surrounds, crimson, orange and yellow panels, and a pale tan recessed section. The white borders, tan recess and red and yellow panels recover the main contrasts, though the oranges look muted and the game frontage is in shade.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mismatch"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "Model white surrounds and pairs of coloured panel grids on both westward projections of w193384096.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "Abbey College, projecting white panel",
+            "note": "The rooflines differ. Compare between the two graphic window groups, looking at the new projection. Overcast game sky, direct sun in the photo.",
+            "photo": {
+              "frames": [
+                [959,283,985,528]
+              ],
+              "rgb": [223,223,221]
+            },
+            "clean": {
+              "frames": [
+                [875,277,900,481]
+              ],
+              "rgb": [101,57,47],
+              "de00": 56.37
+            },
+            "paced": {
+              "frames": [
+                [875,277,900,481]
+              ],
+              "rgb": [106,54,61],
+              "de00": 56.67
+            }
+          },
+          {
+            "surface": "Abbey College, coloured panels",
+            "note": "Includes dark glass and red, ochre and lighter inserts. Judge colour pattern by eye. A single median cannot describe this mosaic.",
+            "photo": {
+              "frames": [
+                [817,336,935,528]
+              ],
+              "rgb": [144,57,56]
+            },
+            "clean": {
+              "frames": [
+                [810,334,905,497]
+              ],
+              "rgb": [100,56,46],
+              "de00": 10.49
+            },
+            "paced": {
+              "frames": [
+                [810,334,905,497]
+              ],
+              "rgb": [112,40,39],
+              "de00": 7.54
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "commons-170119171",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Earl_of_Derby_-_geograph.org.uk_-_7915167.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7915167"
+  ],
+  "page": 170119171,
+  "photographer": "N Chadwick",
+  "date": "2023-07-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "820d453182117492283598f8b7ade24339a50d45c3a52dbde763c8fff875dee0",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/The_Earl_of_Derby_-_geograph.org.uk_-_7915167.jpg/960px-The_Earl_of_Derby_-_geograph.org.uk_-_7915167.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "courts/ct10": {
+      "name": "Earl of Derby, north side from the Bragg House footway",
+      "targets": [
+        "w225399270"
+      ],
+      "cameraBlock": "B722",
+      "note": "Shift the pin 25.04 m east and 9.77 m south onto the broad paved corner west of Bragg House. The four upper sashes, chimney, north lobby doors and casement control the fit. The existing wall and piers project left of their photographic positions. The building already used another July 2023 photograph by N Chadwick.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1128.82,1302.52],
+        "view": [1133.1321761587778,1312.6395423204642],
+        "heading": 156.92,
+        "pitch": 0.08016,
+        "vfov": 51.98,
+        "zoom": 1.5739506262229503,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 12.195496318340304
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "d30e2513a3970050f44a9f008d222a76fbcdf64a2e493841e4999fe2c1bf4752",
+          "elevation": 10.575496318340303,
+          "at": "2026-12-29T05:23:27.333Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "5f6bd964ddf82526a4915478988a7b4518cadf4faaafa7edf49ba093a1b11d54",
+          "elevation": 10.575496318340303,
+          "at": "2026-12-29T05:47:12.609Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 12.195496318340304
+        },
+        {
+          "version": "land130",
+          "sha256": "0bcd2c02b3ece4990d1be27b4a8b89d3f3a495007bfa4b1dff3c0f5286f68b4a",
+          "elevation": 10.575496318340303,
+          "at": "2026-12-29T06:04:34.213Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 12.195496318340304
+        }
+      ],
+      "review": "ct10"
+    },
+    "courts/ct10-4x": {
+      "name": "Earl of Derby, north lobby and yard railings · 4×",
+      "targets": [
+        "w225399270"
+      ],
+      "cameraBlock": "B722",
+      "note": "Same position as ct10, centred on the yard casement, framed notices and white glazed door. Check the raised opening light, darker masonry, rail depth and dark plinth. The advertising changes.",
+      "parent": "ct10",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1128.82,1302.52],
+        "view": [1132.7799648893206,1312.7824888830803],
+        "heading": 158.9,
+        "pitch": 0.05388,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 12.195496318340304
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "8b6fc5d075d5f3963a93d11cb1fa7dde6b1ed918d3687845f64014a32099d5c2",
+          "elevation": 10.575496318340303,
+          "at": "2026-12-29T05:23:28.203Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "440ed15d358ad9ef0f6f796398b550688ec8f5a9830b102a46b8cbb1e9c9546b",
+          "elevation": 10.575496318340303,
+          "at": "2026-12-29T05:47:25.354Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 12.195496318340304
+        },
+        {
+          "version": "land130",
+          "sha256": "57e71596c1d8b1013c2011d1a14fd62051baf5c1c74fc969fcd929a1b4ec4e74",
+          "elevation": 10.575496318340303,
+          "at": "2026-12-29T06:04:35.070Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 12.195496318340304
+        }
+      ],
+      "review": "ct10"
+    }
+  }
+}

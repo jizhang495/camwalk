@@ -1,0 +1,116 @@
+{
+  "id": "commons-176437206",
+  "url": "https://commons.wikimedia.org/wiki/File:Trinity_College_Sports_Ground_(Old_Field)_-_geograph.org.uk_-_8138657.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8138657"
+  ],
+  "page": 176437206,
+  "photographer": "Stephen Craven",
+  "date": "2025-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "566808142ebaa5443579916ffc6c31cc86a9c12fccf85afec0ffe269dbc8628a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Trinity_College_Sports_Ground_%28Old_Field%29_-_geograph.org.uk_-_8138657.jpg/1280px-Trinity_College_Sports_Ground_%28Old_Field%29_-_geograph.org.uk_-_8138657.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "collegelanes/ix05": {
+      "name": "Trinity College Sports Ground, Old Field from Grange Road",
+      "targets": [
+        "w147987918",
+        "w147987917",
+        "w147987916"
+      ],
+      "context": [
+        "w3997905"
+      ],
+      "cameraBlock": "B491",
+      "note": "Northwest from the east pavement of Grange Road w3997905. Fit the house eaves on the left, the low pavilion between buildings, the high middle court, and the right-hand court above the drive opening in the hedge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-779.35,-323.88],
+        "view": [-785.1970106429967,-333.1973207812484],
+        "heading": 327.89,
+        "pitch": 0.0274,
+        "vfov": 48.35,
+        "zoom": 1.709374393188478,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.569999923706055
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "b0b4660cd4d6b317137f3975ff49b3338f7de96840105240bd2852dd8f010e10",
+          "elevation": 3.949999923706055,
+          "at": "2026-12-29T07:50:13.276Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "87990e2028aa70398d385970fd4824701f7dd181a6d60db832fa0a0bd7b781ae",
+          "elevation": 3.949999923706055,
+          "at": "2026-12-29T08:21:30.061Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.569999923706055
+        },
+        {
+          "version": "land138",
+          "sha256": "70bbfae9b1df5a3791c96c4a850dee688fa9bdf22ac46a9d5d8033b281f24385",
+          "elevation": 3.949999923706055,
+          "at": "2026-12-29T08:46:24.130Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.569999923706055
+        }
+      ],
+      "review": "ix05"
+    },
+    "collegelanes/ix05-4x": {
+      "name": "Old Field, house corner and taller sports court, 4×",
+      "targets": [
+        "w147987918",
+        "w147987917",
+        "w147987916"
+      ],
+      "cameraBlock": "B491",
+      "note": "Same east pavement, tighter on the link canopy, stepped white beams, narrow full-height lights and earlier low pavilion. The far right corner of the court may clip.",
+      "parent": "ix05",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-779.35,-323.88],
+        "view": [-784.271916360427,-333.7174152774477],
+        "heading": 333.42,
+        "pitch": 0.072,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.569999923706055
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "b8416606578c7eba0f76711f900c912894fe1ce67d2536d514330b288ce8c49a",
+          "elevation": 3.949999923706055,
+          "at": "2026-12-29T07:50:14.240Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "c3a3c4be9a9c22af5e55c24cb8b1a408b616d41c107f456e45d6f8682b5b6b74",
+          "elevation": 3.949999923706055,
+          "at": "2026-12-29T08:21:43.445Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.569999923706055
+        },
+        {
+          "version": "land138",
+          "sha256": "a27dbb385d5f17fc671c93f14fc287dffac5f8382fbca647df94829162341581",
+          "elevation": 3.949999923706055,
+          "at": "2026-12-29T08:46:37.025Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.569999923706055
+        }
+      ],
+      "review": "ix05"
+    }
+  }
+}

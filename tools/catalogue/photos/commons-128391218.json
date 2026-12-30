@@ -1,0 +1,368 @@
+{
+  "id": "commons-128391218",
+  "url": "https://commons.wikimedia.org/wiki/File:Newmarket_Rd,_A1134_-_geograph.org.uk_-_4372868.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4372868"
+  ],
+  "page": 128391218,
+  "photographer": "N Chadwick",
+  "date": "2015-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ea6fd946ad4742c61fca298add503fba354e99726927a3c101c98d5ed44481c5",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Newmarket_Rd%2C_A1134_-_geograph.org.uk_-_4372868.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "landmarks/abbeyshops": {
+      "name": "Newmarket Rd, A1134",
+      "targets": [
+        "w171906783",
+        "w171906799",
+        "w4188078",
+        "w54563642"
+      ],
+      "cameraBlock": "B475",
+      "status": "Photo reference",
+      "reference": "abbeyshops",
+      "fit": "estimated",
+      "note": "Estimated from north terrace and opposite range. Rain, vehicles and a different date affect the comparison Estimate from Newmarket Road terrace spacing and opposite office bounds in N Chadwick 2015 view. Adjacent buildings and distance to crossing are less certain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1452,-501.4],
+        "view": [1461.2773059039419,-507.31029569181504],
+        "heading": 57.5,
+        "pitch": 0.008,
+        "vfov": 26.5,
+        "zoom": 3.258721207017839,
+        "viewSize": [960,639],
+        "eyeHeight": 1.62,
+        "eyeY": 8.229707712149
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5abced7e8d0d845ac8407e319c3624c393d87a8c13df258ebff26c1137c5854a",
+          "elevation": 6.609707712149,
+          "at": "2026-12-28T21:57:08.115Z"
+        },
+        {
+          "version": "land27",
+          "sha256": "21272e5dbe892d645b19a37da56fde38bb2c38cfa613197fd279f499d0da1b86",
+          "elevation": 6.609707712149,
+          "at": "2026-12-28T22:06:17.044Z"
+        },
+        {
+          "version": "land29",
+          "sha256": "ed5840b364099f06ebb5c5e0b3924b79b349bdd1bd8f7a59d3d986fa128b4a4d",
+          "elevation": 6.609707712149,
+          "at": "2026-12-28T22:11:31.119Z"
+        }
+      ],
+      "review": {
+        "observation": "Restored the terrace, paired dormers, projecting bay, Casey’s different gable and dormer, porch, hedge and crossing. The 2020 photo supersedes part of the 2015 roof evidence. The pole now clears the garden wall by 1.12 m. Static traffic signals, a more visible entrance, bright glazing and a dry road in a scene photographed in the rain remain."
+      }
+    },
+    "landmarks/abbeyshops-1x": {
+      "name": "Newmarket Rd, A1134",
+      "targets": [
+        "w171906783",
+        "w171906799",
+        "w4188078",
+        "w54563642"
+      ],
+      "cameraBlock": "B475",
+      "status": "Walking control",
+      "reference": "abbeyshops",
+      "fit": "estimated",
+      "note": "Estimated from north terrace and opposite range. Rain, vehicles and a different date affect the comparison Estimate from Newmarket Road terrace spacing and opposite office bounds in N Chadwick 2015 view. Adjacent buildings and distance to crossing are less certain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1452,-501.4],
+        "view": [1461.2773059039419,-507.31029569181504],
+        "heading": 57.5,
+        "pitch": 0.008,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 8.229707712149
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c30097187a30476cce19a9883f4eca4ccf9bafd3f9724a6078a4ded54d4a4870",
+          "elevation": 6.609707712149,
+          "at": "2026-12-28T21:57:08.891Z"
+        },
+        {
+          "version": "land27",
+          "sha256": "583938bfa5127eaa1ad932a80821f0b3b8e5fbe478309e0aa951cc56194c4d02",
+          "elevation": 6.609707712149,
+          "at": "2026-12-28T22:06:18.028Z"
+        },
+        {
+          "version": "land29",
+          "sha256": "77edeba294427e0b563ba0e3e207d19c57678ec70f2a492d175c46894bf727bc",
+          "elevation": 6.609707712149,
+          "at": "2026-12-28T22:11:46.936Z"
+        }
+      ]
+    },
+    "landmarks/abbeyshops-4x": {
+      "name": "Newmarket Rd, A1134",
+      "targets": [
+        "w171906783",
+        "w171906799",
+        "w4188078",
+        "w54563642"
+      ],
+      "cameraBlock": "B475",
+      "status": "Zoom control",
+      "reference": "abbeyshops",
+      "fit": "estimated",
+      "note": "Estimated from north terrace and opposite range. Rain, vehicles and a different date affect the comparison Estimate from Newmarket Road terrace spacing and opposite office bounds in N Chadwick 2015 view. Adjacent buildings and distance to crossing are less certain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1452,-501.4],
+        "view": [1461.2773059039419,-507.31029569181504],
+        "heading": 57.5,
+        "pitch": 0.008,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 8.229707712149
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "85c88feddf4581ad836778ffb5b2fd769a3fd91389a7cba8476876bc2e0265ca",
+          "elevation": 6.609707712149,
+          "at": "2026-12-28T21:57:09.801Z"
+        },
+        {
+          "version": "land27",
+          "sha256": "01bd6a15eaff51c496b397cfe3126bf7cc74a1f7ce3f20c7e79ba0cde5fa4690",
+          "elevation": 6.609707712149,
+          "at": "2026-12-28T22:06:18.873Z"
+        },
+        {
+          "version": "land29",
+          "sha256": "6aa3b44021a61899ea1ec12f1ecba913ffac2c59217a5a80c02df0aa33735787",
+          "elevation": 6.609707712149,
+          "at": "2026-12-28T22:11:47.899Z"
+        }
+      ]
+    },
+    "landmarks/p046": {
+      "name": "Newmarket Rd, A1134",
+      "targets": [
+        "w171906783",
+        "w54563642"
+      ],
+      "cameraBlock": "B475",
+      "status": "Supporting angle",
+      "reference": "abbeyshops",
+      "fit": "partial",
+      "note": "Turn toward the north side of Newmarket Road and narrow the field to fit the shop terrace and the crossing beyond. The gabled frontage is less distinct in the game and the wet road obscures lane markings.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1443.552,-498.91],
+        "view": [1452.8086186013982,-504.8526435252542],
+        "heading": 57.3,
+        "pitch": 0.008,
+        "vfov": 25.499999999999996,
+        "zoom": 3.3910973408970277,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 8.2064829925515
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "e5825f7c5085b21aba66f9c79d24e1418149d05f925bd4ae987ccceb6ce24cde",
+          "elevation": 6.5864829925515,
+          "at": "2026-12-28T21:57:21.324Z"
+        },
+        {
+          "version": "land27",
+          "sha256": "d6767fefa28b86d435061fe669ca81c68df7df01bb1cce37891b41c7943415b7",
+          "elevation": 6.5864829925515,
+          "at": "2026-12-28T22:06:43.793Z"
+        },
+        {
+          "version": "land29",
+          "sha256": "6d850f9d82c3f8fd05e5190cfad68b16a381a24aae1dd74c2796dc7e54e3ab21",
+          "elevation": 6.5864829925515,
+          "at": "2026-12-28T22:12:18.595Z"
+        }
+      ]
+    },
+    "photo-first/p046": {
+      "name": "Newmarket Rd, A1134",
+      "targets": [
+        "w54563642",
+        "w171906783",
+        "w53584050"
+      ],
+      "cameraBlock": "B475",
+      "fit": "partial",
+      "note": "Turn toward the north side of Newmarket Road and narrow the field to fit the shop terrace and the crossing beyond. The gabled frontage is less distinct in the game and the wet road obscures lane markings.",
+      "crop": "contain",
+      "alignment": "The north shop row and road beyond align broadly. Missing gables, the central refuge and signals make individual shop boundaries uncertain.",
+      "light": "Wet February asphalt reflects sky and headlights. The dry game has warmer light. The 2015 layout may have changed.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 38
+      },
+      "camera": {
+        "pos": [1443.552,-498.91],
+        "view": [1452.8086186013982,-504.8526435252542],
+        "heading": 57.3,
+        "pitch": 0.008,
+        "vfov": 25.5,
+        "zoom": 3.3910973408970277,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 8.2064829925515
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "9c9ee95ec7522c54e4553cc4e9eeed5762e7b5f3321167d8444be5b5e53cc6a5",
+          "elevation": 6.5864829925515,
+          "when": "2026-12-27T21:56:59.649Z",
+          "optics": "Optics",
+          "key": "dc2d86795b56cfaf26f51a56279ce69bc6eec635ce044c2ae1d1fb946501053b",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "5b738e60d2b7c0895f7bb45c968c2706450348545aff7b8b4f780ecd43334c11",
+          "elevation": 6.5864829925515,
+          "when": "2026-12-28T00:52:13.221Z",
+          "optics": "Optics",
+          "key": "dc2d86795b56cfaf26f51a56279ce69bc6eec635ce044c2ae1d1fb946501053b",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "b342de83febdcc7a8ebd41e1b41a43edfc9e2dac8fb66021f692fb51bbd7bf2a",
+          "elevation": 6.5864829925515,
+          "when": "2026-12-28T05:33:08.171Z",
+          "optics": "Optics",
+          "key": "dc2d86795b56cfaf26f51a56279ce69bc6eec635ce044c2ae1d1fb946501053b",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "9713cb1cd006ad0cbd9c06d81320ab573b8842aa724035157f1f8bceed29010e",
+          "elevation": 6.5864829925515,
+          "when": "2026-12-28T06:17:19.408Z",
+          "optics": "Optics",
+          "key": "dc2d86795b56cfaf26f51a56279ce69bc6eec635ce044c2ae1d1fb946501053b",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mismatch",
+        "observation": "The north shop row and road beyond align broadly. Missing gables, the central refuge and signals make individual shop boundaries uncertain. Wet February asphalt reflects sky and headlights. The dry game has warmer light. The 2015 layout may have changed. The run of stock brick and smooth painted upper fronts becomes mostly continuous brick with repeated shop bays. Pitched roofs lack the gabled breaks. Asphalt is plausible but the central kerbed strip and cycle markings disappear. The revised dry asphalt still runs uninterrupted across the position of the railings and raised refuge. The row is dominated by saturated red and ochre instead of buff, cream and white. Dark grey roof tones are plausible. Wet glare prevents a dry road colour comparison. The road now looks darker, though wet reflections prevent a colour check and the shop row remains too red and ochre.",
+        "before": {
+          "material": "mixed",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mismatch"
+            ],
+            "roof": [
+              "mixed",
+              "match"
+            ],
+            "ground": [
+              "mixed",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mismatch"
+          ],
+          "roof": [
+            "mixed",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "unverified"
+          ]
+        },
+        "priority": "Check the present crossing layout and restore the central kerbed refuge if retained.",
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p046": {
+      "name": "Newmarket Rd, A1134",
+      "targets": [
+        "w54563642",
+        "w171906783",
+        "w53584050"
+      ],
+      "cameraBlock": "B475",
+      "fit": "partial",
+      "note": "Turn toward the north side of Newmarket Road and narrow the field to fit the shop terrace and the crossing beyond. The gabled frontage is less distinct in the game and the wet road obscures lane markings.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1443.552,-498.91],
+        "view": [1452.8086186013982,-504.8526435252542],
+        "heading": 57.3,
+        "pitch": 0.008,
+        "vfov": 25.5,
+        "zoom": 3.3910973408970277,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 8.2064829925515
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "647469f1285cc9d880b4bb3db097f905c91fc47c977d3500f2a8fd5541d7e8c6",
+          "elevation": 6.5864829925515,
+          "when": "2026-12-28T16:00:12.042Z",
+          "optics": "Optics",
+          "key": "dc2d86795b56cfaf26f51a56279ce69bc6eec635ce044c2ae1d1fb946501053b",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "e855becebdfceace346107a8c05819270c4e798cf575a006f4298afd620066c7",
+          "elevation": 6.5864829925515,
+          "when": "2026-12-28T16:15:30.340Z",
+          "optics": "Optics",
+          "key": "dc2d86795b56cfaf26f51a56279ce69bc6eec635ce044c2ae1d1fb946501053b",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "The 2015 source shows a break in a narrow kerbed central reservation at the toucan crossing, with railing to its west. Current rail lengths, signals and island edges remain uncertain."
+      }
+    }
+  }
+}

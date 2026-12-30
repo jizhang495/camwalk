@@ -1,0 +1,116 @@
+{
+  "id": "commons-142709896",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Backs,_Cambridge,_Trinity_College_grounds_from_Garret_Hostel_Lane_-_geograph.org.uk_-_5982944.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5982944"
+  ],
+  "page": 142709896,
+  "photographer": "Christopher Hilton",
+  "date": "2017-04-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "19c071f7e99469ba617119232d52f17479e2f08a6fd6ff836627e110a9753561",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/The_Backs%2C_Cambridge%2C_Trinity_College_grounds_from_Garret_Hostel_Lane_-_geograph.org.uk_-_5982944.jpg/1280px-The_Backs%2C_Cambridge%2C_Trinity_College_grounds_from_Garret_Hostel_Lane_-_geograph.org.uk_-_5982944.jpg",
+  "width": 1280,
+  "height": 851,
+  "views": {
+    "streets-n/nu01": {
+      "name": "The Backs, Cambridge, Trinity College grounds from Garret Hostel Lane",
+      "targets": [
+        "w166155996",
+        "w337186663",
+        "w218221812",
+        "w158913912",
+        "w143623495"
+      ],
+      "cameraBlock": "G013",
+      "note": "NNE across South Paddock from the south half of Garret Hostel Lane. Match the right-hand trunk, gravel bend left of Trinity Bridge and St John’s New Court lantern just left of the central arch. The tag lies about 44 m west. Allow for overcast April light and spring leaf cover.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-289.95,-192.9],
+        "view": [-286.61350187952274,-203.38178325916215],
+        "heading": 17.657,
+        "pitch": 0.0528,
+        "vfov": 20.66,
+        "zoom": 4.209796736856535,
+        "viewSize": [1280,851],
+        "eyeHeight": 1.62,
+        "eyeY": 2.2719941317662613
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "32dd797e2441babc4bf14dbe3f825b6bff1e6233bd29084c32d716608c9f8ac8",
+          "elevation": 0.6519941317662612,
+          "at": "2026-12-29T14:30:17.686Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "2d9a6085277a8a8e06a1aaecfe0e20ea43a345f73a5cfe91a317aadf4340f021",
+          "elevation": 0.6519941317662612,
+          "at": "2026-12-29T14:45:04.662Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 2.2719941317662613
+        },
+        {
+          "version": "land163",
+          "sha256": "368ce3a2288eaaeef37905779d8c136474f43a25a2ba96174cee75c727fb27ec",
+          "elevation": 0.6519941317662612,
+          "at": "2026-12-29T15:02:13.931Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 2.2719941317662613
+        }
+      ],
+      "review": "nu01"
+    },
+    "streets-n/nu01-4x": {
+      "name": "The Backs, Cambridge, Trinity College grounds from Garret Hostel Lane · 4×",
+      "targets": [
+        "w166155996",
+        "w337186663",
+        "w218221812",
+        "w158913912",
+        "w143623495"
+      ],
+      "cameraBlock": "G013",
+      "note": "Same stance and photograph. Centre the south face of Trinity Bridge. Check the gravel bend, shields, three arch crowns, descending east bank and distant New Court lantern. The fixed 4× lens is slightly wider than this telephoto source.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-289.95,-192.9],
+        "view": [-285.88635353066763,-203.12187738980873],
+        "heading": 21.68,
+        "pitch": 0.031,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,851],
+        "eyeHeight": 1.62,
+        "eyeY": 2.2719941317662613
+      },
+      "captures": [
+        {
+          "version": "land161",
+          "sha256": "375c8bbde76ad92247f69c9dd5f15427228fe683265e66f51d6fa71a14bd3995",
+          "elevation": 0.6519941317662612,
+          "at": "2026-12-29T14:30:18.652Z"
+        },
+        {
+          "version": "land162",
+          "sha256": "fe17468c9c7ae74790b5169799e606c42bdac124a32b2e833210f8d8d24d05b0",
+          "elevation": 0.6519941317662612,
+          "at": "2026-12-29T14:45:05.618Z",
+          "script": "618f4139f4800e2188126489c8c8cc9b0a4a9cc90e0036007089d9e1ce58f273",
+          "lockedEye": 2.2719941317662613
+        },
+        {
+          "version": "land163",
+          "sha256": "59eb385df8c6434fe0d00e75479f5479c666d2a9da51d8b1d7fd730e3a17592f",
+          "elevation": 0.6519941317662612,
+          "at": "2026-12-29T15:02:14.882Z",
+          "script": "abddb45bed33bec2766ce7314c1d66566572b246c896fe4605706e3721eb0cce",
+          "lockedEye": 2.2719941317662613
+        }
+      ],
+      "review": "nu01"
+    }
+  }
+}

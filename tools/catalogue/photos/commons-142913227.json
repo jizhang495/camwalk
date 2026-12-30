@@ -1,0 +1,163 @@
+{
+  "id": "commons-142913227",
+  "url": "https://commons.wikimedia.org/wiki/File:New_houses_off_Perne_Road_-_geograph.org.uk_-_6000972.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6000972"
+  ],
+  "page": 142913227,
+  "photographer": "John Sutton",
+  "date": "2018-12-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.189772729653384,
+  "lon": 0.1534168980976146,
+  "recordedHeading": 90,
+  "sha256": "5cd3766892490714f7ec8cc9910333a030d38f57b47f459b787c9efa4f356a24",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/13/New_houses_off_Perne_Road_-_geograph.org.uk_-_6000972.jpg",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "photo-first/p026": {
+      "name": "New houses off Perne Road",
+      "targets": [
+        "w4040907",
+        "w172791742",
+        "w172791744"
+      ],
+      "cameraBlock": "B744",
+      "fit": "partial",
+      "note": "Move north on the west side of Perne Road to look between the detached house and the pair opposite at Perne Close. The 2018 construction entrance may differ from the mapped street.",
+      "crop": "contain",
+      "publishedId": "perne-close",
+      "alignment": "The detached house and the pair opposite frame the Perne Close entrance. The game looks more directly down the access. The unfinished buildings at the back are excluded.",
+      "light": "The December 2018 construction photo has diffuse light with a bright sky. Compare the existing road and houses, allowing for later surfacing of the access.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 2
+      },
+      "camera": {
+        "pos": [2468.6,1573.4],
+        "view": [2479.339256078319,1575.7808357533193],
+        "heading": 102.5,
+        "pitch": 0.054,
+        "vfov": 41.5,
+        "zoom": 2.0253249640654674,
+        "viewSize": [1180,787],
+        "eyeHeight": 1.62,
+        "eyeY": 5.195057689006002
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "d7e98cff9f64265353d67e7f90ee5f75b04466f2f15a58ed6ae896f6d3488dec",
+          "elevation": 3.5750576890060017,
+          "when": "2026-12-27T21:56:10.282Z",
+          "optics": "Optics",
+          "key": "70c58339e327b08378529803f25cd9648baa950e3386a20dc3950fbea8777f1f",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "1ca6e10aba9171a82a9e0c02bdc60a7e63fc2594c5f8195c17b5ab72f5c545a4",
+          "elevation": 3.5750576890060017,
+          "when": "2026-12-28T00:51:17.442Z",
+          "optics": "Optics",
+          "key": "70c58339e327b08378529803f25cd9648baa950e3386a20dc3950fbea8777f1f",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "d7e98cff9f64265353d67e7f90ee5f75b04466f2f15a58ed6ae896f6d3488dec",
+          "elevation": 3.5750576890060017,
+          "when": "2026-12-28T05:32:14.269Z",
+          "optics": "Optics",
+          "key": "70c58339e327b08378529803f25cd9648baa950e3386a20dc3950fbea8777f1f",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "1ca6e10aba9171a82a9e0c02bdc60a7e63fc2594c5f8195c17b5ab72f5c545a4",
+          "elevation": 3.5750576890060017,
+          "when": "2026-12-28T06:16:24.489Z",
+          "optics": "Optics",
+          "key": "70c58339e327b08378529803f25cd9648baa950e3386a20dc3950fbea8777f1f",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The detached house and the pair opposite frame the Perne Close entrance. The game looks more directly down the access. The unfinished buildings at the back are excluded. The December 2018 construction photo has diffuse light with a bright sky. Compare the existing road and houses, allowing for later surfacing of the access. Large smooth courses replace exposed brick and a textured bay panel on the left. The right house loses its brick lower floor and arched surround beneath render. Roof courses survive but the left roof loses its steep pitch and lights. Perne Road retains a continuous surface with less visible striping. The revised brick courses, textured bay panel, arched entrance and twin rooflights agree well, though Perne Road still lacks the worn white lines. Both street fronts lose the contrast between red-brown brick and cream panels. They read as flat tan and grey. The roofs remain dark grey, while the main road is markedly lighter. The restored red brick and pale panels recover the contrast on both houses, but the left brick is lighter and the road still looks slightly mauve.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mismatch"
+            ],
+            "roof": [
+              "mixed",
+              "match"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Restore the exposed reddish brick and light bay panel on the detached house immediately left of the Perne Close entrance, w172791742.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "Brick corner beside left bay",
+            "light": "Daylight. Narrow strip between the corner and projecting bay avoids the sign and frames.",
+            "photo": {
+              "frames": [
+                [356,257,378,325]
+              ],
+              "rgb": [121,93,76]
+            },
+            "clean": {
+              "frames": [
+                [370,274,394,399]
+              ],
+              "rgb": [98,89,78],
+              "de00": 8.99
+            },
+            "paced": {
+              "frames": [
+                [370,274,394,399]
+              ],
+              "rgb": [105,76,64],
+              "de00": 6.41
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "id": "commons-167158678",
+  "url": "https://commons.wikimedia.org/wiki/File:On_Corn_Exchange_Street_-_geograph.org.uk_-_7789883.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7789883"
+  ],
+  "page": 167158678,
+  "photographer": "John Sutton",
+  "date": "2024-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c0ea75d7651a993a009a684361183501e0b37a5578cbafb4696f97ba69f4874b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/On_Corn_Exchange_Street_-_geograph.org.uk_-_7789883.jpg/960px-On_Corn_Exchange_Street_-_geograph.org.uk_-_7789883.jpg",
+  "width": 960,
+  "height": 1200,
+  "views": {
+    "landmarks/cornside": {
+      "name": "Corn Exchange, side arcade looking towards Wheeler Street",
+      "targets": [
+        "w5094871"
+      ],
+      "cameraBlock": "B548",
+      "status": "Photo reference",
+      "reference": "cornside",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [186.79,-19.95],
+        "view": [177.78704254962292,-26.270344701572846],
+        "heading": 305.07,
+        "pitch": 0.0309,
+        "vfov": 43.01,
+        "zoom": 1.9474746401690974,
+        "viewSize": [960,1200],
+        "eyeHeight": 1.62,
+        "eyeY": 5.185714716240763
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "33b63b20ab6b3dfbcc75ea7b44f106b1c78ed0f96e0a7dbc999a828b3b969201",
+          "elevation": 3.5657147162407625,
+          "at": "2026-12-28T20:53:26.219Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "e944dd2841ae28a9f5f657719214e0b0d0c7350f26f2ca19980b2391e8a68a56",
+          "elevation": 3.5657147162407625,
+          "at": "2026-12-28T21:16:58.498Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "33de03faf5119aaad1db6e8e92536c69deaacf7b2eecb11e07b189e9226b569a",
+          "elevation": 3.5657147162407625,
+          "at": "2026-12-28T21:40:10.336Z"
+        },
+        {
+          "version": "land23",
+          "sha256": "ccf57f27f30b3e34c5b74c819dba276fd48e3b2ab587f61065392ef34c80a1d1",
+          "elevation": 3.5657147162407625,
+          "at": "2026-12-28T21:50:48.306Z"
+        }
+      ],
+      "review": {
+        "observation": "Restored the curved hall, brick arcade and foreground fittings, and replaced a generic red return with stone and grouped glazing. Removed seam flicker. The 2009 street and modern oblique view have different occlusions."
+      }
+    },
+    "landmarks/cornside-1x": {
+      "name": "Corn Exchange, side arcade looking towards Wheeler Street",
+      "targets": [
+        "w5094871"
+      ],
+      "cameraBlock": "B548",
+      "status": "Walking control",
+      "reference": "cornside",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [186.79,-19.95],
+        "view": [177.78704254962292,-26.270344701572846],
+        "heading": 305.07,
+        "pitch": 0.0309,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.185714716240763
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "56699edd26d85ec2a9e3bcae9e6926bfe38ff39965dafda95462fa862556b128",
+          "elevation": 3.5657147162407625,
+          "at": "2026-12-28T20:53:28.893Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "6e75785024f9f7e1fb1469dcb3adf46939f42dc156f28158aabf794758e699e9",
+          "elevation": 3.5657147162407625,
+          "at": "2026-12-28T21:17:09.221Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "389b492152295e145777fdf109c3842f8dc14960af8ea34c1fba0b6f6b4b73f7",
+          "elevation": 3.5657147162407625,
+          "at": "2026-12-28T21:40:11.482Z"
+        },
+        {
+          "version": "land23",
+          "sha256": "4bc254729e2334951271e7fe578d047fa8d42385bee2dc153a2608598dcef03e",
+          "elevation": 3.5657147162407625,
+          "at": "2026-12-28T21:50:49.575Z"
+        }
+      ]
+    },
+    "landmarks/cornside-4x": {
+      "name": "Corn Exchange, side arcade looking towards Wheeler Street",
+      "targets": [
+        "w5094871"
+      ],
+      "cameraBlock": "B548",
+      "status": "Zoom control",
+      "reference": "cornside",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [186.79,-19.95],
+        "view": [177.78704254962292,-26.270344701572846],
+        "heading": 305.07,
+        "pitch": 0.0309,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.185714716240763
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "bcc8c1f847a09ed23741aec1b87baefac8d56c2d9b834c7d9e51f6d59f648983",
+          "elevation": 3.5657147162407625,
+          "at": "2026-12-28T20:53:29.845Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "c21a98de0da1a6c3e417fd81871de3483eed14899759f0236e067cf7383b7b6b",
+          "elevation": 3.5657147162407625,
+          "at": "2026-12-28T21:17:10.147Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "7f0d360ae21196a555adae7ad1d7349dcff13f89522a043efc32899f88215072",
+          "elevation": 3.5657147162407625,
+          "at": "2026-12-28T21:40:12.447Z"
+        },
+        {
+          "version": "land23",
+          "sha256": "142fcb8e705cf23aa03ec75b0d6fc2f4e5baf6cb52a6ae3d4524a845427f96ff",
+          "elevation": 3.5657147162407625,
+          "at": "2026-12-28T21:50:50.518Z"
+        }
+      ]
+    },
+    "heldout-100/h-m02": {
+      "name": "Corn Exchange Street",
+      "targets": [
+        "w1366627903"
+      ],
+      "cameraBlock": "B557",
+      "note": "Close comparison. Both look northwest along Corn Exchange Street. The photo is farther forward on the right, facing the same striped arches, poster cases and paving beside Fisher Square. The photo has soft, bright light and the game puts the hall in deep shade. The 2012 walkway view also shows the wall in shade, which helps separate its colour from exposure.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [184.64,-11.64],
+        "view": [177.83,-20.27],
+        "heading": 321.72,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.152748045921327
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "54131088ea6a870a6060fca0f27308d7bc1a4e0ce90f6c373925dc37bb19335d",
+          "elevation": 3.532748045921327,
+          "when": "2026-12-27T18:45:08.885Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The paired lights and striped arches read well, but the game gives every brick a strong pale outline and loses the weathered bands. The right paving has thin lengthwise stripes in place of the diagonal red and grey block pattern. The hall looks dark brown and the red bands stand out strongly against it. The real brick stays buff even in the shaded view, and the red cycle strip beside the grey road is missing in game.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

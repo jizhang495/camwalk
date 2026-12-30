@@ -1,0 +1,131 @@
+{
+  "id": "commons-176043219",
+  "url": "https://commons.wikimedia.org/wiki/File:Herschel_Road_-_geograph.org.uk_-_8116026.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8116026"
+  ],
+  "page": 176043219,
+  "photographer": "Mr Ignavy",
+  "date": "2025-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "d9c10e16fc29a449e65d6ff4b6324ea3d87818284e4b67613d4bfbb7eb519c60",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Herschel_Road_-_geograph.org.uk_-_8116026.jpg/1280px-Herschel_Road_-_geograph.org.uk_-_8116026.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "collegelanes/ix15": {
+      "name": "Herschel Road looking east towards Grange Road",
+      "targets": [
+        "w4678998",
+        "w153049712",
+        "w161481563",
+        "w161481376"
+      ],
+      "cameraBlock": "B561-06",
+      "note": "The independently fitted road axis is 102.01°. The car rows converge right of centre, requiring a heading near 97°. Compare the shaded north verge, fence and hedge transitions, south crowns, lamps, parked rows and worn asphalt. The houses are mostly hidden.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1036.48,-65.84],
+        "view": [-1025.5672201954742,-64.45752506788214],
+        "heading": 97.22,
+        "pitch": 0.0268,
+        "vfov": 35.71,
+        "zoom": 2.3820851100790468,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.07950796604156
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "d0b40073b9c14080916b369301eeb69a842d3f22109ed31e1ff28bf31867e738",
+          "elevation": 3.45950796604156,
+          "at": "2026-12-29T07:54:43.995Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "95ab23ab94b0f2d3d776fb55cc46129ccf5b9016eb8c5b7d27dc50f3e8d1048d",
+          "elevation": 3.45950796604156,
+          "at": "2026-12-29T08:26:34.307Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.07950796604156
+        },
+        {
+          "version": "land138",
+          "sha256": "34bf4ca2ba815573bcf4a462f30f7aa7883a8632505d8a5a405d6cc8e247adbf",
+          "elevation": 3.45950796604156,
+          "at": "2026-12-29T08:51:19.535Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.07950796604156
+        },
+        {
+          "version": "land139",
+          "sha256": "d6ef18351fdc49db9fa7586d26c956ecbce196ca2b0e376934f70839b9fad407",
+          "elevation": 3.45950796604156,
+          "at": "2026-12-29T09:05:53.465Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 5.07950796604156
+        }
+      ],
+      "review": "ix15"
+    },
+    "collegelanes/ix15-4x": {
+      "name": "Herschel Road, tree canopy and south boundary, 4×",
+      "targets": [
+        "w4678998",
+        "w153049712",
+        "w161481563",
+        "w161481376"
+      ],
+      "cameraBlock": "B561-06",
+      "note": "Same position. Look along w4678998 through the converging trees towards Grange Road, with the south hedge, timber fence, lamps and gaps kept in frame. This is a streetscape control.",
+      "parent": "ix15",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1036.48,-65.84],
+        "view": [-1025.7195787238754,-63.55672735742685],
+        "heading": 101.98,
+        "pitch": 0.034,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.07950796604156
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "791995517886039918da9c75b96e3e376b3758ee144d6c817ccecc6a69e3c88e",
+          "elevation": 3.45950796604156,
+          "at": "2026-12-29T07:54:57.931Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "4fcaa36be43a83fd8423ee9254e9ba11b759929e8b1c47e82d4af14421645eb2",
+          "elevation": 3.45950796604156,
+          "at": "2026-12-29T08:26:47.771Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.07950796604156
+        },
+        {
+          "version": "land138",
+          "sha256": "01cdd49f06a242953004958e6ee1addc83b0e994fb81328662c93b8809a62732",
+          "elevation": 3.45950796604156,
+          "at": "2026-12-29T08:51:32.253Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.07950796604156
+        },
+        {
+          "version": "land139",
+          "sha256": "e26930b7d6518419b6453088d830347126fe59c1ec461f9d947bda68712cef3a",
+          "elevation": 3.45950796604156,
+          "at": "2026-12-29T09:05:54.434Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 5.07950796604156
+        }
+      ],
+      "review": "ix15"
+    }
+  }
+}

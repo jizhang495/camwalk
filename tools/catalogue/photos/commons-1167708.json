@@ -1,0 +1,393 @@
+{
+  "id": "commons-1167708",
+  "url": "https://commons.wikimedia.org/wiki/File:FitzwilliamMuseum.jpg",
+  "page": 1167708,
+  "photographer": "Andrew Dunn",
+  "date": "2004-09-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f20b895ab8edda841e0051cf51de9bd06d9c013bf699dc0bdaec7d0f7190c75e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/68/FitzwilliamMuseum.jpg",
+  "inferred": true,
+  "width": 1117,
+  "height": 768,
+  "views": {
+    "architecture/fitz": {
+      "name": "Fitzwilliam Museum, Trumpington Street",
+      "targets": [
+        "w5649709"
+      ],
+      "cameraBlock": "B623",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [186.4,417.88],
+        "view": [175.4526861126573,418.9553225804349],
+        "heading": 264.39,
+        "pitch": 0.255,
+        "vfov": 48.06,
+        "zoom": 1.7210189046422606,
+        "viewSize": [1117,768],
+        "eyeHeight": 1.62,
+        "eyeY": 6.564249949455263
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "a67b97a4a5ca775d4bbf0de97e6d23e868fdd1a7ea04fb01b016ae4edfedf623",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T23:09:00.792Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "4cdc6d08645b156de87aaa004276c3c2aba2aa79daa8ee312223dc0158a40547",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T23:31:08.325Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "d8665bf99398f283f7c5ece5dceeed5339a6f560bbf72ecfb396ffc72fcbc998",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-29T00:00:37.325Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "b2a100b8a0721a6b2597345c2b13b40db82e99b201a0290fb2e072930461a21a",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-29T00:14:04.105Z"
+        }
+      ],
+      "review": "fitz"
+    },
+    "architecture/fitz-4x": {
+      "name": "Fitzwilliam Museum, Trumpington Street",
+      "targets": [
+        "w5649709"
+      ],
+      "cameraBlock": "B623",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [186.4,417.88],
+        "view": [175.4526861126573,418.9553225804349],
+        "heading": 264.39,
+        "pitch": 0.255,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.564249949455263
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "aba4c2465ebc4f276097b5fa02df3116d6615b789106ec560181206ac492ed39",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T23:09:01.786Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "aba4c2465ebc4f276097b5fa02df3116d6615b789106ec560181206ac492ed39",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-29T00:14:05.103Z"
+        }
+      ],
+      "review": "fitz"
+    },
+    "architecture/fitz-plinth": {
+      "name": "Fitzwilliam Museum, Trumpington Street",
+      "targets": [
+        "w5649709"
+      ],
+      "cameraBlock": "B624-03",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [168.79,412.15],
+        "view": [160.55148707132096,419.4388205303731],
+        "heading": 228.5,
+        "pitch": -0.233,
+        "vfov": 39,
+        "zoom": 2.166864568823037,
+        "viewSize": [1032,688],
+        "eyeHeight": 1.62,
+        "eyeY": 6.506437315046789
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "88197603c6c1052711155d7f64abd45cf33f046a596346a375be5e4bf01e951c",
+          "elevation": 4.886437315046789,
+          "at": "2026-12-28T23:30:12.563Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "be64183b80b6c625ffb741a4cfc832dc677be1af4c80290e91c4d476abd80294",
+          "elevation": 4.886437315046789,
+          "at": "2026-12-28T23:31:09.105Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "daa7a0fca341cbd156793a60d432a3af718f5df846abe027d84bbd55ecd1d2f9",
+          "elevation": 4.886437315046789,
+          "at": "2026-12-29T00:00:38.390Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "f311885c2904e959bd5a4b33e7109a7ea9579b3fb671b2ac2819fad97c0c24a3",
+          "elevation": 4.886437315046789,
+          "at": "2026-12-29T00:13:37.627Z"
+        }
+      ],
+      "review": "fitz"
+    },
+    "architecture/fitz-plinth-4x": {
+      "name": "Fitzwilliam Museum, Trumpington Street",
+      "targets": [
+        "w5649709"
+      ],
+      "cameraBlock": "B624-03",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [168.79,412.15],
+        "view": [160.55148707132096,419.4388205303731],
+        "heading": 228.5,
+        "pitch": -0.334,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [1032,688],
+        "eyeHeight": 1.62,
+        "eyeY": 6.506437315046789
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "23720a97dfa154ebdd3073b40d7fc713e6802a811af3269646205e1c325d87d6",
+          "elevation": 4.886437315046789,
+          "at": "2026-12-28T23:30:13.560Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "4bf68c1fb3eac80eb2f0ed8fe64e348efd6047e439e48c43529356451a0d44c6",
+          "elevation": 4.886437315046789,
+          "at": "2026-12-28T23:31:09.795Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "8f7b4bbc5ca31232ac89a6360c3c4ecd49ce39329e8b48cca0e7f3d663a95669",
+          "elevation": 4.886437315046789,
+          "at": "2026-12-29T00:00:39.271Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "a3479a18d7e787edead7e00e9139b0f7f3c8eb7d28158e470fda8c8a2d6b16e4",
+          "elevation": 4.886437315046789,
+          "at": "2026-12-29T00:14:05.841Z"
+        }
+      ],
+      "review": "fitz"
+    },
+    "architecture/fitz-plinth-step-r": {
+      "name": "Fitzwilliam Museum, Trumpington Street",
+      "targets": [
+        "w5649709"
+      ],
+      "cameraBlock": "B624-03",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [168.3062873648025,411.603262323824],
+        "view": [161.43761928496536,420.19520033622996],
+        "heading": 218.6399502694679,
+        "pitch": -0.233,
+        "vfov": 39,
+        "zoom": 2.166864568823037,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.502823732540573
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "55878ce29d1b293049131f4724de1d5e460a50fc5b994b49e2675a5fceff40b3",
+          "elevation": 4.882823732540573,
+          "at": "2026-12-29T00:04:49.873Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "33d6d2443eddd7410171ca77a178d63891e44a1cbed97f5fa78dcac6ba2db5c0",
+          "elevation": 4.882823732540573,
+          "at": "2026-12-29T00:13:41.288Z"
+        }
+      ],
+      "review": "fitz"
+    },
+    "landmarks/fitz": {
+      "name": "Fitzwilliam Museum, Trumpington Street",
+      "targets": [
+        "w5649709"
+      ],
+      "cameraBlock": "B623",
+      "status": "Photo reference",
+      "reference": "fitz",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [186.4,417.88],
+        "view": [175.4526861126573,418.9553225804349],
+        "heading": 264.39,
+        "pitch": 0.255,
+        "vfov": 48.06,
+        "zoom": 1.7210189046422606,
+        "viewSize": [1117,768],
+        "eyeHeight": 1.62,
+        "eyeY": 6.564249949455263
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "54dd1f36a49944628fc419c532d85ef3fcb0f14207210661a78754e326fc81f0",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T18:25:52.787Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "3f7b5d702e8df21549eda9b4895c275e67098e633e0c558a253d10f94085c241",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T18:33:40.042Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "09bf798eb0a3e353d0060779333938b6ec5fb50a89aa71358c8e3eb1c58733d7",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T18:40:47.291Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "0ee446825d8d5558556258e1f3cd9e4a9c7840e8cfa3ad361a2ea6928c482012",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T18:50:35.512Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "5d59e89891e6bc4dbdf1f4bb82a3d5171d61bf6c1b4bb6076a1171b61fee7d63",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T19:02:16.671Z"
+        }
+      ],
+      "review": {
+        "observation": "land8 preservation review. Minor. The old shafts hinted at weathering and drum joints, now very smooth. The old joints were too frequent. Preserve the new balusters and end panels and allow only faint, widely separated seams on the shafts.\nThe photograph has direct sun on the front shaft (median RGB 237/237/235), while the game has shade (145/147/151). The deep blue shade of the return (67/85/104) is lighter and more neutral in game (121/122/128). The lighting and white balance differ too much for a direct tint match. The final front shaft is slightly smoother than the photograph. The coffer carvings, leaves, pediment figures and rail brackets remain simplified. Less of the raised stair-hall attic shows than in Dunn’s view. Further adjustment needs better information on the roof sections, matched daylight and vertical perspective. No further model changes after land8."
+      }
+    },
+    "landmarks/fitz-1x": {
+      "name": "Fitzwilliam Museum, Trumpington Street",
+      "targets": [
+        "w5649709"
+      ],
+      "cameraBlock": "B623",
+      "status": "Walking control",
+      "reference": "fitz",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [186.4,417.88],
+        "view": [175.4526861126573,418.9553225804349],
+        "heading": 264.39,
+        "pitch": 0.255,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.564249949455263
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "904b07fb3128bd237b83f916b4a6ca1a2f2e2b4892bb34d7e9f4746ea255835a",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T18:26:45.169Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "d0450c49ddf3d8f31b83e076f8c9a265dd40d02594f7bc7edb8713d75c048e7d",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T18:33:40.953Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "e1b48ab78d7fa08e4522eed02629a95194d550d59b557005675b026c78628a60",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T18:40:48.063Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "101ff77150c53e81740d4c7918377de326933b2d6fe831e7fdda357d428cfae6",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T18:50:36.338Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "98a5f4dbf21a847d7d5f7d0e5fcf5a4b89a46b3ec71e263f2e82c0c2b78566c5",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T19:02:17.433Z"
+        }
+      ]
+    },
+    "landmarks/fitz-4x": {
+      "name": "Fitzwilliam Museum, Trumpington Street",
+      "targets": [
+        "w5649709"
+      ],
+      "cameraBlock": "B623",
+      "status": "Zoom control",
+      "reference": "fitz",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [186.4,417.88],
+        "view": [175.4526861126573,418.9553225804349],
+        "heading": 264.39,
+        "pitch": 0.255,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.564249949455263
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "36f8738f2f36da78e5a8a3dce03b7b733507ba3288fac39d6e3dfe7cd67eaa73",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T18:26:45.858Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "0f95b778e246d3ca57772a03bc0a2efd0044e4d0bb0cd3055f1f6f4eedeafd35",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T18:33:41.685Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "27feb8a5845dca3303a2ce4ff967aea3e3e94faa288fe2e7f43fa22c757c60b1",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T18:40:48.722Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "03dc913df0955dc9a602d4d1428b67776fb19e493c4ddf4ae8715e554a891874",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T18:50:37.017Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "aba4c2465ebc4f276097b5fa02df3116d6615b789106ec560181206ac492ed39",
+          "elevation": 4.944249949455263,
+          "at": "2026-12-28T19:02:18.094Z"
+        }
+      ]
+    }
+  }
+}

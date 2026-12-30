@@ -1,0 +1,37 @@
+{
+  "id": "ref-34f7557cb17fbe39",
+  "url": "https://www.bidwells-residential.co.uk/properties/dobb-way-eddington-cambridge-cb3-1da/rps_bid-CAL250131/",
+  "photographer": "Bidwells Residential",
+  "views": {
+    "heldout-100/r-w19-support-1": {
+      "name": "Milne Avenue",
+      "targets": [
+        "w501347149"
+      ],
+      "cameraBlock": "B229",
+      "note": "Supporting citation for Milne Avenue (r-w19). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w19",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-2109.3,-2059.53],
+        "view": [-2116.16,-2050.93],
+        "heading": 218.58,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 19.909287011623384
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "0b3100ede0d122f920ce70d6dae3ced73f81bff12e697f86e50ad13f1d4898b2",
+          "elevation": 18.289287011623383,
+          "when": "2026-12-27T18:44:56.655Z"
+        }
+      ]
+    }
+  }
+}

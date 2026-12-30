@@ -1,0 +1,119 @@
+{
+  "id": "commons-139829815",
+  "url": "https://commons.wikimedia.org/wiki/File:Bill_Briggs_Court_-_geograph.org.uk_-_5643827.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5643827"
+  ],
+  "page": 139829815,
+  "photographer": "John Sutton",
+  "date": "2018-01-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [960,960],
+  "sha256": "410ac14062c1d97df6b985d77a4ebe690f2cf93fdae6bf958b7842530a16da70",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Bill_Briggs_Court_-_geograph.org.uk_-_5643827.jpg/960px-Bill_Briggs_Court_-_geograph.org.uk_-_5643827.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "finishes/f11": {
+      "name": "Bill Briggs Court",
+      "targets": [
+        "w129701097",
+        "w129701099",
+        "w3959594"
+      ],
+      "cameraBlock": "B599",
+      "fit": "close",
+      "note": "Northwest across Bill Briggs Court. Match the arch between doors on Nos 1–4, left bay, four dormers and the return of the blue-doored stores at right. The geotag falls inside the neighbouring community centre. Planter positions and seasonal tree cover can differ.",
+      "archivePos": [2097.18,511.895],
+      "latitude": 52.19939957,
+      "longitude": 0.14817605,
+      "recordedHeading": "",
+      "geotagShiftMetres": 11.49,
+      "authoringOverlap": "client/src/three/blocks/w129701097.ts, client/src/three/blocks/w129701099.ts, client/src/three/regional/places/briggsCourt.ts",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2102.29,501.6],
+        "view": [2095.425824129133,493.0044726971634],
+        "heading": 321.39,
+        "pitch": 0.141,
+        "vfov": 50.49,
+        "zoom": 1.6273340839404171,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 10.426394402980808
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "225deacbfd91e32bd11b4efda96127f2baded9039a98eafe372f1bbae2568cbc",
+          "elevation": 8.806394402980807,
+          "at": "2026-12-29T01:33:30.534Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "5ef1a0f5a8969217b5f6d439ab971786064bee1e6ed320b8a6c16ac04140a507",
+          "elevation": 8.806394402980807,
+          "at": "2026-12-29T02:02:47.694Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "a815a5b8d5351da5c38bbfbc72965c63f85107f42dffb5813e46c7042c854b1f",
+          "elevation": 8.806394402980807,
+          "at": "2026-12-29T02:21:34.567Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "a815a5b8d5351da5c38bbfbc72965c63f85107f42dffb5813e46c7042c854b1f",
+          "elevation": 8.806394402980807,
+          "at": "2026-12-29T02:40:41.048Z"
+        }
+      ],
+      "review": "f11"
+    },
+    "finishes/fb-passage": {
+      "name": "Bill Briggs Court",
+      "targets": [
+        "w129701097",
+        "w129701099",
+        "w3959594"
+      ],
+      "cameraBlock": "B599",
+      "fit": "close",
+      "note": "Walking control only. Approach the arch and planters from the court. Original image for context.",
+      "control": true,
+      "archivePos": [2097.18,511.895],
+      "latitude": 52.19939957,
+      "longitude": 0.14817605,
+      "recordedHeading": "",
+      "geotagShiftMetres": 11.49,
+      "authoringOverlap": "client/src/three/blocks/w129701097.ts, client/src/three/blocks/w129701099.ts, client/src/three/regional/places/briggsCourt.ts",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2101.61,499.63],
+        "view": [2093.831825406948,491.85182540694797],
+        "heading": 315,
+        "pitch": 0.027,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 10.422579981088635
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "0767fed23c463700465e0ac266687ee58b0b56f7740b8ea08119d3a157717fa2",
+          "elevation": 8.802579981088634,
+          "at": "2026-12-29T02:30:35.432Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "43e351e4bf2e4213c750c791c8b1493ecc46e72af68d7cab70adae0174feec7b",
+          "elevation": 8.802579981088634,
+          "at": "2026-12-29T02:32:42.585Z"
+        }
+      ],
+      "review": "fb-passage"
+    }
+  }
+}

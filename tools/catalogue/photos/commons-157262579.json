@@ -1,0 +1,113 @@
+{
+  "id": "commons-157262579",
+  "url": "https://commons.wikimedia.org/wiki/File:On_Gresham_Road_in_April_-_geograph.org.uk_-_7145992.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7145992"
+  ],
+  "page": 157262579,
+  "photographer": "John Sutton",
+  "date": "2022-04-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "76d2ceaa499876d306593c334e999f7155155e870010f3f6edda91b760019bcd",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/On_Gresham_Road_in_April_-_geograph.org.uk_-_7145992.jpg/960px-On_Gresham_Road_in_April_-_geograph.org.uk_-_7145992.jpg",
+  "width": 960,
+  "height": 1103,
+  "views": {
+    "courts/ct16": {
+      "name": "Gresham Road from Fenner’s Lawn towards Nos. 5–6 and Cobwebs",
+      "targets": [
+        "w171236161",
+        "w171236162",
+        "w108047436",
+        "w3128570"
+      ],
+      "cameraBlock": "B609-06-U2",
+      "note": "Northwest from the northeast footway beside Fenner’s Lawn. Fit the near kerb, large plane across the road, paired red bays of Nos. 5–6, pale gables of No. 4 and the bend. The April blossom, hedge opening and bare crown are seasonal or offset from mapped planting. The street study already cites this photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [894.39,514.96],
+        "view": [886.5308005240391,507.263703254353],
+        "heading": 314.4,
+        "pitch": 0.1309,
+        "vfov": 61.53,
+        "zoom": 1.2889926081905696,
+        "viewSize": [960,1103],
+        "eyeHeight": 1.62,
+        "eyeY": 8.412189142520475
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "323d7fbc39bbac08256a3e8151e4fa9c791a66006e2c2d13d004a4134c82ee55",
+          "elevation": 6.792189142520475,
+          "at": "2026-12-29T05:26:06.493Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "02b495628ac632283a4452fc1930b5636a90ad9bd89b4e334ab5965c7cd4c0a3",
+          "elevation": 6.792189142520475,
+          "at": "2026-12-29T05:50:15.490Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 8.412189142520475
+        },
+        {
+          "version": "land130",
+          "sha256": "b93b674a0d53d4a7be561ce700f4f2f4a6e2a2b32f95d9d9748a7eb6ec33801e",
+          "elevation": 6.792189142520475,
+          "at": "2026-12-29T06:06:41.823Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 8.412189142520475
+        }
+      ],
+      "review": "ct16"
+    },
+    "courts/ct16-4x": {
+      "name": "Gresham Road, Nos. 5–6 and the near gable of No. 4, 4×",
+      "targets": [
+        "w171236161",
+        "w171236162"
+      ],
+      "cameraBlock": "B609-06-U2",
+      "note": "Same eye as ct16, on the double-height bays and paired gables left of centre. Compare red dressings, sash divisions and pale brickwork through the plane branches. The game canopy may obscure more than the April photograph.",
+      "parent": "ct16",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [894.39,514.96],
+        "view": [884.937511229721,509.3341261969584],
+        "heading": 300.76,
+        "pitch": 0.096,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1103],
+        "eyeHeight": 1.62,
+        "eyeY": 8.412189142520475
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "d635ad7cca0926419b2374a7a0a8df483a69b1f4f7b89c79c5ddd2e257b0dba4",
+          "elevation": 6.792189142520475,
+          "at": "2026-12-29T05:26:22.874Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "c1b85b8280a9fd168d91fb0ab7b8458c2b0dd6de6abb560053f52e8fa2fa4ad2",
+          "elevation": 6.792189142520475,
+          "at": "2026-12-29T05:50:30.238Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 8.412189142520475
+        },
+        {
+          "version": "land130",
+          "sha256": "2676fa5ef6335e83cab8f034d53d6efdf65c6dff660c627a904fe99009c947fa",
+          "elevation": 6.792189142520475,
+          "at": "2026-12-29T06:06:55.764Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 8.412189142520475
+        }
+      ],
+      "review": "ct16"
+    }
+  }
+}

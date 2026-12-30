@@ -1,0 +1,212 @@
+{
+  "id": "commons-167164420",
+  "url": "https://commons.wikimedia.org/wiki/File:Clare_College_-_geograph.org.uk_-_7790512.jpg",
+  "aliases": [
+    "https://commons.wikimedia.org/?curid=167164420",
+    "https://www.geograph.org.uk/photo/7790512"
+  ],
+  "page": 167164420,
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "b0437dc48f7eaeed6c48ee1d8ad2c75cef62c1742b5c2ec7220bc3e486942d2a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Clare_College_-_geograph.org.uk_-_7790512.jpg/960px-Clare_College_-_geograph.org.uk_-_7790512.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "architecture/oldcourt": {
+      "name": "Old Court from Garret Hostel Bridge, east bank and garden wall",
+      "targets": [
+        "w139308032",
+        "w139308035",
+        "w165739955"
+      ],
+      "cameraBlock": "B504-08",
+      "fit": "estimated",
+      "note": "Compare midsummer foliage to the two winter and early spring views",
+      "optics": "Optics",
+      "source": {
+        "url": "https://commons.wikimedia.org/?curid=167164420"
+      },
+      "camera": {
+        "pos": [-246.75,-201.25],
+        "view": [-239.2705128340534,-193.18419119155183],
+        "heading": 137.16,
+        "pitch": 0.0097,
+        "vfov": 30.72,
+        "zoom": 2.79337871855636,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 5.014483898873535
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "e446c5756c8d4bb5780be4ccea11675460389a88b6921e1bd1a4100e158a43c2",
+          "elevation": 3.394483898873535,
+          "at": "2026-12-28T23:09:43.071Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "1abdcddbf881cb9b71faaf1c66c3d1c468398ca7c719915813f7e1c3e0379b81",
+          "elevation": 3.394483898873535,
+          "at": "2026-12-28T23:19:54.461Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "e87ba373b19afa9a9a1015e8eebc008b492ab51c17e52f99077407f93f199a2e",
+          "elevation": 3.394483898873535,
+          "at": "2026-12-28T23:35:47.364Z"
+        }
+      ],
+      "review": "clarebank"
+    },
+    "landmarks/oldcourt": {
+      "name": "Old Court from Garret Hostel Bridge, east bank and garden wall",
+      "targets": [
+        "w139308035",
+        "w139308031",
+        "w165739955"
+      ],
+      "cameraBlock": "B504-08",
+      "status": "Photo reference",
+      "reference": "oldcourt",
+      "fit": "estimated",
+      "note": "Compare midsummer foliage to the two winter and early spring views",
+      "optics": "Optics",
+      "source": {
+        "url": "https://commons.wikimedia.org/?curid=167164420"
+      },
+      "camera": {
+        "pos": [-246.75,-201.25],
+        "view": [-239.2705128340534,-193.18419119155183],
+        "heading": 137.16,
+        "pitch": 0.0097,
+        "vfov": 30.72,
+        "zoom": 2.79337871855636,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 5.014483898873535
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "720a83313cdea7f238e0469b1776716d41f64385ff83798c29115e1b1f513b0f",
+          "elevation": 3.394483898873535,
+          "at": "2026-12-28T21:22:13.664Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "d0b724e67b80bc5b0df0924e5de869539976cce71104c6178ff0c71e47a5568e",
+          "elevation": 3.394483898873535,
+          "at": "2026-12-28T21:27:23.080Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "ba6acc89d06c56fbb43e63b104deb4af7a81fd1b61adf98fd1be8f71dbf2669a",
+          "elevation": 3.394483898873535,
+          "at": "2026-12-28T21:44:50.257Z"
+        }
+      ],
+      "review": {
+        "observation": "Matched the bank walls and range, tower crowns and sashes under different lighting. Planting remains cooler and denser than the winter views. Corrected the square w165739955 return and linked wall in the landing and clearance checks."
+      }
+    },
+    "landmarks/oldcourt-1x": {
+      "name": "Old Court from Garret Hostel Bridge, east bank and garden wall",
+      "targets": [
+        "w139308035",
+        "w139308031",
+        "w165739955"
+      ],
+      "cameraBlock": "B504-08",
+      "status": "Walking control",
+      "reference": "oldcourt",
+      "fit": "estimated",
+      "note": "Compare midsummer foliage to the two winter and early spring views",
+      "optics": "Optics",
+      "source": {
+        "url": "https://commons.wikimedia.org/?curid=167164420"
+      },
+      "camera": {
+        "pos": [-246.75,-201.25],
+        "view": [-239.2705128340534,-193.18419119155183],
+        "heading": 137.16,
+        "pitch": 0.0097,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.014483898873535
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5c7f1029baa44ae5a5b547fa9a24d8542e5aea378e87e938b937f4db6c75e5b5",
+          "elevation": 3.394483898873535,
+          "at": "2026-12-28T21:22:14.769Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "0c5f2f0a531c00e8a1746e1d5b62ff8e7eae62fba27833eae7d062581da4df32",
+          "elevation": 3.394483898873535,
+          "at": "2026-12-28T21:27:24.141Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "bfadb45bdf428157f76634fa526d862ff13359ba57d0ccb666f59cc67ccec113",
+          "elevation": 3.394483898873535,
+          "at": "2026-12-28T21:44:51.111Z"
+        }
+      ]
+    },
+    "landmarks/oldcourt-4x": {
+      "name": "Old Court from Garret Hostel Bridge, east bank and garden wall",
+      "targets": [
+        "w139308035",
+        "w139308031",
+        "w165739955"
+      ],
+      "cameraBlock": "B504-08",
+      "status": "Zoom control",
+      "reference": "oldcourt",
+      "fit": "estimated",
+      "note": "Compare midsummer foliage to the two winter and early spring views",
+      "optics": "Optics",
+      "source": {
+        "url": "https://commons.wikimedia.org/?curid=167164420"
+      },
+      "camera": {
+        "pos": [-246.75,-201.25],
+        "view": [-239.2705128340534,-193.18419119155183],
+        "heading": 137.16,
+        "pitch": 0.0097,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.014483898873535
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "52525e2519d9404f3958d109be0eb96a914f95909e762f2d3aff8a8f0a5cc584",
+          "elevation": 3.394483898873535,
+          "at": "2026-12-28T21:22:15.670Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "8753fdb8592e1734fdf107be90827c9e51b732d8b7b1f316d29bdff879c63938",
+          "elevation": 3.394483898873535,
+          "at": "2026-12-28T21:27:24.840Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "f710704fbf01971086e4b09d635439894e511e66516a9b1f9ab4a0f053cd3f8a",
+          "elevation": 3.394483898873535,
+          "at": "2026-12-28T21:44:51.810Z"
+        }
+      ]
+    }
+  }
+}

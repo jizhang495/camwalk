@@ -1,0 +1,124 @@
+{
+  "id": "commons-156473057",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Isaac_Newton_Institute_for_Mathematical_Sciences_-_geograph.org.uk_-_7058758.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7058758"
+  ],
+  "page": 156473057,
+  "photographer": "John Sutton",
+  "date": "2022-01-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "e2dc89a0c9dfdb5fe8a3aebd750cf482ad9363ea866f541eec44480619500477",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/9a/The_Isaac_Newton_Institute_for_Mathematical_Sciences_-_geograph.org.uk_-_7058758.jpg",
+  "width": 1280,
+  "height": 1280,
+  "views": {
+    "streets-m/mu12": {
+      "name": "The Isaac Newton Institute for Mathematical Sciences",
+      "targets": [
+        "w12861842"
+      ],
+      "cameraBlock": "B469",
+      "note": "From the south pavement of Clarkson Road across the drain towards the Institute. Fit the kerb, canted stair bay, central cap and eastern eaves. A summer crown may obscure parts of the winter view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1027.833,-595.461],
+        "view": [-1018.6433374576703,-601.5066680654913],
+        "heading": 56.66,
+        "pitch": 0.125,
+        "vfov": 54.0765,
+        "zoom": 1.5034818626526472,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.938600449028599
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "8a579d728bf27ec666321a5c2b157887cbba307a1b0177de144718151e99d5b1",
+          "elevation": 5.318600449028599,
+          "at": "2026-12-29T13:30:54.754Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "ed4582f3a445025ef8384673fd22aabe25c2f472880812dec7700a4f8aa3f6fc",
+          "elevation": 5.318600449028599,
+          "at": "2026-12-29T14:03:19.631Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 6.938600449028599
+        },
+        {
+          "version": "land158",
+          "sha256": "d36d18718b1ece0a8cfd16df16f45fe792f0143bd115c45ed749df5e9d3135f7",
+          "elevation": 5.318600449028599,
+          "at": "2026-12-29T14:11:34.432Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 6.938600449028599
+        },
+        {
+          "version": "land159",
+          "sha256": "fa8bd193a687fd6c1fd02293e0e638bcfc63e7baf4a6ed5791e4d222b06d7383",
+          "elevation": 5.318600449028599,
+          "at": "2026-12-29T14:20:51.974Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 6.938600449028599
+        }
+      ],
+      "review": "mu12"
+    },
+    "streets-m/mu12-4x": {
+      "name": "The Isaac Newton Institute for Mathematical Sciences · 4×",
+      "targets": [
+        "w12861842"
+      ],
+      "cameraBlock": "B469",
+      "note": "Same stance, aimed at the four half dormers, dark slate skirt and recessed entrance seen in the photograph. The current model puts its door farther west, near the tree.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1027.833,-595.461],
+        "view": [-1018.819025185018,-601.7656219581247],
+        "heading": 55.03,
+        "pitch": 0.08962,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.938600449028599
+      },
+      "captures": [
+        {
+          "version": "land151",
+          "sha256": "8abe1362574e9260bddd56b4a61beaca39d39d94bcf54ad248f13941d0d8a7e9",
+          "elevation": 5.318600449028599,
+          "at": "2026-12-29T13:30:55.899Z"
+        },
+        {
+          "version": "land156",
+          "sha256": "6913a17ef56ef8468c8eb69abb616b6aa6eac7d4f263450094901092f687d996",
+          "elevation": 5.318600449028599,
+          "at": "2026-12-29T14:03:20.710Z",
+          "script": "93741f8f954d4dd3d3e7a985a25d1237202dcdc737cae01e707987ddb60ad5ab",
+          "lockedEye": 6.938600449028599
+        },
+        {
+          "version": "land158",
+          "sha256": "01570d4f4e37e00f69312ce5bfa1311fed11a0a1b71d04a836a98c8b6395d942",
+          "elevation": 5.318600449028599,
+          "at": "2026-12-29T14:11:35.442Z",
+          "script": "e9c02a400586fb05cbc18da3619b259041f0759b6a0720c5eca9073be56c70cf",
+          "lockedEye": 6.938600449028599
+        },
+        {
+          "version": "land159",
+          "sha256": "738cf6e37ecf534a49721202f78dac7ac8d0e29d1edd67e5436d63bc617fb755",
+          "elevation": 5.318600449028599,
+          "at": "2026-12-29T14:20:53.036Z",
+          "script": "15bab8a6448610daf40e5e89dc4958aa917a40224773b105299533773e699b7e",
+          "lockedEye": 6.938600449028599
+        }
+      ],
+      "review": "mu12"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "batch": "regional-second",
+  "versions": {
+    "region2": {
+      "status": "local",
+      "comparisonRevision": "790b6d3327afd053ab6ae1546b6886bee044f304",
+      "snapshotHead": "188167de92b51a572c1525a7cf30075d4597ca69",
+      "builtAt": "2026-12-28T16:01:13.370Z",
+      "inputCount": 7279,
+      "inputManifestSha256": "210dbaf118f4f3ec17b70afdd43952f9f8ce100c39c186d579ac867475139e36",
+      "verificationSha256": "fa372b54b2ccb9768c88ec169f56aa49c28deaf6f267ad67463431d7a1d09008",
+      "surveyScriptSha256": "25939b7682e57e4090a052c9162b9748c72a8714adfb55667bae2783856159bb",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "region3": {
+      "status": "local",
+      "comparisonRevision": "790b6d3327afd053ab6ae1546b6886bee044f304",
+      "snapshotHead": "188167de92b51a572c1525a7cf30075d4597ca69",
+      "builtAt": "2026-12-28T16:13:47.213Z",
+      "inputCount": 7284,
+      "inputManifestSha256": "ef10bbc02b29833a68bbb28b3d6a95c9831314abb30a1ec8ce45c8c4d3a47bcc",
+      "verificationSha256": "e20fe040f59b063920771b83c1de641420037abed3551ae9e4cfdec7452233ef",
+      "surveyScriptSha256": "ccb0326fbc3bc7f9c3a42c9b2362cde1653d5100259b4c4b499699846fc50933",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot."
+    },
+    "region4": {
+      "status": "local",
+      "comparisonRevision": "790b6d3327afd053ab6ae1546b6886bee044f304",
+      "snapshotHead": "188167de92b51a572c1525a7cf30075d4597ca69",
+      "builtAt": "2026-12-28T16:23:32.972Z",
+      "inputCount": 7284,
+      "inputManifestSha256": "2fd4742421bc63b84261ed20fb397f91ee071ba32a8040aa64e6f7df816fce01",
+      "verificationSha256": "c1dcd8c6cdbd664424e174fb55b3904d3115ec4f9b44d0be74d2aa0b16aa4506",
+      "surveyScriptSha256": "f052ecdde46ce438ec6a7eb8134465231d316097ba1792d7837fee67646de364",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot. Camera used saved wear elevations."
+    },
+    "region5": {
+      "status": "local",
+      "comparisonRevision": "790b6d3327afd053ab6ae1546b6886bee044f304",
+      "snapshotHead": "188167de92b51a572c1525a7cf30075d4597ca69",
+      "builtAt": "2026-12-28T16:29:45.587Z",
+      "inputCount": 7288,
+      "inputManifestSha256": "3ccf3ffbad30c18ce478fa6f76d66b06db48cf8db73c17ea1e1296b88e26f189",
+      "verificationSha256": "05a1dd0516a4f6aa3db6f9329015d610d6c67ef17e805925efcfcb017c948f42",
+      "surveyScriptSha256": "6fc868169bdffc04ef40fbfd69dcdb372dde3c6766476d4f2b75501292018c72",
+      "note": "Uncommitted inputs. The comparison revision is a merged fallback, not this snapshot. Camera used saved wear elevations."
+    },
+    "region6": {
+      "status": "exact",
+      "revision": "790b6d3327afd053ab6ae1546b6886bee044f304",
+      "snapshotHead": "188167de92b51a572c1525a7cf30075d4597ca69",
+      "builtAt": "2026-12-28T16:33:14.751Z",
+      "inputCount": 7288,
+      "inputManifestSha256": "851043450b0b23e1fcd0f1f8da5d84524fc3c5ad7c2c6e1740d994890efe6d97",
+      "verificationSha256": "016b432543c0a485cba996e1e9f4c1bd7f12c4d50eb39c9a9d64b297d85ddaf4",
+      "surveyScriptSha256": "c8c294f95f9daf44ff1f61c5cf77abd8e587f3785f25c371074cb66a7c1fe68c",
+      "note": "All recorded verifier source hashes match after allowing LF/CRLF. Camera used saved wear elevations."
+    },
+    "wear": {
+      "status": "local",
+      "comparisonRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+      "snapshotHead": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+      "builtAt": "2026-12-28T13:06:13.488Z",
+      "inputManifestSha256": "dbe5e692b26a67e1f3d7f1f103ffac766a2214dfb272f98a35a4fa5ef2e09aea",
+      "verificationSha256": "606c7cb9f0998582a28d6f320d52b10de1b44ec9097aad333e539b7ccc4fa253",
+      "note": "Uncommitted regional material pass. The comparison revision is the preceding published gameplay state."
+    }
+  }
+}

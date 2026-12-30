@@ -1,0 +1,134 @@
+{
+  "id": "commons-107248374",
+  "url": "https://commons.wikimedia.org/wiki/File:Southern_approach_to_Cambridge_station_-_geograph.org.uk_-_2283018.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2283018"
+  ],
+  "page": 107248374,
+  "photographer": "Sandy B",
+  "date": "2010-02-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.19116960075792,
+  "lon": 0.13592793435904135,
+  "recordedHeading": 315,
+  "sha256": "cb82424d29ecd99214d82c673e23d46f2602f713879a34c402e0f729c7a4a3a8",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/92/Southern_approach_to_Cambridge_station_-_geograph.org.uk_-_2283018.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "photo-first/p065": {
+      "name": "Southern approach to Cambridge station",
+      "targets": [
+        "w4196871"
+      ],
+      "cameraBlock": "B690-U6",
+      "fit": "unverified",
+      "note": "Move towards the near tracks and use the rail direction and pale distant block at right. The 2010 construction site has changed and the camera may have been raised above rail level.",
+      "crop": "contain",
+      "alignment": "The parallel rail corridor runs across both views. The exact tracks, camera height and distant buildings cannot be paired through the changes since construction in 2010.",
+      "light": "The elevated February photo is overcast. Sun and a lower grazing angle in the game brighten the rail lines and hide some track detail.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 31
+      },
+      "camera": {
+        "pos": [1250.3,1432.7],
+        "view": [1242.255109282189,1425.1980180393125],
+        "heading": 313,
+        "pitch": 0.02,
+        "vfov": 48.973,
+        "zoom": 1.6847972739899457,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 12.220608111619946
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "3d449f21ddcbe5544e099372fe8deff14d77d862c87337facf3f4eab723b0825",
+          "elevation": 10.600608111619945,
+          "when": "2026-12-27T21:57:40.013Z",
+          "optics": "Optics",
+          "key": "c576b43eb4f525c12350ca468c8f89c4c58548190f551a28739ca986b866148e",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "f58f03e95efe628a265d9347f69068e8baad0785909264060c7e824b7621c2d8",
+          "elevation": 10.600608111619945,
+          "when": "2026-12-28T00:52:55.030Z",
+          "optics": "Optics",
+          "key": "c576b43eb4f525c12350ca468c8f89c4c58548190f551a28739ca986b866148e",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "1cd6ecc9adb3ac8880c67245cbc5afbe8d1fed911210cbdde24b82ff9af19482",
+          "elevation": 10.600608111619945,
+          "when": "2026-12-28T05:33:50.152Z",
+          "optics": "Optics",
+          "key": "c576b43eb4f525c12350ca468c8f89c4c58548190f551a28739ca986b866148e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "41a4e9d972094e9a933ab24f24f27f45483210d23ea8cf1ebaf45041ff28d62e",
+          "elevation": 10.600608111619945,
+          "when": "2026-12-28T06:18:02.050Z",
+          "optics": "Optics",
+          "key": "c576b43eb4f525c12350ca468c8f89c4c58548190f551a28739ca986b866148e",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The parallel rail corridor runs across both views. The exact tracks, camera height and distant buildings cannot be paired through the changes since construction in 2010. The elevated February photo is overcast. Sun and a lower grazing angle in the game brighten the rail lines and hide some track detail. Only the track bed can be judged as a group. Repeated flat strips with fine pale lines lack the conspicuous coarse ballast and dark transverse sleepers visible between the rails. The revised tracks show a clearer transverse sleeper pattern, though the bed still looks flat beside the coarse ballast in the elevated photograph. The bed has a plausible brown base but the pale strips lack the strong dark rail and sleeper contrast. No building colours can be established. The darker bed improves separation, but the pale sleeper bars reverse the dark-on-brown contrast in the photograph.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mismatch",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Make the coarse ballast and dark sleeper rhythm legible across the rail corridor at walking eye height.",
+        "changed": true,
+        "fit": "unverified"
+      }
+    }
+  }
+}

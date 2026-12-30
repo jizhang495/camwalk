@@ -1,0 +1,53 @@
+{
+  "id": "commons-152646409",
+  "url": "https://commons.wikimedia.org/wiki/File:Eachard_Road_-_geograph.org.uk_-_6708290.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6708290"
+  ],
+  "page": 152646409,
+  "photographer": "John Sutton",
+  "date": "2020-12-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "09fba0cf135b2492eb6383ce740b1edd6b69ff8fb629f7230220865b8cb12cae",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Eachard_Road_-_geograph.org.uk_-_6708290.jpg/960px-Eachard_Road_-_geograph.org.uk_-_6708290.jpg",
+  "width": 960,
+  "height": 685,
+  "views": {
+    "heldout-100/r-n07-support-1": {
+      "name": "Eachard Road",
+      "targets": [
+        "w4076079"
+      ],
+      "cameraBlock": "B275",
+      "note": "Supporting citation for Eachard Road (r-n07). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-n07",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-933.42,-1857.32],
+        "view": [-926.31,-1865.71],
+        "heading": 40.28,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.299746866226197
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "4a4705283705a009d0f477c6c0ffe640cb71f34d008ee3da613fa0f939f38604",
+          "elevation": 11.679746866226196,
+          "when": "2026-12-27T18:46:11.457Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,573 @@
+{
+  "id": "commons-167165173",
+  "url": "https://commons.wikimedia.org/wiki/File:Trinity_College,_Trinity_Lane_-_geograph.org.uk_-_7790588.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7790588"
+  ],
+  "page": 167165173,
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "246d840cd9a63209d1227b0f661cd74dc6a9258f4630c21a6f6de639a77cb503",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Trinity_College%2C_Trinity_Lane_-_geograph.org.uk_-_7790588.jpg/960px-Trinity_College%2C_Trinity_Lane_-_geograph.org.uk_-_7790588.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "architecture/greatcourt-b": {
+      "name": "Trinity College Great Court, south range on Trinity Lane",
+      "targets": [
+        "w166155967",
+        "w151179441",
+        "w680923107",
+        "w3993027"
+      ],
+      "cameraBlock": "B504-06",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.72,-264.26],
+        "view": [-27.108855843614553,-267.1588997382467],
+        "heading": 74.72,
+        "pitch": 0.09,
+        "vfov": 26.7,
+        "zoom": 3.233415388635966,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 4.710390415819483
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "af9b9998f0153142b6a1b073f38714c02c328e91fdf8a4b3bfcfd2565059876c",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T00:16:08.679Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "03d86be546fd88ad027946e7727f84e257080847abaec69d682e4d7fd495674d",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T00:26:49.819Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "3cbac54b005cdec3a17b74a097437118b0e8a7a0f75bf9f133e157d6e6b7ecc1",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T00:32:45.542Z"
+        }
+      ],
+      "review": "greatcourt-b"
+    },
+    "architecture/greatcourt-b-1x": {
+      "name": "Trinity College Great Court, south range on Trinity Lane",
+      "targets": [
+        "w166155967",
+        "w151179441",
+        "w680923107",
+        "w3993027"
+      ],
+      "cameraBlock": "B504-06",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.72,-264.26],
+        "view": [-27.108855843614553,-267.1588997382467],
+        "heading": 74.72,
+        "pitch": 0.09,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.710390415819483
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "55c5aff5682b5e90de2b2a85c69c1465f2b96cf4134e5b675a5e7b129f07df0a",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T00:16:10.822Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "9f1b95c560a34ba6fb6196a01d2b8b1b1cd0d1b3729f0503dcb39bd197809172",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T00:26:52.614Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "7b6095386c428e199187f24797e6e51e4148f31f4bf37137be95f141ad818927",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T00:33:12.957Z"
+        }
+      ],
+      "review": "greatcourt-b"
+    },
+    "architecture/greatcourt-b-4x": {
+      "name": "Trinity College Great Court, south range on Trinity Lane",
+      "targets": [
+        "w166155967",
+        "w151179441",
+        "w680923107",
+        "w3993027"
+      ],
+      "cameraBlock": "B504-06",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.72,-264.26],
+        "view": [-27.108855843614553,-267.1588997382467],
+        "heading": 74.72,
+        "pitch": 0.09,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.710390415819483
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "c8e8bd5ff956af62da9a210d21a31768cbf0d353b3572acb7c1de09d55e34368",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T00:16:11.764Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "2dfe3725a33a19235d1760efa49274ae13e1b3a74f346e89a079d029dce8f06d",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T00:26:53.509Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "b2f56f546da098c8f22bbeae5118e80fb097015e927ffc9df32f3c3792915e9d",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T00:32:46.541Z"
+        }
+      ],
+      "review": "greatcourt-b"
+    },
+    "architecture/greatcourt-reverse": {
+      "name": "Trinity College Great Court, south range on Trinity Lane",
+      "targets": [
+        "w166155967",
+        "w151179441",
+        "w680923107",
+        "w3993027"
+      ],
+      "cameraBlock": "B504-06",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [8.5,-258.3],
+        "view": [-0.5106724871789101,-264.6093407998615],
+        "heading": 305,
+        "pitch": 0.32,
+        "vfov": 67,
+        "zoom": 1.1593046184491316,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.258756181001663
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "6d773e5b42408fc468322a9c81d78303a0820588e805a66e45ef52ce6a8a50c8",
+          "elevation": 3.6387561810016633,
+          "at": "2026-12-29T00:22:15.251Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "ba4bf204d3d7e07abd892e14629647be3568a6a877ae874989651c667b5535ca",
+          "elevation": 3.6387561810016633,
+          "at": "2026-12-29T00:27:19.474Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "636089b6057cf72872a6f633058aff4f23dc5ca5fe64be940a1be9069873e0d4",
+          "elevation": 3.6387561810016633,
+          "at": "2026-12-29T00:34:06.064Z"
+        }
+      ],
+      "review": "greatcourt-b"
+    },
+    "finishes/greatcourt-b": {
+      "name": "Trinity College Great Court, south range on Trinity Lane",
+      "targets": [
+        "w166155967",
+        "w151179441",
+        "w680923107",
+        "w3993027"
+      ],
+      "cameraBlock": "B504-06",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.72,-264.26],
+        "view": [-27.108855843614553,-267.1588997382467],
+        "heading": 74.72,
+        "pitch": 0.09,
+        "vfov": 26.7,
+        "zoom": 3.233415388635966,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 4.710390415819483
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "3cbac54b005cdec3a17b74a097437118b0e8a7a0f75bf9f133e157d6e6b7ecc1",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T01:26:18.089Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "c2639431842b1dc62fca71e6d4aef0f45353070184e85ec2904990cf72a1d6de",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T01:37:28.411Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "5050bcd5af411f3b59239ad342302c896f3756840e6a36cacd5a7f8e4a3d241b",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T01:49:51.477Z"
+        }
+      ],
+      "review": "greatcourt-b"
+    },
+    "finishes/greatcourt-reverse": {
+      "name": "Trinity College Great Court, south range on Trinity Lane",
+      "targets": [
+        "w166155967",
+        "w151179441",
+        "w680923107",
+        "w3993027"
+      ],
+      "cameraBlock": "B504-06",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [8.5,-258.3],
+        "view": [-0.5106724871789101,-264.6093407998615],
+        "heading": 305,
+        "pitch": 0.32,
+        "vfov": 67,
+        "zoom": 1.1593046184491316,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.258756181001663
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "636089b6057cf72872a6f633058aff4f23dc5ca5fe64be940a1be9069873e0d4",
+          "elevation": 3.6387561810016633,
+          "at": "2026-12-29T01:26:21.292Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "637f1dd5ccef8348add02061f5a48052a97b4eb9f4e4c898f5d2b74759e3a21a",
+          "elevation": 3.6387561810016633,
+          "at": "2026-12-29T01:37:43.628Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "6378e9de3d52f40d1a4183ac24a72eaef35c405a37b27ac7fbdee1402a2f0b26",
+          "elevation": 3.6387561810016633,
+          "at": "2026-12-29T01:49:53.075Z"
+        }
+      ],
+      "review": "greatcourt-b"
+    },
+    "finishes/greatcourt-b-4x": {
+      "name": "Trinity College Great Court, south range on Trinity Lane",
+      "targets": [
+        "w166155967",
+        "w151179441",
+        "w680923107",
+        "w3993027"
+      ],
+      "cameraBlock": "B504-06",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.72,-264.26],
+        "view": [-27.108855843614553,-267.1588997382467],
+        "heading": 74.72,
+        "pitch": 0.09,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.710390415819483
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "b2f56f546da098c8f22bbeae5118e80fb097015e927ffc9df32f3c3792915e9d",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T01:34:01.166Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "a987abdc9edc42149b9e3c2ccf9ff623a829782cc3830bb099aaccad7164c304",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-29T01:38:11.014Z"
+        }
+      ],
+      "review": "greatcourt-b"
+    },
+    "landmarks/greatcourt": {
+      "name": "Trinity College Great Court, south range on Trinity Lane",
+      "targets": [
+        "w166155967"
+      ],
+      "cameraBlock": "B504-06",
+      "status": "Excluded",
+      "reference": "greatcourt-b",
+      "fit": "estimated",
+      "note": "Camera revised in greatcourt-b",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-36.28,-264.32],
+        "view": [-25.78163547393737,-267.60395223441355],
+        "heading": 72.63,
+        "pitch": 0.0994,
+        "vfov": 28.5,
+        "zoom": 3.0213572422685133,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 4.71449979543686
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ddad453aba1d8aa12844a433f84284c5476522b2761a4e58010eec225df1ad47",
+          "elevation": 3.0944997954368603,
+          "at": "2026-12-28T18:39:58.749Z"
+        }
+      ],
+      "review": {
+        "observation": "land12 preservation review. No primary After. Local loss in course variation in the matched alternate, detailed above."
+      }
+    },
+    "landmarks/greatcourt-b": {
+      "name": "Trinity College Great Court, south range on Trinity Lane",
+      "targets": [
+        "w166155967"
+      ],
+      "cameraBlock": "B504-06",
+      "status": "Photo reference",
+      "reference": "greatcourt-b",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.72,-264.26],
+        "view": [-27.108855843614553,-267.1588997382467],
+        "heading": 74.72,
+        "pitch": 0.09,
+        "vfov": 26.699999999999996,
+        "zoom": 3.233415388635966,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 4.710390415819483
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "7894590d5a399329d398bee5dc2a4a771fd1fcb984834fa431a70aa4696cc558",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T18:44:00.502Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "a5c688ec35a8b72a0ab6ddb1e54e6769a812bb7989bf9a5130f0f1e46126da21",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T18:52:45.803Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "75c8a1be33fb16b0fe957a796b7a3452a3c8902c9250bb266317e043175b164f",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T19:04:02.066Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "b4c2c47a97eb150dc882af4402278d75e55918243e3315b0eb9966efc9888cec",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T19:32:51.530Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "be5154c46a4be03c5493559bc526a32a31648dfec39d48d1556131a2baa548b5",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T19:44:13.456Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "af9b9998f0153142b6a1b073f38714c02c328e91fdf8a4b3bfcfd2565059876c",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T21:11:46.569Z"
+        }
+      ],
+      "review": {
+        "observation": "The second reviewer flagged long rounded ridges in land12. The left of the paired light and the area below it have broken, tilted beds in the photograph. Only w166155967’s eastern face uses the opt-in finish. The revision varies the heights of neighbouring beds within each 230 mm lift (61–169 mm), leans the shorter pieces in either direction, broadens the length range, chips the ends and reduces the relative strength of the horizontal highlight. No new texture, fetch, mesh or variant. The extra arithmetic is confined to the existing near branch. The plinth, western face and both local and representative tints are unchanged."
+      }
+    },
+    "landmarks/greatcourt-b-1x": {
+      "name": "Trinity College Great Court, south range on Trinity Lane",
+      "targets": [
+        "w166155967"
+      ],
+      "cameraBlock": "B504-06",
+      "status": "Walking control",
+      "reference": "greatcourt-b",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.72,-264.26],
+        "view": [-27.108855843614553,-267.1588997382467],
+        "heading": 74.72,
+        "pitch": 0.09,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.710390415819483
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "987391cb4d883b2a0c90cbec0c2558576572883c48e3a81326817b5c7aef6d32",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T18:44:18.028Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "b4c96a59eaf057270cab5bb9294c9e98d05e333a9c62c82c89799f7d8c7f7617",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T18:52:47.923Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "0c5a283ba7fff280b415bec0b30fe192360ff63688b7ce94375cc6b22118d7c2",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T19:04:14.401Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "8ce23a3be2fb183084fb5198e607ebdc8ed8a746e3a6ba741d274c1d7667382f",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T19:32:54.463Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "d61608492858d46108a4a4ecca44d85365fa96a987875d30ab229570dc866322",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T19:44:15.887Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "55c5aff5682b5e90de2b2a85c69c1465f2b96cf4134e5b675a5e7b129f07df0a",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T21:12:00.117Z"
+        }
+      ]
+    },
+    "landmarks/greatcourt-b-4x": {
+      "name": "Trinity College Great Court, south range on Trinity Lane",
+      "targets": [
+        "w166155967"
+      ],
+      "cameraBlock": "B504-06",
+      "status": "Zoom control",
+      "reference": "greatcourt-b",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.72,-264.26],
+        "view": [-27.108855843614553,-267.1588997382467],
+        "heading": 74.72,
+        "pitch": 0.09,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.710390415819483
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "e5cc93e8a34523f19d874c74a2df7d8740c8341fd4cd78d0023fd39371d419aa",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T18:44:18.746Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "c9a0335018bafce88ea18cae4273f98860eeb92db0bcd40e4e488c26c9d3752a",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T18:52:48.618Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "ee4d1fb38aa2ddeceb50994931f2ba74100d5ae6ebd7c1b33b4bd5de1270b836",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T19:04:15.109Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "80a4ad9023f2385a8e60404bf2f69c22dbf59def67d8a15f570131c543be8d57",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T19:33:08.726Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "23d747f2c7ebf63e67f57c13ccc732522099a96288c0585a325dbde1a5926ad7",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T19:44:16.628Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "c8e8bd5ff956af62da9a210d21a31768cbf0d353b3572acb7c1de09d55e34368",
+          "elevation": 3.090390415819483,
+          "at": "2026-12-28T21:12:01.070Z"
+        }
+      ]
+    },
+    "heldout-100/h-n12-support-1": {
+      "name": "Trinity Lane",
+      "targets": [
+        "w3993027"
+      ],
+      "cameraBlock": "B504-01",
+      "note": "Supporting citation for Trinity Lane (h-n12). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-n12",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-42.03,-266.88],
+        "view": [-31.03,-266.96],
+        "heading": 89.58,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.626624834537506
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "589873f69b09574175f4bd73f977c822eb9899b8f1c88343b9f1e6a3a8fd87d6",
+          "elevation": 3.006624834537506,
+          "when": "2026-12-27T18:47:29.475Z"
+        }
+      ]
+    }
+  }
+}

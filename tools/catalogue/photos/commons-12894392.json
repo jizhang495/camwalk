@@ -1,0 +1,85 @@
+{
+  "id": "commons-12894392",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Observatory_(1823)_the_front_door_-_geograph.org.uk_-_380258.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/380258"
+  ],
+  "page": 12894392,
+  "photographer": "Mark Hurn",
+  "date": "2007-03-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "ae3add9ff646a258b6a2a28125ec9c2827bbc06497037bf10a69c7da24a67e9e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Cambridge_Observatory_%281823%29_the_front_door_-_geograph.org.uk_-_380258.jpg",
+  "width": 480,
+  "height": 640,
+  "views": {
+    "landmarks/observatorydoor": {
+      "name": "Cambridge Observatory, south door between the portico columns",
+      "targets": [
+        "w23439371"
+      ],
+      "cameraBlock": "B357-02",
+      "status": "Photo reference",
+      "reference": "observatorydoor",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1517.25,-1165.83],
+        "view": [-1516.5102598542376,-1176.8050983830099],
+        "heading": 3.856,
+        "pitch": 0.0904,
+        "vfov": 46.71,
+        "zoom": 1.777015896729254,
+        "viewSize": [480,640],
+        "eyeHeight": 21.19,
+        "eyeY": 21.19,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c6086fe034af9bb9e2b17894c2687329ae7417e9fa8df169f1ce939eca2baf51",
+          "elevation": 0,
+          "at": "2026-12-28T21:23:19.329Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "8fc1c480e2c16b8072d3bfb339918495563f80d87311ddf2f5f8c2b12526a7bd",
+          "elevation": 0,
+          "at": "2026-12-28T21:28:45.316Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "a72ae743e9ce2d5b0fe82b72c0df3a42f4d65dbb20b7e11cbf9e08048c778edc",
+          "elevation": 0,
+          "at": "2026-12-28T21:39:16.888Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "3f3e715e8dddc47f14df8860feaf0d327a7322b0c58c300570223c48f582e93e",
+          "elevation": 0,
+          "at": "2026-12-28T21:50:11.937Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land24",
+          "sha256": "3f3e715e8dddc47f14df8860feaf0d327a7322b0c58c300570223c48f582e93e",
+          "elevation": 0,
+          "at": "2026-12-28T21:55:59.417Z",
+          "script": "a739dd2566d262ebe3d2edbb933151c9644608589a6b851d7ebf607fb0f11440",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": {
+        "observation": "The gate, wide, east and door comparisons and both 1× and 4× pairs preserve the warmer south facing, square upper windows and red entrance. The camera can see the steps meeting the approach and landing without a floating edge or obstruction. The door sill remains legible with finer horizontal grain in the porch paving. The two east stacks match the silhouette better and the rustication runs into the piers. The gate dome matches Peel's portrait more closely than in the wide fit, where the pediment still hides much of it. Daylight is cooler, the recorded vegetation and vehicles differ and the true stair, stack and rear geometry remain uncertain. These are visual checks. Original p094 stays unverified."
+      }
+    }
+  }
+}

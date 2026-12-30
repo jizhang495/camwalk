@@ -1,0 +1,53 @@
+{
+  "id": "commons-112607959",
+  "url": "https://commons.wikimedia.org/wiki/File:Former_HSBC_branch_-_geograph.org.uk_-_2753764.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2753764"
+  ],
+  "page": 112607959,
+  "photographer": "Sandy B",
+  "date": "2011-12-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "aa372e1b259e8d4f5dec9385a8a9b0886c2cb9e46f7cb633cdd2b17a01a7246c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Former_HSBC_branch_-_geograph.org.uk_-_2753764.jpg",
+  "width": 640,
+  "height": 420,
+  "views": {
+    "heldout-100/h-m12-support-2": {
+      "name": "Peas Hill",
+      "targets": [
+        "w3993045"
+      ],
+      "cameraBlock": "B544",
+      "note": "Supporting citation for Peas Hill (h-m12). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-m12",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [88.84,-96.47],
+        "view": [88.39,-107.46],
+        "heading": 357.66,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.409494423866271
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "713442befd023ee61834f864a46e2c5026887e9ee027d54093525f4592dad9ec",
+          "elevation": 4.789494423866271,
+          "when": "2026-12-27T18:45:26.270Z"
+        }
+      ]
+    }
+  }
+}

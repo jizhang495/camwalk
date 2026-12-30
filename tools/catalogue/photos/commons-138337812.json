@@ -1,0 +1,148 @@
+{
+  "id": "commons-138337812",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_3,_King%27s_Parade_-_20230930072902.jpg",
+  "page": 138337812,
+  "photographer": "Whn64",
+  "date": "2023-09-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "dee67374c39cbd652ab808a096d15bfd76ca1a093bdb94c2fca282b9eb882bac",
+  "repoPath": "client/public/parade-photo/3.jpg",
+  "width": 960,
+  "height": 1443,
+  "views": {
+    "architecture/r-kettle": {
+      "name": "The Copper Kettle, 3 King’s Parade, east side",
+      "targets": [
+        "w134519859"
+      ],
+      "cameraBlock": "B504-04",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-5.6,-5.05],
+        "view": [5.381203226289841,-4.407212552299291],
+        "heading": 93.35,
+        "pitch": 0.2503,
+        "vfov": 49.16,
+        "zoom": 1.6775343448524858,
+        "viewSize": [800,1202],
+        "eyeHeight": 1.62,
+        "eyeY": 6.340016522407531
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "8b5af167cb08eeb4b015dbb8fc3e98c47f876457334f8ddf99038d08a2a61b40",
+          "elevation": 4.720016522407531,
+          "at": "2026-12-28T23:39:03.894Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "f9cd2e251beaa7808b6435460c1c74176da390b107c1d3ee8352128021c93d11",
+          "elevation": 4.720016522407531,
+          "at": "2026-12-28T23:52:28.416Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "60380372efe7811a509661616edc04e872555be0df5f50ebd3c9f48a101642fd",
+          "elevation": 4.720016522407531,
+          "at": "2026-12-29T00:18:06.108Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "c836e4a8f141f2c468973b0f69dd141803daa3cabddabb3353258fc739954869",
+          "elevation": 4.720016522407531,
+          "at": "2026-12-29T00:25:17.828Z"
+        }
+      ],
+      "review": "r-kettle"
+    },
+    "architecture/r-kettle-step-r": {
+      "name": "The Copper Kettle, 3 King’s Parade, east side",
+      "targets": [
+        "w134519859"
+      ],
+      "cameraBlock": "B504-04",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-5.693496356029193,-3.4527340761760232],
+        "view": [5.230693861439024,-4.741946274602531],
+        "heading": 83.26940201245768,
+        "pitch": 0.2503,
+        "vfov": 62,
+        "zoom": 1.2770465623472063,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.3382628741437905
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "39e0b1796d5bcd7bda5cd3839f9607107a533a44b78651dce490554924e6a7ff",
+          "elevation": 4.71826287414379,
+          "at": "2026-12-28T23:47:46.063Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "28631933c659aef3353d1034df10b99090e15b5a4b4ea3d6fb63671e2e63a3ec",
+          "elevation": 4.71826287414379,
+          "at": "2026-12-28T23:52:29.475Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "7b0c84a41152e6ea5f7def340fd3fcf40d8cd03156d6e436de617cd91bc9af38",
+          "elevation": 4.71826287414379,
+          "at": "2026-12-29T00:18:07.193Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "71281af334f81fbe2070d0c6aff60e528cd52b50f5c6409f5aa7b053a49a79d2",
+          "elevation": 4.71826287414379,
+          "at": "2026-12-29T00:25:18.988Z"
+        }
+      ],
+      "review": "r-kettle"
+    },
+    "finishes/r-kettle-step-r": {
+      "name": "The Copper Kettle, 3 King’s Parade, east side",
+      "targets": [
+        "w134519859"
+      ],
+      "cameraBlock": "B504-04",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-5.693496356029193,-3.4527340761760232],
+        "view": [5.230693861439024,-4.741946274602531],
+        "heading": 83.26940201245768,
+        "pitch": 0.2503,
+        "vfov": 62,
+        "zoom": 1.2770465623472063,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.3382628741437905
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "71281af334f81fbe2070d0c6aff60e528cd52b50f5c6409f5aa7b053a49a79d2",
+          "elevation": 4.71826287414379,
+          "at": "2026-12-29T01:52:49.223Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "043a19b1b209fef74275548217214debeb06b6e4b4bd8fb90fc8be2f0a7d949a",
+          "elevation": 4.71826287414379,
+          "at": "2026-12-29T01:57:18.502Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "047e85e49ac60e8227c9b6813550443bb67cf4a2ee75b125a72ae9600aafcfff",
+          "elevation": 4.71826287414379,
+          "at": "2026-12-29T02:25:37.744Z"
+        }
+      ],
+      "review": "fr-wine"
+    }
+  }
+}

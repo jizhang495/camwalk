@@ -1,0 +1,161 @@
+{
+  "id": "commons-133179927",
+  "url": "https://commons.wikimedia.org/wiki/File:CCSS,_Station_Rd_-_geograph.org.uk_-_4942363.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4942363"
+  ],
+  "page": 133179927,
+  "photographer": "N Chadwick",
+  "date": "2016-02-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.19461193119106,
+  "lon": 0.1346290390374798,
+  "recordedHeading": 315,
+  "sha256": "b7de1a4f7453a71bae5c12cff552998b8f36cf67e20ee2b772f2042181d8b3be",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/08/CCSS%2C_Station_Rd_-_geograph.org.uk_-_4942363.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "photo-first/p031": {
+      "name": "CCSS, Station Rd",
+      "targets": [
+        "w134578407"
+      ],
+      "cameraBlock": "B709-U1",
+      "fit": "close",
+      "note": "Step back to the south pavement and tighten the lens on the CCSS gable and east return. The front corner and two chimney stacks guide the crop. The crossing islands differ.",
+      "crop": "contain",
+      "alignment": "The nearest projecting bay, twin tall stacks, receding gables and entrance align. The top of one stack is cropped and the islands are offset.",
+      "light": "Strong winter sun leaves the return very dark in 2016. Compare the lit gable and avoid the shadow across the road.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 11
+      },
+      "camera": {
+        "pos": [1171,1049],
+        "view": [1164.7853629623257,1039.9237515189388],
+        "heading": 325.6,
+        "pitch": 0.074,
+        "vfov": 29,
+        "zoom": 2.9670333124874526,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 11.110604395866396
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "4f83a79cf440bf2ebf8c67eccffd6fec168f9e00389f7c20deb3431bd37cd16a",
+          "elevation": 9.490604395866395,
+          "when": "2026-12-27T21:56:28.481Z",
+          "optics": "Optics",
+          "key": "a515d3e033bdac42fea9d49d0b374041e8ba77fe840286b34713dac0bf63a1d9",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "3d39b1fe1625cde0689852367d54c897fc529afac3f83711df529a3ed9e1b49c",
+          "elevation": 9.490604395866395,
+          "when": "2026-12-28T00:51:28.582Z",
+          "optics": "Optics",
+          "key": "a515d3e033bdac42fea9d49d0b374041e8ba77fe840286b34713dac0bf63a1d9",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "d55d73167a9bfbbdede24c93182e25b45a55b02f6631307a69659cdf7d470e37",
+          "elevation": 9.490604395866395,
+          "when": "2026-12-28T05:32:25.223Z",
+          "optics": "Optics",
+          "key": "a515d3e033bdac42fea9d49d0b374041e8ba77fe840286b34713dac0bf63a1d9",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "1b361c90e9a579887dcba187b48eb3aedd5496f92207fe2daf110c9587a4c748",
+          "elevation": 9.490604395866395,
+          "when": "2026-12-28T06:16:35.053Z",
+          "optics": "Optics",
+          "key": "a515d3e033bdac42fea9d49d0b374041e8ba77fe840286b34713dac0bf63a1d9",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "match",
+        "colour": "mixed",
+        "observation": "The nearest projecting bay, twin tall stacks, receding gables and entrance align. The top of one stack is cropped and the islands are offset. Strong winter sun leaves the return very dark in 2016. Compare the lit gable and avoid the shadow across the road. The light coursed brick, narrow red bands, arch heads and stepped gable trim read well. The fine dark roof courses and asphalt are plausible at this scale. The revised asphalt retains plausible fine grain beneath the islands and the brick arches still match the gable. The front is warmer buff with much stronger red bands than the pale, weathered gable in sun. The charcoal roof is close. Exposed road reads slightly blue. The darker road approaches the winter shadow but remains blue beside the lit island, with the red brick bands still too vivid.",
+        "before": {
+          "material": "match",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "match",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "match",
+            "mixed"
+          ]
+        },
+        "priority": "Check the saturation of the red bands against the sunlit bay before changing the stock brick.",
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Deep winter shade, island and red lane excluded. Station Road bespoke.",
+            "light": "backlit",
+            "photo": {
+              "frames": [
+                [94,363,211,379]
+              ],
+              "rgb": [21,25,39]
+            },
+            "clean": {
+              "frames": [
+                [204,669,442,725]
+              ],
+              "rgb": [77,80,92],
+              "de00": 17.85
+            },
+            "paced": {
+              "frames": [
+                [204,669,442,725]
+              ],
+              "rgb": [59,64,78],
+              "de00": 12.41
+            }
+          }
+        ]
+      }
+    }
+  }
+}

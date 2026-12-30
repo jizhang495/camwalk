@@ -1,0 +1,149 @@
+{
+  "id": "commons-166066807",
+  "url": "https://commons.wikimedia.org/wiki/File:Avenue_Cycles,_Stretten_Avenue_-_geograph.org.uk_-_7728791.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7728791"
+  ],
+  "page": 166066807,
+  "photographer": "Hugh Venables",
+  "date": "2024-03-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "2523d5763e3964d42528581cccc7e3a2ed553a50c368f1ab95a0754b0c748c04",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Avenue_Cycles%2C_Stretten_Avenue_-_geograph.org.uk_-_7728791.jpg/960px-Avenue_Cycles%2C_Stretten_Avenue_-_geograph.org.uk_-_7728791.jpg",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "landmarks/avenuecycles": {
+      "name": "Avenue Cycles, 100 Stretten Avenue",
+      "targets": [
+        "w175584096",
+        "w169320773"
+      ],
+      "cameraBlock": "B260",
+      "status": "Photo reference",
+      "reference": "avenuecycles",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [53.73,-1795.22],
+        "view": [64.14684838526644,-1791.68598391085],
+        "heading": 108.74,
+        "pitch": 0.1258,
+        "vfov": 70.4,
+        "zoom": 1.0877553461058458,
+        "viewSize": [640,960],
+        "eyeHeight": 1.62,
+        "eyeY": 12.732695896029472
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "9e9533482d96a133b728814559d680c3e7e461491b5c211a724b59fedf31c1e2",
+          "elevation": 11.112695896029471,
+          "at": "2026-12-28T19:37:52.646Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "eb9fdb9a839e03ce05e0d6046d7d0a32f1a4183341a1616627644a8f02185c36",
+          "elevation": 11.112695896029471,
+          "at": "2026-12-28T19:45:30.036Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "0d5f3f4834e0d8ee7b884cac422ab7d5e344646f5c6dafaae87bbb5094d8a8e6",
+          "elevation": 11.112695896029471,
+          "at": "2026-12-28T19:57:32.157Z"
+        }
+      ],
+      "review": {
+        "observation": "Checked both buildings together at matched, 1× and 4×. The red fronts and stepped soldier courses meet, the white gutter is visible above the shop, and the driveway no longer has a grass seam. The tile patch moved to 156/127/121, closer to 132/116/113 in the photo. The front and splay panes improved to 88/94/94 and 62/64/66 but remain darker than the photographed curtains. Remaining differences include smoother clay courses, a small gutter-to-pipe separation at 4×, simpler foliage and the missing background tree. Retained the matching brick tint across the two fronts. Further local changes with this row would be marginal."
+      }
+    },
+    "landmarks/avenuecycles-1x": {
+      "name": "Avenue Cycles, 100 Stretten Avenue",
+      "targets": [
+        "w175584096",
+        "w169320773"
+      ],
+      "cameraBlock": "B260",
+      "status": "Walking control",
+      "reference": "avenuecycles",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [53.73,-1795.22],
+        "view": [64.14684838526644,-1791.68598391085],
+        "heading": 108.74,
+        "pitch": 0.1258,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.732695896029472
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f3f58f04119fd19de2377997eb82e0710771f98f8ce9a7e98816445ae6fa23f5",
+          "elevation": 11.112695896029471,
+          "at": "2026-12-28T19:37:53.407Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "79f8aa9556e877304a0714a8aceb676bea9731b0475f5c922c543efffb65db37",
+          "elevation": 11.112695896029471,
+          "at": "2026-12-28T19:45:30.808Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "9049878293b76dd06f7517017ac1c144b239e0b94d8a08457d2dbdfb80726cdf",
+          "elevation": 11.112695896029471,
+          "at": "2026-12-28T19:57:44.942Z"
+        }
+      ]
+    },
+    "landmarks/avenuecycles-4x": {
+      "name": "Avenue Cycles, 100 Stretten Avenue",
+      "targets": [
+        "w175584096",
+        "w169320773"
+      ],
+      "cameraBlock": "B260",
+      "status": "Zoom control",
+      "reference": "avenuecycles",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [53.73,-1795.22],
+        "view": [64.14684838526644,-1791.68598391085],
+        "heading": 108.74,
+        "pitch": 0.1258,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 12.732695896029472
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5f4a4cd0320340315eb0c81c399c32c4d01e229b41f6f5190efa88af2286aa30",
+          "elevation": 11.112695896029471,
+          "at": "2026-12-28T19:37:54.066Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "09d0cffab834a3aa4e6a3f482dd094f70fe6b55be0d844a6021f26a00f7c1bae",
+          "elevation": 11.112695896029471,
+          "at": "2026-12-28T19:45:31.468Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "97f9d5ecb33526c0f86defcbe2b68b866dd2c68c89aed6a529630d0715fed392",
+          "elevation": 11.112695896029471,
+          "at": "2026-12-28T19:57:45.607Z"
+        }
+      ]
+    }
+  }
+}

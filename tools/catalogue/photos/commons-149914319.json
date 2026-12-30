@@ -1,0 +1,414 @@
+{
+  "id": "commons-149914319",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Chad%27s_Hall_-_geograph.org.uk_-_6437831.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6437831"
+  ],
+  "page": 149914319,
+  "photographer": "N Chadwick",
+  "date": "2018-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8ef6e199c816fc7ce30a2b248b5ff95dde6740ae82f3a630e1c7150100af1fc0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/bd/St_Chad%27s_Hall_-_geograph.org.uk_-_6437831.jpg",
+  "width": 1024,
+  "height": 680,
+  "views": {
+    "landmarks/chads": {
+      "name": "St Chad's Hall",
+      "targets": [
+        "w157592037",
+        "w157592042",
+        "w87286677"
+      ],
+      "cameraBlock": "B559",
+      "status": "Photo reference",
+      "reference": "chads",
+      "fit": "estimated",
+      "note": "Fitted to the detached west bay and canopy, the first recorded camera is closer Grange Road, local estimate from canopy, left window stack and gate in N Chadwick’s 2018 photograph. East pavement p083 is closer.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-820.86,54.45],
+        "view": [-810.2652117652258,57.40811802676792],
+        "heading": 105.6,
+        "pitch": 0.0585,
+        "vfov": 30.2,
+        "zoom": 2.8438402455633867,
+        "viewSize": [1024,680],
+        "eyeHeight": 1.62,
+        "eyeY": 6.400380092263223
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "aae34b57fc98263c464ddfb33c05e49ffa084461299e5831f48be1bcb97ddba4",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T21:56:31.282Z"
+        },
+        {
+          "version": "land25",
+          "sha256": "11a9843ee30792db5ea121aaee0299427486bba81ea9837f37d717928b680164",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T21:59:12.248Z"
+        },
+        {
+          "version": "land26",
+          "sha256": "52965fa93379c6c5d5abcb20422aaad66b2c563ec46306e59af3f04a057ed344",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T22:03:19.020Z"
+        },
+        {
+          "version": "land27",
+          "sha256": "52965fa93379c6c5d5abcb20422aaad66b2c563ec46306e59af3f04a057ed344",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T22:07:14.300Z"
+        },
+        {
+          "version": "land28",
+          "sha256": "39ed7868b25f4fa8bb888907087cb0d87be8ba5af6ed39295a45f3f8466ce029",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T22:09:06.285Z"
+        }
+      ],
+      "review": {
+        "observation": "The gate and sign, canopy, angled glazed bays, sills and zinc hips replace a bare approach. Land26 doubled a roof corner. Land27 loaded the same geometry during a simultaneous edit. The corrected stable run is land28. The lower cap is still a bit steeper than in the photograph."
+      }
+    },
+    "landmarks/chads-1x": {
+      "name": "St Chad's Hall",
+      "targets": [
+        "w157592037",
+        "w157592042",
+        "w87286677"
+      ],
+      "cameraBlock": "B559",
+      "status": "Walking control",
+      "reference": "chads",
+      "fit": "estimated",
+      "note": "Fitted to the detached west bay and canopy, the first recorded camera is closer Grange Road, local estimate from canopy, left window stack and gate in N Chadwick’s 2018 photograph. East pavement p083 is closer.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-820.86,54.45],
+        "view": [-810.2652117652258,57.40811802676792],
+        "heading": 105.6,
+        "pitch": 0.0585,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.400380092263223
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "7b96ee5288890de9d76fc15d33f69b5babead038f9229cd7975325322e98c415",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T21:56:32.563Z"
+        },
+        {
+          "version": "land25",
+          "sha256": "04d81bc2de3f80ff5b2653de9e5194718de1bcdf136a32f10b93b3d55550e47b",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T21:59:13.418Z"
+        },
+        {
+          "version": "land26",
+          "sha256": "21ae3927ee4632dba1eb72fcfb98abe358781427b36aefb42354a5fc2dfd903e",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T22:03:20.226Z"
+        },
+        {
+          "version": "land27",
+          "sha256": "a60a52381b28e4455dde44759f8ba2062fbd6c061aacffdbd69dddc27e9ba9ad",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T22:07:15.475Z"
+        },
+        {
+          "version": "land28",
+          "sha256": "e2fb1afd4f8bf12008e6a8a87ef4b222973b8d9481262fa4452c8b0ed97b5cb5",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T22:09:07.592Z"
+        }
+      ]
+    },
+    "landmarks/chads-4x": {
+      "name": "St Chad's Hall",
+      "targets": [
+        "w157592037",
+        "w157592042",
+        "w87286677"
+      ],
+      "cameraBlock": "B559",
+      "status": "Zoom control",
+      "reference": "chads",
+      "fit": "estimated",
+      "note": "Fitted to the detached west bay and canopy, the first recorded camera is closer Grange Road, local estimate from canopy, left window stack and gate in N Chadwick’s 2018 photograph. East pavement p083 is closer.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-820.86,54.45],
+        "view": [-810.2652117652258,57.40811802676792],
+        "heading": 105.6,
+        "pitch": 0.0585,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.400380092263223
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fdbc05895d625dd4f3b9836400a653c3f736bb5af67e84808377d950f3047386",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T21:56:33.223Z"
+        },
+        {
+          "version": "land25",
+          "sha256": "db9722caccae63c16a6594213b976edfa4802cfa94c7c6ffbaabee8badd8e8df",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T21:59:14.135Z"
+        },
+        {
+          "version": "land26",
+          "sha256": "ce1de8f42c14067e37d3b0c6e767d69ca03d48b36360cc75fce2adb84bb2848c",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T22:03:20.890Z"
+        },
+        {
+          "version": "land27",
+          "sha256": "ce1de8f42c14067e37d3b0c6e767d69ca03d48b36360cc75fce2adb84bb2848c",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T22:07:16.133Z"
+        },
+        {
+          "version": "land28",
+          "sha256": "e22bb78542a86ff0183eeda663df93d4c55b4fa1ff272b540b01f547e36034ce",
+          "elevation": 4.780380092263223,
+          "at": "2026-12-28T22:09:08.257Z"
+        }
+      ]
+    },
+    "landmarks/p083": {
+      "name": "St Chad's Hall",
+      "targets": [
+        "w157592037",
+        "w87286677"
+      ],
+      "cameraBlock": "B538-04",
+      "status": "Supporting angle",
+      "reference": "chads",
+      "fit": "partial",
+      "note": "Moved to the east pavement and turned towards the two angled bays flanking the St Chad’s entrance. Their spacing and the gate opening guide the lens. The model simplifies the roof.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-810.1,56.5],
+        "view": [-799.5806476844066,59.7160887519501],
+        "heading": 107,
+        "pitch": 0.08,
+        "vfov": 41,
+        "zoom": 2.052309254918657,
+        "viewSize": [1180,784],
+        "eyeHeight": 1.62,
+        "eyeY": 6.398250098256874
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5b543f216ddd431bcdc28a915c433fe79e75a1b9ea3e5415f6a3230948115748",
+          "elevation": 4.778250098256874,
+          "at": "2026-12-28T21:56:44.525Z"
+        },
+        {
+          "version": "land25",
+          "sha256": "dec1a042ab7e491aec771e6b4e74aef8b2f024ce1d60307f61dfdbbe3bba0450",
+          "elevation": 4.778250098256874,
+          "at": "2026-12-28T21:59:25.453Z"
+        },
+        {
+          "version": "land26",
+          "sha256": "dd9eb3b52bcaca655526de937a4c027d75d8b81e372adbb48d95cb35aeef5427",
+          "elevation": 4.778250098256874,
+          "at": "2026-12-28T22:03:32.182Z"
+        },
+        {
+          "version": "land27",
+          "sha256": "dd9eb3b52bcaca655526de937a4c027d75d8b81e372adbb48d95cb35aeef5427",
+          "elevation": 4.778250098256874,
+          "at": "2026-12-28T22:07:26.907Z"
+        },
+        {
+          "version": "land28",
+          "sha256": "753d2392ba961908c85127791b075e7cd317727dd7546c4c4f5c6875892ae0a8",
+          "elevation": 4.778250098256874,
+          "at": "2026-12-28T22:09:20.307Z"
+        }
+      ]
+    },
+    "photo-first/p083": {
+      "name": "St Chad's Hall",
+      "targets": [
+        "w87286677",
+        "w157592037"
+      ],
+      "cameraBlock": "B538-04",
+      "fit": "partial",
+      "note": "Moved to the east pavement and turned towards the two angled bays flanking the St Chad’s entrance. Their spacing and the gate opening guide the lens. The model simplifies the roof.",
+      "crop": "contain",
+      "publishedId": "st-chads",
+      "alignment": "The two angled brick bays and neighbouring older range identify the entrance court despite a large bearing correction. The gate and doorway are absent.",
+      "light": "Diffuse October 2018 light reveals the brick pattern. Much of the modelled front is shaded.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 15
+      },
+      "camera": {
+        "pos": [-810.1,56.5],
+        "view": [-799.5806476844066,59.7160887519501],
+        "heading": 107,
+        "pitch": 0.08,
+        "vfov": 41,
+        "zoom": 2.052309254918657,
+        "viewSize": [1180,784],
+        "eyeHeight": 1.62,
+        "eyeY": 6.398250098256874
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "e1a4146faebb2a4fce79474c8060d86076b8259d46461fd6ff80f8f6c3a4a75d",
+          "elevation": 4.778250098256874,
+          "when": "2026-12-27T21:58:51.870Z",
+          "optics": "Optics",
+          "key": "ee6f58bab4dc4f51a61cf5c29314b6c9abb469c77df30877b5135609bcf990ee",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "764c3623f405c77a5a475ead9327fe295eb078dff50d7886a88b2cae70c91660",
+          "elevation": 4.778250098256874,
+          "when": "2026-12-28T00:53:25.887Z",
+          "optics": "Optics",
+          "key": "ee6f58bab4dc4f51a61cf5c29314b6c9abb469c77df30877b5135609bcf990ee",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "e1a4146faebb2a4fce79474c8060d86076b8259d46461fd6ff80f8f6c3a4a75d",
+          "elevation": 4.778250098256874,
+          "when": "2026-12-28T05:34:20.434Z",
+          "optics": "Optics",
+          "key": "ee6f58bab4dc4f51a61cf5c29314b6c9abb469c77df30877b5135609bcf990ee",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "764c3623f405c77a5a475ead9327fe295eb078dff50d7886a88b2cae70c91660",
+          "elevation": 4.778250098256874,
+          "when": "2026-12-28T06:18:32.299Z",
+          "optics": "Optics",
+          "key": "ee6f58bab4dc4f51a61cf5c29314b6c9abb469c77df30877b5135609bcf990ee",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The two angled brick bays and neighbouring older range identify the entrance court despite a large bearing correction. The gate and doorway are absent. Diffuse October 2018 light reveals the brick pattern. Much of the modelled front is shaded. The game has red brick but loses the pale patterned bond, tall glazing and upper panels. Grass fills the paved approach between the bays and street. No common main roof surface is visible. The new paved approach, tall glazing and upper panels restore the entrance, though the herringbone joints stand out more and the pale patterned brick bond is missing. The brick reads darker and browner than the orange-red reference. The dominant green foreground directly contradicts the grey-brown forecourt. The revised grey-brown court and lighter orange brick are much closer, though the shaded brick and glass remain darker than in the diffuse light.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mismatch",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Carry a grey-brown paved forecourt from the gate to the entrance between the brick bays.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "North wing, right pier of the west bay",
+            "light": "Autumn overcast, rendered with partial shade. Excludes vertical cladding reveal.",
+            "photo": {
+              "frames": [
+                [411,187,467,312]
+              ],
+              "rgb": [190,136,111]
+            },
+            "clean": {
+              "frames": [
+                [530,226,566,373]
+              ],
+              "rgb": [97,62,51],
+              "de00": 30.48
+            },
+            "paced": {
+              "frames": [
+                [530,226,566,373]
+              ],
+              "rgb": [127,84,68],
+              "de00": 21.51
+            }
+          },
+          {
+            "surface": "Entrance forecourt",
+            "light": "Soft sky in photograph. No entrance hard surface in baseline.",
+            "photo": {
+              "frames": [
+                [366,559,538,625]
+              ],
+              "rgb": [157,149,140]
+            },
+            "clean": {
+              "frames": [
+                [411,680,595,754]
+              ],
+              "rgb": [86,92,62],
+              "de00": 27.36
+            },
+            "paced": {
+              "frames": [
+                [411,680,595,754]
+              ],
+              "rgb": [119,104,98],
+              "de00": 16.98
+            }
+          }
+        ]
+      }
+    }
+  }
+}

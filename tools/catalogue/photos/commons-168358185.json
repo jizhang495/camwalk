@@ -1,0 +1,160 @@
+{
+  "id": "commons-168358185",
+  "url": "https://commons.wikimedia.org/wiki/File:Tennis_Court_Rd_-_geograph.org.uk_-_7818462.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7818462"
+  ],
+  "page": 168358185,
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [960,641],
+  "sha256": "d32f39837cf8ab322eb98c1300d98d144f112daacf0ef38e1345c997e3dbf1c0",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Tennis_Court_Rd_-_geograph.org.uk_-_7818462.jpg/960px-Tennis_Court_Rd_-_geograph.org.uk_-_7818462.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "finishes/fu-arcade": {
+      "name": "Museum of Archaeology and Anthropology, Tennis Court Road return",
+      "targets": [
+        "w28343062",
+        "w3993098"
+      ],
+      "cameraBlock": "B600-02",
+      "fit": "partial",
+      "note": "Look south-southeast. The left arcade, two clear oculi and the projecting brick pier precede the museum / West Building join at approximately x475. New Court ends on the right near x695. The sign masks a third opening. Exclude the Downing Street entrance and West Building.",
+      "archivePos": [216.997,146.332],
+      "latitude": 52.20268491,
+      "longitude": 0.12067408,
+      "geotagShiftMetres": 4.68,
+      "optics": "Optics",
+      "camera": {
+        "pos": [218.92,142.06],
+        "view": [224.79625296754773,151.3589059066853],
+        "heading": 147.71,
+        "pitch": -0.0178,
+        "vfov": 41.09,
+        "zoom": 2.0474057285822416,
+        "viewSize": [960,641],
+        "eyeHeight": 1.62,
+        "eyeY": 6.697136001586914
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "b1b390f5d997ddef39d086c504cc535a8af3c3256b08680addd6e1856c9d3f60",
+          "elevation": 5.077136001586914,
+          "at": "2026-12-29T01:32:06.379Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "38bc85c52555ae6d3df75fbcd4e31ceba8cb7f109f7fde60e2db8a0e8b08b596",
+          "elevation": 5.077136001586914,
+          "at": "2026-12-29T01:47:12.855Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "2e45eb8fd36075191b208e764ed25905533cd8209594a80c7c16dcf325f1cfb8",
+          "elevation": 5.077136001586914,
+          "at": "2026-12-29T02:06:21.443Z"
+        }
+      ],
+      "review": "fu-arcade"
+    },
+    "finishes/fu-arcade-4x": {
+      "name": "Museum of Archaeology and Anthropology, Tennis Court Road return",
+      "targets": [
+        "w28343062",
+        "w3993098"
+      ],
+      "cameraBlock": "B600-02",
+      "fit": "partial",
+      "note": "Walking camera, retargeted 4× detail. Same photograph for orientation only.",
+      "control": true,
+      "archivePos": [216.997,146.332],
+      "latitude": 52.20268491,
+      "longitude": 0.12067408,
+      "geotagShiftMetres": 4.68,
+      "optics": "Optics",
+      "camera": {
+        "pos": [218.92,142.06],
+        "view": [226.73744367263714,149.79870625008763],
+        "heading": 134.71,
+        "pitch": 0.105,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.697136001586914
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "455316bfbfb64461a4270835f048efabecedf84d9bbddfed29e768a54ebb80f3",
+          "elevation": 5.077136001586914,
+          "at": "2026-12-29T02:09:44.035Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "603355da054dfc26504236d295db3b08126cbb34ec2d0ba75331b4dda6d47a7c",
+          "elevation": 5.077136001586914,
+          "at": "2026-12-29T02:12:39.071Z"
+        }
+      ],
+      "review": "fu-arcade"
+    },
+    "heldout-100/h-s16": {
+      "name": "Tennis Court Road",
+      "targets": [
+        "w3993098"
+      ],
+      "cameraBlock": "B600-02",
+      "note": "Close comparison. Both look south-southeast from Downing Street. The stepped window surrounds of New Court face the museum and the banded brick building beyond. The July photo has diffuse light. The game puts the right side in deep shade, while the 2013 view catches that wall in sun.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [223.22,153.24],
+        "view": [227.73,163.27],
+        "heading": 155.79,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.812744767665863
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "c4b1a45a3c836897b5072574ec943cb49b6bac10dd1ac580804de073eda9d3bc",
+          "elevation": 5.192744767665863,
+          "when": "2026-12-27T18:46:02.320Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The brick courses and dressed stone read well, but flat window bays replace the museum arches and recessed brickwork. The model gives the patched left pavement a regular slab grid and omits the dashed parking line. Brown-red brick, buff stone surrounds and a sandy stone wall retain their contrast. The road stays grey, with a cooler cast in the game's shadow.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

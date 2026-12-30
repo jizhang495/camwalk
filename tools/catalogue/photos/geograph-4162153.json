@@ -1,0 +1,176 @@
+{
+  "id": "geograph-4162153",
+  "url": "https://www.geograph.org.uk/photo/4162153",
+  "photographer": "N Chadwick",
+  "date": "2014-06-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "45ca13e114e4913e8ababc6f7a1def3e2f2c85b4a75e3ae34766e022cb5716a0",
+  "repoPath": "client/public/sidney-south/98.jpg",
+  "width": 500,
+  "height": 336,
+  "views": {
+    "courts/ct-sidney": {
+      "name": "Marks & Spencer, 6–11 Sidney Street",
+      "targets": [
+        "w229676052"
+      ],
+      "cameraBlock": "B516",
+      "note": "Targeted control outside the draw. Look north-east from Boots to the northern corner adjoining Next, red-brick bays, raised letters, both entrances and the grey-brick break at 69% of the wall. The source van obscures a small part of the north entrance. Capture date and optical position unknown. Separate from M&S Market Hill.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [235.96,-181.21],
+        "view": [241.46664925681205,-190.73243739608992],
+        "heading": 30.04,
+        "pitch": 0.178,
+        "vfov": 48.6,
+        "zoom": 1.6994408979199815,
+        "viewSize": [1000,672],
+        "eyeHeight": 1.62,
+        "eyeY": 4.764114849269389
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "ac51f1c945d3aebb33989df246c706404b44f94be1378c2af78e8654e9d49e9d",
+          "elevation": 3.144114849269389,
+          "at": "2026-12-29T05:28:45.035Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "9433372ba83154b59c107c2d4223726ea6c8611a2149598f91a995496108fa6c",
+          "elevation": 3.144114849269389,
+          "at": "2026-12-29T05:53:00.447Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 4.764114849269389
+        },
+        {
+          "version": "land130",
+          "sha256": "705f98f7edbe2f0dbeaee4186772a8f139979b191dee47e4e5d433a9b21b2699",
+          "elevation": 3.144114849269389,
+          "at": "2026-12-29T06:09:01.164Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 4.764114849269389
+        },
+        {
+          "version": "land131",
+          "sha256": "b792c8613f393e1d7ac2f639283df7ec24c06a3581c079a895a6eef38617d368",
+          "elevation": 3.144114849269389,
+          "at": "2026-12-29T06:20:49.303Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 4.764114849269389
+        }
+      ],
+      "review": "ct-sidney"
+    },
+    "courts/ct-sidney-4x": {
+      "name": "Marks & Spencer, Sidney Street fascia and display, 4×",
+      "targets": [
+        "w229676052"
+      ],
+      "cameraBlock": "B516",
+      "note": "Fixed Boots-side eye, re-aimed towards the right end of the fascia and the display beside the southern entrance, 17.5 m from the Next corner. Check glass, uprights, letters, coping and sill depth. The undated photograph is a normal-angle source shared with ct-sidney.",
+      "parent": "ct-sidney",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [235.96,-181.21],
+        "view": [241.90587433258597,-190.4645436635793],
+        "heading": 32.72,
+        "pitch": 0.1507,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1000,672],
+        "eyeHeight": 1.62,
+        "eyeY": 4.764114849269389
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "f7d79e62101607d82d00d020ba0a6f766f2189b149ac1d77219e60f814d55b16",
+          "elevation": 3.144114849269389,
+          "at": "2026-12-29T05:28:58.656Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "ccc840edad804213ec0dbac081fa43b397f9af057fcaf648008467f242d3381d",
+          "elevation": 3.144114849269389,
+          "at": "2026-12-29T05:53:14.620Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 4.764114849269389
+        },
+        {
+          "version": "land130",
+          "sha256": "d7ae256d9a84b5d572e363cf3d337bcae29f301f65ca562acab49c0ddc6a9263",
+          "elevation": 3.144114849269389,
+          "at": "2026-12-29T06:09:15.300Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 4.764114849269389
+        },
+        {
+          "version": "land131",
+          "sha256": "e98f468fdea432fa5dc2f15023b23af7d4dbffcab54e6e68e75b4d3275bab6ba",
+          "elevation": 3.144114849269389,
+          "at": "2026-12-29T06:21:05.522Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 4.764114849269389
+        }
+      ],
+      "review": "ct-sidney"
+    },
+    "courts/ct-sidney-entry": {
+      "name": "Sidney Street, Next to Marks & Spencer",
+      "targets": [
+        "w229676052"
+      ],
+      "cameraBlock": "B516",
+      "note": "Supplementary walk or detail control. The credited photo shows the same site from a different angle. Do not count this as a separate reference or grade.",
+      "parent": "ct-sidney",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [231.82,-197.98],
+        "view": [241.4218618498134,-203.34695901019353],
+        "heading": 60.797,
+        "pitch": 0.0818,
+        "vfov": 64,
+        "zoom": 1.2279798739277974,
+        "viewSize": [960,600],
+        "eyeHeight": 1.62,
+        "eyeY": 4.574560772683473
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "a3ac3acdcd54cb9de1affff086c902e14409e81d508ab896383e80db4e4d7030",
+          "elevation": 2.9545607726834726,
+          "at": "2026-12-29T05:34:28.447Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "f97a8f6139a86ba9662b43340a4dbe122058f3113c73f73c7b025e1020249ac5",
+          "elevation": 2.9545607726834726,
+          "at": "2026-12-29T05:56:08.429Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 4.574560772683473
+        },
+        {
+          "version": "land130",
+          "sha256": "3594203ef525bd1571bceb6289a8b8a0f0b5803ff53ea3307b1aa76d24e51cc7",
+          "elevation": 2.9545607726834726,
+          "at": "2026-12-29T06:12:04.131Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 4.574560772683473
+        },
+        {
+          "version": "land131",
+          "sha256": "be5f840630c41a7a48e0c4e05705d5e2a5f68d7236a130279176e8cde0a72bf0",
+          "elevation": 2.9545607726834726,
+          "at": "2026-12-29T06:21:34.804Z",
+          "script": "4b36dee88ead1df60767e6392c7dadfbdd054acff02b0062cbd80121432c7651",
+          "lockedEye": 4.574560772683473
+        }
+      ],
+      "review": "ct-sidney"
+    }
+  }
+}

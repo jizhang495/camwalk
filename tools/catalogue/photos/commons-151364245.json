@@ -1,0 +1,53 @@
+{
+  "id": "commons-151364245",
+  "url": "https://commons.wikimedia.org/wiki/File:Magnolia_Close_-_geograph.org.uk_-_6580113.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6580113"
+  ],
+  "page": 151364245,
+  "photographer": "John Sutton",
+  "date": "2020-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "2b23aea3deef9c2dfb49a9ffafac571114c701f9ce06d5a8cd5749f43a8a5842",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Magnolia_Close_-_geograph.org.uk_-_6580113.jpg/960px-Magnolia_Close_-_geograph.org.uk_-_6580113.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/r-s02-support-1": {
+      "name": "Magnolia Close",
+      "targets": [
+        "w4235903"
+      ],
+      "cameraBlock": "B767",
+      "note": "Supporting citation for Magnolia Close (r-s02). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s02",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1974.86,1983.84],
+        "view": [1964.04,1981.84],
+        "heading": 280.47,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.171003882884978
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "c1c56ba12cbd512d2c82800a3a2b24325b84eb0a3b911e5796a43e1b4dfa7ec2",
+          "elevation": 3.551003882884978,
+          "when": "2026-12-27T18:47:48.011Z"
+        }
+      ]
+    }
+  }
+}

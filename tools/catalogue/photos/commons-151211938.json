@@ -1,0 +1,134 @@
+{
+  "id": "commons-151211938",
+  "url": "https://commons.wikimedia.org/wiki/File:Jesus_Lane_-_geograph.org.uk_-_6552534.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6552534"
+  ],
+  "page": 151211938,
+  "photographer": "N Chadwick",
+  "date": "2019-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.20812170304245,
+  "lon": 0.12342083864913063,
+  "recordedHeading": 90,
+  "sha256": "091b72ec16a55f46b165baf8505616e3eb605a69177c817b90d1b73d6236a38e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Jesus_Lane_-_geograph.org.uk_-_6552534.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "photo-first/p008": {
+      "name": "Jesus Lane",
+      "targets": [
+        "w100328246"
+      ],
+      "cameraBlock": "B470",
+      "fit": "partial",
+      "note": "Stand on the Manor Street pavement clear of the curved All Saints wall. Fit the return of 47 Jesus Lane, its low garden wall and the lane vanishing point. The photograph is at night.",
+      "crop": "contain",
+      "alignment": "The two sash bays, basement band, garden wall and opposite boundary align. More of the house return is visible in game.",
+      "light": "The February 2019 photograph is lit by yellow street lamps at night. Daytime hue and brightness cannot be inferred.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 12
+      },
+      "camera": {
+        "pos": [425.24,-470.55],
+        "view": [435.6218104674155,-466.91434168015456],
+        "heading": 109.3,
+        "pitch": 0.16,
+        "vfov": 49.2,
+        "zoom": 1.675987501437173,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.113141847797189
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "7fb352bd458d6e979aaba259798863f446e7f0a802804bcd87caaa50fad2c7a9",
+          "elevation": 2.4931418477971885,
+          "when": "2026-12-27T22:07:15.454Z",
+          "optics": "Optics",
+          "key": "1d626424f11c565888e2e3d78efcbe39c74ddc1598c3c144cd590cae37243d65",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "b81a5258049b0cbb726abd34d46fb3b60676c876ae6c0e73bcf6e672aa188ca0",
+          "elevation": 2.4931418477971885,
+          "when": "2026-12-28T00:50:39.085Z",
+          "optics": "Optics",
+          "key": "1d626424f11c565888e2e3d78efcbe39c74ddc1598c3c144cd590cae37243d65",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "83d4c0bdd043b927a42fe257b2febaca6c6cea80d005f63293361ae00474d5b2",
+          "elevation": 2.4931418477971885,
+          "when": "2026-12-28T05:31:37.603Z",
+          "optics": "Optics",
+          "key": "1d626424f11c565888e2e3d78efcbe39c74ddc1598c3c144cd590cae37243d65",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "2145f36b6318f0e517f6bc0b79af5a54ac339418036cef2e2e59060125497c32",
+          "elevation": 2.4931418477971885,
+          "when": "2026-12-28T06:15:44.009Z",
+          "optics": "Optics",
+          "key": "1d626424f11c565888e2e3d78efcbe39c74ddc1598c3c144cd590cae37243d65",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "match",
+        "colour": "unverified",
+        "observation": "The two sash bays, basement band, garden wall and opposite boundary align. More of the house return is visible in game. The February 2019 photograph is lit by yellow street lamps at night. Daytime hue and brightness cannot be inferred. Visible brick courses, the three-by-four sash grids and the low brick wall agree. Rectangular flags beside the wall and plain road surfacing are credible. The roof is only a silhouette. The revised road keeps the plain surface beside the rectangular flags at the corner house. Pale frames and basement contrast with the wall in both, but lamp colour and deep shadows preclude a daylight grade. The road is darker in daylight, but the yellow street lamps prevent judging whether this improves the match.",
+        "before": {
+          "material": "match",
+          "colour": "unverified",
+          "surfaces": {
+            "wall": [
+              "match",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "match",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "match",
+            "unverified"
+          ]
+        },
+        "priority": "",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

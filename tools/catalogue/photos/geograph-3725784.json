@@ -1,0 +1,105 @@
+{
+  "id": "geograph-3725784",
+  "url": "https://www.geograph.org.uk/photo/3725784",
+  "photographer": "ad acta",
+  "date": "2013-10-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "1d8b71845e831aaeabda8bfd0167e49a96c079f7b53121a766477974673fbdac",
+  "repoPath": "client/public/sidney-south/83.jpg",
+  "width": 500,
+  "height": 753,
+  "views": {
+    "highstreets/hu-market18": {
+      "name": "18–19 Sidney Street by the Waterstones corner",
+      "targets": [
+        "w1047150809"
+      ],
+      "cameraBlock": "B516",
+      "note": "From the paved church side of the junction, face the five bays, pediment, balcony and recessed central display. The photograph shows Jack Wills with its awnings retracted. Date and optical pose unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [210.74,-233.49],
+        "view": [216.10310414349135,-243.0940155115486],
+        "heading": 29.18,
+        "pitch": 0.2564,
+        "vfov": 69.47,
+        "zoom": 1.1067158230463519,
+        "viewSize": [800,1205],
+        "eyeHeight": 1.62,
+        "eyeY": 4.869933786094189
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "72db097d83f12c12912a10f25477f2b3c3a6d54b52bb98fa03cfc0dd3c8eef12",
+          "elevation": 3.2499337860941893,
+          "at": "2026-12-29T06:34:56.660Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "b77ab237658a2454d8cdbd3c0c4f56e87b0c9d6ec9eb134f44f55364565ca651",
+          "elevation": 3.2499337860941893,
+          "at": "2026-12-29T07:02:56.158Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.869933786094189
+        },
+        {
+          "version": "land133",
+          "sha256": "5a9ee4a44bd4f931cf4374852b134117fbc7a8b6fb9edb5897dc121e9d793604",
+          "elevation": 3.2499337860941893,
+          "at": "2026-12-29T07:24:45.393Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.869933786094189
+        }
+      ],
+      "review": "hu-market18"
+    },
+    "highstreets/hu-market18-4x": {
+      "name": "18–19 Sidney Street by the Waterstones corner · 4×",
+      "targets": [
+        "w1047150809"
+      ],
+      "cameraBlock": "B516",
+      "note": "Aim under the central balcony. Compare sill projection, ironwork, dark shop pillars, fascia and threshold. The deployed awnings are supported by 84.jpg.",
+      "parent": "hu-market18",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [210.74,-233.49],
+        "view": [216.31630379563748,-242.97181606965455],
+        "heading": 30.46,
+        "pitch": 0.1348,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [800,1205],
+        "eyeHeight": 1.62,
+        "eyeY": 4.869933786094189
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "647f264b2bf3a6bd7f91a3796d3974d4f3aae6c61d31b89a33f771e0c1725e29",
+          "elevation": 3.2499337860941893,
+          "at": "2026-12-29T06:35:11.497Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "08326ab82c3ad70e85547fc71a3c8ea316191f5b72f788abde70318e9903a8ba",
+          "elevation": 3.2499337860941893,
+          "at": "2026-12-29T07:03:10.755Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 4.869933786094189
+        },
+        {
+          "version": "land133",
+          "sha256": "e08bff77c17e33764a8c1af1223dd60a52179a58e639ff4c8ee7698520470c19",
+          "elevation": 3.2499337860941893,
+          "at": "2026-12-29T07:25:00.697Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 4.869933786094189
+        }
+      ],
+      "review": "hu-market18"
+    }
+  }
+}

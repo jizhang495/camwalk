@@ -1,0 +1,146 @@
+{
+  "id": "commons-112842108",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Martin%27s_Church_Cambridge.jpg",
+  "page": 112842108,
+  "photographer": "Verbcatcher",
+  "date": "2021-11-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "435b37d37c0f8b29a4b4500abd7cb562211c3ae1d053e2329d9569b74a019f4b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/St_Martin%27s_Church_Cambridge.jpg/1280px-St_Martin%27s_Church_Cambridge.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-k/kx02": {
+      "name": "St Martin’s Church and Centre from Suez Road",
+      "targets": [
+        "w165213144",
+        "w172640764"
+      ],
+      "cameraBlock": "B714",
+      "note": "East-northeast across the entrance court. Fit both ends of the steep ridge, the tower, low hall, vicarage and garage. Preserve the foreground fence.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2194.33,1220.8],
+        "view": [2204.448036470539,1216.4842917173607],
+        "heading": 66.9,
+        "pitch": 0.0544,
+        "vfov": 40,
+        "zoom": 2.108213572810322,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 8.78816248744726
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "f70df6053649d6e07f2577b98888f3eca923d52a03849632a744b5741c351bda",
+          "elevation": 7.168162487447259,
+          "at": "2026-12-29T12:03:40.475Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "d4b3329eb8a47bd69f0d2dcab627f725c5620bb70f6175cc44d6bdbf76624953",
+          "elevation": 7.168162487447259,
+          "at": "2026-12-29T12:23:03.215Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 8.78816248744726
+        },
+        {
+          "version": "land146",
+          "sha256": "83f1912f58ef650af2c7cc6dcc6be21c63c57255e6d3cfce8718477d7c05b842",
+          "elevation": 7.168162487447259,
+          "at": "2026-12-29T12:38:40.185Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 8.78816248744726
+        }
+      ],
+      "review": "kx02"
+    },
+    "streets-k/kx02-4x": {
+      "name": "St Martin’s bell turret and stained-glass gable, 4×",
+      "targets": [
+        "w165213144",
+        "w172640764"
+      ],
+      "cameraBlock": "B714",
+      "note": "Same stance, reframed up and right for the metal cross, vertical letters, bell, triangular glazing and nave tiles.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [2194.33,1220.8],
+        "view": [2204.6926319806603,1217.1100327327472],
+        "heading": 70.4,
+        "pitch": 0.201,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 8.78816248744726
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "fdda9cb4f85e45b9aed9de7810494457a8f9ccaffdff7bda6eb5e97a8a711270",
+          "elevation": 7.168162487447259,
+          "at": "2026-12-29T12:03:41.443Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "d0c13102eec25590e11541d7687d15c6b53ba3fcdfd3162b9f63abfc8eafa2fb",
+          "elevation": 7.168162487447259,
+          "at": "2026-12-29T12:23:04.229Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 8.78816248744726
+        },
+        {
+          "version": "land146",
+          "sha256": "ab85232498f90278181053d2b88a22882635e2e8d07addea3b5a0fc644c0be94",
+          "elevation": 7.168162487447259,
+          "at": "2026-12-29T12:38:41.126Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 8.78816248744726
+        }
+      ],
+      "review": "kx02"
+    },
+    "streets-k/kx02-angle": {
+      "name": "St Martin’s across Suez Road towards the bell turret",
+      "targets": [
+        "w165213144",
+        "w172640764"
+      ],
+      "cameraBlock": "B710",
+      "note": "Five metres southeast of the photographer. Check the side slope, fence, covered route, garage junction and gate.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [2196.1,1226.2],
+        "view": [2205.1545000538786,1219.953718804416],
+        "heading": 55.4,
+        "pitch": 0.095,
+        "vfov": 51,
+        "zoom": 1.6087344850548981,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 8.70407034099102
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "07dab5f46d8a148696a052d72c96e022be3baff8d1fcc04635d85beb940abeb9",
+          "elevation": 7.08407034099102,
+          "at": "2026-12-29T12:33:55.350Z"
+        },
+        {
+          "version": "land146",
+          "sha256": "e00be27380aaa327ec349dc67d68f599aaf085ae17c56ef4c31d70bb57d39205",
+          "elevation": 7.08407034099102,
+          "at": "2026-12-29T12:48:49.329Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 8.70407034099102
+        }
+      ],
+      "review": "kx02"
+    }
+  }
+}

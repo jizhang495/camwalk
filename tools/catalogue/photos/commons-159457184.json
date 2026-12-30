@@ -1,0 +1,110 @@
+{
+  "id": "commons-159457184",
+  "url": "https://commons.wikimedia.org/wiki/File:New_flats_in_Eddington_-_geograph.org.uk_-_7359841.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7359841"
+  ],
+  "page": 159457184,
+  "photographer": "Hugh Venables",
+  "date": "2022-12-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "27650197841eb39466beb1b6328893fa11d2e847d161463a6636239411f502df",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/New_flats_in_Eddington_-_geograph.org.uk_-_7359841.jpg/960px-New_flats_in_Eddington_-_geograph.org.uk_-_7359841.jpg",
+  "width": 960,
+  "height": 671,
+  "views": {
+    "frontages/fr12": {
+      "name": "New flats in Eddington",
+      "targets": [
+        "w1215191861",
+        "w1215191862"
+      ],
+      "context": [
+        "w510183125",
+        "w501347209"
+      ],
+      "cameraBlock": "G032",
+      "note": "Northwest across Eddington Avenue w510183125 towards Rubicon E, edge 2 and return 1. Fit the green corner, D behind it and the near kerb beside w501347209. Estimated camera on the southeast half of the road, 18.4 m from the pin. The frontage was under construction and the lobby on the Turing Way side is out of sight.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2074.71,-1314.09],
+        "view": [-2083.748116317364,-1320.3599643885593],
+        "heading": 304.75,
+        "pitch": 0.0623,
+        "vfov": 44.33,
+        "zoom": 1.8835655910119093,
+        "viewSize": [960,671],
+        "eyeHeight": 1.62,
+        "eyeY": 12.559595541357996
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "402daea9bcd25ea1bd3e39fbadba0d8c9b53fe5893b89ab8acca019fc50bbb9f",
+          "elevation": 10.939595541357996,
+          "at": "2026-12-29T04:21:44.024Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "c6d871536242ca266613d5db3795dde3dc0ba58ebf9ef33a3851ac2d5daf9be9",
+          "elevation": 10.939595541357996,
+          "at": "2026-12-29T04:42:25.529Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "a4d049c5ac13163cfa3cd8cbd4191811ed54cb24992b3fe26294658e8fa3bb9f",
+          "elevation": 10.939595541357996,
+          "at": "2026-12-29T05:01:37.872Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 12.559595541357996
+        }
+      ],
+      "review": "fr12"
+    },
+    "frontages/fr-rubicon-4x": {
+      "name": "Rubicon Block E, Eddington Avenue corner, 4×",
+      "targets": [
+        "w1215191861"
+      ],
+      "cameraBlock": "G032",
+      "note": "From fr12, centre on the tall corner glazing near (713,271) in the photograph. Check how the green brick wraps from edge 2 to edge 1, the depth of the recessed balconies and the dark horizontal bands between stacked panes. The projecting rail at right gives a second depth cue. The Turing Way lobby is out of sight.",
+      "parent": "fr12",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2074.71,-1314.09],
+        "view": [-2081.6846152778007,-1322.596159046636],
+        "heading": 320.65,
+        "pitch": 0.1352,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,671],
+        "eyeHeight": 1.62,
+        "eyeY": 12.559595541357996
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "6e38ca0bbeb58958c81595dde2d7ff47d6006ea7cfaed96341b5d8d32a6b2d7f",
+          "elevation": 10.939595541357996,
+          "at": "2026-12-29T04:21:57.001Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "1b4536d91e6b2c2a9624d6dc2cb4d46b520f1c4cb7d880a85712bec280335b0d",
+          "elevation": 10.939595541357996,
+          "at": "2026-12-29T04:42:37.965Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "bf9c5d7da5a578705b158abc8816f9e9a8c36cb5cbd7a965179196d4d61a4267",
+          "elevation": 10.939595541357996,
+          "at": "2026-12-29T05:01:50.057Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 12.559595541357996
+        }
+      ],
+      "review": "fr12"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "commons-162619393",
+  "url": "https://commons.wikimedia.org/wiki/File:Traffic_lights,_Regent_Street,_Cambridge.jpg",
+  "page": 162619393,
+  "photographer": "Robert-brook",
+  "date": "2018-02-16",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "lat": 52.201886,
+  "lon": 0.124669,
+  "sha256": "7fb2e223aa1cd90e31c5a38f67a0b30f6792fd5881c4b28b9ee231e88910b724",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Traffic_lights%2C_Regent_Street%2C_Cambridge.jpg/1280px-Traffic_lights%2C_Regent_Street%2C_Cambridge.jpg",
+  "width": 1280,
+  "height": 1707,
+  "views": {
+    "context/regent-162619393": {
+      "name": "Traffic lights, Regent Street, Cambridge",
+      "targets": [
+        "w44366388",
+        "w27421492"
+      ],
+      "note": "P048 supporting Regent Street source. The location is based on the recorded pin. No matched camera was saved.",
+      "role": "context",
+      "captures": []
+    }
+  }
+}

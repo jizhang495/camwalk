@@ -1,0 +1,79 @@
+{
+  "id": "commons-126003650",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_Walk_Surgery_-_geograph.org.uk_-_4055282.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4055282"
+  ],
+  "page": 126003650,
+  "photographer": "N Chadwick",
+  "date": "2014-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "43677bd8b755f33a4c83906bd13e0167bce7748352ed5b2b586f5aaaf0760bff",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/42/Newnham_Walk_Surgery_-_geograph.org.uk_-_4055282.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "heldout-100/r-s17": {
+      "name": "Wordsworth Grove",
+      "targets": [
+        "w161913139"
+      ],
+      "cameraBlock": "B630-05-U1",
+      "note": "Partial overlap. The camera looks southwest from Newnham Walk at the low surgery on the left of the northbound game view. The reverse view down the Grove shows its car park entrance. Wet asphalt and heavy tree shade in the photos make the road look much darker than in the dry, open game view.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-448.55,549.36],
+        "view": [-448.21,538.37],
+        "heading": 1.77,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.998785025179389
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "182672824b6df000ab5ffa54f4bff71b620fe4f74ac386a7ce9d86418894d869",
+          "elevation": 4.378785025179389,
+          "when": "2026-12-27T18:47:20.929Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "dda4120e1d7d2e1f486ae1092e472eb5a95c5431fdd0017f54c94f963b24f5db",
+          "elevation": 4.378785025179389,
+          "when": "2026-12-27T19:18:39.200Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The buff brick and grey roof are recognisable, though the tiles lack the patchy weathering around the hips. The game runs regular slabs along the Grove where dark continuous surfacing leads past the car park. The surgery keeps its muted yellow brick and grey roof with a thin red ridge. Road brightness is uncertain under the trees.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "unverified"
+          }
+        }
+      }
+    }
+  }
+}

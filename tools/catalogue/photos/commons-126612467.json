@@ -1,0 +1,228 @@
+{
+  "id": "commons-126612467",
+  "url": "https://commons.wikimedia.org/wiki/File:Rock_Road,_adding_a_floor_-_geograph.org.uk_-_4135054.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4135054"
+  ],
+  "page": 126612467,
+  "photographer": "John Sutton",
+  "date": "2014-08-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.18846122926033,
+  "lon": 0.1416500638590129,
+  "recordedHeading": 247,
+  "sha256": "97b34331a47ebda6cb43fb2aca9aa773f8ba409c66d4118b75a4708d4ad01dfd",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Rock_Road%2C_adding_a_floor_-_geograph.org.uk_-_4135054.jpg",
+  "width": 1024,
+  "height": 771,
+  "views": {
+    "photo-first/p075": {
+      "name": "Rock Road, adding a floor",
+      "targets": [
+        "w44367572",
+        "w172228396",
+        "w3993179"
+      ],
+      "cameraBlock": "B749",
+      "fit": "close",
+      "note": "Move across Cherry Hinton Road to put the corner shop at the left third and the return across Rock Road at the right. The 2014 scaffold records a changing roofline.",
+      "crop": "contain",
+      "alignment": "The left corner shop, Rock Road opening and long brick return agree. The scaffolded opposite building was changing in 2014.",
+      "light": "Strong August sunlight strikes the far wall while the near shop is shaded. Only the shop roof is stable enough to compare.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 49
+      },
+      "camera": {
+        "pos": [1649,1723.5],
+        "view": [1639.4737205583713,1729],
+        "heading": 240,
+        "pitch": 0.103,
+        "vfov": 40.523,
+        "zoom": 2.078645900821457,
+        "viewSize": [1180,889],
+        "eyeHeight": 1.62,
+        "eyeY": 11.713773360252382
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "ef747e12a62fa80d0e6f9fffd63d6b2fc9744ac9469c2b5f479896437fa1dd2d",
+          "elevation": 10.093773360252381,
+          "when": "2026-12-27T21:58:33.059Z",
+          "optics": "Optics",
+          "key": "45e0c11c0d26d4278a7b1613163409567cb920f722f00af2af21b86c6dda2ed4",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "e8b88a93603e50ef7b7d9511bc617a768ea80b88a4f2c771c14a8aedd33ceb04",
+          "elevation": 10.093773360252381,
+          "when": "2026-12-28T00:53:12.802Z",
+          "optics": "Optics",
+          "key": "45e0c11c0d26d4278a7b1613163409567cb920f722f00af2af21b86c6dda2ed4",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "ef747e12a62fa80d0e6f9fffd63d6b2fc9744ac9469c2b5f479896437fa1dd2d",
+          "elevation": 10.093773360252381,
+          "when": "2026-12-28T05:34:07.600Z",
+          "optics": "Optics",
+          "key": "45e0c11c0d26d4278a7b1613163409567cb920f722f00af2af21b86c6dda2ed4",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "e8b88a93603e50ef7b7d9511bc617a768ea80b88a4f2c771c14a8aedd33ceb04",
+          "elevation": 10.093773360252381,
+          "when": "2026-12-28T06:18:19.209Z",
+          "optics": "Optics",
+          "key": "45e0c11c0d26d4278a7b1613163409567cb920f722f00af2af21b86c6dda2ed4",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The left corner shop, Rock Road opening and long brick return agree. The scaffolded opposite building was changing in 2014. Strong August sunlight strikes the far wall while the near shop is shaded. Only the shop roof is stable enough to compare. Stock courses, a red band and the dark coursed shop roof read plausibly. The window and fascia lose their subdivisions. A broad lawn with a single path occupies the paved apron between display and pavement. The revised asphalt still borders a lawn and narrow path where hard paving runs to the shop display in the photograph. The shop brick is more golden, the display almost black and the far brick red plausible. Green turf dominates the area that is neutral grey in the photo. The darker road is closer to the sunlit grey on Cherry Hinton Road, but green turf still replaces the grey shop apron.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "mismatch",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "mismatch",
+            "mismatch"
+          ]
+        },
+        "priority": "Extend hard paving across the Rock Road corner shop apron to the display line, keeping clear of the kerb. The old tenancy is unnecessary.",
+        "changed": true,
+        "fit": "close"
+      }
+    },
+    "regional-second/p075": {
+      "name": "Rock Road, adding a floor",
+      "targets": [
+        "w44367572",
+        "w172228396",
+        "w3993179"
+      ],
+      "cameraBlock": "B749",
+      "fit": "close",
+      "note": "Move across Cherry Hinton Road to put the corner shop at the left third and the return across Rock Road at the right. The 2014 scaffold records a changing roofline.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1649,1723.5],
+        "view": [1639.4737205583713,1729],
+        "heading": 240,
+        "pitch": 0.103,
+        "vfov": 40.523,
+        "zoom": 2.078645900821457,
+        "viewSize": [1180,889],
+        "eyeHeight": 1.62,
+        "eyeY": 11.713773360252382
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "53f6d160585936b19e3242e30283d7be95d1f8eee985b9ecea76c9f7144db8da",
+          "elevation": 10.093773360252381,
+          "when": "2026-12-28T15:42:59.796Z",
+          "optics": "Optics",
+          "key": "45e0c11c0d26d4278a7b1613163409567cb920f722f00af2af21b86c6dda2ed4",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "6e038b5b7aa468fd0141229a27838b3a90dcfecabc1491f8ca505ea5ab3a197c",
+          "elevation": 10.093773360252381,
+          "when": "2026-12-28T16:15:46.953Z",
+          "optics": "Optics",
+          "key": "45e0c11c0d26d4278a7b1613163409567cb920f722f00af2af21b86c6dda2ed4",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p075-corner": {
+      "name": "Rock Road, adding a floor",
+      "targets": [
+        "w44367572",
+        "w172228396",
+        "w3993179"
+      ],
+      "cameraBlock": "B762",
+      "fit": "close",
+      "note": "Supplementary angle for qualitative review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1631.15,1741.12],
+        "view": [1634.5491869381244,1730.6583783207532],
+        "heading": 18,
+        "pitch": -0.089,
+        "vfov": 56,
+        "zoom": 1.4431321738665175,
+        "viewSize": [1100,733],
+        "eyeHeight": 1.62,
+        "eyeY": 11.596300125122081
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "6abee99aef3a025417afae29d151d3fdf0149c32839ef1ae28f263150b399ef8",
+          "elevation": 9.97630012512208,
+          "when": "2026-12-28T15:54:56.348Z",
+          "optics": "Optics",
+          "key": "da916774e0ba186b16b8fca13ae07452b2fc590c0d3217c86718dbc06e990afc",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "d7da8342c6be4918c17406ae6eb820d18c7256c7ffed4ba57fd40cc3343ae1a7",
+          "elevation": 9.97630012512208,
+          "when": "2026-12-28T16:15:47.748Z",
+          "optics": "Optics",
+          "key": "da916774e0ba186b16b8fca13ae07452b2fc590c0d3217c86718dbc06e990afc",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

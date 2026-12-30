@@ -1,0 +1,159 @@
+{
+  "id": "commons-193633397",
+  "url": "https://commons.wikimedia.org/wiki/File:Rear_entrance_to_the_Scott_Polar_Research_Institute%E2%80%99s_Polar_Museum_-_geograph.org.uk_-_8315105.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8315105"
+  ],
+  "page": 193633397,
+  "photographer": "Chris Holifield",
+  "date": "2026-05-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "0eb1b3ddea4141400c0297527c2a75634f6c7317dc01113254a7123c4315d3f5",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Rear_entrance_to_the_Scott_Polar_Research_Institute%E2%80%99s_Polar_Museum_-_geograph.org.uk_-_8315105.jpg/960px-Rear_entrance_to_the_Scott_Polar_Research_Institute%E2%80%99s_Polar_Museum_-_geograph.org.uk_-_8315105.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "courts/ct-polar-west": {
+      "name": "Polar Museum, west court and glazed entrance",
+      "targets": [
+        "w8115699"
+      ],
+      "context": [
+        "w311420305"
+      ],
+      "cameraBlock": "B641",
+      "note": "Targeted control outside the draw. Look across the marked west court at w311420305, adjusting from the tag to stay on the paved approach. Fit the old wing corner, rear block edge and two upper lights. Expect a small offset at the vestibule and a larger one at the ramp.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [585.64,640.33],
+        "view": [594.0094509858019,633.1919127074364],
+        "heading": 49.54,
+        "pitch": 0.1338,
+        "vfov": 62.86,
+        "zoom": 1.2556045858324685,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.71474597334862
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "a94eb1de96cd83bbae80d92d43c15bec333bf724cda505348c5dc639b36e5a25",
+          "elevation": 6.09474597334862,
+          "at": "2026-12-29T05:27:35.560Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "9d29d1eac24a35ee43dced619b066356652d452a033db832f6d6ebfea909051a",
+          "elevation": 6.09474597334862,
+          "at": "2026-12-29T05:51:55.894Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 7.71474597334862
+        },
+        {
+          "version": "land130",
+          "sha256": "4fc014aed6bea26b4f96f5e3265b8654e23357747deb1621383110270ad76246",
+          "elevation": 6.09474597334862,
+          "at": "2026-12-29T06:08:20.060Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 7.71474597334862
+        }
+      ],
+      "review": "ct-polar"
+    },
+    "courts/ct-polar-west-4x": {
+      "name": "Polar Museum, west court and glazed entrance, 4×",
+      "targets": [
+        "w8115699"
+      ],
+      "cameraBlock": "B641",
+      "note": "Face the west glass doors from the same point. Check the transom, dark lettering on the beam, round lights, glass reflections, steps, bank and ramp handrails.",
+      "parent": "ct-polar-west",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [585.64,640.33],
+        "view": [595.2552268984331,634.9870222074533],
+        "heading": 60.94,
+        "pitch": 0.0838,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.71474597334862
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "b3cb1555a43f26b64f2f06f199a218b18957b31db0a97fbfd5c6c51af2d46ad5",
+          "elevation": 6.09474597334862,
+          "at": "2026-12-29T05:27:51.360Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "acc5ac7fbd87ba2183fa7c35453dc4b4d3ab722832597979fcde0de31597ce61",
+          "elevation": 6.09474597334862,
+          "at": "2026-12-29T05:52:09.029Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 7.71474597334862
+        },
+        {
+          "version": "land130",
+          "sha256": "f19094f0ad423bc08df4815125b9f9f213ca8cbe784e9e8c0827a094ce28f906",
+          "elevation": 6.09474597334862,
+          "at": "2026-12-29T06:08:20.948Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 7.71474597334862
+        }
+      ],
+      "review": "ct-polar"
+    },
+    "courts/ct-polar-ramp": {
+      "name": "Polar Museum, approach to western steps",
+      "targets": [
+        "w8115699"
+      ],
+      "cameraBlock": "B641",
+      "note": "Supplementary walk or detail control. The credited photo shows the same site from a different angle. Do not count this as a separate reference or grade.",
+      "parent": "ct-polar-west",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [590.45,638.9],
+        "view": [599.8656638482757,633.2127094063803],
+        "heading": 58.867,
+        "pitch": -0.023,
+        "vfov": 54,
+        "zoom": 1.5059640077651322,
+        "viewSize": [960,600],
+        "eyeHeight": 1.62,
+        "eyeY": 7.784355781376369
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "d9c1a77c84e282afb5838658cfff14b14e019403e1fb5a27c34d6e5cabe23235",
+          "elevation": 6.1643557813763685,
+          "at": "2026-12-29T05:34:02.564Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "e0ce5679c4a8036749402f96cfc8ebdb05740b3e30c0b080d5aac8e60436b57f",
+          "elevation": 6.1643557813763685,
+          "at": "2026-12-29T05:55:40.311Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 7.784355781376369
+        },
+        {
+          "version": "land130",
+          "sha256": "882c5b69916efe829723a16e26ae7b5fc370f4b895501a69b3b51522aafd16fc",
+          "elevation": 6.1643557813763685,
+          "at": "2026-12-29T06:11:38.666Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 7.784355781376369
+        }
+      ],
+      "review": "ct-polar"
+    }
+  }
+}

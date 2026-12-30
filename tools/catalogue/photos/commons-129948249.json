@@ -1,0 +1,501 @@
+{
+  "id": "commons-129948249",
+  "url": "https://commons.wikimedia.org/wiki/File:Gonville_Place_on_a_summer%27s_day_-_geograph.org.uk_-_4551971.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4551971"
+  ],
+  "page": 129948249,
+  "photographer": "Keith Edkins",
+  "date": "2015-07-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.202142315492466,
+  "lon": 0.1308927812554317,
+  "recordedHeading": 225,
+  "sha256": "017c6944cc9840d9a162403e79d3eb25863bf779e59181d5965996db2ccad80a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Gonville_Place_on_a_summer%27s_day_-_geograph.org.uk_-_4551971.jpg",
+  "width": 1000,
+  "height": 750,
+  "views": {
+    "photo-first/p034": {
+      "name": "Gonville Place on a summer's day",
+      "targets": [
+        "w52614856",
+        "w3986795",
+        "w1548317014",
+        "w484357364",
+        "w1069011492"
+      ],
+      "cameraBlock": "G101",
+      "fit": "partial",
+      "note": "Move slightly into the left footway to align the near kerb and the vanishing point along Gonville Place. The railings and tree cover obscure the exact longitudinal position.",
+      "crop": "contain",
+      "alignment": "The left kerb converges along the edge of the open common. Missing railings and much thinner canopy weaken the position along the road.",
+      "light": "The July 2015 photo has strong sun and deep tree shadows. Compare the exposed strips of road and footway between shadows.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 16
+      },
+      "camera": {
+        "pos": [915.3,207.3],
+        "view": [906.9480156193163,214.45851638992437],
+        "heading": 229.4,
+        "pitch": 0.054,
+        "vfov": 37.038,
+        "zoom": 2.2907738224822554,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 9.071570935249333
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "d780954ce010b92eeab7529c059ea81257fe3ad931163c4977c7d493b9eb6a4b",
+          "elevation": 7.451570935249333,
+          "when": "2026-12-27T21:56:35.356Z",
+          "optics": "Optics",
+          "key": "ef0fa0a38c9ac591624de42a63ced16596b58eec0031123868c4c0e67157e4b5",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "d63147d92fd5278ae667b764f4bd9c826af78be4ea28c5693ca81d37fb199bb4",
+          "elevation": 7.451570935249333,
+          "when": "2026-12-28T00:51:35.509Z",
+          "optics": "Optics",
+          "key": "ef0fa0a38c9ac591624de42a63ced16596b58eec0031123868c4c0e67157e4b5",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "2b9d5b6a4834ac06613ffed39bfa216ba41680a5975998e49e23bb4028b99cc3",
+          "elevation": 7.451570935249333,
+          "when": "2026-12-28T05:32:32.565Z",
+          "optics": "Optics",
+          "key": "ef0fa0a38c9ac591624de42a63ced16596b58eec0031123868c4c0e67157e4b5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "d2ca004ac313005a44079b749971513a4fe12fb296cdd52c5b1060f502f0b79a",
+          "elevation": 7.451570935249333,
+          "when": "2026-12-28T06:16:41.784Z",
+          "optics": "Optics",
+          "key": "ef0fa0a38c9ac591624de42a63ced16596b58eec0031123868c4c0e67157e4b5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The left kerb converges along the edge of the open common. Missing railings and much thinner canopy weaken the position along the road. The July 2015 photo has strong sun and deep tree shadows. Compare the exposed strips of road and footway between shadows. The near walking strip is continuous dark surfacing between rails in the photo. The game gives it a conspicuous grid of large pale slabs. The carriageway itself reads as asphalt in both. The revised carriageway still reads as asphalt, but the slab grid misses the continuous surface along the railings. Even in sun the path is close to the dark grey road. Both read much lighter and warmer in game, especially the cream strip at the kerb. The cooler road is closer in sun, though the cream walking strip remains much too light even between tree shadows.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mismatch",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mismatch",
+            "mismatch"
+          ]
+        },
+        "priority": "Check for resurfacing since 2015 and use continuous asphalt on the near Gonville Place footway if unchanged.",
+        "changed": true,
+        "fit": "partial"
+      }
+    },
+    "regional-second/p034": {
+      "name": "Gonville Place on a summer's day",
+      "targets": [
+        "w52614856",
+        "w3986795",
+        "w1548317014",
+        "w484357364",
+        "w1069011492"
+      ],
+      "cameraBlock": "G101",
+      "fit": "partial",
+      "note": "Move slightly into the left footway to align the near kerb and the vanishing point along Gonville Place. The railings and tree cover obscure the exact longitudinal position.",
+      "crop": "contain",
+      "groundProbe": {
+        "before": 7.451570935249333,
+        "after": 7.489785938492468
+      },
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [915.3,207.3],
+        "view": [906.9480156193163,214.45851638992437],
+        "heading": 229.4,
+        "pitch": 0.054,
+        "vfov": 37.038,
+        "zoom": 2.2907738224822554,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 9.071570935249333
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "60b0b3de27931ce50a95bf26e48b77626ef888e6774ca1a5f50ec89fa4f3f641",
+          "elevation": 7.451570935249333,
+          "when": "2026-12-28T16:00:07.467Z",
+          "optics": "Optics",
+          "key": "ef0fa0a38c9ac591624de42a63ced16596b58eec0031123868c4c0e67157e4b5",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region6",
+          "sha256": "252dc933d1f20df86891e7d0cfd8bdc6a1344c238b7fc77350c96cc038aaa835",
+          "elevation": 7.451570935249333,
+          "when": "2026-12-28T16:33:33.622Z",
+          "optics": "Optics",
+          "key": "ef0fa0a38c9ac591624de42a63ced16596b58eec0031123868c4c0e67157e4b5",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "Continuous walk between two rails. Missing signals and traffic."
+      }
+    },
+    "regional-second/p034-join": {
+      "name": "Gonville Place on a summer's day",
+      "targets": [
+        "w52614856",
+        "w3986795",
+        "w1548317014",
+        "w484357364",
+        "w1069011492"
+      ],
+      "cameraBlock": "G101",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [890,250.3],
+        "view": [894.8220826146799,240.41326549070916],
+        "heading": 26,
+        "pitch": -0.22,
+        "vfov": 70,
+        "zoom": 1.0958565084015828,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.845006754398348
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "5775dc1b1728857162c2947987ff772d8a6f358931fb1eb312da0a6f7d87fe72",
+          "elevation": 7.225006754398348,
+          "when": "2026-12-28T16:09:05.401Z",
+          "optics": "Optics",
+          "key": "243120c19d04fbf8a92cf3b3ce57b86cc9346d672ff9925af6ea6379fcf737b4",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "c808e3492eb4b755497a3014c3e402f93025de397a08580354495ee4c39eabe5",
+          "elevation": 7.225006754398348,
+          "when": "2026-12-28T16:30:27.092Z",
+          "optics": "Optics",
+          "key": "243120c19d04fbf8a92cf3b3ce57b86cc9346d672ff9925af6ea6379fcf737b4",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p034-pool": {
+      "name": "Gonville Place on a summer's day",
+      "targets": [
+        "w52614856",
+        "w3986795",
+        "w1548317014",
+        "w484357364",
+        "w1069011492"
+      ],
+      "cameraBlock": "G101",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "groundProbe": {
+        "before": 7.419002411961558,
+        "after": 7.473713274517167
+      },
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [912.77,212.54],
+        "view": [906.9408880934348,221.86852905772068],
+        "heading": 212,
+        "pitch": -0.25,
+        "vfov": 68,
+        "zoom": 1.137609042464051,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.039002411961558
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "97581bfeceb069f1a7eaa98b7032f93b31c98641c0ceff8919b9c1ad43af0390",
+          "elevation": 7.419002411961558,
+          "when": "2026-12-28T16:14:16.210Z",
+          "optics": "Optics",
+          "key": "a11be056799fc4ebcf6a5f548d4833edde7140018fbbf3f913d1bb7e93f54ec1",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region6",
+          "sha256": "47e26e9febfc7887024549da9bdba1741a3251c20abb8a58774963c2ea9f6e9c",
+          "elevation": 7.419002411961558,
+          "when": "2026-12-28T16:33:40.331Z",
+          "optics": "Optics",
+          "key": "a11be056799fc4ebcf6a5f548d4833edde7140018fbbf3f913d1bb7e93f54ec1",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p034-crossing": {
+      "name": "Gonville Place on a summer's day",
+      "targets": [
+        "w52614856",
+        "w3986795",
+        "w1548317014",
+        "w484357364",
+        "w1069011492"
+      ],
+      "cameraBlock": "G101",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "groundProbe": {
+        "before": 7.28300898313523,
+        "after": 7.321177094258773
+      },
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [894.64,241.37],
+        "view": [900.4691119065652,232.04147094227932],
+        "heading": 32,
+        "pitch": -0.25,
+        "vfov": 68,
+        "zoom": 1.137609042464051,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.90300898313523
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "43d340588fe2fc8605fb88558497d90561298095dea0109d9dc9344462c32ced",
+          "elevation": 7.28300898313523,
+          "when": "2026-12-28T16:14:17.174Z",
+          "optics": "Optics",
+          "key": "840b0a82c9a295cfc5438df19762716ec1636f63656fe58aae9d31a5a7938863",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "ec62f77d5ab2e25b1f1e0cee06c38c80a2bdb0cb4c2b82fc164baee73c898307",
+          "elevation": 7.28300898313523,
+          "when": "2026-12-28T16:30:28.547Z",
+          "optics": "Optics",
+          "key": "840b0a82c9a295cfc5438df19762716ec1636f63656fe58aae9d31a5a7938863",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p034-terrace": {
+      "name": "Gonville Place on a summer's day",
+      "targets": [
+        "w52614856",
+        "w3986795",
+        "w1548317014",
+        "w484357364",
+        "w1069011492"
+      ],
+      "cameraBlock": "G101",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "groundProbe": {
+        "before": 7.28300898313523,
+        "after": 7.321177094258773
+      },
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [894.64,241.37],
+        "view": [888.8108880934348,250.6985290577207],
+        "heading": 212,
+        "pitch": -0.25,
+        "vfov": 68,
+        "zoom": 1.137609042464051,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.90300898313523
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "1febdd51c92036da051ad4f4112ea9677963a780611d51815c065115868a34bb",
+          "elevation": 7.28300898313523,
+          "when": "2026-12-28T16:14:17.860Z",
+          "optics": "Optics",
+          "key": "0d1485d8392b6d76e3464ca3e9459a32207d83b1808d308d735c4f70507bc63f",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "4c216c405b4b0bc5bee3db832a34181767ac14dfeb24153f017026ec84b0a4b2",
+          "elevation": 7.28300898313523,
+          "when": "2026-12-28T16:30:29.332Z",
+          "optics": "Optics",
+          "key": "0d1485d8392b6d76e3464ca3e9459a32207d83b1808d308d735c4f70507bc63f",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p034-fork": {
+      "name": "Gonville Place on a summer's day",
+      "targets": [
+        "w52614856",
+        "w3986795",
+        "w1548317014",
+        "w484357364",
+        "w1069011492"
+      ],
+      "cameraBlock": "G101",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "groundProbe": {
+        "before": 7.554384865760807,
+        "after": 7.59701297089642
+      },
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [921.88,198.43],
+        "view": [927.8710293851653,189.20462375260036],
+        "heading": 33,
+        "pitch": -0.25,
+        "vfov": 68,
+        "zoom": 1.137609042464051,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.174384865760807
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "8e51c8b4e698c92d9a736cb3bdeab2c4709fa9e9b98bd438d886ff2f149e9ac1",
+          "elevation": 7.554384865760807,
+          "when": "2026-12-28T16:14:18.616Z",
+          "optics": "Optics",
+          "key": "7d243549c446e70cedd4a96d8e9e626f505e1fd8add08189e99f8c657bbe549c",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "6149083c9b6d2d3c291ab971d882044b7724175b1c1dcb9493c1bfaf2609cfa4",
+          "elevation": 7.554384865760807,
+          "when": "2026-12-28T16:30:30.407Z",
+          "optics": "Optics",
+          "key": "7d243549c446e70cedd4a96d8e9e626f505e1fd8add08189e99f8c657bbe549c",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    },
+    "regional-second/p034-far": {
+      "name": "Gonville Place on a summer's day",
+      "targets": [
+        "w52614856",
+        "w3986795",
+        "w1548317014",
+        "w484357364",
+        "w1069011492"
+      ],
+      "cameraBlock": "G101",
+      "fit": "partial",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "groundProbe": {
+        "before": 7.804095236382083,
+        "after": 7.798698165827525
+      },
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [932.02,177.68],
+        "view": [926.3545811759894,187.10884030772326],
+        "heading": 211,
+        "pitch": -0.25,
+        "vfov": 68,
+        "zoom": 1.137609042464051,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.62,
+        "eyeY": 9.424095236382083
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "93b712c25901226717e164da0e55b13c26481cb984728dd9a6f70e3ef391bfb2",
+          "elevation": 7.804095236382083,
+          "when": "2026-12-28T16:14:19.325Z",
+          "optics": "Optics",
+          "key": "791788a1dd3a9b2874e70f803665815024fd875238e0471e947fb99c8180688c",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region5",
+          "sha256": "260b57343ac2733aeefa638fd174d0781e41fd121cf3b7db183f8a09b6c1923a",
+          "elevation": 7.804095236382083,
+          "when": "2026-12-28T16:30:31.091Z",
+          "optics": "Optics",
+          "key": "791788a1dd3a9b2874e70f803665815024fd875238e0471e947fb99c8180688c",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "commons-165015827",
+  "url": "https://commons.wikimedia.org/wiki/File:Giulio_-_King_Street_-_geograph.org.uk_-_7662536.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7662536"
+  ],
+  "page": 165015827,
+  "photographer": "Mr Ignavy",
+  "date": "2023-06-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "4724267a0ea03c15d296b6c3a7a5fd7c593b53592520f0f70bf95ac94683f4c9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Giulio_-_King_Street_-_geograph.org.uk_-_7662536.jpg/960px-Giulio_-_King_Street_-_geograph.org.uk_-_7662536.jpg",
+  "width": 960,
+  "height": 1205,
+  "views": {
+    "heldout-100/h-e12-support-1": {
+      "name": "King Street",
+      "targets": [
+        "w3986777"
+      ],
+      "cameraBlock": "B492",
+      "note": "Supporting citation for King Street (h-e12). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-e12",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [373.02,-372.24],
+        "view": [362.02,-372.39],
+        "heading": 270.78,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.4136299908161165
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "003ba9be2c428cd13ca4caa68cbe86c6a0499b2a7e188c9b91bc849bc856c805",
+          "elevation": 2.7936299908161164,
+          "when": "2026-12-27T18:48:15.711Z"
+        }
+      ]
+    }
+  }
+}

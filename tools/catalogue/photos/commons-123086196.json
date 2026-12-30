@@ -1,0 +1,107 @@
+{
+  "id": "commons-123086196",
+  "url": "https://commons.wikimedia.org/wiki/File:9_Bene%27t_Street,_Cambridge.jpg",
+  "page": 123086196,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "4b4ccc5e02e9d3f962fc753d7a4dfb998f816eb802400e95ca3f7818ee87eba6",
+  "repoPath": "client/public/benet/nine.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "collegelanes/ix-b9": {
+      "name": "Philip Helliar, 9 Bene’t Street",
+      "targets": [
+        "w134519867"
+      ],
+      "cameraBlock": "B565",
+      "note": "From the south footway near the Taylor Library and churchyard fence, match the central salon doorway and three sash axes above it. The photograph is less convergent, so both lower margins may clip. A street sign obscures part of the original doorway.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [33.12,17.62],
+        "view": [27.940562947496577,7.915700343705648],
+        "heading": 331.91,
+        "pitch": 0.2862,
+        "vfov": 68.44,
+        "zoom": 1.1282400244111808,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.424808305786985
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "6aa25d9e12746a9e980815b9e661839e2bafa88a75cad14252549b792c7a7384",
+          "elevation": 4.804808305786985,
+          "at": "2026-12-29T08:00:08.227Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "8a661abad7a08878cac895656c24e4d34119f1e051b7aecebed3546387b1faaa",
+          "elevation": 4.804808305786985,
+          "at": "2026-12-29T08:31:53.189Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.424808305786985
+        },
+        {
+          "version": "land138",
+          "sha256": "75535709636414faf5689a5d9a4fc4a6d05c7f7bf3c603e78cc87dd373c19a39",
+          "elevation": 4.804808305786985,
+          "at": "2026-12-29T08:56:01.556Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.424808305786985
+        }
+      ],
+      "review": "ix-b9"
+    },
+    "collegelanes/ix-b9-4x": {
+      "name": "Philip Helliar, 9 Bene’t Street · Salon door and fanlight · 4×",
+      "targets": [
+        "w134519867"
+      ],
+      "cameraBlock": "B565",
+      "note": "Frame the door reveal, glazed transom, slim upper rail and stepped threshold. Keep the bracket sign and flanking vents in the wider review. Separate the photographed street pole, bicycles and cast shadows from the shop.",
+      "parent": "ix-b9",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [33.12,17.62],
+        "view": [27.86619273365657,7.955761322891648],
+        "heading": 331.47,
+        "pitch": 0.0534,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.424808305786985
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "fb668c3a00bd72528fe1524ef7bed0d37a1de567c679d2864f61a1b15d614385",
+          "elevation": 4.804808305786985,
+          "at": "2026-12-29T08:00:22.105Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "4887c193b30fa643592788890fb8dd8dbf21e58ed2f0f6d4c38c4b0cb6ded59f",
+          "elevation": 4.804808305786985,
+          "at": "2026-12-29T08:32:04.734Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.424808305786985
+        },
+        {
+          "version": "land138",
+          "sha256": "22b88141d75cba28dd113b701f0086b1c8a9ba0f976604834a3591204f700508",
+          "elevation": 4.804808305786985,
+          "at": "2026-12-29T08:56:02.511Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.424808305786985
+        }
+      ],
+      "review": "ix-b9"
+    }
+  }
+}

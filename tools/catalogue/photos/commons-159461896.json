@@ -1,0 +1,67 @@
+{
+  "id": "commons-159461896",
+  "url": "https://commons.wikimedia.org/wiki/File:Down_Regent_Street_-_geograph.org.uk_-_7360416.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7360416"
+  ],
+  "page": 159461896,
+  "photographer": "John Sutton",
+  "date": "2022-12-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ef91c94ed54cd42fe6d7a239d9e832bec1837f89eb7669a8571be349f018e454",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Down_Regent_Street_-_geograph.org.uk_-_7360416.jpg",
+  "width": 1280,
+  "height": 914,
+  "views": {
+    "regional-second/p048-2022": {
+      "name": "Down Regent Street",
+      "targets": [
+        "w44366388",
+        "w191546281",
+        "w33167535"
+      ],
+      "cameraBlock": "B577",
+      "fit": "close",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [508.62,212.92],
+        "view": [513.1438581383071,222.9466997334353],
+        "heading": 155.716,
+        "pitch": 0.04925,
+        "vfov": 23.848,
+        "zoom": 3.633683333548817,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.62,
+        "eyeY": 8.382424924969676
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "a11c80267b828fefaf7f6e0f718b263f9530616213f5470b9c5c6d1edb41f3a0",
+          "elevation": 6.762424924969676,
+          "when": "2026-12-28T16:08:40.870Z",
+          "optics": "Optics",
+          "key": "f4515310424ec557b4ea2abef37c540d04982fdf8f0b57bb0730d160cb58f90d",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "ecd687cce8f3678066b668855d4b2ae1465b40373830be3293b53475547d0700",
+          "elevation": 6.762424924969676,
+          "when": "2026-12-28T16:15:34.737Z",
+          "optics": "Optics",
+          "key": "f4515310424ec557b4ea2abef37c540d04982fdf8f0b57bb0730d160cb58f90d",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "A supplementary 2022 photograph supports the five blue-grey upper bays. This is an estimated alignment for a later review, outside the original draw."
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "commons-189364871",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Marque_%5E_shops_-_Hills_Road_-_geograph.org.uk_-_8271460.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8271460"
+  ],
+  "page": 189364871,
+  "photographer": "Mr Ignavy",
+  "date": "2026-03-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "020709c50b17832331fa3465a37e53d1f116ff3e3371881a9e79ce7d4de08f46",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_Marque_%5E_shops_-_Hills_Road_-_geograph.org.uk_-_8271460.jpg/960px-The_Marque_%5E_shops_-_Hills_Road_-_geograph.org.uk_-_8271460.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "frontages/fr03": {
+      "name": "The Marque shops and No. 151 across Hills Road",
+      "targets": [
+        "w326545377",
+        "w384977572",
+        "w172139893"
+      ],
+      "context": [
+        "w465287271"
+      ],
+      "cameraBlock": "B784-03",
+      "note": "From the visitor apron at Hills Road Sixth Form College, 4.6 m east of the rounded pin. Match the Yi Fang corner, the gap across w465287271, the white No. 151 and the distant apex. No recorded heading. The street and stepped upper floor may not line up simultaneously.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1294.4,1767.9],
+        "view": [1297.886709706451,1757.4672220658667],
+        "heading": 18.48,
+        "pitch": 0.123,
+        "vfov": 52.12,
+        "zoom": 1.569080995039117,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.662492593526839
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "03980da9541085860e4fe5e0b8979d5d5d97c4d7466d45f96a9931605a4d6b43",
+          "elevation": 11.042492593526838,
+          "at": "2026-12-29T04:18:44.703Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "9978527cdc48cd4dda16282d4e27a63a7a15e20c8290cc6c906a96154a01ccd2",
+          "elevation": 11.042492593526838,
+          "at": "2026-12-29T04:37:51.952Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "66014969cec177032b2aeebcf3fd9decd6c19a5a69ba06b3142a31c15db3e9f5",
+          "elevation": 11.042492593526838,
+          "at": "2026-12-29T04:57:16.372Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 12.662492593526839
+        }
+      ],
+      "review": "fr03"
+    },
+    "frontages/fr-marque-4x": {
+      "name": "Marque House, Hills Road shopfronts at the south return · 4×",
+      "targets": [
+        "w326545377"
+      ],
+      "cameraBlock": "B784-03",
+      "fit": "control",
+      "note": "Same position as fr03. Check the green shop fascias and Yi Fang sign, doorway recesses, glazing bars, corner brickwork and upper window rhythm where the Hills Road shops meet the south return. The tighter game view covers only part of the source photograph.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1294.4,1767.9],
+        "view": [1297.3544195678594,1757.3041798327336],
+        "heading": 15.58,
+        "pitch": 0.1366,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.662492593526839
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "c17dc9fb308e772fc3d1edeacbab996737303b5289c85d60e3e7b4a5199197cb",
+          "elevation": 11.042492593526838,
+          "at": "2026-12-29T04:18:45.559Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "6327614ed232a2c7f9c7bfef3c1e7f93ac9c9afbf86c7196d5d8a651c994a8a6",
+          "elevation": 11.042492593526838,
+          "at": "2026-12-29T04:38:05.697Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "dc61b9dd361306e092faadcf8bcf2020824b69c358e90cf27a77bfcad876f58a",
+          "elevation": 11.042492593526838,
+          "at": "2026-12-29T04:57:29.328Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 12.662492593526839
+        }
+      ],
+      "review": "fr03"
+    },
+    "frontages/fr-marque-road": {
+      "name": "Hills Road west pavement opposite The Marque and No. 151",
+      "targets": [
+        "w326545377",
+        "w384977572",
+        "w172139893"
+      ],
+      "context": [
+        "w566807933",
+        "w346038958"
+      ],
+      "cameraBlock": "B784-03",
+      "fit": "control",
+      "note": "Supplemental physical control for fr03. On the west pavement of w566807933, segment 1, 5.24 m west of its axis, beyond the w346038958 driveway. Keep the road in the foreground, the corner fascia near x448 y393 and No. 151 near x680–892. The tower should shift right relative to the corner due to parallax. Lens, heading and viewpoint estimated. Preserve the original comparison and score.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1304.36,1766.25],
+        "view": [1305.5976049645062,1755.319842912756],
+        "heading": 6.46,
+        "pitch": 0.109,
+        "vfov": 48.5,
+        "zoom": 1.7034027491062187,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.078269340535254
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "db464aca9caf63ff620430b10ef1a8a36bc3807770e8ee36e0f001be9dc96aab",
+          "elevation": 11.458269340535253,
+          "at": "2026-12-29T04:53:02.752Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "78426885e10ed727467ea12f97c443ebf46633e96f3438c08564ee06c3d6e3bf",
+          "elevation": 11.458269340535253,
+          "at": "2026-12-29T05:10:01.127Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 13.078269340535254
+        }
+      ],
+      "review": "fr-marque-road"
+    }
+  }
+}

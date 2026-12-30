@@ -1,0 +1,45 @@
+{
+  "id": "ref-dcfa316d3c706b92",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.1880018,0.1373103&heading=35.83&pitch=-6.30&fov=90&pano=m1TyrHy9FpIKyfsTUNxMEQ",
+  "photographer": "Google Street View",
+  "date": "2024-10",
+  "views": {
+    "heldout-100/r-s12-support-1": {
+      "name": "Elsworth Place",
+      "targets": [
+        "w4196839"
+      ],
+      "cameraBlock": "B755",
+      "note": "Supporting citation for Elsworth Place (r-s12). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s12",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [1354.34,1780.14],
+        "view": [1360.78,1771.22],
+        "heading": 35.83,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.234560059309004
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "cb0bbcee9aa5a342dc01b1118f626fd2760110bfd4a45c6d4b95a19f6419c5b5",
+          "elevation": 11.614560059309003,
+          "when": "2026-12-27T18:48:21.947Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "cb0bbcee9aa5a342dc01b1118f626fd2760110bfd4a45c6d4b95a19f6419c5b5",
+          "elevation": 11.614560059309003,
+          "when": "2026-12-27T19:19:15.544Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

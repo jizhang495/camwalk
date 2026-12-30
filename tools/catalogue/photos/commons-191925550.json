@@ -1,0 +1,258 @@
+{
+  "id": "commons-191925550",
+  "url": "https://commons.wikimedia.org/wiki/File:Canterbury_Street_-_Canterbury_Close_-_geograph.org.uk_-_8292990.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8292990"
+  ],
+  "page": 191925550,
+  "photographer": "Mr Ignavy",
+  "date": "2026-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.21720251113748,
+  "lon": 0.10848325597227494,
+  "recordedHeading": 67,
+  "sha256": "37b83a643b73fa1a9791763aec7cc82dc96dde7f50fc5f00210cfadfe3e09259",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Canterbury_Street_-_Canterbury_Close_-_geograph.org.uk_-_8292990.jpg/1280px-Canterbury_Street_-_Canterbury_Close_-_geograph.org.uk_-_8292990.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "photo-first/p011": {
+      "name": "Canterbury Street - Canterbury Close",
+      "targets": [
+        "w44221475",
+        "w161768114",
+        "w161768116"
+      ],
+      "cameraBlock": "B312",
+      "fit": "partial",
+      "note": "The trial frame is blank. Estimated from the Canterbury Close mouth between the end terrace and the white corner house, with the approach kerb at lower left. Floor availability is unknown.",
+      "crop": "contain",
+      "publishedId": "canterbury-close",
+      "alignment": "The side road separates the long terrace and the cropped right corner house in both views. The rendered junction is wider and the terrace has no low side extension.",
+      "light": "The April photo has diffuse light. Sun on the rendered end wall and shade on the opposite corner exaggerate the difference between them.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 18
+      },
+      "camera": {
+        "pos": [-613.5,-1475.5],
+        "view": [-602.7906320683952,-1478.0118595712172],
+        "heading": 76.8,
+        "pitch": 0.034,
+        "vfov": 49,
+        "zoom": 1.6837454034379111,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 13.848120024204256
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "f9a61b45c059ad68ccefc8eae6ba7293e3db7a36dd739f3bcb1374d162217615",
+          "elevation": 12.228120024204255,
+          "when": "2026-12-27T21:55:45.225Z",
+          "optics": "Optics",
+          "key": "cb4e2b12b305bec098c351bf6a498ad5e65936357c39cf56957ebab3abd91583",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "b6a4a2503af3a1008a09b99e89731f2e1962698f359cc7af9c74df0e082876c3",
+          "elevation": 12.228120024204255,
+          "when": "2026-12-28T00:50:47.037Z",
+          "optics": "Optics",
+          "key": "cb4e2b12b305bec098c351bf6a498ad5e65936357c39cf56957ebab3abd91583",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "e2a2445995adeecc18d95a702a6126a249d719a8c8d656a5fe0503ad46425073",
+          "elevation": 12.228120024204255,
+          "when": "2026-12-28T05:31:44.802Z",
+          "optics": "Optics",
+          "key": "cb4e2b12b305bec098c351bf6a498ad5e65936357c39cf56957ebab3abd91583",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "a334b39706ccde663c6f4c353ccf6591a8c6af23def48d1c26d4b6e64e58c63e",
+          "elevation": 12.228120024204255,
+          "when": "2026-12-28T06:15:52.605Z",
+          "optics": "Optics",
+          "key": "cb4e2b12b305bec098c351bf6a498ad5e65936357c39cf56957ebab3abd91583",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The side road separates the long terrace and the cropped right corner house in both views. The rendered junction is wider and the terrace has no low side extension. The April photo has diffuse light. Sun on the rendered end wall and shade on the opposite corner exaggerate the difference between them. Only the buff brick end is convincing. Repeated exposed brick replaces textured bay fronts and the smooth right wall. The shallow gable loses the dark hipped tile courses. The asphalt lacks repair strips and rounded kerbs. The revised bays, buff brick extension and smooth wall across the junction fit the photo, though the bay grain repeats diagonally and tile courses are faint. The right house loses its white finish and red corner bricks. Both rows look uniformly sandy. The roofs are greyer and the road paler than in the photo. The white wall and red corner bricks now read well against the buff extension, but the roof is lighter red and the shaded bays cooler than in the photo.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mismatch"
+            ],
+            "roof": [
+              "mixed",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Give the right corner house at 72a and 72b a white finish with red brick corners.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Overcast spring, broad mouth near the corner terrace.",
+            "light": "diffuse",
+            "photo": {
+              "frames": [
+                [617,721,981,845]
+              ],
+              "rgb": [116,112,109]
+            },
+            "clean": {
+              "frames": [
+                [524,655,860,770]
+              ],
+              "rgb": [154,147,144],
+              "de00": 13.39
+            },
+            "paced": {
+              "frames": [
+                [524,655,860,770]
+              ],
+              "rgb": [126,123,127],
+              "de00": 6.04
+            }
+          },
+          {
+            "surface": "end wall above flat garden",
+            "note": "The new lean-to covers the corresponding section of the former unarticulated gable. The photograph is in diffuse daylight.",
+            "photo": {
+              "frames": [
+                [625,483,731,527]
+              ],
+              "rgb": [163,142,108]
+            },
+            "clean": {
+              "frames": [
+                [585,453,666,505]
+              ],
+              "rgb": [195,174,141],
+              "de00": 9.77
+            },
+            "paced": {
+              "frames": [
+                [585,453,666,505]
+              ],
+              "rgb": [206,181,148],
+              "de00": 12
+            }
+          },
+          {
+            "surface": "right corner wall",
+            "note": "Render above the ground window. The photo carries a house number to the right of this patch.",
+            "photo": {
+              "frames": [
+                [1088,371,1124,424]
+              ],
+              "rgb": [188,189,191]
+            },
+            "clean": {
+              "frames": [
+                [973,326,1039,410]
+              ],
+              "rgb": [121,105,84],
+              "de00": 29.7
+            },
+            "paced": {
+              "frames": [
+                [973,326,1039,410]
+              ],
+              "rgb": [167,168,177],
+              "de00": 6.74
+            }
+          }
+        ]
+      }
+    },
+    "regional-second/p011": {
+      "name": "Canterbury Street - Canterbury Close",
+      "targets": [
+        "w44221475",
+        "w161768114",
+        "w161768116"
+      ],
+      "cameraBlock": "B312",
+      "fit": "unverified",
+      "note": "The trial frame is blank. Estimated from the Canterbury Close mouth between the end terrace and the white corner house, with the approach kerb at lower left. Floor availability is unknown.",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [-613.5,-1475.5],
+        "view": [-602.7906320683952,-1478.0118595712172],
+        "heading": 76.8,
+        "pitch": 0.034,
+        "vfov": 49,
+        "zoom": 1.6837454034379111,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 13.848120024204256
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "df09c9922d2fd656a51c3984fec243395fb4ad1d948e5a62293f3c993d4fc04c",
+          "elevation": 12.228120024204255,
+          "when": "2026-12-28T15:48:12.508Z",
+          "optics": "Optics",
+          "key": "cb4e2b12b305bec098c351bf6a498ad5e65936357c39cf56957ebab3abd91583",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region2",
+          "sha256": "1df60c0dc1435187596970d5524bd74d61c5310b70cbe329c28a260e545989ce",
+          "elevation": 12.228120024204255,
+          "when": "2026-12-28T16:02:53.091Z",
+          "optics": "Optics",
+          "key": "cb4e2b12b305bec098c351bf6a498ad5e65936357c39cf56957ebab3abd91583",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

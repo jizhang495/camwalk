@@ -1,0 +1,161 @@
+{
+  "id": "commons-128761510",
+  "url": "https://commons.wikimedia.org/wiki/File:The_roof_of_the_Observatory_building_-_geograph.org.uk_-_4423645.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4423645"
+  ],
+  "page": 128761510,
+  "photographer": "David Purchase",
+  "date": "2015-03-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d203e94dc0b6774c7a7aa6d135640bf0f605618706294306ede074e6e52add01",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/The_roof_of_the_Observatory_building_-_geograph.org.uk_-_4423645.jpg/1280px-The_roof_of_the_Observatory_building_-_geograph.org.uk_-_4423645.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "landmarks/p094": {
+      "name": "The roof of the Observatory building",
+      "targets": [
+        "w23439430"
+      ],
+      "cameraBlock": "B357-02",
+      "status": "Excluded",
+      "fit": "unverified",
+      "note": "Elevated detail and chimney assignment unverified The elevated photograph looks east along the Observatory roof past a chimney and parapet. Retain the recorded pin and bearing. An eye height of 1.62 m above terrain cannot reproduce this rooftop view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1558.875,-1066.264],
+        "view": [-1547.875,-1066.264],
+        "heading": 90,
+        "pitch": 0.045,
+        "vfov": 47.49900000000001,
+        "zoom": 1.7439245179670664,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 18.658479921579367
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "55c5d173c23957509cc24e755904fcc877d38dae6062266ad4447e42f5630332",
+          "elevation": 17.038479921579366,
+          "at": "2026-12-28T18:25:20.671Z"
+        }
+      ]
+    },
+    "photo-first/p094": {
+      "name": "The roof of the Observatory building",
+      "targets": [
+        "w23439430"
+      ],
+      "cameraBlock": "B357-02",
+      "fit": "unverified",
+      "note": "The elevated photograph looks east along the Observatory roof past a chimney and parapet. Retain the recorded pin and bearing. An eye height of 1.62 m above terrain cannot reproduce this rooftop view.",
+      "crop": "contain",
+      "alignment": "Both cameras point east, but the 2015 photographer looked along the rooftop. The standing camera sees a window wall and a field below the parapet.",
+      "light": "March sun catches the chimney and roof vents. Neither is visible in the daylight render.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 50
+      },
+      "camera": {
+        "pos": [-1558.875,-1066.264],
+        "view": [-1547.875,-1066.264],
+        "heading": 90,
+        "pitch": 0.045,
+        "vfov": 47.499,
+        "zoom": 1.7439245179670664,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 18.658479921579367
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "194729160e04af39f017b675d3c97e796f9740ef616dd8bfa43ed345c4567de4",
+          "elevation": 17.038479921579366,
+          "when": "2026-12-27T21:59:09.286Z",
+          "optics": "Optics",
+          "key": "2a8ef93127cc31205a9489894c56273d27a9ee96b6abd0a3a9fc80d039dcea70",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "d574346b75e540e1d70cd175def8f8b2b6d9eb75344fc8002ec4613be87f6147",
+          "elevation": 17.038479921579366,
+          "when": "2026-12-28T00:53:50.379Z",
+          "optics": "Optics",
+          "key": "2a8ef93127cc31205a9489894c56273d27a9ee96b6abd0a3a9fc80d039dcea70",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "fc38b8354b78539fe2f7ec5f8a7d592946b7994706cdba9115969dc3bb1ea73c",
+          "elevation": 17.038479921579366,
+          "when": "2026-12-28T05:34:44.999Z",
+          "optics": "Optics",
+          "key": "2a8ef93127cc31205a9489894c56273d27a9ee96b6abd0a3a9fc80d039dcea70",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "131a972e6965c40ae6b1b7de84bf28cc816ce10403ea4b2cd29b5e651ab25c5a",
+          "elevation": 17.038479921579366,
+          "when": "2026-12-28T06:18:56.970Z",
+          "optics": "Optics",
+          "key": "2a8ef93127cc31205a9489894c56273d27a9ee96b6abd0a3a9fc80d039dcea70",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "unverified",
+        "colour": "unverified",
+        "observation": "Both cameras point east, but the 2015 photographer looked along the rooftop. The standing camera sees a window wall and a field below the parapet. March sun catches the chimney and roof vents. Neither is visible in the daylight render. The ridged roof covering, gutter and folded parapet have no shared visible surface in the game frame. The pale chimney and grey roof cannot be compared to a different red wall and grass.",
+        "before": {
+          "material": "unverified",
+          "colour": "unverified",
+          "surfaces": {
+            "wall": [
+              "unverified",
+              "unverified"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "unverified",
+              "unverified"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "unverified",
+            "unverified"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "unverified",
+            "unverified"
+          ]
+        },
+        "priority": "",
+        "changed": false,
+        "fit": "unverified"
+      }
+    }
+  }
+}

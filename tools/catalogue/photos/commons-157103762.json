@@ -1,0 +1,198 @@
+{
+  "id": "commons-157103762",
+  "url": "https://commons.wikimedia.org/wiki/File:Telephone_Exchange,_Coleridge_Rd_-_geograph.org.uk_-_7142733.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7142733"
+  ],
+  "page": 157103762,
+  "photographer": "N Chadwick",
+  "date": "2021-06-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "aef15a4ea7ca42041eb3cbf50a1b2e24ca8ba5c65512386e24089d37bf9725d8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Telephone_Exchange%2C_Coleridge_Rd_-_geograph.org.uk_-_7142733.jpg/960px-Telephone_Exchange%2C_Coleridge_Rd_-_geograph.org.uk_-_7142733.jpg",
+  "width": 960,
+  "height": 642,
+  "views": {
+    "landmarks/exchange": {
+      "name": "Cherry Hinton Telephone Exchange, 152 Coleridge Road",
+      "targets": [
+        "w33899730"
+      ],
+      "cameraBlock": "B752",
+      "status": "Photo reference",
+      "reference": "exchange",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1909.37,1665.71],
+        "view": [1900.0221922020307,1659.9118546609948],
+        "heading": 301.81,
+        "pitch": 0.0835,
+        "vfov": 46.989999999999995,
+        "zoom": 1.7651524810656543,
+        "viewSize": [960,642],
+        "eyeHeight": 1.62,
+        "eyeY": 6.976510517001152
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "72923dce4ad834b690b6d0379f5b6776f30d324d39531c74f8423b5b48e04905",
+          "elevation": 5.356510517001152,
+          "at": "2026-12-28T19:37:37.987Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "b0072d5d76f2c9754c0e61be3e57eafefdd1f3c1a0a493ee6cb8ab7db2751e3e",
+          "elevation": 5.356510517001152,
+          "at": "2026-12-28T19:45:16.994Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "f980ba6b86d678dae0ffb6b2a210e04c98b2433caf5e8c35586d2e654a15d4f8",
+          "elevation": 5.356510517001152,
+          "at": "2026-12-28T19:57:14.043Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "ad41f5b3adaa3e696189bbfef035d7b746b7c5e3c6be6b1168a9b6105f7444ba",
+          "elevation": 5.356510517001152,
+          "at": "2026-12-28T20:11:02.698Z"
+        }
+      ],
+      "review": {
+        "observation": "The street-facing diagonal has disappeared in the matched and 1× views. The 4× crop shows only the inner end of the roof and confirms clean arch and joinery detail. The remaining visual differences are the coarser pantile rhythm, neater timber fence, sparse vegetation, road markings and daylight. The rear remains unverified."
+      }
+    },
+    "landmarks/exchange-1x": {
+      "name": "Cherry Hinton Telephone Exchange, 152 Coleridge Road",
+      "targets": [
+        "w33899730"
+      ],
+      "cameraBlock": "B752",
+      "status": "Walking control",
+      "reference": "exchange",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1909.37,1665.71],
+        "view": [1900.0221922020307,1659.9118546609948],
+        "heading": 301.81,
+        "pitch": 0.0835,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.976510517001152
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fb256b0e06ca717d418bddd7696577bdd4fb7dba81dabcd2b6a7e1e011f8128c",
+          "elevation": 5.356510517001152,
+          "at": "2026-12-28T19:37:38.755Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "d8e43af798a8c4a8da8e687ed061ef5a01a2e45a81cc6995cadf32f192848e21",
+          "elevation": 5.356510517001152,
+          "at": "2026-12-28T19:45:17.720Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "e267a761c19639ba54c47920042dbca99aedbd4936220864f64c93e293daa391",
+          "elevation": 5.356510517001152,
+          "at": "2026-12-28T19:57:28.863Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "c7fbc2622520acfebd89ca839c3aa3c5805ba400ffcd7af7baa82a1962dceb51",
+          "elevation": 5.356510517001152,
+          "at": "2026-12-28T20:11:17.607Z"
+        }
+      ]
+    },
+    "landmarks/exchange-4x": {
+      "name": "Cherry Hinton Telephone Exchange, 152 Coleridge Road",
+      "targets": [
+        "w33899730"
+      ],
+      "cameraBlock": "B752",
+      "status": "Zoom control",
+      "reference": "exchange",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1909.37,1665.71],
+        "view": [1900.0221922020307,1659.9118546609948],
+        "heading": 301.81,
+        "pitch": 0.0835,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.976510517001152
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "604742f545346e1ec11630774fa073d16a42b052d3314d31e11847f8ab7509cd",
+          "elevation": 5.356510517001152,
+          "at": "2026-12-28T19:37:39.438Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "d5927fa16cb9e9ef7056c4abad44417c8aa1e2f0110380736c4ca23fd66229b2",
+          "elevation": 5.356510517001152,
+          "at": "2026-12-28T19:45:18.390Z"
+        },
+        {
+          "version": "land13",
+          "sha256": "e728be5b4034a538c427242c26cd16978c19e394634928f36e8f7939ad3858d1",
+          "elevation": 5.356510517001152,
+          "at": "2026-12-28T19:57:29.535Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "3b78d5848d1b827b8664b5e86202b7e85abd40d9a4dad3011600d75c908054a3",
+          "elevation": 5.356510517001152,
+          "at": "2026-12-28T20:11:18.525Z"
+        }
+      ]
+    },
+    "heldout-100/r-e13-support-1": {
+      "name": "Coleridge Road",
+      "targets": [
+        "w3301612"
+      ],
+      "cameraBlock": "B748",
+      "note": "Supporting citation for Coleridge Road (r-e13). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e13",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1907.79,1646.56],
+        "view": [1905.05,1657.21],
+        "heading": 194.43,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.21432067364455
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "9111646241296f1250204cd2f32283aaf078c49075e2957b5659bfacd7d41f9d",
+          "elevation": 5.59432067364455,
+          "when": "2026-12-27T18:47:15.285Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "commons-13668200",
+  "url": "https://commons.wikimedia.org/wiki/File:Drosier_Road_-_geograph.org.uk_-_971703.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/971703"
+  ],
+  "page": 13668200,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-07-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "94cb7172c47bb051cc0ce41ac2f7382011f76d87c06a5e127627d6b96d4afe4f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Drosier_Road_-_geograph.org.uk_-_971703.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "entrances/en08": {
+      "name": "Drosier Road",
+      "targets": [
+        "w171234473",
+        "w4235417",
+        "w171234469",
+        "w171234471",
+        "w4235415"
+      ],
+      "cameraBlock": "B635-U1",
+      "note": "Across Harvey Road looking NNW into Drosier Road. Fit kerbs, right buff flank and receding terrace through summer foliage. Estimate from intersection pin.",
+      "archivePos": [827.221,569.709],
+      "latitude": 52.19888,
+      "longitude": 0.1296,
+      "recordedHeading": "",
+      "optics": "Optics",
+      "camera": {
+        "pos": [827.33,579.1],
+        "view": [823.3342364647973,568.851396496559],
+        "heading": 338.7,
+        "pitch": 0.056,
+        "vfov": 37.5,
+        "zoom": 2.2604724140102643,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.315215529203414
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "e51754270034eae6c87947dd7e327d9f610dcd5cd50064f265a0df16824346e5",
+          "elevation": 6.695215529203414,
+          "at": "2026-12-29T03:45:03.237Z"
+        },
+        {
+          "version": "land122",
+          "sha256": "4a8aabb954efde02f324a7477ca0c9da53948b7968e0cd36aa2cbbd972f029e0",
+          "elevation": 6.695215529203414,
+          "at": "2026-12-29T03:53:41.619Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "f5dbe09f8035f13d33ff89057822f782ba0f34473999a8032f6b5139e7dff133",
+          "elevation": 6.695215529203414,
+          "at": "2026-12-29T04:09:05.496Z"
+        },
+        {
+          "version": "land124",
+          "sha256": "41e7efa058258dc408873a7bef2654e2acefa40bd51bb9876639eb1867c30c0c",
+          "elevation": 6.695215529203414,
+          "at": "2026-12-29T04:16:27.433Z"
+        }
+      ],
+      "review": "en08"
+    },
+    "entrances/en-verge-4x": {
+      "name": "Drosier Road · 4×",
+      "targets": [
+        "w171234473",
+        "w4235417",
+        "w171234469",
+        "w171234471",
+        "w4235415"
+      ],
+      "cameraBlock": "B635-U1",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "archivePos": [827.221,569.709],
+      "latitude": 52.19888,
+      "longitude": 0.1296,
+      "recordedHeading": "",
+      "optics": "Optics",
+      "camera": {
+        "pos": [827.33,579.1],
+        "view": [824.8555384022176,568.3819292873625],
+        "heading": 347,
+        "pitch": 0.018,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 8.315215529203414
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "92843fb54e6b6afc9e2863cf6e0cb7c06a94cc7343a0205470d67fdbd32c143a",
+          "elevation": 6.695215529203414,
+          "at": "2026-12-29T04:00:26.020Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "8f63a1620d9544262d3f542df052ada303b8694cf0982bc27e42bd3af00ba16f",
+          "elevation": 6.695215529203414,
+          "at": "2026-12-29T04:09:18.314Z"
+        },
+        {
+          "version": "land124",
+          "sha256": "8076ba769ae6a10cfd8530aba3da685cb3161b34f7f97e90069ad5d1d47d5900",
+          "elevation": 6.695215529203414,
+          "at": "2026-12-29T04:16:40.248Z"
+        }
+      ],
+      "review": "en-verge-4x"
+    }
+  }
+}

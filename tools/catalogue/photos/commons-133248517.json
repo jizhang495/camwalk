@@ -1,0 +1,64 @@
+{
+  "id": "commons-133248517",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Akeman_Street_-_geograph.org.uk_-_4954271.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4954271"
+  ],
+  "page": 133248517,
+  "photographer": "Hugh Venables",
+  "date": "2016-05-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [960,720],
+  "sha256": "e85332e363819a070f2cb9d2d0b4df4ff683c4298a89809c0e5f34e7f08b7d69",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Shops_on_Akeman_Street_-_geograph.org.uk_-_4954271.jpg/960px-Shops_on_Akeman_Street_-_geograph.org.uk_-_4954271.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "architecture/a09": {
+      "name": "Shops on Akeman Street",
+      "targets": [
+        "w964691958",
+        "w1080793158"
+      ],
+      "cameraBlock": "B260",
+      "fit": "historical",
+      "note": "Looking southwest from the Darwin Drive junction. The shops and community rooms photographed in 2016 were replaced by 2023 per regional/streets/w1080793158.ts. Align the kink, pavement and surviving homes. Do not grade the current shop block against the former building or reinstate old tenants.",
+      "archivePos": [-59.742,-1683.017],
+      "geotagShiftMetres": 25.47,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-53.29,-1707.66],
+        "view": [-62.2819126612023,-1701.323951807845],
+        "heading": 234.83,
+        "pitch": 0.0237,
+        "vfov": 58.99,
+        "zoom": 1.356522055631322,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 14.495851159691814
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "08a02a1d1f0b301baedbcf8729a3b4eaa045108fe5f733b2058a1d7ba672ce8e",
+          "elevation": 12.875851159691813,
+          "at": "2026-12-28T23:12:41.683Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "08a02a1d1f0b301baedbcf8729a3b4eaa045108fe5f733b2058a1d7ba672ce8e",
+          "elevation": 12.875851159691813,
+          "at": "2026-12-29T00:09:31.294Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "08a02a1d1f0b301baedbcf8729a3b4eaa045108fe5f733b2058a1d7ba672ce8e",
+          "elevation": 12.875851159691813,
+          "at": "2026-12-29T00:29:24.139Z"
+        }
+      ],
+      "review": "a09"
+    }
+  }
+}

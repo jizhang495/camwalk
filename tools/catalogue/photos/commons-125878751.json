@@ -1,0 +1,437 @@
+{
+  "id": "commons-125878751",
+  "url": "https://commons.wikimedia.org/wiki/File:New_Development_by_Elizabeth_Way_-_geograph.org.uk_-_4040280.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4040280"
+  ],
+  "page": 125878751,
+  "photographer": "Hugh Venables",
+  "date": "2014-06-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ebdf228db6bf64438bdf9dee2f0e75aaa071a62bbe178b6849d44e98caedecdf",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/New_Development_by_Elizabeth_Way_-_geograph.org.uk_-_4040280.jpg/1280px-New_Development_by_Elizabeth_Way_-_geograph.org.uk_-_4040280.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "collegelanes/ix-kingsley": {
+      "name": "Kingsley Walk from Elizabeth Way",
+      "targets": [
+        "w583379802"
+      ],
+      "cameraBlock": "B455",
+      "note": "Repeat P043 at the ramp. Compare the left corner boards and dark plinth with the right balconies and rear block as anchors. The reference looks down a steeper approach.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1336.5,-626.8],
+        "view": [1325.826747010964,-624.1388591484036],
+        "heading": 256,
+        "pitch": -0.011,
+        "vfov": 49.742,
+        "zoom": 1.6552577560037103,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 6.8040209138393335
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "d868bfd96ddce33b113428067519583c0660674e1f8f61691a6fabea5e15dae3",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-29T07:59:09.648Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "d868bfd96ddce33b113428067519583c0660674e1f8f61691a6fabea5e15dae3",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-29T08:30:41.601Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.8040209138393335
+        },
+        {
+          "version": "land138",
+          "sha256": "d868bfd96ddce33b113428067519583c0660674e1f8f61691a6fabea5e15dae3",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-29T08:54:56.479Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.8040209138393335
+        }
+      ],
+      "review": "ix-kingsley"
+    },
+    "collegelanes/ix-kingsley-4x": {
+      "name": "Kingsley Walk from Elizabeth Way, 4×",
+      "targets": [
+        "w583379802"
+      ],
+      "cameraBlock": "B455",
+      "note": "Turn left and up from P043 to the middle paired lights and shallow rail in the vertical board surround at the near corner of w583379802. Check the slender joints against glass and brick.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1336.5,-626.8],
+        "view": [1327.321961235944,-620.7367002015828],
+        "heading": 236.55,
+        "pitch": 0.212,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 6.8040209138393335
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "d8471f28ecd56b075bf9ef87689f41b1cb74fdfff063efd0621e17295f93bf52",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-29T07:59:25.925Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "d8471f28ecd56b075bf9ef87689f41b1cb74fdfff063efd0621e17295f93bf52",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-29T08:30:57.775Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.8040209138393335
+        },
+        {
+          "version": "land138",
+          "sha256": "d8471f28ecd56b075bf9ef87689f41b1cb74fdfff063efd0621e17295f93bf52",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-29T08:55:09.801Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.8040209138393335
+        }
+      ],
+      "review": "ix-kingsley"
+    },
+    "landmarks/p043": {
+      "name": "New Development by Elizabeth Way",
+      "targets": [
+        "w583379802",
+        "w204519909",
+        "w54563623"
+      ],
+      "cameraBlock": "B455",
+      "status": "Photo reference",
+      "reference": "p043",
+      "fit": "close",
+      "note": "Move north to the Kingsley Walk entrance on Elizabeth Way. Sight between the left apartment corner and Keynes House on the right. The photo looks down a ramp from the elevated pavement, which may be higher than the game terrain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1336.5,-626.8],
+        "view": [1325.826747010964,-624.1388591484036],
+        "heading": 256,
+        "pitch": -0.011,
+        "vfov": 49.74199999999999,
+        "zoom": 1.6552577560037103,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 6.8040209138393335
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "7807240d1439e6f74d77ceb75c09fa4a281860f17387c4db4ac7255e5a3b1fc7",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T20:02:22.880Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "dfd1acc0075c98bb26a5b996846e8fc54c2d20a5465e6fa2a97e6cd2146e9a01",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T20:07:32.485Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "47c32dcd7b69475449757e32fbe3c06d047ad69b84935c48ad2d19c827439f32",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T20:30:09.888Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "dd204a32b3b70529ff3ebb755cc2b625a8fdf75593a5b1eea6a5b391f7685f0d",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T20:59:38.665Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "e3bf8ce1bb1d6afccf260678d0314eecdd0f332716eeb5d2c6fb098e9e8d7456",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T21:19:02.623Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "b07c97173d63cfce03fab22d11d54f3554c10a5209160d4e0ec54d6f0d87134d",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T21:33:33.097Z"
+        },
+        {
+          "version": "land23",
+          "sha256": "b07c97173d63cfce03fab22d11d54f3554c10a5209160d4e0ec54d6f0d87134d",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T21:53:01.452Z"
+        }
+      ],
+      "review": {
+        "observation": "land15 preservation review. Priority. Before had tidy slab ends. In After at native size, the last two under-slab supports at the upper and middle right balconies run past the fascia into space, near x1144 at y118 and y290. The visible photographed edges are clean, though the tree covers the far end. Keep the wraparound balconies and trim the projecting members to each slab.\nThe matched and 1× frames confirm the ribs terminate inside the deck returns. The main left boards continue over the opening and the side view at 4× keeps their vertical joints aligned. The painted tones, vent, narrow transoms and corner silhouette still read closer than land0. At 4× the blank centre lawn and low scattered planting remain unlike the ramp and banks of the photograph. That larger change requires terrain and route coordination."
+      }
+    },
+    "landmarks/p043-1x": {
+      "name": "New Development by Elizabeth Way",
+      "targets": [
+        "w583379802",
+        "w204519909",
+        "w54563623"
+      ],
+      "cameraBlock": "B455",
+      "status": "Walking control",
+      "reference": "p043",
+      "fit": "close",
+      "note": "Move north to the Kingsley Walk entrance on Elizabeth Way. Sight between the left apartment corner and Keynes House on the right. The photo looks down a ramp from the elevated pavement, which may be higher than the game terrain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1336.5,-626.8],
+        "view": [1325.826747010964,-624.1388591484036],
+        "heading": 256,
+        "pitch": -0.011,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.8040209138393335
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "04e1d1960ff50b205bd74423abb70a6f04a63bb54ba843a6b9b071e50e36e888",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T20:02:34.722Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "d32896e4ced3404e383642762728c6d235441154ed81ba4c15c1d8aabeb5a434",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T20:07:34.077Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "aba31738c117d465f48a8d5f17ff945867ba893b71dec41d54e802fafdaef287",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T20:30:10.872Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "0a2b6fb0e8f2f850c1aca6c473b49acf3a23502b0e6f5a3f07e45bec500ee07e",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T20:59:39.706Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "76a1e9cea7fb4aa704413c5919877ade6b92a1b0a2ff0de0f22a22a3cc1a7d56",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T21:19:03.640Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "5f60c87373d83c123bf86a9da58bcc07a973fec78ca0a9fe38d6d74bea5a3206",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T21:33:34.129Z"
+        },
+        {
+          "version": "land23",
+          "sha256": "5f60c87373d83c123bf86a9da58bcc07a973fec78ca0a9fe38d6d74bea5a3206",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T21:53:02.631Z"
+        }
+      ]
+    },
+    "landmarks/p043-4x": {
+      "name": "New Development by Elizabeth Way",
+      "targets": [
+        "w583379802",
+        "w204519909",
+        "w54563623"
+      ],
+      "cameraBlock": "B455",
+      "status": "Zoom control",
+      "reference": "p043",
+      "fit": "close",
+      "note": "Move north to the Kingsley Walk entrance on Elizabeth Way. Sight between the left apartment corner and Keynes House on the right. The photo looks down a ramp from the elevated pavement, which may be higher than the game terrain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1336.5,-626.8],
+        "view": [1325.826747010964,-624.1388591484036],
+        "heading": 256,
+        "pitch": -0.011,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.8040209138393335
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ecc5139ae7af252c7ee946a65c4f7546bd3f15299fbaa87de0e50e26b6a10f96",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T20:02:35.390Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "733cac1b7f72bc2a71e617ec61b32f62997a02609d2448dc178d505410db8a5c",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T20:07:34.758Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "39e2f47b4c2a1ae4774e320db99ecbbc7b4662744a7d756ced35106e8c282d7a",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T20:30:11.533Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "985aaa87779feefd5699fb5391b64dfaa58b3ef148577ebfaf1dfc8bc05cba31",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T20:59:53.776Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "efeca7e19ddc71f8d9a477aa03362288a1c749cf07e4a94dfac2b6703318d891",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T21:19:04.292Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "4bf96e755597ead306c2054dcece781421259618c085532b6c5c64e4ddd51bdc",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T21:33:34.791Z"
+        },
+        {
+          "version": "land23",
+          "sha256": "4bf96e755597ead306c2054dcece781421259618c085532b6c5c64e4ddd51bdc",
+          "elevation": 5.184020913839333,
+          "at": "2026-12-28T21:53:03.516Z"
+        }
+      ]
+    },
+    "photo-first/p043": {
+      "name": "New Development by Elizabeth Way",
+      "targets": [
+        "w54563623",
+        "w1177569469",
+        "w1501339349",
+        "w583379802",
+        "w204519909"
+      ],
+      "cameraBlock": "B455",
+      "fit": "close",
+      "note": "Move north to the Kingsley Walk entrance on Elizabeth Way. Sight between the left apartment corner and Keynes House on the right. The photo looks down a ramp from the elevated pavement, which may be higher than the game terrain.",
+      "crop": "contain",
+      "alignment": "The path threads between the left corner and the balconies on the right toward the same rear block. The photograph looks down a steeper approach.",
+      "light": "The June photograph shades both near faces and lights the far block. The game lights more of the right side.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 33
+      },
+      "camera": {
+        "pos": [1336.5,-626.8],
+        "view": [1325.826747010964,-624.1388591484036],
+        "heading": 256,
+        "pitch": -0.011,
+        "vfov": 49.742,
+        "zoom": 1.6552577560037103,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 6.8040209138393335
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "64a32ed3127ec3bccff0f1047a2c7c06792de3ad8d0c95471d3d52ae64921995",
+          "elevation": 5.184020913839333,
+          "when": "2026-12-27T21:56:52.779Z",
+          "optics": "Optics",
+          "key": "471d3bd4aeb3efdda0efb007d25c4351fdc4f4244fcf7f62352165617657d86c",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "c0c0c5a9178438a997bf0a80a9e2a6bc180686bff29f3f40828f3b3bc681ff66",
+          "elevation": 5.184020913839333,
+          "when": "2026-12-28T00:52:05.731Z",
+          "optics": "Optics",
+          "key": "471d3bd4aeb3efdda0efb007d25c4351fdc4f4244fcf7f62352165617657d86c",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "64a32ed3127ec3bccff0f1047a2c7c06792de3ad8d0c95471d3d52ae64921995",
+          "elevation": 5.184020913839333,
+          "when": "2026-12-28T05:33:01.414Z",
+          "optics": "Optics",
+          "key": "471d3bd4aeb3efdda0efb007d25c4351fdc4f4244fcf7f62352165617657d86c",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "c0c0c5a9178438a997bf0a80a9e2a6bc180686bff29f3f40828f3b3bc681ff66",
+          "elevation": 5.184020913839333,
+          "when": "2026-12-28T06:17:11.285Z",
+          "optics": "Optics",
+          "key": "471d3bd4aeb3efdda0efb007d25c4351fdc4f4244fcf7f62352165617657d86c",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The path threads between the left corner and the balconies on the right toward the same rear block. The photograph looks down a steeper approach. The June photograph shades both near faces and lights the far block. The game lights more of the right side. Buff brick is plausible but too strongly jointed. The left corner lacks the vertical board surrounds and dark brick base. Large diagonal slabs replace the small straight ramp pavers. The far roof keeps its grey pitch but has a heavier band of dormers. The revised glazing reflects more light as in the photograph, but the left corner still lacks the boarded surrounds and dark brick base. The left wall is warmer and more mottled than the muted buff reference. Black glazing and a single buff wall lose the pale timber and blue-grey base contrast. The path reads pinker even in shade. The cross path now looks closer to the grey foreground, while the brick remains too warm and lacks the blue-grey plinth.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "mixed",
+              "match"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "mixed",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Give the left corner its continuous dark brick plinth and pale vertical timber window surrounds.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

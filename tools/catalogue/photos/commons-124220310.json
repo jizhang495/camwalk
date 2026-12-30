@@ -1,0 +1,154 @@
+{
+  "id": "commons-124220310",
+  "url": "https://commons.wikimedia.org/wiki/File:12_Bene%27t_Street,_Cambridge.jpg",
+  "page": 124220310,
+  "photographer": "Smb1001",
+  "date": "2022-10-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "1b69ad62c5b6d6eadb39c3e1cc27097803d6964819e29614920ab66f9b50710e",
+  "repoPath": "client/public/benet/gifts.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "collegelanes/ix-b12": {
+      "name": "Podarok, 12 Bene’t Street",
+      "targets": [
+        "w134521107"
+      ],
+      "cameraBlock": "B544",
+      "note": "From the narrow frontage west of the private college gate. Match the receding parapet, four upper windows below two smaller lights, separate dark entry at left and two pale display bays. The right parapet clips in the original.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [63.35,-4.45],
+        "view": [70.93998487155437,3.51191746061059],
+        "heading": 136.37,
+        "pitch": 0.354,
+        "vfov": 73.74,
+        "zoom": 1.023098842964364,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.602925341293362
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "fce33fca9198d128767cedb876158cd0a46e5e51473ea01873dd8ee0f991eb8d",
+          "elevation": 4.982925341293362,
+          "at": "2026-12-29T07:59:54.978Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "a833af97df6031bbf754770737fb45b3094bd239583c3c58ef9aa1f48f3a4a13",
+          "elevation": 4.982925341293362,
+          "at": "2026-12-29T08:31:28.239Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.602925341293362
+        },
+        {
+          "version": "land138",
+          "sha256": "471082d5b592d3ba8c1b0645060940d4e92c11dacdf9df2bc1234abd70221c4f",
+          "elevation": 4.982925341293362,
+          "at": "2026-12-29T08:55:49.654Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.602925341293362
+        }
+      ],
+      "review": "ix-b12"
+    },
+    "collegelanes/ix-b12-4x": {
+      "name": "Podarok, 12 Bene’t Street · Door and right display · 4×",
+      "targets": [
+        "w134521107"
+      ],
+      "cameraBlock": "B544",
+      "note": "Compare the mint pilasters, central transom, hanging shades and the depth of the display behind the glass. The dark left entry is separate. Omit offers, advertising, autumn bunting and the bin.",
+      "parent": "ix-b12",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [63.35,-4.45],
+        "view": [70.48954792859988,3.918205027078703],
+        "heading": 139.53,
+        "pitch": 0.0671,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.602925341293362
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "3078613bed03e1c405ccef9dd453c6e046e7eae5dbf00c3bc8d72b3b625170b8",
+          "elevation": 4.982925341293362,
+          "at": "2026-12-29T07:59:55.909Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "dee96e0082d7adf9fbbda5f3630961d17fa26c0dac5333bc598a65826fd32212",
+          "elevation": 4.982925341293362,
+          "at": "2026-12-29T08:31:40.463Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.602925341293362
+        },
+        {
+          "version": "land138",
+          "sha256": "1f1fa5785cd5efec210908df4ccca21fbbae8ef70a7b25f03c67d2a6384b8dfa",
+          "elevation": 4.982925341293362,
+          "at": "2026-12-29T08:55:50.624Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.602925341293362
+        }
+      ],
+      "review": "ix-b12"
+    },
+    "collegelanes/ix-b12-upper": {
+      "name": "Podarok, 12 Bene’t Street · First floor right sash and blind · 4×",
+      "targets": [
+        "w134521107"
+      ],
+      "cameraBlock": "B544",
+      "note": "Same eye as ix-b12. Check the upper and lower three-by-two grids, dark lower room, pale part-dropped blind, black ledge and gauged brick head near (532,550) in gifts.jpg. Approximate source crop x403–658, y375–715. Heights and exposure differ.",
+      "parent": "ix-b12",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [63.35,-4.45],
+        "view": [70.38530498500124,4.006032389248323],
+        "heading": 140.24,
+        "pitch": 0.4582,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.602925341293362
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "67688fc6b3aa877eaed9ae2c8f63d8ba5b1510b5e1ac6d1b46d1051d8c5136b9",
+          "elevation": 4.982925341293362,
+          "at": "2026-12-29T08:01:33.687Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "0a3d81ff386899eb7d019ba9e8367b39356bbba2c19263d507b5dcf20a3dd5a5",
+          "elevation": 4.982925341293362,
+          "at": "2026-12-29T08:33:13.524Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 6.602925341293362
+        },
+        {
+          "version": "land138",
+          "sha256": "67272781edce1762af0e63d9b28f198fac5e5691fa544fb2c872f61992a25920",
+          "elevation": 4.982925341293362,
+          "at": "2026-12-29T08:56:52.312Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 6.602925341293362
+        }
+      ],
+      "review": "ix-b12"
+    }
+  }
+}

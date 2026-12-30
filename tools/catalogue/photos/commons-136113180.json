@@ -1,0 +1,238 @@
+{
+  "id": "commons-136113180",
+  "url": "https://commons.wikimedia.org/wiki/File:Heffers_bookshop,_Cambridge_-_geograph.org.uk_-_5275157.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5275157"
+  ],
+  "page": 136113180,
+  "photographer": "Jim Barton",
+  "date": "2017-02-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "c2214728c7660fca1d6e77b0e44e33b9755b42f5ab4d3ce69051ee427e6eed7e",
+  "repoPath": "client/public/trinity/books.jpg",
+  "width": 960,
+  "height": 710,
+  "views": {
+    "landmarks/heffers": {
+      "name": "Heffers, 20–21 Trinity Street, looking north",
+      "targets": [
+        "w1288648577",
+        "w13864467"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "reference": "heffers",
+      "fit": "estimated",
+      "note": "Archive frontage, later shop signs based on 2026 references",
+      "optics": "Optics",
+      "camera": {
+        "pos": [44.9,-324.73],
+        "view": [50.351712922529565,-334.2839953009369],
+        "heading": 29.71,
+        "pitch": 0.04,
+        "vfov": 47.03,
+        "zoom": 1.7634685890309933,
+        "viewSize": [960,710],
+        "eyeHeight": 1.62,
+        "eyeY": 5.656445962719274
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "efbefce17d43c1bc53a4ab69028e412f2506710c712a0a04ee2c62c3c76749fb",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T20:31:53.924Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "350dcaa472bea00a0ac00d77110d55efe4699375eb794d59335a8c343cbd067c",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T20:37:40.387Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "1f3787678010578b49f06602c6e9aed64898187877a2dd806fc6fc860ee77b80",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T21:04:24.159Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "10b59b71e0e04f945c791bc5f366a2ab2a1a17f6989137dc28fec42c0dc11d15",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T21:26:47.894Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "df25663679bdbb90510a6e45f3521b64b6035224e8a571cee4d9e415eb483783",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T21:41:40.129Z"
+        }
+      ],
+      "review": {
+        "observation": "Land21 retained the turned sign, five-piece glazing rhythm, hanging light and cobalt entrance. The brighter book covers and varied brickwork in the old build looked livelier. The 2017 and undated pre-refit views are historical controls for windows and brick. Use the 23 May 2026 photographs for signs, door and stock."
+      }
+    },
+    "landmarks/heffers-1x": {
+      "name": "Heffers, 20–21 Trinity Street, looking north",
+      "targets": [
+        "w1288648577",
+        "w13864467"
+      ],
+      "cameraBlock": "B484",
+      "status": "Walking control",
+      "reference": "heffers",
+      "fit": "estimated",
+      "note": "Archive frontage, later shop signs based on 2026 references",
+      "optics": "Optics",
+      "camera": {
+        "pos": [44.9,-324.73],
+        "view": [50.351712922529565,-334.2839953009369],
+        "heading": 29.71,
+        "pitch": 0.04,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.656445962719274
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c8481f7cf2d36a069930ca8a0ab1763fccbe328135e511b85b4e140b35caf733",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T20:31:55.367Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "a4e7bf8c5f658d4009adee10734c3f55dcf37a2c31d4d92b4d1e38d505ae5b19",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T20:37:42.285Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "0c795f1cea01100e842a487d00ceb7f8efb6efcca58fda9ddba9fddb535fd899",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T21:04:25.826Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "6810bcc4a00478759782df4a515402aee10d60aa6ee380f89636e23beffd6afc",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T21:26:49.421Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "de0d55dc287dcab6afdc645695276f7e6d7c88dc4dced9e698a4ce2cde0525df",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T21:41:41.625Z"
+        }
+      ]
+    },
+    "landmarks/heffers-4x": {
+      "name": "Heffers, 20–21 Trinity Street, looking north",
+      "targets": [
+        "w1288648577",
+        "w13864467"
+      ],
+      "cameraBlock": "B484",
+      "status": "Zoom control",
+      "reference": "heffers",
+      "fit": "estimated",
+      "note": "Archive frontage, later shop signs based on 2026 references",
+      "optics": "Optics",
+      "camera": {
+        "pos": [44.9,-324.73],
+        "view": [50.351712922529565,-334.2839953009369],
+        "heading": 29.71,
+        "pitch": 0.04,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.656445962719274
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2ddcb70958af671bcf7b7a7494c16f9e80c468bf996560abbd52f7e5087c1875",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T20:31:56.289Z"
+        },
+        {
+          "version": "land16",
+          "sha256": "6c1e6923fd4eff7cc4a5169accb5e20331359261175cc1114521045ee80a0a16",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T20:37:43.211Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "81c3eb26c98a80d9f0b477870908fcc4de5094f681a459fd18863dea811790a8",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T21:04:39.727Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "4f31b61459b71665d616aae33f7419d12fc08560523da78e3c46f31eddd14fba",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T21:27:05.050Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "a0ec63157633ed232108599b07c035ece37e8db8eeb14aeee325546af6911a66",
+          "elevation": 4.036445962719274,
+          "at": "2026-12-28T21:41:42.553Z"
+        }
+      ]
+    },
+    "landmarks/heffers-case": {
+      "name": "Heffers, 20–21 Trinity Street, looking north",
+      "targets": [
+        "w1288648577",
+        "w13864467"
+      ],
+      "cameraBlock": "B484",
+      "status": "Supporting angle",
+      "reference": "heffers",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [44.12,-337.35],
+        "view": [54.83807071263759,-339.82446159778254],
+        "heading": 77,
+        "pitch": 0.062,
+        "vfov": 42,
+        "zoom": 1.9989551454284218,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.550672466595944
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "6ed4a17a6c5e69374ccf8f5a2c42d857bc168b4732ab60d8e465278c21f292ac",
+          "elevation": 3.9306724665959436,
+          "at": "2026-12-28T20:42:42.661Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "271bcf4eda045b4936c9304e491f273da379f476eb7111fe9e107f0eecbc8859",
+          "elevation": 3.9306724665959436,
+          "at": "2026-12-28T21:05:59.857Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "1b15a163c09cc37c48d09d65e6c4e1e889a6dca7eae78927d9016fe004b16cb9",
+          "elevation": 3.9306724665959436,
+          "at": "2026-12-28T21:27:09.683Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "e9889271b906841328661a2ddb450b0a38b0f0116dd3e211f9aaa460fab7f14c",
+          "elevation": 3.9306724665959436,
+          "at": "2026-12-28T21:42:13.741Z"
+        }
+      ]
+    }
+  }
+}

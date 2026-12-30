@@ -1,0 +1,44 @@
+{
+  "id": "ref-9805dbd8bfd8d393",
+  "url": "https://www.greatercambridge.org.uk/projects/comberton-greenway/adams-road",
+  "photographer": "Greater Cambridge Partnership",
+  "views": {
+    "heldout-100/r-w16-support-2": {
+      "name": "Adams Road",
+      "targets": [
+        "w3997909"
+      ],
+      "cameraBlock": "B524",
+      "note": "Supporting citation for Adams Road (r-w16). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-w16",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-912.61,-235.45],
+        "view": [-901.86,-233.12],
+        "heading": 102.23,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.891853805780413
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "4e958e3aec73472305d9bee53eee7b2a8efb52b211f15af6acc55d7d980e5cfe",
+          "elevation": 5.271853805780413,
+          "when": "2026-12-27T18:47:00.414Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "dc88680c1dcfcc068ffb8f4acb8cfff6f3e3924683a35c586afc59307d7a0a77",
+          "elevation": 5.271853805780413,
+          "when": "2026-12-27T19:18:20.236Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "id": "commons-138090151",
+  "url": "https://commons.wikimedia.org/wiki/File:Mitcham%27s_Corner_-_geograph.org.uk_-_5478922.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5478922"
+  ],
+  "page": 138090151,
+  "photographer": "Hugh Venables",
+  "date": "2017-07-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c28ab9a090a06fc8d6abd3e6dbeab2881d78f20ecba8f39cc4dc2ce4736f5abc",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Mitcham%27s_Corner_-_geograph.org.uk_-_5478922.jpg/1280px-Mitcham%27s_Corner_-_geograph.org.uk_-_5478922.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "landmarks/p002": {
+      "name": "Mitcham's Corner",
+      "targets": [
+        "w166374918",
+        "w3994614"
+      ],
+      "cameraBlock": "B361",
+      "status": "Photo reference",
+      "reference": "p002",
+      "fit": "close",
+      "note": "Use the twin dormers over number 52, the blue shop bay and the shuttered unit to shift the parade left and raise its eaves. Foreground traffic and the lamp differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [626.3,-1181.5],
+        "view": [621.1867374970292,-1171.7606701167015],
+        "heading": 207.7,
+        "pitch": 0.026,
+        "vfov": 45.112,
+        "zoom": 1.8473821362004843,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 4.704375510811806
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ebbf565bf15aadefd38113fddf7e0746196f8d1a8fc64d2d0f3b63895e6fd735",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T18:34:56.407Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "90f2c9c842214e7b47ee08a7b45cb3c9bce1550fbd08a369e0376a18ac6bfda7",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T18:40:52.306Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "8d6a02d4a5a402a0401d18d8d68f51b1587f91c73b899cac01d0fb9d81015d95",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T18:53:35.940Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "7fd9202de0cd1c16c69c247cd962f39fedf66f5796af10ee9000170ecb2bc1f5",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T19:35:43.771Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "2411f5156c19db027d35848aa729ce6f7ba110c3a051d25593682c07498c551c",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T19:46:36.551Z"
+        }
+      ],
+      "review": {
+        "observation": "land12 preservation review. Priority to verify. Before preserved the shop and roof sight lines. The new nearest signal fills the skyline, and the others cross the purple and blue bays. The 2017 photo shows a narrower, oblique head farther right and two smaller signals beyond the blue bay. The island framing differs. Check current crossing positions, yaw and backing-plate scale before moving anything. Retain functioning signals and shop displays.\nland7 retains the paired dormers, pale surround and the contrasting blue display. At 1× the plum and blue bays and lit top panes remain distinct in the row. At 4× the poster headings are legible, the door slots, divided lights, central bar and yellow screen are visible and the projecting sign clears the neighbouring clock. The lamp partly masks 52 and the zoom crops its left light. The artwork is simplified. The dormer glass appears darker and the slate paler than in the sunny reference. The largest remaining difference on these two shops is the unsigned boards. New tenancy evidence would be more useful than another pass from this view."
+      }
+    },
+    "landmarks/p002-1x": {
+      "name": "Mitcham's Corner",
+      "targets": [
+        "w166374918",
+        "w3994614"
+      ],
+      "cameraBlock": "B361",
+      "status": "Walking control",
+      "reference": "p002",
+      "fit": "close",
+      "note": "Use the twin dormers over number 52, the blue shop bay and the shuttered unit to shift the parade left and raise its eaves. Foreground traffic and the lamp differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [626.3,-1181.5],
+        "view": [621.1867374970292,-1171.7606701167015],
+        "heading": 207.7,
+        "pitch": 0.026,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.704375510811806
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "e0c34e9e00a483aba7426d7f2b8a8db659d5acd95adb8270188a551f573c8463",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T18:34:57.250Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "6ab62cd9669560f5d76b059a88c9606437e5d8a5a2b6598ed6343019cd0f5228",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T18:41:04.241Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "08cb363c0ac1bb54a1801edf8c5fd8bc5c6db31e7b5d2efef163801adefdeee6",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T18:53:36.826Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "3973ad2a19be180c390b6d58bb0c420d714b1f175ee8e88ff737327c01118b2b",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T19:35:57.832Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "02d7ce695c6386d0f7597479e1dd0bf4f48c22a4a0dd15f977ddf614b44cbd8d",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T19:46:37.405Z"
+        }
+      ]
+    },
+    "landmarks/p002-4x": {
+      "name": "Mitcham's Corner",
+      "targets": [
+        "w166374918",
+        "w3994614"
+      ],
+      "cameraBlock": "B361",
+      "status": "Zoom control",
+      "reference": "p002",
+      "fit": "close",
+      "note": "Use the twin dormers over number 52, the blue shop bay and the shuttered unit to shift the parade left and raise its eaves. Foreground traffic and the lamp differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [626.3,-1181.5],
+        "view": [621.1867374970292,-1171.7606701167015],
+        "heading": 207.7,
+        "pitch": 0.026,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.704375510811806
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "3a288c8c2c85747ba824c5e7a4a7fc302372086a0807d7726bbe99b3336a6669",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T18:34:57.943Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "ed30ec15e0101c043d42c0c0c51467417af4e9eb011b1d2482b93b0e99ec0ff0",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T18:41:04.919Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "9dc13d7884c5ee61e45e31e849547830ab08431ec2530c1628071a377e6c9346",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T18:53:37.506Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "46d582c38feceb31c57b7fdedf0a4ce787ff2d05820cc14a140be55485a63379",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T19:35:58.487Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "2205664e11c7ae26c50a9095f76fd959489de0715dcb22affc3ad1abdb395fff",
+          "elevation": 3.084375510811806,
+          "at": "2026-12-28T19:46:51.310Z"
+        }
+      ]
+    },
+    "landmarks/mitcham-west": {
+      "name": "Mitcham's Corner",
+      "targets": [
+        "w166374918",
+        "w3994614"
+      ],
+      "cameraBlock": "B380",
+      "status": "Supporting angle",
+      "reference": "p002",
+      "fit": "close",
+      "note": "Use the twin dormers over number 52, the blue shop bay and the shuttered unit to shift the parade left and raise its eaves. Foreground traffic and the lamp differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [632.05,-1169.65],
+        "view": [621.2341960167964,-1171.6545907804136],
+        "heading": 280.5,
+        "pitch": -0.065,
+        "vfov": 54,
+        "zoom": 1.5059640077651322,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 4.673874423312642
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fe4c40e322aa3d052e55b4da10cbee795e5bf2d54f80e16b309f03df6f0c2c42",
+          "elevation": 3.0538744233126423,
+          "at": "2026-12-28T19:28:30.860Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "77f5b074d86bb5d7669e60feb271f1c2fe8dd490ee26053f66f6c5ad7921c06a",
+          "elevation": 3.0538744233126423,
+          "at": "2026-12-28T19:35:59.340Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "2278dd474372a46c5ea6da7eaae06470744f5ae2fdb0d4ee6372c0720d0bdd17",
+          "elevation": 3.0538744233126423,
+          "at": "2026-12-28T19:46:52.257Z"
+        }
+      ]
+    },
+    "photo-first/p002": {
+      "name": "Mitcham's Corner",
+      "targets": [
+        "w3994614",
+        "w166374902",
+        "w166374918"
+      ],
+      "cameraBlock": "B361",
+      "fit": "close",
+      "note": "Use the twin dormers over number 52, the blue shop bay and the shuttered unit to shift the parade left and raise its eaves. Foreground traffic and the lamp differ.",
+      "crop": "contain",
+      "alignment": "Twin dormers, blue projecting bay and shutter line up. The camera shows a different part of the central island.",
+      "light": "July sun catches parts of the shops while the photographed road is largely shaded. The 2017 tenants may have changed.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 2
+      },
+      "camera": {
+        "pos": [626.3,-1181.5],
+        "view": [621.1867374970292,-1171.7606701167015],
+        "heading": 207.7,
+        "pitch": 0.026,
+        "vfov": 45.112,
+        "zoom": 1.8473821362004843,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 4.704375510811806
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "db7cb10ba338005f7ae2c5baa1ac9ed87e620be0402f3a690f9c5c1ec3f9eb6e",
+          "elevation": 3.084375510811806,
+          "when": "2026-12-27T21:55:25.601Z",
+          "optics": "Optics",
+          "key": "a8e3274ad41092bcb4faa25fada3c0e90710dccb1a6458b7fe814276c6000446",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "88b6d7b52b7544a878c08f9f8bae873a659870486d8ddc6751c55faade7b9579",
+          "elevation": 3.084375510811806,
+          "when": "2026-12-28T00:50:16.722Z",
+          "optics": "Optics",
+          "key": "a8e3274ad41092bcb4faa25fada3c0e90710dccb1a6458b7fe814276c6000446",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "db7cb10ba338005f7ae2c5baa1ac9ed87e620be0402f3a690f9c5c1ec3f9eb6e",
+          "elevation": 3.084375510811806,
+          "when": "2026-12-28T05:31:13.451Z",
+          "optics": "Optics",
+          "key": "a8e3274ad41092bcb4faa25fada3c0e90710dccb1a6458b7fe814276c6000446",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "88b6d7b52b7544a878c08f9f8bae873a659870486d8ddc6751c55faade7b9579",
+          "elevation": 3.084375510811806,
+          "when": "2026-12-28T06:15:20.973Z",
+          "optics": "Optics",
+          "key": "a8e3274ad41092bcb4faa25fada3c0e90710dccb1a6458b7fe814276c6000446",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Twin dormers, blue projecting bay and shutter line up. The camera shows a different part of the central island. July sun catches parts of the shops while the photographed road is largely shaded. The 2017 tenants may have changed. Upper brickwork and slate courses are convincing. Blank fascias and repeated boxes behind the glass lack the layered shop displays. The asphalt lacks the painted crossing approaches by the shops. The revised asphalt still lacks the painted crossing approach in front of the blue bay. The muted brown brick, plum and blue bays are close. The roofs look bluer and the road considerably paler, with some of the latter difference due to shade. The cooler grey brings the road closer to the photo, though even the shadow by the shops looks pale.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "match"
+            ],
+            "roof": [
+              "match",
+              "mixed"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "match"
+          ],
+          "roof": [
+            "match",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Vary the shallow displays and fascia lettering of the plum and blue shop bays after checking current tenancy.",
+        "changed": true,
+        "fit": "close",
+        "patches": [
+          {
+            "surface": "carriageway",
+            "note": "Near traffic lane darkened by terrace shade.",
+            "light": "backlit",
+            "photo": {
+              "frames": [
+                [576,784,1073,884]
+              ],
+              "rgb": [51,57,67]
+            },
+            "clean": {
+              "frames": [
+                [339,688,597,754]
+              ],
+              "rgb": [161,154,151],
+              "de00": 38.59
+            },
+            "paced": {
+              "frames": [
+                [339,688,597,754]
+              ],
+              "rgb": [138,135,135],
+              "de00": 29.67
+            }
+          }
+        ]
+      }
+    }
+  }
+}

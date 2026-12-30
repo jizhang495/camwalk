@@ -1,0 +1,72 @@
+{
+  "id": "commons-134660006",
+  "url": "https://commons.wikimedia.org/wiki/File:A1307,_Roman_Road_-_geograph.org.uk_-_5151269.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5151269"
+  ],
+  "page": 134660006,
+  "photographer": "N Chadwick",
+  "date": "2016-06-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "3d3b5d3ffc1ac4a223a9dd543f0b008fea8bb1ed843be506ec74b4fed6344c7c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/30/A1307%2C_Roman_Road_-_geograph.org.uk_-_5151269.jpg",
+  "width": 640,
+  "height": 472,
+  "views": {
+    "heldout-100/r-n19": {
+      "name": "Huntingdon Road",
+      "targets": [
+        "w1037522443"
+      ],
+      "cameraBlock": "B227-U1",
+      "note": "Partial overlap. The Girton sign points right as the photo looks northwest along the divided road, back towards the southeast-facing game camera. The crossing island is about 60 m ahead in the game. Both roads look dry. The 2016 light is diffuse and the 2021 junction view is darker under cloud, so compare hues more than brightness.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-2150.99,-2467.02],
+        "view": [-2142.24,-2460.35],
+        "heading": 127.32,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 20.608516160249714
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "70123b274348a3623976d17ef6303299b9756ed616ce7b454f7380072f40e8f0",
+          "elevation": 18.988516160249713,
+          "when": "2026-12-27T18:46:53.033Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Both show asphalt and a raised central strip. The game carries nearly uninterrupted paving past the crossing and misses the painted lane edges, patched asphalt and marked cycle strip. The game road is a warmer, paler grey and lacks the muted red cycle surface visible at the junction in both photos. Trees and fences screen the real houses, so only the road is scored.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

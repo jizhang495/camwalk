@@ -1,0 +1,69 @@
+{
+  "id": "commons-143764598",
+  "url": "https://commons.wikimedia.org/wiki/File:Cherry_Hinton_Road,_relocated_pharmacy_-_geograph.org.uk_-_6103026.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6103026"
+  ],
+  "page": 143764598,
+  "photographer": "John Sutton",
+  "date": "2019-03-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "af823c48b2a71011a511d8d61ccaf9188b19fd01aff8a27c24fd705d86af1fc4",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Cherry_Hinton_Road%2C_relocated_pharmacy_-_geograph.org.uk_-_6103026.jpg",
+  "width": 1024,
+  "height": 1024,
+  "views": {
+    "regional-second/rock-6103026": {
+      "name": "102 Cherry Hinton Road",
+      "targets": [
+        "w172228396",
+        "w44367572",
+        "w3993179"
+      ],
+      "cameraBlock": "B749",
+      "note": "Supplementary angle for local review",
+      "crop": "contain",
+      "lighting": "day,dry",
+      "source": {
+        "url": "https://www.geograph.org.uk/photo/6103026"
+      },
+      "camera": {
+        "pos": [1604.2,1709.13],
+        "view": [1613.0034427633425,1715.725407152902],
+        "heading": 126.84,
+        "pitch": 0.108,
+        "vfov": 35.08,
+        "zoom": 2.427739112744602,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 12.556974157638884
+      },
+      "captures": [
+        {
+          "version": "wear",
+          "sha256": "c16a7c76432384155d524512993ad54d89d6387c26672559778227cc46677161",
+          "elevation": 10.936974157638883,
+          "when": "2026-12-28T16:08:33.217Z",
+          "optics": "Optics",
+          "key": "2f4f1f4c87d9bfcf22890ac30630f8c519ae203fd38720e56b9a3f43957ffffd",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        },
+        {
+          "version": "region3",
+          "sha256": "bd84b1ff3f184cd107812070896d8edcb3bbaa345711bd3ec8c479c385c7ed5b",
+          "elevation": 10.936974157638883,
+          "when": "2026-12-28T16:16:02.075Z",
+          "optics": "Optics",
+          "key": "2f4f1f4c87d9bfcf22890ac30630f8c519ae203fd38720e56b9a3f43957ffffd",
+          "baseRevision": "188167de92b51a572c1525a7cf30075d4597ca69",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "observation": "The 2019 evidence shows a relocated pharmacy in place of the cycle shop visible in P075. The interior is estimated."
+      }
+    }
+  }
+}

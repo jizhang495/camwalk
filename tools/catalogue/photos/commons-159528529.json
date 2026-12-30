@@ -1,0 +1,53 @@
+{
+  "id": "commons-159528529",
+  "url": "https://commons.wikimedia.org/wiki/File:Mobile_World_-_Market_Hill_-_geograph.org.uk_-_7366673.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7366673"
+  ],
+  "page": 159528529,
+  "photographer": "Mr Ignavy",
+  "date": "2022-08-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "86c553268dce4ff49abb352145f776bb77d42d8ed16ab0d1e3cb39cf8888df6b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Mobile_World_-_Market_Hill_-_geograph.org.uk_-_7366673.jpg/960px-Mobile_World_-_Market_Hill_-_geograph.org.uk_-_7366673.jpg",
+  "width": 960,
+  "height": 1161,
+  "views": {
+    "heldout-100/h-m08-support-2": {
+      "name": "Market Hill",
+      "targets": [
+        "w1212634134"
+      ],
+      "cameraBlock": "B516",
+      "note": "Supporting citation for Market Hill (h-m08). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-m08",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [130.98,-159.93],
+        "view": [132.36,-149.02],
+        "heading": 172.79,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.4204397141933445
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "830c8852d9f314a35c8f77e277b169b545d7a8b64271b3238e526acee560ea8b",
+          "elevation": 3.8004397141933444,
+          "when": "2026-12-27T18:45:04.175Z"
+        }
+      ]
+    }
+  }
+}

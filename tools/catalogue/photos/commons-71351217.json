@@ -1,0 +1,70 @@
+{
+  "id": "commons-71351217",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Senate_House_Passage_-_View_ENE_along_Senate_House_on_Gonville_%26_Caius_College_1876_Alfred_Waterhouse_-_Stephen_Hawking_was_a_fellow_of_this_College.jpg",
+  "page": 71351217,
+  "photographer": "Txllxt TxllxT",
+  "date": "2010-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "dateSource": "original",
+  "dateOriginal": "2010-09-12 15:55:11",
+  "credit": "Own work",
+  "sha256": "0ccb6c9a9b449b21d826f091d62e2f032ace90728268e68f6b1c4661e517b29d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Cambridge_-_Senate_House_Passage_-_View_ENE_along_Senate_House_on_Gonville_%26_Caius_College_1876_Alfred_Waterhouse_-_Stephen_Hawking_was_a_fellow_of_this_College.jpg/960px-thumbnail.jpg",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "heldout-100/h-n08": {
+      "name": "Senate House Passage",
+      "targets": [
+        "w3993019"
+      ],
+      "cameraBlock": "B504-07",
+      "note": "Close comparison. Both look east between the Caius boundary wall and Senate House towards the white frontage across the street. The photograph looks higher and shows more of the projecting stone bay. The photograph exposes for bright sky and sun on the far stonework, leaving the passage in deep shade. Compare the cobbles with the flags beside them, as absolute brightness is unreliable.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-16.31,-179.3],
+        "view": [-5.32,-179.87],
+        "heading": 87.03,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.489441962242126
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "5d14bb91dbb4c26649460095a0042cb3187c890893310b6bcc85579707bfcdad",
+          "elevation": 3.869441962242126,
+          "when": "2026-12-27T18:45:32.690Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The central flags and cobbled margins are recognisable, but the cobbles look flat and widely spaced. The left wall loses much of the irregular coursing and weathering, and the right plinth lacks iron railings. Pale Senate House stone and the warmer far bay read well. The game makes the left wall a cleaner red and the cobbles stand out more as pale, cool strips against the flags.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

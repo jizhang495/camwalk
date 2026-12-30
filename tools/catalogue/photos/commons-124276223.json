@@ -1,0 +1,321 @@
+{
+  "id": "commons-124276223",
+  "url": "https://commons.wikimedia.org/wiki/File:Leys_School_-_geograph.org.uk_-_3922385.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3922385"
+  ],
+  "page": 124276223,
+  "photographer": "N Chadwick",
+  "date": "2014-01-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "16cbfe10745885a12b39b86dd6de9fccb21d525fe536326b62d7c0a4935e4b8c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Leys_School_-_geograph.org.uk_-_3922385.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "landmarks/p070": {
+      "name": "Leys School",
+      "targets": [
+        "w1225898926",
+        "w675071604"
+      ],
+      "cameraBlock": "B624-02",
+      "status": "Photo reference",
+      "reference": "p070",
+      "fit": "close",
+      "note": "Narrow the field and turn towards the left end of Kelvin House so the hipped roof and lower right wing fill the photographed width. The projecting central bay may still differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [190.5,724.4],
+        "view": [187.67153927529836,735.0301368725346],
+        "heading": 194.9,
+        "pitch": 0.118,
+        "vfov": 42.4,
+        "zoom": 1.9782870783514293,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 5.542183374762536
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "7e406c0867695dea615d7297a1621f02c7b5679c2699898ea95119e445327c55",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T18:25:14.590Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "430ecd1b41869914297ac0346b0e72cf884bd3f0d5c07162de13a2bb114ec9fe",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T18:34:06.224Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "f52589303056c46a5aa419272e7b3d3ac69759f213a7556ce85d82e50ed178ed",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T18:42:11.071Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "e993a3c32618c1fae4ec98dcebe69718d1ac744275722ea0d3304d600abd197f",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T19:00:15.478Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "8d107f60ec69672371b0f7bcf5d7a39be2152758ea7ff8140ba375661a4e7454",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T19:10:45.271Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "7fdab2904448a7b3fa5622755396a5e60347979808301228a0651dd5a56e1867",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T21:10:21.302Z"
+        }
+      ],
+      "review": {
+        "observation": "land9 preservation review. N Chadwick, 2014-01-12. Behind the new railings, the hedge has become a row of isolated triangular tufts. The earlier low continuous silhouette better fits the clipped growth in the photo. Overlap the plants at the base and vary the top subtly. Keep the open ironwork, cars and window corrections. January foliage makes a precise colour comparison unreliable.\nLand9, 1× and 4× confirm the left branches enter the frame and the narrow tree leaves more of the window bars visible. Open ironwork and planted stems now extend to the plinth. There is no visible gap between the walk and the railing. The line follows the kerb. Summer leaves are more upright and greener than the bare January planting and the road catches more direct light. Further adjustments have limited support in this single winter view."
+      }
+    },
+    "landmarks/p070-1x": {
+      "name": "Leys School",
+      "targets": [
+        "w1225898926",
+        "w675071604"
+      ],
+      "cameraBlock": "B624-02",
+      "status": "Walking control",
+      "reference": "p070",
+      "fit": "close",
+      "note": "Narrow the field and turn towards the left end of Kelvin House so the hipped roof and lower right wing fill the photographed width. The projecting central bay may still differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [190.5,724.4],
+        "view": [187.67153927529836,735.0301368725346],
+        "heading": 194.9,
+        "pitch": 0.118,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.542183374762536
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f617bc2f7a1454f6d8252acc9601671baa5deb5189bf1c26cf331d9c742ac79d",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T18:27:18.501Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "097134766cc47a8296eccda774a7bf8679ae741b051967622193dc234c566d36",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T18:34:07.021Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "d2fd414c37aa34f15aa0f1b945b85febd72eb30e569f871de4d95e141f799772",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T18:42:11.886Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "1818caae86a89970406425490fe748e29d3fa7749085cc61842d02b4004018ca",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T19:00:16.211Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "1cd9605523dd61986c64e06ca3ae075e404d46a30ffb93b277ecf0573d0e7654",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T19:10:55.417Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "cb3e577f310d488a6ec73a9fc88dcf8fb91cfce88cbbc30b5f901eae1c32c170",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T21:10:22.071Z"
+        }
+      ]
+    },
+    "landmarks/p070-4x": {
+      "name": "Leys School",
+      "targets": [
+        "w1225898926",
+        "w675071604"
+      ],
+      "cameraBlock": "B624-02",
+      "status": "Zoom control",
+      "reference": "p070",
+      "fit": "close",
+      "note": "Narrow the field and turn towards the left end of Kelvin House so the hipped roof and lower right wing fill the photographed width. The projecting central bay may still differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [190.5,724.4],
+        "view": [187.67153927529836,735.0301368725346],
+        "heading": 194.9,
+        "pitch": 0.118,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.542183374762536
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "9d95fabba9620bb67eb290776543fd9a167aa9f56c79e201ee098b34c2073805",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T18:27:19.178Z"
+        },
+        {
+          "version": "land3",
+          "sha256": "8e96a9e3d646222cd2181551cda429f3af205e54f3f1db00cab6c4e13022ce53",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T18:34:07.696Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "6ee7e2eb02b06be8b6bd6263c380412f0b1c3dd716712e6d8d2b34415f853b47",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T18:42:12.570Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "98bec3ea8d95304efa913c14dcee8a64bf296b28977f35042ee3e93b847c0b7a",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T19:00:26.602Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "fe06d41544030b0f37f07b092c6f84adb8af0c95144e5a2a49d0cb7a05d6a8ec",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T19:10:56.079Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "99a34785b5d838b230233bf1ac685680c4b88541441e5f2e2ad1664d5c616eae",
+          "elevation": 3.922183374762536,
+          "at": "2026-12-28T21:10:22.920Z"
+        }
+      ]
+    },
+    "photo-first/p070": {
+      "name": "Leys School",
+      "targets": [
+        "w675071604",
+        "w1225898926"
+      ],
+      "cameraBlock": "B624-02",
+      "fit": "close",
+      "note": "Narrow the field and turn towards the left end of Kelvin House so the hipped roof and lower right wing fill the photographed width. The projecting central bay may still differ.",
+      "crop": "contain",
+      "alignment": "The hipped roof, projecting Kelvin House bay, narrow horizontal windows and plainer right wing align. The game shows slightly more of the left end.",
+      "light": "The bright January 2014 sky and pale reflective roof suggest glare or surface moisture. The game puts the facade in deep shade and lights the road. Roof tint is uncertain.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 42
+      },
+      "camera": {
+        "pos": [190.5,724.4],
+        "view": [187.67153927529836,735.0301368725346],
+        "heading": 194.9,
+        "pitch": 0.118,
+        "vfov": 42.4,
+        "zoom": 1.9782870783514293,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 5.542183374762536
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "5544bca69ae539107d328df96d0e452f952e336f4ac69048b61ac21e83ea06c9",
+          "elevation": 3.922183374762536,
+          "when": "2026-12-27T22:07:39.625Z",
+          "optics": "Optics",
+          "key": "56e4ebf06df756aa58c0724dc05c174d0544ef8d0d396585170300459e041fd0",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "156724cadf60059389efcd8613d4b2a5fdec8ba7dc841e2d09a8c59c7298d057",
+          "elevation": 3.922183374762536,
+          "when": "2026-12-28T00:53:03.353Z",
+          "optics": "Optics",
+          "key": "56e4ebf06df756aa58c0724dc05c174d0544ef8d0d396585170300459e041fd0",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "5544bca69ae539107d328df96d0e452f952e336f4ac69048b61ac21e83ea06c9",
+          "elevation": 3.922183374762536,
+          "when": "2026-12-28T05:33:59.687Z",
+          "optics": "Optics",
+          "key": "56e4ebf06df756aa58c0724dc05c174d0544ef8d0d396585170300459e041fd0",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "156724cadf60059389efcd8613d4b2a5fdec8ba7dc841e2d09a8c59c7298d057",
+          "elevation": 3.922183374762536,
+          "when": "2026-12-28T06:18:10.884Z",
+          "optics": "Optics",
+          "key": "56e4ebf06df756aa58c0724dc05c174d0544ef8d0d396585170300459e041fd0",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The hipped roof, projecting Kelvin House bay, narrow horizontal windows and plainer right wing align. The game shows slightly more of the left end. The bright January 2014 sky and pale reflective roof suggest glare or surface moisture. The game puts the facade in deep shade and lights the road. Roof tint is uncertain. The coursed red brick, stone bands and small roof units are convincing. Mullions are simpler and the right wing has smaller openings. The walk appears smooth in the photo but has clear large slab joints in the game. The revised road still reads as fine asphalt, while large joints on the footway remain more conspicuous than in the photograph. Brick and stone are both darker, with ochre trim in place of pale cream. The right wing loses its lighter red distinction. The light pavement also contrasts too strongly with the wall. The cooler, darker road is closer to the photographed charcoal, but both shaded wings remain similarly dark red.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Differentiate the plainer right wing from the main range with a slightly lighter, more even red brick.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

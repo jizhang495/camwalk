@@ -1,0 +1,276 @@
+{
+  "id": "commons-163449605",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge,_St_John%27s_Street_-_geograph.org.uk_-_7534000.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7534000"
+  ],
+  "page": 163449605,
+  "photographer": "Michael Garlick",
+  "date": "2023-07-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0c89f030cb8987ac64a13de02687fbc5a319f31bc1f64f71d1c6890dcfb156af",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Cambridge%2C_St_John%27s_Street_-_geograph.org.uk_-_7534000.jpg/960px-Cambridge%2C_St_John%27s_Street_-_geograph.org.uk_-_7534000.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "architecture/johnsgate": {
+      "name": "St John’s College Great Gate, north return from St John’s Street",
+      "targets": [
+        "w158913878"
+      ],
+      "cameraBlock": "B471",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [56.15,-474.19],
+        "view": [50.13001785278402,-464.98349062091387],
+        "heading": 213.18,
+        "pitch": 0.1138,
+        "vfov": 21.74,
+        "zoom": 3.995939322737981,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.949603293363815
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "36645a7c7c0936c7dab8216b30074a346db201463230bcbc0fefa82599dc39d3",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T23:09:05.388Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "43eb331d3ed4300677e5ba1102722863f222d8ce6ff674fe92425e4be20cbe2f",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T23:14:07.890Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "70c871fc15c61c69c0b17704a53a26ef64602eae35abaeab4630a4a2ec27e277",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T23:34:53.266Z"
+        }
+      ],
+      "review": "johnsgate"
+    },
+    "landmarks/johnsgate": {
+      "name": "St John’s College Great Gate, north return from St John’s Street",
+      "targets": [
+        "w158913878"
+      ],
+      "cameraBlock": "B471",
+      "status": "Photo reference",
+      "reference": "johnsgate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [56.15,-474.19],
+        "view": [50.13001785278402,-464.98349062091387],
+        "heading": 213.18,
+        "pitch": 0.1138,
+        "vfov": 21.74,
+        "zoom": 3.995939322737981,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.949603293363815
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "61ffb26a8b7753bc759b643d4cb8f7fd4021ece479ec00be5734ab4d79a110fe",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T18:56:17.971Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "7e15ca278b78145b6d4c95ebc6339f8869344ca8fbc2519428a95fac96dfca9b",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T19:01:25.558Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "2cfe6da15c3a76e4f95e07865bbe04f30675dfe2ccd3045c1044a83fde81df2d",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T19:12:31.874Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "7a9e326e78c780d8df9a812cab7f0cee8d53866a9500b63ef9ad1b5211fbcd9c",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T19:33:10.879Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "38c3bde443eeac48261500734c1d0cf4902cd6d07922086e6eddd64cc0c6e81f",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T19:42:58.787Z"
+        }
+      ],
+      "review": {
+        "observation": "land12 preservation review. No clear introduced loss. Chimney, diapered brickwork, returned windows and signs now occupy positions visible in the photograph. The blank foreground pier was already present.\nThe game has a brighter sky and stronger shadows than Garlick’s overcast photograph. Window reflections and the amount of staining on the slate remain approximate. The front of the gate, corner towers, chapel, street furniture, traffic and shopfronts were outside this study."
+      }
+    },
+    "landmarks/johnsgate-1x": {
+      "name": "St John’s College Great Gate, north return from St John’s Street",
+      "targets": [
+        "w158913878"
+      ],
+      "cameraBlock": "B471",
+      "status": "Walking control",
+      "reference": "johnsgate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [56.15,-474.19],
+        "view": [50.13001785278402,-464.98349062091387],
+        "heading": 213.18,
+        "pitch": 0.1138,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.949603293363815
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "cf3788403540b973c46756b3f80122c582644b87a091568ef6faa079df23da6d",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T18:56:33.672Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "99338461a86d6a835b546fc1f9e548da846d80b58e84ff93463ddd98272006d6",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T19:01:26.741Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "4e2d352f66205f6929311407fecb3056bc6d8afab7c45ecfdfa18858bf3697b2",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T19:12:32.919Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "3f21b1b438949501a54e42d2e6bb9ebaf81d1b8f46d404aa317e1800d47e7e9f",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T19:33:11.884Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "1197fc4e7425b3734b69755a907f033b071aa2f4f514f6d52fa976dd8b0a4ba7",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T19:42:59.890Z"
+        }
+      ]
+    },
+    "landmarks/johnsgate-4x": {
+      "name": "St John’s College Great Gate, north return from St John’s Street",
+      "targets": [
+        "w158913878"
+      ],
+      "cameraBlock": "B471",
+      "status": "Zoom control",
+      "reference": "johnsgate",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [56.15,-474.19],
+        "view": [50.13001785278402,-464.98349062091387],
+        "heading": 213.18,
+        "pitch": 0.1138,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.949603293363815
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "8349173bb74cf88983f872a999db8234c0efc77c0af43887ca24fe432ecacca3",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T18:56:34.384Z"
+        },
+        {
+          "version": "land8",
+          "sha256": "d0149f5949f8185b465cac91325204d0027b635dd33071247af330ff7fe3fe24",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T19:01:38.443Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "eb100d5ed7e2c22896e166f7699506662f4a813f8b94bbe4b18b80beb81a597e",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T19:12:44.384Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "ebada8ae5dd6e34a967e3763961fbb9e5405300c325fa196df3b4dfa2a5e6e20",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T19:33:27.291Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "cc3622aca9fd459dfeadfb5413aad1619e376a5a4eb1f94cbcfb13d5ed111319",
+          "elevation": 3.3296032933638147,
+          "at": "2026-12-28T19:43:00.596Z"
+        }
+      ]
+    },
+    "heldout-100/h-n10": {
+      "name": "St John's Street",
+      "targets": [
+        "w169496345"
+      ],
+      "cameraBlock": "B471",
+      "note": "Close comparison. Both look south-southwest past the chapel to the chequered turret. The main photo crops tightly around the red brick range, and the wider views show the approach. The July photo shows wet paving in diffuse light. A dry backlit March view also puts the forecourt in shade, closer to the game.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [55.5,-469.98],
+        "view": [50.02,-460.44],
+        "heading": 209.87,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.944540016638801
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "b8fa5a1c934ff772baf771d5275e05c87153a48398e96e792d098a6b4ee1cba9",
+          "elevation": 3.3245400166388013,
+          "when": "2026-12-27T18:47:59.534Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The patterned turret and shopfronts read well, but the game leaves a blank brick end where the photo shows dark brick diamonds and stone-framed windows. The slab pavements look plausible, though the photos cannot resolve the exact road bond or roof courses at game scale. The cream chapel stone, white shop trim and blue-grey roof are plausible. The brick end lacks the lighter stone bands and the road looks more blue-purple than in the dry view.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

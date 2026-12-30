@@ -1,0 +1,72 @@
+{
+  "id": "commons-116662619",
+  "url": "https://commons.wikimedia.org/wiki/File:Cut_through_across_University_Farm_-_geograph.org.uk_-_3363506.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3363506"
+  ],
+  "page": 116662619,
+  "photographer": "Hugh Venables",
+  "date": "2013-03-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "b0e7c6f2419b4d994adfa745f6168e221df799cadefd057f8dc3766510706b01",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Cut_through_across_University_Farm_-_geograph.org.uk_-_3363506.jpg/960px-Cut_through_across_University_Farm_-_geograph.org.uk_-_3363506.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/r-n09": {
+      "name": "Five Acres",
+      "targets": [
+        "w1547981201"
+      ],
+      "cameraBlock": "B254",
+      "note": "No verified common surface. The game looks southeast along Five Acres. The photo looks along a tree-lined farm lane near the far end, with no identifiable view of this housing pair or its frontage. The March photo is overcast with bare branches and damp verges. The game shows a dry road and sun on the house fronts.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-1454.61,-1754.9],
+        "view": [-1446.27,-1747.73],
+        "heading": 130.69,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 18.425796661376953
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "277627584b3a77844dc125fd123a3407c4982d967c8b72cea89fb088490a13d2",
+          "elevation": 16.805796661376952,
+          "when": "2026-12-27T18:45:14.918Z"
+        }
+      ],
+      "review": {
+        "fit": "none",
+        "material": "unverified",
+        "colour": "unverified",
+        "observation": "The game shows a three-storey brick pair, block drives and a kerbed road. The older farm views predate the development and I could not locate a current photograph of these plots. The removed Plot 18 listing opens on a kitchen CGI, with no verified matching exterior. The pale buff brick, charcoal window frames and light grey road have no corresponding patches in the farm views.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "unverified",
+            "colour": "unverified"
+          }
+        }
+      }
+    }
+  }
+}

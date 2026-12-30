@@ -1,0 +1,232 @@
+{
+  "id": "commons-189752091",
+  "url": "https://commons.wikimedia.org/wiki/File:Fisher_house_Cambridge_Catholic_chaplaincy_02.jpg",
+  "page": 189752091,
+  "photographer": "Secretlondon",
+  "date": "2026-04-17 17:08:28",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "originalSize": [960,1280],
+  "sha256": "7e662167e85fd3b794f486e4439818729882b6eaa5d609f56228dc6b62fafc8c",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Fisher_house_Cambridge_Catholic_chaplaincy_02.jpg/960px-Fisher_house_Cambridge_Catholic_chaplaincy_02.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "finishes/f05": {
+      "name": "Fisher house Cambridge Catholic chaplaincy 02",
+      "targets": [
+        "w137152224",
+        "w225385032"
+      ],
+      "cameraBlock": "B548-U1",
+      "fit": "partial",
+      "note": "From the Guildhall Place end of Fisher Square, look almost north along the chapel. Match the projecting oriel at left, narrow link plaque just right of centre, chapel sign and blocked lower light. The near perspective and apparent vertical correction leave uncertainty around the corner of the two volumes, paving and tree.",
+      "archivePos": [191.013,-42.061],
+      "latitude": 52.204378,
+      "longitude": 0.120294,
+      "recordedHeading": "",
+      "geotagShiftMetres": 9.7,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [186.07,-50.41],
+        "view": [187.02297536950212,-61.368642157909996],
+        "heading": 4.97,
+        "pitch": 0.073,
+        "vfov": 73.05,
+        "zoom": 1.0360371798805965,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.899797518253328
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "2a0c72885c123baa630a0bb42ee015e93878c0b5f7276485b0c95214b3614f55",
+          "elevation": 4.279797518253328,
+          "at": "2026-12-29T01:30:09.047Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "43d3e6f3afca2bb285e6612aa007fc06fdf03c1d028003f13cb9ece3140e2ae3",
+          "elevation": 4.279797518253328,
+          "at": "2026-12-29T01:45:20.609Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "b12b38cb738821250d16c311ca94f17ac370469a95821886f37599e4dc5f7ea2",
+          "elevation": 4.279797518253328,
+          "at": "2026-12-29T02:00:36.146Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "ec0a7ceea7c6d6c586358650340465a220cf0527fb4792e07f1d8f4ca453862c",
+          "elevation": 4.279797518253328,
+          "at": "2026-12-29T02:19:57.463Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "c56fde8bc53bce6c44535434d7793391bb1fcd9abbdfde40bbf1cdfaa7ba4778",
+          "elevation": 4.279797518253328,
+          "at": "2026-12-29T02:37:57.160Z"
+        }
+      ],
+      "review": "f05"
+    },
+    "finishes/f05-4x": {
+      "name": "Fisher house Cambridge Catholic chaplaincy 02",
+      "targets": [
+        "w137152224",
+        "w225385032"
+      ],
+      "cameraBlock": "B548-U1",
+      "fit": "partial",
+      "note": "Walking camera, retargeted 4× detail. Same photograph for orientation only.",
+      "control": true,
+      "archivePos": [191.013,-42.061],
+      "latitude": 52.204378,
+      "longitude": 0.120294,
+      "recordedHeading": "",
+      "geotagShiftMetres": 9.7,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [186.07,-50.41],
+        "view": [185.68034951121183,-61.40309658361042],
+        "heading": 357.97,
+        "pitch": 0.114,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.899797518253328
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "369c873d2df839d328f0bacb71994e32552c1221a2bcb34e09a0da1ad54c9eff",
+          "elevation": 4.279797518253328,
+          "at": "2026-12-29T02:08:49.539Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "6d8a96451b60ccb027a8d7ec4b6c023727982404cbd07bf5f73e70cb5914f322",
+          "elevation": 4.279797518253328,
+          "at": "2026-12-29T02:11:50.682Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "fa220f2fb2aeff0d068ec76162731330eec6a0867c731da0fc8255ed1897d3e0",
+          "elevation": 4.279797518253328,
+          "at": "2026-12-29T02:19:56.092Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "fa220f2fb2aeff0d068ec76162731330eec6a0867c731da0fc8255ed1897d3e0",
+          "elevation": 4.279797518253328,
+          "at": "2026-12-29T02:37:55.707Z"
+        }
+      ],
+      "review": "f05-4x"
+    },
+    "finishes/ff-approach": {
+      "name": "Fisher house Cambridge Catholic chaplaincy 02",
+      "targets": [
+        "w137152224",
+        "w225385032"
+      ],
+      "cameraBlock": "B548",
+      "fit": "partial",
+      "note": "Walking control only. Actual Between the Lines approach and plinth. Original image for context.",
+      "control": true,
+      "archivePos": [191.013,-42.061],
+      "latitude": 52.204378,
+      "longitude": 0.120294,
+      "recordedHeading": "",
+      "geotagShiftMetres": 9.7,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [185.65,-49.35],
+        "view": [193.08573767750448,-41.24384152687969],
+        "heading": 137.47,
+        "pitch": -0.077,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.919672467708588
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "77bffeb947f53f55f9c019e993943e943843a8f3c11e71bd669af3eacb358c3c",
+          "elevation": 4.299672467708588,
+          "at": "2026-12-29T02:30:58.348Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "a6832fa337936919b70a19409ec5c0ed97dd1c6e6d582d0a2eee40b1e68a2a96",
+          "elevation": 4.299672467708588,
+          "at": "2026-12-29T02:33:07.911Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "eb4dc38e0a70bc2ffdd227725082687bed053ebc81b46e91e7a4b9baef5475f3",
+          "elevation": 4.299672467708588,
+          "at": "2026-12-29T02:38:22.561Z"
+        }
+      ],
+      "review": "f05-4x"
+    },
+    "finishes/ff-reverse": {
+      "name": "Fisher house Cambridge Catholic chaplaincy 02",
+      "targets": [
+        "w137152224",
+        "w225385032"
+      ],
+      "cameraBlock": "B548",
+      "fit": "partial",
+      "note": "Walking control only. Reverse, from the edge of the chapel approach. Original image for context.",
+      "control": true,
+      "archivePos": [191.013,-42.061],
+      "latitude": 52.204378,
+      "longitude": 0.120294,
+      "recordedHeading": "",
+      "geotagShiftMetres": 9.7,
+      "authoringOverlap": "No exact Geograph ID or filename match found in tools/buildings/sites or client/src/three. Related views may have informed existing work.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [199.502,-51.203],
+        "view": [189.10129566840752,-54.78424969902872],
+        "heading": 289,
+        "pitch": -0.08,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.300808408856389
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "580fe4349201b99adbcbfe126b3a103d802c15dfbc969cbecd07277b5d5d755d",
+          "elevation": 4.680808408856389,
+          "at": "2026-12-29T02:30:59.831Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "7825b724882a1e8d92e8e793049839108ddb9976a9c0085b5704f4406fcc926c",
+          "elevation": 4.680808408856389,
+          "at": "2026-12-29T02:33:10.816Z"
+        },
+        {
+          "version": "land116",
+          "sha256": "9396accfccae2a8dcad01c35c438a1085e172ce3e9d8ca32d092432896325f9a",
+          "elevation": 4.680808408856389,
+          "at": "2026-12-29T02:38:24.060Z"
+        }
+      ],
+      "review": "f05-4x"
+    }
+  }
+}

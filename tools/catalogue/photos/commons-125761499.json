@@ -1,0 +1,630 @@
+{
+  "id": "commons-125761499",
+  "url": "https://commons.wikimedia.org/wiki/File:Approaching_Lower_Park_Street_-_geograph.org.uk_-_4027559.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4027559"
+  ],
+  "page": 125761499,
+  "photographer": "Bill Boaden",
+  "date": "2014-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1b074284103457e325ca0d8fdd4fec00fe584f176f18ff3b539835573e1aff7a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Approaching_Lower_Park_Street_-_geograph.org.uk_-_4027559.jpg/1280px-Approaching_Lower_Park_Street_-_geograph.org.uk_-_4027559.jpg",
+  "width": 1280,
+  "height": 857,
+  "views": {
+    "landmarks/p023": {
+      "name": "Approaching Lower Park Street",
+      "targets": [
+        "w100417628",
+        "w100417624",
+        "w100417621",
+        "w100417619",
+        "w100417615",
+        "w100417611",
+        "w100417609",
+        "w100417605",
+        "w100417603",
+        "w100417636",
+        "w100417631",
+        "w100417584",
+        "w100417644",
+        "w100417642",
+        "w100417590",
+        "w100417647",
+        "w586622949"
+      ],
+      "cameraBlock": "B417",
+      "status": "Photo reference",
+      "reference": "p023",
+      "fit": "close",
+      "note": "Shift just onto the grass beside the path to Lower Park Street. Align the left path edge with the end of the terrace and follow the curve of the chimney row. The stream bank is indistinct in game.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [276.35,-727.75],
+        "view": [270.70104622736017,-718.31128603704],
+        "heading": 210.9,
+        "pitch": 0.006,
+        "vfov": 40.931,
+        "zoom": 2.0560825988301916,
+        "viewSize": [1180,790],
+        "eyeHeight": 1.62,
+        "eyeY": 3.530311785787342
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "66c69f02c0dbadbb362049377c4fcd85d61e4fd9c0ae9098311bf153e2c4813a",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T18:58:44.314Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "5cdcca61d5fa0af893dfd891a08d34b1dfa6a0cac1614169112f127883ae74c7",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:09:04.940Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "d9a30f75025e962097b7be6533b21cb08bbb054350a8c0c2a7cc5e10d9d9688e",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:20:30.577Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "7e5aa6a63ef80d4d05d2a9f0926af62ac9dc04f75c4f8b9ff5460db9390017d1",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:35:08.133Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "e4fc5fbbe2e159a707bf2295a7eabf546776a2b9f7a1b274de4fd426769070d2",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:46:01.619Z"
+        }
+      ],
+      "review": {
+        "observation": "land12 preservation review. No clear loss. The formerly exposed terrace end is largely concealed in the photo too. Retain stream, canopy and lamp. The opposite lighting of path and terrace complicates hue comparisons.\nCompared the fitted capture and 1× and 4× frames with the 2014 original. The bright repeating strip has gone, the grass fringe is less prominent and the low shoots blend into the bank. A straight hard edge shows through in places, consistent with the documented concrete banks although the precise extent of cover is uncertain. The nearest shared sprays still read large at 4× and the reflection is less detailed than the photograph. The verge and terrace remain legible. No further local changes recommended for this batch."
+      }
+    },
+    "landmarks/ditch-reverse": {
+      "name": "Approaching Lower Park Street",
+      "targets": [
+        "w100417628",
+        "w100417624",
+        "w100417621",
+        "w100417619",
+        "w100417615",
+        "w100417611",
+        "w100417609",
+        "w100417605",
+        "w100417603",
+        "w100417636",
+        "w100417631",
+        "w100417584",
+        "w100417644",
+        "w100417642",
+        "w100417590",
+        "w100417647",
+        "w586622949"
+      ],
+      "cameraBlock": "B417",
+      "status": "Supporting angle",
+      "reference": "p023",
+      "fit": "close",
+      "note": "Supplementary street check, not the photo lens",
+      "optics": "Optics",
+      "camera": {
+        "pos": [248.13,-697.95],
+        "view": [256.4318053824505,-705.1666493188957],
+        "heading": 49,
+        "pitch": -0.08,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.4275281810760525
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "6e2803409caf2326f394a074803ece1041fb916a38f44a1a33b63cb9f9889a1a",
+          "elevation": 1.8075281810760524,
+          "at": "2026-12-28T19:07:52.994Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "0b7fab7c007121f42fcb97f0482119d48bd01794c1c227422f13ddee6682a35e",
+          "elevation": 1.8075281810760524,
+          "at": "2026-12-28T19:09:05.749Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "60e0d4eebe06ea2f2375179d5bf1a658ad0da19c6bdcac6d360a129d63c7eee2",
+          "elevation": 1.8075281810760524,
+          "at": "2026-12-28T19:20:42.196Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "a583b311c8bf9f0f168e74a05d1d82c10ee72ff18b1ac2777164aef6912a199c",
+          "elevation": 1.8075281810760524,
+          "at": "2026-12-28T19:35:24.536Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "5422db6bfde3b18e8615a492b71d33473eda0cdf18d254db9d7a8c0e84fe92e4",
+          "elevation": 1.8075281810760524,
+          "at": "2026-12-28T19:46:19.136Z"
+        }
+      ]
+    },
+    "landmarks/ditch-path": {
+      "name": "Approaching Lower Park Street",
+      "targets": [
+        "w100417628",
+        "w100417624",
+        "w100417621",
+        "w100417619",
+        "w100417615",
+        "w100417611",
+        "w100417609",
+        "w100417605",
+        "w100417603",
+        "w100417636",
+        "w100417631",
+        "w100417584",
+        "w100417644",
+        "w100417642",
+        "w100417590",
+        "w100417647",
+        "w586622949"
+      ],
+      "cameraBlock": "B417",
+      "status": "Supporting angle",
+      "reference": "p023",
+      "fit": "close",
+      "note": "Supplementary street check, not the photo lens",
+      "optics": "Optics",
+      "camera": {
+        "pos": [272.99,-726.69],
+        "view": [267.8258128093552,-716.9775764785519],
+        "heading": 208,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.4529365539550723
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "5dce6cc9126c05e6629709a87272afd52d3f8adc9c8def2f17c8b37eef822706",
+          "elevation": 1.8329365539550722,
+          "at": "2026-12-28T19:07:54.349Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "f221914d0f7c354d15633606c01dc33ed54a3e02b42f1b2b6ded39e353d5a470",
+          "elevation": 1.8329365539550722,
+          "at": "2026-12-28T19:09:06.501Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "89558090bb5a3ee2f13a072aee9ebd47f89a15d9aaa22dc67a6aa4b036ac212a",
+          "elevation": 1.8329365539550722,
+          "at": "2026-12-28T19:20:43.401Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "bdf7b5ffc734b6fd8feda3fb2d5d25c222550895073e9aa1f7969f19a4ea8518",
+          "elevation": 1.8329365539550722,
+          "at": "2026-12-28T19:35:25.452Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "bce9266fb167b18b5ce968d4c0ef347ca9adf84d66b36d1379fe1bdc6ec45cff",
+          "elevation": 1.8329365539550722,
+          "at": "2026-12-28T19:46:20.075Z"
+        }
+      ]
+    },
+    "landmarks/ditch-far": {
+      "name": "Approaching Lower Park Street",
+      "targets": [
+        "w100417628",
+        "w100417624",
+        "w100417621",
+        "w100417619",
+        "w100417615",
+        "w100417611",
+        "w100417609",
+        "w100417605",
+        "w100417603",
+        "w100417636",
+        "w100417631",
+        "w100417584",
+        "w100417644",
+        "w100417642",
+        "w100417590",
+        "w100417647",
+        "w586622949"
+      ],
+      "cameraBlock": "B417",
+      "status": "Supporting angle",
+      "reference": "p023",
+      "fit": "close",
+      "note": "Supplementary street check, not the photo lens",
+      "optics": "Optics",
+      "camera": {
+        "pos": [297.98,-757.96],
+        "view": [306.9906724871789,-764.2693407998615],
+        "heading": 55,
+        "pitch": -0.15,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.420252629816532
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4a7820f6eefb2e3dd58d5fcaeb79a3a3c83947246ad80920881caabf7231dfef",
+          "elevation": 1.8002526298165318,
+          "at": "2026-12-28T19:07:55.396Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "0e12856c58eff433bf0208f99f7e5433ea8cea3cc2113f3fc869d32e763b9f68",
+          "elevation": 1.8002526298165318,
+          "at": "2026-12-28T19:09:17.239Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "b70f668889a81b37574b158a5816ee78d990f793f0b9d764f440ec9524917605",
+          "elevation": 1.8002526298165318,
+          "at": "2026-12-28T19:20:44.437Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "ec91a2cb5e3cdad0458684e3492ee820679b71c55ad6d9f292ea35c516e827b8",
+          "elevation": 1.8002526298165318,
+          "at": "2026-12-28T19:35:39.415Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "ca4ed7c7ef98c5c05abfd2c30ab154bc560841da10a13f68973d9bd9f54e3e36",
+          "elevation": 1.8002526298165318,
+          "at": "2026-12-28T19:46:33.564Z"
+        }
+      ]
+    },
+    "landmarks/park-terrace": {
+      "name": "Approaching Lower Park Street",
+      "targets": [
+        "w100417628",
+        "w100417624",
+        "w100417621",
+        "w100417619",
+        "w100417615",
+        "w100417611",
+        "w100417609",
+        "w100417605",
+        "w100417603",
+        "w100417636",
+        "w100417631",
+        "w100417584",
+        "w100417644",
+        "w100417642",
+        "w100417590",
+        "w100417647",
+        "w586622949"
+      ],
+      "cameraBlock": "B448",
+      "status": "Supporting angle",
+      "reference": "p023",
+      "fit": "close",
+      "note": "Supplementary street check, not the photo lens",
+      "optics": "Optics",
+      "camera": {
+        "pos": [230.6,-680.4],
+        "view": [240.18733090837003,-675.0071263640418],
+        "heading": 119.35775354279127,
+        "pitch": 0.125,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.3881231197714796
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fa5e44414e1eeb23399f698456544ba1d5121f591259966f2c48c3818734ee9a",
+          "elevation": 1.7681231197714795,
+          "at": "2026-12-28T19:08:06.501Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "3561ca0c84c3549eb45e1d6cd9946332e5165702370c67ba6b70454ae9cb9573",
+          "elevation": 1.7681231197714795,
+          "at": "2026-12-28T19:09:18.426Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "6cdba47f1b19d7fb07d6065674e8ab851223b546b042bc2ebe6ff7bd217e9e2f",
+          "elevation": 1.7681231197714795,
+          "at": "2026-12-28T19:20:56.900Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "885a8fedcd494f6a5cb2ef3e7ea9761f4a8467efec515dd4dbe6a476eb29b57d",
+          "elevation": 1.7681231197714795,
+          "at": "2026-12-28T19:35:40.656Z"
+        }
+      ],
+      "review": {
+        "observation": "Red-dominant pixels around the first few low stacks (x674 y299, 57 × 14, red minus green >21 and red minus blue >26) rose from 137 to 219. Their average changed from 111/77/69 to 137/96/87. The pots are distinct at zoom without duplicating the stack against the sky."
+      }
+    },
+    "landmarks/p023-1x": {
+      "name": "Approaching Lower Park Street",
+      "targets": [
+        "w100417628",
+        "w100417624",
+        "w100417621",
+        "w100417619",
+        "w100417615",
+        "w100417611",
+        "w100417609",
+        "w100417605",
+        "w100417603",
+        "w100417636",
+        "w100417631",
+        "w100417584",
+        "w100417644",
+        "w100417642",
+        "w100417590",
+        "w100417647",
+        "w586622949"
+      ],
+      "cameraBlock": "B417",
+      "status": "Walking control",
+      "reference": "p023",
+      "fit": "close",
+      "note": "Shift just onto the grass beside the path to Lower Park Street. Align the left path edge with the end of the terrace and follow the curve of the chimney row. The stream bank is indistinct in game.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [276.35,-727.75],
+        "view": [270.70104622736017,-718.31128603704],
+        "heading": 210.9,
+        "pitch": 0.006,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.530311785787342
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "4094d5204e1309336c338dfc1e852f45fc4cc52312aa5d29147afae28d6bf2fd",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:08:07.473Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "dcc829baed50e52365acdca654006d34fffa342db12954c451dcd70f3e39b580",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:09:19.506Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "a6c4ac86452b11d5e46c52507813a3793b6f2c8ad1dd3d95581079aa6ef0bc2a",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:20:59.956Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "570d5960bae29860910b558f195702016ce86cc5b3e836547978615838d9787b",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:35:09.094Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "955e1251cb17721b146e8cc84e22491a9d846dc613c1ced856c401846c5d5d7f",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:46:03.308Z"
+        }
+      ]
+    },
+    "landmarks/p023-4x": {
+      "name": "Approaching Lower Park Street",
+      "targets": [
+        "w100417628",
+        "w100417624",
+        "w100417621",
+        "w100417619",
+        "w100417615",
+        "w100417611",
+        "w100417609",
+        "w100417605",
+        "w100417603",
+        "w100417636",
+        "w100417631",
+        "w100417584",
+        "w100417644",
+        "w100417642",
+        "w100417590",
+        "w100417647",
+        "w586622949"
+      ],
+      "cameraBlock": "B417",
+      "status": "Zoom control",
+      "reference": "p023",
+      "fit": "close",
+      "note": "Shift just onto the grass beside the path to Lower Park Street. Align the left path edge with the end of the terrace and follow the curve of the chimney row. The stream bank is indistinct in game.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [276.35,-727.75],
+        "view": [270.70104622736017,-718.31128603704],
+        "heading": 210.9,
+        "pitch": 0.006,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 3.530311785787342
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f5074d0a8f2ba6d89a34dbedb7f1781d8b7aff39abb38a0c2c9f0d65688347d2",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:08:08.158Z"
+        },
+        {
+          "version": "land9",
+          "sha256": "e55d8baac4481692cf6baf50a82952f50cd4b3b7feac34d47cb9865cbfcbfa60",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:09:31.136Z"
+        },
+        {
+          "version": "land10",
+          "sha256": "68b0e6ad27d4262c8b76d926339cacbd0b20b6088de5b97ff50ed490807e7d21",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:21:00.697Z"
+        },
+        {
+          "version": "land11",
+          "sha256": "d750f50342bd5a1986e1bed8ab50e38ebcbb9ba17dc8d753f4c172b40e0cf2ff",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:35:23.793Z"
+        },
+        {
+          "version": "land12",
+          "sha256": "0f2d4c4951203e73e03fd82dda011eafe6e41f3d54d4aad9c46a2f84f80ac8c3",
+          "elevation": 1.910311785787342,
+          "at": "2026-12-28T19:46:18.407Z"
+        }
+      ]
+    },
+    "photo-first/p023": {
+      "name": "Approaching Lower Park Street",
+      "targets": [
+        "w586622949",
+        "w3992980",
+        "w27370199"
+      ],
+      "cameraBlock": "B417",
+      "fit": "close",
+      "note": "Shift just onto the grass beside the path to Lower Park Street. Align the left path edge with the end of the terrace and follow the curve of the chimney row. The stream bank is indistinct in game.",
+      "crop": "contain",
+      "alignment": "The path leads into the same curved row of chimneys and tall narrow windows. More of the end wall is exposed in game where the wooded stream bank is indistinct.",
+      "light": "The May 2014 photograph has a violet cast in shade and bright light on the terrace. The game puts the street frontage in shade and the near path in sun.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 56
+      },
+      "camera": {
+        "pos": [276.35,-727.75],
+        "view": [270.70104622736017,-718.31128603704],
+        "heading": 210.9,
+        "pitch": 0.006,
+        "vfov": 40.931,
+        "zoom": 2.0560825988301916,
+        "viewSize": [1180,790],
+        "eyeHeight": 1.62,
+        "eyeY": 3.530311785787342
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "7fce5875097b54c87d25909d68017efa2cd84ae9faca360ea907f79a4103a148",
+          "elevation": 1.910311785787342,
+          "when": "2026-12-27T21:56:06.980Z",
+          "optics": "Optics",
+          "key": "7da9d698b49d0f3ae1c724c076b626d6b1ced6fa419725ebfca281b2c2dda879",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "5a31418a08915e81fa857d9d6ad7493011af41bf3e84bf550abc0d13c31267e9",
+          "elevation": 1.910311785787342,
+          "when": "2026-12-28T00:51:12.102Z",
+          "optics": "Optics",
+          "key": "7da9d698b49d0f3ae1c724c076b626d6b1ced6fa419725ebfca281b2c2dda879",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "3016fdad3a1039630af9ea730a2d774de2e45b7f260a214246c92fb39bcc16a5",
+          "elevation": 1.910311785787342,
+          "when": "2026-12-28T05:32:08.724Z",
+          "optics": "Optics",
+          "key": "7da9d698b49d0f3ae1c724c076b626d6b1ced6fa419725ebfca281b2c2dda879",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "f9adf060c7436af987de805c2aa1e25ff582498533057ed2f46c65f600fffa99",
+          "elevation": 1.910311785787342,
+          "when": "2026-12-28T06:16:18.842Z",
+          "optics": "Optics",
+          "key": "7da9d698b49d0f3ae1c724c076b626d6b1ced6fa419725ebfca281b2c2dda879",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The path leads into the same curved row of chimneys and tall narrow windows. More of the end wall is exposed in game where the wooded stream bank is indistinct. The May 2014 photograph has a violet cast in shade and bright light on the terrace. The game puts the street frontage in shade and the near path in sun. The brick row and repeated dark roof slopes with chimney pots are credible at this distance. Both paths have a fine continuous surface, but the grassy edge is ruler-straight and the dark reflective channel reads as open lawn. The revised path retains a fine continuous surface but still meets a straight grass edge with no sign of the wooded stream bank. The roofs retain their dark neutral tone. Brick looks yellower and the path much paler than the muted reddish surface in the photo. Shade limits the exact hue comparison, but the dark band beside the grass is lost. The darker path is closer in value but remains neutral grey beside the violet shaded path and lacks the dark strip of water.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "mixed",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "mixed",
+            "mismatch"
+          ]
+        },
+        "priority": "Restore the narrow reflective stream and leafy bank alongside the path, retaining the grass strip next to the paving.",
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

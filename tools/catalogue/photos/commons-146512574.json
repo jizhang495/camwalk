@@ -1,0 +1,108 @@
+{
+  "id": "commons-146512574",
+  "url": "https://commons.wikimedia.org/wiki/File:New_Library,_Magdalene_College_2024-03-14_(1).jpg",
+  "page": 146512574,
+  "photographer": "The wub",
+  "date": "2024-03-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "51e392b2aacdb3ed4b02336293a315d62912b35f24f9638dd671ea23a477c430",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/New_Library%2C_Magdalene_College_2024-03-14_%281%29.jpg/1280px-New_Library%2C_Magdalene_College_2024-03-14_%281%29.jpg",
+  "width": 1280,
+  "height": 854,
+  "views": {
+    "cambridgewalks/jx02": {
+      "name": "Magdalene College, New Library from Fellows’ Garden",
+      "targets": [
+        "w1204142218",
+        "w137975130"
+      ],
+      "cameraBlock": "B411-01",
+      "note": "West-northwest across the Fellows’ Garden lawn, about 31 m east-southeast of the archive tag. Match the entrance corner, end study, three interior oriels and four tall paired flues. Existing model and yew cite this photograph. The mapped plan compresses the building in both axes, the north doors meet rising ground and the yew may clip at left. Adjusted pitch up by 0.024 rad before capture to account for the camera and foundation levels decoded from the terrain grid.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-23.04,-777.45],
+        "view": [-33.725674765283834,-780.0608149705746],
+        "heading": 283.73,
+        "pitch": 0.15547,
+        "vfov": 26.83,
+        "zoom": 3.217165273838479,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 2.6195307492092237
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "efa1299119e41581ca1fde4d5417a4fc950cc9ac1c0dea41103c946429cc9d16",
+          "elevation": 0.9995307492092236,
+          "at": "2026-12-29T09:14:15.568Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "56f263c6b92f0e84b5639cefb10e8e43a711961b2ac63ded7f02afe31f378a70",
+          "elevation": 0.9995307492092236,
+          "at": "2026-12-29T10:19:35.853Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 2.6195307492092237
+        },
+        {
+          "version": "land142",
+          "sha256": "413f3f8f30a22a62abc102e8118e82a80c5e3d235f53b38a15c94b1726717909",
+          "elevation": 0.9995307492092236,
+          "at": "2026-12-29T10:31:58.682Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 2.6195307492092237
+        }
+      ],
+      "review": "jx02"
+    },
+    "cambridgewalks/jx02-4x": {
+      "name": "Magdalene College, New Library from Fellows’ Garden, corner, first oriel and paired flues, 4×",
+      "targets": [
+        "w1204142218",
+        "w137975130"
+      ],
+      "cameraBlock": "B411-01",
+      "note": "Same source, aimed near (815,431). Check zinc gable seams, wood lining, soldier bands, recessed blinds, door feet and flue openings. The original framing already uses a narrow lens so the 4× control crops only modestly. Adjusted pitch up by 0.024 rad before capture to account for the camera and foundation levels decoded from the terrain grid.",
+      "parent": "jx02",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-23.04,-777.45],
+        "view": [-33.417997523157794,-781.0965281308844],
+        "heading": 289.36,
+        "pitch": 0.15265,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 2.6195307492092237
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "c9560c16de8b37637b904df8fa4927cb2cf6d8738bb5dbab98c3aeba92acc219",
+          "elevation": 0.9995307492092236,
+          "at": "2026-12-29T09:14:29.947Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "ec2e777dec6392962e049b9e14f24975f1c5d613340ebeb55c2513e893375e02",
+          "elevation": 0.9995307492092236,
+          "at": "2026-12-29T10:19:36.797Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 2.6195307492092237
+        },
+        {
+          "version": "land142",
+          "sha256": "b04589b7b0d430cb1eaf242c831b2b7df69c05218cf6877a341950373bc06fa1",
+          "elevation": 0.9995307492092236,
+          "at": "2026-12-29T10:31:59.645Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 2.6195307492092237
+        }
+      ],
+      "review": "jx02"
+    }
+  }
+}

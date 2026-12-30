@@ -1,0 +1,72 @@
+{
+  "id": "commons-13776505",
+  "url": "https://commons.wikimedia.org/wiki/File:Brooklands_Court_-_geograph.org.uk_-_1079337.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1079337"
+  ],
+  "page": 13776505,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-10-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "From geograph.org.uk",
+  "sha256": "0d51ee77ae0751b1574979ad5b16f925aa08ca7874d20f75f548975eb02d8d0f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/03/Brooklands_Court_-_geograph.org.uk_-_1079337.jpg",
+  "width": 640,
+  "height": 476,
+  "views": {
+    "heldout-100/r-s05": {
+      "name": "Brooklands Court cycle path",
+      "targets": [
+        "w1113730544"
+      ],
+      "cameraBlock": "B759-U9",
+      "note": "Partial overlap. Looking north across Brooklands Avenue, the small square windows and low wing identify Brooklands Court on the left of the eastward game view. A second view from Aberdeen Avenue shows the balcony block on the right. October sun washes out part of the Court behind the tree. The balcony block appears under cloud in February and in shade in the game.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [678.73,1366.78],
+        "view": [689.57,1364.92],
+        "heading": 80.26,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.440025236220453
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "b9ef2bf9593a8855915c360f6f2180ab64b185f048d613a179d2e602eb7c6794",
+          "elevation": 6.820025236220453,
+          "when": "2026-12-27T18:47:33.192Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The light brick reads well, but the Court loses its red sill courses and arched porch. The asphalt is plausible, while the near Court footway gains distinct slab joints and loses its grassy kerb strip. The Court’s pale brick, red roof and grey road are close, though tile detail is unclear. The opposite balcony supports read brown against the photograph’s silvery grey and the glazing looks much darker.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "match"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

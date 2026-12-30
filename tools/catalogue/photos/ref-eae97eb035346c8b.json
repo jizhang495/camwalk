@@ -1,0 +1,57 @@
+{
+  "id": "ref-eae97eb035346c8b",
+  "url": "https://www.rightmove.co.uk/properties/174693254#/media?channel=RES_BUY",
+  "photographer": "Cooke Curtis & Co via Rightmove · photograph 1",
+  "date": "Listed 2026-04-20, photograph undated",
+  "views": {
+    "heldout-100/r-w24": {
+      "name": "Cockcroft Place",
+      "targets": [
+        "w3997931"
+      ],
+      "cameraBlock": "B469",
+      "note": "Partial overlap. The oblique garden view identifies the flats on the right by the paired balconies and full-height stair glazing. This source also informed the original model. The entrance panorama ends on Clarkson Road. Sun brightens the real garden wall around the balconies. Much of the game elevation sits in shade, so use the relation of brick to frames and glazing.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-843.84,-521.94],
+        "view": [-845.28,-511.03],
+        "heading": 187.52,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.682386556863785
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "844115fa66e4d611c38a4aacbd229129fa8fa33a4a9da879344bc6c111a0e6c6",
+          "elevation": 6.0623865568637845,
+          "when": "2026-12-27T18:45:45.897Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "mixed",
+        "colour": "match",
+        "observation": "The projecting balconies, brick courses and tall stair glazing read correctly. The wall is much more uniform and the reflections and distinct darker courses are weak. The estate road is outside the photo. Both show red-brown brick with warmer lintel courses and dark brown trim. The real wall looks brighter and the glass much lighter in the sun.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "match"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "unverified",
+            "colour": "unverified"
+          }
+        }
+      }
+    }
+  }
+}

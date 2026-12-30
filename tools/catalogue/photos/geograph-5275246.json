@@ -1,0 +1,735 @@
+{
+  "id": "geograph-5275246",
+  "url": "https://www.geograph.org.uk/photo/5275246",
+  "photographer": "Jim Barton",
+  "date": "2017-02-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "9a48d61a8a8a2fd3648e9aa26bc407af2d596639add266bbc6e0c715b840dd0f",
+  "repoPath": "client/public/free-school-lane/arch.jpg",
+  "width": 960,
+  "height": 639,
+  "views": {
+    "architecture/cavendish": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "fit": "estimated",
+      "note": "Temporary screen in 2017. See also the unobstructed 2005 sightline",
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [88.89900659999805,55.87774386108396],
+        "heading": 64.75,
+        "pitch": 0.2394,
+        "vfov": 68.78,
+        "zoom": 1.1210724858906613,
+        "viewSize": [960,639],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "1377afe49c4e899a355a839a1bfc1149c518a0c6535866fefcfc7bfaddd5c3da",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:04:38.932Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "26bf6d0461d2932877b154b4c35e14e7152e9b5673bab7c10471ed8a8587e58d",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:16:03.712Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "c7549ad751d7ecd70af73677643aff13afad29502b2fa60b71a4b1fb4a86758d",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:33:25.927Z"
+        }
+      ],
+      "review": "cavendish"
+    },
+    "architecture/cavendish-1x": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "fit": "estimated",
+      "note": "Temporary screen in 2017. See also the unobstructed 2005 sightline",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [88.89900659999805,55.87774386108396],
+        "heading": 64.75,
+        "pitch": 0.2394,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "e5a54feea7515548ec68b22a1c4d2cc37647291c9d9c0284a7525e0ada8dc6d0",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:04:50.764Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "561d03ceec733abdfb7d9d1a8de4a8ef325d69f278a7683667f3cc4d7a53d1ad",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-29T00:21:37.089Z"
+        }
+      ],
+      "review": "cavendish"
+    },
+    "architecture/cavendish-4x": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "fit": "estimated",
+      "note": "Temporary screen in 2017. See also the unobstructed 2005 sightline",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [88.89900659999805,55.87774386108396],
+        "heading": 64.75,
+        "pitch": 0.2394,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "8b965b3fc59850b40e5d1d2fdf801db48f34543531f2fe68d8524a48a3c52e55",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:04:51.695Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "8b965b3fc59850b40e5d1d2fdf801db48f34543531f2fe68d8524a48a3c52e55",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:16:13.914Z"
+        }
+      ],
+      "review": "cavendish"
+    },
+    "architecture/cavendish-carving": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [88.91125678912255,55.90380634980071],
+        "heading": 64.9,
+        "pitch": 0.66,
+        "vfov": 31,
+        "zoom": 2.766891731780487,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "084f57b27a51e0bc18326380e900d30ca8125cabd1eeff6091ab008f347e4ac7",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:05:06.842Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "139a39fd5983bbb1482c68fac461e6ac3891bc3ab12fbe484b78ee4568aae0b0",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:16:18.782Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "ebfd24aa8ebee722c2b54bf441586116d389d0957023d0d43307b12c0cde51a4",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:33:26.699Z"
+        }
+      ],
+      "review": "cavendish"
+    },
+    "architecture/cavendish-bay": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [89.91301125499841,61.47132359493045],
+        "heading": 94.7,
+        "pitch": 0.137,
+        "vfov": 45,
+        "zoom": 1.852491221153703,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "064a6896a66d8457cedc52c8eaa6296d0c286a621bb95e6e6694c9eac954066c",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:05:18.549Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "2ee3a486167d0a6dbae5ac4c1e366e1af2554228c6464d67596a0ed9daa92aa1",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:33:50.039Z"
+        }
+      ],
+      "review": "cavendish"
+    },
+    "architecture/cavendish-whole": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "fit": "estimated",
+      "note": "Camera inside wall. Use cavendish and cavendish-tall instead",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [77.11,61.65],
+        "view": [86.8224235214482,56.485812809355195],
+        "heading": 62,
+        "pitch": 0.556,
+        "vfov": 94,
+        "zoom": 0.7155439922909527,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.677310316562654
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "01ef6c939a3db8e20a217fa00645b9384c766fba62da4b3074456967fd026848",
+          "elevation": 5.057310316562654,
+          "at": "2026-12-28T23:05:19.715Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "01ef6c939a3db8e20a217fa00645b9384c766fba62da4b3074456967fd026848",
+          "elevation": 5.057310316562654,
+          "at": "2026-12-28T23:33:51.067Z"
+        }
+      ],
+      "review": "cavendish"
+    },
+    "architecture/cavendish-carving-motto": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "note": "Carving detail only. Use a normal standing eye as in the original.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [89.10899749119274,56.35161524112134],
+        "heading": 67.45,
+        "pitch": 0.637,
+        "vfov": 11.8,
+        "zoom": 7.425269775883222,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "00ad0a63ebebe7055d25411d90e50990a26a1c706c3503736b0a4fa393d22726",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:23:10.521Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "81981bf33c2d58bbb97b646c7d21b0aef411c0cada99cbf127289fb8891e43d2",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:33:51.767Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "81981bf33c2d58bbb97b646c7d21b0aef411c0cada99cbf127289fb8891e43d2",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-29T00:21:38.747Z"
+        }
+      ],
+      "review": "cavendish"
+    },
+    "finishes/cavendish": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "fit": "estimated",
+      "note": "Temporary screen in 2017. See also the unobstructed 2005 sightline",
+      "control": false,
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [88.89900659999805,55.87774386108396],
+        "heading": 64.75,
+        "pitch": 0.2394,
+        "vfov": 68.78,
+        "zoom": 1.1210724858906613,
+        "viewSize": [960,639],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "c7549ad751d7ecd70af73677643aff13afad29502b2fa60b71a4b1fb4a86758d",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-29T01:52:24.986Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "eba146645fa7301fae8e410875e8a5cdaafe39cdaa3d32dcfe247da371889926",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-29T01:56:34.939Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "c7549ad751d7ecd70af73677643aff13afad29502b2fa60b71a4b1fb4a86758d",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-29T02:07:56.392Z"
+        }
+      ],
+      "review": "cavendish"
+    },
+    "finishes/cavendish-bay": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "fit": "estimated",
+      "control": false,
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [89.91301125499841,61.47132359493045],
+        "heading": 94.7,
+        "pitch": 0.137,
+        "vfov": 45,
+        "zoom": 1.852491221153703,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "2ee3a486167d0a6dbae5ac4c1e366e1af2554228c6464d67596a0ed9daa92aa1",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-29T01:52:26.088Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "d04bd3a28611acd1433e0fc90ab4c13e6ac5c93975ed6dcb775d77e37e83354b",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-29T01:56:36.005Z"
+        },
+        {
+          "version": "land114",
+          "sha256": "2ee3a486167d0a6dbae5ac4c1e366e1af2554228c6464d67596a0ed9daa92aa1",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-29T02:07:57.450Z"
+        }
+      ],
+      "review": "cavendish"
+    },
+    "landmarks/cavendish": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "status": "Photo reference",
+      "reference": "cavendish",
+      "fit": "estimated",
+      "note": "Temporary screen in 2017. See also the unobstructed 2005 sightline",
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [88.89900659999805,55.87774386108396],
+        "heading": 64.75,
+        "pitch": 0.2394,
+        "vfov": 68.78,
+        "zoom": 1.1210724858906613,
+        "viewSize": [960,639],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "c2c2d04c84627f9ba3f55f1142146c59f4d9a52608bfeb3c82bbcb30a6d5dd50",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T19:59:36.876Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "f45ff26f7e92e5ec42e1cbcbb7b490fa0fc4b89ef933f443b4b74ec7a30cd450",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:04:39.616Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "5b04f11f588c282a9f4fdbf3190ab0502034dcb810a4f955dd1b5d082bfdb3bd",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:26:36.217Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "6cd0f003400e685dc2286785ae0067648203355c89f2d01a3b0f59d783bda2ac",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:44:24.100Z"
+        },
+        {
+          "version": "land18",
+          "sha256": "4c2be567e42baa2e16ce384c0e56bed8a867e9e198025e3807d72de223502c9b",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:51:41.065Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "1377afe49c4e899a355a839a1bfc1149c518a0c6535866fefcfc7bfaddd5c3da",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:55:25.323Z"
+        },
+        {
+          "version": "land23",
+          "sha256": "1377afe49c4e899a355a839a1bfc1149c518a0c6535866fefcfc7bfaddd5c3da",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T21:52:30.763Z"
+        }
+      ],
+      "review": {
+        "observation": "The first replacement simplified the arms, flower, glazing and paving. Follow-up work restored the carved shields and rose, profiles, deeper window returns, plinth staining and quieter setts. Small lettering and fine foliage still read better on the old projected photo. The 2017 site screen was temporary. The game uses an approximate unobstructed view towards the far wall, corroborated in 2005. Five repeated views had identical image hashes at land19 and land23."
+      }
+    },
+    "landmarks/cavendish-1x": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "status": "Walking control",
+      "reference": "cavendish",
+      "fit": "estimated",
+      "note": "Temporary screen in 2017. See also the unobstructed 2005 sightline",
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [88.89900659999805,55.87774386108396],
+        "heading": 64.75,
+        "pitch": 0.2394,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fb532cdaec21202999a13593b63c0a83a3b48edce9ceeb012d351d20b0cd9663",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T19:59:37.725Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "55602c6d82f25c4719fbd80cb9e7ced16af55c7022be33c30ea5da2c754399bb",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:04:40.657Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "f4eae17c2aa0c437566ffa1f97c6b76c071d59fce047d0dc2dbedff01db217ce",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:26:47.911Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "f371ad66f54727afbd3815a9499a77da1b0ce8c34eb3bb05293f702317f5abb0",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:44:24.930Z"
+        },
+        {
+          "version": "land18",
+          "sha256": "a66361cb3fc5a656620e1749d5b4a6c309be15c3ad50e75a825ee8ca83e5c6c8",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:51:41.980Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "e5a54feea7515548ec68b22a1c4d2cc37647291c9d9c0284a7525e0ada8dc6d0",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:55:26.379Z"
+        },
+        {
+          "version": "land23",
+          "sha256": "e5a54feea7515548ec68b22a1c4d2cc37647291c9d9c0284a7525e0ada8dc6d0",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T21:52:31.894Z"
+        }
+      ]
+    },
+    "landmarks/cavendish-4x": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "status": "Zoom control",
+      "reference": "cavendish",
+      "fit": "estimated",
+      "note": "Temporary screen in 2017. See also the unobstructed 2005 sightline",
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [88.89900659999805,55.87774386108396],
+        "heading": 64.75,
+        "pitch": 0.2394,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "ba7554453432cbdbe54441b6c637b8711019120b41e511fbe34c00d5e65b0c37",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T19:59:38.393Z"
+        },
+        {
+          "version": "land14",
+          "sha256": "dd1638d54efc96939ff4ca172bb8a21ccdfeafeb521db3cb7c0c3068825f1da6",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:04:41.708Z"
+        },
+        {
+          "version": "land15",
+          "sha256": "11fe5db550b264946608c0e921a38c86b9e17965d2fe6513cbfab1f61d692318",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:26:48.976Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "533e1b36b2c7dd32a92e1b9740e44f79bf47ea1f7b4eefcdd46a76ab54da638c",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:44:25.607Z"
+        },
+        {
+          "version": "land18",
+          "sha256": "8b965b3fc59850b40e5d1d2fdf801db48f34543531f2fe68d8524a48a3c52e55",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:51:42.688Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "8b965b3fc59850b40e5d1d2fdf801db48f34543531f2fe68d8524a48a3c52e55",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:55:27.278Z"
+        },
+        {
+          "version": "land23",
+          "sha256": "8b965b3fc59850b40e5d1d2fdf801db48f34543531f2fe68d8524a48a3c52e55",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T21:52:44.730Z"
+        }
+      ]
+    },
+    "landmarks/cavendish-carving": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "status": "Supporting angle",
+      "reference": "cavendish",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [88.91125678912255,55.90380634980071],
+        "heading": 64.9,
+        "pitch": 0.66,
+        "vfov": 31,
+        "zoom": 2.766891731780487,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "f522a31f636a161a0876d3fc5761882c627d573b4aff9b96c901d4d5e2a9118f",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:42:13.571Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "af1d10f5c915ccf4a6a393d7b9a7eb2ead9b6bca58758a87d98c4669159ddc54",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:45:12.538Z"
+        },
+        {
+          "version": "land18",
+          "sha256": "bf0bf6c056cd5c32dbd0567c6ac252bf452dc2e36da5d749c22ae6cef71971a9",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:51:54.875Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "084f57b27a51e0bc18326380e900d30ca8125cabd1eeff6091ab008f347e4ac7",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:55:38.911Z"
+        },
+        {
+          "version": "land23",
+          "sha256": "084f57b27a51e0bc18326380e900d30ca8125cabd1eeff6091ab008f347e4ac7",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T21:52:45.423Z"
+        }
+      ],
+      "review": {
+        "observation": "The first replacement simplified the arms, flower, glazing and paving. Follow-up work restored the carved shields and rose, profiles, deeper window returns, plinth staining and quieter setts. Small lettering and fine foliage still read better on the old projected photo. The 2017 site screen was temporary. The game uses an approximate unobstructed view towards the far wall, corroborated in 2005. Five repeated views had identical image hashes at land19 and land23."
+      }
+    },
+    "landmarks/cavendish-bay": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "status": "Supporting angle",
+      "reference": "cavendish",
+      "fit": "estimated",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [89.91301125499841,61.47132359493045],
+        "heading": 94.7,
+        "pitch": 0.137,
+        "vfov": 45,
+        "zoom": 1.852491221153703,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "0ee07e7b0a8809bdb6cef2c1fb2a3ebcb65edfd2494753372cb7ec6b96a79a63",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:42:14.542Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "4045c6ce2a7d5a74103df03b0316196a22a4cd47f95f7927f775d52cb78efded",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:45:13.323Z"
+        },
+        {
+          "version": "land18",
+          "sha256": "3a156f85a4e60270d57adaab98554c10e49a1fcca730d625820d94ba3a5cd3d5",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:51:55.675Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "064a6896a66d8457cedc52c8eaa6296d0c286a621bb95e6e6694c9eac954066c",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:55:39.905Z"
+        }
+      ]
+    },
+    "landmarks/cavendish-whole": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "status": "Excluded",
+      "reference": "cavendish",
+      "fit": "estimated",
+      "note": "Camera inside wall. Use cavendish and cavendish-tall instead",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [77.11,61.65],
+        "view": [86.8224235214482,56.485812809355195],
+        "heading": 62,
+        "pitch": 0.556,
+        "vfov": 94,
+        "zoom": 0.7155439922909527,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.677310316562654
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "01ef6c939a3db8e20a217fa00645b9384c766fba62da4b3074456967fd026848",
+          "elevation": 5.057310316562654,
+          "at": "2026-12-28T20:42:15.450Z"
+        },
+        {
+          "version": "land17",
+          "sha256": "01ef6c939a3db8e20a217fa00645b9384c766fba62da4b3074456967fd026848",
+          "elevation": 5.057310316562654,
+          "at": "2026-12-28T20:45:14.215Z"
+        }
+      ]
+    }
+  }
+}

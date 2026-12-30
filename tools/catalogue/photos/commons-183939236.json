@@ -1,0 +1,122 @@
+{
+  "id": "commons-183939236",
+  "url": "https://commons.wikimedia.org/wiki/File:Up_Blinco_Grove_-_geograph.org.uk_-_8233034.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8233034"
+  ],
+  "page": 183939236,
+  "photographer": "John Sutton",
+  "date": "2026-01-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "c380eb4967c65519308e93636e655b923dd3026008a88228d5de2133c78a7b15",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Up_Blinco_Grove_-_geograph.org.uk_-_8233034.jpg/960px-Up_Blinco_Grove_-_geograph.org.uk_-_8233034.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "courts/ct15": {
+      "name": "Up Blinco Grove",
+      "targets": [
+        "w3811741",
+        "w176973562",
+        "w172167295",
+        "w172167297",
+        "w172167264",
+        "w172167170"
+      ],
+      "cameraBlock": "B771",
+      "note": "West from the south edge of Blinco Grove just past Rock Road, 15.6 m from the unheaded pin. Fit the east gable, two dormers and the long north-side row towards the bend. The cropped yellow flank in front of the pair is tentative. This is segment 1, east of the en09 approach.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1673.75,2008.96],
+        "view": [1662.750868513758,2008.8217735612832],
+        "heading": 270.72,
+        "pitch": 0.0605,
+        "vfov": 27.35,
+        "zoom": 3.1536814118737087,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 8.4456662940979
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "c0b4307ebbda1bc729a8d74dc19448425da3d6961e94d7a1cdf56b4329e5b704",
+          "elevation": 6.825666294097901,
+          "at": "2026-12-29T05:25:32.646Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "225a9018fcfe82d5c6e0f4848caa9c9967697c1f7843bb4b40b003290b1ac1c7",
+          "elevation": 6.825666294097901,
+          "at": "2026-12-29T05:49:46.892Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 8.4456662940979
+        },
+        {
+          "version": "land130",
+          "sha256": "861ce0c2f5d2b4c5023088ff476c2909777092b77824d9cda464fd3f3180f074",
+          "elevation": 6.825666294097901,
+          "at": "2026-12-29T06:06:14.330Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 8.4456662940979
+        }
+      ],
+      "review": "ct15"
+    },
+    "courts/ct15-4x": {
+      "name": "Blinco Grove, east gable and paired dormers, 4×",
+      "targets": [
+        "w3811741",
+        "w176973562",
+        "w172167295",
+        "w172167297",
+        "w172167264",
+        "w172167170"
+      ],
+      "context": [
+        "w1491631866"
+      ],
+      "cameraBlock": "B771",
+      "note": "Same position as ct15. Centre the gabled pair by the entrance to w1491631866. Check the dormer cheeks, roof pitch, pale and red brick bands, hipped bay, lamp and pole against the winter photograph. The long terrace is intentionally cropped.",
+      "parent": "ct15",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1673.75,2008.96],
+        "view": [1662.8777314945103,2007.2885402952693],
+        "heading": 278.74,
+        "pitch": 0.0965,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 8.4456662940979
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "9fefd85f7e0cee3d329ef2e9af7fe88522a87c607b5818cdf841d1461a5cfe36",
+          "elevation": 6.825666294097901,
+          "at": "2026-12-29T05:25:49.037Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "8a0d15dabbd45e134d1a02df61fbfd921e4c175e1ddd60074da490e3e10401cf",
+          "elevation": 6.825666294097901,
+          "at": "2026-12-29T05:50:01.570Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 8.4456662940979
+        },
+        {
+          "version": "land130",
+          "sha256": "43bf7003418921dbf537895ed846c15e05df27b7c487ee841820bd8d13c86b23",
+          "elevation": 6.825666294097901,
+          "at": "2026-12-29T06:06:27.720Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 8.4456662940979
+        }
+      ],
+      "review": "ct15"
+    }
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "id": "commons-138302581",
+  "url": "https://commons.wikimedia.org/wiki/File:Fountain,_Market_Square_-_geograph.org.uk_-_5509403.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5509403"
+  ],
+  "page": 138302581,
+  "photographer": "N Chadwick",
+  "date": "2017-04-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "originalSize": [426,640],
+  "sha256": "8296fd245814f4bc816b4eedd7184ee8b19c8f59fe529a576d790674b07f6dca",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/39/Fountain%2C_Market_Square_-_geograph.org.uk_-_5509403.jpg",
+  "width": 426,
+  "height": 640,
+  "views": {
+    "entrances/en-fountain": {
+      "name": "Market Square fountain, planted conduit head",
+      "targets": [
+        "r8117433"
+      ],
+      "cameraBlock": "B521",
+      "fit": "partial",
+      "note": "Fitted to the top stone, granite rim and background junction of 5 and 4 Market Hill. The planted basin and trough profiles matter. The sky, stalls and vehicle differ.",
+      "archivePos": [95.216,-137.564],
+      "latitude": 52.20523629,
+      "longitude": 0.11889275,
+      "recordedHeading": "",
+      "geotagShiftMetres": 17.39,
+      "authoringOverlap": "The existing game fountain uses the Civic Quarter survey. This dated photograph informed the close-up revision.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [104.71,-152.13],
+        "view": [115.6760906710644,-152.9930500530063],
+        "heading": 85.5,
+        "pitch": -0.06,
+        "vfov": 33.8,
+        "zoom": 2.525570503698777,
+        "viewSize": [426,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.765570833683015
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "497ad38c0667f96cb617e0bec9794561ca19dd681b856db3fc25fd9e25a385a9",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T03:36:37.121Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "396bb5038a913677c985868eb661fdd96cdfad97d8c33090321684f9a055723d",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T03:48:36.407Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "1edcf803619883a4041077aacf841585860e357e12ae766bc37c6b2f6fd88839",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T04:11:37.692Z"
+        }
+      ],
+      "review": "en-fountain"
+    },
+    "entrances/en-aisle": {
+      "name": "Market Square fountain from the west aisle",
+      "targets": [
+        "r8117433"
+      ],
+      "cameraBlock": "B521",
+      "fit": "control",
+      "note": "Existing Market Square destination preview position. Check the oblique silhouette, footing, stalls and walking context. The photograph is a closer view from a different angle.",
+      "control": true,
+      "archivePos": [95.216,-137.564],
+      "latitude": 52.20523629,
+      "longitude": 0.11889275,
+      "recordedHeading": "",
+      "geotagShiftMetres": 8.44,
+      "authoringOverlap": "The existing game fountain uses the Civic Quarter survey. This dated photograph informed the close-up revision.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [95,-146],
+        "view": [104.95498096522138,-150.67956771316327],
+        "heading": 64.82305,
+        "pitch": 0.05,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.826250424385071
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "6f0d8daf6dcefdecda6ab3b266a72a0066324bb1051016230228ab30dc365359",
+          "elevation": 4.206250424385071,
+          "at": "2026-12-29T03:36:41.892Z"
+        },
+        {
+          "version": "land121",
+          "sha256": "7e92ac141cb0522a8224926bae80bce4fe1c31b15d6e0aa1ea8172fc66ce1953",
+          "elevation": 4.206250424385071,
+          "at": "2026-12-29T03:48:41.518Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "961808e7df868b3542cf1caf5342a446e98d13acbf67f727de349a8dcc7f4f5c",
+          "elevation": 4.206250424385071,
+          "at": "2026-12-29T04:11:52.048Z"
+        }
+      ],
+      "review": "en-fountain"
+    },
+    "entrances/en-conduit-4x": {
+      "name": "Market Square fountain, planted conduit head · 4×",
+      "targets": [
+        "r8117433"
+      ],
+      "cameraBlock": "B521",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "archivePos": [95.216,-137.564],
+      "latitude": 52.20523629,
+      "longitude": 0.11889275,
+      "recordedHeading": "",
+      "geotagShiftMetres": 17.39,
+      "authoringOverlap": "The existing game fountain uses the Civic Quarter survey. This dated photograph informed the close-up revision.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [104.71,-152.13],
+        "view": [115.6760906710644,-152.9930500530063],
+        "heading": 85.5,
+        "pitch": 0.093,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 5.765570833683015
+      },
+      "captures": [
+        {
+          "version": "land120",
+          "sha256": "13da88d30c4727cb129b5b0a87d6825a931d8129da8acf2c902f32f7244a9974",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T03:59:29.275Z"
+        },
+        {
+          "version": "land123",
+          "sha256": "06f1cc5a60bcab06606b87c9dc495bab46344048e1994326b476a3a6aee42fca",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T04:12:05.453Z"
+        }
+      ],
+      "review": "en-fountain"
+    },
+    "frontages/fr-fountain": {
+      "name": "Market Square fountain, planted conduit head",
+      "targets": [
+        "r8117433"
+      ],
+      "cameraBlock": "B521",
+      "fit": "partial",
+      "note": "Fitted to the top stone, granite rim and background junction of 5 and 4 Market Hill. The planted basin and trough profiles matter. The sky, stalls and vehicle differ.",
+      "archivePos": [95.216,-137.564],
+      "latitude": 52.20523629,
+      "longitude": 0.11889275,
+      "recordedHeading": "",
+      "geotagShiftMetres": 17.39,
+      "authoringOverlap": "The existing game fountain uses the Civic Quarter survey. This dated photograph informed the close-up revision.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [104.71,-152.13],
+        "view": [115.6760906710644,-152.9930500530063],
+        "heading": 85.5,
+        "pitch": -0.06,
+        "vfov": 33.8,
+        "zoom": 2.525570503698777,
+        "viewSize": [426,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.765570833683015
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "1edcf803619883a4041077aacf841585860e357e12ae766bc37c6b2f6fd88839",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T04:27:08.380Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "6c3f6088bc7658886528ef98bd10a07cc78b7db86072f9815abf99a82e796efe",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T04:47:57.683Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "26d0ef3a005994c02cd00e758cf8de1bf3853403015aa67493e2bd392669ab82",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T05:06:56.922Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.765570833683015
+        },
+        {
+          "version": "land127",
+          "sha256": "a232709e8db5159063bc08b5fd3852a88da66244d98ae9c72678aa91d7cf6173",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T05:16:10.033Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 5.765570833683015
+        },
+        {
+          "version": "land128",
+          "sha256": "3c37fcf0b126a9a48cf498e2d062b6ab4c44c49c759a2683d0b6b30663e21425",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T05:18:52.911Z",
+          "script": "da139e97fa3e0118b26b676a3cb37bd215e545dd47854bd3305ac113e821724a",
+          "lockedEye": 5.765570833683015
+        }
+      ],
+      "review": "fr-fountain"
+    },
+    "frontages/fr-aisle": {
+      "name": "Market Square fountain from the west aisle",
+      "targets": [
+        "r8117433"
+      ],
+      "cameraBlock": "B521",
+      "fit": "control",
+      "note": "Existing Market Square destination preview position. Check the oblique silhouette, footing, stalls and walking context. The photograph is a closer view from a different angle.",
+      "control": true,
+      "archivePos": [95.216,-137.564],
+      "latitude": 52.20523629,
+      "longitude": 0.11889275,
+      "recordedHeading": "",
+      "geotagShiftMetres": 8.44,
+      "authoringOverlap": "The existing game fountain uses the Civic Quarter survey. This dated photograph informed the close-up revision.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [95,-146],
+        "view": [104.95498096522138,-150.67956771316327],
+        "heading": 64.82305,
+        "pitch": 0.05,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.826250424385071
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "961808e7df868b3542cf1caf5342a446e98d13acbf67f727de349a8dcc7f4f5c",
+          "elevation": 4.206250424385071,
+          "at": "2026-12-29T04:27:14.236Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "4f97f48798c2eebf2f90bec90228161f9dab53a430059a4cfa2597b16155c89f",
+          "elevation": 4.206250424385071,
+          "at": "2026-12-29T04:48:14.077Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "17809918aad3e200756cdd2d6ebee19b5b982d0d32c718bfc7c6ef30225fbbe8",
+          "elevation": 4.206250424385071,
+          "at": "2026-12-29T05:07:12.479Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.826250424385071
+        },
+        {
+          "version": "land127",
+          "sha256": "472923b3ad0068138fa1322da740eda182e2cbab43beb37df3a6d6fd384c85a2",
+          "elevation": 4.206250424385071,
+          "at": "2026-12-29T05:16:24.683Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 5.826250424385071
+        },
+        {
+          "version": "land128",
+          "sha256": "19d974c067b873633512063f89145a7ad74a4838b4868eed38982b1cf999d7da",
+          "elevation": 4.206250424385071,
+          "at": "2026-12-29T05:19:07.961Z",
+          "script": "da139e97fa3e0118b26b676a3cb37bd215e545dd47854bd3305ac113e821724a",
+          "lockedEye": 5.826250424385071
+        }
+      ],
+      "review": "fr-fountain"
+    },
+    "frontages/fr-conduit-4x": {
+      "name": "Market Square fountain, planted conduit head · 4×",
+      "targets": [
+        "r8117433"
+      ],
+      "cameraBlock": "B521",
+      "fit": "control",
+      "note": "Inspection only. Same play camera in both builds, surrounding photograph for context.",
+      "control": true,
+      "archivePos": [95.216,-137.564],
+      "latitude": 52.20523629,
+      "longitude": 0.11889275,
+      "recordedHeading": "",
+      "geotagShiftMetres": 17.39,
+      "authoringOverlap": "The existing game fountain uses the Civic Quarter survey. This dated photograph informed the close-up revision.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [104.71,-152.13],
+        "view": [115.6760906710644,-152.9930500530063],
+        "heading": 85.5,
+        "pitch": 0.093,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [924,616],
+        "eyeHeight": 1.62,
+        "eyeY": 5.765570833683015
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "06f1cc5a60bcab06606b87c9dc495bab46344048e1994326b476a3a6aee42fca",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T04:28:15.456Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "edfc42ae9017c9858e3f25fd9d9cc41e76f4bd8bc96c4a467018edf029ac8793",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T04:49:12.138Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "ef635e51922187bf0d88e19f0ae8750a1a1be52ea79cc1003a71dc12d463e8c4",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T05:08:07.808Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 5.765570833683015
+        },
+        {
+          "version": "land127",
+          "sha256": "a68acf1735bb37466ee80b09f9340e410967554e4fc5e1fd127a01a3b51f955d",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T05:16:37.193Z",
+          "script": "5df8b69d93197f51c17139e820bae8b20ba5fcd3ecfa6ce366fb87eeac7cade2",
+          "lockedEye": 5.765570833683015
+        },
+        {
+          "version": "land128",
+          "sha256": "3def61ddb8b55f899fb6be2cae0e34cce43cee21583b33aac8e5d744b06a9455",
+          "elevation": 4.145570833683015,
+          "at": "2026-12-29T05:19:21.090Z",
+          "script": "da139e97fa3e0118b26b676a3cb37bd215e545dd47854bd3305ac113e821724a",
+          "lockedEye": 5.765570833683015
+        }
+      ],
+      "review": "fr-fountain"
+    }
+  }
+}

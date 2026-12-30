@@ -1,0 +1,112 @@
+{
+  "id": "commons-169120541",
+  "url": "https://commons.wikimedia.org/wiki/File:Live_and_Let_Live_-_geograph.org.uk_-_7873409.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7873409"
+  ],
+  "page": 169120541,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "a255d7666f466b076240bf25d00481af966236e165886f5d58a747d0ea5f461d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/88/Live_and_Let_Live_-_geograph.org.uk_-_7873409.jpg",
+  "width": 684,
+  "height": 1024,
+  "views": {
+    "courts/ct11": {
+      "name": "Live & Let Live from Felton Street towards Mawson Road and Cross Street",
+      "targets": [
+        "w134819184"
+      ],
+      "context": [
+        "w4235420"
+      ],
+      "cameraBlock": "B619",
+      "note": "Move the pin 7.74 m west and 21.89 m north onto Felton Street w4235420. Look NW past No. 41, aligning the road roundel, posts, pub eave and receding terrace. The source is already telephoto. The model currently shows the pub as part of a row of houses.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1257.69,535.21],
+        "view": [1248.2710620693965,529.528133382467],
+        "heading": 301.1,
+        "pitch": -0.022,
+        "vfov": 19.5,
+        "zoom": 4.465580028835761,
+        "viewSize": [684,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 11.492534739971163
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "faace895c94d32bbf71b6b6162a4c14ededd1d003c0b0d2c50fcab0634eacd52",
+          "elevation": 9.872534739971162,
+          "at": "2026-12-29T05:23:43.392Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "d399edeec92278ecbd812dc4944c679b34c65fdb927540f54d80b3f8ee6884f0",
+          "elevation": 9.872534739971162,
+          "at": "2026-12-29T05:47:38.908Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 11.492534739971163
+        },
+        {
+          "version": "land130",
+          "sha256": "755b8ad4310d3617b779d5c4b1b59d17dcb65c7e2eb645e7071946b22ec3b473",
+          "elevation": 9.872534739971162,
+          "at": "2026-12-29T06:04:48.331Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 11.492534739971163
+        }
+      ],
+      "review": "ct11"
+    },
+    "courts/ct11-4x": {
+      "name": "Live & Let Live, black doorway and projecting sign · 4×",
+      "targets": [
+        "w134819184"
+      ],
+      "cameraBlock": "B619",
+      "note": "Advance 35 m on the same public Felton Street approach, 15 m from Mawson Road. The source is narrower than 21.72° so this is a closer inspection angle. Check the pale painted corner, hanging bracket and black threshold. The still obscures the rest of the Mawson Road frontage.",
+      "parent": "ct11",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [1228.14,516.46],
+        "view": [1218.1689922123674,511.8146793760853],
+        "heading": 294.98,
+        "pitch": 0.084,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [684,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 11.397881419658663
+      },
+      "captures": [
+        {
+          "version": "land128",
+          "sha256": "0d92dfcc698c2ec6cbd97f6cb21a7b557364d15d90972ccd35e694f0db73c17b",
+          "elevation": 9.777881419658662,
+          "at": "2026-12-29T05:23:58.685Z"
+        },
+        {
+          "version": "land129",
+          "sha256": "5beaec820e0bd8f966a5bdcf0706f75b190231a9f0b17b5984e1e3ac7fa03695",
+          "elevation": 9.777881419658662,
+          "at": "2026-12-29T05:47:52.211Z",
+          "script": "e1cc1e6b4fd7eb51630c22ba864bc98f319e195961443718fd3f215a2dd56b1b",
+          "lockedEye": 11.397881419658663
+        },
+        {
+          "version": "land130",
+          "sha256": "2222dfdd09ad80f8981218bae3fe7c389114cd4665e22d2a9ee7e42cc365694c",
+          "elevation": 9.777881419658662,
+          "at": "2026-12-29T06:05:01.893Z",
+          "script": "d5df252cf84154d77caf8abde4dffd3ad7004b234cf831f05bf6fa6f3403c582",
+          "lockedEye": 11.397881419658663
+        }
+      ],
+      "review": "ct11"
+    }
+  }
+}

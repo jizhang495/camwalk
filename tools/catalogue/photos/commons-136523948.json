@@ -1,0 +1,368 @@
+{
+  "id": "commons-136523948",
+  "url": "https://commons.wikimedia.org/wiki/File:Magdalene_College_and_Street_-_geograph.org.uk_-_5337194.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5337194"
+  ],
+  "page": 136523948,
+  "photographer": "N Chadwick",
+  "date": "2016-10-27",
+  "licence": "CC BY-SA 2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4fac9fed2eae8f538612db9f26ceba7f5652fb65c4aa05c0d5481870858ce4b7",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/38/Magdalene_College_and_Street_-_geograph.org.uk_-_5337194.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "architecture/p001": {
+      "name": "Magdalene College and Street",
+      "targets": [
+        "w1447831383",
+        "w137975134",
+        "w137975128"
+      ],
+      "cameraBlock": "B504-10",
+      "fit": "partial",
+      "note": "Step back toward Bridge Street and align the college corner and gable with the street bend. The photograph looks down from probable upper bus deck height, so the road and railings cannot both match at eye level.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-72.4,-655.7],
+        "view": [-78.22911190656527,-665.0285290577207],
+        "heading": 328,
+        "pitch": 0.119,
+        "vfov": 37.073,
+        "zoom": 2.2884527600885614,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 4.007936031653721
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "7dc9996d70c189f504c70df349d4f59c89fe532dbe3aa23a588ed16d41a3e43b",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T23:08:44.022Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "0b1882221c97f035ba48d5a763d47ac6df8955f98b4c9c5f2184dc1287ae5790",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T23:14:02.781Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "d30fadf7c94173881de789d982b8a322ea856070945219a98a73b0ca6169926f",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T23:34:50.874Z"
+        }
+      ],
+      "review": "p001"
+    },
+    "architecture/p001-4x": {
+      "name": "Magdalene College and Street",
+      "targets": [
+        "w1447831383",
+        "w137975134",
+        "w137975128"
+      ],
+      "cameraBlock": "B504-10",
+      "fit": "partial",
+      "note": "Step back toward Bridge Street and align the college corner and gable with the street bend. The photograph looks down from probable upper bus deck height, so the road and railings cannot both match at eye level.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-72.4,-655.7],
+        "view": [-78.22911190656527,-665.0285290577207],
+        "heading": 328,
+        "pitch": 0.119,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.007936031653721
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "5127f6750fb2412c488704a84b4b3ca76390bbb47fcda14743bfa5061534bfe5",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T23:40:06.800Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "b2330bed46c62fd3251f625a9f9c005cccb96d7b3c1c4b18dcc6276ba5c42143",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-29T00:02:23.207Z"
+        }
+      ],
+      "review": "p001"
+    },
+    "landmarks/p001": {
+      "name": "Magdalene College and Street",
+      "targets": [
+        "w137975134",
+        "w1447831383"
+      ],
+      "cameraBlock": "B504-10",
+      "status": "Photo reference",
+      "reference": "p001",
+      "fit": "partial",
+      "note": "Step back toward Bridge Street and align the college corner and gable with the street bend. The photograph looks down from probable upper bus deck height, so the road and railings cannot both match at eye level.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-72.4,-655.7],
+        "view": [-78.22911190656527,-665.0285290577207],
+        "heading": 328,
+        "pitch": 0.119,
+        "vfov": 37.073,
+        "zoom": 2.2884527600885614,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 4.007936031653721
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "8c41fbdc5b41e9172b3c6f9a9b40cf2bb44092b38d0823b7a79865dabbbb2d3c",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T18:21:59.678Z"
+        },
+        {
+          "version": "land1",
+          "sha256": "b301fe01f64a95f46e9b6fc000c469007c67250e45db1d202708da46f47565cd",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T18:28:20.167Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "1cf080adec5d45e226ed9d81e04e457590ef9ccd9c6b4ce9e19bcfc1210107b7",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T18:36:44.104Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "7dc9996d70c189f504c70df349d4f59c89fe532dbe3aa23a588ed16d41a3e43b",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T18:50:51.303Z"
+        }
+      ],
+      "review": {
+        "observation": "land7 preservation review. Buff stock, brighter sashes, trees and globe light have good support.\nIn land7 the merlons have clear gaps, the oriel sits between green crowns at window height and the upper lights retain their brighter glazing at both scales. The russet slope is closer to the photograph. The high photographic viewpoint shows more of the oriel and less foreground gate. This is weak evidence for any change to the model dimensions."
+      }
+    },
+    "landmarks/p001-1x": {
+      "name": "Magdalene College and Street",
+      "targets": [
+        "w137975134",
+        "w1447831383"
+      ],
+      "cameraBlock": "B504-10",
+      "status": "Walking control",
+      "reference": "p001",
+      "fit": "partial",
+      "note": "Step back toward Bridge Street and align the college corner and gable with the street bend. The photograph looks down from probable upper bus deck height, so the road and railings cannot both match at eye level.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-72.4,-655.7],
+        "view": [-78.22911190656527,-665.0285290577207],
+        "heading": 328,
+        "pitch": 0.119,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.007936031653721
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "1dda383368ff9ebe164ebe377ec847097ea5c2317cbc2025219bb98d3a7b0ec6",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T18:22:37.991Z"
+        },
+        {
+          "version": "land1",
+          "sha256": "4e45ef9e9449d14600fd10035cf5bdb0c8edeb8497ba8ca48f4efc6ffc11a703",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T18:28:32.599Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "f1eb8803b9225dc2ef6495a862583562abe8615ed4302849e56c96e242c95b88",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T18:36:45.230Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "fbe8b77450e30ff3a1d423f2d1a28bb3f772e96224cf9048880251679e5444a4",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T18:50:52.331Z"
+        }
+      ]
+    },
+    "landmarks/p001-4x": {
+      "name": "Magdalene College and Street",
+      "targets": [
+        "w137975134",
+        "w1447831383"
+      ],
+      "cameraBlock": "B504-10",
+      "status": "Zoom control",
+      "reference": "p001",
+      "fit": "partial",
+      "note": "Step back toward Bridge Street and align the college corner and gable with the street bend. The photograph looks down from probable upper bus deck height, so the road and railings cannot both match at eye level.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-72.4,-655.7],
+        "view": [-78.22911190656527,-665.0285290577207],
+        "heading": 328,
+        "pitch": 0.119,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.007936031653721
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fbbd7b1f0cc256e7a30a826bcb231f50fce1c545694fee669401a5f626efa52d",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T18:22:40.024Z"
+        },
+        {
+          "version": "land1",
+          "sha256": "5a6656664f6ccd33a88119f28b726095f9bbaa6f0a97cf46c31a21dddc851aa3",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T18:28:33.292Z"
+        },
+        {
+          "version": "land4",
+          "sha256": "eaf40f74ee7e95fc66c61103ccf47586a51b8e9bd74253add12891f9a863e782",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T18:36:45.943Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "5127f6750fb2412c488704a84b4b3ca76390bbb47fcda14743bfa5061534bfe5",
+          "elevation": 2.3879360316537213,
+          "at": "2026-12-28T18:50:53.042Z"
+        }
+      ]
+    },
+    "photo-first/p001": {
+      "name": "Magdalene College and Street",
+      "targets": [
+        "w1447831383",
+        "w137975134"
+      ],
+      "cameraBlock": "B504-10",
+      "fit": "partial",
+      "note": "Step back toward Bridge Street and align the college corner and gable with the street bend. The photograph looks down from probable upper bus deck height, so the road and railings cannot both match at eye level.",
+      "crop": "contain",
+      "alignment": "The college gable, oriel and return align. The higher photograph looks down over the gate and further along the bend.",
+      "light": "October sun warms the photographed gable. The left shops and much of the road are in deep shade.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "N",
+        "rank": 1
+      },
+      "camera": {
+        "pos": [-72.4,-655.7],
+        "view": [-78.22911190656527,-665.0285290577207],
+        "heading": 328,
+        "pitch": 0.119,
+        "vfov": 37.073,
+        "zoom": 2.2884527600885614,
+        "viewSize": [1180,785],
+        "eyeHeight": 1.62,
+        "eyeY": 4.007936031653721
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "29577c5521ebf999449caaea4ad8c316409dbf800620f8a3c8de54c51e48bb92",
+          "elevation": 2.3879360316537213,
+          "when": "2026-12-27T21:55:22.892Z",
+          "optics": "Optics",
+          "key": "df1987fcd8dc389354b4a21b7710514bbff7fa3d59eb9deb237a59823d9f3ff6",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "cc885248d522836e34a9a067d19da43123c002d6244fea879f0fb122fb1d5ffe",
+          "elevation": 2.3879360316537213,
+          "when": "2026-12-28T00:50:13.940Z",
+          "optics": "Optics",
+          "key": "df1987fcd8dc389354b4a21b7710514bbff7fa3d59eb9deb237a59823d9f3ff6",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "29577c5521ebf999449caaea4ad8c316409dbf800620f8a3c8de54c51e48bb92",
+          "elevation": 2.3879360316537213,
+          "when": "2026-12-28T05:31:10.588Z",
+          "optics": "Optics",
+          "key": "df1987fcd8dc389354b4a21b7710514bbff7fa3d59eb9deb237a59823d9f3ff6",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "cc885248d522836e34a9a067d19da43123c002d6244fea879f0fb122fb1d5ffe",
+          "elevation": 2.3879360316537213,
+          "when": "2026-12-28T06:15:18.335Z",
+          "optics": "Optics",
+          "key": "df1987fcd8dc389354b4a21b7710514bbff7fa3d59eb9deb237a59823d9f3ff6",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The college gable, oriel and return align. The higher photograph looks down over the gate and further along the bend. October sun warms the photographed gable. The left shops and much of the road are in deep shade. Brick coursing, carved stone surrounds and the asphalt between paved margins read well. The roof lacks the irregular patches of older tiles and the gable glazing reads as solid dark panes. The revised road retains the smooth asphalt and narrow paved margins by the college gate. The rendered gable is browner and the roof less russet. The pale stone is credible. The road is lighter even in shade. The darker asphalt now comes close to the photographed grey in both sun and shade, while the gable still looks brown.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "mixed",
+              "mixed"
+            ],
+            "ground": [
+              "match",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "match",
+            "match"
+          ]
+        },
+        "priority": "Give the college oriel and upper lights finer glazing bars and varied reflections.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

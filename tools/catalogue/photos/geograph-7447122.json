@@ -1,0 +1,48 @@
+{
+  "id": "geograph-7447122",
+  "url": "https://www.geograph.org.uk/photo/7447122",
+  "photographer": "John Sutton",
+  "date": "2023-04-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "views": {
+    "pilot/station-2023": {
+      "name": "Across from platforms",
+      "targets": [
+        "w1212222956",
+        "w1159704447"
+      ],
+      "cameraBlock": "B690-U6",
+      "fit": "approximate",
+      "note": "Across the paved station forecourt to the shops looking southwest.",
+      "weather": "dry daylight",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1361.55,1030.35],
+        "view": [1336.8,1055.1],
+        "heading": 225,
+        "pitch": -0.14,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.344686087369922,
+        "rollDeg": 0
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d0e6bcf7ef67829b8332e5cc4058b44ce51ff62a2035408fdc291548a10c43fd",
+          "elevation": 10.724686087369921,
+          "revision": "8154284aff0a9b1989c2f8110e1720ffb1e4566f",
+          "status": "exact"
+        },
+        {
+          "version": "after",
+          "sha256": "280cb8c1368e08ee8b08e2ecaa063c22478884e1a91196f67911c94b0e74cb0e",
+          "elevation": 10.724686087369921,
+          "status": "local"
+        }
+      ]
+    }
+  }
+}

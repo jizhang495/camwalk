@@ -1,0 +1,118 @@
+{
+  "id": "commons-426878",
+  "url": "https://commons.wikimedia.org/wiki/File:Cavendish_Laboratory_door.jpg",
+  "page": 426878,
+  "photographer": "William M. Connolley",
+  "date": "2005-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "3d4ddcf5303b28ea213a9d69cd3e66a254052b92025bfc92369a307fc041a7a7",
+  "repoPath": "client/public/free-school-lane/gable.jpg",
+  "width": 500,
+  "height": 1000,
+  "views": {
+    "architecture/cavendish-tall": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "fit": "estimated",
+      "note": "Approximate 2005 framing, different tilt and lens near the edges",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [88.89900659999805,55.87774386108396],
+        "heading": 64.75,
+        "pitch": 0.467,
+        "vfov": 98,
+        "zoom": 0.6670271742185815,
+        "viewSize": [810,1215],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "ce40b377db56a76a6de464f02676acf236427788868fbe8463573816bd192e80",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:05:20.845Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "bc8462fb4e35cecf809c14cfcb9cf40797ee603c88a76586465d22fa240c6ee8",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:16:32.812Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "314e094375524ae8ce0ba3cca13811bf11a5225f1a370ea367a24269615aa8a7",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T23:33:27.677Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "314e094375524ae8ce0ba3cca13811bf11a5225f1a370ea367a24269615aa8a7",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-29T00:21:37.946Z"
+        }
+      ],
+      "review": "cavendish"
+    },
+    "landmarks/cavendish-tall": {
+      "name": "Old Cavendish Laboratory entrance, Free School Lane",
+      "targets": [
+        "w119569820",
+        "w131662305"
+      ],
+      "cameraBlock": "B565",
+      "status": "Photo reference",
+      "reference": "cavendish-tall",
+      "fit": "estimated",
+      "note": "Approximate 2005 framing, different tilt and lens near the edges",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [78.95,60.57],
+        "view": [88.89900659999805,55.87774386108396],
+        "heading": 64.75,
+        "pitch": 0.467,
+        "vfov": 98,
+        "zoom": 0.6670271742185815,
+        "viewSize": [810,1215],
+        "eyeHeight": 1.62,
+        "eyeY": 6.784808793067933
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "48b2259fc8d3b485d8cbda97453c650e50d56f799908fa39e66192033bcdd1be",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:48:48.833Z"
+        },
+        {
+          "version": "land18",
+          "sha256": "58653f1d485d5ae058912959e9a571a795c47adc285a9637eedfe9cb628c140b",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:51:56.704Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "ce40b377db56a76a6de464f02676acf236427788868fbe8463573816bd192e80",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T20:55:41.084Z"
+        },
+        {
+          "version": "land23",
+          "sha256": "ce40b377db56a76a6de464f02676acf236427788868fbe8463573816bd192e80",
+          "elevation": 5.164808793067933,
+          "at": "2026-12-28T21:52:46.432Z"
+        }
+      ],
+      "review": {
+        "observation": "The first replacement simplified the arms, flower, glazing and paving. Follow-up work restored the carved shields and rose, profiles, deeper window returns, plinth staining and quieter setts. Small lettering and fine foliage still read better on the old projected photo. The 2017 site screen was temporary. The game uses an approximate unobstructed view towards the far wall, corroborated in 2005. Five repeated views had identical image hashes at land19 and land23."
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "commons-128019510",
+  "url": "https://commons.wikimedia.org/wiki/File:British_Heart_Foundation_charity_shop_on_East_Road,_Cambridge_-_geograph.org.uk_-_4317928.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4317928"
+  ],
+  "page": 128019510,
+  "photographer": "Chris Morgan",
+  "date": "2015-01-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.20514060363438,
+  "lon": 0.13410993927509127,
+  "recordedHeading": 22,
+  "sha256": "e38cf73e605caa3d096958d22a4e7cd519dc73e98de7c02226b94c0c02dfffe8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/British_Heart_Foundation_charity_shop_on_East_Road%2C_Cambridge_-_geograph.org.uk_-_4317928.jpg/1280px-British_Heart_Foundation_charity_shop_on_East_Road%2C_Cambridge_-_geograph.org.uk_-_4317928.jpg",
+  "width": 1280,
+  "height": 694,
+  "views": {
+    "photo-first/p040": {
+      "name": "British Heart Foundation charity shop on East Road, Cambridge",
+      "targets": [
+        "w54624721",
+        "w1038004144"
+      ],
+      "cameraBlock": "B517",
+      "fit": "partial",
+      "note": "Move northeast along the east side of East Road to put the dormered building at the left edge and keep the road vanishing point at right. The charity shop frontage is unrecognisable in the trial, so its extent is uncertain.",
+      "crop": "contain",
+      "alignment": "The dormered corner of 168 East Road and the distant glazed roofline bracket the same stretch. The photographed charity shop site is behind hoarding in game.",
+      "light": "The 2015 winter photo predates clearance. The eastRoadSnug study cites black hoarding in April 2026. Brighter game exposure affects the remaining brick and road.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 27
+      },
+      "camera": {
+        "pos": [1143.4,-139.3],
+        "view": [1147.2882232815718,-149.58988433912856],
+        "heading": 20.7,
+        "pitch": 0.151,
+        "vfov": 35.721,
+        "zoom": 2.381301823059338,
+        "viewSize": [1180,640],
+        "eyeHeight": 1.62,
+        "eyeY": 9.569042124748247
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "87bd9a1b6e779745898289aad662327dde00660d4bd495e84111b96218fbff2c",
+          "elevation": 7.949042124748247,
+          "when": "2026-12-27T21:56:47.156Z",
+          "optics": "Optics",
+          "key": "aea3353c8d6a059704470fa2b14717cfb23c84d7e69c4d969f4efbd1d27b0b5c",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "206c50e6f0c892b6b42cc7c027464001bf24c14d0d7b28eca94b72329cac0442",
+          "elevation": 7.949042124748247,
+          "when": "2026-12-28T00:51:58.887Z",
+          "optics": "Optics",
+          "key": "aea3353c8d6a059704470fa2b14717cfb23c84d7e69c4d969f4efbd1d27b0b5c",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "9095533bb2712fe7ae1d4927d7fc9870ad03957041582d318cf4f00fbb5f9255",
+          "elevation": 7.949042124748247,
+          "when": "2026-12-28T05:32:55.683Z",
+          "optics": "Optics",
+          "key": "aea3353c8d6a059704470fa2b14717cfb23c84d7e69c4d969f4efbd1d27b0b5c",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "784e7ef4f0043f136502ae667a58f88352e544ec3134a032c329c6be36dfc232",
+          "elevation": 7.949042124748247,
+          "when": "2026-12-28T06:17:05.537Z",
+          "optics": "Optics",
+          "key": "aea3353c8d6a059704470fa2b14717cfb23c84d7e69c4d969f4efbd1d27b0b5c",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The dormered corner of 168 East Road and the distant glazed roofline bracket the same stretch. The photographed charity shop site is behind hoarding in game. The 2015 winter photo predates clearance. The eastRoadSnug study cites black hoarding in April 2026. Brighter game exposure affects the remaining brick and road. The surviving corner has convincing brick scale, dark sashes and dormer cheeks. The broad asphalt lacks the island and marked cycle edge in the photo. The former shop and its roof cannot be graded. The revised asphalt still runs continuously across the photographed island and cycle edge beside the surviving corner. The surviving warm yellow brick is brighter and more orange. The road is a much paler warm grey than the darker lane surfaces in the photograph. The darker grey narrows the gap to the winter carriageway, though the lane edges lack contrast and the corner brick remains too orange.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "match",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Check the current island and cycle markings against newer evidence before changing the East Road carriageway.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

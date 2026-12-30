@@ -1,0 +1,98 @@
+{
+  "id": "commons-157523605",
+  "url": "https://commons.wikimedia.org/wiki/File:Faculty_of_Education_-_geograph.org.uk_-_7172057.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7172057"
+  ],
+  "page": 157523605,
+  "photographer": "Mr Ignavy",
+  "date": "2022-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5a2ee4e3d705dfbd23c0dab00339e981d494be5732cd11fb2faa2e3c67db06fe",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Faculty_of_Education_-_geograph.org.uk_-_7172057.jpg/960px-Faculty_of_Education_-_geograph.org.uk_-_7172057.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "architecture/u-education": {
+      "name": "Faculty of Education, west corner and Harrison Drive teaching wing",
+      "targets": [
+        "w43210211",
+        "w4235898"
+      ],
+      "cameraBlock": "B784-02",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1220.03,1978.3],
+        "view": [1225.8183531601705,1968.9461255250487],
+        "heading": 31.75,
+        "pitch": 0.0548,
+        "vfov": 61.89,
+        "zoom": 1.2798277889365461,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.738180553317068
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "923802ddae47a8a45afa06ed16fe0ead8d2d12e29315f4410c05581588b166bf",
+          "elevation": 10.118180553317067,
+          "at": "2026-12-28T23:10:48.620Z"
+        },
+        {
+          "version": "land102",
+          "sha256": "e056ec2a1024ec6a9a7faa807cd0e619fc620fa89d1ce671b02e390401f6696f",
+          "elevation": 10.118180553317067,
+          "at": "2026-12-28T23:25:23.045Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "05887393db6a2273b612cf2405d9aa1f132c8bbde358c752900fb1e85ceac2b7",
+          "elevation": 10.118180553317067,
+          "at": "2026-12-28T23:32:59.813Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "ff9692d9a2c6a1070860ff7208d7024d1710fa2e97d22b5f41025795e5c36034",
+          "elevation": 10.118180553317067,
+          "at": "2026-12-28T23:58:27.336Z"
+        }
+      ],
+      "review": "u-education"
+    },
+    "heldout-100/r-s09-support-1": {
+      "name": "Harrison Drive",
+      "targets": [
+        "w4235898"
+      ],
+      "cameraBlock": "B784-06",
+      "note": "Supporting citation for Harrison Drive (r-s09). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s09",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1161.22,1997.19],
+        "view": [1171.64,1993.68],
+        "heading": 71.38,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.087703290581715
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "598e95e6ce0a7dd6cd9baee4a49ce6d6cac976c3d84e70f3ab2fefdb29f94525",
+          "elevation": 9.467703290581714,
+          "when": "2026-12-27T18:48:51.651Z"
+        }
+      ]
+    }
+  }
+}

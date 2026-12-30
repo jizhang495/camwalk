@@ -1,0 +1,102 @@
+{
+  "id": "commons-138337799",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_2,_King%27s_Parade_-_20230930072928.jpg",
+  "page": 138337799,
+  "photographer": "Whn64",
+  "date": "2023-09-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "aecf2fad5cfae68716084c6ffb1202a62c57ef4f605c4cecb0435bae5c400509",
+  "repoPath": "client/public/parade-photo/2.jpg",
+  "width": 960,
+  "height": 1443,
+  "views": {
+    "finishes/fr-wine": {
+      "name": "Cambridge Wine Merchants, 2 King’s Parade",
+      "targets": [
+        "w134519864"
+      ],
+      "cameraBlock": "B504-04",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-5.825,3.376],
+        "view": [5.172212091606631,3.128358702513252],
+        "heading": 88.71,
+        "pitch": 0.2251,
+        "vfov": 41.88,
+        "zoom": 2.0052290414924197,
+        "viewSize": [800,1202],
+        "eyeHeight": 1.62,
+        "eyeY": 6.328290908455849
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "40af99d3b1f20eb5a7f76d11b1fe8c7c0d7b52f73a2d612c1667026b8ffdcdcc",
+          "elevation": 4.708290908455849,
+          "at": "2026-12-29T01:28:29.574Z"
+        },
+        {
+          "version": "land111",
+          "sha256": "d08f2b6e8496d8abbd6c57eb19356df424d2092d54dc063eded53e33ebd27282",
+          "elevation": 4.708290908455849,
+          "at": "2026-12-29T01:40:04.541Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "9f81962b0fa43df23f04a9f2dbecf000ca1613b6a4441980a871a038f5c172f7",
+          "elevation": 4.708290908455849,
+          "at": "2026-12-29T01:46:20.160Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "73f8a6f9c0025d69bb1da5f579e71e72373b19ae8c7535e5be3190f225d32220",
+          "elevation": 4.708290908455849,
+          "at": "2026-12-29T02:25:13.983Z"
+        }
+      ],
+      "review": "fr-wine"
+    },
+    "finishes/fr-wine-4x": {
+      "name": "Cambridge Wine Merchants, 2 King’s Parade",
+      "targets": [
+        "w134519864"
+      ],
+      "cameraBlock": "B504-04",
+      "note": "Walking camera, retargeted 4× detail. Same photograph for orientation only.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-5.825,3.376],
+        "view": [5.172212091606631,3.128358702513252],
+        "heading": 88.71,
+        "pitch": 0.409,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.328290908455849
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "f5658ad919607647cd52e51b36d9413bc433b2c5cf363e3203c65bdc03ac180c",
+          "elevation": 4.708290908455849,
+          "at": "2026-12-29T01:52:50.167Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "7811f7adb1d09960dee783e40b86864ae7d2e6afb210424a30ef30c3fb778a8d",
+          "elevation": 4.708290908455849,
+          "at": "2026-12-29T01:57:19.359Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "5a7a01b450e04c75707f092a74f09463948fe3d3f2e1ee598d1a6a463d3437dd",
+          "elevation": 4.708290908455849,
+          "at": "2026-12-29T02:25:12.750Z"
+        }
+      ],
+      "review": "fr-wine"
+    }
+  }
+}

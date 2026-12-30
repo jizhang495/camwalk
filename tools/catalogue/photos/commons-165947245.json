@@ -1,0 +1,154 @@
+{
+  "id": "commons-165947245",
+  "url": "https://commons.wikimedia.org/wiki/File:Darwin_Green_-_geograph.org.uk_-_7718318.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7718318"
+  ],
+  "page": 165947245,
+  "photographer": "Hugh Venables",
+  "date": "2023-06-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "cb846a64f3cea8a94644f73ca50c3eb2723281aaf0f335562970e53b6083b9b7",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Darwin_Green_-_geograph.org.uk_-_7718318.jpg/1280px-Darwin_Green_-_geograph.org.uk_-_7718318.jpg",
+  "width": 1280,
+  "height": 854,
+  "views": {
+    "cambridgewalks/jx07": {
+      "name": "Darwin Green, Falmouth and Plymouth Close from Lawrence Weaver Road",
+      "targets": [
+        "w1193870054",
+        "w1389871939",
+        "w1389871938",
+        "w1389871937",
+        "w1389871936",
+        "w860344402",
+        "w860344403",
+        "w860344405",
+        "w860344406",
+        "w860344407",
+        "w860344408",
+        "w860344404",
+        "w860344409",
+        "w860344410",
+        "w860344411",
+        "w860344412"
+      ],
+      "cameraBlock": "B238",
+      "note": "East over the grass from the public verge inside the Lawrence Weaver Road railing. Fit the receding rear gables on Falmouth Avenue, the two buff end gables and the low roof pairs between them. The June 2023 meadow may differ from the later verge study.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1366.6,-2188.14],
+        "view": [-1355.6943572832924,-2186.702308469967],
+        "heading": 97.51,
+        "pitch": -0.01043,
+        "vfov": 34.43,
+        "zoom": 2.4765375989974796,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 16.271365121603008
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "a8523863fc7a6a826a8e79ec948aa63cf235f1e4fed986bdca8d77fbcfe23a15",
+          "elevation": 14.651365121603007,
+          "at": "2026-12-29T09:16:36.527Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "24ab09b79cbfb47de1ffa958c8a6739e6c2c42f3f55307574250124d566ec5ce",
+          "elevation": 14.651365121603007,
+          "at": "2026-12-29T10:20:45.809Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 16.271365121603008
+        },
+        {
+          "version": "land142",
+          "sha256": "079489cca1bc0458a261c17a937aee3a866c80c033cc1370a0859817c354a892",
+          "elevation": 14.651365121603007,
+          "at": "2026-12-29T10:33:17.213Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 16.271365121603008
+        },
+        {
+          "version": "land143",
+          "sha256": "7d477765b656683afae459441ae43be2ba05a3673ddb0f49ad983f4840bed1f1",
+          "elevation": 14.651365121603007,
+          "at": "2026-12-29T10:37:02.602Z",
+          "script": "15ffd9fadab3d5a50e7c052f2a69a49ca393e733e4c3adb46f544a230dffd856",
+          "lockedEye": 16.271365121603008
+        }
+      ],
+      "review": "jx07"
+    },
+    "cambridgewalks/jx07-4x": {
+      "name": "Darwin Green, Falmouth and Plymouth Close from Lawrence Weaver Road, 4×",
+      "targets": [
+        "w1193870054",
+        "w1389871939",
+        "w1389871938",
+        "w1389871937",
+        "w1389871936",
+        "w860344402",
+        "w860344403",
+        "w860344405",
+        "w860344406",
+        "w860344407",
+        "w860344408",
+        "w860344404",
+        "w860344409",
+        "w860344410",
+        "w860344411",
+        "w860344412"
+      ],
+      "cameraBlock": "B238",
+      "note": "Both buff gables and the dark low roofs between them. Same photograph and stance, with the leftmost houses cropped.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1366.6,-2188.14],
+        "view": [-1355.7127354537347,-2186.5691815191954],
+        "heading": 98.21,
+        "pitch": 0.029,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 16.271365121603008
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "3dd78a9dfdf462fc14db5e9a938652e781042e38c533d7a9050959352b60e34d",
+          "elevation": 14.651365121603007,
+          "at": "2026-12-29T09:16:50.550Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "d71f2d43e367bd87d071f6541b3f4a36910601dd3b6125be1212fa91ade18b43",
+          "elevation": 14.651365121603007,
+          "at": "2026-12-29T10:20:46.694Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 16.271365121603008
+        },
+        {
+          "version": "land142",
+          "sha256": "fe95fef4fc5f37add1d39af37557e32dcb31ad5afbb2b3a6733d7932371726d6",
+          "elevation": 14.651365121603007,
+          "at": "2026-12-29T10:33:18.092Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 16.271365121603008
+        },
+        {
+          "version": "land143",
+          "sha256": "78c4416a72669e067908ba05191724ebde789982b4358ecadfba69ff879ad267",
+          "elevation": 14.651365121603007,
+          "at": "2026-12-29T10:37:03.530Z",
+          "script": "15ffd9fadab3d5a50e7c052f2a69a49ca393e733e4c3adb46f544a230dffd856",
+          "lockedEye": 16.271365121603008
+        }
+      ],
+      "review": "jx07"
+    }
+  }
+}

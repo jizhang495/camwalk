@@ -1,0 +1,53 @@
+{
+  "id": "commons-133536070",
+  "url": "https://commons.wikimedia.org/wiki/File:Bridge_Street_in_Cambridge_-_geograph.org.uk_-_4993900.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4993900"
+  ],
+  "page": 133536070,
+  "photographer": "Steve Daniels",
+  "date": "2016-05-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "1389de456cfb9b116d62d847f6be0d04bef0bbeae8d2f7343f2165ec065b4c22",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Bridge_Street_in_Cambridge_-_geograph.org.uk_-_4993900.jpg/960px-Bridge_Street_in_Cambridge_-_geograph.org.uk_-_4993900.jpg",
+  "width": 960,
+  "height": 716,
+  "views": {
+    "heldout-100/h-n04-support-1": {
+      "name": "Bridge Street",
+      "targets": [
+        "w9042753"
+      ],
+      "cameraBlock": "B471",
+      "note": "Supporting citation for Bridge Street (h-n04). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-n04",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [86.05,-470.85],
+        "view": [79.78,-479.89],
+        "heading": 325.26,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.1771861636638645
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "4e43b10a8b27ede6c766fd21a8eb6e0bee49fd5007a69168975dfc32fdbdf277",
+          "elevation": 3.5571861636638644,
+          "when": "2026-12-27T18:48:33.330Z"
+        }
+      ]
+    }
+  }
+}

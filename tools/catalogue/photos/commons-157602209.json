@@ -1,0 +1,291 @@
+{
+  "id": "commons-157602209",
+  "url": "https://commons.wikimedia.org/wiki/File:Brooklands_Avenue_junction_with_the_A1134_Cambridge_-_geograph.org.uk_-_7179848.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7179848"
+  ],
+  "page": 157602209,
+  "photographer": "Roy Hughes",
+  "date": "2022-05-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5b2a385ddcdf2a73687a65f43c856d89c937057e1054b4856fa51b786a196e10",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Brooklands_Avenue_junction_with_the_A1134_Cambridge_-_geograph.org.uk_-_7179848.jpg",
+  "width": 640,
+  "height": 482,
+  "views": {
+    "collegelanes/ix-brooklands": {
+      "name": "Brooklands Avenue, shared path towards Trumpington Road",
+      "targets": [
+        "w826483301",
+        "w87281293",
+        "w26816320",
+        "w87281292",
+        "w3997799",
+        "w1353366204",
+        "w1353366205",
+        "w1353366206"
+      ],
+      "cameraBlock": "B712",
+      "note": "Supplement to r-s19 on the north-side shared path w87281292. Fit the near kerb and rail curve, cycleway junction and split. Signals, cars and trees are secondary landmarks. The silver car partly hides the far-side join in the photograph.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [490.34,1380.53],
+        "view": [479.5658318570993,1378.3125012224345],
+        "heading": 281.63,
+        "pitch": 0.0698,
+        "vfov": 40.38,
+        "zoom": 2.0866574465718206,
+        "viewSize": [640,482],
+        "eyeHeight": 1.62,
+        "eyeY": 7.287716184258459
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "02d2e3144a9276ef91931c2becac17e4b08ff2bde3afc2ec7b20657b515ec8e2",
+          "elevation": 5.667716184258459,
+          "at": "2026-12-29T07:56:33.948Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "6b220279d79c8b6a44583dcba035f1239764ed8721ceca078b973708f83cc0f7",
+          "elevation": 5.667716184258459,
+          "at": "2026-12-29T08:28:11.412Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 7.287716184258459
+        },
+        {
+          "version": "land138",
+          "sha256": "60ed187dfca5211cbf0fa78fe33cb6acac7d0ae05b50a7c821439b80d9c2a936",
+          "elevation": 5.667716184258459,
+          "at": "2026-12-29T08:52:58.859Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 7.287716184258459
+        },
+        {
+          "version": "land139",
+          "sha256": "ea21a264e6cba68694360de08e5e2ac73e60f6bcf0121d92c97ecd9be50f4ca8",
+          "elevation": 5.667716184258459,
+          "at": "2026-12-29T09:08:52.149Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 7.287716184258459
+        }
+      ],
+      "review": "ix-brooklands"
+    },
+    "collegelanes/ix-brooklands-4x": {
+      "name": "Brooklands Avenue, opposite kerb at the track mouth, 4×",
+      "targets": [
+        "w826483301",
+        "w87281293",
+        "w26816320"
+      ],
+      "cameraBlock": "B712",
+      "note": "From the same path turn left to inspect the south kerb and pavement at [464.6, 1378.9]. The suspected seam projects near the centre. Traffic obscures part of this narrow strip in the source. Use the historical close r-s19 pose as a separate engineering check.",
+      "parent": "ix-brooklands",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [490.34,1380.53],
+        "view": [479.3695407505309,1381.335620168404],
+        "heading": 265.8,
+        "pitch": -0.056,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,482],
+        "eyeHeight": 1.62,
+        "eyeY": 7.287716184258459
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "a6ff223c0f3ceb471f6b0b4e994c226401569dbd06caa625e555031fe7f877fc",
+          "elevation": 5.667716184258459,
+          "at": "2026-12-29T07:56:35.020Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "c92315481a9916596b60684c637c672b6551c2520074da86eb91565df1c07fc8",
+          "elevation": 5.667716184258459,
+          "at": "2026-12-29T08:28:24.292Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 7.287716184258459
+        },
+        {
+          "version": "land138",
+          "sha256": "d5c54113cd511ef59e7cfd9d0a42a4f52f3caea95b3edeb9ce15a7ed48d0c174",
+          "elevation": 5.667716184258459,
+          "at": "2026-12-29T08:52:59.665Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 7.287716184258459
+        }
+      ],
+      "review": "ix-brooklands"
+    },
+    "collegelanes/ix-rs19": {
+      "name": "Brooklands Avenue, near pavement join (historical r-s19)",
+      "targets": [
+        "w826483301",
+        "w87281293",
+        "w26816320"
+      ],
+      "cameraBlock": "B712",
+      "note": "Earlier r-s19 standing viewpoint. Inspect south kerb, pavement backs and carriageway at walking height. The photograph is related context from a different position. Do not grade this entry as a second subject.",
+      "parent": "ix-brooklands",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [468.6,1380.05],
+        "view": [458.02877129924724,1377.0087627918263],
+        "heading": 286.05,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.025779318213463
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "a9ef655b81aea29b850081dcf9570734ca3d47d69133b8f88b5d189f5dac2a13",
+          "elevation": 5.405779318213463,
+          "at": "2026-12-29T07:57:51.654Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "48187bc6ec45c3910984034663170bf4778745fc7e749a7de0217c75b5bfbb2e",
+          "elevation": 5.405779318213463,
+          "at": "2026-12-29T08:29:32.612Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 7.025779318213463
+        },
+        {
+          "version": "land138",
+          "sha256": "05c0291a5dc48ea80af1b88b056478ad68a3be7098b5f1bf0a8eff99df3a2be1",
+          "elevation": 5.405779318213463,
+          "at": "2026-12-29T08:53:52.290Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 7.025779318213463
+        },
+        {
+          "version": "land139",
+          "sha256": "afde2be545cb9058f448f152579c80945d0515688d83bf6b48ca3818d53d1a93",
+          "elevation": 5.405779318213463,
+          "at": "2026-12-29T09:09:47.450Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 7.025779318213463
+        }
+      ],
+      "review": "ix-brooklands"
+    },
+    "collegelanes/ix-brook-canopy": {
+      "name": "Brooklands Avenue, kerbs and canopy at Trumpington Road",
+      "targets": [
+        "w826483301",
+        "w87281293",
+        "w26816320",
+        "w87281292",
+        "w3997799",
+        "w1353366204",
+        "w1353366205",
+        "w1353366206"
+      ],
+      "cameraBlock": "B712",
+      "note": "Additional fit to shared path w87281292, north rail, near kerb, southern signals and EA first returns of the 25.81 m Chaucer Road crown and 15.77 m New Bit crown. Estimated lens, 3.71 m east-southeast of ix-brooklands.",
+      "parent": "ix-brooklands",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [494,1381.16],
+        "view": [483.0561183554035,1380.0502907817527],
+        "heading": 275.79,
+        "pitch": 0.0758,
+        "vfov": 45,
+        "zoom": 1.852491221153703,
+        "viewSize": [640,482],
+        "eyeHeight": 1.62,
+        "eyeY": 7.331872813701628
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "b973f126fe30e5e45b5e52babbe9b086d86cb7e8522c5620848ef5f28ba8e13d",
+          "elevation": 5.7118728137016275,
+          "at": "2026-12-29T08:05:49.426Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "a6f39ca4c83b0cf55973bd9f0c520b58fc7316972a4d3c937257cb8becc9010a",
+          "elevation": 5.7118728137016275,
+          "at": "2026-12-29T08:38:14.474Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 7.331872813701628
+        },
+        {
+          "version": "land138",
+          "sha256": "7b2be132eb59f6735eeedbf4e85025fa159631ec13d104359084e6f806c0a105",
+          "elevation": 5.7118728137016275,
+          "at": "2026-12-29T09:00:13.625Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 7.331872813701628
+        }
+      ],
+      "review": "ix-brooklands"
+    },
+    "heldout-100/r-s19": {
+      "name": "Brooklands Avenue",
+      "targets": [
+        "w826483301"
+      ],
+      "cameraBlock": "B712",
+      "note": "Close comparison. Both look west-northwest to Trumpington Road. The photo starts farther back on the right pavement where the approach curves and the lanes divide. The May photo has softer daylight. A dense tree screen hides the buildings beyond the junction, leaving only the road and verges comparable.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [468.6,1380.05],
+        "view": [458.03,1377.01],
+        "heading": 286.05,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.025779318213463
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "b57b2b7583e138811a5f1e6dd0a2407e6aab55a8568184ced86e6bc4160f2394",
+          "elevation": 5.405779318213463,
+          "when": "2026-12-27T18:45:56.942Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The asphalt grain is plausible, but the smooth paths and red crossing surfaces give way to regular slabs and the double yellows disappear. A wedge of grass breaks through the left pavement and road. The carriageway is a fair warm grey. The verge is much duller olive and the crossing lacks the pink contrast visible from both directions.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

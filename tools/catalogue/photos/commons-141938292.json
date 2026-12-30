@@ -1,0 +1,319 @@
+{
+  "id": "commons-141938292",
+  "url": "https://commons.wikimedia.org/wiki/File:Pembroke_Street_-_geograph.org.uk_-_5897643.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5897643"
+  ],
+  "page": 141938292,
+  "photographer": "N Chadwick",
+  "date": "2018-04-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [960,638],
+  "sha256": "1e160b757bba693bf177d8933bb5ad5a8b605ef161a46b7df89e2c8fd1e78f1a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Pembroke_Street_-_geograph.org.uk_-_5897643.jpg/960px-Pembroke_Street_-_geograph.org.uk_-_5897643.jpg",
+  "width": 960,
+  "height": 638,
+  "views": {
+    "finishes/nc-botolph": {
+      "name": "Corpus Christi, Botolph Court close along Pembroke Street",
+      "targets": [
+        "r919869"
+      ],
+      "cameraBlock": "B578",
+      "fit": "partial",
+      "note": "Use the left edge to check the recessed doorways, painted brick texture, low dark plinth and change of angle. The 2018 fascia may have changed. The roof is cropped.",
+      "archivePos": [95.295,202.563],
+      "latitude": 52.20217956,
+      "longitude": 0.1188939,
+      "recordedHeading": "",
+      "geotagShiftMetres": 1.7,
+      "authoringOverlap": "Reused archived landmarks/land21 camera chimney for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [93.68,202.02],
+        "view": [103.31381879217352,196.71061816408312],
+        "heading": 61.14,
+        "pitch": 0.0592,
+        "vfov": 37.01,
+        "zoom": 2.2926337222608946,
+        "viewSize": [960,638],
+        "eyeHeight": 1.62,
+        "eyeY": 5.774637186527254
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "b9187c3145c08a7713c4da0d12dc0dededdb8de88e246842a695c56c06b85296",
+          "elevation": 4.154637186527254,
+          "at": "2026-12-29T02:34:28.659Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "d548602294edca0b0a0928de1ebe103595bc3d88cbd6817926c75fd7bc692bc3",
+          "elevation": 4.154637186527254,
+          "at": "2026-12-29T02:52:30.565Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "cc58be8209763cf8ac29f21f3798dbac14eab71f6a19aff373bcddd9b0dfb9f8",
+          "elevation": 4.154637186527254,
+          "at": "2026-12-29T03:15:22.688Z"
+        }
+      ],
+      "review": "nc-botolph"
+    },
+    "finishes/nc-5a": {
+      "name": "Botolph Court, shopfront join · walking control",
+      "targets": [
+        "r919869"
+      ],
+      "cameraBlock": "B590-01",
+      "fit": "control",
+      "note": "Same photograph for orientation only. Different camera.",
+      "control": true,
+      "archivePos": [95.295,202.563],
+      "latitude": 52.20217956,
+      "longitude": 0.1188939,
+      "recordedHeading": "",
+      "authoringOverlap": "Reused archived landmarks/land21 camera chimney for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [95.4,205.6],
+        "view": [90.41637089755099,195.79370401378668],
+        "heading": 333.06,
+        "pitch": 0.231,
+        "vfov": 72,
+        "zoom": 1.0561349933438426,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.810009207725525
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "a429024518e4fe6a84ed8efab0896be33121e124c71937d0c7586293a32648c5",
+          "elevation": 4.190009207725525,
+          "at": "2026-12-29T02:41:27.609Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "7a35bb9e48269bed1f7f9d8170959df0581abd9975ed2e57d1f802eef3f8aa9f",
+          "elevation": 4.190009207725525,
+          "at": "2026-12-29T02:52:55.061Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "b97d6025fc75da6c3f30a8975d72dc9df67331add60dcd321abaaa22ac722468",
+          "elevation": 4.190009207725525,
+          "at": "2026-12-29T03:15:48.532Z"
+        }
+      ],
+      "review": "nc-botolph"
+    },
+    "finishes/nc-5a-4x": {
+      "name": "Botolph Court, reveals · walking control",
+      "targets": [
+        "r919869"
+      ],
+      "cameraBlock": "B590-01",
+      "fit": "control",
+      "note": "Same photograph for orientation only. Different camera.",
+      "control": true,
+      "archivePos": [95.295,202.563],
+      "latitude": 52.20217956,
+      "longitude": 0.1188939,
+      "recordedHeading": "",
+      "authoringOverlap": "Reused archived landmarks/land21 camera chimney for the neighbouring elevation. Original framing and camera settings retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [95.4,205.6],
+        "view": [90.30374361368152,195.85176062845665],
+        "heading": 332.4,
+        "pitch": 0.102,
+        "vfov": 21.718455209057513,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.810009207725525
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "116252ffc4c2100c7b1255342d8e44190eafc59785c8cf9c284130544a4ddd3d",
+          "elevation": 4.190009207725525,
+          "at": "2026-12-29T02:41:49.244Z"
+        },
+        {
+          "version": "land117",
+          "sha256": "8f237870c44c7f9ba50f64224ab933ea51cfad0e0e8879dd27a1a4f18d5e5f22",
+          "elevation": 4.190009207725525,
+          "at": "2026-12-29T02:53:16.081Z"
+        },
+        {
+          "version": "land118",
+          "sha256": "294d3441251dacd95308c1a03c5f9a27de659d9d3065e823f91891d2c23e3098",
+          "elevation": 4.190009207725525,
+          "at": "2026-12-29T03:16:12.054Z"
+        }
+      ],
+      "review": "nc-botolph"
+    },
+    "landmarks/chimney": {
+      "name": "Pembroke College, Chimney Court from Pembroke Street",
+      "targets": [
+        "r1840656"
+      ],
+      "cameraBlock": "B578",
+      "status": "Photo reference",
+      "reference": "chimney",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [93.68,202.02],
+        "view": [103.31381879217352,196.71061816408312],
+        "heading": 61.14,
+        "pitch": 0.0592,
+        "vfov": 37.00999999999999,
+        "zoom": 2.2926337222608946,
+        "viewSize": [960,638],
+        "eyeHeight": 1.62,
+        "eyeY": 5.774637186527254
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "7e90920e8af2bdb56ed6e55c9d6eb2e137e68491a6beeae7cbb881129843981d",
+          "elevation": 4.154637186527254,
+          "at": "2026-12-28T20:53:12.443Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "fe87a829ea5ab34c6a93ea9ee38e5071f54dd51d794d571a2db9c1485a4c09b2",
+          "elevation": 4.154637186527254,
+          "at": "2026-12-28T21:16:43.338Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "b9187c3145c08a7713c4da0d12dc0dededdb8de88e246842a695c56c06b85296",
+          "elevation": 4.154637186527254,
+          "at": "2026-12-28T21:31:50.029Z"
+        }
+      ],
+      "review": {
+        "observation": "At zoom the grey slate appeared to run downhill, the upper lights were almost as dark as the ground floor and the near stack was too narrow. Oriented the upper pitches along the ridge, lightened the upper lights with more sky reflections and added the raised lead/stone edge and gutter lip. The visible left edge of the near stack was around x488 in land20/chimney-detail and x451 in Kidd’s image. Broadened the three shafts and slightly adjusted the group over its wall, keeping the height. The lower lock plate is an estimate. The adjacent walls obscure some of the photographed arcade from this eye position."
+      }
+    },
+    "landmarks/chimney-1x": {
+      "name": "Pembroke College, Chimney Court from Pembroke Street",
+      "targets": [
+        "r1840656"
+      ],
+      "cameraBlock": "B578",
+      "status": "Walking control",
+      "reference": "chimney",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [93.68,202.02],
+        "view": [103.31381879217352,196.71061816408312],
+        "heading": 61.14,
+        "pitch": 0.0592,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.774637186527254
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "692e05f48fed6d1dc8b1e7cb15a51a82bccc214860a3eb5ab5b2bed4185691aa",
+          "elevation": 4.154637186527254,
+          "at": "2026-12-28T20:53:13.291Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "e46a4de2988364faf11df684e76de3eca8e24b5e723e993c35b3c78f94727189",
+          "elevation": 4.154637186527254,
+          "at": "2026-12-28T21:16:44.126Z"
+        }
+      ]
+    },
+    "landmarks/chimney-4x": {
+      "name": "Pembroke College, Chimney Court from Pembroke Street",
+      "targets": [
+        "r1840656"
+      ],
+      "cameraBlock": "B578",
+      "status": "Zoom control",
+      "reference": "chimney",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [93.68,202.02],
+        "view": [103.31381879217352,196.71061816408312],
+        "heading": 61.14,
+        "pitch": 0.0592,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.774637186527254
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "b89de78dc564838922ee6727b09140f116fd563ba873cda5c831854daa7bbd97",
+          "elevation": 4.154637186527254,
+          "at": "2026-12-28T20:53:13.965Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "0df265b8446169e5cd59bf87b2dd042014f75fdc2b4353400d6b63b21b9c7274",
+          "elevation": 4.154637186527254,
+          "at": "2026-12-28T21:16:45.019Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "077983efcac7f736b8efcad1d5d974a21e4933cbcfb23c80e379fa85fac3c8c0",
+          "elevation": 4.154637186527254,
+          "at": "2026-12-28T21:31:50.791Z"
+        }
+      ]
+    },
+    "heldout-100/h-s13-support-1": {
+      "name": "Pembroke Street",
+      "targets": [
+        "w3993065"
+      ],
+      "cameraBlock": "B578",
+      "note": "Supporting citation for Pembroke Street (h-s13). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "h-s13",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [98.06,200.13],
+        "view": [89.14,206.57],
+        "heading": 234.17,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.8336334323883055
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "021a5936e679b0ef73d932dfb99f4670983b2c7d64b74d30ba56b0c81beafb4d",
+          "elevation": 4.213633432388305,
+          "when": "2026-12-27T18:46:00.792Z"
+        }
+      ]
+    }
+  }
+}

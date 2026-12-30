@@ -1,0 +1,178 @@
+{
+  "id": "commons-50916348",
+  "url": "https://commons.wikimedia.org/wiki/File:32,_Trinity_Street.jpg",
+  "page": 50916348,
+  "photographer": "Magnus Manske",
+  "date": "2016-08-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "e4b880b10d57b9834f7d6da60ab68ee529b4241c87dfde66c28bafbdeff6a496",
+  "repoPath": "client/public/trinity/32.jpg",
+  "width": 960,
+  "height": 1283,
+  "views": {
+    "collegelanes/ix-tr32": {
+      "name": "Monsoon, 32 Trinity Street · twin arched bays",
+      "targets": [
+        "w1288738586"
+      ],
+      "cameraBlock": "B484",
+      "note": "The street width forces a wide-angle view from the northeast. Expect strong vertical convergence, a clipped near foot and compressed upper bays. Check the two guarded arches, sash spacing, iron ties and dormers. Preserve Monsoon in place of the old Arthur Shepherd display.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [53.28,-293.32],
+        "view": [43.7710462998096,-287.79009950110895],
+        "heading": 239.82,
+        "pitch": 0.5853,
+        "vfov": 102.72,
+        "zoom": 0.6134266519297198,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.753987466000781
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "a7b62eb59cf1951d9adc56a7c380cdd4ecb4479926a7880e09b39743f7524882",
+          "elevation": 4.1339874660007805,
+          "at": "2026-12-29T08:02:29.830Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "39686f3e6ec422d87327776bf8b34c180abf8abce598e5f746656e26c7561e5a",
+          "elevation": 4.1339874660007805,
+          "at": "2026-12-29T08:34:10.785Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.753987466000781
+        },
+        {
+          "version": "land138",
+          "sha256": "1bd5a5dab900c70586829ea69a850f2a7dfc8bba438c9c18fe1da297235ddde9",
+          "elevation": 4.1339874660007805,
+          "at": "2026-12-29T08:57:46.287Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.753987466000781
+        },
+        {
+          "version": "land139",
+          "sha256": "c89cb810d352d8416b6e169e024c2fd6427f23a09cb68ae12903993615218cc1",
+          "elevation": 4.1339874660007805,
+          "at": "2026-12-29T09:10:40.377Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 5.753987466000781
+        }
+      ],
+      "review": "ix-tr32"
+    },
+    "collegelanes/ix-tr32-b": {
+      "name": "Monsoon, 32 Trinity Street · right arch and iron guard · 4×",
+      "targets": [
+        "w1288738586"
+      ],
+      "cameraBlock": "B484",
+      "note": "Same feet as ix-tr32. Aim at the northern arched light and flanking narrow lights, radial glazing bars and guard. The original around x430–630 and y540–803 is an approximate crop. Obliquity and mapped height affect the match.",
+      "parent": "ix-tr32",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [53.28,-293.32],
+        "view": [44.4926991209377,-286.70310168879473],
+        "heading": 233.02,
+        "pitch": 0.698,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.753987466000781
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "d886ea3e35de198269f5366ea40781563bb996385b7d03a040acf3495e7bb6f9",
+          "elevation": 4.1339874660007805,
+          "at": "2026-12-29T08:02:43.200Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "93a52e352dbf6e1408c5383d2e8f099dcc9d9c719567a1ea7ed21fe62e884836",
+          "elevation": 4.1339874660007805,
+          "at": "2026-12-29T08:34:24.857Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.753987466000781
+        },
+        {
+          "version": "land138",
+          "sha256": "d11449719110f1dbbc0330e9cf08e8ed0d9f875115f36e65130527207abcbcfe",
+          "elevation": 4.1339874660007805,
+          "at": "2026-12-29T08:58:00.231Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.753987466000781
+        },
+        {
+          "version": "land139",
+          "sha256": "d11449719110f1dbbc0330e9cf08e8ed0d9f875115f36e65130527207abcbcfe",
+          "elevation": 4.1339874660007805,
+          "at": "2026-12-29T09:10:53.317Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 5.753987466000781
+        }
+      ],
+      "review": "ix-tr32"
+    },
+    "collegelanes/ix-tr32-c": {
+      "name": "Monsoon, 32 Trinity Street · north fanlight and guard · 4×",
+      "targets": [
+        "w1288738586"
+      ],
+      "cameraBlock": "B484",
+      "note": "Same feet and 4× lens as ix-tr32-b. Turn towards the north arched opening to see both small side lights, the crown and the radial bars. The projecting ironwork extends past the bottom left of the crop. Keep ix-tr32 and ix-tr32-b for comparison.",
+      "parent": "ix-tr32",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [53.28,-293.32],
+        "view": [43.8001310051977,-287.7403867659679],
+        "heading": 239.52,
+        "pitch": 0.726,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.753987466000781
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "a07261ce4952b3103e4b577330b4110223e910db03f0d08a0a10bcb9a15293d3",
+          "elevation": 4.1339874660007805,
+          "at": "2026-12-29T08:06:16.244Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "2c2a2aa42b2811d6e3288afc05c205a43351cf9470c34ea7066c2c1cae171794",
+          "elevation": 4.1339874660007805,
+          "at": "2026-12-29T08:38:40.985Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 5.753987466000781
+        },
+        {
+          "version": "land138",
+          "sha256": "06b3f834e68c19317db21ff9e404e4451bd28e33bfd9b2a4f3d54a32dafa918c",
+          "elevation": 4.1339874660007805,
+          "at": "2026-12-29T09:00:39.807Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 5.753987466000781
+        },
+        {
+          "version": "land139",
+          "sha256": "06b3f834e68c19317db21ff9e404e4451bd28e33bfd9b2a4f3d54a32dafa918c",
+          "elevation": 4.1339874660007805,
+          "at": "2026-12-29T09:11:06.431Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 5.753987466000781
+        }
+      ],
+      "review": "ix-tr32"
+    }
+  }
+}

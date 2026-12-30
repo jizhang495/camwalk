@@ -1,0 +1,103 @@
+{
+  "id": "commons-157751865",
+  "url": "https://commons.wikimedia.org/wiki/File:Japas_-_geograph.org.uk_-_7200253.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7200253"
+  ],
+  "page": 157751865,
+  "photographer": "N Chadwick",
+  "date": "2021-12-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.197257277331175,
+  "lon": 0.12246514504685242,
+  "recordedHeading": 90,
+  "sha256": "84f043395f8c0b0aa3ea01b3e5dab19bbca3037694358d6f5eff1b61764a8a73",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/65/Japas_-_geograph.org.uk_-_7200253.jpg",
+  "width": 1024,
+  "height": 685,
+  "views": {
+    "photo-first/saxon-front": {
+      "name": "Saxon Street · Shopfront",
+      "targets": [
+        "w4040788",
+        "w159705519"
+      ],
+      "cameraBlock": "G085",
+      "fit": "close",
+      "note": "2021 front gable from across Brookside",
+      "control": true,
+      "crop": "contain",
+      "publishedId": "saxon-front",
+      "alignment": "Shopfront across Brookside. The face and centre of the gable locate the shot. A car masks part of the kerb in the reference.",
+      "light": "December daylight and pale sky in the photograph. The rendered gable faces away from the game sun.",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [339.45,694.16],
+        "view": [350.44994571722043,694.1945574623446],
+        "heading": 90.18,
+        "pitch": 0.064,
+        "vfov": 37.85,
+        "zoom": 2.237991775917203,
+        "viewSize": [1200,803],
+        "eyeHeight": 1.62,
+        "eyeY": 7.672308300435543
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "2e4d85b18a6e303fc24f8c26d0fe2afd20f9eb9e3d60e6f00b2059d815b636e1",
+          "elevation": 6.052308300435543,
+          "when": "2026-12-27T22:08:26.801Z",
+          "optics": "Optics",
+          "key": "e68aad35edfa76a09339a23504f8aade5823c014916f9b2f31f344db8d87f6e1",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "e31286a3f3c949789d4761ccb47540fa57acaa1bece7ff98bf0f09b6f4a59151",
+          "elevation": 6.052308300435543,
+          "when": "2026-12-28T00:49:41.661Z",
+          "optics": "Optics",
+          "key": "e68aad35edfa76a09339a23504f8aade5823c014916f9b2f31f344db8d87f6e1",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "2e4d85b18a6e303fc24f8c26d0fe2afd20f9eb9e3d60e6f00b2059d815b636e1",
+          "elevation": 6.052308300435543,
+          "when": "2026-12-28T05:30:40.354Z",
+          "optics": "Optics",
+          "key": "e68aad35edfa76a09339a23504f8aade5823c014916f9b2f31f344db8d87f6e1",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "e31286a3f3c949789d4761ccb47540fa57acaa1bece7ff98bf0f09b6f4a59151",
+          "elevation": 6.052308300435543,
+          "when": "2026-12-28T06:14:45.926Z",
+          "optics": "Optics",
+          "key": "e68aad35edfa76a09339a23504f8aade5823c014916f9b2f31f344db8d87f6e1",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "match",
+        "observation": "Shopfront across Brookside. The face and centre of the gable locate the shot. A car masks part of the kerb in the reference. December daylight and pale sky in the photograph. The rendered gable faces away from the game sun. The model now has two divided arched windows, a sign and a recessed display. The entrance glazing, menu cards and street furniture are simplified. The plum and yellow split and dark glazing match the photograph well. The yellow looks duller in shade and the sign has fewer colours.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch"
+        },
+        "changed": true,
+        "fit": "close"
+      }
+    }
+  }
+}

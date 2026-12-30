@@ -1,0 +1,173 @@
+{
+  "id": "commons-13876689",
+  "url": "https://commons.wikimedia.org/wiki/File:Flats_on_East_Road_-_geograph.org.uk_-_1162664.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1162664"
+  ],
+  "page": 13876689,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-12-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "originalSize": [640,473],
+  "sha256": "27796a17fad9e5cbeb6d352707be206a712c6039adf87f857d0d1ab30a219a98",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/da/Flats_on_East_Road_-_geograph.org.uk_-_1162664.jpg",
+  "width": 640,
+  "height": 473,
+  "views": {
+    "architecture/a08": {
+      "name": "Flats on East Road",
+      "targets": [
+        "w3987107",
+        "w106102734",
+        "w54624698"
+      ],
+      "cameraBlock": "B483",
+      "fit": "partial",
+      "note": "Across East Road toward the long range of Fazeley House with projecting bays, a recessed staircase and a return at the right. Confirm with the neighbouring named photo before grading. The coarse archive coordinates fall near the car park. Heading and horizontal shift have higher uncertainty.",
+      "archivePos": [1134.866,-212.528],
+      "geotagShiftMetres": 48.79,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1183.56,-215.63],
+        "view": [1186.0868102163563,-204.92414972407528],
+        "heading": 166.72,
+        "pitch": 0.1263,
+        "vfov": 45,
+        "zoom": 1.852491221153703,
+        "viewSize": [640,473],
+        "eyeHeight": 1.62,
+        "eyeY": 9.869491384029395
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "b97576d0136a621f87f7662fd6da5181a41a11a35192f746c2f97e8cf77c19ff",
+          "elevation": 8.249491384029394,
+          "at": "2026-12-28T23:12:29.642Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "8892778550c8a19e8ab16b1e88dd35bcbb7113b4d30c69260b915ba5be9530a9",
+          "elevation": 8.249491384029394,
+          "at": "2026-12-29T00:09:03.985Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "0f9b0d7e41cae3875f1d14664e42ae0933994dd2591d766ef6c131eac64c92ee",
+          "elevation": 8.249491384029394,
+          "at": "2026-12-29T00:28:34.098Z"
+        },
+        {
+          "version": "land110",
+          "sha256": "3586abc39ea57601ec3ca7bcef5cef198394212774e980b4b5f84ad5552b3c41",
+          "elevation": 8.249491384029394,
+          "at": "2026-12-29T00:56:53.340Z"
+        }
+      ],
+      "review": "a08"
+    },
+    "architecture/a08-b": {
+      "name": "Flats on East Road",
+      "targets": [
+        "w886348849",
+        "w3987107",
+        "w886348850",
+        "w54624698"
+      ],
+      "cameraBlock": "B483",
+      "fit": "partial",
+      "note": "At the same East Road box junction, face the six-bay west elevation of Shenstone House on the green. The companion photograph identifies Fazeley House’s access deck on the right return, with Wheaton House’s gable on the left. The original camera centred the returning elevation. Confirm window rhythm before grading.",
+      "archivePos": [1134.866,-212.528],
+      "geotagShiftMetres": 43.4,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1176,-198.7],
+        "view": [1186.782982920839,-196.5257692558296],
+        "heading": 101.4,
+        "pitch": 0.114,
+        "vfov": 37.3,
+        "zoom": 2.27350103971692,
+        "viewSize": [640,473],
+        "eyeHeight": 1.62,
+        "eyeY": 9.603731294870375
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "150f53aa58d290acad907f3c4a1132e7fb74a117fc59592726e73f6897e87c75",
+          "elevation": 7.983731294870375,
+          "at": "2026-12-28T23:22:15.383Z"
+        },
+        {
+          "version": "land106",
+          "sha256": "0fc31420c676e0db38a996fc09f6fb2c9b6227a3be1b765518bcdcd9559a4f45",
+          "elevation": 7.983731294870375,
+          "at": "2026-12-29T00:09:09.190Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "48d7d4b8020904f414e1b2649bad9944e9eff86eaec8f48b20330d2a07022968",
+          "elevation": 7.983731294870375,
+          "at": "2026-12-29T00:27:15.237Z"
+        },
+        {
+          "version": "land110",
+          "sha256": "979fa54b5e2fa6f5445acd1f642cbf71c1263519e205597fd87c083f568579b8",
+          "elevation": 7.983731294870375,
+          "at": "2026-12-29T00:56:54.272Z"
+        }
+      ],
+      "review": "a08-b"
+    },
+    "architecture/a08-c": {
+      "name": "Flats on East Road",
+      "targets": [
+        "w3987107",
+        "w106102734",
+        "w54624698"
+      ],
+      "cameraBlock": "B483",
+      "fit": "partial",
+      "note": "Secondary fit using the seven projecting windows and Fazeley return, preserve the unverified primary angle.",
+      "control": true,
+      "archivePos": [1134.866,-212.528],
+      "geotagShiftMetres": 48.79,
+      "authoringOverlap": "No exact reference found in scanned building site records or three source. This does not prove absence of prior use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1172.2,-196.1],
+        "view": [1183.0158039832036,-194.09540921958637],
+        "heading": 100.5,
+        "pitch": 0.105,
+        "vfov": 37.5,
+        "zoom": 2.2604724140102643,
+        "viewSize": [640,473],
+        "eyeHeight": 1.62,
+        "eyeY": 9.713734879493721
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "f3a5a4ae8e67fdd7ee3a806eac685ba1694a72172a9b6ff52fb922eced6cc462",
+          "elevation": 8.09373487949372,
+          "at": "2026-12-29T00:14:51.461Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "5231af9282ca0670314e0c23ec328a15a16b8bc0187b98ab8b2a5a38180ec44e",
+          "elevation": 8.09373487949372,
+          "at": "2026-12-29T00:25:43.911Z"
+        },
+        {
+          "version": "land110",
+          "sha256": "160f7a882b25e87251de6e84e6ea305801fb442908060aba393768d4d24ea3d8",
+          "elevation": 8.09373487949372,
+          "at": "2026-12-29T00:56:55.058Z"
+        }
+      ],
+      "review": "a08-c"
+    }
+  }
+}

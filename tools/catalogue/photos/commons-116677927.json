@@ -1,0 +1,72 @@
+{
+  "id": "commons-116677927",
+  "url": "https://commons.wikimedia.org/wiki/File:Eachard_Road_-_geograph.org.uk_-_3367421.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3367421"
+  ],
+  "page": 116677927,
+  "photographer": "Hugh Venables",
+  "date": "2013-03-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "07e80cf2c3365c66bb75ef0e3b10fd8785a16bb218491243fb929a8604913eb8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Eachard_Road_-_geograph.org.uk_-_3367421.jpg/960px-Eachard_Road_-_geograph.org.uk_-_3367421.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "heldout-100/r-n07": {
+      "name": "Eachard Road",
+      "targets": [
+        "w4076079"
+      ],
+      "cameraBlock": "B275",
+      "note": "Partial overlap. The photograph appears to look northeast towards the Hoadly Road T-junction, about 40° like the game but roughly 50 m farther along. The paired houses on the left and broken grass verges overlap the middle distance. The March photo is overcast with bare trees. The game has brighter sun and leafy birches which partly hide the shared row.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-933.42,-1857.32],
+        "view": [-926.31,-1865.71],
+        "heading": 40.28,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.299746866226197
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "4a4705283705a009d0f477c6c0ffe640cb71f34d008ee3da613fa0f939f38604",
+          "elevation": 11.679746866226196,
+          "when": "2026-12-27T18:46:11.457Z"
+        }
+      ],
+      "review": {
+        "fit": "partial",
+        "material": "match",
+        "colour": "mixed",
+        "observation": "The continuous asphalt, narrow kerbs and grass interrupted by drives agree. The left row mixes brick with rendered bays in both views, though individual bonds and roof tiles are too distant to check. The grey road and green strips broadly agree. Beside the white window frames the game row looks brighter red and cream than the weathered brown and buff in the photo, partly from the sun.",
+        "surfaces": {
+          "wall": {
+            "material": "match",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

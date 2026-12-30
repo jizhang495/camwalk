@@ -1,0 +1,161 @@
+{
+  "id": "commons-123874686",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_Rd_(A1134)_-_geograph.org.uk_-_3888677.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3888677"
+  ],
+  "page": 123874686,
+  "photographer": "N Chadwick",
+  "date": "2013-10-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.20021259363847,
+  "lon": 0.11309327439189755,
+  "recordedHeading": 337,
+  "sha256": "5614bf06159825aef5a385f017ef6793ad793d65b1d75588c80308590862a0ae",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/10/Newnham_Rd_%28A1134%29_-_geograph.org.uk_-_3888677.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "photo-first/p069": {
+      "name": "Newnham Rd (A1134)",
+      "targets": [
+        "w3812661"
+      ],
+      "cameraBlock": "B620",
+      "fit": "partial",
+      "note": "Move to the east pavement to put the kerb at lower right and the side road and wall on the left before the bend. The crossing signals are uncertain.",
+      "crop": "contain",
+      "publishedId": "newnham-crossing",
+      "alignment": "The right kerb, walls beside the road and side opening before the bend are usable. The missing signals and thin tree cover make the exact crossing position uncertain.",
+      "light": "October 2013 leaf fall and tree shade obscure parts of the pavement. The rendered walls receive more open light.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "S",
+        "rank": 38
+      },
+      "camera": {
+        "pos": [-287.3,418.6],
+        "view": [-294.58882053037314,410.361487071321],
+        "heading": 318.5,
+        "pitch": 0.042,
+        "vfov": 50.209,
+        "zoom": 1.6377328591328346,
+        "viewSize": [1180,793],
+        "eyeHeight": 1.62,
+        "eyeY": 3.313638353876195
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "c565b59d025babc39f72b81b87af3b972dd3a54b43ffc8bd503a58bf565796c1",
+          "elevation": 1.693638353876195,
+          "when": "2026-12-27T21:57:47.559Z",
+          "optics": "Optics",
+          "key": "9d9d42506bb51395ef5487bf977c0ec1557d13ba1303fd0cd844d4ba0c608ff7",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "635a745998cefcfec5d81b11307e19a8bfac26bb7f4bfb0e293aa0358b7b379e",
+          "elevation": 1.693638353876195,
+          "when": "2026-12-28T00:53:01.925Z",
+          "optics": "Optics",
+          "key": "9d9d42506bb51395ef5487bf977c0ec1557d13ba1303fd0cd844d4ba0c608ff7",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "b05fc53b3d51a6c45ad1aa6d28c0ea90991807ba5276a9a96b61e466085db68c",
+          "elevation": 1.693638353876195,
+          "when": "2026-12-28T05:33:58.401Z",
+          "optics": "Optics",
+          "key": "9d9d42506bb51395ef5487bf977c0ec1557d13ba1303fd0cd844d4ba0c608ff7",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "de4e650475f431c7a3a510a26e0a81a5c74a4d80946f141adb6a9a589fa98baf",
+          "elevation": 1.693638353876195,
+          "when": "2026-12-28T06:18:09.091Z",
+          "optics": "Optics",
+          "key": "9d9d42506bb51395ef5487bf977c0ec1557d13ba1303fd0cd844d4ba0c608ff7",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The right kerb, walls beside the road and side opening before the bend are usable. The missing signals and thin tree cover make the exact crossing position uncertain. October 2013 leaf fall and tree shade obscure parts of the pavement. The rendered walls receive more open light. The road reads as asphalt in both. The right footway has about three large slabs across it in the game while the photo shows many small rectangular blocks. The boundary brick is plausible but the pale joints are very regular. The two spans of the right footway now show small blocks running across the pavement. The kerb and junction shape, tree cover, markings and road furniture still differ. The road grey is reasonably close. The right footway loses its muted pink-brown cast and the nearest buff brick has much brighter mortar. The paler red-grey blocks are much closer in this light. The asphalt is darker in the simulation than on the October photograph. Foliage and the photograph’s white balance limit the match.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Use small muted red-brown rectangular pavers on the east footway beside the brick wall.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "east footway",
+            "note": "Red blocks at the crossing. Weathering and shadows differ. The site has changed since 2013.",
+            "photo": {
+              "frames": [
+                [519,401,605,430]
+              ],
+              "rgb": [185,173,170]
+            },
+            "clean": {
+              "frames": [
+                [998,739,1145,793]
+              ],
+              "rgb": [155,149,142],
+              "de00": 8.78
+            },
+            "paced": {
+              "frames": [
+                [998,739,1145,793]
+              ],
+              "rgb": [183,171,171],
+              "de00": 1.66
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "id": "commons-166007424",
+  "url": "https://commons.wikimedia.org/wiki/File:Trinity_Place_-_geograph.org.uk_-_7723371.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7723371"
+  ],
+  "page": 166007424,
+  "photographer": "Hugh Venables",
+  "date": "2024-03-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6fd5f293be3bd20438fc3270971e327fb51230ba83747ba79b04898913134530",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Trinity_Place_-_geograph.org.uk_-_7723371.jpg/1280px-Trinity_Place_-_geograph.org.uk_-_7723371.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "landmarks/p098": {
+      "name": "Trinity Place",
+      "targets": [
+        "w1262952758",
+        "w1215537357"
+      ],
+      "cameraBlock": "B449",
+      "status": "Photo reference",
+      "reference": "p098",
+      "fit": "partial",
+      "note": "Frame the entrance from Clerk Maxwell Road with the left corner of the flats and the detached house across the bend. The rendered roofline and shape of the near kerb differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1518,-795.35],
+        "view": [-1507.0104695625996,-794.8701867389814],
+        "heading": 92.5,
+        "pitch": 0.028,
+        "vfov": 48.225,
+        "zoom": 1.714377431357935,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 11.215913819670678
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "a58d18d49a375865bbcf9e0dcf9c47e9b4c9bc7432edade30d2d7d23848ba4de",
+          "elevation": 9.595913819670677,
+          "at": "2026-12-28T18:35:52.239Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "63f3fa7a9af501b6813e6f2f6e2e3eab824311af46f96966a9074becf3a24df0",
+          "elevation": 9.595913819670677,
+          "at": "2026-12-28T18:42:55.362Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "0ecc9d9a1bfe1e2abd096fce1b11f40767681d90fcb99e0183d34a69e20dd3ad",
+          "elevation": 9.595913819670677,
+          "at": "2026-12-28T18:54:50.818Z"
+        }
+      ],
+      "review": {
+        "observation": "land7 preservation review. No clear loss. The gable, brick upper storey, tall openings and balconies agree with the partial view. Missing road paint and planting predate this pass. Sun and shade differ.\nThe photographed end has uneven window divisions, lighter blinds, more pronounced vertical brick courses and a few small plaques. The shared block painter approximates those divisions and bands. The street return is brighter in the render. Different direct light limits further colour matching. The recessed east block and the wing behind trees remain outside this view's reliable evidence for dimensions. The major remaining differences are on the wider street, including trees, the road surface and markings, the sign and parked vehicles. No further local edit proposed."
+      }
+    },
+    "landmarks/p098-1x": {
+      "name": "Trinity Place",
+      "targets": [
+        "w1262952758",
+        "w1215537357"
+      ],
+      "cameraBlock": "B449",
+      "status": "Walking control",
+      "reference": "p098",
+      "fit": "partial",
+      "note": "Frame the entrance from Clerk Maxwell Road with the left corner of the flats and the detached house across the bend. The rendered roofline and shape of the near kerb differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1518,-795.35],
+        "view": [-1507.0104695625996,-794.8701867389814],
+        "heading": 92.5,
+        "pitch": 0.028,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 11.215913819670678
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "2db7925d50ae3eaf7fe52432e53584dbed8e5dc6006c2ec930f3b5ec17ed6ada",
+          "elevation": 9.595913819670677,
+          "at": "2026-12-28T18:36:03.833Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "34d36fd2ec59afe18f979844bf8557540f3f9c9b07941f07421aff831b601580",
+          "elevation": 9.595913819670677,
+          "at": "2026-12-28T18:42:56.125Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "d35b4b7d2ffaea777d39d62c8ae3567064ed3362ff74df72bbec78e14964622c",
+          "elevation": 9.595913819670677,
+          "at": "2026-12-28T18:54:51.593Z"
+        }
+      ]
+    },
+    "landmarks/p098-4x": {
+      "name": "Trinity Place",
+      "targets": [
+        "w1262952758",
+        "w1215537357"
+      ],
+      "cameraBlock": "B449",
+      "status": "Zoom control",
+      "reference": "p098",
+      "fit": "partial",
+      "note": "Frame the entrance from Clerk Maxwell Road with the left corner of the flats and the detached house across the bend. The rendered roofline and shape of the near kerb differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1518,-795.35],
+        "view": [-1507.0104695625996,-794.8701867389814],
+        "heading": 92.5,
+        "pitch": 0.028,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 11.215913819670678
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "32520de25ca633c9dac907875fe3cc4a12424ca07a45c65b5eb3c1fb14d3a0b7",
+          "elevation": 9.595913819670677,
+          "at": "2026-12-28T18:36:04.511Z"
+        },
+        {
+          "version": "land5",
+          "sha256": "383592a48e8353d5d737289f811b222e84fd2d91635871e2830e6c244ee77a7a",
+          "elevation": 9.595913819670677,
+          "at": "2026-12-28T18:42:56.778Z"
+        },
+        {
+          "version": "land7",
+          "sha256": "56f15fa2f9d1e9fa28ea6dc764f595bedb86d8c9313f0bb0d062a3cd7ac92741",
+          "elevation": 9.595913819670677,
+          "at": "2026-12-28T18:55:02.005Z"
+        }
+      ]
+    },
+    "photo-first/p098": {
+      "name": "Trinity Place",
+      "targets": [
+        "w1215537357",
+        "w23468837",
+        "w3997919"
+      ],
+      "cameraBlock": "B449",
+      "fit": "partial",
+      "note": "Frame the entrance from Clerk Maxwell Road with the left corner of the flats and the detached house across the bend. The rendered roofline and shape of the near kerb differ.",
+      "crop": "contain",
+      "alignment": "The flats on the left and the two dormers on the house opposite the bend locate the entrance. The near kerb and the flats’ roofline differ.",
+      "light": "The March 2024 photo has brighter side light on the red brick. The game shades the front walls. The road and footway remain clearly exposed.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 56
+      },
+      "camera": {
+        "pos": [-1518,-795.35],
+        "view": [-1507.0104695625996,-794.8701867389814],
+        "heading": 92.5,
+        "pitch": 0.028,
+        "vfov": 48.225,
+        "zoom": 1.714377431357935,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 11.215913819670678
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "59ab675e9b15a438293dc9692eb1d89fc43c422cb6f79103cd54dfec5481cdf9",
+          "elevation": 9.595913819670677,
+          "when": "2026-12-27T21:59:28.798Z",
+          "optics": "Optics",
+          "key": "aa386ba05320bb66eb5e97e025ddca1d6d19225b187a984589513d03a1437ea9",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "8baa0cbc83b644abcb18057a287803fb1e13c8344715c321b5e888a97907b642",
+          "elevation": 9.595913819670677,
+          "when": "2026-12-28T00:53:55.892Z",
+          "optics": "Optics",
+          "key": "aa386ba05320bb66eb5e97e025ddca1d6d19225b187a984589513d03a1437ea9",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "87405f5f82c7ef34aa88cf5fdc36c550df01126516c3a596115f8ff13215819a",
+          "elevation": 9.595913819670677,
+          "when": "2026-12-28T05:34:50.996Z",
+          "optics": "Optics",
+          "key": "aa386ba05320bb66eb5e97e025ddca1d6d19225b187a984589513d03a1437ea9",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "53634eb418978568b2b0c46c94e016a0740ac42cc1f4140523246bc362755864",
+          "elevation": 9.595913819670677,
+          "when": "2026-12-28T06:19:02.523Z",
+          "optics": "Optics",
+          "key": "aa386ba05320bb66eb5e97e025ddca1d6d19225b187a984589513d03a1437ea9",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The flats on the left and the two dormers on the house opposite the bend locate the entrance. The near kerb and the flats’ roofline differ. The March 2024 photo has brighter side light on the red brick. The game shades the front walls. The road and footway remain clearly exposed. Red brick survives on the lower floors, but the projecting courses and balcony rails disappear. The distant dormers remain. Large jointed units cover much of the game road and pavement where the photograph shows continuous asphalt with a short crossing strip. The revised view shows more varied glazing but the large paving units still extend far beyond the short crossing and cover the footways. Lower walls and the dormered roof retain broadly red hues. The upper buff band on the flats is conspicuous. Pale pink-grey paving replaces darker grey carriageway and brown-grey footway. The darker asphalt now approaches the photographed grey at the entrance, though the road beyond is still pale pink and the flats retain a buff top floor.",
+        "before": {
+          "material": "mixed",
+          "colour": "mixed",
+          "surfaces": {
+            "wall": [
+              "mixed",
+              "mixed"
+            ],
+            "roof": [
+              "match",
+              "match"
+            ],
+            "ground": [
+              "mismatch",
+              "mismatch"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "mixed",
+            "mixed"
+          ],
+          "roof": [
+            "match",
+            "match"
+          ],
+          "ground": [
+            "mismatch",
+            "mixed"
+          ]
+        },
+        "priority": "Restore asphalt along w1215537357 and its footways, limiting contrasting paving to the crossing and tactile drop.",
+        "changed": true,
+        "fit": "partial"
+      }
+    }
+  }
+}

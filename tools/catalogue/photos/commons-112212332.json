@@ -1,0 +1,105 @@
+{
+  "id": "commons-112212332",
+  "url": "https://commons.wikimedia.org/wiki/File:The_End_House,_Cambridge.jpg",
+  "page": 112212332,
+  "photographer": "Smb1001",
+  "date": "2021-10-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "fd8387ad42bfe92bba56d3f5921a73667bcfd8933b636e630893240237021eb0",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/The_End_House%2C_Cambridge.jpg/1280px-The_End_House%2C_Cambridge.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-k/kx09": {
+      "name": "The End House, Cambridge",
+      "targets": [
+        "w130067986"
+      ],
+      "cameraBlock": "B395-05",
+      "note": "View west-northwest from the mapped drive. Fit two offset brick fronts, the small stair gable between them and the chimney behind the left ridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-565.05,-885.18],
+        "view": [-575.756731646826,-887.7030730157593],
+        "heading": 283.26,
+        "pitch": 0.042,
+        "vfov": 53.66,
+        "zoom": 1.517074949815188,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 10.132675355076785
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "6fdb0f6e75c8f3147d1f3279001dcdf12226b72782622d00f8a73984048a540a",
+          "elevation": 8.512675355076784,
+          "at": "2026-12-29T12:08:47.199Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "e1fdce5b266998c12f7fe8159fc027c077c98f974fc121ba05ffc7f942a83cab",
+          "elevation": 8.512675355076784,
+          "at": "2026-12-29T12:24:50.810Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 10.132675355076785
+        },
+        {
+          "version": "land146",
+          "sha256": "903e19f0a544f6d7d3c96c507835a8ab94d48b4e7d8d784dba877f3b28a7385d",
+          "elevation": 8.512675355076784,
+          "at": "2026-12-29T12:40:45.921Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 10.132675355076785
+        }
+      ],
+      "review": "kx09"
+    },
+    "streets-k/kx09-4x": {
+      "name": "The End House, projecting gable, 4×",
+      "targets": [
+        "w130067986"
+      ],
+      "cameraBlock": "B395-05",
+      "note": "Same stance. Inspect the forward triplet, red brick, gable verge and entry canopy.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-565.05,-885.18],
+        "view": [-575.4723867512063,-888.6976489887819],
+        "heading": 288.65,
+        "pitch": 0.204,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 10.132675355076785
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "fc6b39cb13ea0d283bb640319ab87322a59b8d72b12513921452804a4fc4e498",
+          "elevation": 8.512675355076784,
+          "at": "2026-12-29T12:08:48.176Z"
+        },
+        {
+          "version": "land145",
+          "sha256": "cf6a9b7175b0b7123da9a5e330d3f58b8d2146423c3507718465aacc779225db",
+          "elevation": 8.512675355076784,
+          "at": "2026-12-29T12:24:51.819Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "lockedEye": 10.132675355076785
+        },
+        {
+          "version": "land146",
+          "sha256": "810018f9cb6211082a70d3f6f3896509b5d8d2b03d4f0181743795a48c704406",
+          "elevation": 8.512675355076784,
+          "at": "2026-12-29T12:41:02.128Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "lockedEye": 10.132675355076785
+        }
+      ],
+      "review": "kx09"
+    }
+  }
+}

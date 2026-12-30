@@ -1,0 +1,72 @@
+{
+  "id": "commons-134870144",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham,_Summerfield_-_geograph.org.uk_-_5161980.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5161980"
+  ],
+  "page": 134870144,
+  "photographer": "John Sutton",
+  "date": "2016-10-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "fd08e58eda6665c16c74e9eef2758fc5d1b7b9d84ef118f573755f1c120d0dab",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Newnham%2C_Summerfield_-_geograph.org.uk_-_5161980.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "heldout-100/r-s25": {
+      "name": "Summerfield Drift",
+      "targets": [
+        "w29203008"
+      ],
+      "cameraBlock": "B630-05-U4",
+      "note": "No verified common surface. Both views face roughly west, but the photo looks past the Summerfield terrace about 100 m behind the game camera. The bend by the long garage building towards Clare Road cannot be identified. Street View lands 46 m north behind the hedge on Wordsworth Grove. The October photo has strong sun on the houses and deep shade beside the hedge. There is no common trim or path patch for an exposure check.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [-551.76,631.22],
+        "view": [-562.73,630.42],
+        "heading": 274.17,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.303990875482556
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "1fe13b3f90df8f0a28af6bdb8a5d2961f2fe399c8a6dfe01052d306fbba15499",
+          "elevation": 4.683990875482556,
+          "when": "2026-12-27T18:46:46.786Z"
+        }
+      ],
+      "review": {
+        "fit": "none",
+        "material": "unverified",
+        "colour": "unverified",
+        "observation": "The game shows large rectangular paving flags and brick garages. The worn track beside the terrace and the separate gravel lane on Clare Road do not establish the surface on this stretch. The pale paving, ochre and red walls and orange roof slopes need a view of the western end of Summerfield Drift. The sports ground photo faces the pavilion across the pitch.",
+        "surfaces": {
+          "wall": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "unverified",
+            "colour": "unverified"
+          }
+        }
+      }
+    }
+  }
+}

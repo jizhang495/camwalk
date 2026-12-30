@@ -1,0 +1,53 @@
+{
+  "id": "commons-135761197",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge,_in_CB1_-_geograph.org.uk_-_5242476.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5242476"
+  ],
+  "page": 135761197,
+  "photographer": "John Sutton",
+  "date": "2017-01-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "f3ce69424ae32c38f1f6a3ee07544185f9c35f16f4ba7529990fe754b326b9dd",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/00/Cambridge%2C_in_CB1_-_geograph.org.uk_-_5242476.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "heldout-100/r-e25-support-1": {
+      "name": "Mill Park path to Warren Close",
+      "targets": [
+        "w369300236"
+      ],
+      "cameraBlock": "B709",
+      "note": "Supporting citation for Mill Park path to Warren Close (r-e25). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-e25",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1228.67,1203.34],
+        "view": [1218.6,1198.91],
+        "heading": 293.75,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.047082459926607
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "1972003ebb85529e8fa386e47d4facd2e46ae651c4b1525e33eb76bd12b74f18",
+          "elevation": 10.427082459926606,
+          "when": "2026-12-27T18:44:29.336Z"
+        }
+      ]
+    }
+  }
+}

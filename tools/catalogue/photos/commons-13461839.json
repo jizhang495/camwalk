@@ -1,0 +1,52 @@
+{
+  "id": "commons-13461839",
+  "url": "https://commons.wikimedia.org/wiki/File:Pfeiffer_Arch_-_Newnham_College_-_geograph.org.uk_-_783145.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/783145"
+  ],
+  "page": 13461839,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-04-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "b7b049b48c10c97224880bcc5faf49fa975b7e04a10b4ae219afce484bebb94f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Pfeiffer_Arch_-_Newnham_College_-_geograph.org.uk_-_783145.jpg",
+  "width": 482,
+  "height": 640,
+  "views": {
+    "finishes/fc-newnham": {
+      "name": "Newnham College, Pfeiffer Arch from Newnham Walk",
+      "targets": [
+        "w160958904"
+      ],
+      "cameraBlock": "B630-01",
+      "note": "Fit the arched opening, centre courses and two turret faces. The archive point misses the east approach. Later neighbouring buildings and planting differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-568.67,485.67],
+        "view": [-579.6594465268087,486.1517312885948],
+        "heading": 267.49,
+        "pitch": 0.1867,
+        "vfov": 44.88,
+        "zoom": 1.8579920645951262,
+        "viewSize": [482,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.349114832580089
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "055a8fe70d024fc24ae86a8c58f3fa2e9599e190730a6b45018f56e413cefd4e",
+          "elevation": 4.7291148325800885,
+          "at": "2026-12-29T01:31:06.608Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "3b47438e9fc57d8042c0806fbff0555573252accd5e19d803326c3ee59c3605c",
+          "elevation": 4.7291148325800885,
+          "at": "2026-12-29T01:46:45.164Z"
+        }
+      ],
+      "review": "fc-newnham"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "commons-162980922",
+  "url": "https://commons.wikimedia.org/wiki/File:University_Arms_Hotel_-_geograph.org.uk_-_7494898.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7494898"
+  ],
+  "page": 162980922,
+  "photographer": "Mark Percy",
+  "date": "2023-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "83bce0daf9d948e2921557b42be688fbd8556be38707514002eb1064d36ac41b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/University_Arms_Hotel_-_geograph.org.uk_-_7494898.jpg/1280px-University_Arms_Hotel_-_geograph.org.uk_-_7494898.jpg",
+  "width": 1280,
+  "height": 721,
+  "views": {
+    "frontages/fr01": {
+      "name": "University Arms Hotel",
+      "targets": [
+        "w970372393"
+      ],
+      "context": [
+        "w27421492"
+      ],
+      "cameraBlock": "B600-03",
+      "note": "East across Regent Street w27421492 from beside Griphon House. Fit the three porte-cochère arches, paired Doric columns, front corners and south pavilion. The +90° archive bearing is approximate. Its pin falls close to the canopy.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [498.42,221.14],
+        "view": [509.3097185495287,219.58628512523995],
+        "heading": 81.88,
+        "pitch": 0.2218,
+        "vfov": 44.92,
+        "zoom": 1.856155353705211,
+        "viewSize": [1280,721],
+        "eyeHeight": 1.62,
+        "eyeY": 8.462434105277062
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "3962883c52d5d1ff4ec813009620436d61ac75f18d9014343414e5e77db1e432",
+          "elevation": 6.842434105277062,
+          "at": "2026-12-29T04:18:25.588Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "5cb094916a2b469f4c7430c47b697f624d405e347afabf0c8d952b5b88aae621",
+          "elevation": 6.842434105277062,
+          "at": "2026-12-29T04:36:52.762Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "846e12b62f16b7917f8732255dfd5dd0e6249655891f572d63d564c8e992221d",
+          "elevation": 6.842434105277062,
+          "at": "2026-12-29T04:56:21.402Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 8.462434105277062
+        }
+      ],
+      "review": "fr01"
+    },
+    "frontages/fr-arms-4x": {
+      "name": "University Arms Hotel, Regent Street entrance, 4×",
+      "targets": [
+        "w970372393"
+      ],
+      "cameraBlock": "B600-03",
+      "note": "4× from fr01 centred on the paired Doric supports and green entrance doors. Inspect fluting, impost mouldings, sconces, arch soffits and fanlight depth in shade. Same Mark Percy photograph with tighter framing. Keep the central arch and shaft feet in frame. The left arch crown may clip.",
+      "parent": "fr01",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [498.42,221.14],
+        "view": [509.4112152263645,220.7004686043826],
+        "heading": 87.71,
+        "pitch": 0.111,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,540],
+        "eyeHeight": 1.62,
+        "eyeY": 8.462434105277062
+      },
+      "captures": [
+        {
+          "version": "land124",
+          "sha256": "f9a660c248f1dc968fe88f526f2f2d93bad227ea2f11a6bffe6c32453c16fcef",
+          "elevation": 6.842434105277062,
+          "at": "2026-12-29T04:18:26.525Z"
+        },
+        {
+          "version": "land125",
+          "sha256": "8e1cc2c6d5fcfa50c11e138d6bf3d1c849949f9fde9d918ae3646c9217b368de",
+          "elevation": 6.842434105277062,
+          "at": "2026-12-29T04:37:07.702Z"
+        },
+        {
+          "version": "land126",
+          "sha256": "26872ff7915a854f2b52d6fdbdf79216774a92bbd6b5edb7402466992466e147",
+          "elevation": 6.842434105277062,
+          "at": "2026-12-29T04:56:34.924Z",
+          "script": "1834ad0d7f26f1a02d68be34a29fec97dd67cdaf1627e361c9fa281783cdc8f6",
+          "lockedEye": 8.462434105277062
+        }
+      ],
+      "review": "fr01"
+    }
+  }
+}

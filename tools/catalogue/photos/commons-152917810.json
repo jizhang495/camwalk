@@ -1,0 +1,291 @@
+{
+  "id": "commons-152917810",
+  "url": "https://commons.wikimedia.org/wiki/File:Elsworth_Place_-_geograph.org.uk_-_6743615.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6743615"
+  ],
+  "page": 152917810,
+  "photographer": "John Sutton",
+  "date": "2021-02-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.18782581906553,
+  "lon": 0.136938058951857,
+  "recordedHeading": 45,
+  "sha256": "b49e25c68d57fc04fa6d20e6b91a324ce8f1eff6a07040011f3723e4b6fba841",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Elsworth_Place_-_geograph.org.uk_-_6743615.jpg/960px-Elsworth_Place_-_geograph.org.uk_-_6743615.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "photo-first/elsworth": {
+      "name": "Elsworth Place",
+      "targets": [
+        "w4196839",
+        "w172139885",
+        "w172139890"
+      ],
+      "cameraBlock": "B755",
+      "fit": "partial",
+      "note": "Sutton, north projections and right end",
+      "control": true,
+      "crop": "contain",
+      "publishedId": "elsworth",
+      "alignment": "Paired gables beyond the bend, white return and timber fence. The rendered footway cuts the curve and the foreground planting is set differently.",
+      "light": "Grey February sky and possibly damp road in the photograph. The left gables receive stronger sun and the right gable is shaded in the model.",
+      "lighting": "day,dry",
+      "camera": {
+        "pos": [1344.85,1781.9],
+        "view": [1352.076786499141,1773.6070176115084],
+        "heading": 41.07,
+        "pitch": 0.179,
+        "vfov": 55.1,
+        "zoom": 1.4708860556458285,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 13.183127858638763
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "55ed4feb02e8f1470485d23e95d09ad44afd6a67d26425900787fa7ede330e24",
+          "elevation": 11.563127858638762,
+          "when": "2026-12-27T21:46:01.566Z",
+          "optics": "Optics",
+          "key": "59824b1a7e120de9c4aa0052213f90ee8c86bc440a95025eab5a4073fb87b4a6",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "cfe8956334b2af03b50709ecedd5a86fcf0040e1d27eea4e18aae9a0e201b8af",
+          "elevation": 11.563127858638762,
+          "when": "2026-12-28T00:49:47.929Z",
+          "optics": "Optics",
+          "key": "59824b1a7e120de9c4aa0052213f90ee8c86bc440a95025eab5a4073fb87b4a6",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "55ed4feb02e8f1470485d23e95d09ad44afd6a67d26425900787fa7ede330e24",
+          "elevation": 11.563127858638762,
+          "when": "2026-12-28T05:30:47.141Z",
+          "optics": "Optics",
+          "key": "59824b1a7e120de9c4aa0052213f90ee8c86bc440a95025eab5a4073fb87b4a6",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "e192d89b13c63e6594ca0cbaaf742b7686767de70d704b6a41b3729fc74f5ef6",
+          "elevation": 11.563127858638762,
+          "when": "2026-12-28T06:14:52.413Z",
+          "optics": "Optics",
+          "key": "59824b1a7e120de9c4aa0052213f90ee8c86bc440a95025eab5a4073fb87b4a6",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Paired gables beyond the bend, white return and timber fence. The rendered footway cuts the curve and the foreground planting is set differently. Grey February sky and possibly damp road in the photograph. The left gables receive stronger sun and the right gable is shaded in the model. Overlapping grey-brown tiled pitches, separate gables, timber screens and dark frames replace smooth red planes. The left walk still needs more continuous repairs, boundary planting and a closer kerb line. The ochre and dark joinery are much closer to the original street. The lit gables remain a little orange, the fence too dark and the footway too grey.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch"
+        },
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "far paired projection",
+            "note": "Narrow pier between adjacent lights in the further pair. The new tree covers the previous near sample. Background red units are now ochre.",
+            "photo": {
+              "frames": [
+                [504,561,515,633]
+              ],
+              "rgb": [161,134,84]
+            },
+            "clean": {
+              "frames": [
+                [504,580,515,661]
+              ],
+              "rgb": [193,118,91],
+              "de00": 17.5
+            },
+            "paced": {
+              "frames": [
+                [504,580,515,661]
+              ],
+              "rgb": [192,155,97],
+              "de00": 8.03
+            }
+          },
+          {
+            "surface": "near right gable",
+            "note": "Northwest-facing end above small hood. Same plane, affected by shade.",
+            "photo": {
+              "frames": [
+                [840,420,935,535]
+              ],
+              "rgb": [136,112,61]
+            },
+            "clean": {
+              "frames": [
+                [838,402,935,519]
+              ],
+              "rgb": [134,96,72],
+              "de00": 12.3
+            },
+            "paced": {
+              "frames": [
+                [838,402,935,519]
+              ],
+              "rgb": [125,97,54],
+              "de00": 6.05
+            }
+          },
+          {
+            "surface": "roof over recessed bay",
+            "note": "The lower edge of the eaves is excluded. Scale and screen coverage are too small to judge tile profile from this crop alone.",
+            "photo": {
+              "frames": [
+                [397,543,462,563]
+              ],
+              "rgb": [100,93,79]
+            },
+            "clean": {
+              "frames": [
+                [419,521,460,545]
+              ],
+              "rgb": [156,109,95],
+              "de00": 19.25
+            },
+            "paced": {
+              "frames": [
+                [419,521,460,545]
+              ],
+              "rgb": [90,86,80],
+              "de00": 4.65
+            }
+          },
+          {
+            "surface": "bend carriageway",
+            "note": "Shaded on the inside of the bend in cloud, between the bins and verge. Narrow bright return in the game.",
+            "photo": {
+              "frames": [
+                [282,705,360,744]
+              ],
+              "rgb": [129,116,101]
+            },
+            "clean": {
+              "frames": [
+                [367,709,497,726]
+              ],
+              "rgb": [155,149,146],
+              "de00": 13.2
+            },
+            "paced": {
+              "frames": [
+                [367,709,497,726]
+              ],
+              "rgb": [129,110,97],
+              "de00": 4.01
+            }
+          },
+          {
+            "surface": "exposed carriageway",
+            "note": "Use the section on the outside of the bend clear of markings and the repair seam.",
+            "photo": {
+              "frames": [
+                [569,862,829,921]
+              ],
+              "rgb": [117,100,81]
+            },
+            "clean": {
+              "frames": [
+                [888,882,949,934]
+              ],
+              "rgb": [148,141,138],
+              "de00": 17.55
+            },
+            "paced": {
+              "frames": [
+                [888,882,949,934]
+              ],
+              "rgb": [121,103,91],
+              "de00": 3.92
+            }
+          }
+        ]
+      }
+    },
+    "heldout-100/r-s12": {
+      "name": "Elsworth Place",
+      "targets": [
+        "w4196839",
+        "w172139888",
+        "w172139890"
+      ],
+      "cameraBlock": "B755",
+      "note": "Close comparison. The February photo looks northeast into the same right bend from farther back. The October 2024 panorama aligns the paired gables and the end wall inside the bend with the game. A fence hides its lower part. The February photo has flat light under cloud and darker, possibly damp paving. The white wall panels stay light in both views, so exposure alone looks unlikely to explain the roof hue. The listed building IDs are likely wall positions from the original plan projection, not surveyed identifications.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "candidateBuildings": [
+        "w172139888",
+        "w172139890"
+      ],
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1354.34,1780.14],
+        "view": [1360.78,1771.22],
+        "heading": 35.83,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.234560059309004
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "cb0bbcee9aa5a342dc01b1118f626fd2760110bfd4a45c6d4b95a19f6419c5b5",
+          "elevation": 11.614560059309003,
+          "when": "2026-12-27T18:48:21.947Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "cb0bbcee9aa5a342dc01b1118f626fd2760110bfd4a45c6d4b95a19f6419c5b5",
+          "elevation": 11.614560059309003,
+          "when": "2026-12-27T19:19:15.544Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mismatch",
+        "colour": "mismatch",
+        "observation": "The real gables come in narrow pairs with projecting tiled window hoods and distinct rows of overlapping roof tiles. The game shows broad flat gables, smooth roof slopes and flagstones in place of the patched footway. The photo shows ochre brick on both sides, dark frames and grey-brown roofs. The strong red end wall and bands, white frames and salmon roofs change the palette, while the game road looks paler and less brown.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mismatch"
+          },
+          "roof": {
+            "material": "mismatch",
+            "colour": "mismatch"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

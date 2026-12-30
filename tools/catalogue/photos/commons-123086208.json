@@ -1,0 +1,106 @@
+{
+  "id": "commons-123086208",
+  "url": "https://commons.wikimedia.org/wiki/File:38_Trinity_Street,_Cambridge.jpg",
+  "page": 123086208,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "fea2e5bdd3d44925aab01980bd3d445c295217456a6a3681256336d8d1ac9942",
+  "repoPath": "client/public/trinity/38.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "cambridgewalks/jx-tr38": {
+      "name": "Sweaty Betty, 38 Trinity Street at Trinity Lane",
+      "targets": [
+        "w1288738587"
+      ],
+      "cameraBlock": "B509-U1",
+      "note": "Supplemental, looking west-northwest towards the Trinity Lane corner. Match the fascia, lamp, three upper bays and curved south display. The source catches both sunlight and deep shade. Keep the existing lane return and entrance.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [48.55,-252.32],
+        "view": [38.965705756096284,-257.718268597085],
+        "heading": 299.39,
+        "pitch": 0.2794,
+        "vfov": 72.92,
+        "zoom": 1.0384983972980697,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.7276997538656
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "1058cf80b04c646c0e0795eea74f62f8fd501e04589d0e5bd0927f895b3fe847",
+          "elevation": 4.1076997538655995,
+          "at": "2026-12-29T09:25:18.130Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "30baf5d9bf5fda4a2cda68230d17e409e43e6e3c27910928d827e35b1f7dc6d8",
+          "elevation": 4.1076997538655995,
+          "at": "2026-12-29T10:26:18.064Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 5.7276997538656
+        },
+        {
+          "version": "land142",
+          "sha256": "69f2a8a1d88d0a728449d8d36c3e457c172227b8168f2cf9310ec57d2186e22d",
+          "elevation": 4.1076997538655995,
+          "at": "2026-12-29T10:34:59.637Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 5.7276997538656
+        }
+      ],
+      "review": "jx-tr38"
+    },
+    "cambridgewalks/jx-tr38-4x": {
+      "name": "Sweaty Betty, 38 Trinity Street · Richardson Candle and southern guard, 4×",
+      "targets": [
+        "w1288738587"
+      ],
+      "cameraBlock": "B509-U1",
+      "note": "Same feet. Compare the mounted cylinder and its brackets, southern sash, looping black guard and red gauged head below. Keep the existing lamp and remove the photo infill behind it.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [48.55,-252.32],
+        "view": [38.00516656778886,-255.45153123677895],
+        "heading": 286.54,
+        "pitch": 0.6028,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.7276997538656
+      },
+      "captures": [
+        {
+          "version": "land140",
+          "sha256": "64ccb6bfca8f0d0375bffb9960fc851aa4df5d8b00c4ca433e47243856e9f457",
+          "elevation": 4.1076997538655995,
+          "at": "2026-12-29T09:25:31.562Z"
+        },
+        {
+          "version": "land141",
+          "sha256": "de9eb6ea145f2482b07fe5a846dd99792b870f505b45bd6cb8ad358c8b96f462",
+          "elevation": 4.1076997538655995,
+          "at": "2026-12-29T10:26:19.031Z",
+          "script": "121d972f55dd7bda2ee16285916cd1a2c0eaa7c1644004661948bdd01c3f9c70",
+          "lockedEye": 5.7276997538656
+        },
+        {
+          "version": "land142",
+          "sha256": "c74769954b00d113c9beb477b771dea4733ef7e656f4b9a72eeb13c24e79bde8",
+          "elevation": 4.1076997538655995,
+          "at": "2026-12-29T10:35:00.630Z",
+          "script": "5f731cdd1da0c9a26b8e1336ac308cd5b2a63cd32b55fb6946b7e922c1f4c69b",
+          "lockedEye": 5.7276997538656
+        }
+      ],
+      "review": "jx-tr38"
+    }
+  }
+}

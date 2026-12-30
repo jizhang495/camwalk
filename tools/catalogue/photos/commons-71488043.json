@@ -1,0 +1,70 @@
+{
+  "id": "commons-71488043",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Trinity_Street_-_View_SSE.jpg",
+  "page": 71488043,
+  "photographer": "Txllxt TxllxT",
+  "date": "2010-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "dateSource": "original",
+  "dateOriginal": "2010-09-12 14:54:57",
+  "credit": "Own work",
+  "sha256": "cb5b67f8d742353c9a14ab4e46a0556d124d780feadeb55e6aa09916ae6648ba",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Cambridge_-_Trinity_Street_-_View_SSE.jpg/960px-Cambridge_-_Trinity_Street_-_View_SSE.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "heldout-100/h-n19": {
+      "name": "Trinity Street",
+      "targets": [
+        "w5094873"
+      ],
+      "cameraBlock": "B484",
+      "note": "Close comparison. Both views look south-southeast past the red brick row to the black-and-white gable. The photo starts nearer the cobbles on the right, and a 2015 close-up confirms the arched corner of number 26. Both views catch sun on the left and shade at the corner. Stronger contrast in the 2010 photo and later shop changes limit comparisons of brightness and displays.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [40.26,-347.32],
+        "view": [43.26,-336.74],
+        "heading": 164.17,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.542946224390678
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "53479f8b9580d6efa19995cbe444a268adc4ef2a9b6bc2db89c0309f2d72404c",
+          "elevation": 3.922946224390678,
+          "when": "2026-12-27T18:45:50.897Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The herringbone blocks and white sashes read well, but the right forecourt loses the uneven cobbles and the setts look flat. The corner mixes stone arches with a grainy photograph, and reflections on the left look blurred. The brick row looks greyer beside its white sashes than the sunlit red and orange in the photo. The shaded stone stays broadly buff, but the game gives the warm brown street blocks a cooler grey cast.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "mixed",
+            "colour": "mixed"
+          }
+        }
+      }
+    }
+  }
+}

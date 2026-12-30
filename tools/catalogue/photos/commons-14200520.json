@@ -1,0 +1,186 @@
+{
+  "id": "commons-14200520",
+  "url": "https://commons.wikimedia.org/wiki/File:Haig_Court,_Chesterton_-_geograph.org.uk_-_1458220.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1458220"
+  ],
+  "page": 14200520,
+  "photographer": "John Salmon",
+  "date": "2009-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.21749,
+  "lon": 0.1399,
+  "recordedHeading": 292,
+  "sha256": "75ad5a26625886b1527fd5e1043eab828316a9485c9c8fd186c323029f6440a6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Haig_Court%2C_Chesterton_-_geograph.org.uk_-_1458220.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "photo-first/p028": {
+      "name": "Haig Court, Chesterton",
+      "targets": [
+        "w4008114",
+        "w131306529"
+      ],
+      "cameraBlock": "B329",
+      "fit": "partial",
+      "note": "Move west along High Street past the Chapel Street junction. Centre the short east face of Haig Court slightly right of frame centre with both wings receding. The clock gable depth is estimated.",
+      "crop": "contain",
+      "publishedId": "haig-court",
+      "alignment": "The short east face at the street corner and both receding wings establish Haig Court. The clock gable, entrance canopy and low garden wall have no counterparts in game.",
+      "light": "The August 2009 photograph has diffuse light. Direct sun on one game wing and shade on the other cannot explain the same red finish on both. Confirm later changes before detailing.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "E",
+        "rank": 6
+      },
+      "camera": {
+        "pos": [1502,-1508],
+        "view": [1491.1671147168656,-1509.9101299543363],
+        "heading": 280,
+        "pitch": 0.094,
+        "vfov": 36.417,
+        "zoom": 2.332671913451615,
+        "viewSize": [1180,787],
+        "eyeHeight": 1.62,
+        "eyeY": 4.561777754633508
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "c5ca85b53d55cbe6547705b5cccea83b0a6521461cda6a06297121d3c6b04da0",
+          "elevation": 2.9417777546335078,
+          "when": "2026-12-27T21:56:22.334Z",
+          "optics": "Optics",
+          "key": "6b35adde485576c1a8a0c0baa83d7e36237bf5d0ea73b9883a6ade01f539ec31",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "70263c33d231b67347d205314d133bee14ec8654b076db7f3462b3ffad793bc5",
+          "elevation": 2.9417777546335078,
+          "when": "2026-12-28T00:51:22.296Z",
+          "optics": "Optics",
+          "key": "6b35adde485576c1a8a0c0baa83d7e36237bf5d0ea73b9883a6ade01f539ec31",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "c5ca85b53d55cbe6547705b5cccea83b0a6521461cda6a06297121d3c6b04da0",
+          "elevation": 2.9417777546335078,
+          "when": "2026-12-28T05:32:18.965Z",
+          "optics": "Optics",
+          "key": "6b35adde485576c1a8a0c0baa83d7e36237bf5d0ea73b9883a6ade01f539ec31",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "70263c33d231b67347d205314d133bee14ec8654b076db7f3462b3ffad793bc5",
+          "elevation": 2.9417777546335078,
+          "when": "2026-12-28T06:16:28.622Z",
+          "optics": "Optics",
+          "key": "6b35adde485576c1a8a0c0baa83d7e36237bf5d0ea73b9883a6ade01f539ec31",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The short east face at the street corner and both receding wings establish Haig Court. The clock gable, entrance canopy and low garden wall have no counterparts in game. The August 2009 photograph has diffuse light. Direct sun on one game wing and shade on the other cannot explain the same red finish on both. Confirm later changes before detailing. Unbroken brick with repeated dark windows replaces broad smooth rendered panels interleaved with brick. A low continuous hip loses the pronounced horizontal tile rows of the gables. The corner footway shows flags in place of a mostly continuous surface. The revised clock gable and cream rendered bays recover the brick and plaster pattern, though the tile rows look flatter and the corner walk still shows flags. Saturated red walls and dark frames dominate where the photo has buff brick, cream render and white frames. The roof shifts from warm brown to grey. The road is a little lighter. Buff brick and ivory render now replace the red walls, but the shaded gable looks greyer and the sunlit tiles pinker than the brown roof in the photo.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mismatch"
+            ],
+            "roof": [
+              "mismatch",
+              "mismatch"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "mixed"
+          ],
+          "roof": [
+            "mixed",
+            "mixed"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Split the east entrance and wings of Haig Court w131306529 into buff brick and cream rendered bays with white frames, using the clock gable as the centre.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "Clock gable, left of the casement",
+            "light": "Diffuse photograph. Clock side of game is mostly in shade.",
+            "photo": {
+              "frames": [
+                [320,159,351,187]
+              ],
+              "rgb": [166,138,99]
+            },
+            "clean": {
+              "frames": [
+                [555,258,576,364]
+              ],
+              "rgb": [93,48,35],
+              "de00": 33.68
+            },
+            "paced": {
+              "frames": [
+                [555,258,576,364]
+              ],
+              "rgb": [141,122,102],
+              "de00": 8.73
+            }
+          },
+          {
+            "surface": "Cream upper panel on left wing, between storeys",
+            "light": "Bright left wing in game, softer light in photograph.",
+            "photo": {
+              "frames": [
+                [171,165,204,180]
+              ],
+              "rgb": [224,218,204]
+            },
+            "clean": {
+              "frames": [
+                [310,345,334,394]
+              ],
+              "rgb": [165,99,73],
+              "de00": 36.42
+            },
+            "paced": {
+              "frames": [
+                [310,345,334,394]
+              ],
+              "rgb": [228,223,215],
+              "de00": 2.86
+            }
+          }
+        ]
+      }
+    }
+  }
+}

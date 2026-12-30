@@ -1,0 +1,129 @@
+{
+  "id": "commons-155223083",
+  "url": "https://commons.wikimedia.org/wiki/File:House_on_Girton_Road_-_geograph.org.uk_-_6963262.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6963262"
+  ],
+  "page": 155223083,
+  "photographer": "David Howard",
+  "date": "2021-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "a6c1e23f5bdf7f6e45320cc169ab2d722067d6bc48662ba5906007984d97d4c5",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/House_on_Girton_Road_-_geograph.org.uk_-_6963262.jpg/1280px-House_on_Girton_Road_-_geograph.org.uk_-_6963262.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "collegelanes/ix07": {
+      "name": "Girton Road, twin gables south of St Margaret’s Road",
+      "targets": [
+        "w925168462",
+        "w925168460",
+        "w172912774",
+        "w1328845507"
+      ],
+      "cameraBlock": "B084",
+      "note": "From the west verge towards the east pair. Check the two unequal projected gable widths, near cream and dark timber grid above buff brick, the central stack and the lower bungalow at left. The pair fits the roof summaries and perspective. The camera is about 41 m from its nominal pin. Treat the house identification as provisional.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2046.64,-2557.21],
+        "view": [-2037.1591573233702,-2562.787958599792],
+        "heading": 59.53,
+        "pitch": 0.0365,
+        "vfov": 38.12,
+        "zoom": 2.220921390116773,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 20.144704028368
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "19735f7e1c8cecf252faaec2ece892acc47ebfb825cebacf0e7a977242f3cf30",
+          "elevation": 18.524704028368,
+          "at": "2026-12-29T07:50:57.126Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "7447044ad7222eadbe0529841cc8be07fabcdccc886bd8cf62301b470dcf1a9d",
+          "elevation": 18.524704028368,
+          "at": "2026-12-29T08:22:29.475Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 20.144704028368
+        },
+        {
+          "version": "land138",
+          "sha256": "ad30de52f7d5e85aae691ac3a77ec7c03174cdd0b3c8b642a07ad903cf05d5e3",
+          "elevation": 18.524704028368,
+          "at": "2026-12-29T08:47:18.867Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 20.144704028368
+        },
+        {
+          "version": "land139",
+          "sha256": "af0fb1d530cc5826c9f87d19150913ab1d39e3c803beb37ec8b7cd1e08a93ceb",
+          "elevation": 18.524704028368,
+          "at": "2026-12-29T09:05:40.572Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 20.144704028368
+        }
+      ],
+      "review": "ix07"
+    },
+    "collegelanes/ix07-4x": {
+      "name": "Girton Road, southern half of the gabled pair, 4×",
+      "targets": [
+        "w925168460",
+        "w1328845507"
+      ],
+      "cameraBlock": "B084",
+      "note": "Hold the right gable, chimney, light three-part casements with transoms, transition to exposed brick and return of the clipped hedge. Check the existing hipped bay and inferred garage against the photograph. The door is hidden behind planting.",
+      "parent": "ix07",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2046.64,-2557.21],
+        "view": [-2036.0714293042665,-2560.260461186326],
+        "heading": 73.9,
+        "pitch": 0.102,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 20.144704028368
+      },
+      "captures": [
+        {
+          "version": "land136",
+          "sha256": "3ee7cc9642f31d86e275f89b8b0d88a95b0e369c15983fc207c09e3f1ed5ee6e",
+          "elevation": 18.524704028368,
+          "at": "2026-12-29T07:50:58.034Z"
+        },
+        {
+          "version": "land137",
+          "sha256": "8a10e7b85988ebd89cb7bd8f439c2d2443bf7d38aa6900cd0ef5ad00f113ad7f",
+          "elevation": 18.524704028368,
+          "at": "2026-12-29T08:22:42.837Z",
+          "script": "1ff5772a0d3fc0ddf5972ffeed4ee048cc8ffa53cf91ca9f5ba5f865e979c6c0",
+          "lockedEye": 20.144704028368
+        },
+        {
+          "version": "land138",
+          "sha256": "4509b4a3447601787bb4692a324227f7c28ec86e8597576ff591f7620cbb3a0e",
+          "elevation": 18.524704028368,
+          "at": "2026-12-29T08:47:31.291Z",
+          "script": "e403e15335dcc124ee07e050eb41c415a2a4cf8266ea8a38eac291890a979286",
+          "lockedEye": 20.144704028368
+        },
+        {
+          "version": "land139",
+          "sha256": "5b2da702fd0621e82de80270dc046f5cb1d42d8d5fa575bb57454b2675e83df8",
+          "elevation": 18.524704028368,
+          "at": "2026-12-29T09:05:41.494Z",
+          "script": "6ef91a4a6a0816fde8e285935e8709ba6dc4e3117163c87a842c4fabd4ec9116",
+          "lockedEye": 20.144704028368
+        }
+      ],
+      "review": "ix07"
+    }
+  }
+}

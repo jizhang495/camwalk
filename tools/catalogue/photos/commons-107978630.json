@@ -1,0 +1,60 @@
+{
+  "id": "commons-107978630",
+  "url": "https://commons.wikimedia.org/wiki/File:Will_they_do_better_than_the_pub%5E_-_geograph.org.uk_-_2408027.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2408027"
+  ],
+  "page": 107978630,
+  "photographer": "Sandy B",
+  "date": "2010-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "dateSource": "original",
+  "credit": "Geograph Britain and Ireland",
+  "sha256": "daed7c2f3df724a4ae1f04f76c1d3e06c48ca4a53f132629546bbf0c671327b8",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Will_they_do_better_than_the_pub%5E_-_geograph.org.uk_-_2408027.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "heldout-100/r-s18-support-2": {
+      "name": "Saxon Street",
+      "targets": [
+        "w4040788"
+      ],
+      "cameraBlock": "B656",
+      "note": "Supporting citation for Saxon Street (r-s18). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s18",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [353.93,698.56],
+        "view": [364.89,697.68],
+        "heading": 85.41,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.730967437922956
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "14ce86792aec7b39e855f341cb6b4c7332264676c7f39a065652ad4e67e60ca5",
+          "elevation": 6.110967437922956,
+          "when": "2026-12-27T18:48:49.579Z"
+        },
+        {
+          "version": "settled",
+          "sha256": "14ce86792aec7b39e855f341cb6b4c7332264676c7f39a065652ad4e67e60ca5",
+          "elevation": 6.110967437922956,
+          "when": "2026-12-27T19:19:33.322Z",
+          "note": "Supplemental hold of 6.5 s then verifyAt replay."
+        }
+      ]
+    }
+  }
+}

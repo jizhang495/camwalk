@@ -1,0 +1,162 @@
+{
+  "id": "commons-138892951",
+  "url": "https://commons.wikimedia.org/wiki/File:Colourful_cladding_on_the_West_Cambridge_Data_Centre_-_geograph.org.uk_-_5537625.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5537625"
+  ],
+  "page": 138892951,
+  "photographer": "John Sutton",
+  "date": "2017-09-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "lat": 52.209652073313244,
+  "lon": 0.08294996479006493,
+  "recordedHeading": 247,
+  "sha256": "8b9c39ac7b5392aad9b7d6b142d90770e898505d429939068e9d8ef5806e2f7b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Colourful_cladding_on_the_West_Cambridge_Data_Centre_-_geograph.org.uk_-_5537625.jpg",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "photo-first/p087": {
+      "name": "Colourful cladding on the West Cambridge Data Centre",
+      "targets": [
+        "w752314671",
+        "w305726393"
+      ],
+      "cameraBlock": "B449",
+      "fit": "partial",
+      "note": "Kept the field pin and tightened the lens using the dark data centre roofline and right corner. The view over the fence may be elevated on a bank. The distant tree line gives limited depth information.",
+      "crop": "contain",
+      "publishedId": "data-centre",
+      "alignment": "The distant dark block and right corner line up across the field. The camera height and fence line are uncertain.",
+      "light": "Clear September 2017 sunshine boosts the field colours. Distance limits fine detail but leaves the corner pattern distinct.",
+      "lighting": "day,dry",
+      "sample": {
+        "seed": 564847295,
+        "sector": "W",
+        "rank": 24
+      },
+      "camera": {
+        "pos": [-2362.027,-628.913],
+        "view": [-2372.3303940817323,-625.0607188061458],
+        "heading": 249.5,
+        "pitch": 0.011,
+        "vfov": 24.7,
+        "zoom": 3.5045829719810313,
+        "viewSize": [1180,885],
+        "eyeHeight": 1.62,
+        "eyeY": 15.920620593369009
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "edf800488fdf6ca551edb88bb828aa0d675814ab1015c35a44efba03396cddd5",
+          "elevation": 14.300620593369008,
+          "when": "2026-12-27T21:58:57.582Z",
+          "optics": "Optics",
+          "key": "160f2556affcca98076bbace8c49d7a6ef154637f992b3a4b17140380e0056a8",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "exact"
+        },
+        {
+          "version": "release",
+          "sha256": "5630964a178e244b27d9455cbf07d3282b1bbc29964f72230c6d7fba12a04c18",
+          "elevation": 14.300620593369008,
+          "when": "2026-12-28T00:53:31.158Z",
+          "optics": "Optics",
+          "key": "160f2556affcca98076bbace8c49d7a6ef154637f992b3a4b17140380e0056a8",
+          "baseRevision": "7952dcefc4e57652d45a978705ce715eccf981fe",
+          "status": "local"
+        }
+      ],
+      "integrated": [
+        {
+          "version": "clean",
+          "sha256": "c7ad24ceafb381f7cc001589a705c8b462433f7fc7ff365882bde9cfb6f742da",
+          "elevation": 14.300620593369008,
+          "when": "2026-12-28T05:34:25.994Z",
+          "optics": "Optics",
+          "key": "160f2556affcca98076bbace8c49d7a6ef154637f992b3a4b17140380e0056a8",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "exact"
+        },
+        {
+          "version": "paced",
+          "sha256": "fab59fd74dc79053ed13a121ed4c9b4f68a6f6eea754a02c7a4c733e27adb3ef",
+          "elevation": 14.300620593369008,
+          "when": "2026-12-28T06:18:37.131Z",
+          "optics": "Optics",
+          "key": "160f2556affcca98076bbace8c49d7a6ef154637f992b3a4b17140380e0056a8",
+          "baseRevision": "dfccefc74a3e3dcac9d12f1ebf4cb4875d9e90d6",
+          "status": "local"
+        }
+      ],
+      "review": {
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "The distant dark block and right corner line up across the field. The camera height and fence line are uncertain. Clear September 2017 sunshine boosts the field colours. Distance limits fine detail but leaves the corner pattern distinct. A fine green grid and narrow horizontal stripe replace the large square panels wrapping the upper corner. The field has much less variation in grass and flowers. The revised corner now carries the distinctive wrap of large square panels at the right scale, though the field still lacks the fine grasses and flowers. The orange, coral and yellow panel cluster against charcoal is missing. The game field is a muted, uniform olive. Coral and yellow against charcoal now read convincingly across the field, which remains a muted olive compared with the sunny photo.",
+        "before": {
+          "material": "mismatch",
+          "colour": "mismatch",
+          "surfaces": {
+            "wall": [
+              "mismatch",
+              "mismatch"
+            ],
+            "roof": [
+              "unverified",
+              "unverified"
+            ],
+            "ground": [
+              "mixed",
+              "mixed"
+            ]
+          }
+        },
+        "surfaces": {
+          "wall": [
+            "match",
+            "match"
+          ],
+          "roof": [
+            "unverified",
+            "unverified"
+          ],
+          "ground": [
+            "mixed",
+            "mixed"
+          ]
+        },
+        "priority": "Restore the large coloured squares wrapping the field-facing corner of the West Cambridge Data Centre, including in the distant view.",
+        "changed": true,
+        "fit": "partial",
+        "patches": [
+          {
+            "surface": "Data Centre, panel field",
+            "note": "Long-distance red and amber cluster with dark infill. Reference in clear daylight. Pattern also checked visually.",
+            "photo": {
+              "frames": [
+                [547,334,632,372]
+              ],
+              "rgb": [242,148,110]
+            },
+            "clean": {
+              "frames": [
+                [642,396,745,443]
+              ],
+              "rgb": [33,39,40],
+              "de00": 57.37
+            },
+            "paced": {
+              "frames": [
+                [642,396,745,443]
+              ],
+              "rgb": [191,107,84],
+              "de00": 14.21
+            }
+          }
+        ]
+      }
+    }
+  }
+}

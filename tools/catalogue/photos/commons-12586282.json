@@ -1,0 +1,310 @@
+{
+  "id": "commons-12586282",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Observatory_(1823)_East_Front._-_geograph.org.uk_-_372511.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/372511"
+  ],
+  "page": 12586282,
+  "photographer": "Mark Hurn",
+  "date": "2007-03-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "b244f18887b2eae344fe753c2fc4d8af6e1e942b09597f818f11c15c11fde0ce",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Cambridge_Observatory_%281823%29_East_Front._-_geograph.org.uk_-_372511.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "landmarks/observatoryeast": {
+      "name": "Cambridge Observatory, east front of the director’s house",
+      "targets": [
+        "w23439371"
+      ],
+      "cameraBlock": "B357-02",
+      "status": "Photo reference",
+      "reference": "observatoryeast",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1470.12,-1175.41],
+        "view": [-1480.8359072566682,-1177.8938139355603],
+        "heading": 283.05,
+        "pitch": 0.1013,
+        "vfov": 33.84,
+        "zoom": 2.5224046374929654,
+        "viewSize": [640,480],
+        "eyeHeight": 20.8,
+        "eyeY": 20.8,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "fa4222fee50d49917ef87dd953cc493497ab51629fc20f7e0b7741502147221a",
+          "elevation": 0,
+          "at": "2026-12-28T21:23:06.664Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "1c1c3f1263db22cdb6a51a3994ea923c234d810c45b3f4491c1e257222ea2f1a",
+          "elevation": 0,
+          "at": "2026-12-28T21:28:31.444Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "da8f4abd8a0e9c9530a44f5670de77f3e12c0230de1851735362bc150b71f4f9",
+          "elevation": 0,
+          "at": "2026-12-28T21:39:04.285Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "fa8b1f6255417d6240f2cf5b55a911834383744fb54825824c8739cff09a9616",
+          "elevation": 0,
+          "at": "2026-12-28T21:49:59.454Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land24",
+          "sha256": "c12db41fdb8a70dc4432579e282ed5bb04691edc624002e28117b89f4de68950",
+          "elevation": 0,
+          "at": "2026-12-28T21:55:47.422Z",
+          "script": "a739dd2566d262ebe3d2edbb933151c9644608589a6b851d7ebf607fb0f11440",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": {
+        "observation": "Restored staggered chimneys and roof details, actual window groupings and framing vegetation. The canopy, lawns and parked traffic differ."
+      }
+    },
+    "landmarks/observatoryeast-1x": {
+      "name": "Cambridge Observatory, east front of the director’s house",
+      "targets": [
+        "w23439371"
+      ],
+      "cameraBlock": "B357-02",
+      "status": "Walking control",
+      "reference": "observatoryeast",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1470.12,-1175.41],
+        "view": [-1480.8359072566682,-1177.8938139355603],
+        "heading": 283.05,
+        "pitch": 0.1013,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 20.8,
+        "eyeY": 20.8,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "3073fa953ad4c12f471d4d1a3b994507f29378c1993636e912d5c800735c14ff",
+          "elevation": 0,
+          "at": "2026-12-28T21:23:07.432Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "5090739632a929cf63a82880e4c4546bb20911543cf24f44013af32016166fb7",
+          "elevation": 0,
+          "at": "2026-12-28T21:28:32.183Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "b67c1ff9832f7ba0e6f7b5619fe9e9750a583a60d81f550cc2d54bea48d27e26",
+          "elevation": 0,
+          "at": "2026-12-28T21:39:05.023Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "fe58100b922f9dadd6c92bf52f240cda9d00f4289563e0ae9650dbe55aa03df2",
+          "elevation": 0,
+          "at": "2026-12-28T21:50:00.202Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land24",
+          "sha256": "e2eafae7cf14967f75de3905edbb9677fd3cbf436c17f7227cd9c07c2e302b7b",
+          "elevation": 0,
+          "at": "2026-12-28T21:55:48.147Z",
+          "script": "a739dd2566d262ebe3d2edbb933151c9644608589a6b851d7ebf607fb0f11440",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "landmarks/observatoryeast-4x": {
+      "name": "Cambridge Observatory, east front of the director’s house",
+      "targets": [
+        "w23439371"
+      ],
+      "cameraBlock": "B357-02",
+      "status": "Zoom control",
+      "reference": "observatoryeast",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1470.12,-1175.41],
+        "view": [-1480.8359072566682,-1177.8938139355603],
+        "heading": 283.05,
+        "pitch": 0.1013,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 20.8,
+        "eyeY": 20.8,
+        "referenceLevel": "Cam datum"
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "e4cba8aa2ac308af0d1b89ad487eb7cd5e6dd23db850184cd85cee1745d5b9d2",
+          "elevation": 0,
+          "at": "2026-12-28T21:23:18.285Z",
+          "script": "9def596b51424e363fe9fca0a06fe3a39bbb555123b6e0c52cc066ea386ceea8",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land21",
+          "sha256": "08fec5f618ca1694d5d1f44caa6fc236e5c73fbad54a36f4a3c2b1843fbdb251",
+          "elevation": 0,
+          "at": "2026-12-28T21:28:44.515Z",
+          "script": "eacfe679b7a04725a2f9db882b238673b1c14390e8c46c5fac5e0f0426326ac1",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land22",
+          "sha256": "3eaa53e30c93dd3631f8c75bf8c76f2ed081ef8b966a5f65c0be616e29ee1c29",
+          "elevation": 0,
+          "at": "2026-12-28T21:39:16.125Z",
+          "script": "b8a55e296f72bb622dbe032b9c75a9e16d283841c50691493f9ce1a50f1ad5ed",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land23",
+          "sha256": "a6387bff357128c9571a72a6f56fb580a516705fd966b264df07c3e95e5b9b11",
+          "elevation": 0,
+          "at": "2026-12-28T21:50:11.191Z",
+          "script": "7dfbbc4db628e317039d9be6679854dcf3a2bf26ede428ca5e3aeef95ba884f4",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land24",
+          "sha256": "5cf28686c57c7e6c68ff72eb9fd39d365ca0c09edf12d617720b6727181c8589",
+          "elevation": 0,
+          "at": "2026-12-28T21:55:58.510Z",
+          "script": "a739dd2566d262ebe3d2edbb933151c9644608589a6b851d7ebf607fb0f11440",
+          "referenceLevel": "Cam datum"
+        }
+      ]
+    },
+    "streets-k/observatoryeast": {
+      "name": "Cambridge Observatory, east front of the director’s house",
+      "targets": [
+        "w23439371"
+      ],
+      "cameraBlock": "B357-02",
+      "note": "Repeat land24’s fitted absolute eye and lens. Align the two French windows and the narrow central balcony on surveyed edge 9.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1470.12,-1175.41],
+        "view": [-1480.8359072566682,-1177.8938139355603],
+        "heading": 283.05,
+        "pitch": 0.1013,
+        "vfov": 33.84,
+        "zoom": 2.5224046374929654,
+        "viewSize": [640,480],
+        "eyeHeight": 20.8,
+        "eyeY": 20.8
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "32c45f2d62068fa6da6941ad139d04601003a36903e8567e94f04574d93668e3",
+          "elevation": 0,
+          "at": "2026-12-29T12:04:51.049Z",
+          "script": "e65d0c74915e45ee6e701673b6b4b41f9f876d6610dbbf3994cb0c4d2cc3ff1b",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land145",
+          "sha256": "d68ef268a402e7607d41156db0c6a3da09bab6daa7daff04c30d2a268da90109",
+          "elevation": 0,
+          "at": "2026-12-29T12:30:09.600Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land146",
+          "sha256": "6c69a9475b9b7bb3ba6851f5a41b16c58d39d6f7a44b9ee139838a38cff6aaab",
+          "elevation": 0,
+          "at": "2026-12-29T12:46:48.586Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": "observatoryeast"
+    },
+    "streets-k/observatoryeast-4x": {
+      "name": "Cambridge Observatory, east doorway and shuttered windows, 4×",
+      "targets": [
+        "w23439371"
+      ],
+      "cameraBlock": "B357-02",
+      "note": "Repeat land24’s fitted absolute eye and bearing at the source aspect. Inspect the door recess, transom, balcony and side glazing bars.",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1470.12,-1175.41],
+        "view": [-1480.8359072566682,-1177.8938139355603],
+        "heading": 283.05,
+        "pitch": 0.1013,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 20.8,
+        "eyeY": 20.8
+      },
+      "captures": [
+        {
+          "version": "land144",
+          "sha256": "9e9c67a40c703344f47b3bc1203400bb48a2f1f1bdd8684a60cb69ba96a11245",
+          "elevation": 0,
+          "at": "2026-12-29T12:04:51.944Z",
+          "script": "e65d0c74915e45ee6e701673b6b4b41f9f876d6610dbbf3994cb0c4d2cc3ff1b",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land145",
+          "sha256": "617da1813365a905aed12d428caa17430839e22f51bb8adf0c1cb5d6ca4b6de4",
+          "elevation": 0,
+          "at": "2026-12-29T12:30:10.523Z",
+          "script": "71bbc10668948dd819650f331c5d7bd1994e866108aa4b65a22c954973f81274",
+          "referenceLevel": "Cam datum"
+        },
+        {
+          "version": "land146",
+          "sha256": "73df4065389d15bf5c714f1c3335bcf4a585c005f75e45429050f08313e2f111",
+          "elevation": 0,
+          "at": "2026-12-29T12:46:49.506Z",
+          "script": "0eaf35525cbdf03339b857074ded0a9c146ac890249395e09748b614b197b5eb",
+          "referenceLevel": "Cam datum"
+        }
+      ],
+      "review": "observatoryeast"
+    }
+  }
+}

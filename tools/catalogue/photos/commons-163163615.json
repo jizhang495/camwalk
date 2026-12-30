@@ -1,0 +1,244 @@
+{
+  "id": "commons-163163615",
+  "url": "https://commons.wikimedia.org/wiki/File:Gonville_and_Caius_College_Gate_of_Honour_-_geograph.org.uk_-_7513077.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7513077"
+  ],
+  "page": 163163615,
+  "photographer": "Sandy Gerrard",
+  "date": "2023-04-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "6c3fa3d834f3cc0d3df58672ed30bf9a99b07c8410b3806e447f916efae67bf7",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/09/Gonville_and_Caius_College_Gate_of_Honour_-_geograph.org.uk_-_7513077.jpg",
+  "width": 900,
+  "height": 1600,
+  "views": {
+    "architecture/honour": {
+      "name": "Gonville and Caius College, Gate of Honour from Senate House Passage",
+      "targets": [
+        "w137017447",
+        "w137017535",
+        "w3993019",
+        "w28344989"
+      ],
+      "cameraBlock": "B504-07",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-33.99,-175.67],
+        "view": [-34.73816819731773,-186.64452706719163],
+        "heading": 356.1,
+        "pitch": 0.1696,
+        "vfov": 83.61,
+        "zoom": 0.8580578226697528,
+        "viewSize": [900,1600],
+        "eyeHeight": 1.62,
+        "eyeY": 5.578931817412378
+      },
+      "captures": [
+        {
+          "version": "land100",
+          "sha256": "2509f1a6b1d71dd668ce76170fb6899a6ed22a3bdc448cc7b6d8df4e9306d01f",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T23:09:23.753Z"
+        },
+        {
+          "version": "land101",
+          "sha256": "f66fb322d7fd049356fd971b00edca3797f2564bb6be190998a05a3bbc21cf52",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T23:16:30.969Z"
+        },
+        {
+          "version": "land103",
+          "sha256": "6da5c5142eb4f2ed8f6e5fdbcf96fbbd4ad15b10de6ec506a29b97fae0acad3a",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T23:35:21.640Z"
+        },
+        {
+          "version": "land105",
+          "sha256": "afa9a4c23c42e9975f0fa37e9aff8739c4b6c2101af51dc71f742e8e6c1b2b99",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-29T00:01:55.956Z"
+        },
+        {
+          "version": "land107",
+          "sha256": "8ada5ee24da1531727d205144c5f4b1b4d2c9801bdad1b3f6069e8489e4d2e4e",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-29T00:27:40.961Z"
+        },
+        {
+          "version": "land108",
+          "sha256": "f5971ab24d4c071807a9bf51b260c7f70eb2221aae8e236432ab1ed32e2fb2d7",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-29T00:33:14.498Z"
+        }
+      ],
+      "review": "honour"
+    },
+    "landmarks/honour": {
+      "name": "Gonville and Caius College, Gate of Honour from Senate House Passage",
+      "targets": [
+        "w137017447"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Photo reference",
+      "reference": "honour",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-33.99,-175.67],
+        "view": [-34.73816819731773,-186.64452706719163],
+        "heading": 356.1,
+        "pitch": 0.1696,
+        "vfov": 83.61,
+        "zoom": 0.8580578226697528,
+        "viewSize": [900,1600],
+        "eyeHeight": 1.62,
+        "eyeY": 5.578931817412378
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "226f1a69c6701fbdd88146ebedab112f7c18a1e71a3a7e2396b991e92e15aae4",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T20:48:00.538Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "16edadbc0293360457e58f707bb2509552b26b79ef9b537a37fe9ef2ececa0b3",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T20:57:01.571Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "9904bc0b9e088caf8d02017163f6be26c0a0433bfa67ea597896f297516e5209",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T21:18:03.602Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "c393d0a17bb4cb2193b4a494a7e069810b4421e81b9b1b04a7b89ba77e779fee",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T21:30:49.443Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "2509f1a6b1d71dd668ce76170fb6899a6ed22a3bdc448cc7b6d8df4e9306d01f",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T21:45:21.814Z"
+        }
+      ],
+      "review": {
+        "observation": "Modelled the sundial faces, relief and timber. Repaired thin sky gaps. The wicket median changed from 163/113/78 to 74/52/43 against 58/41/32 in the photograph. The stone is still relatively clean."
+      }
+    },
+    "landmarks/honour-1x": {
+      "name": "Gonville and Caius College, Gate of Honour from Senate House Passage",
+      "targets": [
+        "w137017447"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Walking control",
+      "reference": "honour",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-33.99,-175.67],
+        "view": [-34.73816819731773,-186.64452706719163],
+        "heading": 356.1,
+        "pitch": 0.1696,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.578931817412378
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "b1756d5593fa158baa95ea2ff0e0c4931d783f41e274fa470c2b9db2b6f3f747",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T20:48:02.778Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "51e485c7f5ca1ba1c2ad7822ffdcd078787104d8f3d5b964a076276843d67913",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T20:57:03.006Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "46a8709c2bca6a156306ce62f39bd196eed3eb9620fb70b2774090ae4c564143",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T21:18:04.792Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "680437f25b01ed93e185ccc9db8cc6374898386ad96cb88a545e3e53e518edfc",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T21:31:00.663Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "d1df3b25e0149cce91cf0c4c63ed231df7803f0fbcbf9dc348e4660ca987f584",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T21:45:23.549Z"
+        }
+      ]
+    },
+    "landmarks/honour-4x": {
+      "name": "Gonville and Caius College, Gate of Honour from Senate House Passage",
+      "targets": [
+        "w137017447"
+      ],
+      "cameraBlock": "B504-07",
+      "status": "Zoom control",
+      "reference": "honour",
+      "fit": "estimated",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-33.99,-175.67],
+        "view": [-34.73816819731773,-186.64452706719163],
+        "heading": 356.1,
+        "pitch": 0.1696,
+        "vfov": 21.71845520905751,
+        "zoom": 4,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.578931817412378
+      },
+      "captures": [
+        {
+          "version": "land0",
+          "sha256": "9423d30d8de9e09e85417f4646222ad432df28f9f69d01156c6f1afad0ac485f",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T20:48:03.747Z"
+        },
+        {
+          "version": "land19",
+          "sha256": "f26b31ecf238145a79a8934cfb2fa61ec575798c8eb28b45ea4b6bd32f3de274",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T20:57:03.904Z"
+        },
+        {
+          "version": "land20",
+          "sha256": "4c57965f97ebf98b70bbf9f1d0c87f239879053b0094836df9d70a2a43c6e1d6",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T21:18:15.392Z"
+        },
+        {
+          "version": "land21",
+          "sha256": "a2b7bcbdf279b1d0557cfb35eed4ff2f6ed223f713f814b8feb84a53e8e8cf57",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T21:31:01.637Z"
+        },
+        {
+          "version": "land22",
+          "sha256": "bffbc8ce2b2ae2b3ef4d531a17c273e6dcf9ed2f682b47c3dc8adf4dff60fab5",
+          "elevation": 3.9589318174123775,
+          "at": "2026-12-28T21:45:36.527Z"
+        }
+      ]
+    }
+  }
+}

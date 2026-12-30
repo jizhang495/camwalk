@@ -1,0 +1,57 @@
+{
+  "id": "ref-8e9693ad40899a02",
+  "url": "https://www.greatercambridgeplanning.org/media/s2poqswe/granta-place.pdf#page=1",
+  "photographer": "Cambridge Historic Core Appraisal, Granta Place, page 1",
+  "date": "2016 appraisal, capture date unknown",
+  "views": {
+    "heldout-100/h-s10": {
+      "name": "Little St Mary's Lane",
+      "targets": [
+        "w143722827"
+      ],
+      "cameraBlock": "B592",
+      "note": "Close comparison. The lower left photo looks east-northeast from Granta Place, just behind the game camera. The Ward Library wall, red window heads, downpipes and bollards line up, while the opposite site has since changed. The photograph has flat light and damp paving. The game casts a deep shadow across the right wall, so the brightness difference alone is inconclusive.",
+      "role": "primary",
+      "weather": "dry daylight",
+      "camera": {
+        "pos": [-59.75,335.94],
+        "view": [-49.45,332.08],
+        "heading": 69.46,
+        "pitch": -0.19,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.632490684986115
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "588add15b83ac52d09493e475003b67901e0139cdc7ca59fa2ad670fdc64b221",
+          "elevation": 3.0124906849861146,
+          "when": "2026-12-27T18:48:41.638Z"
+        }
+      ],
+      "review": {
+        "fit": "close",
+        "material": "mixed",
+        "colour": "mixed",
+        "observation": "Brick courses, red heads, narrow asphalt and paired lines are recognisable. The game gives almost every brick strong pale outlines and mottling, while the real wall has quieter joints and more wear near the base. The game wall reads dark brown beside the red heads, while the photographed brick looks buff-grey even low down. The grey lane and muted yellow lines are convincing despite the different light.",
+        "surfaces": {
+          "wall": {
+            "material": "mixed",
+            "colour": "mixed"
+          },
+          "roof": {
+            "material": "unverified",
+            "colour": "unverified"
+          },
+          "ground": {
+            "material": "match",
+            "colour": "match"
+          }
+        }
+      }
+    }
+  }
+}

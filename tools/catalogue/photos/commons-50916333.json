@@ -1,0 +1,106 @@
+{
+  "id": "commons-50916333",
+  "url": "https://commons.wikimedia.org/wiki/File:Blue_Boar_Hotel.jpg",
+  "page": 50916333,
+  "photographer": "Magnus Manske",
+  "date": "2016-08-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "0edca6d2fa02cef3694cb77ead5c8ff4b5ef3aa09321ddb242bb3b48f8d32126",
+  "repoPath": "client/public/trinity/blue.jpg",
+  "width": 960,
+  "height": 1283,
+  "views": {
+    "highstreets/hu-tr17": {
+      "name": "17–18 Trinity Street, former Blue Boar Hotel looking northeast",
+      "targets": [
+        "w1288648574"
+      ],
+      "cameraBlock": "B484",
+      "note": "Follow the four shuttered axes and bracketed cornice. Expect a slight shift at the near end. Anthony and Strada differ from the Cubitts and Permit Room arrival records.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [48.76,-306.26],
+        "view": [55.0614751033048,-315.2761749939999],
+        "heading": 34.95,
+        "pitch": 0.535,
+        "vfov": 76.55,
+        "zoom": 0.9724765833098186,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.645833499054027
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "3a652e82a3140e82ba374c7dea2efb15beca12f9d32237e13c0cb285dc46bfd7",
+          "elevation": 4.025833499054027,
+          "at": "2026-12-29T06:32:53.333Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "683df11686d3800981cbb29c325747aa6105e37e03f109e2e6a44044db26472a",
+          "elevation": 4.025833499054027,
+          "at": "2026-12-29T07:01:14.286Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.645833499054027
+        },
+        {
+          "version": "land133",
+          "sha256": "0adfe3ef73de8a8f221f62fd9b4cad2d9d1efd536d2172de01ad4f9721f4e30a",
+          "elevation": 4.025833499054027,
+          "at": "2026-12-29T07:22:41.456Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.645833499054027
+        }
+      ],
+      "review": "hu-tr17"
+    },
+    "highstreets/hu-tr17-4x": {
+      "name": "Trinity Street 17 · South guard, shutters and entrance hood · 4×",
+      "targets": [
+        "w1288648574"
+      ],
+      "cameraBlock": "B484",
+      "note": "Check the rightmost diamond guard, shutter slats and hood near the No. 16 join. The hood and bracket belong to the historical photograph and need a recent check.",
+      "parent": "hu-tr17",
+      "control": true,
+      "optics": "Optics",
+      "camera": {
+        "pos": [48.76,-306.26],
+        "view": [55.55192611629349,-314.91273018363626],
+        "heading": 38.13,
+        "pitch": 0.39244,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [958,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.645833499054027
+      },
+      "captures": [
+        {
+          "version": "land131",
+          "sha256": "df31c3a129f52646a8a9e2cfdde1d46df2b82be9bfceb36269b36129bf5267e6",
+          "elevation": 4.025833499054027,
+          "at": "2026-12-29T06:33:08.867Z"
+        },
+        {
+          "version": "land132",
+          "sha256": "d23de546a4958b6b992c274817ede645fac384b3c3e7540c5f70963a3d7c5872",
+          "elevation": 4.025833499054027,
+          "at": "2026-12-29T07:01:28.534Z",
+          "script": "fba2776c3b74ac1e8805d4a6341ba27fffc530d06af1e064564c1779e32d211c",
+          "lockedEye": 5.645833499054027
+        },
+        {
+          "version": "land133",
+          "sha256": "186f663ce17ae02d868c5cc7d815cd2d0caf25f48b0ffc94091304ebc741d226",
+          "elevation": 4.025833499054027,
+          "at": "2026-12-29T07:22:56.764Z",
+          "script": "e560993bbdfac498b11fc246bdbe5b3ee4701c2a589896503fccd4bf785802e1",
+          "lockedEye": 5.645833499054027
+        }
+      ],
+      "review": "hu-tr17"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "commons-144049216",
+  "url": "https://commons.wikimedia.org/wiki/File:Building_work_at_Homerton_College_-_geograph.org.uk_-_6136870.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6136870"
+  ],
+  "page": 144049216,
+  "photographer": "John Sutton",
+  "date": "2019-04-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0a7c168f910f765cb8531bfd8a2c613be160b7ffcc1dd37f0bee3f13e065474a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Building_work_at_Homerton_College_-_geograph.org.uk_-_6136870.jpg/960px-Building_work_at_Homerton_College_-_geograph.org.uk_-_6136870.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "finishes/fc-homerton-stair": {
+      "name": "Homerton College, Cavendish stair gable from across Harrison Drive",
+      "targets": [
+        "w148113994"
+      ],
+      "context": [
+        "w148114041"
+      ],
+      "cameraBlock": "B784-04",
+      "note": "Estimate fitted to the corners and apex above w148114041. The archived geotag puts the camera in the wrong direction. The original photo shows works on the adjoining range and straighter verticals.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1247.9,1953.4],
+        "view": [1242.778240276424,1963.1348640120937],
+        "heading": 207.75,
+        "pitch": 0.186,
+        "vfov": 53.8,
+        "zoom": 1.5124841180287967,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 11.914368137121198
+      },
+      "captures": [
+        {
+          "version": "land110",
+          "sha256": "0a5ab3c8057f4bda5164a135bb9d3d3e1c517595fba149ea872562653ac43587",
+          "elevation": 10.294368137121197,
+          "at": "2026-12-29T01:51:37.713Z"
+        },
+        {
+          "version": "land113",
+          "sha256": "6ea2cda9846fc98a9dd075505102e2d8fad97d8a864c6c40493c7a4f8a6cdf81",
+          "elevation": 10.294368137121197,
+          "at": "2026-12-29T01:53:39.967Z"
+        },
+        {
+          "version": "land115",
+          "sha256": "b1419e5767be4135b87dacc470759869d7c5b4de3de853d42b62d032b7865894",
+          "elevation": 10.294368137121197,
+          "at": "2026-12-29T02:28:01.777Z"
+        }
+      ],
+      "review": "fc-homerton"
+    },
+    "heldout-100/r-s09-support-2": {
+      "name": "Harrison Drive",
+      "targets": [
+        "w4235898"
+      ],
+      "cameraBlock": "B784-06",
+      "note": "Supporting citation for Harrison Drive (r-s09). Same frozen game frame. No separate camera fit or grade.",
+      "role": "support",
+      "primary": "r-s09",
+      "weather": "dry daylight",
+      "source": {
+        "dateSource": "original"
+      },
+      "camera": {
+        "pos": [1161.22,1997.19],
+        "view": [1171.64,1993.68],
+        "heading": 71.38,
+        "pitch": -0.11,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 11.087703290581715
+      },
+      "captures": [
+        {
+          "version": "frozen",
+          "sha256": "598e95e6ce0a7dd6cd9baee4a49ce6d6cac976c3d84e70f3ab2fefdb29f94525",
+          "elevation": 9.467703290581714,
+          "when": "2026-12-27T18:48:51.651Z"
+        }
+      ]
+    }
+  }
+}
