@@ -443,104 +443,42 @@ function cornerCarving(k: Kit, half: number) {
     k.cyl(u, 3.649, 0.361, 0.069, 0.069, 0.037, stone, 8, 0, 0, Math.PI / 2)
 }
 
-// The shell closes the back of this shallow shop. Keep the dark door
-// against the left jamb, opposite the exposed stone return in the north view.
-function openShop(k: Kit, w: number) {
-  const wood = 'matte:#46352b',
-    brass = 'metal:#b2956e'
-  cornerCarving(k, w / 2)
-  panel(k, 0, 1.25, 0.014, w - 0.3, 2.5, 'matte:#231d18')
-  // An oak floor, visible between the rails, narrows into the shop.
-  const a: Point = [-0.86, 0.046, 0.347],
-    b: Point = [0.86, 0.046, 0.347],
-    c: Point = [0.427, 0.391, 0.032],
-    d: Point = [-0.427, 0.391, 0.032]
-  k.tri(a, b, c, '#614a34', undefined, [0.88, 0.65, 0.28])
-  k.tri(a, c, d, '#614a34', undefined, [0.88, 0.28, 0.39])
-  k.box(0, 0.025, 0.288, 1.844, 0.05, 0.175, 'stone:#897e70')
-  k.box(0, 2.454, 0.139, w - 0.463, 0.09, 0.203, 'metal:#b9b9b6')
-  for (const i of [-3, -2, -1, 0, 1, 2, 3])
-    k.cyl(i * 0.266, 2.456, 0.249, 0.026, 0.026, 0.027, lead, 6, Math.PI / 2)
-  k.box(0, 2.366, 0.17, 1.932, 0.113, 0.351, wood)
-  k.box(-0.903, 1.214, 0.147, 0.15, 2.417, 0.304, wood)
-  k.at(-0.697, 0, 0.198, 0.717, () => {
-    k.box(0, 1.191, 0, 0.443, 2.303, 0.049, wood)
-    for (const y of [0.365, 1.081, 1.952]) {
-      const h = y === 0.365 ? 0.482 : 0.705
-      panel(k, 0, y, 0.028, 0.341, h, '#1e1916')
-      k.box(0, y + h / 2, 0.044, 0.38, 0.029, 0.037, '#6e5140')
-    }
-    k.box(0.152, 1.044, 0.057, 0.022, 0.221, 0.039, brass)
-  })
-  k.box(0.932, 1.214, 0.164, 0.165, 2.417, 0.333, stone)
-  k.at(0.714, 0, 0.179, -0.697, () => {
-    k.box(0, 1.201, -0.032, 0.472, 2.36, 0.067, weathered)
-    for (let i = 0; i < 6; i++) {
-      const y = 0.219 + i * 0.393
-      const bottom = y - 0.193,
-        top = y + 0.193
-      k.tri(
-        [-0.235, bottom, 0.009],
-        [0.235, bottom, 0.009],
-        [0.235, top, 0.009],
-        stone,
-        undefined,
-        [0.37, 1, 1.15]
-      )
-      k.tri(
-        [-0.235, bottom, 0.009],
-        [0.235, top, 0.009],
-        [-0.235, top, 0.009],
-        stone,
-        undefined,
-        [0.37, 1.15, 0.46]
-      )
-    }
-  })
-  // A lit high shelf, a short side rail and folded stock on a low counter.
-  panel(k, 0, 1.951, 0.026, 1.108, 0.35, '#87623a')
-  panel(k, -0.49, 1.275, 0.026, 0.122, 1.034, '#c89961')
-  panel(k, 0.068, 1.59, 0.021, 0.969, 0.324, '#70502e')
-  panel(k, 0.354, 1.243, 0.026, 0.398, 0.599, '#4e3421')
-  k.box(0, 2.125, 0.054, 1.12, 0.051, 0.061, '#ceb58f')
-  k.box(0, 1.77, 0.051, 1.104, 0.039, 0.071, '#c3a481')
-  k.box(0.339, 1.683, 0.079, 0.395, 0.025, 0.067, brass)
-  for (const [i, tint] of ['#ac8f69', '#463b30', '#dbc4a3', '#796145'].entries()) {
-    const u = 0.181 + i * 0.094
-    const offset = (i % 3) * 0.035
-    k.box(u, 1.618, 0.069, 0.013, 0.142, 0.036, brass)
-    k.box(u, 1.304 + offset, 0.078, 0.089, 0.524, 0.061, tint)
-    k.rod(u - 0.026, 1.55 + offset, 0.113, u + 0.017, 1.134 + offset, 0.128, 0.029, tint, 5)
-    const bag = i * 0.266 - 0.392
-    k.box(bag, 1.889, 0.051, 0.187, 0.199, 0.039, tint)
-    for (const s of [-1, 1]) k.rod(bag + s * 0.047, 1.987, 0.059, bag, 2.056, 0.059, 0.009, wood, 4)
-    k.box(-0.366 + i * 0.093, 1.481, 0.063, 0.088, 0.204, 0.044, i % 2 ? '#cbc0ae' : '#bba68d')
-  }
-  k.box(-0.223, 1.594, 0.073, 0.43, 0.034, 0.067, wood)
-  k.box(-0.327, 0.672, 0.068, 0.344, 0.626, 0.087, wood)
-  k.box(-0.327, 0.996, 0.089, 0.391, 0.043, 0.131, '#b69b71')
-  for (let i = 0; i < 3; i++)
-    k.box(-0.33, 1.056 + 0.065 * i, 0.081, 0.299 - i * 0.015, 0.062, 0.094, i === 1 ? '#927457' : '#cdbea6')
-}
-
-// Only the lane entrance stands open in the 2026 view.
+// Dark oak against the left jamb and a broad stone return opposite.
+// The lane door stands open in May 2026. Here the closed glazed pair
+// still admits the view along the rails, under the same carved capital.
 export function entrance(k: Kit, x: number, w: number, street = false) {
+  const oak = 'matte:#422e24'
+  const brass = 'metal:#b2956e'
   k.at(x, 0, 0, 0, () => {
-    if (!street) return openShop(k, w)
-    const width = w - 0.36
-    panel(k, 0, 1.264, 0.032, width, 2.514, 'matte:#2d241d')
-    for (const side of [-1, 1]) {
-      const u = side * (width / 2 - 0.12)
-      k.box(u, 1.232, 0.121, 0.223, 2.443, 0.187, 'matte:#34281f')
-      for (const y of [0.61, 1.73]) panel(k, u, y, 0.222, 0.162, 0.957, '#201c1a')
-      k.box(side * 0.289, 0.451, 0.079, 0.567, 0.582, 0.054, '#302a24')
-    }
-    k.box(0, 0.04, 0.11, width, 0.079, 0.248, 'stone:#756b60')
-    for (const side of [-1, 1]) {
-      const u = (side * (width - 0.4)) / 4
-      windowGlass(k, u, 1.525, 0.089, Math.abs(u) * 2 - 0.1, 1.689, 0, true, 'glass:#413a34')
-      k.box(u, 0.594, 0.123, Math.abs(u) * 2, 0.092, 0.081, '#473327')
-      k.box(side * 0.109, 1.073, 0.169, 0.023, 0.297, 0.043, 'metal:#b69a6f')
+    if (!street) cornerCarving(k, w / 2)
+    const width = w - 0.783
+    const top = 2.387
+    k.box(0, 0.018, 0.089, w - 0.263, 0.23, 0.415, 'stone:#998878')
+    k.box(0, 2.446, 0.091, w - 0.262, 0.101, 0.309, 'metal:#b9b9b6')
+    for (let i = -3; i <= 3; i++) k.cyl(i * 0.236, 2.456, 0.249, 0.026, 0.026, 0.027, lead, 6, Math.PI / 2)
+    k.box(0, top, 0.048, w - 0.334, 0.119, 0.214, oak)
+    for (const s of [-1, 1]) {
+      const outside = s * (width / 2 + 0.118)
+      if (s < 0 || street) {
+        k.box(outside, 1.242, 0.094, 0.248, 2.372, 0.304, oak)
+        for (const y of [0.689, 1.783]) {
+          panel(k, outside, y, 0.249, 0.167, 0.951, '#211913')
+          k.box(outside, y + 0.464, 0.251, 0.195, 0.023, 0.024, '#74563f')
+        }
+      } else {
+        for (let i = 0; i < 6; i++)
+          k.box(outside, 0.312 + 0.375 * i, 0.115, 0.255, 0.371, 0.326, i % 2 ? stone : weathered)
+      }
+      const u = (s * width) / 4
+      k.box(u, 1.419, 0, width / 2, 1.797, 0.006, 'plateGlass:#a5b2b8')
+      for (const dx of [-1, 1]) k.box(u + dx * (width / 4 - 0.035), 1.254, 0, 0.073, 2.243, 0.089, oak)
+      k.box(u, 0.341, 0, width / 2 - 0.105, 0.424, 0.061, oak)
+      for (const y of [0.166, 0.556, 2.315]) k.box(u, y, 0, width / 2, 0.079, 0.089, oak)
+      for (const d of [-1, 1]) {
+        k.box(u, 0.359, d * 0.036, width / 2 - 0.231, 0.215, 0.012, '#31231d')
+        k.box(s * 0.137, 1.17, d * 0.119, 0.028, 0.44, 0.038, brass)
+      }
+      for (const y of [0.979, 1.36]) k.box(s * 0.137, y, 0, 0.023, 0.021, 0.245, brass)
     }
   })
 }

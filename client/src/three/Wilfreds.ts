@@ -275,7 +275,14 @@ export function wilfredsUpper(k: Kit, w: number, base: number, top: number) {
 }
 
 function noodleBar(k: Kit, x: number, w: number) {
-  k.box(x, 1.734, 0.055, w, 3.468, 0.094, '#d8d2c6')
+  // The white leaf is solid. Only the barred light above it looks
+  // through into the narrow passage behind No. 9A.
+  k.box(x, 2.834, 0.055, w, 1.268, 0.094, '#d8d2c6')
+  for (const s of [-1, 1]) {
+    k.box(x + (s * (w + 0.745)) / 4, 1.102, 0.052, (w - 0.745) / 2, 2.204, 0.12, cream)
+    k.box(x + s * 0.325, 0.947, 0.052, 0.069, 1.67, 0.061, cream)
+  }
+  for (const y of [0.176, 0.95, 1.145, 1.737]) k.box(x, y, 0.047, 0.711, 0.081, 0.059, cream)
   k.box(x, 0.947, 0.094, 0.743, 1.67, 0.059, '#e7e4df')
   for (const [dx, y, span, h] of [
     [0, 0.553, 0.638, 0.666],
@@ -284,7 +291,7 @@ function noodleBar(k: Kit, x: number, w: number) {
     [0, 1.454, 0.638, 0.528],
   ])
     bevel(k, x + dx, y, 0.151, span, h, 0.034, 0.028, '#d2cbbe')
-  k.box(x, 2.023, 0.133, 0.767, 0.462, 0.024, '#262423')
+  k.box(x, 2.012, 0.133, 0.752, 0.406, 0.008, 'plateGlass:#7c8c92')
   for (let i = -4; i <= 4; i++) k.box(x + i * 0.079, 2.023, 0.18, 0.012, 0.453, 0.021, cream)
   k.box(x, 2.065, 0.184, 0.806, 0.024, 0.054, cream)
   k.box(x, 2.598, 0.167, 0.845, 0.779, 0.142, '#94203a')
@@ -300,7 +307,7 @@ export function wilfredsShop(k: Kit, w: number) {
   const green = wilfredsGreen
   const end = w * 0.841
   const door = w * 0.4465
-  k.box(end / 2, 1.664, 0.016, end, 3.328, 0.022, green)
+  k.box(end / 2, 2.902, 0.053, end, 0.088, 0.153, green)
   for (const [a, b] of [
     [0, 0.052],
     [0.337, 0.384],
@@ -309,7 +316,7 @@ export function wilfredsShop(k: Kit, w: number) {
   ]) {
     const x = ((a + b) * w) / 2,
       span = (b - a) * w
-    k.box(x, 1.484, 0.171, span, 2.968, 0.281, green)
+    k.box(x, 1.484, 0.105, span, 2.968, 0.413, green)
     k.box(x, 0.158, 0.182, a === 0 ? span : span + 0.032, 0.323, 0.321, '#45544f')
     k.box(x, 1.594, 0.317, 0.04, 2.451, 0.022, '#a28a65')
     ellipse(k, x, 2.817, 0.329, 0.02, 0.038, '#a28a65')
@@ -326,7 +333,8 @@ export function wilfredsShop(k: Kit, w: number) {
     border: false,
     smallCaps: true,
   })
-  windowGlass(k, door, 2.542, 0.084, 0.707, 0.647, 0, true, 'glass:#8e7153')
+  k.box(door, 2.542, 0.084, 0.707, 0.647, 0.008, 'plateGlass:#8e8475')
+  for (const side of [-1, 1]) k.box(door + side * 0.377, 2.542, 0.084, 0.056, 0.647, 0.139, green)
   arch(k, door, 0.725, 2.612, 0.209, green, 0.215)
   // Pale insert in the fanlight, with a central seam and narrow bottom lip.
   k.box(door, 2.382, 0.109, 0.553, 0.161, 0.023, '#d6d3c7')

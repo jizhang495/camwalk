@@ -162,7 +162,7 @@ function fanlight(k: Kit, x: number, span: number, cells: number, centre = false
   }
 }
 
-// Shallow suspended running tops and leggings. Two shaped halves meet at
+// Suspended running tops and leggings. Two shaped halves meet at
 // a raised centre fold, with straps over a hanger under the brass rail.
 function kitOnRail(k: Kit, x: number, top: string, tights: string, shorts = false) {
   k.box(x, 2.115, 0.109, 0.014, 0.133, 0.015, 'metal:#b6a471')
@@ -196,36 +196,144 @@ function kitOnRail(k: Kit, x: number, top: string, tights: string, shorts = fals
   k.box(x, 1.61, 0.141, 0.327, 0.095, 0.036, tights)
 }
 
-function cases(k: Kit, w: number) {
-  // Pale lining behind the much shallower two lights round the corner.
-  panel(k, w * 0.065, 1.512, 0.039, 0.108 * w, 1.605, '#9f9488', 0.41, 0.85)
-  for (const [l, r] of [
-    [0.119, 0.442],
-    [0.695, 0.96],
-  ]) {
-    const x = ((l + r) * w) / 2,
-      span = (r - l) * w
-    panel(k, x, 1.512, 0.04, span, 1.605, l < 0.5 ? '#80605d' : '#393839', 0.49, 0.97)
-    k.box(x, 0.742, 0.12, span, 0.034, 0.165, '#795745')
-    k.box(x, 2.25, 0.12, span, 0.092, 0.166, '#574338')
-    k.box(x, 2.183, 0.106, span, 0.024, 0.022, 'metal:#b6a471')
-    for (const s of [-1, 1])
-      k.box(x + s * (span / 2 - 0.06), 2.202, 0.106, 0.019, 0.035, 0.018, 'metal:#b6a471')
+const fabrics = ['#34525c', '#b96573', '#272b3e', '#e7c8ab', '#48415b', '#6e9188']
+const oak = '#ac8161'
+
+// The three separate panes of the leaded transom sit above a tiled,
+// splayed lobby. Fit the single glazed leaf at the back of the recess.
+function sportEntrance(k: Kit, x: number) {
+  const d = -0.53
+  shadedReveal(k, x, [0.478, d], [0.571, 0.275], 2.329, ivory, 0.44)
+  k.box(x, 0.042, -0.125, 1.145, 0.116, 0.826, 'portland:#baa88e')
+  for (const u of [-0.271, 0, 0.271]) k.box(x + u, 0.101, -0.127, 0.007, 0.003, 0.812, '#8a7660')
+  for (const v of [-0.265, 0, 0.265]) k.box(x, 0.101, -0.127 + v, 1.012, 0.003, 0.008, '#8a7660')
+  panel(k, x, 1.126, d, 0.913, 2.018, glass)
+  panel(k, x, 2.231, d, 0.913, 0.195, '#d0c5b5')
+  for (const s of [-1, 1]) {
+    k.box(x + s * 0.456, 1.214, d, 0.062, 2.235, 0.085, ivory)
+    k.box(x + s * 0.499, 1.218, d - 0.031, 0.067, 2.241, 0.089, paint)
+    k.cyl(x + 0.337, 1.173, d + s * 0.072, 0.014, 0.014, 0.428, iron, 8)
   }
-  // The wider south display has room for two sets before the mullion.
-  kitOnRail(k, 0.166 * w, '#b67b7a', '#534459', true)
-  kitOnRail(k, 0.239 * w, '#37496e', '#282838')
-  kitOnRail(k, 0.758 * w, '#7a8580', '#303339')
-  for (const t of [0.356, 0.886]) {
-    const x = t * w
-    for (const [row, y] of [0.936, 1.391, 1.844].entries()) {
-      k.box(x, y, 0.119, 0.538, 0.034, 0.157, '#977157')
-      for (let i = 0; i < 3 - (row % 2); i++) {
-        const fabric = ['#46415b', '#bc7c77', '#ddc6b5', '#283342'][(i + row + (t > 0.5 ? 2 : 0)) % 4]
-        k.box(x, y + 0.052 + i * 0.07, 0.117, 0.368 - i * 0.027, 0.067, 0.129, fabric)
-      }
+  for (const y of [0.15, 2.122, 2.324]) k.box(x, y, d, 0.938, 0.073, 0.089, paint)
+  for (const y of [1, 1.346]) k.box(x + 0.337, y, d, 0.02, 0.021, 0.156, iron)
+  k.box(x, 2.342, -0.169, 1.194, 0.055, 0.871, paint)
+}
+
+// A shop dummy on the deeper window stage. Matt resin at the neck and
+// bare arms, ankle-length tights and pale soles under the training shoes.
+function activewear(k: Kit, top: string, leggings: string, step: number) {
+  const resin = '#dccec0'
+  k.ball(0, 1.593, 0, 0.088, 0.121, 0.095, resin)
+  k.cyl(0, 1.458, 0, 0.05, 0.052, 0.134, resin, 7)
+  k.ball(0, 1.336, 0, 0.181, 0.139, 0.114, top)
+  k.cyl(0, 1.178, 0, 0.119, 0.102, 0.206, top, 9)
+  k.ball(0, 0.981, 0, 0.157, 0.159, 0.104, leggings)
+  for (const s of [-1, 1]) {
+    const stride = s * step
+    const elbow = 0.244 * s,
+      wrist = (0.241 + stride * 0.112) * s
+    k.rod(s * 0.143, 1.391, 0, elbow, 1.11, -stride * 0.064, 0.047, resin, 7)
+    k.rod(elbow, 1.11, -stride * 0.064, wrist, 0.856, 0.091, 0.036, resin, 7)
+    k.ball(wrist, 0.833, 0.092, 0.032, 0.065, 0.033, resin)
+    k.rod(s * 0.081, 0.951, 0, s * 0.108, 0.501, 0.038 + stride * 0.093, 0.069, leggings, 8)
+    k.rod(s * 0.108, 0.522, 0.038 + stride * 0.093, s * 0.154, 0.094, stride * 0.109, 0.049, leggings, 7)
+    k.ball(s * 0.154, 0.068, stride * 0.109 + 0.047, 0.065, 0.051, 0.122, iron)
+    k.box(s * 0.154, 0.02, stride * 0.109 + 0.047, 0.124, 0.033, 0.225, ivory)
+  }
+}
+
+function folds(k: Kit, x: number, y: number, z: number, i: number) {
+  for (let j = 0; j < 3 + (i % 2); j++)
+    k.box(
+      x,
+      y + 0.033 + j * 0.066,
+      z,
+      0.388 - j * 0.012,
+      0.065,
+      0.298,
+      fabrics[(i + Math.floor(j / 2)) % 6],
+      0,
+      (j - 1) * 0.037
+    )
+}
+
+function sportRoom(k: Kit) {
+  k.box(3.068, 0.047, -2.926, 5.756, 0.104, 5.942, 'weatheredOak:#bd966f')
+  k.box(3.068, 2.912, -2.939, 5.756, 0.096, 5.924, ivory)
+  k.box(3.068, 1.464, -5.883, 5.756, 2.898, 0.092, '#ab7565')
+  for (const [i, x] of [0.203, 5.916].entries()) {
+    k.box(x, 1.47, -2.91, 0.081, 2.918, 5.935, ivory)
+    k.at(x, 0, -3.328, i ? -Math.PI / 2 : Math.PI / 2, () => {
+      for (const u of [-2.062, 0, 2.062]) k.box(u, 1.363, 0.121, 0.04, 2.495, 0.153, iron)
+      for (const y of [0.421, 2.394]) k.box(0, y, 0.212, 4.129, 0.055, 0.409, oak)
+      k.box(0, 2.176, 0.297, 4.129, 0.033, 0.035, iron)
+      for (const u of [-2.042, 0, 2.042]) k.box(u, 2.179, 0.175, 0.033, 0.031, 0.271, iron)
+      k.at(0, 0, 0.188, 0, () => {
+        for (let j = 0; j < 8; j++) {
+          const n = (j + 3 * i) % 6
+          kitOnRail(k, (j - 3.5) * 0.505, fabrics[n], fabrics[n % 2 ? 2 : 4], j % 4 === 2)
+          folds(k, (j - 3.5) * 0.505, 0.449, 0.04, n)
+        }
+      })
+    })
+  }
+
+  // A low island and yoga mats occupy the south half, leaving a clear
+  // diagonal view across the stands to the till and the rear rail.
+  k.box(1.819, 0.475, -2.889, 1.244, 0.754, 0.811, ivory)
+  k.box(1.819, 0.863, -2.889, 1.338, 0.07, 0.896, oak)
+  for (const [i, x] of [1.384, 1.829, 2.274].entries()) folds(k, x, 0.898, -2.679, i + 1)
+  for (const [i, x] of [1.517, 1.722, 1.927, 2.132].entries()) {
+    k.cyl(x, 1.247, -3.101, 0.088, 0.088, 0.698, fabrics[i + 1], 9)
+    k.cyl(x, 1.267, -3.101, 0.09, 0.09, 0.109, ivory, 9)
+    k.cyl(x, 1.598, -3.101, 0.033, 0.033, 0.005, iron, 8)
+  }
+  k.box(3.704, 0.605, -4.63, 1.946, 1.013, 0.706, '#efd0b2')
+  k.box(3.704, 1.116, -4.63, 2.017, 0.07, 0.754, oak)
+  for (let j = 0; j < 22; j++) k.box(2.781 + j * 0.088, 0.612, -4.271, 0.043, 0.935, 0.031, oak)
+  k.box(4.117, 1.24, -4.576, 0.097, 0.199, 0.131, iron)
+  k.box(4.117, 1.405, -4.574, 0.405, 0.257, 0.045, iron, -0.184)
+  folds(k, 3.179, 1.151, -4.541, 3)
+  k.sign(3.691, 2.065, -5.818, 1.984, 0.321, 'Sweaty Betty', 'transparent', '#fff5e4', 0, {
+    font: 'Arial,sans-serif',
+    weight: 400,
+  })
+  k.at(1.525, 0, -5.62, 0, () => {
+    k.box(0, 2.178, 0.108, 1.39, 0.037, 0.04, iron)
+    for (const u of [-0.684, 0.684]) k.box(u, 1.141, 0.108, 0.034, 2.085, 0.042, iron)
+    for (const [i, x] of [-0.447, 0, 0.447].entries()) kitOnRail(k, x, fabrics[i + 1], fabrics[4 - i])
+  })
+  for (const x of [1.192, 3.214, 5.132]) {
+    k.box(x, 2.848, -2.949, 0.054, 0.042, 5.496, iron)
+    for (const d of [-0.494, -1.763, -3.145, -4.874]) {
+      k.cyl(x, 2.754, d, 0.061, 0.066, 0.152, iron, 8)
+      k.cyl(x, 2.676, d, 0.059, 0.059, 0.014, '!#fff4d5', 8)
     }
   }
+}
+
+function cases(k: Kit, w: number) {
+  sportRoom(k)
+  for (const [l, r] of [
+    [0.03, 0.465],
+    [0.674, 0.968],
+  ]) {
+    const centre = ((l + r) * w) / 2,
+      span = (r - l) * w
+    k.box(centre, 0.302, -0.354, span, 0.418, 0.811, '#e5d5c7')
+    k.box(centre, 0.517, -0.354, span, 0.054, 0.813, oak)
+    k.box(centre, 2.332, 0.06, span, 0.057, 0.318, paint)
+    k.box(centre, 2.291, -0.056, span * 0.84, 0.024, 0.043, '!#fff2cc')
+  }
+  // The September campaign occupies only part of the south window.
+  // Pick up the pink and navy in a fabric drop and a dressed mannequin.
+  panel(k, 1.688, 1.481, -0.724, 1.011, 1.872, '!#d5969d', 0.385, 1.014)
+  k.box(1.688, 2.42, -0.724, 1.06, 0.024, 0.032, iron)
+  for (const u of [1.209, 2.167]) k.box(u, 2.643, -0.724, 0.009, 0.442, 0.009, iron)
+  k.at(1.525, 0.544, -0.303, -0.39, () => activewear(k, '#354866', '#232539', 0.89))
+  k.at(4.622, 0.544, -0.342, 0.116, () => activewear(k, '#648a81', '#36313d', -0.54))
+  k.at(5.382, 0.544, -0.16, -0.24, () => activewear(k, '#24232c', '#232633', 0.61))
+  folds(k, 0.649, 0.544, -0.185, 4)
   // The painted fielded panels stop short of the two low iron grilles.
   for (const [centre, span] of [
     [0.164, 0.37],
@@ -235,9 +343,7 @@ function cases(k: Kit, w: number) {
     k.box(w * centre, 0.313, 0.232, span - 0.036, 0.365, 0.019, paint)
   }
   const x = w * cornerDoor
-  panel(k, x, 0.991, 0.05, w * 0.146, 1.846, 'glass:#272528')
-  panel(k, x, 2.145, 0.05, w * 0.146, 0.368, '#96897b', 0.66, 0.41)
-  for (const y of [0.96, 1.306]) k.box(x + 0.321, y, 0.08, 0.02, 0.021, 0.06, iron)
+  sportEntrance(k, x)
   fanlight(k, w * 0.282, w * 0.328, 16)
   fanlight(k, x, w * 0.179, 8, true)
   fanlight(k, w * 0.832, w * 0.27, 12)

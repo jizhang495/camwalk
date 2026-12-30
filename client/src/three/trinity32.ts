@@ -1,13 +1,14 @@
 import { masonry, opening, panel, sheet, stroke, type Opening } from './blocks/botolphMasonry'
 import type { Kit } from './kit'
 import { arc, sash, strip } from './regional/trumpingtonRowParts'
-import { balcony, boutique } from './trinityCases'
+import { balcony } from './trinityCases'
+import { monsoon } from './trinityMonsoon'
 
 // No. 32, west side. The arched lights, ties and two paired dormers are
 // visible above the former Arthur Shepherd shop on 27 August 2016.
 // https://commons.wikimedia.org/wiki/File:32,_Trinity_Street.jpg
 // https://commons.wikimedia.org/wiki/File:33_And_34,_Trinity_Street.jpg
-// Keep the Monsoon frontage from https://www.geograph.org.uk/photo/7725460
+// The newer Monsoon display follows the May 2026 view in trinityMonsoon.
 // Fired reds, pale headers and mottled brown faces in 32.jpg. Use the
 // shared Flemish courses, keeping their pale lime pointing independent.
 const brick = 'mixedStock:#f5ac73:#c4a781:0.96',
@@ -259,7 +260,7 @@ function sideDoor(k: Kit) {
 
 export function trinity32(k: Kit, w: number, top: number) {
   sideDoor(k)
-  k.at(w / 2, 0, 0, 0, () => boutique(k, w, shopHead, 32, jamb))
+  k.at(w / 2, 0, 0, 0, () => monsoon(k, w, jamb))
   // The stained timber jamb and dark kick survive at the SageBrown join.
   const north = w - 0.076
   k.box(north, 1.986, 0.357, 0.141, 3.755, 0.035, '#5b3228')

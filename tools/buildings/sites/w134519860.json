@@ -1,27 +1,33 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Wilfreds of Cambridge (September 2023)",
       "address": "9 King’s Parade",
-      "windows": "Two arched display windows and a recessed green door. The first-floor sashes have nine lights over nine behind cast-iron guards. The upper pair have six over six.",
+      "windows": "Two arched display windows and a recessed green door. In the left window two bags hang above stacked sweets. In the right one bunting hangs over the liquorice board and souvenirs. The first-floor sashes have nine lights over nine behind cast-iron guards. The upper pair have six over six.",
       "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_9,_King%27s_Parade_-_20230930072537.jpg"
     },
     {
       "name": "Ittou Noodle Bar",
       "address": "9A King’s Parade",
-      "windows": "Separate white panelled door to the basement, with a grille, red fascia and projecting sign on the right of the shopfront.",
+      "windows": "A separate white door with four opaque panels, an overhead grille, a red fascia and a projecting sign opens into the passage on the right of the shopfront.",
       "source": "https://ratings.food.gov.uk/business/1473481"
     }
   ],
   "issues": [
     "The model records Whn64’s 30 September 2023 photograph. Wilfreds closed on 3 September 2024 (https://wilfredssweets.shop/blogs/news/wilfreds-cambridge). The subsequent tenant is Kiltane (https://www.slievemore.com/kiltane).",
-    "The listing confirms the gault brickwork and balconies (https://historicengland.org.uk/listing/the-list/list-entry/1331880). The glazing bars follow the later photograph. Reveal depths, ironwork, paint colours, lettering and stock are estimates."
+    "The listing confirms the gault brickwork and balconies (https://historicengland.org.uk/listing/the-list/list-entry/1331880). The glazing bars follow the later photograph. Reveal depths, ironwork, paint colours, lettering and stock are estimates.",
+    "Samuel Regan-Asante’s photograph (https://unsplash.com/photos/OmJSBT1PK-s) shows rows of labelled Wilfreds sweet jars on wooden shelves. The 5.4 m sweet shop depth, cabinet layout, scales, till and glass counter are estimates.",
+    "A visitor describes the entrance on the left at the end of an alley (https://www.tripadvisor.co.uk/LocationPhotoDirectLink-g186225-d16858048-i384956690-Ittou_Noodle_Bar-Cambridge_Cambridgeshire_England.html). Simon Tompkins describes the winding stair down to the restaurant (https://cambridgefoodies.me.uk/2025/10/22/ittou-noodle-bar-kings-parade/).",
+    "At 9A the glazed backing to the grille, passage length, signs, colours and stair position are inferred. The model stops on the first flight. The basement kitchen and dining rooms described by Varsity (https://www.varsity.co.uk/lifestyle/30439) are out of sight and omitted."
   ],
   "photoViews": [
     "commons-138338063#landmarks/wilfreds",
     "commons-138338063#landmarks/wilfreds-1x",
     "commons-138338063#landmarks/wilfreds-4x",
     "commons-138338063#landmarks/wilfreds-display",
-    "commons-138338063#landmarks/wilfreds-door"
+    "commons-138338063#landmarks/wilfreds-door",
+    "commons-138338063#shop-windows-04/ittou",
+    "commons-138338063#shop-windows-04/wilfreds"
   ]
 }

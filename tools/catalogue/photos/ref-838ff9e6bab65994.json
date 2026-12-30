@@ -1,0 +1,87 @@
+{
+  "id": "ref-838ff9e6bab65994",
+  "url": "https://onetwoculinarystew.com/2018/03/31/the-ivy-cambridge-brasserie-cambridge-uk/",
+  "photographer": "Pina, One Two Culinary Stew",
+  "date": "2018-03-28",
+  "sha256": "36f97d8d90924c9d3720752bbc9a78f75fd9bee9b37c2b05bc03b5bc4d985b06",
+  "width": 1816,
+  "height": 1480,
+  "views": {
+    "shop-windows-04/ivy-brasserie": {
+      "name": "The Ivy Cambridge Brasserie, 16 Trinity Street",
+      "targets": [
+        "w1288648581"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [49.1707,-306.0529],
+        "view": [54.2814,-306.5323],
+        "heading": 84.64115355171111,
+        "pitch": 0.199,
+        "vfov": 68.43202729087224,
+        "zoom": 1.1284088470721567,
+        "viewSize": [1048,854],
+        "eyeHeight": 1.68,
+        "eyeY": 5.71801036432749
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b3ec3eb1fa39570f149c4d92e363fa88866ad90f9ea00ff002dee29a6c4d4a12",
+          "elevation": 4.038010364327491,
+          "at": "2026-12-30T21:39:10.578Z"
+        },
+        {
+          "version": "after",
+          "sha256": "900f9ae9f067edde341ab6c5ebe9fcd8a943e4f8b9009778a59e72128a922e97",
+          "elevation": 4.038010364327491,
+          "at": "2026-12-30T21:43:58.056Z"
+        }
+      ],
+      "review": {
+        "observation": "The launch photograph shows three fixed lights, curved glass returns and diamond-glazed double doors. The bar follows The Ivy’s own photograph. The room depth, layout and original framed designs are estimates."
+      }
+    },
+    "shop-windows-04/ivy-brasserie-wall": {
+      "name": "Blue Boar, shared wall behind The Ivy",
+      "targets": [
+        "w13864467"
+      ],
+      "cameraBlock": "B484",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Reuses the The Ivy view as a check on the shared wall only.",
+      "camera": {
+        "pos": [49.1707,-306.0529],
+        "view": [54.2814,-306.5323],
+        "heading": 84.64115355171111,
+        "pitch": 0.199,
+        "vfov": 68.43202729087224,
+        "zoom": 1.1284088470721567,
+        "viewSize": [1048,854],
+        "eyeHeight": 1.68,
+        "eyeY": 5.71801036432749
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b3ec3eb1fa39570f149c4d92e363fa88866ad90f9ea00ff002dee29a6c4d4a12",
+          "elevation": 4.038010364327491,
+          "at": "2026-12-30T21:39:10.578Z"
+        },
+        {
+          "version": "after",
+          "sha256": "900f9ae9f067edde341ab6c5ebe9fcd8a943e4f8b9009778a59e72128a922e97",
+          "elevation": 4.038010364327491,
+          "at": "2026-12-30T21:43:58.056Z"
+        }
+      ],
+      "review": {
+        "observation": "The overlapping footprint must leave the glazing visible through both wall layers. The room belongs to w1288648581."
+      }
+    }
+  }
+}

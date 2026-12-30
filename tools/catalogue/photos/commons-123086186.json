@@ -208,6 +208,80 @@
           "at": "2026-12-28T19:43:58.480Z"
         }
       ]
+    },
+    "shop-windows-04/eagle-pub": {
+      "name": "The Eagle, 8 Bene’t Street",
+      "targets": [
+        "w149032866"
+      ],
+      "cameraBlock": "B565",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [52.25,7.65],
+        "view": [42.135,3.3272],
+        "heading": 293.14018226144105,
+        "pitch": 0.2717,
+        "vfov": 56.39,
+        "zoom": 1.4313587022338907,
+        "viewSize": [960,720],
+        "eyeY": 6.455
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f04af2b17e4651e2d3479f58035fd1e3c0cf8c405f71761da87a0229d63be6a1",
+          "absoluteEye": 6.455,
+          "at": "2026-12-30T21:39:36.596Z"
+        },
+        {
+          "version": "after",
+          "sha256": "1c69bbaaa71557776e535a8f110266a759026583a9339402dcb1ead21bc3bf93",
+          "absoluteEye": 6.455,
+          "at": "2026-12-30T21:44:42.477Z"
+        }
+      ],
+      "review": {
+        "observation": "Five sashes and an inset entrance face Bene’t Street. The carved screen, high settles, pendant shades and heraldic glass follow CAMRA’s September 2026 front room photograph. Layout, bar and closed inner door estimated."
+      }
+    },
+    "shop-windows-04/eagle-pub-wall": {
+      "name": "Bene’t Hostel, shared wall behind The Eagle",
+      "targets": [
+        "w134519866"
+      ],
+      "cameraBlock": "B565",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Reuses the The Eagle view as a check on the shared wall only.",
+      "camera": {
+        "pos": [52.25,7.65],
+        "view": [42.135,3.3272],
+        "heading": 293.14018226144105,
+        "pitch": 0.2717,
+        "vfov": 56.39,
+        "zoom": 1.4313587022338907,
+        "viewSize": [960,720],
+        "eyeY": 6.455
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f04af2b17e4651e2d3479f58035fd1e3c0cf8c405f71761da87a0229d63be6a1",
+          "absoluteEye": 6.455,
+          "at": "2026-12-30T21:39:36.596Z"
+        },
+        {
+          "version": "after",
+          "sha256": "1c69bbaaa71557776e535a8f110266a759026583a9339402dcb1ead21bc3bf93",
+          "absoluteEye": 6.455,
+          "at": "2026-12-30T21:44:42.477Z"
+        }
+      ],
+      "review": {
+        "observation": "The overlapping footprint must leave the glazing visible through both wall layers. The room belongs to w149032866."
+      }
     }
   }
 }

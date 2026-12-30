@@ -236,6 +236,42 @@
           "at": "2026-12-28T20:47:23.072Z"
         }
       ]
+    },
+    "shop-windows-04/house-of-wizard": {
+      "name": "House of Wizard, 5 Market Hill",
+      "targets": [
+        "w1211948491"
+      ],
+      "cameraBlock": "B521",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [127.32,-158.18],
+        "view": [137.75884749746228,-154.71150422737392],
+        "heading": 108.38,
+        "pitch": 0.0746,
+        "vfov": 59.99999999999999,
+        "zoom": 1.3290493291983525,
+        "viewSize": [640,480],
+        "eyeY": 5.444117131233217
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cbb07791400ad8e3aa4b94022bd6016d6605ab792570481665d1bdb44131a569",
+          "absoluteEye": 5.444117131233217,
+          "at": "2026-12-30T21:38:37.489Z"
+        },
+        {
+          "version": "after",
+          "sha256": "524f2b99cec94e8920ed30b245a8ad96a51ed608d5164deb04d7010a3761dd2e",
+          "absoluteEye": 5.444117131233217,
+          "at": "2026-12-30T21:43:12.281Z"
+        }
+      ],
+      "review": {
+        "observation": "The right-hand entrance and double case follow the November photograph. The closed door, arrangement of stock and rear fittings are estimated."
+      }
     }
   }
 }

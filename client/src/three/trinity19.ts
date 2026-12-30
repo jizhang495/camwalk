@@ -2,7 +2,6 @@ import { masonry, opening, panel, sheet, stroke, type Opening, type Point } from
 import { foldedPane } from './blocks/collegeGlazing'
 import { sashWindow } from './blocks/sashWindow'
 import type { Kit } from './kit'
-import { clothingRail } from './trinityCases'
 import { toastFront } from './trinityToast'
 import { windowGlass } from './wallPanel'
 
@@ -294,6 +293,5 @@ function upper(k: Kit, w: number, top: number) {
 
 export function trinity19(k: Kit, w: number, top: number) {
   toastFront(k, w, head)
-  k.at(0, 0.187, 0, 0, () => clothingRail(k, 0.893, 0.143, ['#54493d', '#dacdb4', '#504e50', '#abad9a']))
   k.at(w / 2, 0, face, 0, () => upper(k, w, top))
 }

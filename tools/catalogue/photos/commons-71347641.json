@@ -100,6 +100,42 @@
         }
       ],
       "review": "fr-bath"
+    },
+    "shop-windows-04/bath-house": {
+      "name": "The Bath House, 3 Bene’t Street",
+      "targets": [
+        "w149032883"
+      ],
+      "cameraBlock": "B557",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [62.93,0.12],
+        "view": [70.42917330707786,-7.927508913347714],
+        "heading": 42.98000000000002,
+        "pitch": 0.1662,
+        "vfov": 61.79,
+        "zoom": 1.2823639161315799,
+        "viewSize": [960,640],
+        "eyeY": 6.55319591999054
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c499a96bde62f6f4082c00224c8c75ac4093f506fe912feff8aad3212d396480",
+          "absoluteEye": 6.55319591999054,
+          "at": "2026-12-30T21:39:33.762Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6735a6314ee7fd043a666eec6b5e7a5eb356c6bcc694ba8b9b490dd4af4c099f",
+          "absoluteEye": 6.55319591999054,
+          "at": "2026-12-30T21:44:36.032Z"
+        }
+      ],
+      "review": {
+        "observation": "Black-framed sashes and a pale hood frame the dark door. Bar, timber and panelling follow pub reports. Depth and spacing are estimates."
+      }
     }
   }
 }

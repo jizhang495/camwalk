@@ -2,10 +2,11 @@ import type { Vec2 } from '../geo'
 import type { Kit } from './kit'
 import { Model } from './Model'
 import { panel, stroke, type Point } from './blocks/botolphMasonry'
+import type { ShopOpening } from './blocks/shopBacking'
 import { limestone } from './limestone'
-import { length, yawOf } from './streetPlan'
+import { length, yawOf } from './roadPlan'
 import { windowGlass } from './wallPanel'
-import { wasabiDisplay } from './wasabiDisplay'
+import { wasabiBar, wasabiCounter, wasabiEntry, wasabiLighting, wasabiShelves } from './wasabiDisplay'
 
 type Face = [Vec2, Vec2]
 // 23–23A Petty Cury, w1211951052. Hugh Venables, 19 August 2015.
@@ -18,6 +19,23 @@ const street: Face = [
 ]
 const corner: Face = [[250.94, -153.47], street[0]]
 const cury: Face = [[243.18, -150], corner[0]]
+// The survey breaks the straight shop window at an intermediate vertex.
+// Retain solid masonry behind the separate arched entrance on the right.
+const joint: Vec2 = [249.98, -157.34]
+const sidney = 0.79
+const head = 3.76
+const floor = 0.185
+export const wasabiOpenings: ShopOpening[] = [
+  { from: cury[0], to: cury[1], head },
+  { from: corner[0], to: corner[1], head },
+  { from: street[0], to: joint, head },
+  {
+    from: joint,
+    to: street[1],
+    span: [0, (length(...street) * sidney - length(street[0], joint)) / length(joint, street[1])],
+    head,
+  },
+]
 const stone = limestone('#c3ad86'),
   ashlar = limestone('#c6b79b'),
   coping = limestone('#a39982', 0.3),
@@ -344,14 +362,53 @@ function upperWalls(k: Kit) {
 function storefront(k: Kit) {
   // Run the three planes to a mitre on both sides of the corner doors.
   // The upper bay projects independently of the glazing.
-  const z = 0.313
+  const z = 0.115
   const west = z * Math.tan((yawOf(...corner) - yawOf(...cury)) / 2)
   const east = z * Math.tan((yawOf(...street) - yawOf(...corner)) / 2)
+  const end = point(street, sidney, z)
+  // The party wall runs obliquely behind the chillers. Close its far
+  // end against the partition beside the stone entrance, inside the plot.
+  const back = point(street, sidney, -7.34)
+  const rear: Face = [cury[0], back]
+  const outline = [
+    point(cury, 0, z),
+    point(corner, -west / length(...corner), z),
+    point(corner, 1 + east / length(...corner), z),
+    end,
+    back,
+    cury[0],
+  ]
+  for (const y of [floor, head]) {
+    const ring: Point[] = outline.map(([x, z]) => [x, y, z])
+    // The corner catches daylight from both streets, fading towards
+    // the back of the shop. Leave the actual window transparent.
+    const shade = [0.46, 1, 1, 0.58, 0.2, 0.46]
+    if (y === head) {
+      ring.reverse()
+      shade.reverse()
+    }
+    for (let i = 2; i < ring.length; i++)
+      k.tri(ring[0], ring[i - 1], ring[i], y === head ? '#9a9e83' : 'honedStone:#7a7858', undefined, [
+        shade[0],
+        shade[i - 1],
+        shade[i],
+      ])
+  }
+  along(k, rear, (w) => {
+    k.box(w / 2, head / 2, 0.129, w, head, 0.254, '#686d4c')
+    k.at(0, floor, 0.262, 0, () => wasabiShelves(k))
+  })
+  along(k, street, (w) => {
+    const width = w * sidney
+    k.box(width - 0.046, head / 2, -3.618, 0.098, head, 7.49, '#788059')
+    k.at(width - 0.102, floor, -4.61, -Math.PI / 2, () => wasabiCounter(k))
+    wasabiLighting(k)
+  })
   for (const wall of [cury, corner, street]) {
     const entry = wall === corner
-    const end = wall === street ? 0.79 : 1
+    const fraction = wall === street ? sidney : 1
     along(k, wall, (w) => {
-      const L = w * end
+      const L = w * fraction
       const left = entry ? -west : wall === street ? -east : 0
       const right = entry ? L + east : wall === cury ? L + west : L
       const span = right - left,
@@ -365,50 +422,17 @@ function storefront(k: Kit) {
         k.box((left + right + w - L) / 2, y, 0.09, span + w - L, h, d, y === 4.202 ? drip : coping)
       k.box(mid, 4.055, 0.137, span, 0.26, 0.348, '#c9b6a5')
       k.box(mid, 3.84, 0.154, span, 0.198, 0.292, '#c6d6d1')
-      panel(k, mid, 1.937, z, span, 3.685, 'plateGlass:#a1b7be')
-      wasabiDisplay(k, L, entry, wall === street)
-      const n = entry ? 2 : wall === street ? 5 : 4
-      for (let i = 0; i < n; i++) {
-        const x = ((i + 0.5) * L) / n
-        k.box(x, 0.857, 0.033, L / n, 1.71, 0.068, '#1e241b')
-        if (!entry) {
-          k.box(x, 1.624, 0.11, L / n, 0.083, 0.093, '#413a26')
-          k.box(x, 1.586, 0.136, L / n - 0.094, 0.018, 0.036, '!#f9e1b2')
-          k.box(x, 1.307, 0.112, L / n, 0.449, 0.061, '#303733')
-          for (let j = 0; j < 9; j++) {
-            const u = x + (j - 4) * 0.208
-            const y = (i + j) % 3 === 0 ? 0.145 : 0.125
-            k.box(u, 1.14 + y * 0.5, 0.163, 0.149, y, 0.054, j % 3 ? '#877858' : '#b6956d')
-            k.box(u, 1.145 + y, 0.164, 0.163, 0.026, 0.051, '#302d26')
-            k.box(u, 1.16 + y * 0.4, 0.193, 0.065, 0.055, 0.006, '#e2ddca')
-          }
-        }
-        if (entry) {
-          const pull = x + (i === 0 ? 0.345 : -0.345)
-          k.cyl(pull, 1.15, 0.385, 0.019, 0.019, 0.692, 'metal:#e6e0ce', 10)
-          for (const y of [0.867, 1.433]) k.box(pull, y, 0.346, 0.043, 0.039, 0.088, bronze)
-          k.box(x, 0.093, 0.209, L / n, 0.171, 0.173, bronze)
-          continue
-        }
-        k.box(x, 0.061, 0.156, L / n, 0.121, 0.242, '#7c827d')
-        k.box(x, 1.08, 0.184, L / n, 0.068, 0.225, '#c7a977')
-        k.box(x, 1.039, 0.214, L / n, 0.023, 0.183, '#4e483b')
-        for (const dir of [-1, 1]) {
-          const seat = x + ((dir * L) / n) * 0.249
-          k.cyl(seat, 0.718, 0.163, 0.143, 0.143, 0.079, '#ac926d', 12)
-          k.cyl(seat, 0.441, 0.163, 0.032, 0.032, 0.562, bronze, 12)
-          k.cyl(seat, 0.136, 0.163, 0.139, 0.144, 0.061, bronze, 12)
-        }
-      }
-      for (let i = 0; i <= n; i++) {
-        const x = (L * i) / n
-        k.box(x, 1.932, 0.288, i === 0 || i === n ? 0.054 : 0.016, 3.819, 0.082, 'metal:#93a6a2')
-      }
+      panel(k, mid, (head + floor) / 2, z, span, head - floor, 'plateGlass:#adc1c4')
+      k.box(mid, 0.054, z - 0.075, span, 0.264, 0.164, 'metal:#888f88')
+      for (const x of [left, right]) k.box(x, 1.953, z, 0.044, 3.62, 0.05, 'metal:#89928e')
       if (entry) {
-        for (const x of [left, right]) k.box(x, 1.904, z, 0.047, 3.782, 0.048, 'metal:#818d89')
-        k.box(w / 2, 2.391, 0.239, w, 0.059, 0.178, bronze)
+        wasabiEntry(k, w, z)
       } else {
-        k.box(L * 0.407, 1.927, 0.214, 0.16, 3.817, 0.136, '#adaea3')
+        const n = wall === street ? 5 : 4
+        for (let i = 1; i < n; i++) {
+          k.box(left + (span * i) / n, 1.964, z, 0.012, 3.6, 0.017, 'metal:#91a39d')
+        }
+        k.at(0, floor, 0, 0, () => wasabiBar(k, L, wall === street))
       }
     })
   }

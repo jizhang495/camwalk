@@ -85,6 +85,42 @@
         }
       ],
       "review": "jx-tr10"
+    },
+    "shop-windows-04/white-stuff": {
+      "name": "White Stuff, 10 Trinity Street",
+      "targets": [
+        "w1288644220"
+      ],
+      "cameraBlock": "B504-01",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [48.08,-277.26],
+        "view": [55.39036390376637,-269.0405973699721],
+        "heading": 138.35000000000002,
+        "pitch": 0.39,
+        "vfov": 74.279,
+        "zoom": 1.013135615637205,
+        "viewSize": [778,1040],
+        "eyeY": 5.668753986148273
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d9bbecbff587634aeed50aa725a63362ee5d5b6a57cdbcd34c4db2a472b9e2f7",
+          "absoluteEye": 5.668753986148273,
+          "at": "2026-12-30T21:38:58.352Z"
+        },
+        {
+          "version": "after",
+          "sha256": "7c6faebce6b73df85bc8f7bde95731a0e5c77facce0211dba1c9a4b5c091b27a",
+          "absoluteEye": 5.668753986148273,
+          "at": "2026-12-30T21:43:42.779Z"
+        }
+      ],
+      "review": {
+        "observation": "The paired door, Gothic display arches, corner sign and return follow the 2016 view. Glazed leaves, colours, fittings and layout are estimated."
+      }
     }
   }
 }

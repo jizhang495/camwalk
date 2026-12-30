@@ -1,18 +1,21 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Philip Helliar",
       "address": "9 Bene’t Street",
       "source": "https://commons.wikimedia.org/wiki/File:9_Bene%27t_Street,_Cambridge.jpg",
-      "windows": "Central glazed door, broad salon sashes and two basement grilles. Three six-over-six first-floor sashes, with low guards on the two western top-floor windows. Smb1001, 17 September 2022."
+      "windows": "Central glazed door, broad salon sashes and two basement grilles. Three six-over-six first-floor sashes, with low guards on the two western top-floor windows. Smb1001, 17 September 2022. The salon’s own photographs at https://www.philiphelliar.com/ (PH-SALON1 and PH-SALON-2 to PH-SALON-4, November 2020 upload directory) show a recessed white door, a two-light overlight, the circular PH transfer, a board floor, cream wire-backed chairs, mirrors and glass shelves alongside a backwash chair."
     }
   ],
   "issues": [
     "The projecting PH sign follows the dated photograph. Current occupancy is unconfirmed.",
-    "The pole in the photograph obscures the centre of the door. The panels, shallow reveal and grille details are estimates."
+    "The salon entrance is partly obscured in the street view. Door recess depth, the grille pattern, 4.76 m room depth, reception position and placement of workstations and stock are estimated. The glass is closed and the basement is not modelled.",
+    "The hostel outline w134519866 crosses the front room. The cut in that wall is confined to the salon in the district view."
   ],
   "photoViews": [
     "commons-123086196#collegelanes/ix-b9",
-    "commons-123086196#collegelanes/ix-b9-4x"
+    "commons-123086196#collegelanes/ix-b9-4x",
+    "commons-123086196#shop-windows-04/helliar"
   ]
 }

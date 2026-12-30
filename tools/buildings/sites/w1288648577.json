@@ -1,10 +1,17 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Heffers Bookshop",
       "address": "20 Trinity Street",
       "source": "https://www.lib.cam.ac.uk/files/1abuymap.pdf#page=1",
       "windows": "On the east side of Trinity Street, six sash bays on each upper floor sit between projecting red brick bands and pale timber eaves. The taller lower sashes and shorter upper ones have glazing bars and splayed brick heads. Two book displays to the north and three to the south flank the recessed doors."
+    },
+    {
+      "name": "Heffers entrance room",
+      "address": "20 Trinity Street",
+      "source": "https://northernreader.wordpress.com/2021/12/14/bookshop-tour-on-four-wheels-heffers-cambridge/",
+      "windows": "Joules Barham’s December 2021 account describes the wide automatic entrance, a selection of new books and staff picks at the front, and the fiction and crime departments. Card racks inside the glazed entrance are visible in the street photographs."
     }
   ],
   "issues": [
@@ -12,14 +19,16 @@
     "Jim Barton, 3 February 2017, https://www.geograph.org.uk/photo/5275157 shows the display bays, fascia, hanging sign and entrance. Magnus Manske, https://commons.wikimedia.org/?curid=50916147 shows the upper windows and the glazed inner doors. The second capture date is unknown.",
     "Whn64, 30 September 2023, https://commons.wikimedia.org/wiki/File:Cambridge_-_Junior_Parlour_Trinity_College_-_20230930081745.jpg shows the cylindrical lamp and the north end of the newer blue fascia beside the Junior Parlour.",
     "Tilman2007, 23 May 2026, https://commons.wikimedia.org/?curid=199924475 and https://commons.wikimedia.org/?curid=199924511 show silver lettering over the door on a blue fascia, a blue projecting sign and low displays with plants and an easel. These supersede the 2017 sign and skyline panels.",
-    "The 1.25 m entrance depth, display shelves and relative window heights are estimates. Book jackets and the changing display stock are illustrative."
+    "The 1.25 m entrance depth, display shelves and relative window heights are estimates. Book jackets and the changing display stock are illustrative.",
+    "Only the street-level entrance range is modelled, with the rear wall inset to 7.5 m from the display line and 9.65 m in the deeper north corner. Sightlines through the cases, the tables, department signs, shelving layout and finishes are estimates. The other levels and side entrance are outside this room. The glazed doors remain closed."
   ],
-  "lastVerified": "2026-12-28",
+  "lastVerified": "2026-12-30",
   "photoViews": [
     "commons-136113180#landmarks/heffers",
     "commons-136113180#landmarks/heffers-1x",
     "commons-136113180#landmarks/heffers-4x",
     "commons-136113180#landmarks/heffers-case",
+    "commons-136113180#shop-windows-04/heffers",
     "commons-199924475#landmarks/heffers-2026",
     "commons-199924475#landmarks/heffers-2026-1x",
     "commons-199924475#landmarks/heffers-2026-4x",

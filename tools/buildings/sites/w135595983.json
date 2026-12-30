@@ -1,7 +1,27 @@
 {
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "Waterstones",
+      "address": "22 Sidney Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Waterstones_-_Cambridge_branch_-_geograph.org.uk_-_5737489.jpg",
+      "windows": "Mr Ignavy’s 4 April 2018 photograph shows the chequered threshold, book displays on either side of the entrance, glazed transom carrying the white lettering and carved frieze. Hobson’s Passage runs to the right. The neighbouring club to the left was then Kuda."
+    },
+    {
+      "name": "Waterstones entrance and sales floor",
+      "address": "22 Sidney Street",
+      "source": "https://flipflopsincluded.com/best-bookshops-in-cambridge/",
+      "windows": "The close exterior view shows bowed display windows turning back towards two angled pairs of timber doors with glazed leaves, raised lower panels and long handles. The interior view shows pale timber shelving, white lettering on the New & Reviewed display, staff recommendation slips and a matching table sign."
+    }
+  ],
+  "issues": [
+    "The curves of the glass, depth of the recess, sales floor dimensions, shelf positions and till location are estimated. Both door pairs are shown closed. The stock and cover designs are illustrative.",
+    "Only the first 18 m of the ground floor from Sidney Street are modelled. The rear café, route through to Hobson Street and upper floors remain outside this view."
+  ],
   "photoViews": [
     "commons-140836960#architecture/s-waterstones",
     "commons-140836960#architecture/s-waterstones-side",
+    "commons-140836960#shop-windows-04/waterstones",
     "commons-140836960#streets-k/s-waterstones",
     "commons-140836960#streets-k/s-waterstones-side",
     "commons-140836960#streets-k/s-waterstones-upper-4x"

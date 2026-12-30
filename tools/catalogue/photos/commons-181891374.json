@@ -94,6 +94,42 @@
         }
       ],
       "review": "fr-bubble"
+    },
+    "shop-windows-04/bubble-pop": {
+      "name": "Bubble Pop, 26–27 Sidney Street",
+      "targets": [
+        "w147456518"
+      ],
+      "cameraBlock": "B495",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [197.545,-288.595],
+        "view": [206.01942177523966,-295.6081430596662],
+        "heading": 50.389999999999986,
+        "pitch": 0.0032,
+        "vfov": 67.10000000000001,
+        "zoom": 1.1571094050669624,
+        "viewSize": [960,720],
+        "eyeY": 5.013159465193749
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d10aedc710be03328da67dbe9b8a540a4accc85b5fefd9b4c7edaaa09f1e055a",
+          "absoluteEye": 5.013159465193749,
+          "at": "2026-12-30T21:38:49.201Z"
+        },
+        {
+          "version": "after",
+          "sha256": "70eb4bcff5dae3e843bf109bd46bf2a49e878923189709174d74a530390cac9e",
+          "absoluteEye": 5.013159465193749,
+          "at": "2026-12-30T21:43:27.632Z"
+        }
+      ],
+      "review": {
+        "observation": "The dusk view shows the illuminated rounded windows, left leaf ajar and boxed toys. The shop depth, end displays and closed door position are estimated."
+      }
     }
   }
 }

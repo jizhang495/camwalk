@@ -65,6 +65,10 @@ function roof(k: Kit, h: number) {
 export default {
   id: 'w1288730363',
   name: 'Scribbler, 2 Market Street',
+  // The shopfront and its complete room are supplied by SouthernSidney.
+  shopOpenings: [
+    { from: [194.73, -241.39], to: [199.85, -243.49], span: [0.08, 0.92], head: 3.486, districtOnly: true },
+  ],
   // Aim at the first-floor sash. The entrance below has its own shop pin.
   view: [201.47, -231.94, 196.99, -242.32, 5.4],
   // Retain the surveyed 10.3 m deck under the pitches and at the gutters.

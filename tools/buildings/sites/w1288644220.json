@@ -1,19 +1,28 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "White Stuff",
       "address": "10 Trinity Street",
       "source": "https://www.whitestuff.com/shop-finder/cambridge",
       "windows": "Two pointed display arches and a dark paired entrance face Trinity Street. A canted stone oriel sits on the pier between the display cases. The corner turret has two narrow sashes per storey under a slate cone. On Green Street the pointed display below the nameplate gives way to rectangular cases."
+    },
+    {
+      "name": "White Stuff corner displays",
+      "address": "10 Trinity Street and Green Street",
+      "source": "https://commons.wikimedia.org/wiki/File:10,_Trinity_Street.jpg",
+      "windows": "Magnus Manske’s 27 August 2016 photograph shows pointed openings beneath the oriel, a dark entrance at the southern end and a dressed figure in the high-silled Green Street arch. The next display has a square lintel, glazing bars and a strip of warm light."
     }
   ],
   "issues": [
+    "Both frontages look into one estimated sales floor. The paired glazed leaves, return beyond the first rectangular display, plinths, rugs, rails, knitwear, pendants and position of the till are inferred. The rear service area and upper floors are not fitted out.",
     "Magnus Manske’s 27 August 2016 photograph at https://commons.wikimedia.org/wiki/File:10,_Trinity_Street.jpg shows both frontages and the roof at the junction. The shop name agrees with the mapped node n2379150451. Present signs, stock, planter contents and paint colours need a newer check.",
     "The measured eaves and ridge are retained. The depths of the carved supports, the turret glazing, three gabled dormers and the position and height of the Green Street stack are estimates from the oblique photograph. The 1 m height survey does not resolve individual roof fittings."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
     "commons-50916468#cambridgewalks/jx-tr10",
-    "commons-50916468#cambridgewalks/jx-tr10-4x"
+    "commons-50916468#cambridgewalks/jx-tr10-4x",
+    "commons-50916468#shop-windows-04/white-stuff"
   ]
 }

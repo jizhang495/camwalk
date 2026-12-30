@@ -1,138 +1,53 @@
 import type { Kit } from './kit'
 import { panel, sheet, stroke, type Point } from './blocks/botolphMasonry'
 import { ellipse } from './regional/millPanels'
+import { nomadsRoom } from './ParadeRooms'
 
-// The shop cases occupy the space from the existing wall to the inside
-// of the pane at 187 mm. Keep the lower display glass in ParadeShops.
+// The lower glazing for these bays belongs to ParadeShops.
 const ivory = '#f4ecdd'
 const brass = 'metal:#d39a58'
 
-// The seats disappear behind the stall riser. Turn the near chairs
-// slightly away from the table so the backs overlap the farther pair.
-function diningTable(k: Kit, x: number, level: number, seed: number) {
-  for (const side of [-1, 1]) {
-    const u = x + side * (seed === 0 ? 0.433 : 0.492),
-      h = 1.054 + 0.071 * Math.sin(side + seed * 3),
-      z = side === 1 ? 0.134 : 0.099,
-      wood = side === 1 ? '#c98d51' : '#a46b42'
-    k.at(u, 0, z, side * 0.153, () => {
-      for (const s of [-1, 1])
-        k.box(s * 0.138, (h + 0.61) / 2, 0, 0.032, h - 0.61, 0.029, wood, 0, 0, -s * 0.09)
-      for (let j = 0; j < 3; j++) {
-        const y = h - 0.033 - j * 0.105
-        k.box(0, y, 0, 0.283, 0.052, 0.027, wood)
-        panel(k, 0, y + 0.017, 0.015, 0.282, 0.008, '#dda05e')
+// No. 4, Whn64, September 2023. The planter projects into the wider
+// window. The cups and tea canisters sit above the serving counter.
+export function cafeFittings(k: Kit, w: number) {
+  k.at(0, -0.45, -0.921, 0, () => {
+    const pot = w * 0.508
+    k.cyl(pot, 0.817, 0.108, 0.151, 0.102, 0.454, '#cfccba', 8)
+    k.cyl(pot, 1.042, 0.108, 0.165, 0.165, 0.036, '#d3cbb5', 8)
+    for (let j = -3; j <= 3; j++) {
+      const x = pot + 0.089 * j,
+        y = 1.637 - 0.021 * j * j + Math.sin(j * 3.75) * 0.074
+      stroke(k, pot, 1.038, x, y, 0.109, 0.012, '#4c552e')
+      for (const s of [-1, 1]) {
+        const l = (pot + 2 * x) / 3,
+          v = (1.038 + 2 * y) / 3
+        const tint = s < 0 ? '#879457' : '#536633'
+        k.tri([l, v, 0.12], [l + s * 0.111, v + 0.117, 0.147], [l, v + 0.059, 0.105], tint)
       }
-    })
-  }
-  k.box(x, (level + 0.589) / 2, 0.103, 0.084, level - 0.589, 0.074, '#463427')
-  k.box(x, level - 0.033, 0.111, 0.707, 0.039, 0.128, '#875a3e')
-  k.box(x, level - 0.01, 0.109, 0.762, 0.022, 0.137, '#d5b68d')
-}
-
-// Whn64's September 2023 view shows the pale boarded dado turning into
-// the window, a dark serving recess and a tall planter beside the pier.
-// Keep the counter behind the near chairs and leave the moving
-// reflections to the exterior pane.
-function cafeRoom(k: Kit, w: number) {
-  for (const [a, b] of [
-    [0.049, 0.356],
-    [0.427, 0.971],
-  ]) {
-    const centre = (w * (a + b)) / 2,
-      width = w * (b - a),
-      boards = Math.round(width / 0.119)
-    panel(k, centre, 1.84, 0.012, width, 1.031, '#bdac8f', 0.59, 0.15)
-    panel(k, centre, 0.965, 0.013, width, 0.734, '#a9ad9f', 0.16, 0.62)
-    for (let j = 1; j < boards; j++)
-      panel(k, w * a + (j * width) / boards, 0.962, 0.018, 0.008, 0.724, '#636356')
-    k.box(centre, 1.328, 0.029, width, 0.039, 0.041, '#b8b7a6')
-    for (const s of [-1, 1]) {
-      const x = centre + s * (width / 2 - 0.103)
-      k.box(x, 1.466, 0.061, 0.203, 1.735, 0.11, '#a39b84')
-      k.box(x, 0.956, 0.067, 0.206, 0.724, 0.124, '#a7ac9f')
-      k.box(x, 1.331, 0.077, 0.221, 0.038, 0.134, '#dbd0b6')
+      ellipse(k, x, y, 0.123, 0.041, 0.035, j % 2 ? '#bf6a66' : '#e9b7a6', 6)
     }
-  }
-
-  // Cabinet under the narrow blind and the serving hatch in the large bay.
-  for (const [u, span] of [
-    [0.206, 1.489],
-    [0.827, 0.992],
-  ]) {
-    const x = w * u
-    panel(k, x, 1.685, 0.056, span, 1.311, 'glass:#49423b', 0.76, 0.27)
-    for (const s of [-1, 1]) k.box(x + (s * span) / 2, 1.671, 0.071, 0.046, 1.298, 0.067, '#64432f')
-    k.box(x, 1.037, 0.044, span + 0.11, 0.054, 0.066, '#8e694c')
-  }
-  const hatch = w * 0.827
-  for (const side of [-1, 1]) {
-    const x = hatch + side * 0.082
-    k.box(x, 1.583, 0.09, 0.017, 0.193, 0.035, brass)
-    for (const t of [-1, 1]) panel(k, x, 1.583 + t * 0.092, 0.11, 0.041, 0.012, '#efd9ac')
-  }
-  panel(k, hatch, 1.68, 0.062, 0.031, 1.293, '#372f27')
-  // A darker framed panel above the middle table.
-  const frame = w * 0.671
-  k.box(frame, 1.809, 0.034, 0.936, 0.601, 0.033, '#573e2e')
-  panel(k, frame, 1.809, 0.054, 0.871, 0.535, '#bca880')
-  panel(k, frame, 1.809, 0.057, 0.809, 0.479, 'glass:#636859', 0.29, 0.84)
-
-  const pot = w * 0.508
-  sheet(
-    k,
-    [pot - 0.09, 0.59, 0.155],
-    [pot + 0.09, 0.59, 0.155],
-    [pot + 0.139, 1.044, 0.17],
-    [pot - 0.139, 1.044, 0.17],
-    '#cfccba',
-    0.51,
-    0.93
-  )
-  k.box(pot, 1.042, 0.108, 0.282, 0.036, 0.136, '#d3cbb5')
-  for (let j = -3; j <= 3; j++) {
-    const x = pot + 0.089 * j,
-      y = 1.637 - 0.021 * j * j + Math.sin(j * 3.75) * 0.074
-    stroke(k, pot, 1.038, x, y, 0.109, 0.012, '#4c552e')
-    for (const s of [-1, 1]) {
-      const l = (pot + 2 * x) / 3,
-        v = (1.038 + 2 * y) / 3
-      const tint = s < 0 ? '#879457' : '#536633'
-      k.tri([l, v, 0.12], [l + s * 0.111, v + 0.117, 0.147], [l, v + 0.059, 0.105], tint)
+  })
+  k.at(0, 0, -5.62, 0, () => {
+    // Open shelves with stacks of pale saucers between the tea canisters.
+    for (const y of [1.348, 1.893]) {
+      k.box(w * 0.204, y, 0.106, 1.462, 0.038, 0.113, '#a48059')
+      for (let j = -2; j <= 2; j++) {
+        const x = w * 0.204 + j * 0.262,
+          h = 0.137 + 0.057 * Math.cos(j * 2 + y)
+        if ((j + Math.round(y)) % 3 === 0) {
+          for (let i = 0; i < 5; i++)
+            k.box(x, y + 0.031 + i * 0.024, 0.12, 0.186 + (i % 2) * 0.009, 0.02, 0.094, ivory)
+        } else {
+          k.cyl(x, y + h / 2 + 0.019, 0.119, 0.051, 0.063, h, ['#c7975b', '#afbeb2', '#94572c'][Math.abs(j)], 7)
+          k.cyl(x, y + h + 0.028, 0.119, 0.056, 0.056, 0.019, brass, 7)
+          panel(k, x, y + h * 0.53 + 0.019, 0.179, 0.057, 0.043, '#f7dfb0')
+        }
+      }
     }
-    ellipse(k, x, y, 0.123, 0.041, 0.035, j % 2 ? '#bf6a66' : '#e9b7a6', 6)
-  }
+  })
 }
 
 export function cafeDisplay(k: Kit, w: number) {
-  cafeRoom(k, w)
-  // Open shelves with stacks of pale saucers between the tea canisters.
-  for (const y of [1.348, 1.893]) {
-    k.box(w * 0.204, y, 0.106, 1.462, 0.038, 0.113, '#a48059')
-    for (let j = -2; j <= 2; j++) {
-      const x = w * 0.204 + j * 0.262,
-        h = 0.137 + 0.057 * Math.cos(j * 2 + y)
-      if ((j + Math.round(y)) % 3 === 0) {
-        for (let i = 0; i < 5; i++)
-          k.box(x, y + 0.031 + i * 0.024, 0.12, 0.186 + (i % 2) * 0.009, 0.02, 0.094, ivory)
-      } else {
-        k.cyl(x, y + h / 2 + 0.019, 0.119, 0.051, 0.063, h, ['#c7975b', '#afbeb2', '#94572c'][Math.abs(j)], 7)
-        k.cyl(x, y + h + 0.028, 0.119, 0.056, 0.056, 0.019, brass, 7)
-        panel(k, x, y + h * 0.53 + 0.019, 0.179, 0.057, 0.043, '#f7dfb0')
-      }
-    }
-  }
-  for (const u of [0.496, 0.758, 0.885]) {
-    const x = w * u,
-      y = u < 0.5 ? 1.972 : 2.013
-    panel(k, x, (2.324 + y) / 2, 0.118, 0.015, 2.324 - y, '#252327')
-    k.cyl(x, y, 0.093, 0.04, 0.09, 0.122, brass, 8)
-    k.cyl(x, y - 0.067, 0.093, 0.078, 0.079, 0.018, '!#f4cb87', 8)
-  }
-  diningTable(k, w * 0.205, 0.819, 0)
-  diningTable(k, w * 0.64, 0.786, 1)
-  diningTable(k, w * 0.822, 0.813, 2)
-
   // A pair of printed menu cards on the inside of the far jamb.
   panel(k, w * 0.914, 1.049, 0.173, 0.435, 0.474, '#212527')
   for (let i = 0; i < 3; i++) {
@@ -153,7 +68,7 @@ export function cafeDisplay(k: Kit, w: number) {
 
   // Two smaller fanlights and four unequal transoms. Keep the horizontal
   // and vertical marginal lights on the outer face of the frame.
-  panel(k, w * 0.203, 2.443, 0.112, w * 0.309, 0.416, 'glass:#726653', 0.76, 0.28)
+  k.box(w * 0.203, 2.443, 0.112, w * 0.309, 0.416, 0.008, 'plateGlass:#8a8c81')
   k.box(w * 0.198, 2.428, 0.151, 0.036, 0.402, 0.057, '#382e2a')
   k.box(w * 0.203, 2.345, 0.153, w * 0.309, 0.034, 0.092, ivory)
   panel(k, w * 0.203, 2.521, 0.132, w * 0.309, 0.018, '#493a2b')
@@ -166,8 +81,7 @@ export function cafeDisplay(k: Kit, w: number) {
     const l = edges[i - 1] * w,
       r = edges[i] * w
     const mid = (l + r) / 2
-    panel(k, mid, 2.52, 0.112, r - l, 0.383, 'glass:#9d8d7e', 0.17, 0.62)
-    panel(k, mid, 2.857, 0.112, r - l, 0.291, 'glass:#a89b8d', 1, 0.36)
+    k.box(mid, 2.665, 0.112, r - l, 0.674, 0.008, 'plateGlass:#b4aca2')
     for (const x of [l + 0.153, r - 0.153]) panel(k, x, 2.663, 0.148, 0.022, 0.625, ivory)
   }
   for (const y of [2.478, 2.882]) panel(k, 0.697 * w, y, 0.147, 0.539 * w, 0.023, ivory)
@@ -230,21 +144,30 @@ function leafPrint(k: Kit, x: number) {
 export function nomadsDisplay(k: Kit, w: number) {
   const door = 0.227 * w,
     width = 0.278 * w
-  panel(k, door, 1.668, 0.021, width, 2.462, 'glass:#484644', 0.45, 1)
-  for (const s of [-1, 1]) k.box(door + s * (width / 2 - 0.04), 1.639, 0.058, 0.082, 2.452, 0.069, '#734936')
+  nomadsRoom(k, w)
+  // The neighbouring photograph of No. 6 shows the closed wooden leaf
+  // behind the jumpers, with four rows of lights and a divided fanlight.
+  const wood = '#734936'
+  k.box(door, 1.659, 0.024, width, 2.472, 0.009, 'plateGlass:#99a8ad')
   k.box(door, 2.239, 0.086, width, 0.095, 0.131, ivory)
   for (const s of [-1, 1]) {
-    k.box(door + s * width * 0.325, 2.585, 0.062, 0.054, 0.605, 0.061, '#a97248')
-    k.box(door + s * (width / 2 - 0.099), 1.302, 0.066, 0.048, 1.785, 0.043, '#b27a50')
+    k.box(door + s * (width / 2 - 0.04), 1.639, 0.058, 0.082, 2.452, 0.069, wood)
+    k.box(door + s * width * 0.151, 2.585, 0.038, 0.037, 0.605, 0.05, wood)
+    k.box(door + s * width * 0.144, 1.407, 0.036, 0.026, 1.571, 0.047, wood)
   }
-  k.sign(door, 2.579, 0.059, 0.347, 0.377, '5', 'transparent', '#ffdc9f', 0, { border: false })
-  panel(k, door + 0.068, 1.633, 0.066, 0.018, 1.171, '#6e4c34')
-  jumper(k, door + 0.071, 1.781, '#e89a1b', '#b1671f')
-  jumper(k, door + 0.028, 1.148, '#9b2243', '#671533')
+  for (const y of [1.009, 1.403, 1.797]) k.box(door, y, 0.041, width - 0.142, 0.025, 0.044, wood)
+  k.box(door, 0.532, 0.054, width, 0.19, 0.093, wood)
+  k.box(door, 0.499, 0.106, 0.352, 0.074, 0.036, brass)
+  k.box(door, 0.503, 0.126, 0.306, 0.028, 0.01, '#302123')
+  k.sign(door, 2.579, 0.059, 0.232, 0.312, '5', 'transparent', '#ffdc9f', 0, { border: false })
+  k.at(door - 0.166, 0, 0.089, 0, () => {
+    k.box(0, 1.633, 0.066, 0.018, 1.171, 0.018, '#6e4c34')
+    jumper(k, 0.032, 1.781, '#e89a1b', '#b1671f')
+    jumper(k, 0, 1.148, '#9b2243', '#671533')
+  })
 
   const x = w * 0.678,
     span = w * 0.519
-  panel(k, x, 1.729, 0.016, span, 2.512, '#463832', 0.69, 0.37)
   for (const s of [-1, 1]) k.box(x + s * (span / 2 - 0.066), 1.704, 0.08, 0.111, 2.407, 0.117, '#685647')
   // A patterned cloth over the cabinet, edged with a row of pennants.
   const cloth = ['#b47756', '#e6c687', '#884758', '#526b68', '#ba905a']
@@ -287,7 +210,7 @@ export function nomadsDisplay(k: Kit, w: number) {
   leafPrint(k, x + 0.648)
   for (const y of [0.523, 0.909, 1.301]) {
     const cut = y === 0.909 ? 0.557 : 0
-    k.box(x - cut * 0.5, y, 0.105, span - 0.151 - cut, 0.036, 0.146, '#bba78a')
+    k.box(x - cut * 0.5, y, -0.011, span - 0.151 - cut, 0.036, 0.378, '#bba78a')
     for (let j = -4; j <= 4; j++) {
       const u = x + 0.192 * j,
         h = 0.14 + 0.089 * Math.sin(y * 26 + j * 2)

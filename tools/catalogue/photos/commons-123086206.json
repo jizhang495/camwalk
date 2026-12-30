@@ -237,6 +237,42 @@
           "at": "2026-12-28T21:16:09.799Z"
         }
       ]
+    },
+    "shop-windows-04/smokeworks-tap": {
+      "name": "SmokeWorks Tap, 13 Bene’t Street",
+      "targets": [
+        "w134521110"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [50.15,3.15],
+        "view": [59.17722273813794,5.068294794426531],
+        "heading": 101.99695980837805,
+        "pitch": 0.28,
+        "vfov": 63.71716351066968,
+        "zoom": 1.2347510420841923,
+        "viewSize": [744,992],
+        "eyeY": 6.613156423190933
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f0ae4595b67cd8bc9e660af6eac79d7c49502ad7ed7fb7ff5a4b5d0d1579e92",
+          "absoluteEye": 6.613156423190933,
+          "at": "2026-12-30T21:47:29.397Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ed7aab6b512a7ead6f7eb846911b45c4d2f519e244ea6ece612f5f54d5e397fe",
+          "absoluteEye": 6.613156423190933,
+          "at": "2026-12-30T21:48:37.105Z"
+        }
+      ],
+      "review": {
+        "observation": "Two painted five-light windows, the raised doorway, timber counter and divided lights around Free School Lane follow the 2022 photograph. Bar depth, furnishings and rear wall are inferred."
+      }
     }
   }
 }

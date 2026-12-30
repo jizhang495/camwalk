@@ -3,7 +3,7 @@ import type { Kit } from './kit'
 
 const brass = 'metal:#575449',
   milk = '!#dad5b2',
-  lettuce = '!#68922d'
+  lettuce = '!#659d32'
 
 // The three small kana (わさび) above the lettering. Use pen strokes in
 // local sign coordinates so this still reads on devices without Japanese fonts.
@@ -99,77 +99,151 @@ function roundel(k: Kit, x: number, y: number) {
 function grille(k: Kit, x: number, y: number, z: number) {
   for (let j = -3; j <= 3; j++)
     for (let i = -6; i <= 6; i++)
-      panel(k, x + i * 0.094, y + j * 0.096, z, 0.049, 0.047, lettuce, 0.866 - Math.abs(i) * 0.094)
+      panel(k, x + i * 0.094, y + j * 0.096, z, 0.056, 0.055, lettuce, 0.866 - Math.abs(i) * 0.094)
 }
 
-// Only the shallow shelves visible through the entry. A few stacks of
-// cartons, bottles and the polished shelf edges pick up the strip lights.
-function serviceCase(k: Kit, w: number) {
-  const packs = ['#a1a06e', '#af854c', '#bbb499', '#71885b', '#8e6045', '#dfca8d']
-  for (let i = 0; i < 3; i++) {
-    const x = w * (0.181 + 0.319 * i)
-    panel(k, x, 0.827, 0.118, w * 0.312, 1.42, 'glass:#535945', 0.41, 0.93)
-    for (const y of [0.478, 0.878, 1.289]) {
-      k.box(x, y, 0.174, w * 0.312, 0.024, 0.124, brass)
-      panel(k, x, y - 0.018, 0.227, w * 0.301, 0.015, '!#b7a470')
-      for (let j = -1; j <= 1; j++) {
-        const u = x + 0.154 * j
-        const code = Math.round(4 * y) + i * 3 + j
-        const h = 0.127 + 0.027 * (code % 4)
-        const bottle = code % 5 === 2
-        const tint = packs[code % packs.length]
-        k.box(u, y + 0.014 + h / 2, 0.176, bottle ? 0.085 : 0.133, h, 0.079, tint)
-        if (bottle) k.box(u, y + h + 0.055, 0.176, 0.039, 0.082, 0.047, '#385235')
-        panel(k, u, y + h * 0.6, 0.223, 0.07, 0.055, '#f1e3c2')
+// The pair of clear leaves shares a glass plane with its two fixed
+// side strips and fanlight. Through bolts join the inside and outside pulls.
+export function wasabiEntry(k: Kit, w: number, z: number) {
+  const steel = 'metal:#cdcac0'
+  k.box(w / 2, 2.608, z, w, 0.032, 0.041, steel)
+  k.box(w / 2, 1.39, z, 0.015, 2.425, 0.022, 'metal:#738480')
+  for (const side of [-1, 1]) {
+    const edge = w / 2 + side * 0.91
+    const pull = w / 2 + side * 0.125
+    k.box(edge, 1.39, z, 0.016, 2.425, 0.03, brass)
+    for (const y of [0.247, 2.543]) k.box(edge - side * 0.079, y, z, 0.223, 0.108, 0.075, steel)
+    for (const d of [-1, 1]) k.cyl(pull, 1.366, z + d * 0.07, 0.018, 0.018, 0.735, steel, 8)
+    for (const y of [1.063, 1.669]) k.box(pull, y, z, 0.031, 0.032, 0.148, steel)
+  }
+  lettering(k, w / 2, 3.131, z - 0.018, 1.307, true)
+  k.box(w / 2, 0.189, -0.68, 1.79, 0.009, 1.353, '#333928')
+}
+
+const ivory = '#ddd8b6'
+const ledge = '#afb087'
+const charcoal = '#303532'
+const steel = 'metal:#717967'
+
+// Window ledges return to the floor at the ends. The pendant cluster
+// and roundel on Sidney follow Venables' 2015 view. The ledge and its
+// fittings turn the corner along Petty Cury by estimate.
+export function wasabiBar(k: Kit, w: number, sidney: boolean) {
+  const left = sidney ? 1.68 : 1.89
+  const right = w - (sidney ? 1.54 : 1.37)
+  const centre = (left + right) / 2
+  const length = right - left
+  k.box(centre, 1.018, -0.173, length, 0.072, 0.537, ledge)
+  k.box(centre, 0.968, -0.17, length, 0.032, 0.494, '#585935')
+  k.rod(left, 0.267, -0.36, right, 0.267, -0.36, 0.026, steel, 8)
+  for (const end of [left, right]) k.box(end, 0.514, -0.173, 0.074, 1.024, 0.537, ledge)
+  k.cyl(w * 0.399, 1.79, -0.058, 0.092, 0.092, 3.58, '#a6ada2', 12)
+  const places = sidney ? 8 : 6
+  for (let i = 0; i < places; i++) {
+    const x = left + ((i + 0.5) * length) / places
+    const z = -0.695 - (i % 3) * 0.072
+    k.cyl(x, 0.028, z, 0.173, 0.202, 0.056, steel, 10)
+    k.cyl(x, 0.366, z, 0.035, 0.035, 0.696, steel, 8)
+    k.cyl(x, 0.707, z, 0.179, 0.166, 0.062, charcoal, 12)
+    k.cyl(x, 0.745, z, 0.161, 0.172, 0.027, '#617e3b', 12)
+    if (i === 2 || i === places - 2) {
+      k.box(x, 1.113, -0.227, 0.226, 0.116, 0.108, '#ac9572')
+      k.box(x, 1.193, -0.227, 0.153, 0.046, 0.048, ivory)
+      k.cyl(x + 0.195, 1.145, -0.184, 0.032, 0.046, 0.178, '#492e23', 8)
+      k.cyl(x + 0.195, 1.25, -0.184, 0.031, 0.031, 0.033, '#94372a', 8)
+    }
+  }
+  const lamps = sidney ? [0.216, 0.307, 0.393, 0.517, 0.595] : [0.259, 0.439, 0.621, 0.759]
+  for (const u of lamps) {
+    const x = w * u
+    k.box(x, 2.798, -0.305, 0.012, 1.564, 0.012, brass)
+    k.cyl(x, 1.977, -0.305, 0.047, 0.081, 0.165, ivory, 8)
+    k.cyl(x, 1.881, -0.305, 0.085, 0.085, 0.029, milk, 8)
+  }
+  if (sidney) k.at(0, 0, -0.244, 0, () => roundel(k, w * 0.903, 2.626))
+}
+
+// The diagonal back wall faces the corner. The entire sign and six
+// chiller bays are visible between the lamp drops and over the bar.
+export function wasabiShelves(k: Kit) {
+  k.box(4.31, 2.387, 0.354, 6.99, 1.432, 0.707, '#686e3e')
+  k.box(4.31, 3.085, 0.718, 7.024, 0.044, 0.038, lettuce)
+  for (const x of [0.827, 7.792]) k.box(x, 2.389, 0.718, 0.044, 1.43, 0.038, lettuce)
+  for (const x of [1.98, 6.57]) grille(k, x, 2.393, 0.724)
+  lettering(k, 4.29, 2.413, 0.739, 1.674, false)
+  k.box(4.31, 0.847, 0.143, 6.99, 1.699, 0.271, '#353b31')
+  k.box(4.31, 0.142, 0.434, 6.99, 0.284, 0.817, brass)
+  const fillings = ['#cf744b', '#92a451', '#d29943', '#922e28', '#dbb975']
+  for (let bay = 0; bay < 6; bay++) {
+    const mid = 1.41 + bay * 1.16
+    k.box(mid, 1.635, 0.487, 1.16, 0.085, 0.624, brass)
+    k.box(mid, 1.588, 0.771, 1.035, 0.021, 0.042, '!#fae7ae')
+    for (let row = 0; row < 4; row++) {
+      const y = 0.297 + row * 0.321
+      k.box(mid, y, 0.535, 1.16, 0.036, 0.545, steel)
+      panel(k, mid, y, 0.811, 1.129, 0.029, '#4b4837')
+      for (let i = 0; i < 4; i++) {
+        const x = mid + (i - 1.5) * 0.267
+        const tint = fillings[(bay * 3 + row + i) % fillings.length]
+        if (bay === 5) {
+          k.cyl(x, y + 0.118, 0.65, 0.051, 0.053, 0.2, tint, 6)
+          k.cyl(x, y + 0.236, 0.65, 0.034, 0.034, 0.037, ivory, 6)
+          panel(k, x, y + 0.127, 0.704, 0.078, 0.067, ivory)
+        } else {
+          // Black bento trays, raised rice and coloured toppings behind a paper band.
+          k.box(x, y + 0.071, 0.642, 0.244, 0.105, 0.181, charcoal)
+          k.box(x, y + 0.142, 0.642, 0.209, 0.041, 0.149, ivory)
+          k.box(x, y + 0.181, 0.642, 0.197, 0.043, 0.115, tint)
+          k.box(x + 0.037, y + 0.112, 0.647, 0.05, 0.195, 0.194, (bay + row) % 2 ? '#89905e' : '#b7ae80')
+        }
       }
     }
-    k.box(x - w * 0.1595, 0.83, 0.145, 0.026, 1.613, 0.156, brass)
+  }
+  for (let i = 0; i <= 6; i++) k.box(0.83 + i * 1.16, 0.854, 0.524, 0.027, 1.665, 0.537, brass)
+}
+
+// Staff counter and overhead menu on the return beside the stone doorway.
+export function wasabiCounter(k: Kit) {
+  k.box(0, 0.456, 0.256, 3.51, 0.912, 0.51, steel)
+  k.box(0, 0.937, 0.279, 3.54, 0.056, 0.559, charcoal)
+  k.box(0, 0.477, 1.979, 3.59, 0.953, 0.795, '#687542')
+  k.box(0, 0.973, 1.979, 3.715, 0.086, 0.87, ledge)
+  k.box(0, 0.087, 2.39, 3.59, 0.174, 0.042, charcoal)
+  k.box(0, 0.901, 2.399, 3.59, 0.04, 0.051, lettuce)
+  k.box(0, 1.474, 0.037, 3.51, 1.025, 0.068, '#404a35')
+  k.box(0, 1.891, 0.168, 3.51, 0.093, 0.304, brass)
+  k.box(0, 1.84, 0.291, 3.49, 0.018, 0.038, milk)
+  for (let i = -4; i <= 4; i++) k.box(i * 0.38, 0.526, 2.377, 0.009, 0.707, 0.015, brass)
+  for (let i = -2; i <= 1; i++) {
+    const x = i * 0.468 - 0.172
+    k.box(x, 1.047, 1.974, 0.439, 0.067, 0.497, steel)
+    k.box(x, 1.081, 1.974, 0.398, 0.044, 0.465, i % 2 ? '#ac6336' : '#d3ae56')
+  }
+  for (const x of [-1.39, 0.622]) k.box(x, 1.285, 2.156, 0.024, 0.537, 0.026, steel)
+  k.box(-0.386, 1.552, 2.144, 2.056, 0.04, 0.313, steel)
+  panel(k, -0.386, 1.279, 2.157, 2.014, 0.51, 'plateGlass:#acbcc0')
+  k.box(1.18, 1.185, 2.102, 0.071, 0.374, 0.099, charcoal)
+  k.box(1.18, 1.343, 2.102, 0.462, 0.237, 0.067, charcoal, -0.19)
+  for (let i = 0; i < 5; i++) k.cyl(-1.18 + i * 0.293, 1.146, 0.283, 0.106, 0.078, 0.363, ivory, 8)
+  for (const x of [-1.258, 1.258]) k.box(x, 3.161, 0.489, 0.029, 0.83, 0.029, brass)
+  k.box(0, 2.499, 0.489, 3.28, 0.878, 0.115, charcoal)
+  for (const [i, title] of ['SUSHI', 'BENTO', 'NOODLES'].entries()) {
+    const x = (i - 1) * 1.06
+    k.sign(x, 2.739, 0.552, 0.872, 0.16, title, 'transparent', '#b6ce75')
+    for (let j = 0; j < 4; j++) {
+      panel(k, x - 0.09, 2.553 - 0.107 * j, 0.551, 0.623 - (j % 2) * 0.119, 0.027, ivory)
+      panel(k, x + 0.337, 2.553 - 0.107 * j, 0.551, 0.089, 0.027, ivory)
+    }
   }
 }
 
-// The source shows suspended pendants in front of a lit service bar,
-// a suspended menu and a backlit perforated fascia. The short Petty Cury
-// return is seen almost edge-on. Continue the fittings there by estimate.
-export function wasabiDisplay(k: Kit, w: number, entry: boolean, sidney: boolean) {
-  panel(k, w / 2, 2.712, 0.053, w, 2.075, '!#514a37', 0.51, 0.94)
-  if (entry) {
-    panel(k, w / 2, 1.24, 0.071, w, 2.48, '!#35372c', 0.42, 1.18)
-    serviceCase(k, w)
-    panel(k, w / 2, 2.132, 0.096, w * 0.82, 0.922, '#54502d')
-    grille(k, w / 2, 2.147, 0.108)
-    panel(k, w / 2, 1.656, 0.118, w * 0.843, 0.021, milk)
-    k.box(w / 2, 3.067, 0.166, w * 0.847, 1.126, 0.066, 'glass:#3a4839')
-    for (const u of [0.088, 0.912]) k.box(w * u, 3.064, 0.158, 0.027, 1.344, 0.143, brass)
-    lettering(k, w / 2, 3.061, 0.292, 1.423, true)
-    return
-  }
-  for (const u of [0.074, 0.326, 0.555, 0.812]) {
-    const x = u * w
-    stroke(k, x, 3.109, x + 0.448, 3.631, 0.061, 0.099, '#3c382a')
-    stroke(k, x + 0.021, 3.106, x + 0.472, 3.631, 0.066, 0.021, '#94856d')
-  }
-  panel(k, w / 2, 3.032, 0.069, w, 0.043, '#3b3527')
-  for (let j = 0; j < 3; j++) {
-    const y = [2.265, 2.472, 2.913][j]
-    panel(k, w * 0.307, y, 0.078, w * 0.531, 0.018, milk)
-    stroke(k, w * 0.573, y, w * 0.985, y + 0.295, 0.08, 0.018, milk)
-  }
-  if (sidney) {
-    k.box(w * 0.183, 2.186, 0.1, w * 0.354, 1.038, 0.081, '#686638')
-    panel(k, w * 0.183, 2.671, 0.148, w * 0.352, 0.032, lettuce, 0.42)
-    panel(k, w * 0.36, 2.186, 0.148, 0.027, 1.024, lettuce, 0.42)
-    grille(k, w * 0.285, 2.189, 0.15)
-    lettering(k, 1.016, 2.197, 0.166, 1.331, false)
-    for (const u of [0.693, 0.788]) panel(k, w * u, 3.096, 0.121, 0.018, 1.273, brass)
-    k.box(w * 0.735, 2.289, 0.104, 1.783, 0.576, 0.092, '#232822', 0, 0, 0.091)
-    k.box(w * 0.735, 2.289, 0.152, 1.696, 0.516, 0.009, 'glass:#293832', 0, 0, 0.091)
-    roundel(k, w * 0.91, 2.841)
-  }
-  const lamps = sidney ? [0.216, 0.307, 0.393, 0.517, 0.595] : [0.183, 0.425, 0.693, 0.82]
-  for (const u of lamps) {
-    const x = u * w
-    panel(k, x, 3.031, 0.208, 0.012, 1.479, brass)
-    k.cyl(x, 2.241, 0.208, 0.042, 0.071, 0.163, '#e4e6de', 8)
-    k.cyl(x, 2.144, 0.208, 0.081, 0.081, 0.031, milk, 8)
+export function wasabiLighting(k: Kit) {
+  // Slim continuous luminaires recede across the ceiling towards the chillers.
+  for (let i = 0; i < 4; i++) {
+    const z = -1.05 - i * 1.733
+    const x = 4.93 + i * 0.244
+    const width = 9.415 - i * 0.383
+    k.box(x, 3.706, z, width, 0.068, 0.089, '#7b7f61')
+    k.box(x, 3.666, z, width - 0.02, 0.013, 0.054, '!#eddfb1')
   }
 }

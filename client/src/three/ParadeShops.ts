@@ -136,20 +136,6 @@ function grate(k: Kit, x: number, width: number) {
   })
 }
 
-function cup(k: Kit, x: number, y: number) {
-  k.cyl(x, y + 0.007, 0.118, 0.065, 0.065, 0.014, cream, 8)
-  k.cyl(x, y + 0.052, 0.118, 0.046, 0.046, 0.08, '#f3ecdc', 8)
-  k.cyl(x, y + 0.093, 0.118, 0.038, 0.038, 0.004, '#542d16', 8)
-  k.box(x + 0.071, y + 0.051, 0.118, 0.009, 0.044, 0.012, cream)
-  for (const dy of [0.034, 0.069]) k.box(x + 0.056, y + dy, 0.118, 0.028, 0.009, 0.012, cream)
-}
-
-function sugar(k: Kit, x: number, y: number) {
-  k.box(x, y + 0.038, 0.12, 0.111, 0.076, 0.092, '#6d4d39')
-  for (const s of [-1, 1])
-    k.box(x + 0.024 * s, y + 0.089, 0.12, 0.042, 0.052, 0.023, s < 0 ? cream : '#ca8955', 0, 0, -s * 0.15)
-}
-
 function kettleDoor(k: Kit, w: number) {
   entrance(k, 0.072 * w, 0.219 * w, 2.139, navy, 1)
   // Narrow fanlight and brass kick plate at the entrance under the 4.
@@ -183,21 +169,7 @@ function kettleDoor(k: Kit, w: number) {
   k.box(0.89 * w, 0.926, 0.106, 0.253, 0.027, 0.012, '#29241e')
   for (const s of [-1, 1]) k.box(0.89 * w, 0.926 + s * 0.033, 0.108, 0.298, 0.009, 0.011, '#d9ae6d')
   k.box(0.516 * w, 0.227, 0.118, w * 0.552, 0.456, 0.199, navy)
-  // Front and rear chair backs straddle the tables in the shallow display.
   k.at(0, 0, 0.1, 0, () => display(k, 0.247 * w, 0.784 * w, 0.465, 2.658, cream))
-  k.at(0, 0, 0.04, 0, () => {
-    for (const [u, level] of [
-      [0.372, 0.771],
-      [0.664, 0.824],
-    ]) {
-      const table = w * u
-      k.box(table, (level + 0.47) / 2, 0.108, 0.112, level - 0.47, 0.078, '#533b2b')
-      k.box(table, level, 0.114, 0.74, 0.037, 0.105, '#c7a27f')
-      k.box(table, level - 0.035, 0.116, 0.714, 0.032, 0.092, '#65412a')
-      cup(k, table + 0.084, level + 0.018)
-      sugar(k, table - 0.089, level + 0.018)
-    }
-  })
   awning(k, 0.051, w * 0.818, 3.656)
 }
 
@@ -254,10 +226,6 @@ function kettleWindows(k: Kit, w: number) {
     height: 0.792,
   })
   awning(k, 0.396 * w, 0.993 * w, 3.724, true)
-  cup(k, 0.192 * w, 0.819)
-  cup(k, 0.629 * w, 0.786)
-  cup(k, 0.836 * w, 0.813)
-  sugar(k, 0.656 * w, 0.786)
   grate(k, 0.71 * w, 1.88)
 }
 

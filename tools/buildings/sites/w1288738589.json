@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Seasalt",
@@ -10,10 +11,11 @@
       "name": "SageBrown",
       "address": "31 Trinity Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/7532934",
-      "windows": "Michael Garlick, 4 July 2023. The recessed entrance, angled display, purple joinery, fascia and hanging sign occupy the southern part of the same footprint. No. 31 and the separate arrival n2379150435 remain on the left when facing the shops."
+      "windows": "Michael Garlick, 4 July 2023. The recessed entrance, angled display, purple joinery, fascia and hanging sign occupy the southern part of the same footprint. Three groups of suspended bag shelves, leather goods along the sill, a divided pale cabinet on the return and a globe over two steps are visible. No. 31 and the separate arrival n2379150435 remain on the left when facing the shops."
     }
   ],
   "issues": [
+    "The 2023 view has an open entrance. The closed glazed leaf at No. 31, the 5.56 m tapering sales room, timber cabinets, counter and rear door are estimates. Stock and the easel graphic are illustrative.",
     "The 1983 photo predates both present shop names. It shows only the lowest upper storey. The first-floor ironwork and wall colours follow that view. The uppermost openings below the 13.9 m roof, door widths, heights and division at 37.5 percent of the wall are estimates.",
     "The model retains the separate approach to the Seasalt shop at No. 29, w1288738585. No. 30’s displays, stock and current internal arrangement are illustrative. The 2023 image confirms dark bars on the blue private door. The paler tracery and divisions across the two shop displays follow the 1983 view and may have changed."
   ],
@@ -21,6 +23,7 @@
   "photoViews": [
     "commons-163443570#architecture/s-sage",
     "commons-163443570#architecture/s-sage-step-r",
+    "commons-163443570#shop-windows-04/sagebrown",
     "commons-163995976#collegelanes/ix-tr30"
   ]
 }

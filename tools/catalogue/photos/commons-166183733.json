@@ -163,6 +163,42 @@
           }
         }
       }
+    },
+    "shop-windows-04/ecco-sussex": {
+      "name": "ECCO, Sussex Street return",
+      "targets": [
+        "w147456518"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [212.64,-283.43],
+        "view": [220.70580880844815,-290.90948716594664],
+        "heading": 47.15999999999991,
+        "pitch": 0.0754,
+        "vfov": 51.970000000000006,
+        "zoom": 1.5742993909531837,
+        "viewSize": [960,960],
+        "eyeY": 4.887206172347068
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5799a55e6499e17bcf9ade4e26975b6235b13a09abb6655df4a747cc869f7690",
+          "absoluteEye": 4.887206172347068,
+          "at": "2026-12-30T21:47:32.076Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0e439894701b4812ab137ae425294a0ff8096606f67a733d54084c6758e0149f",
+          "absoluteEye": 4.887206172347068,
+          "at": "2026-12-30T21:48:45.522Z"
+        }
+      ],
+      "review": {
+        "observation": "At far left John Sutton’s Sussex Street view shows ECCO’s projecting black sign, bronze transoms, grille panels and illuminated shelves. The corner doors follow the 2019 Montagu House view. Rear fittings, showroom depth and the Sidney Street displays are estimates."
+      }
     }
   }
 }

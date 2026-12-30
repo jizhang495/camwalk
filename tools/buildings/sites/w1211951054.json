@@ -1,19 +1,28 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Market House",
       "address": "12 Market Hill",
       "source": "https://commons.wikimedia.org/wiki/File:12_Market_Hill,_Cambridge.jpg",
       "windows": "Smb1001’s photograph of 9 October 2022 shows four round-headed bays under gold lettering. The public entrance is second from the left. The next bay has a serving counter. Steps rise to the panelled door marked 12a. Nine white sashes reduce from twelve to six panes on the top storey below the stepped parapet."
+    },
+    {
+      "name": "Market House open kitchen",
+      "address": "12 Market Hill",
+      "source": "https://www.faber.design/archives/market-house",
+      "windows": "The designers locate the open kitchen and takeaway on the ground floor, with the restaurant and bar upstairs. The 2022 street photo shows a notice behind the left window, customers in the next arch and small items on the raised serving hatch."
     }
   ],
   "issues": [
-    "Opening depths, the short parapet steps, the restaurant fittings and the door behind the dark entrance are estimates. The photograph records temporary café seating in the street. Rear elevations are unsurveyed."
+    "Opening depths, the short parapet steps, the restaurant fittings and the door behind the dark entrance are estimates. The photograph records temporary café seating in the street. Rear elevations are unsurveyed.",
+    "Only the first 4.9 m of the ground floor are represented. The closed pair of glass leaves, banquette, table positions, pass, hanging lamps and rear service door are inferred. The raised 12a doorway is separate."
   ],
   "lastVerified": "2026-12-28",
   "photoViews": [
     "commons-124219132#landmarks/market12",
     "commons-124219132#landmarks/market12-1x",
-    "commons-124219132#landmarks/market12-4x"
+    "commons-124219132#landmarks/market12-4x",
+    "commons-124219132#shop-windows-04/market-house"
   ]
 }

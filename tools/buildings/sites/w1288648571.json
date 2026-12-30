@@ -1,19 +1,28 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Free People",
       "address": "14 Trinity Street, Cambridge",
       "source": "https://www.freepeople.com/stores/Cambridge/",
       "windows": "The wub’s 7 September 2013 view https://commons.wikimedia.org/wiki/File:14_Trinity_Street,_Cambridge.JPG shows two storeys of canted bays with three front lights, narrow leaded sides and a stepped timber jetty. Raised plasterwork, bracketed posts and paired attic casements sit below two pendants. A recessed central shop door separates the timber cases. The separate gridded 14A door is at the south end. The display continues around the bend into Green Street behind No. 13."
+    },
+    {
+      "name": "Free People shop displays",
+      "address": "14 Trinity Street",
+      "source": "https://www.freepeople.com/stores/Cambridge/",
+      "windows": "Free People’s undated Cambridge store photograph shows widely spaced gold lettering over timber cases, a narrow north light, clustered outfits with denim and pale tops, warm lights and hanging gold decorations. The closed leaf is inferred from the open recess. The adjacent basement light still reads 2648 in the photograph. The model keeps 14A because the current use is unknown."
     }
   ],
   "issues": [
-    "The older photograph shows Jigsaw. The tenant and displays follow the existing Free People record. The merchandise, warm lighting, entrance depth and panel colours are estimates. The current basement tenant is unknown. Preserve the historical 2648 search aliases as documented in docs/places/trinity-approaches.md.",
+    "The rear opening, shop fittings, room depth, Green Street stock and internal walls are estimates within the mapped footprint. Only the shop floor and window cases are furnished. The separate 14A door stays closed.",
+    "The 2013 photograph shows Jigsaw. The tenant and displays follow Free People’s own store photograph. The merchandise, warm lighting, entrance depth and panel colours are estimates. The current basement tenant is unknown. Preserve the historical 2648 search aliases as documented in docs/places/trinity-approaches.md.",
     "The wub’s 7 September 2013 photograph https://commons.wikimedia.org/wiki/File:13_Trinity_Street,_Cambridge.JPG shows the south return. Magnus Manske’s 27 August 2016 photograph https://commons.wikimedia.org/wiki/File:15,_Trinity_Street.jpg shows the northern corner stamps, brackets and side light. Heights follow the surveyed eaves and ridge. The relief motifs, overhangs and roof returns are estimated. The chimney near No. 13 is difficult to place from the available views."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
     "commons-28408757#cambridgewalks/jx-tr14",
-    "commons-28408757#cambridgewalks/jx-tr14-4x"
+    "commons-28408757#cambridgewalks/jx-tr14-4x",
+    "ref-25b618cfebc9e2d5#shop-windows-04/free-people"
   ]
 }

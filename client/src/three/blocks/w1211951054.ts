@@ -99,7 +99,7 @@ function upper(k: Kit, w: number, h: number) {
 function display(k: Kit, x: number, counter: boolean, floor: number) {
   const low = counter ? 1.453 : floor + 0.162
   k.at(x, 0, 0, 0, () => {
-    rect(k, -0.737, 0.737, floor, low, 0.16, 'enamel:#545f69')
+    k.box(0, (floor + low) / 2, 0.029, 1.474, low - floor, 0.265, 'enamel:#545f69')
     if (counter) {
       k.box(0, low, 0.142, 1.491, 0.055, 0.246, frame)
       for (const [u, h, colour] of [
@@ -119,7 +119,8 @@ function display(k: Kit, x: number, counter: boolean, floor: number) {
       for (const y of [1.37, 1.413, 1.456, 1.496, 1.578])
         rect(k, -0.18, y > 1.5 ? 0 : 0.044, y, y + 0.017, 0.154, '#6f6050')
     }
-    rect(k, -0.716, 0.716, low + 0.022, 2.033, 0.191, 'plateGlass:#83949f')
+    for (const side of sides) k.box(side * 0.712, (2.017 + low) / 2, 0.188, 0.054, 2.017 - low, 0.067, frame)
+    k.box(0, (2.017 + low) / 2, 0.191, 1.419, 2.017 - low, 0.008, 'plateGlass:#83949f')
     k.box(0, 2.019, 0.197, 1.459, 0.062, 0.05, frame)
   })
 }
@@ -150,6 +151,105 @@ function privateDoor(k: Kit, x: number, floor: number) {
   })
 }
 
+// Faber describes an open kitchen and takeaway on the ground floor.
+// Keep the bar and extractor on the same side as the serving hatch.
+// The passage at the back and the seating on the left are inferred.
+function marketKitchen(k: Kit) {
+  const plaster = 'render:#d7c8ad',
+    walnut = 'weatheredOak:#6d4c39',
+    ivory = '#f3ebd6',
+    steel = 'metal:#a6a59e',
+    bar = 'enamel:#445058'
+  const left = -3.49,
+    right = 2.043,
+    depth = 4.885
+  const width = right - left,
+    centre = (left + right) / 2
+  k.box(centre, -0.093, -depth / 2 + 0.07, width, 0.186, depth + 0.14, 'honedStone:#a29887')
+  k.box(centre, 2.98, -depth / 2, width, 0.159, depth, plaster)
+  k.box(centre, 1.45, -depth, width, 3, 0.127, plaster)
+  for (const x of [left, right]) {
+    k.box(x, 1.45, -depth / 2, 0.109, 3, depth, plaster)
+    k.box(x, 0.49, -depth / 2, 0.149, 0.98, depth, walnut)
+    k.box(x, 1, -depth / 2, 0.189, 0.042, depth, brass)
+  }
+  // Two small café tables set along a leather banquette.
+  k.box(-3.153, 0.193, -1.771, 0.528, 0.386, 2.965, walnut)
+  k.box(-3.153, 0.432, -1.771, 0.533, 0.096, 2.965, '#8c4639')
+  k.box(-3.33, 0.773, -1.771, 0.128, 0.639, 2.97, '#833d34', 0, 0, 0.1)
+  for (const z of [-0.954, -2.471]) {
+    k.cyl(-2.585, 0.734, z, 0.365, 0.365, 0.042, walnut, 16)
+    k.cyl(-2.585, 0.362, z, 0.034, 0.057, 0.724, frame, 8)
+    k.cyl(-2.585, 0.021, z, 0.175, 0.243, 0.042, frame, 10)
+    k.cyl(-1.947, 0.439, z, 0.195, 0.195, 0.044, walnut, 10)
+    for (const s of sides) {
+      k.rod(-1.793, 0, z + s * 0.147, -1.796, 0.779, z + s * 0.142, 0.021, frame, 5)
+      k.rod(-2.109, 0, z + s * 0.153, -2.072, 0.426, z + s * 0.122, 0.021, frame, 5)
+    }
+    k.box(-1.795, 0.748, z, 0.037, 0.111, 0.342, walnut)
+    k.cyl(-2.451, 0.766, z, 0.085, 0.079, 0.019, ivory, 10)
+    k.cyl(-2.451, 0.823, z, 0.047, 0.034, 0.095, ivory, 8)
+    k.cyl(-2.451, 0.87, z, 0.04, 0.04, 0.005, '#613f32', 8)
+    k.box(-2.737, 0.759, z, 0.157, 0.008, 0.237, ivory, 0, 0.16)
+  }
+
+  // Counter and return on the window side, with timber inset panels.
+  k.box(0.931, 0.478, -2.874, 2.071, 0.956, 0.688, bar)
+  k.box(0.931, 0.982, -2.874, 2.142, 0.061, 0.778, stone)
+  for (const x of [0.267, 0.928, 1.589]) {
+    k.box(x, 0.469, -2.527, 0.603, 0.738, 0.029, walnut)
+    k.box(x, 0.469, -2.511, 0.553, 0.676, 0.022, bar)
+  }
+  k.box(1.656, 0.478, -1.274, 0.612, 0.956, 2.526, bar)
+  k.box(1.656, 0.982, -1.237, 0.673, 0.061, 2.492, stone)
+  // Stainless prep bench, vent hood and task light behind the pass.
+  k.box(0.797, 0.469, -4.523, 2.364, 0.938, 0.589, steel)
+  k.box(0.797, 1.505, -4.784, 2.364, 1.144, 0.105, 'enamel:#c0b8a6')
+  k.box(0.797, 2.547, -4.6, 1.51, 0.798, 0.433, steel)
+  k.box(0.797, 2.115, -4.381, 2.363, 0.348, 0.884, steel)
+  k.box(0.797, 1.934, -4.279, 2.218, 0.021, 0.582, frame)
+  k.box(0.797, 1.918, -4.104, 2.074, 0.012, 0.033, '!#ffedc8')
+  for (const x of [0.227, 0.757, 1.28]) {
+    k.cyl(x, 1.016, -4.443, 0.161, 0.142, 0.158, steel, 10)
+    k.cyl(x, 1.093, -4.443, 0.17, 0.17, 0.024, frame, 10)
+    k.cyl(x, 1.123, -4.443, 0.035, 0.044, 0.04, frame, 6)
+  }
+  k.box(-1.153, 1.124, -4.746, 1.205, 2.248, 0.193, walnut)
+  k.box(-1.153, 1.096, -4.631, 1.042, 2.192, 0.045, frame)
+  k.box(-1.153, 1.472, -4.598, 0.763, 1.066, 0.029, 'glass:#49444a')
+  k.box(-0.749, 1.031, -4.54, 0.023, 0.356, 0.123, brass)
+  // A framed menu, cup stacks, paper cartons and a small till at the pass.
+  k.box(-2.617, 1.611, -4.734, 1.127, 1.239, 0.177, walnut)
+  k.box(-2.617, 1.611, -4.633, 1.003, 1.11, 0.043, '#293235')
+  k.sign(-2.617, 1.969, -4.603, 0.885, 0.153, 'MARKET HOUSE', 'transparent', '#ead5a4', 0, {
+    border: false,
+    tracking: 0.1,
+  })
+  for (let i = 0; i < 7; i++) {
+    const y = 1.833 - i * 0.096
+    rect(k, -3.049, -2.687 + (i % 3) * 0.094, y, y + 0.015, -4.607, ivory)
+    rect(k, -2.327, -2.203, y, y + 0.015, -4.607, ivory)
+  }
+  for (const x of [1.108, 1.219, 1.343]) {
+    k.cyl(x, 1.129, -2.787, 0.048, 0.034, 0.239, ivory, 8)
+    for (let i = 0; i < 4; i++) k.cyl(x, 1.243 - i * 0.022, -2.787, 0.051, 0.051, 0.009, '#b99668', 8)
+  }
+  for (let i = 0; i < 3; i++)
+    k.box(1.729, 1.055 + i * 0.084, -2.847, 0.334, 0.086, 0.257, '#bc9269', 0, i * 0.083)
+  k.box(0.271, 1.051, -2.788, 0.329, 0.079, 0.255, frame)
+  k.box(0.271, 1.192, -2.715, 0.347, 0.237, 0.04, dark, -0.178)
+  for (const [x, z] of [
+    [-2.585, -0.954],
+    [-2.585, -2.471],
+    [0.429, -2.729],
+    [1.413, -2.729],
+  ]) {
+    k.rod(x, 2.903, z, x, 2.263, z, 0.009, frame, 6)
+    k.cyl(x, 2.186, z, 0.077, 0.167, 0.17, brass, 12)
+    k.cyl(x, 2.094, z, 0.147, 0.133, 0.025, '!#ffdfa3', 12)
+  }
+}
+
 function shop(k: Kit, face: Elevation) {
   const w = face.w,
     l = -w / 2,
@@ -161,6 +261,8 @@ function shop(k: Kit, face: Elevation) {
   // Four distinct, round-headed bays. The second, dark vestibule is the
   // public entrance. Its neighbour on the right is the serving window.
   const axes = [-2.557, -0.707, 1.148, 2.996]
+  const level = streetThreshold(k, id, face, axes[1], 0.28) + 0.094
+  k.at(0, level, 0, 0, () => marketKitchen(k))
   for (const [i, x] of axes.entries()) {
     const floor = streetThreshold(k, id, face, x, 0.28)
     const a = i === 0 ? l : (axes[i - 1] + x) / 2,
@@ -176,7 +278,26 @@ function shop(k: Kit, face: Elevation) {
       front - 0.017,
       frame
     )
-    rect(k, x - radius, x + radius, floor, spring + radius, 0.018, i === 1 ? '#151418' : '#2e2723')
+    if (i === 3) rect(k, x - radius, x + radius, floor, spring + radius, 0.018, '#2e2723')
+    else {
+      // Carry the curved soffit through to the plaster face inside.
+      k.at(0, 0, 0, Math.PI, () =>
+        punched(
+          k,
+          [-b, -a],
+          [base, 3.121],
+          0.113,
+          -x,
+          [{ y: floor, w: 2 * radius, h: spring + radius - floor, rise: radius, steps: 16 }],
+          'render:#d7c8ad',
+          0.13,
+          frame
+        )
+      )
+      const z = i === 1 ? -0.061 : 0.176
+      ring(k, x, spring, z, 0, radius, 'plateGlass:#83949f', 16, Math.PI)
+      ring(k, x, spring, z + 0.012, radius - 0.049, radius, frame, 16, Math.PI)
+    }
     ring(k, x, spring, 0.296, radius, radius + 0.15, '#747981', 16, Math.PI)
     ring(k, x, spring, 0.3, radius + 0.132, radius + 0.151, frame, 16, Math.PI)
     for (const s of sides) {
@@ -188,15 +309,19 @@ function shop(k: Kit, face: Elevation) {
     }
     if (i === 0 || i === 2) {
       display(k, x, i === 2, floor)
-      ring(k, x, spring, 0.176, 0, radius, 'glass:#3a4042', 16, Math.PI)
-      ring(k, x, spring, 0.188, radius - 0.049, radius, frame, 16, Math.PI)
     } else if (i === 1) {
-      // A shallow lobby behind the arch, stopping at the solid shell.
+      // Slim paired glass leaves set back from the line of the windows.
+      const high = spring - level
+      k.box(x, level + high / 2, -0.061, 1.435, high, 0.008, 'plateGlass:#9ab3ba')
       for (const s of sides) {
-        const u = x + s * 0.61
-        k.box(u, 1.068, 0.077, 0.077, 2.136, 0.068, '#453933')
-        k.box(u, 1.068, 0.146, 0.019, 0.414, 0.078, brass)
+        k.box(x + s * 0.698, level + high / 2, -0.056, 0.078, high, 0.077, frame)
+        k.box(x + s * 0.019, level + high / 2, -0.058, 0.03, high, 0.048, frame)
+        const pull = x + s * 0.117
+        for (const z of [0.031, -0.15]) k.rod(pull, 1.014, z, pull, 1.452, z, 0.014, brass, 8)
+        for (const y of [1.051, 1.418]) k.rod(pull, y, -0.15, pull, y, 0.031, 0.013, brass, 8)
       }
+      k.box(x, spring, -0.061, 1.469, 0.06, 0.071, frame)
+      k.box(x, level + 0.041, -0.061, 1.469, 0.082, 0.072, frame)
       k.box(x, floor + 0.04, 0.153, 1.462, 0.084, 0.307, '#897771')
       k.box(x, floor + 0.09, 0.142, 1.417, 0.017, 0.185, dark)
     } else {
@@ -255,6 +380,7 @@ function shop(k: Kit, face: Elevation) {
 
 export default {
   id,
+  shopOpenings: [{ from: [129.56, -197.33], to: [129.06, -189.07], span: [0.087, 0.74], head: 2.845 }],
   name: 'Market House',
   aliases: ['12 market hill'],
   view: [120, -191.5, 129.31, -193.2, 4.72],

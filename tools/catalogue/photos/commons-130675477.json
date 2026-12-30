@@ -93,6 +93,42 @@
         }
       ],
       "review": "r-wasabi"
+    },
+    "shop-windows-04/wasabi": {
+      "name": "Wasabi, 23–23A Petty Cury",
+      "targets": [
+        "w1211951052"
+      ],
+      "cameraBlock": "B500",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [268.05,-159.68],
+        "view": [257.4948400150594,-156.58345390922258],
+        "heading": 253.65,
+        "pitch": 0.1403,
+        "vfov": 53.73,
+        "zoom": 1.5147767658650986,
+        "viewSize": [960,720],
+        "eyeY": 4.9774656274914735
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0c15725cd405f3f4eed1aa62b4501bfa4ea92fef58c5073f39f6160d006ceaf6",
+          "absoluteEye": 4.9774656274914735,
+          "at": "2026-12-30T21:39:25.648Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d1a95685c495f7e8069440dc227a57614558e45ab13857cf551e87eb2f4b2de1",
+          "absoluteEye": 4.9774656274914735,
+          "at": "2026-12-30T21:48:33.451Z"
+        }
+      ],
+      "review": {
+        "observation": "The chamfered entrance, five Sidney Street panes, roundel, pendant lights, bar, rear sign and chillers follow the 2015 photograph. The Petty Cury glazing, counter sizes, stock, seating and rear wall line are estimates."
+      }
     }
   }
 }

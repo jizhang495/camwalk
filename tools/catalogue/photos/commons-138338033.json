@@ -96,6 +96,42 @@
         }
       ],
       "review": "s-indelibly"
+    },
+    "shop-windows-04/indelibly-cambridge": {
+      "name": "Indelibly Cambridge, 7–8 King’s Parade",
+      "targets": [
+        "w134519861"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [3.21,-31.62],
+        "view": [14.04850506117084,-29.742020224024202],
+        "heading": 99.83000000000004,
+        "pitch": 0.319,
+        "vfov": 52.919667634094914,
+        "zoom": 1.5417255116856023,
+        "viewSize": [692,1040],
+        "eyeY": 6.55055225225715
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0a8572867833b488f30df3d6165fb8b8da180ad9fa6f9b8a6fb132ec992cca2b",
+          "absoluteEye": 6.55055225225715,
+          "at": "2026-12-30T21:39:51.129Z"
+        },
+        {
+          "version": "after",
+          "sha256": "95259ad2e508cf0b35d1e43fef589dd5cff13164e6213d827af95e275baa24fa",
+          "absoluteEye": 6.55055225225715,
+          "at": "2026-12-30T21:44:19.865Z"
+        }
+      ],
+      "review": {
+        "observation": "The two displays, nine-pane door, hanging clothes and low bicycle follow the photograph. Interior stock, rails and checkout beyond the windows are estimates."
+      }
     }
   }
 }

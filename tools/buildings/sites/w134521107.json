@@ -1,20 +1,29 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Podarok",
       "address": "12 Bene’t Street",
       "source": "https://podarok.co.uk/pages/shipping-returns",
       "windows": "Smb1001’s 9 October 2022 photograph, https://commons.wikimedia.org/wiki/File:12_Bene%27t_Street,_Cambridge.jpg, shows the north frontage with a dark side door, a projecting bear sign and a pale green shopfront. The gift displays have low louvres and hanging lamps. Four tall sashes with six panes per leaf sit below a pair of short two-light windows. Each opening has a splayed brick head and dark sill."
+    },
+    {
+      "name": "Podarok ground floor",
+      "address": "12 Bene’t Street",
+      "source": "https://commons.wikimedia.org/wiki/File:12_Bene%27t_Street,_Cambridge.jpg",
+      "windows": "Smb1001’s 9 October 2022 street portrait shows two louvred display bases, pennants, hanging lamps, handbags, card boxes and white display cubes. A cream cupboard with several open shelves and a wooden floor can be seen through the open shop door. The dark double door to its left serves a separate entrance."
     }
   ],
   "issues": [
     "The shop doorway between the cases follows n301281576, about 62% along the wall from the east. The photograph shows it open. The closed leaf, glazing, threshold and cabinet depth are estimates.",
-    "Brick and paint colours, blind positions, fittings and stock are inferred from the oblique 2022 view. The window address and small board follow that view. The patterned pennants are representative shop decorations. The dated discount offer is omitted."
+    "Brick and paint colours, blind positions, fittings and stock are inferred from the oblique 2022 view. The window address and small board follow that view. The patterned pennants are representative shop decorations. The dated discount offer is omitted.",
+    "Only the front room is modelled behind the closed shopfront. The cupboards follow the angle of the western party wall. Their spacing, the 6.48 m depth, the till and the rear card shelves are inferred."
   ],
   "lastVerified": "2026-12-18",
   "photoViews": [
     "commons-124220310#collegelanes/ix-b12",
     "commons-124220310#collegelanes/ix-b12-4x",
-    "commons-124220310#collegelanes/ix-b12-upper"
+    "commons-124220310#collegelanes/ix-b12-upper",
+    "commons-124220310#shop-windows-04/podarok"
   ]
 }

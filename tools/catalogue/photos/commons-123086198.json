@@ -196,6 +196,42 @@
         }
       ],
       "review": "ix-tr9"
+    },
+    "shop-windows-04/astrid-miyu": {
+      "name": "Astrid & Miyu, 9 Trinity Street",
+      "targets": [
+        "w1288730364"
+      ],
+      "cameraBlock": "B495",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [44.15,-256.63],
+        "view": [54.22151668899575,-261.0531834218445],
+        "heading": 66.29000000000002,
+        "pitch": 0.2811,
+        "vfov": 68.55,
+        "zoom": 1.125914287089395,
+        "viewSize": [780,1040],
+        "eyeY": 5.653402077064883
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aae46ba12a50665c5809fd4d055b4fa93253e328bb565c4276c7a643d2b19237",
+          "absoluteEye": 5.653402077064883,
+          "at": "2026-12-30T21:39:00.849Z"
+        },
+        {
+          "version": "after",
+          "sha256": "adb2ddae4339a7d38d5f805d50091c6d101acc7d7ad3ec9390b782eb48766adc",
+          "absoluteEye": 5.653402077064883,
+          "at": "2026-12-30T21:43:38.788Z"
+        }
+      ],
+      "review": {
+        "observation": "The Whistles photograph records the corner entrance, handrails and glazing before Astrid & Miyu. The current pink finish, jewellery cases, consultation area and stock are estimates."
+      }
     }
   }
 }

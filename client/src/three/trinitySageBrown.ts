@@ -40,7 +40,8 @@ function bag(k: Kit, w: number, colour: string, tall = false) {
   for (let i = 0; i < 8; i++) stroke(k, ...loop(i), ...loop(i + 1), 0, 0.012, lit)
 }
 
-function cabinets(k: Kit) {
+function returnCase(k: Kit) {
+  k.box(1.868, 1.712, -0.097, 0.449, 2.332, 0.234, ivory)
   // Pale divided cabinet behind the return, with a bag hung on its face.
   panel(k, 1.868, 1.712, 0.025, 0.449, 2.332, '!#fbe4c0', 0.38, 1.12)
   panel(k, 1.867, 1.765, 0.033, 0.38, 0.609, 'glass:#79665b')
@@ -48,7 +49,9 @@ function cabinets(k: Kit) {
   for (const y of [1.253, 1.448, 1.665, 1.86, 2.076])
     panel(k, 1.868, y, 0.081, 0.407, 0.019, '!#e6dfd0', 0.61, 1)
   k.at(1.876, 1.034, 0.172, -0.39, () => bag(k, 0.248, '#278851', true))
+}
 
+function backCabinet(k: Kit) {
   // The rear shelves run only down the right, leaving warm timber visible
   // behind the suspended display. The small leather goods face out edge-on.
   panel(k, 3.072, 1.753, 0.018, 1.993, 2.368, '!#aa6036', 0.048, 0.86)
@@ -76,8 +79,82 @@ function cabinets(k: Kit) {
   for (let i = 0; i < 5; i++) k.box(2.279 + i * 0.386, 2.747, 0.18, 0.044, 0.016, 0.051, '!#ffeac5')
 }
 
+const ivory = '#f2dfc3'
+const walnut = '#75452f'
+const leather = ['#973d2b', '#cb9254', '#743a55', '#405b48', '#323644', '#d26d43']
+
+// The blade of the south party wall runs diagonally back towards the
+// window. Keep the aisle and the shelving on our side of that line.
+function leatherRoom(k: Kit) {
+  const rear = -5.56
+  sheet(
+    k,
+    [0.297, 0.366, 0.036],
+    [4.06, 0.366, 0.036],
+    [4.06, 0.366, rear],
+    [0.94, 0.366, rear],
+    'weatheredOak:#b3875e'
+  )
+  sheet(k, [0.297, 3.013, 0.03], [4.06, 3.013, 0.03], [4.06, 3.013, rear], [0.94, 3.013, rear], ivory)
+  sheet(k, [0.297, 0.29, 0.036], [0.94, 0.29, rear], [0.94, 3.02, rear], [0.297, 3.02, 0.036], walnut)
+  k.box(4.065, 1.65, -2.77, 0.058, 2.79, 5.61, walnut)
+  k.box(2.493, 1.65, rear - 0.027, 3.14, 2.79, 0.062, walnut)
+  k.at(0, 0, rear, 0, () => backCabinet(k))
+  k.box(1.524, 1.688, rear + 0.058, 0.982, 2.382, 0.105, '#5d3d2e')
+  k.box(1.524, 1.647, rear + 0.119, 0.854, 2.18, 0.021, '#845036')
+  k.sign(1.524, 2.31, rear + 0.134, 0.711, 0.183, 'SageBrown', 'transparent', lettering, 0, {
+    font: 'Georgia',
+    weight: 400,
+  })
+  k.cyl(1.841, 1.403, rear + 0.155, 0.022, 0.022, 0.32, gold, 7)
+
+  // Illuminated walnut wall cases. Each has a deeper lower cupboard and
+  // a run of brass-edged shelves with room for a pair of larger bags.
+  for (const [i, x, d, angle] of [
+    [0, 0.563, -2.23, 1.456],
+    [1, 4.021, -1.407, -Math.PI / 2],
+    [2, 4.021, -3.127, -Math.PI / 2],
+  ]) {
+    k.at(x, 0, d, angle, () => {
+      k.box(0, 1.731, 0, 1.68, 2.64, 0.071, '#633722')
+      k.box(0, 0.662, 0.163, 1.68, 0.594, 0.335, '#976042')
+      for (const u of [-0.806, 0.806]) k.box(u, 1.922, 0.147, 0.053, 1.944, 0.294, walnut)
+      for (const [j, y] of [0.965, 1.428, 1.891, 2.354, 2.807].entries()) {
+        k.box(0, y, 0.168, 1.616, 0.034, 0.334, '#c18956')
+        panel(k, 0, y, 0.337, 1.61, 0.017, gold)
+        if (j === 4) break
+        panel(k, 0, y + 0.228, 0.04, 1.564, 0.42, '!#92542d', 0.163, 0.89)
+        for (const h of [-1, 0, 1]) {
+          const n = i + 2 * j + h + 1
+          k.at(h * 0.492, y + 0.017, 0.171, -h * 0.172, () =>
+            bag(k, n % 2 ? 0.348 : 0.317, leather[n % 6], n % 2 === 0)
+          )
+        }
+      }
+    })
+  }
+  // Small goods on the freestanding counter, with a clear sightline
+  // past its left end to the staff door.
+  k.box(2.659, 0.818, -4.105, 1.723, 0.904, 0.624, walnut)
+  k.box(2.659, 1.278, -4.105, 1.773, 0.055, 0.678, '#c58a58')
+  for (const x of [2.249, 3.069]) {
+    k.box(x, 0.845, -3.78, 0.737, 0.644, 0.036, '#9b603d')
+    k.box(x, 0.845, -3.763, 0.653, 0.558, 0.018, '#855032')
+  }
+  k.at(2.234, 1.306, -4.02, 0.285, () => bag(k, 0.329, '#a53d30'))
+  k.box(3.101, 1.391, -4.12, 0.066, 0.21, 0.126, gold)
+  k.box(3.101, 1.556, -4.12, 0.413, 0.266, 0.043, '#322524', -0.158)
+  for (const x of [1.292, 3.384]) {
+    k.box(x, 2.986, -2.729, 0.043, 0.063, 5.213, walnut)
+    for (const d of [-0.461, -1.792, -3.284, -4.889]) {
+      k.cyl(x, 2.906, d, 0.051, 0.064, 0.12, gold, 7)
+      k.cyl(x, 2.843, d, 0.057, 0.057, 0.01, '!#ffe9ba', 7)
+    }
+  }
+}
+
 function display(k: Kit) {
-  cabinets(k)
+  returnCase(k)
   const shelves = [
     ['#ff9553', '#ef8fa5'],
     ['#51c598', '#fff6df', '#48b784'],
@@ -214,7 +291,8 @@ function doorway(k: Kit) {
   k.box(1.071, 0.249, 0.247, 1.666, 0.158, 0.472, '#353035')
   k.box(1.071, 0.347, 0.259, 1.688, 0.038, 0.499, 'honedStone:#bfb6ac')
   k.at(0.691, 0.366, 0.439, 0.051, () => easel(k))
-  shadedReveal(k, 0.973, [0.565, 0.113], [0.704, 0.36], 3.014, shade, 0.51)
+  shadedReveal(k, 0.973, [0.619, -0.425], [0.704, 0.36], 3.014, shade, 0.51)
+  k.box(0.976, 0.292, -0.203, 1.329, 0.145, 0.48, 'honedStone:#bfb6ac')
   k.box(0.251, 1.608, 0.17, 0.097, 2.816, 0.376, plum)
   k.box(1.616, 1.62, 0.104, 0.108, 2.803, 0.217, shade)
   k.box(0.974, 2.894, 0.071, 1.276, 0.238, 0.126, shade)
@@ -229,48 +307,35 @@ function doorway(k: Kit) {
     panel(k, 0.114, 1.404, 0.065, 0.23, 1.553, pane)
     for (const x of [0, 0.228]) k.box(x, 1.404, 0.064, 0.018, 1.574, 0.027, gold)
   })
-  // The lit cabinet stops short of the entrance on the right. Keep the
-  // threshold and full-height glazed door clear of display shelving.
-  panel(k, 0.974, 1.317, 0.024, 1.279, 2.088, '!#6f3b26', 0.024, 0.72)
-  panel(k, 0.682, 1.401, 0.034, 0.569, 1.604, '!#c38948', 0.05, 1.1)
-  for (const [i, colours] of [
-    ['#452c29', '#592e22'],
-    ['#b36536', '#71422e'],
-    ['#24485a', '#cc312c'],
-  ].entries()) {
-    const y = 1.009 + i * 0.35
-    k.box(0.682, y, 0.109, 0.584, 0.024, 0.126, '#c19b74')
-    panel(k, 0.682, y, 0.175, 0.584, 0.024, '!#f3bf81', 0.48, 1.2)
-    colours.forEach((tint, j) => k.at(0.563 + j * 0.236, y + 0.012, 0.108, 0, () => bag(k, 0.202, tint, !j)))
-  }
-  for (const x of [0.517, 0.801]) k.box(x, 2.13, 0.118, 0.046, 0.017, 0.061, '!#fff1cc')
-  panel(k, 0.685, 1.398, 0.19, 0.589, 1.621, pane)
-  k.box(0.685, 0.442, 0.145, 0.589, 0.326, 0.105, shade)
-  k.box(0.685, 0.6, 0.156, 0.586, 0.074, 0.106, shade)
-  for (const x of [0.411, 0.972]) k.box(x, 1.249, 0.173, 0.065, 1.965, 0.091, shade)
-
-  panel(k, 1.267, 1.213, 0.033, 0.587, 1.705, '!#261813', 0.29, 0.9)
-  for (const x of [1.049, 1.491]) {
-    k.box(x, 1.172, 0.051, 0.021, 1.756, 0.026, '#dab17f')
-    k.box(x, 0.576, 0.087, 0.028, 0.588, 0.034, '#98582c')
-  }
-  k.box(1.267, 0.863, 0.092, 0.467, 0.036, 0.129, '#d29c68')
-  k.at(1.268, 0.881, 0.093, 0, () => bag(k, 0.226, '#864534'))
-  panel(k, 1.271, 1.216, 0.164, 0.554, 1.833, pane)
-  for (const x of [1.017, 1.551]) k.box(x, 1.243, 0.183, 0.026, 1.919, 0.037, '#fff5df')
-  k.box(1.266, 0.382, 0.179, 0.561, 0.036, 0.058, '#dbd0c4')
-  k.box(1.266, 2.116, 0.179, 0.561, 0.027, 0.058, '#e0c298')
-  k.cyl(1.113, 1.194, 0.242, 0.016, 0.016, 0.47, gold, 8)
-  for (const y of [0.994, 1.394]) k.box(1.113, y, 0.201, 0.024, 0.024, 0.088, gold)
-
-  for (const x of [0.422, 1.524]) k.box(x, 2.521, 0.159, 0.095, 0.804, 0.094, shade)
-  for (const y of [2.217, 2.32, 2.798]) k.box(0.973, y, 0.156, 1.125, 0.074, 0.106, shade)
-  panel(k, 0.973, 2.556, 0.161, 1.075, 0.472, 'glass:#8c8078')
-  for (const x of [0.638, 0.973, 1.308]) {
+  // Three small shelves occupy only the fixed sidelight. The closed leaf
+  // beside them looks along the full length of the shop.
+  k.at(0, 0, -0.415, 0, () => {
+    k.box(0.574, 1.312, -0.251, 0.439, 1.9, 0.037, '#986239')
+    panel(k, 0.574, 1.413, -0.229, 0.423, 1.593, '!#c38948', 0.08, 1.1)
+    for (const [i, tint] of ['#452c29', '#b36536', '#24485a'].entries()) {
+      const y = 0.936 + i * 0.402
+      k.box(0.571, y, -0.119, 0.415, 0.024, 0.223, '#c19b74')
+      k.at(0.571, y + 0.012, -0.127, 0, () => bag(k, 0.274, tint, i === 1))
+    }
+    k.box(0.574, 2.165, -0.104, 0.286, 0.019, 0.051, '!#fff1cc')
+    panel(k, 0.572, 1.424, 0, 0.437, 1.62, pane)
+    k.box(0.572, 0.493, 0, 0.437, 0.274, 0.084, shade)
+    for (const x of [0.36, 0.791, 1.599]) k.box(x, 1.312, 0, 0.054, 1.921, 0.094, shade)
+    panel(k, 1.197, 1.303, 0, 0.785, 1.873, pane)
+    for (const x of [0.835, 1.554]) k.box(x, 1.303, 0, 0.036, 1.873, 0.055, ivory)
+    for (const y of [0.403, 2.206]) k.box(1.197, y, 0, 0.785, 0.074, 0.062, ivory)
+    for (const d of [-0.077, 0.077]) k.cyl(0.946, 1.289, d, 0.016, 0.016, 0.47, gold, 8)
+    for (const y of [1.089, 1.489]) k.box(0.946, y, 0, 0.024, 0.024, 0.159, gold)
+  })
+  for (const x of [0.361, 1.588]) k.box(x, 2.599, -0.416, 0.084, 0.804, 0.094, shade)
+  for (const y of [2.249, 2.316, 2.798]) k.box(0.973, y, -0.416, 1.195, 0.074, 0.106, shade)
+  k.box(0.973, 2.902, -0.416, 1.262, 0.226, 0.096, shade)
+  panel(k, 0.973, 2.556, -0.416, 1.174, 0.472, pane)
+  for (const x of [0.61, 0.973, 1.336]) {
     for (const s of [-1, 1]) {
-      stroke(k, x + s * 0.167, 2.334, x + s * 0.15, 2.528, 0.18, 0.027, shade)
-      stroke(k, x + s * 0.15, 2.528, x + s * 0.103, 2.661, 0.18, 0.027, shade)
-      stroke(k, x + s * 0.103, 2.661, x - s * 0.046, 2.778, 0.18, 0.027, shade)
+      stroke(k, x + s * 0.182, 2.334, x + s * 0.15, 2.528, -0.398, 0.027, shade)
+      stroke(k, x + s * 0.15, 2.528, x + s * 0.103, 2.661, -0.398, 0.027, shade)
+      stroke(k, x + s * 0.103, 2.661, x - s * 0.046, 2.778, -0.398, 0.027, shade)
     }
   }
   k.cyl(1.055, 2.839, 0.336, 0.01, 0.01, 0.373, shade, 6)
@@ -354,11 +419,13 @@ export function sageBrown(k: Kit, w: number, floor: number, eaves: number) {
         panel(k, o.x + s * 0.607, (o.sill + o.head) / 2, 0.006, 0.107, o.head - o.sill, 'brick:#ffded3')
     }
   })
+  leatherRoom(k)
   doorway(k)
   const turn = Math.atan2(0.217 - 0.449, 2.096 - 1.663)
   k.at(1.663, 0, 0.217, turn, () => bay(k, Math.hypot(2.096 - 1.663, 0.449 - 0.217)))
   k.at(2.096, 0, 0.449, 0, () => bay(k, w - 2.277))
   k.box(2.98, 0.322, 0.163, 2.155, 0.698, 0.311, plum)
+  k.box(2.839, 0.512, -0.229, 2.442, 0.311, 0.492, '#956646')
   display(k)
   fascia(k, w)
 }

@@ -3,6 +3,7 @@ import { masonry, opening, panel, sash, sheet, stroke, type Opening } from './bl
 import { book, bookcase, plate } from './blocks/pressDisplay'
 import { bindings, BookPrints } from './blocks/pressPrints'
 import { buildingLevel, wallFooting } from './foundations'
+import { heffersHall } from './heffersHall'
 import { heffersEntry, heffersRow, heffersWidth as width, heffersYaw } from './heffersPlan'
 import { paintedSheet, type Kit } from './kit'
 import { foliage, leafyShrub } from './plants'
@@ -192,55 +193,34 @@ function featured(k: Kit, prints: BookPrints, x: number, y: number, z: number, i
   prints.panel(x, y + 0.022, z + 0.006, 0.174, 0.239, id % bindings.length)
 }
 
-function lobby(k: Kit, base: number, prints: BookPrints) {
+function lobby(k: Kit, base: number) {
   const x = (left + right) / 2
   const w = right - left
   const z = -depth
-  // Close the backs of the glazed cases and extend the floor under them.
-  // The middle aisle continues behind the glass between two narrow returns.
-  const back = depth + 1.66
-  k.box(x, (base - 0.002) / 2, -back / 2, w, -base + 0.014, back, 'honedStone:#625f55')
-  panel(k, x, 1.401, -back, w, 2.802, '#282320')
-  k.box(x, 2.827, -back / 2, w, 0.072, back, '#393333')
-  k.box(x, 2.186, z - 0.422, w, 0.094, 0.568, '#524734')
-  bookcase(k, opening(x, 1.893, 0.021, 2.139, back - 0.046), 9, 5)
-  for (const y of [1.096, 1.819]) k.box(x, y, -back + 0.124, 1.81, 0.028, 0.038, '!#cdb184')
-  for (let i = 0; i < 5; i++)
-    featured(k, prints, x + (i - 2) * 0.336, 0.404 + (i % 3) * 0.362, -back + 0.093, 6 + i * 7)
-  // Keep the core open above the display table. The two flanking
-  // bookcases continue behind it along the walls of the aisle.
-  k.box(x + 0.126, 0.312, z - 1.182, 1.148, 0.62, 0.58, '#95623f')
-  k.box(x + 0.126, 0.654, z - 1.182, 1.237, 0.064, 0.631, '#d3a273')
-  for (let i = 0; i < 4; i++) book(k, prints, x - 0.286 + i * 0.261, 0.687, z - 0.933, 0.201, 0.305, 7 * i + 3)
+  // The paving ends at the recessed doors. Leave a clear central sight
+  // line from the street between the two card racks into the main room.
+  k.box(x, (base - 0.002) / 2, z / 2, w, -base + 0.014, depth, 'honedStone:#625f55')
+  k.box(x, 2.827, z / 2, w, 0.072, depth, '#393333')
+  k.box(x, 0.048, z - 0.009, w, 0.088, 0.132, edge)
+  k.box(x, 2.23, z - 0.1, w, 0.112, 0.234, bars)
   for (const s of [-1, 1]) {
     const u = x + s * (w / 2 + 0.056)
-    k.box(u, lintel / 2, -back / 2 + 0.021, 0.112, lintel, back + 0.116, bars)
+    k.box(u, lintel / 2, z / 2, 0.112, lintel, depth + 0.096, bars)
     k.box(u + s * 0.084, lintel / 2, 0.037, 0.275, lintel, 0.142, cobalt)
-    k.box(x + s * 0.995, 1.14, z - 0.194, 0.088, 2.28, 0.426, edge)
-    bookcase(k, opening(x + s * 1.785, 1.55, 0, 2.26, depth + 0.47), 2 + s, 5)
+    k.box(x + s * 0.995, 1.14, z - 0.059, 0.088, 2.28, 0.16, edge)
     // In the 2026 oblique view the stock returns all the way out to
     // the blue pier. Keep that narrow case flush to the lobby wall.
     k.at(x + s * (w / 2 - 0.027), 0, z / 2, (-s * Math.PI) / 2, () => {
       bookcase(k, opening(0, depth - 0.076, 0.042, 2.255, 0.014), 8 + s, 5)
       k.box(0, 2.173, 0.003, depth - 0.13, 0.032, 0.027, '!#ffdd9c')
     })
-    for (let j = 0; j < 5; j++) {
-      const y = 0.381 + j * 0.362
-      const v = x + s * 1.785
-      k.box(v, y - 0.026, z - 0.398, 1.502, 0.047, 0.133, '#bc885c')
-      featured(k, prints, v + s * (((3 * j + 2) % 5) - 2) * 0.22, y, z - 0.392, 11 + j * 5 + s)
-      if (j % 2 === 1) book(k, prints, v + s * 0.541, y, z - 0.348, 0.207, 0.281, 8 + j + s)
-    }
-    k.at(x + s * 0.973, 0, z - 1.01, (-s * Math.PI) / 2, () =>
-      bookcase(k, opening(0, 1.284, 0.065, 2.18, 0.028), 5 + s, 4)
-    )
-    k.box(x + s * 1.794, 2.112, z - 0.243, 1.306, 0.041, 0.045, '!#ffdfa8')
     k.box(x + s * 1.783, 1.12, z - 0.034, 1.55, 2.24, 0.016, plate)
     k.box(x + s * 0.477, 1.12, z - 0.01, 0.938, 2.24, 0.012, plate)
     k.box(x + s * 0.477, 0.078, z + 0.026, 0.913, 0.116, 0.026, edge)
     for (const t of [0.023, 0.96]) k.box(x + s * t, 1.132, z + 0.008, 0.051, 2.236, 0.073, bars)
-    k.cyl(x + s * 0.158, 1.18, z + 0.117, 0.022, 0.022, 0.814, 'metal:#c5a670', 8)
-    for (const y of [0.826, 1.526]) k.box(x + s * 0.158, y, z + 0.069, 0.044, 0.045, 0.116, 'metal:#b89865')
+    for (const side of [-1, 1])
+      k.cyl(x + s * 0.158, 1.18, z + side * 0.117, 0.022, 0.022, 0.814, 'metal:#c5a670', 8)
+    for (const y of [0.826, 1.526]) k.box(x + s * 0.158, y, z, 0.044, 0.045, 0.234, 'metal:#b89865')
   }
   k.box(x, 2.531, z - 0.001, w, 0.584, 0.16, 'enamel:#1c2f49')
   for (const t of [-1, 0, 1]) k.box(x + t * 1.592, 2.778, -0.446, 0.098, 0.025, 0.079, '!#f8ecca')
@@ -280,7 +260,9 @@ function display(k: Kit, base: number, prints: BookPrints) {
     const mid = (a + b) / 2
     k.box(mid, (base + 0.153) / 2, -0.631, b - a, 0.153 - base, 1.398, ink)
     for (const side of [a, b]) k.box(side, 1.421, -0.591, 0.083, lintel, 1.39, bars)
-    panel(k, mid, 1.451, -1.303, b - a, 2.789, a < left ? '#efeada' : '#e3cfab', 0.781, 1.214)
+    // A low oak rail finishes the stands on the shop side. The glazing
+    // is shared by the display and the room all the way to the soffit.
+    k.box(mid, 0.237, -1.287, b - a, 0.195, 0.069, '#ad8054')
     k.box(mid, lintel - 0.049, -0.635, b - a, 0.094, 1.375, '#d8caae')
     for (let i = 0; i < count; i++, bay++) {
       const l = a + i * w
@@ -344,7 +326,8 @@ export function paintHeffers(k: Kit, h: number) {
       k.box((l + r) / 2, (crown + base) / 2, -0.341, r - l, crown - base, 0.682, 'brick:#858ca1:#675c5a:0.77')
     fascia(k)
     const prints = new BookPrints()
-    lobby(k, base, prints)
+    lobby(k, base)
+    heffersHall(k, prints)
     display(k, base, prints)
     prints.hang(k)
   })

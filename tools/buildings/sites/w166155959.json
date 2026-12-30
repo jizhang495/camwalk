@@ -1,20 +1,26 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Reiss",
       "address": "26 Trinity Street",
-      "source": "https://commons.wikimedia.org/wiki/File:Reiss,_Trinity_St_-_geograph.org.uk_-_4806478.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Reiss,_Trinity_St_-_geograph.org.uk_-_4806478.jpg",
+      "windows": "N Chadwick’s 19 April 2015 photograph shows three raised display windows between dark timber entrances. Mannequins stand behind clear glazing with white lettering. The 23 May 2026 Trinity Lane photograph shows bags on a high shelf above clothing rails and a low display table."
     },
     {
       "name": "Angel Court",
       "address": "26 Trinity Street",
       "source": "https://commons.wikimedia.org/wiki/File:1126067_II_26,_TRINITY_STREET_Cambridge_20260523_0002.jpg",
-      "windows": "The three-light corner oriel turns from Trinity Street onto Trinity Lane. Paired leaded lights on two levels and in the roughcast gable stand above square-paned ground windows. The 23 May 2026 view shows the hanging Reiss sign, projecting cornice, foliage carved on the corner capital and the open shop entrance. The model uses a shallow display recess. Bay depths, roof return, carved shapes and stock are estimates."
+      "windows": "The three-light corner oriel turns from Trinity Street onto Trinity Lane. Paired leaded lights on two levels and in the roughcast gable stand above square-paned ground windows. The 23 May 2026 view shows the hanging Reiss sign, projecting cornice, foliage carved on the corner capital and the open shop entrance. Bay depths, roof return, carved shapes and stock are estimates."
     }
+  ],
+  "issues": [
+    "The two arms of the corner arcade share a single modelled sales floor. The lane entrance is open in Tilman2007’s 23 May 2026 photograph. Closed glazed leaves, the arrangement of the doors beneath the arches, the 7.34 m depth, lighting, till and rails beyond the photographed stock are estimates. The college windows and neighbouring white frontage remain separate."
   ],
   "photoViews": [
     "commons-199924563#landmarks/angel26",
     "commons-199924563#landmarks/angel26-1x",
-    "commons-199924563#landmarks/angel26-4x"
+    "commons-199924563#landmarks/angel26-4x",
+    "commons-199924563#shop-windows-04/reiss-trinity"
   ]
 }

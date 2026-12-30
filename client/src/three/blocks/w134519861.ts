@@ -227,12 +227,20 @@ function roundel(k: Kit, r: number) {
 function entrance(k: Kit, w: number) {
   const x = w * 0.509
   // The shared entrance supplies the two treads, pull, jambs and transom.
-  k.box(x, 1.513, 0.038, 1.18, 3.026, 0.062, black)
+  const glass = 'plateGlass:#9faeb7'
   k.box(w * 0.5855, 1.51, 0.136, w * 0.023, 3.02, 0.276, black)
-  windowGlass(k, x, 2.787, 0.078, 0.912, 0.38, 3, false, 'glass:#9a7856')
+  k.box(x, 0.55, 0.038, 1.075, 0.701, 0.062, black)
+  k.box(x, 2.486, 0.038, 1.075, 0.218, 0.062, black)
+  k.box(x, 2.996, 0.038, 1.075, 0.049, 0.078, black)
+  for (const s of [-1, 1]) {
+    k.box(x + s * 0.453, 1.64, 0.038, 0.179, 1.492, 0.062, black)
+    k.box(x + s * 0.498, 2.787, 0.038, 0.095, 0.405, 0.083, black)
+  }
+  k.box(x, 2.787, 0.078, 0.912, 0.38, 0.008, glass)
   k.at(x, 2.779, 0.092, 0, () => roundel(k, 0.152))
-  windowGlass(k, x, 1.642, 0.074, 0.734, 1.487, 2, false, 'glass:#786552')
-  windowGlass(k, x, 1.148, 0.078, 0.734, 0.497, 2, true, 'glass:#4d5058')
+  k.box(x, 1.642, 0.063, 0.734, 1.487, 0.008, glass)
+  k.box(x - 0.391, 1.068, -0.05, 0.029, 0.233, 0.028, brass)
+  for (const y of [0.962, 1.173]) k.box(x - 0.391, y, -0.02, 0.026, 0.026, 0.063, brass)
   bevel(k, x, 1.642, 0.105, 0.793, 1.541, 0.03, 0.032, '#383337')
   for (const s of [-1, 1]) {
     k.box(x + s * 0.122, 1.642, 0.088, 0.026, 1.489, 0.031, '#928875')
@@ -287,7 +295,6 @@ function fittings(k: Kit, w: number) {
 }
 
 function fascia(k: Kit, w: number) {
-  k.box(w / 2, 1.518, 0.008, w, 3.036, 0.02, '#433735')
   k.box(w / 2, 3.463, 0.141, w, 0.895, 0.308, '#3f3b3d')
   k.box(w / 2, 3.197, 0.29, w, 0.218, 0.06, '#393638')
   k.box(w / 2, 3.035, 0.298, w, 0.071, 0.126, iron)
@@ -554,15 +561,10 @@ function souvenirs(k: Kit) {
 }
 
 function cabinet(k: Kit, w: number) {
-  // Warm timber panels sit behind the physical stock. Let the light fall
-  // away towards the bicycle rather than lifting all the black paint.
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12 - 0.5) * w,
-      b = a + w / 12
-    const panelTint = ['#89694e', '#684938', '#705744', '#796146'][i % 4]
-    brick(k, a, b, 0.459, 2.957, 0.024, flat(panelTint), 0, 0.24, 1.14)
-    panel(k, a + 0.009, 1.707, 0.028, 0.016, 2.494, '#523f30')
-  }
+  // Open-backed cases. Keep the hanging rail and supports visible in
+  // silhouette against the merchandise deeper in the shop.
+  k.box(0, 0.333, -0.124, w, 0.228, 0.344, '#644431')
+  k.box(0, 0.441, -0.036, w, 0.036, 0.499, '#b49876')
   for (const u of [-0.457, -0.224, 0.199, 0.445]) {
     k.box(u * w, 1.707, 0.048, 0.049, 2.51, 0.041, '#a67a4e')
     panel(k, u * w, 1.707, 0.072, 0.013, 2.51, '#c7a376')
@@ -572,8 +574,88 @@ function cabinet(k: Kit, w: number) {
   k.box(0, 2.421, 0.081, w, 0.026, 0.054, '#896846')
 }
 
+// Whn64's door view looks down the middle of the shop. Continue the
+// window's timber framing and stock along the walls, leaving that aisle clear.
+function shopRoom(k: Kit) {
+  const wood = 'weatheredOak:#936645'
+  const dark = '#503c33'
+  const ink = ['#8d3740', '#455366', '#6e8b88', '#ebd9c5', '#485861', '#976667']
+  const rear = -6.75
+  // The party wall on the right slopes inwards towards the back.
+  for (const [y, tint] of [
+    [0.228, 'weatheredOak:#987456'],
+    [3.016, '#d9c9aa'],
+  ] as const)
+    quad(k, [0.18, y, 0.016], [7.96, y, 0.016], [7.43, y, rear], [0.18, y, rear], tint)
+  k.box(3.81, 1.62, rear, 7.31, 2.81, 0.099, '#8d7961')
+  for (const side of [-1, 1]) {
+    const right = side > 0
+    const yaw = right ? -Math.PI / 2 + Math.atan2(0.53, 6.75) : Math.PI / 2
+    k.at(right ? 7.695 : 0.18, 0, -3.364, yaw, () => {
+      k.box(0, 1.62, 0, 6.84, 2.81, 0.094, '#b19871')
+      k.box(0, 0.471, 0.227, 6.22, 0.48, 0.4, dark)
+      for (const h of [0.72, 1.128, 2.246]) k.box(0, h, 0.24, 6.22, 0.044, 0.442, wood)
+      for (let i = -2; i <= 2; i++) {
+        const u = i * 1.22
+        k.box(u - 0.592, 1.53, 0.18, 0.062, 1.864, 0.318, wood)
+        k.box(u, 2.066, 0.265, 1.19, 0.023, 0.024, brass)
+        // Two piles of knitwear and a run of hanging college scarves.
+        for (const s of [-1, 1])
+          for (let n = 0; n < 4; n++)
+            k.box(
+              u + s * 0.241,
+              0.784 + n * 0.079,
+              0.254,
+              0.403,
+              0.076,
+              0.298,
+              ink[(i + 3 + n + s) % ink.length]
+            )
+        for (let j = 0; j < 5; j++) {
+          const x = u + (j - 2) * 0.203,
+            h = 0.61 + ((i + 3 + j) % 3) * 0.088
+          k.box(x, 2.072 - h / 2, 0.259, 0.162, h, 0.083, ink[(2 * i + 6 + j) % ink.length])
+          for (const dy of [0.067, 0.126]) k.box(x, 2.072 - h + dy, 0.302, 0.16, 0.027, 0.009, white)
+        }
+      }
+    })
+    for (const d of [1.43, 3.65, 5.76]) {
+      const x = 3.91 + side * 1.61
+      k.box(x, 2.961, -d, 1.327, 0.102, 0.128, iron)
+      k.box(x, 2.903, -d, 1.244, 0.024, 0.101, 'light:#ffebbf')
+    }
+    // Low floor stands face the street on either side of the entrance.
+    k.at(4.22 + side * 1.857, 0, -2.462, -side * 0.139, () => {
+      k.box(0, 0.545, 0, 1.517, 0.65, 0.741, dark)
+      k.box(0, 0.878, 0, 1.59, 0.06, 0.789, wood)
+      for (let i = -2; i <= 2; i++) {
+        const x = i * 0.276
+        k.box(x, 1.06, -0.114, 0.244, 0.306, 0.223, ink[i + 2])
+        if (side < 0) bear(k, x, 0.909, ink[3 - i])
+        else k.at(x, 0.45, 0, 0, () => tote(k, 0, 0.162, i % 2 ? '#d3956c' : '#e1d5be'))
+      }
+    })
+  }
+  k.at(3.81, 0, rear + 0.07, 0, () => {
+    for (let i = -4; i <= 4; i++) {
+      const x = i * 0.769
+      brick(k, x - 0.381, x + 0.381, 0.25, 2.91, 0.003, flat(i % 2 ? '#775742' : '#846349'), 0, 0.48, 1)
+      shirt(k, x, ink[(i + 6) % ink.length], white, false)
+    }
+    k.box(0, 1.25, 0.163, 7.02, 0.089, 0.32, wood)
+    k.box(0, 2.938, 0.112, 7.02, 0.102, 0.231, dark)
+    k.sign(0, 2.558, 0.174, 2.49, 0.306, 'INDELIBLY CAMBRIDGE', black, gold, 0, { border: false })
+    k.box(0, 0.657, 1.439, 3.021, 0.868, 0.613, wood)
+    k.box(0, 1.107, 1.439, 3.128, 0.058, 0.72, dark)
+    k.box(0.807, 1.238, 1.444, 0.066, 0.232, 0.082, iron)
+    k.box(0.807, 1.42, 1.459, 0.42, 0.284, 0.068, black, -0.158)
+    k.at(-0.816, 0.676, 1.447, 0, () => tote(k, 0, 0.041, '#efe2c7'))
+  })
+}
+
 const model: BuildingDetail = {
   id: 'w134519861',
+  shopOpenings: [{ from: [16, -34.93], to: [15.36, -26.66], head: 3.016, span: [0.028, 0.952] }],
   name: 'Indelibly Cambridge',
   aliases: ['indelibly', 'the lawson gallery', '7 kings parade', '8 kings parade'],
   view: [6, -29.6, 15.8, -30.6, 4.227],
@@ -587,6 +669,7 @@ const model: BuildingDetail = {
       upper(k, w, top)
       paradeJoinery(k, 7, w)
       entrance(k, w)
+      shopRoom(k)
       fascia(k, w)
       fittings(k, w)
       k.at(w * 0.2165, 0, 0, 0, () => {

@@ -170,6 +170,43 @@
         }
       ],
       "review": "jx-montagu"
+    },
+    "shop-windows-04/ecco": {
+      "name": "ECCO, 25 Sidney Street",
+      "targets": [
+        "w147456518"
+      ],
+      "cameraBlock": "B498",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The 2019 Costa view documents the corner masonry. See ecco-sussex for the later shopfront.",
+      "camera": {
+        "pos": [204.78,-272.15],
+        "view": [208.86326356402174,-282.36405691518956],
+        "heading": 21.79000000000002,
+        "pitch": 0.3078,
+        "vfov": 53.96000000000001,
+        "zoom": 1.5072644526566445,
+        "viewSize": [695,1040],
+        "eyeY": 4.883522143866867
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8b84b574de90049be83c24264bbff2987605381ad206652aeed0910e1788b1a2",
+          "absoluteEye": 4.883522143866867,
+          "at": "2026-12-30T21:38:46.272Z"
+        },
+        {
+          "version": "after",
+          "sha256": "309160829cf483902c67d7ee9da29fb1420947eddf5028ca7265eed50798fd75",
+          "absoluteEye": 4.883522143866867,
+          "at": "2026-12-30T21:43:23.278Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2019 view fixes the chamfer and paired doors of the former café. John Sutton’s April 2024 photograph (Geograph 7739795) shows ECCO’s bronze glazing and sign on Sussex Street. Fittings and sales floor estimated."
+      }
     }
   }
 }

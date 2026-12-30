@@ -1,0 +1,47 @@
+{
+  "id": "ref-25b618cfebc9e2d5",
+  "url": "https://www.freepeople.com/stores/Cambridge/",
+  "photographer": "Free People",
+  "sha256": "7b0fc4c3550e1874997a24ac77b085d1003670b8e0c3719407f3e57a77224434",
+  "width": 400,
+  "height": 534,
+  "views": {
+    "shop-windows-04/free-people": {
+      "name": "Free People, 14 Trinity Street",
+      "targets": [
+        "w1288648571"
+      ],
+      "cameraBlock": "B504-01",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [49.365,-291.23],
+        "view": [54.39,-290.755],
+        "heading": 95.39997342332532,
+        "pitch": 0.53,
+        "vfov": 120.92211975075362,
+        "zoom": 0.4348214196047683,
+        "viewSize": [779,1040],
+        "eyeHeight": 1.68,
+        "eyeY": 5.724370746563498
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "805edb776b9d70b65770e8022d6558d8cd1e835a550ceaa6c81e3414c3409248",
+          "elevation": 4.044370746563498,
+          "at": "2026-12-30T21:40:37.362Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b4ea33179a8c4859fd877be8d485018f0ac258f0d536f6ff7f8033f9a34d9576",
+          "elevation": 4.044370746563498,
+          "at": "2026-12-30T21:43:48.741Z"
+        }
+      ],
+      "review": {
+        "observation": "The retailer shows a gold fascia, layered outfits, denim and warm hanging decorations in the projecting cases. The separate 14A entrance has a 2648 plaque in this view. The shop depth, closed leaf, fittings and colours are estimates. The narrow street limits perspective matching."
+      }
+    }
+  }
+}

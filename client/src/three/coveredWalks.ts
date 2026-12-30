@@ -1,4 +1,5 @@
 import { city, type Vec2 } from '../geo'
+import { shopBacking, type ShopOpening } from './blocks/shopBacking'
 import type { Kit } from './kit'
 import { buildingLevel, wallFooting } from './foundations'
 
@@ -72,7 +73,7 @@ export function underStorey(id: string, x: number, z: number, margin = 0) {
     u = ((x - a) * dx + (z - b) * dz) / d
   return u >= -margin && u <= d + margin && Math.abs((x - a) * dz - (z - b) * dx) / d < w.width / 2 + margin
 }
-export function coveredWalk(k: Kit, id: string, finish: string) {
+export function coveredWalk(k: Kit, id: string, finish: string, openings?: ShopOpening[]) {
   const w = walks[id]
   if (!w) return
   const { lower, clearance: h, width } = w
@@ -81,6 +82,16 @@ export function coveredWalk(k: Kit, id: string, finish: string) {
     const [u, v] = lower[(i + 1) % lower.length]
     const base = k.scope === 'building' ? -0.095 : wallFooting([x, z], [u, v], level, -0.095)
     const top = h + 0.025
+    const yaw = Math.atan2(z - v, u - x)
+    // A passage can shorten the ground-floor frontage. Match the opening
+    // against this lower edge independently of the storey above.
+    if (openings) {
+      let cut = false
+      k.at((x + u) / 2, 0, (v + z) / 2, yaw, () => {
+        cut = shopBacking(k, openings, [x, z], [u, v], base, top, finish)
+      })
+      if (cut) continue
+    }
     k.box(
       (x + u) / 2,
       (base + top) * 0.5,
@@ -90,7 +101,7 @@ export function coveredWalk(k: Kit, id: string, finish: string) {
       0.093,
       finish,
       0,
-      Math.atan2(z - v, u - x)
+      yaw
     )
   }
   // The McGrath Centre module follows the widening walls on King's Lane.

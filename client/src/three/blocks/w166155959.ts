@@ -1,7 +1,7 @@
 import type { BuildingDetail } from './types'
 import type { Kit } from '../kit'
 import { entrance, fanlight, lane, oriel } from '../angelCourt'
-import { panel } from '../wallPanel'
+import { knitTable, wardrobe } from '../trinityTailoring'
 import { dressForm } from './displayForms'
 import { sashWindow } from './sashWindow'
 
@@ -109,8 +109,80 @@ function arcade(k: Kit, marks: number[], turn = false) {
     k.box(origin, 2.489, 0.154, span - 0.341, 0.055, 0.102, 'metal:#afa692')
   }
 }
+// Local origin is the corner column. Trinity Lane slopes away from
+// the window line, leaving a small triangular return at the threshold.
+function showroom(k: Kit) {
+  const oak = 'weatheredOak:#805e44'
+  const paleOak = 'weatheredOak:#b68f62'
+  const plaster = 'plaster:#e9d8ba'
+  const wool = [
+    '#373744',
+    '#49434b',
+    '#5a585a',
+    '#b69d80',
+    '#d8c0a2',
+    '#e7d1bb',
+    '#e5dac0',
+    '#d8cdb8',
+    '#514847',
+    '#27252c',
+  ]
+  const floor = 0.13
+  k.box(-6.445, 0.015, -3.67, 12.89, 0.23, 7.34, oak)
+  k.box(-6.445, 3.194, -3.67, 12.89, 0.102, 7.34, '#dcd1bd')
+  k.tri([0, floor, 0], [0.445, floor, -2.245], [0, floor, -2.245], oak)
+  k.tri([0, 3.143, 0], [0, 3.143, -2.245], [0.445, 3.143, -2.245], '#dcd1bd')
+  k.box(-6.445, 1.6, -7.287, 12.89, 3.2, 0.098, plaster)
+  k.box(-12.845, 1.6, -3.67, 0.116, 3.2, 7.34, plaster)
+  k.box(-0.058, 1.6, -4.784, 0.116, 3.2, 5.112, plaster)
+  k.box(0.21, 1.6, -2.245, 0.47, 3.2, 0.099, plaster)
+  k.box(-6.445, 0.226, -7.219, 12.672, 0.195, 0.062, oak)
+
+  // The Trinity Lane photograph shows bags above golden rails of
+  // neutral tailoring with a lower island of knitwear in the foreground.
+  k.at(-4.825, floor, -2.271, Math.PI / 2, () => wardrobe(k, paleOak, wool))
+  k.box(-5.153, 1.388, -2.271, 0.067, 2.516, 1.681, oak)
+  k.at(-3.28, floor, -2.405, Math.PI / 2, () => knitTable(k, oak, wool))
+  for (const x of [-2.103, -3.902, -9.22, -11.013]) {
+    k.at(x, floor, -6.923, 0, () => wardrobe(k, paleOak, x < -4 ? wool.slice().reverse() : wool))
+  }
+  for (const z of [-3.655, -5.48]) {
+    k.at(-0.437, floor, z, -Math.PI / 2, () => wardrobe(k, oak, wool))
+    k.at(-12.458, floor, z, Math.PI / 2, () => wardrobe(k, oak, wool))
+  }
+  k.at(-8.974, floor, -3.217, -0.125, () => knitTable(k, paleOak, wool))
+  // An inset brass frame runs round the name panel above the till.
+  k.box(-6.541, 1.631, -7.202, 2.901, 2.838, 0.083, 'metal:#b08c58')
+  k.box(-6.541, 1.631, -7.146, 2.809, 2.745, 0.053, '#514139')
+  k.sign(-6.541, 2.143, -7.112, 1.884, 0.359, 'REISS', 'transparent', '#f5e3c4', 0, {
+    font: 'Arial',
+    tracking: 0.153,
+    weight: 500,
+  })
+  k.box(-6.541, 0.604, -5.872, 2.754, 0.948, 0.726, oak)
+  k.box(-6.541, 1.114, -5.872, 2.862, 0.072, 0.782, 'honedStone:#ccba9c')
+  k.box(-6.541, 1.058, -5.506, 2.729, 0.022, 0.026, '!#ffde9e')
+  k.box(-7.106, 1.303, -5.84, 0.426, 0.313, 0.064, iron, -0.25)
+  for (const x of [-5.991, -5.674]) {
+    k.box(x, 1.354, -5.871, 0.292, 0.408, 0.151, '#ecdab5')
+    for (const s of [-1, 1]) k.rod(x + s * 0.082, 1.556, -5.871, x, 1.68, -5.871, 0.009, iron, 4)
+  }
+  for (const z of [-1.26, -3.679, -6.12]) {
+    k.box(-6.56, 3.115, z, 11.829, 0.06, 0.062, iron)
+    for (let i = 0; i < 7; i++) {
+      const x = -1.16 - i * 1.801
+      k.cyl(x, 3.016, z, 0.074, 0.074, 0.142, iron, 8)
+      k.cyl(x, 2.938, z, 0.059, 0.059, 0.015, '!#fff0cd', 8)
+    }
+  }
+}
+
 export default {
   id: 'w166155959',
+  shopOpenings: [
+    { from: [43.34, -323.6], to: [39.29, -336.13], head: 2.488, span: [0.029, 0.993] },
+    { from: [39.29, -336.13], to: [35.48, -335.68], head: 2.455, span: [0.026, 0.571] },
+  ],
   name: 'Reiss · 26 Trinity Street',
   aliases: ['Reiss Cambridge', 'Angel Court'],
   view: [48.21, -334.62, 41.16, -330.34, 3.51],
@@ -134,10 +206,13 @@ export default {
       const marks = [0.015, 0.175, 0.392, 0.609, 0.826].map((t) => (t - 0.5) * w)
       marks.push(w / 2 + 0.118)
       arcade(k, marks)
+      k.at(w / 2, 0, 0, 0, () => showroom(k))
       for (const i of [0, 4]) entrance(k, (marks[i] + marks[i + 1]) / 2, marks[i + 1] - marks[i], true)
       upper(k, w)
       const mx = (marks[1] + marks[4]) * 0.5,
         width = marks[4] - marks[1]
+      k.box(mx, 0.393, -0.391, width, 0.526, 0.722, '#ada083')
+      k.box(mx, 0.67, -0.328, width, 0.041, 0.872, '#dfd0b2')
       k.box(mx, 0.328, 0.084, width, 0.656, 0.245, stone)
       for (const y of [0.077, 0.56, 0.656]) k.box(mx, y, 0.176, width, 0.067, 0.258, lit)
       for (let i = 1; i < 4; i++) {
@@ -145,26 +220,28 @@ export default {
         // Set the displays back from the arcade. Keep a dark reveal between
         // the shop floor and stone, with the name on the glazing line.
         const size = marks[i + 1] - marks[i] - 0.257
-        panel(k, centre, 1.566, 0.028, size, 1.802, i === 2 ? 'matte:#534b3e' : 'matte:#312e2b')
         for (const s of [-1, 1]) {
-          k.box(centre + s * 0.684, 2.302, 0.126, 0.064, 0.286, 0.073, iron)
-          k.cyl(centre + s * 0.684, 2.128, 0.129, 0.039, 0.108, 0.114, 'metal:#b0906b', 9)
+          k.box(centre + s * 1.028, 2.302, -0.126, 0.064, 0.412, 0.073, iron)
+          k.cyl(centre + s * 1.028, 2.128, -0.128, 0.039, 0.108, 0.114, 'metal:#b0906b', 9)
+          k.cyl(centre + s * 1.028, 2.068, -0.128, 0.086, 0.086, 0.009, '!#ffe7b2', 9)
         }
-        k.box(centre, 1.566, 0.383, size, 1.802, 0.011, 'plateGlass:#93abbb')
+        k.box(centre, 1.566, 0.206, size, 1.802, 0.008, 'plateGlass:#93abbb')
         k.box(centre, 2.479, 0.282, size, 0.029, 0.238, 'metal:#bab6ab')
         k.box(centre, 0.671, 0.224, size, 0.039, 0.304, '#b8a992')
         for (const s of [-1, 1])
           k.box(centre + s * (size / 2 - 0.012), 1.564, 0.144, 0.046, 1.819, 0.143, shade)
         if (i !== 2)
-          k.sign(centre, 2.343, 0.392, 1.019, 0.166, 'REISS', 'transparent', '#fffdf2', 0, {
+          k.sign(centre, 2.343, 0.214, 1.019, 0.166, 'REISS', 'transparent', '#fffdf2', 0, {
             font: 'Arial',
             weight: 500,
             height: 0.839,
             tracking: 0.159,
           })
         const tone = ['', '#2f3032', '#dcc196', '#d4c5a7'][i]
-        dressForm(k, centre + (i === 1 ? 0.61 : -0.51), 0.691, tone, i === 2 ? 'skirt' : 'jacket')
-        if (i === 1) dressForm(k, centre - 0.487, 0.69, '#af957a', 'skirt')
+        k.at(0, 0, -0.576, 0, () => {
+          dressForm(k, centre + (i === 1 ? 0.61 : -0.51), 0.691, tone, i === 2 ? 'skirt' : 'jacket')
+          if (i === 1) dressForm(k, centre - 0.487, 0.69, '#af957a', 'skirt')
+        })
         k.box(centre, 0.298, 0.212, 0.44, 0.148, 0.028, shade)
         for (let j = -2; j < 3; j++) k.box(centre + j * 0.072, 0.299, 0.23, 0.052, 0.077, 0.012, iron)
       }

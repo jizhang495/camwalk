@@ -1,19 +1,28 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "House of Wizard",
       "address": "5 Market Hill",
       "source": "https://www.geograph.org.uk/photo/7939432",
-      "windows": "Two glazed cases and a recessed door below a gold-edged black fascia. An iron balcony fronts the shell-headed central door with sashes either side. The older photograph informs the upper windows and dormer only."
+      "windows": "Two glazed cases and a recessed door below a gold-edged black fascia. An iron balcony fronts the shell-headed central door with sashes either side. The older photograph informs the upper windows and dormer only. The November view shows small goods in red cases, bright edging to the right cabinet and a lit aisle beyond the entrance."
+    },
+    {
+      "name": "House of Wizard stock",
+      "address": "5 Market Hill",
+      "source": "https://evendo.com/locations/united-kingdom/cambridge/shop/house-of-wizard",
+      "windows": "The guide describes scarves and boxed collectibles in the ground-floor shop. Small items in the window photograph are represented by a mixture of gift boxes, books, flasks and folded textiles."
     }
   ],
   "issues": [
-    "Earlier upper elevation https://www.geograph.org.uk/photo/7366673. The 30 November 2024 view confirms House of Wizard. Display stock, carving and chimney height are estimates."
+    "Earlier upper elevation https://www.geograph.org.uk/photo/7366673. The 30 November 2024 view confirms House of Wizard. Display stock, carving and chimney height are estimates.",
+    "Only the front 5.8 m are represented. The single glazed leaf, open backs of the cases, hanging lamps, wall shelves, island and till positions are estimates. Seasonal decorations are omitted."
   ],
   "photoViews": [
     "geograph-7939432#landmarks/wizard",
     "geograph-7939432#landmarks/wizard-1x",
     "geograph-7939432#landmarks/wizard-4x",
-    "geograph-7939432#landmarks/wizard-stock"
+    "geograph-7939432#landmarks/wizard-stock",
+    "geograph-7939432#shop-windows-04/house-of-wizard"
   ]
 }

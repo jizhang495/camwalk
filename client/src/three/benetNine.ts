@@ -1,4 +1,5 @@
 import { panel, stroke } from './blocks/botolphMasonry'
+import { helliarRoom } from './helliarRoom'
 import type { Kit } from './kit'
 import { limestone } from './limestone'
 import { archRing, ashlarFace, block, plate, reveal, type Pt } from './regional/bodleyMasonry'
@@ -73,7 +74,6 @@ function sash(k: Kit, x: number, bay: number, floor: number, w: number, low: num
   const shop = floor === 0
   const guard = floor === 2 && bay < 2
   const rail = shop ? 2.15 : y
-  const tint = shop ? 'glass:#30373b' : 'glass:#273238'
   // The two leaves sit on different tracks. The upper windows on the
   // west and middle bays have lost their small panes but retain guards.
   for (const upper of [false, true]) {
@@ -86,7 +86,8 @@ function sash(k: Kit, x: number, bay: number, floor: number, w: number, low: num
       const room = ['#415164', '#556477', '#40536b'][bay]
       panel(k, x, (b + t) / 2, z - 0.016, w, t - b, room, upper ? 0.68 : 0.87, upper ? 0.95 : 1.15)
       panel(k, x, (b + t) / 2, z, w, t - b, 'plateGlass:#a4b4c4')
-    } else windowGlass(k, x, (b + t) / 2, z, w, t - b, 2 + bay, shop, tint)
+    } else if (shop) k.box(x, (b + t) / 2, z, w - 0.08, t - b, 0.006, 'plateGlass:#91a1ac')
+    else windowGlass(k, x, (b + t) / 2, z, w, t - b, 2 + bay, false, 'glass:#273238')
     if (floor === 1) {
       for (const s of [-1, 1]) {
         const folds = (s < 0 ? [5, 4, 3] : [4, 3, 5])[bay]
@@ -126,9 +127,9 @@ function sash(k: Kit, x: number, bay: number, floor: number, w: number, low: num
     // Suspended notice sleeve behind the east sash. Copy is illegible.
     const u = x - 0.22
     for (const s of [-1, 1])
-      panel(k, u + s * 0.175, (low + rail) / 2, 0.053, 0.008, rail - low, 'metal:#8d918f')
-    panel(k, u, 1.68, 0.057, 0.36, 0.43, 'metal:#969b9e')
-    panel(k, u, 1.68, 0.061, 0.336, 0.403, 'glass:#56616a', 0.6, 1.05)
+      k.box(u + s * 0.175, (low + rail) / 2, -0.055, 0.008, rail - low, 0.008, 'metal:#8d918f')
+    k.box(u, 1.68, -0.05, 0.36, 0.43, 0.009, 'metal:#969b9e')
+    panel(k, u, 1.68, -0.042, 0.336, 0.403, 'glass:#56616a', 0.6, 1.05)
   }
 }
 
@@ -151,9 +152,19 @@ function basement(k: Kit, x: number) {
 function salon(k: Kit, x: number) {
   // Keep the tread and both jambs clear of the two independent plinths.
   block(k, x, -0.16, 0.118, 1.21, 0.01, 0.225, limestone('#978b7d', 0.24), true)
-  const leaf = '#9c9b8d'
-  windowGlass(k, x, 1.74, 0.019, 1.04, 1.65, 3, true, 'glass:#393a35')
-  windowGlass(k, x, 2.83, 0.042, 1.05, 0.52, 3, true, 'glass:#474546')
+  // A single glazed door and a two-light overlight sit at the inner end
+  // of the painted recess. The return carries the letterbox.
+  const pane = 'plateGlass:#a9bac1'
+  const brass = 'metal:#a3834d'
+  k.box(x, 0.077, -0.382, 1.1, 0.09, 0.794, 'honedStone:#897561')
+  k.box(x, 3.103, -0.37, 1.1, 0.151, 0.835, paint)
+  k.box(x, 2.519, -0.352, 1.04, 0.087, 0.81, paint)
+  k.box(x, 2.797, -0.72, 1, 0.478, 0.008, pane)
+  k.box(x, 2.797, -0.72, 0.036, 0.478, 0.055, shaded)
+  k.box(x, 1.721, -0.72, 0.79, 1.34, 0.008, pane)
+  k.box(x, 2.404, -0.72, 0.94, 0.143, 0.07, paint)
+  k.box(x, 0.601, -0.72, 0.94, 0.97, 0.07, paint)
+  k.box(x - 0.47, 0.99, -0.293, 0.026, 0.079, 0.231, iron)
   for (const s of [-1, 1]) {
     const jamb = x + s * 0.541
     k.box(jamb, 1.65, 0.095, 0.129, 3.08, 0.163, shaded)
@@ -162,26 +173,38 @@ function salon(k: Kit, x: number) {
     k.box(jamb - s * 0.074, 1.309, 0.083, 0.024, 2.368, 0.115, '#686960')
     k.box(jamb - s * 0.076, 2.798, 0.096, 0.032, 0.48, 0.074, '#8d8d82')
     k.box(jamb, 0.252, 0.117, 0.158, 0.28, 0.168, shaded)
-    panel(k, x + s * 0.45, 1.731, 0.034, 0.064, 1.62, leaf)
-    const u = x + s * 0.24
-    panel(k, u, 0.519, 0.02, 0.48, 0.814, leaf, 0.58, 0.88)
-    panel(k, u, 0.502, 0.028, 0.333, 0.562, '#716e65')
-    panel(k, u, 0.496, 0.035, 0.309, 0.537, leaf, 0.63, 0.78)
+    k.box(x + s * 0.526, 1.58, -0.39, 0.103, 2.94, 0.824, paint)
+    k.box(x + s * 0.433, 1.3, -0.72, 0.113, 2.37, 0.072, paint)
+    const u = x + s * 0.201
+    for (const side of [-1, 1]) {
+      k.box(u, 0.59, -0.72 + side * 0.036, 0.331, 0.677, 0.009, shaded)
+      k.box(u, 0.59, -0.72 + side * 0.041, 0.297, 0.646, 0.012, paint)
+    }
   }
-  k.box(x, 1.7, 0.035, 0.036, 1.568, 0.032, leaf)
-  k.box(x, 0.946, 0.034, 0.877, 0.073, 0.039, leaf)
-  // The return on the west carries a narrow inset panel and dark mail slot.
-  k.box(x - 0.401, 1.294, 0.074, 0.117, 2.351, 0.047, '#aaa99e')
-  k.box(x - 0.353, 1.294, 0.104, 0.021, 2.351, 0.027, shaded)
-  panel(k, x - 0.408, 1.732, 0.102, 0.074, 1.392, 'glass:#303332')
-  panel(k, x - 0.408, 0.52, 0.102, 0.074, 0.581, '#77786d')
-  k.box(x - 0.406, 0.939, 0.112, 0.087, 0.094, 0.023, iron)
-  const brass = 'metal:#a3834d'
-  k.box(x + 0.346, 0.95, 0.062, 0.111, 0.056, 0.018, brass)
-  panel(k, x + 0.346, 0.95, 0.075, 0.092, 0.035, '#34322b')
-  k.cyl(x + 0.346, 0.853, 0.047, 0.044, 0.044, 0.026, iron, 10, Math.PI / 2)
-  k.cyl(x + 0.346, 0.853, 0.079, 0.021, 0.021, 0.055, brass, 8, Math.PI / 2)
-  k.ball(x + 0.346, 0.853, 0.111, 0.034, 0.034, 0.033, brass)
+  for (const side of [-1, 1]) {
+    k.cyl(x + 0.399, 0.982, -0.72 + side * 0.063, 0.024, 0.024, 0.067, brass, 8, Math.PI / 2)
+    k.ball(x + 0.399, 0.982, -0.72 + side * 0.104, 0.037, 0.037, 0.037, brass)
+  }
+  // Frosted initials follow the view out photographed from the salon.
+  k.sign(x, 1.92, -0.711, 0.303, 0.24, 'PH', 'transparent', paint, 0, {
+    height: 0.86,
+    font: 'Georgia',
+    border: false,
+  })
+  for (let i = 0; i < 20; i++) {
+    const a = (i * Math.PI) / 10,
+      b = ((i + 1) * Math.PI) / 10
+    stroke(
+      k,
+      x + 0.191 * Math.cos(a),
+      1.92 + 0.191 * Math.sin(a),
+      x + 0.191 * Math.cos(b),
+      1.92 + 0.191 * Math.sin(b),
+      -0.711,
+      0.012,
+      paint
+    )
+  }
   k.box(x, 2.525, 0.098, 0.985, 0.094, 0.142, paint)
   k.box(x, 3.107, 0.099, 1.21, 0.166, 0.155, shaded)
   for (const y of [2.558, 3.032]) k.box(x, y, 0.172, 0.957, 0.021, 0.043, paint)
@@ -285,6 +308,7 @@ export function benetNine(k: Kit, w: number) {
   block(k, mid, 9.57, 9.664, w, 0.154, 0.249, drip, true)
   block(k, mid, 9.57, 9.592, w, 0.238, 0.257, limestone('#785e46'))
   block(k, mid, 10.276, 10.36, w, 0, 0.238, limestone('#967f64'), true)
+  helliarRoom(k, w)
   salon(k, mid)
   fittings(k, w)
 }

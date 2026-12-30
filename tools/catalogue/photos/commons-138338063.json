@@ -322,6 +322,79 @@
           "at": "2026-12-28T21:04:00.898Z"
         }
       ]
+    },
+    "shop-windows-04/ittou": {
+      "name": "Ittou Noodle Bar, 9A King’s Parade",
+      "targets": [
+        "w134519860"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Only the entrance passage and stair head at 9A are represented. The same photograph also covers the neighbouring display at No. 9.",
+      "camera": {
+        "pos": [5.45,-39.4],
+        "view": [16.3907,-38.2597],
+        "heading": 95.95019812522918,
+        "pitch": 0.243,
+        "vfov": 53.63979190140828,
+        "zoom": 1.5177394388106653,
+        "viewSize": [640,962],
+        "eyeY": 6.5801
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8317957ce69fdf2f0a59ce93bc7eb503f362d66e6455c0f8e32bceac6b86d6aa",
+          "absoluteEye": 6.5801,
+          "at": "2026-12-30T21:39:53.581Z"
+        },
+        {
+          "version": "after",
+          "sha256": "99389e1186b2f3b167669ae7f2e7e7956072581345636c9008ca488d94ff8d74",
+          "absoluteEye": 6.5801,
+          "at": "2026-12-30T21:44:14.434Z"
+        }
+      ],
+      "review": {
+        "observation": "The narrow white panelled door, open grille above it and red sign follow the same photograph. The covered approach and turn toward the basement stairs are inferred from visitor accounts."
+      }
+    },
+    "shop-windows-04/wilfreds": {
+      "name": "Wilfreds of Cambridge, 9 King’s Parade",
+      "targets": [
+        "w134519860"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [5.45,-39.4],
+        "view": [16.3907,-38.2597],
+        "heading": 95.95019812522918,
+        "pitch": 0.243,
+        "vfov": 53.63979190140828,
+        "zoom": 1.5177394388106653,
+        "viewSize": [640,962],
+        "eyeY": 6.5801
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8317957ce69fdf2f0a59ce93bc7eb503f362d66e6455c0f8e32bceac6b86d6aa",
+          "absoluteEye": 6.5801,
+          "at": "2026-12-30T21:39:56.120Z"
+        },
+        {
+          "version": "after",
+          "sha256": "99389e1186b2f3b167669ae7f2e7e7956072581345636c9008ca488d94ff8d74",
+          "absoluteEye": 6.5801,
+          "at": "2026-12-30T21:44:17.281Z"
+        }
+      ],
+      "review": {
+        "observation": "Whn64’s photo shows the twin arches, sweets, bunting, souvenir bags and recessed green door before the Kiltane refit. The counter, shelf runs and room depth are estimated."
+      }
     }
   }
 }

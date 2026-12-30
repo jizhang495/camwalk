@@ -5,7 +5,7 @@ import { panel, sheet } from './blocks/botolphMasonry'
 import { aesopRoom } from './trinityAesop'
 import { outfitters } from './trinityOutfitters'
 import { westDormer, westLoops, westSills, westWindows } from './trinityWestWindows'
-import { shadedReveal, shopReveal } from './trinityReveal'
+import { shopReveal } from './trinityReveal'
 import { length, yawOf } from './streetPlan'
 
 // 35–37 Trinity Street is one surveyed shell, with three tenancies running
@@ -128,16 +128,7 @@ export function cornerTrim(k: Kit, w: number, h: number, top: number, z: number)
   }
   const timber = '#c6c7c6',
     shade = '#a8a8a6'
-  // Recess the door and darken the returns gradually towards the back.
   const x = cornerDoor * w
-  shadedReveal(k, x, [w * 0.074, 0.052], [w * 0.093, 0.275], 2.329, timber, 0.32)
-  k.box(x, 0.019, 0.172, w * 0.186, 0.098, 0.289, 'portland:#b7a28c')
-  for (const s of [-1, 1]) {
-    k.box(x + s * w * 0.073, 1.19, 0.061, 0.038, 2.271, 0.053, shade)
-    k.box(x + s * 0.284, 0.069, 0.167, 0.007, 0.005, 0.265, '#817265')
-  }
-  k.box(x, 1.938, 0.063, w * 0.147, 0.046, 0.045, timber)
-  k.cyl(x + 0.321, 1.133, 0.11, 0.014, 0.014, 0.428, black, 8)
   // End boards close the narrow gaps to the two neighbouring walls.
   k.box(0.0055 * w, 1.475, 0.029, 0.011 * w, 2.95, 0.07, timber)
   k.box(0.996 * w, 1.475, 0.071, 0.008 * w, 2.95, 0.151, timber)

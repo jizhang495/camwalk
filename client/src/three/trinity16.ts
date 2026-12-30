@@ -1,6 +1,6 @@
 import { masonry, opening, panel, sheet, stroke, type Opening, type Point } from './blocks/botolphMasonry'
 import type { Kit } from './kit'
-import { shadedReveal } from './trinityReveal'
+import { brasserie } from './trinity16Room'
 
 // 16 and 16A Trinity Street, w1288648581. Magnus Manske, Commons
 // 16_And_16A,_Trinity_Street.jpg, 27 August 2016. The photograph predates
@@ -11,9 +11,8 @@ const brick = 'stock:#e3d3ba:#b8aa91:0.88',
   white = '#efece4',
   iron = 'metal:#302e2b',
   brass = 'metal:#dbb56e',
-  mint = '#acc9b3',
-  trim = '#72987e',
-  base = '#193932',
+  mint = '#90aaa4',
+  trim = '#547473',
   glass = 'plateGlass:#98a4aa'
 
 // The upper ends of successive uprights bend back down to the next one.
@@ -228,24 +227,19 @@ function roundel(k: Kit, x: number, y: number, z: number, r: number, band: numbe
   for (let i = 0; i < 20; i++) sheet(k, at(i, r), at(i + 1, r), at(i + 1, r - band), at(i, r - band), tint)
 }
 
+// One Two Culinary Stew, 28 March 2018. The front has three large
+// fixed lights and two glass quadrants returning to the recessed pair.
 const fan = 2.676,
   fascia = 3.195,
   sill = 0.685
-// A continuous reflected elevation across the fixed lights and door.
-// Use the approximate width of the lane and keep the camera free to move.
-function reflection(k: Kit, l: number, r: number, y: number, top: number, z: number) {
-  const a: [number, number] = [l - 0.75, 6.36],
-    b: [number, number] = [r - 0.75, 6.36],
-    tint = 'streetWindow:#82644b'
-  k.tri([l, y, z], [r, y, z], [r, top, z], tint, [a, b, b], [0.41, 0.66, 0.92])
-  k.tri([l, y, z], [r, top, z], [l, top, z], tint, [a, b, a], [0.41, 0.92, 0.71])
-}
+const bend = 0.666,
+  doorZ = -0.458
 
 function fanlight(k: Kit, l: number, r: number, z: number, count: number) {
   const y = (fan + fascia) / 2,
     step = (r - l) / count
-  reflection(k, l, r, fan, fascia, z - 0.024)
-  for (const h of [fan, fascia]) k.box((l + r) / 2, h, z, r - l, 0.062, 0.042, mint)
+  panel(k, (l + r) / 2, y, z - 0.021, r - l, fascia - fan, glass)
+  for (const h of [fan, fascia]) k.box((l + r) / 2, h, z, r - l, 0.062, 0.052, mint)
   for (let i = 0; i < count; i++) {
     const u = l + (i + 0.5) * step
     const radius = Math.min(0.243, step / 2)
@@ -254,210 +248,159 @@ function fanlight(k: Kit, l: number, r: number, z: number, count: number) {
   }
 }
 
-// Small framed studies of oars in the rooms behind the banquettes.
-// The launch review mentions local rowing artwork and coloured leather.
-function prints(k: Kit, x: number, index: number) {
-  const u = x + (index === 2 ? 0.26 : -0.26),
-    y = index === 1 ? 1.844 : 1.736
-  k.box(u, y, 0.026, 0.56, 0.778, 0.022, brass)
-  panel(k, u, y, 0.039, 0.522, 0.734, '!#c4ad77', 0.31, 0.76)
-  panel(k, u, y, 0.041, 0.444, 0.647, ['!#254343', '!#824631', '!#344559'][index], 0.54, 0.93)
-  for (const side of [-1, 1]) {
-    const t = u + side * 0.105
-    stroke(k, u - side * 0.139, y - 0.26, t, y + 0.156, 0.043, 0.015, '!#b8a574')
-    stroke(
-      k,
-      t - side * 0.023,
-      y + 0.108,
-      t + side * 0.059,
-      y + 0.253,
-      0.045,
-      0.081,
-      side > 0 ? '!#bb7545' : '!#cfb06a'
-    )
-  }
+function lettering(k: Kit) {
+  const gold = '#ffe0a1'
+  for (const [i, text] of ['THE IVY', 'CAMBRIDGE', 'BRASSERIE'].entries())
+    k.sign(0, [1.693, 1.519, 1.424][i], 0, 0.574, i ? 0.093 : 0.127, text, 'transparent', gold, 0, {
+      font: 'Arial',
+      tracking: 0.16,
+      height: 0.84,
+      weight: i ? 500 : 700,
+      border: false,
+    })
+  for (const y of [1.348, 1.597]) panel(k, 0, y, 0, 0.642, 0.007, brass)
+  for (const x of [-0.321, 0.321]) panel(k, x, 1.472, 0, 0.007, 0.249, brass)
 }
 
-// Compress furnishings into the 128 mm between the solid wall and glass.
-function table(k: Kit, x: number, index: number) {
-  const seat = ['#44867a', '#ad773a', '#426680'][index]
-  k.box(x, 0.937, 0.041, 1.203, 0.464, 0.044, '#223d36')
-  for (let i = -3; i <= 3; i++) panel(k, x + i * 0.167, 0.93, 0.065, 0.157, 0.419, seat, 0.43, 1.41)
-  k.box(x, 1.155, 0.053, 1.217, 0.026, 0.041, brass)
-  const u = x + (index === 1 ? 0.078 : -0.046)
-  k.box(u, 0.812, 0.079, 0.854, 0.133, 0.085, '#d6c8b1')
-  k.box(u, 0.882, 0.079, 0.869, 0.022, 0.086, '#fff2d4')
-  for (let i = -3; i <= 3; i++) panel(k, u + 0.111 * i, 0.809, 0.122, 0.031, 0.124, '#bcaa8f', 0.65, 1.03)
-  for (const s of [-1, 1]) {
-    const v = u + s * 0.302
-    k.cyl(v, 0.95, 0.089, 0.004, 0.004, 0.111, '#ddd8c2', 6)
-    k.cyl(v, 1.025, 0.089, 0.028, 0.028, 0.065, 'glass:#90867a', 8)
-    k.box(v, 0.902, 0.087, 0.19, 0.015, 0.059, white)
-    k.tri([v - 0.092, 0.91, 0.112], [v + 0.03, 0.91, 0.112], [v - 0.03, 1.027, 0.112], '#f2e8cb')
-  }
-  k.cyl(u, 1.067, 0.081, 0.012, 0.012, 0.347, brass, 8)
-  k.box(u, 0.905, 0.081, 0.127, 0.024, 0.059, brass)
-  const fold = (i: number, y: number, r: number): Point => [u + (i / 6 - 1) * r, y, 0.105 + (i % 2) * 0.012]
-  for (let i = 0; i < 12; i++)
-    sheet(
-      k,
-      fold(i, 1.178, 0.142),
-      fold(i + 1, 1.178, 0.142),
-      fold(i + 1, 1.356, 0.093),
-      fold(i, 1.356, 0.093),
-      i % 2 ? '!#ffdf9f' : '!#edb866',
-      1.29,
-      0.58
-    )
-  k.box(u, 1.176, 0.113, 0.288, 0.009, 0.016, brass)
-  const lamp = x + (index === 2 ? -0.253 : 0.258)
-  k.box(lamp, 2.41, 0.058, 0.015, 0.523, 0.022, brass)
-  for (const [y, width] of [
-    [2.251, 0.129],
-    [2.197, 0.181],
-    [2.048, 0.124],
-  ])
-    k.box(lamp, y, 0.067, width, 0.033, 0.091, brass)
-  k.ball(lamp, 2.126, 0.066, 0.119, 0.14, 0.05, '!#f6d78e')
-  panel(k, lamp, 2.107, 0.117, 0.224, 0.013, '#9b683a')
-}
-
-function windowBay(k: Kit, l: number, r: number, index: number) {
+function windowBay(k: Kit, l: number, r: number) {
   const x = (l + r) / 2,
     w = r - l
-  k.box(x, 0.309, 0.061, w, 0.723, 0.147, base)
-  for (const y of [0.085, 0.151, 0.591]) k.box(x, y, 0.137, w, 0.023, 0.035, '#343634')
-  roundel(k, x, 0.371, 0.147, 0.178, 0.024, '#41423f')
-  for (const s of [-1, 1]) {
-    panel(k, x + s * (w / 4 + 0.081), 0.376, 0.137, w / 2 - 0.271, 0.318, '#161919')
-    k.box(x + s * (w / 2 - 0.041), 1.686, 0.057, 0.076, 1.968, 0.062, '#5e4231')
-  }
+  k.box(x, 0.309, 0.061, w, 0.723, 0.147, mint)
+  k.box(x, 0.346, 0.143, w - 0.126, 0.446, 0.029, trim)
+  k.box(x, 0.346, 0.154, w - 0.166, 0.406, 0.029, mint)
   k.box(x, sill, 0.089, w, 0.059, 0.165, mint)
-  panel(k, x, (sill + fan) / 2, 0.013, w, fan - sill, '!#794b32', 0.106, 0.386)
-  for (const y of [1.292, 2.347, 2.477, 2.593]) {
-    k.box(x, y, 0.031, w, 0.067, 0.031, '#573324')
-    panel(k, x, y - 0.034, 0.048, w, 0.011, '!#b98044')
-  }
-  for (const s of [-1, 1]) {
-    const edge = x + s * (w / 2 - 0.072)
-    panel(k, edge, 1.695, 0.089, 0.017, 1.944, '!#ba8b54', 0.31, 0.89)
-    k.box(edge, 2.469, 0.087, 0.13, 0.157, 0.056, '#704a30')
-  }
-  for (let i = 0; i < 5; i++)
-    panel(
-      k,
-      x + (index === 2 ? 1 : -1) * (w / 2 - 0.128 - 0.044 * i),
-      1.909,
-      0.034,
-      0.046,
-      1.487,
-      i % 2 ? '#553431' : '#864e3c',
-      0.44,
-      0.92
-    )
-  prints(k, x, index)
-  table(k, x, index)
   panel(k, x, (sill + fan) / 2, 0.128, w, fan - sill, glass)
-  fanlight(k, l, r, 0.147, 3)
+  fanlight(k, l, r, 0.149, 3)
 }
 
-// A quarter-ellipse meets each door jamb. The same curve defines the
-// foot, sill, plate and head so there is no daylight between separate bays.
 function curvedReturn(k: Kit, x: number, s: number) {
   const corner = (i: number, h: number, offset: number): Point => {
-    const a = ((s > 0 ? i : 7 - i) * Math.PI) / 14
-    return [x + s * 0.421 * Math.sin(a), h, 0.049 + 0.079 * Math.cos(a) + offset]
+    const a = ((s > 0 ? i : 8 - i) * Math.PI) / 16
+    return [x + s * (bend + offset) * Math.sin(a), h, doorZ + (0.128 - doorZ + offset) * Math.cos(a)]
   }
-  const strip = (low: number, high: number, z: number, tint: string) => {
-    for (let i = 0; i < 7; i++)
-      sheet(k, corner(i, low, z), corner(i + 1, low, z), corner(i + 1, high, z), corner(i, high, z), tint)
+  const strip = (low: number, high: number, offset: number, tint: string) => {
+    for (let i = 0; i < 8; i++)
+      sheet(
+        k,
+        corner(i, low, offset),
+        corner(i + 1, low, offset),
+        corner(i + 1, high, offset),
+        corner(i, high, offset),
+        tint
+      )
   }
-  panel(k, x + s * 0.211, 1.574, 0.016, 0.422, 3.242, '#443326', 0.23, 0.81)
-  strip(-0.036, sill, 0.004, base)
+  for (let i = 0; i < 8; i++)
+    k.tri([x, 0.258, doorZ], corner(i, 0.258, 0), corner(i + 1, 0.258, 0), 'honedStone:#ffefd7')
+  strip(-0.064, sill, 0, mint)
+  strip(0.076, 0.11, 0.018, trim)
   strip(sill - 0.03, sill + 0.03, 0.025, mint)
   strip(sill, fascia, 0, glass)
-  strip(fan - 0.031, fan + 0.031, 0.015, mint)
-  strip(fascia - 0.031, fascia + 0.031, 0.015, mint)
-  // Brass edging and a narrow fluted return towards the door.
-  for (let i = 1; i <= 4; i++) {
-    const u = x + s * (0.038 + i * 0.065)
-    panel(k, u, 1.688, 0.036, 0.04, 1.976, i % 2 ? '#643a21' : '#956033', 0.34, 0.91)
-    panel(k, u, 1.688, 0.039, 0.006, 1.976, '!#dda35b', 0.42, 0.74)
-  }
-  for (const y of [sill + 0.032, fan - 0.04]) strip(y, y + 0.011, 0.021, brass)
+  for (const y of [fan, fascia]) strip(y - 0.031, y + 0.031, 0.015, mint)
+  // Place the gold lettering tangent to the curved pane.
+  k.at(x + s * 0.34, 0, 0.055, s * 0.472, () => lettering(k))
 }
 
-// Coloured diamonds are set in the street-reflecting clear glass.
+// A fine diagonal mesh covers clear plate, with occasional coloured lights.
 function harlequin(k: Kit, x: number, w: number) {
-  const a = w / 4,
-    b = 0.247
-  reflection(k, x - 2 * a, x + 2 * a, 0.606, 2.656, 0.027)
-  for (let i = 0; i < 4; i++) {
-    const y = 0.867 + 2 * b * i
-    for (const s of [-1, 1]) {
-      const u = x + s * a
-      const corners: Point[] = [
-        [u - a, y, 0.034],
-        [u, y - b, 0.034],
-        [u + a, y, 0.034],
-        [u, y + b, 0.034],
-      ]
-      const tone = ['#6c845c', '#ae8146', '#3b7266', '#765443'][(i + s + 1) % 4]
-      sheet(k, corners[0], corners[1], corners[2], corners[3], tone, 0.32, 0.78)
-      for (let j = 0; j < 4; j++) {
-        const p = corners[j],
-          q = corners[(j + 1) % 4]
-        stroke(k, p[0], p[1], q[0], q[1], 0.039, 0.016, iron)
-      }
+  const h = 1.856,
+    lo = 0.734,
+    dx = w / 7,
+    dy = h / 13
+  panel(k, x, lo + h / 2, 0, w, h, glass)
+  for (const s of [-1, 1]) {
+    const u = (i: number) => x + s * (i * dx - w / 2)
+    for (let i = -12; i < 7; i++) {
+      const a = Math.max(0, -i),
+        b = Math.min(13, 7 - i)
+      stroke(k, u(i + a), lo + dy * a, u(i + b), lo + dy * b, 0.004, 0.006, '#b8ad92')
     }
   }
+  const tints = ['#234168', '#87302a', '#37735e', '#c78c38']
+  for (let j = 0; j < 4; j++)
+    for (let i = 0; i < 3; i++) {
+      const u = x + (i * 2 - 2 + (j % 2)) * dx,
+        y = lo + (12 - j * 2) * dy
+      sheet(
+        k,
+        [u - dx / 2, y, 0.002],
+        [u, y - dy / 2, 0.002],
+        [u + dx / 2, y, 0.002],
+        [u, y + dy / 2, 0.002],
+        tints[(j + i * 3) % 4]
+      )
+    }
 }
 
 function doorway(k: Kit, l: number, r: number) {
   const x = (l + r) / 2,
     w = r - l
-  shadedReveal(k, x, [w / 2 - 0.069, 0.012], [w / 2, 0.111], fascia, trim, 0.46)
-  panel(k, x, (fascia + 0.221) / 2, 0.014, w - 0.128, fascia - 0.221, '#2d2421')
   for (const s of [-1, 1]) {
-    const a = x + (s * (w - 0.138)) / 4
-    harlequin(k, a, w / 2 - 0.142)
-    const jamb = x + s * (w / 2 - 0.087)
-    k.box(jamb, 1.466, 0.072, 0.069, 2.416, 0.077, trim)
-    k.box(jamb, 1.466, 0.114, 0.032, 2.416, 0.014, mint)
-    for (const y of [0.451, 2.483]) k.box(jamb, y, 0.097, 0.086, 0.123, 0.085, mint)
-    k.box(x + s * 0.036, 1.456, 0.048, 0.071, 2.408, 0.049, trim)
-    k.box(x + s * 0.039, 1.456, 0.079, 0.041, 2.394, 0.022, mint)
-    k.box(a, 0.428, 0.048, w / 2 - 0.155, 0.286, 0.031, base)
-    panel(k, a, 0.43, 0.066, w / 2 - 0.251, 0.193, trim, 0.39, 0.91)
-    for (const y of [0.305, 0.581, 2.629]) k.box(a, y, 0.059, w / 2 - 0.128, 0.056, 0.049, mint)
-    const pull = x + s * 0.123
-    k.box(pull, 1.374, 0.045, 0.078, 0.702, 0.017, '#846334')
-    k.cyl(pull, 1.374, 0.099, 0.015, 0.015, 0.59, brass, 8)
-    panel(k, pull + 0.006, 1.374, 0.115, 0.006, 0.58, '!#e3b96f')
-    for (const y of [1.107, 1.645]) k.box(pull, y, 0.065, 0.03, 0.03, 0.078, brass)
+    const a = x + (s * w) / 4
+    harlequin(k, a, w / 2 - 0.084)
+    for (const edge of [-1, 1]) k.box(a + edge * (w / 4 - 0.023), 1.471, 0, 0.049, 2.42, 0.064, mint)
+    k.box(a, 0.5, 0, w / 2, 0.481, 0.06, mint)
+    k.box(a, 0.517, 0.034, w / 2 - 0.17, 0.236, 0.014, trim)
+    k.box(a, 0.517, 0.042, w / 2 - 0.205, 0.201, 0.014, mint)
+    k.box(a, 0.335, 0.035, w / 2 - 0.016, 0.143, 0.024, brass)
+    k.box(a, 2.632, 0, w / 2, 0.093, 0.063, mint)
+    if (s > 0) k.box(a, 0.683, 0.04, 0.261, 0.061, 0.025, brass)
+    const pull = x + s * 0.082
+    k.box(pull, 1.347, 0, 0.147, 0.477, 0.047, brass)
+    for (const side of [-1, 1]) {
+      k.cyl(pull, 1.347, side * 0.086, 0.013, 0.013, 0.441, brass, 8)
+      for (const y of [1.144, 1.55]) k.box(pull, y, side * 0.05, 0.027, 0.03, 0.076, brass)
+    }
   }
-  // The photographed steps are represented within the existing threshold.
-  k.box(x, 0.039, 0.087, w + 0.393, 0.164, 0.195, 'honedStone:#615d59')
-  k.box(x, 0.183, 0.055, w + 0.092, 0.124, 0.128, 'honedStone:#827870')
-  k.box(x, 0.251, 0.072, w - 0.129, 0.014, 0.094, 'grate:#373534')
-  k.box(x, 2.716, 0.092, w, 0.044, 0.081, trim)
-  fanlight(k, l, r, 0.062, 4)
+  fanlight(k, l, r, 0.021, 4)
+  for (const u of [-0.472, 0, 0.472]) k.cyl(x + u, 3.196, 0.323, 0.029, 0.029, 0.025, '!#ffe2a8', 8)
+}
+
+// The sign over the menu faces up and down Trinity Street.
+function menu(k: Kit, x: number) {
+  k.box(x, 1.366, 0.223, 0.406, 0.721, 0.119, iron)
+  for (const y of [1.22, 1.502]) {
+    panel(k, x, y, 0.286, 0.311, 0.245, '#eee0c7')
+    for (let i = 0; i < 5; i++) panel(k, x, y + 0.061 - i * 0.032, 0.288, i ? 0.205 : 0.12, 0.006, '#65554d')
+  }
+  k.box(x, 3.535, 0.565, 0.04, 0.038, 0.96, iron)
+  for (const z of [0.407, 0.913]) k.box(x, 3.424, z, 0.026, 0.206, 0.026, iron)
+  k.box(x, 3.054, 0.661, 0.067, 0.551, 0.765, trim)
+  for (const s of [-1, 1]) {
+    k.at(x + s * 0.039, 1.53, 0.661, (s * Math.PI) / 2, () => lettering(k))
+  }
+}
+
+function steps(k: Kit, x: number) {
+  k.box(x, 0.032, -0.139, 2.476, 0.176, 0.696, 'honedStone:#342e30')
+  k.box(x, 0.189, -0.242, 2.178, 0.138, 0.496, 'honedStone:#3c3739')
+  for (let j = 0; j < 3; j++)
+    for (let i = 0; i < 12; i++) {
+      const u = x + (i - 5.5 + (j % 2) * 0.5) * 0.144,
+        z = -0.339 + j * 0.12
+      sheet(k, [u - 0.072, 0.261, z], [u, 0.261, z + 0.06], [u + 0.072, 0.261, z], [u, 0.261, z - 0.06], white)
+    }
 }
 
 export function trinity16(k: Kit, w: number, top: number) {
   upper(k, w, top)
   const l = 0.446,
     r = w - 0.541,
-    a = 3.379,
-    b = 6.054
-  windowBay(k, l, 1.908, 0)
-  windowBay(k, 1.908, a, 1)
-  windowBay(k, b, r, 2)
+    a = 3.12,
+    b = 6.31,
+    middle = (a + b) / 2
+  windowBay(k, l, 1.783)
+  windowBay(k, 1.783, a)
+  windowBay(k, b, r)
+  k.at((l + 1.783) / 2, 0, 0.134, 0, () => lettering(k))
   curvedReturn(k, a, 1)
   curvedReturn(k, b, -1)
-  doorway(k, a + 0.421, b - 0.421)
-  for (const x of [l, 1.908, a, b, r]) k.box(x, 1.943, 0.14, 0.047, 2.519, 0.056, mint)
-  for (const x of [a + 0.421, b - 0.421]) k.box(x, 1.664, 0.065, 0.053, 3.091, 0.05, mint)
+  k.at(0, 0, doorZ, 0, () => doorway(k, a + bend, b - bend))
+  for (const x of [l, 1.783, a, b, r]) k.box(x, 1.943, 0.14, 0.047, 2.519, 0.056, mint)
+  for (const x of [a + bend, b - bend]) k.box(x, 1.728, doorZ, 0.053, 2.971, 0.066, trim)
+  menu(k, (r + w) / 2)
+  steps(k, middle)
+  k.box(middle, 3.262, -0.212, b - a, 0.115, 0.694, trim)
+  brasserie(k)
   for (const [x, width] of [
     [l / 2, l],
     [(r + w) / 2, w - r],
@@ -485,11 +428,24 @@ export function trinity16(k: Kit, w: number, top: number) {
   for (let u = l + 0.036; u < r; u += 0.092) k.box(u, 4.004, 0.164, 0.051, 0.08, 0.058, mint)
   k.box(w / 2, 4.129, 0.125, w, 0.13, 0.277, mint)
   k.box(w / 2, 4.211, 0.138, w, 0.064, 0.317, 'metal:#524d4a')
-  k.sign(w / 2, 3.657, 0.162, 3.354, 0.327, 'THE IVY BRASSERIE', 'transparent', '#926522', 0, {
-    font: 'Georgia',
-    weight: 600,
-    tracking: 0.138,
-    border: false,
-    raised: true,
-  })
+  for (const [i, text] of ['THE IVY', 'BRASSERIE'].entries())
+    k.sign(
+      w / 2 + (i ? 0.822 : -0.827),
+      3.627,
+      0.163,
+      1.556,
+      i ? 0.223 : 0.301,
+      text,
+      'transparent',
+      '#ddb574',
+      0,
+      {
+        font: i ? 'Georgia' : 'Arial',
+        weight: i ? 500 : 700,
+        tracking: 0.24,
+        height: 0.87,
+        border: false,
+        raised: true,
+      }
+    )
 }

@@ -1,0 +1,53 @@
+{
+  "id": "commons-154801177",
+  "url": "https://commons.wikimedia.org/wiki/File:Sidney_St_-_geograph.org.uk_-_6939610.jpg",
+  "page": 154801177,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6939610"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2020-10-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "2cfa2210dc5bd46e903217c6ecb31ab00f1cf7a03380e3e88635bef1e9533734",
+  "repoPath": "client/public/sidney-north/stationer.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-04/ryman": {
+      "name": "Ryman, 53 Sidney Street",
+      "targets": [
+        "w1288648590"
+      ],
+      "cameraBlock": "B500",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [210.97072622115712,-267.43946006935954],
+        "view": [206.00274861908323,-277.2536945553137],
+        "heading": 333.15141085411506,
+        "pitch": 0.04329111733888997,
+        "vfov": 28.168331961662446,
+        "zoom": 3.058433787732884,
+        "viewSize": [960,641],
+        "eyeY": 5.01
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a099194fbe5a0e3215291b4bce47da10a083b026d67d001c4cf2a4dcf1d78134",
+          "absoluteEye": 5.01,
+          "at": "2026-12-30T21:47:27.548Z"
+        },
+        {
+          "version": "after",
+          "sha256": "74f7ef486dba577637362c5998a2a36ffc39b44c168a297c58c5df53ee5d2a6b",
+          "absoluteEye": 5.01,
+          "at": "2026-12-30T21:48:17.512Z"
+        }
+      ],
+      "review": {
+        "observation": "The October 2020 view from across Sidney Street shows the two display windows, entrance inset, narrow red post and projecting sign beyond the former Trailfinders. The pair of doors, recess depth, stock and print counter are estimates."
+      }
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { book } from './blocks/pressDisplay'
 import { BookPrints } from './blocks/pressPrints'
 import { bevel, ellipse } from './regional/millPanels'
 import { windowGlass } from './wallPanel'
+import { meditationRoom } from './ParadeRooms'
 
 // No. 6 King's Parade, w134519870. Whn64, 30 September 2023, parade-photo/6.jpg.
 // The left jamb is shared with Indelibly. No. 5 keeps the rest of this footprint.
@@ -228,25 +229,13 @@ function display(k: Kit, w: number) {
     [wide, w * 0.436],
     [w * 0.133, w * 0.13],
   ]) {
-    // Dark reflective backing behind the stock. The narrow left window
-    // catches more light and the return of the case shows at either side.
-    panel(k, x, 1.624, 0.024, width, 2.079, x === wide ? 'glass:#302b27' : 'glass:#625950', 0.86, 0.42)
+    // Return the sill into the room. The only glass is in ParadeShops.
+    const sill = x === wide ? 0.67 : 0.631
+    k.box(x, sill - 0.233, -0.199, width, 0.452, 0.45, '#c1a975')
+    k.box(x, sill, -0.187, width, 0.039, 0.464, '#ddc8a1')
     k.box(x, 2.569, 0.072, width, 0.082, 0.124, '#594231')
     k.box(x, 2.519, 0.061, width - 0.083, 0.016, 0.046, '!#dfc285')
-    for (const s of [-1, 1]) {
-      k.box(x + s * (width / 2 - 0.054), 1.618, 0.078, 0.058, 1.967, 0.106, '#644938')
-      const edge = x + s * (width / 2 - 0.273)
-      panel(k, edge, 1.57, 0.031, 0.382, 1.816, '#5f493a', 0.63, 0.23)
-      for (const y of [1.072, 1.483, 1.894, 2.305]) {
-        panel(k, edge, y, 0.047, 0.391, 0.024, '#957b60', 0.77)
-        if (y > 2) continue
-        for (let j = 0; j < 4; j++) {
-          const height = 0.19 + 0.086 * Math.sin(3 * y + j * 2)
-          const spine = j % 2 ? '#515952' : '#855c42'
-          panel(k, edge + (j - 1.5) * 0.075, y + height / 2, 0.042, 0.066, height, spine, 0.52)
-        }
-      }
-    }
+    for (const s of [-1, 1]) k.box(x + s * (width / 2 - 0.054), 1.618, 0.004, 0.058, 1.967, 0.254, '#644938')
   }
   // Small spotlights across the top and two offset rows of cards.
   for (let i = -3; i <= 3; i++) {
@@ -308,17 +297,23 @@ function entrance(k: Kit, w: number) {
   const x = w * 0.88,
     span = w * 0.116
   // The shared entrance already supplies both steps, the jambs and pull.
-  k.box(x, 1.224, 0.043, span, 2.056, 0.059, yellow)
+  const glass = 'plateGlass:#acaeaa'
+  k.box(x, 0.695, 0.043, span, 0.999, 0.059, yellow)
+  k.box(x, 2.17, 0.043, span, 0.155, 0.059, yellow)
+  for (const s of [-1, 1])
+    k.box(x + (s * (span + 0.661)) / 4, 1.645, 0.043, (span - 0.661) / 2, 0.901, 0.059, yellow)
   for (const s of [-1, 1]) {
     const centre = x + s * 0.183
     bevel(k, centre, 0.593, 0.099, 0.309, 0.558, 0.036, 0.024, shade)
     panel(k, centre, 0.593, 0.079, 0.237, 0.487, '#d9b568')
   }
-  k.box(x, 1.645, 0.082, 0.661, 0.901, 0.036, 'glass:#574c40')
+  k.box(x, 1.645, 0.041, 0.661, 0.901, 0.009, glass)
+  k.box(x - 0.291, 1.11, -0.033, 0.156, 0.03, 0.1, 'metal:#966c4a')
   for (const s of [-1, 1]) k.box(x + s * 0.34, 1.64, 0.1, 0.031, 0.935, 0.038, highlight)
   k.box(x, 1.052, 0.098, 0.343, 0.098, 0.067, 'metal:#815641')
   panel(k, x, 1.059, 0.134, 0.304, 0.039, '#332224')
-  panel(k, x, 2.477, 0.068, span - 0.076, 0.362, 'glass:#645646')
+  k.box(x, 2.48, 0.051, span - 0.076, 0.382, 0.009, glass)
+  for (const s of [-1, 1]) k.box(x + s * (span / 2 - 0.021), 2.48, 0.06, 0.049, 0.392, 0.088, yellow)
   k.sign(x, 2.48, 0.084, 0.147, 0.206, '6', 'transparent', pale, 0, { weight: 500, height: 0.94 })
   panel(k, x, 1.404, 0.111, 0.145, 0.211, '#e4bc61')
   for (let i = 0; i < 3; i++) panel(k, x, 1.442 - 0.039 * i, 0.115, 0.11, 0.017, '#854d26')
@@ -356,7 +351,7 @@ function blade(k: Kit, x: number) {
 // layer over the stock. The fluted jambs return to the next shop at each end.
 function shopfront(k: Kit, w: number) {
   const mid = w / 2
-  panel(k, mid, 1.713, 0.012, w, 3.426, shade)
+  k.box(mid, 2.703, 0.009, w, 0.09, 0.136, shade)
   k.box(w * 0.411, 0.304, 0.092, w * 0.822, 0.603, 0.157, yellow)
   for (const [a, b] of [
     [0.068, 0.198],
@@ -442,5 +437,6 @@ function shopfront(k: Kit, w: number) {
 
 export function innerSpace(k: Kit, w: number) {
   upper(k, w)
+  meditationRoom(k, w)
   shopfront(k, w)
 }

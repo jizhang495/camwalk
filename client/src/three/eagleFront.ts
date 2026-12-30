@@ -1,5 +1,6 @@
 import { masonry, opening, type Opening, panel, sash, sheet, stroke, trim } from './blocks/botolphMasonry'
 import { eagleDoor, eaglePassage, gelatoDoor } from './eaglePlan'
+import { eagleRooms, pubDoor, pubGlass, shieldLights } from './eagleRooms'
 import type { Kit } from './kit'
 
 const stone = 'honedStone:#c8b99e'
@@ -63,7 +64,8 @@ function front(k: Kit, w: number, base: number, doors: Opening[], bays: number[]
 function pubLight(k: Kit, { x, w, sill, head, depth }: Opening) {
   const h = head - sill,
     y = (head + sill) / 2
-  panel(k, x, y, -depth, w, h, 'glass:#2a2524', 0.9, 0.42)
+  panel(k, x, y, -depth, w, h, pubGlass)
+  if (x > eagleDoor.x) shieldLights(k, x, sill, -depth - 0.055)
   for (const s of [-1, 1]) {
     k.box(x + s * (w / 2 - 0.042), y, -depth + 0.04, 0.084, h, 0.087, trim)
     panel(k, x, y + s * (h / 2 - 0.04), -depth + 0.038, w - 0.15, 0.08, trim)
@@ -76,14 +78,14 @@ function pubLight(k: Kit, { x, w, sill, head, depth }: Opening) {
 
 function entrance(k: Kit, o: typeof eagleDoor) {
   k.at(o.x, 0, 0, 0, () => {
-    panel(k, 0, 1.82, -o.depth, o.w, 3.5, '#24110f', 0.53, 0.29)
+    pubDoor(k, o.depth)
     k.box(0, 0.07, -0.22, o.w, 0.15, 0.86, 'honedStone:#7b766c')
     for (const s of [-1, 1]) {
       k.box(0.72 * s, 1.67, 0.028, 0.205, 3.27, 0.146, stone)
       k.box((o.jamb + 0.047) * s, 1.6, -0.193, 0.094, 3.07, 0.412, trim)
       k.box(0.704 * s, 1.66, 0.108, 0.049, 3.3, 0.047, 'honedStone:#978466')
     }
-    k.box(0, 2.969, -0.138, 1.13, 0.536, 0.037, 'glass:#221f1a')
+    panel(k, 0, 2.969, -0.138, 1.13, 0.536, pubGlass)
     k.box(0, 2.67, -0.098, 1.16, 0.082, 0.103, trim)
     k.box(0, 3.393, 0.053, o.w, 0.296, 0.222, 'honedStone:#b7a380')
     k.sign(0, 3.391, 0.167, 1.187, 0.237, 'EAGLE', '#b7a380', '#f5e2ae', 0, {
@@ -145,6 +147,7 @@ export function eagleFront(k: Kit, w: number, base: number) {
     opening(x, x < 4 ? 0.786 : 0.943, 0.841, 2.93, 0.185)
   )
   front(k, w, base, [...lights, door, passage], [0.959, 3.012, 5.014, 7.033, 9.041, 11.061])
+  eagleRooms(k, lights)
   for (const o of lights) pubLight(k, o)
   entrance(k, door)
   coachingPassage(k, passage)

@@ -1,3 +1,4 @@
+import { bathHouseRoom } from './bathHouseRoom'
 import { laneLamp } from './blocks/laneWindows'
 import { sashWindow } from './blocks/sashWindow'
 import type { Kit } from './kit'
@@ -7,7 +8,7 @@ import { panel, windowGlass } from './wallPanel'
 
 // w149032883, 3 Bene’t Street. Txllxt TxllxT's undated View ENE
 // (see the site record) looks past the private gate towards Spalding Hostel.
-// The existing closed shell ends at z = 0. Measure x from the gate.
+// The public threshold is z = 0. Measure x from the gate.
 const both = [-1, 1]
 const iron = 'enamel:#33393a'
 const black = 'enamel:#393530'
@@ -15,6 +16,7 @@ const ivory = '#e9e4d7'
 const sash = '#d4c6a9'
 const brass = 'metal:#b18b4c'
 const face = 0.166
+const pane = 'plateGlass:#82939c'
 // Mottled render under the sills and coping. Keep the plaster's metre
 // repeat across the wall and let the street cast its own shadows.
 const plaster: Coat = { tint: 'plaster:#f1f1ef', gain: 1, scale: 1 }
@@ -39,13 +41,22 @@ function windowBay(k: Kit, { x, w, low, top }: Hole, upper: boolean) {
     y = low + h / 2,
     centre = w * 0.55,
     side = (w - centre) / 2
-  sashWindow(k, x, y, 0.039, centre, h, 3, sash)
+  if (upper) sashWindow(k, x, y, 0.039, centre, h, 3, sash)
+  else {
+    // The centre sash and both sidelights look into the same taproom.
+    k.box(x, y, 0.046, w - 0.06, h - 0.058, 0.006, pane)
+    for (const s of both) {
+      k.box(x + (s * centre) / 6, y, 0.065, 0.024, h, 0.034, sash)
+      k.box(x, y + s * 0.24 * h, 0.066, centre, 0.026, 0.04, sash)
+    }
+    k.box(x, y, 0.074, centre, 0.065, 0.069, sash)
+  }
   for (const s of both) {
     const u = x + (s * (centre + side)) / 2
-    windowGlass(k, u, y, 0.046, side, h, upper ? 3 : 4, !upper)
+    if (upper) windowGlass(k, u, y, 0.046, side, h, 3)
     // Keep the narrow ivory stile clear of the projecting outer case.
     for (const level of [-0.24, 0, 0.24])
-      panel(k, u - s * 0.016, y + h * level, 0.094, side - 0.082, level ? 0.027 : 0.061, sash)
+      k.box(u - s * 0.016, y + h * level, 0.09, side - 0.082, level ? 0.027 : 0.061, 0.025, sash)
     k.box(u + s * (side / 2 - 0.065), y, 0.077, 0.039, h, 0.042, sash)
     k.box(x + (s * centre) / 2, y, 0.095, 0.048, h, 0.068, black)
     k.box(x + (s * w) / 2, y, 0.135, 0.086, h + 0.12, 0.143, black)
@@ -58,13 +69,21 @@ function windowBay(k: Kit, { x, w, low, top }: Hole, upper: boolean) {
 }
 
 function entrance(k: Kit, x: number) {
-  // The shadowed opening is only a shallow lobby. Keep the mapped
-  // approach and the solid door at the back of the stepped surround.
+  // Keep the dark paired lights behind the stepped ivory surround.
   k.box(x, 0.014, 0.132, 1.37, 0.278, 0.26, 'honedStone:#736e63')
-  k.box(x, 1.32, 0.033, 1.287, 2.34, 0.044, '#28241e')
+  const oak = '#302d29'
+  k.box(x, 0.519, -0.167, 1.287, 0.738, 0.069, oak)
+  k.box(x, 1.49, -0.167, 0.182, 1.235, 0.067, oak)
+  k.box(x, 2.133, -0.167, 1.287, 0.09, 0.067, oak)
+  k.box(x, 2.35, -0.167, 1.287, 0.336, 0.069, oak)
   for (const s of both) {
-    k.box(x + s * 0.315, 0.522, 0.058, 0.432, 0.492, 0.022, '#171718')
-    windowGlass(k, x + s * 0.315, 1.49, 0.063, 0.457, 1.217, 5, true, 'glass:#242320')
+    k.box(x + s * 0.315, 0.522, -0.167, 0.432, 0.492, 0.096, '#211f1c')
+    k.box(x + s * 0.315, 1.49, -0.167, 0.457, 1.217, 0.008, pane)
+    k.box(x + s * 0.592, 1.49, -0.167, 0.106, 1.245, 0.068, oak)
+    k.box(x + s * 0.647, 1.301, -0.065, 0.051, 2.321, 0.299, ivory)
+    k.rod(x - 0.05, 0.963, -0.167 + s * 0.117, x - 0.05, 1.213, -0.167 + s * 0.117, 0.017, brass)
+    for (const y of [0.963, 1.213])
+      k.rod(x - 0.05, y, -0.167 + s * 0.03, x - 0.05, y, -0.167 + s * 0.117, 0.017, brass)
     const u = x + s * 0.728
     k.box(u, 1.309, 0.159, 0.186, 2.342, 0.237, ivory)
     k.box(u, 1.324, 0.279, 0.112, 2.06, 0.032, '#f5f0df')
@@ -73,8 +92,7 @@ function entrance(k: Kit, x: number) {
     k.box(u, 2.374, 0.226, 0.248, 0.094, 0.224, ivory)
     k.box(u + s * 0.119, 1.37, 0.204, 0.062, 2.46, 0.127, black)
   }
-  k.rod(x - 0.05, 0.963, 0.096, x - 0.05, 1.213, 0.096, 0.017, brass)
-  for (const y of [0.963, 1.213]) k.rod(x - 0.05, y, 0.055, x - 0.05, y, 0.096, 0.017, brass)
+  k.box(x, 2.301, -0.05, 1.287, 0.224, 0.201, oak)
   panel(k, x, 2.301, 0.066, 1.143, 0.18, 'glass:#302f27')
   k.box(x, 2.188, 0.137, 1.283, 0.057, 0.19, ivory)
   k.box(x, 2.495, 0.198, 1.673, 0.177, 0.21, ivory)
@@ -164,6 +182,7 @@ export function bathHouse(k: Kit, w: number) {
   k.box(w / 2, 6.889, 0.098, w + 0.021, 0.128, 0.278, iron)
   k.box(w / 2, 2.92, 0.107, w, 0.137, 0.263, iron)
   k.box(w / 2, 3.006, 0.211, w, 0.044, 0.108, black)
+  bathHouseRoom(k, w, door)
   entrance(k, door)
   hangingSign(k, w * 0.335)
   k.sign(w * 0.54, 3.339, 0.193, 1.75, 0.338, 'BATH HOUSE', 'transparent', '#a87631', 0, {

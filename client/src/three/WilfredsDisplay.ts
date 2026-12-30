@@ -14,8 +14,8 @@ function band(k: Kit, x: number, y: number, z: number, w: number, h: number, ink
   k.tri(a, b, [a[0], b[1], z], ink)
 }
 
-// Model only the fronts, folded sides and shoulders that can be seen from
-// the pavement. The cap and label sit on the flat between the two facets.
+// Fold the coloured faces back towards the shelf. The cap and label
+// sit on the flat between the two facets.
 type Point = [number, number, number]
 function stock(
   k: Kit,
@@ -35,14 +35,20 @@ function stock(
   const half = r * (jar ? 0.62 : 0.76)
   const low = (s: number): Point => [x + s * half, y, z]
   const high = (s: number): Point => [x + dx + s * half, top, z]
+  const backLow = (s: number): Point => [x + s * r, y, z - 0.019]
+  const backHigh = (s: number): Point => [x + dx + s * r, top, z - 0.015]
   k.tri(low(-1), low(1), high(1), colour)
   k.tri(low(-1), high(1), high(-1), colour)
   for (const s of [-1, 1]) {
-    const a: Point = [x + s * r, y, z - 0.019]
-    const b: Point = [x + dx + s * r, top, z - 0.015]
+    const a = backLow(s),
+      b = backHigh(s)
     k.tri(low(s), s > 0 ? a : b, s > 0 ? b : a, colour)
     k.tri(low(s), s > 0 ? b : high(s), s > 0 ? high(s) : b, colour)
   }
+  k.tri(backLow(1), backLow(-1), backHigh(-1), colour)
+  k.tri(backLow(1), backHigh(-1), backHigh(1), colour)
+  k.tri(high(-1), high(1), backHigh(1), colour)
+  k.tri(high(-1), backHigh(1), backHigh(-1), colour)
   if (jar) {
     const neck = (s: number): Point => [x + s * r * 0.57, y + h * 0.89, z - 0.005]
     k.tri([x - r, top, z - 0.015], high(-1), neck(-1), colour)
@@ -116,6 +122,7 @@ function tin(k: Kit, x: number, y: number, z: number, w: number, h: number, colo
 
 function sweetBags(k: Kit, w: number) {
   // Gold and white labels on the left, with grouped bags behind the totes.
+  for (const dx of [-0.463, -0.258, 0.459]) k.box(dx * w, 1.426, 0.066, 0.022, 1.455, 0.112, '#805231')
   const left = -w * 0.359
   for (let i = 0; i < 5; i++) {
     const y = 1.054 + i * 0.184
@@ -246,8 +253,9 @@ function flag(k: Kit, x: number, y: number, z: number, w: number, h: number) {
 function souvenirs(k: Kit, w: number) {
   // Breathing room behind the pennants, with amber and chocolate stock at
   // the right and the lower counter behind the chalkboard.
+  for (const dx of [-0.457, 0.21]) k.box(dx * w, 0.913, 0.077, 0.024, 0.431, 0.091, '#543320')
   const rack = w * 0.342
-  k.box(rack, 1.784, 0.059, w * 0.226, 1.032, 0.017, '#674028')
+  k.box(rack, 1.5, 0.049, w * 0.226, 1.6, 0.028, '#674028')
   for (let i = 0; i < 5; i++) {
     const y = 1.289 + 0.195 * i
     k.box(rack, y - 0.009, 0.108, w * 0.228, 0.018, 0.084, '#956542')
@@ -316,31 +324,31 @@ function souvenirs(k: Kit, w: number) {
   }
 }
 
-// The recessed door has only 55 mm between the back wall and the
-// lettering. Keep the counter low, leaving a dark field behind the gilt.
+// The recessed leaf and fanlight share the view through to the counter.
 export function wilfredsDoorDisplay(k: Kit, door: number) {
   const paint = '#30443f'
   k.box(door, 0.5615, 0.049, 0.773, 0.77, 0.05, paint)
-  k.box(door, 2.4705, 0.049, 0.773, 0.814, 0.05, paint)
+  k.box(door, 2.145, 0.049, 0.773, 0.164, 0.05, paint)
   for (const s of [-1, 1]) k.box(door + s * 0.3335, 1.505, 0.049, 0.106, 1.117, 0.05, paint)
-  band(k, door, 1.505, 0.031, 0.561, 1.117, '#50392a')
-  k.box(door - 0.054, 1.069, 0.039, 0.446, 0.245, 0.012, '#30231d')
-  k.box(door - 0.054, 1.201, 0.05, 0.452, 0.019, 0.035, '#a77a4f')
-  row(k, door - 0.122, 1.211, 0.065, 0.264, 3, 0.147, ['#945c46', '#916336'], true, '#d4b38e')
-  k.box(door - 0.079, 1.015, 0.058, 0.39, 0.018, 0.029, '#73523a')
-  row(k, door - 0.079, 1.024, 0.073, 0.378, 4, 0.153, [red, '#496883', '#733e3b'], false, '#cebb9d')
+  const handle = door + 0.323
+  for (const y of [1.009, 1.227]) k.box(handle, y, -0.013, 0.028, 0.024, 0.088, 'metal:#9f7847')
+  k.rod(handle, 1.009, -0.052, handle, 1.227, -0.052, 0.016, 'metal:#b58b51', 6)
   k.box(door, 1.505, 0.082, 0.561, 1.117, 0.006, 'plateGlass:#798a93')
 }
 
 export function wilfredsDisplay(k: Kit, w: number, side: 'left' | 'right') {
-  k.box(0, 1.74, 0.047, w, 2.12, 0.018, '#271c19')
-  k.box(0, 0.69, 0.148, w, 0.02, 0.206, '#79573b')
-  // Warm timber soffit set behind the brass track.
-  k.box(0, 2.625, 0.074, w, 0.35, 0.044, '#6a452d')
-  k.box(0, 2.451, 0.108, w, 0.039, 0.108, '#4e3022')
-  for (let i = -2; i <= 2; i++) k.box(w * i * 0.181, 2.634, 0.098, 0.016, 0.319, 0.014, '#422c22')
+  // Drawers on the room side of the stall riser, with an open rack above.
+  k.box(0, 0.338, -0.081, w + 0.063, 0.676, 0.286, '#4a5b52')
+  k.box(0, 0.684, 0.002, w + 0.063, 0.032, 0.5, '#98643d')
+  for (const dx of [-0.24, 0.24]) {
+    k.box(dx * w, 0.443, -0.232, w * 0.434, 0.289, 0.025, '#31413a')
+    k.box(dx * w, 0.527, -0.263, 0.141, 0.031, 0.043, 'metal:#9b7a54')
+  }
+  // Return the soffit across the underside of the fascia, leaving
+  // the arched heads clear above the suspended brass track.
+  k.box(0, 2.853, 0.072, w + 0.052, 0.093, 0.364, '#6a452d')
   k.box(0, 2.48, 0.185, w * 0.78, 0.024, 0.032, '#9b7453')
-  for (const s of [-1, 1]) k.box(w * s * 0.315, 2.621, 0.185, 0.011, 0.278, 0.011, '#80634d')
+  for (const s of [-1, 1]) k.box(w * s * 0.315, 2.65, 0.185, 0.011, 0.328, 0.011, '#80634d')
   for (const x of [-w * 0.23, 0, w * 0.23]) {
     k.cyl(x, 2.425, 0.185, 0.013, 0.013, 0.104, 'metal:#ac8146', 8)
     k.cyl(x, 2.37, 0.185, 0.034, 0.034, 0.049, 'metal:#bc9766', 8)

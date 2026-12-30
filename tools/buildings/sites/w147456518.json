@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Montagu House",
@@ -10,26 +11,29 @@
       "name": "ECCO",
       "address": "25 Sidney Street",
       "source": "https://commons.wikimedia.org/wiki/File:Spring_green_in_Sussex_Street_-_geograph.org.uk_-_7739795.jpg",
-      "windows": "John Sutton, 2 April 2024. Dark framed Sussex Street display glass, grilles, transom, lit shelves and a square hanging sign. The earlier Costa signs and awnings have gone."
+      "windows": "John Sutton, 2 April 2024. Dark framed Sussex Street display glass, grilles, transom, lit shelves and a square hanging sign. The earlier Costa signs and awnings have gone. Shoes are visible on several levels behind the bronze framing."
     },
     {
       "name": "Bubble Pop",
       "address": "26–27 Sidney Street",
       "source": "https://commons.wikimedia.org/wiki/File:Trading_on_Sidney_Street_-_geograph.org.uk_-_8212138.jpg",
-      "windows": "Mr Ignavy, 30 October 2025. Two illuminated displays with rounded corners flank a glazed entrance and transom. Four narrow sashes above have a wider gap over the doorway. There is no visible fascia sign."
+      "windows": "Mr Ignavy, 30 October 2025. Two illuminated displays with rounded corners flank a glazed entrance and transom. Four narrow sashes above have a wider gap over the doorway. There is no visible fascia sign. A low toy display sits behind the right window, with taller white shelves on the left, a clear aisle, ceiling spots and light panels."
     }
   ],
-  "lastVerified": "2026-12-29",
+  "lastVerified": "2026-12-30",
   "issues": [
-    "The mapped ECCO shop n302362884 faces the Sussex Street corner at No. 25. Its present doorway fittings, displays, carving depths and the small devices in the shield are estimates. The two returns meet the chamfer at different apparent angles from the older photograph.",
-    "The mapped shop n847875750 occupies Nos. 26–27. The dusk photograph crops the upper storey and makes the brick look dark. The higher windows, shelf depth and merchandise are estimates."
+    "The mapped ECCO shop n302362884 faces the Sussex Street corner at No. 25. Its present doorway fittings, displays, carving depths and the small devices in the shield are estimates. The two returns meet the chamfer at different apparent angles from the older photograph. The continuous showroom behind the corner, its rear shoe bays about seven metres from the doors, the till and seating are inferred.",
+    "The mapped shop n847875750 occupies Nos. 26–27. The dusk photograph crops the upper storey and makes the brick look dark. The higher windows, shelf depth and merchandise are estimates. The left leaf photographed ajar is shown closed. The 6.5 m room depth, side fixtures, island runs and checkout position are inferred."
   ],
   "photoViews": [
     "commons-152256667#cambridgewalks/jx-montagu",
     "commons-152256667#cambridgewalks/jx-montagu-4x",
     "commons-152256667#cambridgewalks/jx-montagu-b",
     "commons-152256667#cambridgewalks/jx-montagu-b-4x",
+    "commons-152256667#shop-windows-04/ecco",
+    "commons-166183733#shop-windows-04/ecco-sussex",
     "commons-181891374#finishes/fr-bubble",
-    "commons-181891374#finishes/fr-bubble-4x"
+    "commons-181891374#finishes/fr-bubble-4x",
+    "commons-181891374#shop-windows-04/bubble-pop"
   ]
 }
